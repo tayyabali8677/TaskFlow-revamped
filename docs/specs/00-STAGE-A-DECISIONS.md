@@ -145,11 +145,11 @@ Deliverables:
 
 ## 4. What happens after Stage B
 
-1. Owner and ChatGPT produce reference images screen by screen, using these documents as the content brief.
-2. Approved images land in `docs/design/`.
-3. Those images become the **visual source of truth**.
-4. Only then does implementation begin: `tf_ui` is built to match the images, then screens are built to match the images. No improvising the interface.
-5. Golden tests are written against the reference images, so a screen that drifts from its reference fails CI.
+1. Owner and ChatGPT produce reference images in four gated phases (A0, A1, B, C — roughly 55 images total, not one per screen), using these documents as the content brief. See `docs/design/README.md` for the phased list.
+2. Approved images land in `docs/design/`. They set **design direction**: composition, hierarchy, density, character. They are not pixel contracts, since AI-generated images do not carry exact values.
+3. Once A0 is approved, its exact values (colour, type, spacing, radius, elevation, motion) are extracted into `docs/design/TOKENS.md`.
+4. Only then does implementation begin: `tf_ui` is built against the tokens and the approved direction, then screens are built the same way. No improvising the interface.
+5. Golden tests are written against the **approved Flutter build**, not against the reference images, so a screen that drifts from its own prior approved state fails CI.
 
 ---
 

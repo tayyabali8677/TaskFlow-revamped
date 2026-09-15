@@ -18,7 +18,7 @@ A ground-up rebuild of [TaskFlow](https://github.com/tayyabali8677/taskflow) (Ne
 | Reference-image design | **In progress** |
 | Phase 0: foundations | Not started |
 
-The next artefact is a set of approved reference images. Those images become the visual source of truth, and `tf_ui` and the screens are built to match them rather than improvised.
+The next artefact is roughly 55 approved reference images, generated in four gated phases (A0 foundations and shells, A1 core screens, B structurally unique screens, C canvas patterns). They set design direction, not exact pixel values; exact values are written into `docs/design/TOKENS.md` once A0 is approved. `tf_ui` and the screens are then built against the tokens and the approved direction, not improvised. See `docs/design/README.md` for the full plan.
 
 ---
 
@@ -27,7 +27,7 @@ The next artefact is a set of approved reference images. Those images become the
 ```
 docs/
   specs/     Frozen Stage A/B specification. The contract.
-  design/    Reference images. The visual source of truth. Currently empty.
+  design/    Reference images and tokens. Design direction, not a pixel contract. Currently empty.
 ```
 
 Nothing else yet. No `pubspec.yaml`, no Dart, no Flutter scaffold. Those arrive in Phase 0, after the reference images are approved.
