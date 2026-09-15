@@ -102,10 +102,9 @@ apps/
 
 ## Open by decision
 
-Two items are unresolved on purpose. They are not gaps.
+One item is unresolved on purpose. It is not a gap.
 
-1. **The feature cut list.** 20 features from the original app are proposed for removal and await a ruling item by item. Until then every one of them is specified and in scope.
-2. **The information architecture.** Navigation is an *output* of the Desktop Shell and Android Shell designs, not an input to them. No document assumes a navigation structure.
+- **The information architecture.** Navigation is an *output* of the Desktop Shell and Android Shell designs, not an input to them. No document assumes a navigation structure.
 
 ---
 

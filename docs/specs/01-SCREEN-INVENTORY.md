@@ -10,7 +10,7 @@ Purpose: the **content brief** for the reference images. What each screen contai
 
 - Screens are grouped by **functional domain**, never by navigation position. Navigation is a design output, deferred per Stage A.
 - **Nav shape** records what the screen needs from navigation without deciding where it lives. Values defined in `03-OVERLAYS-RESPONSIVE-PLATFORM.md` section 5.
-- **CUT-STATUS** is `in scope` or `pending review`. Pending means the audit proposed removing it and the owner has not ruled. Everything is documented either way.
+- **CUT-STATUS** is `in scope` or `merged`. The owner ruled on the audit's 20 proposed cuts on 2026-09-15 (`00` section 2.1): nothing is cut, 12 are kept in full, 8 are merged into a shared system.
 - Canonical definitions of empty / loading / error / disabled live in `03`, section 4. Per-screen entries record only what is *specific* to that screen.
 - Component names in **bold** refer to `02-COMPONENT-INVENTORY.md`.
 - "Old app source" points at the existing repo so the behaviour can be checked. That repo is read-only.
@@ -104,7 +104,7 @@ The data list for a screen is the **complete set available to that screen**, not
 **Error** Validation is inline and non-blocking. An unparseable date becomes plain title text rather than an error.
 
 **Desktop** Centred modal, opened by a global shortcut. Escape closes. Enter submits. Stays anchored while typing.
-**Android** Bottom sheet that rises above the keyboard. A persistent FAB is the entry point. A voice input entry point appears here only if Voice capture survives owner review (cut list item 9, **pending**). See ST-12 for that state.
+**Android** Bottom sheet that rises above the keyboard. A persistent FAB is the entry point. A voice input entry point is present (cut list item 9, **kept**). See ST-12 for its states.
 **Responsive** Modal on wide, sheet on narrow. Same content.
 **Overlays used** This is itself an overlay.
 
@@ -261,14 +261,14 @@ The data list for a screen is the **complete set available to that screen**, not
 | Board (kanban by status) | in scope |
 | Table (spreadsheet, sortable columns) | in scope |
 | Timeline | in scope |
-| Gallery (cards with cover emoji) | **pending review** |
-| Mind map | **pending review** |
+| Gallery (cards with cover emoji) | in scope (kept, cut list item 19) |
+| Mind map | in scope (kept, cut list item 4) |
 | Files (attachments across tasks) | in scope, low priority |
 
 **Smart views** All, Inbox, Today, Upcoming, Anytime, Someday. These are filters over the same data, presented as tabs.
 
 **Data displayed (per task row/card)**
-- Title, status, priority, due date, start date, project, section, tags, assignee (pending), time estimate vs logged, subtask progress (n of m), comment count, attachment count, relation count, task number, pin state, colour, cover emoji, star rating, recurrence indicator, reminder indicator, blocked indicator, story points, linked goal
+- Title, status, priority, due date, start date, project, section, tags, assignee, time estimate vs logged, subtask progress (n of m), comment count, attachment count, relation count, task number, pin state, colour, cover emoji, star rating, recurrence indicator, reminder indicator, blocked indicator, story points, linked goal
 
 Not all of these appear in every view. The design decides density per view; this list is the full set available.
 
@@ -327,8 +327,8 @@ Not all of these appear in every view. The design decides density per view; this
 - Task number
 - Recurrence rule if this task came from one, plus a link to the rule
 - Activity history for this task
-- Votes (pending review)
-- World clock, location (pending review)
+- Votes
+- World clock, location and button values, rendered as custom field types (merged, cut list items 11 to 13)
 
 **Primary interactions**
 - Edit any field inline, with autosave
@@ -400,7 +400,7 @@ Not all of these appear in every view. The design decides density per view; this
 **CUT-STATUS** in scope
 **Nav shape** Overlay: panel on desktop, sheet on Android.
 
-**Data displayed** Every filterable dimension with its current value: status, priority, category, project, area, section, tags (any/all/none), assignee (pending), due date range, start date range, created range, completed range, has subtasks, has attachments, has comments, is pinned, is recurring, is blocked, has reminder, story point range, estimate range, rating, custom field values. Live result count as filters change.
+**Data displayed** Every filterable dimension with its current value: status, priority, category, project, area, section, tags (any/all/none), assignee, due date range, start date range, created range, completed range, has subtasks, has attachments, has comments, is pinned, is recurring, is blocked, has reminder, story point range, estimate range, rating, custom field values. Live result count as filters change.
 **Primary interactions** Add a condition, remove a condition, change an operator, clear all, apply, save as a view.
 **Secondary interactions** Load an existing saved view into the builder, combine conditions with AND/OR (the old app is AND-only; OR is an expansion point for owner review).
 **Empty** No filters active: show the dimensions as available, not as a blank form.
@@ -765,7 +765,7 @@ Not all of these appear in every view. The design decides density per view; this
 ### S-32 Dependency graph
 **Purpose** Visualise blocked-by relationships between tasks.
 **Old app source** `projects/DependencyGraph.tsx`
-**CUT-STATUS** **pending review** (audit proposed cutting; overlaps task relations)
+**CUT-STATUS** in scope (kept, cut list item 6)
 **Nav shape** Drill-down from a project.
 **Data displayed** Nodes for tasks, edges for blocking relations, status colouring, cycle detection warnings, critical path if computable.
 **Primary interactions** Pan, zoom, select a node to open the task, create an edge by dragging between nodes.
@@ -782,7 +782,7 @@ Not all of these appear in every view. The design decides density per view; this
 ### S-33 Gantt roadmap
 **Purpose** Project timeline bars across a date range.
 **Old app source** `projects/GanttRoadmap.tsx`
-**CUT-STATUS** **pending review**
+**CUT-STATUS** in scope (kept, cut list item 7)
 **Nav shape** Drill-down.
 **Data displayed** Rows per project or milestone, bars spanning start to due dates, today line, dependencies if shown, progress fill per bar.
 **Primary interactions** Pan the timeline, change the scale (week, month, quarter), drag a bar to reschedule, resize a bar.
@@ -816,7 +816,7 @@ Not all of these appear in every view. The design decides density per view; this
 ### S-35 Student mode
 **Purpose** A study-oriented lens: subjects, assignments, exams.
 **Old app source** `student/StudentMode.tsx`
-**CUT-STATUS** **pending review** (audit proposed folding into projects as a template)
+**CUT-STATUS** **merged** (cut list item 14). Delivered as a built-in project template, not a separate screen. The content below is the brief for that template: which sections, custom fields and views it creates. No standalone S-35 reference image is needed; the template picker entry and the resulting project are designed instead.
 **Nav shape** Drill-down.
 **Data displayed** Subjects, assignments with due dates, exams with countdowns, study session totals per subject, grade tracking if present.
 **Primary interactions** Add a subject, add an assignment, log study time, mark done.
@@ -1039,7 +1039,7 @@ Not all of these appear in every view. The design decides density per view; this
 
 ### S-49 Ambient sound and binaural
 **Old app source** `focus/AmbientSounds.tsx`, `focus/BinauralBeats.tsx`
-**CUT-STATUS** Ambient sounds: in scope. **Binaural beats: pending review.**
+**CUT-STATUS** in scope, ambient sounds and binaural beats both (cut list item 8)
 **Data displayed** Available sounds, current selection, volume, playing state.
 **Primary interactions** Select, play, stop, adjust volume.
 **Secondary interactions** Mix multiple sounds, set a default.
@@ -1053,7 +1053,7 @@ Not all of these appear in every view. The design decides density per view; this
 
 ### S-50 Distraction blocker
 **Old app source** `focus/DistractionBlocker.tsx`
-**CUT-STATUS** **pending review** (audit noted it cannot function from a sandboxed app and is currently cosmetic)
+**CUT-STATUS** in scope (kept, cut list item 10). Real enforcement per platform is a Phase 0 spike; the UI must state honestly what it can block on the current platform
 **Data displayed** A blocklist, an active state, time remaining.
 **Note for design** If kept, what it can actually do on each platform must be decided first. On Android this requires accessibility or usage-access permissions. On Windows it is closer to feasible. Do not design a promise the app cannot keep.
 
@@ -1126,7 +1126,7 @@ Not all of these appear in every view. The design decides density per view; this
 
 ### S-55 Whiteboard
 **Old app source** `notes/Whiteboard.tsx`
-**CUT-STATUS** **pending review**
+**CUT-STATUS** in scope (kept, cut list item 3)
 **Data displayed** A freeform canvas with shapes, text and drawings.
 **Note for design** If kept, this is a significant build in Flutter (custom painting, gesture handling, undo stack, serialisation). It should be scoped explicitly before any reference image is made.
 
@@ -1134,7 +1134,7 @@ Not all of these appear in every view. The design decides density per view; this
 
 ### S-56 Knowledge graph
 **Old app source** `notes/KnowledgeGraph.tsx`
-**CUT-STATUS** **pending review**
+**CUT-STATUS** in scope (kept, cut list item 5)
 **Data displayed** Nodes for notes and tasks, edges for links and backlinks, clustering by tag or folder.
 **Primary interactions** Pan, zoom, select a node to open it.
 **Note for design** Same caution as S-32. Touch interaction on a force-directed graph is the hard part.
@@ -1582,7 +1582,7 @@ All finance screens share a currency context and must display amounts consistent
 **Loading** Results appear incrementally; the input never blocks.
 **Error** A failing result source degrades that group only.
 **Desktop** Centred palette overlay opened by a global shortcut. Fully keyboard driven. This is a primary desktop interaction and should be designed as such.
-**Android** Full-screen search route rather than a floating palette. Commands are less central; search is the focus. A voice input entry point appears here only if Voice capture survives owner review (cut list item 9, **pending**). See ST-12.
+**Android** Full-screen search route rather than a floating palette. Commands are less central; search is the focus. A voice input entry point is present (cut list item 9, **kept**). See ST-12.
 **Overlays used** This is an overlay; the full results screen is a route.
 
 ---
@@ -1676,7 +1676,7 @@ All finance screens share a currency context and must display amounts consistent
 ### S-90 Data, export, import and backup
 **Old app source** `settings/ImportExportPanel.tsx` (551 lines), `lib/sync/export.ts`, `import.ts`, `exportICS.ts`, `autoBackup.ts`, `importCompetitor.ts`
 **CUT-STATUS** in scope
-**Data displayed** Database size, entity counts, last backup date and location, auto-backup setting and schedule, available export formats (full JSON, ICS calendar, CSV per module), import sources (TaskFlow JSON, and the competitor importers the old app has).
+**Data displayed** Database size, entity counts, last backup date and location, auto-backup setting and schedule, available export formats (full JSON, ICS calendar, CSV per module, plus the merged outputs: task PDF, weekly print planner, dashboard export, standup export), import sources (TaskFlow JSON, and the competitor importers the old app has).
 **Primary interactions** Export everything, export a subset, import a file, run a backup now, toggle auto-backup, choose a backup location.
 **Secondary interactions** Import from another app, restore from a backup, wipe all data.
 **Empty** No backups yet: a prompt to create one.
@@ -1790,7 +1790,7 @@ These need reference images but are not destinations. They are listed so they ar
 | ST-09 | Bulk selection active | Affects S-07 |
 | ST-10 | Window too narrow on desktop | The desktop app can be resized to phone width; the layout must handle it |
 | ST-11 | Very large data set | 10,000 tasks, 5 years of transactions. List virtualisation and pagination behaviour must be designed, not discovered |
-| ST-12 | Voice capture input | **CUT-STATUS: pending review** (cut list item 9). An input mode on S-02 and S-83, not a screen of its own. Needs: idle mic affordance, permission request, listening with a live level indicator, transcribing, transcript-with-edit before commit, no-speech-detected, permission denied, and unavailable-on-this-platform. Android only; Windows speech input is not assumed. If the feature is cut, none of these states are designed and the mic affordance does not exist |
+| ST-12 | Voice capture input | **CUT-STATUS: in scope** (kept, cut list item 9). An input mode on S-02 and S-83, not a screen of its own. Needs: idle mic affordance, permission request, listening with a live level indicator, transcribing, transcript-with-edit before commit, no-speech-detected, permission denied, and unavailable-on-this-platform. Android is required; Windows ships if the Phase 0 spike proves speech input is reachable, otherwise the unavailable-on-this-platform state applies |
 
 ---
 
@@ -1853,4 +1853,4 @@ Every route and component in the old repository maps to something above. Nothing
 | `/onboarding` | S-92 |
 | `/reset` | S-95, ST-05 |
 
-Components without a route: `PomodoroWidget` to S-47, `CelebrationOverlay` to S-75, `CommandPalette` to S-83, `QuickCapture` to S-02, `KeyboardShortcutsModal` to S-94, `ConfirmDialog` to `03`, `HelpTour` to S-93, `DbHealthPanel` to S-95, `ImportConflictModal` to S-91, `PersonalRecords` and `YearlyWrapped` to S-76, `DependencyGraph` to S-32, `GanttRoadmap` to S-33, `Whiteboard` to S-55, `KnowledgeGraph` to S-56, `MindMapView` to S-07, `DistractionBlocker` to S-50, `BinauralBeats` to S-49, `VoiceCapture` to ST-12 (an input state on S-02 and S-83, not a screen), `WeeklyPrintPlanner`, `TaskPDFExport`, `DashboardExport`, `StandupExport` to S-90.
+Components without a route: `PomodoroWidget` to S-47, `CelebrationOverlay` to S-75, `CommandPalette` to S-83, `QuickCapture` to S-02, `KeyboardShortcutsModal` to S-94, `ConfirmDialog` to `03`, `HelpTour` to S-93, `DbHealthPanel` to S-95, `ImportConflictModal` to S-91, `PersonalRecords` and `YearlyWrapped` to S-76, `DependencyGraph` to S-32, `GanttRoadmap` to S-33, `Whiteboard` to S-55, `KnowledgeGraph` to S-56, `MindMapView` to S-07, `DistractionBlocker` to S-50, `BinauralBeats` to S-49, `VoiceCapture` to ST-12 (an input state on S-02 and S-83, not a screen), `WeeklyPrintPlanner`, `TaskPDFExport`, `DashboardExport`, `StandupExport` to S-90 as outputs of the unified export system (merged, cut list items 15 to 18).

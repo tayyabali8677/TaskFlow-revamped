@@ -98,7 +98,7 @@ These are not components but they must be specified before components can be des
 ### C-08 Avatar
 **Variants** initials, emoji, colour block
 **States** default, with-status-dot
-**Notes** Low priority given assignees are pending review. Still needed for categories and projects that use an icon plus colour.
+**Notes** Needed for assignees (kept, cut list item 2), and for categories and projects that use an icon plus colour.
 
 ### C-09 Divider, spacer, surface
 **States** default only

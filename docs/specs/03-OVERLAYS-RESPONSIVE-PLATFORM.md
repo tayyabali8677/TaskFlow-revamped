@@ -480,7 +480,6 @@ All five platform questions are now decided. Their effects are already applied t
 
 | Item | Status | Blocks |
 |---|---|---|
-| The 20 proposed feature cuts | Pending owner review, item by item | Which screens need reference images at all |
 | Information architecture | **Deliberately unresolved.** Decided by the Desktop Shell and Android Shell designs in Wave 3 | Wave 3 onward |
 
 The IA is not a gap in this document. It is an output of the design process by decision, and Waves 1 and 2 do not depend on it.

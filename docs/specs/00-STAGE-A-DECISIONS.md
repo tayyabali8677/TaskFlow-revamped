@@ -1,7 +1,7 @@
 > # 🔒 FROZEN
 > **Stage A and Stage B documentation is frozen as of 2026-09-15.**
 > This document set is the agreed specification for TaskFlow 2. It changes only by explicit owner decision, recorded as a revision here.
-> Two items remain open **by decision**, not by omission: the 20 proposed feature cuts, and the information architecture. Both are resolved outside this document set.
+> One item remains open **by decision**, not by omission: the information architecture, resolved by the shell designs. The feature cut list was resolved on 2026-09-15 (section 2.1).
 > Next stage: reference-image design. No Flutter repository exists yet and none is to be created.
 
 ---
@@ -10,8 +10,9 @@
 
 Date: 2026-09-15
 Last revised: 2026-09-15 (post Stage B review, four corrections applied)
+Revision 2: 2026-09-15, owner ruling on the feature cut list. Nothing cut, 12 kept, 8 merged (section 2.1)
 Status: **FROZEN**
-Status: **CLOSED. All platform and architecture questions resolved. Two items deferred to the design process by decision.**
+Status: **CLOSED. All platform and architecture questions resolved. Feature cut list resolved. One item, the IA, deferred to the design process by decision.**
 
 This document is the authority on what is settled. Anything not listed as LOCKED is not settled, and no downstream document may assume it.
 
@@ -72,42 +73,46 @@ docs/specs           # behaviour specs ported from the old repo
 
 ---
 
-## 2. DEFERRED items
+## 2. Audit proposals and deferred items
 
-These were proposed in the audit. They are **not approved** and must be treated as open.
+### 2.1 Feature cut list: RESOLVED
 
-### 2.1 Feature cut list: PENDING OWNER REVIEW
+**Owner ruling, 2026-09-15: nothing is cut and nothing is deferred.** Twelve features are kept in full as separate features. Eight are merged into a shared system, which keeps their capability but removes the separate feature.
 
-Every feature the audit proposed cutting is **still in scope** until the owner rules on it individually.
+| # | Feature | Audit proposal | Ruling |
+|---|---|---|---|
+| 1 | Task votes / `taskVotes` | Cut (single-user app) | **Kept** |
+| 2 | Assignees | Cut or collapse to a "context" field | **Kept** as assignees |
+| 3 | Whiteboard | Cut | **Kept** |
+| 4 | Mind map view | Cut | **Kept** |
+| 5 | Knowledge graph | Cut | **Kept** |
+| 6 | Dependency graph | Cut (overlaps task relations) | **Kept** alongside task relations |
+| 7 | Gantt roadmap | Cut | **Kept** |
+| 8 | Binaural beats | Defer | **Kept** in v1 |
+| 9 | Voice capture (ST-12) | Defer to a real STT plugin | **Kept** in v1. Android required; Windows ships if the Phase 0 spike proves speech input is reachable |
+| 10 | Distraction blocker | Cut (cannot work from a sandboxed app) | **Kept.** Real enforcement per platform is a Phase 0 spike, not a scope question |
+| 11 | World clock field | Fold into custom fields | **Merged.** A custom field type |
+| 12 | Location field | Fold into custom fields | **Merged.** A custom field type |
+| 13 | Button field | Fold into custom fields | **Merged.** A custom field type |
+| 14 | Student mode | Fold into Projects as a template | **Merged.** A built-in project template |
+| 15 | Task PDF export | Collapse into one export system | **Merged** into the unified export system |
+| 16 | Weekly print planner | Collapse into one export system | **Merged** into the unified export system |
+| 17 | Dashboard export | Collapse into one export system | **Merged** into the unified export system |
+| 18 | Standup export | Collapse into one export system | **Merged** into the unified export system |
+| 19 | Gallery view | Cut | **Kept** |
+| 20 | i18n, 5 languages | English only for v1 | **Kept.** All 5 languages in v1 |
 
-Downstream consequence: the screen and component inventories in Stage B cover **100% of existing functionality**, including every proposed cut, each tagged `CUT-STATUS: pending`. Nothing has been silently dropped.
+#### 2.1.1 What "merged" means
 
-Items awaiting a ruling:
+- **Custom fields (11 to 13).** World clock, location and button become field types inside the custom field system (S-89 and the custom fields panel on S-08). No bespoke field UI outside that system. Each type still needs its own display, edit and empty states.
+- **Student mode (14).** Subjects, assignments, exams and study time become a built-in project template. Applying it creates a project with the right sections and custom fields. S-35 is no longer a separate screen; its content is a template plus whatever project views it needs.
+- **Unified export (15 to 18).** One export flow on S-90 with selectable outputs: task PDF, weekly print planner, dashboard export and standup export sit beside JSON, ICS and CSV. One progress, error and file-save path for all of them. Contextual "export" actions elsewhere open this flow preset to the relevant output.
 
-| # | Feature | Audit proposal |
-|---|---|---|
-| 1 | Task votes / `taskVotes` | Cut (single-user app) |
-| 2 | Assignees | Cut or collapse to a "context" field |
-| 3 | Whiteboard | Cut |
-| 4 | Mind map view | Cut |
-| 5 | Knowledge graph | Cut |
-| 6 | Dependency graph | Cut (overlaps task relations) |
-| 7 | Gantt roadmap | Cut |
-| 8 | Binaural beats | Defer |
-| 9 | Voice capture (ST-12) | Defer to a real STT plugin. Android only; no Windows speech input assumed |
-| 10 | Distraction blocker | Cut (cannot work from a sandboxed app) |
-| 11 | World clock field | Fold into custom fields |
-| 12 | Location field | Fold into custom fields |
-| 13 | Button field | Fold into custom fields |
-| 14 | Student mode | Fold into Projects as a template |
-| 15 | Task PDF export | Collapse into one export system |
-| 16 | Weekly print planner | Collapse into one export system |
-| 17 | Dashboard export | Collapse into one export system |
-| 18 | Standup export | Collapse into one export system |
-| 19 | Gallery view | Cut |
-| 20 | i18n, 5 languages | English only for v1 |
+#### 2.1.2 Consequences to carry into Phase 0
 
-A ruling is needed on each before Phase 1 planning. It is **not** needed before the reference images, except where it changes whether a screen exists at all. Those screens are flagged in the screen inventory so they can be designed last or skipped.
+1. **Distraction blocker spike.** Prove what enforcement is possible on Android (usage access, accessibility service, and their Play policy implications) and on a packaged Windows app. The feature ships with the real enforcement each platform allows, and its UI states honestly what it can block.
+2. **Voice capture spike.** Validate an Android STT plugin and test whether Windows speech recognition is reachable from Flutter. ST-12's `unavailable-on-this-platform` state covers a negative Windows result.
+3. **i18n from the first widget.** Every user-facing string goes through localisation from day one. Density-sensitive reference images need a long-string language pass.
 
 ### 2.2 Information architecture: DELIBERATELY UNRESOLVED
 
@@ -172,7 +177,6 @@ All five were answered in the Stage B review. Recorded here for traceability.
 
 | Item | Status | Blocks |
 |---|---|---|
-| The 20 proposed feature cuts | Pending owner review, item by item | Which screens need reference images at all |
 | Information architecture | Deliberately unresolved | Decided by the Desktop Shell and Android Shell designs |
 
 Nothing else is open.
