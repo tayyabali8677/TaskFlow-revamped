@@ -1,0 +1,178 @@
+> # 🔒 FROZEN
+> **Stage A and Stage B documentation is frozen as of 2026-09-15.**
+> This document set is the agreed specification for TaskFlow 2. It changes only by explicit owner decision, recorded as a revision here.
+> Two items remain open **by decision**, not by omission: the 20 proposed feature cuts, and the information architecture. Both are resolved outside this document set.
+> Next stage: reference-image design. No Flutter repository exists yet and none is to be created.
+
+---
+
+# Stage A: Decisions Record
+
+Date: 2026-09-15
+Last revised: 2026-09-15 (post Stage B review, four corrections applied)
+Status: **FROZEN**
+Status: **CLOSED. All platform and architecture questions resolved. Two items deferred to the design process by decision.**
+
+This document is the authority on what is settled. Anything not listed as LOCKED is not settled, and no downstream document may assume it.
+
+---
+
+## 1. LOCKED decisions
+
+### 1.1 Targets
+
+| Target | Status |
+|---|---|
+| **Windows** | Primary, first-class |
+| **Android** | Primary, first-class |
+| Web / PWA | **Not a target for TaskFlow 2.** |
+| iOS | Not in scope. Not designed against, not designed out. |
+| macOS / Linux | Not in scope. Flutter makes them cheap later if wanted. |
+
+The existing `tayyabali8677/TaskFlow` repository remains the web/PWA implementation and stays deployed. It is **strictly read-only reference material**. No commits, no edits, no migrations, no refactors.
+
+### 1.2 Architecture
+
+Locked exactly as specified in the audit:
+
+- Flutter, new repository, own git history
+- **Riverpod** (v3, code generation, `AsyncNotifier`)
+- **Drift over SQLite**, with `PRAGMA foreign_keys` enabled in `beforeOpen`
+- **GoRouter**
+- **`tf_domain`**: pure Dart package, zero Flutter imports, holds all business rules
+- **Repository boundary**: widgets never touch Drift. UI to provider to repository to DAO. Enforced by `custom_lint`, not by discipline.
+- **`LocalDate`** value type, distinct from `DateTime`, for all calendar dates
+- **`Money`** as integer minor units. `double` banned in finance.
+- **Strict transactions** around every multi-table write
+- **Schema migration testing**: Drift schema dumps, one migration test per step, forever
+- **Full test strategy** from audit section 9, all nine tiers, 90% coverage floor on `tf_domain`
+- **Sync-ready from schema v1.** Sync is not implemented now, but the schema and domain must carry the identity and change-tracking columns that make cross-device sync addable later without redesigning every entity. See `04-SYNC-READINESS.md`, which must be agreed before Phase 0.
+
+### 1.2.1 Platform decisions
+
+| Decision | Ruling |
+|---|---|
+| **Windows notifications** | **Real native Windows notifications are a product requirement.** Windows is never designed as in-app-only. The exact plugin or implementation path is validated in Phase 0, but the design assumes parity of promise with Android. |
+| **Windows distribution** | **MSIX is the primary distribution.** A portable build is optional and may be added later. |
+| **Working data storage** | **App-managed internal storage on both Windows and Android.** Attachments, receipts and the database live in app-managed locations. The user does not choose where TaskFlow's working data lives. |
+| **User-chosen locations** | Reserved for **export and backup only**. Never for working data. |
+| **Desktop windowing** | **Single window for v1.** No detached timer, no detached note window. |
+| **Future sync** | **Intended.** Not built now. The schema must be ready for it from v1. |
+
+### 1.3 Package layout
+
+```
+packages/tf_domain   # pure Dart rules
+packages/tf_data     # Drift, DAOs, repositories, migrations
+packages/tf_ui       # design system, no business logic
+apps/taskflow        # features, routing, DI, shell, platform code
+docs/design          # reference images: the visual source of truth
+docs/specs           # behaviour specs ported from the old repo
+```
+
+---
+
+## 2. DEFERRED items
+
+These were proposed in the audit. They are **not approved** and must be treated as open.
+
+### 2.1 Feature cut list: PENDING OWNER REVIEW
+
+Every feature the audit proposed cutting is **still in scope** until the owner rules on it individually.
+
+Downstream consequence: the screen and component inventories in Stage B cover **100% of existing functionality**, including every proposed cut, each tagged `CUT-STATUS: pending`. Nothing has been silently dropped.
+
+Items awaiting a ruling:
+
+| # | Feature | Audit proposal |
+|---|---|---|
+| 1 | Task votes / `taskVotes` | Cut (single-user app) |
+| 2 | Assignees | Cut or collapse to a "context" field |
+| 3 | Whiteboard | Cut |
+| 4 | Mind map view | Cut |
+| 5 | Knowledge graph | Cut |
+| 6 | Dependency graph | Cut (overlaps task relations) |
+| 7 | Gantt roadmap | Cut |
+| 8 | Binaural beats | Defer |
+| 9 | Voice capture (ST-12) | Defer to a real STT plugin. Android only; no Windows speech input assumed |
+| 10 | Distraction blocker | Cut (cannot work from a sandboxed app) |
+| 11 | World clock field | Fold into custom fields |
+| 12 | Location field | Fold into custom fields |
+| 13 | Button field | Fold into custom fields |
+| 14 | Student mode | Fold into Projects as a template |
+| 15 | Task PDF export | Collapse into one export system |
+| 16 | Weekly print planner | Collapse into one export system |
+| 17 | Dashboard export | Collapse into one export system |
+| 18 | Standup export | Collapse into one export system |
+| 19 | Gallery view | Cut |
+| 20 | i18n, 5 languages | English only for v1 |
+
+A ruling is needed on each before Phase 1 planning. It is **not** needed before the reference images, except where it changes whether a screen exists at all. Those screens are flagged in the screen inventory so they can be designed last or skipped.
+
+### 2.2 Information architecture: DELIBERATELY UNRESOLVED
+
+The five-destination proposal (Today / Work / Time / Life / Money) remains an **architectural candidate only**. It is not approved and it does not constrain the design.
+
+**The IA stays unresolved until the Desktop Shell and the Android Shell are designed.** It is an output of those two design artefacts, not an input to them. No document, plan or schedule may assume a navigation structure before both shells exist and are approved.
+
+Downstream consequence: the Stage B screen inventory is organised by **functional domain**, not by navigation position. No screen document states where it sits in a menu. Navigation placement is a design output, not a Stage B input.
+
+What Stage B does specify is the **navigation-shape requirements** each screen imposes: whether it needs to be reachable in one tap, whether it is a drill-down destination, whether it holds its own scroll state, and whether it must survive a tab switch. Those constrain the IA without deciding it. See `03-OVERLAYS-RESPONSIVE-PLATFORM.md` section 5.
+
+---
+
+## 3. Stage B scope
+
+Documentation only. **No code. No visual design. No Flutter widgets. No colour, type, spacing or styling decisions.**
+
+Stage B answers *what a screen must contain and do*. It does not answer *what it looks like*.
+
+Deliverables:
+
+| Doc | Covers |
+|---|---|
+| `01-SCREEN-INVENTORY.md` | All 96 screens. Data needed, interactions, states, platform differences, responsive behaviour. |
+| `02-COMPONENT-INVENTORY.md` | All 73 reusable components and their required states. |
+| `03-OVERLAYS-RESPONSIVE-PLATFORM.md` | All 88 overlays. Breakpoints. Desktop vs Android rules. Canonical state definitions. |
+| `04-SYNC-READINESS.md` | Identity and change-tracking strategy required before Phase 0, so sync can be added later without an entity redesign. |
+
+---
+
+## 4. What happens after Stage B
+
+1. Owner and ChatGPT produce reference images screen by screen, using these documents as the content brief.
+2. Approved images land in `docs/design/`.
+3. Those images become the **visual source of truth**.
+4. Only then does implementation begin: `tf_ui` is built to match the images, then screens are built to match the images. No improvising the interface.
+5. Golden tests are written against the reference images, so a screen that drifts from its reference fails CI.
+
+---
+
+## 5. Previously open questions: now resolved
+
+All five were answered in the Stage B review. Recorded here for traceability.
+
+| # | Question | Ruling |
+|---|---|---|
+| A | Windows notifications | **Real native Windows notifications are required.** Not in-app-only, not a degraded promise. Implementation path (plugin choice, WinRT toast, packaged-identity requirements) is validated in Phase 0 as a technical spike, not as a scope question. |
+| B | Windows distribution | **MSIX primary.** Portable optional, later. Note that MSIX gives the app a package identity, which is also what native Windows toast notifications need, so A and B reinforce each other. |
+| C | Attachment and receipt storage | **App-managed internal storage on both platforms.** User-chosen locations are for export and backup only. |
+| D | Desktop windowing | **Single window for v1.** |
+| E | Future sync | **Yes, intended.** Not implemented now. Schema and domain must be sync-ready from v1 per `04-SYNC-READINESS.md`. |
+
+### 5.1 Consequences to carry into Phase 0
+
+1. A Windows notification spike is a Phase 0 deliverable, not a Phase 2 discovery. It must prove: a scheduled toast that fires while the app is closed, action buttons, and deep linking back into the app.
+2. MSIX packaging must be in CI from Phase 0, because package identity affects notifications and storage paths.
+3. Storage paths are app-managed, so the backup screen must make the export path explicit. The user cannot find working data by browsing.
+4. Single window means the focus timer lives inside the main window and relies on the OS notification for out-of-app presence on both platforms.
+5. Sync-readiness columns exist in schema v1. They are written and maintained from day one even though nothing reads them yet, because backfilling them across 40 tables later is the expensive path.
+
+## 6. Remaining open items
+
+| Item | Status | Blocks |
+|---|---|---|
+| The 20 proposed feature cuts | Pending owner review, item by item | Which screens need reference images at all |
+| Information architecture | Deliberately unresolved | Decided by the Desktop Shell and Android Shell designs |
+
+Nothing else is open.
