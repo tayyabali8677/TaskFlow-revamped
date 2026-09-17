@@ -3,6 +3,8 @@
 Date: 2026-09-17
 Status: **Approved, ready for implementation planning**
 
+> **Amendment, 2026-09-17 (from `docs/ROADMAP.md`, P0):** this scaffold also sets up localisation. Every user-facing string goes through ARB files and `context.l10n` from the first widget, English only; the other four languages are translated in P9. Add `flutter_localizations` and `intl` to `apps/taskflow`, `l10n.yaml`, and `lib/l10n/app_en.arb`. The shell's destination labels and Today's strings are the first entries. This spec is one of three making up P0 — the importer with backup, and the notification spikes, are separate specs.
+
 ## 1. Why this spec exists, and what it deliberately excludes
 
 "Finish Phase 0" is four largely independent pieces: finishing the data layer (remaining ~35 tables and their repositories, migration testing), this app scaffold, the Windows notification spike, and the distraction-blocker/voice-capture spike. Cramming all four into one spec would hide the seams between them, so this spec covers **only the app scaffold** — the other three get their own spec → plan → build cycle later, each starting fresh from `superpowers:brainstorming`.

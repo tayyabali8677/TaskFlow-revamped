@@ -6,9 +6,9 @@ A ground-up rebuild of [TaskFlow](https://github.com/tayyabali8677/taskflow) (Ne
 
 ---
 
-## Status: specification and design complete, Phase 0 next
+## Status: Phase 0 in progress
 
-**No application code exists yet. This is deliberate.**
+**The plan from here is [`docs/ROADMAP.md`](docs/ROADMAP.md):** ten phases (P0–P9), each ending when an area of daily use has actually moved off the old web app, not when its screens exist.
 
 | Stage | State |
 |---|---|
@@ -17,7 +17,8 @@ A ground-up rebuild of [TaskFlow](https://github.com/tayyabali8677/taskflow) (Ne
 | Stage B: screen, component and overlay specification | **Frozen** |
 | Reference-image design | **Complete — 65 of 65 images landed** |
 | Design tokens | **Written** — `docs/design/TOKENS.md` |
-| Phase 0: foundations | Not started |
+| Roadmap | **Adopted** — `docs/ROADMAP.md` |
+| P0: scaffold and import | **In progress.** `tf_domain` and `tf_data` (task-core repositories) built and tested; app scaffold spec approved; importer/backup and notification spikes not yet specced |
 
 All 65 reference images are approved and in `docs/design/` — foundations, both shells, every core and structurally-unique screen, the system/overlay/pattern boards, the three canvas patterns, and 10 extra screens beyond the original spec. `docs/design/TOKENS.md` extracts the exact colour, type, spacing, radius, elevation and component values from them. `tf_ui` and the screens are built against the tokens and the approved direction, not improvised. See `docs/design/README.md` for the full picture, including a few open gaps (motion, icon set) still owed before implementation.
 
@@ -27,11 +28,17 @@ All 65 reference images are approved and in `docs/design/` — foundations, both
 
 ```
 docs/
-  specs/     Frozen Stage A/B specification. The contract.
-  design/    65 approved reference images plus TOKENS.md. Design direction and exact values.
+  ROADMAP.md           Phases P0–P9, exit criteria, decisions. The plan.
+  specs/               Frozen Stage A/B specification. The contract.
+  design/              65 approved reference images plus TOKENS.md.
+  superpowers/specs/   Per-phase design specs.
+packages/
+  tf_domain/           Pure Dart rules: money, dates, HLC, recurrence, streaks, ledger.
+  tf_data/             Drift schema v1, sync enforcement, task-core repositories.
+tool/                  verify_tokens.py (contrast checks, run in CI).
 ```
 
-Nothing else yet. No `pubspec.yaml`, no Dart, no Flutter scaffold. Those arrive in Phase 0.
+No Flutter app yet. `apps/taskflow` and `packages/tf_ui` arrive with the P0 app scaffold.
 
 ---
 
