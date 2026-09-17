@@ -115,6 +115,12 @@ class Tasks extends Table with SyncColumns {
   /// The prefix is hidden in the UI while only one device exists, so a
   /// single-device user sees exactly what they see today. A bare sequential
   /// counter cannot survive sync: two offline devices both allocate 42.
+  ///
+  /// Uniqueness is a **partial** index (`WHERE deleted_at IS NULL`) declared
+  /// in `database.dart`, not a table constraint here. A soft-deleted task's
+  /// row still physically exists, and a table-level `UNIQUE` cannot tell a
+  /// live collision from a tombstoned one — it would refuse a legitimately
+  /// available number just because a deleted task once held it.
   TextColumn get taskNumber => text()();
 
   TextColumn get title => text()();
@@ -134,9 +140,6 @@ class Tasks extends Table with SyncColumns {
   IntColumn get completedAt => integer().nullable()();
 
   IntColumn get position => integer().withDefault(const Constant(0))();
-
-  @override
-  List<String> get customConstraints => ['UNIQUE (task_number)'];
 }
 
 @DataClassName('SubtaskRow')
@@ -154,8 +157,9 @@ class Tags extends Table with SyncColumns {
   TextColumn get name => text()();
   TextColumn get colour => text().nullable()();
 
-  @override
-  List<String> get customConstraints => ['UNIQUE (name)'];
+  // Uniqueness is a partial index in database.dart, WHERE deleted_at IS
+  // NULL — see the comment on Tasks.taskNumber for why a table-level
+  // UNIQUE cannot express "unique among live rows".
 }
 
 /// Class 5 membership. A first-class row with its own id, clock and tombstone,
@@ -170,8 +174,8 @@ class TaskTags extends Table with SyncColumns {
   TextColumn get tagId => text().customConstraint(
       'NOT NULL COLLATE BINARY REFERENCES tags(id) ON DELETE RESTRICT')();
 
-  @override
-  List<String> get customConstraints => ['UNIQUE (task_id, tag_id)'];
+  // Uniqueness of the pair is a partial index in database.dart, WHERE
+  // deleted_at IS NULL — see the comment on Tasks.taskNumber.
 }
 
 // ─── Habits ───────────────────────────────────────────────────────────────

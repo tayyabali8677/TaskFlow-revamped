@@ -2095,6 +2095,12 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   /// The prefix is hidden in the UI while only one device exists, so a
   /// single-device user sees exactly what they see today. A bare sequential
   /// counter cannot survive sync: two offline devices both allocate 42.
+  ///
+  /// Uniqueness is a **partial** index (`WHERE deleted_at IS NULL`) declared
+  /// in `database.dart`, not a table constraint here. A soft-deleted task's
+  /// row still physically exists, and a table-level `UNIQUE` cannot tell a
+  /// live collision from a tombstoned one — it would refuse a legitimately
+  /// available number just because a deleted task once held it.
   final String taskNumber;
   final String title;
 

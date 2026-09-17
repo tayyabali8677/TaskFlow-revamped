@@ -10,8 +10,13 @@ library tf_data;
 // them, and hiding them would only push callers into raw SQL.
 export 'src/database.dart';
 export 'src/registry/table_registry.dart';
+export 'src/repository/area_repository.dart';
+export 'src/repository/project_repository.dart';
+export 'src/repository/subtask_repository.dart';
 export 'src/repository/sync_context.dart';
+export 'src/repository/tag_repository.dart';
 export 'src/repository/task_repository.dart';
+export 'src/repository/task_tag_repository.dart';
 export 'src/repository/tombstones.dart';
 export 'src/tables/converters.dart';
 export 'src/tables/tables.dart';

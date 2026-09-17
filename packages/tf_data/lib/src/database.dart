@@ -134,4 +134,26 @@ final List<String> _indexStatements = [
   // Streak calculation walks a single habit backwards through dates.
   'CREATE INDEX IF NOT EXISTS idx_habit_completions_habit_date '
       'ON habit_completions (habit_id, date)',
+
+  // ── Uniqueness among live rows only ────────────────────────────────────
+  //
+  // A plain table-level UNIQUE constraint cannot tell a live collision from
+  // a tombstoned one: the row a soft delete marks gone still physically
+  // exists, so it would keep blocking a name or number that is, from the
+  // user's point of view, available again. A partial index is the correct
+  // tool — SQLite evaluates the WHERE clause per row, so a tombstoned row
+  // simply is not indexed and cannot conflict.
+  //
+  // habit_completions, habit_skips and recurrence_overrides carry the same
+  // problem in principle (their naturalKey-derived ids would collide with a
+  // tombstoned row's id on "undo then redo"), but no repository touches
+  // those tables yet. Whoever builds one should either apply the same fix
+  // here or design deliberate revive-on-id-collision semantics instead —
+  // this is a known gap, not a decision that reusing an id is fine.
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_tasks_task_number '
+      'ON tasks (task_number) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_tags_name '
+      'ON tags (name) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_task_tags_pair '
+      'ON task_tags (task_id, tag_id) WHERE deleted_at IS NULL',
 ];
