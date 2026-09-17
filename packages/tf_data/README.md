@@ -108,6 +108,6 @@ The suite runs under the same five-timezone matrix as `tf_domain`: a calendar da
 
 ## Not here yet
 
-- **Per-entity repositories.** `TombstoneService` is the only write path built so far. Until the rest exist, "no feature code stamps a clock" is enforced by there being no feature code, not by a boundary a `custom_lint` rule can police.
+- **Most per-entity repositories.** `TaskRepository` is the first (`lib/src/repository/task_repository.dart`) and the pattern the rest follow: every write stamps `hlc`/`updated_at`/`last_device_id` from `SyncContext`, every read filters `deleted_at`, deletion goes through `TombstoneService`, never a raw `DELETE`. Areas, Projects, Habits, Accounts and the rest are not built yet. Until they exist, "no feature code stamps a clock" is enforced by there being no feature code for those tables, not by a boundary a `custom_lint` rule can police.
 - **Migrations beyond v1.** Schema v1 creates; there is nothing to migrate from. The migration tests and schema dumps the audit requires arrive with v2, which is the first version where they can fail.
 - **The remaining tables.** Seventeen of roughly forty. The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.

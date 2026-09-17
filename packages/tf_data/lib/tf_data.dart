@@ -11,6 +11,7 @@ library tf_data;
 export 'src/database.dart';
 export 'src/registry/table_registry.dart';
 export 'src/repository/sync_context.dart';
+export 'src/repository/task_repository.dart';
 export 'src/repository/tombstones.dart';
 export 'src/tables/converters.dart';
 export 'src/tables/tables.dart';
