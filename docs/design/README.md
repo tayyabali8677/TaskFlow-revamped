@@ -2,6 +2,16 @@
 
 **The design direction for TaskFlow 2.**
 
+## Status: 62 of 65 landed, 2026-09-17
+
+62 files are in `foundations/`, `shell/`, `screens/`, `boards/`, `canvas/` and `extras/`, picked from an 88-image ChatGPT batch (one best version kept per screen, duplicates and weaker generations discarded). Three items are **not** resolved yet:
+
+- **`shell/SH-02` (desktop compact) and `SH-03` (Android shell) were never generated as their own blank/neutral references.** Every screen so far documents the sidebar and top bar well enough that `SH-01` (a populated Today screen, reused for `S-01`) stands in for now, but a dedicated collapsed-rail and Android-shell reference is still owed before `tf_ui` locks the shell.
+- **`extras/EX-03` (Student Mode / Academic Hub) was not generated or filed.** Two candidate images exist outside this repo showing it as a standalone screen, which contradicts the Stage A ruling that student mode is a project template, not its own surface (`../specs/00-STAGE-A-DECISIONS.md` §2.1.1). Needs an owner decision before it's added under any name.
+- The 88-image batch was not one consistent brand: dozens of near-identical sidebar/logo/user-name variants appeared across generations. All 62 chosen files land inside one coherent family (dark navy sidebar, copper accent, Tinos serif headings, "PLAN · FOCUS · ACCOMPLISH"-style footer) even though the sample avatar name differs image to image (Jordan Davis, Alex Chen, Jamie Doe, Adeel, ...). Per the direction-not-contract rule above, the name is noise — ignore it when building `tf_ui`. `TOKENS.md` should be written from `F-01` before implementation starts.
+
+---
+
 Approved images define composition, density, hierarchy and character. They are **directional references, not pixel contracts.** Generated images are approximate: hex values, spacing and text drift between generations, so nothing is measured off them.
 
 ---
