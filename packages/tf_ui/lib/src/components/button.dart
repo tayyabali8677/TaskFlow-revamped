@@ -25,27 +25,27 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     super.key,
-  }) : variant = _TfButtonVariant.primary;
+  }) : _variant = _TfButtonVariant.primary;
 
   const TfButton.secondary({
     required this.label,
     required this.onPressed,
     super.key,
-  }) : variant = _TfButtonVariant.secondary;
+  }) : _variant = _TfButtonVariant.secondary;
 
   const TfButton.tertiary({
     required this.label,
     required this.onPressed,
     super.key,
-  }) : variant = _TfButtonVariant.tertiary;
+  }) : _variant = _TfButtonVariant.tertiary;
 
   const TfButton.destructive({
     required this.label,
     required this.onPressed,
     super.key,
-  }) : variant = _TfButtonVariant.destructive;
+  }) : _variant = _TfButtonVariant.destructive;
 
-  final _TfButtonVariant variant;
+  final _TfButtonVariant _variant;
   final String label;
 
   /// Null means disabled.
@@ -80,7 +80,7 @@ final class TfButtonState extends State<TfButton> {
   bool get _disabled => widget.onPressed == null;
 
   ({Color fill, Color? border, Color label}) _colorsFor(TfColorSet c) {
-    switch (widget.variant) {
+    switch (widget._variant) {
       case _TfButtonVariant.primary:
         final fill = _pressed
             ? c.primary.withValues(alpha: 0.85)
