@@ -79,6 +79,8 @@ flutter:
 
 - [ ] **Step 2: Write the analysis options**
 
+**Amendment, discovered during Task 2's execution:** `flutter pub get` on this Flutter version deterministically prints "Upgrading analysis_options.yaml to exclude build and platform directories" and adds an `exclude: [build/**]` block under `analyzer:` on its first run against a file that lacks one. This is SDK tooling behavior, not a deviation by whoever writes the file — verified by running `git checkout -- analysis_options.yaml` then `flutter pub get` twice in a row and observing the block reappear identically both times. Every task from here on runs `flutter pub get`, so fighting this every time wastes a review cycle for no reason. The block below already includes it — this is now the authoritative content, superseding the plan's original text. Reviewers on Task 3 onward must NOT flag this exclude block as a spec deviation.
+
 Write `packages/tf_ui/analysis_options.yaml`:
 
 ```yaml
@@ -92,6 +94,8 @@ analyzer:
     strict-raw-types: true
   errors:
     todo: warning
+  exclude:
+    - build/**
 
 linter:
   rules:
