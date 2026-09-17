@@ -21,6 +21,7 @@ dart analyze --fatal-infos
 | `Hlc`, `HlcClock` | `updatedAt` used for ordering | Device clocks disagree, so wall-clock ordering lets an older edit win |
 | `RecurrenceRule` | `lib/recurrence/engine.ts` | Rolling month arithmetic drifted a monthly rule off its anchor day, and range queries walked from the rule's first date every call |
 | `RecurrenceSchedule` | `TaskScheduleEntry` handling | Per-occurrence exceptions, so rescheduling one Tuesday does not disturb any other |
+| `StreakCalculator` | `lib/utils/streaks.ts` + stored `habit.streak` | A stored counter can disagree with the completions that produced it, and a Mon/Wed/Fri habit was treated as having missed Tuesday |
 
 Each is small, each replaces a specific bug from `tayyabali8677/TaskFlow`, and each is covered by tests written from the spec rather than from the implementation.
 
@@ -114,11 +115,40 @@ Identity is the **scheduled** date, not the rescheduled one. Moving Tuesday's in
 
 `autoAdvance` carries open past occurrences forward to today, and **collapses** a backlog: ten missed weekdays become one thing due today, not ten. The old `runSmartSkip` advanced each missed occurrence by a single day per run, so a backlog only cleared if the app was opened every day, which is exactly when it was not.
 
+## Streaks
+
+Derived, never stored.
+
+```dart
+final result = StreakCalculator(
+  schedule: HabitSchedule.onWeekdays({1, 3, 5}),
+  completions: completions,
+  skips: skips,
+).calculate(today: LocalDate.today(), availableShields: 2);
+```
+
+The old app kept `habit.streak` and `habit.longestStreak` as columns and updated them on completion, so the number could drift from the history behind it. A schema version exists in that repo purely to add an index so `orderBy('streak')` would stop throwing. Sync makes stored counters worse: two devices each applying a delta to one total silently lose one of them.
+
+### One rule, stated once
+
+Walk backwards from today through **scheduled days only**:
+
+| Day | Effect |
+|---|---|
+| Completed | counts, keep walking |
+| Skipped | no credit, no penalty, keep walking |
+| Today, not yet done | no credit, keep walking. The day is not over |
+| Missed | spend a shield if one is left, otherwise stop |
+
+That produces the old "the streak must start today or yesterday" behaviour for a daily habit as a **consequence** rather than a special case, and it also gets a Monday/Wednesday/Friday habit right on a Sunday, which the old rule could not express.
+
+Shields and skips differ deliberately. A skip was a decision made at the time, so it counts in the longest streak. A shield is a present-tense resource the user spends, so it bridges the current streak but never retroactively rewrites history.
+
 ---
 
 ## Testing
 
-154 tests, all written from the frozen specs rather than from the implementation.
+205 tests, all written from the frozen specs rather than from the implementation.
 
 The suite runs in CI under five timezones and must produce identical results in each:
 

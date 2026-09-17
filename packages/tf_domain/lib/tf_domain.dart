@@ -7,6 +7,8 @@ library tf_domain;
 
 export 'src/enums/priority.dart';
 export 'src/enums/task_status.dart';
+export 'src/habits/habit_schedule.dart';
+export 'src/habits/streak.dart';
 export 'src/recurrence/recurrence_rule.dart';
 export 'src/recurrence/recurrence_schedule.dart';
 export 'src/value_objects/hlc.dart';
