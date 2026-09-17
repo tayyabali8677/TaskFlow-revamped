@@ -816,7 +816,7 @@ Not all of these appear in every view. The design decides density per view; this
 ### S-35 Student mode
 **Purpose** A study-oriented lens: subjects, assignments, exams.
 **Old app source** `student/StudentMode.tsx`
-**CUT-STATUS** **merged** (cut list item 14). Delivered as a built-in project template, not a separate screen. The content below is the brief for that template: which sections, custom fields and views it creates. No standalone S-35 reference image is needed; the template picker entry and the resulting project are designed instead.
+**CUT-STATUS** in scope (kept, cut list item 14 — reversed 2026-09-17, revision 3 in `00-STAGE-A-DECISIONS.md` §2.1). A standalone screen with its own reference image (`../design/extras/EX-03-student-mode.png`), not a project template.
 **Nav shape** Drill-down.
 **Data displayed** Subjects, assignments with due dates, exams with countdowns, study session totals per subject, grade tracking if present.
 **Primary interactions** Add a subject, add an assignment, log study time, mark done.

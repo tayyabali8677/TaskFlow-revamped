@@ -11,6 +11,7 @@
 Date: 2026-09-15
 Last revised: 2026-09-15 (post Stage B review, four corrections applied)
 Revision 2: 2026-09-15, owner ruling on the feature cut list. Nothing cut, 12 kept, 8 merged (section 2.1)
+Revision 3: 2026-09-17, owner reversed cut list item 14: Student mode is kept as its own screen (S-35), not merged into a project template (section 2.1)
 Status: **FROZEN**
 Status: **CLOSED. All platform and architecture questions resolved. Feature cut list resolved. One item, the IA, deferred to the design process by decision.**
 
@@ -94,7 +95,7 @@ docs/specs           # behaviour specs ported from the old repo
 | 11 | World clock field | Fold into custom fields | **Merged.** A custom field type |
 | 12 | Location field | Fold into custom fields | **Merged.** A custom field type |
 | 13 | Button field | Fold into custom fields | **Merged.** A custom field type |
-| 14 | Student mode | Fold into Projects as a template | **Merged.** A built-in project template |
+| 14 | Student mode | Fold into Projects as a template | **Kept** as its own screen (S-35). Reversed 2026-09-17 — see revision 3 |
 | 15 | Task PDF export | Collapse into one export system | **Merged** into the unified export system |
 | 16 | Weekly print planner | Collapse into one export system | **Merged** into the unified export system |
 | 17 | Dashboard export | Collapse into one export system | **Merged** into the unified export system |
@@ -105,7 +106,7 @@ docs/specs           # behaviour specs ported from the old repo
 #### 2.1.1 What "merged" means
 
 - **Custom fields (11 to 13).** World clock, location and button become field types inside the custom field system (S-89 and the custom fields panel on S-08). No bespoke field UI outside that system. Each type still needs its own display, edit and empty states.
-- **Student mode (14).** Subjects, assignments, exams and study time become a built-in project template. Applying it creates a project with the right sections and custom fields. S-35 is no longer a separate screen; its content is a template plus whatever project views it needs.
+- ~~**Student mode (14).** Subjects, assignments, exams and study time become a built-in project template. S-35 is no longer a separate screen.~~ **Reversed 2026-09-17 (revision 3).** Owner put student mode back as its own screen: subjects, assignments and GPA are a proper product surface, not a settings option. S-35 is in scope again with a reference image (`../design/extras/EX-03-student-mode.png`).
 - **Unified export (15 to 18).** One export flow on S-90 with selectable outputs: task PDF, weekly print planner, dashboard export and standup export sit beside JSON, ICS and CSV. One progress, error and file-save path for all of them. Contextual "export" actions elsewhere open this flow preset to the relevant output.
 
 #### 2.1.2 Consequences to carry into Phase 0
