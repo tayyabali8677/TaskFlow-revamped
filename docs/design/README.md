@@ -2,13 +2,14 @@
 
 **The design direction for TaskFlow 2.**
 
-## Status: 63 of 65 landed, 2026-09-17
+## Status: 65 of 65 landed, 2026-09-17
 
-63 files are in `foundations/`, `shell/`, `screens/`, `boards/`, `canvas/` and `extras/`, picked from an 88-image ChatGPT batch (one best version kept per screen, duplicates and weaker generations discarded). Two items are **not** resolved yet:
+All 65 planned reference images are in `foundations/`, `shell/`, `screens/`, `boards/`, `canvas/` and `extras/`. 63 came from an 88-image ChatGPT batch (one best version kept per screen, duplicates and weaker generations discarded); `SH-02` and `SH-03` were generated separately afterward as dedicated blank/neutral shell references (`SH-03` was cropped out of a composite image ChatGPT returned alongside a duplicate `SH-02` and a foundation recap — only the Android panel was needed, since we already have full-resolution `F-01`/`F-02`/`F-03`).
 
-- **`shell/SH-02` (desktop compact) and `SH-03` (Android shell) were never generated as their own blank/neutral references.** Every screen so far documents the sidebar and top bar well enough that `SH-01` (a populated Today screen, reused for `S-01`) stands in for now, but a dedicated collapsed-rail and Android-shell reference is still owed before `tf_ui` locks the shell.
-- `extras/EX-03` (Student Mode / Academic Hub) is now filed — see `extras/EX-03-student-mode.png`. The owner reversed the earlier merge ruling on 2026-09-17 (`../specs/00-STAGE-A-DECISIONS.md` §2.1, revision 3): it's a standalone screen (S-35) again, not a project template.
-- The 88-image batch was not one consistent brand: dozens of near-identical sidebar/logo/user-name variants appeared across generations. All 62 chosen files land inside one coherent family (dark navy sidebar, copper accent, Tinos serif headings, "PLAN · FOCUS · ACCOMPLISH"-style footer) even though the sample avatar name differs image to image (Jordan Davis, Alex Chen, Jamie Doe, Adeel, ...). Per the direction-not-contract rule above, the name is noise — ignore it when building `tf_ui`. `TOKENS.md` should be written from `F-01` before implementation starts.
+Two things still worth knowing before implementation:
+
+- `extras/EX-03` (Student Mode / Academic Hub) is filed as a standalone screen (S-35), not a project template — the owner reversed the earlier merge ruling on 2026-09-17 (`../specs/00-STAGE-A-DECISIONS.md` §2.1, revision 3).
+- The 88-image batch was not one consistent brand: dozens of near-identical sidebar/logo/user-name variants appeared across generations. All chosen files land inside one coherent family (dark navy sidebar, copper accent, Tinos serif headings, "PLAN · FOCUS · ACCOMPLISH"-style footer) even though the sample avatar name differs image to image (Jordan Davis, Alex Chen, Jamie Doe, Adeel, ...). Per the direction-not-contract rule above, the name is noise — ignore it when building `tf_ui`. `TOKENS.md` should be written from `F-01` before implementation starts — that is the next real step now that the reference set is complete.
 
 ---
 
