@@ -1,0 +1,35 @@
+name: tf_ui
+description: >-
+  TaskFlow design system: tokens, theme and components built from
+  docs/design/TOKENS.md. No business logic, no database, no routing.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Pinned exactly, per TOKENS.md section 18.1. The icon font ships inside the
+  # package, so nothing is fetched at runtime.
+  material_symbols_icons: 4.2960.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # Bundled rather than fetched through google_fonts: fonts.gstatic.com is not
+  # reliably reachable from China (docs/ROADMAP.md section 4).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter.ttf
+    - family: Tinos
+      fonts:
+        - asset: fonts/Tinos-Regular.ttf
+        - asset: fonts/Tinos-Bold.ttf
+          weight: 700
