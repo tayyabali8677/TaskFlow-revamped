@@ -4,10 +4,11 @@
 
 ## Status: 65 of 65 landed, 2026-09-17
 
-All 65 planned reference images are in `foundations/`, `shell/`, `screens/`, `boards/`, `canvas/` and `extras/`. 63 came from an 88-image ChatGPT batch (one best version kept per screen, duplicates and weaker generations discarded); `SH-02` and `SH-03` were generated separately afterward as dedicated blank/neutral shell references (`SH-03` was cropped out of a composite image ChatGPT returned alongside a duplicate `SH-02` and a foundation recap — only the Android panel was needed, since we already have full-resolution `F-01`/`F-02`/`F-03`).
+All 65 planned reference images are in `foundations/`, `shell/`, `screens/`, `boards/`, `canvas/` and `extras/`. 63 came from an 88-image ChatGPT batch (one best version kept per screen, duplicates and weaker generations discarded); `SH-02` and `SH-03` were generated separately afterward as dedicated shell references.
 
-Two things still worth knowing before implementation:
+Three things still worth knowing before implementation:
 
+- **`SH-03` is now a real device-frame mockup, not the neutral skeleton originally planned** — it was replaced 2026-09-17 with a version showing 5 bottom-nav destinations (Today, Tasks, Calendar, **Focus**, More) and a floating bottom-right FAB, instead of the earlier 4-item / docked-FAB version. Per `../specs/00-STAGE-A-DECISIONS.md` §2.2, **the Android shell is where the IA gets decided** — this is now a live candidate answer (Focus promoted to a primary destination) but §2.2 itself has not been formally updated to record it as resolved. Do that before the Desktop Shell (`SH-01`/`SH-02`, which currently shows a 12-item sidebar with no equivalent promotion) is treated as final, so the two shells don't silently disagree on what's primary.
 - `extras/EX-03` (Student Mode / Academic Hub) is filed as a standalone screen (S-35), not a project template — the owner reversed the earlier merge ruling on 2026-09-17 (`../specs/00-STAGE-A-DECISIONS.md` §2.1, revision 3).
 - The 88-image batch was not one consistent brand: dozens of near-identical sidebar/logo/user-name variants appeared across generations. All chosen files land inside one coherent family (dark navy sidebar, copper accent, Tinos serif headings, "PLAN · FOCUS · ACCOMPLISH"-style footer) even though the sample avatar name differs image to image (Jordan Davis, Alex Chen, Jamie Doe, Adeel, ...). Per the direction-not-contract rule above, the name is noise — ignore it when building `tf_ui`. `TOKENS.md` is now written — see it for every exact value.
 
