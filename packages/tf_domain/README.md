@@ -22,6 +22,7 @@ dart analyze --fatal-infos
 | `RecurrenceRule` | `lib/recurrence/engine.ts` | Rolling month arithmetic drifted a monthly rule off its anchor day, and range queries walked from the rule's first date every call |
 | `RecurrenceSchedule` | `TaskScheduleEntry` handling | Per-occurrence exceptions, so rescheduling one Tuesday does not disturb any other |
 | `StreakCalculator` | `lib/utils/streaks.ts` + stored `habit.streak` | A stored counter can disagree with the completions that produced it, and a Mon/Wed/Fri habit was treated as having missed Tuesday |
+| `Ledger`, `LedgerEntry` | `lib/db/finance.ts` + stored `account.balance` | Two sources of truth for a balance drifted apart, and `contributeToGoal` silently erased contributions |
 
 Each is small, each replaces a specific bug from `tayyabali8677/TaskFlow`, and each is covered by tests written from the spec rather than from the implementation.
 
@@ -144,11 +145,37 @@ That produces the old "the streak must start today or yesterday" behaviour for a
 
 Shields and skips differ deliberately. A skip was a decision made at the time, so it counts in the longest streak. A shield is a present-tense resource the user spends, so it bridges the current streak but never retroactively rewrites history.
 
+## Finance ledger
+
+Money records are **append-only facts**. Balances are derived, never stored.
+
+The old app's worst bug was not arithmetic. `contributeToGoal` wrote `account.balance` directly while `recalcBalance` recomputed it from the transactions. Two sources of truth for the same number, so the next recompute silently erased the contribution and the user's money quietly changed.
+
+Here a balance is `openingBalance + sum(live records)`, computed on demand. There is no second source to disagree with.
+
+### Edit and Delete without mutation
+
+Every finance screen offers both. Neither changes anything:
+
+| User sees | Actually | When |
+|---|---|---|
+| Edit | **Correct**: writes a new record superseding the original, which is retained | It was wrong when entered |
+| Reverse | Linked opposite entry. Both stay visible, both count, they net to zero | It really happened, then was undone |
+| Delete | **Void**: excluded from totals, retained in the audit view | It should never have existed |
+
+Category and description are **not** money facts, so `reclassify` and `annotate` change them in place and create no new record. Bulk recategorising a year of groceries must not write 200 supersession rows.
+
+`voidedAt` is deliberately not the sync tombstone. `deletedAt` means gone and will be purged; `voidedAt` means this fact does not count but the record of it does. Reconciling against a real bank statement months later needs to see what was voided and when.
+
+Transfer fees are charged separately rather than folded into the transferred amount, so they stay visible in spending analysis.
+
+An unknown account throws rather than returning zero. A plausible-looking zero balance is worse than an error.
+
 ---
 
 ## Testing
 
-205 tests, all written from the frozen specs rather than from the implementation.
+256 tests, all written from the frozen specs rather than from the implementation.
 
 The suite runs in CI under five timezones and must produce identical results in each:
 
