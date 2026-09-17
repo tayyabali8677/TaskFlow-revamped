@@ -358,9 +358,14 @@ void main() {
       final lib = Directory('lib');
 
       await for (final entity in lib.list(recursive: true)) {
-        if (entity is! File || !entity.path.endsWith('.dart')) continue;
-        if (entity.path.endsWith('.g.dart')) continue;
-        if (entity.path.endsWith('repository/tombstones.dart')) continue;
+        // Directory.list() returns backslash-separated paths on Windows, so
+        // every comparison below normalises to forward slashes first --
+        // otherwise the tombstones.dart exclusion silently never matches on
+        // Windows and the collector's own legitimate DELETE trips this test.
+        final path = entity.path.replaceAll('\\', '/');
+        if (entity is! File || !path.endsWith('.dart')) continue;
+        if (path.endsWith('.g.dart')) continue;
+        if (path.endsWith('repository/tombstones.dart')) continue;
 
         final source = await entity.readAsString();
         if (RegExp(r'DELETE\s+FROM', caseSensitive: false).hasMatch(source)) {
