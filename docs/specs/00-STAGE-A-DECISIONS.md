@@ -1,6 +1,6 @@
 > # 🔒 FROZEN
 > **Stage A and Stage B documentation is frozen as of 2026-09-15.**
-> This document set is the agreed specification for TaskFlow 2. It changes only by explicit owner decision, recorded as a revision here.
+> This document set is the agreed specification for TaskFlow. It changes only by explicit owner decision, recorded as a revision here.
 > Nothing remains open. The feature cut list was resolved on 2026-09-15 (section 2.1) and the information architecture was resolved on 2026-09-17 by the shell designs (section 2.2).
 > Next stage: reference-image design. No Flutter repository exists yet and none is to be created.
 
@@ -28,7 +28,7 @@ This document is the authority on what is settled. Anything not listed as LOCKED
 |---|---|
 | **Windows** | Primary, first-class |
 | **Android** | Primary, first-class |
-| Web / PWA | **Not a target for TaskFlow 2.** |
+| Web / PWA | **Not a target for TaskFlow.** |
 | iOS | Not in scope. Not designed against, not designed out. |
 | macOS / Linux | Not in scope. Flutter makes them cheap later if wanted. |
 

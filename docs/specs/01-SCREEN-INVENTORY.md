@@ -3,7 +3,7 @@
 
 # Stage B: Screen Inventory
 
-TaskFlow 2, Windows + Android.
+TaskFlow, Windows + Android.
 Purpose: the **content brief** for the reference images. What each screen contains and does. Not what it looks like.
 
 ## How to read this
@@ -1613,7 +1613,7 @@ All finance screens share a currency context and must display amounts consistent
 **Error** Standard.
 **Desktop** Settings with a live preview panel.
 **Android** Settings list with immediate application.
-**Note** The old app supports a system theme and per-palette variants. Whether TaskFlow 2 keeps multiple palettes is a design decision, but the reference images must cover **both light and dark for every screen** regardless.
+**Note** The old app supports a system theme and per-palette variants. Whether TaskFlow keeps multiple palettes is a design decision, but the reference images must cover **both light and dark for every screen** regardless.
 **Overlays used** Colour picker, font picker.
 
 ---

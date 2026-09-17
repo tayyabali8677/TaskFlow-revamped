@@ -1,24 +1,25 @@
-# TaskFlow 2
+# TaskFlow
 
 A local-first personal operating system for **Windows** and **Android**, built in Flutter.
 
-A ground-up rebuild of [TaskFlow](https://github.com/tayyabali8677/taskflow) (Next.js / React / Capacitor). The original repository is **read-only reference material** and stays intact and deployable.
+A ground-up rebuild of [TaskFlow](https://github.com/tayyabali8677/taskflow) (Next.js / React / Capacitor) — same product name, new codebase. The original repository is **read-only reference material** and stays intact and deployable; where this README or the specs need to distinguish them, the rebuild is "TaskFlow" (this repo) and the source is "the old app" or "the original repository".
 
 ---
 
-## Status: specification stage
+## Status: specification and design complete, Phase 0 next
 
 **No application code exists yet. This is deliberate.**
 
 | Stage | State |
 |---|---|
 | Audit of the original app | Complete |
-| Stage A: platform and architecture decisions | **Frozen** |
+| Stage A: platform and architecture decisions | **Frozen, fully resolved** (including information architecture) |
 | Stage B: screen, component and overlay specification | **Frozen** |
-| Reference-image design | **In progress** |
+| Reference-image design | **Complete — 65 of 65 images landed** |
+| Design tokens | **Written** — `docs/design/TOKENS.md` |
 | Phase 0: foundations | Not started |
 
-The next artefact is roughly 55 approved reference images, generated in four gated phases (A0 foundations and shells, A1 core screens, B structurally unique screens, C canvas patterns). They set design direction, not exact pixel values; exact values are written into `docs/design/TOKENS.md` once A0 is approved. `tf_ui` and the screens are then built against the tokens and the approved direction, not improvised. See `docs/design/README.md` for the full plan.
+All 65 reference images are approved and in `docs/design/` — foundations, both shells, every core and structurally-unique screen, the system/overlay/pattern boards, the three canvas patterns, and 10 extra screens beyond the original spec. `docs/design/TOKENS.md` extracts the exact colour, type, spacing, radius, elevation and component values from them. `tf_ui` and the screens are built against the tokens and the approved direction, not improvised. See `docs/design/README.md` for the full picture, including a few open gaps (motion, icon set) still owed before implementation.
 
 ---
 
@@ -27,10 +28,10 @@ The next artefact is roughly 55 approved reference images, generated in four gat
 ```
 docs/
   specs/     Frozen Stage A/B specification. The contract.
-  design/    Reference images and tokens. Design direction, not a pixel contract. Currently empty.
+  design/    65 approved reference images plus TOKENS.md. Design direction and exact values.
 ```
 
-Nothing else yet. No `pubspec.yaml`, no Dart, no Flutter scaffold. Those arrive in Phase 0, after the reference images are approved.
+Nothing else yet. No `pubspec.yaml`, no Dart, no Flutter scaffold. Those arrive in Phase 0.
 
 ---
 
@@ -100,11 +101,9 @@ apps/
 
 ---
 
-## Open by decision
+## Navigation
 
-One item is unresolved on purpose. It is not a gap.
-
-- **The information architecture.** Navigation is an *output* of the Desktop Shell and Android Shell designs, not an input to them. No document assumes a navigation structure.
+Resolved via the Desktop and Android shell designs, as always intended — see `docs/specs/00-STAGE-A-DECISIONS.md` §2.2 (revision 4). Desktop keeps a full 12-item sidebar; Android surfaces a 5-slot bottom nav (Today, Tasks, Calendar, Focus, More) with Focus promoted to a primary destination and everything else behind "More". Deliberate per-platform divergence in depth, not destination set.
 
 ---
 

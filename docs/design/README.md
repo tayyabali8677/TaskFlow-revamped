@@ -1,6 +1,6 @@
 # Reference Images
 
-**The design direction for TaskFlow 2.**
+**The design direction for TaskFlow.**
 
 ## Status: 65 of 65 landed, 2026-09-17
 

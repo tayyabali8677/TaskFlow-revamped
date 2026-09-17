@@ -254,7 +254,7 @@ These are not components but they must be specified before components can be des
 
 ### C-38 Navigation group
 **States** expanded, collapsed, with-active-child-while-collapsed
-**Notes** The old app has 7 collapsible groups. Whether TaskFlow 2 keeps grouping is an IA decision.
+**Notes** The old app has 7 collapsible groups. Whether TaskFlow keeps grouping is an IA decision.
 
 ### C-39 Bottom navigation (Android)
 **States** per item: default, active, with-badge. Plus a with-FAB variant and a hidden-on-scroll variant.
