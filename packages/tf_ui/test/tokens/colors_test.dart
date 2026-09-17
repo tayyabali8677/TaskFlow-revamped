@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -43,6 +43,41 @@ void main() {
   test('all five priority levels are distinct', () {
     final colors = TfPriorityLevel.values.map((p) => p.color).toSet();
     expect(colors, hasLength(TfPriorityLevel.values.length));
+  });
+
+  test('TfColors.copyWith replaces or preserves the set', () {
+    const original = TfColors(TfColorSet.light);
+    final replaced = original.copyWith(set: TfColorSet.dark);
+    expect(replaced.set, TfColorSet.dark);
+
+    final preserved = original.copyWith();
+    expect(preserved.set, TfColorSet.light);
+  });
+
+  test('lerp snaps at the 0.5 boundary', () {
+    const colorsA = TfColors(TfColorSet.light);
+    const colorsB = TfColors(TfColorSet.dark);
+    expect(colorsA.lerp(colorsB, 0.49), same(colorsA));
+    expect(colorsA.lerp(colorsB, 0.5), same(colorsB));
+  });
+
+  testWidgets(
+      'TfColorSet.of falls back to brightness when no TfColors extension '
+      'is registered', (tester) async {
+    late BuildContext capturedContext;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(brightness: Brightness.dark),
+        home: Builder(
+          builder: (context) {
+            capturedContext = context;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+
+    expect(TfColorSet.of(capturedContext), TfColorSet.dark);
   });
 }
 
