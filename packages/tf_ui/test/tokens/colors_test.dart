@@ -19,14 +19,12 @@ void main() {
     expect(TfColorSet.light.copperText, isNot(TfColorSet.light.copperFill));
   });
 
-  test('danger text and fill are the same value, per TOKENS.md section 4',
-      () {
+  test('danger text and fill are the same value, per TOKENS.md section 4', () {
     expect(TfColorSet.light.dangerText, TfColorSet.light.dangerFill);
     expect(TfColorSet.light.dangerText, const Color(0xFFDC2626));
   });
 
-  test('text.muted clears 4.5:1, the value section 5 says failed before',
-      () {
+  test('text.muted clears 4.5:1, the value section 5 says failed before', () {
     // TOKENS.md section 5 states 4.76:1. Re-derive it here so a future
     // colour edit that breaks contrast breaks this test, not just the
     // separate tool/verify_tokens.py script (which only reads the doc).
@@ -84,9 +82,8 @@ void main() {
 /// WCAG relative luminance and contrast ratio, mirroring the formula
 /// `tool/verify_tokens.py` uses, so this test and the CI token check agree.
 double _relativeLuminance(Color c) {
-  double channel(double v) => v <= 0.03928
-      ? v / 12.92
-      : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  double channel(double v) =>
+      v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
   return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
 }
 

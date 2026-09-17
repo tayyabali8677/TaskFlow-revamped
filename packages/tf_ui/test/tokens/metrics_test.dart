@@ -31,8 +31,7 @@ void main() {
     expect(TfSize.xxl, 56);
   });
 
-  test('touch target matches TOKENS.md section 14: Android 48, desktop 32',
-      () {
+  test('touch target matches TOKENS.md section 14: Android 48, desktop 32', () {
     expect(TfTouchTarget.android, 48);
     expect(TfTouchTarget.desktop, 32);
   });

@@ -32,13 +32,11 @@ void main() {
       expect(widget.onPressed, isNull);
     });
 
-    testWidgets('shows a focus ring when focused via keyboard',
-        (tester) async {
+    testWidgets('shows a focus ring when focused via keyboard', (tester) async {
       await tester.pumpWidget(_wrap(
         TfButton.primary(label: 'Create Task', onPressed: () {}),
       ));
-      final state =
-          tester.state<TfButtonState>(find.byType(TfButton));
+      final state = tester.state<TfButtonState>(find.byType(TfButton));
       state.focusNode.requestFocus();
       await tester.pump();
       expect(state.focusNode.hasFocus, isTrue);
