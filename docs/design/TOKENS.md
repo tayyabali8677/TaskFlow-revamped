@@ -6,6 +6,17 @@
 
 ---
 
+> ### Contrast revision, 2026-09-17
+>
+> The colour sections below were re-derived after an audit found the values first extracted from the boards were Tailwind defaults (`#94A3B8`, `#475569`, `#E2E8F0`, `#CBD5E1` and the four semantic hues). Two problems came with them:
+>
+> 1. **Cool greys in a warm palette.** Tailwind's slate ramp is blue-tinted. Against an ivory canvas it reads slightly muddy and generic.
+> 2. **Failing contrast.** `text.muted` at `#94A3B8` measured **2.42:1** on the canvas against a 4.5:1 requirement, and it is spec'd for timestamps, counts and metadata at 14px. Warning measured 2.02:1 and borders 1.16:1.
+>
+> The grey ramp is now derived from `color.primary` (`#0F2747`) toward the canvas, so text shares the structural navy's hue instead of borrowing another system's palette. Accents are split into **text** and **fill** variants, because one value cannot clear 4.5:1 as text and still read as a bright indicator.
+>
+> Every value below is verified by `tool/verify_tokens.py`. Run it after any colour change. Light values are measured against the **canvas**, not the white surface, because the canvas is darker and therefore the harder test.
+
 ## 1. Colour — light theme
 
 | Token | Value | Use |
@@ -14,63 +25,76 @@
 | `color.surface` | `#FFFFFF` | Cards, sheets, elevated panels |
 | `color.surfaceSubtle` | `#F1EDE6` | Muted surface, secondary panels |
 | `color.primary` (Navy 900) | `#0F2747` | Structural elements, sidebar, high-emphasis fills |
-| `color.copper` (Copper 600) | `#B87333` | Accent — primary buttons, active states, brand moments |
-| `color.success` | `#16A34A` | Completed, positive, on track |
-| `color.danger` | `#DC2626` | Errors, destructive actions |
-| `color.warning` | `#F59E0B` | Caution, attention needed |
-| `color.info` | `#2563EB` | Informational, links, guidance |
+| `color.copper` (Copper 600) | `#B87333` | Accent fill — buttons, active states, brand moments |
+
+Surfaces are unchanged from the board extraction. Text, border and semantic values are in §4 to §6.
 
 ## 2. Colour — dark theme
 
-| Token | Value | Use |
+| Token | Value | Contrast on surface |
 |---|---|---|
 | `color.background` | `#0B1220` | App canvas |
 | `color.surface` | `#111B2E` | Cards, sheets |
 | `color.surfaceSubtle` | `#1B263B` | Muted surface |
-| `color.primary` | `#E8EDF7` | Structural elements (inverted — light on dark) |
-| `color.copper` | `#D28B57` | Accent, lightened for dark contrast |
-| `color.success` | `#22C55E` | |
-| `color.danger` | `#EF4444` | |
-| `color.warning` | `#FBBF24` | |
-| `color.info` | `#3B82F6` | |
+| `color.copper` | `#D28B57` | 6.21:1 |
+| `color.success` | `#22C55E` | 7.55:1 |
+| `color.danger` | `#EF4444` | 4.57:1 |
+| `color.warning` | `#FBBF24` | 10.31:1 |
+| `color.info` | `#3B82F6` | 4.68:1 |
 
-## 3. Copper accent ramp (both themes pull from this)
+Dark accents all clear 4.5:1 on `color.surface` as generated, so they need no text/fill split.
 
-| Step | Value | Use |
-|---|---|---|
-| Copper 600 | `#B87333` | Default accent (light theme primary) |
-| Copper 500 | `#C98954` | Hover state |
-| Copper 400 | `#E0B08A` | Subtle fills, badges, chip backgrounds |
+## 3. Copper accent ramp
 
-## 4. Semantic ramps (2-step: strong / light, both themes)
+| Step | Value | Contrast | Use |
+|---|---|---|---|
+| Copper text | `#A0642C` | 4.54:1 | Copper used as **text**: links, emphasis, active labels |
+| Copper 600 (fill) | `#B87333` | 3.57:1 | Default accent fill: buttons, indicators, icons, active bars |
+| Copper 500 | `#C98954` | — | Hover state on a copper fill |
+| Copper 400 | `#E0B08A` | — | Subtle fills, badge and chip backgrounds |
 
-| Family | 600 (strong) | 500 (light fill) |
-|---|---|---|
-| Success (green) | `#16A34A` | `#22C55E` |
-| Danger (red) | `#DC2626` | `#EF4444` |
-| Warning (amber) | `#D97706` | `#F59E0B` |
-| Info (blue) | `#2563EB` | `#3B82F6` |
+Copper 500 and 400 are background and hover values. Never set text in them.
 
-## 5. Text colour (light theme)
+## 4. Semantic colours — text and fill
 
-| Token | Value | Use |
-|---|---|---|
-| `color.text.primary` | `#0F172A` | Main content, high emphasis |
-| `color.text.secondary` | `#475569` | Supporting content |
-| `color.text.muted` | `#94A3B8` | Less emphasis, meta content (timestamps, counts) |
-| `color.text.disabled` | `#CBD5E1` | Disabled state |
+Each family carries two values. **Text** clears 4.5:1 and is for words. **Fill** clears 3:1 and is for bars, dots, icons, borders and indicators. Using a fill value for small text is the failure this revision fixes.
 
-Dark-theme text colours are not on the board — **(inferred)**: invert the ramp (`#F1F5F9` primary, `#94A3B8` secondary unchanged, `#64748B` muted, `#475569` disabled). Verify against `F-01`'s dark palette swatches in Phase 0 rather than trusting this inversion outright.
+| Family | Text (4.5:1) | Fill (3:1) | Soft background |
+|---|---|---|---|
+| Success | `#12843C` (4.51) | `#16A34A` (3.11) | `#E7F3EA` |
+| Warning | `#9D6507` (4.60) | `#C68009` (3.05) | `#FAF0DE` |
+| Danger | `#DC2626` (4.55) | `#DC2626` (4.55) | `#FBE9E7` |
+| Info | `#2563EB` (4.87) | `#2563EB` (4.87) | `#E8EDFB` |
+
+Danger and info clear both bars at a single value, so they need no split. Success and warning do.
+
+## 5. Text colour
+
+Derived from `color.primary` toward the canvas, so every step shares the navy hue.
+
+| Token | Light | Contrast | Dark | Contrast |
+|---|---|---|---|---|
+| `color.text.primary` | `#0F2747` | 14.12:1 | `#E8EDF7` | 14.66:1 |
+| `color.text.secondary` | `#4A5B72` | 6.53:1 | `#B2B8C5` | 8.65:1 |
+| `color.text.muted` | `#617083` | 4.76:1 | `#9DA4B1` | 6.87:1 |
+| `color.text.disabled` | `#84909D` | 3.06:1 | `#727988` | 3.94:1 |
+
+`text.muted` carries timestamps, counts and metadata at 14px, so it is normal text and must hold 4.5:1. It is the token that failed before.
+
+`text.disabled` is exempt: WCAG 1.4.3 places no contrast requirement on an inactive control. The values above still stay visible rather than vanishing, because an invisible disabled control teaches the user nothing.
+
+Dark text is no longer inferred by inversion. It is a measured ramp from `#E8EDF7` toward `color.surface`, and the previously suggested `#64748B` muted is dropped: it measured 3.62:1 and would have failed.
 
 ## 6. Border colour
 
-| Token | Value | Use |
-|---|---|---|
-| `color.border.default` | `#E2E8F0` | Default 1px borders |
-| `color.border.strong` | `#CBD5E1` | Emphasised borders |
-| `color.border.subtle` | `#F1E5EB` | Barely-there dividers |
-| `color.border.inverse` | `#334155` | Borders on dark surfaces |
-| `color.border.focus` | `#3B82F6` | Focus ring colour (light theme; see §11) |
+| Token | Light | Dark | Requirement |
+|---|---|---|---|
+| `color.border.divider` | `#E6E1D8` | `#2B3446` | Exempt. Decorative rules only |
+| `color.border.interactive` | `#84909D` | `#727988` | 3:1. Input and control outlines |
+| `color.border.strong` | `#617083` | `#9DA4B1` | 3:1. Emphasised and selected outlines |
+| `color.border.focus` | `#3B82F6` | `#60A5FA` | 3:1. Focus ring, see §11 |
+
+The split matters. A rule that merely separates two rows carries no meaning, so WCAG 1.4.11 does not apply and it may stay light. A border that shows a control's boundary or its state does carry meaning and must hold 3:1. The old single `#E2E8F0` at 1.16:1 was doing both jobs.
 
 ---
 
@@ -143,31 +167,37 @@ Applies to every interactive element per `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §
 
 ## 12. Border treatment
 
-| State | Width | Colour |
-|---|---|---|
-| Default | 1px | `#E2E8F0` |
-| Hover | 1px | `#CBD5E1` |
-| Focus | 2px | `#3B82F6` |
-| Strong | 1px | `#94A3B8` |
+| State | Width | Colour | Contrast |
+|---|---|---|---|
+| Default (control outline) | 1px | `#84909D` | 3.06:1 |
+| Hover | 1px | `#617083` | 4.76:1 |
+| Focus | 2px | `#3B82F6` | 3.47:1 |
+| Strong / selected | 1px | `#617083` | 4.76:1 |
+| Divider (decorative) | 1px | `#E6E1D8` | exempt |
+
+A control's own outline is a state indicator under WCAG 1.4.11, so it holds 3:1. Only the decorative divider is exempt. Pulling both from §6.
 
 ## 13. Density
 
-Three density options, all built into `tf_ui` from the start rather than retrofitted — `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §6 ties compact/comfortable to breakpoint, but the user can also override manually per the Settings > Appearance screen (`screens/S-84-settings.png`, which shows "Comfortable" / "Compact" as a direct toggle).
+**Two** densities, matching `02-COMPONENT-INVENTORY.md` §1 and the Settings > Appearance toggle in `screens/S-84-settings.png`, which offers exactly "Comfortable" and "Compact". The earlier three-option table (24 / 32 / 40) is withdrawn: a third "Spacious" option appears on no reference image, and a 24px row cannot contain the 48px touch target §14 requires, so the two rules contradicted each other.
 
-| Density | Row height |
-|---|---|
-| Compact | 24px |
-| Comfortable (default) | 32px |
-| Spacious | 40px |
+| Density | Desktop row | Android row |
+|---|---|---|
+| Comfortable (default) | 40px | 48px |
+| Compact | 32px | 48px |
+
+**Density changes padding and row height on desktop. It never shrinks an Android touch target.** On Android, Compact tightens internal padding, type and gaps while the row stays at 48px minimum. A pointer can hit a 32px row; a thumb cannot.
 
 ## 14. Touch target
 
-| Rule | Value |
-|---|---|
-| Minimum touch target | 44×44px |
-| Recommended | 48×48px |
+| Platform | Minimum | Source |
+|---|---|---|
+| Android | **48 × 48 px** | Material, and the app's own floor |
+| Desktop pointer | **32 × 32 px** | `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §7 |
 
-Applies to buttons, icons, checkboxes, radio buttons and tabs on Android. Desktop mouse targets can go smaller (down to the sizing scale's `S` = 28px) but never below 44px on any control that must also work by touch, since the app is a single Flutter codebase across both platforms.
+48px is stated as a single minimum rather than the earlier "44 minimum, 48 recommended" pair, which left two numbers in play and let 44 leak into layouts. WCAG 2.5.5 asks for 44px; 48px clears it with margin and matches the platform.
+
+A Windows device may have a touchscreen, so any control that is plausibly touched carries the Android minimum regardless of platform. Pure hover affordances (resize handles, table column dividers) are the only things allowed below 32px.
 
 ## 15. Sizing scale
 
@@ -202,10 +232,42 @@ These are read off the component board's states, not separately labelled with pi
 | Segmented control | 36px | 4px (outer), 12px (segment) | `radius.md` | Selected segment gets `color.primary` fill |
 | Chip / tag | 28px | 12px | full-round | Default, selected (tinted), removable (with × ), dashed "Add" variant |
 | Nav item (top/sidebar/bottom) | 40px (row), 56px (bottom-nav item) | 12px | `radius.md` (sidebar row) | Active state = `color.copper` icon + label, or filled pill on sidebar |
-| Tooltip | auto | 8px | `radius.sm` | Dark surface regardless of theme (`#0F172A` fill, white text) |
+| Tooltip | auto | 8px | `radius.sm` | Dark surface regardless of theme (`#0F2747` fill, white text). Desktop only; Android uses long-press |
 | Badge | 20px | 6px | full-round | Default (neutral), accent (info-blue), success (green) variants |
 | Validation message | auto | 0 (inline, no padding box) | — | Icon + `color.danger`/`color.info` text, 14px |
-| Status indicator | 8px dot + label | — | full-round dot | 5 states: on track (green), at risk (amber), blocked (red), in progress (blue), not started (grey) |
+| Status indicator | 8px dot + label | — | full-round dot | **Six** states, see §16.1. Never "on track" / "at risk" / "blocked" |
+| Priority indicator | 16px glyph + label | — | — | Five levels, see §16.2. Shape carries the level, not colour alone |
+
+---
+
+### 16.1 Status colours
+
+TaskFlow has exactly **six** task statuses. They come from the original app's `TaskStatus` type and are frozen. The component board generated a generic project-management vocabulary ("on track", "at risk", "blocked") that does not exist in this product; it is replaced here.
+
+| Status | Dot | Contrast |
+|---|---|---|
+| Completed | `#16A34A` | 3.11:1 |
+| In progress | `#2563EB` | 4.87:1 |
+| Pending | `#C68009` | 3.05:1 |
+| Not started | `#84909D` | 3.06:1 |
+| On hold | `#7A5AA8` | 5.13:1 |
+| Cancelled | `#DC2626` | 4.55:1 |
+
+Statuses are user-editable (`01-SCREEN-INVENTORY.md` S-86), so `tf_ui` reads them from the database rather than hard-coding this list. These six are the seeded defaults.
+
+### 16.2 Priority colours
+
+Five levels, and **each needs a distinct glyph as well as its colour**. `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §8 forbids colour as the only signal, and priority is the most common place that rule gets broken.
+
+| Priority | Colour | Contrast |
+|---|---|---|
+| Very high | `#B3261E` | 6.16:1 |
+| High | `#A85410` | 5.02:1 |
+| Medium | `#6B5E16` | 6.11:1 |
+| Low | `#2F5E7A` | 6.59:1 |
+| Very low | `#617083` | 4.76:1 |
+
+These clear the 4.5:1 text bar, not merely 3:1, because priority commonly renders as a text label rather than only a glyph.
 
 ---
 
@@ -213,12 +275,13 @@ These are read off the component board's states, not separately labelled with pi
 
 - **Motion.** No reference image documents animation durations, easing curves, or which transitions are used where, despite `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §9 listing "motion specification" as part of Wave 1. Until a motion reference exists, use conservative Material-style defaults in `tf_ui` (150–200ms `Curves.easeOut` for most transitions, 250–300ms for sheets/modals) and treat them as placeholders, not locked tokens.
 - **Icon set.** No dedicated icon-coverage reference was generated (`03` §9 also lists this under Wave 1). The component and domain boards show enough icons in context to infer a rounded-line style, but there's no canonical icon-by-icon reference. Recommend Material Symbols (rounded) as the placeholder set for Phase 0 unless a custom icon set gets designed later.
-- **Dark-theme text colours** (§5 above) are inferred by inversion, not read directly off a board — `F-01`'s dark palette section only gives the 9 base semantic swatches, not the 4-step text ramp. Confirm before shipping dark mode.
+- ~~**Dark-theme text colours** are inferred by inversion.~~ **Closed 2026-09-17.** §5 now carries a measured dark ramp verified by `tool/verify_tokens.py`, rather than an inversion guess. The originally suggested `#64748B` muted would have failed at 3.62:1.
 
 ---
 
 ## 18. How to use this file
 
+- **Run `python3 tool/verify_tokens.py` after changing any colour.** It measures every token against its background and exits non-zero on failure. A colour that is not in that script is a colour nobody has checked. Wire it into CI alongside `dart analyze`.
 - `tf_ui`'s `ThemeData`/`ColorScheme` should be generated directly from §1–§6.
 - `tf_ui`'s `TextTheme` should be generated directly from §7, using `google_fonts`' `GoogleFonts.tinos()` and `GoogleFonts.inter()`.
 - Every new component in `tf_ui` gets its states (default/hover/focus/pressed/disabled, plus error where relevant) from §16 before it gets built, not after.
