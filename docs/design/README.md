@@ -9,7 +9,7 @@ All 65 planned reference images are in `foundations/`, `shell/`, `screens/`, `bo
 Two things still worth knowing before implementation:
 
 - `extras/EX-03` (Student Mode / Academic Hub) is filed as a standalone screen (S-35), not a project template — the owner reversed the earlier merge ruling on 2026-09-17 (`../specs/00-STAGE-A-DECISIONS.md` §2.1, revision 3).
-- The 88-image batch was not one consistent brand: dozens of near-identical sidebar/logo/user-name variants appeared across generations. All chosen files land inside one coherent family (dark navy sidebar, copper accent, Tinos serif headings, "PLAN · FOCUS · ACCOMPLISH"-style footer) even though the sample avatar name differs image to image (Jordan Davis, Alex Chen, Jamie Doe, Adeel, ...). Per the direction-not-contract rule above, the name is noise — ignore it when building `tf_ui`. `TOKENS.md` should be written from `F-01` before implementation starts — that is the next real step now that the reference set is complete.
+- The 88-image batch was not one consistent brand: dozens of near-identical sidebar/logo/user-name variants appeared across generations. All chosen files land inside one coherent family (dark navy sidebar, copper accent, Tinos serif headings, "PLAN · FOCUS · ACCOMPLISH"-style footer) even though the sample avatar name differs image to image (Jordan Davis, Alex Chen, Jamie Doe, Adeel, ...). Per the direction-not-contract rule above, the name is noise — ignore it when building `tf_ui`. `TOKENS.md` is now written — see it for every exact value.
 
 ---
 
@@ -35,7 +35,7 @@ generated reference image
 
 Golden tests are written against **approved Flutter widgets and screens**, never against these images.
 
-`TOKENS.md` is written once A0 is approved, by extracting and normalising the values the foundation board shows. It does not exist yet.
+`TOKENS.md` is written, extracted and normalised from `F-01`/`F-02` — see it for §1–§18 of exact values, plus the open gaps (motion, icon set, dark-theme text colour) still owed by a future reference image.
 
 ---
 
