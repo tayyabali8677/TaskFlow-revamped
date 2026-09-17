@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tf_ui/tf_ui.dart';
+
+void main() {
+  testWidgets('TfTheme.light wires the light TfColorSet', (tester) async {
+    late BuildContext capturedContext;
+    await tester.pumpWidget(MaterialApp(
+      theme: TfTheme.light(),
+      home: Builder(builder: (context) {
+        capturedContext = context;
+        return const SizedBox();
+      }),
+    ));
+
+    expect(TfColorSet.of(capturedContext), TfColorSet.light);
+    expect(Theme.of(capturedContext).scaffoldBackgroundColor,
+        TfColorSet.light.background);
+  });
+
+  testWidgets('TfTheme.dark wires the dark TfColorSet', (tester) async {
+    late BuildContext capturedContext;
+    await tester.pumpWidget(MaterialApp(
+      theme: TfTheme.dark(),
+      home: Builder(builder: (context) {
+        capturedContext = context;
+        return const SizedBox();
+      }),
+    ));
+
+    expect(TfColorSet.of(capturedContext), TfColorSet.dark);
+  });
+
+  test('display heading uses Tinos at 48/700, per TOKENS.md section 7', () {
+    final theme = TfTheme.light();
+    final style = theme.textTheme.displayLarge!;
+    expect(style.fontFamily, 'Tinos');
+    expect(style.fontSize, 48);
+    expect(style.fontWeight, FontWeight.w700);
+  });
+
+  test('body text uses Inter at 16/400, per TOKENS.md section 7', () {
+    final theme = TfTheme.light();
+    final style = theme.textTheme.bodyLarge!;
+    expect(style.fontFamily, 'Inter');
+    expect(style.fontSize, 16);
+    expect(style.fontWeight, FontWeight.w400);
+  });
+}
