@@ -476,10 +476,8 @@ All five platform questions are now decided. Their effects are already applied t
 | Single window for v1 | S-46, S-47, section 7.2 |
 | Sync intended later; schema sync-ready from v1 | `04-SYNC-READINESS.md` |
 
-### 10.2 Still open
+### 10.2 Resolved
 
-| Item | Status | Blocks |
-|---|---|---|
-| Information architecture | **Deliberately unresolved.** Decided by the Desktop Shell and Android Shell designs in Wave 3 | Wave 3 onward |
+Information architecture was resolved 2026-09-17 by the Desktop and Android shell designs, as this document always intended (`00-STAGE-A-DECISIONS.md` section 2.2, revision 4). Nothing here is still open.
 
-The IA is not a gap in this document. It is an output of the design process by decision, and Waves 1 and 2 do not depend on it.
+Summary: desktop keeps a full 12-item sidebar (room for everything, no promotion needed). Android surfaces a 5-slot bottom nav — Today, Tasks, Calendar, Focus, More — with Focus promoted to a primary destination and everything else behind "More". This is a deliberate per-platform divergence: the two shells expose the same destinations at different navigation depths, not identical menus.

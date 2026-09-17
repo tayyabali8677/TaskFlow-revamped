@@ -1,7 +1,7 @@
 > # 🔒 FROZEN
 > **Stage A and Stage B documentation is frozen as of 2026-09-15.**
 > This document set is the agreed specification for TaskFlow 2. It changes only by explicit owner decision, recorded as a revision here.
-> One item remains open **by decision**, not by omission: the information architecture, resolved by the shell designs. The feature cut list was resolved on 2026-09-15 (section 2.1).
+> Nothing remains open. The feature cut list was resolved on 2026-09-15 (section 2.1) and the information architecture was resolved on 2026-09-17 by the shell designs (section 2.2).
 > Next stage: reference-image design. No Flutter repository exists yet and none is to be created.
 
 ---
@@ -12,6 +12,7 @@ Date: 2026-09-15
 Last revised: 2026-09-15 (post Stage B review, four corrections applied)
 Revision 2: 2026-09-15, owner ruling on the feature cut list. Nothing cut, 12 kept, 8 merged (section 2.1)
 Revision 3: 2026-09-17, owner reversed cut list item 14: Student mode is kept as its own screen (S-35), not merged into a project template (section 2.1)
+Revision 4: 2026-09-17, information architecture resolved via the Desktop and Android shell designs (section 2.2)
 Status: **FROZEN**
 Status: **CLOSED. All platform and architecture questions resolved. Feature cut list resolved. One item, the IA, deferred to the design process by decision.**
 
@@ -115,15 +116,17 @@ docs/specs           # behaviour specs ported from the old repo
 2. **Voice capture spike.** Validate an Android STT plugin and test whether Windows speech recognition is reachable from Flutter. ST-12's `unavailable-on-this-platform` state covers a negative Windows result.
 3. **i18n from the first widget.** Every user-facing string goes through localisation from day one. Density-sensitive reference images need a long-string language pass.
 
-### 2.2 Information architecture: DELIBERATELY UNRESOLVED
+### 2.2 Information architecture: RESOLVED
 
-The five-destination proposal (Today / Work / Time / Life / Money) remains an **architectural candidate only**. It is not approved and it does not constrain the design.
+**Owner ruling, 2026-09-17.** The five-destination proposal (Today / Work / Time / Life / Money) is **rejected**. The IA is instead an output of the approved Desktop Shell (`docs/design/shell/SH-01-desktop-shell--today.png`, `SH-02-desktop-shell--compact.png`) and Android Shell (`SH-03-android-shell.png`), exactly as this section originally said it would be.
 
-**The IA stays unresolved until the Desktop Shell and the Android Shell are designed.** It is an output of those two design artefacts, not an input to them. No document, plan or schedule may assume a navigation structure before both shells exist and are approved.
+**Desktop:** a full 12-item sidebar, no promotion needed since there is room for everything — Today, Inbox, Tasks, Calendar, Projects, Habits, Focus, Notes, Finance, Analytics, Automations, Settings, expressed as icon+label (expanded) or icon-only with hover tooltip (collapsed, per `SH-02`).
 
-Downstream consequence: the Stage B screen inventory is organised by **functional domain**, not by navigation position. No screen document states where it sits in a menu. Navigation placement is a design output, not a Stage B input.
+**Android:** a 5-slot bottom nav — Today, Tasks, Calendar, **Focus**, More — plus a floating FAB for quick capture. Focus is promoted to a primary destination on Android specifically because touch/phone use leans on focus sessions more than desktop does; every other sidebar item (Inbox, Projects, Habits, Notes, Finance, Analytics, Automations, Settings) sits behind "More" on Android only. This is a deliberate per-platform divergence, not an inconsistency — the two shells do not need to expose the same items at the same navigation depth, they need to expose the same *destinations* at whatever depth suits the platform.
 
-What Stage B does specify is the **navigation-shape requirements** each screen imposes: whether it needs to be reachable in one tap, whether it is a drill-down destination, whether it holds its own scroll state, and whether it must survive a tab switch. Those constrain the IA without deciding it. See `03-OVERLAYS-RESPONSIVE-PLATFORM.md` section 5.
+Downstream consequence: the Stage B screen inventory stays organised by **functional domain**, as originally written — this ruling settles where each destination sits in navigation, but does not require renumbering or regrouping Stage B.
+
+Stage B's **navigation-shape requirements** (whether a screen needs to be reachable in one tap, is a drill-down destination, holds its own scroll state, or must survive a tab switch — see `03-OVERLAYS-RESPONSIVE-PLATFORM.md` section 5) still constrain how each destination behaves once placed. Nothing about those requirements changes with this ruling.
 
 ---
 
@@ -176,8 +179,6 @@ All five were answered in the Stage B review. Recorded here for traceability.
 
 ## 6. Remaining open items
 
-| Item | Status | Blocks |
-|---|---|---|
-| Information architecture | Deliberately unresolved | Decided by the Desktop Shell and Android Shell designs |
+Nothing is open. Information architecture was resolved 2026-09-17 by the Desktop and Android shell designs (section 2.2, revision 4).
 
 Nothing else is open.
