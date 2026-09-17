@@ -62,7 +62,7 @@ void main() {
   });
 
   group('TfIconButton', () {
-    testWidgets('is a square size.l target', (tester) async {
+    testWidgets('is a square Android touch-target size', (tester) async {
       await tester.pumpWidget(_wrap(
         TfIconButton(
           icon: TfIcons.destination[TfDestination.today]!,
@@ -70,7 +70,7 @@ void main() {
         ),
       ));
       final size = tester.getSize(find.byType(TfIconButton));
-      expect(size, const Size(TfSize.l, TfSize.l));
+      expect(size, const Size(TfTouchTarget.android, TfTouchTarget.android));
     });
   });
 }

@@ -182,7 +182,23 @@ final class TfIconButton extends StatefulWidget {
 }
 
 final class _TfIconButtonState extends State<TfIconButton> {
+  final FocusNode _focusNode = FocusNode(debugLabel: 'TfIconButton');
   bool _hovered = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(_onFocusChange);
+  }
+
+  void _onFocusChange() => setState(() {});
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -196,20 +212,31 @@ final class _TfIconButtonState extends State<TfIconButton> {
       cursor: disabled ? MouseCursor.defer : SystemMouseCursors.click,
       child: GestureDetector(
         onTap: widget.onPressed,
-        child: AnimatedContainer(
-          duration: motion.fast,
-          curve: motion.standard,
-          width: TfSize.l,
-          height: TfSize.l,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: _hovered && !disabled ? tokens.surfaceSubtle : null,
-            borderRadius: BorderRadius.circular(TfRadius.md),
-          ),
-          child: Icon(
-            widget.icon,
-            size: 24,
-            color: disabled ? tokens.textDisabled : tokens.textPrimary,
+        child: Focus(
+          focusNode: _focusNode,
+          child: AnimatedContainer(
+            duration: motion.fast,
+            curve: motion.standard,
+            width: TfTouchTarget.android,
+            height: TfTouchTarget.android,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: _hovered && !disabled ? tokens.surfaceSubtle : null,
+              borderRadius: BorderRadius.circular(TfRadius.md),
+              boxShadow: _focusNode.hasFocus
+                  ? [
+                      BoxShadow(
+                        color: tokens.focusRing,
+                        spreadRadius: TfFocusRing.width,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Icon(
+              widget.icon,
+              size: 24,
+              color: disabled ? tokens.textDisabled : tokens.textPrimary,
+            ),
           ),
         ),
       ),
