@@ -1,0 +1,113 @@
+# tf_data
+
+TaskFlow's data layer. Drift over SQLite.
+
+Everything that touches the database lives here. Feature code never sees a Drift type, never stamps a clock, and never filters a tombstone by hand.
+
+```bash
+dart pub get
+dart run build_runner build   # generated code is committed
+dart analyze --fatal-infos
+dart test
+```
+
+---
+
+## What this package is for
+
+The old app had no data-access layer at all. 101 components queried IndexedDB directly, so there was nowhere to put a rule and no way to enforce one. A missing index was a crash, a balance was written in two places that disagreed, and no operation spanned a transaction.
+
+This package exists so that the rules have exactly one home:
+
+| Rule | Enforced by |
+|---|---|
+| Foreign keys are actually enforced | `PRAGMA foreign_keys = ON` in `beforeOpen`, asserted by a test |
+| No replicating row is ever hard-deleted | `TombstoneService`, plus a test that scans the package for `DELETE FROM` |
+| Every write stamps a clock, a time and a device | `SyncContext.stamp`, the only way to construct a `Stamp` |
+| Every table has a conflict class | `schemaTables`, asserted against the tables SQLite actually built |
+| Every parent-child edge is declared | `dependencyGraph`, asserted against `PRAGMA foreign_key_list` |
+
+---
+
+## The thing this schema gets right that most do not
+
+**`ON DELETE CASCADE` is wrong for anything that syncs**, and it is the default choice everywhere.
+
+Device A deletes a project. SQLite dutifully erases its forty tasks. Nothing records that those tasks were deleted, because a cascade leaves no evidence. Device B never learns, and on the next merge all forty come back as orphans pointing at a project that no longer exists.
+
+So:
+
+- **User-facing deletion is always soft.** It sets `deleted_at`, advances `hlc`, and leaves the row in place.
+- **Physical deletion happens only in garbage collection**, after a 90-day retention window, by which time the deletion has replicated.
+- Synchronisable foreign keys are `RESTRICT`, so an accidental hard delete fails loudly instead of erasing history quietly.
+- The one `CASCADE` in the schema is `device_preferences → device`, both local-only. Nothing replicates, so nothing can be lost. A test asserts it is the only one.
+
+Deleting a parent tombstones the whole declared subtree **in one transaction, sharing one clock reading**. One reading, not one per row: if the parent and its children carried different causal positions, a merge could slot a remote edit of a child between them and revive that child under a dead parent.
+
+A partial subtree tombstone is worse than none at all, so the atomicity test injects a failure mid-walk and asserts that zero rows were touched.
+
+---
+
+## Declared, not discovered
+
+`table_registry.dart` names every table's conflict class and every parent-child edge by hand.
+
+The foreign keys are already in the schema, so the subtree walk could in principle be derived from them. It deliberately is not, because **a foreign key cannot say whether an edge should cascade a tombstone**:
+
+- Deleting a project should tombstone its tasks.
+- Deleting an account must be *refused* while transactions still point at it.
+
+Both are foreign keys pointing the same direction. Only a person can tell them apart, so a person writes it down and a test checks that nothing was left out. A table with a foreign key and no declared edge fails the build; so does a table with no conflict class.
+
+That last test is the one that keeps this honest. Without it, table forty-one gets added in Phase 6 with no class, nobody notices, and the whole strategy has lapsed years before anyone tries to sync anything.
+
+---
+
+## Things that are deliberately absent
+
+There is no `accounts.balance` column and no `habits.streak` column. Both are Class 3: derived on demand, never stored.
+
+The old app stored both and both drifted from the history behind them. `contributeToGoal` wrote `account.balance` directly while `recalcBalance` recomputed it from transactions, so the next recompute silently erased the contribution.
+
+Sync makes stored totals strictly worse: two devices each applying a delta to one number lose one of them, every time, with no error. A test asserts these columns do not exist.
+
+---
+
+## Money
+
+Integer minor units, always. A test asserts no money column is `REAL`.
+
+`transactions` and `transfers` carry `supersedes_id`, `superseded_by_id`, `reverses_id`, `voided_at` and `void_reason`. Edit is a correction that supersedes the original and keeps it. Delete is a void: excluded from every total, retained in the audit view. Neither mutates a money-bearing field, because an append-only ledger merges by union and a mutated fact does not merge at all.
+
+`voided_at` is **not** the sync tombstone. `deleted_at` means gone and will be purged; `voided_at` means this fact does not count but the record of it does. Reconciling against a real bank statement months later needs to see what was voided and when.
+
+---
+
+## Identity
+
+Primary keys are client-generated UUIDs stored as TEXT, never autoincrementing integers — two offline devices both allocate 42 and neither knows.
+
+- **v7** for ordinary rows. Time-ordered, so inserts keep B-tree locality.
+- **v5** for the ten naturally-keyed tables, derived from the natural key. Two devices logging the same habit on the same day offline produce the *same id*, so the merge is an ordinary last-writer-wins on one row rather than a duplicate nobody can reliably detect. The `UNIQUE` constraint and the primary key agree by construction.
+
+`hlc` orders. `updated_at` displays. They are never swapped, because device clocks disagree and ordering by wall time lets an older edit win.
+
+`COLLATE BINARY` is stated explicitly on every `id` and `hlc` column. SQLite's default for TEXT is already BINARY, so it changes nothing today — it is there so that an inherited or accidental `NOCASE` cannot silently make ordering case-insensitive and break the tie-break. `hlc_ordering_test.dart` demonstrates the two collations actually disagreeing, so the constraint is visibly load-bearing rather than cargo-culted.
+
+---
+
+## Testing
+
+54 tests. The schema assertions run against **real SQLite**, reading what the database actually built rather than the Dart that describes it. A comment claiming a column collates BINARY and a column that does are different things, and only one of them survives someone editing the table.
+
+`hlc_ordering_test.dart` exists because section 5.1.4 of the sync spec insists the ordering test run against SQLite rather than Dart comparison. `Hlc.compareTo` and `ORDER BY hlc` are two different comparison implementations over the same values, and only the second decides what a merge sees.
+
+The suite runs under the same five-timezone matrix as `tf_domain`: a calendar date that shifts with the timezone is just as wrong after it has been through SQLite as before.
+
+---
+
+## Not here yet
+
+- **Per-entity repositories.** `TombstoneService` is the only write path built so far. Until the rest exist, "no feature code stamps a clock" is enforced by there being no feature code, not by a boundary a `custom_lint` rule can police.
+- **Migrations beyond v1.** Schema v1 creates; there is nothing to migrate from. The migration tests and schema dumps the audit requires arrive with v2, which is the first version where they can fail.
+- **The remaining tables.** Seventeen of roughly forty. The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.

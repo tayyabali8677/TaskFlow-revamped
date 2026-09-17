@@ -1,0 +1,466 @@
+/// Schema assertions, implementing the checks required by
+/// `docs/specs/04-SYNC-READINESS.md` sections 5.1.2, 5.3.5 and 9.
+///
+/// Every assertion here runs against **real SQLite**, reading the schema the
+/// database actually built, not the Dart source that describes it. That is the
+/// whole point of the file. A comment saying a column collates BINARY and a
+/// column that actually does are different things, and only one of them is
+/// still true after somebody edits the table.
+library;
+
+import 'package:drift/drift.dart';
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
+import 'package:tf_data/tf_data.dart';
+import 'package:test/test.dart';
+
+import 'support/fixture.dart';
+
+void main() {
+  late TaskFlowDatabase db;
+
+  setUp(() async {
+    db = openTestDatabase();
+    // Force the connection open so beforeOpen runs.
+    await db.customSelect('SELECT 1').get();
+  });
+
+  tearDown(() => db.close());
+
+  group('pragmas', () {
+    test('foreign key enforcement is actually on', () async {
+      // SQLite ships with this OFF. Without it every FOREIGN KEY in the schema
+      // is decoration: RESTRICT restricts nothing and orphans accumulate in
+      // silence. This is the single most important assertion in the file.
+      expect(await db.foreignKeysEnabled(), isTrue);
+    });
+
+    test('a restricted delete is genuinely refused', () async {
+      // The pragma being on is necessary but not sufficient — this proves the
+      // constraint fires.
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      final tree = await fixture.seedTree();
+
+      expect(
+        () => db.customStatement(
+          'DELETE FROM areas WHERE id = ?',
+          [tree.areaId],
+        ),
+        throwsA(isA<SqliteException>()),
+      );
+    });
+
+    test('the database starts with no foreign key violations', () async {
+      expect(await db.foreignKeyViolations(), isEmpty);
+    });
+  });
+
+  group('sync class coverage', () {
+    test('every table in the database is assigned a class', () async {
+      // The check section 9 calls "the one that keeps this honest over time".
+      // Without it, table forty-one is added in Phase 6 with no class, nobody
+      // notices, and the strategy has lapsed years before anyone tries to sync.
+      final tables = await _tableNames(db);
+      for (final table in tables) {
+        expect(
+          () => specFor(table),
+          returnsNormally,
+          reason: '$table has no SyncClass in schemaTables',
+        );
+      }
+    });
+
+    test('the registry names no table that does not exist', () async {
+      final tables = await _tableNames(db);
+      for (final spec in schemaTables) {
+        expect(tables, contains(spec.name));
+      }
+    });
+
+    test('every replicating table carries the four tracking columns', () async {
+      for (final spec in schemaTables) {
+        if (!spec.replicates) continue;
+        final columns = await _columnNames(db, spec.name);
+        expect(
+          columns,
+          containsAll(
+              <String>['hlc', 'updated_at', 'last_device_id', 'deleted_at']),
+          reason: '${spec.name} is missing a tracking column',
+        );
+      }
+    });
+
+    test('no local-only table pretends to be synchronisable', () async {
+      // A local-only table with a deleted_at column invites someone to write a
+      // tombstone that will never replicate anywhere.
+      for (final spec in schemaTables) {
+        if (spec.replicates) continue;
+        final columns = await _columnNames(db, spec.name);
+        expect(columns, isNot(contains('hlc')), reason: spec.name);
+        expect(columns, isNot(contains('deleted_at')), reason: spec.name);
+      }
+    });
+
+    test('no replicating table stores a derived value', () async {
+      // Class 3. Syncing one of these guarantees corruption: two devices each
+      // apply a delta to the same total and one is lost silently. The old app
+      // managed to hit this with no sync at all.
+      const forbidden = {
+        'accounts': ['balance', 'current_balance'],
+        'habits': ['streak', 'longest_streak', 'current_streak'],
+      };
+      for (final entry in forbidden.entries) {
+        final columns = await _columnNames(db, entry.key);
+        for (final column in entry.value) {
+          expect(
+            columns,
+            isNot(contains(column)),
+            reason: '${entry.key}.$column is derived and must not be stored',
+          );
+        }
+      }
+    });
+  });
+
+  group('foreign key actions', () {
+    test('no synchronisable table is the target of ON DELETE CASCADE',
+        () async {
+      // Section 5.3.5. A physical cascade removes child rows without leaving
+      // tombstones, so the other device never learns and the rows come back as
+      // orphans pointing at a parent that no longer exists.
+      //
+      // Read from PRAGMA foreign_key_list, which reports the action SQLite
+      // parsed, rather than by matching the schema text.
+      for (final table in await _tableNames(db)) {
+        for (final fk in await _foreignKeys(db, table)) {
+          final target = fk['table']! as String;
+          if (!specFor(target).replicates) continue;
+          expect(
+            fk['on_delete'],
+            isNot('CASCADE'),
+            reason: '$table.${fk['from']} cascades from $target, '
+                'which replicates',
+          );
+        }
+      }
+    });
+
+    test('the only cascade in the schema is between local-only tables',
+        () async {
+      final cascades = <String>[];
+      for (final table in await _tableNames(db)) {
+        for (final fk in await _foreignKeys(db, table)) {
+          if (fk['on_delete'] == 'CASCADE') {
+            cascades.add('$table.${fk['from']} -> ${fk['table']}');
+          }
+        }
+      }
+      expect(cascades, ['device_preferences.device_id -> device']);
+    });
+
+    test('every foreign key has a declared dependency edge', () async {
+      // Section 5.3.3: the dependency graph must be declared, not discovered.
+      // A child table with no declared edge is silently left out of its
+      // parent's subtree walk, producing exactly the orphan state tombstoning
+      // exists to prevent.
+      for (final table in await _tableNames(db)) {
+        for (final fk in await _foreignKeys(db, table)) {
+          final target = fk['table']! as String;
+          final column = fk['from']! as String;
+
+          // A correction chain points a money table at itself. It is not a
+          // parent-child edge and has no place in the deletion graph.
+          if (target == table) continue;
+
+          final declared = dependencyGraph.any((e) =>
+              e.parent == target &&
+              e.child == table &&
+              e.childColumn == column);
+          expect(
+            declared,
+            isTrue,
+            reason: 'undeclared edge: $table.$column -> $target',
+          );
+        }
+      }
+    });
+
+    test('every declared edge exists in the database', () async {
+      for (final edge in dependencyGraph) {
+        final keys = await _foreignKeys(db, edge.child);
+        final found = keys.any(
+          (fk) => fk['table'] == edge.parent && fk['from'] == edge.childColumn,
+        );
+        expect(found, isTrue, reason: 'declared but absent: $edge');
+      }
+    });
+  });
+
+  group('collation', () {
+    test('hlc and id collate BINARY explicitly', () async {
+      // Section 5.1.2. SQLite's default for TEXT is already BINARY, so this
+      // changes nothing today; it is stated so that an inherited or accidental
+      // NOCASE cannot silently make ordering case-insensitive and break the
+      // tie-break component. Indexes inherit the column collation.
+      //
+      // Collation is not exposed by PRAGMA table_info, so this reads the stored
+      // CREATE TABLE text, which is the only place SQLite keeps it.
+      for (final spec in schemaTables) {
+        final sql = await _createSql(db, spec.name);
+        expect(
+          RegExp(r'\bid\b[^,]*COLLATE BINARY').hasMatch(sql),
+          isTrue,
+          reason: '${spec.name}.id must state COLLATE BINARY',
+        );
+        if (spec.replicates) {
+          expect(
+            RegExp(r'\bhlc\b[^,]*COLLATE BINARY').hasMatch(sql),
+            isTrue,
+            reason: '${spec.name}.hlc must state COLLATE BINARY',
+          );
+        }
+      }
+    });
+
+    test('no column collates NOCASE', () async {
+      // One NOCASE column would make ordering case-insensitive, and an HLC or
+      // UUID compared case-insensitively silently returns the wrong winner.
+      for (final spec in schemaTables) {
+        final sql = await _createSql(db, spec.name);
+        expect(sql.toUpperCase(), isNot(contains('NOCASE')), reason: spec.name);
+      }
+    });
+  });
+
+  group('natural keys', () {
+    test('every naturally-keyed table has the matching UNIQUE constraint',
+        () async {
+      // Section 7. The unique constraint and the deterministic primary key must
+      // describe the same fact, or two devices logging the same thing produce
+      // either a violation or two rows that should be one.
+      for (final spec in schemaTables) {
+        final naturalKey = spec.naturalKey;
+        if (naturalKey == null) continue;
+
+        final indexes = await _uniqueIndexColumns(db, spec.name);
+        // orderedEquals, not the bare list: Dart lists compare by identity, so
+        // `contains(naturalKey)` would never match an equal-but-distinct list.
+        expect(
+          indexes,
+          contains(orderedEquals(naturalKey)),
+          reason: '${spec.name} needs UNIQUE (${naturalKey.join(', ')})',
+        );
+      }
+    });
+
+    test('a duplicate natural key is refused', () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      final habitId = await fixture.insert('habits', {
+        'name': 'Read',
+        'schedule_days': '1234567',
+        'start_date': '2026-01-01',
+        'shields_available': 0,
+        'archived': 0,
+      });
+
+      await fixture.insert('habit_completions', {
+        'habit_id': habitId,
+        'date': '2026-03-03',
+        'recorded_at': 0,
+      });
+
+      expect(
+        () => fixture.insert('habit_completions', {
+          'habit_id': habitId,
+          'date': '2026-03-03',
+          'recorded_at': 0,
+        }),
+        throwsA(isA<SqliteException>()),
+      );
+    });
+  });
+
+  group('indexes', () {
+    test('every foreign key column is indexed', () async {
+      // SQLite does not index foreign keys automatically, unlike most
+      // databases. Without these, every RESTRICT check and every subtree walk
+      // is a full table scan, so tombstoning a project would cost the size of
+      // the tasks table rather than the size of the project.
+      for (final edge in dependencyGraph) {
+        final indexed = await _indexedColumns(db, edge.child);
+        expect(
+          indexed.any((cols) => cols.first == edge.childColumn),
+          isTrue,
+          reason: '${edge.child}.${edge.childColumn} is a foreign key with no '
+              'index, so checking it scans the whole table',
+        );
+      }
+    });
+
+    test('deleted_at is indexed on every replicating table', () async {
+      // Filtered on every read of every replicating table.
+      for (final spec in schemaTables) {
+        if (!spec.replicates) continue;
+        final indexed = await _indexedColumns(db, spec.name);
+        expect(
+          indexed.any((cols) => cols.contains('deleted_at')),
+          isTrue,
+          reason: spec.name,
+        );
+      }
+    });
+  });
+
+  group('money columns', () {
+    test('no money column is stored as REAL', () async {
+      // A float balance drifts, and a drifting balance stops matching the
+      // transactions that produced it. Money is integer minor units everywhere.
+      for (final table in ['accounts', 'transactions', 'transfers']) {
+        final rows = await db.customSelect('PRAGMA table_info($table)').get();
+        for (final row in rows) {
+          final name = row.read<String>('name');
+          if (!name.contains('minor') && !name.contains('balance')) continue;
+          expect(
+            row.read<String>('type').toUpperCase(),
+            'INTEGER',
+            reason: '$table.$name holds money and must be an integer',
+          );
+        }
+      }
+    });
+
+    test('the money tables carry the correction and void columns', () async {
+      // Section 6.1. Edit is a correction, Delete is a void, and neither
+      // mutates a money-bearing field.
+      for (final table in ['transactions', 'transfers']) {
+        final columns = await _columnNames(db, table);
+        expect(
+          columns,
+          containsAll(<String>[
+            'supersedes_id',
+            'superseded_by_id',
+            'reverses_id',
+            'voided_at',
+            'void_reason',
+          ]),
+          reason: table,
+        );
+      }
+    });
+
+    test('voided_at is separate from deleted_at', () async {
+      // They mean different things and are never conflated: deleted_at means
+      // gone and will be purged; voided_at means this fact does not count but
+      // the record of it does, because reconciling against a bank statement
+      // months later needs to see what was voided and when.
+      final columns = await _columnNames(db, 'transactions');
+      expect(columns, contains('voided_at'));
+      expect(columns, contains('deleted_at'));
+    });
+  });
+
+  group('purge order', () {
+    test('every child precedes its parent', () async {
+      final order = purgeOrder();
+      for (final edge in dependencyGraph) {
+        expect(
+          order.indexOf(edge.child),
+          lessThan(order.indexOf(edge.parent)),
+          reason: '${edge.child} must be purged before ${edge.parent}',
+        );
+      }
+    });
+
+    test('covers every table exactly once', () {
+      final order = purgeOrder();
+      expect(order.toSet(), hasLength(order.length));
+      expect(order.toSet(), schemaTables.map((s) => s.name).toSet());
+    });
+
+    test('a subtree walk is deepest first', () {
+      final order = tombstoneOrderFrom('areas');
+      expect(order.last, 'areas');
+      expect(order.indexOf('subtasks'), lessThan(order.indexOf('tasks')));
+      expect(order.indexOf('tasks'), lessThan(order.indexOf('projects')));
+      expect(order.indexOf('projects'), lessThan(order.indexOf('areas')));
+    });
+
+    test('a table reachable by two parents appears once', () {
+      // task_tags hangs off both tasks and tags.
+      final order = tombstoneOrderFrom('tasks');
+      expect(order.where((t) => t == 'task_tags'), hasLength(1));
+    });
+  });
+}
+
+// ─── SQLite introspection helpers ─────────────────────────────────────────
+
+Future<List<String>> _tableNames(TaskFlowDatabase db) async {
+  final rows = await db
+      .customSelect(
+        "SELECT name FROM sqlite_master WHERE type = 'table' "
+        "AND name NOT LIKE 'sqlite_%'",
+      )
+      .get();
+  return [for (final row in rows) row.read<String>('name')]..sort();
+}
+
+Future<List<String>> _columnNames(TaskFlowDatabase db, String table) async {
+  final rows = await db.customSelect('PRAGMA table_info($table)').get();
+  return [for (final row in rows) row.read<String>('name')];
+}
+
+Future<List<Map<String, Object?>>> _foreignKeys(
+  TaskFlowDatabase db,
+  String table,
+) async {
+  final rows = await db.customSelect('PRAGMA foreign_key_list($table)').get();
+  return [
+    for (final row in rows)
+      {
+        'table': row.read<String>('table'),
+        'from': row.read<String>('from'),
+        'on_delete': row.read<String>('on_delete'),
+      },
+  ];
+}
+
+Future<String> _createSql(TaskFlowDatabase db, String table) async {
+  final row = await db.customSelect(
+    "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?",
+    variables: [Variable<String>(table)],
+  ).getSingle();
+  return row.read<String>('sql');
+}
+
+/// The column lists of every index on [table], unique ones only.
+Future<List<List<String>>> _uniqueIndexColumns(
+  TaskFlowDatabase db,
+  String table,
+) async {
+  final result = <List<String>>[];
+  final indexes = await db.customSelect('PRAGMA index_list($table)').get();
+  for (final index in indexes) {
+    if (index.read<int>('unique') != 1) continue;
+    final name = index.read<String>('name');
+    final info = await db.customSelect('PRAGMA index_info("$name")').get();
+    result.add([for (final row in info) row.read<String>('name')]);
+  }
+  return result;
+}
+
+/// The column lists of every index on [table], unique or not.
+Future<List<List<String>>> _indexedColumns(
+  TaskFlowDatabase db,
+  String table,
+) async {
+  final result = <List<String>>[];
+  final indexes = await db.customSelect('PRAGMA index_list($table)').get();
+  for (final index in indexes) {
+    final name = index.read<String>('name');
+    final info = await db.customSelect('PRAGMA index_info("$name")').get();
+    result.add([for (final row in info) row.read<String>('name')]);
+  }
+  return result;
+}

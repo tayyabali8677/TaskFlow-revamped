@@ -1,0 +1,16 @@
+/// TaskFlow data layer.
+///
+/// Everything that touches SQLite lives here. Feature code never sees a Drift
+/// type, never stamps a clock, and never filters a tombstone by hand: those are
+/// repository concerns, enforced here and verified by tests, because a rule
+/// that depends on every feature author remembering it is not a rule.
+library tf_data;
+
+// The generated row and companion classes come with it: repositories need
+// them, and hiding them would only push callers into raw SQL.
+export 'src/database.dart';
+export 'src/registry/table_registry.dart';
+export 'src/repository/sync_context.dart';
+export 'src/repository/tombstones.dart';
+export 'src/tables/converters.dart';
+export 'src/tables/tables.dart';

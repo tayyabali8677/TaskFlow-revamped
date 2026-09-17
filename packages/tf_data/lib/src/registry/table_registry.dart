@@ -1,0 +1,328 @@
+/// The declared shape of the schema, implementing
+/// `docs/specs/04-SYNC-READINESS.md` sections 5.3 and 6.
+///
+/// Two things are declared here that cannot be read off the table definitions:
+/// which conflict class each table belongs to, and which parent-child edges
+/// propagate a tombstone.
+///
+/// **Declared, not discovered.** Drift knows the foreign keys, so a subtree
+/// walk could in principle be derived from them. It deliberately is not,
+/// because the foreign keys cannot say whether an edge *should* cascade a
+/// tombstone. Deleting a project should tombstone its tasks; deleting an
+/// account must refuse while transactions still point at it, even though both
+/// are foreign keys pointing the same direction. Only a person can decide that,
+/// so a person writes it down and a test checks nothing was forgotten.
+///
+/// The coverage tests over this file are what keep the strategy honest. Without
+/// them, table forty-one gets added in Phase 6 with no class, nobody notices,
+/// and the whole design has quietly lapsed years before anyone tries to sync.
+library;
+
+import 'package:tf_domain/tf_domain.dart';
+
+/// One table's declaration.
+final class TableSpec {
+  const TableSpec(this.name, this.syncClass, {this.naturalKey});
+
+  /// The SQL table name, exactly as it appears in the generated schema.
+  final String name;
+
+  /// Which conflict class resolves this table's rows.
+  final SyncClass syncClass;
+
+  /// The columns forming this table's natural uniqueness key, if it has one.
+  ///
+  /// Present exactly when the table's ids are derived rather than generated.
+  /// The unique constraint and the primary key then agree by construction.
+  final List<String>? naturalKey;
+
+  /// Whether rows here need the four tracking columns and a tombstone.
+  bool get replicates => syncClass.replicates;
+
+  @override
+  String toString() => '$name (${syncClass.name})';
+}
+
+/// One parent-child relationship.
+final class DependencyEdge {
+  const DependencyEdge({
+    required this.parent,
+    required this.child,
+    required this.childColumn,
+    required this.cascadesTombstone,
+  });
+
+  /// The table being deleted.
+  final String parent;
+
+  /// The table holding the reference.
+  final String child;
+
+  /// The referencing column on [child].
+  final String childColumn;
+
+  /// Whether tombstoning a [parent] row must also tombstone the [child] rows
+  /// that point at it.
+  ///
+  /// False means the relationship is restrict-by-policy: the delete is refused
+  /// while children exist, and the user reassigns them first. Deleting an
+  /// account does not delete its transactions; it is refused, because the
+  /// money really moved and erasing the record of it is never what was meant.
+  final bool cascadesTombstone;
+
+  @override
+  String toString() => '$parent -> $child.$childColumn'
+      '${cascadesTombstone ? '' : ' (restrict)'}';
+}
+
+/// Every table in schema v1, with its class.
+///
+/// A table missing from this list fails `table_registry_test.dart`, which
+/// compares it against the tables Drift actually generated.
+const List<TableSpec> schemaTables = [
+  // Local-only. Never leaves this install, so it needs no tracking columns and
+  // its children may cascade physically.
+  TableSpec('device', SyncClass.localOnly),
+  TableSpec('device_preferences', SyncClass.localOnly),
+
+  // Class 1: mutable records, resolved per field.
+  TableSpec('areas', SyncClass.fieldLevelLww),
+  TableSpec('projects', SyncClass.fieldLevelLww),
+  TableSpec('tasks', SyncClass.fieldLevelLww),
+  TableSpec('subtasks', SyncClass.fieldLevelLww),
+  TableSpec('tags', SyncClass.fieldLevelLww),
+  TableSpec('habits', SyncClass.fieldLevelLww),
+  TableSpec('recurrence_rules', SyncClass.fieldLevelLww),
+  TableSpec('accounts', SyncClass.fieldLevelLww),
+  TableSpec('finance_categories', SyncClass.fieldLevelLww),
+  TableSpec(
+    'recurrence_overrides',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['rule_id', 'occurrence_date'],
+  ),
+
+  // Class 5: membership rows, each with its own id, clock and tombstone.
+  TableSpec('task_tags', SyncClass.setMembership),
+
+  // Class 2: append-only facts, merged by union.
+  TableSpec(
+    'habit_completions',
+    SyncClass.appendOnly,
+    naturalKey: ['habit_id', 'date'],
+  ),
+  TableSpec(
+    'habit_skips',
+    SyncClass.appendOnly,
+    naturalKey: ['habit_id', 'date'],
+  ),
+  TableSpec('transactions', SyncClass.appendOnly),
+  TableSpec('transfers', SyncClass.appendOnly),
+];
+
+/// Every parent-child edge in schema v1.
+///
+/// A table with a foreign key but no edge here fails
+/// `table_registry_test.dart`. That check is what stops a new child table from
+/// being silently left out of its parent's subtree walk, which would produce
+/// exactly the orphan state tombstoning exists to prevent.
+const List<DependencyEdge> dependencyGraph = [
+  // Deleting an area deletes what it contains, all the way down.
+  DependencyEdge(
+    parent: 'areas',
+    child: 'projects',
+    childColumn: 'area_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'projects',
+    child: 'tasks',
+    childColumn: 'project_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'subtasks',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'task_tags',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'recurrence_rules',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'recurrence_rules',
+    child: 'recurrence_overrides',
+    childColumn: 'rule_id',
+    cascadesTombstone: true,
+  ),
+
+  // Deleting a tag removes its memberships, but never the tasks carrying it.
+  DependencyEdge(
+    parent: 'tags',
+    child: 'task_tags',
+    childColumn: 'tag_id',
+    cascadesTombstone: true,
+  ),
+
+  // Deleting a habit takes its history with it. The completions are meaningless
+  // without the habit they belong to.
+  DependencyEdge(
+    parent: 'habits',
+    child: 'habit_completions',
+    childColumn: 'habit_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'habits',
+    child: 'habit_skips',
+    childColumn: 'habit_id',
+    cascadesTombstone: true,
+  ),
+
+  // Restrict-by-policy. Money that moved really moved, so deleting the account
+  // it moved through is refused rather than quietly erasing the record.
+  DependencyEdge(
+    parent: 'accounts',
+    child: 'transactions',
+    childColumn: 'account_id',
+    cascadesTombstone: false,
+  ),
+  DependencyEdge(
+    parent: 'accounts',
+    child: 'transfers',
+    childColumn: 'from_account_id',
+    cascadesTombstone: false,
+  ),
+  DependencyEdge(
+    parent: 'accounts',
+    child: 'transfers',
+    childColumn: 'to_account_id',
+    cascadesTombstone: false,
+  ),
+  DependencyEdge(
+    parent: 'accounts',
+    child: 'transfers',
+    childColumn: 'fee_account_id',
+    cascadesTombstone: false,
+  ),
+  DependencyEdge(
+    parent: 'finance_categories',
+    child: 'transactions',
+    childColumn: 'category_id',
+    cascadesTombstone: false,
+  ),
+
+  // Local-only, so this is the one edge where a physical cascade is correct.
+  DependencyEdge(
+    parent: 'device',
+    child: 'device_preferences',
+    childColumn: 'device_id',
+    cascadesTombstone: true,
+  ),
+];
+
+/// Looks up a table's declaration.
+///
+/// Throws for an unregistered table rather than assuming a default. A default
+/// would let an unclassified table reach production looking fine.
+TableSpec specFor(String tableName) {
+  for (final spec in schemaTables) {
+    if (spec.name == tableName) return spec;
+  }
+  throw StateError(
+    'Table "$tableName" has no sync class. Every table must be assigned one in '
+    'schemaTables. See docs/specs/04-SYNC-READINESS.md section 6.',
+  );
+}
+
+/// The edges whose children must be tombstoned when a [parent] row is deleted.
+List<DependencyEdge> cascadingChildrenOf(String parent) => dependencyGraph
+    .where((e) => e.parent == parent && e.cascadesTombstone)
+    .toList(growable: false);
+
+/// The edges that must be empty before a [parent] row can be deleted.
+List<DependencyEdge> restrictingChildrenOf(String parent) => dependencyGraph
+    .where((e) => e.parent == parent && !e.cascadesTombstone)
+    .toList(growable: false);
+
+/// Every table reachable from [root] by cascading edges, deepest first.
+///
+/// Deepest first is what garbage collection needs: purging a descendant before
+/// its ancestor never violates a foreign key, whereas the reverse always does.
+/// Tombstoning does not care about order, because it writes one transaction,
+/// but sharing the traversal keeps the two from disagreeing about what the
+/// subtree contains.
+///
+/// Throws on a cycle rather than looping forever. A cycle in the deletion graph
+/// means the schema has a structure nobody intended.
+List<String> tombstoneOrderFrom(String root) {
+  final ordered = <String>[];
+  final visiting = <String>{};
+
+  void visit(String table, List<String> path) {
+    if (visiting.contains(table)) {
+      throw StateError(
+        'Cycle in the tombstone graph: ${[...path, table].join(' -> ')}. '
+        'A deletion that can reach itself has no well-defined subtree.',
+      );
+    }
+    visiting.add(table);
+    for (final edge in cascadingChildrenOf(table)) {
+      visit(edge.child, [...path, table]);
+    }
+    visiting.remove(table);
+    // Post-order: a table is appended only after everything below it, and only
+    // once, even when two parents reach it (task_tags has two).
+    if (!ordered.contains(table)) ordered.add(table);
+  }
+
+  visit(root, const []);
+  return List.unmodifiable(ordered);
+}
+
+/// Every table, ordered so that a child always precedes its parent.
+///
+/// This is the order garbage collection must purge in. Purging a parent first
+/// leaves its children pointing at a row that no longer exists, which
+/// `ON DELETE RESTRICT` correctly refuses, so the wrong order does not corrupt
+/// anything — it just fails. Getting it right means GC never has to retry.
+///
+/// Ordering uses **every** edge, not only the cascading ones: a foreign key
+/// restricts regardless of whether a tombstone propagates along it, so
+/// transactions must be purged before the account they reference even though
+/// deleting that account would have been refused outright.
+List<String> purgeOrder() {
+  final ordered = <String>[];
+  final visiting = <String>{};
+
+  void visit(String table, List<String> path) {
+    if (ordered.contains(table)) return;
+    if (visiting.contains(table)) {
+      throw StateError(
+        'Cycle in the foreign key graph: ${[...path, table].join(' -> ')}. '
+        'No purge order exists that satisfies every constraint.',
+      );
+    }
+    visiting.add(table);
+    for (final edge in dependencyGraph) {
+      if (edge.parent == table && edge.child != table) {
+        visit(edge.child, [...path, table]);
+      }
+    }
+    visiting.remove(table);
+    if (!ordered.contains(table)) ordered.add(table);
+  }
+
+  for (final spec in schemaTables) {
+    visit(spec.name, const []);
+  }
+  return List.unmodifiable(ordered);
+}

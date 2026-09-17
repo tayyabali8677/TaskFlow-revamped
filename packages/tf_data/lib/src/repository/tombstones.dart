@@ -1,0 +1,335 @@
+/// Soft deletion and tombstone garbage collection, implementing
+/// `docs/specs/04-SYNC-READINESS.md` section 5.3.
+///
+/// **User-facing deletion is always soft. Physical deletion is reserved for
+/// garbage collection.** These are two different operations and this file is
+/// the only place either of them happens.
+///
+/// The reason is the point where the relational design and the sync design
+/// collide. `ON DELETE CASCADE` would remove child rows without leaving
+/// tombstones: device A deletes a project, SQLite erases its forty tasks, and
+/// nothing records that they were deleted. Device B never learns, and on the
+/// next merge those forty tasks come back as orphans pointing at a project that
+/// no longer exists. So the schema declares every synchronisable child
+/// `RESTRICT`, and the subtree is tombstoned here instead.
+library;
+
+import 'package:drift/drift.dart';
+
+import '../database.dart';
+import '../registry/table_registry.dart';
+import 'sync_context.dart';
+
+/// What a delete would affect, or did.
+final class SubtreeCounts {
+  const SubtreeCounts(this.byTable);
+
+  /// Live rows per table, keyed by table name. Tables with none are omitted.
+  final Map<String, int> byTable;
+
+  int get total => byTable.values.fold(0, (a, b) => a + b);
+
+  bool get isEmpty => total == 0;
+
+  @override
+  String toString() =>
+      byTable.entries.map((e) => '${e.value} ${e.key}').join(', ');
+}
+
+/// Raised when a delete is refused because rows still reference the target.
+///
+/// This is the restrict-by-policy path: deleting an account that still has
+/// transactions is not a cascade decision, it is a refusal. The money really
+/// moved, and quietly erasing the record of it is never what was meant. The
+/// user reassigns first.
+final class DeleteRestrictedException implements Exception {
+  const DeleteRestrictedException({
+    required this.table,
+    required this.id,
+    required this.blockedBy,
+  });
+
+  final String table;
+  final String id;
+
+  /// Live referencing rows per table.
+  final Map<String, int> blockedBy;
+
+  @override
+  String toString() {
+    final detail =
+        blockedBy.entries.map((e) => '${e.value} in ${e.key}').join(', ');
+    return 'Cannot delete $table $id: still referenced by $detail. '
+        'Reassign or delete those first.';
+  }
+}
+
+/// Soft deletion of a row and everything beneath it.
+final class TombstoneService {
+  TombstoneService(this._db, this._sync);
+
+  final TaskFlowDatabase _db;
+  final SyncContext _sync;
+
+  /// How long a tombstone is kept before it may be purged.
+  ///
+  /// Ninety days is comfortably longer than any realistic offline gap. Purging
+  /// early is the failure that matters: a device that has been away longer than
+  /// the window never hears about the delete, so the row resurrects. Erring
+  /// long costs a few kilobytes.
+  static const Duration retention = Duration(days: 90);
+
+  /// Counts the live rows a delete of [table]/[id] would tombstone.
+  ///
+  /// The destructive-confirm dialog shows these numbers, and it shows them
+  /// because they come from this same walk. A dialog that says "40 tasks" while
+  /// the delete touches a different set is worse than one that says nothing.
+  Future<SubtreeCounts> subtreeCounts(String table, String id) async {
+    final counts = <String, int>{};
+    await _collect(table, {id}, counts, null);
+    return SubtreeCounts(Map.unmodifiable(counts));
+  }
+
+  /// Soft-deletes [table]/[id] and every declared descendant, in one
+  /// transaction.
+  ///
+  /// Throws [DeleteRestrictedException] if any restrict-by-policy child still
+  /// has live rows, before writing anything.
+  ///
+  /// The whole subtree shares **one** clock reading. That is what section 5.3.5
+  /// calls causal coherence: if the parent and its children carried different
+  /// readings, a merge could order a remote edit of a child between them and
+  /// revive that child under a dead parent. One reading makes the deletion a
+  /// single indivisible event in causal time, exactly as it is in wall time.
+  Future<SubtreeCounts> softDelete(String table, String id) async {
+    final spec = specFor(table);
+    if (!spec.replicates) {
+      throw ArgumentError.value(
+        table,
+        'table',
+        'is local-only, so it has no tombstone. Delete it physically: nothing '
+            'replicates, so nothing can be lost',
+      );
+    }
+
+    // One stamp for the entire subtree, taken before the transaction so every
+    // row written below carries the identical causal position.
+    final stamp = _sync.stamp();
+
+    return _db.transaction(() async {
+      await _assertNotRestricted(table, id);
+
+      final counts = <String, int>{};
+      await _collect(table, {id}, counts, stamp);
+      return SubtreeCounts(Map.unmodifiable(counts));
+    });
+  }
+
+  /// Refuses the delete if a restrict-by-policy child still has live rows.
+  ///
+  /// Checked up front and inside the transaction, so the answer cannot change
+  /// between the check and the write.
+  Future<void> _assertNotRestricted(String table, String id) async {
+    final blocked = <String, int>{};
+    for (final edge in restrictingChildrenOf(table)) {
+      final count = await _countLive(edge, {id});
+      if (count > 0) {
+        blocked[edge.child] = (blocked[edge.child] ?? 0) + count;
+      }
+    }
+    if (blocked.isNotEmpty) {
+      throw DeleteRestrictedException(
+        table: table,
+        id: id,
+        blockedBy: Map.unmodifiable(blocked),
+      );
+    }
+  }
+
+  /// Walks the cascading subtree, counting rows and optionally tombstoning
+  /// them.
+  ///
+  /// [stamp] null means count only. Sharing one traversal between the dialog's
+  /// count and the actual delete is deliberate: two traversals would eventually
+  /// disagree.
+  Future<void> _collect(
+    String table,
+    Set<String> ids,
+    Map<String, int> counts,
+    Stamp? stamp,
+  ) async {
+    if (ids.isEmpty) return;
+
+    final spec = specFor(table);
+    if (!spec.replicates) return;
+
+    // Recurse first so descendants are collected before this level is marked,
+    // because marking a parent would otherwise hide it from the live filter
+    // the child lookup uses.
+    for (final edge in cascadingChildrenOf(table)) {
+      final childIds = await _liveChildIds(edge, ids);
+      await _collect(edge.child, childIds, counts, stamp);
+    }
+
+    final affected = await _markOrCount(table, ids, stamp);
+    if (affected > 0) {
+      counts[table] = (counts[table] ?? 0) + affected;
+    }
+  }
+
+  /// The live children of [ids] along [edge].
+  Future<Set<String>> _liveChildIds(
+    DependencyEdge edge,
+    Set<String> ids,
+  ) async {
+    final rows = await _db.customSelect(
+      'SELECT id FROM ${edge.child} '
+      'WHERE ${edge.childColumn} IN ${_placeholders(ids.length)} '
+      'AND deleted_at IS NULL',
+      variables: [for (final id in ids) Variable<String>(id)],
+    ).get();
+    return {for (final row in rows) row.read<String>('id')};
+  }
+
+  Future<int> _countLive(DependencyEdge edge, Set<String> ids) async {
+    final row = await _db.customSelect(
+      'SELECT COUNT(*) AS n FROM ${edge.child} '
+      'WHERE ${edge.childColumn} IN ${_placeholders(ids.length)} '
+      'AND deleted_at IS NULL',
+      variables: [for (final id in ids) Variable<String>(id)],
+    ).getSingle();
+    return row.read<int>('n');
+  }
+
+  /// Marks [ids] in [table] as deleted, or counts them when [stamp] is null.
+  ///
+  /// Only rows that are still live are touched, so deleting an already-deleted
+  /// row is a no-op rather than a second tombstone with a newer clock. A second
+  /// tombstone would move the row's causal position forward for no reason and
+  /// could win against a legitimate concurrent edit.
+  Future<int> _markOrCount(String table, Set<String> ids, Stamp? stamp) async {
+    final where = 'id IN ${_placeholders(ids.length)} AND deleted_at IS NULL';
+    final idVars = [for (final id in ids) Variable<String>(id)];
+
+    if (stamp == null) {
+      final row = await _db
+          .customSelect(
+            'SELECT COUNT(*) AS n FROM $table WHERE $where',
+            variables: idVars,
+          )
+          .getSingle();
+      return row.read<int>('n');
+    }
+
+    return _db.customUpdate(
+      'UPDATE $table SET deleted_at = ?, hlc = ?, updated_at = ?, '
+      'last_device_id = ? WHERE $where',
+      variables: [
+        Variable<int>(stamp.updatedAt),
+        Variable<String>(stamp.hlcSql),
+        Variable<int>(stamp.updatedAt),
+        Variable<String>(stamp.deviceSql),
+        ...idVars,
+      ],
+      updates: {},
+    );
+  }
+}
+
+/// Physical deletion of expired tombstones. The only place rows are really
+/// removed.
+final class TombstoneCollector {
+  TombstoneCollector(this._db);
+
+  final TaskFlowDatabase _db;
+
+  /// Purges tombstones older than [retention], counting rows removed per table.
+  ///
+  /// Runs as a maintenance job with its own transaction, never during a user
+  /// interaction, and is surfaced on the database health screen as a statistic
+  /// rather than as a delete the user performs.
+  ///
+  /// Two rules govern eligibility:
+  ///
+  /// * The tombstone must be older than the retention window. By then the
+  ///   deletion has replicated, so purging cannot cause a resurrection.
+  /// * Nothing live may still reference the row. A parent whose child is
+  ///   somehow still alive stays, because removing it would orphan the child.
+  ///
+  /// Tables are purged children-first so no foreign key is violated on the way.
+  Future<Map<String, int>> purge({
+    Duration retention = TombstoneService.retention,
+    DateTime? now,
+  }) async {
+    final cutoff = (now ?? DateTime.now()).millisecondsSinceEpoch -
+        retention.inMilliseconds;
+    final removed = <String, int>{};
+
+    await _db.transaction(() async {
+      // Foreign keys are enforced at commit rather than per statement for the
+      // duration of this transaction. The money tables reference themselves
+      // through their correction chains, so an intermediate state during the
+      // purge can legitimately violate a constraint that the final state does
+      // not. Deferring checks the end result, which is the thing that matters,
+      // and still refuses to commit an inconsistent database.
+      await _db.customStatement('PRAGMA defer_foreign_keys = ON');
+
+      for (final table in purgeOrder()) {
+        final spec = specFor(table);
+        if (!spec.replicates) continue;
+
+        final guards = <String>[];
+        for (final edge in dependencyGraph) {
+          if (edge.parent != table) continue;
+          // A row is only purgeable once nothing at all still points at it,
+          // tombstoned or not. Descendants are purged earlier in this same
+          // transaction, so by the time we reach a parent its subtree is gone.
+          guards.add(
+            'NOT EXISTS (SELECT 1 FROM ${edge.child} c '
+            'WHERE c.${edge.childColumn} = $table.id)',
+          );
+        }
+
+        final where = [
+          'deleted_at IS NOT NULL',
+          'deleted_at < ?',
+          ...guards,
+        ].join(' AND ');
+
+        final count = await _db.customUpdate(
+          'DELETE FROM $table WHERE $where',
+          variables: [Variable<int>(cutoff)],
+          updates: {},
+        );
+        if (count > 0) removed[table] = count;
+      }
+    });
+
+    return Map.unmodifiable(removed);
+  }
+
+  /// How many tombstones exist per table, for the database health screen.
+  Future<Map<String, int>> tombstoneCounts() async {
+    final counts = <String, int>{};
+    for (final spec in schemaTables) {
+      if (!spec.replicates) continue;
+      final row = await _db
+          .customSelect(
+            'SELECT COUNT(*) AS n FROM ${spec.name} WHERE deleted_at IS NOT NULL',
+          )
+          .getSingle();
+      final n = row.read<int>('n');
+      if (n > 0) counts[spec.name] = n;
+    }
+    return Map.unmodifiable(counts);
+  }
+}
+
+/// `(?, ?, ?)` for [count] bound variables.
+///
+/// The table and column names interpolated into the SQL in this file all come
+/// from the const [schemaTables] and [dependencyGraph], never from user input
+/// or row data. Every value, by contrast, is bound. That split is deliberate:
+/// SQLite cannot parameterise an identifier, so the only safe source for one is
+/// a compile-time constant.
+String _placeholders(int count) => '(${List.filled(count, '?').join(', ')})';

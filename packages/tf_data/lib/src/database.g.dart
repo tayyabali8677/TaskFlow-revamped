@@ -1,0 +1,9830 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'database.dart';
+
+// ignore_for_file: type=lint
+class $DeviceTable extends Device with TableInfo<$DeviceTable, DeviceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DeviceTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+      'label', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _platformMeta =
+      const VerificationMeta('platform');
+  @override
+  late final GeneratedColumn<String> platform = GeneratedColumn<String>(
+      'platform', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, label, platform, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'device';
+  @override
+  VerificationContext validateIntegrity(Insertable<DeviceRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+          _labelMeta, label.isAcceptableOrUnknown(data['label']!, _labelMeta));
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('platform')) {
+      context.handle(_platformMeta,
+          platform.isAcceptableOrUnknown(data['platform']!, _platformMeta));
+    } else if (isInserting) {
+      context.missing(_platformMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DeviceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DeviceRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      label: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}label'])!,
+      platform: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}platform'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $DeviceTable createAlias(String alias) {
+    return $DeviceTable(attachedDatabase, alias);
+  }
+}
+
+class DeviceRow extends DataClass implements Insertable<DeviceRow> {
+  final String id;
+
+  /// User-visible name, for a future sync screen.
+  final String label;
+
+  /// `windows` or `android`.
+  final String platform;
+  final int createdAt;
+  const DeviceRow(
+      {required this.id,
+      required this.label,
+      required this.platform,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['label'] = Variable<String>(label);
+    map['platform'] = Variable<String>(platform);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  DeviceCompanion toCompanion(bool nullToAbsent) {
+    return DeviceCompanion(
+      id: Value(id),
+      label: Value(label),
+      platform: Value(platform),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory DeviceRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DeviceRow(
+      id: serializer.fromJson<String>(json['id']),
+      label: serializer.fromJson<String>(json['label']),
+      platform: serializer.fromJson<String>(json['platform']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'label': serializer.toJson<String>(label),
+      'platform': serializer.toJson<String>(platform),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  DeviceRow copyWith(
+          {String? id, String? label, String? platform, int? createdAt}) =>
+      DeviceRow(
+        id: id ?? this.id,
+        label: label ?? this.label,
+        platform: platform ?? this.platform,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  DeviceRow copyWithCompanion(DeviceCompanion data) {
+    return DeviceRow(
+      id: data.id.present ? data.id.value : this.id,
+      label: data.label.present ? data.label.value : this.label,
+      platform: data.platform.present ? data.platform.value : this.platform,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeviceRow(')
+          ..write('id: $id, ')
+          ..write('label: $label, ')
+          ..write('platform: $platform, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, label, platform, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DeviceRow &&
+          other.id == this.id &&
+          other.label == this.label &&
+          other.platform == this.platform &&
+          other.createdAt == this.createdAt);
+}
+
+class DeviceCompanion extends UpdateCompanion<DeviceRow> {
+  final Value<String> id;
+  final Value<String> label;
+  final Value<String> platform;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const DeviceCompanion({
+    this.id = const Value.absent(),
+    this.label = const Value.absent(),
+    this.platform = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DeviceCompanion.insert({
+    required String id,
+    required String label,
+    required String platform,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        label = Value(label),
+        platform = Value(platform),
+        createdAt = Value(createdAt);
+  static Insertable<DeviceRow> custom({
+    Expression<String>? id,
+    Expression<String>? label,
+    Expression<String>? platform,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (label != null) 'label': label,
+      if (platform != null) 'platform': platform,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DeviceCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? label,
+      Value<String>? platform,
+      Value<int>? createdAt,
+      Value<int>? rowid}) {
+    return DeviceCompanion(
+      id: id ?? this.id,
+      label: label ?? this.label,
+      platform: platform ?? this.platform,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (platform.present) {
+      map['platform'] = Variable<String>(platform.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeviceCompanion(')
+          ..write('id: $id, ')
+          ..write('label: $label, ')
+          ..write('platform: $platform, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DevicePreferencesTable extends DevicePreferences
+    with TableInfo<$DevicePreferencesTable, DevicePreferenceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DevicePreferencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deviceIdMeta =
+      const VerificationMeta('deviceId');
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+      'device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES device(id) ON DELETE CASCADE');
+  static const VerificationMeta _preferenceKeyMeta =
+      const VerificationMeta('preferenceKey');
+  @override
+  late final GeneratedColumn<String> preferenceKey = GeneratedColumn<String>(
+      'preference_key', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _preferenceValueMeta =
+      const VerificationMeta('preferenceValue');
+  @override
+  late final GeneratedColumn<String> preferenceValue = GeneratedColumn<String>(
+      'preference_value', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, deviceId, preferenceKey, preferenceValue];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'device_preferences';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<DevicePreferenceRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(_deviceIdMeta,
+          deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('preference_key')) {
+      context.handle(
+          _preferenceKeyMeta,
+          preferenceKey.isAcceptableOrUnknown(
+              data['preference_key']!, _preferenceKeyMeta));
+    } else if (isInserting) {
+      context.missing(_preferenceKeyMeta);
+    }
+    if (data.containsKey('preference_value')) {
+      context.handle(
+          _preferenceValueMeta,
+          preferenceValue.isAcceptableOrUnknown(
+              data['preference_value']!, _preferenceValueMeta));
+    } else if (isInserting) {
+      context.missing(_preferenceValueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DevicePreferenceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DevicePreferenceRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      deviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}device_id'])!,
+      preferenceKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}preference_key'])!,
+      preferenceValue: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}preference_value'])!,
+    );
+  }
+
+  @override
+  $DevicePreferencesTable createAlias(String alias) {
+    return $DevicePreferencesTable(attachedDatabase, alias);
+  }
+}
+
+class DevicePreferenceRow extends DataClass
+    implements Insertable<DevicePreferenceRow> {
+  final String id;
+  final String deviceId;
+
+  /// Named `preference_key` rather than `key`, which is a keyword in enough
+  /// SQL dialects and tools to be worth avoiding in a column name.
+  final String preferenceKey;
+  final String preferenceValue;
+  const DevicePreferenceRow(
+      {required this.id,
+      required this.deviceId,
+      required this.preferenceKey,
+      required this.preferenceValue});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['device_id'] = Variable<String>(deviceId);
+    map['preference_key'] = Variable<String>(preferenceKey);
+    map['preference_value'] = Variable<String>(preferenceValue);
+    return map;
+  }
+
+  DevicePreferencesCompanion toCompanion(bool nullToAbsent) {
+    return DevicePreferencesCompanion(
+      id: Value(id),
+      deviceId: Value(deviceId),
+      preferenceKey: Value(preferenceKey),
+      preferenceValue: Value(preferenceValue),
+    );
+  }
+
+  factory DevicePreferenceRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DevicePreferenceRow(
+      id: serializer.fromJson<String>(json['id']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      preferenceKey: serializer.fromJson<String>(json['preferenceKey']),
+      preferenceValue: serializer.fromJson<String>(json['preferenceValue']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'preferenceKey': serializer.toJson<String>(preferenceKey),
+      'preferenceValue': serializer.toJson<String>(preferenceValue),
+    };
+  }
+
+  DevicePreferenceRow copyWith(
+          {String? id,
+          String? deviceId,
+          String? preferenceKey,
+          String? preferenceValue}) =>
+      DevicePreferenceRow(
+        id: id ?? this.id,
+        deviceId: deviceId ?? this.deviceId,
+        preferenceKey: preferenceKey ?? this.preferenceKey,
+        preferenceValue: preferenceValue ?? this.preferenceValue,
+      );
+  DevicePreferenceRow copyWithCompanion(DevicePreferencesCompanion data) {
+    return DevicePreferenceRow(
+      id: data.id.present ? data.id.value : this.id,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      preferenceKey: data.preferenceKey.present
+          ? data.preferenceKey.value
+          : this.preferenceKey,
+      preferenceValue: data.preferenceValue.present
+          ? data.preferenceValue.value
+          : this.preferenceValue,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DevicePreferenceRow(')
+          ..write('id: $id, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('preferenceKey: $preferenceKey, ')
+          ..write('preferenceValue: $preferenceValue')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, deviceId, preferenceKey, preferenceValue);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DevicePreferenceRow &&
+          other.id == this.id &&
+          other.deviceId == this.deviceId &&
+          other.preferenceKey == this.preferenceKey &&
+          other.preferenceValue == this.preferenceValue);
+}
+
+class DevicePreferencesCompanion extends UpdateCompanion<DevicePreferenceRow> {
+  final Value<String> id;
+  final Value<String> deviceId;
+  final Value<String> preferenceKey;
+  final Value<String> preferenceValue;
+  final Value<int> rowid;
+  const DevicePreferencesCompanion({
+    this.id = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.preferenceKey = const Value.absent(),
+    this.preferenceValue = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DevicePreferencesCompanion.insert({
+    required String id,
+    required String deviceId,
+    required String preferenceKey,
+    required String preferenceValue,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        deviceId = Value(deviceId),
+        preferenceKey = Value(preferenceKey),
+        preferenceValue = Value(preferenceValue);
+  static Insertable<DevicePreferenceRow> custom({
+    Expression<String>? id,
+    Expression<String>? deviceId,
+    Expression<String>? preferenceKey,
+    Expression<String>? preferenceValue,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (deviceId != null) 'device_id': deviceId,
+      if (preferenceKey != null) 'preference_key': preferenceKey,
+      if (preferenceValue != null) 'preference_value': preferenceValue,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DevicePreferencesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? deviceId,
+      Value<String>? preferenceKey,
+      Value<String>? preferenceValue,
+      Value<int>? rowid}) {
+    return DevicePreferencesCompanion(
+      id: id ?? this.id,
+      deviceId: deviceId ?? this.deviceId,
+      preferenceKey: preferenceKey ?? this.preferenceKey,
+      preferenceValue: preferenceValue ?? this.preferenceValue,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (preferenceKey.present) {
+      map['preference_key'] = Variable<String>(preferenceKey.value);
+    }
+    if (preferenceValue.present) {
+      map['preference_value'] = Variable<String>(preferenceValue.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DevicePreferencesCompanion(')
+          ..write('id: $id, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('preferenceKey: $preferenceKey, ')
+          ..write('preferenceValue: $preferenceValue, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AreasTable extends Areas with TableInfo<$AreasTable, AreaRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AreasTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _colourMeta = const VerificationMeta('colour');
+  @override
+  late final GeneratedColumn<String> colour = GeneratedColumn<String>(
+      'colour', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+      'icon', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _positionMeta =
+      const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+      'position', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _archivedMeta =
+      const VerificationMeta('archived');
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+      'archived', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("archived" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        name,
+        colour,
+        icon,
+        position,
+        archived
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'areas';
+  @override
+  VerificationContext validateIntegrity(Insertable<AreaRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('colour')) {
+      context.handle(_colourMeta,
+          colour.isAcceptableOrUnknown(data['colour']!, _colourMeta));
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+          _iconMeta, icon.isAcceptableOrUnknown(data['icon']!, _iconMeta));
+    }
+    if (data.containsKey('position')) {
+      context.handle(_positionMeta,
+          position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+    }
+    if (data.containsKey('archived')) {
+      context.handle(_archivedMeta,
+          archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AreaRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AreaRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      colour: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}colour']),
+      icon: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}icon']),
+      position: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+      archived: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}archived'])!,
+    );
+  }
+
+  @override
+  $AreasTable createAlias(String alias) {
+    return $AreasTable(attachedDatabase, alias);
+  }
+}
+
+class AreaRow extends DataClass implements Insertable<AreaRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String name;
+  final String? colour;
+  final String? icon;
+  final int position;
+  final bool archived;
+  const AreaRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.name,
+      this.colour,
+      this.icon,
+      required this.position,
+      required this.archived});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || colour != null) {
+      map['colour'] = Variable<String>(colour);
+    }
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
+    map['position'] = Variable<int>(position);
+    map['archived'] = Variable<bool>(archived);
+    return map;
+  }
+
+  AreasCompanion toCompanion(bool nullToAbsent) {
+    return AreasCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      colour:
+          colour == null && nullToAbsent ? const Value.absent() : Value(colour),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+      position: Value(position),
+      archived: Value(archived),
+    );
+  }
+
+  factory AreaRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AreaRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      colour: serializer.fromJson<String?>(json['colour']),
+      icon: serializer.fromJson<String?>(json['icon']),
+      position: serializer.fromJson<int>(json['position']),
+      archived: serializer.fromJson<bool>(json['archived']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'colour': serializer.toJson<String?>(colour),
+      'icon': serializer.toJson<String?>(icon),
+      'position': serializer.toJson<int>(position),
+      'archived': serializer.toJson<bool>(archived),
+    };
+  }
+
+  AreaRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? name,
+          Value<String?> colour = const Value.absent(),
+          Value<String?> icon = const Value.absent(),
+          int? position,
+          bool? archived}) =>
+      AreaRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        name: name ?? this.name,
+        colour: colour.present ? colour.value : this.colour,
+        icon: icon.present ? icon.value : this.icon,
+        position: position ?? this.position,
+        archived: archived ?? this.archived,
+      );
+  AreaRow copyWithCompanion(AreasCompanion data) {
+    return AreaRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      colour: data.colour.present ? data.colour.value : this.colour,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      position: data.position.present ? data.position.value : this.position,
+      archived: data.archived.present ? data.archived.value : this.archived,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AreaRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour, ')
+          ..write('icon: $icon, ')
+          ..write('position: $position, ')
+          ..write('archived: $archived')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
+      name, colour, icon, position, archived);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AreaRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.colour == this.colour &&
+          other.icon == this.icon &&
+          other.position == this.position &&
+          other.archived == this.archived);
+}
+
+class AreasCompanion extends UpdateCompanion<AreaRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> name;
+  final Value<String?> colour;
+  final Value<String?> icon;
+  final Value<int> position;
+  final Value<bool> archived;
+  final Value<int> rowid;
+  const AreasCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.colour = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.position = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AreasCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String name,
+    this.colour = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.position = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        name = Value(name);
+  static Insertable<AreaRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? name,
+    Expression<String>? colour,
+    Expression<String>? icon,
+    Expression<int>? position,
+    Expression<bool>? archived,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (colour != null) 'colour': colour,
+      if (icon != null) 'icon': icon,
+      if (position != null) 'position': position,
+      if (archived != null) 'archived': archived,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AreasCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? name,
+      Value<String?>? colour,
+      Value<String?>? icon,
+      Value<int>? position,
+      Value<bool>? archived,
+      Value<int>? rowid}) {
+    return AreasCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      colour: colour ?? this.colour,
+      icon: icon ?? this.icon,
+      position: position ?? this.position,
+      archived: archived ?? this.archived,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (colour.present) {
+      map['colour'] = Variable<String>(colour.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AreasCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour, ')
+          ..write('icon: $icon, ')
+          ..write('position: $position, ')
+          ..write('archived: $archived, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProjectsTable extends Projects
+    with TableInfo<$ProjectsTable, ProjectRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProjectsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _areaIdMeta = const VerificationMeta('areaId');
+  @override
+  late final GeneratedColumn<String> areaId = GeneratedColumn<String>(
+      'area_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints:
+          'NULL COLLATE BINARY REFERENCES areas(id) ON DELETE RESTRICT');
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _descriptionMeta =
+      const VerificationMeta('description');
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+      'description', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _colourMeta = const VerificationMeta('colour');
+  @override
+  late final GeneratedColumn<String> colour = GeneratedColumn<String>(
+      'colour', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _positionMeta =
+      const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+      'position', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _archivedMeta =
+      const VerificationMeta('archived');
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+      'archived', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("archived" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String> startDate =
+      GeneratedColumn<String>('start_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>($ProjectsTable.$converterstartDaten);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String> dueDate =
+      GeneratedColumn<String>('due_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>($ProjectsTable.$converterdueDaten);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        areaId,
+        name,
+        description,
+        colour,
+        position,
+        archived,
+        startDate,
+        dueDate
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'projects';
+  @override
+  VerificationContext validateIntegrity(Insertable<ProjectRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('area_id')) {
+      context.handle(_areaIdMeta,
+          areaId.isAcceptableOrUnknown(data['area_id']!, _areaIdMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+          _descriptionMeta,
+          description.isAcceptableOrUnknown(
+              data['description']!, _descriptionMeta));
+    }
+    if (data.containsKey('colour')) {
+      context.handle(_colourMeta,
+          colour.isAcceptableOrUnknown(data['colour']!, _colourMeta));
+    }
+    if (data.containsKey('position')) {
+      context.handle(_positionMeta,
+          position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+    }
+    if (data.containsKey('archived')) {
+      context.handle(_archivedMeta,
+          archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProjectRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProjectRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      areaId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}area_id']),
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      description: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}description']),
+      colour: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}colour']),
+      position: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+      archived: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}archived'])!,
+      startDate: $ProjectsTable.$converterstartDaten.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}start_date'])),
+      dueDate: $ProjectsTable.$converterdueDaten.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}due_date'])),
+    );
+  }
+
+  @override
+  $ProjectsTable createAlias(String alias) {
+    return $ProjectsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterstartDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterstartDaten =
+      NullAwareTypeConverter.wrap($converterstartDate);
+  static TypeConverter<LocalDate, String> $converterdueDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterdueDaten =
+      NullAwareTypeConverter.wrap($converterdueDate);
+}
+
+class ProjectRow extends DataClass implements Insertable<ProjectRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+
+  /// Nullable: a project need not belong to an area.
+  final String? areaId;
+  final String name;
+  final String? description;
+  final String? colour;
+  final int position;
+  final bool archived;
+
+  /// Calendar dates, never instants. See [LocalDateConverter].
+  final LocalDate? startDate;
+  final LocalDate? dueDate;
+  const ProjectRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      this.areaId,
+      required this.name,
+      this.description,
+      this.colour,
+      required this.position,
+      required this.archived,
+      this.startDate,
+      this.dueDate});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    if (!nullToAbsent || areaId != null) {
+      map['area_id'] = Variable<String>(areaId);
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    if (!nullToAbsent || colour != null) {
+      map['colour'] = Variable<String>(colour);
+    }
+    map['position'] = Variable<int>(position);
+    map['archived'] = Variable<bool>(archived);
+    if (!nullToAbsent || startDate != null) {
+      map['start_date'] = Variable<String>(
+          $ProjectsTable.$converterstartDaten.toSql(startDate));
+    }
+    if (!nullToAbsent || dueDate != null) {
+      map['due_date'] =
+          Variable<String>($ProjectsTable.$converterdueDaten.toSql(dueDate));
+    }
+    return map;
+  }
+
+  ProjectsCompanion toCompanion(bool nullToAbsent) {
+    return ProjectsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      areaId:
+          areaId == null && nullToAbsent ? const Value.absent() : Value(areaId),
+      name: Value(name),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      colour:
+          colour == null && nullToAbsent ? const Value.absent() : Value(colour),
+      position: Value(position),
+      archived: Value(archived),
+      startDate: startDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startDate),
+      dueDate: dueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueDate),
+    );
+  }
+
+  factory ProjectRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProjectRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      areaId: serializer.fromJson<String?>(json['areaId']),
+      name: serializer.fromJson<String>(json['name']),
+      description: serializer.fromJson<String?>(json['description']),
+      colour: serializer.fromJson<String?>(json['colour']),
+      position: serializer.fromJson<int>(json['position']),
+      archived: serializer.fromJson<bool>(json['archived']),
+      startDate: serializer.fromJson<LocalDate?>(json['startDate']),
+      dueDate: serializer.fromJson<LocalDate?>(json['dueDate']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'areaId': serializer.toJson<String?>(areaId),
+      'name': serializer.toJson<String>(name),
+      'description': serializer.toJson<String?>(description),
+      'colour': serializer.toJson<String?>(colour),
+      'position': serializer.toJson<int>(position),
+      'archived': serializer.toJson<bool>(archived),
+      'startDate': serializer.toJson<LocalDate?>(startDate),
+      'dueDate': serializer.toJson<LocalDate?>(dueDate),
+    };
+  }
+
+  ProjectRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          Value<String?> areaId = const Value.absent(),
+          String? name,
+          Value<String?> description = const Value.absent(),
+          Value<String?> colour = const Value.absent(),
+          int? position,
+          bool? archived,
+          Value<LocalDate?> startDate = const Value.absent(),
+          Value<LocalDate?> dueDate = const Value.absent()}) =>
+      ProjectRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        areaId: areaId.present ? areaId.value : this.areaId,
+        name: name ?? this.name,
+        description: description.present ? description.value : this.description,
+        colour: colour.present ? colour.value : this.colour,
+        position: position ?? this.position,
+        archived: archived ?? this.archived,
+        startDate: startDate.present ? startDate.value : this.startDate,
+        dueDate: dueDate.present ? dueDate.value : this.dueDate,
+      );
+  ProjectRow copyWithCompanion(ProjectsCompanion data) {
+    return ProjectRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      areaId: data.areaId.present ? data.areaId.value : this.areaId,
+      name: data.name.present ? data.name.value : this.name,
+      description:
+          data.description.present ? data.description.value : this.description,
+      colour: data.colour.present ? data.colour.value : this.colour,
+      position: data.position.present ? data.position.value : this.position,
+      archived: data.archived.present ? data.archived.value : this.archived,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProjectRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('areaId: $areaId, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('colour: $colour, ')
+          ..write('position: $position, ')
+          ..write('archived: $archived, ')
+          ..write('startDate: $startDate, ')
+          ..write('dueDate: $dueDate')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      hlc,
+      updatedAt,
+      lastDeviceId,
+      deletedAt,
+      areaId,
+      name,
+      description,
+      colour,
+      position,
+      archived,
+      startDate,
+      dueDate);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProjectRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.areaId == this.areaId &&
+          other.name == this.name &&
+          other.description == this.description &&
+          other.colour == this.colour &&
+          other.position == this.position &&
+          other.archived == this.archived &&
+          other.startDate == this.startDate &&
+          other.dueDate == this.dueDate);
+}
+
+class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String?> areaId;
+  final Value<String> name;
+  final Value<String?> description;
+  final Value<String?> colour;
+  final Value<int> position;
+  final Value<bool> archived;
+  final Value<LocalDate?> startDate;
+  final Value<LocalDate?> dueDate;
+  final Value<int> rowid;
+  const ProjectsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.areaId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.description = const Value.absent(),
+    this.colour = const Value.absent(),
+    this.position = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.dueDate = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProjectsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    this.areaId = const Value.absent(),
+    required String name,
+    this.description = const Value.absent(),
+    this.colour = const Value.absent(),
+    this.position = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.dueDate = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        name = Value(name);
+  static Insertable<ProjectRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? areaId,
+    Expression<String>? name,
+    Expression<String>? description,
+    Expression<String>? colour,
+    Expression<int>? position,
+    Expression<bool>? archived,
+    Expression<String>? startDate,
+    Expression<String>? dueDate,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (areaId != null) 'area_id': areaId,
+      if (name != null) 'name': name,
+      if (description != null) 'description': description,
+      if (colour != null) 'colour': colour,
+      if (position != null) 'position': position,
+      if (archived != null) 'archived': archived,
+      if (startDate != null) 'start_date': startDate,
+      if (dueDate != null) 'due_date': dueDate,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProjectsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String?>? areaId,
+      Value<String>? name,
+      Value<String?>? description,
+      Value<String?>? colour,
+      Value<int>? position,
+      Value<bool>? archived,
+      Value<LocalDate?>? startDate,
+      Value<LocalDate?>? dueDate,
+      Value<int>? rowid}) {
+    return ProjectsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      areaId: areaId ?? this.areaId,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      colour: colour ?? this.colour,
+      position: position ?? this.position,
+      archived: archived ?? this.archived,
+      startDate: startDate ?? this.startDate,
+      dueDate: dueDate ?? this.dueDate,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (areaId.present) {
+      map['area_id'] = Variable<String>(areaId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (colour.present) {
+      map['colour'] = Variable<String>(colour.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(
+          $ProjectsTable.$converterstartDaten.toSql(startDate.value));
+    }
+    if (dueDate.present) {
+      map['due_date'] = Variable<String>(
+          $ProjectsTable.$converterdueDaten.toSql(dueDate.value));
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProjectsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('areaId: $areaId, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('colour: $colour, ')
+          ..write('position: $position, ')
+          ..write('archived: $archived, ')
+          ..write('startDate: $startDate, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TasksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _projectIdMeta =
+      const VerificationMeta('projectId');
+  @override
+  late final GeneratedColumn<String> projectId = GeneratedColumn<String>(
+      'project_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints:
+          'NULL COLLATE BINARY REFERENCES projects(id) ON DELETE RESTRICT');
+  static const VerificationMeta _taskNumberMeta =
+      const VerificationMeta('taskNumber');
+  @override
+  late final GeneratedColumn<String> taskNumber = GeneratedColumn<String>(
+      'task_number', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  late final GeneratedColumnWithTypeConverter<TaskStatus, String> status =
+      GeneratedColumn<String>('status', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<TaskStatus>($TasksTable.$converterstatus);
+  @override
+  late final GeneratedColumnWithTypeConverter<Priority, String> priority =
+      GeneratedColumn<String>('priority', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<Priority>($TasksTable.$converterpriority);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String> dueDate =
+      GeneratedColumn<String>('due_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>($TasksTable.$converterdueDaten);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String>
+      scheduledDate = GeneratedColumn<String>(
+              'scheduled_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>($TasksTable.$converterscheduledDaten);
+  static const VerificationMeta _completedAtMeta =
+      const VerificationMeta('completedAt');
+  @override
+  late final GeneratedColumn<int> completedAt = GeneratedColumn<int>(
+      'completed_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _positionMeta =
+      const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+      'position', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        projectId,
+        taskNumber,
+        title,
+        notes,
+        status,
+        priority,
+        dueDate,
+        scheduledDate,
+        completedAt,
+        position
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tasks';
+  @override
+  VerificationContext validateIntegrity(Insertable<TaskRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('project_id')) {
+      context.handle(_projectIdMeta,
+          projectId.isAcceptableOrUnknown(data['project_id']!, _projectIdMeta));
+    }
+    if (data.containsKey('task_number')) {
+      context.handle(
+          _taskNumberMeta,
+          taskNumber.isAcceptableOrUnknown(
+              data['task_number']!, _taskNumberMeta));
+    } else if (isInserting) {
+      context.missing(_taskNumberMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+          _completedAtMeta,
+          completedAt.isAcceptableOrUnknown(
+              data['completed_at']!, _completedAtMeta));
+    }
+    if (data.containsKey('position')) {
+      context.handle(_positionMeta,
+          position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TaskRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TaskRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      projectId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}project_id']),
+      taskNumber: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_number'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+      status: $TasksTable.$converterstatus.fromSql(attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!),
+      priority: $TasksTable.$converterpriority.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}priority'])!),
+      dueDate: $TasksTable.$converterdueDaten.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}due_date'])),
+      scheduledDate: $TasksTable.$converterscheduledDaten.fromSql(
+          attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}scheduled_date'])),
+      completedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}completed_at']),
+      position: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+    );
+  }
+
+  @override
+  $TasksTable createAlias(String alias) {
+    return $TasksTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<TaskStatus, String> $converterstatus =
+      const TaskStatusConverter();
+  static TypeConverter<Priority, String> $converterpriority =
+      const PriorityConverter();
+  static TypeConverter<LocalDate, String> $converterdueDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterdueDaten =
+      NullAwareTypeConverter.wrap($converterdueDate);
+  static TypeConverter<LocalDate, String> $converterscheduledDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterscheduledDaten =
+      NullAwareTypeConverter.wrap($converterscheduledDate);
+}
+
+class TaskRow extends DataClass implements Insertable<TaskRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String? projectId;
+
+  /// Human-facing identifier, device-prefixed per section 4.3 (`A-42`).
+  ///
+  /// The prefix is hidden in the UI while only one device exists, so a
+  /// single-device user sees exactly what they see today. A bare sequential
+  /// counter cannot survive sync: two offline devices both allocate 42.
+  final String taskNumber;
+  final String title;
+
+  /// Class 6 long text. Last-writer-wins for the live value; a losing version
+  /// is preserved rather than discarded.
+  final String? notes;
+  final TaskStatus status;
+  final Priority priority;
+  final LocalDate? dueDate;
+  final LocalDate? scheduledDate;
+
+  /// When the task was closed, as wall-clock millis. Display only.
+  final int? completedAt;
+  final int position;
+  const TaskRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      this.projectId,
+      required this.taskNumber,
+      required this.title,
+      this.notes,
+      required this.status,
+      required this.priority,
+      this.dueDate,
+      this.scheduledDate,
+      this.completedAt,
+      required this.position});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    if (!nullToAbsent || projectId != null) {
+      map['project_id'] = Variable<String>(projectId);
+    }
+    map['task_number'] = Variable<String>(taskNumber);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    {
+      map['status'] =
+          Variable<String>($TasksTable.$converterstatus.toSql(status));
+    }
+    {
+      map['priority'] =
+          Variable<String>($TasksTable.$converterpriority.toSql(priority));
+    }
+    if (!nullToAbsent || dueDate != null) {
+      map['due_date'] =
+          Variable<String>($TasksTable.$converterdueDaten.toSql(dueDate));
+    }
+    if (!nullToAbsent || scheduledDate != null) {
+      map['scheduled_date'] = Variable<String>(
+          $TasksTable.$converterscheduledDaten.toSql(scheduledDate));
+    }
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<int>(completedAt);
+    }
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  TasksCompanion toCompanion(bool nullToAbsent) {
+    return TasksCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      projectId: projectId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(projectId),
+      taskNumber: Value(taskNumber),
+      title: Value(title),
+      notes:
+          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      status: Value(status),
+      priority: Value(priority),
+      dueDate: dueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueDate),
+      scheduledDate: scheduledDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduledDate),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+      position: Value(position),
+    );
+  }
+
+  factory TaskRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TaskRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      projectId: serializer.fromJson<String?>(json['projectId']),
+      taskNumber: serializer.fromJson<String>(json['taskNumber']),
+      title: serializer.fromJson<String>(json['title']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      status: serializer.fromJson<TaskStatus>(json['status']),
+      priority: serializer.fromJson<Priority>(json['priority']),
+      dueDate: serializer.fromJson<LocalDate?>(json['dueDate']),
+      scheduledDate: serializer.fromJson<LocalDate?>(json['scheduledDate']),
+      completedAt: serializer.fromJson<int?>(json['completedAt']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'projectId': serializer.toJson<String?>(projectId),
+      'taskNumber': serializer.toJson<String>(taskNumber),
+      'title': serializer.toJson<String>(title),
+      'notes': serializer.toJson<String?>(notes),
+      'status': serializer.toJson<TaskStatus>(status),
+      'priority': serializer.toJson<Priority>(priority),
+      'dueDate': serializer.toJson<LocalDate?>(dueDate),
+      'scheduledDate': serializer.toJson<LocalDate?>(scheduledDate),
+      'completedAt': serializer.toJson<int?>(completedAt),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  TaskRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          Value<String?> projectId = const Value.absent(),
+          String? taskNumber,
+          String? title,
+          Value<String?> notes = const Value.absent(),
+          TaskStatus? status,
+          Priority? priority,
+          Value<LocalDate?> dueDate = const Value.absent(),
+          Value<LocalDate?> scheduledDate = const Value.absent(),
+          Value<int?> completedAt = const Value.absent(),
+          int? position}) =>
+      TaskRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        projectId: projectId.present ? projectId.value : this.projectId,
+        taskNumber: taskNumber ?? this.taskNumber,
+        title: title ?? this.title,
+        notes: notes.present ? notes.value : this.notes,
+        status: status ?? this.status,
+        priority: priority ?? this.priority,
+        dueDate: dueDate.present ? dueDate.value : this.dueDate,
+        scheduledDate:
+            scheduledDate.present ? scheduledDate.value : this.scheduledDate,
+        completedAt: completedAt.present ? completedAt.value : this.completedAt,
+        position: position ?? this.position,
+      );
+  TaskRow copyWithCompanion(TasksCompanion data) {
+    return TaskRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      projectId: data.projectId.present ? data.projectId.value : this.projectId,
+      taskNumber:
+          data.taskNumber.present ? data.taskNumber.value : this.taskNumber,
+      title: data.title.present ? data.title.value : this.title,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      status: data.status.present ? data.status.value : this.status,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
+      scheduledDate: data.scheduledDate.present
+          ? data.scheduledDate.value
+          : this.scheduledDate,
+      completedAt:
+          data.completedAt.present ? data.completedAt.value : this.completedAt,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TaskRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('projectId: $projectId, ')
+          ..write('taskNumber: $taskNumber, ')
+          ..write('title: $title, ')
+          ..write('notes: $notes, ')
+          ..write('status: $status, ')
+          ..write('priority: $priority, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('scheduledDate: $scheduledDate, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      hlc,
+      updatedAt,
+      lastDeviceId,
+      deletedAt,
+      projectId,
+      taskNumber,
+      title,
+      notes,
+      status,
+      priority,
+      dueDate,
+      scheduledDate,
+      completedAt,
+      position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TaskRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.projectId == this.projectId &&
+          other.taskNumber == this.taskNumber &&
+          other.title == this.title &&
+          other.notes == this.notes &&
+          other.status == this.status &&
+          other.priority == this.priority &&
+          other.dueDate == this.dueDate &&
+          other.scheduledDate == this.scheduledDate &&
+          other.completedAt == this.completedAt &&
+          other.position == this.position);
+}
+
+class TasksCompanion extends UpdateCompanion<TaskRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String?> projectId;
+  final Value<String> taskNumber;
+  final Value<String> title;
+  final Value<String?> notes;
+  final Value<TaskStatus> status;
+  final Value<Priority> priority;
+  final Value<LocalDate?> dueDate;
+  final Value<LocalDate?> scheduledDate;
+  final Value<int?> completedAt;
+  final Value<int> position;
+  final Value<int> rowid;
+  const TasksCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.projectId = const Value.absent(),
+    this.taskNumber = const Value.absent(),
+    this.title = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.dueDate = const Value.absent(),
+    this.scheduledDate = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TasksCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    this.projectId = const Value.absent(),
+    required String taskNumber,
+    required String title,
+    this.notes = const Value.absent(),
+    required TaskStatus status,
+    required Priority priority,
+    this.dueDate = const Value.absent(),
+    this.scheduledDate = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        taskNumber = Value(taskNumber),
+        title = Value(title),
+        status = Value(status),
+        priority = Value(priority);
+  static Insertable<TaskRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? projectId,
+    Expression<String>? taskNumber,
+    Expression<String>? title,
+    Expression<String>? notes,
+    Expression<String>? status,
+    Expression<String>? priority,
+    Expression<String>? dueDate,
+    Expression<String>? scheduledDate,
+    Expression<int>? completedAt,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (projectId != null) 'project_id': projectId,
+      if (taskNumber != null) 'task_number': taskNumber,
+      if (title != null) 'title': title,
+      if (notes != null) 'notes': notes,
+      if (status != null) 'status': status,
+      if (priority != null) 'priority': priority,
+      if (dueDate != null) 'due_date': dueDate,
+      if (scheduledDate != null) 'scheduled_date': scheduledDate,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TasksCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String?>? projectId,
+      Value<String>? taskNumber,
+      Value<String>? title,
+      Value<String?>? notes,
+      Value<TaskStatus>? status,
+      Value<Priority>? priority,
+      Value<LocalDate?>? dueDate,
+      Value<LocalDate?>? scheduledDate,
+      Value<int?>? completedAt,
+      Value<int>? position,
+      Value<int>? rowid}) {
+    return TasksCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      projectId: projectId ?? this.projectId,
+      taskNumber: taskNumber ?? this.taskNumber,
+      title: title ?? this.title,
+      notes: notes ?? this.notes,
+      status: status ?? this.status,
+      priority: priority ?? this.priority,
+      dueDate: dueDate ?? this.dueDate,
+      scheduledDate: scheduledDate ?? this.scheduledDate,
+      completedAt: completedAt ?? this.completedAt,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (projectId.present) {
+      map['project_id'] = Variable<String>(projectId.value);
+    }
+    if (taskNumber.present) {
+      map['task_number'] = Variable<String>(taskNumber.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (status.present) {
+      map['status'] =
+          Variable<String>($TasksTable.$converterstatus.toSql(status.value));
+    }
+    if (priority.present) {
+      map['priority'] = Variable<String>(
+          $TasksTable.$converterpriority.toSql(priority.value));
+    }
+    if (dueDate.present) {
+      map['due_date'] =
+          Variable<String>($TasksTable.$converterdueDaten.toSql(dueDate.value));
+    }
+    if (scheduledDate.present) {
+      map['scheduled_date'] = Variable<String>(
+          $TasksTable.$converterscheduledDaten.toSql(scheduledDate.value));
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<int>(completedAt.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TasksCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('projectId: $projectId, ')
+          ..write('taskNumber: $taskNumber, ')
+          ..write('title: $title, ')
+          ..write('notes: $notes, ')
+          ..write('status: $status, ')
+          ..write('priority: $priority, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('scheduledDate: $scheduledDate, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SubtasksTable extends Subtasks
+    with TableInfo<$SubtasksTable, SubtaskRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SubtasksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+      'task_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES tasks(id) ON DELETE RESTRICT');
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _doneMeta = const VerificationMeta('done');
+  @override
+  late final GeneratedColumn<bool> done = GeneratedColumn<bool>(
+      'done', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("done" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _positionMeta =
+      const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+      'position', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        taskId,
+        title,
+        done,
+        position
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'subtasks';
+  @override
+  VerificationContext validateIntegrity(Insertable<SubtaskRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(_taskIdMeta,
+          taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta));
+    } else if (isInserting) {
+      context.missing(_taskIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('done')) {
+      context.handle(
+          _doneMeta, done.isAcceptableOrUnknown(data['done']!, _doneMeta));
+    }
+    if (data.containsKey('position')) {
+      context.handle(_positionMeta,
+          position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SubtaskRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SubtaskRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      taskId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_id'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      done: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}done'])!,
+      position: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+    );
+  }
+
+  @override
+  $SubtasksTable createAlias(String alias) {
+    return $SubtasksTable(attachedDatabase, alias);
+  }
+}
+
+class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String taskId;
+  final String title;
+  final bool done;
+  final int position;
+  const SubtaskRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.taskId,
+      required this.title,
+      required this.done,
+      required this.position});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['task_id'] = Variable<String>(taskId);
+    map['title'] = Variable<String>(title);
+    map['done'] = Variable<bool>(done);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  SubtasksCompanion toCompanion(bool nullToAbsent) {
+    return SubtasksCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      taskId: Value(taskId),
+      title: Value(title),
+      done: Value(done),
+      position: Value(position),
+    );
+  }
+
+  factory SubtaskRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SubtaskRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      taskId: serializer.fromJson<String>(json['taskId']),
+      title: serializer.fromJson<String>(json['title']),
+      done: serializer.fromJson<bool>(json['done']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'taskId': serializer.toJson<String>(taskId),
+      'title': serializer.toJson<String>(title),
+      'done': serializer.toJson<bool>(done),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  SubtaskRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? taskId,
+          String? title,
+          bool? done,
+          int? position}) =>
+      SubtaskRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        taskId: taskId ?? this.taskId,
+        title: title ?? this.title,
+        done: done ?? this.done,
+        position: position ?? this.position,
+      );
+  SubtaskRow copyWithCompanion(SubtasksCompanion data) {
+    return SubtaskRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      title: data.title.present ? data.title.value : this.title,
+      done: data.done.present ? data.done.value : this.done,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SubtaskRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('title: $title, ')
+          ..write('done: $done, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
+      taskId, title, done, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SubtaskRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.taskId == this.taskId &&
+          other.title == this.title &&
+          other.done == this.done &&
+          other.position == this.position);
+}
+
+class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> taskId;
+  final Value<String> title;
+  final Value<bool> done;
+  final Value<int> position;
+  final Value<int> rowid;
+  const SubtasksCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.done = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SubtasksCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String taskId,
+    required String title,
+    this.done = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        taskId = Value(taskId),
+        title = Value(title);
+  static Insertable<SubtaskRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? taskId,
+    Expression<String>? title,
+    Expression<bool>? done,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (taskId != null) 'task_id': taskId,
+      if (title != null) 'title': title,
+      if (done != null) 'done': done,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SubtasksCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? taskId,
+      Value<String>? title,
+      Value<bool>? done,
+      Value<int>? position,
+      Value<int>? rowid}) {
+    return SubtasksCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      taskId: taskId ?? this.taskId,
+      title: title ?? this.title,
+      done: done ?? this.done,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (done.present) {
+      map['done'] = Variable<bool>(done.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SubtasksCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('title: $title, ')
+          ..write('done: $done, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TagsTable extends Tags with TableInfo<$TagsTable, TagRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TagsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _colourMeta = const VerificationMeta('colour');
+  @override
+  late final GeneratedColumn<String> colour = GeneratedColumn<String>(
+      'colour', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, hlc, updatedAt, lastDeviceId, deletedAt, name, colour];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tags';
+  @override
+  VerificationContext validateIntegrity(Insertable<TagRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('colour')) {
+      context.handle(_colourMeta,
+          colour.isAcceptableOrUnknown(data['colour']!, _colourMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TagRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TagRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      colour: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}colour']),
+    );
+  }
+
+  @override
+  $TagsTable createAlias(String alias) {
+    return $TagsTable(attachedDatabase, alias);
+  }
+}
+
+class TagRow extends DataClass implements Insertable<TagRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String name;
+  final String? colour;
+  const TagRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.name,
+      this.colour});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || colour != null) {
+      map['colour'] = Variable<String>(colour);
+    }
+    return map;
+  }
+
+  TagsCompanion toCompanion(bool nullToAbsent) {
+    return TagsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      colour:
+          colour == null && nullToAbsent ? const Value.absent() : Value(colour),
+    );
+  }
+
+  factory TagRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TagRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      colour: serializer.fromJson<String?>(json['colour']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'colour': serializer.toJson<String?>(colour),
+    };
+  }
+
+  TagRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? name,
+          Value<String?> colour = const Value.absent()}) =>
+      TagRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        name: name ?? this.name,
+        colour: colour.present ? colour.value : this.colour,
+      );
+  TagRow copyWithCompanion(TagsCompanion data) {
+    return TagRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      colour: data.colour.present ? data.colour.value : this.colour,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TagRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt, name, colour);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TagRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.colour == this.colour);
+}
+
+class TagsCompanion extends UpdateCompanion<TagRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> name;
+  final Value<String?> colour;
+  final Value<int> rowid;
+  const TagsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.colour = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TagsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String name,
+    this.colour = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        name = Value(name);
+  static Insertable<TagRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? name,
+    Expression<String>? colour,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (colour != null) 'colour': colour,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TagsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? name,
+      Value<String?>? colour,
+      Value<int>? rowid}) {
+    return TagsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      colour: colour ?? this.colour,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (colour.present) {
+      map['colour'] = Variable<String>(colour.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TagsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TaskTagsTable extends TaskTags
+    with TableInfo<$TaskTagsTable, TaskTagRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TaskTagsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+      'task_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES tasks(id) ON DELETE RESTRICT');
+  static const VerificationMeta _tagIdMeta = const VerificationMeta('tagId');
+  @override
+  late final GeneratedColumn<String> tagId = GeneratedColumn<String>(
+      'tag_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES tags(id) ON DELETE RESTRICT');
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, hlc, updatedAt, lastDeviceId, deletedAt, taskId, tagId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'task_tags';
+  @override
+  VerificationContext validateIntegrity(Insertable<TaskTagRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(_taskIdMeta,
+          taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta));
+    } else if (isInserting) {
+      context.missing(_taskIdMeta);
+    }
+    if (data.containsKey('tag_id')) {
+      context.handle(
+          _tagIdMeta, tagId.isAcceptableOrUnknown(data['tag_id']!, _tagIdMeta));
+    } else if (isInserting) {
+      context.missing(_tagIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TaskTagRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TaskTagRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      taskId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_id'])!,
+      tagId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}tag_id'])!,
+    );
+  }
+
+  @override
+  $TaskTagsTable createAlias(String alias) {
+    return $TaskTagsTable(attachedDatabase, alias);
+  }
+}
+
+class TaskTagRow extends DataClass implements Insertable<TaskTagRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String taskId;
+  final String tagId;
+  const TaskTagRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.taskId,
+      required this.tagId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['task_id'] = Variable<String>(taskId);
+    map['tag_id'] = Variable<String>(tagId);
+    return map;
+  }
+
+  TaskTagsCompanion toCompanion(bool nullToAbsent) {
+    return TaskTagsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      taskId: Value(taskId),
+      tagId: Value(tagId),
+    );
+  }
+
+  factory TaskTagRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TaskTagRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      taskId: serializer.fromJson<String>(json['taskId']),
+      tagId: serializer.fromJson<String>(json['tagId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'taskId': serializer.toJson<String>(taskId),
+      'tagId': serializer.toJson<String>(tagId),
+    };
+  }
+
+  TaskTagRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? taskId,
+          String? tagId}) =>
+      TaskTagRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        taskId: taskId ?? this.taskId,
+        tagId: tagId ?? this.tagId,
+      );
+  TaskTagRow copyWithCompanion(TaskTagsCompanion data) {
+    return TaskTagRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      tagId: data.tagId.present ? data.tagId.value : this.tagId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TaskTagRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('tagId: $tagId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt, taskId, tagId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TaskTagRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.taskId == this.taskId &&
+          other.tagId == this.tagId);
+}
+
+class TaskTagsCompanion extends UpdateCompanion<TaskTagRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> taskId;
+  final Value<String> tagId;
+  final Value<int> rowid;
+  const TaskTagsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.tagId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TaskTagsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String taskId,
+    required String tagId,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        taskId = Value(taskId),
+        tagId = Value(tagId);
+  static Insertable<TaskTagRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? taskId,
+    Expression<String>? tagId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (taskId != null) 'task_id': taskId,
+      if (tagId != null) 'tag_id': tagId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TaskTagsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? taskId,
+      Value<String>? tagId,
+      Value<int>? rowid}) {
+    return TaskTagsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      taskId: taskId ?? this.taskId,
+      tagId: tagId ?? this.tagId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (tagId.present) {
+      map['tag_id'] = Variable<String>(tagId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TaskTagsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('tagId: $tagId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HabitsTable extends Habits with TableInfo<$HabitsTable, HabitRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HabitsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _colourMeta = const VerificationMeta('colour');
+  @override
+  late final GeneratedColumn<String> colour = GeneratedColumn<String>(
+      'colour', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+      'icon', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _scheduleDaysMeta =
+      const VerificationMeta('scheduleDays');
+  @override
+  late final GeneratedColumn<String> scheduleDays = GeneratedColumn<String>(
+      'schedule_days', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> startDate =
+      GeneratedColumn<String>('start_date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>($HabitsTable.$converterstartDate);
+  static const VerificationMeta _shieldsAvailableMeta =
+      const VerificationMeta('shieldsAvailable');
+  @override
+  late final GeneratedColumn<int> shieldsAvailable = GeneratedColumn<int>(
+      'shields_available', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _archivedMeta =
+      const VerificationMeta('archived');
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+      'archived', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("archived" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        name,
+        colour,
+        icon,
+        scheduleDays,
+        startDate,
+        shieldsAvailable,
+        archived
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'habits';
+  @override
+  VerificationContext validateIntegrity(Insertable<HabitRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('colour')) {
+      context.handle(_colourMeta,
+          colour.isAcceptableOrUnknown(data['colour']!, _colourMeta));
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+          _iconMeta, icon.isAcceptableOrUnknown(data['icon']!, _iconMeta));
+    }
+    if (data.containsKey('schedule_days')) {
+      context.handle(
+          _scheduleDaysMeta,
+          scheduleDays.isAcceptableOrUnknown(
+              data['schedule_days']!, _scheduleDaysMeta));
+    } else if (isInserting) {
+      context.missing(_scheduleDaysMeta);
+    }
+    if (data.containsKey('shields_available')) {
+      context.handle(
+          _shieldsAvailableMeta,
+          shieldsAvailable.isAcceptableOrUnknown(
+              data['shields_available']!, _shieldsAvailableMeta));
+    }
+    if (data.containsKey('archived')) {
+      context.handle(_archivedMeta,
+          archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HabitRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HabitRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      colour: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}colour']),
+      icon: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}icon']),
+      scheduleDays: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}schedule_days'])!,
+      startDate: $HabitsTable.$converterstartDate.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}start_date'])!),
+      shieldsAvailable: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}shields_available'])!,
+      archived: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}archived'])!,
+    );
+  }
+
+  @override
+  $HabitsTable createAlias(String alias) {
+    return $HabitsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterstartDate =
+      const LocalDateConverter();
+}
+
+class HabitRow extends DataClass implements Insertable<HabitRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String name;
+  final String? colour;
+  final String? icon;
+
+  /// ISO weekdays this habit is scheduled on, as sorted digits: `1234567` for
+  /// daily, `135` for Monday/Wednesday/Friday.
+  ///
+  /// A fixed small set stored as text rather than a join table, because it is
+  /// never queried across habits and a `habit_target_days` table would add a
+  /// Class 5 membership problem for no benefit.
+  final String scheduleDays;
+  final LocalDate startDate;
+
+  /// How many missed days the user may bridge. A present-tense resource, not
+  /// history: spending one never rewrites the longest streak.
+  final int shieldsAvailable;
+  final bool archived;
+  const HabitRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.name,
+      this.colour,
+      this.icon,
+      required this.scheduleDays,
+      required this.startDate,
+      required this.shieldsAvailable,
+      required this.archived});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || colour != null) {
+      map['colour'] = Variable<String>(colour);
+    }
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
+    map['schedule_days'] = Variable<String>(scheduleDays);
+    {
+      map['start_date'] =
+          Variable<String>($HabitsTable.$converterstartDate.toSql(startDate));
+    }
+    map['shields_available'] = Variable<int>(shieldsAvailable);
+    map['archived'] = Variable<bool>(archived);
+    return map;
+  }
+
+  HabitsCompanion toCompanion(bool nullToAbsent) {
+    return HabitsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      colour:
+          colour == null && nullToAbsent ? const Value.absent() : Value(colour),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+      scheduleDays: Value(scheduleDays),
+      startDate: Value(startDate),
+      shieldsAvailable: Value(shieldsAvailable),
+      archived: Value(archived),
+    );
+  }
+
+  factory HabitRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HabitRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      colour: serializer.fromJson<String?>(json['colour']),
+      icon: serializer.fromJson<String?>(json['icon']),
+      scheduleDays: serializer.fromJson<String>(json['scheduleDays']),
+      startDate: serializer.fromJson<LocalDate>(json['startDate']),
+      shieldsAvailable: serializer.fromJson<int>(json['shieldsAvailable']),
+      archived: serializer.fromJson<bool>(json['archived']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'colour': serializer.toJson<String?>(colour),
+      'icon': serializer.toJson<String?>(icon),
+      'scheduleDays': serializer.toJson<String>(scheduleDays),
+      'startDate': serializer.toJson<LocalDate>(startDate),
+      'shieldsAvailable': serializer.toJson<int>(shieldsAvailable),
+      'archived': serializer.toJson<bool>(archived),
+    };
+  }
+
+  HabitRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? name,
+          Value<String?> colour = const Value.absent(),
+          Value<String?> icon = const Value.absent(),
+          String? scheduleDays,
+          LocalDate? startDate,
+          int? shieldsAvailable,
+          bool? archived}) =>
+      HabitRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        name: name ?? this.name,
+        colour: colour.present ? colour.value : this.colour,
+        icon: icon.present ? icon.value : this.icon,
+        scheduleDays: scheduleDays ?? this.scheduleDays,
+        startDate: startDate ?? this.startDate,
+        shieldsAvailable: shieldsAvailable ?? this.shieldsAvailable,
+        archived: archived ?? this.archived,
+      );
+  HabitRow copyWithCompanion(HabitsCompanion data) {
+    return HabitRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      colour: data.colour.present ? data.colour.value : this.colour,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      scheduleDays: data.scheduleDays.present
+          ? data.scheduleDays.value
+          : this.scheduleDays,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      shieldsAvailable: data.shieldsAvailable.present
+          ? data.shieldsAvailable.value
+          : this.shieldsAvailable,
+      archived: data.archived.present ? data.archived.value : this.archived,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour, ')
+          ..write('icon: $icon, ')
+          ..write('scheduleDays: $scheduleDays, ')
+          ..write('startDate: $startDate, ')
+          ..write('shieldsAvailable: $shieldsAvailable, ')
+          ..write('archived: $archived')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
+      name, colour, icon, scheduleDays, startDate, shieldsAvailable, archived);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HabitRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.colour == this.colour &&
+          other.icon == this.icon &&
+          other.scheduleDays == this.scheduleDays &&
+          other.startDate == this.startDate &&
+          other.shieldsAvailable == this.shieldsAvailable &&
+          other.archived == this.archived);
+}
+
+class HabitsCompanion extends UpdateCompanion<HabitRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> name;
+  final Value<String?> colour;
+  final Value<String?> icon;
+  final Value<String> scheduleDays;
+  final Value<LocalDate> startDate;
+  final Value<int> shieldsAvailable;
+  final Value<bool> archived;
+  final Value<int> rowid;
+  const HabitsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.colour = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.scheduleDays = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.shieldsAvailable = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HabitsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String name,
+    this.colour = const Value.absent(),
+    this.icon = const Value.absent(),
+    required String scheduleDays,
+    required LocalDate startDate,
+    this.shieldsAvailable = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        name = Value(name),
+        scheduleDays = Value(scheduleDays),
+        startDate = Value(startDate);
+  static Insertable<HabitRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? name,
+    Expression<String>? colour,
+    Expression<String>? icon,
+    Expression<String>? scheduleDays,
+    Expression<String>? startDate,
+    Expression<int>? shieldsAvailable,
+    Expression<bool>? archived,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (colour != null) 'colour': colour,
+      if (icon != null) 'icon': icon,
+      if (scheduleDays != null) 'schedule_days': scheduleDays,
+      if (startDate != null) 'start_date': startDate,
+      if (shieldsAvailable != null) 'shields_available': shieldsAvailable,
+      if (archived != null) 'archived': archived,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HabitsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? name,
+      Value<String?>? colour,
+      Value<String?>? icon,
+      Value<String>? scheduleDays,
+      Value<LocalDate>? startDate,
+      Value<int>? shieldsAvailable,
+      Value<bool>? archived,
+      Value<int>? rowid}) {
+    return HabitsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      colour: colour ?? this.colour,
+      icon: icon ?? this.icon,
+      scheduleDays: scheduleDays ?? this.scheduleDays,
+      startDate: startDate ?? this.startDate,
+      shieldsAvailable: shieldsAvailable ?? this.shieldsAvailable,
+      archived: archived ?? this.archived,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (colour.present) {
+      map['colour'] = Variable<String>(colour.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (scheduleDays.present) {
+      map['schedule_days'] = Variable<String>(scheduleDays.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(
+          $HabitsTable.$converterstartDate.toSql(startDate.value));
+    }
+    if (shieldsAvailable.present) {
+      map['shields_available'] = Variable<int>(shieldsAvailable.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour, ')
+          ..write('icon: $icon, ')
+          ..write('scheduleDays: $scheduleDays, ')
+          ..write('startDate: $startDate, ')
+          ..write('shieldsAvailable: $shieldsAvailable, ')
+          ..write('archived: $archived, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HabitCompletionsTable extends HabitCompletions
+    with TableInfo<$HabitCompletionsTable, HabitCompletionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HabitCompletionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _habitIdMeta =
+      const VerificationMeta('habitId');
+  @override
+  late final GeneratedColumn<String> habitId = GeneratedColumn<String>(
+      'habit_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES habits(id) ON DELETE RESTRICT');
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> date =
+      GeneratedColumn<String>('date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>($HabitCompletionsTable.$converterdate);
+  static const VerificationMeta _recordedAtMeta =
+      const VerificationMeta('recordedAt');
+  @override
+  late final GeneratedColumn<int> recordedAt = GeneratedColumn<int>(
+      'recorded_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, hlc, updatedAt, lastDeviceId, deletedAt, habitId, date, recordedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'habit_completions';
+  @override
+  VerificationContext validateIntegrity(Insertable<HabitCompletionRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('habit_id')) {
+      context.handle(_habitIdMeta,
+          habitId.isAcceptableOrUnknown(data['habit_id']!, _habitIdMeta));
+    } else if (isInserting) {
+      context.missing(_habitIdMeta);
+    }
+    if (data.containsKey('recorded_at')) {
+      context.handle(
+          _recordedAtMeta,
+          recordedAt.isAcceptableOrUnknown(
+              data['recorded_at']!, _recordedAtMeta));
+    } else if (isInserting) {
+      context.missing(_recordedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HabitCompletionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HabitCompletionRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      habitId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}habit_id'])!,
+      date: $HabitCompletionsTable.$converterdate.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}date'])!),
+      recordedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}recorded_at'])!,
+    );
+  }
+
+  @override
+  $HabitCompletionsTable createAlias(String alias) {
+    return $HabitCompletionsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterdate =
+      const LocalDateConverter();
+}
+
+class HabitCompletionRow extends DataClass
+    implements Insertable<HabitCompletionRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String habitId;
+  final LocalDate date;
+
+  /// Wall-clock millis the completion was recorded. Display only; [date] is
+  /// what any rule reads.
+  final int recordedAt;
+  const HabitCompletionRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.habitId,
+      required this.date,
+      required this.recordedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['habit_id'] = Variable<String>(habitId);
+    {
+      map['date'] =
+          Variable<String>($HabitCompletionsTable.$converterdate.toSql(date));
+    }
+    map['recorded_at'] = Variable<int>(recordedAt);
+    return map;
+  }
+
+  HabitCompletionsCompanion toCompanion(bool nullToAbsent) {
+    return HabitCompletionsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      habitId: Value(habitId),
+      date: Value(date),
+      recordedAt: Value(recordedAt),
+    );
+  }
+
+  factory HabitCompletionRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HabitCompletionRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      habitId: serializer.fromJson<String>(json['habitId']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      recordedAt: serializer.fromJson<int>(json['recordedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'habitId': serializer.toJson<String>(habitId),
+      'date': serializer.toJson<LocalDate>(date),
+      'recordedAt': serializer.toJson<int>(recordedAt),
+    };
+  }
+
+  HabitCompletionRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? habitId,
+          LocalDate? date,
+          int? recordedAt}) =>
+      HabitCompletionRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        habitId: habitId ?? this.habitId,
+        date: date ?? this.date,
+        recordedAt: recordedAt ?? this.recordedAt,
+      );
+  HabitCompletionRow copyWithCompanion(HabitCompletionsCompanion data) {
+    return HabitCompletionRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      habitId: data.habitId.present ? data.habitId.value : this.habitId,
+      date: data.date.present ? data.date.value : this.date,
+      recordedAt:
+          data.recordedAt.present ? data.recordedAt.value : this.recordedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitCompletionRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('habitId: $habitId, ')
+          ..write('date: $date, ')
+          ..write('recordedAt: $recordedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id, hlc, updatedAt, lastDeviceId, deletedAt, habitId, date, recordedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HabitCompletionRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.habitId == this.habitId &&
+          other.date == this.date &&
+          other.recordedAt == this.recordedAt);
+}
+
+class HabitCompletionsCompanion extends UpdateCompanion<HabitCompletionRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> habitId;
+  final Value<LocalDate> date;
+  final Value<int> recordedAt;
+  final Value<int> rowid;
+  const HabitCompletionsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.habitId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HabitCompletionsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String habitId,
+    required LocalDate date,
+    required int recordedAt,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        habitId = Value(habitId),
+        date = Value(date),
+        recordedAt = Value(recordedAt);
+  static Insertable<HabitCompletionRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? habitId,
+    Expression<String>? date,
+    Expression<int>? recordedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (habitId != null) 'habit_id': habitId,
+      if (date != null) 'date': date,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HabitCompletionsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? habitId,
+      Value<LocalDate>? date,
+      Value<int>? recordedAt,
+      Value<int>? rowid}) {
+    return HabitCompletionsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      habitId: habitId ?? this.habitId,
+      date: date ?? this.date,
+      recordedAt: recordedAt ?? this.recordedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (habitId.present) {
+      map['habit_id'] = Variable<String>(habitId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(
+          $HabitCompletionsTable.$converterdate.toSql(date.value));
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<int>(recordedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitCompletionsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('habitId: $habitId, ')
+          ..write('date: $date, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HabitSkipsTable extends HabitSkips
+    with TableInfo<$HabitSkipsTable, HabitSkipRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HabitSkipsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _habitIdMeta =
+      const VerificationMeta('habitId');
+  @override
+  late final GeneratedColumn<String> habitId = GeneratedColumn<String>(
+      'habit_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES habits(id) ON DELETE RESTRICT');
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> date =
+      GeneratedColumn<String>('date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>($HabitSkipsTable.$converterdate);
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+      'reason', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, hlc, updatedAt, lastDeviceId, deletedAt, habitId, date, reason];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'habit_skips';
+  @override
+  VerificationContext validateIntegrity(Insertable<HabitSkipRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('habit_id')) {
+      context.handle(_habitIdMeta,
+          habitId.isAcceptableOrUnknown(data['habit_id']!, _habitIdMeta));
+    } else if (isInserting) {
+      context.missing(_habitIdMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(_reasonMeta,
+          reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HabitSkipRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HabitSkipRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      habitId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}habit_id'])!,
+      date: $HabitSkipsTable.$converterdate.fromSql(attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}date'])!),
+      reason: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}reason']),
+    );
+  }
+
+  @override
+  $HabitSkipsTable createAlias(String alias) {
+    return $HabitSkipsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterdate =
+      const LocalDateConverter();
+}
+
+class HabitSkipRow extends DataClass implements Insertable<HabitSkipRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String habitId;
+  final LocalDate date;
+  final String? reason;
+  const HabitSkipRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.habitId,
+      required this.date,
+      this.reason});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['habit_id'] = Variable<String>(habitId);
+    {
+      map['date'] =
+          Variable<String>($HabitSkipsTable.$converterdate.toSql(date));
+    }
+    if (!nullToAbsent || reason != null) {
+      map['reason'] = Variable<String>(reason);
+    }
+    return map;
+  }
+
+  HabitSkipsCompanion toCompanion(bool nullToAbsent) {
+    return HabitSkipsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      habitId: Value(habitId),
+      date: Value(date),
+      reason:
+          reason == null && nullToAbsent ? const Value.absent() : Value(reason),
+    );
+  }
+
+  factory HabitSkipRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HabitSkipRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      habitId: serializer.fromJson<String>(json['habitId']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      reason: serializer.fromJson<String?>(json['reason']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'habitId': serializer.toJson<String>(habitId),
+      'date': serializer.toJson<LocalDate>(date),
+      'reason': serializer.toJson<String?>(reason),
+    };
+  }
+
+  HabitSkipRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? habitId,
+          LocalDate? date,
+          Value<String?> reason = const Value.absent()}) =>
+      HabitSkipRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        habitId: habitId ?? this.habitId,
+        date: date ?? this.date,
+        reason: reason.present ? reason.value : this.reason,
+      );
+  HabitSkipRow copyWithCompanion(HabitSkipsCompanion data) {
+    return HabitSkipRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      habitId: data.habitId.present ? data.habitId.value : this.habitId,
+      date: data.date.present ? data.date.value : this.date,
+      reason: data.reason.present ? data.reason.value : this.reason,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitSkipRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('habitId: $habitId, ')
+          ..write('date: $date, ')
+          ..write('reason: $reason')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id, hlc, updatedAt, lastDeviceId, deletedAt, habitId, date, reason);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HabitSkipRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.habitId == this.habitId &&
+          other.date == this.date &&
+          other.reason == this.reason);
+}
+
+class HabitSkipsCompanion extends UpdateCompanion<HabitSkipRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> habitId;
+  final Value<LocalDate> date;
+  final Value<String?> reason;
+  final Value<int> rowid;
+  const HabitSkipsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.habitId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HabitSkipsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String habitId,
+    required LocalDate date,
+    this.reason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        habitId = Value(habitId),
+        date = Value(date);
+  static Insertable<HabitSkipRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? habitId,
+    Expression<String>? date,
+    Expression<String>? reason,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (habitId != null) 'habit_id': habitId,
+      if (date != null) 'date': date,
+      if (reason != null) 'reason': reason,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HabitSkipsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? habitId,
+      Value<LocalDate>? date,
+      Value<String?>? reason,
+      Value<int>? rowid}) {
+    return HabitSkipsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      habitId: habitId ?? this.habitId,
+      date: date ?? this.date,
+      reason: reason ?? this.reason,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (habitId.present) {
+      map['habit_id'] = Variable<String>(habitId.value);
+    }
+    if (date.present) {
+      map['date'] =
+          Variable<String>($HabitSkipsTable.$converterdate.toSql(date.value));
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitSkipsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('habitId: $habitId, ')
+          ..write('date: $date, ')
+          ..write('reason: $reason, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecurrenceRulesTable extends RecurrenceRules
+    with TableInfo<$RecurrenceRulesTable, RecurrenceRuleRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecurrenceRulesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+      'task_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES tasks(id) ON DELETE RESTRICT');
+  static const VerificationMeta _frequencyMeta =
+      const VerificationMeta('frequency');
+  @override
+  late final GeneratedColumn<String> frequency = GeneratedColumn<String>(
+      'frequency', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _intervalMeta =
+      const VerificationMeta('interval');
+  @override
+  late final GeneratedColumn<int> interval = GeneratedColumn<int>(
+      'interval', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(1));
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> startDate =
+      GeneratedColumn<String>('start_date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>($RecurrenceRulesTable.$converterstartDate);
+  static const VerificationMeta _endKindMeta =
+      const VerificationMeta('endKind');
+  @override
+  late final GeneratedColumn<String> endKind = GeneratedColumn<String>(
+      'end_kind', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('never'));
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String> endDate =
+      GeneratedColumn<String>('end_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>($RecurrenceRulesTable.$converterendDaten);
+  static const VerificationMeta _endAfterOccurrencesMeta =
+      const VerificationMeta('endAfterOccurrences');
+  @override
+  late final GeneratedColumn<int> endAfterOccurrences = GeneratedColumn<int>(
+      'end_after_occurrences', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        taskId,
+        frequency,
+        interval,
+        startDate,
+        endKind,
+        endDate,
+        endAfterOccurrences
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recurrence_rules';
+  @override
+  VerificationContext validateIntegrity(Insertable<RecurrenceRuleRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(_taskIdMeta,
+          taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta));
+    } else if (isInserting) {
+      context.missing(_taskIdMeta);
+    }
+    if (data.containsKey('frequency')) {
+      context.handle(_frequencyMeta,
+          frequency.isAcceptableOrUnknown(data['frequency']!, _frequencyMeta));
+    } else if (isInserting) {
+      context.missing(_frequencyMeta);
+    }
+    if (data.containsKey('interval')) {
+      context.handle(_intervalMeta,
+          interval.isAcceptableOrUnknown(data['interval']!, _intervalMeta));
+    }
+    if (data.containsKey('end_kind')) {
+      context.handle(_endKindMeta,
+          endKind.isAcceptableOrUnknown(data['end_kind']!, _endKindMeta));
+    }
+    if (data.containsKey('end_after_occurrences')) {
+      context.handle(
+          _endAfterOccurrencesMeta,
+          endAfterOccurrences.isAcceptableOrUnknown(
+              data['end_after_occurrences']!, _endAfterOccurrencesMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecurrenceRuleRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecurrenceRuleRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      taskId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_id'])!,
+      frequency: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}frequency'])!,
+      interval: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}interval'])!,
+      startDate: $RecurrenceRulesTable.$converterstartDate.fromSql(
+          attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}start_date'])!),
+      endKind: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}end_kind'])!,
+      endDate: $RecurrenceRulesTable.$converterendDaten.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}end_date'])),
+      endAfterOccurrences: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}end_after_occurrences']),
+    );
+  }
+
+  @override
+  $RecurrenceRulesTable createAlias(String alias) {
+    return $RecurrenceRulesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterstartDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate, String> $converterendDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterendDaten =
+      NullAwareTypeConverter.wrap($converterendDate);
+}
+
+class RecurrenceRuleRow extends DataClass
+    implements Insertable<RecurrenceRuleRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String taskId;
+
+  /// `daily`, `weekdays`, `weekly`, `biweekly`, `monthly`, `lastDayOfMonth`,
+  /// `custom`.
+  final String frequency;
+
+  /// Step size for `custom`, in days.
+  final int interval;
+
+  /// The anchor. Every occurrence is computed from this date by index, never
+  /// by stepping from the previous one, so a rule anchored on the 31st clamps
+  /// to 28 February and then returns to 31 March instead of drifting.
+  final LocalDate startDate;
+
+  /// `never`, `onDate` or `afterOccurrences`. The old schema had no end
+  /// condition at all, so every rule ran forever.
+  final String endKind;
+  final LocalDate? endDate;
+  final int? endAfterOccurrences;
+  const RecurrenceRuleRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.taskId,
+      required this.frequency,
+      required this.interval,
+      required this.startDate,
+      required this.endKind,
+      this.endDate,
+      this.endAfterOccurrences});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['task_id'] = Variable<String>(taskId);
+    map['frequency'] = Variable<String>(frequency);
+    map['interval'] = Variable<int>(interval);
+    {
+      map['start_date'] = Variable<String>(
+          $RecurrenceRulesTable.$converterstartDate.toSql(startDate));
+    }
+    map['end_kind'] = Variable<String>(endKind);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<String>(
+          $RecurrenceRulesTable.$converterendDaten.toSql(endDate));
+    }
+    if (!nullToAbsent || endAfterOccurrences != null) {
+      map['end_after_occurrences'] = Variable<int>(endAfterOccurrences);
+    }
+    return map;
+  }
+
+  RecurrenceRulesCompanion toCompanion(bool nullToAbsent) {
+    return RecurrenceRulesCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      taskId: Value(taskId),
+      frequency: Value(frequency),
+      interval: Value(interval),
+      startDate: Value(startDate),
+      endKind: Value(endKind),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
+      endAfterOccurrences: endAfterOccurrences == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endAfterOccurrences),
+    );
+  }
+
+  factory RecurrenceRuleRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecurrenceRuleRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      taskId: serializer.fromJson<String>(json['taskId']),
+      frequency: serializer.fromJson<String>(json['frequency']),
+      interval: serializer.fromJson<int>(json['interval']),
+      startDate: serializer.fromJson<LocalDate>(json['startDate']),
+      endKind: serializer.fromJson<String>(json['endKind']),
+      endDate: serializer.fromJson<LocalDate?>(json['endDate']),
+      endAfterOccurrences:
+          serializer.fromJson<int?>(json['endAfterOccurrences']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'taskId': serializer.toJson<String>(taskId),
+      'frequency': serializer.toJson<String>(frequency),
+      'interval': serializer.toJson<int>(interval),
+      'startDate': serializer.toJson<LocalDate>(startDate),
+      'endKind': serializer.toJson<String>(endKind),
+      'endDate': serializer.toJson<LocalDate?>(endDate),
+      'endAfterOccurrences': serializer.toJson<int?>(endAfterOccurrences),
+    };
+  }
+
+  RecurrenceRuleRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? taskId,
+          String? frequency,
+          int? interval,
+          LocalDate? startDate,
+          String? endKind,
+          Value<LocalDate?> endDate = const Value.absent(),
+          Value<int?> endAfterOccurrences = const Value.absent()}) =>
+      RecurrenceRuleRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        taskId: taskId ?? this.taskId,
+        frequency: frequency ?? this.frequency,
+        interval: interval ?? this.interval,
+        startDate: startDate ?? this.startDate,
+        endKind: endKind ?? this.endKind,
+        endDate: endDate.present ? endDate.value : this.endDate,
+        endAfterOccurrences: endAfterOccurrences.present
+            ? endAfterOccurrences.value
+            : this.endAfterOccurrences,
+      );
+  RecurrenceRuleRow copyWithCompanion(RecurrenceRulesCompanion data) {
+    return RecurrenceRuleRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      frequency: data.frequency.present ? data.frequency.value : this.frequency,
+      interval: data.interval.present ? data.interval.value : this.interval,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endKind: data.endKind.present ? data.endKind.value : this.endKind,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      endAfterOccurrences: data.endAfterOccurrences.present
+          ? data.endAfterOccurrences.value
+          : this.endAfterOccurrences,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurrenceRuleRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('frequency: $frequency, ')
+          ..write('interval: $interval, ')
+          ..write('startDate: $startDate, ')
+          ..write('endKind: $endKind, ')
+          ..write('endDate: $endDate, ')
+          ..write('endAfterOccurrences: $endAfterOccurrences')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      hlc,
+      updatedAt,
+      lastDeviceId,
+      deletedAt,
+      taskId,
+      frequency,
+      interval,
+      startDate,
+      endKind,
+      endDate,
+      endAfterOccurrences);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecurrenceRuleRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.taskId == this.taskId &&
+          other.frequency == this.frequency &&
+          other.interval == this.interval &&
+          other.startDate == this.startDate &&
+          other.endKind == this.endKind &&
+          other.endDate == this.endDate &&
+          other.endAfterOccurrences == this.endAfterOccurrences);
+}
+
+class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> taskId;
+  final Value<String> frequency;
+  final Value<int> interval;
+  final Value<LocalDate> startDate;
+  final Value<String> endKind;
+  final Value<LocalDate?> endDate;
+  final Value<int?> endAfterOccurrences;
+  final Value<int> rowid;
+  const RecurrenceRulesCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.frequency = const Value.absent(),
+    this.interval = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endKind = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.endAfterOccurrences = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecurrenceRulesCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String taskId,
+    required String frequency,
+    this.interval = const Value.absent(),
+    required LocalDate startDate,
+    this.endKind = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.endAfterOccurrences = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        taskId = Value(taskId),
+        frequency = Value(frequency),
+        startDate = Value(startDate);
+  static Insertable<RecurrenceRuleRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? taskId,
+    Expression<String>? frequency,
+    Expression<int>? interval,
+    Expression<String>? startDate,
+    Expression<String>? endKind,
+    Expression<String>? endDate,
+    Expression<int>? endAfterOccurrences,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (taskId != null) 'task_id': taskId,
+      if (frequency != null) 'frequency': frequency,
+      if (interval != null) 'interval': interval,
+      if (startDate != null) 'start_date': startDate,
+      if (endKind != null) 'end_kind': endKind,
+      if (endDate != null) 'end_date': endDate,
+      if (endAfterOccurrences != null)
+        'end_after_occurrences': endAfterOccurrences,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecurrenceRulesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? taskId,
+      Value<String>? frequency,
+      Value<int>? interval,
+      Value<LocalDate>? startDate,
+      Value<String>? endKind,
+      Value<LocalDate?>? endDate,
+      Value<int?>? endAfterOccurrences,
+      Value<int>? rowid}) {
+    return RecurrenceRulesCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      taskId: taskId ?? this.taskId,
+      frequency: frequency ?? this.frequency,
+      interval: interval ?? this.interval,
+      startDate: startDate ?? this.startDate,
+      endKind: endKind ?? this.endKind,
+      endDate: endDate ?? this.endDate,
+      endAfterOccurrences: endAfterOccurrences ?? this.endAfterOccurrences,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (frequency.present) {
+      map['frequency'] = Variable<String>(frequency.value);
+    }
+    if (interval.present) {
+      map['interval'] = Variable<int>(interval.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(
+          $RecurrenceRulesTable.$converterstartDate.toSql(startDate.value));
+    }
+    if (endKind.present) {
+      map['end_kind'] = Variable<String>(endKind.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<String>(
+          $RecurrenceRulesTable.$converterendDaten.toSql(endDate.value));
+    }
+    if (endAfterOccurrences.present) {
+      map['end_after_occurrences'] = Variable<int>(endAfterOccurrences.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurrenceRulesCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('frequency: $frequency, ')
+          ..write('interval: $interval, ')
+          ..write('startDate: $startDate, ')
+          ..write('endKind: $endKind, ')
+          ..write('endDate: $endDate, ')
+          ..write('endAfterOccurrences: $endAfterOccurrences, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecurrenceOverridesTable extends RecurrenceOverrides
+    with TableInfo<$RecurrenceOverridesTable, RecurrenceOverrideRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecurrenceOverridesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _ruleIdMeta = const VerificationMeta('ruleId');
+  @override
+  late final GeneratedColumn<String> ruleId = GeneratedColumn<String>(
+      'rule_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES recurrence_rules(id) ON DELETE RESTRICT');
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String>
+      occurrenceDate = GeneratedColumn<String>(
+              'occurrence_date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>(
+              $RecurrenceOverridesTable.$converteroccurrenceDate);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String>
+      rescheduledTo = GeneratedColumn<String>(
+              'rescheduled_to', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>(
+              $RecurrenceOverridesTable.$converterrescheduledTon);
+  @override
+  late final GeneratedColumnWithTypeConverter<TaskStatus?, String> status =
+      GeneratedColumn<String>('status', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<TaskStatus?>(
+              $RecurrenceOverridesTable.$converterstatusn);
+  @override
+  late final GeneratedColumnWithTypeConverter<Priority?, String> priority =
+      GeneratedColumn<String>('priority', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<Priority?>(
+              $RecurrenceOverridesTable.$converterpriorityn);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        ruleId,
+        occurrenceDate,
+        rescheduledTo,
+        status,
+        priority,
+        notes
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recurrence_overrides';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<RecurrenceOverrideRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('rule_id')) {
+      context.handle(_ruleIdMeta,
+          ruleId.isAcceptableOrUnknown(data['rule_id']!, _ruleIdMeta));
+    } else if (isInserting) {
+      context.missing(_ruleIdMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecurrenceOverrideRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecurrenceOverrideRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      ruleId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}rule_id'])!,
+      occurrenceDate: $RecurrenceOverridesTable.$converteroccurrenceDate
+          .fromSql(attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}occurrence_date'])!),
+      rescheduledTo: $RecurrenceOverridesTable.$converterrescheduledTon.fromSql(
+          attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}rescheduled_to'])),
+      status: $RecurrenceOverridesTable.$converterstatusn.fromSql(
+          attachedDatabase.typeMapping
+              .read(DriftSqlType.string, data['${effectivePrefix}status'])),
+      priority: $RecurrenceOverridesTable.$converterpriorityn.fromSql(
+          attachedDatabase.typeMapping
+              .read(DriftSqlType.string, data['${effectivePrefix}priority'])),
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+    );
+  }
+
+  @override
+  $RecurrenceOverridesTable createAlias(String alias) {
+    return $RecurrenceOverridesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converteroccurrenceDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate, String> $converterrescheduledTo =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterrescheduledTon =
+      NullAwareTypeConverter.wrap($converterrescheduledTo);
+  static TypeConverter<TaskStatus, String> $converterstatus =
+      const TaskStatusConverter();
+  static TypeConverter<TaskStatus?, String?> $converterstatusn =
+      NullAwareTypeConverter.wrap($converterstatus);
+  static TypeConverter<Priority, String> $converterpriority =
+      const PriorityConverter();
+  static TypeConverter<Priority?, String?> $converterpriorityn =
+      NullAwareTypeConverter.wrap($converterpriority);
+}
+
+class RecurrenceOverrideRow extends DataClass
+    implements Insertable<RecurrenceOverrideRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String ruleId;
+
+  /// Identity is the **scheduled** date, never the rescheduled one. Moving
+  /// Tuesday's instance to Thursday must not collide with Thursday's own
+  /// instance, and moving it again must update this row rather than add one.
+  final LocalDate occurrenceDate;
+  final LocalDate? rescheduledTo;
+  final TaskStatus? status;
+  final Priority? priority;
+  final String? notes;
+  const RecurrenceOverrideRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.ruleId,
+      required this.occurrenceDate,
+      this.rescheduledTo,
+      this.status,
+      this.priority,
+      this.notes});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['rule_id'] = Variable<String>(ruleId);
+    {
+      map['occurrence_date'] = Variable<String>($RecurrenceOverridesTable
+          .$converteroccurrenceDate
+          .toSql(occurrenceDate));
+    }
+    if (!nullToAbsent || rescheduledTo != null) {
+      map['rescheduled_to'] = Variable<String>($RecurrenceOverridesTable
+          .$converterrescheduledTon
+          .toSql(rescheduledTo));
+    }
+    if (!nullToAbsent || status != null) {
+      map['status'] = Variable<String>(
+          $RecurrenceOverridesTable.$converterstatusn.toSql(status));
+    }
+    if (!nullToAbsent || priority != null) {
+      map['priority'] = Variable<String>(
+          $RecurrenceOverridesTable.$converterpriorityn.toSql(priority));
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  RecurrenceOverridesCompanion toCompanion(bool nullToAbsent) {
+    return RecurrenceOverridesCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      ruleId: Value(ruleId),
+      occurrenceDate: Value(occurrenceDate),
+      rescheduledTo: rescheduledTo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rescheduledTo),
+      status:
+          status == null && nullToAbsent ? const Value.absent() : Value(status),
+      priority: priority == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priority),
+      notes:
+          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+    );
+  }
+
+  factory RecurrenceOverrideRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecurrenceOverrideRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      ruleId: serializer.fromJson<String>(json['ruleId']),
+      occurrenceDate: serializer.fromJson<LocalDate>(json['occurrenceDate']),
+      rescheduledTo: serializer.fromJson<LocalDate?>(json['rescheduledTo']),
+      status: serializer.fromJson<TaskStatus?>(json['status']),
+      priority: serializer.fromJson<Priority?>(json['priority']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'ruleId': serializer.toJson<String>(ruleId),
+      'occurrenceDate': serializer.toJson<LocalDate>(occurrenceDate),
+      'rescheduledTo': serializer.toJson<LocalDate?>(rescheduledTo),
+      'status': serializer.toJson<TaskStatus?>(status),
+      'priority': serializer.toJson<Priority?>(priority),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  RecurrenceOverrideRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? ruleId,
+          LocalDate? occurrenceDate,
+          Value<LocalDate?> rescheduledTo = const Value.absent(),
+          Value<TaskStatus?> status = const Value.absent(),
+          Value<Priority?> priority = const Value.absent(),
+          Value<String?> notes = const Value.absent()}) =>
+      RecurrenceOverrideRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        ruleId: ruleId ?? this.ruleId,
+        occurrenceDate: occurrenceDate ?? this.occurrenceDate,
+        rescheduledTo:
+            rescheduledTo.present ? rescheduledTo.value : this.rescheduledTo,
+        status: status.present ? status.value : this.status,
+        priority: priority.present ? priority.value : this.priority,
+        notes: notes.present ? notes.value : this.notes,
+      );
+  RecurrenceOverrideRow copyWithCompanion(RecurrenceOverridesCompanion data) {
+    return RecurrenceOverrideRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      ruleId: data.ruleId.present ? data.ruleId.value : this.ruleId,
+      occurrenceDate: data.occurrenceDate.present
+          ? data.occurrenceDate.value
+          : this.occurrenceDate,
+      rescheduledTo: data.rescheduledTo.present
+          ? data.rescheduledTo.value
+          : this.rescheduledTo,
+      status: data.status.present ? data.status.value : this.status,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurrenceOverrideRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('ruleId: $ruleId, ')
+          ..write('occurrenceDate: $occurrenceDate, ')
+          ..write('rescheduledTo: $rescheduledTo, ')
+          ..write('status: $status, ')
+          ..write('priority: $priority, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
+      ruleId, occurrenceDate, rescheduledTo, status, priority, notes);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecurrenceOverrideRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.ruleId == this.ruleId &&
+          other.occurrenceDate == this.occurrenceDate &&
+          other.rescheduledTo == this.rescheduledTo &&
+          other.status == this.status &&
+          other.priority == this.priority &&
+          other.notes == this.notes);
+}
+
+class RecurrenceOverridesCompanion
+    extends UpdateCompanion<RecurrenceOverrideRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> ruleId;
+  final Value<LocalDate> occurrenceDate;
+  final Value<LocalDate?> rescheduledTo;
+  final Value<TaskStatus?> status;
+  final Value<Priority?> priority;
+  final Value<String?> notes;
+  final Value<int> rowid;
+  const RecurrenceOverridesCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.ruleId = const Value.absent(),
+    this.occurrenceDate = const Value.absent(),
+    this.rescheduledTo = const Value.absent(),
+    this.status = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecurrenceOverridesCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String ruleId,
+    required LocalDate occurrenceDate,
+    this.rescheduledTo = const Value.absent(),
+    this.status = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        ruleId = Value(ruleId),
+        occurrenceDate = Value(occurrenceDate);
+  static Insertable<RecurrenceOverrideRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? ruleId,
+    Expression<String>? occurrenceDate,
+    Expression<String>? rescheduledTo,
+    Expression<String>? status,
+    Expression<String>? priority,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (ruleId != null) 'rule_id': ruleId,
+      if (occurrenceDate != null) 'occurrence_date': occurrenceDate,
+      if (rescheduledTo != null) 'rescheduled_to': rescheduledTo,
+      if (status != null) 'status': status,
+      if (priority != null) 'priority': priority,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecurrenceOverridesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? ruleId,
+      Value<LocalDate>? occurrenceDate,
+      Value<LocalDate?>? rescheduledTo,
+      Value<TaskStatus?>? status,
+      Value<Priority?>? priority,
+      Value<String?>? notes,
+      Value<int>? rowid}) {
+    return RecurrenceOverridesCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      ruleId: ruleId ?? this.ruleId,
+      occurrenceDate: occurrenceDate ?? this.occurrenceDate,
+      rescheduledTo: rescheduledTo ?? this.rescheduledTo,
+      status: status ?? this.status,
+      priority: priority ?? this.priority,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (ruleId.present) {
+      map['rule_id'] = Variable<String>(ruleId.value);
+    }
+    if (occurrenceDate.present) {
+      map['occurrence_date'] = Variable<String>($RecurrenceOverridesTable
+          .$converteroccurrenceDate
+          .toSql(occurrenceDate.value));
+    }
+    if (rescheduledTo.present) {
+      map['rescheduled_to'] = Variable<String>($RecurrenceOverridesTable
+          .$converterrescheduledTon
+          .toSql(rescheduledTo.value));
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(
+          $RecurrenceOverridesTable.$converterstatusn.toSql(status.value));
+    }
+    if (priority.present) {
+      map['priority'] = Variable<String>(
+          $RecurrenceOverridesTable.$converterpriorityn.toSql(priority.value));
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurrenceOverridesCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('ruleId: $ruleId, ')
+          ..write('occurrenceDate: $occurrenceDate, ')
+          ..write('rescheduledTo: $rescheduledTo, ')
+          ..write('status: $status, ')
+          ..write('priority: $priority, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AccountsTable extends Accounts
+    with TableInfo<$AccountsTable, AccountRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AccountsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+      'kind', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  late final GeneratedColumnWithTypeConverter<Currency, String> currency =
+      GeneratedColumn<String>('currency', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<Currency>($AccountsTable.$convertercurrency);
+  static const VerificationMeta _openingBalanceMinorMeta =
+      const VerificationMeta('openingBalanceMinor');
+  @override
+  late final GeneratedColumn<int> openingBalanceMinor = GeneratedColumn<int>(
+      'opening_balance_minor', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _archivedMeta =
+      const VerificationMeta('archived');
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+      'archived', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("archived" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _positionMeta =
+      const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+      'position', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        name,
+        kind,
+        currency,
+        openingBalanceMinor,
+        archived,
+        position
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'accounts';
+  @override
+  VerificationContext validateIntegrity(Insertable<AccountRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+          _kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('opening_balance_minor')) {
+      context.handle(
+          _openingBalanceMinorMeta,
+          openingBalanceMinor.isAcceptableOrUnknown(
+              data['opening_balance_minor']!, _openingBalanceMinorMeta));
+    } else if (isInserting) {
+      context.missing(_openingBalanceMinorMeta);
+    }
+    if (data.containsKey('archived')) {
+      context.handle(_archivedMeta,
+          archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta));
+    }
+    if (data.containsKey('position')) {
+      context.handle(_positionMeta,
+          position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AccountRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AccountRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      kind: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      currency: $AccountsTable.$convertercurrency.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}currency'])!),
+      openingBalanceMinor: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}opening_balance_minor'])!,
+      archived: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}archived'])!,
+      position: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+    );
+  }
+
+  @override
+  $AccountsTable createAlias(String alias) {
+    return $AccountsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<Currency, String> $convertercurrency =
+      const CurrencyConverter();
+}
+
+class AccountRow extends DataClass implements Insertable<AccountRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String name;
+
+  /// `cash`, `bank`, `card`, `wallet`.
+  final String kind;
+  final Currency currency;
+
+  /// What the account held before any recorded transaction. Set once at
+  /// creation.
+  ///
+  /// This is **not** a running total. There is deliberately no `balance`
+  /// column: a balance is `opening_balance + sum(live records)`, computed on
+  /// demand. The old app stored one and updated it in place while also
+  /// recomputing it from transactions, so the two drifted and `contributeToGoal`
+  /// silently erased contributions.
+  final int openingBalanceMinor;
+  final bool archived;
+  final int position;
+  const AccountRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.name,
+      required this.kind,
+      required this.currency,
+      required this.openingBalanceMinor,
+      required this.archived,
+      required this.position});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    map['kind'] = Variable<String>(kind);
+    {
+      map['currency'] =
+          Variable<String>($AccountsTable.$convertercurrency.toSql(currency));
+    }
+    map['opening_balance_minor'] = Variable<int>(openingBalanceMinor);
+    map['archived'] = Variable<bool>(archived);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  AccountsCompanion toCompanion(bool nullToAbsent) {
+    return AccountsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      kind: Value(kind),
+      currency: Value(currency),
+      openingBalanceMinor: Value(openingBalanceMinor),
+      archived: Value(archived),
+      position: Value(position),
+    );
+  }
+
+  factory AccountRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AccountRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      kind: serializer.fromJson<String>(json['kind']),
+      currency: serializer.fromJson<Currency>(json['currency']),
+      openingBalanceMinor:
+          serializer.fromJson<int>(json['openingBalanceMinor']),
+      archived: serializer.fromJson<bool>(json['archived']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'kind': serializer.toJson<String>(kind),
+      'currency': serializer.toJson<Currency>(currency),
+      'openingBalanceMinor': serializer.toJson<int>(openingBalanceMinor),
+      'archived': serializer.toJson<bool>(archived),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  AccountRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? name,
+          String? kind,
+          Currency? currency,
+          int? openingBalanceMinor,
+          bool? archived,
+          int? position}) =>
+      AccountRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        name: name ?? this.name,
+        kind: kind ?? this.kind,
+        currency: currency ?? this.currency,
+        openingBalanceMinor: openingBalanceMinor ?? this.openingBalanceMinor,
+        archived: archived ?? this.archived,
+        position: position ?? this.position,
+      );
+  AccountRow copyWithCompanion(AccountsCompanion data) {
+    return AccountRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      openingBalanceMinor: data.openingBalanceMinor.present
+          ? data.openingBalanceMinor.value
+          : this.openingBalanceMinor,
+      archived: data.archived.present ? data.archived.value : this.archived,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AccountRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('currency: $currency, ')
+          ..write('openingBalanceMinor: $openingBalanceMinor, ')
+          ..write('archived: $archived, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
+      name, kind, currency, openingBalanceMinor, archived, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AccountRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.kind == this.kind &&
+          other.currency == this.currency &&
+          other.openingBalanceMinor == this.openingBalanceMinor &&
+          other.archived == this.archived &&
+          other.position == this.position);
+}
+
+class AccountsCompanion extends UpdateCompanion<AccountRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> name;
+  final Value<String> kind;
+  final Value<Currency> currency;
+  final Value<int> openingBalanceMinor;
+  final Value<bool> archived;
+  final Value<int> position;
+  final Value<int> rowid;
+  const AccountsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.openingBalanceMinor = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AccountsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String name,
+    required String kind,
+    required Currency currency,
+    required int openingBalanceMinor,
+    this.archived = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        name = Value(name),
+        kind = Value(kind),
+        currency = Value(currency),
+        openingBalanceMinor = Value(openingBalanceMinor);
+  static Insertable<AccountRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? name,
+    Expression<String>? kind,
+    Expression<String>? currency,
+    Expression<int>? openingBalanceMinor,
+    Expression<bool>? archived,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (kind != null) 'kind': kind,
+      if (currency != null) 'currency': currency,
+      if (openingBalanceMinor != null)
+        'opening_balance_minor': openingBalanceMinor,
+      if (archived != null) 'archived': archived,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AccountsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? name,
+      Value<String>? kind,
+      Value<Currency>? currency,
+      Value<int>? openingBalanceMinor,
+      Value<bool>? archived,
+      Value<int>? position,
+      Value<int>? rowid}) {
+    return AccountsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      kind: kind ?? this.kind,
+      currency: currency ?? this.currency,
+      openingBalanceMinor: openingBalanceMinor ?? this.openingBalanceMinor,
+      archived: archived ?? this.archived,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(
+          $AccountsTable.$convertercurrency.toSql(currency.value));
+    }
+    if (openingBalanceMinor.present) {
+      map['opening_balance_minor'] = Variable<int>(openingBalanceMinor.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AccountsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('currency: $currency, ')
+          ..write('openingBalanceMinor: $openingBalanceMinor, ')
+          ..write('archived: $archived, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FinanceCategoriesTable extends FinanceCategories
+    with TableInfo<$FinanceCategoriesTable, FinanceCategoryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FinanceCategoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+      'kind', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _colourMeta = const VerificationMeta('colour');
+  @override
+  late final GeneratedColumn<String> colour = GeneratedColumn<String>(
+      'colour', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+      'icon', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, hlc, updatedAt, lastDeviceId, deletedAt, name, kind, colour, icon];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'finance_categories';
+  @override
+  VerificationContext validateIntegrity(Insertable<FinanceCategoryRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+          _kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('colour')) {
+      context.handle(_colourMeta,
+          colour.isAcceptableOrUnknown(data['colour']!, _colourMeta));
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+          _iconMeta, icon.isAcceptableOrUnknown(data['icon']!, _iconMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FinanceCategoryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FinanceCategoryRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      kind: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      colour: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}colour']),
+      icon: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}icon']),
+    );
+  }
+
+  @override
+  $FinanceCategoriesTable createAlias(String alias) {
+    return $FinanceCategoriesTable(attachedDatabase, alias);
+  }
+}
+
+class FinanceCategoryRow extends DataClass
+    implements Insertable<FinanceCategoryRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String name;
+
+  /// `income` or `expense`.
+  final String kind;
+  final String? colour;
+  final String? icon;
+  const FinanceCategoryRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.name,
+      required this.kind,
+      this.colour,
+      this.icon});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || colour != null) {
+      map['colour'] = Variable<String>(colour);
+    }
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
+    return map;
+  }
+
+  FinanceCategoriesCompanion toCompanion(bool nullToAbsent) {
+    return FinanceCategoriesCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      kind: Value(kind),
+      colour:
+          colour == null && nullToAbsent ? const Value.absent() : Value(colour),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+    );
+  }
+
+  factory FinanceCategoryRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FinanceCategoryRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      kind: serializer.fromJson<String>(json['kind']),
+      colour: serializer.fromJson<String?>(json['colour']),
+      icon: serializer.fromJson<String?>(json['icon']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'kind': serializer.toJson<String>(kind),
+      'colour': serializer.toJson<String?>(colour),
+      'icon': serializer.toJson<String?>(icon),
+    };
+  }
+
+  FinanceCategoryRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? name,
+          String? kind,
+          Value<String?> colour = const Value.absent(),
+          Value<String?> icon = const Value.absent()}) =>
+      FinanceCategoryRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        name: name ?? this.name,
+        kind: kind ?? this.kind,
+        colour: colour.present ? colour.value : this.colour,
+        icon: icon.present ? icon.value : this.icon,
+      );
+  FinanceCategoryRow copyWithCompanion(FinanceCategoriesCompanion data) {
+    return FinanceCategoryRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      colour: data.colour.present ? data.colour.value : this.colour,
+      icon: data.icon.present ? data.icon.value : this.icon,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FinanceCategoryRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('colour: $colour, ')
+          ..write('icon: $icon')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id, hlc, updatedAt, lastDeviceId, deletedAt, name, kind, colour, icon);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FinanceCategoryRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.kind == this.kind &&
+          other.colour == this.colour &&
+          other.icon == this.icon);
+}
+
+class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategoryRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> name;
+  final Value<String> kind;
+  final Value<String?> colour;
+  final Value<String?> icon;
+  final Value<int> rowid;
+  const FinanceCategoriesCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.colour = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FinanceCategoriesCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String name,
+    required String kind,
+    this.colour = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        name = Value(name),
+        kind = Value(kind);
+  static Insertable<FinanceCategoryRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? name,
+    Expression<String>? kind,
+    Expression<String>? colour,
+    Expression<String>? icon,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (kind != null) 'kind': kind,
+      if (colour != null) 'colour': colour,
+      if (icon != null) 'icon': icon,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FinanceCategoriesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? name,
+      Value<String>? kind,
+      Value<String?>? colour,
+      Value<String?>? icon,
+      Value<int>? rowid}) {
+    return FinanceCategoriesCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      kind: kind ?? this.kind,
+      colour: colour ?? this.colour,
+      icon: icon ?? this.icon,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (colour.present) {
+      map['colour'] = Variable<String>(colour.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FinanceCategoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('colour: $colour, ')
+          ..write('icon: $icon, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TransactionsTable extends Transactions
+    with TableInfo<$TransactionsTable, TransactionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TransactionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _supersedesIdMeta =
+      const VerificationMeta('supersedesId');
+  @override
+  late final GeneratedColumn<String> supersedesId = GeneratedColumn<String>(
+      'supersedes_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _supersededByIdMeta =
+      const VerificationMeta('supersededById');
+  @override
+  late final GeneratedColumn<String> supersededById = GeneratedColumn<String>(
+      'superseded_by_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _reversesIdMeta =
+      const VerificationMeta('reversesId');
+  @override
+  late final GeneratedColumn<String> reversesId = GeneratedColumn<String>(
+      'reverses_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _voidedAtMeta =
+      const VerificationMeta('voidedAt');
+  @override
+  late final GeneratedColumn<int> voidedAt = GeneratedColumn<int>(
+      'voided_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _voidReasonMeta =
+      const VerificationMeta('voidReason');
+  @override
+  late final GeneratedColumn<String> voidReason = GeneratedColumn<String>(
+      'void_reason', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _accountIdMeta =
+      const VerificationMeta('accountId');
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+      'account_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT');
+  static const VerificationMeta _categoryIdMeta =
+      const VerificationMeta('categoryId');
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+      'category_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints:
+          'NULL COLLATE BINARY REFERENCES finance_categories(id) ON DELETE RESTRICT');
+  static const VerificationMeta _entryTypeMeta =
+      const VerificationMeta('entryType');
+  @override
+  late final GeneratedColumn<String> entryType = GeneratedColumn<String>(
+      'entry_type', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _amountMinorMeta =
+      const VerificationMeta('amountMinor');
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+      'amount_minor', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  late final GeneratedColumnWithTypeConverter<Currency, String> currency =
+      GeneratedColumn<String>('currency', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<Currency>($TransactionsTable.$convertercurrency);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> date =
+      GeneratedColumn<String>('date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>($TransactionsTable.$converterdate);
+  static const VerificationMeta _descriptionMeta =
+      const VerificationMeta('description');
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+      'description', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        supersedesId,
+        supersededById,
+        reversesId,
+        voidedAt,
+        voidReason,
+        accountId,
+        categoryId,
+        entryType,
+        amountMinor,
+        currency,
+        date,
+        description
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'transactions';
+  @override
+  VerificationContext validateIntegrity(Insertable<TransactionRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('supersedes_id')) {
+      context.handle(
+          _supersedesIdMeta,
+          supersedesId.isAcceptableOrUnknown(
+              data['supersedes_id']!, _supersedesIdMeta));
+    }
+    if (data.containsKey('superseded_by_id')) {
+      context.handle(
+          _supersededByIdMeta,
+          supersededById.isAcceptableOrUnknown(
+              data['superseded_by_id']!, _supersededByIdMeta));
+    }
+    if (data.containsKey('reverses_id')) {
+      context.handle(
+          _reversesIdMeta,
+          reversesId.isAcceptableOrUnknown(
+              data['reverses_id']!, _reversesIdMeta));
+    }
+    if (data.containsKey('voided_at')) {
+      context.handle(_voidedAtMeta,
+          voidedAt.isAcceptableOrUnknown(data['voided_at']!, _voidedAtMeta));
+    }
+    if (data.containsKey('void_reason')) {
+      context.handle(
+          _voidReasonMeta,
+          voidReason.isAcceptableOrUnknown(
+              data['void_reason']!, _voidReasonMeta));
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(_accountIdMeta,
+          accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta));
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+          _categoryIdMeta,
+          categoryId.isAcceptableOrUnknown(
+              data['category_id']!, _categoryIdMeta));
+    }
+    if (data.containsKey('entry_type')) {
+      context.handle(_entryTypeMeta,
+          entryType.isAcceptableOrUnknown(data['entry_type']!, _entryTypeMeta));
+    } else if (isInserting) {
+      context.missing(_entryTypeMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+          _amountMinorMeta,
+          amountMinor.isAcceptableOrUnknown(
+              data['amount_minor']!, _amountMinorMeta));
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+          _descriptionMeta,
+          description.isAcceptableOrUnknown(
+              data['description']!, _descriptionMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TransactionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TransactionRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      supersedesId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}supersedes_id']),
+      supersededById: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}superseded_by_id']),
+      reversesId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}reverses_id']),
+      voidedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}voided_at']),
+      voidReason: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}void_reason']),
+      accountId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}account_id'])!,
+      categoryId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}category_id']),
+      entryType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}entry_type'])!,
+      amountMinor: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}amount_minor'])!,
+      currency: $TransactionsTable.$convertercurrency.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}currency'])!),
+      date: $TransactionsTable.$converterdate.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}date'])!),
+      description: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}description']),
+    );
+  }
+
+  @override
+  $TransactionsTable createAlias(String alias) {
+    return $TransactionsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<Currency, String> $convertercurrency =
+      const CurrencyConverter();
+  static TypeConverter<LocalDate, String> $converterdate =
+      const LocalDateConverter();
+}
+
+class TransactionRow extends DataClass implements Insertable<TransactionRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+
+  /// The row this one corrects, if it is a correction.
+  ///
+  /// The foreign key is declared per table rather than here, because each money
+  /// table's correction chain stays inside itself: a corrected transfer
+  /// supersedes a transfer, never a transaction. See each table's
+  /// [Table.customConstraints].
+  final String? supersedesId;
+
+  /// The inverse of [supersedesId]. Set on the row that has been corrected.
+  ///
+  /// Balance queries filter on this being null, so computing a total never has
+  /// to walk the chain.
+  final String? supersededById;
+
+  /// The row this one reverses, if it is a reversal.
+  ///
+  /// A reversal is not a correction. The original really happened and stays
+  /// counted; the two net to zero and both remain visible. Refunds are common
+  /// enough in a personal finance app to deserve their own path.
+  final String? reversesId;
+
+  /// Void marker: excluded from every total, retained in the audit view.
+  ///
+  /// Deliberately **not** the sync tombstone. `deleted_at` means gone and will
+  /// be purged; `voided_at` means this fact does not count but the record of it
+  /// does. Reconciling against a real bank statement months later needs to see
+  /// what was voided and when.
+  final int? voidedAt;
+
+  /// Optional user note explaining the void.
+  final String? voidReason;
+
+  /// `RESTRICT` by policy, not only by sync class. Deleting an account that
+  /// still has transactions must be refused; the user reassigns them first.
+  final String accountId;
+  final String? categoryId;
+
+  /// `income` or `expense`.
+  final String entryType;
+  final int amountMinor;
+  final Currency currency;
+  final LocalDate date;
+
+  /// Description and category are **not** money facts, so editing them happens
+  /// in place and writes no supersession row. Recategorising a year of
+  /// groceries must not produce 200 correction records.
+  final String? description;
+  const TransactionRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      this.supersedesId,
+      this.supersededById,
+      this.reversesId,
+      this.voidedAt,
+      this.voidReason,
+      required this.accountId,
+      this.categoryId,
+      required this.entryType,
+      required this.amountMinor,
+      required this.currency,
+      required this.date,
+      this.description});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    if (!nullToAbsent || supersedesId != null) {
+      map['supersedes_id'] = Variable<String>(supersedesId);
+    }
+    if (!nullToAbsent || supersededById != null) {
+      map['superseded_by_id'] = Variable<String>(supersededById);
+    }
+    if (!nullToAbsent || reversesId != null) {
+      map['reverses_id'] = Variable<String>(reversesId);
+    }
+    if (!nullToAbsent || voidedAt != null) {
+      map['voided_at'] = Variable<int>(voidedAt);
+    }
+    if (!nullToAbsent || voidReason != null) {
+      map['void_reason'] = Variable<String>(voidReason);
+    }
+    map['account_id'] = Variable<String>(accountId);
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<String>(categoryId);
+    }
+    map['entry_type'] = Variable<String>(entryType);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    {
+      map['currency'] = Variable<String>(
+          $TransactionsTable.$convertercurrency.toSql(currency));
+    }
+    {
+      map['date'] =
+          Variable<String>($TransactionsTable.$converterdate.toSql(date));
+    }
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    return map;
+  }
+
+  TransactionsCompanion toCompanion(bool nullToAbsent) {
+    return TransactionsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      supersedesId: supersedesId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supersedesId),
+      supersededById: supersededById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supersededById),
+      reversesId: reversesId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reversesId),
+      voidedAt: voidedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(voidedAt),
+      voidReason: voidReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(voidReason),
+      accountId: Value(accountId),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+      entryType: Value(entryType),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+      date: Value(date),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+    );
+  }
+
+  factory TransactionRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TransactionRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      supersedesId: serializer.fromJson<String?>(json['supersedesId']),
+      supersededById: serializer.fromJson<String?>(json['supersededById']),
+      reversesId: serializer.fromJson<String?>(json['reversesId']),
+      voidedAt: serializer.fromJson<int?>(json['voidedAt']),
+      voidReason: serializer.fromJson<String?>(json['voidReason']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      categoryId: serializer.fromJson<String?>(json['categoryId']),
+      entryType: serializer.fromJson<String>(json['entryType']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      currency: serializer.fromJson<Currency>(json['currency']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      description: serializer.fromJson<String?>(json['description']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'supersedesId': serializer.toJson<String?>(supersedesId),
+      'supersededById': serializer.toJson<String?>(supersededById),
+      'reversesId': serializer.toJson<String?>(reversesId),
+      'voidedAt': serializer.toJson<int?>(voidedAt),
+      'voidReason': serializer.toJson<String?>(voidReason),
+      'accountId': serializer.toJson<String>(accountId),
+      'categoryId': serializer.toJson<String?>(categoryId),
+      'entryType': serializer.toJson<String>(entryType),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'currency': serializer.toJson<Currency>(currency),
+      'date': serializer.toJson<LocalDate>(date),
+      'description': serializer.toJson<String?>(description),
+    };
+  }
+
+  TransactionRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          Value<String?> supersedesId = const Value.absent(),
+          Value<String?> supersededById = const Value.absent(),
+          Value<String?> reversesId = const Value.absent(),
+          Value<int?> voidedAt = const Value.absent(),
+          Value<String?> voidReason = const Value.absent(),
+          String? accountId,
+          Value<String?> categoryId = const Value.absent(),
+          String? entryType,
+          int? amountMinor,
+          Currency? currency,
+          LocalDate? date,
+          Value<String?> description = const Value.absent()}) =>
+      TransactionRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        supersedesId:
+            supersedesId.present ? supersedesId.value : this.supersedesId,
+        supersededById:
+            supersededById.present ? supersededById.value : this.supersededById,
+        reversesId: reversesId.present ? reversesId.value : this.reversesId,
+        voidedAt: voidedAt.present ? voidedAt.value : this.voidedAt,
+        voidReason: voidReason.present ? voidReason.value : this.voidReason,
+        accountId: accountId ?? this.accountId,
+        categoryId: categoryId.present ? categoryId.value : this.categoryId,
+        entryType: entryType ?? this.entryType,
+        amountMinor: amountMinor ?? this.amountMinor,
+        currency: currency ?? this.currency,
+        date: date ?? this.date,
+        description: description.present ? description.value : this.description,
+      );
+  TransactionRow copyWithCompanion(TransactionsCompanion data) {
+    return TransactionRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      supersedesId: data.supersedesId.present
+          ? data.supersedesId.value
+          : this.supersedesId,
+      supersededById: data.supersededById.present
+          ? data.supersededById.value
+          : this.supersededById,
+      reversesId:
+          data.reversesId.present ? data.reversesId.value : this.reversesId,
+      voidedAt: data.voidedAt.present ? data.voidedAt.value : this.voidedAt,
+      voidReason:
+          data.voidReason.present ? data.voidReason.value : this.voidReason,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      categoryId:
+          data.categoryId.present ? data.categoryId.value : this.categoryId,
+      entryType: data.entryType.present ? data.entryType.value : this.entryType,
+      amountMinor:
+          data.amountMinor.present ? data.amountMinor.value : this.amountMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      date: data.date.present ? data.date.value : this.date,
+      description:
+          data.description.present ? data.description.value : this.description,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TransactionRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('supersedesId: $supersedesId, ')
+          ..write('supersededById: $supersededById, ')
+          ..write('reversesId: $reversesId, ')
+          ..write('voidedAt: $voidedAt, ')
+          ..write('voidReason: $voidReason, ')
+          ..write('accountId: $accountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('entryType: $entryType, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('date: $date, ')
+          ..write('description: $description')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      hlc,
+      updatedAt,
+      lastDeviceId,
+      deletedAt,
+      supersedesId,
+      supersededById,
+      reversesId,
+      voidedAt,
+      voidReason,
+      accountId,
+      categoryId,
+      entryType,
+      amountMinor,
+      currency,
+      date,
+      description);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TransactionRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.supersedesId == this.supersedesId &&
+          other.supersededById == this.supersededById &&
+          other.reversesId == this.reversesId &&
+          other.voidedAt == this.voidedAt &&
+          other.voidReason == this.voidReason &&
+          other.accountId == this.accountId &&
+          other.categoryId == this.categoryId &&
+          other.entryType == this.entryType &&
+          other.amountMinor == this.amountMinor &&
+          other.currency == this.currency &&
+          other.date == this.date &&
+          other.description == this.description);
+}
+
+class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String?> supersedesId;
+  final Value<String?> supersededById;
+  final Value<String?> reversesId;
+  final Value<int?> voidedAt;
+  final Value<String?> voidReason;
+  final Value<String> accountId;
+  final Value<String?> categoryId;
+  final Value<String> entryType;
+  final Value<int> amountMinor;
+  final Value<Currency> currency;
+  final Value<LocalDate> date;
+  final Value<String?> description;
+  final Value<int> rowid;
+  const TransactionsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.supersedesId = const Value.absent(),
+    this.supersededById = const Value.absent(),
+    this.reversesId = const Value.absent(),
+    this.voidedAt = const Value.absent(),
+    this.voidReason = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.entryType = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.date = const Value.absent(),
+    this.description = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TransactionsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    this.supersedesId = const Value.absent(),
+    this.supersededById = const Value.absent(),
+    this.reversesId = const Value.absent(),
+    this.voidedAt = const Value.absent(),
+    this.voidReason = const Value.absent(),
+    required String accountId,
+    this.categoryId = const Value.absent(),
+    required String entryType,
+    required int amountMinor,
+    required Currency currency,
+    required LocalDate date,
+    this.description = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        accountId = Value(accountId),
+        entryType = Value(entryType),
+        amountMinor = Value(amountMinor),
+        currency = Value(currency),
+        date = Value(date);
+  static Insertable<TransactionRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? supersedesId,
+    Expression<String>? supersededById,
+    Expression<String>? reversesId,
+    Expression<int>? voidedAt,
+    Expression<String>? voidReason,
+    Expression<String>? accountId,
+    Expression<String>? categoryId,
+    Expression<String>? entryType,
+    Expression<int>? amountMinor,
+    Expression<String>? currency,
+    Expression<String>? date,
+    Expression<String>? description,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (supersedesId != null) 'supersedes_id': supersedesId,
+      if (supersededById != null) 'superseded_by_id': supersededById,
+      if (reversesId != null) 'reverses_id': reversesId,
+      if (voidedAt != null) 'voided_at': voidedAt,
+      if (voidReason != null) 'void_reason': voidReason,
+      if (accountId != null) 'account_id': accountId,
+      if (categoryId != null) 'category_id': categoryId,
+      if (entryType != null) 'entry_type': entryType,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (currency != null) 'currency': currency,
+      if (date != null) 'date': date,
+      if (description != null) 'description': description,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TransactionsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String?>? supersedesId,
+      Value<String?>? supersededById,
+      Value<String?>? reversesId,
+      Value<int?>? voidedAt,
+      Value<String?>? voidReason,
+      Value<String>? accountId,
+      Value<String?>? categoryId,
+      Value<String>? entryType,
+      Value<int>? amountMinor,
+      Value<Currency>? currency,
+      Value<LocalDate>? date,
+      Value<String?>? description,
+      Value<int>? rowid}) {
+    return TransactionsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      supersedesId: supersedesId ?? this.supersedesId,
+      supersededById: supersededById ?? this.supersededById,
+      reversesId: reversesId ?? this.reversesId,
+      voidedAt: voidedAt ?? this.voidedAt,
+      voidReason: voidReason ?? this.voidReason,
+      accountId: accountId ?? this.accountId,
+      categoryId: categoryId ?? this.categoryId,
+      entryType: entryType ?? this.entryType,
+      amountMinor: amountMinor ?? this.amountMinor,
+      currency: currency ?? this.currency,
+      date: date ?? this.date,
+      description: description ?? this.description,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (supersedesId.present) {
+      map['supersedes_id'] = Variable<String>(supersedesId.value);
+    }
+    if (supersededById.present) {
+      map['superseded_by_id'] = Variable<String>(supersededById.value);
+    }
+    if (reversesId.present) {
+      map['reverses_id'] = Variable<String>(reversesId.value);
+    }
+    if (voidedAt.present) {
+      map['voided_at'] = Variable<int>(voidedAt.value);
+    }
+    if (voidReason.present) {
+      map['void_reason'] = Variable<String>(voidReason.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (entryType.present) {
+      map['entry_type'] = Variable<String>(entryType.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(
+          $TransactionsTable.$convertercurrency.toSql(currency.value));
+    }
+    if (date.present) {
+      map['date'] =
+          Variable<String>($TransactionsTable.$converterdate.toSql(date.value));
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TransactionsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('supersedesId: $supersedesId, ')
+          ..write('supersededById: $supersededById, ')
+          ..write('reversesId: $reversesId, ')
+          ..write('voidedAt: $voidedAt, ')
+          ..write('voidReason: $voidReason, ')
+          ..write('accountId: $accountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('entryType: $entryType, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('date: $date, ')
+          ..write('description: $description, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TransfersTable extends Transfers
+    with TableInfo<$TransfersTable, TransferRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TransfersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _supersedesIdMeta =
+      const VerificationMeta('supersedesId');
+  @override
+  late final GeneratedColumn<String> supersedesId = GeneratedColumn<String>(
+      'supersedes_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _supersededByIdMeta =
+      const VerificationMeta('supersededById');
+  @override
+  late final GeneratedColumn<String> supersededById = GeneratedColumn<String>(
+      'superseded_by_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _reversesIdMeta =
+      const VerificationMeta('reversesId');
+  @override
+  late final GeneratedColumn<String> reversesId = GeneratedColumn<String>(
+      'reverses_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _voidedAtMeta =
+      const VerificationMeta('voidedAt');
+  @override
+  late final GeneratedColumn<int> voidedAt = GeneratedColumn<int>(
+      'voided_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _voidReasonMeta =
+      const VerificationMeta('voidReason');
+  @override
+  late final GeneratedColumn<String> voidReason = GeneratedColumn<String>(
+      'void_reason', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _fromAccountIdMeta =
+      const VerificationMeta('fromAccountId');
+  @override
+  late final GeneratedColumn<String> fromAccountId = GeneratedColumn<String>(
+      'from_account_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT');
+  static const VerificationMeta _toAccountIdMeta =
+      const VerificationMeta('toAccountId');
+  @override
+  late final GeneratedColumn<String> toAccountId = GeneratedColumn<String>(
+      'to_account_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT');
+  static const VerificationMeta _amountMinorMeta =
+      const VerificationMeta('amountMinor');
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+      'amount_minor', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  late final GeneratedColumnWithTypeConverter<Currency, String> currency =
+      GeneratedColumn<String>('currency', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<Currency>($TransfersTable.$convertercurrency);
+  static const VerificationMeta _feeMinorMeta =
+      const VerificationMeta('feeMinor');
+  @override
+  late final GeneratedColumn<int> feeMinor = GeneratedColumn<int>(
+      'fee_minor', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _feeAccountIdMeta =
+      const VerificationMeta('feeAccountId');
+  @override
+  late final GeneratedColumn<String> feeAccountId = GeneratedColumn<String>(
+      'fee_account_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints:
+          'NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT');
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> date =
+      GeneratedColumn<String>('date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>($TransfersTable.$converterdate);
+  static const VerificationMeta _descriptionMeta =
+      const VerificationMeta('description');
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+      'description', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        supersedesId,
+        supersededById,
+        reversesId,
+        voidedAt,
+        voidReason,
+        fromAccountId,
+        toAccountId,
+        amountMinor,
+        currency,
+        feeMinor,
+        feeAccountId,
+        date,
+        description
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'transfers';
+  @override
+  VerificationContext validateIntegrity(Insertable<TransferRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('supersedes_id')) {
+      context.handle(
+          _supersedesIdMeta,
+          supersedesId.isAcceptableOrUnknown(
+              data['supersedes_id']!, _supersedesIdMeta));
+    }
+    if (data.containsKey('superseded_by_id')) {
+      context.handle(
+          _supersededByIdMeta,
+          supersededById.isAcceptableOrUnknown(
+              data['superseded_by_id']!, _supersededByIdMeta));
+    }
+    if (data.containsKey('reverses_id')) {
+      context.handle(
+          _reversesIdMeta,
+          reversesId.isAcceptableOrUnknown(
+              data['reverses_id']!, _reversesIdMeta));
+    }
+    if (data.containsKey('voided_at')) {
+      context.handle(_voidedAtMeta,
+          voidedAt.isAcceptableOrUnknown(data['voided_at']!, _voidedAtMeta));
+    }
+    if (data.containsKey('void_reason')) {
+      context.handle(
+          _voidReasonMeta,
+          voidReason.isAcceptableOrUnknown(
+              data['void_reason']!, _voidReasonMeta));
+    }
+    if (data.containsKey('from_account_id')) {
+      context.handle(
+          _fromAccountIdMeta,
+          fromAccountId.isAcceptableOrUnknown(
+              data['from_account_id']!, _fromAccountIdMeta));
+    } else if (isInserting) {
+      context.missing(_fromAccountIdMeta);
+    }
+    if (data.containsKey('to_account_id')) {
+      context.handle(
+          _toAccountIdMeta,
+          toAccountId.isAcceptableOrUnknown(
+              data['to_account_id']!, _toAccountIdMeta));
+    } else if (isInserting) {
+      context.missing(_toAccountIdMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+          _amountMinorMeta,
+          amountMinor.isAcceptableOrUnknown(
+              data['amount_minor']!, _amountMinorMeta));
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('fee_minor')) {
+      context.handle(_feeMinorMeta,
+          feeMinor.isAcceptableOrUnknown(data['fee_minor']!, _feeMinorMeta));
+    }
+    if (data.containsKey('fee_account_id')) {
+      context.handle(
+          _feeAccountIdMeta,
+          feeAccountId.isAcceptableOrUnknown(
+              data['fee_account_id']!, _feeAccountIdMeta));
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+          _descriptionMeta,
+          description.isAcceptableOrUnknown(
+              data['description']!, _descriptionMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TransferRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TransferRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      supersedesId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}supersedes_id']),
+      supersededById: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}superseded_by_id']),
+      reversesId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}reverses_id']),
+      voidedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}voided_at']),
+      voidReason: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}void_reason']),
+      fromAccountId: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}from_account_id'])!,
+      toAccountId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}to_account_id'])!,
+      amountMinor: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}amount_minor'])!,
+      currency: $TransfersTable.$convertercurrency.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}currency'])!),
+      feeMinor: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}fee_minor'])!,
+      feeAccountId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}fee_account_id']),
+      date: $TransfersTable.$converterdate.fromSql(attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}date'])!),
+      description: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}description']),
+    );
+  }
+
+  @override
+  $TransfersTable createAlias(String alias) {
+    return $TransfersTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<Currency, String> $convertercurrency =
+      const CurrencyConverter();
+  static TypeConverter<LocalDate, String> $converterdate =
+      const LocalDateConverter();
+}
+
+class TransferRow extends DataClass implements Insertable<TransferRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+
+  /// The row this one corrects, if it is a correction.
+  ///
+  /// The foreign key is declared per table rather than here, because each money
+  /// table's correction chain stays inside itself: a corrected transfer
+  /// supersedes a transfer, never a transaction. See each table's
+  /// [Table.customConstraints].
+  final String? supersedesId;
+
+  /// The inverse of [supersedesId]. Set on the row that has been corrected.
+  ///
+  /// Balance queries filter on this being null, so computing a total never has
+  /// to walk the chain.
+  final String? supersededById;
+
+  /// The row this one reverses, if it is a reversal.
+  ///
+  /// A reversal is not a correction. The original really happened and stays
+  /// counted; the two net to zero and both remain visible. Refunds are common
+  /// enough in a personal finance app to deserve their own path.
+  final String? reversesId;
+
+  /// Void marker: excluded from every total, retained in the audit view.
+  ///
+  /// Deliberately **not** the sync tombstone. `deleted_at` means gone and will
+  /// be purged; `voided_at` means this fact does not count but the record of it
+  /// does. Reconciling against a real bank statement months later needs to see
+  /// what was voided and when.
+  final int? voidedAt;
+
+  /// Optional user note explaining the void.
+  final String? voidReason;
+  final String fromAccountId;
+  final String toAccountId;
+  final int amountMinor;
+  final Currency currency;
+
+  /// A transfer fee, charged separately rather than folded into the amount, so
+  /// it stays visible in spending analysis.
+  final int feeMinor;
+
+  /// Which account bears the fee. Null means [fromAccountId].
+  final String? feeAccountId;
+  final LocalDate date;
+  final String? description;
+  const TransferRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      this.supersedesId,
+      this.supersededById,
+      this.reversesId,
+      this.voidedAt,
+      this.voidReason,
+      required this.fromAccountId,
+      required this.toAccountId,
+      required this.amountMinor,
+      required this.currency,
+      required this.feeMinor,
+      this.feeAccountId,
+      required this.date,
+      this.description});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    if (!nullToAbsent || supersedesId != null) {
+      map['supersedes_id'] = Variable<String>(supersedesId);
+    }
+    if (!nullToAbsent || supersededById != null) {
+      map['superseded_by_id'] = Variable<String>(supersededById);
+    }
+    if (!nullToAbsent || reversesId != null) {
+      map['reverses_id'] = Variable<String>(reversesId);
+    }
+    if (!nullToAbsent || voidedAt != null) {
+      map['voided_at'] = Variable<int>(voidedAt);
+    }
+    if (!nullToAbsent || voidReason != null) {
+      map['void_reason'] = Variable<String>(voidReason);
+    }
+    map['from_account_id'] = Variable<String>(fromAccountId);
+    map['to_account_id'] = Variable<String>(toAccountId);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    {
+      map['currency'] =
+          Variable<String>($TransfersTable.$convertercurrency.toSql(currency));
+    }
+    map['fee_minor'] = Variable<int>(feeMinor);
+    if (!nullToAbsent || feeAccountId != null) {
+      map['fee_account_id'] = Variable<String>(feeAccountId);
+    }
+    {
+      map['date'] =
+          Variable<String>($TransfersTable.$converterdate.toSql(date));
+    }
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    return map;
+  }
+
+  TransfersCompanion toCompanion(bool nullToAbsent) {
+    return TransfersCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      supersedesId: supersedesId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supersedesId),
+      supersededById: supersededById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supersededById),
+      reversesId: reversesId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reversesId),
+      voidedAt: voidedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(voidedAt),
+      voidReason: voidReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(voidReason),
+      fromAccountId: Value(fromAccountId),
+      toAccountId: Value(toAccountId),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+      feeMinor: Value(feeMinor),
+      feeAccountId: feeAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(feeAccountId),
+      date: Value(date),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+    );
+  }
+
+  factory TransferRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TransferRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      supersedesId: serializer.fromJson<String?>(json['supersedesId']),
+      supersededById: serializer.fromJson<String?>(json['supersededById']),
+      reversesId: serializer.fromJson<String?>(json['reversesId']),
+      voidedAt: serializer.fromJson<int?>(json['voidedAt']),
+      voidReason: serializer.fromJson<String?>(json['voidReason']),
+      fromAccountId: serializer.fromJson<String>(json['fromAccountId']),
+      toAccountId: serializer.fromJson<String>(json['toAccountId']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      currency: serializer.fromJson<Currency>(json['currency']),
+      feeMinor: serializer.fromJson<int>(json['feeMinor']),
+      feeAccountId: serializer.fromJson<String?>(json['feeAccountId']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      description: serializer.fromJson<String?>(json['description']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'supersedesId': serializer.toJson<String?>(supersedesId),
+      'supersededById': serializer.toJson<String?>(supersededById),
+      'reversesId': serializer.toJson<String?>(reversesId),
+      'voidedAt': serializer.toJson<int?>(voidedAt),
+      'voidReason': serializer.toJson<String?>(voidReason),
+      'fromAccountId': serializer.toJson<String>(fromAccountId),
+      'toAccountId': serializer.toJson<String>(toAccountId),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'currency': serializer.toJson<Currency>(currency),
+      'feeMinor': serializer.toJson<int>(feeMinor),
+      'feeAccountId': serializer.toJson<String?>(feeAccountId),
+      'date': serializer.toJson<LocalDate>(date),
+      'description': serializer.toJson<String?>(description),
+    };
+  }
+
+  TransferRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          Value<String?> supersedesId = const Value.absent(),
+          Value<String?> supersededById = const Value.absent(),
+          Value<String?> reversesId = const Value.absent(),
+          Value<int?> voidedAt = const Value.absent(),
+          Value<String?> voidReason = const Value.absent(),
+          String? fromAccountId,
+          String? toAccountId,
+          int? amountMinor,
+          Currency? currency,
+          int? feeMinor,
+          Value<String?> feeAccountId = const Value.absent(),
+          LocalDate? date,
+          Value<String?> description = const Value.absent()}) =>
+      TransferRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        supersedesId:
+            supersedesId.present ? supersedesId.value : this.supersedesId,
+        supersededById:
+            supersededById.present ? supersededById.value : this.supersededById,
+        reversesId: reversesId.present ? reversesId.value : this.reversesId,
+        voidedAt: voidedAt.present ? voidedAt.value : this.voidedAt,
+        voidReason: voidReason.present ? voidReason.value : this.voidReason,
+        fromAccountId: fromAccountId ?? this.fromAccountId,
+        toAccountId: toAccountId ?? this.toAccountId,
+        amountMinor: amountMinor ?? this.amountMinor,
+        currency: currency ?? this.currency,
+        feeMinor: feeMinor ?? this.feeMinor,
+        feeAccountId:
+            feeAccountId.present ? feeAccountId.value : this.feeAccountId,
+        date: date ?? this.date,
+        description: description.present ? description.value : this.description,
+      );
+  TransferRow copyWithCompanion(TransfersCompanion data) {
+    return TransferRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      supersedesId: data.supersedesId.present
+          ? data.supersedesId.value
+          : this.supersedesId,
+      supersededById: data.supersededById.present
+          ? data.supersededById.value
+          : this.supersededById,
+      reversesId:
+          data.reversesId.present ? data.reversesId.value : this.reversesId,
+      voidedAt: data.voidedAt.present ? data.voidedAt.value : this.voidedAt,
+      voidReason:
+          data.voidReason.present ? data.voidReason.value : this.voidReason,
+      fromAccountId: data.fromAccountId.present
+          ? data.fromAccountId.value
+          : this.fromAccountId,
+      toAccountId:
+          data.toAccountId.present ? data.toAccountId.value : this.toAccountId,
+      amountMinor:
+          data.amountMinor.present ? data.amountMinor.value : this.amountMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      feeMinor: data.feeMinor.present ? data.feeMinor.value : this.feeMinor,
+      feeAccountId: data.feeAccountId.present
+          ? data.feeAccountId.value
+          : this.feeAccountId,
+      date: data.date.present ? data.date.value : this.date,
+      description:
+          data.description.present ? data.description.value : this.description,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TransferRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('supersedesId: $supersedesId, ')
+          ..write('supersededById: $supersededById, ')
+          ..write('reversesId: $reversesId, ')
+          ..write('voidedAt: $voidedAt, ')
+          ..write('voidReason: $voidReason, ')
+          ..write('fromAccountId: $fromAccountId, ')
+          ..write('toAccountId: $toAccountId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('feeMinor: $feeMinor, ')
+          ..write('feeAccountId: $feeAccountId, ')
+          ..write('date: $date, ')
+          ..write('description: $description')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      hlc,
+      updatedAt,
+      lastDeviceId,
+      deletedAt,
+      supersedesId,
+      supersededById,
+      reversesId,
+      voidedAt,
+      voidReason,
+      fromAccountId,
+      toAccountId,
+      amountMinor,
+      currency,
+      feeMinor,
+      feeAccountId,
+      date,
+      description);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TransferRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.supersedesId == this.supersedesId &&
+          other.supersededById == this.supersededById &&
+          other.reversesId == this.reversesId &&
+          other.voidedAt == this.voidedAt &&
+          other.voidReason == this.voidReason &&
+          other.fromAccountId == this.fromAccountId &&
+          other.toAccountId == this.toAccountId &&
+          other.amountMinor == this.amountMinor &&
+          other.currency == this.currency &&
+          other.feeMinor == this.feeMinor &&
+          other.feeAccountId == this.feeAccountId &&
+          other.date == this.date &&
+          other.description == this.description);
+}
+
+class TransfersCompanion extends UpdateCompanion<TransferRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String?> supersedesId;
+  final Value<String?> supersededById;
+  final Value<String?> reversesId;
+  final Value<int?> voidedAt;
+  final Value<String?> voidReason;
+  final Value<String> fromAccountId;
+  final Value<String> toAccountId;
+  final Value<int> amountMinor;
+  final Value<Currency> currency;
+  final Value<int> feeMinor;
+  final Value<String?> feeAccountId;
+  final Value<LocalDate> date;
+  final Value<String?> description;
+  final Value<int> rowid;
+  const TransfersCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.supersedesId = const Value.absent(),
+    this.supersededById = const Value.absent(),
+    this.reversesId = const Value.absent(),
+    this.voidedAt = const Value.absent(),
+    this.voidReason = const Value.absent(),
+    this.fromAccountId = const Value.absent(),
+    this.toAccountId = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.feeMinor = const Value.absent(),
+    this.feeAccountId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.description = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TransfersCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    this.supersedesId = const Value.absent(),
+    this.supersededById = const Value.absent(),
+    this.reversesId = const Value.absent(),
+    this.voidedAt = const Value.absent(),
+    this.voidReason = const Value.absent(),
+    required String fromAccountId,
+    required String toAccountId,
+    required int amountMinor,
+    required Currency currency,
+    this.feeMinor = const Value.absent(),
+    this.feeAccountId = const Value.absent(),
+    required LocalDate date,
+    this.description = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        fromAccountId = Value(fromAccountId),
+        toAccountId = Value(toAccountId),
+        amountMinor = Value(amountMinor),
+        currency = Value(currency),
+        date = Value(date);
+  static Insertable<TransferRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? supersedesId,
+    Expression<String>? supersededById,
+    Expression<String>? reversesId,
+    Expression<int>? voidedAt,
+    Expression<String>? voidReason,
+    Expression<String>? fromAccountId,
+    Expression<String>? toAccountId,
+    Expression<int>? amountMinor,
+    Expression<String>? currency,
+    Expression<int>? feeMinor,
+    Expression<String>? feeAccountId,
+    Expression<String>? date,
+    Expression<String>? description,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (supersedesId != null) 'supersedes_id': supersedesId,
+      if (supersededById != null) 'superseded_by_id': supersededById,
+      if (reversesId != null) 'reverses_id': reversesId,
+      if (voidedAt != null) 'voided_at': voidedAt,
+      if (voidReason != null) 'void_reason': voidReason,
+      if (fromAccountId != null) 'from_account_id': fromAccountId,
+      if (toAccountId != null) 'to_account_id': toAccountId,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (currency != null) 'currency': currency,
+      if (feeMinor != null) 'fee_minor': feeMinor,
+      if (feeAccountId != null) 'fee_account_id': feeAccountId,
+      if (date != null) 'date': date,
+      if (description != null) 'description': description,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TransfersCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String?>? supersedesId,
+      Value<String?>? supersededById,
+      Value<String?>? reversesId,
+      Value<int?>? voidedAt,
+      Value<String?>? voidReason,
+      Value<String>? fromAccountId,
+      Value<String>? toAccountId,
+      Value<int>? amountMinor,
+      Value<Currency>? currency,
+      Value<int>? feeMinor,
+      Value<String?>? feeAccountId,
+      Value<LocalDate>? date,
+      Value<String?>? description,
+      Value<int>? rowid}) {
+    return TransfersCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      supersedesId: supersedesId ?? this.supersedesId,
+      supersededById: supersededById ?? this.supersededById,
+      reversesId: reversesId ?? this.reversesId,
+      voidedAt: voidedAt ?? this.voidedAt,
+      voidReason: voidReason ?? this.voidReason,
+      fromAccountId: fromAccountId ?? this.fromAccountId,
+      toAccountId: toAccountId ?? this.toAccountId,
+      amountMinor: amountMinor ?? this.amountMinor,
+      currency: currency ?? this.currency,
+      feeMinor: feeMinor ?? this.feeMinor,
+      feeAccountId: feeAccountId ?? this.feeAccountId,
+      date: date ?? this.date,
+      description: description ?? this.description,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (supersedesId.present) {
+      map['supersedes_id'] = Variable<String>(supersedesId.value);
+    }
+    if (supersededById.present) {
+      map['superseded_by_id'] = Variable<String>(supersededById.value);
+    }
+    if (reversesId.present) {
+      map['reverses_id'] = Variable<String>(reversesId.value);
+    }
+    if (voidedAt.present) {
+      map['voided_at'] = Variable<int>(voidedAt.value);
+    }
+    if (voidReason.present) {
+      map['void_reason'] = Variable<String>(voidReason.value);
+    }
+    if (fromAccountId.present) {
+      map['from_account_id'] = Variable<String>(fromAccountId.value);
+    }
+    if (toAccountId.present) {
+      map['to_account_id'] = Variable<String>(toAccountId.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(
+          $TransfersTable.$convertercurrency.toSql(currency.value));
+    }
+    if (feeMinor.present) {
+      map['fee_minor'] = Variable<int>(feeMinor.value);
+    }
+    if (feeAccountId.present) {
+      map['fee_account_id'] = Variable<String>(feeAccountId.value);
+    }
+    if (date.present) {
+      map['date'] =
+          Variable<String>($TransfersTable.$converterdate.toSql(date.value));
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TransfersCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('supersedesId: $supersedesId, ')
+          ..write('supersededById: $supersededById, ')
+          ..write('reversesId: $reversesId, ')
+          ..write('voidedAt: $voidedAt, ')
+          ..write('voidReason: $voidReason, ')
+          ..write('fromAccountId: $fromAccountId, ')
+          ..write('toAccountId: $toAccountId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('feeMinor: $feeMinor, ')
+          ..write('feeAccountId: $feeAccountId, ')
+          ..write('date: $date, ')
+          ..write('description: $description, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$TaskFlowDatabase extends GeneratedDatabase {
+  _$TaskFlowDatabase(QueryExecutor e) : super(e);
+  late final $DeviceTable device = $DeviceTable(this);
+  late final $DevicePreferencesTable devicePreferences =
+      $DevicePreferencesTable(this);
+  late final $AreasTable areas = $AreasTable(this);
+  late final $ProjectsTable projects = $ProjectsTable(this);
+  late final $TasksTable tasks = $TasksTable(this);
+  late final $SubtasksTable subtasks = $SubtasksTable(this);
+  late final $TagsTable tags = $TagsTable(this);
+  late final $TaskTagsTable taskTags = $TaskTagsTable(this);
+  late final $HabitsTable habits = $HabitsTable(this);
+  late final $HabitCompletionsTable habitCompletions =
+      $HabitCompletionsTable(this);
+  late final $HabitSkipsTable habitSkips = $HabitSkipsTable(this);
+  late final $RecurrenceRulesTable recurrenceRules =
+      $RecurrenceRulesTable(this);
+  late final $RecurrenceOverridesTable recurrenceOverrides =
+      $RecurrenceOverridesTable(this);
+  late final $AccountsTable accounts = $AccountsTable(this);
+  late final $FinanceCategoriesTable financeCategories =
+      $FinanceCategoriesTable(this);
+  late final $TransactionsTable transactions = $TransactionsTable(this);
+  late final $TransfersTable transfers = $TransfersTable(this);
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+        device,
+        devicePreferences,
+        areas,
+        projects,
+        tasks,
+        subtasks,
+        tags,
+        taskTags,
+        habits,
+        habitCompletions,
+        habitSkips,
+        recurrenceRules,
+        recurrenceOverrides,
+        accounts,
+        financeCategories,
+        transactions,
+        transfers
+      ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
+        [
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('device',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('device_preferences', kind: UpdateKind.delete),
+            ],
+          ),
+        ],
+      );
+}

@@ -68,6 +68,43 @@ final class Currency {
   /// Three-decimal currency, the other end of the range.
   static const kwd = Currency(code: 'KWD', symbol: 'د.ك', decimals: 3);
 
+  /// Every currency the app knows. [byCode] searches this list.
+  static const List<Currency> known = [
+    pkr,
+    usd,
+    eur,
+    gbp,
+    inr,
+    aed,
+    sar,
+    jpy,
+    kwd,
+  ];
+
+  /// Looks up a currency by its ISO 4217 code.
+  ///
+  /// Only the code is ever persisted. [decimals] is not, because a stored
+  /// decimals value could drift from the one the code implies, and a JPY
+  /// amount read back as if it had two decimal places is wrong by a factor of
+  /// a hundred.
+  ///
+  /// An unknown code throws rather than falling back to a default. Silently
+  /// reinterpreting one currency as another corrupts every total it appears
+  /// in, and an amount whose currency cannot be established has no meaning
+  /// worth guessing at.
+  static Currency byCode(String code) {
+    for (final currency in known) {
+      if (currency.code == code) return currency;
+    }
+    throw ArgumentError.value(
+      code,
+      'code',
+      'unknown currency. Add it to Currency.known with its correct number of '
+          'decimal places rather than defaulting, because the wrong decimals '
+          'is a factor-of-ten error in every amount',
+    );
+  }
+
   @override
   bool operator ==(Object other) => other is Currency && other.code == code;
 

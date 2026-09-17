@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # The manager API is a query-builder surface we do not use: every read
+          # and write goes through a repository in lib/src/repository, so that
+          # tombstone filtering and clock stamping cannot be bypassed. Generating
+          # it would produce a second, unguarded way into every table.
+          generate_manager: false

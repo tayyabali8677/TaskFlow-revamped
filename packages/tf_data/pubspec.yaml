@@ -1,0 +1,23 @@
+name: tf_data
+description: >-
+  TaskFlow data layer. Drift over SQLite: schema, migrations and repositories.
+  Everything that touches the database lives here. Feature code never sees a
+  Drift type, and never stamps a clock or filters a tombstone by hand.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  drift: ^2.20.0
+  tf_domain:
+    path: ../tf_domain
+
+dev_dependencies:
+  build_runner: ^2.4.0
+  drift_dev: ^2.20.0
+  # The native SQLite binding, used by tests. The app supplies its own
+  # connection per platform; nothing in lib/ depends on this.
+  sqlite3: ^2.4.0
+  test: ^1.25.0
