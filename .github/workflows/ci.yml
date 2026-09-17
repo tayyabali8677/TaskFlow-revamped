@@ -100,6 +100,34 @@ jobs:
         working-directory: packages/tf_data
         run: dart test
 
+  # ── Design system ────────────────────────────────────────────────────────
+  # tf_ui has no dependency on tf_domain or tf_data (no business logic, no
+  # database), so it runs independently rather than gated behind them.
+  ui:
+    name: tf_ui
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Resolve dependencies
+        working-directory: packages/tf_ui
+        run: flutter pub get
+
+      - name: Check formatting
+        working-directory: packages/tf_ui
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        working-directory: packages/tf_ui
+        run: flutter analyze --fatal-infos
+
+      - name: Test
+        working-directory: packages/tf_ui
+        run: flutter test
+
   # ── Timezone matrix ──────────────────────────────────────────────────────
   # The domain suite must produce identical results in every timezone. This is
   # the guard against the single largest class of bug in the previous app,
