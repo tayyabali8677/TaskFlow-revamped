@@ -8,8 +8,6 @@ analyzer:
     strict-raw-types: true
   errors:
     todo: warning
-  exclude:
-    - build/**
 
 linter:
   rules:
