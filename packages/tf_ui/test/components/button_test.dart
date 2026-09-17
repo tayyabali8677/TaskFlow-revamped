@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -40,6 +41,40 @@ void main() {
       state.focusNode.requestFocus();
       await tester.pump();
       expect(state.focusNode.hasFocus, isTrue);
+    });
+
+    testWidgets('pressing Enter while focused invokes onPressed',
+        (tester) async {
+      var pressed = false;
+      await tester.pumpWidget(_wrap(
+        TfButton.primary(label: 'Create Task', onPressed: () => pressed = true),
+      ));
+      final state = tester.state<TfButtonState>(find.byType(TfButton));
+      state.focusNode.requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(pressed, isTrue);
+    });
+
+    testWidgets('reports a button semantics role', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_wrap(
+        TfButton.primary(label: 'Create Task', onPressed: () {}),
+      ));
+      expect(
+        tester.getSemantics(find.byType(TfButton)),
+        matchesSemantics(
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          isFocusable: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+          label: 'Create Task',
+        ),
+      );
+      handle.dispose();
     });
   });
 

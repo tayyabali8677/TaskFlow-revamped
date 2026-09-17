@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
@@ -119,48 +120,69 @@ final class TfButtonState extends State<TfButton> {
     final palette = _colorsFor(tokens);
     final opacity = _disabled ? 0.4 : 1.0;
 
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
-      child: GestureDetector(
-        onTapDown: _disabled ? null : (_) => setState(() => _pressed = true),
-        onTapCancel: () => setState(() => _pressed = false),
-        onTapUp: (_) => setState(() => _pressed = false),
-        onTap: widget.onPressed,
-        child: Focus(
-          focusNode: focusNode,
-          child: AnimatedOpacity(
-            opacity: opacity,
-            duration: motion.fast,
-            curve: motion.standard,
-            child: AnimatedContainer(
-              duration: motion.fast,
-              curve: motion.standard,
-              height: TfSize.l,
-              padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: palette.fill,
-                borderRadius: BorderRadius.circular(TfRadius.md),
-                border: palette.border != null
-                    ? Border.all(color: palette.border!)
-                    : null,
-                boxShadow: focusNode.hasFocus
-                    ? [
-                        BoxShadow(
-                          color: tokens.focusRing,
-                          spreadRadius: TfFocusRing.width,
-                        ),
-                      ]
-                    : null,
-              ),
-              child: Text(
-                widget.label,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelMedium
-                    ?.copyWith(color: palette.label),
+    return Semantics(
+      button: true,
+      enabled: !_disabled,
+      child: MouseRegion(
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
+        child: GestureDetector(
+          onTapDown: _disabled ? null : (_) => setState(() => _pressed = true),
+          onTapCancel: () => setState(() => _pressed = false),
+          onTapUp: (_) => setState(() => _pressed = false),
+          onTap: widget.onPressed,
+          child: Shortcuts(
+            shortcuts: const <ShortcutActivator, Intent>{
+              SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+              SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+            },
+            child: Actions(
+              actions: <Type, Action<Intent>>{
+                ActivateIntent: CallbackAction<ActivateIntent>(
+                  onInvoke: (intent) {
+                    if (!_disabled) widget.onPressed?.call();
+                    return null;
+                  },
+                ),
+              },
+              child: Focus(
+                focusNode: focusNode,
+                child: AnimatedOpacity(
+                  opacity: opacity,
+                  duration: motion.fast,
+                  curve: motion.standard,
+                  child: AnimatedContainer(
+                    duration: motion.fast,
+                    curve: motion.standard,
+                    height: TfSize.l,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: palette.fill,
+                      borderRadius: BorderRadius.circular(TfRadius.md),
+                      border: palette.border != null
+                          ? Border.all(color: palette.border!)
+                          : null,
+                      boxShadow: focusNode.hasFocus
+                          ? [
+                              BoxShadow(
+                                color: tokens.focusRing,
+                                spreadRadius: TfFocusRing.width,
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: Text(
+                      widget.label,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium
+                          ?.copyWith(color: palette.label),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -206,36 +228,56 @@ final class _TfIconButtonState extends State<TfIconButton> {
     final motion = TfMotion.of(context);
     final disabled = widget.onPressed == null;
 
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      cursor: disabled ? MouseCursor.defer : SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: widget.onPressed,
-        child: Focus(
-          focusNode: _focusNode,
-          child: AnimatedContainer(
-            duration: motion.fast,
-            curve: motion.standard,
-            width: TfTouchTarget.android,
-            height: TfTouchTarget.android,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: _hovered && !disabled ? tokens.surfaceSubtle : null,
-              borderRadius: BorderRadius.circular(TfRadius.md),
-              boxShadow: _focusNode.hasFocus
-                  ? [
-                      BoxShadow(
-                        color: tokens.focusRing,
-                        spreadRadius: TfFocusRing.width,
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Icon(
-              widget.icon,
-              size: 24,
-              color: disabled ? tokens.textDisabled : tokens.textPrimary,
+    return Semantics(
+      button: true,
+      enabled: !disabled,
+      child: MouseRegion(
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        cursor: disabled ? MouseCursor.defer : SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: widget.onPressed,
+          child: Shortcuts(
+            shortcuts: const <ShortcutActivator, Intent>{
+              SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+              SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+            },
+            child: Actions(
+              actions: <Type, Action<Intent>>{
+                ActivateIntent: CallbackAction<ActivateIntent>(
+                  onInvoke: (intent) {
+                    if (!disabled) widget.onPressed?.call();
+                    return null;
+                  },
+                ),
+              },
+              child: Focus(
+                focusNode: _focusNode,
+                child: AnimatedContainer(
+                  duration: motion.fast,
+                  curve: motion.standard,
+                  width: TfTouchTarget.android,
+                  height: TfTouchTarget.android,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: _hovered && !disabled ? tokens.surfaceSubtle : null,
+                    borderRadius: BorderRadius.circular(TfRadius.md),
+                    boxShadow: _focusNode.hasFocus
+                        ? [
+                            BoxShadow(
+                              color: tokens.focusRing,
+                              spreadRadius: TfFocusRing.width,
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Icon(
+                    widget.icon,
+                    size: 24,
+                    color: disabled ? tokens.textDisabled : tokens.textPrimary,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
