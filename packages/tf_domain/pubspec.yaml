@@ -8,5 +8,9 @@ publish_to: none
 environment:
   sdk: ^3.6.0
 
+dependencies:
+  # SHA-1, for RFC 9562 version-5 UUID derivation. First-party, pure Dart.
+  crypto: ^3.0.0
+
 dev_dependencies:
   test: ^1.25.0
