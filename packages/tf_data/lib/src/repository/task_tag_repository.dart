@@ -29,7 +29,8 @@ final class TaskTagRepository {
   /// tag_id)` constraint means a second insert would fail, and "tag it again"
   /// is not a meaningful distinct action for the caller to have to guard
   /// against itself.
-  Future<TaskTagRow> add({required String taskId, required String tagId}) async {
+  Future<TaskTagRow> add(
+      {required String taskId, required String tagId}) async {
     final existing = await _findPair(taskId, tagId);
     if (existing != null) return existing;
 

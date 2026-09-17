@@ -23,8 +23,7 @@ void main() {
 
   tearDown(() => fixture.db.close());
 
-  test('create stamps the tracking columns and rejects a blank name',
-      () async {
+  test('create stamps the tracking columns and rejects a blank name', () async {
     final project = await repo.create(name: 'Rewrite');
     expect(project.hlc, fixture.sync.lastIssued.toString());
     expect(() => repo.create(name: ''), throwsArgumentError);

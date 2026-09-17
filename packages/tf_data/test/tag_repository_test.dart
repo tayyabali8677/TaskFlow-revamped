@@ -70,8 +70,8 @@ void main() {
 
   test('update allows a tag to keep its own name unchanged', () async {
     final tag = await repo.create(name: 'urgent', colour: '#B87333');
-    final updated =
-        await repo.update(tag.id, name: const Value('urgent'), colour: const Value('#000000'));
+    final updated = await repo.update(tag.id,
+        name: const Value('urgent'), colour: const Value('#000000'));
     expect(updated.name, 'urgent');
     expect(updated.colour, '#000000');
   });

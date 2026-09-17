@@ -66,8 +66,7 @@ void main() {
     });
 
     group('task numbering (section 4.3)', () {
-      test('allocates sequential numbers sharing one device prefix',
-          () async {
+      test('allocates sequential numbers sharing one device prefix', () async {
         final a = await repo.create(title: 'One');
         final b = await repo.create(title: 'Two');
         final c = await repo.create(title: 'Three');
@@ -104,8 +103,7 @@ void main() {
         );
       });
 
-      test('numbering resumes correctly after tasks already exist',
-          () async {
+      test('numbering resumes correctly after tasks already exist', () async {
         final first = await repo.create(title: 'First');
         final firstN = int.parse(first.taskNumber.split('-').last);
 
@@ -204,16 +202,14 @@ void main() {
       expect(updated.lastDeviceId, fixture.device.toString());
     });
 
-    test('changes only the fields provided, leaving the rest intact',
-        () async {
+    test('changes only the fields provided, leaving the rest intact', () async {
       final task = await repo.create(
         title: 'Original',
         notes: 'Keep me',
         priority: Priority.high,
       );
 
-      final updated =
-          await repo.update(task.id, title: const Value('Renamed'));
+      final updated = await repo.update(task.id, title: const Value('Renamed'));
 
       expect(updated.title, 'Renamed');
       expect(updated.notes, 'Keep me');
@@ -227,8 +223,7 @@ void main() {
       final untouched = await repo.update(task.id, title: const Value('T2'));
       expect(untouched.notes, 'Some notes');
 
-      final cleared =
-          await repo.update(task.id, notes: const Value(null));
+      final cleared = await repo.update(task.id, notes: const Value(null));
       expect(cleared.notes, isNull);
     });
 
@@ -271,8 +266,7 @@ void main() {
       expect(await fixture.isLive('tasks', task.id), isFalse);
     });
 
-    test('cascades to subtasks, per the declared dependency graph',
-        () async {
+    test('cascades to subtasks, per the declared dependency graph', () async {
       final task = await repo.create(title: 'Parent');
       final subtaskId = await fixture.insert('subtasks', {
         'task_id': task.id,

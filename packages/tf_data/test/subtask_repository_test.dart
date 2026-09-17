@@ -54,8 +54,10 @@ void main() {
       'priority': Priority.medium.dbValue,
       'position': 0,
     });
-    final second = await repo.create(taskId: taskId, title: 'Second', position: 2);
-    final first = await repo.create(taskId: taskId, title: 'First', position: 1);
+    final second =
+        await repo.create(taskId: taskId, title: 'Second', position: 2);
+    final first =
+        await repo.create(taskId: taskId, title: 'First', position: 1);
     final gone = await repo.create(taskId: taskId, title: 'Gone', position: 3);
     await repo.delete(gone.id);
     await repo.create(taskId: otherTaskId, title: 'Elsewhere');

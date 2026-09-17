@@ -26,8 +26,7 @@ void main() {
 
   tearDown(() => fixture.db.close());
 
-  test('create stamps the tracking columns and rejects a blank name',
-      () async {
+  test('create stamps the tracking columns and rejects a blank name', () async {
     final area = await repo.create(name: 'Work');
     expect(area.hlc, fixture.sync.lastIssued.toString());
     expect(area.deletedAt, isNull);

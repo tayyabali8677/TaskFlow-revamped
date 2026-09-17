@@ -40,7 +40,8 @@ void main() {
     expect(link.tagId, tagId);
   });
 
-  test('adding an already-tagged pair returns the existing row, not a duplicate',
+  test(
+      'adding an already-tagged pair returns the existing row, not a duplicate',
       () async {
     final first = await repo.add(taskId: taskId, tagId: tagId);
     final second = await repo.add(taskId: taskId, tagId: tagId);
