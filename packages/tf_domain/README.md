@@ -19,6 +19,8 @@ dart analyze --fatal-infos
 | `LocalDate` | `DateTime` used as a calendar date | The old app derived "today" from a UTC instant, so at UTC+5 the day flipped at 5am on some screens and midnight on others |
 | `Money` | a JavaScript `number` of rupees | Float arithmetic drifts, and a drifting balance stops matching the transactions that produced it |
 | `Hlc`, `HlcClock` | `updatedAt` used for ordering | Device clocks disagree, so wall-clock ordering lets an older edit win |
+| `RecurrenceRule` | `lib/recurrence/engine.ts` | Rolling month arithmetic drifted a monthly rule off its anchor day, and range queries walked from the rule's first date every call |
+| `RecurrenceSchedule` | `TaskScheduleEntry` handling | Per-occurrence exceptions, so rescheduling one Tuesday does not disturb any other |
 
 Each is small, each replaces a specific bug from `tayyabali8677/TaskFlow`, and each is covered by tests written from the spec rather than from the implementation.
 
@@ -84,11 +86,39 @@ The clock stays monotonic when the wall clock goes backwards, which happens when
 
 **The rule: `hlc` orders, `updatedAt` displays. They are never swapped.**
 
+## Recurrence
+
+A rule is a formula, not a list. Occurrences are computed on demand, and exceptions live separately.
+
+```dart
+final rule = RecurrenceRule(
+  frequency: Frequency.monthly,
+  startDate: LocalDate.parse('2026-01-31'),
+);
+rule.preview(4);  // 31 Jan, 28 Feb, 31 Mar, 30 Apr
+```
+
+**Two bugs deliberately not ported.**
+
+The old engine advanced a monthly rule with `d.setMonth(d.getMonth() + 1)`. In JavaScript 31 January plus a month is 3 March, because the overflow rolls. The next step then works from 3 March, so the rule drifts off its anchor permanently. Here every occurrence is computed **from the start date by index**, never by stepping from the previous one, so a 31st anchor clamps to 28 February and then returns to 31 March.
+
+The old engine also walked from the rule's first date to the start of the requested range, one occurrence at a time, on every call. A daily rule from 2020 queried in 2030 cost thousands of iterations per render. Here the first index in a range is arithmetic.
+
+Rules can also **end**, on a date or after a count. The old schema had no end condition at all, so every rule ran forever.
+
+### Exceptions
+
+`RecurrenceSchedule` combines a rule with stored `OccurrenceOverride` rows. Only touched occurrences are stored.
+
+Identity is the **scheduled** date, not the rescheduled one. Moving Tuesday's instance to Thursday must not collide with Thursday's own instance, and moving it again must update the same row rather than create a second.
+
+`autoAdvance` carries open past occurrences forward to today, and **collapses** a backlog: ten missed weekdays become one thing due today, not ten. The old `runSmartSkip` advanced each missed occurrence by a single day per run, so a backlog only cleared if the app was opened every day, which is exactly when it was not.
+
 ---
 
 ## Testing
 
-75 tests, all written from the frozen specs rather than from the implementation.
+154 tests, all written from the frozen specs rather than from the implementation.
 
 The suite runs in CI under five timezones and must produce identical results in each:
 

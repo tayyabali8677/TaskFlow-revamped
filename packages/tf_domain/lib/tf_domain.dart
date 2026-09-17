@@ -5,6 +5,10 @@
 /// impossible to couple to a widget.
 library tf_domain;
 
+export 'src/enums/priority.dart';
+export 'src/enums/task_status.dart';
+export 'src/recurrence/recurrence_rule.dart';
+export 'src/recurrence/recurrence_schedule.dart';
 export 'src/value_objects/hlc.dart';
 export 'src/value_objects/local_date.dart';
 export 'src/value_objects/money.dart';
