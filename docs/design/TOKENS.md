@@ -68,6 +68,21 @@ Each family carries two values. **Text** clears 4.5:1 and is for words. **Fill**
 
 Danger and info clear both bars at a single value, so they need no split. Success and warning do.
 
+**A filled control carrying a white label uses the family's *text* value as its fill.** This is a third, separate test: a button's own label is text sitting on the fill, not on the canvas, and the bright fills fail it. White on copper `#B87333` measures **3.79:1**, white on success `#16A34A` 3.30:1, white on warning `#C68009` 3.23:1.
+
+Conveniently the text values already clear it, so no new colours are needed:
+
+| Filled button | Fill | White label |
+|---|---|---|
+| Primary | `#0F2747` navy | 14.98:1 |
+| Copper | `#A0642C` | 4.82:1 |
+| Success | `#12843C` | 4.78:1 |
+| Warning | `#9D6507` | 4.89:1 |
+| Destructive | `#DC2626` | 4.83:1 |
+| Info | `#2563EB` | 5.17:1 |
+
+The bright fill values stay correct for bars, dots, icons and indicators, where 3:1 applies and no text sits on top. A white **icon** on `#B87333` is fine at 3.79:1; a white **label** is not.
+
 ## 5. Text colour
 
 Derived from `color.primary` toward the canvas, so every step shares the navy hue.
@@ -271,18 +286,272 @@ These clear the 4.5:1 text bar, not merely 3:1, because priority commonly render
 
 ---
 
-## 17. Open gaps — not yet defined by any reference image
+## 17. Motion
 
-- **Motion.** No reference image documents animation durations, easing curves, or which transitions are used where, despite `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §9 listing "motion specification" as part of Wave 1. Until a motion reference exists, use conservative Material-style defaults in `tf_ui` (150–200ms `Curves.easeOut` for most transitions, 250–300ms for sheets/modals) and treat them as placeholders, not locked tokens.
-- **Icon set.** No dedicated icon-coverage reference was generated (`03` §9 also lists this under Wave 1). The component and domain boards show enough icons in context to infer a rounded-line style, but there's no canonical icon-by-icon reference. Recommend Material Symbols (rounded) as the placeholder set for Phase 0 unless a custom icon set gets designed later.
-- ~~**Dark-theme text colours** are inferred by inversion.~~ **Closed 2026-09-17.** §5 now carries a measured dark ramp verified by `tool/verify_tokens.py`, rather than an inversion guess. The originally suggested `#64748B` muted would have failed at 3.62:1.
+No reference image documents motion, and no still image ever could. These values are **decided here rather than extracted**, which makes them a design decision open to revision, not a measurement. They are written down so that 95 screens do not each invent their own timing.
+
+The character to aim for matches the rest of the system: **quick, quiet and physical.** Motion confirms that something happened. It never performs.
+
+### 17.1 Duration
+
+| Token | Value | Use |
+|---|---|---|
+| `motion.instant` | 0ms | Anything that must feel like direct manipulation: drag follow, scroll, timer digits |
+| `motion.fast` | 120ms | Hover, pressed, focus ring, checkbox, toggle, chip selection, icon fill swap |
+| `motion.base` | 200ms | The default. Expand and collapse, fade, inline reveal, tab indicator, list item enter |
+| `motion.slow` | 280ms | Large surfaces: bottom sheet, side drawer, dialog, page transition |
+| `motion.deliberate` | 400ms | Celebration only (XP, level up, badge, streak milestone) |
+
+Five steps is the whole scale. If a transition seems to need a sixth, it is probably doing too much.
+
+### 17.2 Easing
+
+Flutter curve names, so this maps straight into `tf_ui` with no translation step.
+
+| Token | Curve | Use |
+|---|---|---|
+| `motion.standard` | `Curves.easeOutCubic` | The default for almost everything |
+| `motion.enter` | `Curves.easeOutCubic` | Elements arriving; decelerate into place |
+| `motion.exit` | `Curves.easeInCubic` | Elements leaving; accelerate away |
+| `motion.emphasized` | `Curves.easeInOutCubic` | Large surfaces moving a long distance |
+| `motion.celebrate` | `Curves.easeOutBack` | Celebration only, and only a slight overshoot |
+
+**No springs, no bounce, no elastic.** `Curves.elasticOut` and friends read as playful, which contradicts the mature-gamification rule in `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §8 and the domain-board direction. `easeOutBack` on a single scale is as far as the celebration goes.
+
+### 17.3 What each transition uses
+
+| Transition | Duration | Curve |
+|---|---|---|
+| Hover, pressed, focus ring | `fast` | `standard` |
+| Checkbox, radio, toggle | `fast` | `standard` |
+| Chip or filter selection | `fast` | `standard` |
+| Icon outline to filled (active state) | `fast` | `standard` |
+| Tab or nav indicator slide | `base` | `standard` |
+| Expand and collapse (section, tree, accordion) | `base` | `standard` |
+| Inline error or helper text reveal | `base` | `standard` |
+| List item enter and exit | `base` | `enter` / `exit` |
+| Drag lift and drop settle | `fast` lift, `base` settle | `standard` |
+| Tooltip and popover | `fast` in, `instant` out | `standard` |
+| Toast and snackbar | `base` | `enter` / `exit` |
+| Dropdown or context menu | `base` | `standard` |
+| Dialog | `slow` | `emphasized` |
+| Bottom sheet, side drawer | `slow` | `emphasized` |
+| Page transition, Android | `slow` | `emphasized` |
+| Page transition, desktop sidebar nav | `instant` | — |
+| Skeleton shimmer | 1200ms loop | linear |
+| Celebration | `deliberate` | `celebrate` |
+
+Desktop sidebar navigation is deliberately instant. A pointer user who clicks a sidebar item expects the pane to be there, and a 280ms slide on every click becomes a tax paid hundreds of times a day.
+
+### 17.4 What must never animate
+
+- **Money.** No count-up on a balance. An animated number reads as an unsettled number, which is the opposite of what a ledger should convey.
+- **Timer digits.** They change once a second for 25 minutes. Animating them costs battery and gains nothing.
+- **Data arriving in a list.** Re-running an enter animation because a value changed makes a quiet background update look like a user action.
+- **Anything before first paint.** Launch is not a moment for an animation.
+- **Focus ring position** when moving between fields by keyboard. It should be where the eye already went.
+
+### 17.5 Reduced motion
+
+Not optional. `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §8 requires a reduced alternative for every animation, and both platforms expose the preference.
+
+In Flutter, read `MediaQuery.of(context).disableAnimations`. When it is true:
+
+| Normally | Reduced |
+|---|---|
+| Any translate or scale | Removed. Opacity only |
+| `fast` and `base` | 0ms, applied instantly |
+| `slow` (sheets, dialogs, pages) | 100ms opacity crossfade, no movement |
+| Skeleton shimmer | Static placeholder block, no loop |
+| Celebration | Static badge or figure. No overshoot, no particles, no motion |
+
+`tf_ui` should expose a single `TfMotion.of(context)` that already accounts for the preference, so a feature author gets the reduced behaviour without knowing it exists. Leaving it to each call site guarantees some call sites miss it.
+
+### 17.6 Platform notes
+
+- **Android predictive back** (14+) drives the page transition from a gesture, so page transitions must be interruptible and progress-driven, not fire-and-forget. Build them as a driven animation from the start; retrofitting is painful.
+- **Windows** has no system back gesture and no predictive back. Desktop navigation is instant per §17.3.
+- **Low-end Android** is the performance floor. Keep transitions to opacity and transform, which are cheap. Avoid animating layout, blur or shadow.
 
 ---
 
-## 18. How to use this file
+## 18. Iconography
+
+Also decided here rather than extracted. The boards show icons in context and imply a rounded line style, but no board is an icon-by-icon reference.
+
+### 18.1 The set
+
+**Material Symbols, Rounded style.**
+
+| Decision | Detail |
+|---|---|
+| Family | Material Symbols Rounded |
+| Package | `material_symbols_icons`, pinned to an exact version |
+| Fallback | Flutter's built-in `Icons` (Material Icons) if the dependency is unwanted. It has no fill axis, so §18.3's active-state convention would need a second icon per concept instead |
+
+Chosen because it is free, covers every concept in this app without gaps, ships as a variable font with a fill axis that the active-state convention needs, and its rounded terminals match the character the boards already show. A custom icon set can replace it later; nothing below depends on the choice except the names in §18.5.
+
+### 18.2 Variable axes
+
+Material Symbols is a variable font. Set the axes deliberately rather than taking defaults.
+
+| Axis | Default | Active / selected |
+|---|---|---|
+| Weight | 400 | 500 |
+| Fill | 0 (outline) | 1 (filled) |
+| Grade | 0 | 0 |
+| Optical size | matched to the rendered px size | same |
+
+Optical size must track the render size. An icon drawn at 16px with a 24px optical setting looks heavy and muddy.
+
+### 18.3 Fill convention
+
+**Outline is the default. Filled means active or selected.** One rule, everywhere:
+
+- Sidebar and bottom-nav item: outline when idle, filled on the current destination
+- Toggleable state (pin, star, flag, bookmark): outline when off, filled when on
+- Status and priority glyphs: always filled, since they represent a value rather than a state
+- Everything else: outline
+
+### 18.4 Sizes
+
+Pulled from §15 rather than invented.
+
+| Size | Use |
+|---|---|
+| 16px | Inline with body text: metadata, chips, inline affordances |
+| 20px | Toolbar and dense controls |
+| 24px | Default. Navigation, buttons, list rows |
+| 32px | Feature moments: empty states, onboarding, celebration |
+
+A 24px icon sits centred in a 48px Android target or a 32px desktop target (§14). The icon does not grow to fill the target.
+
+Icons are **non-text UI** under WCAG 1.4.11 and need **3:1**, not 4.5:1, per §4. An icon that carries meaning on its own also needs a label or an accessible name.
+
+### 18.5 Canonical icon map
+
+The point of this table is that "Focus" gets the same icon in every screen anyone builds. Additions go here first, not into a widget.
+
+**The twelve destinations** (per `00-STAGE-A-DECISIONS.md` §2.2)
+
+| Destination | Symbol |
+|---|---|
+| Today | `today` |
+| Inbox | `inbox` |
+| Tasks | `task_alt` |
+| Calendar | `calendar_month` |
+| Projects | `folder` |
+| Habits | `local_fire_department` |
+| Focus | `center_focus_strong` |
+| Notes | `edit_note` |
+| Finance | `account_balance_wallet` |
+| Analytics | `insights` |
+| Automations | `bolt` |
+| Settings | `settings` |
+
+**Status** (filled, paired with §16.1 colours)
+
+| Status | Symbol |
+|---|---|
+| Completed | `check_circle` |
+| In progress | `pending` |
+| Pending | `schedule` |
+| Not started | `radio_button_unchecked` |
+| On hold | `pause_circle` |
+| Cancelled | `cancel` |
+
+**Priority** (filled, paired with §16.2 colours, shape carries the level)
+
+| Priority | Symbol |
+|---|---|
+| Very high | `keyboard_double_arrow_up` |
+| High | `keyboard_arrow_up` |
+| Medium | `remove` |
+| Low | `keyboard_arrow_down` |
+| Very low | `keyboard_double_arrow_down` |
+
+Arrows are used deliberately: direction survives greyscale, low vision and colour blindness, which a set of coloured dots does not.
+
+**Common actions**
+
+| Action | Symbol |
+|---|---|
+| Add, quick capture | `add` |
+| Search | `search` |
+| Filter | `filter_list` |
+| Sort | `swap_vert` |
+| More, overflow | `more_horiz` |
+| Edit | `edit` |
+| Delete | `delete` |
+| Archive | `archive` |
+| Pin | `push_pin` |
+| Flag | `flag` |
+| Star, rating | `star` |
+| Duplicate | `content_copy` |
+| Link | `link` |
+| Attach | `attach_file` |
+| Comment | `chat_bubble` |
+| Reorder handle | `drag_indicator` |
+| Close | `close` |
+| Back | `arrow_back` |
+| Expand | `expand_more` |
+| Undo | `undo` |
+
+**Domain concepts**
+
+| Concept | Symbol |
+|---|---|
+| Recurring | `repeat` |
+| Reminder | `notifications` |
+| Subtask | `checklist` |
+| Goal, key result | `flag_circle` |
+| Milestone | `flag` |
+| Sprint | `directions_run` |
+| Tag | `label` |
+| Area | `category` |
+| Routine | `list_alt` |
+| Streak | `local_fire_department` |
+| Timer running | `play_arrow` / `pause` / `stop` |
+| Energy zone | `battery_charging_full` |
+| Mood | `mood` |
+| Sleep | `bedtime` |
+| Water | `water_drop` |
+| Steps | `directions_walk` |
+| Reading | `menu_book` |
+| Transaction | `receipt_long` |
+| Transfer | `swap_horiz` |
+| Budget | `savings` |
+| Debt | `handshake` |
+| Account | `account_balance` |
+| XP, level | `military_tech` |
+| Badge, achievement | `emoji_events` |
+| RPG card | `style` |
+| Export, import | `download` / `upload` |
+| Backup | `backup` |
+
+### 18.6 Rules
+
+- **Never invent a second icon for a concept already in §18.5.** If a screen needs a concept that is missing, add the row here before using it.
+- **Never use an icon alone for a destructive action.** A bin with no label is a guess.
+- **Never rely on colour alone** to separate two icons. If red delete and grey archive are the same glyph, the icon is wrong, not the colour.
+- **One icon, one meaning.** `flag` is a milestone. It is not also "report a problem".
+
+---
+
+## 19. Remaining gaps
+
+All three gaps recorded on 2026-09-17 are now closed: dark-theme text (§5, measured), motion (§17, decided) and the icon set (§18, decided).
+
+Motion and iconography are **decisions, not measurements**, and are the two sections most likely to be revised once real screens exist. Revise them here rather than drifting per-screen.
+
+---
+
+## 20. How to use this file
 
 - **Run `python3 tool/verify_tokens.py` after changing any colour.** It measures every token against its background and exits non-zero on failure. A colour that is not in that script is a colour nobody has checked. Wire it into CI alongside `dart analyze`.
 - `tf_ui`'s `ThemeData`/`ColorScheme` should be generated directly from §1–§6.
 - `tf_ui`'s `TextTheme` should be generated directly from §7, using `google_fonts`' `GoogleFonts.tinos()` and `GoogleFonts.inter()`.
 - Every new component in `tf_ui` gets its states (default/hover/focus/pressed/disabled, plus error where relevant) from §16 before it gets built, not after.
+- **Motion goes through one helper.** Expose `TfMotion.of(context)` returning durations and curves from §17 with the reduced-motion preference already applied. A feature that reaches for a raw `Duration` bypasses §17.5 and will ship an animation that ignores the user's setting.
+- **Icons come from §18.5, never from memory.** A concept missing from the map gets a row added there first. Two icons for one concept is how a system stops looking designed.
 - If a screen reference image (`screens/`, `boards/`, `canvas/`) shows a value that conflicts with this file, **this file wins** — file a note here rather than trusting the pixel, per the direction-not-contract rule in `README.md`.

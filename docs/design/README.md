@@ -36,7 +36,9 @@ generated reference image
 
 Golden tests are written against **approved Flutter widgets and screens**, never against these images.
 
-`TOKENS.md` is written, extracted and normalised from `F-01`/`F-02` — see it for §1–§18 of exact values, plus the open gaps (motion, icon set, dark-theme text colour) still owed by a future reference image.
+`TOKENS.md` is written — see it for §1–§20 of exact values. Colour, type, spacing, radius, elevation and component sizing are extracted and normalised from `F-01`/`F-02`. Motion (§17) and iconography (§18) are **decided rather than extracted**, since no still image can specify timing and no board was generated as an icon-by-icon reference; they are written down so that 95 screens do not each invent their own. Dark-theme text (§5) is now a measured ramp rather than an inversion guess.
+
+Every colour token is verified by `tool/verify_tokens.py`, which measures each against its background and exits non-zero on failure. Light values are tested against the canvas rather than the white surface, since the canvas is darker and therefore the harder test.
 
 ---
 

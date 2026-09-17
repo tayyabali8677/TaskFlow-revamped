@@ -111,6 +111,20 @@ CHECKS = [
     ("dark.border.divider",     "#2B3446", DARK_SURFACE, EXEMPT, "decorative only"),
     ("dark.border.interactive", "#727988", DARK_SURFACE, UI,     ""),
     ("dark.focus.ring",         "#60A5FA", DARK_SURFACE, UI,     ""),
+
+    # ---- labels sitting ON a filled control ----
+    # A filled button's own label is text and needs 4.5:1 against the fill it
+    # sits on, which is a different test from the fill against the canvas.
+    # The bright fills fail this: white on copper #B87333 is only 3.79:1.
+    # So a white-label button uses the family's TEXT value as its fill.
+    ("white on navy",           "#FFFFFF", "#0F2747", TEXT, "primary button"),
+    ("white on copper.text",    "#FFFFFF", "#A0642C", TEXT, "copper button fill"),
+    ("white on success.text",   "#FFFFFF", "#12843C", TEXT, ""),
+    ("white on warning.text",   "#FFFFFF", "#9D6507", TEXT, ""),
+    ("white on danger",         "#FFFFFF", "#DC2626", TEXT, "destructive button"),
+    ("white on info",           "#FFFFFF", "#2563EB", TEXT, ""),
+    ("white on copper.fill",    "#FFFFFF", "#B87333", UI,   "icon only, never a label"),
+    ("white on tooltip",        "#FFFFFF", "#0F2747", TEXT, ""),
 ]
 
 
