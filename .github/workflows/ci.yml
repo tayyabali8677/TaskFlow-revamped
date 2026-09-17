@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Design tokens ────────────────────────────────────────────────────────
+  # Every colour in docs/design/TOKENS.md measured against its background.
+  # This runs first and it is fast: a contrast regression should fail before
+  # anyone waits on a Dart toolchain. The previous palette shipped muted text
+  # at 2.42:1 against a 4.5:1 requirement, which is exactly what this catches.
+  tokens:
+    name: Design tokens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify contrast
+        run: python3 tool/verify_tokens.py
+
+  # ── Domain ───────────────────────────────────────────────────────────────
+  # tf_domain is pure Dart with no Flutter dependency, so it needs only the
+  # Dart SDK and runs in seconds. This is where the rules that must be correct
+  # live, and where the coverage floor applies.
+  domain:
+    name: tf_domain
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Resolve dependencies
+        working-directory: packages/tf_domain
+        run: dart pub get
+
+      - name: Check formatting
+        working-directory: packages/tf_domain
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        working-directory: packages/tf_domain
+        run: dart analyze --fatal-infos
+
+      - name: Test
+        working-directory: packages/tf_domain
+        run: dart test
+
+  # ── Timezone matrix ──────────────────────────────────────────────────────
+  # The domain suite must produce identical results in every timezone. This is
+  # the guard against the single largest class of bug in the previous app,
+  # where "today" was derived from a UTC instant and so flipped at 5am for a
+  # user at UTC+5. Streaks, finance totals and habit logs each disagreed about
+  # what day it was.
+  #
+  # The zones are chosen to be awkward on purpose:
+  #   UTC                  the baseline
+  #   Asia/Karachi         UTC+5, the app's primary user, no DST
+  #   Pacific/Chatham      UTC+12:45, a 45-minute offset
+  #   America/Los_Angeles  DST transitions in both directions
+  #   Pacific/Kiritimati   UTC+14, the furthest ahead of UTC
+  timezones:
+    name: Timezone matrix
+    runs-on: ubuntu-latest
+    needs: domain
+    strategy:
+      fail-fast: false
+      matrix:
+        tz:
+          - UTC
+          - Asia/Karachi
+          - Pacific/Chatham
+          - America/Los_Angeles
+          - Pacific/Kiritimati
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Resolve dependencies
+        working-directory: packages/tf_domain
+        run: dart pub get
+
+      - name: Test under ${{ matrix.tz }}
+        working-directory: packages/tf_domain
+        env:
+          TZ: ${{ matrix.tz }}
+        run: dart test

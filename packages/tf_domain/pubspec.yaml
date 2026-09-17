@@ -1,0 +1,12 @@
+name: tf_domain
+description: >-
+  TaskFlow domain layer. Pure Dart: entities, value objects and business rules.
+  This package must never import Flutter, Drift, or anything from the app.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+dev_dependencies:
+  test: ^1.25.0

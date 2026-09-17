@@ -1,0 +1,119 @@
+# tf_domain
+
+TaskFlow's domain layer. **Pure Dart.**
+
+This package must never import Flutter, Drift, or anything from the app. That constraint is the point: the rules that have to be correct live here, they test in milliseconds, and they cannot be accidentally coupled to a widget or a database row.
+
+```
+dart pub get
+dart test
+dart analyze --fatal-infos
+```
+
+---
+
+## What is here
+
+| Type | Replaces | Why it exists |
+|---|---|---|
+| `LocalDate` | `DateTime` used as a calendar date | The old app derived "today" from a UTC instant, so at UTC+5 the day flipped at 5am on some screens and midnight on others |
+| `Money` | a JavaScript `number` of rupees | Float arithmetic drifts, and a drifting balance stops matching the transactions that produced it |
+| `Hlc`, `HlcClock` | `updatedAt` used for ordering | Device clocks disagree, so wall-clock ordering lets an older edit win |
+
+Each is small, each replaces a specific bug from `tayyabali8677/TaskFlow`, and each is covered by tests written from the spec rather than from the implementation.
+
+---
+
+## LocalDate
+
+A calendar date. No time, no timezone.
+
+```dart
+final today = LocalDate.today();          // device local, never UTC
+final due = LocalDate.parse('2026-03-10');
+final next = due.addDays(7);
+final monthly = LocalDate(2026, 1, 31).addMonths(1);  // 2026-02-28, clamped
+```
+
+**All arithmetic runs on an epoch day number** using exact integer conversions. Nothing routes through `DateTime`, so a daylight-saving transition cannot add or lose a day. `DateTime(2026, 3, 8).add(Duration(days: 1))` is 23 hours in some zones and can land back on the same date. `addDays(1)` always advances exactly one calendar day.
+
+`DateTime` appears in exactly one place: `LocalDate.today()`, reading the device's local wall clock. That is the only correct use of it here.
+
+Construction is strict. `LocalDate(2026, 2, 31)` throws rather than silently becoming 3 March the way `DateTime` does, because a recurrence rule that quietly generates the wrong day is worse than one that fails.
+
+`addMonths` **clamps** to the end of a short month. 31 January plus a month is 28 or 29 February. That behaviour is specified, not incidental, because "monthly on the 31st" is a real recurrence rule and February is a real month.
+
+## Money
+
+An exact amount in one currency, counted in the currency's smallest unit.
+
+```dart
+const balance = Money(125000, Currency.pkr);   // ₨ 1,250.00
+balance.format();                              // '₨ 1,250.00'
+
+const Money(100, Currency.pkr).split(3);       // 34, 33, 33 — sums back to 100
+```
+
+`double` cannot represent `0.1` exactly, so money is never a `double` anywhere in TaskFlow.
+
+Decimal places are **per currency**, not assumed to be two. PKR and USD have 2, JPY has 0, KWD has 3. Getting that wrong by one is a factor-of-ten money bug, so it is data rather than a constant.
+
+`split` and `allocate` never lose or invent a unit. A naive divide of 100 by 3 gives three lots of 33 and drops a paisa; over a ledger that is how the books stop balancing.
+
+Mixing currencies throws. There is no implicit exchange rate, and silently treating 100 USD as 100 PKR would be an invisible catastrophe.
+
+**One thing this type does not fix.** The old app's worst money bug was `contributeToGoal` writing `account.balance` directly while `recalcBalance` recomputed it from scratch, so the next recompute erased the contribution. That is an architecture problem, not an arithmetic one, and it is solved by deriving balances from the ledger rather than storing and mutating them. See `docs/specs/04-SYNC-READINESS.md` section 6.1.
+
+## Hlc
+
+A hybrid logical clock, implementing `docs/specs/04-SYNC-READINESS.md` section 5.1.
+
+```dart
+final clock = HlcClock(deviceId: '8f2a11d4c0b37e91');
+final stamp = clock.issue();
+stamp.toString();  // '0193c4e8a1f0-0000-8f2a11d4c0b37e91'
+```
+
+**Nothing reads these in v1.** They are written and maintained from schema v1 so cross-device sync can be added later without backfilling identity and ordering across forty tables. Retrofitting that is harder than the sync engine itself.
+
+The canonical form is **exactly 34 characters** of lowercase hex: 12 for physical millis, 4 for a counter, 16 for a device discriminator. Fixed width and lowercase are both load-bearing, so that **byte order equals causal order** and `ORDER BY hlc` in SQLite returns the right answer.
+
+Parsing rejects uppercase rather than normalising it. `'A'` is 0x41 and `'a'` is 0x61, so uppercase sorts first; one uppercase writer would silently corrupt ordering for everyone, and the boundary is the cheap place to catch it.
+
+The clock stays monotonic when the wall clock goes backwards, which happens when a user changes the device date or NTP corrects a drift.
+
+**The rule: `hlc` orders, `updatedAt` displays. They are never swapped.**
+
+---
+
+## Testing
+
+75 tests, all written from the frozen specs rather than from the implementation.
+
+The suite runs in CI under five timezones and must produce identical results in each:
+
+| Zone | Why |
+|---|---|
+| `UTC` | baseline |
+| `Asia/Karachi` | UTC+5, the primary user, no DST |
+| `Pacific/Chatham` | UTC+12:45, a 45-minute offset |
+| `America/Los_Angeles` | DST in both directions |
+| `Pacific/Kiritimati` | UTC+14, furthest ahead |
+
+Run it locally the same way:
+
+```bash
+TZ=Pacific/Chatham dart test
+```
+
+A calendar-date behaviour that changes with the timezone is a bug, and this matrix is what makes that statement enforceable rather than aspirational.
+
+---
+
+## Rules for this package
+
+1. **No Flutter import. Ever.** Not for a `Color`, not for a `Duration` convenience, not for anything.
+2. **No Drift import.** Domain types know nothing about how they are stored.
+3. **No feature imports another feature's rules.** Shared logic moves into this package.
+4. **Tests are written from the spec**, not from reading the implementation. A test that only restates the code proves nothing.
+5. The audit sets a **90% coverage floor** here. There is no floor on presentation code, because this is where the bugs that matter live.
