@@ -115,17 +115,19 @@ The split matters. A rule that merely separates two rows carries no meaning, so 
 
 ## 7. Typography
 
+> **Weight revision, 2026-10-31 (owner approved).** Headings dropped from 700/600 to 400 and UI labels from 600 to 500. Hierarchy now comes from size and colour, not weight. Two reasons: heavy serif headings on every card made every widget title shout equally (visible in `SH-01`), and the bundled Tinos only ships Regular and Bold, so a 600 heading was silently rendering at 700 anyway. Inter is a variable font, so `tf_ui` sets its `wght` axis explicitly. Weight 600 is reserved for rare emphasis; 700 and above are not used.
+
 Two families: **Tinos** (serif, headings — a Google-Fonts metric match for Times New Roman) and **Inter** (sans, everything else). Both are available via `google_fonts` in Flutter — pin exact versions when wiring up `tf_ui`.
 
 | Style | Font | Size | Weight | Line height | Example |
 |---|---|---|---|---|---|
-| Display Heading | Tinos | 48 | 700 | 1.1 | "Productive days" |
-| Page Heading | Tinos | 32 | 600 | 1.2 | "My Tasks" |
-| Section Heading | Tinos | 20 | 600 | 1.3 | "Today" |
+| Display Heading | Tinos | 48 | 400 | 1.1 | "Productive days" |
+| Page Heading | Tinos | 32 | 400 | 1.2 | "My Tasks" |
+| Section Heading | Tinos | 20 | 400 | 1.3 | "Today" |
 | Body | Inter | 16 | 400 | 1.6 | "Get things done calmly." |
 | Caption | Inter | 14 | 400 | 1.4 | "Last updated 2m ago" |
-| Label (UI) | Inter | 14 | 600 | 1.4 | "Task name" |
-| Button Text | Inter | 14 | 600 | 1.0 | "Create Task" |
+| Label (UI) | Inter | 14 | 500 | 1.4 | "Task name" |
+| Button Text | Inter | 14 | 500 | 1.0 | "Create Task" |
 | Numeric / Tabular | Inter (tabular figures) | 16 | 500 | 1.2 | "1,024" |
 
 Numeric/tabular style must use `FontFeature.tabularFigures()` in Flutter wherever numbers appear in a column (finance rows, stat tiles) — the board calls this out as its own row, and it matters most in the finance module (`04-SYNC-READINESS.md`-adjacent work).

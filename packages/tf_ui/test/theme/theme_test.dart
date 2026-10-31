@@ -31,12 +31,18 @@ void main() {
     expect(TfColorSet.of(capturedContext), TfColorSet.dark);
   });
 
-  test('display heading uses Tinos at 48/700, per TOKENS.md section 7', () {
+  test('display heading uses Tinos at 48/400, per TOKENS.md section 7', () {
     final theme = TfTheme.light();
     final style = theme.textTheme.displayLarge!;
     expect(style.fontFamily, 'Tinos');
     expect(style.fontSize, 48);
-    expect(style.fontWeight, FontWeight.w700);
+    expect(style.fontWeight, FontWeight.w400);
+  });
+
+  test('labels use Inter 500 and set the variable wght axis to match', () {
+    final style = TfTheme.light().textTheme.labelMedium!;
+    expect(style.fontWeight, FontWeight.w500);
+    expect(style.fontVariations, [const FontVariation.weight(500)]);
   });
 
   test('body text uses Inter at 16/400, per TOKENS.md section 7', () {

@@ -67,15 +67,18 @@ abstract final class TfTheme {
           height: height,
           color: color ?? colors.textPrimary,
           fontFeatures: features,
+          // Inter ships as one variable file; fontWeight alone does not move
+          // its wght axis.
+          fontVariations: [FontVariation.weight(weight.value.toDouble())],
         );
 
     return TextTheme(
-      // Display Heading: Tinos 48/700, line-height 1.1.
-      displayLarge: tinos(size: 48, weight: FontWeight.w700, height: 1.1),
-      // Page Heading: Tinos 32/600, line-height 1.2.
-      headlineLarge: tinos(size: 32, weight: FontWeight.w600, height: 1.2),
-      // Section Heading: Tinos 20/600, line-height 1.3.
-      titleLarge: tinos(size: 20, weight: FontWeight.w600, height: 1.3),
+      // Display Heading: Tinos 48/400, line-height 1.1.
+      displayLarge: tinos(size: 48, weight: FontWeight.w400, height: 1.1),
+      // Page Heading: Tinos 32/400, line-height 1.2.
+      headlineLarge: tinos(size: 32, weight: FontWeight.w400, height: 1.2),
+      // Section Heading: Tinos 20/400, line-height 1.3.
+      titleLarge: tinos(size: 20, weight: FontWeight.w400, height: 1.3),
       // Body: Inter 16/400, line-height 1.6.
       bodyLarge: inter(size: 16, weight: FontWeight.w400, height: 1.6),
       // Caption: Inter 14/400, line-height 1.4, muted.
@@ -85,10 +88,10 @@ abstract final class TfTheme {
         height: 1.4,
         color: colors.textMuted,
       ),
-      // Label (UI): Inter 14/600, line-height 1.4.
-      labelLarge: inter(size: 14, weight: FontWeight.w600, height: 1.4),
-      // Button Text: Inter 14/600, line-height 1.0.
-      labelMedium: inter(size: 14, weight: FontWeight.w600, height: 1.0),
+      // Label (UI): Inter 14/500, line-height 1.4.
+      labelLarge: inter(size: 14, weight: FontWeight.w500, height: 1.4),
+      // Button Text: Inter 14/500, line-height 1.0.
+      labelMedium: inter(size: 14, weight: FontWeight.w500, height: 1.0),
       // Numeric / Tabular: Inter 16/500, line-height 1.2, tabular figures.
       labelSmall: inter(
         size: 16,
