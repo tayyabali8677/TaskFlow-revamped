@@ -107,12 +107,11 @@ class _DetailState extends ConsumerState<_Detail> {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: UnconstrainedBox(
-                alignment: Alignment.centerLeft,
+            child: IntrinsicWidth(
                 child: TfButton.tertiary(
-                  label: l10n.projectsDetailBack,
-                  onPressed: () => goBackOr(context, const ProjectsRoute()),
-                )),
+              label: l10n.projectsDetailBack,
+              onPressed: () => goBackOr(context, const ProjectsRoute()),
+            )),
           ),
           const SizedBox(height: TfSpacing.s3),
           _Header(project: p),
@@ -225,16 +224,15 @@ class _Header extends ConsumerWidget {
           runSpacing: TfSpacing.s2,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            UnconstrainedBox(
+            IntrinsicWidth(
               child: TfBadge.label(label: projectStatusLabel(l10n, status)),
             ),
             if (area != null)
-              UnconstrainedBox(
-                  alignment: Alignment.centerLeft,
+              IntrinsicWidth(
                   child: TfButton.tertiary(
-                    label: area.name,
-                    onPressed: () => AreasRoute(area.id).go(context),
-                  )),
+                label: area.name,
+                onPressed: () => AreasRoute(area.id).go(context),
+              )),
             ProjectCountsLine(projectId: project.id),
           ],
         ),
@@ -248,13 +246,11 @@ class _Header extends ConsumerWidget {
         const SizedBox(height: TfSpacing.s4),
         Align(
           alignment: Alignment.centerLeft,
-          child: UnconstrainedBox(
-              alignment: Alignment.centerLeft,
+          child: IntrinsicWidth(
               child: TfButton.secondary(
-                label: l10n.projectsDetailEdit,
-                onPressed: () =>
-                    openProjectForm(context, ref, project: project),
-              )),
+            label: l10n.projectsDetailEdit,
+            onPressed: () => openProjectForm(context, ref, project: project),
+          )),
         ),
       ],
     );

@@ -2827,8 +2827,8 @@ abstract class AppLocalizations {
   /// No description provided for @tagsMergeInstead.
   ///
   /// In en, this message translates to:
-  /// **'Merge \"{name}\" into \"{other}\" instead'**
-  String tagsMergeInstead(String name, String other);
+  /// **'Merge \"{name}\" into \"{existing}\" instead'**
+  String tagsMergeInstead(String name, String existing);
 
   /// No description provided for @tagsMergeTitle.
   ///

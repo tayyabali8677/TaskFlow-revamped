@@ -1749,8 +1749,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagsRenameSave => 'Save';
 
   @override
-  String tagsMergeInstead(String name, String other) {
-    return 'Merge \"$name\" into \"$other\" instead';
+  String tagsMergeInstead(String name, String existing) {
+    return 'Merge \"$name\" into \"$existing\" instead';
   }
 
   @override

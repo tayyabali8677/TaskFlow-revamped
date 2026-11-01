@@ -85,24 +85,21 @@ class _Header extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: TfSpacing.s3),
-        UnconstrainedBox(
-            alignment: Alignment.centerLeft,
+        IntrinsicWidth(
             child: TfButton.primary(
-              label: l10n.projectsAdd,
-              onPressed: () => openProjectForm(context, ref),
-            )),
-        UnconstrainedBox(
-            alignment: Alignment.centerLeft,
+          label: l10n.projectsAdd,
+          onPressed: () => openProjectForm(context, ref),
+        )),
+        IntrinsicWidth(
             child: TfButton.tertiary(
-              label: l10n.projectsAreasLink,
-              onPressed: () => const AreasRoute().go(context),
-            )),
-        UnconstrainedBox(
-            alignment: Alignment.centerLeft,
+          label: l10n.projectsAreasLink,
+          onPressed: () => const AreasRoute().go(context),
+        )),
+        IntrinsicWidth(
             child: TfButton.tertiary(
-              label: l10n.projectsTagsLink,
-              onPressed: () => const TagsRoute().go(context),
-            )),
+          label: l10n.projectsTagsLink,
+          onPressed: () => const TagsRoute().go(context),
+        )),
       ],
     );
   }

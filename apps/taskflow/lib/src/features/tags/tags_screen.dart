@@ -98,12 +98,11 @@ class _TagsScreenState extends ConsumerState<TagsScreen> {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: UnconstrainedBox(
-                alignment: Alignment.centerLeft,
+            child: IntrinsicWidth(
                 child: TfButton.tertiary(
-                  label: l10n.tagsBack,
-                  onPressed: () => goBackOr(context, const ProjectsRoute()),
-                )),
+              label: l10n.tagsBack,
+              onPressed: () => goBackOr(context, const ProjectsRoute()),
+            )),
           ),
           Semantics(
             header: true,
@@ -312,18 +311,17 @@ class _CreateRowState extends ConsumerState<_CreateRow> {
           if (_clashWith != null)
             Align(
               alignment: Alignment.centerLeft,
-              child: UnconstrainedBox(
-                  alignment: Alignment.centerLeft,
+              child: IntrinsicWidth(
                   child: TfButton.tertiary(
-                    label: l10n.tagsUseExisting(_clashWith!.name),
-                    onPressed: () {
-                      _controller.clear();
-                      setState(() {
-                        _error = null;
-                        _clashWith = null;
-                      });
-                    },
-                  )),
+                label: l10n.tagsUseExisting(_clashWith!.name),
+                onPressed: () {
+                  _controller.clear();
+                  setState(() {
+                    _error = null;
+                    _clashWith = null;
+                  });
+                },
+              )),
             ),
         ],
       ),
@@ -640,15 +638,14 @@ class _RenameRowState extends ConsumerState<_RenameRow> {
             if (_clashWith != null)
               Align(
                 alignment: Alignment.centerLeft,
-                child: UnconstrainedBox(
-                    alignment: Alignment.centerLeft,
+                child: IntrinsicWidth(
                     child: TfButton.tertiary(
-                      label: l10n.tagsMergeInstead(
-                        widget.tag.name,
-                        _clashWith!.name,
-                      ),
-                      onPressed: () => widget.onMerge(_clashWith!.id),
-                    )),
+                  label: l10n.tagsMergeInstead(
+                    widget.tag.name,
+                    _clashWith!.name,
+                  ),
+                  onPressed: () => widget.onMerge(_clashWith!.id),
+                )),
               ),
           ],
         ),

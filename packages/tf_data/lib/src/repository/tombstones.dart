@@ -22,7 +22,12 @@ import 'sync_context.dart';
 
 /// What a delete would affect, or did.
 final class SubtreeCounts {
-  const SubtreeCounts(this.byTable);
+  const SubtreeCounts(this.byTable, {this.deleteHlc});
+
+  /// The clock reading every row of a delete carries (set by `softDelete`;
+  /// null for a count made before deleting). Pass it to `restore` as
+  /// `expectedHlc` so an undo only reverses the delete it belongs to.
+  final String? deleteHlc;
 
   /// Live rows per table, keyed by table name. Tables with none are omitted.
   final Map<String, int> byTable;
@@ -34,6 +39,26 @@ final class SubtreeCounts {
   @override
   String toString() =>
       byTable.entries.map((e) => '${e.value} ${e.key}').join(', ');
+}
+
+/// Thrown by `restore` when the row was edited (or deleted again) since the
+/// delete being undone.
+final class RestoreRefused extends StateError {
+  RestoreRefused(this.table, this.id)
+      : super('$table/$id changed since it was deleted; not restored.');
+
+  final String table;
+  final String id;
+}
+
+/// Thrown by `restore` when a parent of the row is still deleted.
+final class RestoreBlocked extends StateError {
+  RestoreBlocked(this.table, this.id, this.parentTable)
+      : super('$table/$id cannot be restored: its $parentTable is deleted.');
+
+  final String table;
+  final String id;
+  final String parentTable;
 }
 
 /// Raised when a delete is refused because rows still reference the target.
@@ -121,18 +146,32 @@ final class TombstoneService {
 
       final counts = <String, int>{};
       await _collect(table, {id}, counts, stamp);
-      return SubtreeCounts(Map.unmodifiable(counts));
+      return SubtreeCounts(Map.unmodifiable(counts), deleteHlc: stamp.hlcSql);
     });
   }
 
   /// Undoes [softDelete] of [table]/[id]: revives the row and every cascading
-  /// descendant that was tombstoned by that same delete (they all carry the
-  /// root's `hlc` (one clock reading per delete); a child deleted earlier or later stays deleted).
-  /// One transaction, one fresh clock reading, so the revival wins the merge
-  /// against the tombstone it undoes. Throws [StateError] when the row is
-  /// missing or live. The caller checks anything outside the subtree (a
-  /// project's area may have been deleted since).
-  Future<SubtreeCounts> restore(String table, String id) async {
+  /// descendant tombstoned by that same delete (they all carry the delete's
+  /// one `hlc`; a child deleted earlier or later stays deleted). One
+  /// transaction and one fresh clock reading, so the revival wins the merge
+  /// against the tombstone it undoes.
+  ///
+  /// Safety, all checked before anything is written:
+  ///  * [expectedHlc] must equal the root's current hlc (what the delete
+  ///    stamped, `SubtreeCounts.deleteHlc`); if the row changed since, the
+  ///    undo is refused with [RestoreRefused].
+  ///  * every parent the row points at must be live, else [RestoreBlocked]
+  ///    (a live row under a dead parent is a sync orphan). With
+  ///    [unlinkDeadParents] a nullable reference to a dead parent (a project's
+  ///    area) is cleared instead, so the row comes back unassigned.
+  ///
+  /// Throws [StateError] when the row is missing or live.
+  Future<SubtreeCounts> restore(
+    String table,
+    String id, {
+    required String expectedHlc,
+    bool unlinkDeadParents = false,
+  }) async {
     final spec = specFor(table);
     if (!spec.replicates) {
       throw ArgumentError.value(table, 'table', 'is local-only');
@@ -140,18 +179,52 @@ final class TombstoneService {
     final stamp = _sync.stamp();
     return _db.transaction(() async {
       final row = await _db.customSelect(
-        'SELECT deleted_at, hlc FROM $table WHERE id = ?',
+        'SELECT * FROM $table WHERE id = ?',
         variables: [Variable<String>(id)],
       ).getSingleOrNull();
-      final deletedAt = row?.read<int?>('deleted_at');
-      final hlc = row?.read<String>('hlc');
-      if (row == null || deletedAt == null || hlc == null) {
+      if (row == null || row.read<int?>('deleted_at') == null) {
         throw StateError('$table/$id is not a deleted row.');
       }
+      final hlc = row.read<String>('hlc');
+      if (hlc != expectedHlc) throw RestoreRefused(table, id);
+
+      final unlink = <String>[];
+      for (final edge in dependencyGraph.where((e) => e.child == table)) {
+        final parentId = row.data[edge.childColumn] as String?;
+        if (parentId == null) continue;
+        final parent = await _db.customSelect(
+          'SELECT deleted_at FROM ${edge.parent} WHERE id = ?',
+          variables: [Variable<String>(parentId)],
+        ).getSingleOrNull();
+        final live = parent != null && parent.read<int?>('deleted_at') == null;
+        if (live) continue;
+        if (!unlinkDeadParents || !await _nullable(table, edge.childColumn)) {
+          throw RestoreBlocked(table, id, edge.parent);
+        }
+        unlink.add(edge.childColumn);
+      }
+
       final counts = <String, int>{};
       await _revive(table, {id}, hlc, counts, stamp);
-      return SubtreeCounts(Map.unmodifiable(counts));
+      for (final column in unlink) {
+        await _db.customUpdate(
+          'UPDATE $table SET $column = NULL WHERE id = ?',
+          variables: [Variable<String>(id)],
+          updates: {
+            _db.allTables.firstWhere((t) => t.actualTableName == table),
+          },
+          updateKind: UpdateKind.update,
+        );
+      }
+      return SubtreeCounts(Map.unmodifiable(counts), deleteHlc: stamp.hlcSql);
     });
+  }
+
+  Future<bool> _nullable(String table, String column) async {
+    final info = await _db.customSelect('PRAGMA table_info($table)').get();
+    return info.any(
+      (r) => r.read<String>('name') == column && r.read<int>('notnull') == 0,
+    );
   }
 
   Future<void> _revive(
