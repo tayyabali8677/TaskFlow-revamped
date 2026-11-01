@@ -10,6 +10,27 @@ library;
 /// (or a project), not a task.
 const int tfDurationMaxMinutes = 30 * 24 * 60;
 
+/// Maps Arabic-Indic (U+0660-0669) and Persian (U+06F0-06F9) digits to ASCII,
+/// the Arabic decimal separator (U+066B) and comma (U+060C) to ".", drops the
+/// Arabic thousands separator (U+066C). Unsupported: Arabic unit words for hours and minutes.
+String tfNormaliseDigits(String input) {
+  final out = StringBuffer();
+  for (final r in input.runes) {
+    if (r >= 0x0660 && r <= 0x0669) {
+      out.writeCharCode(0x30 + r - 0x0660);
+    } else if (r >= 0x06F0 && r <= 0x06F9) {
+      out.writeCharCode(0x30 + r - 0x06F0);
+    } else if (r == 0x066B || r == 0x060C) {
+      out.write('.');
+    } else if (r == 0x066C) {
+      continue;
+    } else {
+      out.writeCharCode(r);
+    }
+  }
+  return out.toString();
+}
+
 final RegExp _clock = RegExp(r'^(\d{1,4}):([0-5]?\d)$');
 final RegExp _token = RegExp(
   r'(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m)?',
@@ -26,7 +47,8 @@ final RegExp _token = RegExp(
 ///  * zero is allowed (the caller decides whether that means "no estimate");
 ///  * more than [tfDurationMaxMinutes] is rejected.
 int? parseTfDuration(String input) {
-  final text = input.trim().toLowerCase().replaceAll(',', '.');
+  final text =
+      tfNormaliseDigits(input).trim().toLowerCase().replaceAll(',', '.');
   if (text.isEmpty) return null;
 
   final clock = _clock.firstMatch(text);
@@ -103,7 +125,11 @@ final RegExp _time = RegExp(
 /// Bare digits are read as h:mm, so "9" is 09:00 and "1230" is 12:30. With
 /// am/pm the hour must be 1 to 12 and 12 am is midnight.
 int? parseTfTime(String input) {
-  final text = input.trim().toLowerCase();
+  final text = tfNormaliseDigits(input)
+      .replaceAll('\u0635', 'am')
+      .replaceAll('\u0645', 'pm')
+      .trim()
+      .toLowerCase();
   if (text.isEmpty) return null;
   final m = _time.firstMatch(text);
   if (m == null) return null;

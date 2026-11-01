@@ -51,6 +51,39 @@ void main() {
     });
   });
 
+  group('non-ASCII digits', () {
+    const durations = <String, int?>{
+      '٣٠': 30,
+      '۳۰': 30,
+      '۲h۳۰': 150,
+      '١.٥h': 90,
+      '١٫٥h': 90,
+      '١،٥h': 90,
+      '٢h ٣٠m': 150,
+      '١:٣٠': 90,
+      '٩٩٩٩٩٩٩٩': null,
+    };
+    durations.forEach((input, expected) {
+      test('duration "$input" -> $expected', () {
+        expect(parseTfDuration(input), expected);
+      });
+    });
+    const times = <String, int?>{
+      '٩:٣٠': 570,
+      '۹:۳۰': 570,
+      '٩٣٠': 570,
+      '٩ م': 1260,
+      '٩:٣٠ ص': 570,
+      '١٢ ص': 0,
+      '٢٥:٠٠': null,
+    };
+    times.forEach((input, expected) {
+      test('time "$input" -> $expected', () {
+        expect(parseTfTime(input), expected);
+      });
+    });
+  });
+
   group('formatTfDuration', () {
     test('forms', () {
       expect(formatTfDuration(0), '0m');

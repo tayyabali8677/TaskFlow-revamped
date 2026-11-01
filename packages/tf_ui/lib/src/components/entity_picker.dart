@@ -17,10 +17,11 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
-    show KeyDownEvent, KeyRepeatEvent, LogicalKeyboardKey;
+    show HardwareKeyboard, KeyDownEvent, KeyRepeatEvent, LogicalKeyboardKey;
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../foundation/density_scope.dart';
+import '../foundation/fold_text.dart';
 import '../foundation/picker_field.dart';
 import '../foundation/text_input.dart';
 import '../tokens/colors.dart';
@@ -100,6 +101,7 @@ final class TfEntityPickerLabels {
     this.clearLabel,
     this.createLabel,
     this.createFailed,
+    this.createExists,
     this.moreLabel,
   });
 
@@ -128,6 +130,10 @@ final class TfEntityPickerLabels {
 
   /// Shown when `onCreate` throws or returns null.
   final String? createFailed;
+
+  /// Shown instead of the Create row when the typed name already exists in a
+  /// different case or letter variant: "A tag called x already exists".
+  final String Function(String query)? createExists;
 
   /// Accessible name of a "+3 more" chip.
   final String Function(int count)? moreLabel;
@@ -204,19 +210,31 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
   List<TfEntityOption<T>> get _all => [...widget.options, ..._created];
 
   List<TfEntityOption<T>> get _matches {
-    final q = _q.toLowerCase();
-    if (q.isEmpty) return _all;
+    if (_q.isEmpty) return _all;
+    final q = tfFoldText(_q);
     return [
       for (final o in _all)
-        if (widget.filter?.call(o, _q) ?? o.label.toLowerCase().contains(q)) o,
+        if (widget.filter?.call(o, _q) ?? tfFoldText(o.label).contains(q)) o,
     ];
+  }
+
+  /// A new name that equals an existing one once case, accents and Arabic and
+  /// Persian letter variants are folded away ("Urgent" and "urgent", "كتاب" and
+  /// "کتاب"): offering to create it would make a near-duplicate.
+  bool get _clash {
+    if (widget.onCreate == null || widget.labels.createLabel == null) {
+      return false;
+    }
+    if (_q.isEmpty) return false;
+    final folded = tfFoldText(_q);
+    return _all.any((o) => tfFoldText(o.label) == folded);
   }
 
   bool get _canCreate =>
       widget.onCreate != null &&
       widget.labels.createLabel != null &&
       _q.isNotEmpty &&
-      !_all.any((o) => o.label.toLowerCase() == _q.toLowerCase());
+      !_clash;
 
   bool get _showClear =>
       !widget.multiple &&
@@ -264,7 +282,7 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
   void _reveal() {
     if (!_scroll.hasClients) return;
     final h = _rowHeight(context, twoLines: _hasSubtitle);
-    final top = _highlight * h;
+    final top = _highlight * h + TfSpacing.s2;
     final view = _scroll.position.viewportDimension;
     final target = top < _scroll.offset
         ? top
@@ -357,6 +375,15 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
       _move(5);
     } else if (key == LogicalKeyboardKey.pageUp) {
       _move(-5);
+    } else if (HardwareKeyboard.instance.isControlPressed &&
+        (key == LogicalKeyboardKey.end || key == LogicalKeyboardKey.home)) {
+      // Plain Home and End belong to the text box; Ctrl moves the list.
+      final n = _rowCount;
+      if (n == 0) return KeyEventResult.handled;
+      setState(() => _highlight = key == LogicalKeyboardKey.end ? n - 1 : 0);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _reveal();
+      });
     } else {
       return KeyEventResult.ignored;
     }
@@ -378,7 +405,6 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
     final matches = _matches;
     final twoLines = _hasSubtitle;
     final rowHeight = _rowHeight(context, twoLines: twoLines);
-    var index = 0;
 
     Widget row({
       required int i,
@@ -516,79 +542,85 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
       );
     }
 
-    final rows = <Widget>[];
+    // Rows are built lazily: a picker over thousands of tags must only build
+    // what is on screen. Every row has the same height, so scrolling to the
+    // highlight is arithmetic.
+    Widget? special;
     if (widget.loading) {
-      rows.add(
-        Padding(
-          padding: const EdgeInsets.all(TfSpacing.s3),
-          child: TfSkeletonList(
-            semanticLabel: labels.loadingLabel,
-            rows: 3,
+      special = Padding(
+        padding: const EdgeInsets.all(TfSpacing.s3),
+        child: TfSkeletonList(semanticLabel: labels.loadingLabel, rows: 3),
+      );
+    } else if (_rowCount == 0 && !_clash) {
+      special = Padding(
+        padding: const EdgeInsets.all(TfSpacing.s4),
+        child: Text(
+          _q.isEmpty ? labels.emptyOptions : labels.noResults,
+          style: text.bodyMedium?.copyWith(color: c.textMuted),
+        ),
+      );
+    }
+    final clearCount = _showClear ? 1 : 0;
+    final createCount = _canCreate ? 1 : 0;
+    final clashCount = _clash && labels.createExists != null ? 1 : 0;
+    final itemCount = clearCount + matches.length + createCount + clashCount;
+
+    Widget itemAt(int k) {
+      if (k < clearCount) {
+        return row(
+          i: k,
+          leading: const SizedBox.shrink(),
+          label: labels.clearLabel!,
+          selected: false,
+          enabled: true,
+          onTap: _clear,
+        );
+      }
+      final m = k - clearCount;
+      if (m < matches.length) {
+        final o = matches[m];
+        final selected = _selected.contains(o.value);
+        return row(
+          i: k,
+          leading: leadingFor(o, selected),
+          label: o.label,
+          subtitle: o.subtitle,
+          trailingText: o.trailingText,
+          selected: selected,
+          enabled: o.enabled,
+          showCheck: !widget.multiple,
+          onTap: () => _choose(o),
+        );
+      }
+      if (createCount == 1 && m == matches.length) {
+        return row(
+          i: k,
+          leading: Padding(
+            padding: const EdgeInsets.only(right: TfSpacing.s3),
+            child: Icon(Symbols.add, size: TfIcons.dense, color: c.copperText),
+          ),
+          label: labels.createLabel!(_q),
+          selected: false,
+          enabled: !_creating,
+          onTap: _create,
+        );
+      }
+      // The clash note: not a row, never highlighted.
+      return SizedBox(
+        height: rowHeight,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s4),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              labels.createExists!(_q),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodySmall?.copyWith(color: c.textMuted),
+            ),
           ),
         ),
       );
-    } else {
-      if (_showClear) {
-        final i = index++;
-        rows.add(
-          row(
-            i: i,
-            leading: const SizedBox.shrink(),
-            label: labels.clearLabel!,
-            selected: false,
-            enabled: true,
-            onTap: _clear,
-          ),
-        );
-      }
-      for (final o in matches) {
-        final i = index++;
-        final selected = _selected.contains(o.value);
-        rows.add(
-          row(
-            i: i,
-            leading: leadingFor(o, selected),
-            label: o.label,
-            subtitle: o.subtitle,
-            trailingText: o.trailingText,
-            selected: selected,
-            enabled: o.enabled,
-            showCheck: !widget.multiple,
-            onTap: () => _choose(o),
-          ),
-        );
-      }
-      if (_canCreate) {
-        final i = index++;
-        rows.add(
-          row(
-            i: i,
-            leading: Padding(
-              padding: const EdgeInsets.only(right: TfSpacing.s3),
-              child: Icon(
-                Symbols.add,
-                size: TfIcons.dense,
-                color: c.copperText,
-              ),
-            ),
-            label: labels.createLabel!(_q),
-            selected: false,
-            enabled: !_creating,
-            onTap: _create,
-          ),
-        );
-      }
-      if (rows.isEmpty) {
-        rows.add(
-          Padding(
-            padding: const EdgeInsets.all(TfSpacing.s4),
-            child: Text(
-              _q.isEmpty ? labels.emptyOptions : labels.noResults,
-              style: text.bodyMedium?.copyWith(color: c.textMuted),
-            ),
-          ),
-        );
-      }
     }
 
     return Column(
@@ -630,15 +662,27 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
         Flexible(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: widget.maxListHeight),
-            child: ListView(
-              controller: _scroll,
-              shrinkWrap: true,
-              padding: const EdgeInsets.symmetric(
-                horizontal: TfSpacing.s3,
-                vertical: TfSpacing.s2,
-              ),
-              children: rows,
-            ),
+            child: special != null
+                ? ListView(
+                    controller: _scroll,
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: TfSpacing.s3,
+                      vertical: TfSpacing.s2,
+                    ),
+                    children: [special],
+                  )
+                : ListView.builder(
+                    controller: _scroll,
+                    shrinkWrap: true,
+                    itemExtent: rowHeight,
+                    itemCount: itemCount,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: TfSpacing.s3,
+                      vertical: TfSpacing.s2,
+                    ),
+                    itemBuilder: (context, k) => itemAt(k),
+                  ),
           ),
         ),
         if (widget.multiple && widget.onDone != null)

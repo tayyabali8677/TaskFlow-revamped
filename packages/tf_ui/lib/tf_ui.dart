@@ -43,6 +43,7 @@ export 'src/components/error_state.dart';
 export 'src/components/skeleton.dart';
 export 'src/foundation/tf_date.dart';
 export 'src/foundation/duration_parse.dart';
+export 'src/foundation/fold_text.dart';
 export 'src/components/adaptive_picker.dart';
 export 'src/components/date_picker.dart';
 export 'src/components/time_picker.dart';

@@ -69,6 +69,7 @@ final TfEntityPickerLabels entityLabels = TfEntityPickerLabels(
   clearLabel: 'No project',
   createLabel: (q) => 'Create "$q"',
   createFailed: 'Could not create',
+  createExists: (q) => '"$q" already exists',
   moreLabel: (n) => '$n more',
 );
 
