@@ -28,6 +28,8 @@ P0 -> P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9, as ROADMAP §2 says. I
 3. A separate audit agent reviews the diff against the task's acceptance criteria and the specs: correctness, sync columns on new tables, no `double` money, `LocalDate` for dates, no `drift` import in widgets, every string through `context.l10n`, design rules in `docs/design/README.md` ("Do not copy from the images").
 4. The coordinator merges to `main` only when the gate is green on the merged result, then pushes. The gate is `tool/gate.sh` (format, analyze and test every package, stops on the first failure, exit code non-zero on any problem); push only as `tool/gate.sh && git push ...`. Two lanes that are each green can still fail together (the recurrence lane's local-only store tripped the organisation lane's new physical-delete scan), so the gate runs on the MERGED tree every time.
 
+Concurrency rule: the build box has 4 cores. When several lanes run at once, each lane runs only analyze, a format check on its changed files and the tests it added or touched (one test process at a time); the coordinator alone runs `tool/gate.sh`, on the merged tree, one merge at a time. Four lanes each running the full suites pushed the load average to 15 and nothing finished. Timing tests take the best of several runs, never a single sample.
+
 Nothing is marked done that was not run. What cannot run in a headless Linux container (Windows, Android devices, notifications with the app closed, real 3-device sync, the 14-day use criteria) goes to `docs/handoff/OWNER-CHECKLIST.md` with exact steps.
 
 ## Owner decisions taken by default
