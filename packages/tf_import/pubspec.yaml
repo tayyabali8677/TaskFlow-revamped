@@ -20,4 +20,7 @@ dependencies:
     path: ../tf_domain
 
 dev_dependencies:
+  # Tests open an in-memory tf_data database. Dev only: lib/ never imports them.
+  drift: 2.31.0
+  sqlite3: 2.9.4
   test: 1.31.1
