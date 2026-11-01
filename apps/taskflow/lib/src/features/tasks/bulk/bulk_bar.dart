@@ -74,7 +74,7 @@ class BulkBar extends StatelessWidget {
 
     return Material(
       color: c.surface,
-      elevation: compact ? 0 : 2,
+      elevation: 0,
       child: DecoratedBox(
         decoration: BoxDecoration(
           border: Border(
@@ -91,7 +91,7 @@ class BulkBar extends StatelessWidget {
           child: Row(
             children: [
               TfIconButton(
-                icon: Icons.close,
+                icon: TfIcons.close,
                 semanticLabel: l10n.tasklistSelectionClear,
                 onPressed: onClear,
               ),

@@ -361,7 +361,7 @@ class _SectionHeader extends StatelessWidget {
           child: Row(
             children: [
               Icon(
-                collapsed ? Icons.chevron_right : Icons.expand_more,
+                collapsed ? TfIcons.chevronRight : TfIcons.expandMore,
                 size: TfIcons.dense,
                 color: c.textSecondary,
               ),
@@ -557,14 +557,14 @@ class _Row extends ConsumerWidget {
                     touch ? TfTouchTarget.android : TfTouchTarget.desktop + 8,
                 height: touch ? TfTouchTarget.android : TfTouchTarget.desktop,
                 child: Center(
-                  child: TfCheckbox(
+                  child: TfCheckboxBare(
                     value: selected,
                     onChanged: (_) => selection.handleGesture(
                       task.id,
                       SelectionGesture.toggle,
                       visibleIds,
                     ),
-                    label: l10n.tasklistSelectLabel(task.title),
+                    semanticLabel: l10n.tasklistSelectLabel(task.title),
                   ),
                 ),
               ),

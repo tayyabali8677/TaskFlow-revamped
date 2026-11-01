@@ -11,7 +11,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/core/selection/selection_controller.dart';
 import 'package:taskflow/src/di/platform.dart';
-import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/tasks/task_list_providers.dart';
 import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:tf_data/tf_data.dart';

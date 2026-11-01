@@ -18,7 +18,7 @@ import '../../support/pump_app.dart';
 import '../../support/seed.dart';
 import '../../support/overlay_helpers.dart';
 
-final _router = () => GoRouter(
+GoRouter _router() => GoRouter(
       initialLocation: '/tasks',
       routes: [
         GoRoute(

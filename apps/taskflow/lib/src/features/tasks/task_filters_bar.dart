@@ -223,8 +223,8 @@ class _TaskFiltersBarState extends ConsumerState<TaskFiltersBar> {
             ),
             TfIconButton(
               icon: prefs.density == TfDensity.compact
-                  ? Icons.density_small
-                  : Icons.density_medium,
+                  ? TfIcons.densityCompact
+                  : TfIcons.densityComfortable,
               semanticLabel: prefs.density == TfDensity.compact
                   ? l10n.tasklistDensityComfortable
                   : l10n.tasklistDensityCompact,

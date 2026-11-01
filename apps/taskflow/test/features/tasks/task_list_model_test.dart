@@ -50,7 +50,9 @@ void main() {
       TaskGroupBy.dueBucket,
       today: testToday,
     );
-    expect([for (final s in byDue) s.bucket], [
+    expect([
+      for (final s in byDue) s.bucket
+    ], [
       DueBucket.today,
       DueBucket.tomorrow,
       DueBucket.later,
@@ -74,7 +76,7 @@ void main() {
     expect(stepTarget(rows, 0, 1)?.afterId, rows[2].id);
 
     final before = rows.first;
-    final applied = TaskPatch(priority: const Value(Priority.high));
+    const applied = TaskPatch(priority: Value(Priority.high));
     final restore = restorePatch(before, applied);
     expect(restore.priority.value, before.priority);
     expect(restore.status.present, isFalse);

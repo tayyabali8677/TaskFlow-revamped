@@ -7,7 +7,8 @@
 /// retry or inspect.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:tf_ui/tf_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -54,7 +55,7 @@ class BulkOps {
     final l10n = context.l10n;
     return [
       BulkButton(
-        Icons.check,
+        TfIcons.check,
         l10n.tasklistBulkComplete,
         (_) => _after(
           actions.applyPatch(
@@ -64,21 +65,21 @@ class BulkOps {
           ),
         ),
       ),
-      BulkButton(Icons.event, l10n.tasklistBulkDue, _due),
-      BulkButton(Icons.flag_outlined, l10n.tasklistBulkPriority, _priority),
-      BulkButton(Icons.folder_outlined, l10n.tasklistBulkProject, _project),
+      BulkButton(TfIcons.dueDate, l10n.tasklistBulkDue, _due),
+      BulkButton(TfIcons.priorityFlag, l10n.tasklistBulkPriority, _priority),
+      BulkButton(TfIcons.project, l10n.tasklistBulkProject, _project),
       BulkButton(
-        Icons.label_outline,
+        TfIcons.tag,
         l10n.tasklistBulkAddTag,
         (a) => _tag(a, add: true),
       ),
       BulkButton(
-        Icons.label_off_outlined,
+        TfIcons.tagOff,
         l10n.tasklistBulkRemoveTag,
         (a) => _tag(a, add: false),
       ),
       BulkButton(
-        Icons.bedtime_outlined,
+        TfIcons.someday,
         l10n.tasklistBulkSomeday,
         (_) => _after(
           actions.applyPatch(
@@ -89,7 +90,7 @@ class BulkOps {
         ),
       ),
       BulkButton(
-        Icons.delete_outline,
+        TfIcons.delete,
         l10n.tasklistBulkDelete,
         (_) => _after(actions.delete(selected())),
         destructive: true,
