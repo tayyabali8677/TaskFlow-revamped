@@ -21,6 +21,10 @@ import 'today_providers.dart';
 /// harder, not better.
 const double _maxContentWidth = 760;
 
+/// The copper rule beside the date (docs/design/README.md signature detail).
+const double _copperRuleWidth = 24;
+const double _copperRuleHeight = 2;
+
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -43,6 +47,7 @@ class TodayScreen extends ConsumerWidget {
             const _QuickAdd(),
             const SizedBox(height: TfSpacing.s5),
             data.when(
+              skipLoadingOnReload: true,
               loading: () => const _Loading(),
               error: (error, _) => const _LoadError(),
               data: (today) => _Body(data: today),
@@ -82,7 +87,11 @@ class _Header extends ConsumerWidget {
           children: [
             // The signature detail: marks "today", and nothing else.
             ExcludeSemantics(
-              child: Container(width: 24, height: 2, color: c.copperFill),
+              child: Container(
+                width: _copperRuleWidth,
+                height: _copperRuleHeight,
+                color: c.copperFill,
+              ),
             ),
             const SizedBox(width: TfSpacing.s3),
             Flexible(
@@ -128,6 +137,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
             title: title,
             dueDate: ref.read(todayProvider),
           );
+      if (!mounted) return;
       _controller.clear();
     } on Object {
       messenger?.showSnackBar(SnackBar(content: Text(failed)));
@@ -405,7 +415,7 @@ class _TaskRowState extends ConsumerState<_TaskRow> {
                       // Aligns the caption under the title, past the 20px box
                       // and its gap.
                       padding: const EdgeInsets.only(
-                        left: 20 + TfSpacing.s3,
+                        left: TfCheckbox.boxSize + TfSpacing.s3,
                         bottom: TfSpacing.s2,
                       ),
                       child: Wrap(

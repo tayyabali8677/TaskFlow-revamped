@@ -43,7 +43,7 @@ class _Harness {
     double textScale = 1,
     Brightness brightness = Brightness.light,
     LocalDate? today,
-    DateTime? clock,
+    DateTime Function()? clock,
     Future<void> Function()? seed,
   }) async {
     tester.view.physicalSize = size;
@@ -55,7 +55,7 @@ class _Harness {
         databaseProvider.overrideWith((ref) async => db),
         // A clock exercises the real `todayProvider`; otherwise pin the date.
         if (clock != null)
-          clockProvider.overrideWithValue(() => clock)
+          clockProvider.overrideWithValue(clock)
         else
           todayProvider.overrideWithValue(today ?? _today),
         syncContextProvider.overrideWith((ref) async {
@@ -464,7 +464,7 @@ void main() {
     ) async {
       final h = _Harness(tester, db);
       await h.start(
-        clock: DateTime(2026, 11, 1, 23, 59),
+        clock: () => DateTime(2026, 11, 1, 23, 59),
         seed: () async {
           await h.tasks.create(title: 'Late night', dueDate: _today);
           await h.tasks.create(title: 'Tomorrow', dueDate: _tomorrow);
@@ -480,7 +480,7 @@ void main() {
     ) async {
       final h = _Harness(tester, db);
       await h.start(
-        clock: DateTime(2026, 11, 2, 0, 1),
+        clock: () => DateTime(2026, 11, 2, 0, 1),
         seed: () async {
           await h.tasks.create(title: 'Was today', dueDate: _today);
           await h.tasks.create(title: 'Is today', dueDate: _tomorrow);
@@ -492,6 +492,41 @@ void main() {
       expect(text('Is today'), findsOneWidget);
       expect(text('Monday, November 2'), findsOneWidget);
       await h.dispose();
+    });
+
+    testWidgets('midnight rollover keeps the list, no spinner flash', (
+      tester,
+    ) async {
+      final h = _Harness(tester, db);
+      var now = DateTime(2026, 11, 1, 23, 59);
+      await h.start(
+        clock: () => now,
+        seed: () async {
+          await h.tasks.create(title: 'Stays visible', dueDate: _today);
+        },
+      );
+      expect(text('Stays visible'), findsOneWidget);
+
+      now = DateTime(2026, 11, 2, 0, 1);
+      h.container.invalidate(todayProvider);
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(text('Stays visible'), findsOneWidget);
+      await h.settle();
+      expect(text('Due Nov 1'), findsOneWidget);
+      await h.dispose();
+    });
+
+    testWidgets('leaving the screen mid-write does not throw', (tester) async {
+      final h = _Harness(tester, db);
+      await h.start();
+      await tester.enterText(find.byType(EditableText), 'Late write');
+      await tester.tap(text('Add'));
+      await tester.pumpWidget(const SizedBox());
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('header shows the long date beside the title', (tester) async {
