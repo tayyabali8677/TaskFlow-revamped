@@ -35,7 +35,7 @@ class AndroidNotificationScheduler implements NotificationScheduler {
   Stream<NotificationActivation> get activations => _activations.stream;
 
   @override
-  Future<void> initialize() async {
+  Future<void> initialize({required NotificationStrings strings}) async {
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
@@ -48,10 +48,10 @@ class AndroidNotificationScheduler implements NotificationScheduler {
       ),
     );
     await _android?.createNotificationChannel(
-      const AndroidNotificationChannel(
+      AndroidNotificationChannel(
         channelId,
-        'Reminders',
-        description: 'Task and habit reminders',
+        strings.channelName,
+        description: strings.channelDescription,
         importance: Importance.high,
       ),
     );

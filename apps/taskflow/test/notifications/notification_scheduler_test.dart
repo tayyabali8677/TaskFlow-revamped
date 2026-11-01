@@ -7,6 +7,11 @@ import 'package:taskflow/src/notifications/windows_notification_scheduler.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+const testNotificationStrings = NotificationStrings(
+  channelName: 'Reminders',
+  channelDescription: 'Task and habit reminders',
+);
+
 void main() {
   group('FakeNotificationScheduler', () {
     late FakeNotificationScheduler scheduler;
@@ -14,7 +19,7 @@ void main() {
 
     setUp(() async {
       scheduler = FakeNotificationScheduler(now: start);
-      await scheduler.initialize();
+      await scheduler.initialize(strings: testNotificationStrings);
     });
 
     test('requires initialize before scheduling', () async {

@@ -37,6 +37,9 @@ class FakeNotificationScheduler implements NotificationScheduler {
 
   DateTime _now;
   bool initialized = false;
+
+  /// The OS-visible text passed to the last [initialize].
+  NotificationStrings? lastStrings;
   final Map<int, FakeReminder> _pending = {};
   final List<FakeReminder> shown = [];
   final StreamController<NotificationActivation> _activations =
@@ -67,7 +70,10 @@ class FakeNotificationScheduler implements NotificationScheduler {
   set launchedBy(NotificationActivation? activation) => _launch = activation;
 
   @override
-  Future<void> initialize() async => initialized = true;
+  Future<void> initialize({required NotificationStrings strings}) async {
+    initialized = true;
+    lastStrings = strings;
+  }
 
   @override
   Future<NotificationPermission> requestPermission() async => permission;

@@ -60,6 +60,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navExpandSidebar => 'Expand sidebar';
 
   @override
+  String navInboxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks in Inbox',
+      one: '$count task in Inbox',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get navMoreSheetTitle => 'More destinations';
 
   @override
@@ -67,9 +78,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shellSearchClear => 'Clear search';
-
-  @override
-  String get shellSearchDisabledReason => 'Search arrives in a later phase';
 
   @override
   String get shellNewAction => 'New';
@@ -107,7 +115,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count tasks',
-      one: '1 task',
+      one: '$count task',
     );
     return '$_temp0';
   }
@@ -267,9 +275,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeNotFoundTitle => 'Page not found';
 
   @override
+  String get routeUnavailableTitle => 'This is no longer available';
+
+  @override
+  String get routeUnavailableBody =>
+      'It may have been deleted, or the link is out of date.';
+
+  @override
+  String get routeUnavailableGoToTasks => 'Go to Tasks';
+
+  @override
+  String get routeUnavailableGoToProjects => 'Go to Projects';
+
+  @override
   String routeNotFoundBody(String location) {
     return 'There is no page at $location.';
   }
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonUnsavedTitle => 'Discard your changes?';
+
+  @override
+  String get commonUnsavedMessage =>
+      'You have unsaved changes. If you leave now they are lost.';
+
+  @override
+  String get commonUnsavedDiscard => 'Discard';
+
+  @override
+  String get commonUnsavedKeepEditing => 'Keep editing';
+
+  @override
+  String get commonUnsavedSave => 'Save';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get commonDismiss => 'Dismiss';
+
+  @override
+  String get errorGenericTitle => 'Something went wrong';
+
+  @override
+  String get errorGenericBody =>
+      'Your data is safe. Try again, and if it keeps happening restart TaskFlow.';
+
+  @override
+  String get errorComponentTitle => 'This part could not be loaded';
+
+  @override
+  String get errorRetry => 'Try again';
+
+  @override
+  String get errorRetrying => 'Trying again';
+
+  @override
+  String get errorGoBack => 'Go back';
+
+  @override
+  String get errorWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String get undoDone => 'Undone.';
+
+  @override
+  String get undoChanged =>
+      'That item was changed since, so the undo was skipped.';
+
+  @override
+  String get undoExpired => 'It is too late to undo that.';
+
+  @override
+  String get undoFailed => 'That change could not be undone.';
+
+  @override
+  String get tasksDetailTitle => 'Task';
+
+  @override
+  String get projectsDetailTitle => 'Project';
+
+  @override
+  String get areasTitle => 'Areas';
+
+  @override
+  String get tagsTitle => 'Tags';
+
+  @override
+  String get recurrenceTitle => 'Recurring tasks';
+
+  @override
+  String get remindersChannelName => 'Reminders';
+
+  @override
+  String get remindersChannelDescription => 'Task and habit reminders';
+
+  @override
+  String get searchPaletteTitle => 'Search and commands';
+
+  @override
+  String get searchPaletteBody =>
+      'Search and commands arrive in a later phase.';
 
   @override
   String get settingsAppearanceTitle => 'Appearance';

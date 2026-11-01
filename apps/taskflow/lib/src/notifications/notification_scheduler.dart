@@ -57,10 +57,24 @@ class NotificationActivation {
   String toString() => 'NotificationActivation($payload, $actionId)';
 }
 
+/// Text the operating system shows about the app's notifications, outside any
+/// widget tree (Android lists the channel in system settings). The app layer
+/// builds it from `AppLocalizations`; the schedulers never hold English.
+class NotificationStrings {
+  const NotificationStrings({
+    required this.channelName,
+    required this.channelDescription,
+  });
+
+  final String channelName;
+  final String channelDescription;
+}
+
 /// Schedules and cancels one-shot local reminders.
 abstract interface class NotificationScheduler {
   /// Prepares the platform. Must be called once, before any other member.
-  Future<void> initialize();
+  /// [strings] is the localised text the OS displays (channel name).
+  Future<void> initialize({required NotificationStrings strings});
 
   /// Asks for permission to notify. Safe to call repeatedly.
   Future<NotificationPermission> requestPermission();

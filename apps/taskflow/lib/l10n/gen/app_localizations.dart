@@ -196,6 +196,12 @@ abstract class AppLocalizations {
   /// **'Expand sidebar'**
   String get navExpandSidebar;
 
+  /// Accessible name of the quiet count beside Inbox in the sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task in Inbox} other{{count} tasks in Inbox}}'**
+  String navInboxCount(int count);
+
   /// No description provided for @navMoreSheetTitle.
   ///
   /// In en, this message translates to:
@@ -213,12 +219,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get shellSearchClear;
-
-  /// No description provided for @shellSearchDisabledReason.
-  ///
-  /// In en, this message translates to:
-  /// **'Search arrives in a later phase'**
-  String get shellSearchDisabledReason;
 
   /// No description provided for @shellNewAction.
   ///
@@ -271,7 +271,7 @@ abstract class AppLocalizations {
   /// Quiet count beside a section heading on Today.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 task} other{{count} tasks}}'**
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
   String todayTaskCount(int count);
 
   /// Due date on an overdue Today row, for example Due Oct 28.
@@ -532,11 +532,209 @@ abstract class AppLocalizations {
   /// **'Page not found'**
   String get routeNotFoundTitle;
 
+  /// No description provided for @routeUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer available'**
+  String get routeUnavailableTitle;
+
+  /// No description provided for @routeUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or the link is out of date.'**
+  String get routeUnavailableBody;
+
+  /// No description provided for @routeUnavailableGoToTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get routeUnavailableGoToTasks;
+
+  /// No description provided for @routeUnavailableGoToProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Projects'**
+  String get routeUnavailableGoToProjects;
+
   /// No description provided for @routeNotFoundBody.
   ///
   /// In en, this message translates to:
   /// **'There is no page at {location}.'**
   String routeNotFoundBody(String location);
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @commonUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get commonUnsavedTitle;
+
+  /// No description provided for @commonUnsavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. If you leave now they are lost.'**
+  String get commonUnsavedMessage;
+
+  /// No description provided for @commonUnsavedDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get commonUnsavedDiscard;
+
+  /// No description provided for @commonUnsavedKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get commonUnsavedKeepEditing;
+
+  /// No description provided for @commonUnsavedSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonUnsavedSave;
+
+  /// Accessible name of a skeleton placeholder while data loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
+
+  /// Accessible name of the close button on every toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get commonDismiss;
+
+  /// Shown by ErrorBoundary for any provider error. It never includes the exception text.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorGenericTitle;
+
+  /// No description provided for @errorGenericBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe. Try again, and if it keeps happening restart TaskFlow.'**
+  String get errorGenericBody;
+
+  /// No description provided for @errorComponentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This part could not be loaded'**
+  String get errorComponentTitle;
+
+  /// No description provided for @errorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get errorRetry;
+
+  /// No description provided for @errorRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying again'**
+  String get errorRetrying;
+
+  /// No description provided for @errorGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get errorGoBack;
+
+  /// Error toast after an optimistic edit failed and the screen reverted it.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get errorWriteFailed;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
+
+  /// No description provided for @undoDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone.'**
+  String get undoDone;
+
+  /// No description provided for @undoChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'That item was changed since, so the undo was skipped.'**
+  String get undoChanged;
+
+  /// No description provided for @undoExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'It is too late to undo that.'**
+  String get undoExpired;
+
+  /// Error toast when the closure behind an Undo button throws.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be undone.'**
+  String get undoFailed;
+
+  /// No description provided for @tasksDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get tasksDetailTitle;
+
+  /// No description provided for @projectsDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get projectsDetailTitle;
+
+  /// No description provided for @areasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas'**
+  String get areasTitle;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsTitle;
+
+  /// No description provided for @recurrenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring tasks'**
+  String get recurrenceTitle;
+
+  /// Name of the Android notification channel, shown in system settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersChannelName;
+
+  /// No description provided for @remindersChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Task and habit reminders'**
+  String get remindersChannelDescription;
+
+  /// No description provided for @searchPaletteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and commands'**
+  String get searchPaletteTitle;
+
+  /// No description provided for @searchPaletteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and commands arrive in a later phase.'**
+  String get searchPaletteBody;
 
   /// No description provided for @settingsAppearanceTitle.
   ///
@@ -598,7 +796,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{TaskFlow keeps the newest backup.} other{TaskFlow keeps the newest {count} backups.}}'**
   String backupKeepNote(int count);
 
-  /// No description provided for @backupLastBackup.
+  /// Date of the newest backup, for example Oct 28, 2026.
   ///
   /// In en, this message translates to:
   /// **'Last backup: {date}'**
@@ -616,7 +814,7 @@ abstract class AppLocalizations {
   /// **'Back up automatically every {days, plural, =1{day} other{{days} days}}'**
   String backupAutoLabel(int days);
 
-  /// No description provided for @backupAutoFailed.
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
   ///
   /// In en, this message translates to:
   /// **'The automatic backup on {date} did not finish. TaskFlow will try again tomorrow.'**
@@ -676,7 +874,7 @@ abstract class AppLocalizations {
   /// **'Back up now to create the first one.'**
   String get backupEmptyBody;
 
-  /// No description provided for @backupEntryWhen.
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
   ///
   /// In en, this message translates to:
   /// **'{date} at {time}'**
@@ -754,7 +952,7 @@ abstract class AppLocalizations {
   /// **'The file could not be saved. Choose another location and try again.'**
   String get noticeExportFailed;
 
-  /// No description provided for @noticeRestored.
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
   ///
   /// In en, this message translates to:
   /// **'Restored {count, plural, =1{1 record} other{{count} records}} from the backup of {date}.'**
@@ -832,7 +1030,7 @@ abstract class AppLocalizations {
   /// **'Replace all data on this device?'**
   String get restoreDialogTitle;
 
-  /// No description provided for @restoreDialogBody.
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
   ///
   /// In en, this message translates to:
   /// **'Everything in TaskFlow on this device will be replaced with the backup from {date}, which holds {count, plural, =1{1 record} other{{count} records}}. Anything you added or changed since then will be gone.'**
@@ -1042,7 +1240,7 @@ abstract class AppLocalizations {
   /// **'{name}, {size}'**
   String importFileLine(String name, String size);
 
-  /// No description provided for @importExportedOn.
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
   ///
   /// In en, this message translates to:
   /// **'Exported {date}'**

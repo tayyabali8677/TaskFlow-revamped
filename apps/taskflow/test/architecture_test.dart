@@ -6,13 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// [source] with `//` and `/* */` comments removed, newlines kept.
-String stripComments(String source) {
-  return source.replaceAllMapped(
-    RegExp(r'/\*[\s\S]*?\*/|//[^\n]*'),
-    (m) => m[0]!.replaceAll(RegExp(r'[^\n]'), ''),
-  );
-}
+import 'support/source_scan.dart';
 
 final _directive = RegExp(
   r"""\b(?:import|export)\s+['"]([^'"]+)['"]""",

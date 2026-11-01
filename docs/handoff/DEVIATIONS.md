@@ -310,3 +310,17 @@ the list afterwards. The restore itself uses bytes already read into memory.
 | T07 | icon picker "TOKENS 18.5 set" | 18 icons chosen from 18.5 and listed there (additive) | 18.5 has no project-icon list. |
 | T07 | n/a | Compact desktop rows >= 800px put metadata on the title line | Density closer to S-07. Reviewed in PNG at 1000px only. |
 | T07 | n/a | Hover action buttons stay focusable while invisible; focus reveals them | Keyboard users never meet a hidden control. |
+## P1-T08 (app plumbing)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T08 | Routes `/recurring`, `/recurring/:id`, `/schedule`, `/settings/*`, `/search?q=`, `/tasks/new` | `/recurrence`, `/areas[/:id]`, `/tags`, `/tasks/:id`, `/projects/:id` only; capture and palette are overlays | Brief for this wave. `/search` and `/tasks/new` would contradict "overlays, not routes"; the rest belong to the tasks that build those screens. |
+| T08 | n/a | Areas, Tags and Recurrence are extra top-level routes inside the Projects and Tasks shell branches, not new branches | The shell indexes branches by `TfDestination`; a 13th branch would break `TfDestination.values[currentIndex]`. The sidebar highlights the destination they organise. |
+| T08 | go_router_builder typed routes | Hand-written `AppRoute` classes (`app_routes.dart`) | No new dependency (versions are pinned exactly); same one-place parse/encode guarantee, tested. |
+| T08 | `core/selection_controller`, `view_state_store`, `unsaved_guard`, shortcut layer | Not built; shortcuts are Ctrl+K and Ctrl+N only | Out of this wave's brief; see P1-progress. |
+| T08 | n/a | Removed `shell/capture.dart`; the launcher moved to `features/capture/` and its type changed from a nullable function to an interface with a placeholder default | The seam needed a request object (platform shape, project context). Nothing else referenced the old provider. |
+| T08 | n/a | `shellSearchDisabledReason` ARB key removed; the search controls now open the palette placeholder | Search is a live launcher, not a disabled control. |
+| T08 | `/recurring`, no `/tasks/new`, `/schedule`, `/search`, `/settings/*` as routes | The recurrence screen is `/recurrence`. There is no `/tasks/new` (capture is an overlay), no `/schedule` (P3 or T19), no `/search` (palette is an overlay; a results route is T22's call), and `/settings/*` stays under the existing `/settings/...` children. | Restated for the audit: these are the only route differences from the plan. |
+| T08 | n/a | `UndoService` entries expire (10 min default) and `UndoGuard` can refuse a stale undo | Audit: an old action must not be resurrected by a stray shortcut or overwrite a newer edit. |
+| T08 | n/a | App-wide shortcuts moved from `DesktopShell` to `core/shortcuts/app_shortcuts.dart` | Audit: they must work from a cold start, not only when focus is inside the shell. |
+| T08 | n/a | The hard-coded-text scan now flags 30 text parameters and multi-line `Text(` literals; its one new hit (Android channel description) is marked `l10n-ignore` | The old scan missed `description:` and a literal on the next line. |

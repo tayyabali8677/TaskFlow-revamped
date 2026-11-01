@@ -1,0 +1,231 @@
+/// One way to mount the app (or a piece of it) in a widget test.
+///
+/// `pumpApp` builds what a screen sees in production and nothing else: a
+/// `ProviderScope` over an in-memory `TaskFlowDatabase`, a fixed clock, the
+/// real theme, the real localisation delegates and a `TfOverlayScope` (so
+/// toasts and dialogs work). Tests override providers, never the widget tree.
+///
+/// Every instant is built with the local-time constructor, so the suite passes
+/// in any `TZ` (run it once with `TZ=Pacific/Kiritimati`).
+library;
+
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:taskflow/src/app.dart';
+import 'package:taskflow/src/di/platform.dart';
+import 'package:taskflow/src/di/providers.dart';
+import 'package:taskflow/src/l10n/l10n.dart';
+import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
+import 'package:taskflow/src/notifications/notification_providers.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_ui/tf_ui.dart';
+
+import 'seed.dart';
+
+/// 09:00 local on 2026-11-01: when every write in a test "happens".
+final DateTime testNow = DateTime(2026, 11, 1, 9);
+
+/// The calendar date of [testNow].
+final LocalDate testToday = LocalDate(2026, 11, 1);
+
+/// What `pumpApp` hands back: the pieces a test needs to read and write.
+class AppHarness {
+  AppHarness._(
+    this.tester,
+    this.db,
+    this.container,
+    this.router, {
+    required this.ownsDb,
+  });
+
+  final WidgetTester tester;
+  final TaskFlowDatabase db;
+  final ProviderContainer container;
+
+  /// The router when the app was pumped with one, else null.
+  final GoRouter? router;
+
+  /// Whether `pumpApp` made [db] (and so closes it). A database passed in
+  /// belongs to the test.
+  final bool ownsDb;
+
+  bool _disposed = false;
+
+  /// Builds data through the real repositories (see `seed.dart`).
+  Seeder get seed => Seeder(container);
+
+  TaskRepository get tasks => container.read(taskRepositoryProvider);
+  ProjectRepository get projects => container.read(projectRepositoryProvider);
+  AreaRepository get areas => container.read(areaRepositoryProvider);
+  TagRepository get tags => container.read(tagRepositoryProvider);
+
+  /// Runs [body] on the real event loop (database work needs it) and then
+  /// lets streams deliver and rebuilds.
+  Future<T> write<T>(Future<T> Function() body) async {
+    final result = await tester.runAsync(body);
+    await settle();
+    return result as T;
+  }
+
+  /// Lets Drift's timer-driven streams deliver, then rebuilds.
+  Future<void> settle() async {
+    for (var i = 0; i < 3; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  /// Unmounts the tree and disposes the container, which cancels the
+  /// midnight-rollover timer a real `todayProvider` schedules. Idempotent; also
+  /// registered as a tear-down, so most tests never call it.
+  Future<void> dispose() async {
+    if (_disposed) return;
+    _disposed = true;
+    await tester.pumpWidget(const SizedBox());
+    container.dispose();
+    await tester.pump(const Duration(milliseconds: 50));
+    if (ownsDb) await tester.runAsync(db.close);
+  }
+}
+
+/// Mounts [home], or the app described by [router], and returns the harness.
+///
+/// * [seed] runs after the providers exist and before the first frame, with
+///   writes stamped at [now].
+/// * [now] is the fixed wall clock. With [realToday] false (default) the
+///   `todayProvider` is pinned to its date (or to [today]); with true the real
+///   provider runs off the clock and the test must advance time itself.
+/// * [clock] replaces the fixed clock with a function the test can move, and
+///   implies [realToday]; writes are still stamped at [now].
+/// * [useApp] mounts the real `TaskFlowApp` (router, overlay scope, app-wide
+///   shortcuts, toast inset) instead of a bare `MaterialApp`; pass neither
+///   [home] nor [router] then.
+/// * [platform] sets `platformKindProvider` and the theme platform together.
+/// * [overrides] are added last, so they win.
+Future<AppHarness> pumpApp(
+  WidgetTester tester, {
+  Widget? home,
+  GoRouter? router,
+  List<Override> overrides = const [],
+  Future<void> Function(Seeder seed)? seed,
+  TaskFlowDatabase? db,
+  DateTime? now,
+  DateTime Function()? clock,
+  LocalDate? today,
+  bool realToday = false,
+  TfPlatformKind platform = TfPlatformKind.desktop,
+  Size size = const Size(1280, 800),
+  double textScale = 1,
+  Brightness brightness = Brightness.light,
+  bool overlayScope = true,
+  bool useApp = false,
+}) async {
+  assert(
+    useApp
+        ? home == null && router == null
+        : (home == null) != (router == null),
+    'pass exactly one of home and router, or useApp: true with neither',
+  );
+  // Tests open several in-memory databases in one process on purpose.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  tester.platformDispatcher.platformBrightnessTestValue = brightness;
+  addTearDown(() {
+    tester.view.reset();
+    tester.platformDispatcher.clearAllTestValues();
+  });
+
+  final wallClock = now ?? testNow;
+  final database = db ?? TaskFlowDatabase(NativeDatabase.memory());
+  final container = ProviderContainer(
+    overrides: [
+      databaseProvider.overrideWith((ref) async => database),
+      platformKindProvider.overrideWithValue(platform),
+      // The real plugin needs a device; reminders are exercised with the fake.
+      notificationSchedulerProvider.overrideWithValue(
+        FakeNotificationScheduler(now: wallClock),
+      ),
+      clockProvider.overrideWithValue(clock ?? () => wallClock),
+      if (!realToday && clock == null)
+        todayProvider.overrideWithValue(
+          today ?? LocalDate.today(clock: () => wallClock),
+        ),
+      syncContextProvider.overrideWith((ref) async {
+        final id = await ref.watch(deviceProvider.future);
+        return SyncContext(
+          deviceId: id,
+          wallClock: () => wallClock.millisecondsSinceEpoch,
+        );
+      }),
+      ...overrides,
+    ],
+  );
+
+  await tester.runAsync(() => container.read(syncContextProvider.future));
+  final harness = AppHarness._(
+    tester,
+    database,
+    container,
+    router,
+    ownsDb: db == null,
+  );
+  addTearDown(harness.dispose);
+  if (seed != null) await tester.runAsync(() => seed(harness.seed));
+
+  // Component density and tooltips follow the theme's platform; the test
+  // binding defaults to Android, so say which one this run is.
+  final themePlatform = platform == TfPlatformKind.android
+      ? TargetPlatform.android
+      : TargetPlatform.windows;
+  Widget scoped(BuildContext context, Widget? child) {
+    final media = MediaQuery.of(context)
+        .copyWith(textScaler: TextScaler.linear(textScale));
+    final content = child ?? const SizedBox.shrink();
+    return MediaQuery(
+      data: media,
+      child: overlayScope ? TfOverlayScope(child: content) : content,
+    );
+  }
+
+  final theme = TfTheme.light().copyWith(platform: themePlatform);
+  final darkTheme = TfTheme.dark().copyWith(platform: themePlatform);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: useApp
+          ? const TaskFlowApp()
+          : router != null
+              ? MaterialApp.router(
+                  routerConfig: router,
+                  theme: theme,
+                  darkTheme: darkTheme,
+                  themeMode: ThemeMode.system,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  builder: scoped,
+                )
+              : MaterialApp(
+                  theme: theme,
+                  darkTheme: darkTheme,
+                  themeMode: ThemeMode.system,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  builder: scoped,
+                  home: home is Scaffold ? home : Scaffold(body: home),
+                ),
+    ),
+  );
+  await harness.settle();
+  return harness;
+}

@@ -1,13 +1,17 @@
+/// Helpers for tests of the navigation chrome (`AppShell`).
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/di/platform.dart';
-import 'package:taskflow/src/l10n/l10n.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/shell/app_shell.dart';
 import 'package:tf_ui/tf_ui.dart';
+
+import 'pump_app.dart';
 
 /// A router with the real [AppShell] and twelve trivial screens, so the shell
 /// tests do not depend on any feature screen or its providers.
@@ -39,43 +43,30 @@ GoRouter buildShellTestRouter({String initialLocation = '/today'}) {
   );
 }
 
-/// Pumps the shell for [platform] at [size] logical pixels.
+/// Pumps the shell for [platform] at [size] logical pixels, through `pumpApp`
+/// (so toasts and overlays work as in the app).
 Future<GoRouter> pumpShell(
   WidgetTester tester, {
   required TfPlatformKind platform,
-  required Size size,
+  Size? size,
+  List<Override> overrides = const [],
   double textScale = 1,
   Brightness brightness = Brightness.light,
   String initialLocation = '/today',
 }) async {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
-  tester.platformDispatcher.textScaleFactorTestValue = textScale;
-  tester.platformDispatcher.platformBrightnessTestValue = brightness;
-  addTearDown(() {
-    tester.view.reset();
-    tester.platformDispatcher.clearAllTestValues();
-  });
-
   final router = buildShellTestRouter(initialLocation: initialLocation);
   addTearDown(router.dispose);
-  // Component density and tooltips follow the theme's platform; the test
-  // binding defaults to Android, so say which one this run is.
-  final themePlatform = platform == TfPlatformKind.android
-      ? TargetPlatform.android
-      : TargetPlatform.windows;
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [platformKindProvider.overrideWithValue(platform)],
-      child: MaterialApp.router(
-        routerConfig: router,
-        theme: TfTheme.light().copyWith(platform: themePlatform),
-        darkTheme: TfTheme.dark().copyWith(platform: themePlatform),
-        themeMode: ThemeMode.system,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-      ),
-    ),
+  await pumpApp(
+    tester,
+    router: router,
+    platform: platform,
+    overrides: overrides,
+    size: size ??
+        (platform == TfPlatformKind.android
+            ? const Size(390, 800)
+            : const Size(1280, 800)),
+    textScale: textScale,
+    brightness: brightness,
   );
   await tester.pumpAndSettle();
   return router;

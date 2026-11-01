@@ -8,7 +8,7 @@ import 'package:taskflow/src/l10n/l10n.dart';
 import 'package:taskflow/src/shell/desktop_shell.dart';
 import 'package:tf_ui/tf_ui.dart';
 
-import 'shell_test_support.dart';
+import '../support/shell_support.dart';
 
 const _labels = {
   TfDestination.today: 'Today',
@@ -309,11 +309,17 @@ void main() {
   });
 
   group('top bar', () {
-    testWidgets('search is disabled with a reason', (tester) async {
+    testWidgets('the search field launches the command palette overlay', (
+      tester,
+    ) async {
       await _pump(tester);
-      final field = tester.widget<TfSearchField>(find.byType(TfSearchField));
-      expect(field.enabled, isFalse);
-      expect(field.disabledReason, 'Search arrives in a later phase');
+      await tester.tap(find.byKey(const ValueKey('shell-search')));
+      await tester.pumpAndSettle();
+      expect(find.text('Search and commands'), findsOneWidget);
+
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('Search and commands'), findsNothing);
     });
 
     testWidgets('New opens the capture placeholder and Close dismisses it', (

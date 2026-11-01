@@ -1,0 +1,191 @@
+/// Typed locations for every P1 route.
+///
+/// Screens and tests never build a path by string concatenation: they make an
+/// [AppRoute] and call `go` / `push` on it. The same classes parse a
+/// `GoRouterState` back into typed values, so a path parameter is decoded in
+/// exactly one place.
+///
+/// Route table (all inside the one shell, see `app_router.dart`):
+///
+/// | Location            | Route class          | Shell branch |
+/// |---------------------|----------------------|--------------|
+/// | `/tasks?view&project&tag` | [TasksRoute]   | Tasks        |
+/// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
+/// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
+/// | `/inbox`            | [InboxRoute]         | Inbox        |
+/// | `/projects`         | [ProjectsRoute]      | Projects     |
+/// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
+/// | `/areas`, `/areas/:id` | [AreasRoute]      | Projects     |
+/// | `/tags`             | [TagsRoute]          | Projects     |
+///
+/// Areas and tags organise projects and tasks but are not among the twelve
+/// destinations (app scaffold spec section 3), so they live in the branch of
+/// the destination they organise; the sidebar highlights that destination.
+///
+/// The command palette and quick capture are overlays, not routes: see
+/// `features/capture` and `features/search`.
+library;
+
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tf_domain/tf_domain.dart';
+
+/// Path of the Tasks list, also the base of the detail route.
+const String tasksPath = '/tasks';
+const String inboxPath = '/inbox';
+const String projectsPath = '/projects';
+const String areasPath = '/areas';
+const String tagsPath = '/tags';
+const String recurrencePath = '/recurrence';
+
+/// Name of the `:id` parameter of every detail route.
+const String idParam = 'id';
+
+/// A typed location. [location] is a complete, encoded router location.
+sealed class AppRoute {
+  const AppRoute();
+
+  String get location;
+
+  void go(BuildContext context) => context.go(location);
+
+  Future<T?> push<T extends Object?>(BuildContext context) =>
+      context.push<T>(location);
+
+  @override
+  bool operator ==(Object other) =>
+      other is AppRoute &&
+      other.runtimeType == runtimeType &&
+      other.location == location;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, location);
+
+  @override
+  String toString() => '$runtimeType($location)';
+}
+
+String _withId(String base, String id) => '$base/${Uri.encodeComponent(id)}';
+
+/// The Tasks list. [view] picks a smart view, [projectId] and [tagId] filter
+/// it (the "filter to items with this tag" links of the Tags screen).
+final class TasksRoute extends AppRoute {
+  const TasksRoute({this.view, this.projectId, this.tagId});
+
+  final SmartView? view;
+  final String? projectId;
+  final String? tagId;
+
+  /// Reads the query of [state]. An unknown `view` is ignored, never an error:
+  /// a stale bookmark opens the default view.
+  factory TasksRoute.fromState(GoRouterState state) {
+    final query = state.uri.queryParameters;
+    SmartView? view;
+    final raw = query['view'];
+    if (raw != null) {
+      for (final candidate in SmartView.values) {
+        if (candidate.dbValue == raw) view = candidate;
+      }
+    }
+    return TasksRoute(
+      view: view,
+      projectId: _nonBlank(query['project']),
+      tagId: _nonBlank(query['tag']),
+    );
+  }
+
+  @override
+  String get location {
+    final query = <String, String>{
+      if (view != null) 'view': view!.dbValue,
+      if (projectId != null) 'project': projectId!,
+      if (tagId != null) 'tag': tagId!,
+    };
+    return Uri(
+      path: tasksPath,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+}
+
+/// One task. The target of notification links (`taskflow://task/<id>`).
+final class TaskDetailRoute extends AppRoute {
+  const TaskDetailRoute(this.id);
+
+  factory TaskDetailRoute.fromState(GoRouterState state) =>
+      TaskDetailRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId(tasksPath, id);
+}
+
+final class InboxRoute extends AppRoute {
+  const InboxRoute();
+
+  @override
+  String get location => inboxPath;
+}
+
+final class ProjectsRoute extends AppRoute {
+  const ProjectsRoute();
+
+  @override
+  String get location => projectsPath;
+}
+
+final class ProjectDetailRoute extends AppRoute {
+  const ProjectDetailRoute(this.id);
+
+  factory ProjectDetailRoute.fromState(GoRouterState state) =>
+      ProjectDetailRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId(projectsPath, id);
+}
+
+/// The Areas screen, optionally scrolled to or editing one area. go_router has
+/// no optional path segment, so `/areas` and `/areas/:id` are two routes that
+/// build the same screen.
+final class AreasRoute extends AppRoute {
+  const AreasRoute([this.id]);
+
+  factory AreasRoute.fromState(GoRouterState state) =>
+      AreasRoute(state.pathParameters[idParam]);
+
+  final String? id;
+
+  @override
+  String get location => id == null ? areasPath : _withId(areasPath, id!);
+}
+
+final class TagsRoute extends AppRoute {
+  const TagsRoute();
+
+  @override
+  String get location => tagsPath;
+}
+
+final class RecurrenceRoute extends AppRoute {
+  const RecurrenceRoute();
+
+  @override
+  String get location => recurrencePath;
+}
+
+String? _nonBlank(String? value) =>
+    value == null || value.trim().isEmpty ? null : value;
+
+/// Back for drill-down screens on desktop, where there is no system back
+/// (03 section 7): pops when this screen was pushed, else goes to [fallback]
+/// so a deep link still has a way out.
+void goBackOr(BuildContext context, AppRoute fallback) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    fallback.go(context);
+  }
+}

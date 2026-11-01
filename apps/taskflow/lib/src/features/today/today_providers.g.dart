@@ -263,4 +263,4 @@ final class TodayDataProvider extends $FunctionalProvider<
   }
 }
 
-String _$todayDataHash() => r'c2b35bc215446b68bbd5eaac06042f1c27fd3fcf';
+String _$todayDataHash() => r'04ece5e36b547a2445bd3bd7715a3fd2886ad5ee';

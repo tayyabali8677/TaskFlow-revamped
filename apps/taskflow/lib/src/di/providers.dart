@@ -112,6 +112,35 @@ TaskTagRepository taskTagRepository(Ref ref) => TaskTagRepository(
       ref.watch(tombstoneServiceProvider),
     );
 
+@Riverpod(keepAlive: true)
+RecurrenceRuleRepository recurrenceRuleRepository(Ref ref) =>
+    RecurrenceRuleRepository(
+      _db(ref),
+      _sync(ref),
+      ref.watch(tombstoneServiceProvider),
+    );
+
+@Riverpod(keepAlive: true)
+RecurrenceOverrideRepository recurrenceOverrideRepository(Ref ref) =>
+    RecurrenceOverrideRepository(
+      _db(ref),
+      _sync(ref),
+      ref.watch(tombstoneServiceProvider),
+    );
+
+@Riverpod(keepAlive: true)
+ReminderRepository reminderRepository(Ref ref) => ReminderRepository(
+      _db(ref),
+      _sync(ref),
+      ref.watch(tombstoneServiceProvider),
+    );
+
+/// OS registrations of reminders. Local-only: no stamping, no tombstones, and
+/// excluded from backups (the reconciler rebuilds it from `reminders`).
+@Riverpod(keepAlive: true)
+ReminderRegistrationStore reminderRegistrationStore(Ref ref) =>
+    ReminderRegistrationStore(_db(ref));
+
 /// Wall-clock source for [today]. Override in tests.
 @Riverpod(keepAlive: true)
 DateTime Function() clock(Ref ref) => DateTime.now;

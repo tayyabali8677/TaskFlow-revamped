@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../features/capture/capture_launcher.dart';
+import '../features/inbox/inbox_providers.dart';
+import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
-import 'capture.dart';
 
 /// Window width at and above which the sidebar may show its labels. Below it
 /// the sidebar is always the icon rail (`03-OVERLAYS-RESPONSIVE-PLATFORM.md`
@@ -48,9 +50,9 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
   /// empty route scope and never reach the sidebar: send it to the sidebar's
   /// Tab stop instead. Pages with controls keep Flutter's own traversal.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent ||
-        event.logicalKey != LogicalKeyboardKey.tab ||
-        HardwareKeyboard.instance.isShiftPressed) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final keyboard = HardwareKeyboard.instance;
+    if (event.logicalKey != LogicalKeyboardKey.tab || keyboard.isShiftPressed) {
       return KeyEventResult.ignored;
     }
     final focused = FocusManager.instance.primaryFocus;
@@ -60,6 +62,10 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
     }
     return KeyEventResult.ignored;
   }
+
+  void _openCapture() => launchCapture(context, ref, asSheet: false);
+
+  void _openPalette() => launchCommandPalette(context, ref, asSheet: false);
 
   @override
   Widget build(BuildContext context) {
@@ -98,9 +104,7 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _TopBar(
-                      onNew: () => launchCapture(context, ref, asSheet: false),
-                    ),
+                    _TopBar(onNew: _openCapture, onSearch: _openPalette),
                     Expanded(child: widget.navigationShell),
                   ],
                 ),
@@ -113,7 +117,7 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
   }
 }
 
-class _Sidebar extends StatelessWidget {
+class _Sidebar extends ConsumerWidget {
   const _Sidebar({
     required this.roving,
     required this.expanded,
@@ -133,9 +137,13 @@ class _Sidebar extends StatelessWidget {
   static final int _count = TfDestination.values.length;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    // Watching the count keeps the always-mounted counts stream alive for as
+    // long as the sidebar is on screen. Null (not yet loaded) shows nothing,
+    // never a false zero.
+    final inboxCount = ref.watch(inboxCountProvider);
     // Rows are 32px, 40px when text is enlarged so the label still fits.
     final enlarged = MediaQuery.textScalerOf(context).scale(14) > 20;
     final density = enlarged ? TfDensity.comfortable : TfDensity.compact;
@@ -204,7 +212,13 @@ class _Sidebar extends StatelessWidget {
                           if (i > 0) const SizedBox(height: TfSpacing.s1),
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: _item(context, i, destination, tabStop),
+                            child: _item(
+                              context,
+                              i,
+                              destination,
+                              tabStop,
+                              inboxCount,
+                            ),
                           ),
                         ],
                       ],
@@ -254,8 +268,13 @@ class _Sidebar extends StatelessWidget {
     int index,
     TfDestination destination,
     int tabStop,
+    int? inboxCount,
   ) {
+    final count = destination == TfDestination.inbox ? inboxCount : null;
     return TfNavItem.sidebar(
+      count: count,
+      countSemanticLabel:
+          count == null ? null : context.l10n.navInboxCount(count),
       key: ValueKey('nav-${destination.name}'),
       icon: TfNavDestinationIcon.iconOf(destination),
       label: destinationLabel(context, destination),
@@ -270,9 +289,10 @@ class _Sidebar extends StatelessWidget {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onNew});
+  const _TopBar({required this.onNew, required this.onSearch});
 
   final VoidCallback onNew;
+  final VoidCallback onSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -294,14 +314,31 @@ class _TopBar extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
-                // The command palette is a later phase: the field is shown
-                // disabled with its reason rather than pretending to work.
-                child: TfSearchField(
-                  clearLabel: l10n.shellSearchClear,
-                  hintText: l10n.shellSearchHint,
-                  semanticLabel: l10n.shellSearchHint,
-                  enabled: false,
-                  disabledReason: l10n.shellSearchDisabledReason,
+                // The field is a launcher: typing happens in the command
+                // palette, which opens on click (and on Ctrl+K from anywhere,
+                // the keyboard route, so the field itself stays out of the Tab
+                // order like the rest of the top bar's chrome).
+                child: Semantics(
+                  key: const ValueKey('shell-search'),
+                  button: true,
+                  label: l10n.shellSearchHint,
+                  excludeSemantics: true,
+                  onTap: onSearch,
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.text,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onSearch,
+                      child: ExcludeFocus(
+                        child: IgnorePointer(
+                          child: TfSearchField(
+                            clearLabel: l10n.shellSearchClear,
+                            hintText: l10n.shellSearchHint,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

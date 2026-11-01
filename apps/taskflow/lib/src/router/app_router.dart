@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../features/analytics/analytics_screen.dart';
+import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/finance/finance_screen.dart';
@@ -11,14 +13,19 @@ import '../features/focus/focus_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
+import '../features/projects/project_detail_screen.dart';
 import '../features/projects/projects_screen.dart';
+import '../features/recurrence/recurrence_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/settings/spikes/notification_spike_screen.dart';
+import '../features/tags/tags_screen.dart';
+import '../features/tasks/task_detail_screen.dart';
 import '../features/tasks/tasks_screen.dart';
 import '../features/today/today_screen.dart';
 import '../l10n/l10n.dart';
 import '../shell/app_shell.dart';
+import 'app_routes.dart';
 
 part 'app_router.g.dart';
 
@@ -55,9 +62,83 @@ Widget _screenFor(TfDestination destination) => switch (destination) {
       TfDestination.settings => const SettingsScreen(),
     };
 
+/// Routes that hang off a destination's own path, as children.
+List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
+      TfDestination.settings => [
+          GoRoute(
+            path: dataBackupPath,
+            builder: (context, state) => const DataBackupScreen(),
+          ),
+          GoRoute(
+            path: notificationSpikePath,
+            builder: (context, state) => const NotificationSpikeScreen(),
+          ),
+        ],
+      TfDestination.tasks => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'task-detail',
+            builder: (context, state) => TaskDetailScreen(
+              taskId: TaskDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
+      TfDestination.projects => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'project-detail',
+            builder: (context, state) => ProjectDetailScreen(
+              projectId: ProjectDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
+      _ => const [],
+    };
+
+/// Top-level routes that are not destinations but belong to a destination's
+/// branch, so they keep the shell and the branch's own back stack.
+List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
+      TfDestination.tasks => [
+          GoRoute(
+            path: recurrencePath,
+            name: 'recurrence',
+            builder: (context, state) => const RecurrenceScreen(),
+          ),
+        ],
+      TfDestination.projects => [
+          // go_router has no optional segment: `/areas` and `/areas/:id` are
+          // two routes for one screen.
+          GoRoute(
+            path: areasPath,
+            name: 'areas',
+            builder: (context, state) => const AreasScreen(),
+            routes: [
+              GoRoute(
+                path: ':$idParam',
+                name: 'area',
+                builder: (context, state) =>
+                    AreasScreen(areaId: AreasRoute.fromState(state).id),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: tagsPath,
+            name: 'tags',
+            builder: (context, state) => const TagsScreen(),
+          ),
+        ],
+      _ => const [],
+    };
+
 /// One route tree for both platforms: a single [StatefulShellRoute] whose twelve
 /// branches follow [TfDestination.values] (app scaffold spec section 3). The
 /// platform decides the chrome around it, never the set of destinations.
+///
+/// The P1 detail routes (`/tasks/:id`, `/projects/:id`) are children of their
+/// destination; Areas, Tags and Recurrence are extra top-level routes inside
+/// the branch they organise. All of them render inside the shell, so a deep
+/// link opens with the sidebar or bottom bar in place and the right
+/// destination selected. See `app_routes.dart` for the typed locations.
 GoRouter buildAppRouter({
   String initialLocation = '/today',
   GlobalKey<NavigatorState>? navigatorKey,
@@ -68,6 +149,11 @@ GoRouter buildAppRouter({
     errorBuilder: (context, state) =>
         RouteNotFoundScreen(location: state.uri.toString()),
     routes: [
+      // A bare `taskflow://` link or a stale bookmark lands on Today.
+      GoRoute(
+        path: '/',
+        redirect: (context, state) => destinationPath(TfDestination.today),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
@@ -79,20 +165,9 @@ GoRouter buildAppRouter({
                   path: destinationPath(destination),
                   name: destination.name,
                   builder: (context, state) => _screenFor(destination),
-                  routes: [
-                    if (destination == TfDestination.settings) ...[
-                      GoRoute(
-                        path: dataBackupPath,
-                        builder: (context, state) => const DataBackupScreen(),
-                      ),
-                      GoRoute(
-                        path: notificationSpikePath,
-                        builder: (context, state) =>
-                            const NotificationSpikeScreen(),
-                      ),
-                    ],
-                  ],
+                  routes: _childrenOf(destination),
                 ),
+                ..._siblingsOf(destination),
               ],
             ),
         ],
@@ -101,9 +176,17 @@ GoRouter buildAppRouter({
   );
 }
 
+/// The root navigator's key. Overlays opened from outside the widget tree
+/// below the router (app-wide shortcuts) reach the navigator through it.
+final appNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(
+  (ref) => GlobalKey<NavigatorState>(debugLabel: 'root'),
+);
+
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
-  final router = buildAppRouter();
+  final router = buildAppRouter(
+    navigatorKey: ref.watch(appNavigatorKeyProvider),
+  );
   ref.onDispose(router.dispose);
   return router;
 }
