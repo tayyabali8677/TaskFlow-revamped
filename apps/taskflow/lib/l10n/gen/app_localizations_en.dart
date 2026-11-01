@@ -1043,4 +1043,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tableTransfers => 'Transfers';
+
+  @override
+  String get legacyExportTitle => 'Export for the old app';
+
+  @override
+  String get legacyExportIntro =>
+      'Writes your tasks, subtasks, projects, areas and repeating tasks in the old TaskFlow web app\'s format, so you can open them there.';
+
+  @override
+  String get legacyExportMergeWarning =>
+      'In the old app choose Merge, never Replace. Replace deletes everything in the old app first, including the data this file does not contain (habits, notes, money and more).';
+
+  @override
+  String get legacyExportLimits =>
+      'Merge only adds and updates. Anything you deleted here stays in the old app. Repeating tasks with an end date or a count keep repeating there, because the old app has no end condition.';
+
+  @override
+  String get legacyExportButton => 'Export for the old app';
+
+  @override
+  String get legacyExportGzipButton => 'Export compressed (.gz)';
+
+  @override
+  String get legacyExportWorking => 'Preparing the export';
+
+  @override
+  String get legacyExportWorkingCaption =>
+      'Reading your tasks. Nothing is changed.';
+
+  @override
+  String legacyExportSaved(
+      int tasks, int subtasks, int repeating, int organisation) {
+    return 'Saved $tasks tasks, $subtasks subtasks, $repeating repeating tasks and $organisation projects and areas. Import the file in the old app with Merge.';
+  }
+
+  @override
+  String legacyExportEndConditions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count repeating tasks have an end condition the old app cannot keep.',
+      one: '1 repeating task has an end condition the old app cannot keep.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get legacyExportFailed =>
+      'The export could not be saved. Your data is unchanged.';
 }

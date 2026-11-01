@@ -318,6 +318,21 @@ class DataHarness {
   Future<int> archiveCount() async => archive.saves;
 
   bool buttonEnabled(String label) {
+    // The page is a lazy list: scroll the label into the built range first.
+    final scrollable = find.byType(Scrollable);
+    for (var i = 0;
+        i < 40 &&
+            find.text(label).evaluate().isEmpty &&
+            scrollable.evaluate().isNotEmpty;
+        i++) {
+      tester.state<ScrollableState>(scrollable.first).position.jumpTo(
+            tester.state<ScrollableState>(scrollable.first).position.pixels +
+                300,
+          );
+      tester.binding.scheduleFrame();
+      tester.binding.handleBeginFrame(null);
+      tester.binding.handleDrawFrame();
+    }
     final button = tester.widget<TfButton>(
       find.ancestor(of: find.text(label), matching: find.byType(TfButton)).last,
     );

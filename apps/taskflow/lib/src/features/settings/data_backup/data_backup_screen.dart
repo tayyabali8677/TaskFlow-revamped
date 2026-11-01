@@ -6,6 +6,7 @@ import '../../../l10n/l10n.dart';
 import '../../../router/app_router.dart';
 import 'backup_section.dart';
 import 'import_section.dart';
+import 'legacy_export_section.dart';
 import 'shared_widgets.dart';
 
 /// Settings > Data and backup (S-90): backups, restore and import on one
@@ -43,6 +44,8 @@ class DataBackupScreen extends StatelessWidget {
             ),
             const SizedBox(height: TfSpacing.s6),
             const BackupSection(),
+            const GroupDivider(),
+            const LegacyExportSection(),
             const GroupDivider(),
             const ImportSection(),
           ],

@@ -1647,6 +1647,73 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfers'**
   String get tableTransfers;
+
+  /// No description provided for @legacyExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export for the old app'**
+  String get legacyExportTitle;
+
+  /// No description provided for @legacyExportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes your tasks, subtasks, projects, areas and repeating tasks in the old TaskFlow web app\'s format, so you can open them there.'**
+  String get legacyExportIntro;
+
+  /// No description provided for @legacyExportMergeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'In the old app choose Merge, never Replace. Replace deletes everything in the old app first, including the data this file does not contain (habits, notes, money and more).'**
+  String get legacyExportMergeWarning;
+
+  /// No description provided for @legacyExportLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge only adds and updates. Anything you deleted here stays in the old app. Repeating tasks with an end date or a count keep repeating there, because the old app has no end condition.'**
+  String get legacyExportLimits;
+
+  /// No description provided for @legacyExportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export for the old app'**
+  String get legacyExportButton;
+
+  /// No description provided for @legacyExportGzipButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export compressed (.gz)'**
+  String get legacyExportGzipButton;
+
+  /// No description provided for @legacyExportWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the export'**
+  String get legacyExportWorking;
+
+  /// No description provided for @legacyExportWorkingCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your tasks. Nothing is changed.'**
+  String get legacyExportWorkingCaption;
+
+  /// No description provided for @legacyExportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {tasks} tasks, {subtasks} subtasks, {repeating} repeating tasks and {organisation} projects and areas. Import the file in the old app with Merge.'**
+  String legacyExportSaved(
+      int tasks, int subtasks, int repeating, int organisation);
+
+  /// No description provided for @legacyExportEndConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 repeating task has an end condition the old app cannot keep.} other{{count} repeating tasks have an end condition the old app cannot keep.}}'**
+  String legacyExportEndConditions(int count);
+
+  /// No description provided for @legacyExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The export could not be saved. Your data is unchanged.'**
+  String get legacyExportFailed;
 }
 
 class _AppLocalizationsDelegate

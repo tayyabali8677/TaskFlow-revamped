@@ -51,6 +51,7 @@ const _prefixes = <String>{
   'search',
   'tags',
   'tasks',
+  'legacy', // Export for the old app (P1-T23)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

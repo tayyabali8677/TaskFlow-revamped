@@ -356,5 +356,19 @@
   "tableAccounts": "Accounts",
   "tableFinanceCategories": "Finance categories",
   "tableTransactions": "Transactions",
-  "tableTransfers": "Transfers"
+  "tableTransfers": "Transfers",
+
+  "legacyExportTitle": "Export for the old app",
+  "legacyExportIntro": "Writes your tasks, subtasks, projects, areas and repeating tasks in the old TaskFlow web app's format, so you can open them there.",
+  "legacyExportMergeWarning": "In the old app choose Merge, never Replace. Replace deletes everything in the old app first, including the data this file does not contain (habits, notes, money and more).",
+  "legacyExportLimits": "Merge only adds and updates. Anything you deleted here stays in the old app. Repeating tasks with an end date or a count keep repeating there, because the old app has no end condition.",
+  "legacyExportButton": "Export for the old app",
+  "legacyExportGzipButton": "Export compressed (.gz)",
+  "legacyExportWorking": "Preparing the export",
+  "legacyExportWorkingCaption": "Reading your tasks. Nothing is changed.",
+  "legacyExportSaved": "Saved {tasks} tasks, {subtasks} subtasks, {repeating} repeating tasks and {organisation} projects and areas. Import the file in the old app with Merge.",
+  "@legacyExportSaved": {"placeholders": {"tasks": {"type": "int"}, "subtasks": {"type": "int"}, "repeating": {"type": "int"}, "organisation": {"type": "int"}}},
+  "legacyExportEndConditions": "{count, plural, one{1 repeating task has an end condition the old app cannot keep.} other{{count} repeating tasks have an end condition the old app cannot keep.}}",
+  "@legacyExportEndConditions": {"placeholders": {"count": {"type": "int"}}},
+  "legacyExportFailed": "The export could not be saved. Your data is unchanged."
 }

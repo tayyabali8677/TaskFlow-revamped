@@ -79,7 +79,10 @@ void main() {
     );
     expect(find.byType(DataBackupScreen), findsOneWidget);
     expect(find.text('Back up now'), findsOneWidget);
-    expect(find.text('Import from the old TaskFlow'), findsOneWidget);
+    expect(
+      find.text('Export for the old app', skipOffstage: false),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Settings'));
     await h.settle(4);
