@@ -2949,6 +2949,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleted {name}.'**
   String tagsToastDeleted(String name);
+
+  /// Warning toast when undoing a tag delete is refused because a live tag has the same name.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag with that name exists now, so the undo was skipped.'**
+  String get undoTagNameTaken;
 }
 
 class _AppLocalizationsDelegate

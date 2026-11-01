@@ -211,6 +211,41 @@ final class AreaRepository {
     });
   }
 
+  /// Undoes [deleteKeepingProjects]: restores the area and re-assigns each
+  /// project in [projectHlcs] (id to the hlc it had right after the delete)
+  /// whose hlc is still that value, so a project the user touched since stays
+  /// where it is. Restore and re-assignment share one transaction: a failure
+  /// leaves the area deleted and every project as it was.
+  Future<SubtreeCounts> undoDeleteKeepingProjects(
+    String id, {
+    required String expectedHlc,
+    required Map<String, String> projectHlcs,
+  }) {
+    return _tombstones.restore(
+      'areas',
+      id,
+      expectedHlc: expectedHlc,
+      inTransaction: () async {
+        for (final entry in projectHlcs.entries) {
+          final p = await (_db.select(_db.projects)
+                ..where((r) => r.id.equals(entry.key) & r.deletedAt.isNull()))
+              .getSingleOrNull();
+          if (p == null || p.hlc != entry.value) continue;
+          final stamp = _sync.stamp();
+          await (_db.update(_db.projects)..where((r) => r.id.equals(entry.key)))
+              .write(
+            ProjectsCompanion(
+              areaId: Value(id),
+              hlc: Value(stamp.hlcSql),
+              updatedAt: Value(stamp.updatedAt),
+              lastDeviceId: Value(stamp.deviceSql),
+            ),
+          );
+        }
+      },
+    );
+  }
+
   /// Soft-deletes the area and, per the dependency graph in 04, every project,
   /// task and subtask beneath it. Destructive: not for screens, which should
   /// call [deleteKeepingProjects]. Kept for completeness and sync-graph tests.

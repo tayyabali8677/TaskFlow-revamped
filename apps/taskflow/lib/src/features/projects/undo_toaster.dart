@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -64,23 +65,45 @@ UndoAction guardedRestore(
   required String? deleteHlc,
   bool unlinkDeadParents = false,
   Future<void> Function()? after,
+  Future<void> Function()? inTransaction,
 }) {
   return UndoGuard.ifUnchanged(
     stillMatches: () async => deleteHlc != null,
     undo: () async {
-      try {
-        await tombstones.restore(
+      await mapRestoreErrors(
+        () => tombstones.restore(
           table,
           id,
           expectedHlc: deleteHlc!,
           unlinkDeadParents: unlinkDeadParents,
-        );
-      } on RestoreRefused {
-        throw const UndoRefused();
-      } on RestoreBlocked {
-        throw const UndoRefused();
-      }
+          inTransaction: inTransaction,
+        ),
+      );
       await after?.call();
     },
   );
 }
+
+/// Runs a restore, turning its expected refusals into [UndoRefused]: a changed
+/// row, a dead parent, a uniqueness clash (including one only the database
+/// notices) and a second restore of a row that is already back.
+Future<void> mapRestoreErrors(Future<Object?> Function() restore) async {
+  try {
+    await restore();
+  } on RestoreRefused catch (e) {
+    throw UndoRefused(_refusalKind(e.reason));
+  } on RestoreBlocked {
+    throw const UndoRefused();
+  } on SqliteException catch (e) {
+    // The transaction rolled back, nothing changed.
+    if (e.resultCode == 19) throw const UndoRefused();
+    rethrow;
+  } on StateError {
+    throw const UndoRefused(UndoRefusal.gone);
+  }
+}
+
+UndoRefusal _refusalKind(RestoreRefusalReason reason) => switch (reason) {
+      RestoreRefusalReason.tagNameTaken => UndoRefusal.tagNameTaken,
+      _ => UndoRefusal.changed,
+    };

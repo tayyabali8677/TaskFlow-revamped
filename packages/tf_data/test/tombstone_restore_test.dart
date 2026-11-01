@@ -1,8 +1,10 @@
 /// Tests for `TombstoneService.restore` (undo of a soft delete).
 library;
 
+import 'package:drift/drift.dart' show Variable;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 
 import 'support/fixture.dart';
 import 'support/org_helpers.dart';
@@ -156,5 +158,195 @@ void main() {
     );
     expect(await projects.find(p.id), isNull);
     expect(await liveTaskIds(), isEmpty);
+  });
+
+  Future<int> liveCount(String table) async => (await f.db
+          .customSelect(
+            'SELECT COUNT(*) AS n FROM $table WHERE deleted_at IS NULL',
+          )
+          .getSingle())
+      .read<int>('n');
+
+  group('other parents of revived children', () {
+    test('membership under a tag deleted since stays tombstoned', () async {
+      final p = await projects.create(name: 'P');
+      final task = await insertTask(f, projectId: p.id);
+      final t = await tags.create(name: 'x');
+      await f.insert('task_tags', {'task_id': task, 'tag_id': t.id});
+      final deleted = await projects.delete(p.id);
+      await tags.delete(t.id);
+
+      final back = await tombstones.restore(
+        'projects',
+        p.id,
+        expectedHlc: deleted.deleteHlc!,
+      );
+      expect(back.byTable['tasks'], 1);
+      expect(back.byTable['task_tags'], isNull);
+      expect(back.skippedByTable['task_tags'], 1);
+      expect(await liveCount('task_tags'), 0);
+      expect(await liveCount('tasks'), 1);
+    });
+
+    test('counts equal rows actually revived; live tag keeps its link',
+        () async {
+      final p = await projects.create(name: 'P');
+      final task = await insertTask(f, projectId: p.id);
+      final dead = await tags.create(name: 'dead');
+      final live = await tags.create(name: 'live');
+      await f.insert('task_tags', {'task_id': task, 'tag_id': dead.id});
+      await f.insert('task_tags', {'task_id': task, 'tag_id': live.id});
+      final deleted = await projects.delete(p.id);
+      await tags.delete(dead.id);
+      final back = await tombstones.restore(
+        'projects',
+        p.id,
+        expectedHlc: deleted.deleteHlc!,
+      );
+      expect(back.total, 3); // project, task, one membership
+      expect(back.skippedTotal, 1);
+      expect(await liveCount('task_tags'), back.byTable['task_tags']);
+      expect(await liveCount('tasks'), back.byTable['tasks']);
+      expect(await liveCount('projects'), back.byTable['projects']);
+    });
+
+    test('a task whose project is dead stays tombstoned on tag restore',
+        () async {
+      final p = await projects.create(name: 'P');
+      final task = await insertTask(f, projectId: p.id);
+      final t = await tags.create(name: 'x');
+      await f.insert('task_tags', {'task_id': task, 'tag_id': t.id});
+      final tagDelete = await tags.delete(t.id);
+      await projects.delete(p.id);
+      final back = await tombstones.restore(
+        'tags',
+        t.id,
+        expectedHlc: tagDelete.deleteHlc!,
+      );
+      expect(back.byTable['tags'], 1);
+      expect(back.skippedByTable['task_tags'], 1);
+      expect(await liveCount('task_tags'), 0);
+    });
+  });
+
+  group('uniqueness clashes are refused', () {
+    Future<void> expectRefused(
+      Future<Object?> Function() run,
+      RestoreRefusalReason reason,
+    ) async {
+      await expectLater(
+        run(),
+        throwsA(
+          isA<RestoreRefused>().having((e) => e.reason, 'reason', reason),
+        ),
+      );
+    }
+
+    test('live tag with the same name', () async {
+      final t = await tags.create(name: 'x');
+      final deleted = await tags.delete(t.id);
+      await tags.create(name: 'x');
+      await expectRefused(
+        () => tombstones.restore('tags', t.id, expectedHlc: deleted.deleteHlc!),
+        RestoreRefusalReason.tagNameTaken,
+      );
+      expect(await liveCount('tags'), 1);
+    });
+
+    test('Arabic variant of the name', () async {
+      final t = await tags.create(name: 'كتاب');
+      final deleted = await tags.delete(t.id);
+      await tags.create(name: 'کتاب'); // Persian kaf
+      await expectRefused(
+        () => tombstones.restore('tags', t.id, expectedHlc: deleted.deleteHlc!),
+        RestoreRefusalReason.tagNameTaken,
+      );
+    });
+
+    test('task number reused', () async {
+      final task = await insertTask(f);
+      final deleted = await deleteTask(f, task);
+      final number = (await f.db.customSelect(
+        'SELECT task_number FROM tasks WHERE id = ?',
+        variables: [Variable<String>(task)],
+      ).getSingle())
+          .read<String>('task_number');
+      await f.insert('tasks', {
+        'task_number': number,
+        'title': 'New',
+        'status': TaskStatus.notStarted.dbValue,
+        'priority': Priority.medium.dbValue,
+        'position': 0,
+        'is_template': 0,
+        'is_archived': 0,
+      });
+      await expectRefused(
+        () =>
+            tombstones.restore('tasks', task, expectedHlc: deleted.deleteHlc!),
+        RestoreRefusalReason.taskNumberTaken,
+      );
+    });
+
+    test('duplicate membership pair', () async {
+      final task = await insertTask(f);
+      final t = await tags.create(name: 'x');
+      final m1 = await f.insert('task_tags', {'task_id': task, 'tag_id': t.id});
+      final deleted = await tombstones.softDelete('task_tags', m1);
+      await f.insert('task_tags', {'task_id': task, 'tag_id': t.id});
+      await expectRefused(
+        () => tombstones.restore('task_tags', m1,
+            expectedHlc: deleted.deleteHlc!),
+        RestoreRefusalReason.duplicateMembership,
+      );
+    });
+  });
+
+  test('inTransaction hook failure rolls the restore back', () async {
+    final p = await projects.create(name: 'P');
+    final deleted = await projects.delete(p.id);
+    await expectLater(
+      tombstones.restore(
+        'projects',
+        p.id,
+        expectedHlc: deleted.deleteHlc!,
+        inTransaction: () async => throw StateError('boom'),
+      ),
+      throwsA(isA<StateError>()),
+    );
+    expect(await projects.find(p.id), isNull);
+  });
+
+  test('area undo re-assigns projects atomically', () async {
+    final area = await areas.create(name: 'A');
+    final p1 = await projects.create(name: 'P1', areaId: area.id);
+    final p2 = await projects.create(name: 'P2', areaId: area.id);
+    final deleted = await areas.deleteKeepingProjects(area.id);
+    final hlcs = {
+      for (final id in [p1.id, p2.id]) id: (await projects.find(id))!.hlc,
+    };
+    await f.db.customStatement('''
+      CREATE TRIGGER fail_assign BEFORE UPDATE ON projects
+      WHEN NEW.area_id IS NOT NULL AND NEW.id = '${p2.id}'
+      BEGIN SELECT RAISE(ABORT, 'boom'); END
+    ''');
+    await expectLater(
+      areas.undoDeleteKeepingProjects(
+        area.id,
+        expectedHlc: deleted.deleteHlc!,
+        projectHlcs: hlcs,
+      ),
+      throwsA(anything),
+    );
+    expect(await areas.find(area.id), isNull);
+    expect((await projects.find(p1.id))!.areaId, isNull);
+
+    await f.db.customStatement('DROP TRIGGER fail_assign');
+    await areas.undoDeleteKeepingProjects(
+      area.id,
+      expectedHlc: deleted.deleteHlc!,
+      projectHlcs: hlcs,
+    );
+    expect((await projects.find(p1.id))!.areaId, area.id);
+    expect((await projects.find(p2.id))!.areaId, area.id);
   });
 }

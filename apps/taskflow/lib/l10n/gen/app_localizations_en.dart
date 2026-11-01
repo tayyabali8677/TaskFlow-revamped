@@ -1843,4 +1843,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String tagsToastDeleted(String name) {
     return 'Deleted $name.';
   }
+
+  @override
+  String get undoTagNameTaken =>
+      'A tag with that name exists now, so the undo was skipped.';
 }

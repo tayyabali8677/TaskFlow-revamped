@@ -18,11 +18,22 @@ import 'package:drift/drift.dart';
 
 import '../database.dart';
 import '../registry/table_registry.dart';
+import 'tag_name_folding.dart';
 import 'sync_context.dart';
 
 /// What a delete would affect, or did.
 final class SubtreeCounts {
-  const SubtreeCounts(this.byTable, {this.deleteHlc});
+  const SubtreeCounts(
+    this.byTable, {
+    this.deleteHlc,
+    this.skippedByTable = const {},
+  });
+
+  /// Rows a `restore` left tombstoned because another parent of theirs (a
+  /// tag of a task's membership, say) is still deleted. Empty otherwise.
+  final Map<String, int> skippedByTable;
+
+  int get skippedTotal => skippedByTable.values.fold(0, (a, b) => a + b);
 
   /// The clock reading every row of a delete carries (set by `softDelete`;
   /// null for a count made before deleting). Pass it to `restore` as
@@ -44,11 +55,30 @@ final class SubtreeCounts {
 /// Thrown by `restore` when the row was edited (or deleted again) since the
 /// delete being undone.
 final class RestoreRefused extends StateError {
-  RestoreRefused(this.table, this.id)
-      : super('$table/$id changed since it was deleted; not restored.');
+  RestoreRefused(
+    this.table,
+    this.id, {
+    this.reason = RestoreRefusalReason.changed,
+  }) : super('$table/$id not restored: ${reason.name}.');
 
   final String table;
   final String id;
+  final RestoreRefusalReason reason;
+}
+
+/// Why a `restore` was refused.
+enum RestoreRefusalReason {
+  /// The row was edited or deleted again since the delete being undone.
+  changed,
+
+  /// A live tag with the same (folded) name exists now.
+  tagNameTaken,
+
+  /// A live task already uses the task number.
+  taskNumberTaken,
+
+  /// The task already carries the tag through a live membership.
+  duplicateMembership,
 }
 
 /// Thrown by `restore` when a parent of the row is still deleted.
@@ -165,12 +195,20 @@ final class TombstoneService {
   ///    [unlinkDeadParents] a nullable reference to a dead parent (a project's
   ///    area) is cleared instead, so the row comes back unassigned.
   ///
+  /// Revived children whose *other* parents are still deleted (a membership
+  /// whose tag was deleted since) stay tombstoned and are reported in
+  /// `SubtreeCounts.skippedByTable`. Revival that would break a uniqueness
+  /// rule (live tag name, task number, task/tag pair) is refused with
+  /// [RestoreRefused]. [inTransaction] runs after the revive, inside the same
+  /// transaction, so follow-up writes are atomic with it.
+  ///
   /// Throws [StateError] when the row is missing or live.
   Future<SubtreeCounts> restore(
     String table,
     String id, {
     required String expectedHlc,
     bool unlinkDeadParents = false,
+    Future<void> Function()? inTransaction,
   }) async {
     final spec = specFor(table);
     if (!spec.replicates) {
@@ -205,7 +243,8 @@ final class TombstoneService {
       }
 
       final counts = <String, int>{};
-      await _revive(table, {id}, hlc, counts, stamp);
+      final skipped = <String, int>{};
+      await _revive(table, {id}, hlc, counts, skipped, stamp, root: true);
       for (final column in unlink) {
         await _db.customUpdate(
           'UPDATE $table SET $column = NULL WHERE id = ?',
@@ -216,7 +255,12 @@ final class TombstoneService {
           updateKind: UpdateKind.update,
         );
       }
-      return SubtreeCounts(Map.unmodifiable(counts), deleteHlc: stamp.hlcSql);
+      await inTransaction?.call();
+      return SubtreeCounts(
+        Map.unmodifiable(counts),
+        deleteHlc: stamp.hlcSql,
+        skippedByTable: Map.unmodifiable(skipped),
+      );
     });
   }
 
@@ -232,10 +276,28 @@ final class TombstoneService {
     Set<String> ids,
     String deleteHlc,
     Map<String, int> counts,
-    Stamp stamp,
-  ) async {
+    Map<String, int> skipped,
+    Stamp stamp, {
+    required bool root,
+  }) async {
     if (ids.isEmpty) return;
     if (!specFor(table).replicates) return;
+    if (!root) {
+      // Every FK edge of a revived child must point at a live parent, not only
+      // the one the walk came down. Parents are revived before their children,
+      // so "live" already includes this restore's own revivals.
+      final keep = <String>{};
+      for (final id in ids) {
+        if (await _allParentsLive(table, id)) {
+          keep.add(id);
+        } else {
+          skipped[table] = (skipped[table] ?? 0) + 1;
+        }
+      }
+      ids = keep;
+      if (ids.isEmpty) return;
+    }
+    await _assertNoClash(table, ids);
     final n = await _db.customUpdate(
       'UPDATE $table SET deleted_at = NULL, hlc = ?, updated_at = ?, '
       'last_device_id = ? WHERE id IN ${_placeholders(ids.length)} '
@@ -267,8 +329,96 @@ final class TombstoneService {
         {for (final r in rows) r.read<String>('id')},
         deleteHlc,
         counts,
+        skipped,
         stamp,
+        root: false,
       );
+    }
+  }
+
+  Future<bool> _allParentsLive(String table, String id) async {
+    final row = await _db.customSelect(
+      'SELECT * FROM $table WHERE id = ?',
+      variables: [Variable<String>(id)],
+    ).getSingleOrNull();
+    if (row == null) return false;
+    for (final edge in dependencyGraph.where((e) => e.child == table)) {
+      final parentId = row.data[edge.childColumn] as String?;
+      if (parentId == null) continue;
+      final parent = await _db.customSelect(
+        'SELECT deleted_at FROM ${edge.parent} WHERE id = ?',
+        variables: [Variable<String>(parentId)],
+      ).getSingleOrNull();
+      if (parent == null || parent.read<int?>('deleted_at') != null) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// Throws [RestoreRefused] when reviving [ids] would collide with a live row
+  /// under a uniqueness rule (the partial unique indexes, plus the folded tag
+  /// name the repository enforces).
+  Future<void> _assertNoClash(String table, Set<String> ids) async {
+    final marks = _placeholders(ids.length);
+    final vars = [for (final id in ids) Variable<String>(id)];
+    switch (table) {
+      case 'tags':
+        final mine = await _db
+            .customSelect(
+              'SELECT id, name FROM tags WHERE id IN $marks',
+              variables: vars,
+            )
+            .get();
+        final live = await _db
+            .customSelect('SELECT id, name FROM tags WHERE deleted_at IS NULL')
+            .get();
+        for (final m in mine) {
+          final wanted = foldTagName(m.read<String>('name'));
+          for (final l in live) {
+            if (!ids.contains(l.read<String>('id')) &&
+                foldTagName(l.read<String>('name')) == wanted) {
+              throw RestoreRefused(
+                table,
+                m.read<String>('id'),
+                reason: RestoreRefusalReason.tagNameTaken,
+              );
+            }
+          }
+        }
+      case 'tasks':
+        final clash = await _db
+            .customSelect(
+              'SELECT t.id AS id FROM tasks t JOIN tasks o '
+              'ON o.task_number = t.task_number AND o.deleted_at IS NULL '
+              'AND o.id <> t.id WHERE t.id IN $marks LIMIT 1',
+              variables: vars,
+            )
+            .getSingleOrNull();
+        if (clash != null) {
+          throw RestoreRefused(
+            table,
+            clash.read<String>('id'),
+            reason: RestoreRefusalReason.taskNumberTaken,
+          );
+        }
+      case 'task_tags':
+        final clash = await _db
+            .customSelect(
+              'SELECT t.id AS id FROM task_tags t JOIN task_tags o '
+              'ON o.task_id = t.task_id AND o.tag_id = t.tag_id '
+              'AND o.deleted_at IS NULL AND o.id <> t.id '
+              'WHERE t.id IN $marks LIMIT 1',
+              variables: vars,
+            )
+            .getSingleOrNull();
+        if (clash != null) {
+          throw RestoreRefused(
+            table,
+            clash.read<String>('id'),
+            reason: RestoreRefusalReason.duplicateMembership,
+          );
+        }
     }
   }
 
