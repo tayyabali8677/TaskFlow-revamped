@@ -334,3 +334,11 @@ the list afterwards. The restore itself uses bytes already read into memory.
 - Duplicate acts on the saved task (disabled while the form is dirty). Delete has the destructive confirm with counts but no Undo (no restore API exists in tf_data).
 - Quick capture opens via `tfPushOverlay` (non-modal queue) so its unsaved-changes guard can open on top of it. Sticky project/priority is in memory for the session, not persisted.
 - Added `material_symbols_icons` to the app's pubspec (same version as tf_ui) for icon buttons.
+
+## P1-T11/T12 audit changes (2026-11-01)
+
+- Resolved: inline-created projects and tags are no longer written outside the save (see DECISIONS). The earlier deviation above no longer holds.
+- `material_symbols_icons` removed from the app (it was pinned exactly, same as tf_ui, but TfIcons now covers the form's needs: `TfIcons.close`, `moveUp`, `moveDown` added to tf_ui).
+- tf_ui text fields gained optional `inputFormatters`, `contentDirection` (layout follows the first strong character, for Urdu and Arabic) and `foldPastedLineBreaks`.
+- Known limit: a paste from the soft keyboard or the context menu goes through Flutter's single-line filter, which drops line breaks before any formatter sees them ("milk" + "eggs" becomes "milkeggs"). Ctrl/Cmd+V is handled (breaks become one space), and the coordinator folds breaks in saved titles. A full fix needs a custom editable in tf_ui.
+- Reminder edits elsewhere count towards the conflict check; the reminder rows carry no hlc, so the check compares their content.

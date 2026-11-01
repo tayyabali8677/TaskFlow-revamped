@@ -378,3 +378,14 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 
 - A failed save keeps the form open with all edits (revert = re-enable), toast via `runWrite`; success closes with an Undo toast (edit: restores the previous draft through the coordinator, guarded by the task's HLC; create: deletes the new task).
 - Picker option providers (`formProjectsProvider`, `formTagsProvider`) are not auto-disposed, so opening and closing overlays never tears down a Drift stream.
+
+## P1-T11/T12 audit decisions (2026-11-01)
+
+- Inline-created projects and tags are pending: the form and capture hold them under temporary ids and `TaskSaveCoordinator` creates them inside the save transaction, only if the task still refers to them. A tag whose name was taken meanwhile is reused. This replaces the deviation "written at once".
+- Lost updates: `TaskBundle.version` (task hlc, every subtask hlc, tag ids, reminders) is captured when the form opens and passed to `update(expectedVersion:)`. A mismatch throws `TaskConflict`; the form offers Keep editing, Reload (drops edits) or Save mine anyway (undo then returns to the version it overwrote). A task deleted meanwhile is reported as a failed save, never recreated.
+- Someday with a due date is allowed (it is the parked-with-a-date case in the smart-view decisions); the form says the task stays out of Today and Upcoming.
+- The coordinator enforces the form's rules too (title 1..200 after trimming, line breaks in a title become one space, time of day needs a date and 0..1439, estimate 1 minute..7 days, start not after due, subtask title length), so no other caller can write what the form refuses.
+- Only one editor at a time: `launchCapture` does nothing while capture or the task form is open (`openEditorsProvider`). Ctrl+K still opens the palette over capture.
+- Capture rapid entry clears the field at submit and puts the title back (in front of anything typed since) if the write fails.
+- "More options" marks the form as carrying unsaved input, so closing it asks first.
+- Android new-task save bar: "Save and add another" on its own line above a Cancel/Save row; two-button rows stay on one line whenever they fit at the current text scale.

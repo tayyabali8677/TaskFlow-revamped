@@ -153,3 +153,7 @@ Next / for later tasks:
 - ARB: `taskForm*` (prefix `task` added to `l10n_conventions_test.dart`) and `capture*` blocks appended at the end. Old `shellCapture*` keys are still used by `PlaceholderCaptureLauncher`.
 - Screenshots (not committed as checks): `apps/taskflow/test/screenshots/form_screenshot_test.dart` writes `docs/screenshots/p1-form/`.
 - Omitted from the image (no data model): assignee, comments, attachments, links/dependencies, custom fields, preview card, sparkles/quotes, NLP chips, capture types, reminder in capture.
+
+## P1-T11/T12 audit (2026-11-01)
+
+Audited and fixed on the lane branch. Tests: `packages/tf_data/test/task_save_coordinator_test.dart` (atomicity at each step with injected failures, pending entities, lost updates, rules), `apps/taskflow/test/features/tasks/task_form_audit_test.dart`, `apps/taskflow/test/features/capture/quick_capture_audit_test.dart`, `packages/tf_ui/test/foundation/text_direction_test.dart`. Seam for the coordinator (lane 1): Undo of delete is still not wired; it needs the hardened `TombstoneService.restore`.
