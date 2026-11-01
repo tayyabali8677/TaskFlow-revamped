@@ -1647,6 +1647,1098 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfers'**
   String get tableTransfers;
+
+  /// No description provided for @tasklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasklistTitle;
+
+  /// No description provided for @tasklistTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart views'**
+  String get tasklistTabsLabel;
+
+  /// No description provided for @tasklistTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tasklistTabAll;
+
+  /// No description provided for @tasklistTabInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get tasklistTabInbox;
+
+  /// No description provided for @tasklistTabToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tasklistTabToday;
+
+  /// No description provided for @tasklistTabUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get tasklistTabUpcoming;
+
+  /// No description provided for @tasklistTabAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Anytime'**
+  String get tasklistTabAnytime;
+
+  /// No description provided for @tasklistTabSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday'**
+  String get tasklistTabSomeday;
+
+  /// No description provided for @tasklistSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get tasklistSearchHint;
+
+  /// No description provided for @tasklistSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks in this view'**
+  String get tasklistSearchLabel;
+
+  /// No description provided for @tasklistSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get tasklistSearchClear;
+
+  /// No description provided for @tasklistFilterProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tasklistFilterProject;
+
+  /// No description provided for @tasklistFilterTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get tasklistFilterTag;
+
+  /// No description provided for @tasklistFilterPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasklistFilterPriority;
+
+  /// No description provided for @tasklistFilterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get tasklistFilterStatus;
+
+  /// No description provided for @tasklistFilterProjectActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Project: {name}'**
+  String tasklistFilterProjectActive(String name);
+
+  /// No description provided for @tasklistFilterTagActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag: {name}'**
+  String tasklistFilterTagActive(String name);
+
+  /// No description provided for @tasklistFilterPriorityActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority: {names}'**
+  String tasklistFilterPriorityActive(String names);
+
+  /// No description provided for @tasklistFilterStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {names}'**
+  String tasklistFilterStatusActive(String names);
+
+  /// No description provided for @tasklistFilterRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {filter} filter'**
+  String tasklistFilterRemove(String filter);
+
+  /// No description provided for @tasklistFilterClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get tasklistFilterClearAll;
+
+  /// No description provided for @tasklistNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get tasklistNoProject;
+
+  /// No description provided for @tasklistNoTag.
+  ///
+  /// In en, this message translates to:
+  /// **'No tag'**
+  String get tasklistNoTag;
+
+  /// No description provided for @tasklistPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get tasklistPickerSearch;
+
+  /// No description provided for @tasklistPickerSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the list'**
+  String get tasklistPickerSearchLabel;
+
+  /// No description provided for @tasklistPickerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches that search.'**
+  String get tasklistPickerNoResults;
+
+  /// No description provided for @tasklistPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to choose yet.'**
+  String get tasklistPickerEmpty;
+
+  /// No description provided for @tasklistPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tasklistPickerDone;
+
+  /// No description provided for @tasklistPickProjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get tasklistPickProjectLabel;
+
+  /// No description provided for @tasklistPickTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a tag'**
+  String get tasklistPickTag;
+
+  /// No description provided for @tasklistPickPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a priority'**
+  String get tasklistPickPriority;
+
+  /// No description provided for @tasklistPickStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a status'**
+  String get tasklistPickStatus;
+
+  /// No description provided for @tasklistStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tasklistStatusCompleted;
+
+  /// No description provided for @tasklistStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get tasklistStatusInProgress;
+
+  /// No description provided for @tasklistStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get tasklistStatusPending;
+
+  /// No description provided for @tasklistStatusNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get tasklistStatusNotStarted;
+
+  /// No description provided for @tasklistStatusOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get tasklistStatusOnHold;
+
+  /// No description provided for @tasklistStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get tasklistStatusCancelled;
+
+  /// No description provided for @tasklistSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {name}'**
+  String tasklistSortBy(String name);
+
+  /// No description provided for @tasklistSortMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort order'**
+  String get tasklistSortMenu;
+
+  /// No description provided for @tasklistSortManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get tasklistSortManual;
+
+  /// No description provided for @tasklistSortDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get tasklistSortDue;
+
+  /// No description provided for @tasklistSortPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasklistSortPriority;
+
+  /// No description provided for @tasklistSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get tasklistSortTitle;
+
+  /// No description provided for @tasklistSortEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently edited'**
+  String get tasklistSortEdited;
+
+  /// No description provided for @tasklistGroupBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {name}'**
+  String tasklistGroupBy(String name);
+
+  /// No description provided for @tasklistGroupMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouping'**
+  String get tasklistGroupMenu;
+
+  /// No description provided for @tasklistGroupNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get tasklistGroupNone;
+
+  /// No description provided for @tasklistGroupDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get tasklistGroupDue;
+
+  /// No description provided for @tasklistGroupProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tasklistGroupProject;
+
+  /// No description provided for @tasklistGroupPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasklistGroupPriority;
+
+  /// No description provided for @tasklistGroupTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get tasklistGroupTag;
+
+  /// No description provided for @tasklistGroupOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get tasklistGroupOverdue;
+
+  /// No description provided for @tasklistGroupToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tasklistGroupToday;
+
+  /// No description provided for @tasklistGroupTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tasklistGroupTomorrow;
+
+  /// No description provided for @tasklistGroupThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get tasklistGroupThisWeek;
+
+  /// No description provided for @tasklistGroupLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get tasklistGroupLater;
+
+  /// No description provided for @tasklistGroupNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get tasklistGroupNoDate;
+
+  /// No description provided for @tasklistCollapseGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse {name}'**
+  String tasklistCollapseGroup(String name);
+
+  /// No description provided for @tasklistExpandGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand {name}'**
+  String tasklistExpandGroup(String name);
+
+  /// No description provided for @tasklistDensityCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Use compact rows'**
+  String get tasklistDensityCompact;
+
+  /// No description provided for @tasklistDensityComfortable.
+  ///
+  /// In en, this message translates to:
+  /// **'Use comfortable rows'**
+  String get tasklistDensityComfortable;
+
+  /// No description provided for @tasklistAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get tasklistAddLabel;
+
+  /// No description provided for @tasklistAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get tasklistAddButton;
+
+  /// No description provided for @tasklistAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be added.'**
+  String get tasklistAddFailed;
+
+  /// No description provided for @tasklistAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task to your Inbox'**
+  String get tasklistAddHint;
+
+  /// No description provided for @tasklistAddHintToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task due today'**
+  String get tasklistAddHintToday;
+
+  /// No description provided for @tasklistAddHintUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task due tomorrow'**
+  String get tasklistAddHintUpcoming;
+
+  /// No description provided for @tasklistAddHintAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task for later'**
+  String get tasklistAddHintAnytime;
+
+  /// No description provided for @tasklistAddHintSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task for someday'**
+  String get tasklistAddHintSomeday;
+
+  /// No description provided for @tasklistAddHintInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task to your Inbox'**
+  String get tasklistAddHintInbox;
+
+  /// No description provided for @tasklistDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tasklistDueToday;
+
+  /// No description provided for @tasklistDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tasklistDueTomorrow;
+
+  /// No description provided for @tasklistDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{In {count} day} other{In {count} days}}'**
+  String tasklistDueInDays(int count);
+
+  /// No description provided for @tasklistDueOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day overdue} other{{count} days overdue}}'**
+  String tasklistDueOverdue(int count);
+
+  /// No description provided for @tasklistEstimateH.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h'**
+  String tasklistEstimateH(int hours);
+
+  /// No description provided for @tasklistEstimateM.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m'**
+  String tasklistEstimateM(int minutes);
+
+  /// No description provided for @tasklistEstimateHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String tasklistEstimateHM(int hours, int minutes);
+
+  /// No description provided for @tasklistMoreTags.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} more tag} other{{count} more tags}}'**
+  String tasklistMoreTags(int count);
+
+  /// No description provided for @tasklistSubtasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} subtasks done'**
+  String tasklistSubtasksDone(int done, int total);
+
+  /// No description provided for @tasklistPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get tasklistPinned;
+
+  /// No description provided for @tasklistCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tasklistCompleted;
+
+  /// No description provided for @tasklistCompleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {title}'**
+  String tasklistCompleteLabel(String title);
+
+  /// No description provided for @tasklistReopenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen {title}'**
+  String tasklistReopenLabel(String title);
+
+  /// No description provided for @tasklistSelectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {title}'**
+  String tasklistSelectLabel(String title);
+
+  /// No description provided for @tasklistDragHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder {title}'**
+  String tasklistDragHandle(String title);
+
+  /// No description provided for @tasklistMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get tasklistMore;
+
+  /// No description provided for @tasklistRowMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Task actions'**
+  String get tasklistRowMenu;
+
+  /// No description provided for @tasklistActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tasklistActionOpen;
+
+  /// No description provided for @tasklistActionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get tasklistActionComplete;
+
+  /// No description provided for @tasklistActionReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get tasklistActionReopen;
+
+  /// No description provided for @tasklistActionDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Set due date'**
+  String get tasklistActionDue;
+
+  /// No description provided for @tasklistActionPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Set priority'**
+  String get tasklistActionPriority;
+
+  /// No description provided for @tasklistActionProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to project'**
+  String get tasklistActionProject;
+
+  /// No description provided for @tasklistActionTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get tasklistActionTag;
+
+  /// No description provided for @tasklistActionPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get tasklistActionPin;
+
+  /// No description provided for @tasklistActionUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get tasklistActionUnpin;
+
+  /// No description provided for @tasklistActionSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to Someday'**
+  String get tasklistActionSomeday;
+
+  /// No description provided for @tasklistActionUnSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out of Someday'**
+  String get tasklistActionUnSomeday;
+
+  /// No description provided for @tasklistActionDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get tasklistActionDuplicate;
+
+  /// No description provided for @tasklistActionMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get tasklistActionMoveUp;
+
+  /// No description provided for @tasklistActionMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get tasklistActionMoveDown;
+
+  /// No description provided for @tasklistActionSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get tasklistActionSelect;
+
+  /// No description provided for @tasklistActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get tasklistActionDelete;
+
+  /// No description provided for @tasklistMoveUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No task in the same project to move past.'**
+  String get tasklistMoveUnavailable;
+
+  /// No description provided for @tasklistCompletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed.'**
+  String get tasklistCompletedToast;
+
+  /// No description provided for @tasklistReopenedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reopened.'**
+  String get tasklistReopenedToast;
+
+  /// No description provided for @tasklistPinnedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Task pinned.'**
+  String get tasklistPinnedToast;
+
+  /// No description provided for @tasklistUnpinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Task unpinned.'**
+  String get tasklistUnpinned;
+
+  /// No description provided for @tasklistDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task duplicated.'**
+  String get tasklistDuplicated;
+
+  /// No description provided for @tasklistDueSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Due date updated for {count} task.} other{Due date updated for {count} tasks.}}'**
+  String tasklistDueSet(int count);
+
+  /// No description provided for @tasklistPrioritySet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Priority updated for {count} task.} other{Priority updated for {count} tasks.}}'**
+  String tasklistPrioritySet(int count);
+
+  /// No description provided for @tasklistProjectSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Project updated for {count} task.} other{Project updated for {count} tasks.}}'**
+  String tasklistProjectSet(int count);
+
+  /// No description provided for @tasklistSomedaySet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Moved to Someday for {count} task.} other{Moved to Someday for {count} tasks.}}'**
+  String tasklistSomedaySet(int count);
+
+  /// No description provided for @tasklistSomedayCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Taken out of Someday for {count} task.} other{Taken out of Someday for {count} tasks.}}'**
+  String tasklistSomedayCleared(int count);
+
+  /// No description provided for @tasklistBulkCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task completed.} other{{count} tasks completed.}}'**
+  String tasklistBulkCompleted(int count);
+
+  /// No description provided for @tasklistTagAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Tag added for {count} task.} other{Tag added for {count} tasks.}}'**
+  String tasklistTagAdded(int count);
+
+  /// No description provided for @tasklistTagRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Tag removed for {count} task.} other{Tag removed for {count} tasks.}}'**
+  String tasklistTagRemoved(int count);
+
+  /// No description provided for @tasklistDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task deleted.} other{{count} tasks deleted.}}'**
+  String tasklistDeleted(int count);
+
+  /// No description provided for @tasklistSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String tasklistSelectedCount(int count);
+
+  /// No description provided for @tasklistSelectionClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get tasklistSelectionClear;
+
+  /// No description provided for @tasklistSelectMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get tasklistSelectMenu;
+
+  /// No description provided for @tasklistSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all shown'**
+  String get tasklistSelectAll;
+
+  /// No description provided for @tasklistSelectInvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Invert selection'**
+  String get tasklistSelectInvert;
+
+  /// No description provided for @tasklistSelectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Select none'**
+  String get tasklistSelectNone;
+
+  /// No description provided for @tasklistBulkMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More bulk actions'**
+  String get tasklistBulkMore;
+
+  /// No description provided for @tasklistBulkComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get tasklistBulkComplete;
+
+  /// No description provided for @tasklistBulkDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get tasklistBulkDue;
+
+  /// No description provided for @tasklistBulkPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasklistBulkPriority;
+
+  /// No description provided for @tasklistBulkProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tasklistBulkProject;
+
+  /// No description provided for @tasklistBulkAddTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get tasklistBulkAddTag;
+
+  /// No description provided for @tasklistBulkRemoveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag'**
+  String get tasklistBulkRemoveTag;
+
+  /// No description provided for @tasklistBulkSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday'**
+  String get tasklistBulkSomeday;
+
+  /// No description provided for @tasklistBulkDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get tasklistBulkDelete;
+
+  /// No description provided for @tasklistBulkPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{updated} of {total} updated, {failed} failed'**
+  String tasklistBulkPartial(int updated, int total, int failed);
+
+  /// No description provided for @tasklistCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get tasklistCancel;
+
+  /// No description provided for @tasklistDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get tasklistDeleteConfirm;
+
+  /// No description provided for @tasklistDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Delete this task?} other{Delete {count} tasks?}}'**
+  String tasklistDeleteTitle(int count);
+
+  /// No description provided for @tasklistDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The task and what belongs to it will be deleted. You can undo this for a short while.} other{These tasks and what belongs to them will be deleted. You can undo this for a short while.}}'**
+  String tasklistDeleteMessage(int count);
+
+  /// No description provided for @tasklistDeleteTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasklistDeleteTasks;
+
+  /// No description provided for @tasklistDeleteSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get tasklistDeleteSubtasks;
+
+  /// No description provided for @tasklistDeleteTagLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag links'**
+  String get tasklistDeleteTagLinks;
+
+  /// No description provided for @tasklistDeleteRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat rules'**
+  String get tasklistDeleteRules;
+
+  /// No description provided for @tasklistFailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task was not changed} other{{count} tasks were not changed}}'**
+  String tasklistFailTitle(int count);
+
+  /// No description provided for @tasklistFailAllOrNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be saved, so none of the tasks were changed.'**
+  String get tasklistFailAllOrNothing;
+
+  /// No description provided for @tasklistFailSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{updated} of {total} updated, {failed} failed.'**
+  String tasklistFailSummary(int updated, int total, int failed);
+
+  /// No description provided for @tasklistFailRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {reason}'**
+  String tasklistFailRow(String title, String reason);
+
+  /// No description provided for @tasklistFailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'it no longer exists'**
+  String get tasklistFailNotFound;
+
+  /// No description provided for @tasklistFailProject.
+  ///
+  /// In en, this message translates to:
+  /// **'the project no longer exists'**
+  String get tasklistFailProject;
+
+  /// No description provided for @tasklistFailRolledBack.
+  ///
+  /// In en, this message translates to:
+  /// **'the change was rolled back'**
+  String get tasklistFailRolledBack;
+
+  /// No description provided for @tasklistFailUnknownTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown task'**
+  String get tasklistFailUnknownTask;
+
+  /// No description provided for @tasklistFailMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{and 1 more} other{and {count} more}}'**
+  String tasklistFailMore(int count);
+
+  /// No description provided for @tasklistEmptyFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet'**
+  String get tasklistEmptyFirstTitle;
+
+  /// No description provided for @tasklistEmptyFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first task above, or capture one with Ctrl+N.'**
+  String get tasklistEmptyFirst;
+
+  /// No description provided for @tasklistEmptyFirstAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture a task'**
+  String get tasklistEmptyFirstAction;
+
+  /// No description provided for @tasklistEmptyNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks match'**
+  String get tasklistEmptyNoResultsTitle;
+
+  /// No description provided for @tasklistEmptyNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this view matches the search and filters.'**
+  String get tasklistEmptyNoResults;
+
+  /// No description provided for @tasklistEmptyHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task is hidden by your filters.} other{{count} tasks are hidden by your filters.}}'**
+  String tasklistEmptyHidden(int count);
+
+  /// No description provided for @tasklistEmptyTodayDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get tasklistEmptyTodayDoneTitle;
+
+  /// No description provided for @tasklistEmptyTodayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything that was due is finished.'**
+  String get tasklistEmptyTodayDone;
+
+  /// No description provided for @tasklistEmptyTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due today'**
+  String get tasklistEmptyTodayTitle;
+
+  /// No description provided for @tasklistEmptyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No task is due today and none are overdue.'**
+  String get tasklistEmptyToday;
+
+  /// No description provided for @tasklistEmptyInboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox is clear'**
+  String get tasklistEmptyInboxTitle;
+
+  /// No description provided for @tasklistEmptyInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks you add without a date or project land here.'**
+  String get tasklistEmptyInbox;
+
+  /// No description provided for @tasklistEmptyUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing coming up'**
+  String get tasklistEmptyUpcomingTitle;
+
+  /// No description provided for @tasklistEmptyUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks due in the next 30 days appear here.'**
+  String get tasklistEmptyUpcoming;
+
+  /// No description provided for @tasklistEmptyAnytimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing for later'**
+  String get tasklistEmptyAnytimeTitle;
+
+  /// No description provided for @tasklistEmptyAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks without a near deadline appear here.'**
+  String get tasklistEmptyAnytime;
+
+  /// No description provided for @tasklistEmptySomedayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing parked'**
+  String get tasklistEmptySomedayTitle;
+
+  /// No description provided for @tasklistEmptySomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks you move to Someday wait here, with no pressure.'**
+  String get tasklistEmptySomeday;
+
+  /// No description provided for @tasklistEmptyAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No open tasks'**
+  String get tasklistEmptyAllTitle;
+
+  /// No description provided for @tasklistEmptyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Every task you have is finished.'**
+  String get tasklistEmptyAll;
+
+  /// No description provided for @tasklistDatePrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get tasklistDatePrevMonth;
+
+  /// No description provided for @tasklistDateNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get tasklistDateNextMonth;
+
+  /// No description provided for @tasklistDateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tasklistDateToday;
+
+  /// No description provided for @tasklistDateTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tasklistDateTomorrow;
+
+  /// No description provided for @tasklistDateNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get tasklistDateNextWeek;
+
+  /// No description provided for @tasklistDateWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get tasklistDateWeekend;
+
+  /// No description provided for @tasklistDateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get tasklistDateNone;
+
+  /// No description provided for @tasklistDateHasTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'has tasks'**
+  String get tasklistDateHasTasks;
+
+  /// No description provided for @tasklistDateTodayMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get tasklistDateTodayMarker;
+
+  /// No description provided for @tasklistDatePickerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get tasklistDatePickerLabel;
 }
 
 class _AppLocalizationsDelegate

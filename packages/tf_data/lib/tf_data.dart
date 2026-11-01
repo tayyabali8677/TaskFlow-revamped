@@ -1,3 +1,4 @@
+export 'package:drift/drift.dart' show Value;
 /// TaskFlow data layer.
 ///
 /// Everything that touches SQLite lives here. Feature code never sees a Drift

@@ -1043,4 +1043,738 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tableTransfers => 'Transfers';
+
+  @override
+  String get tasklistTitle => 'Tasks';
+
+  @override
+  String get tasklistTabsLabel => 'Smart views';
+
+  @override
+  String get tasklistTabAll => 'All';
+
+  @override
+  String get tasklistTabInbox => 'Inbox';
+
+  @override
+  String get tasklistTabToday => 'Today';
+
+  @override
+  String get tasklistTabUpcoming => 'Upcoming';
+
+  @override
+  String get tasklistTabAnytime => 'Anytime';
+
+  @override
+  String get tasklistTabSomeday => 'Someday';
+
+  @override
+  String get tasklistSearchHint => 'Search tasks';
+
+  @override
+  String get tasklistSearchLabel => 'Search tasks in this view';
+
+  @override
+  String get tasklistSearchClear => 'Clear search';
+
+  @override
+  String get tasklistFilterProject => 'Project';
+
+  @override
+  String get tasklistFilterTag => 'Tag';
+
+  @override
+  String get tasklistFilterPriority => 'Priority';
+
+  @override
+  String get tasklistFilterStatus => 'Status';
+
+  @override
+  String tasklistFilterProjectActive(String name) {
+    return 'Project: $name';
+  }
+
+  @override
+  String tasklistFilterTagActive(String name) {
+    return 'Tag: $name';
+  }
+
+  @override
+  String tasklistFilterPriorityActive(String names) {
+    return 'Priority: $names';
+  }
+
+  @override
+  String tasklistFilterStatusActive(String names) {
+    return 'Status: $names';
+  }
+
+  @override
+  String tasklistFilterRemove(String filter) {
+    return 'Remove $filter filter';
+  }
+
+  @override
+  String get tasklistFilterClearAll => 'Clear filters';
+
+  @override
+  String get tasklistNoProject => 'No project';
+
+  @override
+  String get tasklistNoTag => 'No tag';
+
+  @override
+  String get tasklistPickerSearch => 'Search';
+
+  @override
+  String get tasklistPickerSearchLabel => 'Search the list';
+
+  @override
+  String get tasklistPickerNoResults => 'Nothing matches that search.';
+
+  @override
+  String get tasklistPickerEmpty => 'There is nothing to choose yet.';
+
+  @override
+  String get tasklistPickerDone => 'Done';
+
+  @override
+  String get tasklistPickProjectLabel => 'Choose a project';
+
+  @override
+  String get tasklistPickTag => 'Choose a tag';
+
+  @override
+  String get tasklistPickPriority => 'Choose a priority';
+
+  @override
+  String get tasklistPickStatus => 'Choose a status';
+
+  @override
+  String get tasklistStatusCompleted => 'Completed';
+
+  @override
+  String get tasklistStatusInProgress => 'In progress';
+
+  @override
+  String get tasklistStatusPending => 'Pending';
+
+  @override
+  String get tasklistStatusNotStarted => 'Not started';
+
+  @override
+  String get tasklistStatusOnHold => 'On hold';
+
+  @override
+  String get tasklistStatusCancelled => 'Cancelled';
+
+  @override
+  String tasklistSortBy(String name) {
+    return 'Sort: $name';
+  }
+
+  @override
+  String get tasklistSortMenu => 'Sort order';
+
+  @override
+  String get tasklistSortManual => 'Manual';
+
+  @override
+  String get tasklistSortDue => 'Due date';
+
+  @override
+  String get tasklistSortPriority => 'Priority';
+
+  @override
+  String get tasklistSortTitle => 'Title';
+
+  @override
+  String get tasklistSortEdited => 'Recently edited';
+
+  @override
+  String tasklistGroupBy(String name) {
+    return 'Group: $name';
+  }
+
+  @override
+  String get tasklistGroupMenu => 'Grouping';
+
+  @override
+  String get tasklistGroupNone => 'None';
+
+  @override
+  String get tasklistGroupDue => 'Due date';
+
+  @override
+  String get tasklistGroupProject => 'Project';
+
+  @override
+  String get tasklistGroupPriority => 'Priority';
+
+  @override
+  String get tasklistGroupTag => 'Tag';
+
+  @override
+  String get tasklistGroupOverdue => 'Overdue';
+
+  @override
+  String get tasklistGroupToday => 'Today';
+
+  @override
+  String get tasklistGroupTomorrow => 'Tomorrow';
+
+  @override
+  String get tasklistGroupThisWeek => 'This week';
+
+  @override
+  String get tasklistGroupLater => 'Later';
+
+  @override
+  String get tasklistGroupNoDate => 'No date';
+
+  @override
+  String tasklistCollapseGroup(String name) {
+    return 'Collapse $name';
+  }
+
+  @override
+  String tasklistExpandGroup(String name) {
+    return 'Expand $name';
+  }
+
+  @override
+  String get tasklistDensityCompact => 'Use compact rows';
+
+  @override
+  String get tasklistDensityComfortable => 'Use comfortable rows';
+
+  @override
+  String get tasklistAddLabel => 'Add a task';
+
+  @override
+  String get tasklistAddButton => 'Add';
+
+  @override
+  String get tasklistAddFailed => 'The task could not be added.';
+
+  @override
+  String get tasklistAddHint => 'Add a task to your Inbox';
+
+  @override
+  String get tasklistAddHintToday => 'Add a task due today';
+
+  @override
+  String get tasklistAddHintUpcoming => 'Add a task due tomorrow';
+
+  @override
+  String get tasklistAddHintAnytime => 'Add a task for later';
+
+  @override
+  String get tasklistAddHintSomeday => 'Add a task for someday';
+
+  @override
+  String get tasklistAddHintInbox => 'Add a task to your Inbox';
+
+  @override
+  String get tasklistDueToday => 'Today';
+
+  @override
+  String get tasklistDueTomorrow => 'Tomorrow';
+
+  @override
+  String tasklistDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+      one: 'In $count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistDueOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days overdue',
+      one: '$count day overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistEstimateH(int hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String tasklistEstimateM(int minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String tasklistEstimateHM(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String tasklistMoreTags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more tags',
+      one: '$count more tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistSubtasksDone(int done, int total) {
+    return '$done of $total subtasks done';
+  }
+
+  @override
+  String get tasklistPinned => 'Pinned';
+
+  @override
+  String get tasklistCompleted => 'Completed';
+
+  @override
+  String tasklistCompleteLabel(String title) {
+    return 'Complete $title';
+  }
+
+  @override
+  String tasklistReopenLabel(String title) {
+    return 'Reopen $title';
+  }
+
+  @override
+  String tasklistSelectLabel(String title) {
+    return 'Select $title';
+  }
+
+  @override
+  String tasklistDragHandle(String title) {
+    return 'Drag to reorder $title';
+  }
+
+  @override
+  String get tasklistMore => 'More actions';
+
+  @override
+  String get tasklistRowMenu => 'Task actions';
+
+  @override
+  String get tasklistActionOpen => 'Open';
+
+  @override
+  String get tasklistActionComplete => 'Complete';
+
+  @override
+  String get tasklistActionReopen => 'Reopen';
+
+  @override
+  String get tasklistActionDue => 'Set due date';
+
+  @override
+  String get tasklistActionPriority => 'Set priority';
+
+  @override
+  String get tasklistActionProject => 'Move to project';
+
+  @override
+  String get tasklistActionTag => 'Add tag';
+
+  @override
+  String get tasklistActionPin => 'Pin';
+
+  @override
+  String get tasklistActionUnpin => 'Unpin';
+
+  @override
+  String get tasklistActionSomeday => 'Move to Someday';
+
+  @override
+  String get tasklistActionUnSomeday => 'Take out of Someday';
+
+  @override
+  String get tasklistActionDuplicate => 'Duplicate';
+
+  @override
+  String get tasklistActionMoveUp => 'Move up';
+
+  @override
+  String get tasklistActionMoveDown => 'Move down';
+
+  @override
+  String get tasklistActionSelect => 'Select';
+
+  @override
+  String get tasklistActionDelete => 'Delete';
+
+  @override
+  String get tasklistMoveUnavailable =>
+      'No task in the same project to move past.';
+
+  @override
+  String get tasklistCompletedToast => 'Task completed.';
+
+  @override
+  String get tasklistReopenedToast => 'Task reopened.';
+
+  @override
+  String get tasklistPinnedToast => 'Task pinned.';
+
+  @override
+  String get tasklistUnpinned => 'Task unpinned.';
+
+  @override
+  String get tasklistDuplicated => 'Task duplicated.';
+
+  @override
+  String tasklistDueSet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due date updated for $count tasks.',
+      one: 'Due date updated for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistPrioritySet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Priority updated for $count tasks.',
+      one: 'Priority updated for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistProjectSet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Project updated for $count tasks.',
+      one: 'Project updated for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistSomedaySet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Moved to Someday for $count tasks.',
+      one: 'Moved to Someday for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistSomedayCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Taken out of Someday for $count tasks.',
+      one: 'Taken out of Someday for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistBulkCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks completed.',
+      one: '$count task completed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistTagAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tag added for $count tasks.',
+      one: 'Tag added for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistTagRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tag removed for $count tasks.',
+      one: 'Tag removed for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks deleted.',
+      one: '$count task deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get tasklistSelectionClear => 'Clear selection';
+
+  @override
+  String get tasklistSelectMenu => 'Select';
+
+  @override
+  String get tasklistSelectAll => 'Select all shown';
+
+  @override
+  String get tasklistSelectInvert => 'Invert selection';
+
+  @override
+  String get tasklistSelectNone => 'Select none';
+
+  @override
+  String get tasklistBulkMore => 'More bulk actions';
+
+  @override
+  String get tasklistBulkComplete => 'Complete';
+
+  @override
+  String get tasklistBulkDue => 'Due date';
+
+  @override
+  String get tasklistBulkPriority => 'Priority';
+
+  @override
+  String get tasklistBulkProject => 'Project';
+
+  @override
+  String get tasklistBulkAddTag => 'Add tag';
+
+  @override
+  String get tasklistBulkRemoveTag => 'Remove tag';
+
+  @override
+  String get tasklistBulkSomeday => 'Someday';
+
+  @override
+  String get tasklistBulkDelete => 'Delete';
+
+  @override
+  String tasklistBulkPartial(int updated, int total, int failed) {
+    return '$updated of $total updated, $failed failed';
+  }
+
+  @override
+  String get tasklistCancel => 'Cancel';
+
+  @override
+  String get tasklistDeleteConfirm => 'Delete';
+
+  @override
+  String tasklistDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count tasks?',
+      one: 'Delete this task?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasklistDeleteMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'These tasks and what belongs to them will be deleted. You can undo this for a short while.',
+      one:
+          'The task and what belongs to it will be deleted. You can undo this for a short while.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasklistDeleteTasks => 'Tasks';
+
+  @override
+  String get tasklistDeleteSubtasks => 'Subtasks';
+
+  @override
+  String get tasklistDeleteTagLinks => 'Tag links';
+
+  @override
+  String get tasklistDeleteRules => 'Repeat rules';
+
+  @override
+  String tasklistFailTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks were not changed',
+      one: '1 task was not changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasklistFailAllOrNothing =>
+      'The change could not be saved, so none of the tasks were changed.';
+
+  @override
+  String tasklistFailSummary(int updated, int total, int failed) {
+    return '$updated of $total updated, $failed failed.';
+  }
+
+  @override
+  String tasklistFailRow(String title, String reason) {
+    return '$title: $reason';
+  }
+
+  @override
+  String get tasklistFailNotFound => 'it no longer exists';
+
+  @override
+  String get tasklistFailProject => 'the project no longer exists';
+
+  @override
+  String get tasklistFailRolledBack => 'the change was rolled back';
+
+  @override
+  String get tasklistFailUnknownTask => 'Unknown task';
+
+  @override
+  String tasklistFailMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+      one: 'and 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasklistEmptyFirstTitle => 'No tasks yet';
+
+  @override
+  String get tasklistEmptyFirst =>
+      'Add your first task above, or capture one with Ctrl+N.';
+
+  @override
+  String get tasklistEmptyFirstAction => 'Capture a task';
+
+  @override
+  String get tasklistEmptyNoResultsTitle => 'No tasks match';
+
+  @override
+  String get tasklistEmptyNoResults =>
+      'Nothing in this view matches the search and filters.';
+
+  @override
+  String tasklistEmptyHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are hidden by your filters.',
+      one: '1 task is hidden by your filters.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasklistEmptyTodayDoneTitle => 'All done for today';
+
+  @override
+  String get tasklistEmptyTodayDone => 'Everything that was due is finished.';
+
+  @override
+  String get tasklistEmptyTodayTitle => 'Nothing is due today';
+
+  @override
+  String get tasklistEmptyToday => 'No task is due today and none are overdue.';
+
+  @override
+  String get tasklistEmptyInboxTitle => 'Inbox is clear';
+
+  @override
+  String get tasklistEmptyInbox =>
+      'Tasks you add without a date or project land here.';
+
+  @override
+  String get tasklistEmptyUpcomingTitle => 'Nothing coming up';
+
+  @override
+  String get tasklistEmptyUpcoming =>
+      'Tasks due in the next 30 days appear here.';
+
+  @override
+  String get tasklistEmptyAnytimeTitle => 'Nothing for later';
+
+  @override
+  String get tasklistEmptyAnytime =>
+      'Tasks without a near deadline appear here.';
+
+  @override
+  String get tasklistEmptySomedayTitle => 'Nothing parked';
+
+  @override
+  String get tasklistEmptySomeday =>
+      'Tasks you move to Someday wait here, with no pressure.';
+
+  @override
+  String get tasklistEmptyAllTitle => 'No open tasks';
+
+  @override
+  String get tasklistEmptyAll => 'Every task you have is finished.';
+
+  @override
+  String get tasklistDatePrevMonth => 'Previous month';
+
+  @override
+  String get tasklistDateNextMonth => 'Next month';
+
+  @override
+  String get tasklistDateToday => 'Today';
+
+  @override
+  String get tasklistDateTomorrow => 'Tomorrow';
+
+  @override
+  String get tasklistDateNextWeek => 'Next week';
+
+  @override
+  String get tasklistDateWeekend => 'Weekend';
+
+  @override
+  String get tasklistDateNone => 'No date';
+
+  @override
+  String get tasklistDateHasTasks => 'has tasks';
+
+  @override
+  String get tasklistDateTodayMarker => 'today';
+
+  @override
+  String get tasklistDatePickerLabel => 'Choose a date';
 }

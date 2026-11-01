@@ -51,6 +51,7 @@ const _prefixes = <String>{
   'search',
   'tags',
   'tasks',
+  'tasklist', // Tasks workspace list mode and bulk bar (P1-T09, T14)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

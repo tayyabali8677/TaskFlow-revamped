@@ -1,0 +1,749 @@
+/// The virtualised, grouped list of task rows with keyboard navigation,
+/// selection, drag-reorder and the row menu (S-07, S-10).
+///
+/// Only rows near the viewport are built (slivers), so ten thousand tasks cost
+/// what a screenful costs. Each row is one tab stop; arrows and j/k move
+/// between rows, `x` selects, Space completes, Enter opens, Delete deletes,
+/// Alt+Up/Down moves a task in manual order (the keyboard alternative to
+/// dragging; the row menu has the same two actions for touch and mouse).
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_ui/tf_ui.dart';
+
+import '../../core/selection/selection_controller.dart';
+import '../../di/providers.dart';
+import '../../l10n/l10n.dart';
+import '../../router/app_routes.dart';
+import '../projects/projects_providers.dart';
+import 'task_actions.dart';
+import 'task_list_model.dart';
+import 'task_pickers.dart';
+import 'tasks_providers.dart';
+import 'task_list_providers.dart';
+
+/// Estimated row heights, used only to jump the scroll position to a row that
+/// is not built yet.
+const double _comfortableRowEstimate = 64;
+const double _compactRowEstimate = 36;
+
+class TaskListView extends ConsumerStatefulWidget {
+  const TaskListView({
+    super.key,
+    required this.sections,
+    required this.actions,
+    required this.selection,
+    required this.scroll,
+    required this.sort,
+    required this.pending,
+    this.density = TfDensity.comfortable,
+    this.padding = EdgeInsets.zero,
+    this.header,
+  });
+
+  final List<TaskSection> sections;
+  final TaskActions actions;
+  final SelectionController selection;
+  final ScrollController scroll;
+  final TaskSort sort;
+  final TfDensity density;
+  final EdgeInsets padding;
+
+  /// Shown above the first section (inline add).
+  final Widget? header;
+
+  /// Optimistic completion state by task id.
+  final ValueNotifier<Map<String, bool>> pending;
+
+  @override
+  ConsumerState<TaskListView> createState() => _TaskListViewState();
+}
+
+class _TaskListViewState extends ConsumerState<TaskListView> {
+  final Map<String, FocusNode> _nodes = {};
+  final Set<String> _collapsed = {};
+
+  /// Row keys (`section/id`) of every visible row, in order.
+  List<String> _order = [];
+  Map<String, TaskRow> _rowOf = {};
+
+  bool get _canReorder => widget.sort.field == TaskSortField.manual;
+
+  @override
+  void dispose() {
+    for (final n in _nodes.values) {
+      n.dispose();
+    }
+    super.dispose();
+  }
+
+  FocusNode _node(String key) =>
+      _nodes.putIfAbsent(key, () => FocusNode(debugLabel: 'row $key'));
+
+  void _rebuildOrder() {
+    _order = [];
+    _rowOf = {};
+    for (final s in widget.sections) {
+      if (_collapsed.contains(s.key)) continue;
+      for (final t in s.tasks) {
+        final k = '${s.key}/${t.id}';
+        _order.add(k);
+        _rowOf[k] = t;
+      }
+    }
+    final live = _order.toSet();
+    for (final k in _nodes.keys.toList()) {
+      if (!live.contains(k)) _nodes.remove(k)?.dispose();
+    }
+  }
+
+  List<String> get _visibleIds =>
+      {for (final r in _rowOf.values) r.id}.toList();
+
+  String? get _focusedKey {
+    for (final e in _nodes.entries) {
+      if (e.value.hasPrimaryFocus) return e.key;
+    }
+    return null;
+  }
+
+  void _focusIndex(int index) {
+    if (_order.isEmpty) return;
+    final i = index.clamp(0, _order.length - 1);
+    final key = _order[i];
+    final node = _node(key);
+    if (node.context != null) {
+      node.requestFocus();
+      Scrollable.ensureVisible(
+        node.context!,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: Duration.zero,
+      );
+      return;
+    }
+    final estimate = widget.density == TfDensity.compact
+        ? _compactRowEstimate
+        : _comfortableRowEstimate;
+    final target = (i * estimate - 200).clamp(
+      0.0,
+      widget.scroll.hasClients ? widget.scroll.position.maxScrollExtent : 0.0,
+    );
+    if (widget.scroll.hasClients) widget.scroll.jumpTo(target);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _node(key).requestFocus();
+    });
+  }
+
+  KeyEventResult _onKey(FocusNode _, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final key = _focusedKey;
+    if (key == null) return KeyEventResult.ignored;
+    final index = _order.indexOf(key);
+    final row = _rowOf[key];
+    if (index < 0 || row == null) return KeyEventResult.ignored;
+    final k = event.logicalKey;
+    final kb = HardwareKeyboard.instance;
+    final ctrl = kb.isControlPressed || kb.isMetaPressed;
+
+    if (kb.isAltPressed &&
+        (k == LogicalKeyboardKey.arrowUp ||
+            k == LogicalKeyboardKey.arrowDown)) {
+      _step(row, k == LogicalKeyboardKey.arrowUp ? -1 : 1);
+      return KeyEventResult.handled;
+    }
+    if (ctrl && k == LogicalKeyboardKey.keyA) {
+      widget.selection.selectAll(_visibleIds);
+      return KeyEventResult.handled;
+    }
+    if (ctrl || kb.isAltPressed) return KeyEventResult.ignored;
+    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.keyJ) {
+      if (kb.isShiftPressed) {
+        widget.selection.selectRange(row.id, _visibleIds);
+      }
+      _focusIndex(index + 1);
+      if (kb.isShiftPressed && index + 1 < _order.length) {
+        widget.selection
+            .selectRange(_rowOf[_order[index + 1]]!.id, _visibleIds);
+      }
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyK) {
+      if (kb.isShiftPressed) {
+        widget.selection.selectRange(row.id, _visibleIds);
+      }
+      _focusIndex(index - 1);
+      if (kb.isShiftPressed && index > 0) {
+        widget.selection
+            .selectRange(_rowOf[_order[index - 1]]!.id, _visibleIds);
+      }
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.home) {
+      _focusIndex(0);
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.end) {
+      _focusIndex(_order.length - 1);
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.keyX) {
+      widget.selection.toggle(row.id);
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.delete) {
+      final sel = widget.selection;
+      final ids = sel.isActive && sel.contains(row.id)
+          ? sel.selected.toSet()
+          : {row.id};
+      widget.actions.delete(ids).then((done) {
+        if (done && sel.isActive) sel.clear();
+      });
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  void _step(TaskRow row, int delta) {
+    if (!_canReorder) return;
+    for (final s in widget.sections) {
+      final i = s.tasks.indexWhere((t) => t.id == row.id);
+      if (i < 0) continue;
+      final target = stepTarget(s.tasks, i, delta);
+      if (target != null) widget.actions.reorder(row.id, target);
+      return;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _rebuildOrder();
+    final slivers = <Widget>[
+      if (widget.header != null) SliverToBoxAdapter(child: widget.header),
+    ];
+    for (final section in widget.sections) {
+      final grouped = section.by != TaskGroupBy.none;
+      if (grouped) {
+        slivers.add(
+          SliverToBoxAdapter(
+            child: _SectionHeader(
+              section: section,
+              collapsed: _collapsed.contains(section.key),
+              onToggle: () => setState(() {
+                if (!_collapsed.remove(section.key)) {
+                  _collapsed.add(section.key);
+                }
+              }),
+            ),
+          ),
+        );
+      }
+      if (_collapsed.contains(section.key)) continue;
+      Widget rowAt(int i) {
+        final task = section.tasks[i];
+        return _Row(
+          key: ValueKey('${section.key}/${task.id}'),
+          task: task,
+          index: i,
+          section: section,
+          focusNode: _node('${section.key}/${task.id}'),
+          view: widget,
+          canReorder: _canReorder,
+          visibleIds: _visibleIds,
+        );
+      }
+
+      if (_canReorder && !grouped || _canReorder && section.tasks.length > 1) {
+        slivers.add(
+          SliverReorderableList(
+            itemCount: section.tasks.length,
+            itemBuilder: (_, i) => rowAt(i),
+            onReorderItem: (from, to) {
+              final target = reorderTarget(section.tasks, from, to);
+              if (target != null) {
+                widget.actions.reorder(section.tasks[from].id, target);
+              }
+            },
+          ),
+        );
+      } else {
+        slivers.add(
+          SliverList.builder(
+            itemCount: section.tasks.length,
+            itemBuilder: (_, i) => rowAt(i),
+          ),
+        );
+      }
+    }
+    return TfDensityScope(
+      density: widget.density,
+      child: Focus(
+        canRequestFocus: false,
+        onKeyEvent: _onKey,
+        child: CustomScrollView(
+          controller: widget.scroll,
+          slivers: [
+            SliverPadding(
+              padding: widget.padding,
+              sliver: SliverMainAxisGroup(slivers: slivers),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.section,
+    required this.collapsed,
+    required this.onToggle,
+  });
+
+  final TaskSection section;
+  final bool collapsed;
+  final VoidCallback onToggle;
+
+  String _title(AppLocalizations l10n) {
+    switch (section.by) {
+      case TaskGroupBy.dueBucket:
+        return switch (section.bucket!) {
+          DueBucket.overdue => l10n.tasklistGroupOverdue,
+          DueBucket.today => l10n.tasklistGroupToday,
+          DueBucket.tomorrow => l10n.tasklistGroupTomorrow,
+          DueBucket.thisWeek => l10n.tasklistGroupThisWeek,
+          DueBucket.later => l10n.tasklistGroupLater,
+          DueBucket.noDate => l10n.tasklistGroupNoDate,
+        };
+      case TaskGroupBy.priority:
+        return priorityName(l10n, Priority.values[int.parse(section.id!)]);
+      case TaskGroupBy.project:
+        return section.name ?? l10n.tasklistNoProject;
+      case TaskGroupBy.tag:
+        return section.name ?? l10n.tasklistNoTag;
+      case TaskGroupBy.none:
+        return '';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = TfColorSet.of(context);
+    final text = Theme.of(context).textTheme;
+    final title = _title(l10n);
+    return Semantics(
+      header: true,
+      button: true,
+      label: collapsed
+          ? l10n.tasklistExpandGroup(title)
+          : l10n.tasklistCollapseGroup(title),
+      excludeSemantics: true,
+      child: TfInteractive(
+        onActivate: onToggle,
+        builder: (context, state) => Container(
+          color: c.surfaceSubtle,
+          padding: const EdgeInsets.symmetric(
+            horizontal: TfSpacing.s3,
+            vertical: TfSpacing.s3,
+          ),
+          margin: const EdgeInsets.only(top: TfSpacing.s3),
+          child: Row(
+            children: [
+              Icon(
+                collapsed ? Icons.chevron_right : Icons.expand_more,
+                size: TfIcons.dense,
+                color: c.textSecondary,
+              ),
+              const SizedBox(width: TfSpacing.s2),
+              Flexible(
+                child: Text(
+                  title,
+                  style: text.labelLarge,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: TfSpacing.s3),
+              Text('${section.tasks.length}', style: text.bodySmall),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Row extends ConsumerWidget {
+  const _Row({
+    super.key,
+    required this.task,
+    required this.index,
+    required this.section,
+    required this.focusNode,
+    required this.view,
+    required this.canReorder,
+    required this.visibleIds,
+  });
+
+  final TaskRow task;
+  final int index;
+  final TaskSection section;
+  final FocusNode focusNode;
+  final TaskListView view;
+  final bool canReorder;
+  final List<String> visibleIds;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final today = ref.watch(todayProvider);
+    final projects = ref.watch(taskListProjectsProvider);
+    final tags = ref.watch(taskTagsByTaskProvider).value ?? const {};
+    final progress = ref.watch(subtaskProgressProvider(task.id)).value;
+    final touch = tfIsTouchPlatform(context);
+    final locale = Localizations.localeOf(context).toString();
+    final project = task.projectId == null ? null : projects[task.projectId];
+    final selection = view.selection;
+    final selecting = selection.isActive;
+    final selected = selection.contains(task.id);
+
+    return ValueListenableBuilder<Map<String, bool>>(
+      valueListenable: view.pending,
+      builder: (context, pendingMap, _) {
+        final completed = pendingMap[task.id] ?? task.status.isClosed;
+        final due = DueLabel.of(
+          due: task.dueDate,
+          today: today,
+          completedOn: completed ? today : null,
+        );
+        final dueText = switch (due.kind) {
+          DueKind.none => null,
+          DueKind.today => l10n.tasklistDueToday,
+          DueKind.tomorrow => l10n.tasklistDueTomorrow,
+          DueKind.inDays => l10n.tasklistDueInDays(due.days),
+          DueKind.overdue => l10n.tasklistDueOverdue(due.days),
+          _ => null,
+        };
+        final kind = switch (due.kind) {
+          DueKind.none => TfDueKind.none,
+          DueKind.inDays => TfDueKind.future,
+          DueKind.tomorrow => TfDueKind.tomorrow,
+          DueKind.today => TfDueKind.today,
+          DueKind.overdue => TfDueKind.overdue,
+          DueKind.completedOnTime => TfDueKind.completedOnTime,
+          DueKind.completedLate => TfDueKind.completedLate,
+        };
+        final absolute = task.dueDate == null
+            ? null
+            : DateFormat.yMMMEd(locale).format(
+                DateTime(
+                  task.dueDate!.year,
+                  task.dueDate!.month,
+                  task.dueDate!.day,
+                ),
+              );
+        final estimate = task.estimateMinutes;
+        final estimateText = estimate == null || estimate <= 0
+            ? null
+            : estimate % 60 == 0
+                ? l10n.tasklistEstimateH(estimate ~/ 60)
+                : estimate < 60
+                    ? l10n.tasklistEstimateM(estimate)
+                    : l10n.tasklistEstimateHM(estimate ~/ 60, estimate % 60);
+        final taskTags = tags[task.id] ?? const <TagRow>[];
+
+        void open() {
+          final gesture = selectionGestureFromKeyboard();
+          if (selection.handleGesture(task.id, gesture, visibleIds)) return;
+          TaskDetailRoute(task.id).go(context);
+        }
+
+        Widget row = TfTaskRow(
+          key: ValueKey('task-row-${task.id}'),
+          title: task.title,
+          completed: completed,
+          completedLabel: l10n.tasklistCompleted,
+          checkboxLabel: completed
+              ? l10n.tasklistReopenLabel(task.title)
+              : l10n.tasklistCompleteLabel(task.title),
+          onToggleComplete: selecting ? null : (v) => _toggle(context, ref, v),
+          onOpen: open,
+          focusNode: focusNode,
+          selected: selected,
+          priority: task.priority == Priority.medium
+              ? null
+              : priorityLevel(task.priority),
+          priorityLabel: l10n.priorityLabel(priorityName(l10n, task.priority)),
+          dueKind: kind,
+          dueText: dueText,
+          dueAbsoluteText: absolute,
+          projectName: project?.name,
+          projectColor: TfPaletteColour.fromKey(project?.colour)?.color,
+          tags: [
+            for (final t in taskTags)
+              TfTaskRowTag(t.name,
+                  color: TfPaletteColour.fromKey(t.colour)?.color),
+          ],
+          tagsMoreLabel: l10n.tasklistMoreTags,
+          subtaskDone: progress?.total == 0 ? null : progress?.done,
+          subtaskTotal: progress?.total == 0 ? null : progress?.total,
+          subtaskLabel: progress == null || progress.total == 0
+              ? null
+              : l10n.tasklistSubtasksDone(progress.done, progress.total),
+          estimateText: estimateText,
+          pinnedLabel: task.isPinned ? l10n.tasklistPinned : null,
+          dragHandle: canReorder
+              ? ReorderableDragStartListener(
+                  index: index,
+                  child: Semantics(
+                    label: l10n.tasklistDragHandle(task.title),
+                    child: Icon(
+                      TfIcons.dragHandle,
+                      size: TfIcons.dense,
+                      color: TfColorSet.of(context).textMuted,
+                    ),
+                  ),
+                )
+              : null,
+          actions: [
+            TfTaskRowAction(
+              icon: TfIcons.dueDate,
+              label: l10n.tasklistActionDue,
+              onPressed: () => _setDue(context, ref),
+            ),
+            TfTaskRowAction(
+              icon: TfIcons.delete,
+              label: l10n.tasklistActionDelete,
+              onPressed: () => view.actions.delete({task.id}),
+            ),
+          ],
+          moreLabel: l10n.tasklistMore,
+          onMore: () => _menu(context, ref),
+          onLongPress: touch ? () => selection.toggle(task.id) : null,
+          startSwipe: touch && !selecting
+              ? TfSwipeAction(
+                  label: completed
+                      ? l10n.tasklistActionReopen
+                      : l10n.tasklistActionComplete,
+                  icon: TfIcons.check,
+                  onTriggered: () => _toggle(context, ref, !completed),
+                )
+              : null,
+          endSwipe: touch && !selecting
+              ? TfSwipeAction(
+                  label: l10n.tasklistMore,
+                  icon: TfIcons.more,
+                  tone: TfSwipeTone.info,
+                  onTriggered: () => _menu(context, ref),
+                )
+              : null,
+        );
+
+        if (selecting) {
+          row = Row(
+            children: [
+              SizedBox(
+                width:
+                    touch ? TfTouchTarget.android : TfTouchTarget.desktop + 8,
+                child: Center(
+                  child: TfCheckbox(
+                    value: selected,
+                    onChanged: (_) => selection.handleGesture(
+                      task.id,
+                      SelectionGesture.toggle,
+                      visibleIds,
+                    ),
+                    label: l10n.tasklistSelectLabel(task.title),
+                  ),
+                ),
+              ),
+              Expanded(child: row),
+            ],
+          );
+        }
+        final box = DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: TfColorSet.of(context).borderDivider),
+            ),
+            color: selected ? TfColorSet.of(context).surfaceSubtle : null,
+          ),
+          child: row,
+        );
+        if (touch) return box;
+        return TfContextMenuRegion(
+          entries: _entries(context, ref),
+          semanticLabel: l10n.tasklistRowMenu,
+          sheetDismissLabel: l10n.commonClose,
+          child: box,
+        );
+      },
+    );
+  }
+
+  void _toggle(BuildContext context, WidgetRef ref, bool complete) {
+    final map = {...view.pending.value, task.id: complete};
+    view.pending.value = map;
+    void clear() {
+      final next = {...view.pending.value}..remove(task.id);
+      view.pending.value = next;
+    }
+
+    view.actions.applyPatch(
+      {task.id},
+      TaskPatch(
+        status: Value(complete ? TaskStatus.completed : TaskStatus.notStarted),
+      ),
+      message: (l10n, n) =>
+          complete ? l10n.tasklistCompletedToast : l10n.tasklistReopenedToast,
+      revert: clear,
+    ).whenComplete(clear);
+  }
+
+  Future<void> _setDue(BuildContext context, WidgetRef ref) async {
+    final picked = await pickDueDate(
+      context,
+      today: ref.read(todayProvider),
+      current: task.dueDate,
+    );
+    if (picked == null) return;
+    await view.actions.applyPatch(
+      {task.id},
+      TaskPatch(dueDate: Value(picked.date)),
+      message: (l10n, n) => l10n.tasklistDueSet(n),
+    );
+  }
+
+  void _menu(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    showTfMenu(
+      context,
+      entries: _entries(context, ref),
+      semanticLabel: l10n.tasklistRowMenu,
+    );
+  }
+
+  List<TfMenuEntry> _entries(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final actions = view.actions;
+    final completed = task.status.isClosed;
+    final sectionTasks = section.tasks;
+    final at = sectionTasks.indexWhere((t) => t.id == task.id);
+    final up = canReorder ? stepTarget(sectionTasks, at, -1) : null;
+    final down = canReorder ? stepTarget(sectionTasks, at, 1) : null;
+    return [
+      TfMenuItem(
+        label: l10n.tasklistActionOpen,
+        onSelected: () => TaskDetailRoute(task.id).go(context),
+      ),
+      TfMenuItem(
+        label:
+            completed ? l10n.tasklistActionReopen : l10n.tasklistActionComplete,
+        onSelected: () => _toggle(context, ref, !completed),
+      ),
+      const TfMenuDivider(),
+      TfMenuItem(
+        label: l10n.tasklistActionDue,
+        onSelected: () => _setDue(context, ref),
+      ),
+      TfMenuItem(
+        label: l10n.tasklistActionPriority,
+        submenu: [
+          for (final p in Priority.values)
+            TfMenuItem(
+              label: priorityName(l10n, p),
+              checked: task.priority == p,
+              onSelected: () => actions.applyPatch(
+                {task.id},
+                TaskPatch(priority: Value(p)),
+                message: (l10n, n) => l10n.tasklistPrioritySet(n),
+              ),
+            ),
+        ],
+      ),
+      TfMenuItem(
+        label: l10n.tasklistActionProject,
+        onSelected: () async {
+          final projects = await ref.read(projectsAllProvider.future);
+          if (!context.mounted) return;
+          final picked = await pickProject(
+            context,
+            projects: projects,
+            current: task.projectId,
+          );
+          if (picked == null) return;
+          await actions.applyPatch(
+            {task.id},
+            TaskPatch(projectId: Value(picked.id)),
+            message: (l10n, n) => l10n.tasklistProjectSet(n),
+          );
+        },
+      ),
+      TfMenuItem(
+        label: l10n.tasklistActionTag,
+        onSelected: () async {
+          final tags = await ref.read(taskListTagsProvider.future);
+          if (!context.mounted) return;
+          final id = await pickTag(context, tags: tags);
+          if (id == null) return;
+          await actions.changeTag({task.id}, id, add: true);
+        },
+      ),
+      TfMenuItem(
+        label:
+            task.isPinned ? l10n.tasklistActionUnpin : l10n.tasklistActionPin,
+        onSelected: () => actions.applyPatch(
+          {task.id},
+          TaskPatch(isPinned: Value(!task.isPinned)),
+          message: (l10n, n) =>
+              task.isPinned ? l10n.tasklistUnpinned : l10n.tasklistPinnedToast,
+        ),
+      ),
+      TfMenuItem(
+        label: task.isSomeday
+            ? l10n.tasklistActionUnSomeday
+            : l10n.tasklistActionSomeday,
+        onSelected: () => actions.applyPatch(
+          {task.id},
+          TaskPatch(isSomeday: Value(!task.isSomeday)),
+          message: (l10n, n) => task.isSomeday
+              ? l10n.tasklistSomedayCleared(n)
+              : l10n.tasklistSomedaySet(n),
+        ),
+      ),
+      TfMenuItem(
+        label: l10n.tasklistActionDuplicate,
+        onSelected: () => actions.duplicate(task.id),
+      ),
+      if (canReorder) ...[
+        const TfMenuDivider(),
+        TfMenuItem(
+          label: l10n.tasklistActionMoveUp,
+          onSelected: up == null ? null : () => actions.reorder(task.id, up),
+          disabledReason: l10n.tasklistMoveUnavailable,
+        ),
+        TfMenuItem(
+          label: l10n.tasklistActionMoveDown,
+          onSelected:
+              down == null ? null : () => actions.reorder(task.id, down),
+          disabledReason: l10n.tasklistMoveUnavailable,
+        ),
+      ],
+      const TfMenuDivider(),
+      TfMenuItem(
+        label: l10n.tasklistActionSelect,
+        onSelected: () => view.selection.toggle(task.id),
+      ),
+      TfMenuItem(
+        label: l10n.tasklistActionDelete,
+        destructive: true,
+        onSelected: () => actions.delete({task.id}),
+      ),
+    ];
+  }
+}
