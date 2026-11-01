@@ -2,6 +2,8 @@
 /// conversions between domain and picker types. Shared with quick capture.
 library;
 
+import 'package:flutter/services.dart'
+    show TextInputFormatter, TextEditingValue, TextSelection;
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -128,3 +130,30 @@ String offsetLabel(AppLocalizations l10n, int minutes) {
   if (minutes % 60 == 0) return l10n.taskFormOffsetHours(minutes ~/ 60);
   return l10n.taskFormOffsetMinutes(minutes);
 }
+
+/// A title is one line. A pasted paragraph keeps its words: each run of line
+/// breaks (and the spaces around it) becomes one space, instead of the
+/// single-line field silently gluing the lines together ("milk" + "eggs" would
+/// become "milkeggs").
+final class SingleLineTitleFormatter extends TextInputFormatter {
+  const SingleLineTitleFormatter();
+
+  static final RegExp _breaks = RegExp(r'\s*[\r\n\u0085\u2028\u2029\t]+\s*');
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = newValue.text;
+    if (!_breaks.hasMatch(text)) return newValue;
+    final folded = text.replaceAll(_breaks, ' ');
+    return TextEditingValue(
+      text: folded,
+      selection: TextSelection.collapsed(offset: folded.length),
+    );
+  }
+}
+
+/// Formatters for every single-line title field (task, subtask, capture).
+const List<TextInputFormatter> titleFormatters = [SingleLineTitleFormatter()];

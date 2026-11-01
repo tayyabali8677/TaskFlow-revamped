@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import 'task_form_values.dart';
@@ -23,6 +24,9 @@ class TaskFormController extends ChangeNotifier {
   bool _attempted = false;
   bool _saving = false;
   TaskFormErrors? _errors;
+  final Map<String, String> _pendingProjects = {};
+  final Map<String, String> _pendingTags = {};
+  int _nextPending = 0;
 
   static int _maxKey(TaskFormValues v) => [
         -1,
@@ -33,6 +37,42 @@ class TaskFormController extends ChangeNotifier {
   TaskFormValues get values => _values;
   TaskFormValues get initial => _initial;
   bool get saving => _saving;
+
+  /// Projects the user created from a picker, by temporary id. Nothing is
+  /// written for them until the task is saved.
+  Map<String, String> get pendingProjects => Map.unmodifiable(_pendingProjects);
+
+  /// Tags the user created from a picker, by temporary id.
+  Map<String, String> get pendingTags => Map.unmodifiable(_pendingTags);
+
+  /// Remembers a project to create on save and returns its temporary id.
+  String addPendingProject(String name) {
+    final id = 'pending-project-${_nextPending++}';
+    _pendingProjects[id] = name;
+    notifyListeners();
+    return id;
+  }
+
+  /// Remembers a tag to create on save and returns its temporary id.
+  String addPendingTag(String name) {
+    final id = 'pending-tag-${_nextPending++}';
+    _pendingTags[id] = name;
+    notifyListeners();
+    return id;
+  }
+
+  /// The write for the current values, with the pending projects and tags the
+  /// task refers to riding along.
+  TaskDraft draft() => _values.toDraft().copyWith(
+        pendingProjects: [
+          for (final e in _pendingProjects.entries)
+            PendingProject(tempId: e.key, name: e.value),
+        ],
+        pendingTags: [
+          for (final e in _pendingTags.entries)
+            PendingTag(tempId: e.key, name: e.value),
+        ],
+      );
 
   bool get isDirty => !_values.sameAs(_initial);
 
@@ -170,6 +210,8 @@ class TaskFormController extends ChangeNotifier {
     _saving = false;
     _initial = next;
     _values = next;
+    _pendingProjects.clear();
+    _pendingTags.clear();
     _errors = null;
     _attempted = false;
     _titleTouched = false;

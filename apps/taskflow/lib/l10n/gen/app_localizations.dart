@@ -2541,6 +2541,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remember project and priority'**
   String get captureSticky;
+
+  /// No description provided for @taskFormConflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was changed elsewhere'**
+  String get taskFormConflictTitle;
+
+  /// No description provided for @taskFormConflictBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It changed after you opened it. Reload to see the latest version and drop your edits, or save yours over it.'**
+  String get taskFormConflictBody;
+
+  /// No description provided for @taskFormConflictReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get taskFormConflictReload;
+
+  /// No description provided for @taskFormConflictOverwrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Save mine anyway'**
+  String get taskFormConflictOverwrite;
+
+  /// No description provided for @taskFormSomedayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday tasks stay out of Today and Upcoming, even with a date.'**
+  String get taskFormSomedayNote;
 }
 
 class _AppLocalizationsDelegate

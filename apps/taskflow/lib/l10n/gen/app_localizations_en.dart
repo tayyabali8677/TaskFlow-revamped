@@ -1557,4 +1557,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureSticky => 'Remember project and priority';
+
+  @override
+  String get taskFormConflictTitle => 'This task was changed elsewhere';
+
+  @override
+  String get taskFormConflictBody =>
+      'It changed after you opened it. Reload to see the latest version and drop your edits, or save yours over it.';
+
+  @override
+  String get taskFormConflictReload => 'Reload';
+
+  @override
+  String get taskFormConflictOverwrite => 'Save mine anyway';
+
+  @override
+  String get taskFormSomedayNote =>
+      'Someday tasks stay out of Today and Upcoming, even with a date.';
 }

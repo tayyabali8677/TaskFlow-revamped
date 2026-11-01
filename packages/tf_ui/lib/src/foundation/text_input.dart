@@ -6,7 +6,8 @@ library;
 import 'dart:ui' show SemanticsValidationResult;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show TextInputFormatter;
+import 'package:flutter/services.dart'
+    show Clipboard, ClipboardData, TextInputFormatter;
 
 import '../components/form_field.dart';
 import '../tokens/colors.dart';
@@ -37,6 +38,7 @@ final class TfTextInput extends StatefulWidget {
     this.multiline = false,
     this.inputFormatters,
     this.contentDirection = false,
+    this.foldPastedLineBreaks = false,
     this.minHeight,
     this.leading,
     this.trailing,
@@ -68,6 +70,13 @@ final class TfTextInput extends StatefulWidget {
   /// (Arabic, Urdu, Hebrew run right to left in an English interface). Needs
   /// a [controller]; without one the ambient direction applies.
   final bool contentDirection;
+
+  /// Keyboard paste (Ctrl/Cmd+V, Shift+Insert) turns each run of line breaks
+  /// into one space. A single-line field would otherwise drop the breaks and
+  /// glue the words ("milk" and "eggs" become "milkeggs"), because Flutter's
+  /// own single-line filter runs before any formatter given here. Needs a
+  /// [controller].
+  final bool foldPastedLineBreaks;
   final double? minHeight;
   final Widget? leading;
   final Widget? trailing;
@@ -110,6 +119,17 @@ final class _TfTextInputState extends State<TfTextInput> {
       );
     }
 
+    if (widget.foldPastedLineBreaks && controller != null) {
+      field = Actions(
+        actions: {
+          PasteTextIntent: CallbackAction<PasteTextIntent>(
+            onInvoke: (_) => _pasteFolded(controller),
+          ),
+        },
+        child: field,
+      );
+    }
+
     final row = Padding(
       padding: EdgeInsets.symmetric(
         horizontal: TfSpacing.s4,
@@ -133,6 +153,27 @@ final class _TfTextInputState extends State<TfTextInput> {
       ),
     );
     return _shell(hasError, row);
+  }
+
+  static final RegExp _breaks = RegExp(r'\s*[\r\n\u0085\u2028\u2029]+\s*');
+
+  Future<void> _pasteFolded(TextEditingController controller) async {
+    final ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text;
+    if (text == null || text.isEmpty || widget.readOnly || !widget.enabled) {
+      return;
+    }
+    final folded = text.replaceAll(_breaks, ' ');
+    final value = controller.value;
+    final selection = value.selection;
+    final range = selection.isValid
+        ? TextRange(start: selection.start, end: selection.end)
+        : TextRange(start: value.text.length, end: value.text.length);
+    final replaced = value.replaced(range, folded);
+    controller.value = replaced.copyWith(
+      selection: TextSelection.collapsed(offset: range.start + folded.length),
+    );
+    widget.onChanged?.call(controller.text);
   }
 
   Widget _buildField(

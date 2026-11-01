@@ -12,6 +12,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/forms/open_editors.dart';
 import '../../l10n/l10n.dart';
 import '../tasks/form/task_form.dart';
 import 'quick_capture.dart';
@@ -122,13 +123,17 @@ Future<void> launchCapture(
   String? projectId,
   String? areaId,
   String? tagId,
-}) =>
-    ref.read(captureLauncherProvider).open(
-          context,
-          CaptureRequest(
-            asSheet: asSheet,
-            projectId: projectId,
-            areaId: areaId,
-            tagId: tagId,
-          ),
-        );
+}) {
+  // One editor at a time: Ctrl+N inside capture or the task form must not
+  // stack another on top of what is being written.
+  if (ref.read(openEditorsProvider).isOpen) return Future<void>.value();
+  return ref.read(captureLauncherProvider).open(
+        context,
+        CaptureRequest(
+          asSheet: asSheet,
+          projectId: projectId,
+          areaId: areaId,
+          tagId: tagId,
+        ),
+      );
+}

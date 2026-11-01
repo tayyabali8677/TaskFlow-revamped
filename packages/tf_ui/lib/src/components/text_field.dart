@@ -29,6 +29,7 @@ final class TfTextField extends StatelessWidget {
     this.autofocus = false,
     this.inputFormatters,
     this.contentDirection = false,
+    this.foldPastedLineBreaks = false,
     super.key,
   });
 
@@ -67,6 +68,9 @@ final class TfTextField extends StatelessWidget {
   /// Lay the text out in the direction of its first strong character.
   final bool contentDirection;
 
+  /// Keyboard paste folds line breaks into spaces; see `TfTextInput`.
+  final bool foldPastedLineBreaks;
+
   @override
   Widget build(BuildContext context) => TfTextInput(
         controller: controller,
@@ -87,5 +91,6 @@ final class TfTextField extends StatelessWidget {
         autofocus: autofocus,
         inputFormatters: inputFormatters,
         contentDirection: contentDirection,
+        foldPastedLineBreaks: foldPastedLineBreaks,
       );
 }

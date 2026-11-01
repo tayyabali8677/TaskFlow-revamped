@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../l10n/l10n.dart';
+import 'form_labels.dart';
 import 'task_form_controller.dart';
 import 'task_form_values.dart';
 
@@ -74,6 +75,9 @@ class _SubtasksEditorState extends State<SubtasksEditor> {
                 semanticLabel: l10n.taskFormSubtaskHint,
                 reserveErrorSpace: false,
                 textInputAction: TextInputAction.done,
+                inputFormatters: titleFormatters,
+                contentDirection: true,
+                foldPastedLineBreaks: true,
                 onSubmitted: (_) => _commitAdd(),
               ),
             ),
@@ -143,6 +147,9 @@ class _SubtaskRowState extends State<_SubtaskRow> {
               semanticLabel: l10n.taskFormSubtaskTitle,
               errorText: widget.error,
               reserveErrorSpace: false,
+              inputFormatters: titleFormatters,
+              contentDirection: true,
+              foldPastedLineBreaks: true,
               onChanged: widget.onTitle,
             ),
           ),

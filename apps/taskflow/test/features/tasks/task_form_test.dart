@@ -552,15 +552,20 @@ void main() {
   });
 
   group('inline create', () {
-    testWidgets('creates a project from the picker and selects it',
+    testWidgets(
+        'creates a project from the picker, selects it, saves with Save',
         (tester) async {
       final h = await _open(tester);
+      await _type(tester, const ValueKey('task-title'), 'In a new project');
       await _tapKey(tester, 'task-project');
       await tester.enterText(find.byType(EditableText).last, 'Brand new');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Create project “Brand new”'));
       await tester.pumpAndSettle();
       await h.settle();
+      // Chosen, but written only with the task (see task_form_audit_test).
+      expect(find.text('Brand new'), findsOneWidget);
+      await _save(h, tester);
       final projects = await h.write(() => h.projects.groupedByArea());
       expect(
         projects.expand((g) => g.projects).map((p) => p.name),

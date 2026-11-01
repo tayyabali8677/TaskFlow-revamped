@@ -20,6 +20,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../../core/errors/error_reporter.dart';
 import '../../../core/feedback/write_failed.dart';
+import '../../../core/forms/open_editors.dart';
 import '../../../core/forms/unsaved_guard.dart';
 import '../../../core/undo/undo_service.dart';
 import '../../../di/providers.dart';
@@ -68,10 +69,16 @@ class TaskFormPanel extends ConsumerStatefulWidget {
 
 enum _Load { loading, ready, gone }
 
+enum _ConflictChoice { keep, reload, overwrite }
+
 class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
   _Load _load = _Load.loading;
   TaskFormController? _c;
   TaskBundle? _bundle;
+
+  /// `TaskBundle.version` of what the form last read; `save` refuses to
+  /// overwrite a task whose version moved on.
+  String? _version;
   final _title = TextEditingController();
   final _notes = TextEditingController();
   final _titleFocus = FocusNode();
@@ -80,9 +87,15 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
 
   bool get _editing => widget.taskId != null;
 
+  late final OpenEditors _editors = ref.read(openEditorsProvider);
+
   @override
   void initState() {
     super.initState();
+    _editors.opened();
+    _titleFocus.addListener(() {
+      if (!_titleFocus.hasFocus) _c?.touchTitle();
+    });
     if (_editing) {
       unawaited(_loadTask());
     } else {
@@ -99,8 +112,7 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
         setState(() => _load = _Load.gone);
         return;
       }
-      _bundle = bundle;
-      setState(() => _attach(TaskFormValues.fromBundle(bundle)));
+      setState(() => _attach(TaskFormValues.fromBundle(bundle), bundle));
     } catch (error, stack) {
       ref
           .read(errorReporterProvider)
@@ -109,13 +121,20 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
     }
   }
 
-  void _attach(TaskFormValues values) {
+  /// Starts (or restarts, after a reload) editing [values]; [bundle] is the
+  /// stored task they came from, when editing.
+  void _attach(TaskFormValues values, [TaskBundle? bundle]) {
+    _c?.removeListener(_changed);
+    final old = _c;
     _c = TaskFormController(values)..addListener(_changed);
+    // The old controller may still be notifying; dispose after this frame.
+    if (old != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    }
+    _bundle = bundle;
+    _version = bundle?.version;
     _title.text = values.title;
     _notes.text = values.notes;
-    _titleFocus.addListener(() {
-      if (!_titleFocus.hasFocus) _c?.touchTitle();
-    });
     _load = _Load.ready;
   }
 
@@ -125,6 +144,7 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
 
   @override
   void dispose() {
+    _editors.closed();
     _c?.dispose();
     _title.dispose();
     _notes.dispose();
@@ -139,12 +159,13 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
   Future<bool> _save({bool addAnother = false, bool close = true}) async {
     final c = _c!;
     if (!c.beginSave()) return false;
-    final draft = c.values.toDraft();
+    final draft = c.draft();
     final coordinator = ref.read(taskSaveCoordinatorProvider);
     final tasks = ref.read(taskRepositoryProvider);
     final before = _bundle;
     final l10n = context.l10n;
     TaskBundle? saved;
+    TaskConflict? conflict;
     final ok = await runWrite(
       context,
       ref,
@@ -152,12 +173,25 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
       message: l10n.taskFormSaveFailed,
       revert: c.saveFailed,
       write: () async {
-        saved = _editing
-            ? await coordinator.update(widget.taskId!, draft)
-            : await coordinator.create(draft);
+        try {
+          saved = _editing
+              ? await coordinator.update(
+                  widget.taskId!,
+                  draft,
+                  expectedVersion: _version,
+                )
+              : await coordinator.create(draft);
+        } on TaskConflict catch (found) {
+          // Not a failure: the task moved on. Handled below, with a choice.
+          conflict = found;
+        }
       },
     );
     if (!ok || !mounted) return false;
+    if (conflict != null) {
+      c.saveFailed();
+      return _resolveConflict(conflict!, close: close);
+    }
     final result = saved!;
     final id = result.task.id;
     final hlc = result.task.hlc;
@@ -193,7 +227,9 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
     if (addAnother) {
       final next = TaskFormValues.forNew(
         TaskFormInitial(
-          projectId: c.values.projectId,
+          // The saved task's own id: a project created in this form has its
+          // real id now, not the temporary one.
+          projectId: result.task.projectId,
           priority: widget.initial.priority,
         ),
       );
@@ -205,6 +241,57 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
     }
     if (close) Navigator.of(context).pop(id);
     return true;
+  }
+
+  /// The task changed after this form read it. Offers to keep editing, to
+  /// reload (dropping the edits), or to save over the other change on purpose.
+  Future<bool> _resolveConflict(TaskConflict conflict,
+      {required bool close}) async {
+    final l10n = context.l10n;
+    final choice = await showTfDialog<_ConflictChoice>(
+      context,
+      barrierLabel: l10n.commonClose,
+      builder: (ctx) => TfDismissOnEscape(
+        child: TfDialog(
+          title: l10n.taskFormConflictTitle,
+          message: l10n.taskFormConflictBody,
+          actions: [
+            TfButton.tertiary(
+              key: const ValueKey('conflict-keep'),
+              label: l10n.commonUnsavedKeepEditing,
+              autofocus: true,
+              onPressed: () => Navigator.of(ctx).pop(_ConflictChoice.keep),
+            ),
+            TfButton.secondary(
+              key: const ValueKey('conflict-reload'),
+              label: l10n.taskFormConflictReload,
+              onPressed: () => Navigator.of(ctx).pop(_ConflictChoice.reload),
+            ),
+            TfButton.primary(
+              key: const ValueKey('conflict-overwrite'),
+              label: l10n.taskFormConflictOverwrite,
+              onPressed: () => Navigator.of(ctx).pop(_ConflictChoice.overwrite),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted) return false;
+    switch (choice) {
+      case _ConflictChoice.reload:
+        setState(() => _attach(
+              TaskFormValues.fromBundle(conflict.current),
+              conflict.current,
+            ));
+        return false;
+      case _ConflictChoice.overwrite:
+        // Saving over what is there now, knowingly: the undo goes back to it.
+        _bundle = conflict.current;
+        _version = conflict.current.version;
+        return _save(close: close);
+      case _ConflictChoice.keep || null:
+        return false;
+    }
   }
 
   Future<void> _duplicate() async {
@@ -304,30 +391,22 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
 
   // ─── Inline creation for the pickers ───────────────────────────────────
 
+  /// "Create project" in the picker. Nothing is written: the project is
+  /// created inside the save, with the task, so cancelling leaves no orphan.
   Future<TfEntityOption<String>?> _createProject(String name) async {
-    try {
-      final row = await ref.read(projectRepositoryProvider).create(name: name);
-      return TfEntityOption(value: row.id, label: row.name);
-    } catch (error, stack) {
-      ref
-          .read(errorReporterProvider)
-          .report(error, stack, where: 'taskForm.project');
-      return null;
-    }
+    final c = _c!;
+    final clean = name.trim();
+    if (clean.isEmpty) return null;
+    final id = c.addPendingProject(clean);
+    return TfEntityOption(value: id, label: clean);
   }
 
   Future<TfEntityOption<String>?> _createTag(String name) async {
-    try {
-      final row = await ref.read(tagRepositoryProvider).create(name: name);
-      return TfEntityOption(value: row.id, label: row.name);
-    } catch (error, stack) {
-      if (error is! TagNameTaken) {
-        ref
-            .read(errorReporterProvider)
-            .report(error, stack, where: 'taskForm.tag');
-      }
-      return null;
-    }
+    final c = _c!;
+    final clean = name.trim();
+    if (clean.isEmpty) return null;
+    final id = c.addPendingTag(clean);
+    return TfEntityOption(value: id, label: clean);
   }
 
   // ─── Build ─────────────────────────────────────────────────────────────
@@ -424,10 +503,14 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
       for (final p in projects.value ?? const <ProjectRow>[])
         if (p.status != ProjectStatus.archived.dbValue || p.id == v.projectId)
           TfEntityOption<String>(value: p.id, label: p.name),
+      for (final e in c.pendingProjects.entries)
+        TfEntityOption<String>(value: e.key, label: e.value),
     ];
     final tagOptions = [
       for (final t in tags.value ?? const <TagRow>[])
         TfEntityOption<String>(value: t.id, label: t.name),
+      for (final e in c.pendingTags.entries)
+        TfEntityOption<String>(value: e.key, label: e.value),
     ];
 
     Widget pair(Widget a, Widget b) => LayoutBuilder(
@@ -497,6 +580,9 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
           hasError: titleError != null,
           reserveErrorSpace: false,
           textInputAction: TextInputAction.done,
+          inputFormatters: titleFormatters,
+          contentDirection: true,
+          foldPastedLineBreaks: true,
           onChanged: c.setTitle,
           onSubmitted: (_) => _trySave(),
         ),
@@ -511,6 +597,7 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
           hintText: l10n.taskFormNotesHint,
           semanticLabel: l10n.taskFormFieldNotes,
           reserveErrorSpace: false,
+          contentDirection: true,
           onChanged: c.setNotes,
         ),
       ),
@@ -645,6 +732,16 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
           ),
         ],
       ),
+      if (v.isSomeday && v.dueDate != null) ...[
+        const SizedBox(height: TfSpacing.s3),
+        Text(
+          l10n.taskFormSomedayNote,
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall
+              ?.copyWith(color: c0.textMuted),
+        ),
+      ],
       gap,
       TfFormField(
         label: l10n.taskFormFieldReminders,

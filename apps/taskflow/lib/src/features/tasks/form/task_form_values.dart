@@ -11,14 +11,14 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 /// Longest title the form accepts.
-const int taskTitleMaxLength = 200;
+const int taskTitleMaxLength = TaskDraft.titleMaxLength;
 
 /// Longest subtask title.
-const int subtaskTitleMaxLength = 200;
+const int subtaskTitleMaxLength = TaskDraft.titleMaxLength;
 
 /// Longest estimate: seven days. The duration field itself allows 30; a
 /// task estimated beyond a week is a project.
-const int taskEstimateMaxMinutes = 7 * 24 * 60;
+const int taskEstimateMaxMinutes = TaskDraft.estimateMaxMinutes;
 
 /// What a new task starts with. [TaskFormInitial] fields override these.
 @immutable

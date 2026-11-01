@@ -19,6 +19,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/feedback/write_failed.dart';
+import '../../core/forms/open_editors.dart';
 import '../../core/forms/unsaved_guard.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
@@ -103,9 +104,12 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
   bool _sticky = false;
   bool _busy = false;
 
+  late final OpenEditors _editors = ref.read(openEditorsProvider);
+
   @override
   void initState() {
     super.initState();
+    _editors.opened();
     final sticky = ref.read(captureStickyProvider);
     _sticky = sticky.enabled;
     _projectId =
@@ -117,6 +121,7 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
 
   @override
   void dispose() {
+    _editors.closed();
     _title.dispose();
     _focus.dispose();
     super.dispose();
