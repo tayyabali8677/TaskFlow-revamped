@@ -15,6 +15,7 @@ import '../features/notes/notes_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
+import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/settings/spikes/notification_spike_screen.dart';
 import '../features/tags/tags_screen.dart';
@@ -32,6 +33,9 @@ String destinationPath(TfDestination destination) => '/${destination.name}';
 
 /// Relative path (under `/settings`) of the hidden notification check.
 const String notificationSpikePath = 'notification-check';
+
+/// Relative path (under `/settings`) of Data and backup (S-90).
+const String dataBackupPath = 'data-backup';
 
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
@@ -60,6 +64,10 @@ Widget _screenFor(TfDestination destination) => switch (destination) {
 /// Routes that hang off a destination's own path, as children.
 List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
       TfDestination.settings => [
+          GoRoute(
+            path: dataBackupPath,
+            builder: (context, state) => const DataBackupScreen(),
+          ),
           GoRoute(
             path: notificationSpikePath,
             builder: (context, state) => const NotificationSpikeScreen(),

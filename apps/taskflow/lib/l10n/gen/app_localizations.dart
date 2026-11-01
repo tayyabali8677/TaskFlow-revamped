@@ -265,7 +265,7 @@ abstract class AppLocalizations {
   /// Quiet count beside a section heading on Today.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 task} other{{count} tasks}}'**
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
   String todayTaskCount(int count);
 
   /// Due date on an overdue Today row, for example Due Oct 28.
@@ -639,6 +639,918 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search and commands arrive in a later phase.'**
   String get searchPaletteBody;
+
+  /// No description provided for @settingsAppearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceTitle;
+
+  /// No description provided for @settingsDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data and backup'**
+  String get settingsDataTitle;
+
+  /// No description provided for @settingsDataRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups and import'**
+  String get settingsDataRowTitle;
+
+  /// No description provided for @settingsDataRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up, restore, and bring in data from the old app.'**
+  String get settingsDataRowBody;
+
+  /// No description provided for @settingsDataRowBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The last automatic backup did not finish. Open to see details.'**
+  String get settingsDataRowBackupFailed;
+
+  /// No description provided for @dataBackupBackToSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get dataBackupBackToSettings;
+
+  /// No description provided for @dataBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data and backup'**
+  String get dataBackupTitle;
+
+  /// No description provided for @backupSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get backupSectionTitle;
+
+  /// No description provided for @backupLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups are kept on this device in {path}.'**
+  String backupLocation(String path);
+
+  /// No description provided for @backupKeepNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{TaskFlow keeps the newest backup.} other{TaskFlow keeps the newest {count} backups.}}'**
+  String backupKeepNote(int count);
+
+  /// Date of the newest backup, for example Oct 28, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String backupLastBackup(DateTime date);
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet.'**
+  String get backupNever;
+
+  /// No description provided for @backupAutoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up automatically every {days, plural, =1{day} other{{days} days}}'**
+  String backupAutoLabel(int days);
+
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'The automatic backup on {date} did not finish. TaskFlow will try again tomorrow.'**
+  String backupAutoFailed(DateTime date);
+
+  /// No description provided for @backupNowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNowButton;
+
+  /// No description provided for @backupExportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to file'**
+  String get backupExportButton;
+
+  /// No description provided for @backupRestoreFileButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from file'**
+  String get backupRestoreFileButton;
+
+  /// No description provided for @backupBusyBackingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up'**
+  String get backupBusyBackingUp;
+
+  /// No description provided for @backupBusyExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the export'**
+  String get backupBusyExporting;
+
+  /// No description provided for @backupBusyRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring. Do not close the app.'**
+  String get backupBusyRestoring;
+
+  /// No description provided for @backupListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups on this device'**
+  String get backupListTitle;
+
+  /// No description provided for @backupEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups yet'**
+  String get backupEmptyTitle;
+
+  /// No description provided for @backupEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now to create the first one.'**
+  String get backupEmptyBody;
+
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String backupEntryWhen(DateTime date, DateTime time);
+
+  /// No description provided for @backupVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get backupVerified;
+
+  /// No description provided for @backupDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get backupDamaged;
+
+  /// No description provided for @backupRestoreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreButton;
+
+  /// No description provided for @backupRestoreDamagedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is damaged and cannot be restored.'**
+  String get backupRestoreDamagedReason;
+
+  /// No description provided for @backupLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The list of backups could not be read.'**
+  String get backupLoadError;
+
+  /// No description provided for @sizeBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 byte} other{{count} bytes}}'**
+  String sizeBytes(int count);
+
+  /// No description provided for @sizeKilobytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} KB'**
+  String sizeKilobytes(String value);
+
+  /// No description provided for @sizeMegabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} MB'**
+  String sizeMegabytes(String value);
+
+  /// No description provided for @noticeBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved.'**
+  String get noticeBackedUp;
+
+  /// No description provided for @noticeBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be saved. Your data is unchanged.'**
+  String get noticeBackupFailed;
+
+  /// No description provided for @noticeExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exported.'**
+  String get noticeExported;
+
+  /// No description provided for @noticeExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be saved. Choose another location and try again.'**
+  String get noticeExportFailed;
+
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {count, plural, =1{1 record} other{{count} records}} from the backup of {date}.'**
+  String noticeRestored(int count, DateTime date);
+
+  /// No description provided for @noticeRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The restore did not finish. Your data was not changed.'**
+  String get noticeRestoreFailed;
+
+  /// No description provided for @noticeSafetyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore stopped: a backup of your current data could not be made first. Your data was not changed.'**
+  String get noticeSafetyFailed;
+
+  /// No description provided for @noticeOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened.'**
+  String get noticeOpenFailed;
+
+  /// No description provided for @noticeFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is too large to be a TaskFlow backup. Nothing was changed.'**
+  String get noticeFileTooLarge;
+
+  /// No description provided for @backupRejectCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is damaged and cannot be read.'**
+  String get backupRejectCorrupt;
+
+  /// No description provided for @backupRejectNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a TaskFlow backup file.'**
+  String get backupRejectNotABackup;
+
+  /// No description provided for @backupRejectNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of TaskFlow. Update the app to restore it.'**
+  String get backupRejectNewer;
+
+  /// No description provided for @backupRejectChecksum.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup failed its integrity check. The file is damaged or was edited.'**
+  String get backupRejectChecksum;
+
+  /// No description provided for @backupRejectInconsistent.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup does not fit this version of TaskFlow.'**
+  String get backupRejectInconsistent;
+
+  /// No description provided for @backupRejectRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup could not be applied.'**
+  String get backupRejectRejected;
+
+  /// No description provided for @backupRejectedNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} Nothing was changed.'**
+  String backupRejectedNothingChanged(String reason);
+
+  /// No description provided for @restoreDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data on this device?'**
+  String get restoreDialogTitle;
+
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in TaskFlow on this device will be replaced with the backup from {date}, which holds {count, plural, =1{1 record} other{{count} records}}. Anything you added or changed since then will be gone.'**
+  String restoreDialogBody(DateTime date, int count);
+
+  /// No description provided for @restoreDialogSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Before anything is replaced, TaskFlow saves a backup of your current data automatically, so you can go back.'**
+  String get restoreDialogSafety;
+
+  /// No description provided for @restoreDialogTypePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Type \"{word}\" to confirm'**
+  String restoreDialogTypePrompt(String word);
+
+  /// No description provided for @restoreConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'restore'**
+  String get restoreConfirmWord;
+
+  /// No description provided for @restoreDialogDisabledReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the word above to enable this button.'**
+  String get restoreDialogDisabledReason;
+
+  /// No description provided for @restoreDialogConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data'**
+  String get restoreDialogConfirm;
+
+  /// No description provided for @dialogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dialogCancel;
+
+  /// No description provided for @importSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from the old TaskFlow'**
+  String get importSectionTitle;
+
+  /// No description provided for @importIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the export file from the old app. You see exactly what will change before anything is saved.'**
+  String get importIntro;
+
+  /// No description provided for @importChooseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get importChooseButton;
+
+  /// No description provided for @importPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a TaskFlow export'**
+  String get importPickerTitle;
+
+  /// No description provided for @importReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the file'**
+  String get importReading;
+
+  /// No description provided for @importErrNotJson.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a TaskFlow export: it could not be read as JSON.'**
+  String get importErrNotJson;
+
+  /// No description provided for @importErrNotGzip.
+  ///
+  /// In en, this message translates to:
+  /// **'This file looks compressed but could not be decompressed. It may be damaged.'**
+  String get importErrNotGzip;
+
+  /// No description provided for @importErrNotAnObject.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a TaskFlow export: it does not hold a data object.'**
+  String get importErrNotAnObject;
+
+  /// No description provided for @importErrMissingVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has no export version, so it is not a TaskFlow export.'**
+  String get importErrMissingVersion;
+
+  /// No description provided for @importErrUnsupportedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This export has a version this app cannot read. Export again from the old app.'**
+  String get importErrUnsupportedVersion;
+
+  /// No description provided for @importErrMissingTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has no tasks section, so it is not a full TaskFlow export.'**
+  String get importErrMissingTasks;
+
+  /// No description provided for @importErrWrongCollectionType.
+  ///
+  /// In en, this message translates to:
+  /// **'A section of this file has the wrong shape. The file may be damaged.'**
+  String get importErrWrongCollectionType;
+
+  /// No description provided for @importErrTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is far larger than any TaskFlow export and was not opened.'**
+  String get importErrTooLarge;
+
+  /// No description provided for @importErrUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened.'**
+  String get importErrUnknown;
+
+  /// No description provided for @importErrNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed.'**
+  String get importErrNothingChanged;
+
+  /// No description provided for @importRunFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The import could not start'**
+  String get importRunFailedTitle;
+
+  /// No description provided for @importRunFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. Your data is unchanged. Try again, and if it keeps happening restart TaskFlow.'**
+  String get importRunFailedBody;
+
+  /// No description provided for @importChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get importChooseAnother;
+
+  /// No description provided for @importCheckingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking what would change'**
+  String get importCheckingTitle;
+
+  /// No description provided for @importCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get importCancel;
+
+  /// No description provided for @importPhasePlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading records'**
+  String get importPhasePlanning;
+
+  /// No description provided for @importPhaseArchiving.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping a copy of the file'**
+  String get importPhaseArchiving;
+
+  /// No description provided for @importPhaseWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving records'**
+  String get importPhaseWriting;
+
+  /// No description provided for @importPhaseReconciling.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking account balances'**
+  String get importPhaseReconciling;
+
+  /// No description provided for @importPhaseCommitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing'**
+  String get importPhaseCommitting;
+
+  /// No description provided for @importProgressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String importProgressCount(int done, int total);
+
+  /// No description provided for @importReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to import'**
+  String get importReviewTitle;
+
+  /// No description provided for @importFileLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {size}'**
+  String importFileLine(String name, String size);
+
+  /// Dates are short, for example Oct 28, 2026; times follow the locale, for example 9:05 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {date}'**
+  String importExportedOn(DateTime date);
+
+  /// No description provided for @importExportVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Export version {version}'**
+  String importExportVersion(int version);
+
+  /// No description provided for @importReadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record in the file} other{{count} records in the file}}'**
+  String importReadCount(int count);
+
+  /// No description provided for @importDeferred.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record belongs} other{{count} records belong}} to features that arrive in a later phase. They stay in your original file and are not imported yet.'**
+  String importDeferred(int count);
+
+  /// No description provided for @importChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What will change'**
+  String get importChangesTitle;
+
+  /// No description provided for @importRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get importRecordsTitle;
+
+  /// No description provided for @importCountNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String importCountNew(int count);
+
+  /// No description provided for @importCountUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} updated'**
+  String importCountUpdated(int count);
+
+  /// No description provided for @importCountUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unchanged'**
+  String importCountUnchanged(int count);
+
+  /// No description provided for @importCountSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped'**
+  String importCountSkipped(int count);
+
+  /// No description provided for @importWarningsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No warnings} =1{1 warning} other{{count} warnings}}'**
+  String importWarningsCount(int count);
+
+  /// No description provided for @importWarningsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more, listed in the saved report'**
+  String importWarningsMore(int count);
+
+  /// No description provided for @importMissingFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record imported earlier is not in this file. It is kept.} other{{count} records imported earlier are not in this file. They are kept.}}'**
+  String importMissingFromFile(int count);
+
+  /// No description provided for @importAllUnchangedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is already imported'**
+  String get importAllUnchangedTitle;
+
+  /// No description provided for @importAllUnchangedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The 1 record} other{All {count} records}} in this file are already in TaskFlow and unchanged. There is nothing to import.'**
+  String importAllUnchangedBody(int count);
+
+  /// No description provided for @importNothingNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new to import'**
+  String get importNothingNewTitle;
+
+  /// No description provided for @importNothingNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every record in this file is already in TaskFlow, or was deleted or changed here and is left alone.'**
+  String get importNothingNewBody;
+
+  /// No description provided for @importConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importConfirmButton;
+
+  /// No description provided for @importDoneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get importDoneButton;
+
+  /// No description provided for @importConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import into TaskFlow?'**
+  String get importConfirmTitle;
+
+  /// No description provided for @importConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{created, plural, =1{1 new record} other{{created} new records}} and {updated, plural, =1{1 updated record} other{{updated} updated records}} will be saved. Your existing data stays. If anything goes wrong, nothing is saved.'**
+  String importConfirmBody(int created, int updated);
+
+  /// No description provided for @importRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing'**
+  String get importRunningTitle;
+
+  /// No description provided for @importResultDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get importResultDoneTitle;
+
+  /// No description provided for @importResultDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is saved.'**
+  String get importResultDoneBody;
+
+  /// No description provided for @importResultFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The import failed'**
+  String get importResultFailedTitle;
+
+  /// No description provided for @importResultFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. Your data is unchanged.'**
+  String get importResultFailedBody;
+
+  /// No description provided for @importResultCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import cancelled'**
+  String get importResultCancelledTitle;
+
+  /// No description provided for @importResultCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. Your data is unchanged.'**
+  String get importResultCancelledBody;
+
+  /// No description provided for @importBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import stopped: balances do not match'**
+  String get importBlockedTitle;
+
+  /// No description provided for @importBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 account has a balance that does not match} other{{count} accounts have balances that do not match}} the old app. Nothing was saved.'**
+  String importBlockedBody(int count);
+
+  /// No description provided for @importBlockedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually a record in the old app could not be imported exactly, for example an amount with fractions of a cent. Close this and fix it in the old app, or, if you understand the difference, import anyway.'**
+  String get importBlockedHelp;
+
+  /// No description provided for @importBlockedClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get importBlockedClose;
+
+  /// No description provided for @importOverrideButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Import anyway'**
+  String get importOverrideButton;
+
+  /// No description provided for @importOverrideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import despite mismatched balances?'**
+  String get importOverrideTitle;
+
+  /// No description provided for @importOverrideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'After this import the balances marked as not matching will differ from the old app. They are saved as they are, and the report records that you chose this. This is not the recommended choice.'**
+  String get importOverrideBody;
+
+  /// No description provided for @importOverrideAck.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand the balances will not match the old app'**
+  String get importOverrideAck;
+
+  /// No description provided for @importOverrideDisabledReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box above to enable this button.'**
+  String get importOverrideDisabledReason;
+
+  /// No description provided for @importOverrideConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Import anyway'**
+  String get importOverrideConfirm;
+
+  /// No description provided for @reconTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account balances'**
+  String get reconTitle;
+
+  /// No description provided for @reconAccountFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Account {number}'**
+  String reconAccountFallback(int number);
+
+  /// No description provided for @reconStatusMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the old app'**
+  String get reconStatusMatch;
+
+  /// No description provided for @reconStatusDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches, but the old app\'s saved balance was off'**
+  String get reconStatusDrift;
+
+  /// No description provided for @reconStatusMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not match the old app'**
+  String get reconStatusMismatch;
+
+  /// No description provided for @reconStatusMismatchRounding.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not match: rounding difference'**
+  String get reconStatusMismatchRounding;
+
+  /// No description provided for @reconDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow {tf}. The old app\'s records add up to {old}.'**
+  String reconDetail(String tf, String old);
+
+  /// No description provided for @reconDetailDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow {tf}. The old app showed {stored} but its own records add up to {old}.'**
+  String reconDetailDrift(String tf, String stored, String old);
+
+  /// No description provided for @reconUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'an amount that could not be worked out'**
+  String get reconUnknown;
+
+  /// No description provided for @reconSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record for this account could not be imported.} other{{count} records for this account could not be imported.}}'**
+  String reconSkipped(int count);
+
+  /// No description provided for @reportSaveJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Save report (JSON)'**
+  String get reportSaveJson;
+
+  /// No description provided for @reportSaveText.
+  ///
+  /// In en, this message translates to:
+  /// **'Save report (text)'**
+  String get reportSaveText;
+
+  /// No description provided for @reportSavePickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the import report'**
+  String get reportSavePickerTitle;
+
+  /// No description provided for @reportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved.'**
+  String get reportSaved;
+
+  /// No description provided for @reportSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The report could not be saved.'**
+  String get reportSaveFailed;
+
+  /// No description provided for @tableAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas'**
+  String get tableAreas;
+
+  /// No description provided for @tableProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get tableProjects;
+
+  /// No description provided for @tableTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tableTasks;
+
+  /// No description provided for @tableSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get tableSubtasks;
+
+  /// No description provided for @tableTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tableTags;
+
+  /// No description provided for @tableTaskTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag links'**
+  String get tableTaskTags;
+
+  /// No description provided for @tableRecurrenceRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat rules'**
+  String get tableRecurrenceRules;
+
+  /// No description provided for @tableRecurrenceOverrides.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat exceptions'**
+  String get tableRecurrenceOverrides;
+
+  /// No description provided for @tableHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get tableHabits;
+
+  /// No description provided for @tableHabitCompletions.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit check-ins'**
+  String get tableHabitCompletions;
+
+  /// No description provided for @tableHabitSkips.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit skips'**
+  String get tableHabitSkips;
+
+  /// No description provided for @tableAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get tableAccounts;
+
+  /// No description provided for @tableFinanceCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance categories'**
+  String get tableFinanceCategories;
+
+  /// No description provided for @tableTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get tableTransactions;
+
+  /// No description provided for @tableTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get tableTransfers;
 }
 
 class _AppLocalizationsDelegate

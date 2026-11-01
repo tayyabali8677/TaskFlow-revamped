@@ -30,6 +30,10 @@ List<String> findArchitectureViolations(String path, String source) {
       violations.add('$at imports package:drift');
     } else if (uri.startsWith('package:sqlite3/')) {
       violations.add('$at imports package:sqlite3');
+    } else if (uri.startsWith('package:file_picker/') &&
+        !path.endsWith('/data_backup/file_gateway.dart')) {
+      // Native dialogs sit behind FileGateway so tests inject bytes.
+      violations.add('$at imports package:file_picker outside FileGateway');
     } else if (uri.startsWith('package:tf_data/src/') ||
         RegExp(r'tf_data/lib/src/').hasMatch(uri)) {
       violations.add('$at imports tf_data/src');
@@ -117,6 +121,21 @@ void main() {
           'lib/src/features/x.dart',
           "import 'package:tf_data/tf_data.dart';\n"
               '// TaskFlowDatabase is only named in di',
+        ),
+        isEmpty,
+      );
+    });
+
+    test('file_picker is allowed only in the file gateway', () {
+      const src = "import 'package:file_picker/file_picker.dart';";
+      expect(
+        findArchitectureViolations('lib/src/features/x.dart', src),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/settings/data_backup/file_gateway.dart',
+          src,
         ),
         isEmpty,
       );

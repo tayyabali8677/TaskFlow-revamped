@@ -47,7 +47,7 @@ final class DatabaseProvider extends $FunctionalProvider<
   }
 }
 
-String _$databaseHash() => r'e304692862dde1b9a36e1ad1eff0a9966a6be04c';
+String _$databaseHash() => r'dc30a807308012911e161bd439b34bb8b54c0d6f';
 
 /// This install's [DeviceId]: generated on first launch, read back afterwards.
 

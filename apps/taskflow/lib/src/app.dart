@@ -4,6 +4,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import 'di/platform.dart';
 import 'l10n/l10n.dart';
+import 'features/settings/data_backup/auto_backup_lifecycle.dart';
 import 'notifications/notification_activation_listener.dart';
 import 'router/app_router.dart';
 import 'shell/android_shell.dart' show androidToastBottomInset;
@@ -27,11 +28,13 @@ class TaskFlowApp extends ConsumerWidget {
       routerConfig: router,
       // The overlay scope sits above the navigator: it hosts the toast stack
       // (undo toasts included), which is not a route. It is mounted once, here.
-      builder: (context, child) => NotificationActivationListener(
-        router: router,
-        child: TfOverlayScope(
-          toastBottomInset: android ? androidToastBottomInset : 0,
-          child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => AutoBackupLifecycle(
+        child: NotificationActivationListener(
+          router: router,
+          child: TfOverlayScope(
+            toastBottomInset: android ? androidToastBottomInset : 0,
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
     );

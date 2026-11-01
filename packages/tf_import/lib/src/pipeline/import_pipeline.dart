@@ -121,7 +121,46 @@ final class ImportPipeline {
     check();
     final mapped = mapDataset(LegacyDataset.parse(source), options: mapping);
     check();
-    return ImportPlanner(ImportLedger(db), ImportWriter(db, sync)).plan(mapped);
+
+    // Apply the plan for real inside a transaction that is always rolled
+    // back, so balances can be reconciled over what WOULD be stored. Nothing
+    // survives: not rows, not ledger entries, not task numbers.
+    ImportPlan? plan;
+    try {
+      await db.transaction(() async {
+        final writer = ImportWriter(db, sync);
+        final ledger = ImportLedger(db);
+        final p = plan = await ImportPlanner(ledger, writer).plan(mapped);
+        check();
+        await _apply(
+          p,
+          writer: writer,
+          ledger: ledger,
+          runId: 'dry-run',
+          progress: progress,
+          check: check,
+        );
+        progress?.call(const ImportProgress(ImportPhase.reconciling, 0, 0));
+        final finance = await _reconcileFinance(mapped, ledger);
+        final previous = await _previousCompleted(ledger);
+        if (finance != null) {
+          final unclean = !finance.clean;
+          final same = previous?.finance != null &&
+              _fingerprint(previous!.finance!.accounts) ==
+                  _fingerprint(finance.accounts);
+          p.blocksRun = unclean && !same;
+          p.finance = FinanceReport(
+            accounts: finance.accounts,
+            blockedRun: true,
+            overrideApplied: false,
+          );
+        }
+        throw const _DryRunRollback();
+      });
+    } on _DryRunRollback {
+      // Expected: the sentinel that undoes the trial run.
+    }
+    return plan!;
   }
 
   /// Imports [source].
@@ -986,6 +1025,11 @@ final class _Applied {
 
   final Map<String, ActionCounts> collections;
   final Map<String, ActionCounts> tables;
+}
+
+/// Thrown to roll back the dry run's trial transaction.
+final class _DryRunRollback implements Exception {
+  const _DryRunRollback();
 }
 
 final class _BlockedByReconciliation implements Exception {

@@ -179,6 +179,95 @@ limit without package identity).
 
 ---
 
+## Import, backup and restore (P0-T24, P0-T26)
+
+Nothing here has been run on a device or on Windows: the native file dialogs
+(`file_picker` 13.2.0) and the Android Storage Access Framework are unverified.
+Widget tests cover the whole flow with fake dialogs; these steps cover what they
+cannot. Write pass/fail and what you saw next to each step.
+
+Needs: the old app's export (`.taskflow` or `.taskflow.gz`), the Windows build and
+an Android phone.
+
+Windows:
+
+1. Settings > Backups and import. Press **Back up now**. Result: a "Backup saved."
+   line, one row in "Backups on this device" with a date, a size and **Verified**.
+   The folder path is printed above the buttons: open it in Explorer and confirm
+   the `.tfbackup` file is there. Result: `______________`
+2. **Export to file**: a Windows Save dialog opens. Save to the Desktop. Result:
+   file exists, "Backup exported." shown. Cancel the dialog once: nothing is
+   shown. Result: `______________`
+3. **Choose file** (Import): a Windows Open dialog opens. Pick the old app's
+   export. Result: "Ready to import" with the file name, size, export date and
+   per-table counts. Result: `______________`
+4. Press **Import**, confirm. Progress bar moves, then "Import finished", with the
+   account list. If an account says "Does not match the old app", read its detail
+   line and **do not** use "Import anyway" unless you understand the difference;
+   report it instead. Result: `______________`
+5. **Save report (JSON)** and **Save report (text)**: both save dialogs work and
+   the files open. The JSON must not contain the names of your tasks. Result:
+   `______________`
+6. Choose the same export again. Result: "Everything is already imported" and no
+   Import button. Result: `______________`
+7. Restore: press **Restore** on the backup row. The warning dialog must say it
+   replaces all data on this device. The red button stays disabled until you type
+   `restore`. Press **Cancel** the first time (nothing changes). Then add one
+   task, press Restore again, type `restore`, confirm. The added task is gone,
+   the list now has one more backup (the automatic safety copy). Result:
+   `______________`
+8. **Restore from file** with the Desktop export: same dialog. Then try a random
+   text file renamed to `.tfbackup`: it must say "This file is damaged" and not
+   open the warning dialog. Result: `______________`
+9. Auto-backup: leave the toggle on. Close the app, set the Windows date forward 8
+   days, open the app, wait about 5 seconds, open Backups and import. A new backup
+   with the new date should be listed. Set the date back afterwards. Result:
+   `______________`
+
+Android:
+
+10. Repeat steps 1, 3 to 6 with the phone's picker. The picker must let you choose
+    a file from Downloads or a drive without a "no apps can perform this action"
+    error. If the old export is greyed out in the picker, tell the agent (the
+    picker is not filtering by type, so this would be a device quirk). Result:
+    `______________`
+11. **Export to file** opens the system "Save as" screen. Save to Downloads, then
+    **Restore from file** with that file. Result: `______________`
+12. Put the app in the background for a minute and bring it back: nothing should
+    visibly happen (a backup runs only when 7 days have passed). Result:
+    `______________`
+13. At 2x system font size (Settings > Display), open Backups and import: no text
+    is cut off and every button is reachable by scrolling. Result: `______________`
+
+If a dialog does not open or the app crashes when pressing a file button, record the
+exact step and any message. Do not retry repeatedly on the same file.
+
+---
+
+## How to run the end-to-end data test (no device needed)
+
+Headless, real zone, a real file database on a background isolate (the same
+connection the app opens), temp folders for the database and the backup vault:
+
+```
+export PATH=/root/flutter/bin:$PATH   # or wherever Flutter is
+cd apps/taskflow
+flutter test test/e2e/data_lifecycle_test.dart
+```
+
+It takes about 15 seconds and covers: first launch (device row, WAL, foreign keys),
+importing the synthetic export (preflight, dry run, run, reconciliation MATCH), Today
+and the smart views, back up now, create/complete/delete, restore back to the exact
+earlier rows (every table, compared row by row), the clock sorting after restored
+data, corrupted / tampered / newer-schema backups refused with the data untouched, a
+second import creating zero rows, and close-and-reopen keeping everything and the
+device id. It also runs inside `tool/gate.sh` with the rest of the app tests. The
+widget tests in `test/features/settings/data_backup/` cover the screens; why they
+cannot call restore from `runAsync` is in `DECISIONS.md` ("Restore hang in widget
+tests").
+
+---
+
 ## Notes
 
 - The CI `flutter build apk --debug` step, the Gradle half of `check_no_gms.sh` and

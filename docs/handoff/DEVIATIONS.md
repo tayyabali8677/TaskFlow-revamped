@@ -235,6 +235,23 @@ Open items found while building T22:
 7. **Shell tests** (`test/shell/app_shell_test.dart`) start on `/today` without a database override, so the real Today screen now shows its error state there. They pass; the shells lane should override `databaseProvider` with an in-memory database in `pumpApp` when convenient.
 8. **Date formats** come from ARB `DateTime` placeholders (`MMMMEEEEd`, `MMMd`), so they localise with the locale rather than a hand-rolled formatter.
 
+## P0-T24 / P0-T26 (importer UI, backup UI)
+
+| Plan said | Done instead | Why |
+|---|---|---|
+| T26: write also to a user-chosen backup folder on desktop (`backup.folder`) | Not built. **Export to file** covers a user-chosen location; auto-backups go only to the app-managed folder. | The task brief listed export to a chosen location, not a second automatic destination. A remembered desktop folder is a small addition (`FilePicker.getDirectoryPath`, one preference, a second `BackupVault`) for a later pass. |
+| T26: `share_plus` fallback when `saveFile` is unavailable | Not added | `file_picker.saveFile` takes bytes and works on Windows and Android SAF; no fallback path is needed until a device test says otherwise. |
+| T24: "Save report writes JSON" | Two buttons: JSON and text | Both exist on `ImportReport` (`toJsonString`, `toSummaryText`). |
+| T24: summary shows "file counts by collection" | Review shows per-table counts from the dry run (what will happen to each table) plus file facts (name, size, export date, version, total records, records deferred to later phases) | The per-table outcome is what the owner decides on; per-collection file counts are in the saved report. |
+| T24: show warnings | Count plus the first 5 messages; the rest are in the saved report | The messages come from `tf_import` and are English only (they name records). They are data, not interface text; everything else is in the ARB. |
+| T24: error for a corrupt file "shows the specific reason" | One localised sentence per `LegacyFormatKind` | Raw exception text is never shown. |
+| Settings tests | `notification_spike_screen_test` "settings fits a short landscape window" now scrolls to the version row | Settings is taller than a 300 px window now. The assertion that nothing overflows is unchanged. |
+| BackupService runs gzip and JSON on the UI isolate | Unchanged | A backup of a few thousand tasks is well under a second; a 20,000-task database may drop frames while it runs. The UI shows a "Backing up" bar and stays interactive between awaits. Moving `createBackup` to an isolate is a tf_data change for a later pass. |
+| Vault names are second-resolution | Unchanged | Two backups in the same second would share a name. A restore always takes a safety backup first, and a person cannot reach the restore button within a second of a backup. Noted in case a second automatic path is added. |
+
+Known limit: the safety backup taken before a restore counts toward the newest-4
+rotation, so restoring from the oldest vault backup can rotate that file out of
+the list afterwards. The restore itself uses bytes already read into memory.
 ## P1-T06 tf_ui wave A (overlays and states)
 
 1. **Scrim colour added** (`TfColorSet.scrim`): navy 40% light, near-black 60% dark. TOKENS has none. Decorative, no text on it, so no contrast pair; the new text/icon pairs on soft fills, error card and progress bar are in `tool/verify_tokens.py`.

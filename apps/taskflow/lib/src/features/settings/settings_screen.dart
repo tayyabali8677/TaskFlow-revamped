@@ -1,24 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
+import 'data_backup/backup_controller.dart';
 
-/// Settings: Data and backup arrive with the backup task; everything else is a
-/// placeholder. About carries the hidden entry to the notification check
-/// (long-press the version row; plan decision D16). One scrollable list, so a
-/// short window never overflows.
-class SettingsScreen extends StatelessWidget {
+/// Settings: Appearance (placeholder), Data and backup (a row that opens the
+/// backup and import page), About. About carries the hidden entry to the
+/// notification check (long-press the version row; plan decision D16). One
+/// scrollable list, so a short window never overflows.
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key, this.packageInfo});
 
   /// Test seam; defaults to the platform's package info (the pubspec version).
   final Future<PackageInfo>? packageInfo;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final c = TfColorSet.of(context);
+    // A failed automatic backup surfaces here, quietly, as a second line on the
+    // Data and backup row. Loading and errors show nothing.
+    final failed = ref.watch(backupStatusProvider).asData?.value.lastFailure;
     return ListView(
       key: const ValueKey(TfDestination.settings),
       padding: const EdgeInsets.all(TfSpacing.s6),
@@ -27,14 +34,32 @@ class SettingsScreen extends StatelessWidget {
           destinationLabel(context, TfDestination.settings),
           style: theme.textTheme.headlineLarge,
         ),
-        const SizedBox(height: TfSpacing.s4),
+        const SizedBox(height: TfSpacing.s6),
         Text(
-          context.l10n.placeholderComingSoon,
+          l10n.settingsAppearanceTitle,
+          style: theme.textTheme.titleMedium,
+        ),
+        const SizedBox(height: TfSpacing.s2),
+        Text(
+          l10n.placeholderComingSoon,
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: TfSpacing.s6),
+        Text(l10n.settingsDataTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: TfSpacing.s2),
+        _NavRow(
+          title: l10n.settingsDataRowTitle,
+          body: failed != null
+              ? l10n.settingsDataRowBackupFailed
+              : l10n.settingsDataRowBody,
+          isWarning: failed != null,
+          onTap: () => context.go(
+            '${destinationPath(TfDestination.settings)}/$dataBackupPath',
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s6),
         Text(
-          context.l10n.settingsAboutTitle,
+          l10n.settingsAboutTitle,
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: TfSpacing.s2),
@@ -50,13 +75,74 @@ class SettingsScreen extends StatelessWidget {
                 '$notificationSpikePath',
               ),
               child: Text(
-                context.l10n.settingsVersionRow(info.version),
-                style: theme.textTheme.bodyMedium,
+                l10n.settingsVersionRow(info.version),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: c.textSecondary,
+                ),
               ),
             );
           },
         ),
       ],
+    );
+  }
+}
+
+/// A full-width tappable row with a title, a line of detail and a chevron.
+/// At least 48px tall (the Android touch target), with a focus ring.
+class _NavRow extends StatelessWidget {
+  const _NavRow({
+    required this.title,
+    required this.body,
+    required this.onTap,
+    this.isWarning = false,
+  });
+
+  final String title;
+  final String body;
+  final VoidCallback onTap;
+  final bool isWarning;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = TfColorSet.of(context);
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(TfRadius.md),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: TfSize.xl),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: TfSpacing.s3),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: theme.textTheme.bodyLarge),
+                      Text(
+                        body,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: isWarning ? c.dangerText : c.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: TfSpacing.s3),
+                Icon(
+                  Icons.chevron_right,
+                  size: TfIcons.standard,
+                  color: c.textSecondary,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

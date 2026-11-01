@@ -250,6 +250,23 @@ corrections, `ImportReadback`).
 | T30 | Publisher display name, version, logo | `TaskFlow Dev`, `0.1.0.0`, generated navy tile with copper bar (`apps/taskflow/assets/msix/logo.png`, not a brand asset) | `logo_path` is read by msix only; it is not a Flutter asset. |
 | T30 | Windows runner naming | Executable stays `taskflow.exe`; window title and file metadata say "TaskFlow" | |
 
+## P0-T24 and P0-T26 (importer UI, backup UI)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T24 | File picker package | `file_picker` 13.2.0, exact pin | `file_selector` has no save dialog on Android. One package gives Open and Save on Windows and Android (Save writes the bytes itself, so SAF needs no path). Imported only in `data_backup/file_gateway.dart` (architecture test) behind `FileGateway`; tests inject bytes. |
+| T24 | No extension filter in the picker | Any file is offered | Old exports are `.taskflow`, `.taskflow.gz`, `.json`; Android pickers cannot filter unknown extensions reliably. Content is validated before any write instead (the importer detects gzip by magic bytes). |
+| T24 | Flow | pick, parse, dry run (progress, Cancel), review, confirm, run (progress, Cancel), report | The dry run starts by itself after the file is read; there is no separate "check" button. |
+| T24 | Reconciliation is shown after the run, not in the review | A MISMATCH can only be known after the rows are written (the importer reconciles inside its transaction), so it appears in the "blocked" state, after confirm, with nothing saved. | A clean file shows MATCH/DRIFT in the final report. |
+| T24 | Override | Blocked state: primary button is Close, quiet "Import anyway" opens a second dialog (destructive button, checkbox "I understand the balances will not match the old app", disabled with a stated reason until ticked) | The report records `overrideApplied`. Never a default, never remembered. |
+| T24 | Re-import | If the plan writes nothing, no run is started. "Everything is already imported" when all rows are unchanged, otherwise "Nothing new to import". | Avoids writing an `import_runs` row for a no-op. |
+| T24 | Parse off the UI thread for big files | `Isolate.run` for files over 5 MiB | Mapping, the dry run and the run itself still execute on the UI isolate (async, progress every 200 rows); they use the database, which is already on a background isolate. |
+| T24 | Settings layout | Appearance (placeholder), Data and backup (one row opening `/settings/data-backup`), About | The page is a route under Settings so Android back and the desktop sidebar both behave. |
+| T26 | Restore confirmation | Typed word `restore` (case-insensitive, localised ARB string) in a destructive dialog that states the date and record count of the backup | Order is fixed in `BackupController.restore`: verify file (no write), confirm, back up CURRENT data into the vault, restore. If the safety backup fails, nothing is replaced. |
+| T26 | Auto-backup | On by default, every 7 days, newest 4 kept, app-managed folder | Checked on start (3 s after launch, so it never competes with the first screens) and on every resume. One automatic retry per day after a failure. |
+| T26 | Last-backup bookkeeping | `device_preferences` keys `backup.auto.enabled`, `backup.last_success`, `backup.last_failure` | Per install, not in backups, not synced. A manual backup counts as the last backup. |
+| T26 | Failure display | Quiet: a line in Backups and import, and a second line on the Settings row. No dialog, no toast. | |
+| T26 | Vault list | Reads and fully verifies each file (checksum) every time the list loads | At most a handful of files; a damaged one shows "Damaged" and its Restore button is disabled with a reason. |
 ## P1-T06 (tf_ui wave A)
 
 | Id | Decision | Default taken | Note |
@@ -333,3 +350,21 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - **T08-3 Undo scope.** The undo stack is per provider scope and bounded to 20 closures. A toast's Undo and a later shortcut share one entry and it runs at most once. A failed undo is never retried and never shown as done.
 - **T08-4 Errors.** Raw exception text exists only in `ErrorReporter` (debug console, bounded log). `ErrorBoundary` shows fixed localised copy; screens may pass a more specific title or message but never the exception. The fatal bootstrap screen still prints the technical message by design (P0).
 - **T08-5 Stream lifetimes.** Repositories live for the app; stream providers are auto-disposed except `smartViewCounts`. Coalescing (50 ms) is applied to the All view and the counts only, per the T02 note.
+## Restore "hang" in widget tests: harness artifact, not an app bug (2026-11-01)
+
+**Symptom.** `BackupController.restore` called inside one `tester.runAsync` block never returns; the same call driven as `unawaited(...)` plus `settle` in the fake zone works, and `BackupService.restore` alone works in `runAsync`.
+
+**Reproduced and bisected.** A debug trace in `_restore` showed the safety backup finishes and the controller then stalls on `await ref.read(backupServiceProvider.future)`; the continuation only ran after the test body left `runAsync`. Reading the same provider future in a *separate* `runAsync` block (or before any write in the block) never stalls. A bare write (`tasks.create`) followed by a provider await in the same block is enough to stall (`apps/taskflow/test/di/fake_zone_future_test.dart` pins this).
+
+**Cause.** `runAsync` runs its callback in a child of the FakeAsync zone whose timers and microtasks go to the real event loop. A future that a provider hands out from a callback belonging to the fake zone (the widget tree subscribed to Drift streams there; a write wakes those listeners and the providers behind them) has its continuation in FakeAsync's microtask queue. That queue drains only when the test body yields (`runAsync` returns, or `pump`). `restore` writes (safety backup, preference bookkeeping) and then awaits providers inside one block, so it waits for a queue that cannot drain until the block ends. I did not pin down which exact Riverpod object holds the fake-zone future; the zone mechanics above fit every observation (the `service.restore` versus `controller.restore` comparison, the debug line that printed only after the timeout, the `then` that ran only after leaving `runAsync`), and none of it can exist outside the harness.
+
+**Not the cause (each checked).**
+- Drift `markTablesUpdated` and stream re-query with the transaction on the background isolate: the e2e test keeps a live `todayDataProvider` listener across a real restore and it follows.
+- A second connection, a WAL lock or `busy_timeout`: the app opens exactly one connection (`openAppConnection`, `NativeDatabase.createInBackground`); neither backup nor restore opens another. A 5 s stall would show as a delay, and there is none.
+- A controller awaiting a stream that emits only after invalidation, the shared busy flag, a `Timer` awaiting fake time: `_restore` has none of these; the flag is released (asserted).
+
+**In the real app** there is one zone, no FakeAsync queue and no widget-test framework, so this cannot happen. Evidence: `apps/taskflow/test/e2e/data_lifecycle_test.dart` runs the real controller (safety backup, restore, refresh) against a FILE database on a background isolate in the real zone, with a 30 s guard; restore completes in well under a second. Mutation check: removing `syncContext?.observe(...)` from `BackupService.restore` makes the e2e clock test fail, so the test does exercise that path.
+
+**Decision.** No production change for the hang. The widget tests keep driving restore in the fake zone (`unawaited` + `settle`); the real-zone path is covered by the e2e test. To run the real connection without `path_provider`, `openAppConnection` now takes the support-directory resolver, supplied by `appSupportDirectoryProvider` (default `getApplicationSupportDirectory`). Behaviour in the app is unchanged.
+
+**Side note, not a bug today.** Vault file names have one-second resolution (`BackupVault.nameFor`). A safety backup taken in the same second as the backup the user is restoring would overwrite that file in the vault. The restore itself is unaffected (it holds the bytes in memory) and a person cannot confirm a dialog in under a second, but a future automated caller should not rely on distinct names.

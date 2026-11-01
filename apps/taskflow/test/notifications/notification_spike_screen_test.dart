@@ -48,6 +48,10 @@ void main() {
     await tester.pumpWidget(_app(router, FakeNotificationScheduler()));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    // Settings has grown past a 300px window: the version is reached by
+    // scrolling, and nothing overflows.
+    await tester.scrollUntilVisible(find.text('Version 0.1.0'), 100);
+    expect(tester.takeException(), isNull);
     expect(find.text('Version 0.1.0'), findsOneWidget);
   });
 

@@ -28,13 +28,15 @@ committed).
 Never build a plural with "(s)" or by branching in Dart. Use ICU:
 
 ```json
-"todayTaskCount": "{count, plural, =1{1 task} other{{count} tasks}}",
+"todayTaskCount": "{count, plural, one{{count} task} other{{count} tasks}}",
 "@todayTaskCount": {
   "description": "Quiet count beside a section heading on Today.",
   "placeholders": {"count": {"type": "int"}}
 }
 ```
 
+* Use the CLDR category (`one{{count} task}`), not `=1{1 task}`: other languages
+  have more than one singular form. `=0{...}` is fine for an explicit zero.
 * Always provide `other`. Add `=0{...}` only when "no tasks" reads differently
   from "0 tasks".
 * Declare every placeholder in `@key.placeholders`, and use every declared one.
