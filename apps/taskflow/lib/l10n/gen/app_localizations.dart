@@ -226,6 +226,114 @@ abstract class AppLocalizations {
   /// **'This area arrives in a later phase.'**
   String get placeholderComingSoon;
 
+  /// No description provided for @settingsAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutTitle;
+
+  /// Row in Settings > About. Long-pressing it opens the developer notification check (P0 spike).
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersionRow(String version);
+
+  /// No description provided for @spikeNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification check'**
+  String get spikeNotifTitle;
+
+  /// No description provided for @spikeNotifIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer check for reminders that fire while TaskFlow is closed. Schedule one, then close the app completely.'**
+  String get spikeNotifIntro;
+
+  /// No description provided for @spikeRequestPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Request permission'**
+  String get spikeRequestPermission;
+
+  /// No description provided for @spikeFireIn10s.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in 10 seconds'**
+  String get spikeFireIn10s;
+
+  /// No description provided for @spikeFireIn2m.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in 2 minutes'**
+  String get spikeFireIn2m;
+
+  /// No description provided for @spikeCancelAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel scheduled reminders'**
+  String get spikeCancelAll;
+
+  /// No description provided for @spikeActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get spikeActionOpen;
+
+  /// No description provided for @spikeActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get spikeActionDone;
+
+  /// No description provided for @spikeReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow test reminder'**
+  String get spikeReminderTitle;
+
+  /// No description provided for @spikeReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can read this with the app closed, scheduling works.'**
+  String get spikeReminderBody;
+
+  /// No description provided for @spikePermissionResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission: {result}'**
+  String spikePermissionResult(String result);
+
+  /// No description provided for @spikeScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled for {time}. Pending: {count}.'**
+  String spikeScheduled(String time, int count);
+
+  /// No description provided for @spikeCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Pending: {count}.'**
+  String spikeCancelled(int count);
+
+  /// No description provided for @spikeActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened from a reminder: {location}, action: {action}'**
+  String spikeActivated(String location, String action);
+
+  /// No description provided for @spikeActionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get spikeActionNone;
+
+  /// No description provided for @spikeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed: {message}'**
+  String spikeError(String message);
+
   /// No description provided for @bootstrapErrorTitle.
   ///
   /// In en, this message translates to:

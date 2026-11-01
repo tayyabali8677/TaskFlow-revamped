@@ -125,6 +125,18 @@ CHECKS = [
     ("white on info",           "#FFFFFF", "#2563EB", TEXT, ""),
     ("white on copper.fill",    "#FFFFFF", "#B87333", UI,   "icon only, never a label"),
     ("white on tooltip",        "#FFFFFF", "#0F2747", TEXT, ""),
+
+    # ---- destructive button states and dark priority glyphs (tf_ui) ----
+    ("dark label on danger",    "#0B1220", "#EF4444", TEXT, "dark destructive button (onDanger)"),
+    ("light destructive hover label", "#FFFFFF", "#CC2629", TEXT, "light button label on hover fill"),
+    ("light destructive pressed label", "#FFFFFF", "#BB262B", TEXT, "light button label on pressed fill"),
+    ("dark destructive hover label", "#0B1220", "#EE5252", TEXT, "dark button label on hover fill"),
+    ("dark destructive pressed label", "#0B1220", "#EE5F61", TEXT, "dark button label on pressed fill"),
+    ("dark priority veryHigh", "#F0746C", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
+    ("dark priority high", "#E39052", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
+    ("dark priority medium", "#CDB84C", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
+    ("dark priority low", "#6AA6C8", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
+    ("dark priority veryLow", "#617083", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
 ]
 
 

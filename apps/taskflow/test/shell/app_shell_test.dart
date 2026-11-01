@@ -6,6 +6,8 @@ import 'package:taskflow/src/app.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
+import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
+import 'package:taskflow/src/notifications/notification_providers.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/shell/android_shell.dart';
 import 'package:taskflow/src/shell/desktop_shell.dart';
@@ -23,6 +25,8 @@ Future<GoRouter> pumpApp(
       overrides: [
         platformKindProvider.overrideWithValue(platform),
         appRouterProvider.overrideWithValue(router),
+        notificationSchedulerProvider
+            .overrideWithValue(FakeNotificationScheduler()),
       ],
       child: const TaskFlowApp(),
     ),

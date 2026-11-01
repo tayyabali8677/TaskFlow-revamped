@@ -43,13 +43,19 @@ final class Stamp {
 /// writing a feature requires remembering to stamp a clock, it will eventually
 /// be forgotten, and one forgotten call site is enough to corrupt a merge.
 final class SyncContext {
+  /// [last] seeds the clock with the newest reading already stored (see
+  /// `TaskFlowDatabase.maxHlc`). Without it a restart, or a restored backup
+  /// from a device whose clock ran ahead, would let this install stamp writes
+  /// that sort before data it already holds.
   SyncContext({
     required this.deviceId,
     int Function()? wallClock,
+    Hlc? last,
   })  : _wallClock = wallClock ?? _systemWallClock,
         _clock = HlcClock(
           deviceId: deviceId.hlcDiscriminator,
           wallClock: wallClock ?? _systemWallClock,
+          last: last,
         );
 
   /// This install.

@@ -14,4 +14,6 @@ export 'src/mapping/finance/finance_reconciliation.dart';
 export 'src/mapping/finance/legacy_balance_oracle.dart';
 export 'src/mapping/finance/money_convert.dart';
 export 'src/mapping/habits/habits_mapper.dart';
-export 'src/mapping/planned_row.dart';
+export 'src/mapping/mapping_core.dart';
+export 'src/mapping/org_tasks/legacy_time.dart';
+export 'src/mapping/org_tasks/org_tasks_mapper.dart';

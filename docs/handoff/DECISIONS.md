@@ -62,3 +62,117 @@ Defaults taken while the owner is away. All are reported as warnings with record
 | T21-9 | Duplicate (habit, date) completion or skip | Earliest `completedAt`/`createdAt` wins, ties by file order; others counted as collapsed | Independent of file order. |
 | T21-10 | Transaction `date` with a time part | Date part as written, warning `dateTruncated` | Same rule as `scheduledFor`. |
 | T21-11 | Oracle iteration order | Order the export lists records (primary-key order, which is Dexie's order for `where('accountId')`) | Matters only for double rounding. |
+## P0 Group D (backup)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| D9 | Auto-backup default and interval | ON, every 7 days, keep newest 4 per location (`BackupVault(keep: 4)`) | Policy object and UI toggle are T26. |
+| T25 | Backup checksum | SHA-256 over canonical JSON (sorted keys) of the `tables` object, verified before any write | A restore never trusts a file it has not fully verified. |
+| T25 | HLC after restore | Resolved: `TaskFlowDatabase.maxHlc()` seeds `SyncContext(last:)` at startup, and `BackupService(syncContext:)` observes the restored max after commit | `device`/`device_preferences` stay excluded. Lexicographic `MAX(hlc)` is sound because `Hlc.compareTo` agrees with string order (tested). `maxBackupBytes` lowered to 256 MiB. |
+
+## P0 Group E and F (notification spikes, CI)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T27 | Notification plugin, both platforms | `flutter_local_notifications` 22.3.3 (pulls `flutter_local_notifications_windows` 3.1.1), `timezone` 0.11.2 | Local only, no Play Services or FCM (ROADMAP section 4). Records: `docs/spikes/P0-android-notification.md`, `P0-windows-notification.md`. |
+| T27 | Android exact alarms | Declare `SCHEDULE_EXACT_ALARM`, request it, fall back to inexact when denied. `USE_EXACT_ALARM` rejected. | Play policy reserves `USE_EXACT_ALARM` for alarm and calendar apps. Revisit if the app is ever published to a store. |
+| T27 | One-shot reminders use UTC instants | `TZDateTime.from(when, tz.UTC)`; no device-zone lookup | A local zone is only needed for recurring reminders (P1). |
+| T28 | Windows approach | The same plugin; native wrapper deferred to P1 only if the owner test fails | See the decision table in the Windows record. |
+| T28 | Toast activator GUID and AUMID | GUID `b3d1c7a4-6f0e-4c52-9a1b-7e5d2f8a4c10`, AUMID `TayyabAli.TaskFlow` (matches D1) | Fixed forever once toasts are scheduled in the wild. |
+| T27 | Hidden entry | Long-press the version row in Settings > About; route `/settings/notification-check` | D16. |
+| T29 | APK in CI | Debug-signed, artifact kept 14 days; no release job | D2. |
+
+## P0-T20 (mapping layer v1: organisation, tasks, tags, recurrence)
+
+Code: `packages/tf_import/lib/src/mapping/org_tasks/`; shared vocabulary in
+`mapping/mapping_core.dart`. `mappingVersion = 1`.
+
+- **Timestamps.** Legacy datetimes are ISO strings written by
+  `toISOString()` (always `Z`). Offsets (`+05:00`, `+0500`) are honoured; a
+  datetime with no offset is read as UTC, never as machine-local time, so two
+  devices (and any `TZ`) produce identical rows. Date-only strings used as
+  instants are midnight UTC.
+- **HLC is never derived from a legacy time.** Imported rows are stamped with
+  the importing device's clock; only the display-only `updated_at` carries the
+  legacy `updatedAt` (`SyncContext.importStamp`). A skewed or future legacy
+  timestamp must not poison a monotonic clock.
+- **`createdAt`** has no column. It is used only to order records (position,
+  task-number allocation, host tasks) and stays inside the content hash.
+- **`scheduledFor` -> `scheduledDate`** is the date part as written, with no
+  zone conversion (plan 2.C). The old app writes UTC (`toISOString()`) from a
+  local drag and drop and filters its own day views with
+  `startsWith(date)`, so this is the day an item appeared under in the old
+  app. Known edge: a task dropped between 00:00 and the UTC offset (for
+  example before 05:00 at UTC+5) lands on the previous day, exactly as it did
+  in the old filter. The time of day has no column and is dropped; counted as
+  `gap.tasks.scheduledFor.timeOfDay`.
+- **`completedAt`** for `completed` tasks is the `updatedAt` millis (falls back
+  to `createdAt`; none -> null with a warning). Counted as
+  `quirk.tasks.completedAtFromUpdatedAt`. `cancelled` tasks get none.
+- **Unknown or missing task `status`**: the task is skipped and reported
+  (`unknown_status`, with the value), its subtasks become orphans. This is the
+  plan's rule and covers the fixture's `someday`.
+- **Unknown or missing `priority`** (tasks, recurring tasks): imported as
+  `medium` with a `priority_defaulted` warning. Losing a whole task over a
+  priority is worse than a visible default.
+- **Invalid `dueDate`/`scheduledFor`**: the task is kept, the date is empty,
+  `invalid_*` warning. Blank is "none" and silent. A datetime in `dueDate` keeps
+  its date with a `due_date_had_time` warning.
+- **Unknown project status**: active, `unknown_project_status` warning.
+  A task or project pointing at a missing project/area is kept without the
+  link (`orphan_project`, `orphan_area`).
+- **Positions** (legacy has none): areas by creation order; projects within
+  their area; tasks within their project; subtasks within their task, dense
+  ranks by `sortOrder`, then `createdAt`, then id. Independent of file order.
+- **Task-number allocation order** is the order of the `tasks` rows in the
+  plan: legacy `taskNumber` (unnumbered last), `createdAt`, id. Host tasks come
+  after every real task. The runner must call the writer in plan order.
+- **Tags**: identity is the trimmed name lower-cased with full Unicode rules
+  (the writer's `ensureTag` folds only ASCII, so the mapper merges first). The
+  first spelling met in allocation order is the name. Empty tags are dropped
+  with an `empty_tag` warning. Tag ids are `derivedLegacyId('tag', [key])`
+  with `%` and `|` escaped, because a name containing `|` would otherwise throw.
+- **`task_tags` ids are deterministic** (`derivedLegacyId('taskTag', [taskId,
+  tagId])`), not v7 as the plan said, so two devices importing one file get
+  identical rows (plan 2.E, acceptance 8). If `ensureTag` returns an existing
+  tag with another id, T22 re-derives the link id from the id it got back.
+- **Ledger keys for derived rows**: `tags/<lower name>`,
+  `taskTags/<legacy task id>|<lower name>`, `recurringTasks.host/<id>`. The
+  rule itself is `recurringTasks/<id>`.
+- **Recurring templates**: end is always `never`. A `custom` interval below 1
+  becomes 1 with `interval_defaulted` (the old engine did `Math.max(1, n)`,
+  silently). Non-custom frequencies store interval 1. An unknown frequency or
+  unparseable `firstDate` skips the template and its schedule entries become
+  orphans. Missing `isActive` is treated as active, with a warning.
+- **Schedule entries**: duplicates on (rule, date) collapse into the most
+  recently updated (ties: greater id), the rest counted as
+  `collapsedDuplicates`. Unknown override priority or date is dropped with a
+  warning; an unknown `status` skips the entry.
+- **Gaps are counted, not warned per record**: every legacy field with a value
+  but no column adds to `gap.<collection>.<field>` in `MappingResult.extras`
+  (thousands of identical warnings would bury the real ones).
+- **Wrong-typed fields** (reader `issues`) become `field_type` warnings and the
+  record still maps if its other fields allow.
+- **Titles and names are trimmed**; `notes` text is not altered.
+
+### P0-T20 audit amendments
+
+- **`legacyZone`** (`MapperContext.legacyZone`, default `Asia/Karachi`, the
+  owner's zone; `package:timezone` 0.11.2 pinned). The old UI builds a Date from
+  a local wall-clock slot and stores `toISOString()`, so a `scheduledFor` with
+  `Z` or an offset is converted to this zone before its date is taken (UTC+8
+  06:00 would otherwise land on the previous day). Offset-less strings stay
+  date-as-written. Supersedes the "date part as written" and "known edge" bullets
+  above for strings that carry an offset. Other timestamps (`updatedAt` etc.)
+  are instants and unaffected. An unknown zone name throws `ArgumentError`
+  once, at setup.
+- **Template hosts have `dueDate` null** (counted as
+  `quirk.recurrence.hostDueDateOmitted`). The old app never showed a template as
+  a task; occurrences were virtual.
+- **P1 item:** add `tasks.is_template` (bool, default false) in the next schema
+  bump; set it on hosts; every list and count query filters it. Do not infer it
+  from "has a rule". Until then hosts are visible tasks (`not_started`, no due
+  date, so never overdue).
+- **Inactive templates -> `on_hold` host** is implemented: the old app does have
+  `RecurringTask.isActive` (toggled in `lib/db/recurring.ts`; the schedule only
+  reads active ones), and the rule row is still written.

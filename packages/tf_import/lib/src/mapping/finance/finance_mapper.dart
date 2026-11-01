@@ -33,7 +33,8 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../../legacy/v2/legacy_dataset.dart';
 import '../../legacy/v2/legacy_models.dart';
-import '../planned_row.dart';
+import '../mapping_core.dart';
+import '../org_tasks/legacy_time.dart';
 import 'money_convert.dart';
 
 /// Knobs for the finance mapping. P6 can change the currency or policy
@@ -76,10 +77,8 @@ final class FinanceMappingResult {
     required this.categories,
     required this.transactions,
     required this.transfers,
-    required this.warnings,
-    required this.counters,
+    required this.context,
     required this.skippedMoney,
-    required this.lossCounts,
     required this.accountIdByLegacyId,
   });
 
@@ -88,15 +87,25 @@ final class FinanceMappingResult {
   final List<PlannedRow> categories;
   final List<PlannedRow> transactions;
   final List<PlannedRow> transfers;
-  final List<MappingWarning> warnings;
+
+  /// The context the mapper reported into. When one context is shared with
+  /// other mappers, [warnings], [counters] and [lossCounts] include theirs.
+  final MapperContext context;
+
+  List<MappingWarning> get warnings => context.warnings;
 
   /// Keyed by export collection key.
-  final Map<String, CollectionCounters> counters;
-  final List<SkippedMoneyRecord> skippedMoney;
+  Map<String, CollectionCounters> get counters => context.counters;
 
   /// Source data that has no destination yet, for example
-  /// `financeTransactions.tags: 3` (records that had tags).
-  final Map<String, int> lossCounts;
+  /// `financeTransactions.tags: 3` (records that had tags). Stored in the
+  /// context extras as `gap.<key>`.
+  Map<String, int> get lossCounts => {
+        for (final e in context.extras.entries)
+          if (e.key.startsWith('gap.')) e.key.substring(4): e.value,
+      };
+
+  final List<SkippedMoneyRecord> skippedMoney;
 
   /// Legacy account id to new account id, for mapped accounts only.
   final Map<String, String> accountIdByLegacyId;
@@ -134,9 +143,11 @@ const _transfersKey = 'financeTransfers';
 /// Maps the finance collections of [data].
 FinanceMappingResult mapFinanceDataset(
   LegacyDataset data, {
+  MapperContext? context,
   FinanceMappingOptions options = const FinanceMappingOptions(),
 }) =>
     mapFinance(
+      context: context,
       accounts: data.financeAccounts,
       categories: data.financeCategories,
       transactions: data.financeTransactions,
@@ -150,39 +161,35 @@ FinanceMappingResult mapFinance({
   required List<LegacyFinanceCategory> categories,
   required List<LegacyFinanceTransaction> transactions,
   required List<LegacyFinanceTransfer> transfers,
+  MapperContext? context,
   FinanceMappingOptions options = const FinanceMappingOptions(),
 }) =>
-    _FinanceMapper(options).run(accounts, categories, transactions, transfers);
+    _FinanceMapper(context ?? MapperContext(), options)
+        .run(accounts, categories, transactions, transfers);
 
 final class _FinanceMapper {
-  _FinanceMapper(this.options);
+  _FinanceMapper(this.ctx, this.options);
 
+  final MapperContext ctx;
   final FinanceMappingOptions options;
   Currency get currency => options.currency;
 
-  final warnings = <MappingWarning>[];
   final skippedMoney = <SkippedMoneyRecord>[];
-  final lossCounts = <String, int>{};
-  final counters = {
-    _accountsKey: CollectionCounters(),
-    _categoriesKey: CollectionCounters(),
-    _transactionsKey: CollectionCounters(),
-    _transfersKey: CollectionCounters(),
+  late final counters = {
+    _accountsKey: ctx.of(_accountsKey),
+    _categoriesKey: ctx.of(_categoriesKey),
+    _transactionsKey: ctx.of(_transactionsKey),
+    _transfersKey: ctx.of(_transfersKey),
   };
 
   void warn(String collection, String id, String code, String message) =>
-      warnings.add(MappingWarning(
-        collection: collection,
-        legacyId: id,
-        code: code,
-        message: message,
-      ));
+      ctx.warn(collection, id, code, message);
 
-  void loss(String key) => lossCounts[key] = (lossCounts[key] ?? 0) + 1;
+  void loss(String key) => ctx.count('gap.$key');
 
   void reportIssues(String collection, LegacyRecord r) {
     for (final issue in r.issues) {
-      warn(collection, r.id, 'wrongType', issue);
+      warn(collection, r.id, 'wrong_type', issue);
     }
   }
 
@@ -206,10 +213,8 @@ final class _FinanceMapper {
       categories: categoryRows,
       transactions: txnRows,
       transfers: transferRows,
-      warnings: List.unmodifiable(warnings),
-      counters: counters,
+      context: ctx,
       skippedMoney: List.unmodifiable(skippedMoney),
-      lossCounts: Map.unmodifiable(lossCounts),
       accountIdByLegacyId: Map.unmodifiable(accountIdByLegacy),
     );
   }
@@ -222,7 +227,7 @@ final class _FinanceMapper {
       return legacyId(collection, r.id).toString();
     } on ArgumentError catch (e) {
       c.skippedInvalid++;
-      warn(collection, r.id, 'invalidId',
+      warn(collection, r.id, 'invalid_id',
           'cannot derive an id: ${e.message ?? e}');
       return null;
     }
@@ -236,7 +241,7 @@ final class _FinanceMapper {
     Map<String, String> seen, // new id -> content hash of the kept record
     CollectionCounters c,
   ) {
-    final hash = sourceContentHash(r.raw);
+    final hash = contentHashOf(r.raw);
     final kept = seen[id];
     if (kept == null) {
       seen[id] = hash;
@@ -244,7 +249,7 @@ final class _FinanceMapper {
     }
     c.collapsedDuplicates++;
     if (kept != hash) {
-      warn(collection, r.id, 'conflictingDuplicate',
+      warn(collection, r.id, 'conflicting_duplicate',
           'a different record already maps to the same id; the first one is kept');
     }
     return true;
@@ -282,7 +287,7 @@ final class _FinanceMapper {
       final name = r.name;
       if (name == null || name.trim().isEmpty) {
         c.skippedInvalid++;
-        warn(_accountsKey, r.id, 'missingName', 'account has no name');
+        warn(_accountsKey, r.id, 'missing_name', 'account has no name');
         continue;
       }
 
@@ -292,7 +297,7 @@ final class _FinanceMapper {
         warn(
             _accountsKey,
             r.id,
-            'missingBaseBalance',
+            'missing_base_balance',
             'baseBalance is missing; the old app computes NaN for this '
                 'account, so it is not opened at an invented zero');
         continue;
@@ -306,7 +311,7 @@ final class _FinanceMapper {
         continue;
       }
       if (opening.rounded) {
-        warn(_accountsKey, r.id, 'subMinorRounded',
+        warn(_accountsKey, r.id, 'sub_minor_rounded',
             'baseBalance had sub-minor precision and was rounded half away from zero');
       }
 
@@ -321,7 +326,7 @@ final class _FinanceMapper {
           warn(
               _accountsKey,
               r.id,
-              'unknownAccountType',
+              'unknown_account_type',
               'type ${r.type == null ? 'is missing' : '"${r.type}" is unknown'}; '
                   'imported as cash');
       }
@@ -335,16 +340,16 @@ final class _FinanceMapper {
         id: id,
         legacyCollection: _accountsKey,
         legacyId: r.id,
-        contentHash: sourceContentHash(r.raw),
+        contentHash: contentHashOf(r.raw),
         values: {
           'name': name,
           'kind': kind,
-          'currency': currency.code,
+          'currency': currency,
           'openingBalanceMinor': opening.minor,
           'archived': false,
           'position': positionOf[r],
-          'legacyUpdatedAtMillis':
-              isoToMillis(r.updatedAt) ?? isoToMillis(r.createdAt),
+          'legacyUpdatedAtMillis': parseLegacyInstantMillis(r.updatedAt) ??
+              parseLegacyInstantMillis(r.createdAt),
         },
       ));
     }
@@ -370,12 +375,12 @@ final class _FinanceMapper {
       final name = r.name;
       if (name == null || name.trim().isEmpty) {
         c.skippedInvalid++;
-        warn(_categoriesKey, r.id, 'missingName', 'category has no name');
+        warn(_categoriesKey, r.id, 'missing_name', 'category has no name');
         continue;
       }
       if (r.type != 'income' && r.type != 'expense') {
         c.skippedInvalid++;
-        warn(_categoriesKey, r.id, 'unknownCategoryType',
+        warn(_categoriesKey, r.id, 'unknown_category_type',
             'type ${r.type == null ? 'is missing' : '"${r.type}" is not income or expense'}');
         continue;
       }
@@ -388,13 +393,13 @@ final class _FinanceMapper {
         id: id,
         legacyCollection: _categoriesKey,
         legacyId: r.id,
-        contentHash: sourceContentHash(r.raw),
+        contentHash: contentHashOf(r.raw),
         values: {
           'name': name,
           'kind': r.type,
           'colour': _blankToNull(r.color),
           'icon': _blankToNull(r.icon),
-          'legacyUpdatedAtMillis': isoToMillis(r.createdAt),
+          'legacyUpdatedAtMillis': parseLegacyInstantMillis(r.createdAt),
         },
       ));
     }
@@ -416,7 +421,7 @@ final class _FinanceMapper {
       reportIssues(_transactionsKey, r);
       final id = newId(_transactionsKey, r, c);
       if (id == null) {
-        _skipMoney(_transactionsKey, r.id, 'invalidId', [r.accountId]);
+        _skipMoney(_transactionsKey, r.id, 'invalid_id', [r.accountId]);
         continue;
       }
       if (isDuplicate(_transactionsKey, r, id, seen, c)) continue;
@@ -430,13 +435,13 @@ final class _FinanceMapper {
       final accountId = r.accountId == null ? null : accountIds[r.accountId];
       if (accountId == null) {
         c.skippedOrphans++;
-        warn(_transactionsKey, r.id, 'orphanAccount',
+        warn(_transactionsKey, r.id, 'orphan_account',
             'accountId ${r.accountId == null ? 'is missing' : 'does not match an imported account'}');
-        _skipMoney(_transactionsKey, r.id, 'orphanAccount', [r.accountId]);
+        _skipMoney(_transactionsKey, r.id, 'orphan_account', [r.accountId]);
         continue;
       }
       if (r.type != 'income' && r.type != 'expense') {
-        invalid('unknownTransactionType',
+        invalid('unknown_transaction_type',
             'type ${r.type == null ? 'is missing' : '"${r.type}" is not income or expense'}');
         continue;
       }
@@ -447,18 +452,18 @@ final class _FinanceMapper {
       }
       final date = _parseDate(r.date);
       if (date == null) {
-        invalid('invalidDate', 'date "${r.date ?? ''}" is not YYYY-MM-DD');
+        invalid('invalid_date', 'date "${r.date ?? ''}" is not YYYY-MM-DD');
         continue;
       }
       if (amount.rounded) {
-        warn(_transactionsKey, r.id, 'subMinorRounded',
+        warn(_transactionsKey, r.id, 'sub_minor_rounded',
             'amount had sub-minor precision and was rounded half away from zero');
       }
       if (amount.minor == 0) {
-        warn(_transactionsKey, r.id, 'zeroAmount', 'amount is zero');
+        warn(_transactionsKey, r.id, 'zero_amount', 'amount is zero');
       }
       if (date.$2) {
-        warn(_transactionsKey, r.id, 'dateTruncated',
+        warn(_transactionsKey, r.id, 'date_truncated',
             'date had a time part; the date part as written is used');
       }
 
@@ -467,7 +472,7 @@ final class _FinanceMapper {
       if (legacyCategory != null && legacyCategory.isNotEmpty) {
         categoryId = categoryIds[legacyCategory];
         if (categoryId == null) {
-          warn(_transactionsKey, r.id, 'unknownCategory',
+          warn(_transactionsKey, r.id, 'unknown_category',
               'categoryId does not match an imported category; imported uncategorised');
         }
       }
@@ -482,21 +487,21 @@ final class _FinanceMapper {
         id: id,
         legacyCollection: _transactionsKey,
         legacyId: r.id,
-        contentHash: sourceContentHash(r.raw),
+        contentHash: contentHashOf(r.raw),
         dependsOn: [
-          'accounts:$accountId',
-          if (categoryId != null) 'finance_categories:$categoryId',
+          RowRef('accounts', accountId),
+          if (categoryId != null) RowRef('finance_categories', categoryId),
         ],
         values: {
           'accountId': accountId,
           'categoryId': categoryId,
           'entryType': r.type,
           'amountMinor': amount.minor,
-          'currency': currency.code,
-          'date': date.$1.toString(),
+          'currency': currency,
+          'date': date.$1,
           'description': _blankToNull(r.description),
-          'legacyUpdatedAtMillis':
-              isoToMillis(r.updatedAt) ?? isoToMillis(r.createdAt),
+          'legacyUpdatedAtMillis': parseLegacyInstantMillis(r.updatedAt) ??
+              parseLegacyInstantMillis(r.createdAt),
         },
       ));
     }
@@ -518,7 +523,7 @@ final class _FinanceMapper {
       final touched = [r.fromAccountId, r.toAccountId, r.chargesAccountId];
       final id = newId(_transfersKey, r, c);
       if (id == null) {
-        _skipMoney(_transfersKey, r.id, 'invalidId', touched);
+        _skipMoney(_transfersKey, r.id, 'invalid_id', touched);
         continue;
       }
       if (isDuplicate(_transfersKey, r, id, seen, c)) continue;
@@ -533,13 +538,13 @@ final class _FinanceMapper {
       final to = r.toAccountId == null ? null : accountIds[r.toAccountId];
       if (from == null || to == null) {
         c.skippedOrphans++;
-        warn(_transfersKey, r.id, 'orphanAccount',
+        warn(_transfersKey, r.id, 'orphan_account',
             'fromAccountId or toAccountId does not match an imported account');
-        _skipMoney(_transfersKey, r.id, 'orphanAccount', touched);
+        _skipMoney(_transfersKey, r.id, 'orphan_account', touched);
         continue;
       }
       if (from == to) {
-        invalid('selfTransfer',
+        invalid('self_transfer',
             'from and to are the same account; the table forbids it');
         continue;
       }
@@ -550,7 +555,7 @@ final class _FinanceMapper {
       }
       final date = _parseDate(r.date);
       if (date == null) {
-        invalid('invalidDate', 'date "${r.date ?? ''}" is not YYYY-MM-DD');
+        invalid('invalid_date', 'date "${r.date ?? ''}" is not YYYY-MM-DD');
         continue;
       }
 
@@ -572,7 +577,7 @@ final class _FinanceMapper {
             warn(
                 _transfersKey,
                 r.id,
-                'droppedCharge',
+                'dropped_charge',
                 'charges of ${fee.minor} minor units name no imported '
                     'chargesAccountId; the old app charged nobody, so the fee is 0');
           } else {
@@ -581,19 +586,19 @@ final class _FinanceMapper {
           }
         }
       } else if (charges != null && charges.isNaN) {
-        invalid('notANumber', 'charges is NaN');
+        invalid('not_a_number', 'charges is NaN');
         continue;
       }
 
       if (amount.rounded || feeRounded) {
-        warn(_transfersKey, r.id, 'subMinorRounded',
+        warn(_transfersKey, r.id, 'sub_minor_rounded',
             'amount or charges had sub-minor precision and was rounded half away from zero');
       }
       if (amount.minor == 0) {
-        warn(_transfersKey, r.id, 'zeroAmount', 'amount is zero');
+        warn(_transfersKey, r.id, 'zero_amount', 'amount is zero');
       }
       if (date.$2) {
-        warn(_transfersKey, r.id, 'dateTruncated',
+        warn(_transfersKey, r.id, 'date_truncated',
             'date had a time part; the date part as written is used');
       }
 
@@ -603,22 +608,22 @@ final class _FinanceMapper {
         id: id,
         legacyCollection: _transfersKey,
         legacyId: r.id,
-        contentHash: sourceContentHash(r.raw),
+        contentHash: contentHashOf(r.raw),
         dependsOn: [
-          'accounts:$from',
-          'accounts:$to',
-          if (feeAccountId != null) 'accounts:$feeAccountId',
+          RowRef('accounts', from),
+          RowRef('accounts', to),
+          if (feeAccountId != null) RowRef('accounts', feeAccountId),
         ],
         values: {
           'fromAccountId': from,
           'toAccountId': to,
           'amountMinor': amount.minor,
-          'currency': currency.code,
+          'currency': currency,
           'feeMinor': feeMinor,
           'feeAccountId': feeAccountId,
-          'date': date.$1.toString(),
+          'date': date.$1,
           'description': _blankToNull(r.description),
-          'legacyUpdatedAtMillis': isoToMillis(r.createdAt),
+          'legacyUpdatedAtMillis': parseLegacyInstantMillis(r.createdAt),
         },
       ));
     }
@@ -650,7 +655,7 @@ final class _FinanceMapper {
       return (
         minor: null,
         rounded: false,
-        error: ('missingAmount', '$field is missing'),
+        error: ('missing_amount', '$field is missing'),
       );
     }
     final converted = legacyNumberToMinor(value,
@@ -670,7 +675,7 @@ final class _FinanceMapper {
         minor: null,
         rounded: false,
         error: (
-          'negativeAmount',
+          'negative_amount',
           '$field is negative; direction belongs in type, so the record is not imported',
         ),
       );
@@ -678,24 +683,18 @@ final class _FinanceMapper {
     return (minor: converted.minor, rounded: converted.rounded, error: null);
   }
 
-  /// (date, truncated). Accepts `YYYY-MM-DD`, or an ISO datetime whose date
-  /// part is used as written (no timezone conversion).
+  /// (date, truncated). `YYYY-MM-DD`, or a datetime whose date part is used
+  /// as written (no timezone conversion), via the shared legacy-time rules.
   (LocalDate, bool)? _parseDate(String? s) {
-    if (s == null) return null;
-    final exact = LocalDate.tryParse(s);
-    if (exact != null) return (exact, false);
-    if (s.length > 10 && (s[10] == 'T' || s[10] == ' ')) {
-      final head = LocalDate.tryParse(s.substring(0, 10));
-      if (head != null) return (head, true);
-    }
-    return null;
+    final d = legacyDatePart(s);
+    return d == null ? null : (d, legacyHasTimePart(s));
   }
 
   String _rejectCode(MoneyRejection r) => switch (r) {
-        MoneyRejection.notANumber => 'notANumber',
-        MoneyRejection.infinite => 'infiniteAmount',
-        MoneyRejection.outOfRange => 'amountOutOfRange',
-        MoneyRejection.subMinorPrecision => 'subMinorPrecision',
+        MoneyRejection.notANumber => 'not_a_number',
+        MoneyRejection.infinite => 'infinite_amount',
+        MoneyRejection.outOfRange => 'amount_out_of_range',
+        MoneyRejection.subMinorPrecision => 'sub_minor_precision',
       };
 
   String? _blankToNull(String? s) => (s == null || s.trim().isEmpty) ? null : s;

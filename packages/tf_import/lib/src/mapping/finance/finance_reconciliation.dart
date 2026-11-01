@@ -127,7 +127,7 @@ Ledger ledgerFromPlan(FinanceMappingResult plan) {
           amount: Money(r.values['amountMinor']! as int, currency),
           type: EntryType.fromDb(r.values['entryType']! as String),
           accountId: r.values['accountId']! as String,
-          date: LocalDate.parse(r.values['date']! as String),
+          date: r.values['date']! as LocalDate,
         ),
     ],
     transfers: [
@@ -137,7 +137,7 @@ Ledger ledgerFromPlan(FinanceMappingResult plan) {
           amount: Money(r.values['amountMinor']! as int, currency),
           fromAccountId: r.values['fromAccountId']! as String,
           toAccountId: r.values['toAccountId']! as String,
-          date: LocalDate.parse(r.values['date']! as String),
+          date: r.values['date']! as LocalDate,
           charges: (r.values['feeMinor']! as int) > 0
               ? Money(r.values['feeMinor']! as int, currency)
               : null,

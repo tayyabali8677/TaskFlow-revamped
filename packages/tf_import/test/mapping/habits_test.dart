@@ -101,7 +101,8 @@ void main() {
         habit(1, frequency: 'weekly', days: [1, 9, -2])
       ]);
       expect(days(r), '1');
-      expect(r.warnings.map((w) => w.code), contains('targetDayOutOfRange'));
+      expect(
+          r.warnings.map((w) => w.code), contains('target_day_out_of_range'));
     });
   });
 
@@ -111,26 +112,26 @@ void main() {
       expect(days(r), '1234567');
       expect(
           r.warnings.where(
-              (w) => w.legacyId == uid(1) && w.code != 'streakHistoryLost'),
+              (w) => w.legacyId == uid(1) && w.code != 'streak_history_lost'),
           isEmpty);
     });
     test('weekly with no targetDays is every day and flagged', () {
       final r = map([habit(1, frequency: 'weekly')]);
       expect(days(r), '1234567');
-      expect(
-          r.warnings.map((w) => w.code), contains('weeklyWithoutTargetDays'));
+      expect(r.warnings.map((w) => w.code),
+          contains('weekly_without_target_days'));
     });
     test('daily with targetDays keeps them and flags', () {
       final r = map([
         habit(1, days: [1, 3])
       ]);
       expect(days(r), '13');
-      expect(r.warnings.map((w) => w.code), contains('dailyWithTargetDays'));
+      expect(r.warnings.map((w) => w.code), contains('daily_with_target_days'));
     });
     test('unknown frequency is treated as daily with a warning', () {
       final r = map([habit(1, frequency: 'monthly')]);
       expect(days(r), '1234567');
-      expect(r.warnings.map((w) => w.code), contains('unknownFrequency'));
+      expect(r.warnings.map((w) => w.code), contains('unknown_frequency'));
     });
   });
 
@@ -144,11 +145,11 @@ void main() {
           done(12, 9, '2020-01-01'), // belongs to nobody
         ],
       );
-      expect(r.habits[0].values['startDate'], '2026-04-20');
-      expect(r.habits[1].values['startDate'], '2026-03-10');
+      expect(r.habits[0].values['startDate'], LocalDate.parse('2026-04-20'));
+      expect(r.habits[1].values['startDate'], LocalDate.parse('2026-03-10'));
       expect(r.habits, hasLength(2)); // habit 3: nothing to derive from
       expect(r.counters['habits']!.skippedInvalid, 1);
-      expect(r.warnings.map((w) => w.code), contains('noStartDate'));
+      expect(r.warnings.map((w) => w.code), contains('no_start_date'));
 
       final withFallback = map(
         [habit(3, createdAt: null)],
@@ -156,7 +157,8 @@ void main() {
         const [],
         HabitsMappingOptions(fallbackStartDate: LocalDate(2026, 11, 1)),
       );
-      expect(withFallback.habits.single.values['startDate'], '2026-11-01');
+      expect(withFallback.habits.single.values['startDate'],
+          LocalDate.parse('2026-11-01'));
     });
     test('archived, colour, icon, shields, stored streak', () {
       final r = map([habit(1, archived: true), habit(2)]);
@@ -165,7 +167,7 @@ void main() {
       expect(r.habits[0].values['colour'], '#fff');
       expect(r.habits[0].values['shieldsAvailable'], 0);
       expect(r.legacyStreaks[uid(1)], (streak: 4, longestStreak: 9));
-      expect(r.warnings.map((w) => w.code), contains('shieldsDefaulted'));
+      expect(r.warnings.map((w) => w.code), contains('shields_defaulted'));
       // Stored streak never becomes a column.
       expect(r.habits[0].values.keys, isNot(contains('streak')));
     });
@@ -185,7 +187,7 @@ void main() {
       final r = map([habit(1)], [done(10, 1, '2026-04-01')]);
       expect(r.completions.single.id,
           habitCompletionId(uid(1), LocalDate(2026, 4, 1)).toString());
-      expect(r.completions.single.dependsOn, ['habits:${uid(1)}']);
+      expect(r.completions.single.dependsOn, [RowRef('habits', uid(1))]);
       expect(r.completions.single.values['recordedAt'],
           DateTime.utc(2026, 4, 1, 7).millisecondsSinceEpoch);
     });
@@ -218,8 +220,10 @@ void main() {
       expect(r.counters['habitCompletions']!.skippedInvalid, 1);
       expect(r.completions.single.values['recordedAt'],
           LocalDate(2026, 4, 2).epochDay * Duration.millisecondsPerDay);
-      expect(r.warnings.map((w) => w.code),
-          containsAll(['orphanHabit', 'invalidDate', 'missingCompletedAt']));
+      expect(
+          r.warnings.map((w) => w.code),
+          containsAll(
+              ['orphan_habit', 'invalid_date', 'missing_completed_at']));
     });
     test('skips map with reason and collapse by (habit, date)', () {
       LegacyHabitSkipLog skip(int n, String date, String? reason) =>
@@ -251,7 +255,7 @@ void main() {
       // habit() stores longestStreak 9; two consecutive days are derivable.
       final r = map(
           [habit(1)], [done(10, 1, '2026-04-01'), done(11, 1, '2026-04-02')]);
-      final w = r.warnings.where((w) => w.code == 'streakHistoryLost');
+      final w = r.warnings.where((w) => w.code == 'streak_history_lost');
       expect(w.single.legacyId, uid(1));
       expect(w.single.message, isNot(contains('9')));
     });
@@ -259,8 +263,8 @@ void main() {
       final dates = [for (var d = 1; d <= 9; d++) '2026-04-0$d'];
       final r = map(
           [habit(1)], [for (var i = 0; i < 9; i++) done(10 + i, 1, dates[i])]);
-      expect(
-          r.warnings.map((w) => w.code), isNot(contains('streakHistoryLost')));
+      expect(r.warnings.map((w) => w.code),
+          isNot(contains('streak_history_lost')));
     });
   });
 

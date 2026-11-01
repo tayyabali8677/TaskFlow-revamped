@@ -24,7 +24,8 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../../legacy/v2/legacy_dataset.dart';
 import '../../legacy/v2/legacy_models.dart';
-import '../planned_row.dart';
+import '../mapping_core.dart';
+import '../org_tasks/legacy_time.dart';
 
 /// Legacy weekday (0 = Sunday .. 6 = Saturday) to ISO (1 = Monday .. 7 =
 /// Sunday). Null for anything outside 0..6.
@@ -50,18 +51,21 @@ final class HabitsMappingResult {
     required this.habits,
     required this.completions,
     required this.skips,
-    required this.warnings,
-    required this.counters,
+    required this.context,
     required this.legacyStreaks,
     required this.collapsed,
-    required this.lossCounts,
   });
 
   final List<PlannedRow> habits;
   final List<PlannedRow> completions;
   final List<PlannedRow> skips;
-  final List<MappingWarning> warnings;
-  final Map<String, CollectionCounters> counters;
+
+  /// The context the mapper reported into. When shared with other mappers,
+  /// [warnings], [counters] and [lossCounts] include theirs.
+  final MapperContext context;
+
+  List<MappingWarning> get warnings => context.warnings;
+  Map<String, CollectionCounters> get counters => context.counters;
 
   /// New habit id to the legacy stored streak figures (informational only).
   final Map<String, ({int? streak, int? longestStreak})> legacyStreaks;
@@ -70,7 +74,11 @@ final class HabitsMappingResult {
   /// `collection/legacyId` to `collection/keptLegacyId`.
   final Map<String, String> collapsed;
 
-  final Map<String, int> lossCounts;
+  /// Source data with no destination yet (`gap.<key>` in the context extras).
+  Map<String, int> get lossCounts => {
+        for (final e in context.extras.entries)
+          if (e.key.startsWith('gap.')) e.key.substring(4): e.value,
+      };
 
   /// Foreign-key order: habits, then completions and skips.
   List<PlannedRow> get rows => [...habits, ...completions, ...skips];
@@ -100,9 +108,11 @@ const _skipsKey = 'habitSkipLogs';
 /// Maps the habit collections of [data].
 HabitsMappingResult mapHabitsDataset(
   LegacyDataset data, {
+  MapperContext? context,
   HabitsMappingOptions options = const HabitsMappingOptions(),
 }) =>
     mapHabits(
+      context: context,
       habits: data.habits,
       completions: data.habitCompletions,
       skips: data.habitSkipLogs,
@@ -114,28 +124,23 @@ HabitsMappingResult mapHabits({
   required List<LegacyHabit> habits,
   required List<LegacyHabitCompletion> completions,
   required List<LegacyHabitSkipLog> skips,
+  MapperContext? context,
   HabitsMappingOptions options = const HabitsMappingOptions(),
 }) {
-  final warnings = <MappingWarning>[];
-  final lossCounts = <String, int>{};
+  final ctx = context ?? MapperContext();
   final counters = {
-    _habitsKey: CollectionCounters(),
-    _completionsKey: CollectionCounters(),
-    _skipsKey: CollectionCounters(),
+    _habitsKey: ctx.of(_habitsKey),
+    _completionsKey: ctx.of(_completionsKey),
+    _skipsKey: ctx.of(_skipsKey),
   };
   final collapsed = <String, String>{};
 
   void warn(String collection, String id, String code, String message) =>
-      warnings.add(MappingWarning(
-        collection: collection,
-        legacyId: id,
-        code: code,
-        message: message,
-      ));
+      ctx.warn(collection, id, code, message);
 
   void reportIssues(String collection, LegacyRecord r) {
     for (final issue in r.issues) {
-      warn(collection, r.id, 'wrongType', issue);
+      warn(collection, r.id, 'wrong_type', issue);
     }
   }
 
@@ -144,7 +149,7 @@ HabitsMappingResult mapHabits({
       return legacyId(collection, r.id).toString();
     } on ArgumentError catch (e) {
       c.skippedInvalid++;
-      warn(collection, r.id, 'invalidId',
+      warn(collection, r.id, 'invalid_id',
           'cannot derive an id: ${e.message ?? e}');
       return null;
     }
@@ -176,12 +181,12 @@ HabitsMappingResult mapHabits({
     final id = idOf(_habitsKey, h, hc);
     if (id == null) continue;
 
-    final hash = sourceContentHash(h.raw);
+    final hash = contentHashOf(h.raw);
     final kept = seenHabits[id];
     if (kept != null) {
       hc.collapsedDuplicates++;
       if (kept != hash) {
-        warn(_habitsKey, h.id, 'conflictingDuplicate',
+        warn(_habitsKey, h.id, 'conflicting_duplicate',
             'a different habit already maps to the same id; the first is kept');
       }
       continue;
@@ -191,14 +196,14 @@ HabitsMappingResult mapHabits({
     final name = h.name;
     if (name == null || name.trim().isEmpty) {
       hc.skippedInvalid++;
-      warn(_habitsKey, h.id, 'missingName', 'habit has no name');
+      warn(_habitsKey, h.id, 'missing_name', 'habit has no name');
       continue;
     }
 
     // Schedule.
     final frequency = h.frequency;
     if (frequency != 'daily' && frequency != 'weekly') {
-      warn(_habitsKey, h.id, 'unknownFrequency',
+      warn(_habitsKey, h.id, 'unknown_frequency',
           'frequency ${frequency == null ? 'is missing' : '"$frequency"'}; treated as daily');
     }
     final days = <int>{};
@@ -212,7 +217,7 @@ HabitsMappingResult mapHabits({
       }
     }
     if (outOfRange) {
-      warn(_habitsKey, h.id, 'targetDayOutOfRange',
+      warn(_habitsKey, h.id, 'target_day_out_of_range',
           'targetDays held values outside 0..6; they were dropped');
     }
     final String scheduleDays;
@@ -222,7 +227,7 @@ HabitsMappingResult mapHabits({
         warn(
             _habitsKey,
             h.id,
-            'weeklyWithoutTargetDays',
+            'weekly_without_target_days',
             'weekly habit with no targetDays; the old app never reads '
                 'targetDays and counts every calendar day, so it is imported '
                 'as every day');
@@ -231,7 +236,7 @@ HabitsMappingResult mapHabits({
       final sorted = days.toList()..sort();
       scheduleDays = sorted.join();
       if (frequency == 'daily' && scheduleDays != '1234567') {
-        warn(_habitsKey, h.id, 'dailyWithTargetDays',
+        warn(_habitsKey, h.id, 'daily_with_target_days',
             'daily habit with targetDays; the listed days are kept');
       }
     }
@@ -247,14 +252,13 @@ HabitsMappingResult mapHabits({
     startDate ??= options.fallbackStartDate;
     if (startDate == null) {
       hc.skippedInvalid++;
-      warn(_habitsKey, h.id, 'noStartDate',
+      warn(_habitsKey, h.id, 'no_start_date',
           'no completion, no createdAt and no fallback start date');
       continue;
     }
 
     if (h.description != null && h.description!.isNotEmpty) {
-      lossCounts['$_habitsKey.description'] =
-          (lossCounts['$_habitsKey.description'] ?? 0) + 1;
+      ctx.count('gap.$_habitsKey.description');
     }
     shieldsDefaulted++;
 
@@ -272,11 +276,11 @@ HabitsMappingResult mapHabits({
         'colour': _blankToNull(h.color),
         'icon': _blankToNull(h.icon),
         'scheduleDays': scheduleDays,
-        'startDate': startDate.toString(),
+        'startDate': startDate,
         'shieldsAvailable': 0,
         'archived': h.isArchived ?? false,
-        'legacyUpdatedAtMillis':
-            isoToMillis(h.updatedAt) ?? isoToMillis(h.createdAt),
+        'legacyUpdatedAtMillis': parseLegacyInstantMillis(h.updatedAt) ??
+            parseLegacyInstantMillis(h.createdAt),
       },
     ));
   }
@@ -284,7 +288,7 @@ HabitsMappingResult mapHabits({
     warn(
         _habitsKey,
         '*',
-        'shieldsDefaulted',
+        'shields_defaulted',
         'streak shields are one global setting in the old app, not per habit; '
             '$shieldsDefaulted habits import with 0 shields');
   }
@@ -305,11 +309,11 @@ HabitsMappingResult mapHabits({
     rawDate: (r) => r.date,
     naturalId: habitCompletionId,
     // Deterministic winner of a duplicate: earliest recordedAt, then file order.
-    rank: (r) => isoToMillis(r.completedAt) ?? 1 << 62,
+    rank: (r) => parseLegacyInstantMillis(r.completedAt) ?? 1 << 62,
     values: (r, date) {
-      final recorded = isoToMillis(r.completedAt);
+      final recorded = parseLegacyInstantMillis(r.completedAt);
       if (recorded == null) {
-        warn(_completionsKey, r.id, 'missingCompletedAt',
+        warn(_completionsKey, r.id, 'missing_completed_at',
             'completedAt missing or invalid; the start of the day (UTC) is used');
       }
       return {
@@ -334,10 +338,10 @@ HabitsMappingResult mapHabits({
     dateOf: (r) => dateOf(r.date),
     rawDate: (r) => r.date,
     naturalId: habitSkipId,
-    rank: (r) => isoToMillis(r.createdAt) ?? 1 << 62,
+    rank: (r) => parseLegacyInstantMillis(r.createdAt) ?? 1 << 62,
     values: (r, date) => {
       'reason': _blankToNull(r.reason),
-      'legacyUpdatedAtMillis': isoToMillis(r.createdAt),
+      'legacyUpdatedAtMillis': parseLegacyInstantMillis(r.createdAt),
     },
   );
 
@@ -347,7 +351,7 @@ HabitsMappingResult mapHabits({
   final datesByHabit = <String, List<int>>{};
   for (final row in completionRows) {
     (datesByHabit[row.values['habitId']! as String] ??= [])
-        .add(LocalDate.parse(row.values['date']! as String).epochDay);
+        .add((row.values['date']! as LocalDate).epochDay);
   }
   for (final row in habitRows) {
     final stored = legacyStreaks[row.id]?.longestStreak;
@@ -363,7 +367,7 @@ HabitsMappingResult mapHabits({
       warn(
           _habitsKey,
           row.legacyId,
-          'streakHistoryLost',
+          'streak_history_lost',
           'stored longestStreak exceeds the longest run in the imported '
               'completions; the earlier history is not in the export');
     }
@@ -373,11 +377,9 @@ HabitsMappingResult mapHabits({
     habits: habitRows,
     completions: completionRows,
     skips: skipRows,
-    warnings: List.unmodifiable(warnings),
-    counters: counters,
+    context: ctx,
     legacyStreaks: Map.unmodifiable(legacyStreaks),
     collapsed: Map.unmodifiable(collapsed),
-    lossCounts: Map.unmodifiable(lossCounts),
   );
 }
 
@@ -411,14 +413,14 @@ List<PlannedRow> _mapDated<R extends LegacyRecord>({
     final habitId = habitLegacy == null ? null : habitIdByLegacy[habitLegacy];
     if (habitId == null) {
       counters.skippedOrphans++;
-      warn(
-          key, r.id, 'orphanHabit', 'habitId does not match an imported habit');
+      warn(key, r.id, 'orphan_habit',
+          'habitId does not match an imported habit');
       continue;
     }
     final date = dateOf(r);
     if (date == null) {
       counters.skippedInvalid++;
-      warn(key, r.id, 'invalidDate',
+      warn(key, r.id, 'invalid_date',
           'date "${rawDate(r) ?? ''}" is not YYYY-MM-DD');
       continue;
     }
@@ -446,11 +448,11 @@ List<PlannedRow> _mapDated<R extends LegacyRecord>({
       id: entry.key,
       legacyCollection: key,
       legacyId: r.id,
-      contentHash: sourceContentHash(r.raw),
-      dependsOn: ['habits:${winner.habitId}'],
+      contentHash: contentHashOf(r.raw),
+      dependsOn: [RowRef('habits', winner.habitId)],
       values: {
         'habitId': winner.habitId,
-        'date': winner.date.toString(),
+        'date': winner.date,
         ...values(r, winner.date),
       },
     ));

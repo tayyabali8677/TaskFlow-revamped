@@ -76,6 +76,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderComingSoon => 'This area arrives in a later phase.';
 
   @override
+  String get settingsAboutTitle => 'About';
+
+  @override
+  String settingsVersionRow(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get spikeNotifTitle => 'Notification check';
+
+  @override
+  String get spikeNotifIntro =>
+      'Developer check for reminders that fire while TaskFlow is closed. Schedule one, then close the app completely.';
+
+  @override
+  String get spikeRequestPermission => 'Request permission';
+
+  @override
+  String get spikeFireIn10s => 'Remind me in 10 seconds';
+
+  @override
+  String get spikeFireIn2m => 'Remind me in 2 minutes';
+
+  @override
+  String get spikeCancelAll => 'Cancel scheduled reminders';
+
+  @override
+  String get spikeActionOpen => 'Open';
+
+  @override
+  String get spikeActionDone => 'Done';
+
+  @override
+  String get spikeReminderTitle => 'TaskFlow test reminder';
+
+  @override
+  String get spikeReminderBody =>
+      'If you can read this with the app closed, scheduling works.';
+
+  @override
+  String spikePermissionResult(String result) {
+    return 'Permission: $result';
+  }
+
+  @override
+  String spikeScheduled(String time, int count) {
+    return 'Scheduled for $time. Pending: $count.';
+  }
+
+  @override
+  String spikeCancelled(int count) {
+    return 'Cancelled. Pending: $count.';
+  }
+
+  @override
+  String spikeActivated(String location, String action) {
+    return 'Opened from a reminder: $location, action: $action';
+  }
+
+  @override
+  String get spikeActionNone => 'none';
+
+  @override
+  String spikeError(String message) {
+    return 'Failed: $message';
+  }
+
+  @override
   String get bootstrapErrorTitle => 'TaskFlow could not start';
 
   @override

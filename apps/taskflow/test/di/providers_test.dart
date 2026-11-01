@@ -58,6 +58,24 @@ void main() {
     expect(a.deviceId.toString(), id.toString());
   });
 
+  test('syncContextProvider seeds the clock from the newest stored HLC',
+      () async {
+    final future = Hlc(
+      millis: DateTime.utc(2099).millisecondsSinceEpoch,
+      counter: 5,
+      deviceId: 'abcdef0123456789',
+    );
+    await db.customStatement(
+      "INSERT INTO areas (id, hlc, updated_at, last_device_id, name, position, archived) "
+      "VALUES ('a1', ?, 1, 'd', 'A', 0, 0)",
+      [future.toString()],
+    );
+    final container = containerFor(db);
+    addTearDown(container.dispose);
+    final sync = await container.read(syncContextProvider.future);
+    expect(sync.stamp().hlc > future, isTrue);
+  });
+
   test('every repository provider constructs once bootstrapped', () async {
     final container = containerFor(db);
     addTearDown(container.dispose);

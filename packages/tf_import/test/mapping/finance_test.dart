@@ -197,7 +197,7 @@ void main() {
       expect(wallet['kind'], 'wallet');
       expect(cash['openingBalanceMinor'], 100000);
       expect(wallet['openingBalanceMinor'], -25075);
-      expect(cash['currency'], 'PKR');
+      expect(cash['currency'], Currency.pkr);
       expect(plan.accounts.first.id, uid(2)); // legacy UUIDs are reused
       expect(plan.counters['financeAccounts']!.balanced, isTrue);
     });
@@ -212,7 +212,7 @@ void main() {
       expect(plan.counters['financeAccounts']!.skippedInvalid, 1);
       expect(plan.counters['financeTransactions']!.skippedOrphans, 1);
       expect(plan.warnings.map((w) => w.code),
-          containsAll(['missingBaseBalance', 'orphanAccount']));
+          containsAll(['missing_base_balance', 'orphan_account']));
     });
 
     test('NaN and Infinity base balance are rejected, not thrown', () {
@@ -222,8 +222,8 @@ void main() {
         [],
       );
       expect(plan.accounts, isEmpty);
-      expect(
-          plan.warnings.map((w) => w.code), ['notANumber', 'infiniteAmount']);
+      expect(plan.warnings.map((w) => w.code),
+          ['not_a_number', 'infinite_amount']);
     });
 
     test('category kind and unknown category handling', () {
@@ -241,7 +241,7 @@ void main() {
       expect(plan.counters['financeCategories']!.skippedInvalid, 1);
       expect(plan.transactions[0].values['categoryId'], uid(10));
       expect(plan.transactions[1].values['categoryId'], isNull);
-      expect(plan.warnings.map((w) => w.code), contains('unknownCategory'));
+      expect(plan.warnings.map((w) => w.code), contains('unknown_category'));
     });
   });
 
@@ -261,7 +261,7 @@ void main() {
       final plan = map([acct(1)], [txn(1, 1, 10.005)], []);
       expect(plan.transactions, isEmpty);
       expect(plan.counters['financeTransactions']!.skippedInvalid, 1);
-      expect(plan.warnings.single.code, 'subMinorPrecision');
+      expect(plan.warnings.single.code, 'sub_minor_precision');
       expect(plan.skippedMoney.single.affectedLegacyAccountIds, [uid(1)]);
     });
 
@@ -274,7 +274,7 @@ void main() {
             subMinorPolicy: SubMinorPolicy.roundHalfAwayFromZero),
       );
       expect(plan.transactions.single.values['amountMinor'], 1001);
-      expect(plan.warnings.single.code, 'subMinorRounded');
+      expect(plan.warnings.single.code, 'sub_minor_rounded');
     });
 
     test('negative, NaN, infinite, huge and missing amounts are rejected', () {
@@ -289,11 +289,11 @@ void main() {
       ], []);
       expect(plan.transactions, isEmpty);
       expect(plan.warnings.map((w) => w.code), [
-        'negativeAmount',
-        'notANumber',
-        'infiniteAmount',
-        'amountOutOfRange',
-        'missingAmount',
+        'negative_amount',
+        'not_a_number',
+        'infinite_amount',
+        'amount_out_of_range',
+        'missing_amount',
       ]);
       expect(plan.counters['financeTransactions']!.balanced, isTrue);
     });
@@ -301,7 +301,7 @@ void main() {
     test('zero amount accepted with a warning', () {
       final plan = map([acct(1)], [txn(1, 1, 0)], []);
       expect(plan.transactions.single.values['amountMinor'], 0);
-      expect(plan.warnings.single.code, 'zeroAmount');
+      expect(plan.warnings.single.code, 'zero_amount');
     });
 
     test('bad type, bad date, orphan account', () {
@@ -313,12 +313,12 @@ void main() {
         txn(3, 99, 5),
         txn(4, 1, 5, date: '2026-03-05T10:00:00.000Z'),
       ], []);
-      expect(plan.transactions.single.values['date'], '2026-03-05');
+      expect(plan.transactions.single.values['date'], LocalDate(2026, 3, 5));
       expect(plan.warnings.map((w) => w.code), [
-        'unknownTransactionType',
-        'invalidDate',
-        'orphanAccount',
-        'dateTruncated',
+        'unknown_transaction_type',
+        'invalid_date',
+        'orphan_account',
+        'date_truncated',
       ]);
     });
 
@@ -340,7 +340,7 @@ void main() {
       final plan = map([acct(1)], [t1, t2], []);
       expect(plan.transactions.single.id,
           legacyId('financeTransactions', 'csv-1').toString());
-      expect(plan.warnings.single.code, 'invalidId');
+      expect(plan.warnings.single.code, 'invalid_id');
     });
 
     test('duplicate ids collapse; conflicting duplicates are flagged', () {
@@ -350,7 +350,7 @@ void main() {
       final plan = map([acct(1)], [a, same, other], []);
       expect(plan.transactions, hasLength(1));
       expect(plan.counters['financeTransactions']!.collapsedDuplicates, 2);
-      expect(plan.warnings.map((w) => w.code), ['conflictingDuplicate']);
+      expect(plan.warnings.map((w) => w.code), ['conflicting_duplicate']);
       expect(plan.counters['financeTransactions']!.balanced, isTrue);
     });
 
@@ -383,7 +383,7 @@ void main() {
       expect(plan.transfers[0].values['feeMinor'], 250);
       expect(plan.transfers[0].values['feeAccountId'], uid(2));
       expect(plan.transfers[1].values['feeAccountId'], uid(3));
-      expect(plan.transfers[0].dependsOn, contains('accounts:${uid(2)}'));
+      expect(plan.transfers[0].dependsOn, contains(RowRef('accounts', uid(2))));
     });
 
     test('charges with no chargesAccountId are dropped and reported', () {
@@ -391,14 +391,14 @@ void main() {
           map([acct(1), acct(2)], [], [xfer(1, 1, 2, 100, charges: 5)]);
       expect(plan.transfers.single.values['feeMinor'], 0);
       expect(plan.transfers.single.values['feeAccountId'], isNull);
-      expect(plan.warnings.single.code, 'droppedCharge');
+      expect(plan.warnings.single.code, 'dropped_charge');
     });
 
     test('charges naming an unknown account are dropped and reported', () {
       final plan = map([acct(1), acct(2)], [],
           [xfer(1, 1, 2, 100, charges: 5, chargesAccount: 99)]);
       expect(plan.transfers.single.values['feeMinor'], 0);
-      expect(plan.warnings.single.code, 'droppedCharge');
+      expect(plan.warnings.single.code, 'dropped_charge');
     });
 
     test('self transfer and orphan transfer are skipped and listed', () {
@@ -406,7 +406,7 @@ void main() {
           [xfer(1, 1, 1, 5), xfer(2, 1, 99, 5), xfer(3, 1, 2, -5)]);
       expect(plan.transfers, isEmpty);
       expect(plan.warnings.map((w) => w.code),
-          ['selfTransfer', 'orphanAccount', 'negativeAmount']);
+          ['self_transfer', 'orphan_account', 'negative_amount']);
       expect(plan.skippedMoney, hasLength(3));
       expect(plan.counters['financeTransfers']!.balanced, isTrue);
     });
@@ -422,7 +422,7 @@ void main() {
       ]);
       expect(plan.transfers, isEmpty);
       expect(plan.warnings.map((w) => w.code),
-          ['negativeAmount', 'notANumber', 'subMinorPrecision']);
+          ['negative_amount', 'not_a_number', 'sub_minor_precision']);
     });
   });
 
