@@ -7,6 +7,11 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
+/// Stores of `SyncClass.localOnly` tables. Nothing in them replicates, so
+/// there are no tombstones and physical deletes are correct. Keep this list to
+/// files that touch only local-only tables.
+const _localOnlyStores = {'reminder_registration_store.dart'};
+
 void main() {
   test('no repository issues a physical DELETE', () {
     final dir = Directory('lib/src/repository');
@@ -15,6 +20,7 @@ void main() {
         .whereType<File>()
         .where((f) => f.path.endsWith('.dart'))
         .where((f) => !f.path.endsWith('tombstones.dart'))
+        .where((f) => !_localOnlyStores.any(f.path.endsWith))
         .toList();
     expect(files.length, greaterThan(8));
     for (final f in files) {
