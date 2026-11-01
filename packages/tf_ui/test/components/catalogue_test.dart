@@ -302,7 +302,8 @@ const _expectedComponentFiles = {
   'badge', 'button', 'checkbox', 'chip', 'form_field', 'nav_item',
   'priority_indicator', 'radio', 'search_field', 'segmented_control',
   'select', 'status_indicator', 'tabs', 'text_area', 'text_field', 'toggle',
-  'tooltip', 'validation_message', //
+  'tooltip', 'validation_message',
+  'dialog', 'overlay_scope', 'skeleton', 'toast', //
 };
 
 void main() {

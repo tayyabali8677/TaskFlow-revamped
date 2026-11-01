@@ -52,6 +52,7 @@ final class TfInteractive extends StatefulWidget {
     this.activateOnEnter = true,
     this.skipTraversal = false,
     this.expandHitArea = true,
+    this.autofocus = false,
     super.key,
   });
 
@@ -80,6 +81,9 @@ final class TfInteractive extends StatefulWidget {
   /// On touch platforms, grow the tappable area to 48x48 (section 14) without
   /// changing how the child is drawn.
   final bool expandHitArea;
+
+  /// Takes keyboard focus when first built (dialog default actions).
+  final bool autofocus;
 
   @override
   State<TfInteractive> createState() => _TfInteractiveState();
@@ -131,6 +135,7 @@ final class _TfInteractiveState extends State<TfInteractive> {
     );
     Widget content = Focus(
       focusNode: _node,
+      autofocus: widget.autofocus && !disabled,
       canRequestFocus: widget.canRequestFocus && !disabled,
       skipTraversal: widget.skipTraversal,
       child: widget.builder(context, state),

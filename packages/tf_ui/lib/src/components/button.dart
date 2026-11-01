@@ -30,6 +30,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.primary;
 
@@ -37,6 +38,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.secondary;
 
@@ -44,6 +46,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.tertiary;
 
@@ -51,6 +54,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.destructive;
 
@@ -63,6 +67,9 @@ final class TfButton extends StatefulWidget {
   /// Why the button is disabled; shown as a tooltip on desktop and exposed as
   /// the semantics hint.
   final String? disabledReason;
+
+  /// Takes keyboard focus when first built (the default action of a dialog).
+  final bool autofocus;
 
   @override
   State<TfButton> createState() => TfButtonState();
@@ -146,6 +153,7 @@ final class TfButtonState extends State<TfButton> {
         enabled: !_disabled,
         child: TfInteractive(
           focusNode: focusNode,
+          autofocus: widget.autofocus,
           onActivate: widget.onPressed,
           cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
           builder: (context, state) {

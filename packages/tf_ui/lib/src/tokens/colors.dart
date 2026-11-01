@@ -97,6 +97,14 @@ final class TfColorSet {
   /// Fill of a tooltip, in both themes (§16).
   static const Color tooltip = Color(0xFF0F2747);
 
+  /// The veil behind a modal dialog or sheet. Navy at 40% in light, near-black
+  /// at 60% in dark, so the page behind stays legible but clearly inactive.
+  /// Decorative: it carries no text, so it has no contrast pair
+  /// (`docs/handoff/DEVIATIONS.md`, P1-T06).
+  Color get scrim => brightness == Brightness.dark
+      ? const Color(0x99050A14)
+      : const Color(0x660F2747);
+
   static const TfColorSet light = TfColorSet(
     brightness: Brightness.light,
     background: Color(0xFFFAF8F3),

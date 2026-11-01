@@ -31,3 +31,7 @@ export 'src/components/priority_indicator.dart';
 export 'src/components/status_indicator.dart';
 export 'src/components/nav_item.dart';
 export 'src/foundation/roving_focus.dart';
+export 'src/components/overlay_scope.dart';
+export 'src/components/dialog.dart';
+export 'src/components/toast.dart';
+export 'src/components/skeleton.dart';
