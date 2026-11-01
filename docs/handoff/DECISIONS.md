@@ -259,3 +259,46 @@ corrections, `ImportReadback`).
 | T06-3 | Toast stack cap | 3 visible, rest queued; 5s, 8s with action or error | |
 | T06-4 | Panel breakpoint | 1024 (03 section 6.2), decided at build time from the window width | Resizing across it relays out the open panel. |
 | T06-5 | Typed confirm compares trimmed, case-insensitive | `caseSensitive` flag available | |
+## P1-T01 (schema v3)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T01-1 | `legacy_id` columns | Not added | P0 importer reuses legacy UUIDs as primary keys (2.E). `legacy_json` is added as planned. |
+| T01-2 | `tasks.is_template` | Added, default false | P0 DEVIATIONS item. Consumers listed in `P1-progress.md`. |
+| T01-3 | `import_records.mapping_version` | Added, backfilled from the run | P0 DEVIATIONS item (mapping bumps on unchanged rows). |
+| T01-4 | Enum-like text columns (`projects.status`, `reminders.mode`, `reminder_registrations.status`) | No CHECK, repository validates | Same as `tasks.status`. Only `due_time_minute` has a CHECK (the range is a hard invariant). |
+| T01-5 | `uq_reminders_identity` | Unique among live rows on (task, mode, offset, date, minute) via COALESCE | An identical reminder twice would double-notify. |
+| T01-6 | Migration step guard | `from < N && to >= N` | Lets `migrateAndValidate(db, 2)` stop at v2 for earlier step tests. |
+## P1-T05 (domain additions)
+
+- Smart views: Today/Upcoming/Anytime leave out tasks flagged `is_someday` (explicit parking) but keep dated `on_hold` tasks, as the old app did; Someday and All include them. Inbox excludes flagged-someday and on-hold tasks. Template host tasks and archived tasks are in no view.
+- Today also matches `scheduled_date == today` (D2). It does not match scheduled < today.
+- A recurrence skip is an override with status `cancelled`; the projector reports it as `isSkipped`. The template task status is never read for occurrences.
+- Overrides whose scheduled date the rule no longer produces are ignored by the projector instead of throwing (rule edits leave stale rows).
+- Reminders on a task without a due time use 09:00 as the base (`ReminderPlanner.defaultTimeMinute`, overridable). Quiet hours shift absolute reminders too. A dismissed reminder is skipped entirely.
+- Notification id = FNV-1a 31-bit of `reminderId|occurrenceDate` (empty date for one-off tasks, so editing a due date keeps the id and only the fire time changes). A 31-bit collision inside one plan is resolved by taking the next free id in fire order.
+- Task numbers: data form `<2 alnum>-<n>` upper-cased (matches `TaskNumberAllocator.prefix`), display `TASK-<n>`; bare legacy integers parse with no prefix.
+- Horizon/cap semantic: fire time must be strictly after now and at most now + horizon (after any quiet-hours shift); earliest `cap` kept.
+
+### P1-T05 audit follow-ups
+
+- Correction: on-hold tasks are Someday-only when undated (never Anytime). Dated on-hold tasks stay in the date views (Today/Upcoming) as in the old app, and also appear in Someday.
+- Zone rule for reminders: nonexistent local time moves to the next valid minute; ambiguous time takes the first occurrence; `fireAtLocal` shows the resolved time. `ZoneResolver` is injectable.
+- Planner reads a UTC `now` via `toLocal()`.
+- `ReminderSpec` mirrors the T01 reminder columns (mode, offsetMinutes?, remindDate?, remindMinute?, dismissedAt?).
+- Quiet hours may bring back a reminder whose own time fell inside the window; it fires when quiet hours end. Intended.
+- OWNER TO CONFIRM: 09:00 default reminder time for tasks that have a due date but no due time. This is not in spec 01 S-24.
+
+## Task number prefix collisions (found 2026-11-01, blocks P2)
+
+A flaky test ("two offline devices never collide") was reproduced at 8 failures in 420 runs and traced to a real design gap, not a test bug.
+
+- The task number prefix is the first two hex characters of the device id's discriminator (`TaskNumberAllocator.prefix`). That discriminator is the low 64 bits of a v7 UUID, whose first byte carries fixed variant bits (`10`), leaving 6 random bits: 64 possible prefixes, not 256. Measured: 1.57% of random device pairs collide (about 1 in 64).
+- 04-SYNC-READINESS §4.3 says two offline devices never collide. They do about 1 time in 64: both issue the same number (for example `B8-1`) and the merge then violates the unique index `uq_tasks_task_number`.
+- Even a perfect 8-bit prefix would collide for about 1 pair in 256 and about 1 in 85 across three devices, so a longer prefix alone does not make the guarantee true.
+- Harmless today (one device, no sync). It must be resolved before sync ships.
+
+Default for P2 (needs the owner's OK because it changes the frozen format `<2hex>-<n>`, so record it in a new spec rather than editing 04): (1) derive the prefix from a hash of the full device id, with at least 4 base32 characters, so a collision is about 1 in a million per pair; (2) still resolve a collision deterministically at merge or first sync: the device with the lowest id keeps its number, the other is renumbered; (3) the UI keeps showing `TASK-<n>`.
+
+The test `two devices whose prefixes collide still get different numbers` in `packages/tf_data/test/task_repository_test.dart` is skipped with this reason. It fails when forced to run, and P2 must make it pass and remove the skip.
+

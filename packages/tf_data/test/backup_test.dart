@@ -409,6 +409,11 @@ void main() {
                 'status' => 'todo',
                 'priority' => 'low',
                 'position' => i,
+                'is_someday' ||
+                'is_pinned' ||
+                'is_archived' ||
+                'is_template' =>
+                  0,
                 _ => null,
               },
           ],

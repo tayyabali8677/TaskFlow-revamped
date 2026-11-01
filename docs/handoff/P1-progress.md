@@ -7,3 +7,62 @@ Current phase P1 (daily driver). Newest entries last.
 Done: dialog (confirm, destructive with counts, typed, unsaved, blocking progress), adaptive panel, sheet, menu and context menu, toast host, banner, five empty kinds, three error levels, skeleton and progress bar, overlay scope with modal queue and focus return, `test/support/render_png.dart` and `test/render`. tf_ui: 422 tests, analyze and format clean, `verify_tokens.py` 91 pass.
 Next: P1-T07 (pickers and task components) can build on `showTfMenu`, `showTfSheet`, `showTfPanel`. The app must mount `TfOverlayScope` in `MaterialApp.builder` (P1-T08) and pass a bottom inset if a FAB or bar sits at the bottom.
 Half-finished: none. Deviations in DEVIATIONS.md (P1-T06).
+Current phase: P1 (daily-driver time). P1-T01 (schema step) is done; T02 onward are not started.
+
+## Done
+
+- **P1-T01 schema step (v2 -> v3), `packages/tf_data` only.** `schemaVersion` is now 3.
+  - `tasks`: `start_date`, `due_time_minute` (CHECK 0..1439), `estimate_minutes`, `is_someday`, `is_pinned`, `is_archived`, `is_template`, `category`, `legacy_json`.
+  - `projects`: `status` (default `active`, backfilled to `archived` where `archived = 1`), `icon`, `legacy_json`. `areas`: `description`, `legacy_json`. `subtasks`, `recurrence_rules`: `legacy_json`. `recurrence_rules.paused_at` (D8).
+  - `import_records.mapping_version` (backfilled from the writing run).
+  - New `reminders` (Class 1, FK tasks RESTRICT, edge `tasks -> reminders` cascadesTombstone, partial unique `uq_reminders_identity`) and `reminder_registrations` (LOCAL-ONLY, no FK on purpose, partial unique on `os_id` while `registered`).
+  - Indexes: `idx_tasks_due_date`, `idx_tasks_project_position`, `idx_tasks_status` (partial, live rows), FK/deleted_at/hlc indexes for `reminders`.
+  - Dumps `drift_schemas/drift_schema_v3.json`, generated `test/generated_migrations/schema_v3.dart`, regenerated `database.g.dart`. CI "generated code is current" already covers `lib`, `drift_schemas` and `test/generated_migrations`, so no CI change was needed.
+  - Backup: `backupMigrations[2]` upgrades v2 backups (new columns defaulted, new tables empty).
+  - Tests: v2 -> v3 migration test (seeded v2 rows incl. import ledger, archived project, tombstone), fresh == upgraded index comparison, v1 walks both steps, schema_test v3 group.
+- Skipped on purpose: `legacy_id` columns (the P0 importer reuses legacy UUIDs as primary keys).
+
+## Next (what later tasks must consume)
+
+| Column / table | Consumer |
+|---|---|
+| `tasks.is_template` | T02 (repositories): EVERY task list, count, smart view and search query filters `is_template = 0`. The importer (T24, importer v2) must SET it on recurring-template host tasks; the v2 -> v3 migration (and `backupMigrations[2]`) already backfills `is_template = 1` for hosts the P0 ledger recorded under `recurringTasks.host`, so T24 only has to set it for newly imported hosts. Never infer it from "has a rule". |
+| `import_records.mapping_version` | T24: write it in `ImportLedger` and re-apply records whose version is below the current mapping version (P0 DEVIATIONS item). Rows from before v3 carry their run's version. |
+| `projects.status` / `archived` | T02 project repository: keep `archived` mirrored (true iff status = archived), D12. |
+| `recurrence_rules.paused_at` | Recurrence repository and planner: a paused rule plans nothing. |
+| `reminders`, `reminder_registrations` | Reminder planner and notification service; registration status feeds S-24. Modes: `at_due`, `before_due`, `absolute`. Registration status: `registered`, `failed`, `cancelled`, `fired`. Validated in repositories (no CHECK, like other enum text columns). |
+| `legacy_json` columns | T23 export and T24 importer v2: round-trip opaque. |
+| `tasks.category` | T24 importer mapping of the old `category`. |
+
+## Audit follow-ups (done)
+
+- `onUpgrade` runs every step inside one `transaction(...)`: Drift does not wrap it and only writes `user_version` afterwards, so a mid-upgrade failure used to leave a half-migrated database that failed forever with "duplicate column". Test: a sabotaged v2 file database fails, keeps its exact schema and `user_version`, and succeeds on retry.
+- `reminder_registrations` is in `backupExcludedTables` (a restored "registered" row would lie about this OS). The reminder reconciler must re-register from `reminders` on launch.
+- A v2-format backup restores into v3 (status follows archived, hosts flagged, foreign_key_check empty): `test/backup_v2_restore_test.dart`.
+
+## Half-finished
+
+Nothing. `ImportWriter` needed no change (it upserts by named companion columns; new columns take their defaults).
+## P1-T05 Domain additions (tf_domain): done
+
+New pure-Dart files under `packages/tf_domain/lib/src/`, all exported from `tf_domain.dart`:
+`tasks/{smart_view,due_label,position,task_number,task_snapshot}.dart`,
+`recurrence/occurrence_projector.dart`, `reminders/reminder_planner.dart`,
+`search/search_source.dart`, `value_objects/local_moment.dart`.
+Tests: 377 total in tf_domain (new: smart_view, task_misc, occurrence_projector,
+reminder_planner, search_source), green under TZ=UTC, Asia/Karachi and
+Pacific/Kiritimati. Line coverage of the new files is 100%.
+
+How the other tasks consume it:
+- T02: map a task row to `TaskSnapshot`; `SmartView.x.rule` is data
+  (`dueAfterDays`, `dueOnOrBeforeDays`, `orScheduledToday`, `orUndatedNotInbox`,
+  `orSomedayFlag`, `orOnHold`, `excludeSomedayFlag`, `isInbox`) so the SQL
+  translation can be generated from it, and `rule.matches` is the oracle for
+  the fixture-matrix tests. `Position` is the gap allocator for `reorder`.
+- T19: `OccurrenceProjector.project(binding, template, from, to, overrides)`.
+- T20: `ReminderPlanner.plan(...)` returns `PlannedNotification` with a stable
+  31-bit `id`; `ReminderSpec`, `RecurrenceBinding` and `QuietHours` are the
+  input value types (tf_data maps rows to them).
+
+Not done / for the schema lane: `ReminderSpec` and `TaskSnapshot` are my
+guesses at the T01 row shapes; adjust the mapper, not the planner, if T01 differs.

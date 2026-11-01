@@ -247,3 +247,11 @@ Open items found while building T22:
 8. **Dialog title is Inter 16/600**, not Tinos (Tinos is for page titles). No icon in a tinted circle.
 9. **Known limit, not fixed**: `TfButton` is a fixed 40px tall, so at 2.0x text on a phone the label is tight inside it (no overflow).
 10. **Render helper**: headless Skia draws `BoxShadow` with a hard offset edge in the PNGs; unverified whether that is only the test renderer.
+## P1-T01 (schema v3)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T01 | `test/migration/migration_v1_to_v2_test.dart`, `test/generated/` | Extended the existing `test/migration_test.dart` and `test/generated_migrations/` | P0 already created the infrastructure with these names. Version numbers are +1 (v2 -> v3). |
+| T01 | `legacy_id` | Skipped | See DECISIONS T01-1. |
+| T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
+| T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |
