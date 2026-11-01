@@ -201,13 +201,10 @@ void main() {
       node.requestFocus();
       await tester.pump();
       expect(node.hasFocus, isFalse);
-      expect(
-        tester
-            .widget<Opacity>(find.descendant(
-                of: find.byType(TfChip), matching: find.byType(Opacity)))
-            .opacity,
-        0.4,
-      );
+      await tester.pumpAndSettle();
+      expect(_chipDecoration(tester).color, TfColorSet.light.surfaceSubtle);
+      expect(tester.widget<Text>(find.text('Today')).style!.color,
+          TfColorSet.light.textDisabled);
     });
 
     testWidgets('focus draws the ring', (tester) async {
@@ -313,6 +310,7 @@ void main() {
         };
         for (final tone in TfStatusTone.values) {
           expect(tone.color, Color(hex[tone]!));
+          final shown = tone.colorFor(entry.value);
           await tester.pumpWidget(tfHarness(
             TfStatusIndicator(tone: tone, label: 'Label'),
             brightness: entry.value,
@@ -322,7 +320,7 @@ void main() {
                   of: find.byType(TfStatusIndicator),
                   matching: find.byType(DecoratedBox)))
               .first;
-          expect((dot.decoration as BoxDecoration).color, tone.color);
+          expect((dot.decoration as BoxDecoration).color, shown);
           expect(find.text('Label'), findsOneWidget);
         }
         expect(TfStatusTone.values.length, 6);
@@ -391,7 +389,7 @@ void main() {
           ));
           final icon = tester.widget<Icon>(find.byType(Icon));
           expect(icon.icon, TfIcons.priority[level]);
-          expect(icon.color, level.color);
+          expect(icon.color, level.colorFor(entry.value));
           expect(icon.size, 16);
           expect(
               find.bySemanticsLabel('Priority: ${level.name}'), findsOneWidget);

@@ -326,7 +326,9 @@ void main() {
       await tester.tap(find.text('Board'));
       await tester.pump();
       expect(value, 'board');
+      // One tab stop, on the selected segment; arrows move focus.
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
       await tester.pump();
       expect(value, 'list');
@@ -514,7 +516,7 @@ void main() {
         ),
       ));
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();
       expect(index, 1);

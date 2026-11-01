@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
+import 'density_scope.dart';
 
 /// A snapshot of how the user is interacting with a control.
 @immutable
@@ -54,6 +55,8 @@ final class TfInteractive extends StatefulWidget {
     this.canRequestFocus = true,
     this.cursor,
     this.activateOnEnter = true,
+    this.skipTraversal = false,
+    this.expandHitArea = true,
     super.key,
   });
 
@@ -74,6 +77,14 @@ final class TfInteractive extends StatefulWidget {
 
   /// Checkboxes and toggles activate on Space only when this is false.
   final bool activateOnEnter;
+
+  /// Leaves this control out of Tab traversal while still allowing it to take
+  /// focus programmatically (roving focus: one tab stop per group).
+  final bool skipTraversal;
+
+  /// On touch platforms, grow the tappable area to 48x48 (section 14) without
+  /// changing how the child is drawn.
+  final bool expandHitArea;
 
   @override
   State<TfInteractive> createState() => _TfInteractiveState();
@@ -123,6 +134,25 @@ final class _TfInteractiveState extends State<TfInteractive> {
       focused: _node.hasFocus && !disabled,
       disabled: disabled,
     );
+    Widget content = Focus(
+      focusNode: _node,
+      canRequestFocus: widget.canRequestFocus && !disabled,
+      skipTraversal: widget.skipTraversal,
+      child: widget.builder(context, state),
+    );
+    if (widget.expandHitArea && tfIsTouchPlatform(context)) {
+      content = ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: TfTouchTarget.android,
+          minHeight: TfTouchTarget.android,
+        ),
+        child: Align(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: content,
+        ),
+      );
+    }
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
@@ -155,11 +185,7 @@ final class _TfInteractiveState extends State<TfInteractive> {
                 },
               ),
             },
-            child: Focus(
-              focusNode: _node,
-              canRequestFocus: widget.canRequestFocus && !disabled,
-              child: widget.builder(context, state),
-            ),
+            child: content,
           ),
         ),
       ),

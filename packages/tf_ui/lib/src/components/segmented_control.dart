@@ -3,6 +3,10 @@
 /// outside and `radius.sm` inside (nested radii); the selected segment gets
 /// the `color.primary` fill. When the segments do not fit the available width
 /// the control scrolls horizontally instead of overflowing (CI-INV C-05).
+///
+/// Keyboard: the control is one Tab stop (the selected segment). Left/Right,
+/// Home and End move focus (skipping disabled segments, wrapping); Enter or
+/// Space selects the focused segment.
 library;
 
 import 'package:flutter/material.dart';
@@ -10,6 +14,7 @@ import 'package:flutter/material.dart';
 import '../foundation/density_scope.dart';
 import '../foundation/disabled_reason.dart';
 import '../foundation/interactive.dart';
+import '../foundation/roving_focus.dart';
 import '../foundation/text_measure.dart';
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
@@ -33,7 +38,7 @@ final class TfSegment<T> {
 
 /// Two to seven mutually exclusive segments. A null [onChanged] disables the
 /// whole control.
-final class TfSegmentedControl<T> extends StatelessWidget {
+final class TfSegmentedControl<T> extends StatefulWidget {
   const TfSegmentedControl({
     required this.segments,
     required this.value,
@@ -51,64 +56,97 @@ final class TfSegmentedControl<T> extends StatelessWidget {
   static const double _segmentPadding = TfSpacing.s4;
 
   @override
+  State<TfSegmentedControl<T>> createState() => _TfSegmentedControlState<T>();
+}
+
+final class _TfSegmentedControlState<T> extends State<TfSegmentedControl<T>> {
+  final TfRovingFocus _roving = TfRovingFocus();
+
+  @override
+  void dispose() {
+    _roving.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final segments = widget.segments;
     final c = TfColorSet.of(context);
     final style = Theme.of(context).textTheme.labelMedium!;
     final outerHeight = tfIsTouchPlatform(context) ? TfSize.xl : 36.0;
-    // The 1px border sits inside the box, so it comes off the inner height.
-    final segmentHeight = outerHeight - _outerPadding * 2 - 2;
     final widths = [
       for (final s in segments)
-        tfMeasureTextWidth(context, s.label, style) + _segmentPadding * 2,
+        tfMeasureTextWidth(context, s.label, style) +
+            TfSegmentedControl._segmentPadding * 2,
     ];
     final natural = widths.fold<double>(0, (a, b) => a + b);
+    bool enabled(int i) => widget.onChanged != null && segments[i].enabled;
+    final selected = segments.indexWhere((s) => s.value == widget.value);
+    final tabStop = _roving.tabStop(
+      count: segments.length,
+      preferred: selected,
+      enabled: enabled,
+    );
 
     Widget segment(int i, {required bool fill}) {
       final s = segments[i];
       final tile = _Segment<T>(
         segment: s,
-        selected: s.value == value,
-        enabled: onChanged != null && s.enabled,
-        height: segmentHeight,
-        onSelected: () => onChanged?.call(s.value),
+        selected: i == selected,
+        enabled: enabled(i),
+        height: outerHeight,
+        focusNode: _roving.node(i),
+        tabStop: i == tabStop,
+        onSelected: () => widget.onChanged?.call(s.value),
       );
       return fill ? Expanded(flex: widths[i].round(), child: tile) : tile;
     }
 
     return Semantics(
       container: true,
-      label: semanticLabel,
-      child: Container(
-        height: outerHeight,
-        padding: const EdgeInsets.all(_outerPadding),
-        decoration: BoxDecoration(
-          color: c.surfaceSubtle,
-          borderRadius: BorderRadius.circular(TfRadius.md),
-          border: Border.all(color: c.borderDivider),
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            // The container's padding and border are already removed here.
-            if (natural <= constraints.maxWidth) {
-              return Row(
-                children: [
-                  for (var i = 0; i < segments.length; i++)
-                    segment(i, fill: true)
-                ],
+      label: widget.semanticLabel,
+      child: Focus(
+        canRequestFocus: false,
+        onKeyEvent: (node, event) =>
+            _roving.onKey(event, count: segments.length, enabled: enabled),
+        child: Container(
+          height: outerHeight,
+          // Horizontal padding only: each segment's hit area runs the full
+          // height of the control. The border is painted over, not inset.
+          padding: const EdgeInsets.symmetric(
+            horizontal: TfSegmentedControl._outerPadding,
+          ),
+          decoration: BoxDecoration(
+            color: c.surfaceSubtle,
+            borderRadius: BorderRadius.circular(TfRadius.md),
+          ),
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(TfRadius.md),
+            border: Border.all(color: c.borderDivider),
+          ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              if (natural <= constraints.maxWidth) {
+                return Row(
+                  children: [
+                    for (var i = 0; i < segments.length; i++)
+                      segment(i, fill: true),
+                  ],
+                );
+              }
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < segments.length; i++)
+                      segment(i, fill: false),
+                  ],
+                ),
               );
-            }
-            return SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              clipBehavior: Clip.none,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < segments.length; i++)
-                    segment(i, fill: false)
-                ],
-              ),
-            );
-          },
+            },
+          ),
         ),
       ),
     );
@@ -121,6 +159,8 @@ final class _Segment<T> extends StatelessWidget {
     required this.selected,
     required this.enabled,
     required this.height,
+    required this.focusNode,
+    required this.tabStop,
     required this.onSelected,
   });
 
@@ -128,6 +168,8 @@ final class _Segment<T> extends StatelessWidget {
   final bool selected;
   final bool enabled;
   final double height;
+  final FocusNode focusNode;
+  final bool tabStop;
   final VoidCallback onSelected;
 
   @override
@@ -145,6 +187,9 @@ final class _Segment<T> extends StatelessWidget {
         inMutuallyExclusiveGroup: true,
         enabled: enabled,
         child: TfInteractive(
+          focusNode: focusNode,
+          skipTraversal: !tabStop,
+          expandHitArea: false,
           onActivate: enabled ? onSelected : null,
           builder: (context, state) {
             final fill = selected
@@ -159,25 +204,34 @@ final class _Segment<T> extends StatelessWidget {
                 : selected
                     ? c.onPrimary
                     : c.textPrimary;
-            return AnimatedContainer(
-              duration: motion.fast,
-              curve: motion.standard,
+            // The tile is the full control height (the hit area); the
+            // visible segment sits inside it with the outer padding.
+            return SizedBox(
               height: height,
-              padding: const EdgeInsets.symmetric(
-                horizontal: TfSegmentedControl._segmentPadding,
-              ),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: fill,
-                borderRadius: BorderRadius.circular(TfRadius.sm),
-                boxShadow: tfFocusRing(c, focused: state.focused),
-              ),
-              child: Text(
-                segment.label,
-                maxLines: 1,
-                softWrap: false,
-                overflow: TextOverflow.ellipsis,
-                style: text.copyWith(color: label),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: TfSegmentedControl._outerPadding,
+                ),
+                child: AnimatedContainer(
+                  duration: motion.fast,
+                  curve: motion.standard,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: TfSegmentedControl._segmentPadding,
+                  ),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: fill,
+                    borderRadius: BorderRadius.circular(TfRadius.sm),
+                    boxShadow: tfFocusRing(c, focused: state.focused),
+                  ),
+                  child: Text(
+                    segment.label,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.copyWith(color: label),
+                  ),
+                ),
               ),
             );
           },

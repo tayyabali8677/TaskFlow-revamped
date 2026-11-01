@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../foundation/density_scope.dart';
+import '../foundation/disabled_reason.dart';
 import '../foundation/interactive.dart';
 import '../foundation/text_measure.dart';
 import '../tokens/colors.dart';
@@ -27,6 +29,7 @@ final class TfChip extends StatelessWidget {
     this.maxWidth = _defaultMaxWidth,
     super.key,
   })  : _kind = _TfChipKind.static,
+        disabledReason = null,
         selected = false,
         onSelectedChanged = null,
         onRemove = null,
@@ -42,6 +45,7 @@ final class TfChip extends StatelessWidget {
     this.color,
     this.maxWidth = _defaultMaxWidth,
     this.focusNode,
+    this.disabledReason,
     super.key,
   })  : _kind = _TfChipKind.selectable,
         onRemove = null,
@@ -58,6 +62,7 @@ final class TfChip extends StatelessWidget {
     this.color,
     this.maxWidth = _defaultMaxWidth,
     this.focusNode,
+    this.disabledReason,
     super.key,
   })  : _kind = _TfChipKind.removable,
         selected = false,
@@ -70,6 +75,7 @@ final class TfChip extends StatelessWidget {
     required this.onAdd,
     this.maxWidth = _defaultMaxWidth,
     this.focusNode,
+    this.disabledReason,
     super.key,
   })  : _kind = _TfChipKind.add,
         color = null,
@@ -92,6 +98,9 @@ final class TfChip extends StatelessWidget {
   final double maxWidth;
   final FocusNode? focusNode;
 
+  /// Why the chip is disabled: tooltip on desktop, semantics hint.
+  final String? disabledReason;
+
   @override
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
@@ -104,6 +113,8 @@ final class TfChip extends StatelessWidget {
     if (_kind == _TfChipKind.add) chrome += TfIcons.inline + TfSpacing.s3;
     final room = (maxWidth - chrome).clamp(0.0, double.infinity);
     final truncated = tfMeasureTextWidth(context, label, style) > room;
+
+    final touch = tfIsTouchPlatform(context);
 
     Widget content(TfInteractionState state) {
       final enabled = !state.disabled;
@@ -133,7 +144,11 @@ final class TfChip extends StatelessWidget {
           ),
           if (_kind == _TfChipKind.removable) ...[
             const SizedBox(width: TfSpacing.s3),
-            _RemoveButton(label: removeLabel!, onRemove: onRemove),
+            if (touch)
+              // The icon and its 48x48 hit area are drawn by the overlay.
+              const SizedBox(width: TfIcons.inline)
+            else
+              _RemoveButton(label: removeLabel!, onRemove: onRemove),
           ],
         ],
       );
@@ -142,7 +157,9 @@ final class TfChip extends StatelessWidget {
     Widget frame(TfInteractionState state, {required bool interactive}) {
       final motion = TfMotion.of(context);
       final Color fill;
-      if (selected) {
+      if (state.disabled && interactive) {
+        fill = c.surfaceSubtle;
+      } else if (selected) {
         fill = c.primary.withValues(alpha: 0.12);
       } else if (color != null) {
         fill = color!.withValues(alpha: state.hovered ? 0.24 : 0.16);
@@ -174,8 +191,7 @@ final class TfChip extends StatelessWidget {
             : null,
         child: content(state),
       );
-      return Opacity(
-          opacity: state.disabled && interactive ? 0.4 : 1, child: box);
+      return box;
     }
 
     Widget chip;
@@ -206,13 +222,46 @@ final class TfChip extends StatelessWidget {
           ),
         );
       case _TfChipKind.removable:
-        chip = _RemovableFocus(
+        final removable = _RemovableFocus(
           focusNode: focusNode,
           onRemove: onRemove,
           builder: (state) => frame(state, interactive: true),
         );
+        chip = touch
+            ? ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: TfTouchTarget.android,
+                ),
+                child: Stack(
+                  alignment: Alignment.centerLeft,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: TfSpacing.s2),
+                      child: removable,
+                    ),
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: TfTouchTarget.android,
+                      child: _RemoveButton(
+                        label: removeLabel!,
+                        onRemove: onRemove,
+                        expand: true,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : removable;
     }
-    return truncated ? TfTooltip(message: label, child: chip) : chip;
+    if (truncated) chip = TfTooltip(message: label, child: chip);
+    return tfDisabledReason(
+      disabled: _kind != _TfChipKind.static &&
+          (onSelectedChanged == null && onRemove == null && onAdd == null),
+      reason: disabledReason,
+      child: chip,
+    );
   }
 }
 
@@ -287,10 +336,23 @@ final class _RemovableFocusState extends State<_RemovableFocus> {
 }
 
 final class _RemoveButton extends StatelessWidget {
-  const _RemoveButton({required this.label, required this.onRemove});
+  const _RemoveButton({
+    required this.label,
+    required this.onRemove,
+    this.expand = false,
+  });
 
   final String label;
   final VoidCallback? onRemove;
+
+  /// Fill the 48x48 area it is given (touch platforms).
+  final bool expand;
+
+  Widget icon(TfColorSet c) => Icon(
+        Symbols.close,
+        size: TfIcons.inline,
+        color: onRemove == null ? c.textDisabled : c.textMuted,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -309,7 +371,7 @@ final class _RemoveButton extends StatelessWidget {
           cursor: onRemove == null
               ? SystemMouseCursors.basic
               : SystemMouseCursors.click,
-          child: Icon(Symbols.close, size: TfIcons.inline, color: c.textMuted),
+          child: expand ? Center(child: icon(c)) : icon(c),
         ),
       ),
     );

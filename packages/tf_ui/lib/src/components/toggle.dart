@@ -74,7 +74,7 @@ final class TfToggleState extends State<TfToggle> {
     final on = _requested ?? widget.value;
     const trackHeight = 24.0;
     const trackWidth = 40.0;
-    const thumb = 18.0;
+    const thumb = 16.0; // 4px grid: 4px inset in a 24px track
 
     return tfDisabledReason(
       disabled: disabled,
@@ -87,17 +87,16 @@ final class TfToggleState extends State<TfToggle> {
           activateOnEnter: false,
           onActivate: disabled ? null : _toggle,
           builder: (context, state) {
-            final trackColor = on
-                ? c.primary
-                : state.hovered
-                    ? c.borderStrong
-                    : c.borderInteractive;
+            final trackColor = disabled
+                ? (on ? c.textDisabled : c.borderDivider)
+                : on
+                    ? c.primary
+                    : state.hovered
+                        ? c.borderStrong
+                        : c.borderInteractive;
             return Opacity(
-              opacity: disabled
-                  ? 0.4
-                  : isPending
-                      ? 0.6
-                      : 1,
+              // Pending is a transient state, not a disabled one.
+              opacity: isPending ? 0.6 : 1,
               child: TfSelectionRow(
                 label: widget.label,
                 disabled: disabled,

@@ -36,11 +36,12 @@ final class TfStatusIndicator extends StatelessWidget {
   /// Use the tone's glyph instead of a dot, so colour is not the only signal.
   final bool showGlyph;
 
-  Color get color => customColor ?? tone!.color;
+  Color colorIn(Brightness b) => customColor ?? tone!.colorFor(b);
 
   @override
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
+    final color = colorIn(c.brightness);
     final Widget mark = showGlyph && tone != null
         ? Icon(
             TfIcons.status[tone]!,

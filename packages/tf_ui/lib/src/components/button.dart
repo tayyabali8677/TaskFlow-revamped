@@ -87,6 +87,18 @@ final class TfButtonState extends State<TfButton> {
   ) {
     final pressed = s.pressed;
     final hovered = s.hovered;
+    if (s.disabled) {
+      // Token colours only; the control is not also dimmed with opacity.
+      return (
+        fill: widget._variant == _TfButtonVariant.tertiary
+            ? Colors.transparent
+            : c.surfaceSubtle,
+        border: widget._variant == _TfButtonVariant.secondary
+            ? c.borderDivider
+            : null,
+        label: c.textDisabled,
+      );
+    }
     switch (widget._variant) {
       case _TfButtonVariant.primary:
         final fill = pressed
@@ -110,12 +122,14 @@ final class TfButtonState extends State<TfButton> {
                 : Colors.transparent;
         return (fill: fill, border: null, label: c.textPrimary);
       case _TfButtonVariant.destructive:
+        // Opaque, so the label contrast is exact: hover and pressed step
+        // toward the text colour, which always increases it.
         final fill = pressed
-            ? c.dangerText.withValues(alpha: 0.85)
+            ? Color.lerp(c.dangerText, c.textPrimary, 0.16)!
             : hovered
-                ? c.dangerText.withValues(alpha: 0.92)
+                ? Color.lerp(c.dangerText, c.textPrimary, 0.08)!
                 : c.dangerText;
-        return (fill: fill, border: null, label: Colors.white);
+        return (fill: fill, border: null, label: c.onDanger);
     }
   }
 
@@ -136,31 +150,26 @@ final class TfButtonState extends State<TfButton> {
           cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
           builder: (context, state) {
             final palette = _colorsFor(tokens, state);
-            return AnimatedOpacity(
-              opacity: _disabled ? 0.4 : 1.0,
+            return AnimatedContainer(
               duration: motion.fast,
               curve: motion.standard,
-              child: AnimatedContainer(
-                duration: motion.fast,
-                curve: motion.standard,
-                height: TfSize.l,
-                padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: palette.fill,
-                  borderRadius: BorderRadius.circular(TfRadius.md),
-                  border: palette.border != null
-                      ? Border.all(color: palette.border!)
-                      : null,
-                  boxShadow: tfFocusRing(tokens, focused: state.focused),
-                ),
-                child: Text(
-                  widget.label,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelMedium
-                      ?.copyWith(color: palette.label),
-                ),
+              height: TfSize.l,
+              padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: palette.fill,
+                borderRadius: BorderRadius.circular(TfRadius.md),
+                border: palette.border != null
+                    ? Border.all(color: palette.border!)
+                    : null,
+                boxShadow: tfFocusRing(tokens, focused: state.focused),
+              ),
+              child: Text(
+                widget.label,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelMedium
+                    ?.copyWith(color: palette.label),
               ),
             );
           },

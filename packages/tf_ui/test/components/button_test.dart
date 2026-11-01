@@ -23,7 +23,12 @@ void main() {
       await tester.pumpWidget(_wrap(
         TfButton.primary(label: 'Create Task', onPressed: () {}),
       ));
-      final size = tester.getSize(find.byType(TfButton));
+      // The visual box; the hit area on Android is larger (accessibility_test).
+      final size = tester.getSize(find
+          .descendant(
+              of: find.byType(TfButton),
+              matching: find.byType(AnimatedContainer))
+          .first);
       expect(size.height, TfSize.l);
     });
 

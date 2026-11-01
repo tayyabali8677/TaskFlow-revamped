@@ -66,15 +66,13 @@ void main() {
           await pump(
               const TfCheckbox(value: false, onChanged: null, label: 'A'));
           await tester.pumpAndSettle();
+          expect(_decoration(tester, find.byType(TfCheckbox)).color,
+              c.surfaceSubtle);
           expect(
-            tester
-                .widget<Opacity>(find
-                    .descendant(
-                        of: find.byType(TfCheckbox),
-                        matching: find.byType(Opacity))
-                    .first)
-                .opacity,
-            0.4,
+            (_decoration(tester, find.byType(TfCheckbox)).border! as Border)
+                .top
+                .color,
+            c.borderDivider,
           );
         });
 
@@ -248,9 +246,9 @@ void main() {
       await tester.tap(find.text('Work'));
       await tester.pump();
       expect(value, 'b');
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab); // focus first
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab); // selected radio
       await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp); // moves + selects
       await tester.pump();
       expect(value, 'a');
     });
@@ -281,11 +279,12 @@ void main() {
 
     testWidgets('whole-group disabled disables every radio', (tester) async {
       await tester.pumpWidget(group(value: 'a', onChanged: null));
-      final opacities = tester.widgetList<Opacity>(find.descendant(
+      final labels = tester.widgetList<Text>(find.descendant(
         of: find.byType(TfRadioGroup<String>),
-        matching: find.byType(Opacity),
+        matching: find.byType(Text),
       ));
-      expect(opacities.map((o) => o.opacity), everyElement(0.4));
+      expect(labels.map((t) => t.style!.color),
+          everyElement(TfColorSet.light.textDisabled));
     });
 
     testWidgets('semantics: checked and in a mutually exclusive group',
@@ -351,15 +350,9 @@ void main() {
         await tester.pumpAndSettle();
         expect(_decoration(tester, find.byType(TfToggle)).color, c.primary);
         await pump(true, enabled: false);
+        await tester.pumpAndSettle();
         expect(
-          tester
-              .widget<Opacity>(find
-                  .descendant(
-                      of: find.byType(TfToggle), matching: find.byType(Opacity))
-                  .first)
-              .opacity,
-          0.4,
-        );
+            _decoration(tester, find.byType(TfToggle)).color, c.textDisabled);
       });
     }
 

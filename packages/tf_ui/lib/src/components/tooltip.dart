@@ -7,6 +7,8 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart'
+    show HardwareKeyboard, KeyDownEvent, LogicalKeyboardKey;
 
 import '../foundation/density_scope.dart';
 import '../tokens/colors.dart';
@@ -40,17 +42,31 @@ final class _TfTooltipState extends State<TfTooltip> {
   static const Duration _touchVisible = Duration(seconds: 3);
 
   void _show() {
-    if (!_controller.isShowing) _controller.show();
+    if (_controller.isShowing) return;
+    _controller.show();
+    HardwareKeyboard.instance.addHandler(_onKey);
   }
 
   void _hide() {
     _autoHide?.cancel();
     _autoHide = null;
+    HardwareKeyboard.instance.removeHandler(_onKey);
     if (_controller.isShowing) _controller.hide();
+  }
+
+  /// Escape dismisses a visible tooltip (WCAG 1.4.13); the key still reaches
+  /// whatever has focus.
+  bool _onKey(KeyEvent event) {
+    if (event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.escape) {
+      _hide();
+    }
+    return false;
   }
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
     _autoHide?.cancel();
     super.dispose();
   }

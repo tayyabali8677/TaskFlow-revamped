@@ -65,43 +65,44 @@ final class TfCheckbox extends StatelessWidget {
           activateOnEnter: false,
           onActivate: disabled ? null : () => onChanged!(_next),
           builder: (context, state) {
-            final border = error
-                ? c.dangerText
-                : on
-                    ? c.primary
-                    : state.hovered
-                        ? c.borderStrong
-                        : c.borderInteractive;
-            return Opacity(
-              opacity: disabled ? 0.4 : 1,
-              child: TfSelectionRow(
-                label: label,
-                disabled: disabled,
-                control: AnimatedContainer(
-                  duration: motion.fast,
-                  curve: motion.standard,
-                  width: 20,
-                  height: 20,
-                  decoration: BoxDecoration(
-                    color: on
+            final border = disabled
+                ? c.borderDivider
+                : error
+                    ? c.dangerText
+                    : on
                         ? c.primary
                         : state.hovered
-                            ? c.surfaceSubtle
-                            : c.surface,
-                    borderRadius: BorderRadius.circular(TfRadius.sm),
-                    border: Border.all(color: border),
-                    boxShadow: tfFocusRing(c, focused: state.focused),
-                  ),
-                  child: AnimatedOpacity(
-                    opacity: on ? 1 : 0,
-                    duration: motion.fast,
-                    curve: motion.standard,
-                    child: Icon(
-                      value == null ? Symbols.remove : Symbols.check,
-                      size: 16,
-                      weight: 600,
-                      color: c.onPrimary,
-                    ),
+                            ? c.borderStrong
+                            : c.borderInteractive;
+            return TfSelectionRow(
+              label: label,
+              disabled: disabled,
+              control: AnimatedContainer(
+                duration: motion.fast,
+                curve: motion.standard,
+                width: 20,
+                height: 20,
+                decoration: BoxDecoration(
+                  color: disabled
+                      ? c.surfaceSubtle
+                      : on
+                          ? c.primary
+                          : state.hovered
+                              ? c.surfaceSubtle
+                              : c.surface,
+                  borderRadius: BorderRadius.circular(TfRadius.sm),
+                  border: Border.all(color: border),
+                  boxShadow: tfFocusRing(c, focused: state.focused),
+                ),
+                child: AnimatedOpacity(
+                  opacity: on ? 1 : 0,
+                  duration: motion.fast,
+                  curve: motion.standard,
+                  child: Icon(
+                    value == null ? Symbols.remove : Symbols.check,
+                    size: 16,
+                    weight: 600,
+                    color: disabled ? c.textDisabled : c.onPrimary,
                   ),
                 ),
               ),

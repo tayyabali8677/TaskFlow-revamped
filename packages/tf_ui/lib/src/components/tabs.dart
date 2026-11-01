@@ -8,8 +8,10 @@ import 'dart:ui' show SemanticsRole;
 
 import 'package:flutter/material.dart';
 
+import '../foundation/density_scope.dart';
 import '../foundation/disabled_reason.dart';
 import '../foundation/interactive.dart';
+import '../foundation/roving_focus.dart';
 import '../foundation/text_measure.dart';
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
@@ -31,7 +33,11 @@ final class TfTab {
   final String? disabledReason;
 }
 
-final class TfTabs extends StatelessWidget {
+/// Keyboard: the tab bar is one Tab stop (the selected tab). Left/Right,
+/// Home and End move focus (skipping disabled tabs, wrapping); Enter or Space
+/// activates the focused tab, so focus and selection are separate (manual
+/// activation).
+final class TfTabs extends StatefulWidget {
   const TfTabs({
     required this.tabs,
     required this.selectedIndex,
@@ -47,11 +53,26 @@ final class TfTabs extends StatelessWidget {
   final ValueChanged<int>? onChanged;
   final String? semanticLabel;
 
-  static const double _height = TfSize.l;
+  @override
+  State<TfTabs> createState() => _TfTabsState();
+}
+
+final class _TfTabsState extends State<TfTabs> {
+  final TfRovingFocus _roving = TfRovingFocus();
+
   static const double _indicator = 2;
 
   @override
+  void dispose() {
+    _roving.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final tabs = widget.tabs;
+    final selectedIndex = widget.selectedIndex;
+    final onChanged = widget.onChanged;
     final c = TfColorSet.of(context);
     final motion = TfMotion.of(context);
     final text = Theme.of(context).textTheme.labelMedium!;
@@ -65,6 +86,19 @@ final class TfTabs extends StatelessWidget {
             TfSpacing.s5 * 2,
     ];
     final total = widths.fold<double>(0, (a, b) => a + b);
+    // 40px on desktop, 48 on touch, and never shorter than the scaled label
+    // plus 8px above and below, so large text is not clipped.
+    final scaled = MediaQuery.textScalerOf(context).scale(text.fontSize ?? 14);
+    final minForText =
+        (scaled * (text.height ?? 1)).ceilToDouble() + 2 * TfSpacing.s3;
+    final base = tfIsTouchPlatform(context) ? TfSize.xl : TfSize.l;
+    final height = minForText > base ? minForText : base;
+    bool enabled(int i) => onChanged != null && tabs[i].enabled;
+    final tabStop = _roving.tabStop(
+      count: tabs.length,
+      preferred: selectedIndex,
+      enabled: enabled,
+    );
     final left = [
       for (var i = 0; i < tabs.length; i++)
         widths.take(i).fold<double>(0, (a, b) => a + b),
@@ -72,45 +106,52 @@ final class TfTabs extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: semanticLabel,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: c.borderDivider)),
-        ),
-        child: SizedBox(
-          height: _height,
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: SizedBox(
-              width: total,
-              height: _height,
-              child: Stack(
-                children: [
-                  for (var i = 0; i < tabs.length; i++)
-                    Positioned(
-                      left: left[i],
-                      top: 0,
-                      width: widths[i],
-                      height: _height,
-                      child: _Tab(
-                        tab: tabs[i],
-                        selected: i == selectedIndex,
-                        enabled: onChanged != null && tabs[i].enabled,
-                        onSelected: () => onChanged?.call(i),
+      label: widget.semanticLabel,
+      child: Focus(
+        canRequestFocus: false,
+        onKeyEvent: (node, event) =>
+            _roving.onKey(event, count: tabs.length, enabled: enabled),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: c.borderDivider)),
+          ),
+          child: SizedBox(
+            height: height,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: SizedBox(
+                width: total,
+                height: height,
+                child: Stack(
+                  children: [
+                    for (var i = 0; i < tabs.length; i++)
+                      Positioned(
+                        left: left[i],
+                        top: 0,
+                        width: widths[i],
+                        height: height,
+                        child: _Tab(
+                          tab: tabs[i],
+                          selected: i == selectedIndex,
+                          enabled: enabled(i),
+                          focusNode: _roving.node(i),
+                          tabStop: i == tabStop,
+                          onSelected: () => onChanged?.call(i),
+                        ),
                       ),
-                    ),
-                  if (selectedIndex >= 0 && selectedIndex < tabs.length)
-                    AnimatedPositioned(
-                      key: const ValueKey('tf-tab-indicator'),
-                      duration: motion.base,
-                      curve: motion.standard,
-                      left: left[selectedIndex],
-                      width: widths[selectedIndex],
-                      bottom: 0,
-                      height: _indicator,
-                      child: ColoredBox(color: c.primary),
-                    ),
-                ],
+                    if (selectedIndex >= 0 && selectedIndex < tabs.length)
+                      AnimatedPositioned(
+                        key: const ValueKey('tf-tab-indicator'),
+                        duration: motion.base,
+                        curve: motion.standard,
+                        left: left[selectedIndex],
+                        width: widths[selectedIndex],
+                        bottom: 0,
+                        height: _indicator,
+                        child: ColoredBox(color: c.primary),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -125,9 +166,13 @@ final class _Tab extends StatelessWidget {
     required this.tab,
     required this.selected,
     required this.enabled,
+    required this.focusNode,
+    required this.tabStop,
     required this.onSelected,
   });
 
+  final FocusNode focusNode;
+  final bool tabStop;
   final TfTab tab;
   final bool selected;
   final bool enabled;
@@ -147,6 +192,9 @@ final class _Tab extends StatelessWidget {
         selected: selected,
         enabled: enabled,
         child: TfInteractive(
+          focusNode: focusNode,
+          skipTraversal: !tabStop,
+          expandHitArea: false,
           onActivate: enabled ? onSelected : null,
           builder: (context, state) {
             final color = !enabled
