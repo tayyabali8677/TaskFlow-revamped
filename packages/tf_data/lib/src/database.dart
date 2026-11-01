@@ -57,23 +57,31 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           }
         },
         onUpgrade: (m, from, to) async {
-          // One step per version, forever (A section 1.2): a user on v1 runs
-          // exactly the steps between their version and the current one.
-          // `to >= N` lets a migration test stop at an intermediate version
-          // (`migrateAndValidate(db, 2)`) and see exactly that step's result.
-          if (from < 2 && to >= 2) {
-            await m.createTable(importRuns);
-            // Frozen v2 DDL, NOT `m.createTable(importRecords)`: that emits
-            // today's definition, which has later columns, and a v1 database
-            // would then fail the v2 -> v3 step with a duplicate column.
-            await customStatement(_importRecordsV2Ddl);
-            for (final statement in _importLedgerIndexStatements) {
-              await customStatement(statement);
+          // ATOMIC. Drift does not wrap onUpgrade in a transaction and only
+          // writes `user_version` after it returns, so without this a crash,
+          // kill or full disk half-way leaves the earlier ALTERs committed
+          // with the old version number, and every later launch fails with
+          // "duplicate column" (a bricked app). SQLite DDL is transactional,
+          // so one transaction around every step rolls it all back instead.
+          await transaction(() async {
+            // One step per version, forever (A section 1.2): a user on v1 runs
+            // exactly the steps between their version and the current one.
+            // `to >= N` lets a migration test stop at an intermediate version
+            // (`migrateAndValidate(db, 2)`) and see exactly that step's result.
+            if (from < 2 && to >= 2) {
+              await m.createTable(importRuns);
+              // Frozen v2 DDL, NOT `m.createTable(importRecords)`: that emits
+              // today's definition, which has later columns, and a v1 database
+              // would then fail the v2 -> v3 step with a duplicate column.
+              await customStatement(_importRecordsV2Ddl);
+              for (final statement in _importLedgerIndexStatements) {
+                await customStatement(statement);
+              }
             }
-          }
-          if (from < 3 && to >= 3) {
-            await _migrateV2ToV3(m);
-          }
+            if (from < 3 && to >= 3) {
+              await _migrateV2ToV3(m);
+            }
+          });
         },
         beforeOpen: (details) async {
           // ── The pragma the whole design rests on ──────────────────────────
@@ -141,6 +149,15 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     // and `archived` already agree by definition of the mirror).
     await customStatement(
       "UPDATE projects SET status = 'archived' WHERE archived = 1",
+    );
+    // Recurring-template hosts the P0 importer already created: the ledger
+    // records them under `recurringTasks.host`. Only the importer ever made
+    // such rows, so this is exact (never "has a rule").
+    await customStatement(
+      'UPDATE tasks SET is_template = 1 WHERE id IN ('
+      'SELECT target_id FROM import_records '
+      "WHERE legacy_collection = 'recurringTasks.host' "
+      "AND target_table = 'tasks')",
     );
     await customStatement(
       'UPDATE import_records SET mapping_version = COALESCE('

@@ -8,10 +8,13 @@
 library;
 
 import 'package:drift/drift.dart' hide isNull;
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
+import 'package:sqlite3/sqlite3.dart' show sqlite3;
 import 'package:test/test.dart';
 
 import 'generated_migrations/schema.dart';
@@ -284,6 +287,20 @@ void main() {
           "VALUES ('tasks', '$id', 'tasks', 't1', 'h', 'hlc', 'run1')",
         );
       }
+      // An imported recurring-template host (P0 ledger).
+      await put('tasks', {
+        'id': 'host1',
+        'task_number': 'A-3',
+        'title': 'Template host',
+        'status': TaskStatus.values.first.dbValue,
+        'priority': Priority.values.first.dbValue,
+      });
+      await oldDb.customInsert(
+        'INSERT INTO import_records (legacy_collection, legacy_id, '
+        'target_table, target_id, content_hash, target_hlc, run_id) '
+        "VALUES ('recurringTasks.host', 'h', 'tasks', 'host1', 'h', 'hlc', "
+        "'run1')",
+      );
       // A record whose run is gone must still migrate (defaults to 0).
       await oldDb.customInsert(
         'INSERT INTO import_records (legacy_collection, legacy_id, '
@@ -337,6 +354,8 @@ void main() {
       expect(task['category'], isNull);
       expect(task['legacy_json'], isNull);
       expect(row('tasks', 't2')['is_template'], 0);
+      expect(row('tasks', 'host1')['is_template'], 1,
+          reason: 'ledger-recorded template hosts are flagged');
 
       expect(row('projects', 'p1')['status'], 'active');
       expect(row('projects', 'p2')['status'], 'archived',
@@ -350,7 +369,7 @@ void main() {
         for (final r in after['import_records']!)
           r['legacy_id']: r['mapping_version'],
       };
-      expect(versions, {'x1': 7, 'x2': 7, 'orphan': 0});
+      expect(versions, {'x1': 7, 'x2': 7, 'orphan': 0, 'h': 7});
 
       expect(await db.foreignKeyViolations(), isEmpty);
       expect(await db.foreignKeysEnabled(), isTrue);
@@ -424,12 +443,127 @@ void main() {
           ]));
     });
 
+    test('fresh and upgraded have identical columns, FKs and objects',
+        () async {
+      // table_xinfo (name, type, notnull, default, pk, hidden) for every
+      // table, every foreign key, and the set of tables/views/triggers. The
+      // upgraded base is built from the v2 dump, which does not carry the v2
+      // custom-statement indexes, so indexes are compared in the test above
+      // (v3-owned ones) and here only as "upgraded is a subset of fresh".
+      final schema = await verifier.schemaAt(2);
+      final upgraded = TaskFlowDatabase(schema.newConnection());
+      addTearDown(upgraded.close);
+      await verifier.migrateAndValidate(upgraded, 3);
+      final fresh = TaskFlowDatabase(NativeDatabase.memory());
+      addTearDown(fresh.close);
+      await fresh.customSelect('SELECT 1').get();
+
+      Future<Object> shape(TaskFlowDatabase db) async {
+        final objs = await db
+            .customSelect(
+              "SELECT type, name FROM sqlite_master WHERE type != 'index' "
+              "AND name NOT LIKE 'sqlite_%' ORDER BY type, name",
+            )
+            .get();
+        final out = <String, Object>{
+          'objects': [
+            for (final o in objs) '${o.data['type']}:${o.data['name']}'
+          ],
+        };
+        for (final o in objs.where((o) => o.data['type'] == 'table')) {
+          final t = o.data['name']! as String;
+          final cols = await db.customSelect('PRAGMA table_xinfo($t)').get();
+          final fks =
+              await db.customSelect('PRAGMA foreign_key_list($t)').get();
+          out['$t.cols'] = [
+            for (final c in cols)
+              [
+                for (final k in [
+                  'name',
+                  'type',
+                  'notnull',
+                  'dflt_value',
+                  'pk',
+                  'hidden'
+                ])
+                  c.data[k],
+              ].join('|'),
+          ]..sort();
+          out['$t.fks'] = [
+            for (final f in fks)
+              '${f.data['from']}>${f.data['table']}.${f.data['to']}'
+                  ' del=${f.data['on_delete']}',
+          ]..sort();
+        }
+        return out;
+      }
+
+      expect(await shape(upgraded), await shape(fresh));
+    });
+
     test('a v1 database walks both steps', () async {
       final schema = await verifier.schemaAt(1);
       final db = TaskFlowDatabase(schema.newConnection());
       addTearDown(db.close);
       await verifier.migrateAndValidate(db, 3);
       expect(await db.foreignKeyViolations(), isEmpty);
+    });
+  });
+
+  group('upgrade is atomic', () {
+    test('a failure mid-upgrade rolls everything back and a retry succeeds',
+        () async {
+      final dir = Directory.systemTemp.createTempSync('tf_migration_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = File('${dir.path}/db.sqlite');
+
+      // A real v2 database on disk.
+      final old = v2.DatabaseAtV2(NativeDatabase(file));
+      await old.customSelect('SELECT 1').get();
+      // Sabotage: a column the v3 step will try to add, so it fails AFTER the
+      // earlier addColumns (areas, projects, ...) have run.
+      await old.customStatement(
+        'ALTER TABLE tasks ADD COLUMN is_template INTEGER',
+      );
+      await old.close();
+
+      Future<List<String>> columns(String table) async {
+        final raw = sqlite3.open(file.path);
+        final cols = [
+          for (final r in raw.select('PRAGMA table_xinfo($table)'))
+            r['name'] as String,
+          'v=${raw.select('PRAGMA user_version').first.values.first}',
+        ];
+        raw.dispose();
+        return cols;
+      }
+
+      final before = {
+        for (final t in ['areas', 'projects', 'tasks']) t: await columns(t),
+      };
+      expect(before['areas'], isNot(contains('description')));
+
+      final failing = TaskFlowDatabase(NativeDatabase(file));
+      await expectLater(
+        failing.customSelect('SELECT 1').get(),
+        throwsA(anything),
+      );
+      await failing.close();
+
+      for (final t in before.keys) {
+        expect(await columns(t), before[t], reason: '$t changed after failure');
+      }
+
+      // Remove the sabotage; the retry must now succeed from a clean v2.
+      final fix = sqlite3.open(file.path);
+      fix.execute('ALTER TABLE tasks DROP COLUMN is_template');
+      fix.dispose();
+
+      final retry = TaskFlowDatabase(NativeDatabase(file));
+      addTearDown(retry.close);
+      await retry.customSelect('SELECT 1').get();
+      expect(await columns('areas'), contains('description'));
+      expect(await retry.foreignKeyViolations(), isEmpty);
     });
   });
 }

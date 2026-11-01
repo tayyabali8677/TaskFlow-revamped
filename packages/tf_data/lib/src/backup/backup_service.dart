@@ -48,7 +48,7 @@ final Map<int, BackupTableMigration> backupMigrations = {
     tables.putIfAbsent('import_records', () => []);
   },
   // v2 -> v3: new columns take the defaults the SQL migration gives existing
-  // rows, and the two new tables are empty. Keep in step with
+  // rows, and `reminders` is empty (`reminder_registrations` is never backed up). Keep in step with
   // `TaskFlowDatabase._migrateV2ToV3`.
   2: (tables) {
     void addAll(
@@ -72,16 +72,25 @@ final Map<int, BackupTableMigration> backupMigrations = {
         'legacy_json': null,
       },
     );
+    // Mirrors the SQL backfill: hosts are the ledger's recurringTasks.host
+    // targets (the backup carries its own import_records rows).
+    final hostIds = {
+      for (final r
+          in tables['import_records'] ?? const <Map<String, Object?>>[])
+        if (r['legacy_collection'] == 'recurringTasks.host' &&
+            r['target_table'] == 'tasks')
+          r['target_id'],
+    };
     addAll(
       'tasks',
-      (_) => {
+      (row) => {
         'start_date': null,
         'due_time_minute': null,
         'estimate_minutes': null,
         'is_someday': 0,
         'is_pinned': 0,
         'is_archived': 0,
-        'is_template': 0,
+        'is_template': hostIds.contains(row['id']) ? 1 : 0,
         'category': null,
         'legacy_json': null,
       },
@@ -99,7 +108,6 @@ final Map<int, BackupTableMigration> backupMigrations = {
     );
 
     tables.putIfAbsent('reminders', () => []);
-    tables.putIfAbsent('reminder_registrations', () => []);
   },
 };
 

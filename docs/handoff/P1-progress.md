@@ -19,13 +19,19 @@ Current phase: P1 (daily-driver time). P1-T01 (schema step) is done; T02 onward 
 
 | Column / table | Consumer |
 |---|---|
-| `tasks.is_template` | T02 (repositories): EVERY task list, count, smart view and search query filters `is_template = 0`. The importer (T24, importer v2) must SET it on recurring-template host tasks; hosts imported by P0 before this bump are `0` and need a one-off backfill on re-run, keyed by the ledger entry `recurringTasks.host/<id>`. Never infer it from "has a rule". |
+| `tasks.is_template` | T02 (repositories): EVERY task list, count, smart view and search query filters `is_template = 0`. The importer (T24, importer v2) must SET it on recurring-template host tasks; the v2 -> v3 migration (and `backupMigrations[2]`) already backfills `is_template = 1` for hosts the P0 ledger recorded under `recurringTasks.host`, so T24 only has to set it for newly imported hosts. Never infer it from "has a rule". |
 | `import_records.mapping_version` | T24: write it in `ImportLedger` and re-apply records whose version is below the current mapping version (P0 DEVIATIONS item). Rows from before v3 carry their run's version. |
 | `projects.status` / `archived` | T02 project repository: keep `archived` mirrored (true iff status = archived), D12. |
 | `recurrence_rules.paused_at` | Recurrence repository and planner: a paused rule plans nothing. |
 | `reminders`, `reminder_registrations` | Reminder planner and notification service; registration status feeds S-24. Modes: `at_due`, `before_due`, `absolute`. Registration status: `registered`, `failed`, `cancelled`, `fired`. Validated in repositories (no CHECK, like other enum text columns). |
 | `legacy_json` columns | T23 export and T24 importer v2: round-trip opaque. |
 | `tasks.category` | T24 importer mapping of the old `category`. |
+
+## Audit follow-ups (done)
+
+- `onUpgrade` runs every step inside one `transaction(...)`: Drift does not wrap it and only writes `user_version` afterwards, so a mid-upgrade failure used to leave a half-migrated database that failed forever with "duplicate column". Test: a sabotaged v2 file database fails, keeps its exact schema and `user_version`, and succeeds on retry.
+- `reminder_registrations` is in `backupExcludedTables` (a restored "registered" row would lie about this OS). The reminder reconciler must re-register from `reminders` on launch.
+- A v2-format backup restores into v3 (status follows archived, hosts flagged, foreign_key_check empty): `test/backup_v2_restore_test.dart`.
 
 ## Half-finished
 
