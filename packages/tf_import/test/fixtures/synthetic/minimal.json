@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "exportedAt": "2026-10-31T10:00:00.000Z",
+  "settings": {
+    "categories": [],
+    "assignees": [],
+    "statuses": [],
+    "priorities": [],
+    "theme": "dark",
+    "storageType": "local"
+  },
+  "tasks": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Fixture minimal task",
+      "description": "",
+      "status": "not_started",
+      "priority": "medium",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-02T08:00:00.000Z",
+      "updatedAt": "2026-10-02T09:00:00.000Z",
+      "taskNumber": 1
+    }
+  ],
+  "recurringTasks": [],
+  "taskSchedule": [],
+  "subtasks": [],
+  "badges": []
+}
