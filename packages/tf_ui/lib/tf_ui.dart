@@ -35,3 +35,6 @@ export 'src/components/overlay_scope.dart';
 export 'src/components/dialog.dart';
 export 'src/components/toast.dart';
 export 'src/components/skeleton.dart';
+export 'src/components/adaptive_panel.dart';
+export 'src/components/sheet.dart';
+export 'src/components/menu.dart';
