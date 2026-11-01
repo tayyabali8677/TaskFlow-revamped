@@ -16,6 +16,7 @@ import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/today/today_providers.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
+import 'package:taskflow/src/shell/android_shell.dart' show androidFabSize;
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
@@ -45,6 +46,7 @@ class _Harness {
     LocalDate? today,
     DateTime Function()? clock,
     Future<void> Function()? seed,
+    bool androidChrome = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -86,7 +88,19 @@ class _Harness {
                 .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          home: const Scaffold(body: TodayScreen()),
+          home: Scaffold(
+            body: const TodayScreen(),
+            // Stand-ins with the shell's real FAB size and a bottom bar, so
+            // the Scaffold places the button exactly as the Android shell does.
+            floatingActionButton: androidChrome
+                ? const SizedBox.square(
+                    key: ValueKey('test-fab'),
+                    dimension: androidFabSize,
+                  )
+                : null,
+            bottomNavigationBar:
+                androidChrome ? const SizedBox(height: 64) : null,
+          ),
         ),
       ),
     );
@@ -161,6 +175,48 @@ void main() {
     final gone = await repo.create(title: 'Deleted task', dueDate: _today);
     await repo.delete(gone.id);
   }
+
+  testWidgets('the content column is centred on a wide window', (
+    tester,
+  ) async {
+    final h = _Harness(tester, db);
+    await h.start(
+      size: const Size(1440, 900),
+      seed: () async => seedMixed(h),
+    );
+
+    final column = tester.getRect(find.byType(ListView));
+    expect(column.width, lessThanOrEqualTo(760));
+    expect(column.center.dx, closeTo(720, 0.5));
+  });
+
+  testWidgets('the last row scrolls fully clear of the FAB on a phone', (
+    tester,
+  ) async {
+    final h = _Harness(tester, db);
+    await h.start(
+      size: const Size(412, 915),
+      androidChrome: true,
+      seed: () async {
+        for (var i = 0; i < 14; i++) {
+          await h.tasks.create(
+            title: 'Row $i',
+            dueDate: _today,
+            priority: Priority.high,
+          );
+        }
+      },
+    );
+
+    await tester.drag(find.byType(ListView), const Offset(0, -5000));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    final fab = tester.getRect(find.byKey(const ValueKey('test-fab')));
+    final icons = find.byType(TfPriorityIndicator);
+    final last = icons.evaluate().length - 1;
+    final lastIcon = tester.getRect(icons.at(last));
+    expect(lastIcon.overlaps(fab), isFalse, reason: '$lastIcon vs $fab');
+  });
 
   testWidgets('lists exactly overdue and due today, overdue first', (
     tester,
