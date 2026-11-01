@@ -11,7 +11,6 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sqlite3/sqlite3.dart' show SqliteException;
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -94,12 +93,13 @@ Future<void> mapRestoreErrors(Future<Object?> Function() restore) async {
     throw UndoRefused(_refusalKind(e.reason));
   } on RestoreBlocked {
     throw const UndoRefused();
-  } on SqliteException catch (e) {
-    // The transaction rolled back, nothing changed.
-    if (e.resultCode == 19) throw const UndoRefused();
-    rethrow;
   } on StateError {
     throw const UndoRefused(UndoRefusal.gone);
+  } catch (e) {
+    // A uniqueness rule the pre-checks did not foresee: the transaction
+    // rolled back, nothing changed.
+    if (isConstraintViolation(e)) throw const UndoRefused();
+    rethrow;
   }
 }
 

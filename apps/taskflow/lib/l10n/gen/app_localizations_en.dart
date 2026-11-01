@@ -354,6 +354,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undoExpired => 'It is too late to undo that.';
 
   @override
+  String get undoTagNameTaken =>
+      'A tag with that name exists now, so the undo was skipped.';
+
+  @override
   String get undoFailed => 'That change could not be undone.';
 
   @override
@@ -1843,8 +1847,4 @@ class AppLocalizationsEn extends AppLocalizations {
   String tagsToastDeleted(String name) {
     return 'Deleted $name.';
   }
-
-  @override
-  String get undoTagNameTaken =>
-      'A tag with that name exists now, so the undo was skipped.';
 }

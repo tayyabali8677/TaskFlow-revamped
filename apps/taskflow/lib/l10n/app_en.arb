@@ -150,6 +150,8 @@
   "undoDone": "Undone.",
   "undoChanged": "That item was changed since, so the undo was skipped.",
   "undoExpired": "It is too late to undo that.",
+  "undoTagNameTaken": "A tag with that name exists now, so the undo was skipped.",
+  "@undoTagNameTaken": {"description": "Warning toast when undoing a tag delete is refused because a live tag has the same name."},
   "undoFailed": "That change could not be undone.",
   "@undoFailed": {"description": "Error toast when the closure behind an Undo button throws."},
 
@@ -623,8 +625,5 @@
   "tagsDeleteConfirm": "Delete tag",
   "tagsDeleteTasks": "Tasks losing this tag",
   "tagsToastDeleted": "Deleted {name}.",
-  "@tagsToastDeleted": {"placeholders": {"name": {"type": "String"}}},
-
-  "undoTagNameTaken": "A tag with that name exists now, so the undo was skipped.",
-  "@undoTagNameTaken": {"description": "Warning toast when undoing a tag delete is refused because a live tag has the same name."}
+  "@tagsToastDeleted": {"placeholders": {"name": {"type": "String"}}}
 }

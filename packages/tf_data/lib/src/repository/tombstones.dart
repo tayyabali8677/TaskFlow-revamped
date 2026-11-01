@@ -15,11 +15,17 @@
 library;
 
 import 'package:drift/drift.dart';
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import '../database.dart';
 import '../registry/table_registry.dart';
 import 'tag_name_folding.dart';
 import 'sync_context.dart';
+
+/// Whether [error] is a SQLite constraint violation (a unique index a restore
+/// or write tripped over). The transaction it came from has rolled back.
+bool isConstraintViolation(Object error) =>
+    error is SqliteException && error.resultCode == 19;
 
 /// What a delete would affect, or did.
 final class SubtreeCounts {

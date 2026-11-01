@@ -676,6 +676,12 @@ abstract class AppLocalizations {
   /// **'It is too late to undo that.'**
   String get undoExpired;
 
+  /// Warning toast when undoing a tag delete is refused because a live tag has the same name.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag with that name exists now, so the undo was skipped.'**
+  String get undoTagNameTaken;
+
   /// Error toast when the closure behind an Undo button throws.
   ///
   /// In en, this message translates to:
@@ -2949,12 +2955,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleted {name}.'**
   String tagsToastDeleted(String name);
-
-  /// Warning toast when undoing a tag delete is refused because a live tag has the same name.
-  ///
-  /// In en, this message translates to:
-  /// **'A tag with that name exists now, so the undo was skipped.'**
-  String get undoTagNameTaken;
 }
 
 class _AppLocalizationsDelegate
