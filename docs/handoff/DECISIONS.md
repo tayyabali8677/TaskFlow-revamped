@@ -260,3 +260,12 @@ corrections, `ImportReadback`).
 - Notification id = FNV-1a 31-bit of `reminderId|occurrenceDate` (empty date for one-off tasks, so editing a due date keeps the id and only the fire time changes). A 31-bit collision inside one plan is resolved by taking the next free id in fire order.
 - Task numbers: data form `<2 alnum>-<n>` upper-cased (matches `TaskNumberAllocator.prefix`), display `TASK-<n>`; bare legacy integers parse with no prefix.
 - Horizon/cap semantic: fire time must be strictly after now and at most now + horizon (after any quiet-hours shift); earliest `cap` kept.
+
+### P1-T05 audit follow-ups
+
+- Correction: on-hold tasks are Someday-only when undated (never Anytime). Dated on-hold tasks stay in the date views (Today/Upcoming) as in the old app, and also appear in Someday.
+- Zone rule for reminders: nonexistent local time moves to the next valid minute; ambiguous time takes the first occurrence; `fireAtLocal` shows the resolved time. `ZoneResolver` is injectable.
+- Planner reads a UTC `now` via `toLocal()`.
+- `ReminderSpec` mirrors the T01 reminder columns (mode, offsetMinutes?, remindDate?, remindMinute?, dismissedAt?).
+- Quiet hours may bring back a reminder whose own time fell inside the window; it fires when quiet hours end. Intended.
+- OWNER TO CONFIRM: 09:00 default reminder time for tasks that have a due date but no due time. This is not in spec 01 S-24.

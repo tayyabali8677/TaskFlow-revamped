@@ -29,6 +29,10 @@ final class TaskSnapshot {
   final String id;
   final String title;
   final TaskStatus status;
+
+  /// When the task was created. For imported tasks the mapper MUST use the
+  /// original `createdAt` kept in `legacy_json`, not the sync `created_at`
+  /// (the import time), or every imported task floods the Inbox for 24 hours.
   final DateTime createdAt;
   final LocalDate? dueDate;
   final LocalDate? scheduledDate;

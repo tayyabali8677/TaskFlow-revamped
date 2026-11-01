@@ -29,4 +29,5 @@ export 'src/tasks/task_number.dart';
 export 'src/tasks/task_snapshot.dart';
 export 'src/value_objects/local_date.dart';
 export 'src/value_objects/local_moment.dart';
+export 'src/value_objects/zone_resolver.dart';
 export 'src/value_objects/money.dart';

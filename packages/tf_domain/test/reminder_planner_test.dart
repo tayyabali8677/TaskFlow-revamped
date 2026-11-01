@@ -102,7 +102,8 @@ void main() {
           id: 'a',
           taskId: 't',
           mode: ReminderMode.absolute,
-          absolute: LocalMoment(LocalDate(2026, 11, 3), 480));
+          remindDate: LocalDate(2026, 11, 3),
+          remindMinute: 480);
       final out = plan([r], [task('t')]);
       expect(out.single.fireAtLocal.toString(), '2026-11-03 08:00');
     });
@@ -127,7 +128,7 @@ void main() {
             id: 'r-dis',
             taskId: 'ok',
             mode: ReminderMode.atDue,
-            dismissed: true),
+            dismissedAt: 1),
       ];
       final out = plan(reminders, tasks);
       expect(out.map((n) => n.reminderId), ['r-ok']);
@@ -311,7 +312,8 @@ void main() {
           id: 'a',
           taskId: 'tpl',
           mode: ReminderMode.absolute,
-          absolute: LocalMoment(LocalDate(2026, 11, 4), 600));
+          remindDate: LocalDate(2026, 11, 4),
+          remindMinute: 600);
       final out = plan([r], [tpl], rules: [daily]);
       expect(out.single.fireAtLocal.toString(), '2026-11-04 10:00');
       expect(out.single.occurrenceDate, isNull);

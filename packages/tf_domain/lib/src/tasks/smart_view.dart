@@ -115,7 +115,12 @@ final class SmartViewRule {
     if (orScheduledToday && task.scheduledDate == today) return true;
 
     final due = task.dueDate;
-    if (due == null) return orUndatedNotInbox && !_inbox(task, now);
+    // Undated tasks reach Anytime only when not parked: an undated on-hold
+    // task belongs to Someday alone (the old app never put undated tasks in
+    // Anytime at all).
+    if (due == null) {
+      return orUndatedNotInbox && !task.isParked && !_inbox(task, now);
+    }
 
     final after = dueAfterDays;
     final upTo = dueOnOrBeforeDays;

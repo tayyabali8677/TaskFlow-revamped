@@ -13,13 +13,18 @@
 ///  * Skipped: moments not after `now`, beyond the horizon, closed or skipped
 ///    occurrences, someday and on-hold tasks, paused rules, template tasks
 ///    without a rule, dismissed reminders, tasks that do not exist.
-///  * Quiet hours push a fire time to the end of the quiet window.
+///  * Quiet hours push a fire time to the end of the quiet window. This can
+///    bring back a reminder whose own time fell inside the window and would
+///    otherwise have been past: intended, it fires when quiet hours end.
+///  * Gap/overlap times follow the [ZoneResolver] rule (next valid minute /
+///    first occurrence); `fireAtLocal` is the resolved time.
 ///  * The earliest [cap] notifications survive.
 library;
 
 import '../tasks/task_snapshot.dart';
 import '../value_objects/local_date.dart';
 import '../value_objects/local_moment.dart';
+import '../value_objects/zone_resolver.dart';
 import '../recurrence/occurrence_projector.dart';
 import '../recurrence/recurrence_schedule.dart';
 
@@ -45,15 +50,19 @@ final class ReminderSpec {
     required this.id,
     required this.taskId,
     required this.mode,
-    this.offsetMinutes = 0,
-    this.absolute,
-    this.dismissed = false,
+    this.offsetMinutes,
+    this.remindDate,
+    this.remindMinute,
+    this.dismissedAt,
   }) {
-    if (mode == ReminderMode.beforeDue && offsetMinutes < 0) {
-      throw ArgumentError.value(offsetMinutes, 'offsetMinutes', 'must be >= 0');
+    if (mode == ReminderMode.beforeDue &&
+        (offsetMinutes == null || offsetMinutes! < 0)) {
+      throw ArgumentError.value(
+          offsetMinutes, 'offsetMinutes', 'before_due needs an offset >= 0');
     }
-    if (mode == ReminderMode.absolute && absolute == null) {
-      throw ArgumentError('an absolute reminder needs a moment');
+    if (mode == ReminderMode.absolute &&
+        (remindDate == null || remindMinute == null)) {
+      throw ArgumentError('an absolute reminder needs remindDate and minute');
     }
   }
 
@@ -62,11 +71,19 @@ final class ReminderSpec {
   final ReminderMode mode;
 
   /// Minutes before the due moment, for [ReminderMode.beforeDue].
-  final int offsetMinutes;
+  final int? offsetMinutes;
 
   /// The fixed moment, for [ReminderMode.absolute].
-  final LocalMoment? absolute;
-  final bool dismissed;
+  final LocalDate? remindDate;
+  final int? remindMinute;
+
+  /// Epoch milliseconds when the user dismissed it, or null.
+  final int? dismissedAt;
+
+  LocalMoment? get absolute => remindDate == null || remindMinute == null
+      ? null
+      : LocalMoment(remindDate!, remindMinute!);
+  bool get dismissed => dismissedAt != null;
 }
 
 /// A daily window in which nothing should buzz. May wrap midnight
@@ -158,7 +175,9 @@ abstract final class ReminderPlanner {
   static int notificationId(String reminderId, LocalDate? date) {
     var hash = 0x811c9dc5;
     for (final unit in '$reminderId|${date ?? ''}'.codeUnits) {
-      hash = ((hash ^ unit) * 0x01000193) & 0xffffffff;
+      // hash * 0x01000193 split so no intermediate exceeds 2^41 (web-safe).
+      final x = hash ^ unit;
+      hash = (((x & 0xff) << 24) + x * 0x193) & 0xffffffff;
     }
     return hash & 0x7fffffff;
   }
@@ -172,9 +191,11 @@ abstract final class ReminderPlanner {
     Duration horizon = const Duration(days: 14),
     int cap = 100,
     QuietHours? quietHours,
+    ZoneResolver zone = platformZone,
     int defaultTimeMinute = ReminderPlanner.defaultTimeMinute,
   }) {
-    final nowMoment = LocalMoment.fromDateTime(now);
+    // A UTC instant must be read on the device clock, not by its UTC fields.
+    final nowMoment = LocalMoment.fromDateTime(now.toLocal());
     final limit = nowMoment.epochMinutes + horizon.inMinutes;
     final byId = {for (final t in tasks) t.id: t};
     final ruleByTask = {for (final r in rules) r.taskId: r};
@@ -187,7 +208,9 @@ abstract final class ReminderPlanner {
       LocalMoment fire,
       LocalDate? occurrence,
     ) {
-      final shifted = quietHours == null ? fire : quietHours.shift(fire);
+      final wanted = quietHours == null ? fire : quietHours.shift(fire);
+      final resolved = zone.resolve(wanted);
+      final shifted = resolved.local;
       if (shifted.epochMinutes <= nowMoment.epochMinutes) return;
       if (shifted.epochMinutes > limit) return;
       candidates.add(
@@ -195,7 +218,7 @@ abstract final class ReminderPlanner {
           id: notificationId(reminder.id, occurrence),
           reminderId: reminder.id,
           fireAtLocal: shifted,
-          fireAtUtc: shifted.toUtc(),
+          fireAtUtc: resolved.utc,
           taskId: task.id,
           occurrenceDate: occurrence,
           title: task.title,
@@ -267,7 +290,7 @@ abstract final class ReminderPlanner {
   static LocalMoment _fire(ReminderSpec reminder, LocalDate date, int minute) {
     final base = LocalMoment(date, minute);
     return reminder.mode == ReminderMode.beforeDue
-        ? base.plusMinutes(-reminder.offsetMinutes)
+        ? base.plusMinutes(-reminder.offsetMinutes!)
         : base;
   }
 
@@ -288,7 +311,7 @@ abstract final class ReminderPlanner {
     // An occurrence's reminder can fire days before its date, so widen the
     // scan by the offset, rounded up, plus a day for midnight crossings.
     final lead = reminder.mode == ReminderMode.beforeDue
-        ? (reminder.offsetMinutes + minutesPerDay - 1) ~/ minutesPerDay
+        ? (reminder.offsetMinutes! + minutesPerDay - 1) ~/ minutesPerDay
         : 0;
     final from = now.date.addDays(-1);
     final to = LocalMoment.fromEpochMinutes(limit).date.addDays(lead + 1);

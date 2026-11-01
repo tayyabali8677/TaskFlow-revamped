@@ -50,7 +50,8 @@ final class LocalMoment implements Comparable<LocalMoment> {
 
   /// The instant this wall-clock moment is on the device's zone, in UTC.
   ///
-  /// In a daylight-saving gap the platform normalises the time forward.
+  /// Platform-defined in a daylight-saving gap or overlap; the reminder
+  /// planner uses a `ZoneResolver` instead, which fixes the rule.
   DateTime toUtc() =>
       DateTime(date.year, date.month, date.day, minute ~/ 60, minute % 60)
           .toUtc();
