@@ -137,9 +137,12 @@ final class _TfInteractiveState extends State<TfInteractive> {
         onLongPress: disabled ? null : widget.onLongPress,
         child: Shortcuts(
           shortcuts: <ShortcutActivator, Intent>{
-            if (widget.activateOnEnter)
-              const SingleActivator(LogicalKeyboardKey.enter):
-                  const ActivateIntent(),
+            // The app-level defaults map Enter to activate; checkboxes and
+            // toggles opt out explicitly.
+            const SingleActivator(LogicalKeyboardKey.enter):
+                widget.activateOnEnter
+                    ? const ActivateIntent()
+                    : const DoNothingIntent(),
             const SingleActivator(LogicalKeyboardKey.space):
                 const ActivateIntent(),
           },
