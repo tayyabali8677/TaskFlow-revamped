@@ -250,6 +250,15 @@ corrections, `ImportReadback`).
 | T30 | Publisher display name, version, logo | `TaskFlow Dev`, `0.1.0.0`, generated navy tile with copper bar (`apps/taskflow/assets/msix/logo.png`, not a brand asset) | `logo_path` is read by msix only; it is not a Flutter asset. |
 | T30 | Windows runner naming | Executable stays `taskflow.exe`; window title and file metadata say "TaskFlow" | |
 
+## P1-T06 (tf_ui wave A)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T06-1 | Every overlay is a route on the root navigator | Back, Escape and focus return come from one helper, `tfPushOverlay` | Toasts are the only non-route overlay. |
+| T06-2 | Modal queue is per navigator | `Expando` keyed by `NavigatorState`, FIFO | No scope needed for it; `TfOverlayScope` only hosts toasts. |
+| T06-3 | Toast stack cap | 3 visible, rest queued; 5s, 8s with action or error | |
+| T06-4 | Panel breakpoint | 1024 (03 section 6.2), decided at build time from the window width | Resizing across it relays out the open panel. |
+| T06-5 | Typed confirm compares trimmed, case-insensitive | `caseSensitive` flag available | |
 ## P1-T01 (schema v3)
 
 | Id | Decision | Default taken | Note |

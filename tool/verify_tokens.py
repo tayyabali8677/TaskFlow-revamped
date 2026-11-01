@@ -149,6 +149,33 @@ CHECKS = [
     ("dark priority medium", "#CDB84C", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
     ("dark priority low", "#6AA6C8", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
     ("dark priority veryLow", "#617083", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
+
+    # ---- overlays and states (tf_ui wave A: banner, error card, progress) ----
+    # Soft backgrounds carry text.primary (and text.secondary for the error
+    # card's message); the family's TEXT value draws the icon on top of them.
+    # Dark soft fills are the family fill at 16% over the dark surface.
+    ("light text.primary on info.soft",    "#0F2747", "#E8EDFB", TEXT, "banner text"),
+    ("light text.primary on warning.soft", "#0F2747", "#FAF0DE", TEXT, "banner text"),
+    ("light text.primary on danger.soft",  "#0F2747", "#FBE9E7", TEXT, "banner and error card text"),
+    ("light text.secondary on danger.soft", "#4A5B72", "#FBE9E7", TEXT, "error card message"),
+    ("light info.text icon on info.soft",       "#2563EB", "#E8EDFB", UI, "banner icon"),
+    ("light warning.text icon on warning.soft", "#9D6507", "#FAF0DE", UI, "banner icon"),
+    ("light danger.text icon on danger.soft",   "#DC2626", "#FBE9E7", UI, "banner and error card icon"),
+    ("dark text.primary on info.soft",    "#E8EDF7", "#182B4E", TEXT, "banner text (info 16% on surface)"),
+    ("dark text.primary on warning.soft", "#E8EDF7", "#36352C", TEXT, "banner text (warning 16% on surface)"),
+    ("dark text.primary on danger.soft",  "#E8EDF7", "#352232", TEXT, "banner and error card text (danger 16% on surface)"),
+    ("dark text.secondary on danger.soft", "#B2B8C5", "#352232", TEXT, "error card message"),
+    ("dark info.text icon on info.soft",       "#3B82F6", "#182B4E", UI, "banner icon"),
+    ("dark warning.text icon on warning.soft", "#FBBF24", "#36352C", UI, "banner icon"),
+    ("dark danger.text icon on danger.soft",   "#EF4444", "#352232", UI, "banner and error card icon"),
+    ("light text.primary on surface.subtle",   "#0F2747", "#F1EDE6", TEXT, "consequence list, details text"),
+    ("dark text.primary on surface.subtle",    "#E8EDF7", "#1B263B", TEXT, "consequence list"),
+    ("light text.secondary on surface.subtle", "#4A5B72", "#F1EDE6", TEXT, "error details text"),
+    ("dark text.secondary on surface.subtle",  "#B2B8C5", "#1B263B", TEXT, "error details text"),
+    ("light progress fill on track",  "#B87333", "#F1EDE6", UI, "TfProgressBar: copper.fill on surface.subtle"),
+    ("dark progress fill on track",   "#D28B57", "#1B263B", UI, "TfProgressBar: copper.fill on surface.subtle"),
+    ("light skeleton block on canvas", "#F1EDE6", LIGHT_CANVAS, EXEMPT, "placeholder, carries no meaning"),
+    ("dark skeleton block on canvas",  "#1B263B", DARK_CANVAS, EXEMPT, "placeholder, carries no meaning"),
 ]
 
 

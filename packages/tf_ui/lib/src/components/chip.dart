@@ -175,9 +175,12 @@ final class TfChip extends StatelessWidget {
       final box = AnimatedContainer(
         duration: motion.fast,
         curve: motion.standard,
-        height: height,
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s4),
+        // `height` at normal text; taller when large text needs it.
+        constraints: BoxConstraints(minHeight: height, maxWidth: maxWidth),
+        padding: const EdgeInsets.symmetric(
+          horizontal: TfSpacing.s4,
+          vertical: TfSpacing.s1,
+        ),
         decoration: BoxDecoration(
           color: fill,
           borderRadius: radius,

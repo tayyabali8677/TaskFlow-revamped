@@ -235,6 +235,18 @@ Open items found while building T22:
 7. **Shell tests** (`test/shell/app_shell_test.dart`) start on `/today` without a database override, so the real Today screen now shows its error state there. They pass; the shells lane should override `databaseProvider` with an in-memory database in `pumpApp` when convenient.
 8. **Date formats** come from ARB `DateTime` placeholders (`MMMMEEEEd`, `MMMd`), so they localise with the locale rather than a hand-rolled formatter.
 
+## P1-T06 tf_ui wave A (overlays and states)
+
+1. **Scrim colour added** (`TfColorSet.scrim`): navy 40% light, near-black 60% dark. TOKENS has none. Decorative, no text on it, so no contrast pair; the new text/icon pairs on soft fills, error card and progress bar are in `tool/verify_tokens.py`.
+2. **`TfButton` and `TfInteractive` gained `autofocus`** (additive) so a dialog can focus its safe default (Cancel on destructive, Confirm otherwise).
+3. **Submenus drill in place** (a back row on top) instead of opening a second popover: works identically in a popover and a sheet. Uses `chevron_right`, now registered in TOKENS 18.5 (additive row) and as `TfIcons.chevronRight`.
+4. **Empty and error glyphs reuse 18.5 icons** (`inbox`, `search`, `check_circle`, `settings`, `info`, `error`); no new concepts.
+5. **Toasts cannot be reached by Tab** (they sit outside every route focus scope). F6 moves focus into the stack, Escape returns it (`TfOverlayScope`). Hover or focus pauses the timer; leaving restarts the full duration.
+6. **Shimmer is an opacity pulse**, not a gradient sweep (convention: no gradients). Static under reduced motion. Looping animations never settle, so tests pump fixed durations or pass `animate: false`.
+7. **Desktop does not use sheets**: `showTfSheet` always draws a bottom sheet (capped at 640 wide); desktop callers use `showTfPanel` or a menu, as 03 section 1 says.
+8. **Dialog title is Inter 16/600**, not Tinos (Tinos is for page titles). No icon in a tinted circle.
+9. **Known limit, not fixed**: `TfButton` is a fixed 40px tall, so at 2.0x text on a phone the label is tight inside it (no overflow).
+10. **Render helper**: headless Skia draws `BoxShadow` with a hard offset edge in the PNGs; unverified whether that is only the test renderer.
 ## P1-T01 (schema v3)
 
 | Task | Plan said | Done instead | Why |
@@ -258,3 +270,4 @@ Open items found while building T22:
 |---|---|---|---|
 | T03 | D13: repository `delete` cascades "only when the caller passes `unassignFirst: false`" | `AreaRepository.deleteCascading(id)` (destructive, not for screens) and `deleteKeepingProjects(id)` (unassign then tombstone, one transaction; what screens use). No bare `delete`. | Audit: make the safe path the obvious one. |
 | T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |
+11. **A click now takes focus** (`TfInteractive`), without drawing the ring until the first key, so an overlay opened by pointer returns focus to its trigger and Tab continues from it. `TfButton` is now `minHeight 40` with vertical padding (grows when a label wraps at large text) instead of a fixed 40; chips likewise. `tfPushOverlay` falls back to the opener's focus scope if the trigger node was disposed. Toast hover and focus are tracked separately; errors announce assertively.

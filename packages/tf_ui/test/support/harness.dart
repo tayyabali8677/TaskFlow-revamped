@@ -12,6 +12,7 @@ Widget tfHarness(
   double textScale = 1.0,
   bool disableAnimations = false,
   bool center = true,
+  bool overlayScope = false,
 }) {
   final base = brightness == Brightness.dark ? TfTheme.dark() : TfTheme.light();
   return MaterialApp(
@@ -22,7 +23,10 @@ Widget tfHarness(
         textScaler: TextScaler.linear(textScale),
         disableAnimations: disableAnimations,
       ),
-      child: TfDensityScope(density: density, child: app!),
+      child: TfDensityScope(
+        density: density,
+        child: overlayScope ? TfOverlayScope(child: app!) : app!,
+      ),
     ),
     home: Scaffold(body: center ? Center(child: child) : child),
   );
