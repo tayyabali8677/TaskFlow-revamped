@@ -325,3 +325,9 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - T03-7 `ProjectStatus` moved to tf_domain (`enums/project_status.dart`). The import path now writes `status` (mapper passes the legacy value through; `ImportWriter.upsertProject(status:)` mirrors `archived`). A status changed in TaskFlow after import survives re-import because the planner already skips rows whose hlc moved (conflict policy). The old `gap.projects.status.*` counters are gone (paused/completed are no longer lost); the plan golden was regenerated for that.
 - T03-8 Tag name folding (`tag_name_folding.dart`): trim, collapse whitespace (incl. NBSP), drop ZWNJ/ZWJ/bidi marks/tatweel/Arabic diacritics, unify yeh/kaf/heh variants, Arabic-Indic and Persian digits to ASCII, Latin lowercase. Hamza/alef forms and distinct Urdu letters are NOT folded. Check and write share one transaction. The `uq_tags_name` index is still exact-match: a concurrent cross-device duplicate needs a stored folded-name column, which is a schema bump (P2 note).
 - T03-9 `task_tags` revive-on-collision must arrive together with uuidv5 ids in P2 (P2 D5); until then ids are random v7 from `membership_rows.dart`.
+
+## P1-T07
+
+- Quick picks: "next week" is the next week-start day after today; "weekend" is the coming Saturday (today if Saturday; on Sunday the following Saturday).
+- Duration parser: bare number is minutes; hours may be fractional, minutes not; comma accepted as decimal; max 30 days; zero allowed (caller decides meaning).
+- Palette of 10 swatches reuses existing token colours; stored by stable `key`.

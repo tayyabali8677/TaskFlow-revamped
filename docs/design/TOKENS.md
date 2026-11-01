@@ -551,6 +551,29 @@ Arrows are used deliberately: direction survives greyscale, low vision and colou
 | Export, import | `download` / `upload` |
 | Backup | `backup` |
 
+**Task metadata and picker glyphs** (added 2026-11-01, P1-T07; additive)
+
+| Concept | Symbol |
+|---|---|
+| Due date | `event` |
+| Overdue, completed late | `event_busy` |
+| Completed on time | `event_available` |
+| Time estimate | `timer` |
+| Previous / next month | `chevron_left` / `chevron_right` |
+| Done, selected | `check` |
+
+**Project icons** (the icon picker's curated set; stored by symbol name):
+`folder`, `task_alt`, `calendar_month`, `flag`, `star`, `label`, `category`,
+`list_alt`, `checklist`, `edit_note`, `menu_book`, `bolt`, `insights`,
+`directions_run`, `directions_walk`, `local_fire_department`, `savings`,
+`account_balance_wallet`. All are already concepts above; no emoji grid in P1.
+
+**Swatch palette** (colour picker; no new colours): copper fill (3), info blue,
+completed green, pending amber, on-hold purple, danger red (16.1), priority low
+slate and medium olive (16.2), not-started grey (16.1), primary navy (1). A
+swatch is drawn with a 1px interactive border so navy stays visible on the dark
+surface; the selected swatch carries a white check (3:1 or better on each).
+
 ### 18.6 Rules
 
 - **Never invent a second icon for a concept already in §18.5.** If a screen needs a concept that is missing, add the row here before using it.

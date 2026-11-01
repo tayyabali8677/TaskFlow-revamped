@@ -317,10 +317,12 @@ final class TfTimePanelState extends State<TfTimePanel> {
             padding: const EdgeInsets.all(TfSpacing.s3),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: TfButton.tertiary(
-                label: labels.clearLabel,
-                onPressed:
-                    widget.value == null ? null : () => widget.onPicked(null),
+              child: IntrinsicWidth(
+                child: TfButton.tertiary(
+                  label: labels.clearLabel,
+                  onPressed:
+                      widget.value == null ? null : () => widget.onPicked(null),
+                ),
               ),
             ),
           ),

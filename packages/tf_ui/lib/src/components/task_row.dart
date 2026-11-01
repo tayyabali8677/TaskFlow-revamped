@@ -64,6 +64,10 @@ final class TfTaskRowAction {
   final VoidCallback onPressed;
 }
 
+/// Content width from which a compact desktop row keeps its metadata on the
+/// title's line.
+const double _inlineMetaWidth = 800;
+
 enum TfSwipeTone { success, info, danger }
 
 /// A swipe action (Android). [onTriggered] runs when the swipe passes its
@@ -319,11 +323,14 @@ final class TfTaskRowState extends State<TfTaskRow> {
             // The row's own label says all of this; reading the pieces too
             // would say everything twice.
             child: ExcludeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  // Compact rows on a wide desktop put the metadata on the
+                  // title's line, like a table row; everywhere else it sits
+                  // under the title and wraps.
+                  final inline =
+                      compact && !touch && box.maxWidth >= _inlineMetaWidth;
+                  final titleRow = Padding(
                     padding: EdgeInsets.only(top: titleTop),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -339,6 +346,18 @@ final class TfTaskRowState extends State<TfTaskRow> {
                             ),
                           ),
                         ),
+                        if (w.priority != null) ...[
+                          const SizedBox(width: TfSpacing.s3),
+                          Padding(
+                            padding: const EdgeInsets.only(top: TfSpacing.s2),
+                            child: Icon(
+                              TfIcons.priority[w.priority!],
+                              size: TfIcons.inline,
+                              fill: TfIcons.activeFill,
+                              color: w.priority!.colorFor(c.brightness),
+                            ),
+                          ),
+                        ],
                         if (w.pinnedLabel != null) ...[
                           const SizedBox(width: TfSpacing.s3),
                           Padding(
@@ -353,21 +372,45 @@ final class TfTaskRowState extends State<TfTaskRow> {
                         ],
                       ],
                     ),
-                  ),
-                  if (meta.isNotEmpty)
-                    Padding(
-                      padding: EdgeInsets.only(
-                        top: TfSpacing.s1,
-                        bottom: compact ? TfSpacing.s2 : TfSpacing.s3,
+                  );
+                  if (meta.isEmpty) return titleRow;
+                  final metaWrap = Wrap(
+                    spacing: TfSpacing.s4,
+                    runSpacing: TfSpacing.s2,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: meta,
+                  );
+                  if (inline) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 2, child: titleRow),
+                        const SizedBox(width: TfSpacing.s4),
+                        Expanded(
+                          flex: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: TfSpacing.s1),
+                            child: metaWrap,
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      titleRow,
+                      Padding(
+                        padding: EdgeInsets.only(
+                          top: TfSpacing.s1,
+                          bottom: compact ? TfSpacing.s2 : TfSpacing.s3,
+                        ),
+                        child: metaWrap,
                       ),
-                      child: Wrap(
-                        spacing: TfSpacing.s4,
-                        runSpacing: TfSpacing.s2,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: meta,
-                      ),
-                    ),
-                ],
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -539,16 +582,6 @@ final class TfTaskRowState extends State<TfTaskRow> {
     final items = <Widget>[];
     final muted = text.bodyMedium?.copyWith(color: c.textMuted);
 
-    if (w.priority != null) {
-      items.add(
-        Icon(
-          TfIcons.priority[w.priority!],
-          size: TfIcons.inline,
-          fill: TfIcons.activeFill,
-          color: w.priority!.colorFor(c.brightness),
-        ),
-      );
-    }
     if (w.dueKind != TfDueKind.none || w.dueText != null) {
       items.add(
         TfDueLabel(

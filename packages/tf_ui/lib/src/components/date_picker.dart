@@ -520,8 +520,8 @@ final class _DayCellState extends State<_DayCell> {
                       ),
                       if (w.hasContent)
                         Positioned(
-                          top: 4,
-                          right: 6,
+                          top: 3,
+                          right: 3,
                           child: Container(
                             width: 5,
                             height: 5,
@@ -632,9 +632,11 @@ final class TfDatePickerPanel extends StatelessWidget {
             ),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: TfButton.tertiary(
-                label: labels.clearLabel,
-                onPressed: selected == null ? null : () => onPicked(null),
+              child: IntrinsicWidth(
+                child: TfButton.tertiary(
+                  label: labels.clearLabel,
+                  onPressed: selected == null ? null : () => onPicked(null),
+                ),
               ),
             ),
           ),

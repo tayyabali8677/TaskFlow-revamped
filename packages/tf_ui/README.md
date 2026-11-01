@@ -87,3 +87,22 @@ phone and a desktop view, and fails on any Flutter exception.
 
 Where a build choice departs from a spec or plan, it is written down in
 `docs/handoff/DEVIATIONS.md`.
+
+## Wave B: pickers and task components (P1-T07)
+
+| Component | File |
+|---|---|
+| `showTfAdaptivePicker` (popover on desktop, sheet on Android) | `components/adaptive_picker.dart` |
+| `TfCalendar`, `TfDatePickerPanel`, `TfDateField`, `TfDatePickerLabels` (quick picks, has-content markers, week start parameter, arrow/PageUp/PageDown/Home/End) | `components/date_picker.dart` |
+| `TfTimePanel`, `TfTimeField` (minutes after midnight, 5 minute list, typed entry) | `components/time_picker.dart` |
+| `TfDurationField`; pure `parseTfDuration`/`formatTfDuration`/`parseTfTime`/`formatTfTime` | `components/duration_field.dart`, `foundation/duration_parse.dart` |
+| `TfEntityPickerPanel`, `TfEntityPicker.single/.multiple`, `TfEntityOption` (project, tag with inline create, priority, status) | `components/entity_picker.dart` |
+| `TfColourPicker`, `TfColourField`, `TfPaletteColour` | `components/colour_picker.dart` |
+| `TfIconPicker`, `TfIconField` (`TfIcons.projectIcons`) | `components/icon_picker.dart` |
+| `TfTaskRow`, `TfTaskRowSkeleton` | `components/task_row.dart` |
+| `TfDueLabel`, `TfRecurrenceSummary` | `components/due_label.dart`, `components/recurrence_summary.dart` |
+| `TfDate` (date without time zone), `tfMonthGrid`, `tfQuickPicks` | `foundation/tf_date.dart` |
+
+No component reads the clock or a locale: pass `today`, formatted text and
+label objects in. Look at them with
+`TF_RENDER_DIR=... flutter test test/render/render_pickers_test.dart`.
