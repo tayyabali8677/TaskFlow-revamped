@@ -83,3 +83,31 @@ void _checkPart(String part, String name) {
     );
   }
 }
+
+/// The ids in [legacyIds] that collapse onto the same new key.
+///
+/// Returns `newId -> the distinct legacy ids mapping to it`, only for keys with
+/// more than one. Reusing a UUID lower-cases it, so `ABC...` and `abc...` in
+/// one collection would silently become one row; the planner must report this
+/// rather than let the second overwrite the first. Exact duplicates are not
+/// collisions (they are the same id), and ids that cannot be derived (empty
+/// or containing `|`) are skipped; callers report those separately.
+Map<Uuid, List<String>> legacyIdCollisions(
+  String collection,
+  Iterable<String> legacyIds,
+) {
+  final byKey = <Uuid, Set<String>>{};
+  for (final id in legacyIds) {
+    final Uuid key;
+    try {
+      key = legacyId(collection, id);
+    } on ArgumentError {
+      continue;
+    }
+    (byKey[key] ??= <String>{}).add(id);
+  }
+  return {
+    for (final e in byKey.entries)
+      if (e.value.length > 1) e.key: e.value.toList(),
+  };
+}

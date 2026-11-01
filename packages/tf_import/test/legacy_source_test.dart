@@ -208,6 +208,57 @@ void main() {
       expect(kindOf(bytesOf(json)), LegacyFormatKind.wrongCollectionType);
     });
 
+    test('a gzip bomb is refused once it inflates past the cap', () {
+      // 2 MiB of zeros compresses to a couple of KiB.
+      final bomb = Uint8List.fromList(gzip.encode(Uint8List(2 * 1024 * 1024)));
+      expect(bomb.length, lessThan(8 * 1024));
+      try {
+        LegacySource.fromBytes(bomb, maxInflatedBytes: 1024 * 1024);
+        fail('should throw');
+      } on LegacyFormatException catch (e) {
+        expect(e.kind, LegacyFormatKind.tooLarge);
+        expect(e.message, isNotEmpty);
+      }
+    });
+
+    test('the default cap is 512 MiB', () {
+      expect(defaultMaxInflatedBytes, 512 * 1024 * 1024);
+    });
+
+    test('output exactly at the cap is accepted', () async {
+      final bytes = plainPretty(await fixtureJson('minimal'));
+      final gz = Uint8List.fromList(gzip.encode(bytes));
+      expect(
+        LegacySource.fromBytes(gz, maxInflatedBytes: bytes.length).version,
+        2,
+      );
+      expect(
+        () => LegacySource.fromBytes(gz, maxInflatedBytes: bytes.length - 1),
+        throwsA(isA<LegacyFormatException>()),
+      );
+    });
+
+    test('concatenated gzip members are rejected', () async {
+      final json = await fixtureJson('minimal');
+      final a = gzip.encode(utf8.encode(jsonEncode(json)));
+      final b = gzip.encode(utf8.encode(' '));
+      expect(
+          kindOf(Uint8List.fromList([...a, ...b])), LegacyFormatKind.notGzip);
+      // Even when the second member is empty.
+      expect(
+        kindOf(Uint8List.fromList([...a, ...gzip.encode(<int>[])])),
+        LegacyFormatKind.notGzip,
+      );
+    });
+
+    test('trailing garbage after the gzip member is rejected', () async {
+      final a = gzipCompact(await fixtureJson('minimal'));
+      expect(
+        kindOf(Uint8List.fromList([...a, 1, 2, 3, 4])),
+        LegacyFormatKind.notGzip,
+      );
+    });
+
     test('every kind carries a human message', () async {
       final json = await fixtureJson('minimal')
         ..['version'] = 9;

@@ -17,10 +17,8 @@
 ///   the row's current `hlc` to learn whether the row was edited elsewhere.
 /// * **Upsert means "ensure this row exists, live, with these values".** A
 ///   second call with the same id updates; it never duplicates. A row that was
-///   tombstoned is **revived** (`deleted_at` cleared, re-stamped), which is the
-///   documented resolution for the natural-key collision flagged in
-///   `database.dart`: an id derived from `(habit, date)` can come back after
-///   an "undo then redo", and silently skipping it would drop the record.
+///   tombstoned is **refused** with [TombstonedRowException]: a deletion made
+///   in TaskFlow must not be undone by a re-import (spec 04, tombstone rules).
 /// * **Foreign keys are enforced.** An orphan reference throws
 ///   [SqliteException] immediately; the caller's transaction then rolls back.
 /// * **Money-bearing fields of a ledger row are immutable** (spec 04, section
@@ -78,6 +76,21 @@ final class MoneyFactChangedException implements Exception {
       'in place (docs/specs/04-SYNC-READINESS.md section 6.1).';
 }
 
+/// An upsert targeted a row that was deleted (tombstoned) after it was
+/// imported. Nothing was written. The importer must count this as a conflict
+/// and leave the row deleted.
+final class TombstonedRowException implements Exception {
+  const TombstonedRowException(this.table, this.id);
+
+  final String table;
+  final String id;
+
+  @override
+  String toString() =>
+      'TombstonedRowException: $table/$id was deleted and is not revived by '
+      'an import.';
+}
+
 final class ImportWriter {
   ImportWriter(this._db, this._sync)
       : _numbers = TaskNumberAllocator(_db, _sync);
@@ -89,6 +102,20 @@ final class ImportWriter {
   Stamp _stamp(int? legacyUpdatedAtMillis) => legacyUpdatedAtMillis == null
       ? _sync.stamp()
       : _sync.importStamp(updatedAtMillis: legacyUpdatedAtMillis);
+
+  /// Throws [TombstonedRowException] if [id] exists in [table] but is
+  /// tombstoned. A user deletion in TaskFlow must survive a re-import; the
+  /// importer reports the conflict instead of undoing it.
+  Future<void> _refuseTombstoned(String table, String id) async {
+    specFor(table);
+    final row = await _db.customSelect(
+      'SELECT deleted_at FROM $table WHERE id = ?',
+      variables: [Variable<String>(id)],
+    ).get();
+    if (row.isNotEmpty && row.single.read<int?>('deleted_at') != null) {
+      throw TombstonedRowException(table, id);
+    }
+  }
 
   Future<bool> _exists(String table, String id) async {
     final row = await _db.customSelect(
@@ -109,6 +136,7 @@ final class ImportWriter {
     bool archived = false,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('areas', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.areas).insertOnConflictUpdate(
           AreasCompanion(
@@ -116,7 +144,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             name: Value(name),
             colour: Value(colour),
             icon: Value(icon),
@@ -139,6 +166,7 @@ final class ImportWriter {
     LocalDate? dueDate,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('projects', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.projects).insertOnConflictUpdate(
           ProjectsCompanion(
@@ -146,7 +174,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             areaId: Value(areaId),
             name: Value(name),
             description: Value(description),
@@ -180,6 +207,7 @@ final class ImportWriter {
     String? taskNumber,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('tasks', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     final exists = await _exists('tasks', id);
     final companion = TasksCompanion(
@@ -187,7 +215,6 @@ final class ImportWriter {
       hlc: Value(stamp.hlcSql),
       updatedAt: Value(stamp.updatedAt),
       lastDeviceId: Value(stamp.deviceSql),
-      deletedAt: const Value(null),
       projectId: Value(projectId),
       title: Value(title),
       notes: Value(notes),
@@ -220,6 +247,7 @@ final class ImportWriter {
     int position = 0,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('subtasks', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.subtasks).insertOnConflictUpdate(
           SubtasksCompanion(
@@ -227,7 +255,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             taskId: Value(taskId),
             title: Value(title),
             done: Value(done),
@@ -268,15 +295,14 @@ final class ImportWriter {
       );
     }
 
+    await _refuseTombstoned('tags', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
-    // The id may exist tombstoned: revive it with the requested name.
     await _db.into(_db.tags).insertOnConflictUpdate(
           TagsCompanion(
             id: Value(id),
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             name: Value(name),
             colour: Value(colour),
           ),
@@ -307,6 +333,7 @@ final class ImportWriter {
       );
     }
 
+    await _refuseTombstoned('task_tags', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.taskTags).insertOnConflictUpdate(
           TaskTagsCompanion(
@@ -314,7 +341,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             taskId: Value(taskId),
             tagId: Value(tagId),
           ),
@@ -335,6 +361,7 @@ final class ImportWriter {
     bool archived = false,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('habits', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.habits).insertOnConflictUpdate(
           HabitsCompanion(
@@ -342,7 +369,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             name: Value(name),
             colour: Value(colour),
             icon: Value(icon),
@@ -366,6 +392,7 @@ final class ImportWriter {
   }) async {
     _requireNaturalId(
         id, habitCompletionId(habitId, date), 'habit_completions');
+    await _refuseTombstoned('habit_completions', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.habitCompletions).insertOnConflictUpdate(
           HabitCompletionsCompanion(
@@ -373,7 +400,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             habitId: Value(habitId),
             date: Value(date),
             recordedAt: Value(recordedAt),
@@ -391,6 +417,7 @@ final class ImportWriter {
     int? legacyUpdatedAtMillis,
   }) async {
     _requireNaturalId(id, habitSkipId(habitId, date), 'habit_skips');
+    await _refuseTombstoned('habit_skips', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.habitSkips).insertOnConflictUpdate(
           HabitSkipsCompanion(
@@ -398,7 +425,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             habitId: Value(habitId),
             date: Value(date),
             reason: Value(reason),
@@ -437,6 +463,7 @@ final class ImportWriter {
         : endAfterOccurrences != null
             ? 'count'
             : 'never';
+    await _refuseTombstoned('recurrence_rules', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.recurrenceRules).insertOnConflictUpdate(
           RecurrenceRulesCompanion(
@@ -444,7 +471,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             taskId: Value(taskId),
             frequency: Value(frequency.dbValue),
             interval: Value(interval),
@@ -473,6 +499,7 @@ final class ImportWriter {
       recurrenceOverrideId(ruleId, occurrenceDate),
       'recurrence_overrides',
     );
+    await _refuseTombstoned('recurrence_overrides', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.recurrenceOverrides).insertOnConflictUpdate(
           RecurrenceOverridesCompanion(
@@ -480,7 +507,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             ruleId: Value(ruleId),
             occurrenceDate: Value(occurrenceDate),
             rescheduledTo: Value(rescheduledTo),
@@ -505,6 +531,7 @@ final class ImportWriter {
     int position = 0,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('accounts', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.accounts).insertOnConflictUpdate(
           AccountsCompanion(
@@ -512,7 +539,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             name: Value(name),
             kind: Value(kind),
             currency: Value(currency),
@@ -532,6 +558,7 @@ final class ImportWriter {
     String? icon,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('finance_categories', id);
     final stamp = _stamp(legacyUpdatedAtMillis);
     await _db.into(_db.financeCategories).insertOnConflictUpdate(
           FinanceCategoriesCompanion(
@@ -539,7 +566,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             name: Value(name),
             kind: Value(kind),
             colour: Value(colour),
@@ -565,6 +591,7 @@ final class ImportWriter {
     String? description,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('transactions', id);
     final existing = await _db.customSelect(
       'SELECT account_id, entry_type, amount_minor, currency, date '
       'FROM transactions WHERE id = ?',
@@ -588,7 +615,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             accountId: Value(accountId),
             categoryId: Value(categoryId),
             entryType: Value(entryType),
@@ -617,6 +643,7 @@ final class ImportWriter {
     String? description,
     int? legacyUpdatedAtMillis,
   }) async {
+    await _refuseTombstoned('transfers', id);
     final existing = await _db.customSelect(
       'SELECT from_account_id, to_account_id, amount_minor, currency, '
       'fee_minor, fee_account_id, date FROM transfers WHERE id = ?',
@@ -642,7 +669,6 @@ final class ImportWriter {
             hlc: Value(stamp.hlcSql),
             updatedAt: Value(stamp.updatedAt),
             lastDeviceId: Value(stamp.deviceSql),
-            deletedAt: const Value(null),
             fromAccountId: Value(fromAccountId),
             toAccountId: Value(toAccountId),
             amountMinor: Value(amountMinor),

@@ -49,6 +49,10 @@ enum LegacyFormatKind {
 
   /// A collection key holds something other than an array.
   wrongCollectionType,
+
+  /// A compressed file inflates past the size cap (a decompression bomb, or
+  /// simply not a TaskFlow export).
+  tooLarge,
 }
 
 /// Thrown for any file the importer refuses to read. Carries a kind for code
@@ -61,6 +65,45 @@ final class LegacyFormatException implements Exception {
 
   @override
   String toString() => 'LegacyFormatException(${kind.name}): $message';
+}
+
+/// Upper bound on the inflated size of a gzip export: 512 MiB. The largest
+/// real exports are tens of MiB (receipt images are base64).
+const int defaultMaxInflatedBytes = 512 * 1024 * 1024;
+
+class _TooLarge implements Exception {
+  const _TooLarge();
+}
+
+/// Collects inflated chunks, aborting as soon as the total passes the cap, so
+/// a bomb never gets to allocate its full output.
+final class _CappedSink extends ByteConversionSinkBase {
+  _CappedSink(this._max);
+
+  final int _max;
+  final BytesBuilder _out = BytesBuilder(copy: false);
+
+  @override
+  void add(List<int> chunk) {
+    if (_out.length + chunk.length > _max) throw const _TooLarge();
+    _out.add(chunk);
+  }
+
+  @override
+  void close() {}
+
+  Uint8List take() => _out.takeBytes();
+}
+
+/// Inflates a gzip stream in chunks. Dart's decoder neither enforces a size
+/// limit nor reports a damaged or multi-member stream reliably, so the cap is
+/// applied here and the trailer is verified by the caller.
+Uint8List _inflate(Uint8List gz, int max) {
+  final sink = _CappedSink(max);
+  final conversion = GZipCodec().decoder.startChunkedConversion(sink);
+  conversion.add(gz);
+  conversion.close();
+  return sink.take();
 }
 
 /// A validated, decoded legacy export.
@@ -82,20 +125,30 @@ final class LegacySource {
   ///
   /// Throws [LegacyFormatException] for every way a file can be wrong; never
   /// returns a half-valid source.
-  factory LegacySource.fromBytes(Uint8List bytes) {
+  factory LegacySource.fromBytes(
+    Uint8List bytes, {
+    int maxInflatedBytes = defaultMaxInflatedBytes,
+  }) {
     final digest = crypto.sha256.convert(bytes).toString();
 
     final gzipped = bytes.length >= 2 && bytes[0] == 0x1f && bytes[1] == 0x8b;
     Uint8List text = bytes;
     if (gzipped) {
       try {
-        text = Uint8List.fromList(GZipCodec().decode(bytes));
+        text = _inflate(bytes, maxInflatedBytes);
         // dart:io's decoder returns whatever it managed to inflate from a
         // truncated or corrupt stream instead of failing, so check the gzip
         // trailer (CRC-32 and length of the uncompressed data) ourselves.
         if (!_trailerMatches(bytes, text)) {
           throw const FormatException('checksum mismatch');
         }
+      } on _TooLarge {
+        throw LegacyFormatException(
+          LegacyFormatKind.tooLarge,
+          'The file decompresses to more than '
+          '${maxInflatedBytes ~/ (1024 * 1024)} MiB, which no TaskFlow export '
+          'does. It is not a valid export.',
+        );
       } on Object catch (e) {
         throw LegacyFormatException(
           LegacyFormatKind.notGzip,

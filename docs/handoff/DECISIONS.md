@@ -11,9 +11,12 @@ Newest last.
 - Schema v2 ledger tables (`import_runs`, `import_records`) have no foreign
   keys. The ledger refers to rows by (table, id) across many tables and must
   outlive a tombstoned or purged target.
-- `ImportWriter` revives (clears `deleted_at`, re-stamps) a tombstoned row
-  when an upsert targets its id, for every table, not only natural-key ones.
-  The planner (T22) decides whether a tombstoned target should be touched.
+- `ImportWriter` never revives: an upsert (or ensure) that targets a
+  tombstoned row throws `TombstonedRowException` and writes nothing, for every
+  table. A deletion in TaskFlow must survive a re-import; T22 counts it as a
+  conflict. (Supersedes the earlier revive-on-collision default.)
+- Gzip input is inflated with a size cap (512 MiB) and rejected unless it is a
+  single member whose trailer matches.
 - `ensureTag` reuses an existing live tag with the same name, compared
   case-insensitively (ASCII), and returns that tag's id; callers must use the
   returned id. `ensureTaskTag` likewise reuses a live pair under any id.

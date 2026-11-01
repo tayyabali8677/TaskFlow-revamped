@@ -86,7 +86,10 @@ jobs:
         working-directory: packages/tf_data
         run: |
           dart run build_runner build
-          git diff --exit-code -- lib
+          dart run drift_dev schema dump lib/src/database.dart drift_schemas/
+          dart run drift_dev schema generate drift_schemas/ test/generated_migrations/
+          git diff --exit-code -- lib drift_schemas test/generated_migrations
+          test -z "$(git ls-files --others --exclude-standard -- lib drift_schemas test/generated_migrations)"
 
       - name: Check formatting
         working-directory: packages/tf_data

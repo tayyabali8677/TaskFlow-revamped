@@ -130,4 +130,31 @@ void main() {
       expect(derivedLegacyId('tag', ['work']), legacyId('tag', 'work'));
     });
   });
+
+  group('legacyIdCollisions', () {
+    test('finds two ids that differ only by letter case', () {
+      const lower = '0b9d6a4e-3c1f-4d2a-9e57-1f2a3b4c5d6e';
+      const upper = '0B9D6A4E-3C1F-4D2A-9E57-1F2A3B4C5D6E';
+      final found = legacyIdCollisions('tasks', [lower, 'other', upper]);
+      expect(found, hasLength(1));
+      expect(found[Uuid.parse(lower)], unorderedEquals([lower, upper]));
+    });
+
+    test('exact duplicates are not collisions', () {
+      const id = '0b9d6a4e-3c1f-4d2a-9e57-1f2a3b4c5d6e';
+      expect(legacyIdCollisions('tasks', [id, id]), isEmpty);
+    });
+
+    test('distinct non-UUID ids never collide; invalid ones are skipped', () {
+      expect(legacyIdCollisions('tasks', ['a', 'b', 'A', '', 'x|y']), isEmpty);
+    });
+
+    test('three spellings are all reported', () {
+      const a = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+      const b = 'AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA';
+      const c = 'aaaaaaaa-AAAA-4aaa-8AAA-aaaaaaaaaaaa';
+      final found = legacyIdCollisions('tasks', [a, b, c]);
+      expect(found.values.single, hasLength(3));
+    });
+  });
 }

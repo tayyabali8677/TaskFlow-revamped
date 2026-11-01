@@ -268,15 +268,32 @@ void main() {
       expect(await count('tags'), 1);
     });
 
-    test('a tombstoned tag is revived', () async {
+    test('a tombstoned tag is refused, not revived', () async {
       await writer.ensureTag(id: tagA, name: 'urgent');
       await db.customStatement(
         'UPDATE tags SET deleted_at = 5 WHERE id = ?',
         [tagA],
       );
-      final revived = await writer.ensureTag(id: tagA, name: 'urgent');
-      expect(revived.wrote, isTrue);
-      expect(await fixture.isLive('tags', tagA), isTrue);
+      await expectLater(
+        writer.ensureTag(id: tagA, name: 'urgent'),
+        throwsA(isA<TombstonedRowException>()),
+      );
+      expect(await fixture.isLive('tags', tagA), isFalse);
+    });
+
+    test('a tombstoned membership is refused, not revived', () async {
+      await seedTask();
+      await writer.ensureTag(id: tagA, name: 'urgent');
+      const tt = 'cccccccc-0000-4000-8000-000000000001';
+      await writer.ensureTaskTag(id: tt, taskId: task, tagId: tagA);
+      await db.customStatement(
+        'UPDATE task_tags SET deleted_at = 5 WHERE id = ?',
+        [tt],
+      );
+      await expectLater(
+        writer.ensureTaskTag(id: tt, taskId: task, tagId: tagA),
+        throwsA(isA<TombstonedRowException>()),
+      );
     });
 
     test('ensureTaskTag is idempotent and reuses a pair under another id',
@@ -309,8 +326,7 @@ void main() {
           startDate: date,
         ));
 
-    test('a tombstoned completion with the same natural id is revived',
-        () async {
+    test('a tombstoned completion is refused, not revived', () async {
       final id = habitCompletionId(habit, date).toString();
       await writer.upsertHabitCompletion(
         id: id,
@@ -322,19 +338,18 @@ void main() {
         'UPDATE habit_completions SET deleted_at = 5 WHERE id = ?',
         [id],
       );
-      final before = await fixture.read<String>('habit_completions', id, 'hlc');
-
-      final hlc = await writer.upsertHabitCompletion(
-        id: id,
-        habitId: habit,
-        date: date,
-        recordedAt: 2,
+      await expectLater(
+        writer.upsertHabitCompletion(
+          id: id,
+          habitId: habit,
+          date: date,
+          recordedAt: 2,
+        ),
+        throwsA(isA<TombstonedRowException>()),
       );
-      expect(await fixture.isLive('habit_completions', id), isTrue);
-      expect(await count('habit_completions', live: false), 1);
-      expect(Hlc.parse(hlc), greaterThan(Hlc.parse(before!)));
+      expect(await fixture.isLive('habit_completions', id), isFalse);
       expect(
-          await fixture.read<int>('habit_completions', id, 'recorded_at'), 2);
+          await fixture.read<int>('habit_completions', id, 'recorded_at'), 1);
     });
 
     test('a non-derived id for a natural-key table is rejected', () async {
@@ -606,6 +621,170 @@ void main() {
       }
       expect([for (final r in await ledger.listRuns()) r.id], ['r2', 'r1']);
       expect((await ledger.findRun('r1'))?.status, 'completed');
+    });
+  });
+
+  group('a user deletion is never undone by an upsert', () {
+    const acct = 'aaaaaaaa-0000-4000-8000-000000000020';
+    const acct2 = 'aaaaaaaa-0000-4000-8000-000000000021';
+    const habit = 'aaaaaaaa-0000-4000-8000-000000000010';
+    const rule = 'aaaaaaaa-0000-4000-8000-000000000030';
+    const rule2 = 'aaaaaaaa-0000-4000-8000-000000000031';
+    const cat = 'aaaaaaaa-0000-4000-8000-000000000022';
+    const sub = 'aaaaaaaa-0000-4000-8000-000000000004';
+    const txn = 'aaaaaaaa-0000-4000-8000-000000000040';
+    const xfer = 'aaaaaaaa-0000-4000-8000-000000000041';
+
+    setUp(() async {
+      await seedTask();
+      await writer.upsertHabit(
+        id: habit,
+        name: 'h',
+        scheduleDays: '1234567',
+        startDate: date,
+      );
+      for (final id in [acct, acct2]) {
+        await writer.upsertAccount(
+          id: id,
+          name: id,
+          kind: 'cash',
+          currency: Currency.pkr,
+          openingBalanceMinor: 0,
+        );
+      }
+    });
+
+    final cases = <String, (String, String, Future<Object?> Function())>{};
+    void add(String table, String id, Future<Object?> Function() call) =>
+        cases['$table/$id'] = (table, id, call);
+
+    // Built lazily so `writer` is initialised.
+    Map<String, (String, String, Future<Object?> Function())> build() {
+      cases.clear();
+      add('areas', area, () => writer.upsertArea(id: area, name: 'x'));
+      add('projects', project,
+          () => writer.upsertProject(id: project, name: 'x'));
+      add('tasks', task, () => writer.upsertTask(id: task, title: 'x'));
+      add(
+          'habits',
+          habit,
+          () => writer.upsertHabit(
+              id: habit, name: 'x', scheduleDays: '1', startDate: date));
+      add(
+          'accounts',
+          acct,
+          () => writer.upsertAccount(
+              id: acct,
+              name: 'x',
+              kind: 'cash',
+              currency: Currency.pkr,
+              openingBalanceMinor: 0));
+      add('subtasks', sub, () async {
+        await writer.upsertSubtask(id: sub, taskId: task, title: 'a');
+        await db.customStatement(
+            'UPDATE subtasks SET deleted_at = 5 WHERE id = ?', [sub]);
+        return writer.upsertSubtask(id: sub, taskId: task, title: 'b');
+      });
+      add('finance_categories', cat, () async {
+        await writer.upsertFinanceCategory(id: cat, name: 'a', kind: 'expense');
+        await db.customStatement(
+            'UPDATE finance_categories SET deleted_at = 5 WHERE id = ?', [cat]);
+        return writer.upsertFinanceCategory(
+            id: cat, name: 'b', kind: 'expense');
+      });
+      add('habit_skips', habitSkipId(habit, date).toString(), () async {
+        final id = habitSkipId(habit, date).toString();
+        await writer.upsertHabitSkip(id: id, habitId: habit, date: date);
+        await db.customStatement(
+            'UPDATE habit_skips SET deleted_at = 5 WHERE id = ?', [id]);
+        return writer.upsertHabitSkip(id: id, habitId: habit, date: date);
+      });
+      add('recurrence_rules', rule, () async {
+        await writer.upsertRecurrenceRule(
+            id: rule,
+            taskId: task,
+            frequency: Frequency.daily,
+            startDate: date);
+        await db.customStatement(
+            'UPDATE recurrence_rules SET deleted_at = 5 WHERE id = ?', [rule]);
+        return writer.upsertRecurrenceRule(
+            id: rule,
+            taskId: task,
+            frequency: Frequency.daily,
+            startDate: date);
+      });
+      add('recurrence_overrides', 'x', () async {
+        await writer.upsertRecurrenceRule(
+            id: rule2,
+            taskId: task,
+            frequency: Frequency.daily,
+            startDate: date);
+        final id = recurrenceOverrideId(rule2, date).toString();
+        await writer.upsertRecurrenceOverride(
+            id: id, ruleId: rule2, occurrenceDate: date);
+        await db.customStatement(
+            'UPDATE recurrence_overrides SET deleted_at = 5 WHERE id = ?',
+            [id]);
+        return writer.upsertRecurrenceOverride(
+            id: id, ruleId: rule2, occurrenceDate: date);
+      });
+      add('transactions', txn, () async {
+        Future<String> go() => writer.upsertTransaction(
+            id: txn,
+            accountId: acct,
+            entryType: 'expense',
+            amountMinor: 5,
+            currency: Currency.pkr,
+            date: date);
+        await go();
+        await db.customStatement(
+            'UPDATE transactions SET deleted_at = 5 WHERE id = ?', [txn]);
+        return go();
+      });
+      add('transfers', xfer, () async {
+        Future<String> go() => writer.upsertTransfer(
+            id: xfer,
+            fromAccountId: acct,
+            toAccountId: acct2,
+            amountMinor: 5,
+            currency: Currency.pkr,
+            date: date);
+        await go();
+        await db.customStatement(
+            'UPDATE transfers SET deleted_at = 5 WHERE id = ?', [xfer]);
+        return go();
+      });
+      return cases;
+    }
+
+    test('every upsert refuses a tombstoned row', () async {
+      for (final entry in build().entries) {
+        final (table, id, call) = entry.value;
+        // Tombstone the already-seeded rows up front; the closures that seed
+        // their own row tombstone it themselves.
+        if (['areas', 'projects', 'tasks', 'habits', 'accounts']
+            .contains(table)) {
+          await db.customStatement(
+              'UPDATE $table SET deleted_at = 5 WHERE id = ?', [id]);
+        }
+        await expectLater(
+          call(),
+          throwsA(isA<TombstonedRowException>()
+              .having((e) => e.table, 'table', table)),
+          reason: entry.key,
+        );
+      }
+    });
+
+    test('the refused row is left exactly as it was', () async {
+      await db.customStatement(
+          'UPDATE areas SET deleted_at = 5 WHERE id = ?', [area]);
+      final before = await writer.canonicalDump();
+      await expectLater(
+        writer.upsertArea(id: area, name: 'renamed'),
+        throwsA(isA<TombstonedRowException>()),
+      );
+      expect(await writer.canonicalDump(), before);
     });
   });
 }
