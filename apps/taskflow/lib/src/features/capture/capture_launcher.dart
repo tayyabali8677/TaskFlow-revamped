@@ -13,6 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../l10n/l10n.dart';
+import '../tasks/form/task_form.dart';
+import 'quick_capture.dart';
 
 /// What the caller knows when it opens capture.
 @immutable
@@ -37,6 +39,21 @@ final class CaptureRequest {
 abstract interface class CaptureLauncher {
   /// Resolves when capture closes.
   Future<void> open(BuildContext context, CaptureRequest request);
+}
+
+/// Opens quick capture; when the user picks "More options" it opens the full
+/// task form with the typed title, project, priority, date and tags carried
+/// over.
+final class QuickCaptureLauncher implements CaptureLauncher {
+  const QuickCaptureLauncher();
+
+  @override
+  Future<void> open(BuildContext context, CaptureRequest request) async {
+    final more = await showQuickCapture(context, request);
+    if (more != null && context.mounted) {
+      await showTaskForm(context, initial: more);
+    }
+  }
 }
 
 /// Says capture is not built yet, in the right container for the platform. The
@@ -91,9 +108,10 @@ final class PlaceholderCaptureLauncher implements CaptureLauncher {
   }
 }
 
-/// The active launcher. Override to replace the placeholder.
+/// The active launcher: quick capture, which hands "More options" to the task
+/// form. Override to replace it.
 final captureLauncherProvider = Provider<CaptureLauncher>(
-  (ref) => const PlaceholderCaptureLauncher(),
+  (ref) => const QuickCaptureLauncher(),
 );
 
 /// What the shells and shortcuts call.

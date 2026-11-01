@@ -7,13 +7,14 @@ import 'package:tf_data/tf_data.dart';
 
 import '../../../di/providers.dart';
 
-/// Live projects, for the project picker.
-final formProjectsProvider = StreamProvider.autoDispose<List<ProjectRow>>(
+/// Live projects, for the project pickers. Kept alive (two small tables)
+/// so opening and closing the form or capture never tears a query down.
+final formProjectsProvider = StreamProvider<List<ProjectRow>>(
   (ref) => ref.watch(projectRepositoryProvider).watchAll(),
 );
 
 /// Live tags, for the tag picker.
-final formTagsProvider = StreamProvider.autoDispose<List<TagRow>>(
+final formTagsProvider = StreamProvider<List<TagRow>>(
   (ref) => ref.watch(tagRepositoryProvider).watchAll(),
 );
 
