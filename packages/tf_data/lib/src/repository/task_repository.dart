@@ -101,6 +101,66 @@ final class TaskRepository {
     return query.get();
   }
 
+  /// Every live, unfinished task due on or before [today], most urgent first.
+  ///
+  /// "Unfinished" means status other than `completed` and `cancelled`. Tasks
+  /// with no due date are not included: overdue is a statement about a date.
+  /// Ordered by due date, then priority rank (most urgent first), then
+  /// `position`.
+  ///
+  /// The comparison is on the stored ISO text, which sorts lexicographically in
+  /// calendar order (see `LocalDateConverter`), so no `DateTime` is involved
+  /// and the result cannot shift with the device timezone.
+  Future<List<TaskRow>> listDueOrOverdue(LocalDate today) {
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) =>
+            t.deletedAt.isNull() &
+            t.dueDate.isNotNull() &
+            t.dueDate.isSmallerOrEqual(Variable<String>(today.toString())) &
+            t.status.isNotInValues([
+              TaskStatus.completed,
+              TaskStatus.cancelled,
+            ]),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.dueDate),
+        (t) => OrderingTerm.asc(_priorityRank(t)),
+        (t) => OrderingTerm.asc(t.position),
+        (t) => OrderingTerm.asc(t.taskNumber),
+      ]);
+    return query.get();
+  }
+
+  /// Priority as its rank (0 most urgent), so SQL orders by urgency rather
+  /// than by the alphabetical order of the stored text.
+  Expression<int> _priorityRank($TasksTable t) {
+    return CustomExpression<int>(
+      "CASE ${t.priority.name} WHEN 'very_high' THEN 0 WHEN 'high' THEN 1 "
+      "WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END",
+    );
+  }
+
+  /// Moves [id] to [status], keeping `completed_at` consistent with it:
+  /// stamped with now when completing, cleared when reopening.
+  ///
+  /// Re-selecting `completed` keeps an existing `completed_at` rather than
+  /// moving it, so completing an already-completed task does not rewrite when
+  /// it was finished.
+  Future<TaskRow> setStatus(String id, TaskStatus status) async {
+    final existing = await find(id);
+    if (existing == null) {
+      throw StateError('Task $id does not exist or is deleted.');
+    }
+    final Value<int?> completedAt;
+    if (status == TaskStatus.completed) {
+      completedAt = Value(existing.completedAt ?? _sync.nowMillis);
+    } else {
+      completedAt = const Value(null);
+    }
+    return update(id, status: Value(status), completedAt: completedAt);
+  }
+
   /// Applies a partial edit, re-stamping the tracking columns.
   ///
   /// Every field defaults to [Value.absent], Drift's own "leave unchanged"

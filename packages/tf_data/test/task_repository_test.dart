@@ -280,4 +280,122 @@ void main() {
       expect(await fixture.isLive('subtasks', subtaskId), isFalse);
     });
   });
+
+  group('listDueOrOverdue', () {
+    final today = LocalDate(2026, 11, 1);
+
+    test('includes overdue and due-today, excludes future and undated',
+        () async {
+      final overdue = await repo.create(
+        title: 'overdue',
+        dueDate: LocalDate(2026, 10, 31),
+      );
+      final dueToday = await repo.create(title: 'today', dueDate: today);
+      await repo.create(title: 'tomorrow', dueDate: LocalDate(2026, 11, 2));
+      await repo.create(title: 'no date');
+
+      final result = await repo.listDueOrOverdue(today);
+
+      expect(
+        result.map((t) => t.id),
+        unorderedEquals([overdue.id, dueToday.id]),
+      );
+    });
+
+    test('excludes completed and cancelled', () async {
+      final open = await repo.create(title: 'open', dueDate: today);
+      await repo.create(
+        title: 'done',
+        dueDate: today,
+        status: TaskStatus.completed,
+      );
+      await repo.create(
+        title: 'cancelled',
+        dueDate: today,
+        status: TaskStatus.cancelled,
+      );
+      final held = await repo.create(
+        title: 'on hold',
+        dueDate: today,
+        status: TaskStatus.onHold,
+      );
+
+      final result = await repo.listDueOrOverdue(today);
+
+      expect(result.map((t) => t.id), unorderedEquals([open.id, held.id]));
+    });
+
+    test('excludes tombstoned tasks', () async {
+      final gone = await repo.create(title: 'gone', dueDate: today);
+      final kept = await repo.create(title: 'kept', dueDate: today);
+      await repo.delete(gone.id);
+
+      final result = await repo.listDueOrOverdue(today);
+
+      expect(result.map((t) => t.id), [kept.id]);
+    });
+
+    test('orders by due date, then priority rank, then position', () async {
+      final b = await repo.create(
+        title: 'b: today, high',
+        dueDate: today,
+        priority: Priority.high,
+        position: 5,
+      );
+      final a = await repo.create(
+        title: 'a: older',
+        dueDate: LocalDate(2026, 10, 1),
+        priority: Priority.veryLow,
+      );
+      final c = await repo.create(
+        title: 'c: today, medium, pos 1',
+        dueDate: today,
+        priority: Priority.medium,
+        position: 1,
+      );
+      final d = await repo.create(
+        title: 'd: today, medium, pos 2',
+        dueDate: today,
+        priority: Priority.medium,
+        position: 2,
+      );
+
+      final result = await repo.listDueOrOverdue(today);
+
+      expect(result.map((t) => t.id), [a.id, b.id, c.id, d.id]);
+    });
+
+    test('compares calendar dates across month and year boundaries', () async {
+      final dec = await repo.create(
+        title: 'december',
+        dueDate: LocalDate(2025, 12, 31),
+      );
+      await repo.create(title: 'next year', dueDate: LocalDate(2027, 1, 1));
+
+      final result = await repo.listDueOrOverdue(LocalDate(2026, 1, 1));
+
+      expect(result.map((t) => t.id), [dec.id]);
+    });
+  });
+
+  group('setStatus', () {
+    test('completing sets completedAt to now, reopening clears it', () async {
+      final task = await repo.create(title: 'Do it');
+
+      final done = await repo.setStatus(task.id, TaskStatus.completed);
+      expect(done.status, TaskStatus.completed);
+      expect(done.completedAt, fixture.clock.millis);
+
+      final reopened = await repo.setStatus(task.id, TaskStatus.inProgress);
+      expect(reopened.status, TaskStatus.inProgress);
+      expect(reopened.completedAt, isNull);
+    });
+
+    test('throws for a missing task', () async {
+      expect(
+        () => repo.setStatus(Uuid.v7().toString(), TaskStatus.completed),
+        throwsStateError,
+      );
+    });
+  });
 }
