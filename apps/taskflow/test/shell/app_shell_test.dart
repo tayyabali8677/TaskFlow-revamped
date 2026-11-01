@@ -1,9 +1,11 @@
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/app.dart';
 import 'package:taskflow/src/di/platform.dart';
+import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
 import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
@@ -11,6 +13,8 @@ import 'package:taskflow/src/notifications/notification_providers.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/shell/android_shell.dart';
 import 'package:taskflow/src/shell/desktop_shell.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 Future<GoRouter> pumpApp(
@@ -20,9 +24,15 @@ Future<GoRouter> pumpApp(
 }) async {
   final router = buildAppRouter(initialLocation: initialLocation);
   addTearDown(router.dispose);
+  // Today reads real data, so give it a working in-memory database.
+  final db = TaskFlowDatabase(NativeDatabase.memory());
+  addTearDown(db.close);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        databaseProvider.overrideWith((ref) async => db),
+        // A fixed date, so no midnight-rollover timer is left pending.
+        todayProvider.overrideWithValue(LocalDate(2026, 11, 1)),
         platformKindProvider.overrideWithValue(platform),
         appRouterProvider.overrideWithValue(router),
         notificationSchedulerProvider
@@ -35,13 +45,23 @@ Future<GoRouter> pumpApp(
   return router;
 }
 
+/// A widget test that unmounts the app at the end, so Drift's stream-cleanup
+/// timers (Today watches the database) are not left pending.
+void _test(String description, Future<void> Function(WidgetTester) body) {
+  testWidgets(description, (tester) async {
+    await body(tester);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 50));
+  });
+}
+
 void main() {
-  testWidgets('starts on Today', (tester) async {
+  _test('starts on Today', (tester) async {
     await pumpApp(tester);
     expect(find.byType(TodayScreen), findsOneWidget);
   });
 
-  testWidgets('go(/finance) shows the finance placeholder', (tester) async {
+  _test('go(/finance) shows the finance placeholder', (tester) async {
     final router = await pumpApp(tester);
 
     router.go('/finance');
@@ -52,7 +72,7 @@ void main() {
     expect(find.text('This area arrives in a later phase.'), findsOneWidget);
   });
 
-  testWidgets('all 12 destinations resolve to their own screen', (
+  _test('all 12 destinations resolve to their own screen', (
     tester,
   ) async {
     final router = await pumpApp(tester);
@@ -74,7 +94,7 @@ void main() {
     }
   });
 
-  testWidgets('branches follow TfDestination order', (tester) async {
+  _test('branches follow TfDestination order', (tester) async {
     final router = await pumpApp(tester);
     for (final (index, destination) in TfDestination.values.indexed) {
       router.go(destinationPath(destination));
@@ -86,7 +106,7 @@ void main() {
     }
   });
 
-  testWidgets('an unknown location shows the not-found page', (tester) async {
+  _test('an unknown location shows the not-found page', (tester) async {
     final router = await pumpApp(tester);
 
     router.go('/nowhere');
@@ -101,7 +121,7 @@ void main() {
     expect(find.byType(TodayScreen), findsOneWidget);
   });
 
-  testWidgets('switching branch preserves the other branch state', (
+  _test('switching branch preserves the other branch state', (
     tester,
   ) async {
     // Short window so the placeholder list is taller than the viewport.
@@ -132,19 +152,19 @@ void main() {
   });
 
   group('shell dispatcher', () {
-    testWidgets('desktop platform uses DesktopShell', (tester) async {
+    _test('desktop platform uses DesktopShell', (tester) async {
       await pumpApp(tester);
       expect(find.byType(DesktopShell), findsOneWidget);
       expect(find.byType(AndroidShell), findsNothing);
     });
 
-    testWidgets('android platform uses AndroidShell', (tester) async {
+    _test('android platform uses AndroidShell', (tester) async {
       await pumpApp(tester, platform: TfPlatformKind.android);
       expect(find.byType(AndroidShell), findsOneWidget);
       expect(find.byType(DesktopShell), findsNothing);
     });
 
-    testWidgets('decided by platform, not window width', (tester) async {
+    _test('decided by platform, not window width', (tester) async {
       tester.view.physicalSize = const Size(380, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);

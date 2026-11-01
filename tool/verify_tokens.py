@@ -125,6 +125,18 @@ CHECKS = [
     ("white on info",           "#FFFFFF", "#2563EB", TEXT, ""),
     ("white on copper.fill",    "#FFFFFF", "#B87333", UI,   "icon only, never a label"),
     ("white on tooltip",        "#FFFFFF", "#0F2747", TEXT, ""),
+    ("onCopper dark icon",      "#0B1220", "#D28B57", UI,   "icon on dark copper.fill (TfColorSet.onCopper)"),
+
+    # ---- desktop sidebar: fixed navy in both themes (TOKENS section 19) ----
+    ("sidebar.text",            "#E8EDF7", "#0F2747", TEXT, "idle label and icon"),
+    ("sidebar.textActive",      "#E0B08A", "#0F2747", TEXT, "active label and icon"),
+    ("sidebar.textActive pill", "#E0B08A", "#1B3A63", TEXT, "active on its pill"),
+    ("sidebar.text on pill",    "#E8EDF7", "#1B3A63", TEXT, "pressed row"),
+    ("sidebar.text on hover",   "#E8EDF7", "#16314F", TEXT, "hovered row"),
+    ("sidebar.wordmark",        "#FFFFFF", "#0F2747", TEXT, ""),
+    ("sidebar.focusRing",       "#60A5FA", "#0F2747", UI,   ""),
+    ("sidebar.textDisabled",    "#8798B0", "#0F2747", EXEMPT, "kept visible anyway, 5.1:1"),
+    ("sidebar.divider",         "#2B4468", "#0F2747", EXEMPT, "decorative only"),
 
     # ---- destructive button states and dark priority glyphs (tf_ui) ----
     ("dark label on danger",    "#0B1220", "#EF4444", TEXT, "dark destructive button (onDanger)"),

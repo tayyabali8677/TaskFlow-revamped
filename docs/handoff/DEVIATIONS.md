@@ -145,12 +145,14 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
 
 ## P0-T13 / P0-T14 shells
 
-11. **Sidebar is a quiet light surface, not dark navy.** The plan says navy,
-    but `TfNavItem` is built for surface colours (copper active pill on
-    `surfaceSubtle`, `textSecondary` labels); on navy it would fail contrast.
-    The sidebar uses `surface` with a hairline divider in both themes, rows
-    32px (40px when text is enlarged) with a 2px gap, copper only on the active
-    item. No footer tagline, no avatar, no bell, no count badges.
+11. **Sidebar is navy, as the plan and TOKENS section 1 say (resolved).** A
+    fixed `#0F2747` in both themes (the dark theme's `primary` is near white),
+    via `TfNavItem` `tone: TfNavTone.onNavy` and `TfSidebarColors`; contrasts
+    are in the new TOKENS section 19 and `tool/verify_tokens.py`. Copper only on
+    the active item, rows 32px (40px for enlarged text) with a 2px gap, no
+    tagline, avatar, bell or count badges. The collapse toggle is an on-navy
+    nav row. `TfTooltip` gained a hairline border so it shows over the navy.
+    `TfColorSet.onCopper` added for the Android add button icon.
 12. **Sidebar is one roving Tab stop** (Up/Down/Home/End move focus, Enter or
     Space activates), not 12 Tab stops. `TfNavItem` gained `skipTraversal`;
     `tf_ui` now exports `TfRovingFocus`. The shell body uses
@@ -167,9 +169,7 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
 15. **TOKENS 18.5**: added rows for collapse/expand sidebar
     (`keyboard_double_arrow_left/right`); `TfIcons` gained `add`, `search`,
     `more`, `collapseSidebar`, `expandSidebar`.
-16. **Known gap**: Tab from a page with no focusable controls does not reach the
-    sidebar (empty route scope); real pages have controls. Hover tooltips on a
-    real Windows pointer and the Android back gesture are unverified here.
+16. **Unverified here**: hover tooltips on a real Windows pointer and the Android back gesture.
 17. `app_shell_test.dart`'s scroll-retention test now looks for the scrollable
     inside the page, since the sidebar scrolls too. Shell tests use their own
     twelve trivial screens, so they do not depend on Today or its database.

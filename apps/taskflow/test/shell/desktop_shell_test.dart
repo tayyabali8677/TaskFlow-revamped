@@ -70,7 +70,7 @@ void main() {
             of: find.byType(TfNavItem),
             matching: find.byType(Text),
           ),
-          expanded ? findsNWidgets(12) : findsNothing,
+          expanded ? findsNWidgets(13) : findsNothing, // 12 rows + the toggle
         );
         expect(tester.takeException(), isNull);
       });
@@ -238,13 +238,20 @@ void main() {
       expect(focusedNavLabel(), 'Today');
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
-      expect(focusedNavLabel(), isNull, reason: 'Tab left the sidebar');
-      final focused = FocusManager.instance.primaryFocus!.context!;
       expect(
-        focused.findAncestorWidgetOfExactType<TfIconButton>(),
-        isNotNull,
+        focusedNavLabel(),
+        'Collapse sidebar',
         reason: 'the next stop is the sidebar toggle, not the next row',
       );
+    });
+
+    testWidgets('Tab from a page with nothing focusable reaches the sidebar', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focusedNavLabel(), 'Today');
     });
 
     testWidgets('the focused row shows a focus ring', (tester) async {
@@ -266,6 +273,38 @@ void main() {
       await tester.pumpAndSettle();
       await shiftTabIntoSidebar(tester);
       expect(focusedNavLabel(), 'Notes');
+    });
+  });
+
+  group('navy sidebar', () {
+    for (final brightness in Brightness.values) {
+      testWidgets('is the fixed navy in the ${brightness.name} theme', (
+        tester,
+      ) async {
+        await _pump(tester, brightness: brightness);
+        final box = tester.widget<Container>(
+          find
+              .ancestor(
+                of: _item(TfDestination.today),
+                matching: find.byType(Container),
+              )
+              .last,
+        );
+        expect(
+            (box.decoration! as BoxDecoration).color, const Color(0xFF0F2747));
+      });
+    }
+
+    testWidgets('only the active row is copper', (tester) async {
+      await _pump(tester);
+      Color? labelColour(TfDestination d) => tester
+          .widget<Text>(
+            find.descendant(of: _item(d), matching: find.byType(Text)),
+          )
+          .style
+          ?.color;
+      expect(labelColour(TfDestination.today), TfSidebarColors.textActive);
+      expect(labelColour(TfDestination.inbox), TfSidebarColors.text);
     });
   });
 

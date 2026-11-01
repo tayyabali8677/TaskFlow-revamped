@@ -19,6 +19,7 @@ final class TfColorSet {
     required this.primary,
     required this.onPrimary,
     required this.onDanger,
+    required this.onCopper,
     required this.copperText,
     required this.copperFill,
     required this.copperSubtle,
@@ -57,6 +58,10 @@ final class TfColorSet {
 
   /// Label colour on a [dangerText] fill (destructive button).
   final Color onDanger;
+
+  /// An icon drawn on `copperFill` (white in light, `#0B1220` in dark). Icons
+  /// only: white on `#B87333` is 3.79:1, below text contrast.
+  final Color onCopper;
 
   // §3: copper. Text for words; fill for bars, icons and indicators.
   final Color copperText;
@@ -100,6 +105,7 @@ final class TfColorSet {
     primary: Color(0xFF0F2747),
     onPrimary: Color(0xFFFFFFFF),
     onDanger: Color(0xFFFFFFFF),
+    onCopper: Color(0xFFFFFFFF),
     copperText: Color(0xFFA0642C),
     copperFill: Color(0xFFB87333),
     copperSubtle: Color(0xFFE0B08A),
@@ -133,6 +139,7 @@ final class TfColorSet {
     primary: Color(0xFFE8EDF7),
     onPrimary: Color(0xFF0B1220),
     onDanger: Color(0xFF0B1220),
+    onCopper: Color(0xFF0B1220),
     copperText: Color(0xFFD28B57),
     copperFill: Color(0xFFD28B57),
     copperSubtle: Color(0x29D28B57),
@@ -226,4 +233,19 @@ enum TfPriorityLevel {
 
   Color colorFor(Brightness brightness) =>
       brightness == Brightness.dark ? darkColor : color;
+}
+
+/// The desktop sidebar's colours: a fixed navy in both themes (TOKENS section
+/// 19, added 2026-11-01). Fixed because the dark theme's `primary` is near
+/// white; `TfColorSet.tooltip` is the same precedent.
+abstract final class TfSidebarColors {
+  static const Color background = Color(0xFF0F2747);
+  static const Color text = Color(0xFFE8EDF7);
+  static const Color textActive = Color(0xFFE0B08A);
+  static const Color textDisabled = Color(0xFF8798B0);
+  static const Color pillActive = Color(0xFF1B3A63);
+  static const Color pillHover = Color(0xFF16314F);
+  static const Color divider = Color(0xFF2B4468);
+  static const Color focusRing = Color(0xFF60A5FA);
+  static const Color wordmark = Color(0xFFFFFFFF);
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tf_ui/tf_ui.dart';
@@ -35,6 +36,30 @@ class DesktopShell extends ConsumerStatefulWidget {
 
 class _DesktopShellState extends ConsumerState<DesktopShell> {
   bool _preferExpanded = true;
+  final TfRovingFocus roving = TfRovingFocus();
+
+  @override
+  void dispose() {
+    roving.dispose();
+    super.dispose();
+  }
+
+  /// Tab on a page with nothing focusable would otherwise stay in the page's
+  /// empty route scope and never reach the sidebar: send it to the sidebar's
+  /// Tab stop instead. Pages with controls keep Flutter's own traversal.
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.tab ||
+        HardwareKeyboard.instance.isShiftPressed) {
+      return KeyEventResult.ignored;
+    }
+    final focused = FocusManager.instance.primaryFocus;
+    if (focused is FocusScopeNode && focused.traversalDescendants.isEmpty) {
+      roving.node(widget.navigationShell.currentIndex).requestFocus();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,42 +73,49 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
       // Tab order is the tree order: sidebar, top bar, then the page. The default
       // reading-order policy ranks the page's route scope ahead of the sidebar
       // rows, which makes Tab skip the sidebar.
-      body: FocusTraversalGroup(
-        policy: WidgetOrderTraversalPolicy(),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Sidebar(
-              expanded: expanded,
-              canToggle: canExpand,
-              currentIndex: widget.navigationShell.currentIndex,
-              onSelect: (index) => widget.navigationShell.goBranch(
-                index,
-                initialLocation: index == widget.navigationShell.currentIndex,
+      body: Focus(
+        canRequestFocus: false,
+        skipTraversal: true,
+        onKeyEvent: _onKey,
+        child: FocusTraversalGroup(
+          policy: WidgetOrderTraversalPolicy(),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Sidebar(
+                roving: roving,
+                expanded: expanded,
+                canToggle: canExpand,
+                currentIndex: widget.navigationShell.currentIndex,
+                onSelect: (index) => widget.navigationShell.goBranch(
+                  index,
+                  initialLocation: index == widget.navigationShell.currentIndex,
+                ),
+                onToggle: () =>
+                    setState(() => _preferExpanded = !_preferExpanded),
               ),
-              onToggle: () =>
-                  setState(() => _preferExpanded = !_preferExpanded),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _TopBar(
-                    onNew: () => launchCapture(context, ref, asSheet: false),
-                  ),
-                  Expanded(child: widget.navigationShell),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _TopBar(
+                      onNew: () => launchCapture(context, ref, asSheet: false),
+                    ),
+                    Expanded(child: widget.navigationShell),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _Sidebar extends StatefulWidget {
+class _Sidebar extends StatelessWidget {
   const _Sidebar({
+    required this.roving,
     required this.expanded,
     required this.canToggle,
     required this.currentIndex,
@@ -91,48 +123,34 @@ class _Sidebar extends StatefulWidget {
     required this.onToggle,
   });
 
+  final TfRovingFocus roving;
   final bool expanded;
   final bool canToggle;
   final int currentIndex;
   final ValueChanged<int> onSelect;
   final VoidCallback onToggle;
 
-  @override
-  State<_Sidebar> createState() => _SidebarState();
-}
-
-class _SidebarState extends State<_Sidebar> {
-  final TfRovingFocus _roving = TfRovingFocus();
-
   static final int _count = TfDestination.values.length;
 
   @override
-  void dispose() {
-    _roving.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final c = TfColorSet.of(context);
     final l10n = context.l10n;
     final theme = Theme.of(context);
     // Rows are 32px, 40px when text is enlarged so the label still fits.
     final enlarged = MediaQuery.textScalerOf(context).scale(14) > 20;
     final density = enlarged ? TfDensity.comfortable : TfDensity.compact;
-    final tabStop = _roving.tabStop(
+    final tabStop = roving.tabStop(
       count: _count,
-      preferred: widget.currentIndex,
+      preferred: currentIndex,
       enabled: (_) => true,
     );
 
     // No width animation: sidebar navigation is deliberately instant
     // (TOKENS section 17.3).
     return Container(
-      width: widget.expanded ? desktopSidebarWidth : desktopRailWidth,
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border(right: BorderSide(color: c.borderDivider)),
+      width: expanded ? desktopSidebarWidth : desktopRailWidth,
+      decoration: const BoxDecoration(
+        color: TfSidebarColors.background,
       ),
       child: Semantics(
         container: true,
@@ -144,7 +162,7 @@ class _SidebarState extends State<_Sidebar> {
             children: [
               SizedBox(
                 height: desktopTopBarHeight,
-                child: widget.expanded
+                child: expanded
                     ? Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: TfSpacing.s6,
@@ -155,7 +173,9 @@ class _SidebarState extends State<_Sidebar> {
                             l10n.appName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleLarge,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: TfSidebarColors.wordmark,
+                            ),
                           ),
                         ),
                       )
@@ -165,7 +185,7 @@ class _SidebarState extends State<_Sidebar> {
                 child: Focus(
                   canRequestFocus: false,
                   skipTraversal: true,
-                  onKeyEvent: (node, event) => _roving.onKey(
+                  onKeyEvent: (node, event) => roving.onKey(
                     event,
                     count: _count,
                     enabled: (_) => true,
@@ -192,26 +212,31 @@ class _SidebarState extends State<_Sidebar> {
                   ),
                 ),
               ),
-              if (widget.canToggle) ...[
-                Divider(height: 1, thickness: 1, color: c.borderDivider),
+              if (canToggle) ...[
+                const Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: TfSidebarColors.divider,
+                ),
                 Padding(
-                  padding: const EdgeInsets.all(TfSpacing.s3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: TfSpacing.s4,
+                    vertical: TfSpacing.s3,
+                  ),
                   child: Align(
-                    alignment: widget.expanded
-                        ? Alignment.centerRight
-                        : Alignment.center,
-                    child: TfIconButton(
+                    alignment: Alignment.centerLeft,
+                    child: TfNavItem.sidebar(
                       key: const ValueKey('sidebar-toggle'),
-                      icon: widget.expanded
+                      tone: TfNavTone.onNavy,
+                      icon: expanded
                           ? TfIcons.collapseSidebar
                           : TfIcons.expandSidebar,
-                      semanticLabel: widget.expanded
+                      label: expanded
                           ? l10n.navCollapseSidebar
                           : l10n.navExpandSidebar,
-                      tooltip: widget.expanded
-                          ? l10n.navCollapseSidebar
-                          : l10n.navExpandSidebar,
-                      onPressed: widget.onToggle,
+                      selected: false,
+                      collapsed: !expanded,
+                      onPressed: onToggle,
                     ),
                   ),
                 ),
@@ -234,11 +259,12 @@ class _SidebarState extends State<_Sidebar> {
       key: ValueKey('nav-${destination.name}'),
       icon: TfNavDestinationIcon.iconOf(destination),
       label: destinationLabel(context, destination),
-      selected: index == widget.currentIndex,
-      collapsed: !widget.expanded,
-      focusNode: _roving.node(index),
+      tone: TfNavTone.onNavy,
+      selected: index == currentIndex,
+      collapsed: !expanded,
+      focusNode: roving.node(index),
       skipTraversal: index != tabStop,
-      onPressed: () => widget.onSelect(index),
+      onPressed: () => onSelect(index),
     );
   }
 }

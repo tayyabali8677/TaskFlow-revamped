@@ -191,9 +191,6 @@ class _AddButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
     final motion = TfMotion.of(context);
-    // White on the copper fill is 3.79:1, fine for an icon alone (3:1).
-    final iconColor =
-        c.brightness == Brightness.dark ? c.onPrimary : Colors.white;
     return Semantics(
       button: true,
       label: label,
@@ -214,7 +211,7 @@ class _AddButton extends StatelessWidget {
               ...?tfFocusRing(c, focused: state.focused),
             ],
           ),
-          child: Icon(TfIcons.add, size: TfIcons.standard, color: iconColor),
+          child: Icon(TfIcons.add, size: TfIcons.standard, color: c.onCopper),
         ),
       ),
     );

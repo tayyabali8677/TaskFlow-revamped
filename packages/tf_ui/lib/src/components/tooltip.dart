@@ -128,6 +128,8 @@ final class _TfTooltipState extends State<TfTooltip> {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: TfColorSet.tooltip,
+                  // A hairline keeps it visible over the navy sidebar.
+                  border: Border.all(color: const Color(0x33FFFFFF)),
                   borderRadius: BorderRadius.circular(TfRadius.sm),
                 ),
                 child: Padding(

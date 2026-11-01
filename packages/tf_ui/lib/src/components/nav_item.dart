@@ -49,6 +49,16 @@ final class TfNavDestinationIcon extends StatelessWidget {
 
 enum _TfNavKind { top, sidebar, bottom }
 
+/// Which surface a navigation item sits on.
+enum TfNavTone {
+  /// The theme's own surfaces.
+  standard,
+
+  /// The fixed navy sidebar (`TfSidebarColors`). A [TfNavItem.sidebar.count]
+  /// is not supported on navy.
+  onNavy,
+}
+
 final class TfNavItem extends StatelessWidget {
   /// An item in a top navigation row.
   const TfNavItem.top({
@@ -64,6 +74,7 @@ final class TfNavItem extends StatelessWidget {
         count = null,
         countSemanticLabel = null,
         collapsed = false,
+        tone = TfNavTone.standard,
         showBadgeDot = false,
         badgeSemanticLabel = null;
 
@@ -77,6 +88,7 @@ final class TfNavItem extends StatelessWidget {
     this.count,
     this.countSemanticLabel,
     this.collapsed = false,
+    this.tone = TfNavTone.standard,
     this.disabledReason,
     this.focusNode,
     this.skipTraversal = false,
@@ -102,6 +114,7 @@ final class TfNavItem extends StatelessWidget {
         count = null,
         countSemanticLabel = null,
         collapsed = false,
+        tone = TfNavTone.standard,
         assert(!showBadgeDot || badgeSemanticLabel != null);
 
   /// Height of a bottom navigation item.
@@ -117,6 +130,8 @@ final class TfNavItem extends StatelessWidget {
   final int? count;
   final String? countSemanticLabel;
   final bool collapsed;
+  final TfNavTone tone;
+  bool get _navy => tone == TfNavTone.onNavy;
   final bool showBadgeDot;
   final String? badgeSemanticLabel;
   final String? disabledReason;
@@ -155,11 +170,17 @@ final class TfNavItem extends StatelessWidget {
   }
 
   Widget _iconWidget(TfColorSet c, TfInteractionState state) {
-    final color = state.disabled
-        ? c.textDisabled
-        : selected
-            ? c.copperFill
-            : c.textSecondary;
+    final color = _navy
+        ? (state.disabled
+            ? TfSidebarColors.textDisabled
+            : selected
+                ? TfSidebarColors.textActive
+                : TfSidebarColors.text)
+        : state.disabled
+            ? c.textDisabled
+            : selected
+                ? c.copperFill
+                : c.textSecondary;
     return Icon(
       icon,
       size: TfIcons.standard,
@@ -170,17 +191,28 @@ final class TfNavItem extends StatelessWidget {
   }
 
   Color _pill(TfColorSet c, TfInteractionState state) {
+    if (_navy) {
+      if (selected || state.pressed) return TfSidebarColors.pillActive;
+      if (state.hovered) return TfSidebarColors.pillHover;
+      return Colors.transparent;
+    }
     if (selected) return c.surfaceSubtle;
     if (state.pressed) return c.surfaceSubtle;
     if (state.hovered) return c.surfaceSubtle.withValues(alpha: 0.6);
     return Colors.transparent;
   }
 
-  Color _textColor(TfColorSet c, TfInteractionState state) => state.disabled
-      ? c.textDisabled
-      : selected
-          ? c.copperText
-          : c.textPrimary;
+  Color _textColor(TfColorSet c, TfInteractionState state) => _navy
+      ? (state.disabled
+          ? TfSidebarColors.textDisabled
+          : selected
+              ? TfSidebarColors.textActive
+              : TfSidebarColors.text)
+      : state.disabled
+          ? c.textDisabled
+          : selected
+              ? c.copperText
+              : c.textPrimary;
 
   Widget _buildRow(BuildContext context, TfInteractionState state) {
     final c = TfColorSet.of(context);
@@ -198,7 +230,16 @@ final class TfNavItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: _pill(c, state),
         borderRadius: BorderRadius.circular(TfRadius.md),
-        boxShadow: tfFocusRing(c, focused: state.focused),
+        boxShadow: _navy
+            ? (state.focused
+                ? const [
+                    BoxShadow(
+                      color: TfSidebarColors.focusRing,
+                      spreadRadius: TfFocusRing.width,
+                    ),
+                  ]
+                : null)
+            : tfFocusRing(c, focused: state.focused),
       ),
       child: collapsed
           ? _iconWidget(c, state)

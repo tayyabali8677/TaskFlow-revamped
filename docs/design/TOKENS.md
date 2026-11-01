@@ -559,3 +559,24 @@ Motion and iconography are **decisions, not measurements**, and are the two sect
 - **Motion goes through one helper.** Expose `TfMotion.of(context)` returning durations and curves from §17 with the reduced-motion preference already applied. A feature that reaches for a raw `Duration` bypasses §17.5 and will ship an animation that ignores the user's setting.
 - **Icons come from §18.5, never from memory.** A concept missing from the map gets a row added there first. Two icons for one concept is how a system stops looking designed.
 - If a screen reference image (`screens/`, `boards/`, `canvas/`) shows a value that conflicts with this file, **this file wins** — file a note here rather than trusting the pixel, per the direction-not-contract rule in `README.md`.
+
+
+## 19. Sidebar colours (added 2026-11-01, derived for the navy sidebar)
+
+The desktop sidebar is `color.primary` navy (section 1). In the dark theme
+`primary` is near white, so the sidebar uses a fixed navy `#0F2747` in both
+themes, as the tooltip does. Copper appears only on the active item.
+
+| Token | Value | On `#0F2747` | Use |
+|---|---|---|---|
+| `sidebar.background` | `#0F2747` | | Sidebar fill |
+| `sidebar.text` | `#E8EDF7` | 12.76:1 | Idle label and icon |
+| `sidebar.textActive` | `#E0B08A` | 7.67:1 | Active label and icon (copper family, lighter step) |
+| `sidebar.pillActive` | `#1B3A63` | | Active and pressed row (text 9.76:1, active 5.87:1) |
+| `sidebar.pillHover` | `#16314F` | | Hovered row (text 11.28:1) |
+| `sidebar.wordmark` | `#FFFFFF` | 14.98:1 | Wordmark |
+| `sidebar.focusRing` | `#60A5FA` | 5.89:1 | Focus ring (needs 3:1) |
+| `sidebar.textDisabled` | `#8798B0` | 5.10:1 | Disabled row |
+| `sidebar.divider` | `#2B4468` | decorative | Rules |
+
+`onCopper` (an icon on `copper.fill`): `#FFFFFF` light (3.79:1), `#0B1220` dark (6.75:1). Icons only, never labels.
