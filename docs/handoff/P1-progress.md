@@ -59,3 +59,14 @@ How the other tasks consume it:
 
 Not done / for the schema lane: `ReminderSpec` and `TaskSnapshot` are my
 guesses at the T01 row shapes; adjust the mapper, not the planner, if T01 differs.
+
+## P1-T03 Organisation repositories: done
+
+All in `packages/tf_data/lib/src/repository/`:
+- `project_repository.dart`: `ProjectStatus` (D12, `archived` mirrored), `create(status, icon)`, `update(status, icon)`, `setStatus`, `moveToArea`, `taskCounts(projectId, today)` / `watchTaskCounts` (derived open/done/overdue, excludes templates, archived, tombstoned), `watchGroupedByArea` / `groupedByArea` (empty areas kept, unassigned group last), `watchAll`, `deleteCounts`.
+- `area_repository.dart`: `reorder`, `watchWithCounts` / `listWithCounts` (project count + open task count), `unassignProjects`, `delete(id, {unassignFirst})`, `deleteCounts`, `watchAll`, `description`.
+- `tag_repository.dart`: `rename`, `TagNameTaken`, `merge` (one transaction, returns `TagMergeResult`), `usageCounts` / `watchUsageCounts` (`TagUsage.tasks`), `deleteCounts`, `watchAll`.
+- `task_tag_repository.dart`: `setTagsForTask` (diff, one transaction, `SetTagsResult`), `watchTagsForTask`.
+- `subtask_repository.dart`: `toggle`, `reorder(taskId, ids)`, `progress` / `watchProgress` / `progressForTasks`, `watchForTask`.
+- Tests: `tag_merge_test.dart`, `project_org_test.dart`, `task_tag_subtask_org_test.dart`, helpers in `test/support/org_helpers.dart`. tf_data: 278 tests (+1 skipped), also green under TZ=Asia/Karachi; apps/taskflow: 169.
+- Screens (T11, T13, T14) should call `areas.delete(id, unassignFirst: true)` after the consequence text from `deleteCounts` / project count; see DEVIATIONS.

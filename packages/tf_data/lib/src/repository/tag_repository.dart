@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'membership_rows.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
@@ -25,9 +26,8 @@ final class TagRepository {
     if (trimmed.isEmpty) {
       throw ArgumentError.value(name, 'name', 'cannot be blank');
     }
-    if (await _findByName(trimmed) != null) {
-      throw StateError('A tag named "$trimmed" already exists.');
-    }
+    final clash = await _findClash(trimmed);
+    if (clash != null) throw TagNameTaken(trimmed, clash.id);
 
     final stamp = _sync.stamp();
     final id = Uuid.v7().toString();
@@ -48,9 +48,22 @@ final class TagRepository {
         ..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
       .getSingleOrNull();
 
-  Future<TagRow?> _findByName(String name) => (_db.select(_db.tags)
-        ..where((t) => t.name.equals(name) & t.deletedAt.isNull()))
-      .getSingleOrNull();
+  /// A live tag whose name equals [name] ignoring case and surrounding
+  /// whitespace, other than [exceptId].
+  ///
+  /// Compared in Dart rather than with SQL `lower()`, which only folds ASCII;
+  /// a personal tag list is small enough that loading the names is free.
+  Future<TagRow?> _findClash(String name, {String? exceptId}) async {
+    final wanted = _fold(name);
+    final rows =
+        await (_db.select(_db.tags)..where((t) => t.deletedAt.isNull())).get();
+    for (final row in rows) {
+      if (row.id != exceptId && _fold(row.name) == wanted) return row;
+    }
+    return null;
+  }
+
+  static String _fold(String name) => name.trim().toLowerCase();
 
   /// Every live tag, alphabetical — tags have no user-set position, unlike
   /// areas, projects, tasks and subtasks.
@@ -72,10 +85,8 @@ final class TagRepository {
       if (trimmedName.isEmpty) {
         throw ArgumentError.value(name.value, 'name', 'cannot be blank');
       }
-      final clash = await _findByName(trimmedName);
-      if (clash != null && clash.id != id) {
-        throw StateError('A tag named "$trimmedName" already exists.');
-      }
+      final clash = await _findClash(trimmedName, exceptId: id);
+      if (clash != null) throw TagNameTaken(trimmedName, clash.id);
     }
 
     final existing = await find(id);
@@ -96,8 +107,149 @@ final class TagRepository {
     return (await find(id))!;
   }
 
+  /// Renames [id]. Throws [TagNameTaken] if another live tag already has that
+  /// name ignoring case and surrounding whitespace. Changing only the case of
+  /// the tag's own name is allowed.
+  Future<TagRow> rename(String id, String newName) =>
+      update(id, name: Value(newName));
+
+  /// Merges [sourceId] into [targetId] in ONE transaction.
+  ///
+  /// Every task that carries the source and lacks the target gains the target;
+  /// the source's memberships and the source tag are then tombstoned. A task
+  /// that already had both ends with exactly one live target membership. Any
+  /// failure rolls the whole thing back. Throws [ArgumentError] when the two
+  /// ids are equal or either tag is not live.
+  Future<TagMergeResult> merge(String sourceId, String targetId) async {
+    if (sourceId == targetId) {
+      throw ArgumentError.value(
+          targetId, 'targetId', 'cannot merge a tag into itself');
+    }
+    return _db.transaction(() async {
+      for (final id in [sourceId, targetId]) {
+        if (await find(id) == null) {
+          throw ArgumentError.value(id, 'tagId', 'is not a live tag');
+        }
+      }
+      final sourceLinks = await (_db.select(_db.taskTags)
+            ..where((m) => m.tagId.equals(sourceId) & m.deletedAt.isNull()))
+          .get();
+      final targetTaskIds = {
+        for (final m in await (_db.select(_db.taskTags)
+              ..where((m) => m.tagId.equals(targetId) & m.deletedAt.isNull()))
+            .get())
+          m.taskId,
+      };
+
+      final stamp = _sync.stamp();
+      var added = 0;
+      for (final link in sourceLinks) {
+        if (targetTaskIds.add(link.taskId)) {
+          await insertMembership(
+            _db,
+            stamp,
+            taskId: link.taskId,
+            tagId: targetId,
+          );
+          added++;
+        }
+      }
+      // Tombstones the source tag and, via the dependency graph, its live
+      // memberships (the counts below come from that same walk).
+      final removed = await _tombstones.softDelete('tags', sourceId);
+      return TagMergeResult(
+        membershipsAdded: added,
+        membershipsAlreadyPresent: sourceLinks.length - added,
+        membershipsTombstoned: removed.byTable['task_tags'] ?? 0,
+      );
+    });
+  }
+
+  /// Live usage per tag id, for every live tag (tags in use by nothing report
+  /// zero). Counts live memberships on live, non-template tasks. Tasks are the
+  /// only taggable entity for now; more fields join [TagUsage] later.
+  Future<Map<String, TagUsage>> usageCounts() async {
+    final rows =
+        await _db.customSelect(_usageSql, readsFrom: _usageReads).get();
+    return _parseUsage(rows);
+  }
+
+  /// [usageCounts], re-emitted on any tag, membership or task change.
+  Stream<Map<String, TagUsage>> watchUsageCounts() => _db
+      .customSelect(_usageSql, readsFrom: _usageReads)
+      .watch()
+      .map(_parseUsage);
+
+  Set<ResultSetImplementation<dynamic, dynamic>> get _usageReads =>
+      {_db.tags, _db.taskTags, _db.tasks};
+
+  static const _usageSql = 'SELECT g.id AS id, COUNT(t.id) AS tasks '
+      'FROM tags g '
+      'LEFT JOIN task_tags m ON m.tag_id = g.id AND m.deleted_at IS NULL '
+      'LEFT JOIN tasks t ON t.id = m.task_id AND t.deleted_at IS NULL '
+      'AND t.is_template = 0 '
+      'WHERE g.deleted_at IS NULL GROUP BY g.id';
+
+  Map<String, TagUsage> _parseUsage(List<QueryRow> rows) => {
+        for (final r in rows)
+          r.read<String>('id'): TagUsage(tasks: r.read<int>('tasks')),
+      };
+
+  /// What [delete] would tombstone, for the confirm dialog.
+  Future<SubtreeCounts> deleteCounts(String id) =>
+      _tombstones.subtreeCounts('tags', id);
+
+  /// Live tags, alphabetical, re-emitting on any change including soft delete.
+  Stream<List<TagRow>> watchAll() {
+    final query = _db.select(_db.tags)
+      ..where((t) => t.deletedAt.isNull())
+      ..orderBy([(t) => OrderingTerm.asc(t.name)]);
+    return query.watch();
+  }
+
   /// Soft-deletes [id] and, per the dependency graph, every membership row
   /// pointing at it — the tag disappears from every task, but the tasks
   /// themselves are untouched.
   Future<SubtreeCounts> delete(String id) => _tombstones.softDelete('tags', id);
+}
+
+/// Thrown when a tag name is already used by another live tag, compared
+/// ignoring case and surrounding whitespace. Extends [StateError] so callers
+/// written against the earlier behaviour keep working.
+final class TagNameTaken extends StateError {
+  TagNameTaken(this.name, this.existingTagId)
+      : super('A tag named "$name" already exists.');
+
+  /// The name that was attempted.
+  final String name;
+
+  /// The live tag that already uses it.
+  final String existingTagId;
+}
+
+/// What [TagRepository.merge] did.
+final class TagMergeResult {
+  const TagMergeResult({
+    required this.membershipsAdded,
+    required this.membershipsAlreadyPresent,
+    required this.membershipsTombstoned,
+  });
+
+  /// Tasks that gained the target tag.
+  final int membershipsAdded;
+
+  /// Source memberships whose task already had the target.
+  final int membershipsAlreadyPresent;
+
+  /// Source memberships tombstoned (added + already present).
+  final int membershipsTombstoned;
+}
+
+/// How much a tag is used, split by entity type. Tasks only for now.
+final class TagUsage {
+  const TagUsage({required this.tasks});
+
+  final int tasks;
+
+  int get total => tasks;
 }

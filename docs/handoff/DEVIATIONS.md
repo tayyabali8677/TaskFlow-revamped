@@ -243,3 +243,10 @@ Open items found while building T22:
 | T01 | `legacy_id` | Skipped | See DECISIONS T01-1. |
 | T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
 | T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |
+
+## P1-T03 (organisation repositories)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T03 | D13: repository `delete` cascades "only when the caller passes `unassignFirst: false`" (implies unassign is the default) | `AreaRepository.delete(id, {unassignFirst = false})`: default stays the cascading delete (existing behaviour and tests); the UX layer must pass `unassignFirst: true` (or call `unassignProjects` first) | The assignment text says the repository delete cascades per 04 and the UX offers "move projects out first". Changing the default would silently alter existing callers. |
+| T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |

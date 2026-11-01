@@ -22,6 +22,7 @@ final class AreaRepository {
     required String name,
     String? colour,
     String? icon,
+    String? description,
     int position = 0,
   }) async {
     if (name.trim().isEmpty) {
@@ -39,6 +40,7 @@ final class AreaRepository {
             name: name,
             colour: Value(colour),
             icon: Value(icon),
+            description: Value(description),
             position: Value(position),
           ),
         );
@@ -63,6 +65,7 @@ final class AreaRepository {
     Value<String> name = const Value.absent(),
     Value<String?> colour = const Value.absent(),
     Value<String?> icon = const Value.absent(),
+    Value<String?> description = const Value.absent(),
     Value<int> position = const Value.absent(),
     Value<bool> archived = const Value.absent(),
   }) async {
@@ -84,6 +87,7 @@ final class AreaRepository {
         name: name,
         colour: colour,
         icon: icon,
+        description: description,
         position: position,
         archived: archived,
       ),
@@ -91,8 +95,137 @@ final class AreaRepository {
     return (await find(id))!;
   }
 
-  /// Soft-deletes [id] and, per the dependency graph, everything beneath it —
-  /// its projects, their tasks, and so on down to the leaves.
-  Future<SubtreeCounts> delete(String id) =>
-      _tombstones.softDelete('areas', id);
+  /// Live areas, ordered by position, re-emitting on any change including
+  /// soft delete.
+  Stream<List<AreaRow>> watchAll() {
+    final query = _db.select(_db.areas)
+      ..where((a) => a.deletedAt.isNull())
+      ..orderBy([(a) => OrderingTerm.asc(a.position)]);
+    return query.watch();
+  }
+
+  /// Every live area with its live project count and open-task count, ordered
+  /// by position. Open tasks are those in the area's live projects that are
+  /// not closed, not templates and not archived.
+  Future<List<AreaWithCounts>> listWithCounts() async {
+    final rows =
+        await _db.customSelect(_countsSql, readsFrom: _countsReads).get();
+    return _parseCounts(rows);
+  }
+
+  /// [listWithCounts] as a live stream.
+  Stream<List<AreaWithCounts>> watchWithCounts() => _db
+      .customSelect(_countsSql, readsFrom: _countsReads)
+      .watch()
+      .map(_parseCounts);
+
+  Set<ResultSetImplementation<dynamic, dynamic>> get _countsReads =>
+      {_db.areas, _db.projects, _db.tasks};
+
+  // Counts are derived on every read and never stored (they would be stale
+  // the moment a task changed on another screen).
+  static const _countsSql = 'SELECT a.*, '
+      '(SELECT COUNT(*) FROM projects p WHERE p.area_id = a.id '
+      'AND p.deleted_at IS NULL) AS project_count, '
+      '(SELECT COUNT(*) FROM tasks t JOIN projects p ON p.id = t.project_id '
+      'WHERE p.area_id = a.id AND p.deleted_at IS NULL '
+      'AND t.deleted_at IS NULL AND t.is_template = 0 AND t.is_archived = 0 '
+      "AND t.status NOT IN ('completed', 'cancelled')) AS open_task_count "
+      'FROM areas a WHERE a.deleted_at IS NULL ORDER BY a.position, a.id';
+
+  List<AreaWithCounts> _parseCounts(List<QueryRow> rows) => [
+        for (final r in rows)
+          AreaWithCounts(
+            area: _db.areas.map(r.data),
+            projectCount: r.read<int>('project_count'),
+            openTaskCount: r.read<int>('open_task_count'),
+          ),
+      ];
+
+  /// Gives the areas in [orderedIds] the positions 0..n-1 in that order, in
+  /// one transaction with one clock reading. Rows already at their position
+  /// are not rewritten. Pass every live area to get a total order; areas not
+  /// listed keep their position. Throws [ArgumentError] on a duplicate or a
+  /// non-live id.
+  Future<void> reorder(List<String> orderedIds) async {
+    if (orderedIds.toSet().length != orderedIds.length) {
+      throw ArgumentError.value(orderedIds, 'orderedIds', 'has duplicates');
+    }
+    return _db.transaction(() async {
+      final rows = await (_db.select(_db.areas)
+            ..where((a) => a.id.isIn(orderedIds) & a.deletedAt.isNull()))
+          .get();
+      final byId = {for (final r in rows) r.id: r};
+      final missing = orderedIds.where((id) => !byId.containsKey(id)).toList();
+      if (missing.isNotEmpty) {
+        throw ArgumentError.value(missing, 'orderedIds', 'are not live areas');
+      }
+      final stamp = _sync.stamp();
+      for (var i = 0; i < orderedIds.length; i++) {
+        if (byId[orderedIds[i]]!.position == i) continue;
+        await (_db.update(_db.areas)..where((a) => a.id.equals(orderedIds[i])))
+            .write(
+          AreasCompanion(
+            hlc: Value(stamp.hlcSql),
+            updatedAt: Value(stamp.updatedAt),
+            lastDeviceId: Value(stamp.deviceSql),
+            position: Value(i),
+          ),
+        );
+      }
+    });
+  }
+
+  /// Detaches every live project from [areaId] (their area becomes none) and
+  /// returns how many were detached. The projects and their tasks are kept:
+  /// this is the "move projects out first" step of the area delete flow
+  /// (01 S-27, D13).
+  Future<int> unassignProjects(String areaId) {
+    return _db.transaction(() async {
+      final stamp = _sync.stamp();
+      return (_db.update(_db.projects)
+            ..where((p) => p.areaId.equals(areaId) & p.deletedAt.isNull()))
+          .write(
+        ProjectsCompanion(
+          areaId: const Value(null),
+          hlc: Value(stamp.hlcSql),
+          updatedAt: Value(stamp.updatedAt),
+          lastDeviceId: Value(stamp.deviceSql),
+        ),
+      );
+    });
+  }
+
+  /// What [delete] would tombstone with `unassignFirst: false`, for the
+  /// confirm dialog. With `unassignFirst: true` only the area row goes.
+  Future<SubtreeCounts> deleteCounts(String id) =>
+      _tombstones.subtreeCounts('areas', id);
+
+  /// Soft-deletes [id].
+  ///
+  /// Default (`unassignFirst: false`): cascades to the area's projects, their
+  /// tasks and so on, as the dependency graph in 04 requires. With
+  /// `unassignFirst: true` the projects are first detached
+  /// ([unassignProjects]) and only the area is tombstoned, in one
+  /// transaction; this is what the delete flow uses (D13).
+  Future<SubtreeCounts> delete(String id, {bool unassignFirst = false}) {
+    if (!unassignFirst) return _tombstones.softDelete('areas', id);
+    return _db.transaction(() async {
+      await unassignProjects(id);
+      return _tombstones.softDelete('areas', id);
+    });
+  }
+}
+
+/// An area with its derived counts.
+final class AreaWithCounts {
+  const AreaWithCounts({
+    required this.area,
+    required this.projectCount,
+    required this.openTaskCount,
+  });
+
+  final AreaRow area;
+  final int projectCount;
+  final int openTaskCount;
 }

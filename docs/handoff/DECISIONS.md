@@ -293,3 +293,12 @@ Default for P2 (needs the owner's OK because it changes the frozen format `<2hex
 
 The test `two devices whose prefixes collide still get different numbers` in `packages/tf_data/test/task_repository_test.dart` is skipped with this reason. It fails when forced to run, and P2 must make it pass and remove the skip.
 
+
+## P1-T03 (organisation repositories)
+
+- T03-1 Tag name collisions are case-insensitive and whitespace-trimmed, compared in Dart (SQL `lower()` only folds ASCII). The DB partial unique index stays exact-match; the repository is the stricter gate. `TagNameTaken extends StateError`, so older callers that caught `StateError` still work. `create` uses the same rule.
+- T03-2 `task_tags` id derivation lives in ONE place: `lib/src/repository/membership_rows.dart` (`newMembershipId`, `insertMembership`), used by `TaskTagRepository.add/setTagsForTask` and `TagRepository.merge`. Still random v7. If P2 moves to uuidv5(`taskId|tagId`), change only `newMembershipId` and add revive-on-collision (a tombstoned pair would otherwise collide on its id).
+- T03-3 `merge` tombstones the source via the generic `softDelete('tags', source)`, so the membership count it reports is the same walk the delete confirm dialog uses.
+- T03-4 `usageCounts` counts live memberships on live, non-template tasks (archived tasks still count: a tag is still in use). Project `taskCounts` additionally excludes archived tasks and treats cancelled tasks as neither open nor done. `taskCounts` takes `today` as a parameter (repositories do not read the clock for dates).
+- T03-5 `ProjectStatus` enum lives in tf_data (`project_repository.dart`), not tf_domain, to avoid touching another lane's package. `update(archived:)` still works and maps to status; contradicting `status` + `archived` throws.
+- T03-6 `moveToArea` appends the project after the last project of the target area.
