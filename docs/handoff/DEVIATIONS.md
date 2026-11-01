@@ -281,3 +281,15 @@ Open items found while building T22:
 | T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |
 11. **A click now takes focus** (`TfInteractive`), without drawing the ring until the first key, so an overlay opened by pointer returns focus to its trigger and Tab continues from it. `TfButton` is now `minHeight 40` with vertical padding (grows when a label wraps at large text) instead of a fixed 40; chips likewise. `tfPushOverlay` falls back to the opener's focus scope if the trigger node was disposed. Toast hover and focus are tracked separately; errors announce assertively.
 | T02 | n/a (audit) | The Inbox SQL prefilter for dated tasks assumes ids are lowercase hex; a malformed id that looks v7 but is not hex could be counted differently from the list | Pathological only; real ids come from `Uuid.v7()` or legacy v4 ids. |
+
+## P1-T08 (app plumbing)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T08 | Routes `/recurring`, `/recurring/:id`, `/schedule`, `/settings/*`, `/search?q=`, `/tasks/new` | `/recurrence`, `/areas[/:id]`, `/tags`, `/tasks/:id`, `/projects/:id` only; capture and palette are overlays | Brief for this wave. `/search` and `/tasks/new` would contradict "overlays, not routes"; the rest belong to the tasks that build those screens. |
+| T08 | n/a | Areas, Tags and Recurrence are extra top-level routes inside the Projects and Tasks shell branches, not new branches | The shell indexes branches by `TfDestination`; a 13th branch would break `TfDestination.values[currentIndex]`. The sidebar highlights the destination they organise. |
+| T08 | go_router_builder typed routes | Hand-written `AppRoute` classes (`app_routes.dart`) | No new dependency (versions are pinned exactly); same one-place parse/encode guarantee, tested. |
+| T08 | `core/selection_controller`, `view_state_store`, `unsaved_guard`, shortcut layer | Not built; shortcuts are Ctrl+K and Ctrl+N only | Out of this wave's brief; see P1-progress. |
+| T08 | n/a | Removed `shell/capture.dart`; the launcher moved to `features/capture/` and its type changed from a nullable function to an interface with a placeholder default | The seam needed a request object (platform shape, project context). Nothing else referenced the old provider. |
+| T08 | n/a | `shellSearchDisabledReason` ARB key removed; the search controls now open the palette placeholder | Search is a live launcher, not a disabled control. |
+| T08 | n/a | The hard-coded-text scan now flags 30 text parameters and multi-line `Text(` literals; its one new hit (Android channel description) is marked `l10n-ignore` | The old scan missed `description:` and a literal on the next line. |
