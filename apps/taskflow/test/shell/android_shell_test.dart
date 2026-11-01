@@ -5,7 +5,7 @@ import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/shell/android_shell.dart';
 import 'package:tf_ui/tf_ui.dart';
 
-import 'shell_test_support.dart';
+import '../support/shell_support.dart';
 
 Finder _bottom(String name) => find.byKey(ValueKey('bottom-$name'));
 Finder _more(TfDestination d) => find.byKey(ValueKey('more-${d.name}'));
@@ -89,18 +89,25 @@ void main() {
       }
     });
 
-    testWidgets('no notification bell and a disabled search button', (
-      tester,
-    ) async {
+    testWidgets(
+        'no notification bell and a search button that opens the '
+        'command palette overlay', (tester) async {
       await _pump(tester);
       expect(find.byIcon(Icons.notifications), findsNothing);
       final buttons = tester.widgetList<TfIconButton>(
         find.byType(TfIconButton),
       );
       expect(buttons, hasLength(1));
-      expect(buttons.single.onPressed, isNull);
-      expect(buttons.single.disabledReason, 'Search arrives in a later phase');
+      expect(buttons.single.onPressed, isNotNull);
       expect(find.text('TaskFlow'), findsOneWidget);
+
+      await tester.tap(find.byType(TfIconButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Search and commands'), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Search and commands'), findsNothing);
     });
   });
 

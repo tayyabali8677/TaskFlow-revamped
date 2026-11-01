@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../features/capture/capture_launcher.dart';
+import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
-import 'capture.dart';
 
 /// The four destinations with their own slot in the bottom bar, in order; the
 /// fifth slot is "More" (`00-STAGE-A-DECISIONS.md` section 2.2).
@@ -23,6 +24,9 @@ final List<TfDestination> androidMoreDestinations = [
 
 /// Diameter of the add button.
 const double androidFabSize = 56;
+
+/// How far toasts are lifted so they clear the bottom navigation bar.
+const double androidToastBottomInset = 72;
 
 /// Android chrome (SH-03): top bar, bottom navigation with Today, Tasks,
 /// Calendar, Focus and More, and a floating add button.
@@ -136,11 +140,11 @@ class AndroidShell extends ConsumerWidget {
   }
 }
 
-class _TopBar extends StatelessWidget {
+class _TopBar extends ConsumerWidget {
   const _TopBar();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = TfColorSet.of(context);
     final l10n = context.l10n;
     return DecoratedBox(
@@ -165,13 +169,13 @@ class _TopBar extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
-              // Search arrives later; shown disabled with its reason. There is
-              // no notification bell: nothing stands behind it yet (D5).
+              // Opens the command palette overlay. There is no notification
+              // bell: nothing stands behind it yet (D5).
               TfIconButton(
                 icon: TfIcons.search,
                 semanticLabel: l10n.shellSearchHint,
-                onPressed: null,
-                disabledReason: l10n.shellSearchDisabledReason,
+                onPressed: () =>
+                    launchCommandPalette(context, ref, asSheet: true),
               ),
             ],
           ),

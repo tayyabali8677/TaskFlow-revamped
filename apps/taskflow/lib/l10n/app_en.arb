@@ -29,7 +29,6 @@
 
   "shellSearchHint": "Search tasks, notes, projects",
   "shellSearchClear": "Clear search",
-  "shellSearchDisabledReason": "Search arrives in a later phase",
   "shellNewAction": "New",
   "shellCaptureTitle": "Quick add",
   "shellCaptureBody": "Quick capture arrives in a later phase.",
@@ -120,6 +119,8 @@
   },
 
   "commonClose": "Close",
+  "commonLoading": "Loading",
+  "@commonLoading": {"description": "Accessible name of a skeleton placeholder while data loads."},
   "commonDismiss": "Dismiss",
   "@commonDismiss": {"description": "Accessible name of the close button on every toast."},
 

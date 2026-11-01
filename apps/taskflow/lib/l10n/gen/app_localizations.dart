@@ -214,12 +214,6 @@ abstract class AppLocalizations {
   /// **'Clear search'**
   String get shellSearchClear;
 
-  /// No description provided for @shellSearchDisabledReason.
-  ///
-  /// In en, this message translates to:
-  /// **'Search arrives in a later phase'**
-  String get shellSearchDisabledReason;
-
   /// No description provided for @shellNewAction.
   ///
   /// In en, this message translates to:
@@ -543,6 +537,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get commonClose;
+
+  /// Accessible name of a skeleton placeholder while data loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
 
   /// Accessible name of the close button on every toast.
   ///

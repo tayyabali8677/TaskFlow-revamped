@@ -69,9 +69,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shellSearchClear => 'Clear search';
 
   @override
-  String get shellSearchDisabledReason => 'Search arrives in a later phase';
-
-  @override
   String get shellNewAction => 'New';
 
   @override
@@ -273,6 +270,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonClose => 'Close';
+
+  @override
+  String get commonLoading => 'Loading';
 
   @override
   String get commonDismiss => 'Dismiss';

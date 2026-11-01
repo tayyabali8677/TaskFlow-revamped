@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import 'di/platform.dart';
 import 'l10n/l10n.dart';
 import 'notifications/notification_activation_listener.dart';
 import 'router/app_router.dart';
+import 'shell/android_shell.dart' show androidToastBottomInset;
 
 /// The application root below the bootstrap gate.
 class TaskFlowApp extends ConsumerWidget {
@@ -13,6 +15,7 @@ class TaskFlowApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    final android = ref.watch(platformKindProvider) == TfPlatformKind.android;
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
@@ -22,9 +25,14 @@ class TaskFlowApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
+      // The overlay scope sits above the navigator: it hosts the toast stack
+      // (undo toasts included), which is not a route. It is mounted once, here.
       builder: (context, child) => NotificationActivationListener(
         router: router,
-        child: child ?? const SizedBox.shrink(),
+        child: TfOverlayScope(
+          toastBottomInset: android ? androidToastBottomInset : 0,
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }

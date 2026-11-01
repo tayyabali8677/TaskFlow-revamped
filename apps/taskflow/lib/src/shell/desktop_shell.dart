@@ -4,8 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../features/capture/capture_launcher.dart';
+import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
-import 'capture.dart';
 
 /// Window width at and above which the sidebar may show its labels. Below it
 /// the sidebar is always the icon rail (`03-OVERLAYS-RESPONSIVE-PLATFORM.md`
@@ -47,10 +48,29 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
   /// Tab on a page with nothing focusable would otherwise stay in the page's
   /// empty route scope and never reach the sidebar: send it to the sidebar's
   /// Tab stop instead. Pages with controls keep Flutter's own traversal.
+  ///
+  /// Also the app-wide shortcuts that open the two overlays: Ctrl+K (Cmd+K on
+  /// macOS) for the command palette and Ctrl+N for quick capture. They are
+  /// in-app only (decision D5: no OS-global hotkey) and do nothing while a
+  /// modal is already open.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent ||
-        event.logicalKey != LogicalKeyboardKey.tab ||
-        HardwareKeyboard.instance.isShiftPressed) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final keyboard = HardwareKeyboard.instance;
+    final command = keyboard.isControlPressed || keyboard.isMetaPressed;
+    if (command && !keyboard.isShiftPressed && !keyboard.isAltPressed) {
+      final key = event.logicalKey;
+      if (key == LogicalKeyboardKey.keyK || key == LogicalKeyboardKey.keyN) {
+        if (!tfModalIsOpen(context)) {
+          if (key == LogicalKeyboardKey.keyK) {
+            _openPalette();
+          } else {
+            _openCapture();
+          }
+        }
+        return KeyEventResult.handled;
+      }
+    }
+    if (event.logicalKey != LogicalKeyboardKey.tab || keyboard.isShiftPressed) {
       return KeyEventResult.ignored;
     }
     final focused = FocusManager.instance.primaryFocus;
@@ -60,6 +80,10 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
     }
     return KeyEventResult.ignored;
   }
+
+  void _openCapture() => launchCapture(context, ref, asSheet: false);
+
+  void _openPalette() => launchCommandPalette(context, ref, asSheet: false);
 
   @override
   Widget build(BuildContext context) {
@@ -98,9 +122,7 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _TopBar(
-                      onNew: () => launchCapture(context, ref, asSheet: false),
-                    ),
+                    _TopBar(onNew: _openCapture, onSearch: _openPalette),
                     Expanded(child: widget.navigationShell),
                   ],
                 ),
@@ -270,9 +292,10 @@ class _Sidebar extends StatelessWidget {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onNew});
+  const _TopBar({required this.onNew, required this.onSearch});
 
   final VoidCallback onNew;
+  final VoidCallback onSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -294,14 +317,31 @@ class _TopBar extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
-                // The command palette is a later phase: the field is shown
-                // disabled with its reason rather than pretending to work.
-                child: TfSearchField(
-                  clearLabel: l10n.shellSearchClear,
-                  hintText: l10n.shellSearchHint,
-                  semanticLabel: l10n.shellSearchHint,
-                  enabled: false,
-                  disabledReason: l10n.shellSearchDisabledReason,
+                // The field is a launcher: typing happens in the command
+                // palette, which opens on click (and on Ctrl+K from anywhere,
+                // the keyboard route, so the field itself stays out of the Tab
+                // order like the rest of the top bar's chrome).
+                child: Semantics(
+                  key: const ValueKey('shell-search'),
+                  button: true,
+                  label: l10n.shellSearchHint,
+                  excludeSemantics: true,
+                  onTap: onSearch,
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.text,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onSearch,
+                      child: ExcludeFocus(
+                        child: IgnorePointer(
+                          child: TfSearchField(
+                            clearLabel: l10n.shellSearchClear,
+                            hintText: l10n.shellSearchHint,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
