@@ -778,6 +778,12 @@ abstract class AppLocalizations {
   /// **'The file could not be opened.'**
   String get noticeOpenFailed;
 
+  /// No description provided for @noticeFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is too large to be a TaskFlow backup. Nothing was changed.'**
+  String get noticeFileTooLarge;
+
   /// No description provided for @backupRejectCorrupt.
   ///
   /// In en, this message translates to:
@@ -957,6 +963,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing was changed.'**
   String get importErrNothingChanged;
+
+  /// No description provided for @importRunFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The import could not start'**
+  String get importRunFailedTitle;
+
+  /// No description provided for @importRunFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. Your data is unchanged. Try again, and if it keeps happening restart TaskFlow.'**
+  String get importRunFailedBody;
 
   /// No description provided for @importChooseAnother.
   ///

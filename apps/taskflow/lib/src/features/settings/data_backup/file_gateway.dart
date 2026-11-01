@@ -14,6 +14,20 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Largest file read into memory for an import (the old app's exports are tens
+/// of MiB; receipt images are base64). Checked BEFORE reading.
+const int maxImportFileBytes = 256 * 1024 * 1024;
+
+/// The chosen file is larger than the caller allows. Nothing was read.
+final class FileTooLargeException implements Exception {
+  const FileTooLargeException(this.bytes);
+
+  final int bytes;
+
+  @override
+  String toString() => 'FileTooLargeException($bytes bytes)';
+}
+
 /// A file the user chose, already read into memory.
 final class PickedFile {
   const PickedFile({required this.name, required this.bytes});
@@ -30,7 +44,13 @@ abstract interface class FileGateway {
   /// `.taskflow.gz` and `.json`, backups are `.tfbackup`, and Android's picker
   /// cannot filter unknown extensions reliably. Content is validated instead,
   /// before anything is written.
-  Future<PickedFile?> pickFile({required String dialogTitle});
+  ///
+  /// Throws [FileTooLargeException] when the file is over [maxBytes], without
+  /// reading it.
+  Future<PickedFile?> pickFile({
+    required String dialogTitle,
+    required int maxBytes,
+  });
 
   /// Asks the user where to save [bytes]. Returns false when they cancel.
   /// Throws if the write itself fails.
@@ -46,9 +66,14 @@ final class FilePickerGateway implements FileGateway {
   const FilePickerGateway();
 
   @override
-  Future<PickedFile?> pickFile({required String dialogTitle}) async {
+  Future<PickedFile?> pickFile({
+    required String dialogTitle,
+    required int maxBytes,
+  }) async {
     final file = await FilePicker.pickFile(dialogTitle: dialogTitle);
     if (file == null) return null;
+    final size = await file.length();
+    if (size != null && size > maxBytes) throw FileTooLargeException(size);
     return PickedFile(name: file.name, bytes: await file.readAsBytes());
   }
 

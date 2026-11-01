@@ -18,6 +18,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_import/tf_import.dart';
 
+import '../../../di/data_busy.dart';
 import 'file_gateway.dart';
 import 'import_engine.dart';
 
@@ -95,11 +96,22 @@ final class ImportRunning extends ImportState {
 }
 
 /// Reconciliation found a balance that does not match; nothing was saved.
+///
+/// Reached from the dry run (before the owner has confirmed anything) and,
+/// as defence in depth, from a run that finds it late.
 final class ImportBlocked extends ImportState {
-  const ImportBlocked(this.session, this.report);
+  const ImportBlocked(this.session, this.finance);
 
   final ImportSession session;
-  final ImportReport report;
+  final FinanceReport finance;
+}
+
+/// The run could not even start (the importer itself failed to open). Nothing
+/// was written.
+final class ImportRunFailed extends ImportState {
+  const ImportRunFailed(this.session);
+
+  final ImportSession session;
 }
 
 /// Completed, failed or cancelled: the report screen.
@@ -119,12 +131,15 @@ final class ImportController extends Notifier<ImportState> {
   /// Opens the picker and, when a file is chosen, checks it and runs the dry
   /// run. Cancelling the picker changes nothing.
   Future<void> chooseFile({required String dialogTitle}) async {
-    if (!_canStart) return;
+    if (!_canStart || ref.read(dataBusyProvider) != null) return;
     final PickedFile? picked;
     try {
       picked = await ref
           .read(fileGatewayProvider)
-          .pickFile(dialogTitle: dialogTitle);
+          .pickFile(dialogTitle: dialogTitle, maxBytes: maxImportFileBytes);
+    } on FileTooLargeException {
+      state = const ImportFileError(LegacyFormatKind.tooLarge);
+      return;
     } on Object {
       state = const ImportFileError(null);
       return;
@@ -141,6 +156,16 @@ final class ImportController extends Notifier<ImportState> {
   /// Checks [bytes] and runs the dry run. Public so tests (and a future
   /// drag-and-drop) can enter the flow without a dialog.
   Future<void> openBytes(String fileName, Uint8List bytes) async {
+    final busy = ref.read(dataBusyProvider.notifier);
+    if (!busy.tryBegin(DataOperation.importing)) return;
+    try {
+      await _open(fileName, bytes);
+    } finally {
+      busy.end(DataOperation.importing);
+    }
+  }
+
+  Future<void> _open(String fileName, Uint8List bytes) async {
     state = const ImportReading();
     final ImportEngine engine;
     final ImportSession session;
@@ -176,7 +201,10 @@ final class ImportController extends Notifier<ImportState> {
         state = const ImportIdle();
         return;
       }
-      state = ImportReview(session, plan);
+      final finance = plan.finance;
+      state = plan.blocksRun && plan.writesAnything && finance != null
+          ? ImportBlocked(session, finance)
+          : ImportReview(session, plan);
     } on ImportCancelled {
       state = const ImportIdle();
     } on Object {
@@ -207,6 +235,19 @@ final class ImportController extends Notifier<ImportState> {
 
   Future<void> _run(ImportSession session,
       {required bool ownerOverride}) async {
+    final busy = ref.read(dataBusyProvider.notifier);
+    if (!busy.tryBegin(DataOperation.importing)) return;
+    try {
+      await _runGuarded(session, ownerOverride: ownerOverride);
+    } finally {
+      busy.end(DataOperation.importing);
+    }
+  }
+
+  Future<void> _runGuarded(
+    ImportSession session, {
+    required bool ownerOverride,
+  }) async {
     final token = _token = CancelToken();
     state = ImportRunning(session, null, override: ownerOverride);
     ImportReport report;
@@ -224,13 +265,13 @@ final class ImportController extends Notifier<ImportState> {
     } on Object {
       // The pipeline reports its own failures; this is the engine itself
       // failing to start. Nothing was written.
-      state = const ImportFileError(null);
+      state = ImportRunFailed(session);
       return;
     } finally {
       if (identical(_token, token)) _token = null;
     }
     state = report.status == ImportRunStatus.blocked
-        ? ImportBlocked(session, report)
+        ? ImportBlocked(session, report.finance!)
         : ImportFinished(session, report);
   }
 

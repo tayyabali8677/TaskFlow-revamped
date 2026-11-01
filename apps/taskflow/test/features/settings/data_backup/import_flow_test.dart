@@ -93,6 +93,37 @@ final class GatedEngine implements ImportEngine {
       );
 }
 
+/// Starts fine, then fails to run, like an importer that cannot open.
+final class _FailingRunEngine implements ImportEngine {
+  _FailingRunEngine(this.inner);
+
+  final ImportEngine inner;
+
+  @override
+  Future<LegacySource> parse(Uint8List bytes) => inner.parse(bytes);
+
+  @override
+  ImportPreflight preflight(LegacySource source) => inner.preflight(source);
+
+  @override
+  Future<ImportPlan> dryRun(
+    LegacySource source, {
+    ProgressSink? progress,
+    CancelToken? cancel,
+  }) =>
+      inner.dryRun(source, progress: progress, cancel: cancel);
+
+  @override
+  Future<ImportReport> run(
+    LegacySource source, {
+    required Uint8List originalBytes,
+    ProgressSink? progress,
+    CancelToken? cancel,
+    bool ownerOverride = false,
+  }) =>
+      throw StateError('cannot open');
+}
+
 void main() {
   Future<void> chooseFile(DataHarness h, Uint8List bytes) async {
     h.gateway.picks.add(PickedFile(name: 'old-export.taskflow', bytes: bytes));
@@ -181,17 +212,19 @@ void main() {
   });
 
   group('MISMATCH', () {
-    testWidgets('blocks with a clear state, writes nothing', (tester) async {
+    testWidgets('blocks BEFORE the confirm button, writes nothing', (
+      tester,
+    ) async {
       final h = DataHarness(tester);
       await h.start();
       await chooseFile(h, mismatchExport());
-      await h.settleUntil(find.text('Ready to import'));
-      await h.tapText('Import');
-      await h.tapInDialog('Import');
       await h.settleUntil(
         find.text('Import stopped: balances do not match'),
       );
-
+      expect(find.text('Ready to import'), findsNothing);
+      expect(find.text('Import'), findsNothing,
+          reason: 'there is no ordinary confirm for a blocked file');
+      expect(await h.archiveCount(), 0, reason: 'a dry run keeps no copy');
       expect(
         find.textContaining('1 account has a balance that does not match'),
         findsOneWidget,
@@ -219,9 +252,6 @@ void main() {
       final h = DataHarness(tester);
       await h.start();
       await chooseFile(h, mismatchExport());
-      await h.settleUntil(find.text('Ready to import'));
-      await h.tapText('Import');
-      await h.tapInDialog('Import');
       await h.settleUntil(find.text('Import stopped: balances do not match'));
 
       await h.tapText('Import anyway');
@@ -332,6 +362,60 @@ void main() {
     });
   });
 
+  group('review shows reconciliation before confirm', () {
+    testWidgets('a clean file shows MATCH on the review screen', (
+      tester,
+    ) async {
+      final h = DataHarness(tester);
+      await h.start();
+      await chooseFile(h, cleanExport());
+      await h.settleUntil(find.text('Ready to import'));
+      expect(find.text('Account balances'), findsOneWidget);
+      expect(find.text('Everyday'), findsOneWidget);
+      expect(find.text('Matches the old app'), findsOneWidget);
+      expect(await h.taskTitles(), isEmpty);
+    });
+  });
+
+  group('failures', () {
+    testWidgets('an engine that cannot start says so, not "bad file"', (
+      tester,
+    ) async {
+      final h = DataHarness(tester);
+      await h.start(
+        overrides: [
+          importEngineProvider.overrideWith((ref) async {
+            return _FailingRunEngine(
+              PipelineImportEngine(
+                await ref.watch(importPipelineProvider.future),
+              ),
+            );
+          }),
+        ],
+      );
+      await chooseFile(h, cleanExport());
+      await h.settleUntil(find.text('Ready to import'));
+      await h.tapText('Import');
+      await h.tapInDialog('Import');
+      await h.settleUntil(find.text('The import could not start'));
+      expect(find.textContaining('could not be checked'), findsNothing);
+      expect(await h.taskTitles(), isEmpty);
+      await h.tapText('Done');
+      expect(find.text('Choose file'), findsOneWidget);
+    });
+
+    testWidgets('a file over the size cap is refused before it is read', (
+      tester,
+    ) async {
+      final h = DataHarness(tester);
+      await h.start();
+      h.gateway.tooLargeNext = true;
+      await h.tapText('Choose file');
+      await h.settleUntil(find.textContaining('far larger than any'));
+      expect(find.textContaining('Nothing was changed.'), findsOneWidget);
+    });
+  });
+
   group('unchanged and errors', () {
     testWidgets('re-importing the same file says everything is imported', (
       tester,
@@ -427,12 +511,15 @@ void main() {
               }
 
               await noOverflow();
-              await chooseFile(h, mismatchExport());
+              await chooseFile(h, cleanExport());
               await h.settleUntil(find.text('Ready to import'));
+              expect(find.text('Matches the old app'), findsOneWidget);
               await noOverflow();
               await h.tapText('Import');
               await noOverflow(); // confirm dialog
-              await h.tapInDialog('Import');
+              await h.tapInDialog('Cancel');
+              await h.tapText('Cancel');
+              await chooseFile(h, mismatchExport());
               await h.settleUntil(
                 find.text('Import stopped: balances do not match'),
               );

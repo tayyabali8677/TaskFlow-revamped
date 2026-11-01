@@ -2,6 +2,7 @@
 /// an in-memory backup folder, a fake file dialog, a fake clock.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -26,11 +27,19 @@ final class FakeFileGateway implements FileGateway {
   bool saveSucceeds = true;
   bool saveThrows = false;
   bool pickThrows = false;
+  bool tooLargeNext = false;
   int pickCalls = 0;
 
   @override
-  Future<PickedFile?> pickFile({required String dialogTitle}) async {
+  Future<PickedFile?> pickFile({
+    required String dialogTitle,
+    required int maxBytes,
+  }) async {
     pickCalls++;
+    if (tooLargeNext) {
+      tooLargeNext = false;
+      throw FileTooLargeException(maxBytes + 1);
+    }
     if (pickThrows) throw StateError('picker failed');
     return picks.isEmpty ? null : picks.removeAt(0);
   }
@@ -54,9 +63,14 @@ final class MemoryBackupStorage implements BackupStorage {
   final Map<String, Uint8List> files = {};
   bool failWrites = false;
 
+  /// When set, writes wait for it: holds a backup (and so a restore's safety
+  /// backup) open so a test can try to start something else meanwhile.
+  Completer<void>? writeGate;
+
   @override
   Future<void> write(String name, Uint8List bytes) async {
     if (failWrites) throw StateError('disk full');
+    if (writeGate != null) await writeGate!.future;
     files[name] = bytes;
   }
 
@@ -68,6 +82,24 @@ final class MemoryBackupStorage implements BackupStorage {
 
   @override
   Future<void> delete(String name) async => files.remove(name);
+}
+
+/// An in-memory source archive that counts saves.
+final class CountingArchive implements SourceArchive {
+  final InMemorySourceArchive _inner = InMemorySourceArchive();
+  int saves = 0;
+
+  @override
+  Future<ArchivedSource> save(Uint8List originalBytes, String sha256) {
+    saves++;
+    return _inner.save(originalBytes, sha256);
+  }
+
+  @override
+  Future<Uint8List?> load(String sha256) => _inner.load(sha256);
+
+  @override
+  Future<bool> contains(String sha256) => _inner.contains(sha256);
 }
 
 Uint8List utf8Bytes(String s) => Uint8List.fromList(utf8.encode(s));
@@ -160,7 +192,7 @@ class DataHarness {
   final TaskFlowDatabase db = TaskFlowDatabase(NativeDatabase.memory());
   final FakeFileGateway gateway = FakeFileGateway();
   final MemoryBackupStorage storage = MemoryBackupStorage();
-  final InMemorySourceArchive archive = InMemorySourceArchive();
+  final CountingArchive archive = CountingArchive();
   DateTime now = DateTime(2026, 11, 1, 9);
   late ProviderContainer container;
 
@@ -281,6 +313,9 @@ class DataHarness {
   }
 
   void advance(Duration by) => now = now.add(by);
+
+  /// How many times the importer stored a copy of a file.
+  Future<int> archiveCount() async => archive.saves;
 
   bool buttonEnabled(String label) {
     final button = tester.widget<TfButton>(

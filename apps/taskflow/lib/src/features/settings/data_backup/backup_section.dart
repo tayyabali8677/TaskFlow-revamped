@@ -12,6 +12,7 @@ import '../../../di/data_providers.dart';
 import '../../../l10n/l10n.dart';
 import 'backup_controller.dart';
 import 'confirm_dialog.dart';
+import '../../../di/data_busy.dart';
 import 'formatting.dart';
 import 'shared_widgets.dart';
 
@@ -52,7 +53,7 @@ class BackupSection extends ConsumerWidget {
     final status = ref.watch(backupStatusProvider);
     final entries = ref.watch(vaultEntriesProvider);
     final location = ref.watch(backupLocationProvider).asData?.value;
-    final busy = view.isBusy;
+    final busy = view.isBusy || ref.watch(dataBusyProvider) != null;
 
     final st = status.asData?.value;
     final lastSuccess = st?.lastSuccess;
@@ -134,7 +135,7 @@ class BackupSection extends ConsumerWidget {
             ),
           ],
         ),
-        if (busy) ...[
+        if (view.isBusy) ...[
           const SizedBox(height: TfSpacing.s5),
           ProgressBlock(
             title: switch (view.busy) {
@@ -200,6 +201,7 @@ String _noticeText(AppLocalizations l10n, BackupNotice n) => switch (n.kind) {
       BackupNoticeKind.restoreFailed => l10n.noticeRestoreFailed,
       BackupNoticeKind.safetyBackupFailed => l10n.noticeSafetyFailed,
       BackupNoticeKind.openFailed => l10n.noticeOpenFailed,
+      BackupNoticeKind.fileTooLarge => l10n.noticeFileTooLarge,
       BackupNoticeKind.rejected => l10n.backupRejectedNothingChanged(
           backupRejectionMessage(
             l10n,

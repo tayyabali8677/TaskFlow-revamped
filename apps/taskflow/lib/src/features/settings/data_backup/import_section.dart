@@ -15,6 +15,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../../l10n/l10n.dart';
 import 'confirm_dialog.dart';
+import '../../../di/data_busy.dart';
 import 'formatting.dart';
 import 'import_controller.dart';
 import 'import_views.dart';
@@ -27,6 +28,9 @@ class ImportSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(importControllerProvider);
     final controller = ref.read(importControllerProvider.notifier);
+    // Another operation (a restore, a backup) is running: every action here
+    // waits. Our own work shows its progress and Cancel instead.
+    final locked = ref.watch(dataBusyProvider) != null;
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,7 +38,7 @@ class ImportSection extends ConsumerWidget {
         SubHeading(l10n.importSectionTitle),
         const SizedBox(height: TfSpacing.s4),
         switch (state) {
-          ImportIdle() => _Idle(controller: controller),
+          ImportIdle() => _Idle(controller: controller, locked: locked),
           ImportReading() => ProgressBlock(
               title: l10n.importReading,
               caption: '',
@@ -42,6 +46,7 @@ class ImportSection extends ConsumerWidget {
           ImportFileError(:final kind) => _FileError(
               kind: kind,
               controller: controller,
+              locked: locked,
             ),
           ImportPlanning(:final progress) => ProgressBlock(
               title: l10n.importCheckingTitle,
@@ -50,7 +55,11 @@ class ImportSection extends ConsumerWidget {
               cancelLabel: l10n.importCancel,
               onCancel: controller.cancel,
             ),
-          ImportReview() => _Review(state: state, controller: controller),
+          ImportReview() => _Review(
+              state: state,
+              controller: controller,
+              locked: locked,
+            ),
           ImportRunning(:final progress) => ProgressBlock(
               title: l10n.importRunningTitle,
               caption: _progressCaption(l10n, progress),
@@ -58,7 +67,12 @@ class ImportSection extends ConsumerWidget {
               cancelLabel: l10n.importCancel,
               onCancel: controller.cancel,
             ),
-          ImportBlocked() => _Blocked(state: state, controller: controller),
+          ImportBlocked() => _Blocked(
+              state: state,
+              controller: controller,
+              locked: locked,
+            ),
+          ImportRunFailed() => _RunFailed(controller: controller),
           ImportFinished() => _Finished(state: state, controller: controller),
         },
       ],
@@ -81,9 +95,10 @@ String _progressCaption(AppLocalizations l10n, ImportProgress? p) {
 }
 
 class _Idle extends StatelessWidget {
-  const _Idle({required this.controller});
+  const _Idle({required this.controller, required this.locked});
 
   final ImportController controller;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -95,9 +110,11 @@ class _Idle extends StatelessWidget {
         const SizedBox(height: TfSpacing.s5),
         TfButton.primary(
           label: l10n.importChooseButton,
-          onPressed: () => unawaited(
-            controller.chooseFile(dialogTitle: l10n.importPickerTitle),
-          ),
+          onPressed: locked
+              ? null
+              : () => unawaited(
+                    controller.chooseFile(dialogTitle: l10n.importPickerTitle),
+                  ),
         ),
       ],
     );
@@ -105,10 +122,15 @@ class _Idle extends StatelessWidget {
 }
 
 class _FileError extends StatelessWidget {
-  const _FileError({required this.kind, required this.controller});
+  const _FileError({
+    required this.kind,
+    required this.controller,
+    required this.locked,
+  });
 
   final LegacyFormatKind? kind;
   final ImportController controller;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -128,9 +150,13 @@ class _FileError extends StatelessWidget {
           children: [
             TfButton.primary(
               label: l10n.importChooseAnother,
-              onPressed: () => unawaited(
-                controller.chooseFile(dialogTitle: l10n.importPickerTitle),
-              ),
+              onPressed: locked
+                  ? null
+                  : () => unawaited(
+                        controller.chooseFile(
+                          dialogTitle: l10n.importPickerTitle,
+                        ),
+                      ),
             ),
             TfButton.tertiary(
               label: l10n.importBlockedClose,
@@ -144,10 +170,15 @@ class _FileError extends StatelessWidget {
 }
 
 class _Review extends StatelessWidget {
-  const _Review({required this.state, required this.controller});
+  const _Review({
+    required this.state,
+    required this.controller,
+    required this.locked,
+  });
 
   final ImportReview state;
   final ImportController controller;
+  final bool locked;
 
   Future<void> _confirm(BuildContext context) async {
     final l10n = context.l10n;
@@ -226,6 +257,14 @@ class _Review extends StatelessWidget {
           ),
         const SizedBox(height: TfSpacing.s5),
         body,
+        if (!state.nothingToWrite && plan.finance != null) ...[
+          const SizedBox(height: TfSpacing.s5),
+          SubHeading(l10n.reconTitle),
+          ReconciliationList(
+            accounts: plan.finance!.accounts,
+            names: session.accountNames,
+          ),
+        ],
         if (!state.allUnchanged) ...[
           const SizedBox(height: TfSpacing.s5),
           WarningsSummary(total: warnings.length, warnings: warnings),
@@ -257,7 +296,7 @@ class _Review extends StatelessWidget {
             else ...[
               TfButton.primary(
                 label: l10n.importConfirmButton,
-                onPressed: () => unawaited(_confirm(context)),
+                onPressed: locked ? null : () => unawaited(_confirm(context)),
               ),
               TfButton.tertiary(
                 label: l10n.dialogCancel,
@@ -272,10 +311,15 @@ class _Review extends StatelessWidget {
 }
 
 class _Blocked extends StatelessWidget {
-  const _Blocked({required this.state, required this.controller});
+  const _Blocked({
+    required this.state,
+    required this.controller,
+    required this.locked,
+  });
 
   final ImportBlocked state;
   final ImportController controller;
+  final bool locked;
 
   Future<void> _override(BuildContext context) async {
     final l10n = context.l10n;
@@ -296,8 +340,7 @@ class _Blocked extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
-    final finance = state.report.finance;
-    final accounts = finance?.accounts ?? const <AccountReconciliation>[];
+    final accounts = state.finance.accounts;
     final blocking = accounts.where((a) => a.blocking).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -336,9 +379,40 @@ class _Blocked extends StatelessWidget {
             ),
             TfButton.tertiary(
               label: l10n.importOverrideButton,
-              onPressed: () => unawaited(_override(context)),
+              onPressed: locked ? null : () => unawaited(_override(context)),
             ),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+class _RunFailed extends StatelessWidget {
+  const _RunFailed({required this.controller});
+
+  final ImportController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          liveRegion: true,
+          header: true,
+          child: Text(
+            l10n.importRunFailedTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s3),
+        InlineNotice(isError: true, text: l10n.importRunFailedBody),
+        const SizedBox(height: TfSpacing.s5),
+        TfButton.primary(
+          label: l10n.importDoneButton,
+          onPressed: controller.reset,
         ),
       ],
     );

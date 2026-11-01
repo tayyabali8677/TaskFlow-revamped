@@ -457,6 +457,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noticeOpenFailed => 'The file could not be opened.';
 
   @override
+  String get noticeFileTooLarge =>
+      'That file is too large to be a TaskFlow backup. Nothing was changed.';
+
+  @override
   String get backupRejectCorrupt => 'This file is damaged and cannot be read.';
 
   @override
@@ -574,6 +578,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importErrNothingChanged => 'Nothing was changed.';
+
+  @override
+  String get importRunFailedTitle => 'The import could not start';
+
+  @override
+  String get importRunFailedBody =>
+      'Nothing was saved. Your data is unchanged. Try again, and if it keeps happening restart TaskFlow.';
 
   @override
   String get importChooseAnother => 'Choose another file';

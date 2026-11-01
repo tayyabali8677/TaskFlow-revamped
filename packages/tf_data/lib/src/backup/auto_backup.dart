@@ -44,7 +44,12 @@ final class AutoBackup {
     required this.vault,
     required this.prefs,
     DateTime Function()? now,
+    this.isBusy,
   }) : _now = now ?? DateTime.now;
+
+  /// True while something else is rewriting or reading the whole database
+  /// (an import, a restore). [runIfDue] then skips instead of overlapping it.
+  final bool Function()? isBusy;
 
   final BackupVault vault;
   final PreferenceStore prefs;
@@ -71,9 +76,17 @@ final class AutoBackup {
     return text == null ? null : LocalDate.tryParse(text);
   }
 
+  /// Records that a good backup exists as of today and clears any failure.
+  /// Used after a restore, which may have replaced what this install knew.
+  Future<void> recordSuccess() async {
+    await prefs.set(BackupPrefKeys.lastSuccess, _today.toString());
+    await prefs.remove(BackupPrefKeys.lastFailure);
+  }
+
   /// Backs up if the policy says one is due. Safe to call often.
   Future<AutoBackupOutcome> runIfDue() async {
     if (_running != null) return AutoBackupOutcome.alreadyRunning;
+    if (isBusy?.call() ?? false) return AutoBackupOutcome.skipped;
     final today = _today;
     final due = AutoBackupPolicy.shouldRun(
       lastBackupDate: await lastSuccessDate(),

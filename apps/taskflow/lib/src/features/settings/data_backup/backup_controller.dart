@@ -15,7 +15,9 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../../../di/data_providers.dart';
+import '../today_refresh.dart';
 import '../../../di/providers.dart' show clockProvider;
+import '../../../di/data_busy.dart';
 import 'file_gateway.dart';
 
 /// What the backup list and status line show.
@@ -61,6 +63,7 @@ enum BackupNoticeKind {
   restoreFailed,
   safetyBackupFailed,
   openFailed,
+  fileTooLarge,
   rejected,
 }
 
@@ -111,6 +114,32 @@ class BackupController extends Notifier<BackupViewState> {
     ref.invalidate(vaultEntriesProvider);
   }
 
+  /// After a restore the whole database changed under every provider: reload
+  /// everything that caches data, not just the backup list.
+  void _refreshAfterRestore() {
+    _refresh();
+    ref.invalidate(preferenceStoreProvider);
+    ref.invalidate(autoBackupProvider);
+    invalidateDataDependentProviders(ref);
+  }
+
+  bool get _blocked => state.isBusy || ref.read(dataBusyProvider) != null;
+
+  /// Runs [body] only if no other whole-database operation is active. This is
+  /// the guard; the buttons being disabled is only a courtesy.
+  Future<void> _guarded(
+    DataOperation operation,
+    Future<void> Function() body,
+  ) async {
+    final busy = ref.read(dataBusyProvider.notifier);
+    if (!busy.tryBegin(operation)) return;
+    try {
+      await body();
+    } finally {
+      busy.end(operation);
+    }
+  }
+
   void clearNotice() => state = BackupViewState(busy: state.busy);
 
   Future<void> setAutoEnabled(bool value) async {
@@ -119,7 +148,9 @@ class BackupController extends Notifier<BackupViewState> {
     ref.invalidate(backupStatusProvider);
   }
 
-  Future<void> backUpNow() async {
+  Future<void> backUpNow() => _guarded(DataOperation.backingUp, _backUpNow);
+
+  Future<void> _backUpNow() async {
     if (state.isBusy) return;
     state = const BackupViewState(busy: BackupBusy.backingUp);
     BackupNotice notice;
@@ -135,7 +166,12 @@ class BackupController extends Notifier<BackupViewState> {
   }
 
   /// Writes a fresh backup to a place the user picks.
-  Future<void> exportBackup({required String dialogTitle}) async {
+  Future<void> exportBackup({required String dialogTitle}) => _guarded(
+        DataOperation.exporting,
+        () => _exportBackup(dialogTitle: dialogTitle),
+      );
+
+  Future<void> _exportBackup({required String dialogTitle}) async {
     if (state.isBusy) return;
     state = const BackupViewState(busy: BackupBusy.exporting);
     BackupNotice? notice;
@@ -161,12 +197,17 @@ class BackupController extends Notifier<BackupViewState> {
   /// Lets the user choose a backup file and verifies it. Null when they
   /// cancel or the file is not a usable backup (the notice says why).
   Future<PendingRestore?> pickBackupFile({required String dialogTitle}) async {
-    if (state.isBusy) return null;
+    if (_blocked) return null;
     final PickedFile? picked;
     try {
       picked = await ref
           .read(fileGatewayProvider)
-          .pickFile(dialogTitle: dialogTitle);
+          .pickFile(dialogTitle: dialogTitle, maxBytes: maxBackupBytes);
+    } on FileTooLargeException {
+      state = const BackupViewState(
+        notice: BackupNotice(BackupNoticeKind.fileTooLarge),
+      );
+      return null;
     } on Object {
       state = const BackupViewState(
         notice: BackupNotice(BackupNoticeKind.openFailed),
@@ -179,7 +220,7 @@ class BackupController extends Notifier<BackupViewState> {
 
   /// Reads and verifies a backup from the vault.
   Future<PendingRestore?> openVaultBackup(String name) async {
-    if (state.isBusy) return null;
+    if (_blocked) return null;
     try {
       final vault = await ref.read(backupVaultProvider.future);
       return await _verify(await vault.storage.read(name));
@@ -212,7 +253,10 @@ class BackupController extends Notifier<BackupViewState> {
 
   /// Replaces all data with [pending], after backing up the current data.
   /// Call only after the owner confirmed.
-  Future<void> restore(PendingRestore pending) async {
+  Future<void> restore(PendingRestore pending) =>
+      _guarded(DataOperation.restoring, () => _restore(pending));
+
+  Future<void> _restore(PendingRestore pending) async {
     if (state.isBusy) return;
     state = const BackupViewState(busy: BackupBusy.restoring);
     BackupNotice notice;
@@ -229,6 +273,14 @@ class BackupController extends Notifier<BackupViewState> {
     try {
       final service = await ref.read(backupServiceProvider.future);
       final report = await service.restore(pending.bytes);
+      // The restore may have replaced what this install remembers about its
+      // own backups. A safety backup was taken moments ago, so say so again.
+      try {
+        final auto = await ref.read(autoBackupProvider.future);
+        await auto.recordSuccess();
+      } on Object {
+        // Bookkeeping only; the restore itself succeeded.
+      }
       notice = BackupNotice(
         BackupNoticeKind.restored,
         count: report.restoredCounts.values.fold<int>(0, (a, b) => a + b),
@@ -238,7 +290,7 @@ class BackupController extends Notifier<BackupViewState> {
       notice = const BackupNotice(BackupNoticeKind.restoreFailed);
     }
     state = BackupViewState(notice: notice);
-    _refresh();
+    _refreshAfterRestore();
   }
 }
 

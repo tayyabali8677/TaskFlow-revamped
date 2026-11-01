@@ -156,6 +156,48 @@ void main() {
       expect(await auto.runIfDue(), AutoBackupOutcome.skipped);
     });
 
+    test('skips while another data operation is busy, runs after', () async {
+      var busy = true;
+      final service = BackupService(db, appVersion: 't', now: () => now);
+      final guarded = AutoBackup(
+        vault: BackupVault(storage, service),
+        prefs: prefs,
+        now: () => now,
+        isBusy: () => busy,
+      );
+      expect(await guarded.runIfDue(), AutoBackupOutcome.skipped);
+      expect(await files(), 0);
+      busy = false;
+      expect(await guarded.runIfDue(), AutoBackupOutcome.completed);
+    });
+
+    test('simultaneous start and resume checks make one backup', () async {
+      final results = await Future.wait([auto.runIfDue(), auto.runIfDue()]);
+      expect(results, contains(AutoBackupOutcome.completed));
+      expect(await files(), 1);
+    });
+
+    test('damaged files do not count toward the newest four', () async {
+      final service = BackupService(db, appVersion: 't');
+      final vault = BackupVault(storage, service);
+      for (var d = 1; d <= 4; d++) {
+        await vault.backupNow(DateTime.utc(2026, 11, d, 9));
+      }
+      // Newer than all of them, but garbage.
+      await storage.write(
+        BackupVault.nameFor(DateTime.utc(2026, 11, 20, 9)),
+        Uint8List.fromList([9, 9, 9]),
+      );
+      await vault.backupNow(DateTime.utc(2026, 11, 5, 9));
+      final names = await vault.listBackups();
+      // 4 good ones kept (Nov 2..5), the oldest good one pruned, garbage left.
+      expect(names.where((n) => n.contains('20261101')), isEmpty);
+      expect(
+          names.where((n) => n.contains('202611') && !n.contains('20261120')),
+          hasLength(4));
+      expect(names.any((n) => n.contains('20261120')), isTrue);
+    });
+
     test('concurrent calls share one backup', () async {
       final a = auto.backupNow();
       final b = auto.backupNow();

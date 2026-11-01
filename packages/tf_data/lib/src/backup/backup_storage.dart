@@ -145,10 +145,25 @@ final class BackupVault {
     return name;
   }
 
-  /// Deletes backups beyond the newest [keep]. [protect] is never deleted.
+  /// Deletes verified backups beyond the newest [keep]. [protect] is never
+  /// deleted.
+  ///
+  /// Only backups that pass verification count toward [keep]: a damaged file
+  /// must never push the last good backup out. Damaged files are left alone
+  /// (they are not ours to destroy silently; the UI marks them).
   Future<List<String>> prune({String? protect}) async {
     final all = await listBackups();
-    final doomed = all.skip(keep).where((n) => n != protect).toList();
+    final doomed = <String>[];
+    var verified = 0;
+    for (final n in all) {
+      try {
+        await service.inspect(await storage.read(n));
+      } on Object {
+        continue;
+      }
+      verified++;
+      if (verified > keep && n != protect) doomed.add(n);
+    }
     for (final n in doomed) {
       await storage.delete(n);
     }

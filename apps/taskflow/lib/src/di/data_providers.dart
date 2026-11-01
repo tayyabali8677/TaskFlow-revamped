@@ -16,6 +16,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_import/tf_import.dart';
 
+import 'data_busy.dart';
 import 'providers.dart';
 
 /// Runs [action] with a [Directory] that is resolved on first use.
@@ -140,6 +141,7 @@ final autoBackupProvider = FutureProvider<AutoBackup>((ref) async {
     vault: await ref.watch(backupVaultProvider.future),
     prefs: await ref.watch(preferenceStoreProvider.future),
     now: ref.watch(clockProvider),
+    isBusy: () => ref.read(dataBusyProvider) != null,
   );
 });
 
