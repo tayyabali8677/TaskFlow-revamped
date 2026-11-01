@@ -8,6 +8,19 @@ Written 2026-11-01 while the owner was away. Update it at the end of every worki
 - **P1 (daily driver): in progress.** Done: schema v3, all repositories, smart views, reminder planner, the design system (all components, overlays, pickers, task row) and the app plumbing (providers, routes, undo, selection, view state, shortcuts). Being built now: task list and bulk actions, task form and quick capture, projects/areas/tags screens, reminder scheduling, export back to the old app, importer v2.
 - **P2 to P9: planned in detail** in `docs/superpowers/plans/`, not started.
 
+## Paused work (backed up, NOT on main, NOT audited)
+
+Four P1 lanes were stopped mid-build on 2026-11-01. Each is a branch on GitHub; none has passed its audit or the full gate, so none is merged.
+
+| Branch | What | State |
+|---|---|---|
+| `backup/p1-task-list-bulk` | Task list (smart views, grouping, sort, filters, quick add) and bulk actions | Partly built, unaudited |
+| `backup/p1-task-form-capture` | Task form and quick capture overlay | Built, its audit was stopped before it reported |
+| `backup/p1-projects-areas-tags` | Projects, project detail, areas, tags, merge | Built, audit found 3 blockers (an l10n placeholder named `other`, an 18px overflow at 2x text, undo-delete safety in `TombstoneService.restore`), fixes partly done |
+| `backup/p1-reminders-export-importer` | Reminder reconciler, export for the old app, importer v2 | Partly built, unaudited |
+
+To resume: for each branch, create a worktree from it, merge `main` into it, finish and audit it, then run `tool/gate.sh` on the merged tree before merging to main. Run one lane's tests at a time, the box only has 4 cores.
+
 ## What works today (headless-verified)
 
 - Desktop shell (navy sidebar, 12 destinations, collapse) and Android shell (bottom nav, More sheet, add button).
