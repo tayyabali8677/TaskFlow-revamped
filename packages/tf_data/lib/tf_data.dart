@@ -38,3 +38,4 @@ export 'src/repository/recurrence_rule_repository.dart';
 export 'src/repository/reminder_registration_store.dart';
 export 'src/repository/reminder_repository.dart';
 export 'src/util/coalesce.dart';
+export 'src/repository/task_save_coordinator.dart';
