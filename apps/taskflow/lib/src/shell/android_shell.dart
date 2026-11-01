@@ -1,16 +1,260 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:tf_ui/tf_ui.dart';
 
-/// Android chrome (SH-03).
+import '../l10n/l10n.dart';
+import 'capture.dart';
+
+/// The four destinations with their own slot in the bottom bar, in order; the
+/// fifth slot is "More" (`00-STAGE-A-DECISIONS.md` section 2.2).
+const List<TfDestination> androidPrimaryDestinations = [
+  TfDestination.today,
+  TfDestination.tasks,
+  TfDestination.calendar,
+  TfDestination.focus,
+];
+
+/// The destinations behind "More", in [TfDestination] order.
+final List<TfDestination> androidMoreDestinations = [
+  for (final d in TfDestination.values)
+    if (!androidPrimaryDestinations.contains(d)) d,
+];
+
+/// Diameter of the add button.
+const double androidFabSize = 56;
+
+/// Android chrome (SH-03): top bar, bottom navigation with Today, Tasks,
+/// Calendar, Focus and More, and a floating add button.
 ///
-/// Minimal for now: it hosts the current destination and nothing else. The
-/// bottom bar, capture button and "More" sheet arrive with the Android shell
-/// task, once the navigation-item components exist.
-class AndroidShell extends StatelessWidget {
+/// "More" opens a sheet listing the other eight destinations; each navigates
+/// to the same route the desktop sidebar reaches directly.
+///
+/// Back: from any destination but Today, back returns to Today; from Today it
+/// leaves the app (the system default). Sub-routes pop first, and the sheet
+/// and capture panel are modal routes that back dismisses.
+class AndroidShell extends ConsumerWidget {
   const AndroidShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
+  void _goTo(TfDestination destination) {
+    final index = TfDestination.values.indexOf(destination);
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
+  }
+
+  Future<void> _openMore(BuildContext context) {
+    final c = TfColorSet.of(context);
+    final current = TfDestination.values[navigationShell.currentIndex];
+    return showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: c.surface,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => _MoreSheet(
+        current: current,
+        onSelect: (destination) {
+          Navigator.of(sheetContext).pop();
+          _goTo(destination);
+        },
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => Scaffold(body: navigationShell);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = TfColorSet.of(context);
+    final l10n = context.l10n;
+    final currentIndex = navigationShell.currentIndex;
+    final current = TfDestination.values[currentIndex];
+    final onMore = !androidPrimaryDestinations.contains(current);
+
+    return PopScope(
+      canPop: currentIndex == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) navigationShell.goBranch(0);
+      },
+      child: Scaffold(
+        backgroundColor: c.background,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const _TopBar(),
+            Expanded(child: navigationShell),
+          ],
+        ),
+        // The scaffold's button slot sits above the bottom bar, never over
+        // it. A later focus-session control belongs in this same slot's
+        // column so the two cannot collide (CI-INV C-39).
+        floatingActionButton: _AddButton(
+          label: l10n.shellCaptureTitle,
+          onPressed: () => launchCapture(context, ref, asSheet: true),
+        ),
+        bottomNavigationBar: DecoratedBox(
+          decoration: BoxDecoration(
+            color: c.surface,
+            border: Border(top: BorderSide(color: c.borderDivider)),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: TfSpacing.s3,
+                vertical: TfSpacing.s2,
+              ),
+              child: Row(
+                children: [
+                  for (final destination in androidPrimaryDestinations)
+                    Expanded(
+                      child: TfNavItem.bottom(
+                        key: ValueKey('bottom-${destination.name}'),
+                        icon: TfNavDestinationIcon.iconOf(destination),
+                        label: destinationLabel(context, destination),
+                        selected: destination == current,
+                        onPressed: () => _goTo(destination),
+                      ),
+                    ),
+                  Expanded(
+                    child: TfNavItem.bottom(
+                      key: const ValueKey('bottom-more'),
+                      icon: TfIcons.more,
+                      label: l10n.navMore,
+                      selected: onMore,
+                      onPressed: () => _openMore(context),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TfColorSet.of(context);
+    final l10n = context.l10n;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.background,
+        border: Border(bottom: BorderSide(color: c.borderDivider)),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: TfSpacing.s5,
+            vertical: TfSpacing.s2,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.appName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              // Search arrives later; shown disabled with its reason. There is
+              // no notification bell: nothing stands behind it yet (D5).
+              TfIconButton(
+                icon: TfIcons.search,
+                semanticLabel: l10n.shellSearchHint,
+                onPressed: null,
+                disabledReason: l10n.shellSearchDisabledReason,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AddButton extends StatelessWidget {
+  const _AddButton({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TfColorSet.of(context);
+    final motion = TfMotion.of(context);
+    // White on the copper fill is 3.79:1, fine for an icon alone (3:1).
+    final iconColor =
+        c.brightness == Brightness.dark ? c.onPrimary : Colors.white;
+    return Semantics(
+      button: true,
+      label: label,
+      child: TfInteractive(
+        onActivate: onPressed,
+        builder: (context, state) => AnimatedContainer(
+          key: const ValueKey('shell-fab'),
+          duration: motion.fast,
+          curve: motion.standard,
+          width: androidFabSize,
+          height: androidFabSize,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: c.copperFill,
+            shape: BoxShape.circle,
+            boxShadow: [
+              ...TfElevation.medium,
+              ...?tfFocusRing(c, focused: state.focused),
+            ],
+          ),
+          child: Icon(TfIcons.add, size: TfIcons.standard, color: iconColor),
+        ),
+      ),
+    );
+  }
+}
+
+class _MoreSheet extends StatelessWidget {
+  const _MoreSheet({required this.current, required this.onSelect});
+
+  final TfDestination current;
+  final ValueChanged<TfDestination> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Semantics(
+      container: true,
+      label: l10n.navMoreSheetTitle,
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.fromLTRB(
+          TfSpacing.s4,
+          TfSpacing.s4,
+          TfSpacing.s4,
+          TfSpacing.s5,
+        ),
+        children: [
+          for (final destination in androidMoreDestinations)
+            Padding(
+              padding: const EdgeInsets.only(bottom: TfSpacing.s2),
+              child: TfNavItem.sidebar(
+                key: ValueKey('more-${destination.name}'),
+                icon: TfNavDestinationIcon.iconOf(destination),
+                label: destinationLabel(context, destination),
+                selected: destination == current,
+                onPressed: () => onSelect(destination),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
