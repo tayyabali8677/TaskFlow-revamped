@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:tf_ui/tf_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'src/bootstrap/bootstrap_gate.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    MaterialApp(
-      theme: TfTheme.light(),
-      home: const Scaffold(),
+    const ProviderScope(
+      child: BootstrapGate(child: SizedBox.shrink()),
     ),
   );
 }
