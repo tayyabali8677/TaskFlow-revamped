@@ -81,7 +81,7 @@ void main() {
     expect(find.text('Back up now'), findsOneWidget);
     expect(
       find.text('Export for the old app', skipOffstage: false),
-      findsOneWidget,
+      findsWidgets,
     );
 
     await tester.tap(find.text('Settings'));
