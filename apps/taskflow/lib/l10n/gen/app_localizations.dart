@@ -526,6 +526,30 @@ abstract class AppLocalizations {
   /// **'Page not found'**
   String get routeNotFoundTitle;
 
+  /// No description provided for @routeUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer available'**
+  String get routeUnavailableTitle;
+
+  /// No description provided for @routeUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or the link is out of date.'**
+  String get routeUnavailableBody;
+
+  /// No description provided for @routeUnavailableGoToTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get routeUnavailableGoToTasks;
+
+  /// No description provided for @routeUnavailableGoToProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Projects'**
+  String get routeUnavailableGoToProjects;
+
   /// No description provided for @routeNotFoundBody.
   ///
   /// In en, this message translates to:

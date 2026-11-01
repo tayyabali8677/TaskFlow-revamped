@@ -8,7 +8,8 @@ import 'package:taskflow/src/notifications/notification_providers.dart';
 import '../support/pump_app.dart';
 
 void main() {
-  testWidgets('the OS-visible channel text comes from the localisations, '
+  testWidgets(
+      'the OS-visible channel text comes from the localisations, '
       'once, when the app starts the scheduler', (tester) async {
     final fake = FakeNotificationScheduler(now: testNow);
     final router = GoRouter(

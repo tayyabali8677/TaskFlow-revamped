@@ -111,6 +111,10 @@
   "bootstrapErrorBody": "The database could not be opened. Nothing was changed. The technical message is below.",
 
   "routeNotFoundTitle": "Page not found",
+  "routeUnavailableTitle": "This is no longer available",
+  "routeUnavailableBody": "It may have been deleted, or the link is out of date.",
+  "routeUnavailableGoToTasks": "Go to Tasks",
+  "routeUnavailableGoToProjects": "Go to Projects",
   "routeNotFoundBody": "There is no page at {location}.",
   "@routeNotFoundBody": {
     "placeholders": {

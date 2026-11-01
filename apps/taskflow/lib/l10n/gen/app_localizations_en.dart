@@ -264,6 +264,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeNotFoundTitle => 'Page not found';
 
   @override
+  String get routeUnavailableTitle => 'This is no longer available';
+
+  @override
+  String get routeUnavailableBody =>
+      'It may have been deleted, or the link is out of date.';
+
+  @override
+  String get routeUnavailableGoToTasks => 'Go to Tasks';
+
+  @override
+  String get routeUnavailableGoToProjects => 'Go to Projects';
+
+  @override
   String routeNotFoundBody(String location) {
     return 'There is no page at $location.';
   }
