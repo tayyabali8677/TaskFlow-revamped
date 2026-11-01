@@ -25,3 +25,7 @@ export 'src/components/toggle.dart';
 export 'src/components/segmented_control.dart';
 export 'src/components/select.dart';
 export 'src/components/tabs.dart';
+export 'src/components/badge.dart';
+export 'src/components/chip.dart';
+export 'src/components/priority_indicator.dart';
+export 'src/components/status_indicator.dart';
