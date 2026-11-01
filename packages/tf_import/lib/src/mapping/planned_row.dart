@@ -112,6 +112,8 @@ String sourceContentHash(Map<String, Object?> raw) =>
     sha256.convert(utf8.encode(jsonEncode(_canonical(raw)))).toString();
 
 Object? _canonical(Object? v) {
+  // JSON cannot carry these; tokens keep the hash total and distinct.
+  if (v is double && !v.isFinite) return '\u0000$v';
   if (v is Map) {
     final keys = v.keys.map((k) => k.toString()).toList()..sort();
     return {for (final k in keys) k: _canonical(v[k])};
