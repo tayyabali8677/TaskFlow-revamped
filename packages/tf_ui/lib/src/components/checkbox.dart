@@ -29,6 +29,9 @@ final class TfCheckbox extends StatelessWidget {
     super.key,
   });
 
+  /// Side length of the visible box, so layouts can align under the label.
+  static const double boxSize = 20;
+
   final bool? value;
   final ValueChanged<bool?>? onChanged;
 
@@ -80,8 +83,8 @@ final class TfCheckbox extends StatelessWidget {
               control: AnimatedContainer(
                 duration: motion.fast,
                 curve: motion.standard,
-                width: 20,
-                height: 20,
+                width: boxSize,
+                height: boxSize,
                 decoration: BoxDecoration(
                   color: disabled
                       ? c.surfaceSubtle
