@@ -637,6 +637,18 @@ class $AreasTable extends Areas with TableInfo<$AreasTable, AreaRow> {
       defaultConstraints:
           GeneratedColumn.constraintIsAlways('CHECK ("archived" IN (0, 1))'),
       defaultValue: const Constant(false));
+  static const VerificationMeta _descriptionMeta =
+      const VerificationMeta('description');
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+      'description', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _legacyJsonMeta =
+      const VerificationMeta('legacyJson');
+  @override
+  late final GeneratedColumn<String> legacyJson = GeneratedColumn<String>(
+      'legacy_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -648,7 +660,9 @@ class $AreasTable extends Areas with TableInfo<$AreasTable, AreaRow> {
         colour,
         icon,
         position,
-        archived
+        archived,
+        description,
+        legacyJson
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -711,6 +725,18 @@ class $AreasTable extends Areas with TableInfo<$AreasTable, AreaRow> {
       context.handle(_archivedMeta,
           archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta));
     }
+    if (data.containsKey('description')) {
+      context.handle(
+          _descriptionMeta,
+          description.isAcceptableOrUnknown(
+              data['description']!, _descriptionMeta));
+    }
+    if (data.containsKey('legacy_json')) {
+      context.handle(
+          _legacyJsonMeta,
+          legacyJson.isAcceptableOrUnknown(
+              data['legacy_json']!, _legacyJsonMeta));
+    }
     return context;
   }
 
@@ -740,6 +766,10 @@ class $AreasTable extends Areas with TableInfo<$AreasTable, AreaRow> {
           .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
       archived: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}archived'])!,
+      description: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}description']),
+      legacyJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}legacy_json']),
     );
   }
 
@@ -793,6 +823,14 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
   final String? icon;
   final int position;
   final bool archived;
+
+  /// Schema v3.
+  final String? description;
+
+  /// Schema v3. Opaque JSON of old-app fields with no column here. The UI
+  /// never reads it; import and export round-trip it. An ordinary Class 1
+  /// field for sync.
+  final String? legacyJson;
   const AreaRow(
       {required this.id,
       required this.hlc,
@@ -803,7 +841,9 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
       this.colour,
       this.icon,
       required this.position,
-      required this.archived});
+      required this.archived,
+      this.description,
+      this.legacyJson});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -823,6 +863,12 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
     }
     map['position'] = Variable<int>(position);
     map['archived'] = Variable<bool>(archived);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    if (!nullToAbsent || legacyJson != null) {
+      map['legacy_json'] = Variable<String>(legacyJson);
+    }
     return map;
   }
 
@@ -841,6 +887,12 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
       icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
       position: Value(position),
       archived: Value(archived),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      legacyJson: legacyJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(legacyJson),
     );
   }
 
@@ -858,6 +910,8 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
       icon: serializer.fromJson<String?>(json['icon']),
       position: serializer.fromJson<int>(json['position']),
       archived: serializer.fromJson<bool>(json['archived']),
+      description: serializer.fromJson<String?>(json['description']),
+      legacyJson: serializer.fromJson<String?>(json['legacyJson']),
     );
   }
   @override
@@ -874,6 +928,8 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
       'icon': serializer.toJson<String?>(icon),
       'position': serializer.toJson<int>(position),
       'archived': serializer.toJson<bool>(archived),
+      'description': serializer.toJson<String?>(description),
+      'legacyJson': serializer.toJson<String?>(legacyJson),
     };
   }
 
@@ -887,7 +943,9 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
           Value<String?> colour = const Value.absent(),
           Value<String?> icon = const Value.absent(),
           int? position,
-          bool? archived}) =>
+          bool? archived,
+          Value<String?> description = const Value.absent(),
+          Value<String?> legacyJson = const Value.absent()}) =>
       AreaRow(
         id: id ?? this.id,
         hlc: hlc ?? this.hlc,
@@ -899,6 +957,8 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
         icon: icon.present ? icon.value : this.icon,
         position: position ?? this.position,
         archived: archived ?? this.archived,
+        description: description.present ? description.value : this.description,
+        legacyJson: legacyJson.present ? legacyJson.value : this.legacyJson,
       );
   AreaRow copyWithCompanion(AreasCompanion data) {
     return AreaRow(
@@ -914,6 +974,10 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
       icon: data.icon.present ? data.icon.value : this.icon,
       position: data.position.present ? data.position.value : this.position,
       archived: data.archived.present ? data.archived.value : this.archived,
+      description:
+          data.description.present ? data.description.value : this.description,
+      legacyJson:
+          data.legacyJson.present ? data.legacyJson.value : this.legacyJson,
     );
   }
 
@@ -929,14 +993,16 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
           ..write('colour: $colour, ')
           ..write('icon: $icon, ')
           ..write('position: $position, ')
-          ..write('archived: $archived')
+          ..write('archived: $archived, ')
+          ..write('description: $description, ')
+          ..write('legacyJson: $legacyJson')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
-      name, colour, icon, position, archived);
+      name, colour, icon, position, archived, description, legacyJson);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -950,7 +1016,9 @@ class AreaRow extends DataClass implements Insertable<AreaRow> {
           other.colour == this.colour &&
           other.icon == this.icon &&
           other.position == this.position &&
-          other.archived == this.archived);
+          other.archived == this.archived &&
+          other.description == this.description &&
+          other.legacyJson == this.legacyJson);
 }
 
 class AreasCompanion extends UpdateCompanion<AreaRow> {
@@ -964,6 +1032,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
   final Value<String?> icon;
   final Value<int> position;
   final Value<bool> archived;
+  final Value<String?> description;
+  final Value<String?> legacyJson;
   final Value<int> rowid;
   const AreasCompanion({
     this.id = const Value.absent(),
@@ -976,6 +1046,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
     this.icon = const Value.absent(),
     this.position = const Value.absent(),
     this.archived = const Value.absent(),
+    this.description = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AreasCompanion.insert({
@@ -989,6 +1061,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
     this.icon = const Value.absent(),
     this.position = const Value.absent(),
     this.archived = const Value.absent(),
+    this.description = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         hlc = Value(hlc),
@@ -1006,6 +1080,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
     Expression<String>? icon,
     Expression<int>? position,
     Expression<bool>? archived,
+    Expression<String>? description,
+    Expression<String>? legacyJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1019,6 +1095,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
       if (icon != null) 'icon': icon,
       if (position != null) 'position': position,
       if (archived != null) 'archived': archived,
+      if (description != null) 'description': description,
+      if (legacyJson != null) 'legacy_json': legacyJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1034,6 +1112,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
       Value<String?>? icon,
       Value<int>? position,
       Value<bool>? archived,
+      Value<String?>? description,
+      Value<String?>? legacyJson,
       Value<int>? rowid}) {
     return AreasCompanion(
       id: id ?? this.id,
@@ -1046,6 +1126,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
       icon: icon ?? this.icon,
       position: position ?? this.position,
       archived: archived ?? this.archived,
+      description: description ?? this.description,
+      legacyJson: legacyJson ?? this.legacyJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1083,6 +1165,12 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
     if (archived.present) {
       map['archived'] = Variable<bool>(archived.value);
     }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (legacyJson.present) {
+      map['legacy_json'] = Variable<String>(legacyJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1102,6 +1190,8 @@ class AreasCompanion extends UpdateCompanion<AreaRow> {
           ..write('icon: $icon, ')
           ..write('position: $position, ')
           ..write('archived: $archived, ')
+          ..write('description: $description, ')
+          ..write('legacyJson: $legacyJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1200,6 +1290,24 @@ class $ProjectsTable extends Projects
       GeneratedColumn<String>('due_date', aliasedName, true,
               type: DriftSqlType.string, requiredDuringInsert: false)
           .withConverter<LocalDate?>($ProjectsTable.$converterdueDaten);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('active'));
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+      'icon', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _legacyJsonMeta =
+      const VerificationMeta('legacyJson');
+  @override
+  late final GeneratedColumn<String> legacyJson = GeneratedColumn<String>(
+      'legacy_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -1214,7 +1322,10 @@ class $ProjectsTable extends Projects
         position,
         archived,
         startDate,
-        dueDate
+        dueDate,
+        status,
+        icon,
+        legacyJson
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1283,6 +1394,20 @@ class $ProjectsTable extends Projects
       context.handle(_archivedMeta,
           archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta));
     }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+          _iconMeta, icon.isAcceptableOrUnknown(data['icon']!, _iconMeta));
+    }
+    if (data.containsKey('legacy_json')) {
+      context.handle(
+          _legacyJsonMeta,
+          legacyJson.isAcceptableOrUnknown(
+              data['legacy_json']!, _legacyJsonMeta));
+    }
     return context;
   }
 
@@ -1320,6 +1445,12 @@ class $ProjectsTable extends Projects
       dueDate: $ProjectsTable.$converterdueDaten.fromSql(attachedDatabase
           .typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}due_date'])),
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      icon: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}icon']),
+      legacyJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}legacy_json']),
     );
   }
 
@@ -1389,6 +1520,18 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
   /// Calendar dates, never instants. See [LocalDateConverter].
   final LocalDate? startDate;
   final LocalDate? dueDate;
+
+  /// Schema v3. `active`, `paused`, `completed` or `archived` (P1 D12).
+  /// `status` is the source of truth; the repository keeps [archived]
+  /// mirrored (true iff status is `archived`) until a later migration drops
+  /// it. Validated by the repository, like the other enum-like text columns.
+  final String status;
+
+  /// Schema v3.
+  final String? icon;
+
+  /// Schema v3. See [Areas.legacyJson].
+  final String? legacyJson;
   const ProjectRow(
       {required this.id,
       required this.hlc,
@@ -1402,7 +1545,10 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
       required this.position,
       required this.archived,
       this.startDate,
-      this.dueDate});
+      this.dueDate,
+      required this.status,
+      this.icon,
+      this.legacyJson});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1433,6 +1579,13 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
       map['due_date'] =
           Variable<String>($ProjectsTable.$converterdueDaten.toSql(dueDate));
     }
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
+    if (!nullToAbsent || legacyJson != null) {
+      map['legacy_json'] = Variable<String>(legacyJson);
+    }
     return map;
   }
 
@@ -1461,6 +1614,11 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
       dueDate: dueDate == null && nullToAbsent
           ? const Value.absent()
           : Value(dueDate),
+      status: Value(status),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+      legacyJson: legacyJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(legacyJson),
     );
   }
 
@@ -1481,6 +1639,9 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
       archived: serializer.fromJson<bool>(json['archived']),
       startDate: serializer.fromJson<LocalDate?>(json['startDate']),
       dueDate: serializer.fromJson<LocalDate?>(json['dueDate']),
+      status: serializer.fromJson<String>(json['status']),
+      icon: serializer.fromJson<String?>(json['icon']),
+      legacyJson: serializer.fromJson<String?>(json['legacyJson']),
     );
   }
   @override
@@ -1500,6 +1661,9 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
       'archived': serializer.toJson<bool>(archived),
       'startDate': serializer.toJson<LocalDate?>(startDate),
       'dueDate': serializer.toJson<LocalDate?>(dueDate),
+      'status': serializer.toJson<String>(status),
+      'icon': serializer.toJson<String?>(icon),
+      'legacyJson': serializer.toJson<String?>(legacyJson),
     };
   }
 
@@ -1516,7 +1680,10 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
           int? position,
           bool? archived,
           Value<LocalDate?> startDate = const Value.absent(),
-          Value<LocalDate?> dueDate = const Value.absent()}) =>
+          Value<LocalDate?> dueDate = const Value.absent(),
+          String? status,
+          Value<String?> icon = const Value.absent(),
+          Value<String?> legacyJson = const Value.absent()}) =>
       ProjectRow(
         id: id ?? this.id,
         hlc: hlc ?? this.hlc,
@@ -1531,6 +1698,9 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
         archived: archived ?? this.archived,
         startDate: startDate.present ? startDate.value : this.startDate,
         dueDate: dueDate.present ? dueDate.value : this.dueDate,
+        status: status ?? this.status,
+        icon: icon.present ? icon.value : this.icon,
+        legacyJson: legacyJson.present ? legacyJson.value : this.legacyJson,
       );
   ProjectRow copyWithCompanion(ProjectsCompanion data) {
     return ProjectRow(
@@ -1550,6 +1720,10 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
       archived: data.archived.present ? data.archived.value : this.archived,
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
       dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
+      status: data.status.present ? data.status.value : this.status,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      legacyJson:
+          data.legacyJson.present ? data.legacyJson.value : this.legacyJson,
     );
   }
 
@@ -1568,7 +1742,10 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
           ..write('position: $position, ')
           ..write('archived: $archived, ')
           ..write('startDate: $startDate, ')
-          ..write('dueDate: $dueDate')
+          ..write('dueDate: $dueDate, ')
+          ..write('status: $status, ')
+          ..write('icon: $icon, ')
+          ..write('legacyJson: $legacyJson')
           ..write(')'))
         .toString();
   }
@@ -1587,7 +1764,10 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
       position,
       archived,
       startDate,
-      dueDate);
+      dueDate,
+      status,
+      icon,
+      legacyJson);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1604,7 +1784,10 @@ class ProjectRow extends DataClass implements Insertable<ProjectRow> {
           other.position == this.position &&
           other.archived == this.archived &&
           other.startDate == this.startDate &&
-          other.dueDate == this.dueDate);
+          other.dueDate == this.dueDate &&
+          other.status == this.status &&
+          other.icon == this.icon &&
+          other.legacyJson == this.legacyJson);
 }
 
 class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
@@ -1621,6 +1804,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
   final Value<bool> archived;
   final Value<LocalDate?> startDate;
   final Value<LocalDate?> dueDate;
+  final Value<String> status;
+  final Value<String?> icon;
+  final Value<String?> legacyJson;
   final Value<int> rowid;
   const ProjectsCompanion({
     this.id = const Value.absent(),
@@ -1636,6 +1822,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
     this.archived = const Value.absent(),
     this.startDate = const Value.absent(),
     this.dueDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ProjectsCompanion.insert({
@@ -1652,6 +1841,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
     this.archived = const Value.absent(),
     this.startDate = const Value.absent(),
     this.dueDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         hlc = Value(hlc),
@@ -1672,6 +1864,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
     Expression<bool>? archived,
     Expression<String>? startDate,
     Expression<String>? dueDate,
+    Expression<String>? status,
+    Expression<String>? icon,
+    Expression<String>? legacyJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1688,6 +1883,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
       if (archived != null) 'archived': archived,
       if (startDate != null) 'start_date': startDate,
       if (dueDate != null) 'due_date': dueDate,
+      if (status != null) 'status': status,
+      if (icon != null) 'icon': icon,
+      if (legacyJson != null) 'legacy_json': legacyJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1706,6 +1904,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
       Value<bool>? archived,
       Value<LocalDate?>? startDate,
       Value<LocalDate?>? dueDate,
+      Value<String>? status,
+      Value<String?>? icon,
+      Value<String?>? legacyJson,
       Value<int>? rowid}) {
     return ProjectsCompanion(
       id: id ?? this.id,
@@ -1721,6 +1922,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
       archived: archived ?? this.archived,
       startDate: startDate ?? this.startDate,
       dueDate: dueDate ?? this.dueDate,
+      status: status ?? this.status,
+      icon: icon ?? this.icon,
+      legacyJson: legacyJson ?? this.legacyJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1769,6 +1973,15 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
       map['due_date'] = Variable<String>(
           $ProjectsTable.$converterdueDaten.toSql(dueDate.value));
     }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (legacyJson.present) {
+      map['legacy_json'] = Variable<String>(legacyJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1791,6 +2004,9 @@ class ProjectsCompanion extends UpdateCompanion<ProjectRow> {
           ..write('archived: $archived, ')
           ..write('startDate: $startDate, ')
           ..write('dueDate: $dueDate, ')
+          ..write('status: $status, ')
+          ..write('icon: $icon, ')
+          ..write('legacyJson: $legacyJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1897,6 +2113,78 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
       requiredDuringInsert: false,
       defaultValue: const Constant(0));
   @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String> startDate =
+      GeneratedColumn<String>('start_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>($TasksTable.$converterstartDaten);
+  static const VerificationMeta _dueTimeMinuteMeta =
+      const VerificationMeta('dueTimeMinute');
+  @override
+  late final GeneratedColumn<int> dueTimeMinute = GeneratedColumn<int>(
+      'due_time_minute', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints:
+          'NULL CHECK (due_time_minute IS NULL OR (due_time_minute >= 0 AND due_time_minute <= 1439))');
+  static const VerificationMeta _estimateMinutesMeta =
+      const VerificationMeta('estimateMinutes');
+  @override
+  late final GeneratedColumn<int> estimateMinutes = GeneratedColumn<int>(
+      'estimate_minutes', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _isSomedayMeta =
+      const VerificationMeta('isSomeday');
+  @override
+  late final GeneratedColumn<bool> isSomeday = GeneratedColumn<bool>(
+      'is_someday', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_someday" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _isPinnedMeta =
+      const VerificationMeta('isPinned');
+  @override
+  late final GeneratedColumn<bool> isPinned = GeneratedColumn<bool>(
+      'is_pinned', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_pinned" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _isArchivedMeta =
+      const VerificationMeta('isArchived');
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+      'is_archived', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_archived" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _isTemplateMeta =
+      const VerificationMeta('isTemplate');
+  @override
+  late final GeneratedColumn<bool> isTemplate = GeneratedColumn<bool>(
+      'is_template', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_template" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _categoryMeta =
+      const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+      'category', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _legacyJsonMeta =
+      const VerificationMeta('legacyJson');
+  @override
+  late final GeneratedColumn<String> legacyJson = GeneratedColumn<String>(
+      'legacy_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
   List<GeneratedColumn> get $columns => [
         id,
         hlc,
@@ -1912,7 +2200,16 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
         dueDate,
         scheduledDate,
         completedAt,
-        position
+        position,
+        startDate,
+        dueTimeMinute,
+        estimateMinutes,
+        isSomeday,
+        isPinned,
+        isArchived,
+        isTemplate,
+        category,
+        legacyJson
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1985,6 +2282,48 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
       context.handle(_positionMeta,
           position.isAcceptableOrUnknown(data['position']!, _positionMeta));
     }
+    if (data.containsKey('due_time_minute')) {
+      context.handle(
+          _dueTimeMinuteMeta,
+          dueTimeMinute.isAcceptableOrUnknown(
+              data['due_time_minute']!, _dueTimeMinuteMeta));
+    }
+    if (data.containsKey('estimate_minutes')) {
+      context.handle(
+          _estimateMinutesMeta,
+          estimateMinutes.isAcceptableOrUnknown(
+              data['estimate_minutes']!, _estimateMinutesMeta));
+    }
+    if (data.containsKey('is_someday')) {
+      context.handle(_isSomedayMeta,
+          isSomeday.isAcceptableOrUnknown(data['is_someday']!, _isSomedayMeta));
+    }
+    if (data.containsKey('is_pinned')) {
+      context.handle(_isPinnedMeta,
+          isPinned.isAcceptableOrUnknown(data['is_pinned']!, _isPinnedMeta));
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+          _isArchivedMeta,
+          isArchived.isAcceptableOrUnknown(
+              data['is_archived']!, _isArchivedMeta));
+    }
+    if (data.containsKey('is_template')) {
+      context.handle(
+          _isTemplateMeta,
+          isTemplate.isAcceptableOrUnknown(
+              data['is_template']!, _isTemplateMeta));
+    }
+    if (data.containsKey('category')) {
+      context.handle(_categoryMeta,
+          category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
+    }
+    if (data.containsKey('legacy_json')) {
+      context.handle(
+          _legacyJsonMeta,
+          legacyJson.isAcceptableOrUnknown(
+              data['legacy_json']!, _legacyJsonMeta));
+    }
     return context;
   }
 
@@ -2027,6 +2366,25 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
           .read(DriftSqlType.int, data['${effectivePrefix}completed_at']),
       position: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+      startDate: $TasksTable.$converterstartDaten.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}start_date'])),
+      dueTimeMinute: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}due_time_minute']),
+      estimateMinutes: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}estimate_minutes']),
+      isSomeday: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_someday'])!,
+      isPinned: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_pinned'])!,
+      isArchived: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_archived'])!,
+      isTemplate: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_template'])!,
+      category: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}category']),
+      legacyJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}legacy_json']),
     );
   }
 
@@ -2047,6 +2405,10 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
       const LocalDateConverter();
   static TypeConverter<LocalDate?, String?> $converterscheduledDaten =
       NullAwareTypeConverter.wrap($converterscheduledDate);
+  static TypeConverter<LocalDate, String> $converterstartDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterstartDaten =
+      NullAwareTypeConverter.wrap($converterstartDate);
 }
 
 class TaskRow extends DataClass implements Insertable<TaskRow> {
@@ -2115,6 +2477,32 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   /// When the task was closed, as wall-clock millis. Display only.
   final int? completedAt;
   final int position;
+
+  /// The first day the task can be worked on. Calendar date, not an instant.
+  final LocalDate? startDate;
+
+  /// Time of day the task is due, as minutes after local midnight. Floating
+  /// local time (P1 R13): it means "that wall-clock time wherever the device
+  /// is", never an instant. 0..1439.
+  final int? dueTimeMinute;
+  final int? estimateMinutes;
+  final bool isSomeday;
+  final bool isPinned;
+  final bool isArchived;
+
+  /// True for the host task of a recurring template (what the importer makes
+  /// for a legacy recurring task). A template is not a task the user does:
+  /// EVERY task list, count and smart view must filter it out (P1-T02). It is
+  /// set explicitly by whoever creates the host, never inferred from "has a
+  /// recurrence rule".
+  final bool isTemplate;
+
+  /// The old app's free-text category (`#` in quick add). No category entity
+  /// exists yet.
+  final String? category;
+
+  /// See [Areas.legacyJson].
+  final String? legacyJson;
   const TaskRow(
       {required this.id,
       required this.hlc,
@@ -2130,7 +2518,16 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       this.dueDate,
       this.scheduledDate,
       this.completedAt,
-      required this.position});
+      required this.position,
+      this.startDate,
+      this.dueTimeMinute,
+      this.estimateMinutes,
+      required this.isSomeday,
+      required this.isPinned,
+      required this.isArchived,
+      required this.isTemplate,
+      this.category,
+      this.legacyJson});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2169,6 +2566,26 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       map['completed_at'] = Variable<int>(completedAt);
     }
     map['position'] = Variable<int>(position);
+    if (!nullToAbsent || startDate != null) {
+      map['start_date'] =
+          Variable<String>($TasksTable.$converterstartDaten.toSql(startDate));
+    }
+    if (!nullToAbsent || dueTimeMinute != null) {
+      map['due_time_minute'] = Variable<int>(dueTimeMinute);
+    }
+    if (!nullToAbsent || estimateMinutes != null) {
+      map['estimate_minutes'] = Variable<int>(estimateMinutes);
+    }
+    map['is_someday'] = Variable<bool>(isSomeday);
+    map['is_pinned'] = Variable<bool>(isPinned);
+    map['is_archived'] = Variable<bool>(isArchived);
+    map['is_template'] = Variable<bool>(isTemplate);
+    if (!nullToAbsent || category != null) {
+      map['category'] = Variable<String>(category);
+    }
+    if (!nullToAbsent || legacyJson != null) {
+      map['legacy_json'] = Variable<String>(legacyJson);
+    }
     return map;
   }
 
@@ -2200,6 +2617,25 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ? const Value.absent()
           : Value(completedAt),
       position: Value(position),
+      startDate: startDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startDate),
+      dueTimeMinute: dueTimeMinute == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueTimeMinute),
+      estimateMinutes: estimateMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(estimateMinutes),
+      isSomeday: Value(isSomeday),
+      isPinned: Value(isPinned),
+      isArchived: Value(isArchived),
+      isTemplate: Value(isTemplate),
+      category: category == null && nullToAbsent
+          ? const Value.absent()
+          : Value(category),
+      legacyJson: legacyJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(legacyJson),
     );
   }
 
@@ -2222,6 +2658,15 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       scheduledDate: serializer.fromJson<LocalDate?>(json['scheduledDate']),
       completedAt: serializer.fromJson<int?>(json['completedAt']),
       position: serializer.fromJson<int>(json['position']),
+      startDate: serializer.fromJson<LocalDate?>(json['startDate']),
+      dueTimeMinute: serializer.fromJson<int?>(json['dueTimeMinute']),
+      estimateMinutes: serializer.fromJson<int?>(json['estimateMinutes']),
+      isSomeday: serializer.fromJson<bool>(json['isSomeday']),
+      isPinned: serializer.fromJson<bool>(json['isPinned']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
+      isTemplate: serializer.fromJson<bool>(json['isTemplate']),
+      category: serializer.fromJson<String?>(json['category']),
+      legacyJson: serializer.fromJson<String?>(json['legacyJson']),
     );
   }
   @override
@@ -2243,6 +2688,15 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       'scheduledDate': serializer.toJson<LocalDate?>(scheduledDate),
       'completedAt': serializer.toJson<int?>(completedAt),
       'position': serializer.toJson<int>(position),
+      'startDate': serializer.toJson<LocalDate?>(startDate),
+      'dueTimeMinute': serializer.toJson<int?>(dueTimeMinute),
+      'estimateMinutes': serializer.toJson<int?>(estimateMinutes),
+      'isSomeday': serializer.toJson<bool>(isSomeday),
+      'isPinned': serializer.toJson<bool>(isPinned),
+      'isArchived': serializer.toJson<bool>(isArchived),
+      'isTemplate': serializer.toJson<bool>(isTemplate),
+      'category': serializer.toJson<String?>(category),
+      'legacyJson': serializer.toJson<String?>(legacyJson),
     };
   }
 
@@ -2261,7 +2715,16 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           Value<LocalDate?> dueDate = const Value.absent(),
           Value<LocalDate?> scheduledDate = const Value.absent(),
           Value<int?> completedAt = const Value.absent(),
-          int? position}) =>
+          int? position,
+          Value<LocalDate?> startDate = const Value.absent(),
+          Value<int?> dueTimeMinute = const Value.absent(),
+          Value<int?> estimateMinutes = const Value.absent(),
+          bool? isSomeday,
+          bool? isPinned,
+          bool? isArchived,
+          bool? isTemplate,
+          Value<String?> category = const Value.absent(),
+          Value<String?> legacyJson = const Value.absent()}) =>
       TaskRow(
         id: id ?? this.id,
         hlc: hlc ?? this.hlc,
@@ -2279,6 +2742,18 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
             scheduledDate.present ? scheduledDate.value : this.scheduledDate,
         completedAt: completedAt.present ? completedAt.value : this.completedAt,
         position: position ?? this.position,
+        startDate: startDate.present ? startDate.value : this.startDate,
+        dueTimeMinute:
+            dueTimeMinute.present ? dueTimeMinute.value : this.dueTimeMinute,
+        estimateMinutes: estimateMinutes.present
+            ? estimateMinutes.value
+            : this.estimateMinutes,
+        isSomeday: isSomeday ?? this.isSomeday,
+        isPinned: isPinned ?? this.isPinned,
+        isArchived: isArchived ?? this.isArchived,
+        isTemplate: isTemplate ?? this.isTemplate,
+        category: category.present ? category.value : this.category,
+        legacyJson: legacyJson.present ? legacyJson.value : this.legacyJson,
       );
   TaskRow copyWithCompanion(TasksCompanion data) {
     return TaskRow(
@@ -2303,6 +2778,22 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       completedAt:
           data.completedAt.present ? data.completedAt.value : this.completedAt,
       position: data.position.present ? data.position.value : this.position,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      dueTimeMinute: data.dueTimeMinute.present
+          ? data.dueTimeMinute.value
+          : this.dueTimeMinute,
+      estimateMinutes: data.estimateMinutes.present
+          ? data.estimateMinutes.value
+          : this.estimateMinutes,
+      isSomeday: data.isSomeday.present ? data.isSomeday.value : this.isSomeday,
+      isPinned: data.isPinned.present ? data.isPinned.value : this.isPinned,
+      isArchived:
+          data.isArchived.present ? data.isArchived.value : this.isArchived,
+      isTemplate:
+          data.isTemplate.present ? data.isTemplate.value : this.isTemplate,
+      category: data.category.present ? data.category.value : this.category,
+      legacyJson:
+          data.legacyJson.present ? data.legacyJson.value : this.legacyJson,
     );
   }
 
@@ -2323,28 +2814,47 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ..write('dueDate: $dueDate, ')
           ..write('scheduledDate: $scheduledDate, ')
           ..write('completedAt: $completedAt, ')
-          ..write('position: $position')
+          ..write('position: $position, ')
+          ..write('startDate: $startDate, ')
+          ..write('dueTimeMinute: $dueTimeMinute, ')
+          ..write('estimateMinutes: $estimateMinutes, ')
+          ..write('isSomeday: $isSomeday, ')
+          ..write('isPinned: $isPinned, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('isTemplate: $isTemplate, ')
+          ..write('category: $category, ')
+          ..write('legacyJson: $legacyJson')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
-      id,
-      hlc,
-      updatedAt,
-      lastDeviceId,
-      deletedAt,
-      projectId,
-      taskNumber,
-      title,
-      notes,
-      status,
-      priority,
-      dueDate,
-      scheduledDate,
-      completedAt,
-      position);
+  int get hashCode => Object.hashAll([
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        projectId,
+        taskNumber,
+        title,
+        notes,
+        status,
+        priority,
+        dueDate,
+        scheduledDate,
+        completedAt,
+        position,
+        startDate,
+        dueTimeMinute,
+        estimateMinutes,
+        isSomeday,
+        isPinned,
+        isArchived,
+        isTemplate,
+        category,
+        legacyJson
+      ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2363,7 +2873,16 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           other.dueDate == this.dueDate &&
           other.scheduledDate == this.scheduledDate &&
           other.completedAt == this.completedAt &&
-          other.position == this.position);
+          other.position == this.position &&
+          other.startDate == this.startDate &&
+          other.dueTimeMinute == this.dueTimeMinute &&
+          other.estimateMinutes == this.estimateMinutes &&
+          other.isSomeday == this.isSomeday &&
+          other.isPinned == this.isPinned &&
+          other.isArchived == this.isArchived &&
+          other.isTemplate == this.isTemplate &&
+          other.category == this.category &&
+          other.legacyJson == this.legacyJson);
 }
 
 class TasksCompanion extends UpdateCompanion<TaskRow> {
@@ -2382,6 +2901,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
   final Value<LocalDate?> scheduledDate;
   final Value<int?> completedAt;
   final Value<int> position;
+  final Value<LocalDate?> startDate;
+  final Value<int?> dueTimeMinute;
+  final Value<int?> estimateMinutes;
+  final Value<bool> isSomeday;
+  final Value<bool> isPinned;
+  final Value<bool> isArchived;
+  final Value<bool> isTemplate;
+  final Value<String?> category;
+  final Value<String?> legacyJson;
   final Value<int> rowid;
   const TasksCompanion({
     this.id = const Value.absent(),
@@ -2399,6 +2927,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     this.scheduledDate = const Value.absent(),
     this.completedAt = const Value.absent(),
     this.position = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.dueTimeMinute = const Value.absent(),
+    this.estimateMinutes = const Value.absent(),
+    this.isSomeday = const Value.absent(),
+    this.isPinned = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.isTemplate = const Value.absent(),
+    this.category = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TasksCompanion.insert({
@@ -2417,6 +2954,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     this.scheduledDate = const Value.absent(),
     this.completedAt = const Value.absent(),
     this.position = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.dueTimeMinute = const Value.absent(),
+    this.estimateMinutes = const Value.absent(),
+    this.isSomeday = const Value.absent(),
+    this.isPinned = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.isTemplate = const Value.absent(),
+    this.category = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         hlc = Value(hlc),
@@ -2442,6 +2988,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     Expression<String>? scheduledDate,
     Expression<int>? completedAt,
     Expression<int>? position,
+    Expression<String>? startDate,
+    Expression<int>? dueTimeMinute,
+    Expression<int>? estimateMinutes,
+    Expression<bool>? isSomeday,
+    Expression<bool>? isPinned,
+    Expression<bool>? isArchived,
+    Expression<bool>? isTemplate,
+    Expression<String>? category,
+    Expression<String>? legacyJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2460,6 +3015,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       if (scheduledDate != null) 'scheduled_date': scheduledDate,
       if (completedAt != null) 'completed_at': completedAt,
       if (position != null) 'position': position,
+      if (startDate != null) 'start_date': startDate,
+      if (dueTimeMinute != null) 'due_time_minute': dueTimeMinute,
+      if (estimateMinutes != null) 'estimate_minutes': estimateMinutes,
+      if (isSomeday != null) 'is_someday': isSomeday,
+      if (isPinned != null) 'is_pinned': isPinned,
+      if (isArchived != null) 'is_archived': isArchived,
+      if (isTemplate != null) 'is_template': isTemplate,
+      if (category != null) 'category': category,
+      if (legacyJson != null) 'legacy_json': legacyJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2480,6 +3044,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       Value<LocalDate?>? scheduledDate,
       Value<int?>? completedAt,
       Value<int>? position,
+      Value<LocalDate?>? startDate,
+      Value<int?>? dueTimeMinute,
+      Value<int?>? estimateMinutes,
+      Value<bool>? isSomeday,
+      Value<bool>? isPinned,
+      Value<bool>? isArchived,
+      Value<bool>? isTemplate,
+      Value<String?>? category,
+      Value<String?>? legacyJson,
       Value<int>? rowid}) {
     return TasksCompanion(
       id: id ?? this.id,
@@ -2497,6 +3070,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       scheduledDate: scheduledDate ?? this.scheduledDate,
       completedAt: completedAt ?? this.completedAt,
       position: position ?? this.position,
+      startDate: startDate ?? this.startDate,
+      dueTimeMinute: dueTimeMinute ?? this.dueTimeMinute,
+      estimateMinutes: estimateMinutes ?? this.estimateMinutes,
+      isSomeday: isSomeday ?? this.isSomeday,
+      isPinned: isPinned ?? this.isPinned,
+      isArchived: isArchived ?? this.isArchived,
+      isTemplate: isTemplate ?? this.isTemplate,
+      category: category ?? this.category,
+      legacyJson: legacyJson ?? this.legacyJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2553,6 +3135,34 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     if (position.present) {
       map['position'] = Variable<int>(position.value);
     }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(
+          $TasksTable.$converterstartDaten.toSql(startDate.value));
+    }
+    if (dueTimeMinute.present) {
+      map['due_time_minute'] = Variable<int>(dueTimeMinute.value);
+    }
+    if (estimateMinutes.present) {
+      map['estimate_minutes'] = Variable<int>(estimateMinutes.value);
+    }
+    if (isSomeday.present) {
+      map['is_someday'] = Variable<bool>(isSomeday.value);
+    }
+    if (isPinned.present) {
+      map['is_pinned'] = Variable<bool>(isPinned.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
+    if (isTemplate.present) {
+      map['is_template'] = Variable<bool>(isTemplate.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (legacyJson.present) {
+      map['legacy_json'] = Variable<String>(legacyJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2577,6 +3187,15 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
           ..write('scheduledDate: $scheduledDate, ')
           ..write('completedAt: $completedAt, ')
           ..write('position: $position, ')
+          ..write('startDate: $startDate, ')
+          ..write('dueTimeMinute: $dueTimeMinute, ')
+          ..write('estimateMinutes: $estimateMinutes, ')
+          ..write('isSomeday: $isSomeday, ')
+          ..write('isPinned: $isPinned, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('isTemplate: $isTemplate, ')
+          ..write('category: $category, ')
+          ..write('legacyJson: $legacyJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2653,6 +3272,12 @@ class $SubtasksTable extends Subtasks
       type: DriftSqlType.int,
       requiredDuringInsert: false,
       defaultValue: const Constant(0));
+  static const VerificationMeta _legacyJsonMeta =
+      const VerificationMeta('legacyJson');
+  @override
+  late final GeneratedColumn<String> legacyJson = GeneratedColumn<String>(
+      'legacy_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -2663,7 +3288,8 @@ class $SubtasksTable extends Subtasks
         taskId,
         title,
         done,
-        position
+        position,
+        legacyJson
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2724,6 +3350,12 @@ class $SubtasksTable extends Subtasks
       context.handle(_positionMeta,
           position.isAcceptableOrUnknown(data['position']!, _positionMeta));
     }
+    if (data.containsKey('legacy_json')) {
+      context.handle(
+          _legacyJsonMeta,
+          legacyJson.isAcceptableOrUnknown(
+              data['legacy_json']!, _legacyJsonMeta));
+    }
     return context;
   }
 
@@ -2751,6 +3383,8 @@ class $SubtasksTable extends Subtasks
           .read(DriftSqlType.bool, data['${effectivePrefix}done'])!,
       position: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+      legacyJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}legacy_json']),
     );
   }
 
@@ -2803,6 +3437,9 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
   final String title;
   final bool done;
   final int position;
+
+  /// Schema v3. See [Areas.legacyJson].
+  final String? legacyJson;
   const SubtaskRow(
       {required this.id,
       required this.hlc,
@@ -2812,7 +3449,8 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
       required this.taskId,
       required this.title,
       required this.done,
-      required this.position});
+      required this.position,
+      this.legacyJson});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2827,6 +3465,9 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
     map['title'] = Variable<String>(title);
     map['done'] = Variable<bool>(done);
     map['position'] = Variable<int>(position);
+    if (!nullToAbsent || legacyJson != null) {
+      map['legacy_json'] = Variable<String>(legacyJson);
+    }
     return map;
   }
 
@@ -2843,6 +3484,9 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
       title: Value(title),
       done: Value(done),
       position: Value(position),
+      legacyJson: legacyJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(legacyJson),
     );
   }
 
@@ -2859,6 +3503,7 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
       title: serializer.fromJson<String>(json['title']),
       done: serializer.fromJson<bool>(json['done']),
       position: serializer.fromJson<int>(json['position']),
+      legacyJson: serializer.fromJson<String?>(json['legacyJson']),
     );
   }
   @override
@@ -2874,6 +3519,7 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
       'title': serializer.toJson<String>(title),
       'done': serializer.toJson<bool>(done),
       'position': serializer.toJson<int>(position),
+      'legacyJson': serializer.toJson<String?>(legacyJson),
     };
   }
 
@@ -2886,7 +3532,8 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
           String? taskId,
           String? title,
           bool? done,
-          int? position}) =>
+          int? position,
+          Value<String?> legacyJson = const Value.absent()}) =>
       SubtaskRow(
         id: id ?? this.id,
         hlc: hlc ?? this.hlc,
@@ -2897,6 +3544,7 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
         title: title ?? this.title,
         done: done ?? this.done,
         position: position ?? this.position,
+        legacyJson: legacyJson.present ? legacyJson.value : this.legacyJson,
       );
   SubtaskRow copyWithCompanion(SubtasksCompanion data) {
     return SubtaskRow(
@@ -2911,6 +3559,8 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
       title: data.title.present ? data.title.value : this.title,
       done: data.done.present ? data.done.value : this.done,
       position: data.position.present ? data.position.value : this.position,
+      legacyJson:
+          data.legacyJson.present ? data.legacyJson.value : this.legacyJson,
     );
   }
 
@@ -2925,14 +3575,15 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
           ..write('taskId: $taskId, ')
           ..write('title: $title, ')
           ..write('done: $done, ')
-          ..write('position: $position')
+          ..write('position: $position, ')
+          ..write('legacyJson: $legacyJson')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
-      taskId, title, done, position);
+      taskId, title, done, position, legacyJson);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2945,7 +3596,8 @@ class SubtaskRow extends DataClass implements Insertable<SubtaskRow> {
           other.taskId == this.taskId &&
           other.title == this.title &&
           other.done == this.done &&
-          other.position == this.position);
+          other.position == this.position &&
+          other.legacyJson == this.legacyJson);
 }
 
 class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
@@ -2958,6 +3610,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
   final Value<String> title;
   final Value<bool> done;
   final Value<int> position;
+  final Value<String?> legacyJson;
   final Value<int> rowid;
   const SubtasksCompanion({
     this.id = const Value.absent(),
@@ -2969,6 +3622,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
     this.title = const Value.absent(),
     this.done = const Value.absent(),
     this.position = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SubtasksCompanion.insert({
@@ -2981,6 +3635,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
     required String title,
     this.done = const Value.absent(),
     this.position = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         hlc = Value(hlc),
@@ -2998,6 +3653,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
     Expression<String>? title,
     Expression<bool>? done,
     Expression<int>? position,
+    Expression<String>? legacyJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3010,6 +3666,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
       if (title != null) 'title': title,
       if (done != null) 'done': done,
       if (position != null) 'position': position,
+      if (legacyJson != null) 'legacy_json': legacyJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3024,6 +3681,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
       Value<String>? title,
       Value<bool>? done,
       Value<int>? position,
+      Value<String?>? legacyJson,
       Value<int>? rowid}) {
     return SubtasksCompanion(
       id: id ?? this.id,
@@ -3035,6 +3693,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
       title: title ?? this.title,
       done: done ?? this.done,
       position: position ?? this.position,
+      legacyJson: legacyJson ?? this.legacyJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3069,6 +3728,9 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
     if (position.present) {
       map['position'] = Variable<int>(position.value);
     }
+    if (legacyJson.present) {
+      map['legacy_json'] = Variable<String>(legacyJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3087,6 +3749,7 @@ class SubtasksCompanion extends UpdateCompanion<SubtaskRow> {
           ..write('title: $title, ')
           ..write('done: $done, ')
           ..write('position: $position, ')
+          ..write('legacyJson: $legacyJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5613,6 +6276,18 @@ class $RecurrenceRulesTable extends RecurrenceRules
   late final GeneratedColumn<int> endAfterOccurrences = GeneratedColumn<int>(
       'end_after_occurrences', aliasedName, true,
       type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _pausedAtMeta =
+      const VerificationMeta('pausedAt');
+  @override
+  late final GeneratedColumn<int> pausedAt = GeneratedColumn<int>(
+      'paused_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _legacyJsonMeta =
+      const VerificationMeta('legacyJson');
+  @override
+  late final GeneratedColumn<String> legacyJson = GeneratedColumn<String>(
+      'legacy_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -5626,7 +6301,9 @@ class $RecurrenceRulesTable extends RecurrenceRules
         startDate,
         endKind,
         endDate,
-        endAfterOccurrences
+        endAfterOccurrences,
+        pausedAt,
+        legacyJson
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5693,6 +6370,16 @@ class $RecurrenceRulesTable extends RecurrenceRules
           endAfterOccurrences.isAcceptableOrUnknown(
               data['end_after_occurrences']!, _endAfterOccurrencesMeta));
     }
+    if (data.containsKey('paused_at')) {
+      context.handle(_pausedAtMeta,
+          pausedAt.isAcceptableOrUnknown(data['paused_at']!, _pausedAtMeta));
+    }
+    if (data.containsKey('legacy_json')) {
+      context.handle(
+          _legacyJsonMeta,
+          legacyJson.isAcceptableOrUnknown(
+              data['legacy_json']!, _legacyJsonMeta));
+    }
     return context;
   }
 
@@ -5728,6 +6415,10 @@ class $RecurrenceRulesTable extends RecurrenceRules
           .read(DriftSqlType.string, data['${effectivePrefix}end_date'])),
       endAfterOccurrences: attachedDatabase.typeMapping.read(
           DriftSqlType.int, data['${effectivePrefix}end_after_occurrences']),
+      pausedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}paused_at']),
+      legacyJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}legacy_json']),
     );
   }
 
@@ -5803,6 +6494,13 @@ class RecurrenceRuleRow extends DataClass
   final String endKind;
   final LocalDate? endDate;
   final int? endAfterOccurrences;
+
+  /// Schema v3 (P1 D8). When the rule was paused, as wall-clock millis; null
+  /// means active. A paused rule plans no occurrences.
+  final int? pausedAt;
+
+  /// Schema v3. See [Areas.legacyJson].
+  final String? legacyJson;
   const RecurrenceRuleRow(
       {required this.id,
       required this.hlc,
@@ -5815,7 +6513,9 @@ class RecurrenceRuleRow extends DataClass
       required this.startDate,
       required this.endKind,
       this.endDate,
-      this.endAfterOccurrences});
+      this.endAfterOccurrences,
+      this.pausedAt,
+      this.legacyJson});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -5841,6 +6541,12 @@ class RecurrenceRuleRow extends DataClass
     if (!nullToAbsent || endAfterOccurrences != null) {
       map['end_after_occurrences'] = Variable<int>(endAfterOccurrences);
     }
+    if (!nullToAbsent || pausedAt != null) {
+      map['paused_at'] = Variable<int>(pausedAt);
+    }
+    if (!nullToAbsent || legacyJson != null) {
+      map['legacy_json'] = Variable<String>(legacyJson);
+    }
     return map;
   }
 
@@ -5864,6 +6570,12 @@ class RecurrenceRuleRow extends DataClass
       endAfterOccurrences: endAfterOccurrences == null && nullToAbsent
           ? const Value.absent()
           : Value(endAfterOccurrences),
+      pausedAt: pausedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pausedAt),
+      legacyJson: legacyJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(legacyJson),
     );
   }
 
@@ -5884,6 +6596,8 @@ class RecurrenceRuleRow extends DataClass
       endDate: serializer.fromJson<LocalDate?>(json['endDate']),
       endAfterOccurrences:
           serializer.fromJson<int?>(json['endAfterOccurrences']),
+      pausedAt: serializer.fromJson<int?>(json['pausedAt']),
+      legacyJson: serializer.fromJson<String?>(json['legacyJson']),
     );
   }
   @override
@@ -5902,6 +6616,8 @@ class RecurrenceRuleRow extends DataClass
       'endKind': serializer.toJson<String>(endKind),
       'endDate': serializer.toJson<LocalDate?>(endDate),
       'endAfterOccurrences': serializer.toJson<int?>(endAfterOccurrences),
+      'pausedAt': serializer.toJson<int?>(pausedAt),
+      'legacyJson': serializer.toJson<String?>(legacyJson),
     };
   }
 
@@ -5917,7 +6633,9 @@ class RecurrenceRuleRow extends DataClass
           LocalDate? startDate,
           String? endKind,
           Value<LocalDate?> endDate = const Value.absent(),
-          Value<int?> endAfterOccurrences = const Value.absent()}) =>
+          Value<int?> endAfterOccurrences = const Value.absent(),
+          Value<int?> pausedAt = const Value.absent(),
+          Value<String?> legacyJson = const Value.absent()}) =>
       RecurrenceRuleRow(
         id: id ?? this.id,
         hlc: hlc ?? this.hlc,
@@ -5933,6 +6651,8 @@ class RecurrenceRuleRow extends DataClass
         endAfterOccurrences: endAfterOccurrences.present
             ? endAfterOccurrences.value
             : this.endAfterOccurrences,
+        pausedAt: pausedAt.present ? pausedAt.value : this.pausedAt,
+        legacyJson: legacyJson.present ? legacyJson.value : this.legacyJson,
       );
   RecurrenceRuleRow copyWithCompanion(RecurrenceRulesCompanion data) {
     return RecurrenceRuleRow(
@@ -5952,6 +6672,9 @@ class RecurrenceRuleRow extends DataClass
       endAfterOccurrences: data.endAfterOccurrences.present
           ? data.endAfterOccurrences.value
           : this.endAfterOccurrences,
+      pausedAt: data.pausedAt.present ? data.pausedAt.value : this.pausedAt,
+      legacyJson:
+          data.legacyJson.present ? data.legacyJson.value : this.legacyJson,
     );
   }
 
@@ -5969,7 +6692,9 @@ class RecurrenceRuleRow extends DataClass
           ..write('startDate: $startDate, ')
           ..write('endKind: $endKind, ')
           ..write('endDate: $endDate, ')
-          ..write('endAfterOccurrences: $endAfterOccurrences')
+          ..write('endAfterOccurrences: $endAfterOccurrences, ')
+          ..write('pausedAt: $pausedAt, ')
+          ..write('legacyJson: $legacyJson')
           ..write(')'))
         .toString();
   }
@@ -5987,7 +6712,9 @@ class RecurrenceRuleRow extends DataClass
       startDate,
       endKind,
       endDate,
-      endAfterOccurrences);
+      endAfterOccurrences,
+      pausedAt,
+      legacyJson);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6003,7 +6730,9 @@ class RecurrenceRuleRow extends DataClass
           other.startDate == this.startDate &&
           other.endKind == this.endKind &&
           other.endDate == this.endDate &&
-          other.endAfterOccurrences == this.endAfterOccurrences);
+          other.endAfterOccurrences == this.endAfterOccurrences &&
+          other.pausedAt == this.pausedAt &&
+          other.legacyJson == this.legacyJson);
 }
 
 class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
@@ -6019,6 +6748,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
   final Value<String> endKind;
   final Value<LocalDate?> endDate;
   final Value<int?> endAfterOccurrences;
+  final Value<int?> pausedAt;
+  final Value<String?> legacyJson;
   final Value<int> rowid;
   const RecurrenceRulesCompanion({
     this.id = const Value.absent(),
@@ -6033,6 +6764,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
     this.endKind = const Value.absent(),
     this.endDate = const Value.absent(),
     this.endAfterOccurrences = const Value.absent(),
+    this.pausedAt = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RecurrenceRulesCompanion.insert({
@@ -6048,6 +6781,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
     this.endKind = const Value.absent(),
     this.endDate = const Value.absent(),
     this.endAfterOccurrences = const Value.absent(),
+    this.pausedAt = const Value.absent(),
+    this.legacyJson = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         hlc = Value(hlc),
@@ -6069,6 +6804,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
     Expression<String>? endKind,
     Expression<String>? endDate,
     Expression<int>? endAfterOccurrences,
+    Expression<int>? pausedAt,
+    Expression<String>? legacyJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -6085,6 +6822,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
       if (endDate != null) 'end_date': endDate,
       if (endAfterOccurrences != null)
         'end_after_occurrences': endAfterOccurrences,
+      if (pausedAt != null) 'paused_at': pausedAt,
+      if (legacyJson != null) 'legacy_json': legacyJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -6102,6 +6841,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
       Value<String>? endKind,
       Value<LocalDate?>? endDate,
       Value<int?>? endAfterOccurrences,
+      Value<int?>? pausedAt,
+      Value<String?>? legacyJson,
       Value<int>? rowid}) {
     return RecurrenceRulesCompanion(
       id: id ?? this.id,
@@ -6116,6 +6857,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
       endKind: endKind ?? this.endKind,
       endDate: endDate ?? this.endDate,
       endAfterOccurrences: endAfterOccurrences ?? this.endAfterOccurrences,
+      pausedAt: pausedAt ?? this.pausedAt,
+      legacyJson: legacyJson ?? this.legacyJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6161,6 +6904,12 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
     if (endAfterOccurrences.present) {
       map['end_after_occurrences'] = Variable<int>(endAfterOccurrences.value);
     }
+    if (pausedAt.present) {
+      map['paused_at'] = Variable<int>(pausedAt.value);
+    }
+    if (legacyJson.present) {
+      map['legacy_json'] = Variable<String>(legacyJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -6182,6 +6931,8 @@ class RecurrenceRulesCompanion extends UpdateCompanion<RecurrenceRuleRow> {
           ..write('endKind: $endKind, ')
           ..write('endDate: $endDate, ')
           ..write('endAfterOccurrences: $endAfterOccurrences, ')
+          ..write('pausedAt: $pausedAt, ')
+          ..write('legacyJson: $legacyJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -10338,6 +11089,14 @@ class $ImportRecordsTable extends ImportRecords
   late final GeneratedColumn<String> runId = GeneratedColumn<String>(
       'run_id', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _mappingVersionMeta =
+      const VerificationMeta('mappingVersion');
+  @override
+  late final GeneratedColumn<int> mappingVersion = GeneratedColumn<int>(
+      'mapping_version', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
   @override
   List<GeneratedColumn> get $columns => [
         legacyCollection,
@@ -10346,7 +11105,8 @@ class $ImportRecordsTable extends ImportRecords
         targetId,
         contentHash,
         targetHlc,
-        runId
+        runId,
+        mappingVersion
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -10406,6 +11166,12 @@ class $ImportRecordsTable extends ImportRecords
     } else if (isInserting) {
       context.missing(_runIdMeta);
     }
+    if (data.containsKey('mapping_version')) {
+      context.handle(
+          _mappingVersionMeta,
+          mappingVersion.isAcceptableOrUnknown(
+              data['mapping_version']!, _mappingVersionMeta));
+    }
     return context;
   }
 
@@ -10429,6 +11195,8 @@ class $ImportRecordsTable extends ImportRecords
           .read(DriftSqlType.string, data['${effectivePrefix}target_hlc'])!,
       runId: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}run_id'])!,
+      mappingVersion: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}mapping_version'])!,
     );
   }
 
@@ -10462,6 +11230,12 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
 
   /// The run that last wrote or confirmed this row.
   final String runId;
+
+  /// Schema v3. The mapping version that produced the target row, so a later
+  /// mapping bump can find records written by an older rule (P0 DEVIATIONS:
+  /// "mapping version bumps are not applied to unchanged rows"). Rows from
+  /// before v3 are backfilled from their run's `mapping_version`.
+  final int mappingVersion;
   const ImportRecordRow(
       {required this.legacyCollection,
       required this.legacyId,
@@ -10469,7 +11243,8 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
       required this.targetId,
       required this.contentHash,
       required this.targetHlc,
-      required this.runId});
+      required this.runId,
+      required this.mappingVersion});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -10480,6 +11255,7 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
     map['content_hash'] = Variable<String>(contentHash);
     map['target_hlc'] = Variable<String>(targetHlc);
     map['run_id'] = Variable<String>(runId);
+    map['mapping_version'] = Variable<int>(mappingVersion);
     return map;
   }
 
@@ -10492,6 +11268,7 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
       contentHash: Value(contentHash),
       targetHlc: Value(targetHlc),
       runId: Value(runId),
+      mappingVersion: Value(mappingVersion),
     );
   }
 
@@ -10506,6 +11283,7 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
       contentHash: serializer.fromJson<String>(json['contentHash']),
       targetHlc: serializer.fromJson<String>(json['targetHlc']),
       runId: serializer.fromJson<String>(json['runId']),
+      mappingVersion: serializer.fromJson<int>(json['mappingVersion']),
     );
   }
   @override
@@ -10519,6 +11297,7 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
       'contentHash': serializer.toJson<String>(contentHash),
       'targetHlc': serializer.toJson<String>(targetHlc),
       'runId': serializer.toJson<String>(runId),
+      'mappingVersion': serializer.toJson<int>(mappingVersion),
     };
   }
 
@@ -10529,7 +11308,8 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
           String? targetId,
           String? contentHash,
           String? targetHlc,
-          String? runId}) =>
+          String? runId,
+          int? mappingVersion}) =>
       ImportRecordRow(
         legacyCollection: legacyCollection ?? this.legacyCollection,
         legacyId: legacyId ?? this.legacyId,
@@ -10538,6 +11318,7 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
         contentHash: contentHash ?? this.contentHash,
         targetHlc: targetHlc ?? this.targetHlc,
         runId: runId ?? this.runId,
+        mappingVersion: mappingVersion ?? this.mappingVersion,
       );
   ImportRecordRow copyWithCompanion(ImportRecordsCompanion data) {
     return ImportRecordRow(
@@ -10552,6 +11333,9 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
           data.contentHash.present ? data.contentHash.value : this.contentHash,
       targetHlc: data.targetHlc.present ? data.targetHlc.value : this.targetHlc,
       runId: data.runId.present ? data.runId.value : this.runId,
+      mappingVersion: data.mappingVersion.present
+          ? data.mappingVersion.value
+          : this.mappingVersion,
     );
   }
 
@@ -10564,14 +11348,15 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
           ..write('targetId: $targetId, ')
           ..write('contentHash: $contentHash, ')
           ..write('targetHlc: $targetHlc, ')
-          ..write('runId: $runId')
+          ..write('runId: $runId, ')
+          ..write('mappingVersion: $mappingVersion')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode => Object.hash(legacyCollection, legacyId, targetTable,
-      targetId, contentHash, targetHlc, runId);
+      targetId, contentHash, targetHlc, runId, mappingVersion);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -10582,7 +11367,8 @@ class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
           other.targetId == this.targetId &&
           other.contentHash == this.contentHash &&
           other.targetHlc == this.targetHlc &&
-          other.runId == this.runId);
+          other.runId == this.runId &&
+          other.mappingVersion == this.mappingVersion);
 }
 
 class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
@@ -10593,6 +11379,7 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
   final Value<String> contentHash;
   final Value<String> targetHlc;
   final Value<String> runId;
+  final Value<int> mappingVersion;
   final Value<int> rowid;
   const ImportRecordsCompanion({
     this.legacyCollection = const Value.absent(),
@@ -10602,6 +11389,7 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
     this.contentHash = const Value.absent(),
     this.targetHlc = const Value.absent(),
     this.runId = const Value.absent(),
+    this.mappingVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ImportRecordsCompanion.insert({
@@ -10612,6 +11400,7 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
     required String contentHash,
     required String targetHlc,
     required String runId,
+    this.mappingVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : legacyCollection = Value(legacyCollection),
         legacyId = Value(legacyId),
@@ -10628,6 +11417,7 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
     Expression<String>? contentHash,
     Expression<String>? targetHlc,
     Expression<String>? runId,
+    Expression<int>? mappingVersion,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -10638,6 +11428,7 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
       if (contentHash != null) 'content_hash': contentHash,
       if (targetHlc != null) 'target_hlc': targetHlc,
       if (runId != null) 'run_id': runId,
+      if (mappingVersion != null) 'mapping_version': mappingVersion,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -10650,6 +11441,7 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
       Value<String>? contentHash,
       Value<String>? targetHlc,
       Value<String>? runId,
+      Value<int>? mappingVersion,
       Value<int>? rowid}) {
     return ImportRecordsCompanion(
       legacyCollection: legacyCollection ?? this.legacyCollection,
@@ -10659,6 +11451,7 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
       contentHash: contentHash ?? this.contentHash,
       targetHlc: targetHlc ?? this.targetHlc,
       runId: runId ?? this.runId,
+      mappingVersion: mappingVersion ?? this.mappingVersion,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -10687,6 +11480,9 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
     if (runId.present) {
       map['run_id'] = Variable<String>(runId.value);
     }
+    if (mappingVersion.present) {
+      map['mapping_version'] = Variable<int>(mappingVersion.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -10703,6 +11499,1090 @@ class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
           ..write('contentHash: $contentHash, ')
           ..write('targetHlc: $targetHlc, ')
           ..write('runId: $runId, ')
+          ..write('mappingVersion: $mappingVersion, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RemindersTable extends Reminders
+    with TableInfo<$RemindersTable, ReminderRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RemindersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+      'task_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES tasks(id) ON DELETE RESTRICT');
+  static const VerificationMeta _modeMeta = const VerificationMeta('mode');
+  @override
+  late final GeneratedColumn<String> mode = GeneratedColumn<String>(
+      'mode', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _offsetMinutesMeta =
+      const VerificationMeta('offsetMinutes');
+  @override
+  late final GeneratedColumn<int> offsetMinutes = GeneratedColumn<int>(
+      'offset_minutes', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String> remindDate =
+      GeneratedColumn<String>('remind_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>($RemindersTable.$converterremindDaten);
+  static const VerificationMeta _remindMinuteMeta =
+      const VerificationMeta('remindMinute');
+  @override
+  late final GeneratedColumn<int> remindMinute = GeneratedColumn<int>(
+      'remind_minute', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _dismissedAtMeta =
+      const VerificationMeta('dismissedAt');
+  @override
+  late final GeneratedColumn<int> dismissedAt = GeneratedColumn<int>(
+      'dismissed_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        taskId,
+        mode,
+        offsetMinutes,
+        remindDate,
+        remindMinute,
+        dismissedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminders';
+  @override
+  VerificationContext validateIntegrity(Insertable<ReminderRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(_taskIdMeta,
+          taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta));
+    } else if (isInserting) {
+      context.missing(_taskIdMeta);
+    }
+    if (data.containsKey('mode')) {
+      context.handle(
+          _modeMeta, mode.isAcceptableOrUnknown(data['mode']!, _modeMeta));
+    } else if (isInserting) {
+      context.missing(_modeMeta);
+    }
+    if (data.containsKey('offset_minutes')) {
+      context.handle(
+          _offsetMinutesMeta,
+          offsetMinutes.isAcceptableOrUnknown(
+              data['offset_minutes']!, _offsetMinutesMeta));
+    }
+    if (data.containsKey('remind_minute')) {
+      context.handle(
+          _remindMinuteMeta,
+          remindMinute.isAcceptableOrUnknown(
+              data['remind_minute']!, _remindMinuteMeta));
+    }
+    if (data.containsKey('dismissed_at')) {
+      context.handle(
+          _dismissedAtMeta,
+          dismissedAt.isAcceptableOrUnknown(
+              data['dismissed_at']!, _dismissedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReminderRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      taskId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_id'])!,
+      mode: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}mode'])!,
+      offsetMinutes: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}offset_minutes']),
+      remindDate: $RemindersTable.$converterremindDaten.fromSql(attachedDatabase
+          .typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}remind_date'])),
+      remindMinute: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}remind_minute']),
+      dismissedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}dismissed_at']),
+    );
+  }
+
+  @override
+  $RemindersTable createAlias(String alias) {
+    return $RemindersTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterremindDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterremindDaten =
+      NullAwareTypeConverter.wrap($converterremindDate);
+}
+
+class ReminderRow extends DataClass implements Insertable<ReminderRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+  final String taskId;
+
+  /// `at_due`, `before_due` or `absolute`. Validated by the repository.
+  final String mode;
+
+  /// Minutes before the due moment, for `before_due`.
+  final int? offsetMinutes;
+
+  /// For `absolute`: the calendar date and minute after local midnight
+  /// (floating local time, like [Tasks.dueTimeMinute]).
+  final LocalDate? remindDate;
+  final int? remindMinute;
+
+  /// When the user dismissed it, wall-clock millis. Null while pending.
+  final int? dismissedAt;
+  const ReminderRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.taskId,
+      required this.mode,
+      this.offsetMinutes,
+      this.remindDate,
+      this.remindMinute,
+      this.dismissedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['task_id'] = Variable<String>(taskId);
+    map['mode'] = Variable<String>(mode);
+    if (!nullToAbsent || offsetMinutes != null) {
+      map['offset_minutes'] = Variable<int>(offsetMinutes);
+    }
+    if (!nullToAbsent || remindDate != null) {
+      map['remind_date'] = Variable<String>(
+          $RemindersTable.$converterremindDaten.toSql(remindDate));
+    }
+    if (!nullToAbsent || remindMinute != null) {
+      map['remind_minute'] = Variable<int>(remindMinute);
+    }
+    if (!nullToAbsent || dismissedAt != null) {
+      map['dismissed_at'] = Variable<int>(dismissedAt);
+    }
+    return map;
+  }
+
+  RemindersCompanion toCompanion(bool nullToAbsent) {
+    return RemindersCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      taskId: Value(taskId),
+      mode: Value(mode),
+      offsetMinutes: offsetMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(offsetMinutes),
+      remindDate: remindDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindDate),
+      remindMinute: remindMinute == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindMinute),
+      dismissedAt: dismissedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dismissedAt),
+    );
+  }
+
+  factory ReminderRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      taskId: serializer.fromJson<String>(json['taskId']),
+      mode: serializer.fromJson<String>(json['mode']),
+      offsetMinutes: serializer.fromJson<int?>(json['offsetMinutes']),
+      remindDate: serializer.fromJson<LocalDate?>(json['remindDate']),
+      remindMinute: serializer.fromJson<int?>(json['remindMinute']),
+      dismissedAt: serializer.fromJson<int?>(json['dismissedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'taskId': serializer.toJson<String>(taskId),
+      'mode': serializer.toJson<String>(mode),
+      'offsetMinutes': serializer.toJson<int?>(offsetMinutes),
+      'remindDate': serializer.toJson<LocalDate?>(remindDate),
+      'remindMinute': serializer.toJson<int?>(remindMinute),
+      'dismissedAt': serializer.toJson<int?>(dismissedAt),
+    };
+  }
+
+  ReminderRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          String? taskId,
+          String? mode,
+          Value<int?> offsetMinutes = const Value.absent(),
+          Value<LocalDate?> remindDate = const Value.absent(),
+          Value<int?> remindMinute = const Value.absent(),
+          Value<int?> dismissedAt = const Value.absent()}) =>
+      ReminderRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        taskId: taskId ?? this.taskId,
+        mode: mode ?? this.mode,
+        offsetMinutes:
+            offsetMinutes.present ? offsetMinutes.value : this.offsetMinutes,
+        remindDate: remindDate.present ? remindDate.value : this.remindDate,
+        remindMinute:
+            remindMinute.present ? remindMinute.value : this.remindMinute,
+        dismissedAt: dismissedAt.present ? dismissedAt.value : this.dismissedAt,
+      );
+  ReminderRow copyWithCompanion(RemindersCompanion data) {
+    return ReminderRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      mode: data.mode.present ? data.mode.value : this.mode,
+      offsetMinutes: data.offsetMinutes.present
+          ? data.offsetMinutes.value
+          : this.offsetMinutes,
+      remindDate:
+          data.remindDate.present ? data.remindDate.value : this.remindDate,
+      remindMinute: data.remindMinute.present
+          ? data.remindMinute.value
+          : this.remindMinute,
+      dismissedAt:
+          data.dismissedAt.present ? data.dismissedAt.value : this.dismissedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('mode: $mode, ')
+          ..write('offsetMinutes: $offsetMinutes, ')
+          ..write('remindDate: $remindDate, ')
+          ..write('remindMinute: $remindMinute, ')
+          ..write('dismissedAt: $dismissedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
+      taskId, mode, offsetMinutes, remindDate, remindMinute, dismissedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.taskId == this.taskId &&
+          other.mode == this.mode &&
+          other.offsetMinutes == this.offsetMinutes &&
+          other.remindDate == this.remindDate &&
+          other.remindMinute == this.remindMinute &&
+          other.dismissedAt == this.dismissedAt);
+}
+
+class RemindersCompanion extends UpdateCompanion<ReminderRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String> taskId;
+  final Value<String> mode;
+  final Value<int?> offsetMinutes;
+  final Value<LocalDate?> remindDate;
+  final Value<int?> remindMinute;
+  final Value<int?> dismissedAt;
+  final Value<int> rowid;
+  const RemindersCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.offsetMinutes = const Value.absent(),
+    this.remindDate = const Value.absent(),
+    this.remindMinute = const Value.absent(),
+    this.dismissedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RemindersCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required String taskId,
+    required String mode,
+    this.offsetMinutes = const Value.absent(),
+    this.remindDate = const Value.absent(),
+    this.remindMinute = const Value.absent(),
+    this.dismissedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        taskId = Value(taskId),
+        mode = Value(mode);
+  static Insertable<ReminderRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? taskId,
+    Expression<String>? mode,
+    Expression<int>? offsetMinutes,
+    Expression<String>? remindDate,
+    Expression<int>? remindMinute,
+    Expression<int>? dismissedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (taskId != null) 'task_id': taskId,
+      if (mode != null) 'mode': mode,
+      if (offsetMinutes != null) 'offset_minutes': offsetMinutes,
+      if (remindDate != null) 'remind_date': remindDate,
+      if (remindMinute != null) 'remind_minute': remindMinute,
+      if (dismissedAt != null) 'dismissed_at': dismissedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RemindersCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String>? taskId,
+      Value<String>? mode,
+      Value<int?>? offsetMinutes,
+      Value<LocalDate?>? remindDate,
+      Value<int?>? remindMinute,
+      Value<int?>? dismissedAt,
+      Value<int>? rowid}) {
+    return RemindersCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      taskId: taskId ?? this.taskId,
+      mode: mode ?? this.mode,
+      offsetMinutes: offsetMinutes ?? this.offsetMinutes,
+      remindDate: remindDate ?? this.remindDate,
+      remindMinute: remindMinute ?? this.remindMinute,
+      dismissedAt: dismissedAt ?? this.dismissedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (mode.present) {
+      map['mode'] = Variable<String>(mode.value);
+    }
+    if (offsetMinutes.present) {
+      map['offset_minutes'] = Variable<int>(offsetMinutes.value);
+    }
+    if (remindDate.present) {
+      map['remind_date'] = Variable<String>(
+          $RemindersTable.$converterremindDaten.toSql(remindDate.value));
+    }
+    if (remindMinute.present) {
+      map['remind_minute'] = Variable<int>(remindMinute.value);
+    }
+    if (dismissedAt.present) {
+      map['dismissed_at'] = Variable<int>(dismissedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RemindersCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('mode: $mode, ')
+          ..write('offsetMinutes: $offsetMinutes, ')
+          ..write('remindDate: $remindDate, ')
+          ..write('remindMinute: $remindMinute, ')
+          ..write('dismissedAt: $dismissedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReminderRegistrationsTable extends ReminderRegistrations
+    with TableInfo<$ReminderRegistrationsTable, ReminderRegistrationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReminderRegistrationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _reminderIdMeta =
+      const VerificationMeta('reminderId');
+  @override
+  late final GeneratedColumn<String> reminderId = GeneratedColumn<String>(
+      'reminder_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String>
+      occurrenceDate = GeneratedColumn<String>(
+              'occurrence_date', aliasedName, true,
+              type: DriftSqlType.string, requiredDuringInsert: false)
+          .withConverter<LocalDate?>(
+              $ReminderRegistrationsTable.$converteroccurrenceDaten);
+  static const VerificationMeta _fireAtUtcMsMeta =
+      const VerificationMeta('fireAtUtcMs');
+  @override
+  late final GeneratedColumn<int> fireAtUtcMs = GeneratedColumn<int>(
+      'fire_at_utc_ms', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _osIdMeta = const VerificationMeta('osId');
+  @override
+  late final GeneratedColumn<int> osId = GeneratedColumn<int>(
+      'os_id', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _errorMeta = const VerificationMeta('error');
+  @override
+  late final GeneratedColumn<String> error = GeneratedColumn<String>(
+      'error', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _registeredAtMeta =
+      const VerificationMeta('registeredAt');
+  @override
+  late final GeneratedColumn<int> registeredAt = GeneratedColumn<int>(
+      'registered_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        reminderId,
+        occurrenceDate,
+        fireAtUtcMs,
+        osId,
+        status,
+        error,
+        registeredAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminder_registrations';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<ReminderRegistrationRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('reminder_id')) {
+      context.handle(
+          _reminderIdMeta,
+          reminderId.isAcceptableOrUnknown(
+              data['reminder_id']!, _reminderIdMeta));
+    } else if (isInserting) {
+      context.missing(_reminderIdMeta);
+    }
+    if (data.containsKey('fire_at_utc_ms')) {
+      context.handle(
+          _fireAtUtcMsMeta,
+          fireAtUtcMs.isAcceptableOrUnknown(
+              data['fire_at_utc_ms']!, _fireAtUtcMsMeta));
+    } else if (isInserting) {
+      context.missing(_fireAtUtcMsMeta);
+    }
+    if (data.containsKey('os_id')) {
+      context.handle(
+          _osIdMeta, osId.isAcceptableOrUnknown(data['os_id']!, _osIdMeta));
+    } else if (isInserting) {
+      context.missing(_osIdMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('error')) {
+      context.handle(
+          _errorMeta, error.isAcceptableOrUnknown(data['error']!, _errorMeta));
+    }
+    if (data.containsKey('registered_at')) {
+      context.handle(
+          _registeredAtMeta,
+          registeredAt.isAcceptableOrUnknown(
+              data['registered_at']!, _registeredAtMeta));
+    } else if (isInserting) {
+      context.missing(_registeredAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReminderRegistrationRow map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderRegistrationRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      reminderId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}reminder_id'])!,
+      occurrenceDate: $ReminderRegistrationsTable.$converteroccurrenceDaten
+          .fromSql(attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}occurrence_date'])),
+      fireAtUtcMs: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}fire_at_utc_ms'])!,
+      osId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}os_id'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      error: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}error']),
+      registeredAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}registered_at'])!,
+    );
+  }
+
+  @override
+  $ReminderRegistrationsTable createAlias(String alias) {
+    return $ReminderRegistrationsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converteroccurrenceDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converteroccurrenceDaten =
+      NullAwareTypeConverter.wrap($converteroccurrenceDate);
+}
+
+class ReminderRegistrationRow extends DataClass
+    implements Insertable<ReminderRegistrationRow> {
+  final String id;
+  final String reminderId;
+
+  /// For a recurring task, which occurrence this registration is for.
+  final LocalDate? occurrenceDate;
+
+  /// The instant it was set to fire, UTC millis.
+  final int fireAtUtcMs;
+
+  /// The id handed to the OS notification API.
+  final int osId;
+
+  /// `registered`, `failed`, `cancelled` or `fired`.
+  final String status;
+
+  /// Why registration failed, for the status screen. Never a raw exception.
+  final String? error;
+  final int registeredAt;
+  const ReminderRegistrationRow(
+      {required this.id,
+      required this.reminderId,
+      this.occurrenceDate,
+      required this.fireAtUtcMs,
+      required this.osId,
+      required this.status,
+      this.error,
+      required this.registeredAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['reminder_id'] = Variable<String>(reminderId);
+    if (!nullToAbsent || occurrenceDate != null) {
+      map['occurrence_date'] = Variable<String>($ReminderRegistrationsTable
+          .$converteroccurrenceDaten
+          .toSql(occurrenceDate));
+    }
+    map['fire_at_utc_ms'] = Variable<int>(fireAtUtcMs);
+    map['os_id'] = Variable<int>(osId);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || error != null) {
+      map['error'] = Variable<String>(error);
+    }
+    map['registered_at'] = Variable<int>(registeredAt);
+    return map;
+  }
+
+  ReminderRegistrationsCompanion toCompanion(bool nullToAbsent) {
+    return ReminderRegistrationsCompanion(
+      id: Value(id),
+      reminderId: Value(reminderId),
+      occurrenceDate: occurrenceDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(occurrenceDate),
+      fireAtUtcMs: Value(fireAtUtcMs),
+      osId: Value(osId),
+      status: Value(status),
+      error:
+          error == null && nullToAbsent ? const Value.absent() : Value(error),
+      registeredAt: Value(registeredAt),
+    );
+  }
+
+  factory ReminderRegistrationRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderRegistrationRow(
+      id: serializer.fromJson<String>(json['id']),
+      reminderId: serializer.fromJson<String>(json['reminderId']),
+      occurrenceDate: serializer.fromJson<LocalDate?>(json['occurrenceDate']),
+      fireAtUtcMs: serializer.fromJson<int>(json['fireAtUtcMs']),
+      osId: serializer.fromJson<int>(json['osId']),
+      status: serializer.fromJson<String>(json['status']),
+      error: serializer.fromJson<String?>(json['error']),
+      registeredAt: serializer.fromJson<int>(json['registeredAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'reminderId': serializer.toJson<String>(reminderId),
+      'occurrenceDate': serializer.toJson<LocalDate?>(occurrenceDate),
+      'fireAtUtcMs': serializer.toJson<int>(fireAtUtcMs),
+      'osId': serializer.toJson<int>(osId),
+      'status': serializer.toJson<String>(status),
+      'error': serializer.toJson<String?>(error),
+      'registeredAt': serializer.toJson<int>(registeredAt),
+    };
+  }
+
+  ReminderRegistrationRow copyWith(
+          {String? id,
+          String? reminderId,
+          Value<LocalDate?> occurrenceDate = const Value.absent(),
+          int? fireAtUtcMs,
+          int? osId,
+          String? status,
+          Value<String?> error = const Value.absent(),
+          int? registeredAt}) =>
+      ReminderRegistrationRow(
+        id: id ?? this.id,
+        reminderId: reminderId ?? this.reminderId,
+        occurrenceDate:
+            occurrenceDate.present ? occurrenceDate.value : this.occurrenceDate,
+        fireAtUtcMs: fireAtUtcMs ?? this.fireAtUtcMs,
+        osId: osId ?? this.osId,
+        status: status ?? this.status,
+        error: error.present ? error.value : this.error,
+        registeredAt: registeredAt ?? this.registeredAt,
+      );
+  ReminderRegistrationRow copyWithCompanion(
+      ReminderRegistrationsCompanion data) {
+    return ReminderRegistrationRow(
+      id: data.id.present ? data.id.value : this.id,
+      reminderId:
+          data.reminderId.present ? data.reminderId.value : this.reminderId,
+      occurrenceDate: data.occurrenceDate.present
+          ? data.occurrenceDate.value
+          : this.occurrenceDate,
+      fireAtUtcMs:
+          data.fireAtUtcMs.present ? data.fireAtUtcMs.value : this.fireAtUtcMs,
+      osId: data.osId.present ? data.osId.value : this.osId,
+      status: data.status.present ? data.status.value : this.status,
+      error: data.error.present ? data.error.value : this.error,
+      registeredAt: data.registeredAt.present
+          ? data.registeredAt.value
+          : this.registeredAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderRegistrationRow(')
+          ..write('id: $id, ')
+          ..write('reminderId: $reminderId, ')
+          ..write('occurrenceDate: $occurrenceDate, ')
+          ..write('fireAtUtcMs: $fireAtUtcMs, ')
+          ..write('osId: $osId, ')
+          ..write('status: $status, ')
+          ..write('error: $error, ')
+          ..write('registeredAt: $registeredAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, reminderId, occurrenceDate, fireAtUtcMs,
+      osId, status, error, registeredAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderRegistrationRow &&
+          other.id == this.id &&
+          other.reminderId == this.reminderId &&
+          other.occurrenceDate == this.occurrenceDate &&
+          other.fireAtUtcMs == this.fireAtUtcMs &&
+          other.osId == this.osId &&
+          other.status == this.status &&
+          other.error == this.error &&
+          other.registeredAt == this.registeredAt);
+}
+
+class ReminderRegistrationsCompanion
+    extends UpdateCompanion<ReminderRegistrationRow> {
+  final Value<String> id;
+  final Value<String> reminderId;
+  final Value<LocalDate?> occurrenceDate;
+  final Value<int> fireAtUtcMs;
+  final Value<int> osId;
+  final Value<String> status;
+  final Value<String?> error;
+  final Value<int> registeredAt;
+  final Value<int> rowid;
+  const ReminderRegistrationsCompanion({
+    this.id = const Value.absent(),
+    this.reminderId = const Value.absent(),
+    this.occurrenceDate = const Value.absent(),
+    this.fireAtUtcMs = const Value.absent(),
+    this.osId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.error = const Value.absent(),
+    this.registeredAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReminderRegistrationsCompanion.insert({
+    required String id,
+    required String reminderId,
+    this.occurrenceDate = const Value.absent(),
+    required int fireAtUtcMs,
+    required int osId,
+    required String status,
+    this.error = const Value.absent(),
+    required int registeredAt,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        reminderId = Value(reminderId),
+        fireAtUtcMs = Value(fireAtUtcMs),
+        osId = Value(osId),
+        status = Value(status),
+        registeredAt = Value(registeredAt);
+  static Insertable<ReminderRegistrationRow> custom({
+    Expression<String>? id,
+    Expression<String>? reminderId,
+    Expression<String>? occurrenceDate,
+    Expression<int>? fireAtUtcMs,
+    Expression<int>? osId,
+    Expression<String>? status,
+    Expression<String>? error,
+    Expression<int>? registeredAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (reminderId != null) 'reminder_id': reminderId,
+      if (occurrenceDate != null) 'occurrence_date': occurrenceDate,
+      if (fireAtUtcMs != null) 'fire_at_utc_ms': fireAtUtcMs,
+      if (osId != null) 'os_id': osId,
+      if (status != null) 'status': status,
+      if (error != null) 'error': error,
+      if (registeredAt != null) 'registered_at': registeredAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReminderRegistrationsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? reminderId,
+      Value<LocalDate?>? occurrenceDate,
+      Value<int>? fireAtUtcMs,
+      Value<int>? osId,
+      Value<String>? status,
+      Value<String?>? error,
+      Value<int>? registeredAt,
+      Value<int>? rowid}) {
+    return ReminderRegistrationsCompanion(
+      id: id ?? this.id,
+      reminderId: reminderId ?? this.reminderId,
+      occurrenceDate: occurrenceDate ?? this.occurrenceDate,
+      fireAtUtcMs: fireAtUtcMs ?? this.fireAtUtcMs,
+      osId: osId ?? this.osId,
+      status: status ?? this.status,
+      error: error ?? this.error,
+      registeredAt: registeredAt ?? this.registeredAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (reminderId.present) {
+      map['reminder_id'] = Variable<String>(reminderId.value);
+    }
+    if (occurrenceDate.present) {
+      map['occurrence_date'] = Variable<String>($ReminderRegistrationsTable
+          .$converteroccurrenceDaten
+          .toSql(occurrenceDate.value));
+    }
+    if (fireAtUtcMs.present) {
+      map['fire_at_utc_ms'] = Variable<int>(fireAtUtcMs.value);
+    }
+    if (osId.present) {
+      map['os_id'] = Variable<int>(osId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (error.present) {
+      map['error'] = Variable<String>(error.value);
+    }
+    if (registeredAt.present) {
+      map['registered_at'] = Variable<int>(registeredAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderRegistrationsCompanion(')
+          ..write('id: $id, ')
+          ..write('reminderId: $reminderId, ')
+          ..write('occurrenceDate: $occurrenceDate, ')
+          ..write('fireAtUtcMs: $fireAtUtcMs, ')
+          ..write('osId: $osId, ')
+          ..write('status: $status, ')
+          ..write('error: $error, ')
+          ..write('registeredAt: $registeredAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -10735,6 +12615,9 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
   late final $TransfersTable transfers = $TransfersTable(this);
   late final $ImportRunsTable importRuns = $ImportRunsTable(this);
   late final $ImportRecordsTable importRecords = $ImportRecordsTable(this);
+  late final $RemindersTable reminders = $RemindersTable(this);
+  late final $ReminderRegistrationsTable reminderRegistrations =
+      $ReminderRegistrationsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -10758,7 +12641,9 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
         transactions,
         transfers,
         importRuns,
-        importRecords
+        importRecords,
+        reminders,
+        reminderRegistrations
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(

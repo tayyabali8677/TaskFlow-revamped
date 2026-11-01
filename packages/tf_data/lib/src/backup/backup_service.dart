@@ -47,6 +47,60 @@ final Map<int, BackupTableMigration> backupMigrations = {
     tables.putIfAbsent('import_runs', () => []);
     tables.putIfAbsent('import_records', () => []);
   },
+  // v2 -> v3: new columns take the defaults the SQL migration gives existing
+  // rows, and the two new tables are empty. Keep in step with
+  // `TaskFlowDatabase._migrateV2ToV3`.
+  2: (tables) {
+    void addAll(
+      String table,
+      Map<String, Object?> Function(Map<String, Object?> row) fill,
+    ) {
+      for (final row in tables[table] ?? const <Map<String, Object?>>[]) {
+        for (final e in fill(row).entries) {
+          row.putIfAbsent(e.key, () => e.value);
+        }
+      }
+    }
+
+    addAll('areas', (_) => {'description': null, 'legacy_json': null});
+    addAll(
+      'projects',
+      (row) => {
+        // Mirrors the SQL backfill: status follows the archived flag.
+        'status': row['archived'] == 1 ? 'archived' : 'active',
+        'icon': null,
+        'legacy_json': null,
+      },
+    );
+    addAll(
+      'tasks',
+      (_) => {
+        'start_date': null,
+        'due_time_minute': null,
+        'estimate_minutes': null,
+        'is_someday': 0,
+        'is_pinned': 0,
+        'is_archived': 0,
+        'is_template': 0,
+        'category': null,
+        'legacy_json': null,
+      },
+    );
+    addAll('subtasks', (_) => {'legacy_json': null});
+    addAll('recurrence_rules', (_) => {'paused_at': null, 'legacy_json': null});
+
+    final runVersion = {
+      for (final r in tables['import_runs'] ?? const <Map<String, Object?>>[])
+        r['id']: r['mapping_version'],
+    };
+    addAll(
+      'import_records',
+      (row) => {'mapping_version': runVersion[row['run_id']] ?? 0},
+    );
+
+    tables.putIfAbsent('reminders', () => []);
+    tables.putIfAbsent('reminder_registrations', () => []);
+  },
 };
 
 /// Upper bound on the decompressed size, so a hostile or damaged file cannot

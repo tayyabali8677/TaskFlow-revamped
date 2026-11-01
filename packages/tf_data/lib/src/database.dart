@@ -10,7 +10,9 @@ import 'tables/tables.dart';
 
 part 'database.g.dart';
 
-/// Schema v2 (v1 plus the local-only import ledger).
+/// Schema v3: v2 (v1 plus the local-only import ledger) plus the P1 task
+/// fields, project status, `legacy_json`, reminders and their local-only OS
+/// registrations.
 ///
 /// The connection is supplied by the caller, because it differs per platform
 /// and this package must not know which platform it is on. Tests pass an
@@ -36,13 +38,15 @@ part 'database.g.dart';
     Transfers,
     ImportRuns,
     ImportRecords,
+    Reminders,
+    ReminderRegistrations,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -55,12 +59,20 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
         onUpgrade: (m, from, to) async {
           // One step per version, forever (A section 1.2): a user on v1 runs
           // exactly the steps between their version and the current one.
-          if (from < 2) {
+          // `to >= N` lets a migration test stop at an intermediate version
+          // (`migrateAndValidate(db, 2)`) and see exactly that step's result.
+          if (from < 2 && to >= 2) {
             await m.createTable(importRuns);
-            await m.createTable(importRecords);
+            // Frozen v2 DDL, NOT `m.createTable(importRecords)`: that emits
+            // today's definition, which has later columns, and a v1 database
+            // would then fail the v2 -> v3 step with a duplicate column.
+            await customStatement(_importRecordsV2Ddl);
             for (final statement in _importLedgerIndexStatements) {
               await customStatement(statement);
             }
+          }
+          if (from < 3 && to >= 3) {
+            await _migrateV2ToV3(m);
           }
         },
         beforeOpen: (details) async {
@@ -91,6 +103,61 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           }
         },
       );
+
+  /// v2 -> v3. Append-only: never edit once released.
+  ///
+  /// Every added column is nullable or has a constant default, so SQLite's
+  /// `ALTER TABLE ADD COLUMN` rewrites nothing and no existing row changes
+  /// meaning. Two backfills follow: `projects.status` must agree with the
+  /// existing `archived` flag, and `import_records.mapping_version` takes the
+  /// value of the run that wrote the record.
+  Future<void> _migrateV2ToV3(Migrator m) async {
+    await m.addColumn(areas, areas.description);
+    await m.addColumn(areas, areas.legacyJson);
+
+    await m.addColumn(projects, projects.status);
+    await m.addColumn(projects, projects.icon);
+    await m.addColumn(projects, projects.legacyJson);
+
+    await m.addColumn(tasks, tasks.startDate);
+    await m.addColumn(tasks, tasks.dueTimeMinute);
+    await m.addColumn(tasks, tasks.estimateMinutes);
+    await m.addColumn(tasks, tasks.isSomeday);
+    await m.addColumn(tasks, tasks.isPinned);
+    await m.addColumn(tasks, tasks.isArchived);
+    await m.addColumn(tasks, tasks.isTemplate);
+    await m.addColumn(tasks, tasks.category);
+    await m.addColumn(tasks, tasks.legacyJson);
+
+    await m.addColumn(subtasks, subtasks.legacyJson);
+
+    await m.addColumn(recurrenceRules, recurrenceRules.pausedAt);
+    await m.addColumn(recurrenceRules, recurrenceRules.legacyJson);
+
+    await m.addColumn(importRecords, importRecords.mappingVersion);
+
+    // Backfills. Plain SQL, not a repository: a migration must not stamp new
+    // clocks (as far as sync is concerned the rows did not change: `status`
+    // and `archived` already agree by definition of the mirror).
+    await customStatement(
+      "UPDATE projects SET status = 'archived' WHERE archived = 1",
+    );
+    await customStatement(
+      'UPDATE import_records SET mapping_version = COALESCE('
+      '(SELECT mapping_version FROM import_runs '
+      'WHERE import_runs.id = import_records.run_id), 0)',
+    );
+
+    await m.createTable(reminders);
+    await m.createTable(reminderRegistrations);
+
+    for (final statement in _v3IndexStatements) {
+      await customStatement(statement);
+    }
+    for (final statement in _indexStatementsFor('reminders')) {
+      await customStatement(statement);
+    }
+  }
 
   /// Whether foreign key enforcement is actually on for this connection.
   ///
@@ -123,6 +190,7 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
 /// cannot be declared without getting its index.
 final List<String> _indexStatements = [
   ..._importLedgerIndexStatements,
+  ..._v3IndexStatements,
   for (final edge in dependencyGraph)
     'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
         'ON ${edge.child} (${edge.childColumn})',
@@ -183,3 +251,62 @@ const List<String> _importLedgerIndexStatements = [
   'CREATE INDEX IF NOT EXISTS idx_import_runs_source_sha256 '
       'ON import_runs (source_sha256)',
 ];
+
+/// The generic indexes (foreign keys, `deleted_at`, `hlc`) for one table.
+///
+/// The same rules as the loops in [_indexStatements], for a table added by a
+/// migration. A test compares a fresh install with an upgraded one so the two
+/// cannot drift apart.
+List<String> _indexStatementsFor(String table) => [
+      for (final edge in dependencyGraph)
+        if (edge.child == table)
+          'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
+              'ON ${edge.child} (${edge.childColumn})',
+      if (specFor(table).replicates) ...[
+        'CREATE INDEX IF NOT EXISTS idx_${table}_deleted_at '
+            'ON $table (deleted_at)',
+        'CREATE INDEX IF NOT EXISTS idx_${table}_hlc ON $table (hlc)',
+      ],
+    ];
+
+/// Schema v3 indexes that are not derived from the registry. Shared by
+/// `onCreate` and the v2 -> v3 upgrade.
+///
+/// The three list-query indexes are partial on live rows, matching how every
+/// repository reads (it never sees tombstones).
+const List<String> _v3IndexStatements = [
+  'CREATE INDEX IF NOT EXISTS idx_tasks_due_date '
+      'ON tasks (due_date) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_tasks_project_position '
+      'ON tasks (project_id, position) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_tasks_status '
+      'ON tasks (status) WHERE deleted_at IS NULL',
+
+  // The same reminder twice on one task is meaningless (and would fire two
+  // notifications). COALESCE makes the nullable parts comparable, since NULLs
+  // never collide in a unique index.
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_reminders_identity ON reminders '
+      "(task_id, mode, COALESCE(offset_minutes, -1), COALESCE(remind_date, ''), "
+      'COALESCE(remind_minute, -1)) WHERE deleted_at IS NULL',
+
+  // Registration lookups: "what is registered for this reminder" and "what is
+  // about to fire". The OS id is unique among live registrations, since two
+  // would replace each other in the OS.
+  'CREATE INDEX IF NOT EXISTS idx_reminder_registrations_reminder '
+      'ON reminder_registrations (reminder_id)',
+  'CREATE INDEX IF NOT EXISTS idx_reminder_registrations_fire_at '
+      'ON reminder_registrations (fire_at_utc_ms)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_reminder_registrations_os_id '
+      "ON reminder_registrations (os_id) WHERE status = 'registered'",
+];
+
+/// `import_records` exactly as schema v2 defined it. Never edit.
+const String _importRecordsV2Ddl = 'CREATE TABLE "import_records" ('
+    '"legacy_collection" TEXT NOT NULL COLLATE BINARY, '
+    '"legacy_id" TEXT NOT NULL COLLATE BINARY, '
+    '"target_table" TEXT NOT NULL, '
+    '"target_id" TEXT NOT NULL COLLATE BINARY, '
+    '"content_hash" TEXT NOT NULL, '
+    '"target_hlc" TEXT NOT NULL COLLATE BINARY, '
+    '"run_id" TEXT NOT NULL, '
+    'PRIMARY KEY ("legacy_collection", "legacy_id"))';

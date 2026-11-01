@@ -102,7 +102,7 @@ Primary keys are client-generated UUIDs stored as TEXT, never autoincrementing i
 
 `hlc_ordering_test.dart` exists because section 5.1.4 of the sync spec insists the ordering test run against SQLite rather than Dart comparison. `Hlc.compareTo` and `ORDER BY hlc` are two different comparison implementations over the same values, and only the second decides what a merge sees.
 
-`migration_test.dart` upgrades a database built from the committed v1 schema dump (`drift_schemas/`) and asserts no row was lost or changed, the foreign key check is clean, and the new tables work. One such test per schema step, forever; add the next dump with `dart run drift_dev schema dump lib/src/database.dart drift_schemas/` and regenerate the helpers with `dart run drift_dev schema generate drift_schemas/ test/generated_migrations/`.
+`migration_test.dart` upgrades a database built from a committed schema dump (`drift_schemas/`, one per version) and asserts no row was lost or changed, new columns are defaulted, the foreign key check is clean, and the new tables work. One such test per schema step (v1 -> v2, v2 -> v3), forever; add the next dump with `dart run drift_dev schema dump lib/src/database.dart drift_schemas/` and regenerate the helpers with `dart run drift_dev schema generate drift_schemas/ test/generated_migrations/`.
 
 The suite runs under the same five-timezone matrix as `tf_domain`: a calendar date that shifts with the timezone is just as wrong after it has been through SQLite as before.
 
@@ -117,4 +117,12 @@ The suite runs under the same five-timezone matrix as `tf_domain`: a calendar da
 ## Not here yet
 
 - **Most per-entity repositories.** `TaskRepository` is the first (`lib/src/repository/task_repository.dart`) and the pattern the rest follow: every write stamps `hlc`/`updated_at`/`last_device_id` from `SyncContext`, every read filters `deleted_at`, deletion goes through `TombstoneService`, never a raw `DELETE`. Areas, Projects, Habits, Accounts and the rest are not built yet. Until they exist, "no feature code stamps a clock" is enforced by there being no feature code for those tables, not by a boundary a `custom_lint` rule can police.
-- **The remaining tables.** Nineteen of roughly forty (v2 added the two local-only import ledger tables, `import_runs` and `import_records`). The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.
+- **The remaining tables.** Twenty-one of roughly forty (v2 added the two local-only import ledger tables, `import_runs` and `import_records`; v3 added `reminders` (Class 1) and the local-only `reminder_registrations`, plus the P1 task/project/rule columns and `legacy_json`). The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.
+
+## Tables (schema v3)
+
+Local-only: `device`, `device_preferences`, `import_runs`, `import_records`, `reminder_registrations`.
+Class 1 (field-level LWW): `areas`, `projects`, `tasks`, `subtasks`, `tags`, `habits`, `recurrence_rules`, `recurrence_overrides`, `reminders`, `accounts`, `finance_categories`.
+Class 5: `task_tags`. Class 2 (append-only): `habit_completions`, `habit_skips`, `transactions`, `transfers`.
+
+Migration steps are guarded `from < N && to >= N` and must never call `m.createTable` for a table whose definition later changed (it emits today's shape); use frozen DDL instead, as the v1 -> v2 step does for `import_records`.
