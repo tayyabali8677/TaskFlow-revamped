@@ -11,9 +11,9 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/feedback/write_failed.dart';
-import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../projects/undo_toaster.dart';
 
 /// Saves [orderedIds] as the new order of every area.
 Future<bool> reorderAreas(
@@ -56,6 +56,7 @@ Future<bool> deleteAreaFlow(
   final areas = ref.read(areaRepositoryProvider);
   final projects = ref.read(projectRepositoryProvider);
   final tombstones = ref.read(tombstoneServiceProvider);
+  final toaster = UndoToaster(context, ref);
   final movedIds = [for (final p in await projects.listForArea(area.id)) p.id];
   if (!context.mounted) return false;
   final n = movedIds.length;
@@ -87,10 +88,8 @@ Future<bool> deleteAreaFlow(
       await areas.deleteKeepingProjects(area.id);
     },
   );
-  if (!ok || !context.mounted) return false;
-  showUndoToast(
-    context,
-    ref,
+  if (!ok) return false;
+  toaster.show(
     message: n == 0
         ? l10n.areasToastDeletedEmpty(area.name)
         : l10n.areasToastDeleted(area.name, n),

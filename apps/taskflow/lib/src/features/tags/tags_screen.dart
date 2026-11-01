@@ -12,7 +12,6 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/errors/error_boundary.dart';
 import '../../core/feedback/write_failed.dart';
-import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
@@ -20,6 +19,7 @@ import '../../shell/android_shell.dart' show androidFabSize;
 import '../../shell/page_column.dart';
 import '../projects/entity_menu.dart';
 import '../projects/entity_style.dart';
+import '../projects/undo_toaster.dart';
 import 'merge_tag_dialog.dart';
 import 'tags_providers.dart';
 
@@ -147,7 +147,9 @@ class _TagsScreenState extends ConsumerState<TagsScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       SizedBox(
-                        width: 280,
+                        width: MediaQuery.sizeOf(context).width < 600
+                            ? MediaQuery.sizeOf(context).width - 2 * g
+                            : 280,
                         child: TfSearchField(
                           hintText: l10n.tagsSearchHint,
                           semanticLabel: l10n.tagsSearchLabel,
@@ -376,6 +378,7 @@ class _TagRow extends ConsumerWidget {
     final l10n = context.l10n;
     final repo = ref.read(tagRepositoryProvider);
     final tombstones = ref.read(tombstoneServiceProvider);
+    final toaster = UndoToaster(context, ref);
     final counts = await repo.deleteCounts(tag.id);
     if (!context.mounted) return;
     final links = counts.byTable['task_tags'] ?? 0;
@@ -398,10 +401,8 @@ class _TagRow extends ConsumerWidget {
         await repo.delete(tag.id);
       },
     );
-    if (!ok || !context.mounted) return;
-    showUndoToast(
-      context,
-      ref,
+    if (!ok) return;
+    toaster.show(
       message: l10n.tagsToastDeleted(tag.name),
       debugLabel: 'tag.delete',
       undo: () async {

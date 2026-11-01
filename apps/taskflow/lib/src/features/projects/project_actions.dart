@@ -16,6 +16,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../areas/areas_providers.dart';
 import 'project_form.dart';
+import 'undo_toaster.dart';
 
 /// Moves [project] to [to], with an Undo toast that puts the old status back
 /// unless the project was edited since.
@@ -27,6 +28,7 @@ Future<void> changeProjectStatus(
 ) async {
   final repo = ref.read(projectRepositoryProvider);
   final l10n = context.l10n;
+  final toaster = UndoToaster(context, ref);
   final from = project.projectStatus;
   ProjectRow? updated;
   final ok = await runWrite(
@@ -35,7 +37,7 @@ Future<void> changeProjectStatus(
     where: 'project.status',
     write: () async => updated = await repo.setStatus(project.id, to),
   );
-  if (!ok || updated == null || !context.mounted) return;
+  if (!ok || updated == null) return;
   final message = switch (to) {
     ProjectStatus.paused => l10n.projectsToastPaused(project.name),
     ProjectStatus.completed => l10n.projectsToastCompleted(project.name),
@@ -46,9 +48,7 @@ Future<void> changeProjectStatus(
             ? l10n.projectsToastReopened(project.name)
             : l10n.projectsToastResumed(project.name),
   };
-  showUndoToast(
-    context,
-    ref,
+  toaster.show(
     message: message,
     debugLabel: 'project.status',
     undo: UndoGuard.ifUnchanged(
@@ -73,6 +73,8 @@ Future<void> moveProjectToArea(
   if (project.areaId == areaId) return;
   final repo = ref.read(projectRepositoryProvider);
   final l10n = context.l10n;
+  final toaster = UndoToaster(context, ref);
+  final areaRepo = ref.read(areaRepositoryProvider);
   final areas = await ref.read(areasAllProvider.future);
   ProjectRow? updated;
   if (!context.mounted) return;
@@ -82,11 +84,9 @@ Future<void> moveProjectToArea(
     where: 'project.move',
     write: () async => updated = await repo.moveToArea(project.id, areaId),
   );
-  if (!ok || updated == null || !context.mounted) return;
+  if (!ok || updated == null) return;
   final target = areas.where((a) => a.id == areaId).firstOrNull;
-  showUndoToast(
-    context,
-    ref,
+  toaster.show(
     message: target == null
         ? l10n.projectsToastMovedNone(project.name)
         : l10n.projectsToastMoved(project.name, target.name),
@@ -98,9 +98,8 @@ Future<void> moveProjectToArea(
       ),
       undo: () async {
         final previous = project.areaId;
-        final live = previous == null
-            ? true
-            : await ref.read(areaRepositoryProvider).find(previous) != null;
+        final live =
+            previous == null ? true : await areaRepo.find(previous) != null;
         await repo.moveToArea(project.id, live ? previous : null);
       },
     ),
@@ -116,6 +115,8 @@ Future<bool> deleteProjectFlow(
 ) async {
   final repo = ref.read(projectRepositoryProvider);
   final tombstones = ref.read(tombstoneServiceProvider);
+  final areaRepo = ref.read(areaRepositoryProvider);
+  final toaster = UndoToaster(context, ref);
   final l10n = context.l10n;
   SubtreeCounts counts;
   try {
@@ -159,18 +160,15 @@ Future<bool> deleteProjectFlow(
     where: 'project.delete',
     write: () async => counts = await repo.delete(project.id),
   );
-  if (!ok || !context.mounted) return false;
-  showUndoToast(
-    context,
-    ref,
+  if (!ok) return false;
+  toaster.show(
     message: l10n.projectsToastDeleted(project.name),
     debugLabel: 'project.delete',
     undo: () async {
       await tombstones.restore('projects', project.id);
       // The area may have been deleted while the toast was up.
       final areaId = project.areaId;
-      if (areaId != null &&
-          await ref.read(areaRepositoryProvider).find(areaId) == null) {
+      if (areaId != null && await areaRepo.find(areaId) == null) {
         await repo.update(project.id, areaId: const Value<String?>(null));
       }
     },

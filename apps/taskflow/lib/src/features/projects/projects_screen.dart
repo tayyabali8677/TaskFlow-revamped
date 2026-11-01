@@ -203,74 +203,78 @@ class _FiltersState extends ConsumerState<_Filters> {
       ProjectStatusFilter.archived: l10n.projectsStatusArchived,
       ProjectStatusFilter.all: l10n.projectsFilterAll,
     };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: TfSpacing.s3,
-          runSpacing: TfSpacing.s3,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            SizedBox(
-              width: 280,
-              child: TfSearchField(
-                controller: _search,
-                hintText: l10n.projectsSearchHint,
-                semanticLabel: l10n.projectsSearchLabel,
-                clearLabel: l10n.projectsClearSearch,
-                onChanged: notifier.setQuery,
-                onCleared: () => notifier.setQuery(''),
-              ),
-            ),
-            if (areas.isNotEmpty)
-              SizedBox(
-                width: 200,
-                child: TfSelect<String>(
-                  options: areaOptions,
-                  value: view.areaId ?? allAreas,
-                  semanticLabel: l10n.projectsFilterAreaLabel,
-                  sheetTitle: l10n.projectsFilterAreaLabel,
-                  emptyMessage: l10n.projectsAreaNone,
-                  reserveErrorSpace: false,
-                  onChanged: (v) => notifier.setArea(v == allAreas ? null : v),
-                ),
-              ),
-            TfSegmentedControl<ProjectsLayout>(
-              semanticLabel: l10n.projectsLayoutLabel,
-              value: view.layout,
-              onChanged: notifier.setLayout,
-              segments: [
-                TfSegment(
-                  value: ProjectsLayout.cards,
-                  label: l10n.projectsLayoutCards,
-                ),
-                TfSegment(
-                  value: ProjectsLayout.list,
-                  label: l10n.projectsLayoutList,
-                ),
-              ],
-            ),
-          ],
-        ),
-        const SizedBox(height: TfSpacing.s3),
-        Semantics(
-          container: true,
-          label: l10n.projectsFilterStatusLabel,
-          child: Wrap(
+    return LayoutBuilder(builder: (context, box) {
+      final narrow = box.maxWidth < 600;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
             spacing: TfSpacing.s3,
             runSpacing: TfSpacing.s3,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              for (final f in ProjectStatusFilter.values)
-                TfChip.selectable(
-                  label: labels[f]!,
-                  selected: view.status == f,
-                  onSelectedChanged: (_) => notifier.setStatus(f),
+              SizedBox(
+                width: narrow ? box.maxWidth : 280,
+                child: TfSearchField(
+                  controller: _search,
+                  hintText: l10n.projectsSearchHint,
+                  semanticLabel: l10n.projectsSearchLabel,
+                  clearLabel: l10n.projectsClearSearch,
+                  onChanged: notifier.setQuery,
+                  onCleared: () => notifier.setQuery(''),
                 ),
+              ),
+              if (areas.isNotEmpty)
+                SizedBox(
+                  width: narrow ? box.maxWidth : 200,
+                  child: TfSelect<String>(
+                    options: areaOptions,
+                    value: view.areaId ?? allAreas,
+                    semanticLabel: l10n.projectsFilterAreaLabel,
+                    sheetTitle: l10n.projectsFilterAreaLabel,
+                    emptyMessage: l10n.projectsAreaNone,
+                    reserveErrorSpace: false,
+                    onChanged: (v) =>
+                        notifier.setArea(v == allAreas ? null : v),
+                  ),
+                ),
+              TfSegmentedControl<ProjectsLayout>(
+                semanticLabel: l10n.projectsLayoutLabel,
+                value: view.layout,
+                onChanged: notifier.setLayout,
+                segments: [
+                  TfSegment(
+                    value: ProjectsLayout.cards,
+                    label: l10n.projectsLayoutCards,
+                  ),
+                  TfSegment(
+                    value: ProjectsLayout.list,
+                    label: l10n.projectsLayoutList,
+                  ),
+                ],
+              ),
             ],
           ),
-        ),
-      ],
-    );
+          const SizedBox(height: TfSpacing.s3),
+          Semantics(
+            container: true,
+            label: l10n.projectsFilterStatusLabel,
+            child: Wrap(
+              spacing: TfSpacing.s3,
+              runSpacing: TfSpacing.s3,
+              children: [
+                for (final f in ProjectStatusFilter.values)
+                  TfChip.selectable(
+                    label: labels[f]!,
+                    selected: view.status == f,
+                    onSelectedChanged: (_) => notifier.setStatus(f),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      );
+    });
   }
 }
 
@@ -318,16 +322,22 @@ class _Group extends ConsumerWidget {
                         const SizedBox(width: TfSpacing.s3),
                       ],
                       Flexible(
-                        child: Text(
-                          name,
-                          style: text.labelLarge,
+                        child: Text.rich(
+                          TextSpan(
+                            text: name,
+                            style: text.labelLarge,
+                            children: [
+                              TextSpan(
+                                text:
+                                    '  ${l10n.projectsGroupCount(group.projects.length)}',
+                                style: text.bodySmall
+                                    ?.copyWith(color: c.textMuted),
+                              ),
+                            ],
+                          ),
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                      const SizedBox(width: TfSpacing.s3),
-                      Text(
-                        l10n.projectsGroupCount(group.projects.length),
-                        style: text.bodySmall?.copyWith(color: c.textMuted),
                       ),
                     ],
                   ),
