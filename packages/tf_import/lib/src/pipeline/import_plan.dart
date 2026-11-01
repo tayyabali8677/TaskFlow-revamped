@@ -2,6 +2,7 @@
 library;
 
 import '../mapping/mapping_core.dart';
+import 'import_report.dart';
 import 'mapped_dataset.dart';
 
 /// What the planner decided for one planned row (plan 2.G).
@@ -159,6 +160,15 @@ final class ImportPlan {
 
   /// Ledger rows with no counterpart in this plan. Reported, never deleted.
   final List<MissingFromSource> missingFromSource;
+
+  /// Finance reconciliation worked out by applying this plan inside a
+  /// transaction that is always rolled back. Null when the file has no
+  /// accounts, or when the plan came from the planner alone.
+  FinanceReport? finance;
+
+  /// Whether a real run of this plan would stop on a blocking reconciliation
+  /// (unless the owner overrides). Same rule the run applies.
+  bool blocksRun = false;
 
   /// Counts per destination table.
   Map<String, ActionCounts> get tableCounts {

@@ -12,6 +12,7 @@ import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/projects/projects_screen.dart';
+import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/settings/spikes/notification_spike_screen.dart';
 import '../features/tasks/tasks_screen.dart';
@@ -26,6 +27,9 @@ String destinationPath(TfDestination destination) => '/${destination.name}';
 
 /// Relative path (under `/settings`) of the hidden notification check.
 const String notificationSpikePath = 'notification-check';
+
+/// Relative path (under `/settings`) of Data and backup (S-90).
+const String dataBackupPath = 'data-backup';
 
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
@@ -76,12 +80,17 @@ GoRouter buildAppRouter({
                   name: destination.name,
                   builder: (context, state) => _screenFor(destination),
                   routes: [
-                    if (destination == TfDestination.settings)
+                    if (destination == TfDestination.settings) ...[
+                      GoRoute(
+                        path: dataBackupPath,
+                        builder: (context, state) => const DataBackupScreen(),
+                      ),
                       GoRoute(
                         path: notificationSpikePath,
                         builder: (context, state) =>
                             const NotificationSpikeScreen(),
                       ),
+                    ],
                   ],
                 ),
               ],

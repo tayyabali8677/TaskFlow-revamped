@@ -250,6 +250,23 @@ corrections, `ImportReadback`).
 | T30 | Publisher display name, version, logo | `TaskFlow Dev`, `0.1.0.0`, generated navy tile with copper bar (`apps/taskflow/assets/msix/logo.png`, not a brand asset) | `logo_path` is read by msix only; it is not a Flutter asset. |
 | T30 | Windows runner naming | Executable stays `taskflow.exe`; window title and file metadata say "TaskFlow" | |
 
+## P0-T24 and P0-T26 (importer UI, backup UI)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T24 | File picker package | `file_picker` 13.2.0, exact pin | `file_selector` has no save dialog on Android. One package gives Open and Save on Windows and Android (Save writes the bytes itself, so SAF needs no path). Imported only in `data_backup/file_gateway.dart` (architecture test) behind `FileGateway`; tests inject bytes. |
+| T24 | No extension filter in the picker | Any file is offered | Old exports are `.taskflow`, `.taskflow.gz`, `.json`; Android pickers cannot filter unknown extensions reliably. Content is validated before any write instead (the importer detects gzip by magic bytes). |
+| T24 | Flow | pick, parse, dry run (progress, Cancel), review, confirm, run (progress, Cancel), report | The dry run starts by itself after the file is read; there is no separate "check" button. |
+| T24 | Reconciliation is shown after the run, not in the review | A MISMATCH can only be known after the rows are written (the importer reconciles inside its transaction), so it appears in the "blocked" state, after confirm, with nothing saved. | A clean file shows MATCH/DRIFT in the final report. |
+| T24 | Override | Blocked state: primary button is Close, quiet "Import anyway" opens a second dialog (destructive button, checkbox "I understand the balances will not match the old app", disabled with a stated reason until ticked) | The report records `overrideApplied`. Never a default, never remembered. |
+| T24 | Re-import | If the plan writes nothing, no run is started. "Everything is already imported" when all rows are unchanged, otherwise "Nothing new to import". | Avoids writing an `import_runs` row for a no-op. |
+| T24 | Parse off the UI thread for big files | `Isolate.run` for files over 5 MiB | Mapping, the dry run and the run itself still execute on the UI isolate (async, progress every 200 rows); they use the database, which is already on a background isolate. |
+| T24 | Settings layout | Appearance (placeholder), Data and backup (one row opening `/settings/data-backup`), About | The page is a route under Settings so Android back and the desktop sidebar both behave. |
+| T26 | Restore confirmation | Typed word `restore` (case-insensitive, localised ARB string) in a destructive dialog that states the date and record count of the backup | Order is fixed in `BackupController.restore`: verify file (no write), confirm, back up CURRENT data into the vault, restore. If the safety backup fails, nothing is replaced. |
+| T26 | Auto-backup | On by default, every 7 days, newest 4 kept, app-managed folder | Checked on start (3 s after launch, so it never competes with the first screens) and on every resume. One automatic retry per day after a failure. |
+| T26 | Last-backup bookkeeping | `device_preferences` keys `backup.auto.enabled`, `backup.last_success`, `backup.last_failure` | Per install, not in backups, not synced. A manual backup counts as the last backup. |
+| T26 | Failure display | Quiet: a line in Backups and import, and a second line on the Settings row. No dialog, no toast. | |
+| T26 | Vault list | Reads and fully verifies each file (checksum) every time the list loads | At most a handful of files; a damaged one shows "Damaged" and its Restore button is disabled with a reason. |
 ## P1-T06 (tf_ui wave A)
 
 | Id | Decision | Default taken | Note |
