@@ -16,6 +16,7 @@
 library;
 
 import '../value_objects/local_date.dart';
+import 'namespace_root.dart';
 import 'uuid.dart';
 
 /// A table whose rows have a natural uniqueness key.
@@ -50,20 +51,13 @@ enum NaturallyKeyedTable {
   /// wrong fact.
   final int keyArity;
 
-  /// This table's namespace, derived from [_root].
+  /// This table's namespace, derived from [taskflowRootNamespace].
   ///
   /// Deriving rather than hardcoding ten constants means there is exactly one
   /// magic value in the file, and adding a table cannot get its namespace
   /// wrong by transcription.
-  Uuid get namespace => Uuid.v5(_root, tableName);
+  Uuid get namespace => Uuid.v5(taskflowRootNamespace, tableName);
 }
-
-/// The TaskFlow root namespace.
-///
-/// A fixed, arbitrary UUID. Its only job is to be constant forever: every
-/// derived id in the app descends from it, so changing it would change every
-/// deterministic id ever computed. It is not a secret and has no meaning.
-final Uuid _root = Uuid.parse('ed3d5723-2bc1-494e-9091-c85f60138e60');
 
 /// The separator between key components.
 ///
