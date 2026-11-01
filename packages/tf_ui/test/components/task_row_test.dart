@@ -221,9 +221,17 @@ void main() {
                   expect(r.left, greaterThanOrEqualTo(rowRect.left - 0.5));
                 }
                 // Three tags and "+9", never twelve.
-                expect(find.text('tag number 3'), findsOneWidget);
-                expect(find.text('tag number 4'), findsNothing);
-                expect(find.text('+9'), findsOneWidget);
+                if (density == TfDensity.comfortable) {
+                  expect(find.text('tag number 3'), findsOneWidget);
+                  expect(find.text('tag number 4'), findsNothing);
+                  expect(find.text('+9'), findsOneWidget);
+                } else {
+                  // Compact never shows more than three, and none under 900.
+                  expect(find.text('tag number 4'), findsNothing);
+                  if (width < 900) {
+                    expect(find.textContaining('tag number'), findsNothing);
+                  }
+                }
               },
             );
           }

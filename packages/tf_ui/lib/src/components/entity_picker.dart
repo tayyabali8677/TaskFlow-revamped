@@ -690,9 +690,11 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
             padding: const EdgeInsets.all(TfSpacing.s3),
             child: Align(
               alignment: Alignment.centerRight,
-              child: TfButton.primary(
-                label: labels.doneLabel,
-                onPressed: widget.onDone,
+              child: IntrinsicWidth(
+                child: TfButton.primary(
+                  label: labels.doneLabel,
+                  onPressed: widget.onDone,
+                ),
               ),
             ),
           ),

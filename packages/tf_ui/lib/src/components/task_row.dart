@@ -26,6 +26,7 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 
 import '../foundation/density_scope.dart';
+import '../foundation/text_measure.dart';
 import '../tokens/colors.dart';
 import '../tokens/icons.dart';
 import '../tokens/metrics.dart';
@@ -64,9 +65,8 @@ final class TfTaskRowAction {
   final VoidCallback onPressed;
 }
 
-/// Content width from which a compact desktop row keeps its metadata on the
-/// title's line.
-const double _inlineMetaWidth = 800;
+/// Row width from which a compact row shows tags at all.
+const double _compactTagsWidth = 900;
 
 enum TfSwipeTone { success, info, danger }
 
@@ -94,7 +94,8 @@ final class TfTaskRow extends StatefulWidget {
     required this.completed,
     required this.onToggleComplete,
     required this.checkboxLabel,
-    required this.semanticLabel,
+    this.semanticLabel,
+    this.completedLabel,
     this.onOpen,
     this.priority,
     this.priorityLabel,
@@ -139,9 +140,14 @@ final class TfTaskRow extends StatefulWidget {
   /// Accessible name of the checkbox, "Complete Pay rent".
   final String checkboxLabel;
 
-  /// The whole row read aloud: title, priority, due, project and so on. The
-  /// visual pieces are hidden from assistive technology in favour of this.
-  final String semanticLabel;
+  /// Replaces the composed spoken description. By default the row reads: title,
+  /// status ([completedLabel] when done), priority, due text and date, project,
+  /// tags, subtasks, estimate, recurrence, reminder, pinned.
+  final String? semanticLabel;
+
+  /// "Completed": spoken after the title of a finished task, so status is not
+  /// only a tick.
+  final String? completedLabel;
 
   /// Enter, a click and a tap. Null makes the row inert.
   final VoidCallback? onOpen;
@@ -273,7 +279,11 @@ final class TfTaskRowState extends State<TfTaskRow> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) => _build(context, box.maxWidth),
+      );
+
+  Widget _build(BuildContext context, double rowWidth) {
     final w = widget;
     final c = TfColorSet.of(context);
     final text = Theme.of(context).textTheme;
@@ -305,7 +315,8 @@ final class TfTaskRowState extends State<TfTaskRow> {
         verticalPad,
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment:
+            compact ? CrossAxisAlignment.center : CrossAxisAlignment.start,
         children: [
           if (w.dragHandle != null)
             Opacity(
@@ -325,11 +336,17 @@ final class TfTaskRowState extends State<TfTaskRow> {
             child: ExcludeSemantics(
               child: LayoutBuilder(
                 builder: (context, box) {
-                  // Compact rows on a wide desktop put the metadata on the
-                  // title's line, like a table row; everywhere else it sits
-                  // under the title and wraps.
-                  final inline =
-                      compact && !touch && box.maxWidth >= _inlineMetaWidth;
+                  if (compact) {
+                    return _compactLine(
+                      context,
+                      c,
+                      text,
+                      titleStyle,
+                      box.maxWidth,
+                      rowWidth,
+                      checkSide,
+                    );
+                  }
                   final titleRow = Padding(
                     padding: EdgeInsets.only(top: titleTop),
                     child: Row(
@@ -354,7 +371,7 @@ final class TfTaskRowState extends State<TfTaskRow> {
                               TfIcons.priority[w.priority!],
                               size: TfIcons.inline,
                               fill: TfIcons.activeFill,
-                              color: w.priority!.colorFor(c.brightness),
+                              color: _priorityColour(c),
                             ),
                           ),
                         ],
@@ -380,22 +397,6 @@ final class TfTaskRowState extends State<TfTaskRow> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: meta,
                   );
-                  if (inline) {
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(flex: 2, child: titleRow),
-                        const SizedBox(width: TfSpacing.s4),
-                        Expanded(
-                          flex: 3,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: TfSpacing.s1),
-                            child: metaWrap,
-                          ),
-                        ),
-                      ],
-                    );
-                  }
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
@@ -414,6 +415,11 @@ final class TfTaskRowState extends State<TfTaskRow> {
               ),
             ),
           ),
+          if (!touch && w.actions.isNotEmpty)
+            SizedBox(
+              width:
+                  w.actions.length * TfDensityScope.controlHeight(context) + 2,
+            ),
           if (touch && w.onMore != null)
             TfIconButton(
               icon: TfIcons.more,
@@ -566,13 +572,293 @@ final class TfTaskRowState extends State<TfTaskRow> {
         child: Semantics(
           container: true,
           explicitChildNodes: true,
-          label: w.semanticLabel,
+          label: w.semanticLabel ?? _spoken(),
           selected: w.selected,
           onTap: w.onOpen,
           onLongPress: w.onLongPress,
           customSemanticsActions: customActions,
           child: row,
         ),
+      ),
+    );
+  }
+
+  String _spoken() {
+    final w = widget;
+    return [
+      w.title,
+      if (w.completed && w.completedLabel != null) w.completedLabel!,
+      if (w.priorityLabel != null) w.priorityLabel!,
+      if (w.dueText != null) w.dueText!,
+      if (w.dueAbsoluteText != null) w.dueAbsoluteText!,
+      if (w.projectName != null) w.projectName!,
+      for (final t in w.tags) t.label,
+      if (w.subtaskLabel != null) w.subtaskLabel!,
+      if (w.estimateText != null) w.estimateText!,
+      if (w.recurrenceLabel != null) w.recurrenceLabel!,
+      if (w.reminderLabel != null) w.reminderLabel!,
+      if (w.pinnedLabel != null) w.pinnedLabel!,
+    ].join(', ');
+  }
+
+  /// Priority is carried by the glyph's shape. Only the two urgent levels also
+  /// take their semantic colour; the rest stay muted so a list of tasks is not
+  /// a list of coloured arrows.
+  Color _priorityColour(TfColorSet c) {
+    final level = widget.priority!;
+    return level == TfPriorityLevel.veryHigh || level == TfPriorityLevel.high
+        ? level.colorFor(c.brightness)
+        : c.textMuted;
+  }
+
+  /// The compact row: one line, always. The title takes what the metadata
+  /// leaves; when space is short the metadata drops pieces in a fixed order
+  /// (reminder, recurrence, estimate, subtask count, tags beyond the first,
+  /// project) and only then does the title ellipsise. Tags do not show under
+  /// [_compactTagsWidth].
+  Widget _compactLine(
+    BuildContext context,
+    TfColorSet c,
+    TextTheme text,
+    TextStyle titleStyle,
+    double width,
+    double rowWidth,
+    double checkSide,
+  ) {
+    final w = widget;
+    final motion = TfMotion.of(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    final muted = text.bodyMedium?.copyWith(color: c.textMuted);
+    final label = text.labelLarge!;
+    final bodyStyle = text.bodyMedium!;
+    double textW(String t, TextStyle st) => tfMeasureTextWidth(context, t, st);
+    double chipW(String t, double max, bool dot) {
+      final raw = textW(t, label) + 2 * TfSpacing.s4 + 2 + (dot ? 16 : 0);
+      return raw > max ? max : raw;
+    }
+
+    const gap = TfSpacing.s3;
+    final tagsAllowed = rowWidth >= _compactTagsWidth && w.tags.isNotEmpty;
+    final hasDue = w.dueKind != TfDueKind.none || w.dueText != null;
+    final hasSub = w.subtaskTotal != null && w.subtaskTotal! > 0;
+
+    // Fixed trailing cluster: priority glyph and pin.
+    final trailingW = (w.priority != null ? 16 + gap : 0) +
+        (w.pinnedLabel != null ? 16 + gap : 0);
+
+    // Candidate levels from richest to poorest.
+    final levels = <({
+      bool bell,
+      bool recurrence,
+      bool estimate,
+      bool subtasks,
+      int tags,
+      bool project,
+    })>[];
+    var bell = w.reminderLabel != null;
+    var rec = w.recurrenceLabel != null;
+    var est = w.estimateText != null;
+    var sub = hasSub;
+    var tags = tagsAllowed ? w.tags.length.clamp(0, w.maxTags) : 0;
+    var project = w.projectName != null;
+    void push() => levels.add((
+          bell: bell,
+          recurrence: rec,
+          estimate: est,
+          subtasks: sub,
+          tags: tags,
+          project: project,
+        ));
+    push();
+    if (bell) {
+      bell = false;
+      push();
+    }
+    if (rec) {
+      rec = false;
+      push();
+    }
+    if (est) {
+      est = false;
+      push();
+    }
+    if (sub) {
+      sub = false;
+      push();
+    }
+    if (tags > 1) {
+      tags = 1;
+      push();
+    }
+    if (project) {
+      project = false;
+      push();
+    }
+
+    double widthOf(
+        ({
+          bool bell,
+          bool recurrence,
+          bool estimate,
+          bool subtasks,
+          int tags,
+          bool project,
+        }) l) {
+      final parts = <double>[];
+      if (hasDue) {
+        parts.add(
+          16 + (w.dueText != null ? 4 + textW(w.dueText!, bodyStyle) : 0),
+        );
+      }
+      if (l.project) {
+        parts.add(chipW(w.projectName!, 160, w.projectColor != null));
+      }
+      for (var i = 0; i < l.tags; i++) {
+        parts.add(chipW(w.tags[i].label, 120, w.tags[i].color != null));
+      }
+      if (tagsAllowed && w.tags.length > l.tags) {
+        parts.add(textW('+${w.tags.length - l.tags}', bodyStyle));
+      }
+      if (l.subtasks) {
+        parts.add(16 +
+            4 +
+            textW('${w.subtaskDone ?? 0}/${w.subtaskTotal}', bodyStyle));
+      }
+      if (l.estimate) parts.add(16 + 4 + textW(w.estimateText!, bodyStyle));
+      if (l.recurrence) parts.add(16);
+      if (l.bell) parts.add(16);
+      if (parts.isEmpty) return 0;
+      return parts.fold<double>(0, (a, b) => a + b) + gap * (parts.length - 1);
+    }
+
+    final titleMin =
+        [textW(w.title, titleStyle), 120.0].reduce((a, b) => a < b ? a : b);
+    final room = width - trailingW - titleMin - gap - 8;
+    var chosen = levels.last;
+    for (final l in levels) {
+      if (widthOf(l) <= room) {
+        chosen = l;
+        break;
+      }
+    }
+
+    final items = <Widget>[];
+    void add(Widget item) => items.add(item);
+    if (hasDue) {
+      add(
+        Flexible(
+          child: TfDueLabel(
+            kind: w.dueKind,
+            text: w.dueText,
+            absoluteText: w.dueAbsoluteText,
+          ),
+        ),
+      );
+    }
+    if (chosen.project) {
+      add(TfChip(label: w.projectName!, color: w.projectColor, maxWidth: 160));
+    }
+    for (var i = 0; i < chosen.tags; i++) {
+      add(TfChip(
+          label: w.tags[i].label, color: w.tags[i].color, maxWidth: 120));
+    }
+    if (tagsAllowed && w.tags.length > chosen.tags) {
+      add(
+        Semantics(
+          label: w.tagsMoreLabel?.call(w.tags.length - chosen.tags),
+          child: Text('+${w.tags.length - chosen.tags}', style: muted),
+        ),
+      );
+    }
+    if (chosen.subtasks) {
+      add(
+        _MetaIcon(
+          icon: TfIcons.subtask,
+          text: '${w.subtaskDone ?? 0}/${w.subtaskTotal}',
+          style: muted,
+          colour: c.textMuted,
+        ),
+      );
+    }
+    if (chosen.estimate) {
+      add(
+        _MetaIcon(
+          icon: TfIcons.estimate,
+          text: w.estimateText,
+          style: muted,
+          colour: c.textMuted,
+        ),
+      );
+    }
+    if (chosen.recurrence) {
+      add(_MetaIcon(
+          icon: TfIcons.recurring, style: muted, colour: c.textMuted));
+    }
+    if (chosen.bell) {
+      add(_MetaIcon(icon: TfIcons.reminder, style: muted, colour: c.textMuted));
+    }
+
+    // Every compact row is the same height, with or without chips: the tallest
+    // thing any row could hold at this text size.
+    final chipH =
+        scaler.scale(label.fontSize! * label.height!) + 2 * TfSpacing.s1 + 2;
+    final minH = [
+      checkSide,
+      scaler.scale(titleStyle.fontSize! * titleStyle.height!),
+      chipH < TfChip.height ? TfChip.height : chipH,
+    ].reduce((a, b) => a > b ? a : b);
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: minH),
+      child: Row(
+        children: [
+          Expanded(
+            child: AnimatedDefaultTextStyle(
+              duration: motion.fast,
+              style: titleStyle,
+              child:
+                  Text(w.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+          ),
+          if (items.isNotEmpty) ...[
+            const SizedBox(width: gap),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: (width - trailingW - titleMin - gap).clamp(
+                  0.0,
+                  double.infinity,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < items.length; i++) ...[
+                    if (i > 0) const SizedBox(width: gap),
+                    items[i],
+                  ],
+                ],
+              ),
+            ),
+          ],
+          if (w.priority != null) ...[
+            const SizedBox(width: gap),
+            Icon(
+              TfIcons.priority[w.priority!],
+              size: TfIcons.inline,
+              fill: TfIcons.activeFill,
+              color: _priorityColour(c),
+            ),
+          ],
+          if (w.pinnedLabel != null) ...[
+            const SizedBox(width: gap),
+            Icon(
+              TfIcons.pin,
+              fill: TfIcons.activeFill,
+              size: TfIcons.inline,
+              color: c.copperText,
+            ),
+          ],
+        ],
       ),
     );
   }

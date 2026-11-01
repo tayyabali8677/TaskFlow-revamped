@@ -114,3 +114,7 @@ Note (T06 audit): F6 moves keyboard focus into the toast region, Escape returns 
 
 Pickers (date, time, duration, entity single/multi with inline create, colour, icon), adaptive popover/sheet primitive, task row (+skeleton), due label, recurrence summary. tf_ui tests: 455 -> see final run (all green); gate: format, analyze --fatal-infos, verify_tokens (no new colours).
 For screens: pass `TfDate` (tf_ui's own y/m/d type; map from `LocalDate`), formatted display text and the `*Labels` objects from l10n. `TfTaskRow` is controlled; swipe callbacks never remove the row (the stream does). Entity picker `onCreate` returns the created `TfEntityOption` (or null on failure). Not built: typed date entry, custom colour, emoji grid, date range selection UI beyond `rangeEnd` highlight, crossing-midnight time, task-row error state (use `TfErrorState.component`).
+
+### P1-T07 audit follow-up
+
+Arabic/Persian digits and am/pm letters parse (`tfNormaliseDigits`); entity picker rows are lazy (5,000 items tested), folds Arabic/Urdu/Latin variants (`tfFoldText`) and refuses near-duplicate creates (`createExists`); compact task row is one line with fixed drop order, hover actions reserve their own width, priority colour only for high/very high; date picker `disabledReason(TfDate)`, dots under the numeral; row spoken label is composed (`completedLabel`). Ctrl+Home/End move the entity list highlight. Tests: tf_ui 816, apps/taskflow 235.

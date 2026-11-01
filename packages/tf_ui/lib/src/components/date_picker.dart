@@ -20,6 +20,7 @@ import 'package:flutter/services.dart'
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../foundation/density_scope.dart';
+import '../foundation/disabled_reason.dart';
 import '../foundation/picker_field.dart';
 import '../foundation/tf_date.dart';
 import '../tokens/colors.dart';
@@ -92,6 +93,7 @@ final class TfCalendar extends StatefulWidget {
     this.minDate,
     this.maxDate,
     this.hasContent,
+    this.disabledReason,
     this.initialMonth,
     this.autofocus = false,
     super.key,
@@ -113,6 +115,11 @@ final class TfCalendar extends StatefulWidget {
 
   /// Whether a day has tasks, habits or notes; drawn as a dot (C-15).
   final bool Function(TfDate date)? hasContent;
+
+  /// Why a day cannot be picked ("Before the start date"), or null when it
+  /// can. A day with a reason is disabled and says why in a tooltip and to
+  /// screen readers; min and max dates are disabled without a reason.
+  final String? Function(TfDate date)? disabledReason;
   final ValueChanged<TfDate> onSelected;
 
   /// The month shown first; default the selection's, else today's.
@@ -166,7 +173,8 @@ final class TfCalendarState extends State<TfCalendar> {
 
   bool _disabled(TfDate d) =>
       (widget.minDate != null && d.isBefore(widget.minDate!)) ||
-      (widget.maxDate != null && d.isAfter(widget.maxDate!));
+      (widget.maxDate != null && d.isAfter(widget.maxDate!)) ||
+      widget.disabledReason?.call(d) != null;
 
   void _showMonth(TfDate month, {TfDate? focus}) {
     setState(() {
@@ -327,6 +335,7 @@ final class TfCalendarState extends State<TfCalendar> {
                       disabled: _disabled(grid[row * 7 + col]),
                       hasContent:
                           widget.hasContent?.call(grid[row * 7 + col]) ?? false,
+                      reason: widget.disabledReason?.call(grid[row * 7 + col]),
                       isTabStop: grid[row * 7 + col] == _focused,
                       focusNode: _node(grid[row * 7 + col]),
                       labels: labels,
@@ -355,6 +364,7 @@ final class _DayCell extends StatefulWidget {
     required this.inRange,
     required this.disabled,
     required this.hasContent,
+    required this.reason,
     required this.isTabStop,
     required this.focusNode,
     required this.labels,
@@ -369,6 +379,7 @@ final class _DayCell extends StatefulWidget {
   final bool inRange;
   final bool disabled;
   final bool hasContent;
+  final String? reason;
   final bool isTabStop;
   final FocusNode focusNode;
   final TfDatePickerLabels labels;
@@ -448,91 +459,105 @@ final class _DayCellState extends State<_DayCell> {
     var spoken = w.labels.dayName(w.date);
     if (w.isToday) spoken = '$spoken, ${w.labels.todayMarker}';
     if (w.hasContent) spoken = '$spoken, ${w.labels.hasContentLabel}';
+    if (w.reason != null) spoken = '$spoken, ${w.reason}';
 
     return Focus(
       focusNode: w.focusNode,
       skipTraversal: !w.isTabStop,
       onKeyEvent: (node, event) => w.onKey(w.date, event),
-      child: Semantics(
-        button: true,
-        selected: w.isSelected,
-        enabled: !w.disabled,
-        label: spoken,
-        excludeSemantics: true,
-        onTap: w.disabled ? null : w.onPick,
-        child: MouseRegion(
-          cursor: w.disabled
-              ? SystemMouseCursors.forbidden
-              : SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: w.disabled
-                ? null
-                : () {
-                    w.focusNode.requestFocus();
-                    w.onPick();
-                  },
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: minHeight),
-              child: Padding(
-                padding: const EdgeInsets.all(1),
-                child: AnimatedContainer(
-                  duration: motion.fast,
-                  curve: motion.standard,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: fill,
-                    borderRadius: BorderRadius.circular(TfRadius.sm),
-                  ),
-                  foregroundDecoration: focused
-                      ? BoxDecoration(
-                          borderRadius: BorderRadius.circular(TfRadius.sm),
-                          border: Border.all(
-                            color: c.focusRing,
-                            width: TfFocusRing.width,
-                          ),
-                        )
-                      : null,
-                  child: Stack(
+      child: tfDisabledReason(
+        disabled: w.disabled,
+        reason: w.reason,
+        child: Semantics(
+          button: true,
+          selected: w.isSelected,
+          enabled: !w.disabled,
+          label: spoken,
+          excludeSemantics: true,
+          onTap: w.disabled ? null : w.onPick,
+          child: MouseRegion(
+            cursor: w.disabled
+                ? SystemMouseCursors.forbidden
+                : SystemMouseCursors.click,
+            onEnter: (_) => setState(() => _hovered = true),
+            onExit: (_) => setState(() => _hovered = false),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: w.disabled
+                  ? null
+                  : () {
+                      w.focusNode.requestFocus();
+                      w.onPick();
+                    },
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: minHeight),
+                child: Padding(
+                  padding: const EdgeInsets.all(1),
+                  child: AnimatedContainer(
+                    duration: motion.fast,
+                    curve: motion.standard,
                     alignment: Alignment.center,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: TfSpacing.s2,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text('${w.date.day}', style: style),
-                            // The copper rule marks today and nothing else.
-                            Container(
-                              width: 12,
-                              height: 2,
-                              margin: const EdgeInsets.only(top: 1),
-                              color: w.isToday
-                                  ? (w.isSelected ? c.onPrimary : c.copperFill)
-                                  : Colors.transparent,
+                    decoration: BoxDecoration(
+                      color: fill,
+                      borderRadius: BorderRadius.circular(TfRadius.sm),
+                    ),
+                    foregroundDecoration: focused
+                        ? BoxDecoration(
+                            borderRadius: BorderRadius.circular(TfRadius.sm),
+                            border: Border.all(
+                              color: c.focusRing,
+                              width: TfFocusRing.width,
                             ),
-                          ],
-                        ),
-                      ),
-                      if (w.hasContent)
-                        Positioned(
-                          top: 3,
-                          right: 3,
-                          child: Container(
-                            width: 5,
-                            height: 5,
-                            decoration: BoxDecoration(
-                              color:
-                                  w.isSelected ? c.onPrimary : c.textSecondary,
-                              shape: BoxShape.circle,
-                            ),
+                          )
+                        : null,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: TfSpacing.s2,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('${w.date.day}', style: style),
+                              // Under the numeral: the copper rule marks today and
+                              // nothing else; a dot says the day has content.
+                              SizedBox(
+                                height: 5,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    if (w.isToday)
+                                      Container(
+                                        width: 12,
+                                        height: 2,
+                                        color: w.isSelected
+                                            ? c.onPrimary
+                                            : c.copperFill,
+                                      ),
+                                    if (w.isToday && w.hasContent)
+                                      const SizedBox(width: 3),
+                                    if (w.hasContent)
+                                      Container(
+                                        width: 5,
+                                        height: 5,
+                                        decoration: BoxDecoration(
+                                          color: w.isSelected
+                                              ? c.onPrimary
+                                              : c.textSecondary,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -556,6 +581,7 @@ final class TfDatePickerPanel extends StatelessWidget {
     this.minDate,
     this.maxDate,
     this.hasContent,
+    this.disabledReason,
     this.allowClear = true,
     this.autofocus = false,
     super.key,
@@ -568,6 +594,7 @@ final class TfDatePickerPanel extends StatelessWidget {
   final TfDate? minDate;
   final TfDate? maxDate;
   final bool Function(TfDate date)? hasContent;
+  final String? Function(TfDate date)? disabledReason;
   final ValueChanged<TfDate?> onPicked;
 
   /// Shows the "No date" action.
@@ -619,6 +646,7 @@ final class TfDatePickerPanel extends StatelessWidget {
           minDate: minDate,
           maxDate: maxDate,
           hasContent: hasContent,
+          disabledReason: disabledReason,
           autofocus: autofocus,
           onSelected: onPicked,
         ),
@@ -665,6 +693,7 @@ final class TfDateField extends StatefulWidget {
     this.minDate,
     this.maxDate,
     this.hasContent,
+    this.dayDisabledReason,
     this.hasError = false,
     this.errorText,
     this.reserveErrorSpace = true,
@@ -688,6 +717,7 @@ final class TfDateField extends StatefulWidget {
   final TfDate? minDate;
   final TfDate? maxDate;
   final bool Function(TfDate date)? hasContent;
+  final String? Function(TfDate date)? dayDisabledReason;
   final bool hasError;
   final String? errorText;
   final bool reserveErrorSpace;
@@ -721,6 +751,7 @@ final class _TfDateFieldState extends State<TfDateField> {
           minDate: widget.minDate,
           maxDate: widget.maxDate,
           hasContent: widget.hasContent,
+          disabledReason: widget.dayDisabledReason,
           autofocus: fromKeyboard,
           onPicked: (d) => close(_DateResult(d)),
         ),

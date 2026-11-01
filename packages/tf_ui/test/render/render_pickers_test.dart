@@ -411,6 +411,29 @@ void main() {
       );
     });
 
+    testWidgets('task rows ${brightness.name} compact 2x text', (tester) async {
+      await renderPng(
+        tester,
+        Builder(
+          builder: (context) => _frame(
+            context,
+            Column(
+              children: [
+                _row(),
+                _row(full: false, title: 'Pay rent', tags: const []),
+              ],
+            ),
+            width: 700,
+          ),
+        ),
+        name: 'task-rows-compact-2x',
+        size: const Size(740, 300),
+        brightness: brightness,
+        density: TfDensity.compact,
+        textScale: 2,
+      );
+    });
+
     testWidgets('task rows ${brightness.name} android 390', (tester) async {
       await renderPng(
         tester,
