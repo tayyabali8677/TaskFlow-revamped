@@ -11,8 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/data_busy.dart';
 import 'package:taskflow/src/di/data_providers.dart';
-import 'package:taskflow/src/di/providers.dart'
-    show databaseProvider, todayProvider;
+import 'package:taskflow/src/di/providers.dart' show todayProvider;
 import 'package:taskflow/src/features/settings/data_backup/auto_backup_lifecycle.dart';
 import 'package:taskflow/src/features/settings/data_backup/backup_controller.dart';
 import 'package:taskflow/src/features/settings/data_backup/file_gateway.dart';
