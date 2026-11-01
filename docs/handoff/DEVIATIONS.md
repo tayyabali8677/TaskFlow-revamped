@@ -234,3 +234,12 @@ Open items found while building T22:
 6. **No priority label text** in rows, glyph only (shape carries the level) with a localised semantic label. Project is plain caption text, not a chip.
 7. **Shell tests** (`test/shell/app_shell_test.dart`) start on `/today` without a database override, so the real Today screen now shows its error state there. They pass; the shells lane should override `databaseProvider` with an in-memory database in `pumpApp` when convenient.
 8. **Date formats** come from ARB `DateTime` placeholders (`MMMMEEEEd`, `MMMd`), so they localise with the locale rather than a hand-rolled formatter.
+
+## P1-T01 (schema v3)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T01 | `test/migration/migration_v1_to_v2_test.dart`, `test/generated/` | Extended the existing `test/migration_test.dart` and `test/generated_migrations/` | P0 already created the infrastructure with these names. Version numbers are +1 (v2 -> v3). |
+| T01 | `legacy_id` | Skipped | See DECISIONS T01-1. |
+| T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
+| T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |

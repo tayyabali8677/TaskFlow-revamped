@@ -1,4 +1,4 @@
-/// Schema v1.
+/// The schema (currently v3; see `TaskFlowDatabase.schemaVersion`).
 ///
 /// Every table here is assigned a [SyncClass] in `table_registry.dart`, and a
 /// test fails the build if one is not. Every parent-child edge is declared
@@ -151,6 +151,12 @@ class ImportRecords extends Table {
 
   /// The run that last wrote or confirmed this row.
   TextColumn get runId => text()();
+
+  /// Schema v3. The mapping version that produced the target row, so a later
+  /// mapping bump can find records written by an older rule (P0 DEVIATIONS:
+  /// "mapping version bumps are not applied to unchanged rows"). Rows from
+  /// before v3 are backfilled from their run's `mapping_version`.
+  IntColumn get mappingVersion => integer().withDefault(const Constant(0))();
 }
 
 // ─── Organisation ─────────────────────────────────────────────────────────
@@ -163,6 +169,14 @@ class Areas extends Table with SyncColumns {
   TextColumn get icon => text().nullable()();
   IntColumn get position => integer().withDefault(const Constant(0))();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
+
+  /// Schema v3.
+  TextColumn get description => text().nullable()();
+
+  /// Schema v3. Opaque JSON of old-app fields with no column here. The UI
+  /// never reads it; import and export round-trip it. An ordinary Class 1
+  /// field for sync.
+  TextColumn get legacyJson => text().nullable()();
 }
 
 @DataClassName('ProjectRow')
@@ -181,6 +195,18 @@ class Projects extends Table with SyncColumns {
   TextColumn get startDate =>
       text().map(const LocalDateConverter()).nullable()();
   TextColumn get dueDate => text().map(const LocalDateConverter()).nullable()();
+
+  /// Schema v3. `active`, `paused`, `completed` or `archived` (P1 D12).
+  /// `status` is the source of truth; the repository keeps [archived]
+  /// mirrored (true iff status is `archived`) until a later migration drops
+  /// it. Validated by the repository, like the other enum-like text columns.
+  TextColumn get status => text().withDefault(const Constant('active'))();
+
+  /// Schema v3.
+  TextColumn get icon => text().nullable()();
+
+  /// Schema v3. See [Areas.legacyJson].
+  TextColumn get legacyJson => text().nullable()();
 }
 
 @DataClassName('TaskRow')
@@ -218,6 +244,41 @@ class Tasks extends Table with SyncColumns {
   IntColumn get completedAt => integer().nullable()();
 
   IntColumn get position => integer().withDefault(const Constant(0))();
+
+  // ── Schema v3 ───────────────────────────────────────────────────────────
+  // No stored counts or other derived values (04 Class 3).
+
+  /// The first day the task can be worked on. Calendar date, not an instant.
+  TextColumn get startDate =>
+      text().map(const LocalDateConverter()).nullable()();
+
+  /// Time of day the task is due, as minutes after local midnight. Floating
+  /// local time (P1 R13): it means "that wall-clock time wherever the device
+  /// is", never an instant. 0..1439.
+  IntColumn get dueTimeMinute => integer()
+      .nullable()
+      .customConstraint('NULL CHECK (due_time_minute IS NULL OR '
+          '(due_time_minute >= 0 AND due_time_minute <= 1439))')();
+
+  IntColumn get estimateMinutes => integer().nullable()();
+
+  BoolColumn get isSomeday => boolean().withDefault(const Constant(false))();
+  BoolColumn get isPinned => boolean().withDefault(const Constant(false))();
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+
+  /// True for the host task of a recurring template (what the importer makes
+  /// for a legacy recurring task). A template is not a task the user does:
+  /// EVERY task list, count and smart view must filter it out (P1-T02). It is
+  /// set explicitly by whoever creates the host, never inferred from "has a
+  /// recurrence rule".
+  BoolColumn get isTemplate => boolean().withDefault(const Constant(false))();
+
+  /// The old app's free-text category (`#` in quick add). No category entity
+  /// exists yet.
+  TextColumn get category => text().nullable()();
+
+  /// See [Areas.legacyJson].
+  TextColumn get legacyJson => text().nullable()();
 }
 
 @DataClassName('SubtaskRow')
@@ -228,6 +289,9 @@ class Subtasks extends Table with SyncColumns {
   TextColumn get title => text()();
   BoolColumn get done => boolean().withDefault(const Constant(false))();
   IntColumn get position => integer().withDefault(const Constant(0))();
+
+  /// Schema v3. See [Areas.legacyJson].
+  TextColumn get legacyJson => text().nullable()();
 }
 
 @DataClassName('TagRow')
@@ -343,6 +407,13 @@ class RecurrenceRules extends Table with SyncColumns {
   TextColumn get endKind => text().withDefault(const Constant('never'))();
   TextColumn get endDate => text().map(const LocalDateConverter()).nullable()();
   IntColumn get endAfterOccurrences => integer().nullable()();
+
+  /// Schema v3 (P1 D8). When the rule was paused, as wall-clock millis; null
+  /// means active. A paused rule plans no occurrences.
+  IntColumn get pausedAt => integer().nullable()();
+
+  /// Schema v3. See [Areas.legacyJson].
+  TextColumn get legacyJson => text().nullable()();
 }
 
 /// A single touched occurrence. Untouched occurrences are not stored.
@@ -364,6 +435,70 @@ class RecurrenceOverrides extends Table with SyncColumns {
 
   @override
   List<String> get customConstraints => ['UNIQUE (rule_id, occurrence_date)'];
+}
+
+// ─── Reminders (schema v3) ────────────────────────────────────────────────
+
+/// What the user asked to be reminded of. Class 1: this is intent, and it
+/// syncs. Whether the OS was actually told is [ReminderRegistrations].
+@DataClassName('ReminderRow')
+class Reminders extends Table with SyncColumns {
+  TextColumn get taskId => text().customConstraint(
+      'NOT NULL COLLATE BINARY REFERENCES tasks(id) ON DELETE RESTRICT')();
+
+  /// `at_due`, `before_due` or `absolute`. Validated by the repository.
+  TextColumn get mode => text()();
+
+  /// Minutes before the due moment, for `before_due`.
+  IntColumn get offsetMinutes => integer().nullable()();
+
+  /// For `absolute`: the calendar date and minute after local midnight
+  /// (floating local time, like [Tasks.dueTimeMinute]).
+  TextColumn get remindDate =>
+      text().map(const LocalDateConverter()).nullable()();
+  IntColumn get remindMinute => integer().nullable()();
+
+  /// When the user dismissed it, wall-clock millis. Null while pending.
+  IntColumn get dismissedAt => integer().nullable()();
+
+  // Uniqueness of an identical reminder on one task is a partial index in
+  // database.dart, WHERE deleted_at IS NULL.
+}
+
+/// This device's record of what it registered with the OS for a reminder.
+///
+/// LOCAL-ONLY: another device's OS registrations mean nothing here, and the
+/// reminders screen needs to show registration status and failures (P1 R3).
+/// `reminder_id` deliberately has NO foreign key: garbage collection and
+/// tombstones must never be blocked by a local cache, and a registration may
+/// outlive its reminder just long enough to be cancelled.
+@DataClassName('ReminderRegistrationRow')
+class ReminderRegistrations extends Table {
+  TextColumn get id => text().customConstraint('NOT NULL COLLATE BINARY')();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  TextColumn get reminderId =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
+
+  /// For a recurring task, which occurrence this registration is for.
+  TextColumn get occurrenceDate =>
+      text().map(const LocalDateConverter()).nullable()();
+
+  /// The instant it was set to fire, UTC millis.
+  IntColumn get fireAtUtcMs => integer()();
+
+  /// The id handed to the OS notification API.
+  IntColumn get osId => integer()();
+
+  /// `registered`, `failed`, `cancelled` or `fired`.
+  TextColumn get status => text()();
+
+  /// Why registration failed, for the status screen. Never a raw exception.
+  TextColumn get error => text().nullable()();
+
+  IntColumn get registeredAt => integer()();
 }
 
 // ─── Finance ──────────────────────────────────────────────────────────────

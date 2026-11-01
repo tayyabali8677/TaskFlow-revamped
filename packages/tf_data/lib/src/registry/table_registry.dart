@@ -87,6 +87,8 @@ const List<TableSpec> schemaTables = [
   // Schema v2: what this install did with a legacy export. See tables.dart.
   TableSpec('import_runs', SyncClass.localOnly),
   TableSpec('import_records', SyncClass.localOnly),
+  // Schema v3: this device's OS notification registrations. Local cache.
+  TableSpec('reminder_registrations', SyncClass.localOnly),
 
   // Class 1: mutable records, resolved per field.
   TableSpec('areas', SyncClass.fieldLevelLww),
@@ -96,6 +98,8 @@ const List<TableSpec> schemaTables = [
   TableSpec('tags', SyncClass.fieldLevelLww),
   TableSpec('habits', SyncClass.fieldLevelLww),
   TableSpec('recurrence_rules', SyncClass.fieldLevelLww),
+  // Schema v3.
+  TableSpec('reminders', SyncClass.fieldLevelLww),
   TableSpec('accounts', SyncClass.fieldLevelLww),
   TableSpec('finance_categories', SyncClass.fieldLevelLww),
   TableSpec(
@@ -122,7 +126,10 @@ const List<TableSpec> schemaTables = [
   TableSpec('transfers', SyncClass.appendOnly),
 ];
 
-/// Every parent-child edge in schema v1.
+/// Every parent-child edge in the current schema.
+///
+/// `reminder_registrations.reminder_id` has no edge on purpose: it has no
+/// foreign key (a local cache must never block a tombstone or a purge).
 ///
 /// A table with a foreign key but no edge here fails
 /// `table_registry_test.dart`. That check is what stops a new child table from
@@ -157,6 +164,12 @@ const List<DependencyEdge> dependencyGraph = [
   DependencyEdge(
     parent: 'tasks',
     child: 'recurrence_rules',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'reminders',
     childColumn: 'task_id',
     cascadesTombstone: true,
   ),
