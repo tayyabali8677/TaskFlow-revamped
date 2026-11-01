@@ -116,12 +116,17 @@ final class TfCount extends StatelessWidget {
     required this.count,
     this.maxCount = 99,
     this.semanticLabel,
+    this.color,
     super.key,
   });
 
   final int count;
   final int maxCount;
   final String? semanticLabel;
+
+  /// Overrides the muted text colour, for surfaces that are not the page
+  /// canvas (the navy sidebar passes `TfSidebarColors.textMuted`).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -138,7 +143,7 @@ final class TfCount extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
-                color: c.textMuted,
+                color: color ?? c.textMuted,
               ),
         ),
       ),
