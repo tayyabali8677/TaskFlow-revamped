@@ -51,6 +51,26 @@ each with every documented state and a widget test in light and dark:
 Also: `TfPriorityIndicator`, and `TfFormField` (label, marker, help text and an
 error slot that reserves its height so an error never shifts the layout).
 
+## Wave A: overlays and states (P1-T06)
+
+| Component | File |
+|---|---|
+| `showTfConfirmDialog`, `showTfDestructiveDialog` (with `TfConsequenceList`), `showTfTypedConfirmDialog`, `showTfUnsavedChangesDialog`, `showTfProgressDialog`, `TfDialog`, `showTfDialog` | `components/dialog.dart` |
+| `showTfPanel` (side drawer from 1024 wide, resizable; full route or sheet below) | `components/adaptive_panel.dart` |
+| `showTfSheet`, `TfSheetSurface` (fixed or snap points) | `components/sheet.dart` |
+| `showTfMenu`, `showTfContextMenu`, `showTfMenuSheet`, `TfContextMenuRegion` | `components/menu.dart` |
+| `TfOverlayScope` (toast host, F6 into toasts), `tfPushOverlay` (one modal at a time, focus return), `TfUnsavedGuard`, `TfDismissOnEscape` | `components/overlay_scope.dart` |
+| `TfToastData`, `showTfToast` (stack of three, undo, progress, keeps off its subject) | `components/toast.dart` |
+| `TfBanner`, `TfBannerSlot` | `components/banner.dart` |
+| `TfEmptyState.firstUse / noResults / allDone / notConfigured / unavailable` | `components/empty_state.dart` |
+| `TfErrorState.field / component / screen` (never raw exception text) | `components/error_state.dart` |
+| `TfSkeleton`, `TfSkeletonList`, `TfSkeletonLines`, `TfLoadingValue`, `TfProgressBar` | `components/skeleton.dart` |
+
+Mount `TfOverlayScope` once in `MaterialApp.builder`. To look at a component,
+`test/support/render_png.dart` renders it to a PNG under `TF_RENDER_DIR`
+(`test/render/render_overlays_test.dart`; nothing is written when the variable
+is unset). Call `loadTfFonts()` from `setUpAll`.
+
 Shared plumbing lives in `lib/src/foundation/`: `TfInteractive` (hover,
 pressed, focus, Enter/Space), `tfFocusRing`, `TfDensityScope` (40/32 on
 desktop, always 48 on Android), and the disabled-reason helper (tooltip on
