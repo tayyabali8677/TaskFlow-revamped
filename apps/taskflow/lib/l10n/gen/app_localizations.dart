@@ -250,6 +250,12 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get todayTitle;
 
+  /// The long date shown beside the Today heading, for example Sunday, November 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String todayDate(DateTime date);
+
   /// No description provided for @todayOverdue.
   ///
   /// In en, this message translates to:
@@ -262,29 +268,137 @@ abstract class AppLocalizations {
   /// **'Due today'**
   String get todayDueToday;
 
+  /// Quiet count beside a section heading on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task} other{{count} tasks}}'**
+  String todayTaskCount(int count);
+
+  /// Due date on an overdue Today row, for example Due Oct 28.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String todayDueOn(DateTime date);
+
+  /// No description provided for @todayEmptyNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day starts here'**
+  String get todayEmptyNewTitle;
+
   /// No description provided for @todayEmptyNew.
   ///
   /// In en, this message translates to:
-  /// **'No tasks yet. Add your first task to see it here.'**
+  /// **'Today lists what is due now and what is running late. Add a task above and it shows up here.'**
   String get todayEmptyNew;
+
+  /// No description provided for @todayEmptyNothingDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due today'**
+  String get todayEmptyNothingDueTitle;
 
   /// No description provided for @todayEmptyNothingDue.
   ///
   /// In en, this message translates to:
-  /// **'Nothing is due today.'**
+  /// **'No task is due today and none are overdue. Tasks with a due date appear here on the day.'**
   String get todayEmptyNothingDue;
+
+  /// No description provided for @todayAllDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get todayAllDoneTitle;
 
   /// No description provided for @todayAllDone.
   ///
   /// In en, this message translates to:
-  /// **'Everything due has been done.'**
+  /// **'Everything that was due is finished.'**
   String get todayAllDone;
+
+  /// No description provided for @todayLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today could not be loaded'**
+  String get todayLoadErrorTitle;
 
   /// No description provided for @todayLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Today could not be loaded.'**
+  /// **'Your tasks are safe. Try again, and if it keeps happening restart TaskFlow.'**
   String get todayLoadError;
+
+  /// No description provided for @todayRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get todayRetry;
+
+  /// No description provided for @todayQuickAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task due today'**
+  String get todayQuickAddLabel;
+
+  /// No description provided for @todayQuickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task due today'**
+  String get todayQuickAddHint;
+
+  /// No description provided for @todayQuickAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get todayQuickAddButton;
+
+  /// No description provided for @todayQuickAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be added.'**
+  String get todayQuickAddFailed;
+
+  /// No description provided for @todayCompleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be updated.'**
+  String get todayCompleteFailed;
+
+  /// No description provided for @priorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority: {level}'**
+  String priorityLabel(String level);
+
+  /// No description provided for @priorityVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get priorityVeryHigh;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityVeryLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low'**
+  String get priorityVeryLow;
 
   /// No description provided for @placeholderComingSoon.
   ///

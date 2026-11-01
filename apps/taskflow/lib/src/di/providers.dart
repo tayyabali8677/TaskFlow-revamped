@@ -55,7 +55,10 @@ Future<DeviceId> device(Ref ref) async {
 @Riverpod(keepAlive: true)
 Future<SyncContext> syncContext(Ref ref) async {
   final id = await ref.watch(deviceProvider.future);
-  return SyncContext(deviceId: id);
+  // Seed from the newest stored HLC so a restart never stamps behind its own
+  // data (04-SYNC-READINESS section 5).
+  final db = await ref.watch(databaseProvider.future);
+  return SyncContext(deviceId: id, last: await db.maxHlc());
 }
 
 TaskFlowDatabase _db(Ref ref) => ref.watch(databaseProvider).requireValue;

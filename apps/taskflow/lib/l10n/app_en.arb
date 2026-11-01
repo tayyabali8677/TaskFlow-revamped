@@ -37,12 +37,45 @@
   "@shellCaptureTitle": {"description": "Placeholder panel opened by the New button and the Android add button until quick capture exists."},
 
   "todayTitle": "Today",
+  "todayDate": "{date}",
+  "@todayDate": {
+    "description": "The long date shown beside the Today heading, for example Sunday, November 1.",
+    "placeholders": {"date": {"type": "DateTime", "format": "MMMMEEEEd"}}
+  },
   "todayOverdue": "Overdue",
   "todayDueToday": "Due today",
-  "todayEmptyNew": "No tasks yet. Add your first task to see it here.",
-  "todayEmptyNothingDue": "Nothing is due today.",
-  "todayAllDone": "Everything due has been done.",
-  "todayLoadError": "Today could not be loaded.",
+  "todayTaskCount": "{count, plural, =1{1 task} other{{count} tasks}}",
+  "@todayTaskCount": {
+    "description": "Quiet count beside a section heading on Today.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "todayDueOn": "Due {date}",
+  "@todayDueOn": {
+    "description": "Due date on an overdue Today row, for example Due Oct 28.",
+    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+  },
+  "todayEmptyNewTitle": "Your day starts here",
+  "todayEmptyNew": "Today lists what is due now and what is running late. Add a task above and it shows up here.",
+  "todayEmptyNothingDueTitle": "Nothing is due today",
+  "todayEmptyNothingDue": "No task is due today and none are overdue. Tasks with a due date appear here on the day.",
+  "todayAllDoneTitle": "All done for today",
+  "todayAllDone": "Everything that was due is finished.",
+  "todayLoadErrorTitle": "Today could not be loaded",
+  "todayLoadError": "Your tasks are safe. Try again, and if it keeps happening restart TaskFlow.",
+  "todayRetry": "Try again",
+  "todayQuickAddLabel": "Add a task due today",
+  "todayQuickAddHint": "Add a task due today",
+  "todayQuickAddButton": "Add",
+  "todayQuickAddFailed": "The task could not be added.",
+  "todayCompleteFailed": "The task could not be updated.",
+
+  "priorityLabel": "Priority: {level}",
+  "@priorityLabel": {"placeholders": {"level": {"type": "String"}}},
+  "priorityVeryHigh": "Very high",
+  "priorityHigh": "High",
+  "priorityMedium": "Medium",
+  "priorityLow": "Low",
+  "priorityVeryLow": "Very low",
 
   "placeholderComingSoon": "This area arrives in a later phase.",
 

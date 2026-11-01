@@ -41,10 +41,29 @@ them would be recorded here instead.
 | T11 | `Text('...')`, `tooltip:` and `label:` scan | Scan also covers `semanticLabel`, `hintText`, `labelText`, `title`, `helperText`, `errorText`, `message`, `disabledReason`; a `// l10n-ignore` marker replaces the allowlist file | Wider coverage, no second file to keep in sync. |
 | T12 | Placeholders for 11 destinations | 12 screen files; Today is a placeholder until P0-T15 replaces it | The route tree needs a Today screen now. |
 | T12 | `DesktopShell` and `AndroidShell` stubs | Stubs host `navigationShell` in a `Scaffold`; no navigation UI | Real shells are T13 and T14. Until then the app can only navigate by route. |
+| T25 | Lower `schemaVersion` files refused in P0 | Older files are migrated: a `backupMigrations` map (one step per version) exists and v1 -> v2 is implemented (v1 had no import ledger, so it adds empty ledger tables) | Schema v1 did exist, and refusing it would strand early backups for no reason. A test fails when `schemaVersion` outruns the map. |
+| T25 | `canonical_dump.dart` exposes `dumpAll()` | `dumpAll()` is an extension on `TaskFlowDatabase`; also `backupTablesInInsertOrder()` | Table list derived from `purgeOrder()`, so a new registry table is backed up automatically. |
+| T25 | Backup file name `taskflow-backup-YYYY-MM-DD.tfbackup` | `taskflow-backup-YYYYMMDDTHHMMSSZ.tfbackup` (UTC) | Two backups on one day (auto then "Back up now") must not overwrite each other; the name sorts chronologically so rotation does not depend on file mtimes. |
+| T25 | Only `createBackup`/`inspect`/`restore` | Added `BackupStorage` (interface), `DirectoryBackupStorage` (temp + flush + rename) and `BackupVault` (write, read-back verify, then prune newest-4) | The requirement for atomic write and rotation lives in tf_data so T26 only wires UI. Pruning only touches files matching the vault's own name pattern and only after the new file verified. |
+| T25 | `PRAGMA defer_foreign_keys` alone | Self-referencing columns (`supersedes_id`, `superseded_by_id`, `reverses_id`) are set NULL before each table is emptied | `ON DELETE RESTRICT` fires per row even when deferred; without this, replacing a database holding correction chains fails. |
+| T25 | `tf_data` has no new dependency | Added `crypto` (already used by tf_domain) | SHA-256. `dart:io` gzip is used; tf_data is not a web target. |
+| T25 | Includes ledger tables | Ledger rows restored verbatim, no ledger-immutability trigger exists in the schema so none is bypassed | Immutability is a writer rule (`import_writer.dart`); a restore replaces the ledger wholesale with a checksummed copy. |
+| T25 | Restore mid-failure rolls back | Non-`Exception` errors (e.g. `StateError` from the progress hook) roll back and propagate as-is; database refusals become `BackupException(rejectedByDatabase)` | Programming errors should not be disguised as user-facing messages. |
 
 Workflow note: the plan names `docs/handoff/P0-DEVIATIONS.md`; the master plan and
 this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
 
+## P0-T21 (mapping layer v1: habits and finance)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T21 | Convert with `toStringAsFixed(decimals+4)`, parse digits, round if residual < 1e-6 | Exact conversion from the IEEE-754 bits with `BigInt` (`money_convert.dart`); same 1e-6 residual rule, same default of rejecting sub-minor amounts | No dependence on how a platform prints a double. Equivalent to JS `toFixed` on the exact value (`1.005` is 1.00, `2.675` is 2.67 under the optional lenient policy). Range limit is 2^53 minor units; NaN, Infinity and out-of-range return a reported rejection. |
+| T21 / P4-P6 7.1 item 8 | Addendum says round half away; T21 says reject `10.005` | Default `SubMinorPolicy.reject` (T21 acceptance); `roundHalfAwayFromZero` is one option away in `FinanceMappingOptions` | Silently inventing or dropping a fraction of a paisa is the owner's call. Skipped records are named per account in the reconciliation, so the gap is visible. |
+| T21 / P4-P6 7.1 item 9 | Oracle as a Node/TS script in `tool/finance_oracle/` | Pure Dart `LegacyBalanceOracle` (loop copied from `recalcBalance`, commit 9c4a4803) | `double` arithmetic in Dart is bit-identical to JS, and the oracle must run inside `dart test` and the importer. It has NOT been cross-checked against a real Node run; an owner/CI check with the real export is advisable (open item). |
+| T21 / plan 2.F | `MATCH` when tf == stored; `DRIFT` when stored != recomputed | Gate compares tf with RECOMPUTED (addendum 7.1 item 7). `match`, `drift` (stored stale, non-blocking), `floatDrift` (double sum vs integer sum differ, blocking), `mismatch` (a money record was skipped or oracle NaN, blocking) | Stored `balance` is a cache known to be corrupt after `contributeToGoal`. |
+| T21 | `MappingOptions` | `FinanceMappingOptions` and `HabitsMappingOptions` | Avoids a name clash with T20's mapper context. |
+| T21 | Shared mapper types in `mapping/v1/` | Minimal shared file `lib/src/mapping/planned_row.dart` (`PlannedRow`, `MappingWarning`, `CollectionCounters`, `sourceContentHash`) | T20 is built concurrently; the coordinator should merge this with T20's `PlannedRow`/context. |
+| T21 | Habits `streak` ignored | Surfaced in `HabitsMappingResult.legacyStreaks` | For the informational comparison in the report. |
 ## P0 Group E and F
 
 | Task | Plan said | Done instead | Why |
@@ -154,3 +173,40 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
 17. `app_shell_test.dart`'s scroll-retention test now looks for the scrollable
     inside the page, since the sidebar scrolls too. Shell tests use their own
     twelve trivial screens, so they do not depend on Today or its database.
+## P0-T20 (mapping layer v1: organisation, tasks, tags, recurrence)
+
+| Plan said | Done instead | Why |
+|---|---|---|
+| Files under `lib/src/mapping/v1/` with `mapper_context.dart` etc. | `lib/src/mapping/org_tasks/` plus one shared `mapping/mapping_core.dart` (`PlannedRow`, `MapperContext`, `MappingResult`, `contentHashOf`, `mappingVersion`) | T21 (habits, finance) runs in parallel in the same package; separate directories avoid conflicts. The coordinator may move files into `v1/`. |
+| `task_tags` id is a v7 the first time, ledger-keyed | Deterministic v5 `derivedLegacyId('taskTag', [taskId, tagId])` | A random id differs per device, which breaks 2.E and T22 acceptance 8 (identical ids on two devices). |
+| One `PlannedRow` per source record | Source records that collapse (duplicate schedule entries) produce one row for the winner and a `collapsedDuplicates` count for the rest | The destination key is the natural key; the losers have no row to carry a ledger entry. |
+| Orphan policy left open | Task with unknown project and project with unknown area are imported unlinked, with a warning; subtasks and schedule entries with a missing parent are skipped as `skippedOrphans` | Plan 2.C row 5 and the T20 acceptance list; counters follow 2.F. |
+| Unknown task `status` skipped | Same. Unknown `priority` is NOT skipped but defaulted to `medium` with a warning | See DECISIONS T20. Plan names only status. |
+| `scheduledFor`: date part as written | Same; the time of day is dropped and counted (`gap.tasks.scheduledFor.timeOfDay`) | No column for it. |
+
+- **Monthly recurrence differs from the old engine (T20 audit).** The old
+  engine uses JS `setMonth(+1)`, which overflows (Jan 31 -> Mar 3, and the
+  drift compounds). `tf_domain` `RecurrenceRule` clamps to the month end
+  (Jan 31 -> Feb 28). Imported monthly rules from the 29th to 31st will
+  therefore produce different future dates than the old app showed. Domain
+  behaviour is kept.
+
+## P0-T30 / P0-T31 (MSIX job, timezone matrix)
+
+| Plan said | Done instead | Why |
+|---|---|---|
+| Scaffold spec section 7 / 10: `dart run msix:build` | `dart run msix:create` | Verified against the msix 3.18.0 README and `bin/`: `create` builds and packs; `build` only writes the unpacked manifest files, `pack` packs them. The spec wording is a typo. |
+| Plan T30: `dart run msix:create --store false --build-windows true` | `--build-windows false` after an explicit `flutter build windows --release`; no `--store` at all | `store` is declared with `addFlag`, so `--store false` leaves a stray `false` and the code only checks `wasParsed('store')`: it would turn Store mode ON (requires a Store publisher, skips signing). Building separately also gives a clearer failure step. |
+| Plan T30: `capabilities` minimal | No `capabilities:` key | msix always adds `runFullTrust`; nothing else is needed (no `internetClient`). |
+| Plan T30: `msix_config` listing | Added `toast_activator` (CLSID equal to `WindowsNotificationScheduler.activatorGuid`) and `architecture: x64` | Needed for a toast click to start a closed packaged app (COM ExeServer + ToastNotificationActivation); see `docs/spikes/P0-windows-notification.md`. |
+| Plan T31: add tf_import to the matrix | Done (`needs` now includes `import`). The matrix already had UTC, Asia/Karachi, Pacific/Chatham, America/Los_Angeles and Pacific/Kiritimati, so no zone was added | `tf_import` tests pass locally under Kiritimati, Los_Angeles and Karachi. The `tf_data` migration/backup tests are covered because the job runs the whole `tf_data` suite. |
+## P0-T15 Today on real data
+
+1. **Streams, not invalidate.** The plan allowed a refresh-on-write approach; the repository now has `watchDueOrOverdue`, `watchCompletedSince` and `watchHasAnyTask` (tests in `task_repository_test.dart`), and the screen is fully live.
+2. **Tombstone writes were invisible to live queries (bug fix in tf_data).** `TombstoneService._markOrCount` used `customUpdate(updates: {})`, so Drift never notified `watch()` queries after a soft delete. It now names the table. Without this a deleted task would stay on Today until restart.
+3. **Quick add creates a task due today**, not a bare inbox task: an undated task would never appear on Today, which reads as the add having failed. It has no project, so it still lands in the inbox.
+4. **"All done" definition.** All-done means at least one task due on or before today was completed since local midnight and nothing open remains. Otherwise tasks-exist-but-none-due is "nothing due", and no live task at all is "first use". Local midnight is built with `DateTime(y, m, d)` from the `todayProvider` date, so it is timezone-safe.
+5. **Loading** is a spinner in the body with the header and quick add already on screen (scaffold spec section 9); the canonical skeleton pattern (OVR 4.2) arrives with the Today visual pass. **Error** is plain text, a retry, and never the raw exception.
+6. **No priority label text** in rows, glyph only (shape carries the level) with a localised semantic label. Project is plain caption text, not a chip.
+7. **Shell tests** (`test/shell/app_shell_test.dart`) start on `/today` without a database override, so the real Today screen now shows its error state there. They pass; the shells lane should override `databaseProvider` with an in-memory database in `pumpApp` when convenient.
+8. **Date formats** come from ARB `DateTime` placeholders (`MMMMEEEEd`, `MMMd`), so they localise with the locale rather than a hand-rolled formatter.

@@ -349,7 +349,8 @@ void main() {
   });
 
   group('no hard delete path', () {
-    test('DELETE against a synchronisable table appears only in the collector',
+    test(
+        'DELETE against a synchronisable table appears only in the collector (and restore)',
         () async {
       // Section 5.3.5's first required test. A user-facing delete must never
       // issue a DELETE statement, so the only file in the package permitted to
@@ -366,6 +367,10 @@ void main() {
         if (entity is! File || !path.endsWith('.dart')) continue;
         if (path.endsWith('.g.dart')) continue;
         if (path.endsWith('repository/tombstones.dart')) continue;
+        // Documented allowlist entry: replace-all restore discards the whole
+        // database, so there is nothing to tombstone for. See the doc comment
+        // on BackupService.restore.
+        if (path.endsWith('backup/backup_service.dart')) continue;
 
         final source = await entity.readAsString();
         if (RegExp(r'DELETE\s+FROM', caseSensitive: false).hasMatch(source)) {

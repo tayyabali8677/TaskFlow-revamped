@@ -49,3 +49,29 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+
+# Windows packaging (P0-T30). `dart run msix:create` builds and packs in one step
+# (msix 3.18.0 README; `msix:build` only writes the unpacked manifest folder and
+# `msix:pack` packs it, so the scaffold spec's "msix:build" was a typo, see
+# docs/handoff/DEVIATIONS.md). Identity name is decision D1, publisher is D3: it
+# must equal the Subject of the signing certificate, and CI signs with a throwaway
+# self-signed `CN=TaskFlowDev` cert generated in the job. No private key is
+# committed; a real cert is an owner action.
+msix_config:
+  display_name: TaskFlow
+  publisher_display_name: TaskFlow Dev
+  identity_name: TayyabAli.TaskFlow
+  publisher: CN=TaskFlowDev
+  msix_version: 0.1.0.0
+  logo_path: assets/msix/logo.png
+  languages: en-us
+  architecture: x64
+  # No `capabilities:` key on purpose. The package adds runFullTrust itself;
+  # toasts need no capability and the app is local-first, so no internetClient.
+  install_certificate: false
+  # Same CLSID as WindowsNotificationScheduler.activatorGuid. Registers the COM
+  # activator so a toast click can start the app while it is closed.
+  toast_activator:
+    clsid: b3d1c7a4-6f0e-4c52-9a1b-7e5d2f8a4c10
+    arguments: "----AppNotificationActivationServer"
+    display_name: TaskFlow

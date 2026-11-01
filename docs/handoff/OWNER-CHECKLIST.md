@@ -98,23 +98,51 @@ Report back: pass/fail for steps 7 to 13, the phone model, and which battery set
 
 ---
 
+## MSIX: build and install (P0-T30)
+
+Where: GitHub Actions, workflow "CI", job "Windows MSIX". Never run on Windows by
+an agent: the whole job is unverified.
+
+- [ ] The job passes. If not, send the failing step name and its last 30 lines.
+      Likeliest failures: the "Create MSIX" step (msix tool, logo, manifest), or
+      the certificate step (PowerShell quoting).
+- [ ] The run page lists two artifacts: `taskflow-test-msix` (`taskflow.msix`) and
+      `taskflow-test-cert` (`taskflow-test.cer`, public key only).
+
+Install (every CI run makes a NEW certificate, so repeat steps 2 to 4 per run):
+
+1. Download both artifacts from the run page and unzip them.
+2. If an older TaskFlow test build is installed: Settings > Apps > Installed apps >
+   TaskFlow > Uninstall. (Local data is lost until backup/restore is wired.)
+3. Trust the certificate: open PowerShell **as Administrator** in the folder with
+   the `.cer` and run
+   `Import-Certificate -FilePath .\taskflow-test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople`
+   (or double-click the `.cer`, Install Certificate, Local Machine, Place all
+   certificates in the following store, Trusted People). Expected: no error.
+4. Double-click `taskflow.msix`, **Install**. Expected: no "publisher could not be
+   verified" block. If Windows says the package is not trusted, step 3 did not
+   take effect.
+5. Launch TaskFlow from Start. Expected: window titled "TaskFlow", desktop shell.
+   Result: `______________`
+6. Optional identity check, PowerShell: `Get-AppxPackage TayyabAli.TaskFlow`.
+   Expected: one row, Publisher `CN=TaskFlowDev`. Result: `______________`
+
+When finished, remove the test certificate (`certlm.msc` as admin, Trusted People,
+delete "TaskFlowDev"). Never trust it for anything else.
+
+Owner decisions that touch this: D1 (identity `TayyabAli.TaskFlow`, rename before
+the first sideload) and D3 (publisher `CN=TaskFlowDev`; a real certificate is an
+owner action, and the publisher string must change together with it).
+
+---
+
 ## Spike: Windows toast while the app is closed (P0-T28)
 
-**Blocked until the MSIX build (P0-T30) exists.** Without package identity the
-schedule/show parts can still be tried from a plain release build (see the end), but
-the cancel check and the final decision need the installed MSIX.
+Depends on the MSIX from the next section above (P0-T30).
 
-Needs: the Windows PC; the CI artifacts from the `windows-msix` job (the `.msix`
-file and the test certificate `.cer`). Write down: Windows version (Win+R, `winver`):
-`______________`.
+Write down: Windows version (Win+R, `winver`): `______________`.
 
-Install (the exact certificate steps will be refined by T30; the standard way is):
-
-1. Download and unzip the artifacts.
-2. Double-click the `.cer`, **Install Certificate**, **Local Machine**, **Place all
-   certificates in the following store**, **Trusted People**. This allows your own
-   test-signed package to install. Do it once.
-3. Double-click the `.msix` and choose **Install**. Launch TaskFlow from Start.
+Install the test package by following "MSIX: build and install" above, then:
 
 Open the check screen (same as Android steps 4 to 6): Settings, long-press **Version
 0.1.0** at the bottom.

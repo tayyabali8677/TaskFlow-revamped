@@ -231,7 +231,12 @@ final class TombstoneService {
         Variable<String>(stamp.deviceSql),
         ...idVars,
       ],
-      updates: {},
+      // Tell Drift which table changed, or live `watch()` queries (the Today
+      // screen) would keep showing a row that was just deleted.
+      updates: {
+        _db.allTables.firstWhere((t) => t.actualTableName == table),
+      },
+      updateKind: UpdateKind.update,
     );
   }
 }

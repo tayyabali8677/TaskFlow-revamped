@@ -243,7 +243,7 @@ jobs:
   timezones:
     name: Timezone matrix
     runs-on: ubuntu-latest
-    needs: [domain, data]
+    needs: [domain, data, import]
     strategy:
       fail-fast: false
       matrix:
@@ -263,8 +263,9 @@ jobs:
         run: |
           dart pub get --directory packages/tf_domain
           dart pub get --directory packages/tf_data
+          dart pub get --directory packages/tf_import
 
-      # Both packages, because a calendar date that shifts with the timezone is
+      # All three packages, because a calendar date that shifts with the timezone is
       # just as wrong after it has been through SQLite as before.
       - name: Test under ${{ matrix.tz }}
         env:
@@ -272,3 +273,84 @@ jobs:
         run: |
           (cd packages/tf_domain && dart test)
           (cd packages/tf_data && dart test)
+          (cd packages/tf_import && dart test)
+
+  # ── Windows MSIX ─────────────────────────────────────────────────────────
+  # Proves the Windows build and the MSIX packaging pipeline (P0-T30), and
+  # produces the installable package the toast-while-closed spike needs: a
+  # toast can only be cancelled and activated reliably with package identity.
+  #
+  # Signing uses a throwaway self-signed certificate generated inside this job.
+  # No secret is read and no private key is stored: the .pfx lives in
+  # RUNNER_TEMP and dies with the runner. Only the public .cer is uploaded, so
+  # the owner can trust it to install the test package. Every run mints a new
+  # certificate, so the owner must uninstall the previous test package and trust
+  # the new .cer each time (see docs/handoff/OWNER-CHECKLIST.md).
+  #
+  # The command is `msix:create` (build + pack). The scaffold spec's `msix:build`
+  # only writes the unpacked manifest folder. Do not pass `--store false`: it is
+  # a flag, so the stray `false` is ignored and `--store` turns store mode ON.
+  #
+  # This job has never run (no Windows host in the authoring container); the
+  # first CI run is its verification.
+  windows-msix:
+    name: Windows MSIX
+    runs-on: windows-latest
+    needs: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+
+      - name: Resolve dependencies
+        working-directory: apps/taskflow
+        run: flutter pub get
+
+      - name: Build Windows release
+        working-directory: apps/taskflow
+        run: flutter build windows --release
+
+      # Subject must equal msix_config.publisher (CN=TaskFlowDev).
+      - name: Create throwaway test certificate
+        shell: pwsh
+        run: |
+          $pw = [guid]::NewGuid().ToString('N')
+          Write-Output "::add-mask::$pw"
+          $cert = New-SelfSignedCertificate -Type Custom `
+            -Subject 'CN=TaskFlowDev' `
+            -KeyUsage DigitalSignature `
+            -FriendlyName 'TaskFlow CI test certificate' `
+            -CertStoreLocation 'Cert:\CurrentUser\My' `
+            -NotAfter (Get-Date).AddDays(30) `
+            -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          $secure = ConvertTo-SecureString -String $pw -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath "$env:RUNNER_TEMP\taskflow-test.pfx" -Password $secure | Out-Null
+          Export-Certificate -Cert $cert -FilePath "$env:RUNNER_TEMP\taskflow-test.cer" | Out-Null
+          Add-Content -Path $env:GITHUB_ENV -Value "TF_PFX_PASSWORD=$pw"
+
+      - name: Create MSIX
+        working-directory: apps/taskflow
+        shell: pwsh
+        run: >
+          dart run msix:create
+          --build-windows false
+          --certificate-path "$env:RUNNER_TEMP\taskflow-test.pfx"
+          --certificate-password "$env:TF_PFX_PASSWORD"
+
+      - name: Upload MSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-test-msix
+          path: apps/taskflow/build/windows/x64/runner/Release/taskflow.msix
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload test certificate (public part only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-test-cert
+          path: ${{ runner.temp }}/taskflow-test.cer
+          if-no-files-found: error
+          retention-days: 14

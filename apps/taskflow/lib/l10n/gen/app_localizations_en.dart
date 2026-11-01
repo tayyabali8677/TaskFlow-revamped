@@ -87,23 +87,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayTitle => 'Today';
 
   @override
+  String todayDate(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
   String get todayOverdue => 'Overdue';
 
   @override
   String get todayDueToday => 'Due today';
 
   @override
+  String todayTaskCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayDueOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Due $dateString';
+  }
+
+  @override
+  String get todayEmptyNewTitle => 'Your day starts here';
+
+  @override
   String get todayEmptyNew =>
-      'No tasks yet. Add your first task to see it here.';
+      'Today lists what is due now and what is running late. Add a task above and it shows up here.';
 
   @override
-  String get todayEmptyNothingDue => 'Nothing is due today.';
+  String get todayEmptyNothingDueTitle => 'Nothing is due today';
 
   @override
-  String get todayAllDone => 'Everything due has been done.';
+  String get todayEmptyNothingDue =>
+      'No task is due today and none are overdue. Tasks with a due date appear here on the day.';
 
   @override
-  String get todayLoadError => 'Today could not be loaded.';
+  String get todayAllDoneTitle => 'All done for today';
+
+  @override
+  String get todayAllDone => 'Everything that was due is finished.';
+
+  @override
+  String get todayLoadErrorTitle => 'Today could not be loaded';
+
+  @override
+  String get todayLoadError =>
+      'Your tasks are safe. Try again, and if it keeps happening restart TaskFlow.';
+
+  @override
+  String get todayRetry => 'Try again';
+
+  @override
+  String get todayQuickAddLabel => 'Add a task due today';
+
+  @override
+  String get todayQuickAddHint => 'Add a task due today';
+
+  @override
+  String get todayQuickAddButton => 'Add';
+
+  @override
+  String get todayQuickAddFailed => 'The task could not be added.';
+
+  @override
+  String get todayCompleteFailed => 'The task could not be updated.';
+
+  @override
+  String priorityLabel(String level) {
+    return 'Priority: $level';
+  }
+
+  @override
+  String get priorityVeryHigh => 'Very high';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityVeryLow => 'Very low';
 
   @override
   String get placeholderComingSoon => 'This area arrives in a later phase.';
