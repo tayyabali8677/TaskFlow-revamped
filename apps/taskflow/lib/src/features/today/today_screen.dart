@@ -1,14 +1,450 @@
-import 'package:flutter/widgets.dart';
+/// Today on real data (S-01, reduced; app scaffold spec section 6).
+///
+/// Tasks due today or overdue, straight from the database and live: complete
+/// one and it leaves the list. Plain on purpose. No stat cards, no quote, no
+/// widget board (docs/design/README.md "Do not copy from the images"); the one
+/// signature detail is the short copper rule beside the date, used here and
+/// nowhere else.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
-import '../placeholder_screen.dart';
+import '../../di/providers.dart';
+import '../../l10n/l10n.dart';
+import 'today_providers.dart';
 
-/// Placeholder for the today destination; the real screen arrives in a later
-/// phase.
-class TodayScreen extends StatelessWidget {
+/// Widest the column grows on a large window; reading a list across 1900px is
+/// harder, not better.
+const double _maxContentWidth = 760;
+
+class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const PlaceholderScreen(destination: TfDestination.today);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final width = MediaQuery.sizeOf(context).width;
+    final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
+    final data = ref.watch(todayDataProvider);
+
+    return Align(
+      alignment: Alignment.topLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+        child: ListView(
+          key: const ValueKey(TfDestination.today),
+          padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, TfSpacing.s7),
+          children: [
+            const _Header(),
+            const SizedBox(height: TfSpacing.s5),
+            const _QuickAdd(),
+            const SizedBox(height: TfSpacing.s5),
+            data.when(
+              loading: () => const _Loading(),
+              error: (error, _) => const _LoadError(),
+              data: (today) => _Body(data: today),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
+
+/// "Today" in Tinos, then the short copper rule and the date.
+class _Header extends ConsumerWidget {
+  const _Header();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    final c = TfColorSet.of(context);
+    final theme = Theme.of(context);
+    final date = DateTime(today.year, today.month, today.day);
+
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: TfSpacing.s5,
+      runSpacing: TfSpacing.s2,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            context.l10n.todayTitle,
+            style: theme.textTheme.headlineLarge,
+          ),
+        ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // The signature detail: marks "today", and nothing else.
+            ExcludeSemantics(
+              child: Container(width: 24, height: 2, color: c.copperFill),
+            ),
+            const SizedBox(width: TfSpacing.s3),
+            Flexible(
+              child: Text(
+                context.l10n.todayDate(date),
+                style:
+                    theme.textTheme.bodyLarge?.copyWith(color: c.textSecondary),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// One field and one button that create a task due today.
+class _QuickAdd extends ConsumerStatefulWidget {
+  const _QuickAdd();
+
+  @override
+  ConsumerState<_QuickAdd> createState() => _QuickAddState();
+}
+
+class _QuickAddState extends ConsumerState<_QuickAdd> {
+  final _controller = TextEditingController();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final title = _controller.text.trim();
+    if (title.isEmpty || _busy) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final failed = context.l10n.todayQuickAddFailed;
+    setState(() => _busy = true);
+    try {
+      await ref.read(taskRepositoryProvider).create(
+            title: title,
+            dueDate: ref.read(todayProvider),
+          );
+      _controller.clear();
+    } on Object {
+      messenger?.showSnackBar(SnackBar(content: Text(failed)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: TfTextField(
+            controller: _controller,
+            hintText: l10n.todayQuickAddHint,
+            semanticLabel: l10n.todayQuickAddLabel,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _submit(),
+          ),
+        ),
+        const SizedBox(width: TfSpacing.s3),
+        TfButton.primary(
+          label: l10n.todayQuickAddButton,
+          onPressed: _busy ? null : _submit,
+        ),
+      ],
+    );
+  }
+}
+
+class _Loading extends StatelessWidget {
+  const _Loading();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(TfSpacing.s7),
+      child: Center(child: CircularProgressIndicator()),
+    );
+  }
+}
+
+class _LoadError extends ConsumerWidget {
+  const _LoadError();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return _Message(
+      title: l10n.todayLoadErrorTitle,
+      body: l10n.todayLoadError,
+      action: TfButton.secondary(
+        label: l10n.todayRetry,
+        onPressed: () {
+          ref
+            ..invalidate(openDueTasksProvider)
+            ..invalidate(completedTodayCountProvider)
+            ..invalidate(hasAnyTaskProvider);
+        },
+      ),
+    );
+  }
+}
+
+/// A title, a sentence, and optionally one action: the shape shared by the
+/// empty and error states.
+class _Message extends StatelessWidget {
+  const _Message({required this.title, required this.body, this.action});
+
+  final String title;
+  final String body;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = TfColorSet.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: TfSpacing.s6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(title, style: theme.textTheme.labelLarge),
+          ),
+          const SizedBox(height: TfSpacing.s2),
+          Text(
+            body,
+            style: theme.textTheme.bodyLarge?.copyWith(color: c.textSecondary),
+          ),
+          if (action != null) ...[
+            const SizedBox(height: TfSpacing.s5),
+            action!,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Body extends StatelessWidget {
+  const _Body({required this.data});
+
+  final TodayData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final empty = data.empty;
+    if (empty != null) {
+      return switch (empty) {
+        TodayEmpty.firstUse => _Message(
+            title: l10n.todayEmptyNewTitle,
+            body: l10n.todayEmptyNew,
+          ),
+        TodayEmpty.nothingDue => _Message(
+            title: l10n.todayEmptyNothingDueTitle,
+            body: l10n.todayEmptyNothingDue,
+          ),
+        TodayEmpty.allDone => _Message(
+            title: l10n.todayAllDoneTitle,
+            body: l10n.todayAllDone,
+          ),
+      };
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (data.overdue.isNotEmpty)
+          _Section(
+            title: l10n.todayOverdue,
+            tasks: data.overdue,
+            showDueDate: true,
+          ),
+        if (data.overdue.isNotEmpty && data.dueToday.isNotEmpty)
+          const SizedBox(height: TfSpacing.s6),
+        if (data.dueToday.isNotEmpty)
+          _Section(title: l10n.todayDueToday, tasks: data.dueToday),
+      ],
+    );
+  }
+}
+
+/// A section heading at label size in Inter (not serif), a quiet count, and the
+/// rows.
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.title,
+    required this.tasks,
+    this.showDueDate = false,
+  });
+
+  final String title;
+  final List<TaskRow> tasks;
+  final bool showDueDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = TfColorSet.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: TfSpacing.s3,
+            children: [
+              Text(title, style: theme.textTheme.labelLarge),
+              Text(
+                context.l10n.todayTaskCount(tasks.length),
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s2),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: c.borderDivider)),
+          ),
+          child: Column(
+            children: [
+              for (final task in tasks)
+                _TaskRow(
+                  key: ValueKey(task.id),
+                  task: task,
+                  showDueDate: showDueDate,
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TaskRow extends ConsumerStatefulWidget {
+  const _TaskRow({super.key, required this.task, required this.showDueDate});
+
+  final TaskRow task;
+  final bool showDueDate;
+
+  @override
+  ConsumerState<_TaskRow> createState() => _TaskRowState();
+}
+
+class _TaskRowState extends ConsumerState<_TaskRow> {
+  /// True from the tap until the write settles. The row normally disappears
+  /// first, because the live query drops it. If the write fails the box
+  /// visibly unchecks again (OVR 4.3).
+  bool _pending = false;
+
+  Future<void> _complete() async {
+    if (_pending) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final failed = context.l10n.todayCompleteFailed;
+    setState(() => _pending = true);
+    try {
+      await ref
+          .read(taskRepositoryProvider)
+          .setStatus(widget.task.id, TaskStatus.completed);
+    } on Object {
+      messenger?.showSnackBar(SnackBar(content: Text(failed)));
+      if (mounted) setState(() => _pending = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final task = widget.task;
+    final c = TfColorSet.of(context);
+    final l10n = context.l10n;
+    final caption = Theme.of(context).textTheme.bodySmall;
+    final projectId = task.projectId;
+    final project =
+        projectId == null ? null : ref.watch(projectNameProvider(projectId));
+    final projectName = project?.value;
+    final due = task.dueDate;
+
+    final meta = <Widget>[
+      if (projectName != null) Text(projectName, style: caption),
+      if (widget.showDueDate && due != null)
+        Text(
+          l10n.todayDueOn(DateTime(due.year, due.month, due.day)),
+          style: caption?.copyWith(color: c.textSecondary),
+        ),
+    ];
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: c.borderDivider)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: TfSpacing.s2),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  TfCheckbox(
+                    value: _pending,
+                    label: task.title,
+                    onChanged: _pending ? null : (_) => _complete(),
+                  ),
+                  if (meta.isNotEmpty)
+                    Padding(
+                      // Aligns the caption under the title, past the 20px box
+                      // and its gap.
+                      padding: const EdgeInsets.only(
+                        left: 20 + TfSpacing.s3,
+                        bottom: TfSpacing.s2,
+                      ),
+                      child: Wrap(
+                        spacing: TfSpacing.s4,
+                        runSpacing: TfSpacing.s1,
+                        children: meta,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: TfSpacing.s3),
+            Padding(
+              padding: const EdgeInsets.only(top: TfSpacing.s4),
+              child: TfPriorityIndicator(
+                level: _level(task.priority),
+                semanticLabel:
+                    l10n.priorityLabel(_levelName(l10n, task.priority)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+TfPriorityLevel _level(Priority p) => switch (p) {
+      Priority.veryHigh => TfPriorityLevel.veryHigh,
+      Priority.high => TfPriorityLevel.high,
+      Priority.medium => TfPriorityLevel.medium,
+      Priority.low => TfPriorityLevel.low,
+      Priority.veryLow => TfPriorityLevel.veryLow,
+    };
+
+String _levelName(AppLocalizations l10n, Priority p) => switch (p) {
+      Priority.veryHigh => l10n.priorityVeryHigh,
+      Priority.high => l10n.priorityHigh,
+      Priority.medium => l10n.priorityMedium,
+      Priority.low => l10n.priorityLow,
+      Priority.veryLow => l10n.priorityVeryLow,
+    };

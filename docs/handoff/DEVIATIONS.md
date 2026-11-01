@@ -123,3 +123,14 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
 10. **Plan file name.** The plan names `docs/handoff/P0-DEVIATIONS.md`; the
     task brief for this lane asked for `docs/handoff/DEVIATIONS.md`. This file
     follows the brief. Merge the two names when P0-T32 lands.
+
+## P0-T15 Today on real data
+
+1. **Streams, not invalidate.** The plan allowed a refresh-on-write approach; the repository now has `watchDueOrOverdue`, `watchCompletedSince` and `watchHasAnyTask` (tests in `task_repository_test.dart`), and the screen is fully live.
+2. **Tombstone writes were invisible to live queries (bug fix in tf_data).** `TombstoneService._markOrCount` used `customUpdate(updates: {})`, so Drift never notified `watch()` queries after a soft delete. It now names the table. Without this a deleted task would stay on Today until restart.
+3. **Quick add creates a task due today**, not a bare inbox task: an undated task would never appear on Today, which reads as the add having failed. It has no project, so it still lands in the inbox.
+4. **"All done" definition.** All-done means at least one task due on or before today was completed since local midnight and nothing open remains. Otherwise tasks-exist-but-none-due is "nothing due", and no live task at all is "first use". Local midnight is built with `DateTime(y, m, d)` from the `todayProvider` date, so it is timezone-safe.
+5. **Loading** is a spinner in the body with the header and quick add already on screen (scaffold spec section 9); the canonical skeleton pattern (OVR 4.2) arrives with the Today visual pass. **Error** is plain text, a retry, and never the raw exception.
+6. **No priority label text** in rows, glyph only (shape carries the level) with a localised semantic label. Project is plain caption text, not a chip.
+7. **Shell tests** (`test/shell/app_shell_test.dart`) start on `/today` without a database override, so the real Today screen now shows its error state there. They pass; the shells lane should override `databaseProvider` with an in-memory database in `pumpApp` when convenient.
+8. **Date formats** come from ARB `DateTime` placeholders (`MMMMEEEEd`, `MMMd`), so they localise with the locale rather than a hand-rolled formatter.
