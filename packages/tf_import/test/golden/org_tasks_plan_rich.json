@@ -1,0 +1,736 @@
+{
+  "mappingVersion": 1,
+  "counters": {
+    "areas": {
+      "read": 2,
+      "mapped": 2,
+      "skippedInvalid": 0,
+      "skippedOrphans": 0,
+      "collapsedDuplicates": 0
+    },
+    "projects": {
+      "read": 3,
+      "mapped": 3,
+      "skippedInvalid": 0,
+      "skippedOrphans": 0,
+      "collapsedDuplicates": 0
+    },
+    "recurringTasks": {
+      "read": 3,
+      "mapped": 3,
+      "skippedInvalid": 0,
+      "skippedOrphans": 0,
+      "collapsedDuplicates": 0
+    },
+    "subtasks": {
+      "read": 3,
+      "mapped": 2,
+      "skippedInvalid": 0,
+      "skippedOrphans": 1,
+      "collapsedDuplicates": 0
+    },
+    "taskSchedule": {
+      "read": 3,
+      "mapped": 2,
+      "skippedInvalid": 0,
+      "skippedOrphans": 0,
+      "collapsedDuplicates": 1
+    },
+    "tasks": {
+      "read": 9,
+      "mapped": 8,
+      "skippedInvalid": 1,
+      "skippedOrphans": 0,
+      "collapsedDuplicates": 0
+    }
+  },
+  "extras": {
+    "derived.hostTasks": 3,
+    "derived.tags": 3,
+    "derived.taskTags": 5,
+    "gap.areas.description": 1,
+    "gap.projects.icon": 3,
+    "gap.projects.status.completed": 1,
+    "gap.projects.status.paused": 1,
+    "gap.recurringTasks.assignee": 3,
+    "gap.recurringTasks.autoAdvance": 1,
+    "gap.recurringTasks.category": 3,
+    "gap.recurringTasks.isActive": 1,
+    "gap.taskSchedule.overrideAssignee": 1,
+    "gap.tasks.assignee": 8,
+    "gap.tasks.blockedBy": 1,
+    "gap.tasks.category": 8,
+    "gap.tasks.color": 1,
+    "gap.tasks.coverEmoji": 1,
+    "gap.tasks.createdAt": 8,
+    "gap.tasks.isPinned": 1,
+    "gap.tasks.linkedGoalId": 1,
+    "gap.tasks.rating": 1,
+    "gap.tasks.reminderAt": 1,
+    "gap.tasks.scheduledFor.timeOfDay": 2,
+    "gap.tasks.sectionId": 1,
+    "gap.tasks.startDate": 1,
+    "gap.tasks.storyPoints": 1,
+    "gap.tasks.timeEstimate": 1,
+    "gap.tasks.timeLogged": 1,
+    "gap.tasks.voteCount": 1,
+    "gap.tasks.worldClockTz": 1,
+    "quirk.recurrence.inactiveRules": 1,
+    "quirk.tags.emptyDropped": 1,
+    "quirk.tags.repeatedOnTask": 1,
+    "quirk.tags.respelled": 2,
+    "quirk.tasks.completedAtFromUpdatedAt": 1
+  },
+  "warnings": [
+    {
+      "collection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000106",
+      "code": "unknown_status",
+      "message": "Status \"someday\" is not one of completed, in_progress, pending, on_hold, cancelled or not_started; the task is not imported."
+    },
+    {
+      "collection": "tasks",
+      "legacyId": "task-old-1",
+      "code": "orphan_project",
+      "message": "The task points at project \"00000000-0000-4000-8000-000000000999\", which is not in this import; it is imported without a project."
+    },
+    {
+      "collection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000103",
+      "code": "empty_tag",
+      "message": "The task has an empty tag, which is not imported."
+    },
+    {
+      "collection": "subtasks",
+      "legacyId": "00000000-0000-4000-8000-000000000223",
+      "code": "orphan_task",
+      "message": "The subtask belongs to task \"00000000-0000-4000-8000-000000000998\", which is not in this import (deleted, or skipped for an invalid field)."
+    },
+    {
+      "collection": "taskSchedule",
+      "legacyId": "00000000-0000-4000-8000-000000000211",
+      "code": "duplicate_occurrence",
+      "message": "Another schedule entry for the same recurring task and date (00000000-0000-4000-8000-000000000213) is newer; this one is merged into it."
+    }
+  ],
+  "rows": [
+    {
+      "table": "areas",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "legacyCollection": "areas",
+      "legacyId": "00000000-0000-4000-8000-000000000001",
+      "derived": false,
+      "contentHash": "a87f5a6f022e514e5ec164d8616031cec338be9c2315c30c9f16f128b7e8d1e9",
+      "values": {
+        "archived": false,
+        "colour": "#60a5fa",
+        "icon": null,
+        "legacyUpdatedAtMillis": 1792067400000,
+        "name": "Fixture Work",
+        "position": 0
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "areas",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "legacyCollection": "areas",
+      "legacyId": "00000000-0000-4000-8000-000000000002",
+      "derived": false,
+      "contentHash": "fad7045ef981fe8bf967377956eb29301a9bd6f4282bc2a317c3bae8cdc04724",
+      "values": {
+        "archived": false,
+        "colour": "#4ade80",
+        "icon": null,
+        "legacyUpdatedAtMillis": 1790841600000,
+        "name": "Fixture Home",
+        "position": 1
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "projects",
+      "id": "00000000-0000-4000-8000-000000000011",
+      "legacyCollection": "projects",
+      "legacyId": "00000000-0000-4000-8000-000000000011",
+      "derived": false,
+      "contentHash": "e416e4fe3cef0c9fb548287a4eef60148b54314e805c679c0082da3f3805d501",
+      "values": {
+        "archived": false,
+        "areaId": "00000000-0000-4000-8000-000000000001",
+        "colour": "#a855f7",
+        "description": "Active project",
+        "legacyUpdatedAtMillis": 1792067400000,
+        "name": "Fixture Project Alpha",
+        "position": 0
+      },
+      "dependsOn": [
+        "areas/00000000-0000-4000-8000-000000000001"
+      ]
+    },
+    {
+      "table": "projects",
+      "id": "00000000-0000-4000-8000-000000000012",
+      "legacyCollection": "projects",
+      "legacyId": "00000000-0000-4000-8000-000000000012",
+      "derived": false,
+      "contentHash": "477fbd47c7fed47003068a86e4cdec15b83ada1945be7abcf9a58af879582a4c",
+      "values": {
+        "archived": false,
+        "areaId": "00000000-0000-4000-8000-000000000002",
+        "colour": "#f87171",
+        "description": null,
+        "legacyUpdatedAtMillis": 1790841600000,
+        "name": "Fixture Project Beta",
+        "position": 0
+      },
+      "dependsOn": [
+        "areas/00000000-0000-4000-8000-000000000002"
+      ]
+    },
+    {
+      "table": "projects",
+      "id": "00000000-0000-4000-8000-000000000013",
+      "legacyCollection": "projects",
+      "legacyId": "00000000-0000-4000-8000-000000000013",
+      "derived": false,
+      "contentHash": "c047ce0c0f3dab5a11ede2109c65609f8d22d794543dc8ee42b13db40dc63500",
+      "values": {
+        "archived": true,
+        "areaId": null,
+        "colour": "#fbbf24",
+        "description": "No area",
+        "legacyUpdatedAtMillis": 1790841600000,
+        "name": "Fixture Project Gamma",
+        "position": 0
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "tasks",
+      "id": "00000000-0000-4000-8000-000000000101",
+      "legacyCollection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000101",
+      "derived": false,
+      "contentHash": "2a5fe9bb96e2dc5c5453914224637901a789d97721111bc16c38ca05c010c105",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-11-10",
+        "legacyUpdatedAtMillis": 1790931600000,
+        "notes": "Long description\n\nShort note",
+        "position": 0,
+        "priority": "very_high",
+        "projectId": "00000000-0000-4000-8000-000000000011",
+        "scheduledDate": "2026-11-03",
+        "status": "not_started",
+        "title": "Fixture task one"
+      },
+      "dependsOn": [
+        "projects/00000000-0000-4000-8000-000000000011"
+      ],
+      "meta": {
+        "legacyTaskNumber": 1
+      }
+    },
+    {
+      "table": "tasks",
+      "id": "00000000-0000-4000-8000-000000000102",
+      "legacyCollection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000102",
+      "derived": false,
+      "contentHash": "6209055678f2ba1845de9c8c9be5b6536e0a7be6c16736231fbbed4415c5dda3",
+      "values": {
+        "completedAt": 1792490400000,
+        "dueDate": "2026-11-10",
+        "legacyUpdatedAtMillis": 1792490400000,
+        "notes": null,
+        "position": 1,
+        "priority": "medium",
+        "projectId": "00000000-0000-4000-8000-000000000011",
+        "scheduledDate": null,
+        "status": "completed",
+        "title": "Fixture completed task"
+      },
+      "dependsOn": [
+        "projects/00000000-0000-4000-8000-000000000011"
+      ],
+      "meta": {
+        "legacyTaskNumber": 2
+      }
+    },
+    {
+      "table": "tasks",
+      "id": "00000000-0000-4000-8000-000000000103",
+      "legacyCollection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000103",
+      "derived": false,
+      "contentHash": "a47944d27575e9aa0f2e8802cc136a0c0e5005c94fa1e30c6a45e8da48831156",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-11-10",
+        "legacyUpdatedAtMillis": 1791104400000,
+        "notes": null,
+        "position": 0,
+        "priority": "low",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "not_started",
+        "title": "Fixture tag collisions"
+      },
+      "dependsOn": [],
+      "meta": {
+        "legacyTaskNumber": 3
+      }
+    },
+    {
+      "table": "tasks",
+      "id": "d46af0ec-f782-52ad-9ea1-b05a499ca7d1",
+      "legacyCollection": "tasks",
+      "legacyId": "task-old-1",
+      "derived": false,
+      "contentHash": "6e2c536c3cdd6bd33b0d635065bee5e870077a7aa3bf3bd7f455245aab6d42f6",
+      "values": {
+        "completedAt": null,
+        "dueDate": null,
+        "legacyUpdatedAtMillis": 1791190800000,
+        "notes": null,
+        "position": 1,
+        "priority": "medium",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "not_started",
+        "title": "Fixture legacy id and orphan project"
+      },
+      "dependsOn": [],
+      "meta": {
+        "legacyTaskNumber": 4
+      }
+    },
+    {
+      "table": "tasks",
+      "id": "00000000-0000-4000-8000-000000000105",
+      "legacyCollection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000105",
+      "derived": false,
+      "contentHash": "73bb560506038401069aece2dea17495387b64437a98716ce110c9eecf1ac284",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-11-10",
+        "legacyUpdatedAtMillis": 1791277200000,
+        "notes": null,
+        "position": 2,
+        "priority": "high",
+        "projectId": null,
+        "scheduledDate": "2026-11-04",
+        "status": "in_progress",
+        "title": "Fixture offset schedule"
+      },
+      "dependsOn": [],
+      "meta": {
+        "legacyTaskNumber": 5
+      }
+    },
+    {
+      "table": "tasks",
+      "id": "00000000-0000-4000-8000-000000000107",
+      "legacyCollection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000107",
+      "derived": false,
+      "contentHash": "f51273afb6f886d1958a4c63aa4291ee0685b850f2f0b7df1b60b6f03d4a5b2d",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-11-10",
+        "legacyUpdatedAtMillis": 1791450000000,
+        "notes": "Only a description",
+        "position": 3,
+        "priority": "very_low",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "on_hold",
+        "title": "Fixture description only"
+      },
+      "dependsOn": [],
+      "meta": {
+        "legacyTaskNumber": 7
+      }
+    },
+    {
+      "table": "tasks",
+      "id": "00000000-0000-4000-8000-000000000109",
+      "legacyCollection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000109",
+      "derived": false,
+      "contentHash": "1d040eaf2a48015da5c3958420d4339dd4ae410379081d85e91f4c3dcf1df1c2",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-12-01",
+        "legacyUpdatedAtMillis": 1791622800000,
+        "notes": null,
+        "position": 5,
+        "priority": "medium",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "pending",
+        "title": "Fixture pending"
+      },
+      "dependsOn": [],
+      "meta": {
+        "legacyTaskNumber": 9
+      }
+    },
+    {
+      "table": "tasks",
+      "id": "00000000-0000-4000-8000-000000000108",
+      "legacyCollection": "tasks",
+      "legacyId": "00000000-0000-4000-8000-000000000108",
+      "derived": false,
+      "contentHash": "b65d5ead601473d001ea1d0f0a56924ef4745a57d5c78fd609e761e80e9bcdd9",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-11-10",
+        "legacyUpdatedAtMillis": 1791536400000,
+        "notes": null,
+        "position": 4,
+        "priority": "medium",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "cancelled",
+        "title": "Fixture no number"
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "tasks",
+      "id": "13e736dc-8761-5ab5-a91f-265da2880421",
+      "legacyCollection": "recurringTasks.host",
+      "legacyId": "00000000-0000-4000-8000-000000000201",
+      "derived": true,
+      "contentHash": "c504caeece824b7679986461fce5a9ced133d8ba0de5322629f94d50f94ae0ea",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-10-04",
+        "legacyUpdatedAtMillis": 1790841600000,
+        "notes": null,
+        "position": 0,
+        "priority": "medium",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "not_started",
+        "title": "Fixture weekly review"
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "tasks",
+      "id": "102ceb67-c8d8-5ef7-a63a-37c06532eb7a",
+      "legacyCollection": "recurringTasks.host",
+      "legacyId": "00000000-0000-4000-8000-000000000202",
+      "derived": true,
+      "contentHash": "df7031e827fac0995f1231560382906a331908ffbac70e641047f96ae80ddd3f",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-10-31",
+        "legacyUpdatedAtMillis": 1790841600000,
+        "notes": null,
+        "position": 0,
+        "priority": "high",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "not_started",
+        "title": "Fixture month end"
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "tasks",
+      "id": "9fb4368d-d332-5c32-8e35-37dc8c317fd6",
+      "legacyCollection": "recurringTasks.host",
+      "legacyId": "00000000-0000-4000-8000-000000000203",
+      "derived": true,
+      "contentHash": "46a6e2c7ea528b5cedfbf6db11ec28c5ec956fdd77756bbb7def4339129ee729",
+      "values": {
+        "completedAt": null,
+        "dueDate": "2026-10-10",
+        "legacyUpdatedAtMillis": 1792067400000,
+        "notes": null,
+        "position": 0,
+        "priority": "low",
+        "projectId": null,
+        "scheduledDate": null,
+        "status": "on_hold",
+        "title": "Fixture paused custom"
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "tags",
+      "id": "40293516-e469-5a68-8392-41f09ad64f64",
+      "legacyCollection": "tags",
+      "legacyId": "work",
+      "derived": true,
+      "contentHash": "73425680765d375872f27dc0763d66e6114184da805df100d364521a07e94653",
+      "values": {
+        "colour": null,
+        "name": "Work"
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "tags",
+      "id": "a91737d9-70af-589a-be58-e9475b36df52",
+      "legacyCollection": "tags",
+      "legacyId": "urgent",
+      "derived": true,
+      "contentHash": "baf12d066bc8ddab345ac8f936ea25fac1edf34046faf473919c360f8df9c7af",
+      "values": {
+        "colour": null,
+        "name": "urgent"
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "tags",
+      "id": "cb768f31-03c1-526b-a213-2484254e4c28",
+      "legacyCollection": "tags",
+      "legacyId": "later",
+      "derived": true,
+      "contentHash": "df3da8009237fa032035e5a2b8908df3f3a99a4fb58cfcb5d2b6481ce469509b",
+      "values": {
+        "colour": null,
+        "name": "later"
+      },
+      "dependsOn": []
+    },
+    {
+      "table": "task_tags",
+      "id": "37d1cc67-ba97-5755-8f05-d5a06197eecb",
+      "legacyCollection": "taskTags",
+      "legacyId": "00000000-0000-4000-8000-000000000101|work",
+      "derived": true,
+      "contentHash": "d4294b9cc24a41843500bb3dacc91f598dda43a5e6794c9d437e7b98a48be348",
+      "values": {
+        "tagId": "40293516-e469-5a68-8392-41f09ad64f64",
+        "taskId": "00000000-0000-4000-8000-000000000101"
+      },
+      "dependsOn": [
+        "tasks/00000000-0000-4000-8000-000000000101",
+        "tags/40293516-e469-5a68-8392-41f09ad64f64"
+      ],
+      "meta": {
+        "tagKey": "work"
+      }
+    },
+    {
+      "table": "task_tags",
+      "id": "b50ec9a8-6571-5374-a0cd-52144400f624",
+      "legacyCollection": "taskTags",
+      "legacyId": "00000000-0000-4000-8000-000000000101|urgent",
+      "derived": true,
+      "contentHash": "97adcad429f8c9a38c1417fa664bb3a5191d914cae28bf92f3d8e31e4243e7ca",
+      "values": {
+        "tagId": "a91737d9-70af-589a-be58-e9475b36df52",
+        "taskId": "00000000-0000-4000-8000-000000000101"
+      },
+      "dependsOn": [
+        "tasks/00000000-0000-4000-8000-000000000101",
+        "tags/a91737d9-70af-589a-be58-e9475b36df52"
+      ],
+      "meta": {
+        "tagKey": "urgent"
+      }
+    },
+    {
+      "table": "task_tags",
+      "id": "7d13f0d2-7720-5e0e-84c8-89e079086cfb",
+      "legacyCollection": "taskTags",
+      "legacyId": "00000000-0000-4000-8000-000000000103|work",
+      "derived": true,
+      "contentHash": "2b327ef1bc6a157c706d80a01cc6d8e2f629a0a9fee8b94f2d34a7080e757563",
+      "values": {
+        "tagId": "40293516-e469-5a68-8392-41f09ad64f64",
+        "taskId": "00000000-0000-4000-8000-000000000103"
+      },
+      "dependsOn": [
+        "tasks/00000000-0000-4000-8000-000000000103",
+        "tags/40293516-e469-5a68-8392-41f09ad64f64"
+      ],
+      "meta": {
+        "tagKey": "work"
+      }
+    },
+    {
+      "table": "task_tags",
+      "id": "f5caff08-2a56-5f04-ad7f-ad4a80119181",
+      "legacyCollection": "taskTags",
+      "legacyId": "00000000-0000-4000-8000-000000000103|urgent",
+      "derived": true,
+      "contentHash": "a0fb62587b6edc734e8e93e72b3c51a9bbafcbb96262283cae946f1c8f92eb7e",
+      "values": {
+        "tagId": "a91737d9-70af-589a-be58-e9475b36df52",
+        "taskId": "00000000-0000-4000-8000-000000000103"
+      },
+      "dependsOn": [
+        "tasks/00000000-0000-4000-8000-000000000103",
+        "tags/a91737d9-70af-589a-be58-e9475b36df52"
+      ],
+      "meta": {
+        "tagKey": "urgent"
+      }
+    },
+    {
+      "table": "task_tags",
+      "id": "d8231e66-db3e-5184-8de5-c1630fcf7bd3",
+      "legacyCollection": "taskTags",
+      "legacyId": "00000000-0000-4000-8000-000000000108|later",
+      "derived": true,
+      "contentHash": "16bac547949b6219f45117f40afe20a72ef5aee4ff2477aba3db17abd786896e",
+      "values": {
+        "tagId": "cb768f31-03c1-526b-a213-2484254e4c28",
+        "taskId": "00000000-0000-4000-8000-000000000108"
+      },
+      "dependsOn": [
+        "tasks/00000000-0000-4000-8000-000000000108",
+        "tags/cb768f31-03c1-526b-a213-2484254e4c28"
+      ],
+      "meta": {
+        "tagKey": "later"
+      }
+    },
+    {
+      "table": "subtasks",
+      "id": "00000000-0000-4000-8000-000000000221",
+      "legacyCollection": "subtasks",
+      "legacyId": "00000000-0000-4000-8000-000000000221",
+      "derived": false,
+      "contentHash": "f0ff1e6e3f4cb9e388363dd9eb49f2b71c8a1260c25d21c8e267ad5961c043dc",
+      "values": {
+        "done": true,
+        "legacyUpdatedAtMillis": 1790841600000,
+        "position": 0,
+        "taskId": "00000000-0000-4000-8000-000000000101",
+        "title": "Fixture step A"
+      },
+      "dependsOn": [
+        "tasks/00000000-0000-4000-8000-000000000101"
+      ]
+    },
+    {
+      "table": "subtasks",
+      "id": "00000000-0000-4000-8000-000000000222",
+      "legacyCollection": "subtasks",
+      "legacyId": "00000000-0000-4000-8000-000000000222",
+      "derived": false,
+      "contentHash": "f9d22322664975b1be002aed56b69185949bf5f1b6c48846589ff1ee9ca6ecac",
+      "values": {
+        "done": false,
+        "legacyUpdatedAtMillis": 1790841600000,
+        "position": 1,
+        "taskId": "00000000-0000-4000-8000-000000000101",
+        "title": "Fixture step B"
+      },
+      "dependsOn": [
+        "tasks/00000000-0000-4000-8000-000000000101"
+      ]
+    },
+    {
+      "table": "recurrence_rules",
+      "id": "00000000-0000-4000-8000-000000000201",
+      "legacyCollection": "recurringTasks",
+      "legacyId": "00000000-0000-4000-8000-000000000201",
+      "derived": false,
+      "contentHash": "c504caeece824b7679986461fce5a9ced133d8ba0de5322629f94d50f94ae0ea",
+      "values": {
+        "endAfterOccurrences": null,
+        "endDate": null,
+        "frequency": "weekly",
+        "interval": 1,
+        "legacyUpdatedAtMillis": 1790841600000,
+        "startDate": "2026-10-04",
+        "taskId": "13e736dc-8761-5ab5-a91f-265da2880421"
+      },
+      "dependsOn": [
+        "tasks/13e736dc-8761-5ab5-a91f-265da2880421"
+      ]
+    },
+    {
+      "table": "recurrence_rules",
+      "id": "00000000-0000-4000-8000-000000000202",
+      "legacyCollection": "recurringTasks",
+      "legacyId": "00000000-0000-4000-8000-000000000202",
+      "derived": false,
+      "contentHash": "df7031e827fac0995f1231560382906a331908ffbac70e641047f96ae80ddd3f",
+      "values": {
+        "endAfterOccurrences": null,
+        "endDate": null,
+        "frequency": "last_day_of_month",
+        "interval": 1,
+        "legacyUpdatedAtMillis": 1790841600000,
+        "startDate": "2026-10-31",
+        "taskId": "102ceb67-c8d8-5ef7-a63a-37c06532eb7a"
+      },
+      "dependsOn": [
+        "tasks/102ceb67-c8d8-5ef7-a63a-37c06532eb7a"
+      ]
+    },
+    {
+      "table": "recurrence_rules",
+      "id": "00000000-0000-4000-8000-000000000203",
+      "legacyCollection": "recurringTasks",
+      "legacyId": "00000000-0000-4000-8000-000000000203",
+      "derived": false,
+      "contentHash": "46a6e2c7ea528b5cedfbf6db11ec28c5ec956fdd77756bbb7def4339129ee729",
+      "values": {
+        "endAfterOccurrences": null,
+        "endDate": null,
+        "frequency": "custom",
+        "interval": 3,
+        "legacyUpdatedAtMillis": 1792067400000,
+        "startDate": "2026-10-10",
+        "taskId": "9fb4368d-d332-5c32-8e35-37dc8c317fd6"
+      },
+      "dependsOn": [
+        "tasks/9fb4368d-d332-5c32-8e35-37dc8c317fd6"
+      ]
+    },
+    {
+      "table": "recurrence_overrides",
+      "id": "9b4be3d3-6271-50cd-9fdb-f9ec5ba05910",
+      "legacyCollection": "taskSchedule",
+      "legacyId": "00000000-0000-4000-8000-000000000213",
+      "derived": false,
+      "contentHash": "b77c7998ff6583cfdbbef44fd8543aa89192a781bb0197c570817a27c4b03ca4",
+      "values": {
+        "legacyUpdatedAtMillis": 1792067400000,
+        "notes": "dup",
+        "occurrenceDate": "2026-10-11",
+        "priority": null,
+        "rescheduledTo": null,
+        "ruleId": "00000000-0000-4000-8000-000000000201",
+        "status": "completed"
+      },
+      "dependsOn": [
+        "recurrence_rules/00000000-0000-4000-8000-000000000201"
+      ]
+    },
+    {
+      "table": "recurrence_overrides",
+      "id": "9db1317f-7599-5a91-8e50-d9d6b1521513",
+      "legacyCollection": "taskSchedule",
+      "legacyId": "00000000-0000-4000-8000-000000000212",
+      "derived": false,
+      "contentHash": "8a01bf13b640c2339fdf27ea1642c6029e537eb854c9f4c7ffae096a8d96f558",
+      "values": {
+        "legacyUpdatedAtMillis": 1792067400000,
+        "notes": "moved",
+        "occurrenceDate": "2026-10-18",
+        "priority": "high",
+        "rescheduledTo": "2026-10-19",
+        "ruleId": "00000000-0000-4000-8000-000000000201",
+        "status": "on_hold"
+      },
+      "dependsOn": [
+        "recurrence_rules/00000000-0000-4000-8000-000000000201"
+      ]
+    }
+  ]
+}

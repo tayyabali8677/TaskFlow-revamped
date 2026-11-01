@@ -44,3 +44,14 @@ them would be recorded here instead.
 
 Workflow note: the plan names `docs/handoff/P0-DEVIATIONS.md`; the master plan and
 this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
+
+## P0-T20 (mapping layer v1: organisation, tasks, tags, recurrence)
+
+| Plan said | Done instead | Why |
+|---|---|---|
+| Files under `lib/src/mapping/v1/` with `mapper_context.dart` etc. | `lib/src/mapping/org_tasks/` plus one shared `mapping/mapping_core.dart` (`PlannedRow`, `MapperContext`, `MappingResult`, `contentHashOf`, `mappingVersion`) | T21 (habits, finance) runs in parallel in the same package; separate directories avoid conflicts. The coordinator may move files into `v1/`. |
+| `task_tags` id is a v7 the first time, ledger-keyed | Deterministic v5 `derivedLegacyId('taskTag', [taskId, tagId])` | A random id differs per device, which breaks 2.E and T22 acceptance 8 (identical ids on two devices). |
+| One `PlannedRow` per source record | Source records that collapse (duplicate schedule entries) produce one row for the winner and a `collapsedDuplicates` count for the rest | The destination key is the natural key; the losers have no row to carry a ledger entry. |
+| Orphan policy left open | Task with unknown project and project with unknown area are imported unlinked, with a warning; subtasks and schedule entries with a missing parent are skipped as `skippedOrphans` | Plan 2.C row 5 and the T20 acceptance list; counters follow 2.F. |
+| Unknown task `status` skipped | Same. Unknown `priority` is NOT skipped but defaulted to `medium` with a warning | See DECISIONS T20. Plan names only status. |
+| `scheduledFor`: date part as written | Same; the time of day is dropped and counted (`gap.tasks.scheduledFor.timeOfDay`) | No column for it. |
