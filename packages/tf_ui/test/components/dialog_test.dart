@@ -598,6 +598,84 @@ void main() {
     });
   });
 
+  group('focus return, extra cases', () {
+    testWidgets('a click on the trigger is enough: focus comes back to it', (
+      tester,
+    ) async {
+      await tester
+          .pumpWidget(tfHarness(const TriggerHost(onOpen: _destructive)));
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(buttonFocus(tester).hasPrimaryFocus, isTrue);
+      // And Tab continues from the trigger, not from the top of the page.
+    });
+
+    testWidgets('a click does not draw the focus ring until a key is pressed', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        tfHarness(
+          TfButton.primary(label: 'Go', onPressed: () {}),
+        ),
+      );
+      await tester.tap(find.text('Go'));
+      await tester.pumpAndSettle();
+      expect(buttonFocus(tester).hasPrimaryFocus, isTrue);
+      BoxDecoration deco() => tester
+          .widget<AnimatedContainer>(
+            find.descendant(
+              of: find.byType(TfButton),
+              matching: find.byType(AnimatedContainer),
+            ),
+          )
+          .decoration! as BoxDecoration;
+      expect(deco().boxShadow, isNull);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pump();
+      expect(deco().boxShadow, isNotNull);
+    });
+
+    testWidgets(
+        'if the trigger was rebuilt meanwhile, focus lands in its scope', (
+      tester,
+    ) async {
+      final swap = ValueNotifier<int>(0);
+      await tester.pumpWidget(
+        tfHarness(
+          ValueListenableBuilder<int>(
+            valueListenable: swap,
+            builder: (context, n, _) => Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Builder(
+                  builder: (context) => TfButton.secondary(
+                    key: ValueKey<int>(n),
+                    label: 'Open',
+                    onPressed: () {
+                      _destructive(context);
+                      // The trigger is replaced (new key, new focus node)
+                      // while the dialog is open.
+                      swap.value++;
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await openFromKeyboard(tester);
+      expect(find.byType(TfDialog), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(TfDialog), findsNothing);
+      expect(FocusManager.instance.primaryFocus, isNotNull);
+      expect(focusedButtonLabel(), 'Open', reason: 'the replacement trigger');
+    });
+  });
+
   group('TfDialog states', () {
     testWidgets('error line, busy bar and scrolling content', (tester) async {
       setView(tester, const Size(360, 400));

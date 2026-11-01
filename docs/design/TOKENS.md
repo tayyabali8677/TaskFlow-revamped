@@ -514,6 +514,7 @@ Arrows are used deliberately: direction survives greyscale, low vision and colou
 | Close | `close` |
 | Back | `arrow_back` |
 | Expand | `expand_more` |
+| Submenu indicator | `chevron_right` |
 | Undo | `undo` |
 | Collapse sidebar | `keyboard_double_arrow_left` |
 | Expand sidebar | `keyboard_double_arrow_right` |

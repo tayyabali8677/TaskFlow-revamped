@@ -4,7 +4,8 @@
 /// [TfToastController.maxVisible] (three) toasts are on screen. The newest sits
 /// nearest the screen edge and older ones are pushed away from it. A fourth
 /// toast waits in a first-in-first-out queue and appears when one leaves.
-/// Hovering or focusing a toast pauses its timer.
+/// Hovering or focusing a toast holds its timer; it restarts only when both
+/// the pointer and focus have left.
 ///
 /// **Never over its subject:** a toast may carry the [GlobalKey] of the thing
 /// it describes; the host measures it and moves the stack to the opposite edge
@@ -14,8 +15,8 @@
 /// F6 (handled by [TfOverlayScope]) to move focus into the toast stack, and
 /// Escape to give focus back to where it was.
 ///
-/// Every toast is a live region, so a screen reader announces it without
-/// moving focus. A toast with an action (undo) stays up longer, because
+/// A toast is announced without moving focus: info, success and warning are
+/// polite live regions, an error is announced assertively. A toast with an action (undo) stays up longer, because
 /// reaching it takes time.
 library;
 
@@ -23,6 +24,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show Assertiveness, SemanticsService;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -105,6 +107,8 @@ final class TfToastEntry {
   _EntryState _state = _EntryState.queued;
   Timer? _timer;
   Duration _duration = Duration.zero;
+  bool _hovered = false;
+  bool _focused = false;
 
   bool get isExiting => _state == _EntryState.exiting;
 }
@@ -167,20 +171,32 @@ final class TfToastController extends ChangeNotifier {
     e._timer = Timer(e._duration, () => dismiss(e.id));
   }
 
-  /// Stops [id]'s countdown (pointer or focus is on it). It restarts in full
-  /// when [resume] is called, so reading never races the timer.
-  void pause(int id) {
+  /// The pointer entered or left [id]. The countdown holds while the pointer
+  /// or keyboard focus is on the toast and restarts in full once both are
+  /// gone, so reading never races the timer.
+  void setHovered(int id, {required bool hovered}) {
     final e = _find(id);
-    e?._timer?.cancel();
-    e?._timer = null;
+    if (e == null) return;
+    e._hovered = hovered;
+    _syncTimer(e);
   }
 
-  void resume(int id) {
+  /// Keyboard focus entered or left [id]. See [setHovered].
+  void setFocused(int id, {required bool focused}) {
     final e = _find(id);
-    if (e == null || e._state != _EntryState.visible || e.data.persistent) {
-      return;
+    if (e == null) return;
+    e._focused = focused;
+    _syncTimer(e);
+  }
+
+  void _syncTimer(TfToastEntry e) {
+    if (e._state != _EntryState.visible || e.data.persistent) return;
+    if (e._hovered || e._focused) {
+      e._timer?.cancel();
+      e._timer = null;
+    } else if (e._timer == null) {
+      _arm(e);
     }
-    if (e._timer == null) _arm(e);
   }
 
   TfToastEntry? _find(int id) {
@@ -424,6 +440,15 @@ final class _ToastTileState extends State<_ToastTile>
     if (!_started) {
       _started = true;
       _anim!.forward();
+      if (_data.kind == TfToastKind.error) {
+        // An error interrupts; everything else is a polite live region.
+        SemanticsService.sendAnnouncement(
+          View.of(context),
+          _data.message,
+          Directionality.of(context),
+          assertiveness: Assertiveness.assertive,
+        );
+      }
     }
   }
 
@@ -581,14 +606,17 @@ final class _ToastTileState extends State<_ToastTile>
         child: Focus(
           canRequestFocus: false,
           skipTraversal: true,
-          onFocusChange: (focused) => focused
-              ? widget.controller.pause(widget.entry.id)
-              : widget.controller.resume(widget.entry.id),
+          onFocusChange: (focused) =>
+              widget.controller.setFocused(widget.entry.id, focused: focused),
           child: MouseRegion(
-            onEnter: (_) => widget.controller.pause(widget.entry.id),
-            onExit: (_) => widget.controller.resume(widget.entry.id),
+            onEnter: (_) =>
+                widget.controller.setHovered(widget.entry.id, hovered: true),
+            onExit: (_) =>
+                widget.controller.setHovered(widget.entry.id, hovered: false),
             child: Semantics(
-              liveRegion: true,
+              // Errors are announced assertively (below) instead of as a
+              // polite live region, so they are not read twice.
+              liveRegion: _data.kind != TfToastKind.error,
               container: true,
               child: body,
             ),

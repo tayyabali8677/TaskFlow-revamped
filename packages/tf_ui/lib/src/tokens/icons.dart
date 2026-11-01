@@ -62,6 +62,9 @@ abstract final class TfIcons {
   static const IconData search = Symbols.search;
   static const IconData more = Symbols.more_horiz;
 
+  /// §18.5, submenu indicator (added with the menu component, P1-T06).
+  static const IconData chevronRight = Symbols.chevron_right;
+
   /// §18.5, sidebar collapse and expand.
   static const IconData collapseSidebar = Symbols.keyboard_double_arrow_left;
   static const IconData expandSidebar = Symbols.keyboard_double_arrow_right;

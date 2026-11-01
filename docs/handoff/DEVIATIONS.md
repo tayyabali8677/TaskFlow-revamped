@@ -239,7 +239,7 @@ Open items found while building T22:
 
 1. **Scrim colour added** (`TfColorSet.scrim`): navy 40% light, near-black 60% dark. TOKENS has none. Decorative, no text on it, so no contrast pair; the new text/icon pairs on soft fills, error card and progress bar are in `tool/verify_tokens.py`.
 2. **`TfButton` and `TfInteractive` gained `autofocus`** (additive) so a dialog can focus its safe default (Cancel on destructive, Confirm otherwise).
-3. **Submenus drill in place** (a back row on top) instead of opening a second popover: works identically in a popover and a sheet. Uses `chevron_right`, which is not in TOKENS 18.5 (that file is frozen); add the row there when it is next revised.
+3. **Submenus drill in place** (a back row on top) instead of opening a second popover: works identically in a popover and a sheet. Uses `chevron_right`, now registered in TOKENS 18.5 (additive row) and as `TfIcons.chevronRight`.
 4. **Empty and error glyphs reuse 18.5 icons** (`inbox`, `search`, `check_circle`, `settings`, `info`, `error`); no new concepts.
 5. **Toasts cannot be reached by Tab** (they sit outside every route focus scope). F6 moves focus into the stack, Escape returns it (`TfOverlayScope`). Hover or focus pauses the timer; leaving restarts the full duration.
 6. **Shimmer is an opacity pulse**, not a gradient sweep (convention: no gradients). Static under reduced motion. Looping animations never settle, so tests pump fixed durations or pass `animate: false`.
@@ -255,3 +255,4 @@ Open items found while building T22:
 | T01 | `legacy_id` | Skipped | See DECISIONS T01-1. |
 | T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
 | T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |
+11. **A click now takes focus** (`TfInteractive`), without drawing the ring until the first key, so an overlay opened by pointer returns focus to its trigger and Tab continues from it. `TfButton` is now `minHeight 40` with vertical padding (grows when a label wraps at large text) instead of a fixed 40; chips likewise. `tfPushOverlay` falls back to the opener's focus scope if the trigger node was disposed. Toast hover and focus are tracked separately; errors announce assertively.

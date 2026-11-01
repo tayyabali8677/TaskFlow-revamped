@@ -66,7 +66,9 @@ error slot that reserves its height so an error never shifts the layout).
 | `TfErrorState.field / component / screen` (never raw exception text) | `components/error_state.dart` |
 | `TfSkeleton`, `TfSkeletonList`, `TfSkeletonLines`, `TfLoadingValue`, `TfProgressBar` | `components/skeleton.dart` |
 
-Mount `TfOverlayScope` once in `MaterialApp.builder`. To look at a component,
+Toasts sit outside every route's focus scope, so Tab cannot reach them: press
+F6 to move keyboard focus into the toast stack and Escape to give it back
+(announcements stay quiet; they do not say "press F6"). Mount `TfOverlayScope` once in `MaterialApp.builder`. To look at a component,
 `test/support/render_png.dart` renders it to a PNG under `TF_RENDER_DIR`
 (`test/render/render_overlays_test.dart`; nothing is written when the variable
 is unset). Call `loadTfFonts()` from `setUpAll`.

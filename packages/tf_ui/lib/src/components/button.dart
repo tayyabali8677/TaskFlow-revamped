@@ -158,11 +158,19 @@ final class TfButtonState extends State<TfButton> {
           cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
           builder: (context, state) {
             final palette = _colorsFor(tokens, state);
-            return AnimatedContainer(
+            // IntrinsicHeight: a Container with an alignment fills any height
+            // it is offered; this keeps it at its own (min 40) height.
+            return IntrinsicHeight(
+                child: AnimatedContainer(
               duration: motion.fast,
               curve: motion.standard,
-              height: TfSize.l,
-              padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
+              // 40 at normal text; grows with the label when it wraps at
+              // large text, so a second line never paints outside the pill.
+              constraints: const BoxConstraints(minHeight: TfSize.l),
+              padding: const EdgeInsets.symmetric(
+                horizontal: TfSpacing.s5,
+                vertical: TfSpacing.s3,
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: palette.fill,
@@ -179,7 +187,7 @@ final class TfButtonState extends State<TfButton> {
                     .labelMedium
                     ?.copyWith(color: palette.label),
               ),
-            );
+            ));
           },
         ),
       ),

@@ -486,8 +486,8 @@ final class _TypedConfirmState extends State<_TypedConfirm> {
 
 enum TfUnsavedChoice { discard, cancel, save }
 
-/// O-04. Escape, back and the scrim all mean [TfUnsavedChoice.cancel]: keep
-/// editing. Pass a null [saveLabel] for a form that cannot save from here.
+/// O-04. Escape and back mean [TfUnsavedChoice.cancel]: keep editing. A scrim
+/// tap does nothing (explicit action only, 03 section 1). Pass a null [saveLabel] for a form that cannot save from here.
 Future<TfUnsavedChoice> showTfUnsavedChangesDialog(
   BuildContext context, {
   required String title,

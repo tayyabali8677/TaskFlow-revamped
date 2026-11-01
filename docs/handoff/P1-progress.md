@@ -66,3 +66,5 @@ How the other tasks consume it:
 
 Not done / for the schema lane: `ReminderSpec` and `TaskSnapshot` are my
 guesses at the T01 row shapes; adjust the mapper, not the planner, if T01 differs.
+
+Note (T06 audit): F6 moves keyboard focus into the toast region, Escape returns it; toasts are not in Tab order. Error toasts announce assertively, others politely.

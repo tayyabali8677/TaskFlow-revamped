@@ -54,6 +54,7 @@ Future<T?> tfPushOverlay<T>(
 }) async {
   final nav = Navigator.of(context, rootNavigator: true);
   final prior = returnFocusTo ?? FocusManager.instance.primaryFocus;
+  final priorScope = FocusScope.of(context);
   _ModalQueue? queue;
   if (modal) {
     queue = _queues[nav] ??= _ModalQueue();
@@ -78,24 +79,52 @@ Future<T?> tfPushOverlay<T>(
         queue.busy = false;
       }
     }
-    if (queue == null || !queue.busy) _restoreFocus(prior);
+    if (queue == null || !queue.busy) _restoreFocus(prior, priorScope);
   }
   return result;
 }
 
-void _restoreFocus(FocusNode? node) {
-  if (node == null) return;
+/// Puts focus back on [node]. If that node was disposed or rebuilt while the
+/// overlay was open (a list row re-keyed, a trigger swapped), falls back to
+/// the first focusable control of [scope], the focus scope the overlay was
+/// opened from, so a keyboard user is never dropped on nothing.
+void _restoreFocus(FocusNode? node, FocusScopeNode scope) {
+  bool attempt() {
+    final context = node?.context;
+    if (node != null &&
+        context != null &&
+        context.mounted &&
+        node.canRequestFocus) {
+      node.requestFocus();
+      return true;
+    }
+    return false;
+  }
+
+  void fallback() {
+    if (scope.context?.mounted != true) return;
+    final current = FocusManager.instance.primaryFocus;
+    // A real control inside the scope already has focus: leave it.
+    if (current != null &&
+        current is! FocusScopeNode &&
+        scope.descendants.contains(current)) {
+      return;
+    }
+    final ctx = scope.context!;
+    final first = FocusTraversalGroup.of(ctx).findFirstFocus(scope);
+    if (first != null && first != scope) {
+      first.requestFocus();
+    } else {
+      scope.requestFocus();
+    }
+  }
+
   // Straight away, so code that runs next (a menu item opening a dialog) sees
   // the trigger as the focused control, and once more after the frame in case
   // the route underneath was not yet accepting focus.
-  if (node.context?.mounted ?? false) {
-    if (node.canRequestFocus) node.requestFocus();
-  }
+  final restored = attempt();
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    final context = node.context;
-    if (context != null && context.mounted && node.canRequestFocus) {
-      node.requestFocus();
-    }
+    if (!attempt() && !restored) fallback();
   });
   WidgetsBinding.instance.scheduleFrame();
 }

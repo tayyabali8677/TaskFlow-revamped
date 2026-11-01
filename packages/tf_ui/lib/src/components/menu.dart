@@ -567,7 +567,7 @@ final class _MenuRow extends StatelessWidget {
               ],
               if (hasSubmenu) ...[
                 const SizedBox(width: TfSpacing.s3),
-                Icon(Symbols.chevron_right, size: TfIcons.dense, color: tone),
+                Icon(TfIcons.chevronRight, size: TfIcons.dense, color: tone),
               ],
             ],
           ),

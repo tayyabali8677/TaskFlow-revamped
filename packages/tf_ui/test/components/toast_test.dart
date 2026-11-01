@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show LogicalKeyboardKey;
+import 'package:flutter/services.dart' show LogicalKeyboardKey, SystemChannels;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -267,6 +267,76 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
       expect(undone, 1);
+    });
+
+    testWidgets('hover and focus hold the timer separately', (tester) async {
+      final overlays = await _pump(
+        tester,
+        body: TriggerHost(onOpen: (_) async {}),
+      );
+      buttonFocus(tester).requestFocus();
+      await tester.pump();
+      overlays.showToast(_toast('Held', action: 'Undo', onAction: () {}));
+      await tester.pumpAndSettle(const Duration(milliseconds: 50));
+      await tester.sendKeyEvent(LogicalKeyboardKey.f6);
+      await tester.pump();
+      expect(focusedButtonLabel(), 'Undo');
+      final g = await hover(tester, find.text('Held'));
+      await g.moveTo(const Offset(1, 1));
+      // The pointer left but Undo still has focus: the toast stays.
+      await tester.pump(const Duration(seconds: 20));
+      expect(find.text('Held'), findsOneWidget);
+      // Focus leaves too: it goes after the full duration.
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump(const Duration(seconds: 9));
+      await tester.pumpAndSettle();
+      expect(find.text('Held'), findsNothing);
+    });
+
+    testWidgets('errors announce assertively; others are polite live regions', (
+      tester,
+    ) async {
+      final sent = <Object?>[];
+      tester.binding.defaultBinaryMessenger
+          .setMockDecodedMessageHandler<dynamic>(
+        SystemChannels.accessibility,
+        (m) async {
+          sent.add(m);
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger
+            .setMockDecodedMessageHandler<dynamic>(
+          SystemChannels.accessibility,
+          null,
+        ),
+      );
+      final overlays = await _pump(tester);
+      bool live(String text) => find
+          .ancestor(
+            of: find.text(text),
+            matching: find.byWidgetPredicate(
+              (w) => w is Semantics && w.properties.liveRegion == true,
+            ),
+          )
+          .evaluate()
+          .isNotEmpty;
+      overlays.showToast(
+          _toast('Saved', kind: TfToastKind.success, persistent: true));
+      overlays.showToast(
+          _toast('Disk full', kind: TfToastKind.error, persistent: true));
+      await tester.pumpAndSettle();
+      expect(live('Saved'), isTrue);
+      expect(live('Disk full'), isFalse);
+      final announces = sent
+          .whereType<Map<Object?, Object?>>()
+          .where((m) => m['type'] == 'announce')
+          .toList();
+      expect(announces, hasLength(1));
+      final data = announces.single['data']! as Map<Object?, Object?>;
+      expect(data['message'], 'Disk full');
+      expect(data['assertiveness'], Assertiveness.assertive.index);
     });
 
     for (final entry in tfBrightnesses.entries) {
