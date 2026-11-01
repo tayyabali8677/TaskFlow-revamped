@@ -209,12 +209,12 @@ LocalDate? _date(
   return date;
 }
 
-/// `scheduledFor` -> `scheduledDate`: the date part as written, no zone
-/// conversion (see `legacy_time.dart`). The time of day has no column.
+/// `scheduledFor` -> `scheduledDate`: the date in the legacy zone (see
+/// `legacy_time.dart`). The time of day has no column.
 LocalDate? _scheduled(MapperContext ctx, LegacyTask t) {
   final text = t.scheduledFor;
   if (nonBlank(text) == null) return null;
-  final date = legacyDatePart(text);
+  final date = legacyDateInZone(text, legacyLocation(ctx.legacyZone));
   if (date == null) {
     ctx.warn(
       'tasks',

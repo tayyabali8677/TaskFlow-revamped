@@ -95,4 +95,48 @@ void main() {
       expect(legacyHasTimePart('2026-11-10T09:00:00Z'), isTrue);
     });
   });
+
+  group('legacyDateInZone', () {
+    final karachi = legacyLocation('Asia/Karachi');
+    final shanghai = legacyLocation('Asia/Shanghai');
+
+    test('Karachi (UTC+5): 00:00-04:59 local is the previous UTC day', () {
+      // 04:59 local on the 4th = 23:59Z on the 3rd.
+      expect(legacyDateInZone('2026-11-03T23:59:00.000Z', karachi),
+          LocalDate(2026, 11, 4));
+      // 05:00 local = 00:00Z on the 4th.
+      expect(legacyDateInZone('2026-11-04T00:00:00.000Z', karachi),
+          LocalDate(2026, 11, 4));
+      // 18:59Z = 23:59 local, still the 3rd; 19:00Z = 00:00 on the 4th.
+      expect(legacyDateInZone('2026-11-03T18:59:00.000Z', karachi),
+          LocalDate(2026, 11, 3));
+      expect(legacyDateInZone('2026-11-03T19:00:00.000Z', karachi),
+          LocalDate(2026, 11, 4));
+    });
+
+    test('Shanghai (UTC+8): 06:00 local is the previous UTC day', () {
+      expect(legacyDateInZone('2026-11-03T22:00:00.000Z', shanghai),
+          LocalDate(2026, 11, 4));
+      expect(legacyDateInZone('2026-11-04T07:59:00.000Z', shanghai),
+          LocalDate(2026, 11, 4));
+      expect(legacyDateInZone('2026-11-04T16:00:00.000Z', shanghai),
+          LocalDate(2026, 11, 5));
+    });
+
+    test('an explicit offset is converted too', () {
+      expect(legacyDateInZone('2026-11-04T23:30:00-08:00', karachi),
+          LocalDate(2026, 11, 5));
+    });
+
+    test('no offset stays as written; plain dates unchanged', () {
+      expect(legacyDateInZone('2026-11-04T01:00:00', karachi),
+          LocalDate(2026, 11, 4));
+      expect(legacyDateInZone('2026-11-04', shanghai), LocalDate(2026, 11, 4));
+      expect(legacyDateInZone('nope', shanghai), isNull);
+    });
+
+    test('an unknown zone name is an error at setup, not per record', () {
+      expect(() => legacyLocation('Mars/Olympus'), throwsArgumentError);
+    });
+  });
 }

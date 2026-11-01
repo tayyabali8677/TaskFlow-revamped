@@ -144,6 +144,7 @@ RecurrencePlan mapRecurrence(
         derivedLegacyId('recurringTask', [escapeIdPart(r.id)]).toString();
 
     ctx.count('derived.hostTasks');
+    ctx.count('quirk.recurrence.hostDueDateOmitted');
     hostRows.add(
       PlannedRow(
         table: tasksTable,
@@ -158,7 +159,9 @@ RecurrencePlan mapRecurrence(
           'notes': null,
           'status': active ? TaskStatus.notStarted : TaskStatus.onHold,
           'priority': priority,
-          'dueDate': c.start,
+          // The old app never listed templates as tasks; a due date would make
+          // the host look overdue. See DECISIONS (is_template, P1).
+          'dueDate': null,
           'scheduledDate': null,
           'completedAt': null,
           'position': 0,

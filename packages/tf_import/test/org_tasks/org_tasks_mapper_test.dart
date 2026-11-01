@@ -254,6 +254,7 @@ void main() {
     test('scheduledFor keeps the date as written; the time of day is a gap',
         () {
       final offset = row(rich, 'tasks', '00000000-0000-4000-8000-000000000105');
+      // 18:00 at +05:00 is 18:00 in Karachi, the default zone.
       expect(offset.values['scheduledDate'], LocalDate(2026, 11, 4));
       expect(rich.extras['gap.tasks.scheduledFor.timeOfDay'], 2);
       final r = mapOrganisationAndTasks(only({
@@ -535,7 +536,7 @@ void main() {
       expect(host.values['title'], 'Fixture weekly review');
       expect(host.values['status'], TaskStatus.notStarted);
       expect(host.values['priority'], Priority.medium);
-      expect(host.values['dueDate'], LocalDate(2026, 10, 4));
+      expect(host.values['dueDate'], isNull);
       expect(host.values['projectId'], isNull);
       expect(rule.values['frequency'], Frequency.weekly);
       expect(rule.values['startDate'], LocalDate(2026, 10, 4));
@@ -827,12 +828,58 @@ void main() {
         ],
       }));
       expect(row(r, 'tasks', 'z').values['completedAt'], 1792567800000);
+      // 23:30 at -08:00 is 12:30 on the 21st in Karachi.
       expect(row(r, 'tasks', 'z').values['scheduledDate'],
-          LocalDate(2026, 10, 20));
+          LocalDate(2026, 10, 21));
       expect(row(r, 'tasks', 'plus5').values['completedAt'], 1792440000000);
       expect(row(r, 'tasks', 'plus5').values['scheduledDate'],
           LocalDate(2026, 10, 20));
       expect(row(r, 'tasks', 'naive').values['completedAt'], 1792490400000);
+    });
+  });
+
+  group('scheduledFor zone (legacyZone)', () {
+    MappingResult run(String zone, String when) => mapOrganisationAndTasks(
+          only({
+            'tasks': [
+              task('t', {'scheduledFor': when})
+            ],
+          }),
+          legacyZone: zone,
+        );
+
+    test('default zone is Asia/Karachi', () {
+      final r = mapOrganisationAndTasks(only({
+        'tasks': [
+          task('t', {'scheduledFor': '2026-11-03T23:00:00.000Z'})
+        ],
+      }));
+      expect(
+          row(r, 'tasks', 't').values['scheduledDate'], LocalDate(2026, 11, 4));
+    });
+
+    test('Karachi and Shanghai boundary hours', () {
+      expect(
+          row(run('Asia/Karachi', '2026-11-03T19:00:00.000Z'), 'tasks', 't')
+              .values['scheduledDate'],
+          LocalDate(2026, 11, 4));
+      expect(
+          row(run('Asia/Shanghai', '2026-11-03T16:00:00.000Z'), 'tasks', 't')
+              .values['scheduledDate'],
+          LocalDate(2026, 11, 4));
+      expect(
+          row(run('Asia/Shanghai', '2026-11-03T15:59:00.000Z'), 'tasks', 't')
+              .values['scheduledDate'],
+          LocalDate(2026, 11, 3));
+    });
+  });
+
+  group('recurring template hosts', () {
+    test('have no due date, so they never look overdue; counted', () {
+      final host = rich.rows
+          .firstWhere((r) => r.legacyCollection == 'recurringTasks.host');
+      expect(host.values['dueDate'], isNull);
+      expect(rich.extras['quirk.recurrence.hostDueDateOmitted'], 3);
     });
   });
 }

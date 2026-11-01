@@ -19,8 +19,11 @@ import 'tasks_mapper.dart';
 /// [MappingResult.rows] come in dependency order, so a runner can apply them
 /// as listed: areas, projects, tasks (in task-number allocation order), host
 /// tasks, tags, task-tag links, subtasks, recurrence rules, overrides.
-MappingResult mapOrganisationAndTasks(LegacyDataset data) {
-  final ctx = MapperContext();
+MappingResult mapOrganisationAndTasks(
+  LegacyDataset data, {
+  String legacyZone = 'Asia/Karachi',
+}) {
+  final ctx = MapperContext(legacyZone: legacyZone);
 
   final org = mapAreasAndProjects(ctx, data.areas, data.projects);
   final tasks = mapTasks(ctx, data.tasks, org.projectIds);

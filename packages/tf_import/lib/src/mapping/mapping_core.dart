@@ -168,6 +168,12 @@ final class CollectionCounters {
 
 /// Collects the warnings and counters of one mapping run.
 final class MapperContext {
+  MapperContext({this.legacyZone = 'Asia/Karachi'});
+
+  /// IANA zone the old app's owner lived in. Used to turn `scheduledFor`
+  /// instants back into the calendar day the owner saw.
+  final String legacyZone;
+
   final List<MappingWarning> warnings = [];
   final Map<String, CollectionCounters> counters = {};
 

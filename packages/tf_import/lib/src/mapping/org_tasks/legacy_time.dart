@@ -11,11 +11,14 @@
 /// * A datetime with NO offset is read as UTC, never as the machine's local
 ///   time. The importer must give the same answer on every device and in every
 ///   test zone (two devices importing one file must produce identical rows).
-/// * `scheduledFor` becomes `scheduledDate` by taking the date part AS WRITTEN,
-///   with no conversion ([legacyDatePart]). The old app's own day filters do
-///   the same (`scheduledFor.startsWith(date)`), so the day an item appeared
-///   under in the old app is the day it lands on here. The time of day has no
-///   column and is dropped (counted in the report).
+/// * `scheduledFor` becomes `scheduledDate` in the owner's zone. The old UI
+///   builds a Date from a LOCAL wall-clock slot and stores `toISOString()`, so
+///   the stored `Z` instant is the slot in UTC, and its UTC date part is wrong
+///   for any zone far enough from UTC (at UTC+8, 06:00 local is the previous
+///   UTC day). [legacyDateInZone] converts the instant to the legacy zone
+///   (default `Asia/Karachi`, `MapperContext.legacyZone`) before taking the
+///   date. A string with no offset carries no instant and stays date-as-written.
+///   The time of day has no column and is dropped (counted in the report).
 /// * Epoch millis (`updatedAt` for the display-only `updated_at`, and the
 ///   `completedAt` quirk) come from [parseLegacyInstantMillis].
 /// * **HLC is never derived from a legacy time.** A hybrid clock must be
@@ -26,6 +29,8 @@
 library;
 
 import 'package:tf_domain/tf_domain.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
 
 // date, optional time (hh:mm[:ss[.fff...]]), optional zone.
 final RegExp _datetime = RegExp(
@@ -92,4 +97,32 @@ RegExpMatch? _match(String? text) {
   final t = text.trim();
   if (t.isEmpty) return null;
   return _datetime.firstMatch(t);
+}
+
+bool _tzReady = false;
+
+/// The IANA zone [name]; throws [ArgumentError] when it is unknown.
+tz.Location legacyLocation(String name) {
+  if (!_tzReady) {
+    tzdata.initializeTimeZones();
+    _tzReady = true;
+  }
+  try {
+    return tz.getLocation(name);
+  } on tz.LocationNotFoundException {
+    throw ArgumentError.value(name, 'legacyZone', 'unknown IANA time zone');
+  }
+}
+
+/// The calendar date of [text] as seen in [zone]. A string with a `Z` or an
+/// offset is an instant and is converted; a plain date, or a datetime with no
+/// offset, is returned as written.
+LocalDate? legacyDateInZone(String? text, tz.Location zone) {
+  final m = _match(text);
+  if (m == null) return null;
+  if (m.group(6) == null) return LocalDate.tryParse(m.group(1)!);
+  final millis = parseLegacyInstantMillis(text);
+  if (millis == null) return null;
+  final local = tz.TZDateTime.fromMillisecondsSinceEpoch(zone, millis);
+  return LocalDate(local.year, local.month, local.day);
 }

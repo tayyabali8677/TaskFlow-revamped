@@ -75,6 +75,7 @@
     "gap.tasks.timeLogged": 1,
     "gap.tasks.voteCount": 1,
     "gap.tasks.worldClockTz": 1,
+    "quirk.recurrence.hostDueDateOmitted": 3,
     "quirk.recurrence.inactiveRules": 1,
     "quirk.tags.emptyDropped": 1,
     "quirk.tags.repeatedOnTask": 1,
@@ -408,7 +409,7 @@
       "contentHash": "c504caeece824b7679986461fce5a9ced133d8ba0de5322629f94d50f94ae0ea",
       "values": {
         "completedAt": null,
-        "dueDate": "2026-10-04",
+        "dueDate": null,
         "legacyUpdatedAtMillis": 1790841600000,
         "notes": null,
         "position": 0,
@@ -429,7 +430,7 @@
       "contentHash": "df7031e827fac0995f1231560382906a331908ffbac70e641047f96ae80ddd3f",
       "values": {
         "completedAt": null,
-        "dueDate": "2026-10-31",
+        "dueDate": null,
         "legacyUpdatedAtMillis": 1790841600000,
         "notes": null,
         "position": 0,
@@ -450,7 +451,7 @@
       "contentHash": "46a6e2c7ea528b5cedfbf6db11ec28c5ec956fdd77756bbb7def4339129ee729",
       "values": {
         "completedAt": null,
-        "dueDate": "2026-10-10",
+        "dueDate": null,
         "legacyUpdatedAtMillis": 1792067400000,
         "notes": null,
         "position": 0,

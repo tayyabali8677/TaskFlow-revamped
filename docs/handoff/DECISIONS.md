@@ -117,3 +117,25 @@ Code: `packages/tf_import/lib/src/mapping/org_tasks/`; shared vocabulary in
 - **Wrong-typed fields** (reader `issues`) become `field_type` warnings and the
   record still maps if its other fields allow.
 - **Titles and names are trimmed**; `notes` text is not altered.
+
+### P0-T20 audit amendments
+
+- **`legacyZone`** (`MapperContext.legacyZone`, default `Asia/Karachi`, the
+  owner's zone; `package:timezone` 0.11.2 pinned). The old UI builds a Date from
+  a local wall-clock slot and stores `toISOString()`, so a `scheduledFor` with
+  `Z` or an offset is converted to this zone before its date is taken (UTC+8
+  06:00 would otherwise land on the previous day). Offset-less strings stay
+  date-as-written. Supersedes the "date part as written" and "known edge" bullets
+  above for strings that carry an offset. Other timestamps (`updatedAt` etc.)
+  are instants and unaffected. An unknown zone name throws `ArgumentError`
+  once, at setup.
+- **Template hosts have `dueDate` null** (counted as
+  `quirk.recurrence.hostDueDateOmitted`). The old app never showed a template as
+  a task; occurrences were virtual.
+- **P1 item:** add `tasks.is_template` (bool, default false) in the next schema
+  bump; set it on hosts; every list and count query filters it. Do not infer it
+  from "has a rule". Until then hosts are visible tasks (`not_started`, no due
+  date, so never overdue).
+- **Inactive templates -> `on_hold` host** is implemented: the old app does have
+  `RecurringTask.isActive` (toggled in `lib/db/recurring.ts`; the schedule only
+  reads active ones), and the rule row is still written.
