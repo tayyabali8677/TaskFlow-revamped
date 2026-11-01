@@ -58,6 +58,7 @@ final class TfNavItem extends StatelessWidget {
     required this.onPressed,
     this.disabledReason,
     this.focusNode,
+    this.skipTraversal = false,
     super.key,
   })  : _kind = _TfNavKind.top,
         count = null,
@@ -78,6 +79,7 @@ final class TfNavItem extends StatelessWidget {
     this.collapsed = false,
     this.disabledReason,
     this.focusNode,
+    this.skipTraversal = false,
     super.key,
   })  : _kind = _TfNavKind.sidebar,
         showBadgeDot = false,
@@ -94,6 +96,7 @@ final class TfNavItem extends StatelessWidget {
     this.badgeSemanticLabel,
     this.disabledReason,
     this.focusNode,
+    this.skipTraversal = false,
     super.key,
   })  : _kind = _TfNavKind.bottom,
         count = null,
@@ -119,6 +122,10 @@ final class TfNavItem extends StatelessWidget {
   final String? disabledReason;
   final FocusNode? focusNode;
 
+  /// Leaves the item out of Tab traversal while keeping it focusable from
+  /// code (roving focus: a group of items is one Tab stop).
+  final bool skipTraversal;
+
   @override
   Widget build(BuildContext context) {
     final disabled = onPressed == null;
@@ -129,6 +136,7 @@ final class TfNavItem extends StatelessWidget {
       label: collapsed ? label : null,
       child: TfInteractive(
         focusNode: focusNode,
+        skipTraversal: skipTraversal,
         onActivate: onPressed,
         builder: (context, state) => switch (_kind) {
           _TfNavKind.bottom => _buildBottom(context, state),

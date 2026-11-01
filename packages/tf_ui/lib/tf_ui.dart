@@ -30,3 +30,4 @@ export 'src/components/chip.dart';
 export 'src/components/priority_indicator.dart';
 export 'src/components/status_indicator.dart';
 export 'src/components/nav_item.dart';
+export 'src/foundation/roving_focus.dart';

@@ -178,6 +178,72 @@ abstract class AppLocalizations {
   /// **'More'**
   String get navMore;
 
+  /// No description provided for @navPrimaryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Main navigation'**
+  String get navPrimaryLabel;
+
+  /// Tooltip and accessible name of the desktop sidebar toggle while the sidebar is expanded.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get navCollapseSidebar;
+
+  /// No description provided for @navExpandSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get navExpandSidebar;
+
+  /// No description provided for @navMoreSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More destinations'**
+  String get navMoreSheetTitle;
+
+  /// No description provided for @shellSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks, notes, projects'**
+  String get shellSearchHint;
+
+  /// No description provided for @shellSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get shellSearchClear;
+
+  /// No description provided for @shellSearchDisabledReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Search arrives in a later phase'**
+  String get shellSearchDisabledReason;
+
+  /// No description provided for @shellNewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get shellNewAction;
+
+  /// Placeholder panel opened by the New button and the Android add button until quick capture exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get shellCaptureTitle;
+
+  /// No description provided for @shellCaptureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick capture arrives in a later phase.'**
+  String get shellCaptureBody;
+
+  /// No description provided for @shellCaptureClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get shellCaptureClose;
+
   /// No description provided for @todayTitle.
   ///
   /// In en, this message translates to:

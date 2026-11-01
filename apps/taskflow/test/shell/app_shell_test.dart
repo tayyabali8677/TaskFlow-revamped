@@ -110,7 +110,12 @@ void main() {
     addTearDown(tester.view.reset);
     final router = await pumpApp(tester, initialLocation: '/tasks');
 
-    final scrollable = tester.state<ScrollableState>(find.byType(Scrollable));
+    final scrollable = tester.state<ScrollableState>(
+      find.descendant(
+        of: find.byKey(const ValueKey(TfDestination.tasks)),
+        matching: find.byType(Scrollable),
+      ),
+    );
     scrollable.position.jumpTo(20);
     await tester.pump();
     expect(scrollable.position.pixels, 20);

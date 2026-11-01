@@ -57,6 +57,15 @@ abstract final class TfIcons {
     TfDestination.settings: Symbols.settings,
   };
 
+  /// §18.5, "common actions" used by the shells.
+  static const IconData add = Symbols.add;
+  static const IconData search = Symbols.search;
+  static const IconData more = Symbols.more_horiz;
+
+  /// §18.5, sidebar collapse and expand.
+  static const IconData collapseSidebar = Symbols.keyboard_double_arrow_left;
+  static const IconData expandSidebar = Symbols.keyboard_double_arrow_right;
+
   /// §18.5, "status" — always filled, paired with `TfStatusTone`'s colour.
   static const Map<TfStatusTone, IconData> status = {
     TfStatusTone.completed: Symbols.check_circle,

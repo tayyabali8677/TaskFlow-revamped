@@ -51,6 +51,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMore => 'More';
 
   @override
+  String get navPrimaryLabel => 'Main navigation';
+
+  @override
+  String get navCollapseSidebar => 'Collapse sidebar';
+
+  @override
+  String get navExpandSidebar => 'Expand sidebar';
+
+  @override
+  String get navMoreSheetTitle => 'More destinations';
+
+  @override
+  String get shellSearchHint => 'Search tasks, notes, projects';
+
+  @override
+  String get shellSearchClear => 'Clear search';
+
+  @override
+  String get shellSearchDisabledReason => 'Search arrives in a later phase';
+
+  @override
+  String get shellNewAction => 'New';
+
+  @override
+  String get shellCaptureTitle => 'Quick add';
+
+  @override
+  String get shellCaptureBody => 'Quick capture arrives in a later phase.';
+
+  @override
+  String get shellCaptureClose => 'Close';
+
+  @override
   String get todayTitle => 'Today';
 
   @override

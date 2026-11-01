@@ -123,3 +123,34 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
 10. **Plan file name.** The plan names `docs/handoff/P0-DEVIATIONS.md`; the
     task brief for this lane asked for `docs/handoff/DEVIATIONS.md`. This file
     follows the brief. Merge the two names when P0-T32 lands.
+
+## P0-T13 / P0-T14 shells
+
+11. **Sidebar is a quiet light surface, not dark navy.** The plan says navy,
+    but `TfNavItem` is built for surface colours (copper active pill on
+    `surfaceSubtle`, `textSecondary` labels); on navy it would fail contrast.
+    The sidebar uses `surface` with a hairline divider in both themes, rows
+    32px (40px when text is enlarged) with a 2px gap, copper only on the active
+    item. No footer tagline, no avatar, no bell, no count badges.
+12. **Sidebar is one roving Tab stop** (Up/Down/Home/End move focus, Enter or
+    Space activates), not 12 Tab stops. `TfNavItem` gained `skipTraversal`;
+    `tf_ui` now exports `TfRovingFocus`. The shell body uses
+    `WidgetOrderTraversalPolicy`, because the default reading-order policy
+    ranks the page's route scope ahead of the sidebar.
+13. **"New" (desktop) and the add button (Android) open a placeholder** panel
+    ("Quick capture arrives in a later phase") until capture exists. The Today
+    lane can supply the real flow by overriding `captureLauncherProvider`
+    (`src/shell/capture.dart`). Search is disabled with a reason (desktop field,
+    Android icon button); no bell on Android (D5).
+14. **Android back**: from any destination but Today, back goes to Today; on
+    Today the system leaves the app. Sub-routes, the More sheet and the capture
+    sheet pop first. The FAB sits in the Scaffold button slot above the bottom bar.
+15. **TOKENS 18.5**: added rows for collapse/expand sidebar
+    (`keyboard_double_arrow_left/right`); `TfIcons` gained `add`, `search`,
+    `more`, `collapseSidebar`, `expandSidebar`.
+16. **Known gap**: Tab from a page with no focusable controls does not reach the
+    sidebar (empty route scope); real pages have controls. Hover tooltips on a
+    real Windows pointer and the Android back gesture are unverified here.
+17. `app_shell_test.dart`'s scroll-retention test now looks for the scrollable
+    inside the page, since the sidebar scrolls too. Shell tests use their own
+    twelve trivial screens, so they do not depend on Today or its database.

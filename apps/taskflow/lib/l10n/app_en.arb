@@ -21,6 +21,21 @@
   "navMore": "More",
   "@navMore": {"description": "Android bottom navigation item that opens the sheet listing the other destinations."},
 
+  "navPrimaryLabel": "Main navigation",
+  "navCollapseSidebar": "Collapse sidebar",
+  "navExpandSidebar": "Expand sidebar",
+  "@navCollapseSidebar": {"description": "Tooltip and accessible name of the desktop sidebar toggle while the sidebar is expanded."},
+  "navMoreSheetTitle": "More destinations",
+
+  "shellSearchHint": "Search tasks, notes, projects",
+  "shellSearchClear": "Clear search",
+  "shellSearchDisabledReason": "Search arrives in a later phase",
+  "shellNewAction": "New",
+  "shellCaptureTitle": "Quick add",
+  "shellCaptureBody": "Quick capture arrives in a later phase.",
+  "shellCaptureClose": "Close",
+  "@shellCaptureTitle": {"description": "Placeholder panel opened by the New button and the Android add button until quick capture exists."},
+
   "todayTitle": "Today",
   "todayOverdue": "Overdue",
   "todayDueToday": "Due today",

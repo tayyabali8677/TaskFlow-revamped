@@ -498,6 +498,8 @@ Arrows are used deliberately: direction survives greyscale, low vision and colou
 | Back | `arrow_back` |
 | Expand | `expand_more` |
 | Undo | `undo` |
+| Collapse sidebar | `keyboard_double_arrow_left` |
+| Expand sidebar | `keyboard_double_arrow_right` |
 
 **Domain concepts**
 
