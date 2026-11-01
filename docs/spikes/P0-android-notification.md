@@ -105,3 +105,12 @@ reason to add a push service (none works from inside China anyway).
 * Whether `@mipmap/ic_launcher` renders acceptably as the small status-bar icon
   (Android wants a monochrome glyph; the launcher icon may show as a grey square).
   A proper `ic_stat_taskflow` drawable is a polish item.
+
+## P1 follow-ups
+
+* Reschedule on `AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED`.
+  When the user grants or revokes "Alarms & reminders", alarms set in the other
+  mode keep their old precision. Add a receiver that re-plans all pending
+  reminders (inexact to exact on grant; the system drops exact alarms on revoke).
+* Spike-only ids 9001 and 9002 (and payloads `taskflow://task/spike-<id>`) are
+  reserved for the notification check. Real reminder ids must avoid that range.

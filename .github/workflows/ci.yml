@@ -88,7 +88,7 @@ jobs:
           dart run build_runner build
           dart run drift_dev schema dump lib/src/database.dart drift_schemas/
           dart run drift_dev schema generate drift_schemas/ test/generated_migrations/
-          git diff --exit-code -- lib drift_schemas test/generated_migrations
+          test -z "$(git status --porcelain lib drift_schemas test/generated_migrations)"
           test -z "$(git ls-files --others --exclude-standard -- lib drift_schemas test/generated_migrations)"
 
       - name: Check formatting
@@ -197,7 +197,7 @@ jobs:
         run: |
           dart run build_runner build --delete-conflicting-outputs
           flutter gen-l10n
-          git diff --exit-code -- lib
+          test -z "$(git status --porcelain lib)"
 
       - name: Check formatting
         working-directory: apps/taskflow

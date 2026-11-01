@@ -64,9 +64,20 @@ class _NotificationActivationListenerState
   }
 
   void _handle(NotificationActivation activation) {
-    final link = NotificationLink.tryParse(activation.payload);
-    ref.read(lastActivationProvider.notifier).record(activation, link);
-    if (link != null) widget.router.go(link.location);
+    try {
+      final link = NotificationLink.tryParse(activation.payload);
+      ref.read(lastActivationProvider.notifier).record(activation, link);
+      if (link != null) widget.router.go(link.location);
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'notifications',
+          context: ErrorDescription('while handling a reminder tap'),
+        ),
+      );
+    }
   }
 
   @override

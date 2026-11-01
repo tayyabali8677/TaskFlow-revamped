@@ -148,3 +148,13 @@ Optional, no MSIX needed: build `flutter build windows --release` on a Windows
 machine with Flutter, run `build\windows\x64\runner\Release\taskflow.exe` and try
 steps 4 to 8. Expect steps 4 to 6 to work and step 9 to do nothing (known plugin
 limit without package identity).
+
+---
+
+## Notes
+
+- The CI `flutter build apk --debug` step, the Gradle half of `check_no_gms.sh` and
+  the APK upload have never run anywhere. Treat a first failure there as expected
+  and send the log.
+- Notification ids 9001 and 9002 belong to the spike screen; real reminders must
+  not reuse them.

@@ -41,12 +41,16 @@ class NotificationLink {
   /// scheme, unknown host, missing id, null or blank input).
   static NotificationLink? tryParse(String? raw) {
     if (raw == null || raw.trim().isEmpty) return null;
-    final Uri uri;
     try {
-      uri = Uri.parse(raw.trim());
+      return _parse(raw.trim());
     } on FormatException {
+      // Query and path decoding is lazy, so malformed escapes surface here.
       return null;
     }
+  }
+
+  static NotificationLink? _parse(String raw) {
+    final uri = Uri.parse(raw);
     if (uri.scheme != linkScheme) return null;
     final action = uri.queryParameters['action'];
     switch (uri.host) {

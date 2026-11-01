@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:taskflow/src/features/settings/spikes/notification_spike_screen.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
 import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
@@ -28,6 +29,28 @@ Widget _app(GoRouter router, FakeNotificationScheduler fake) {
 }
 
 void main() {
+  setUpAll(() {
+    PackageInfo.setMockInitialValues(
+      appName: 'TaskFlow',
+      packageName: 'com.tayyabali.taskflow',
+      version: '0.1.0',
+      buildNumber: '1',
+      buildSignature: '',
+    );
+  });
+
+  testWidgets('settings fits a short landscape window and shows the version',
+      (tester) async {
+    tester.view.physicalSize = const Size(800, 300);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = buildAppRouter(initialLocation: '/settings');
+    await tester.pumpWidget(_app(router, FakeNotificationScheduler()));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Version 0.1.0'), findsOneWidget);
+  });
+
   testWidgets('long-pressing the version row opens the notification check',
       (tester) async {
     final fake = FakeNotificationScheduler();
@@ -95,6 +118,21 @@ void main() {
     expect(
       router.routerDelegate.currentConfiguration.uri.toString(),
       '/tasks/xyz',
+    );
+  });
+
+  testWidgets('a malformed payload does not throw and does not navigate',
+      (tester) async {
+    final fake = FakeNotificationScheduler();
+    final router = buildAppRouter(initialLocation: '/today');
+    await tester.pumpWidget(_app(router, fake));
+    await tester.pumpAndSettle();
+    fake.tap(payload: 'taskflow://task/a?x=%E0%A4%A');
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(
+      router.routerDelegate.currentConfiguration.uri.toString(),
+      '/today',
     );
   });
 }

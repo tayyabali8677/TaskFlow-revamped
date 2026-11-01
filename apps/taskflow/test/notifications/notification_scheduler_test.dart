@@ -209,6 +209,21 @@ void main() {
     });
   });
 
+  group('malformed input', () {
+    const bad = 'taskflow://task/a?x=%E0%A4%A';
+
+    test('tryParse returns null instead of throwing', () {
+      expect(NotificationLink.tryParse(bad), isNull);
+      expect(NotificationLink.tryParse('taskflow://task/%E0%A4%A'), isNull);
+    });
+
+    test('argumentsFor survives a malformed payload', () {
+      final args = WindowsNotificationScheduler.argumentsFor(bad, 'done');
+      expect(args, contains('action=done'));
+      expect(NotificationLink.tryParse(args)?.action, 'done');
+    });
+  });
+
   group('WindowsNotificationScheduler.activationFromResponse', () {
     test('a body tap carries the payload and no action', () {
       const response = NotificationResponse(

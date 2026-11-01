@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -92,7 +94,7 @@ class WindowsNotificationScheduler implements NotificationScheduler {
             for (final a in actions)
               WindowsAction(
                 content: a.label,
-                arguments: _argumentsFor(payload, a.id),
+                arguments: argumentsFor(payload, a.id),
               ),
           ],
         ),
@@ -102,8 +104,15 @@ class WindowsNotificationScheduler implements NotificationScheduler {
 
   /// A button's launch arguments: the reminder's link with `action` added, so
   /// the tap resolves to the same screen plus the chosen action.
-  static String _argumentsFor(String? payload, String actionId) {
-    final uri = payload == null ? null : Uri.tryParse(payload);
+  @visibleForTesting
+  static String argumentsFor(String? payload, String actionId) {
+    Uri? uri = payload == null ? null : Uri.tryParse(payload);
+    Map<String, String> query = const {};
+    try {
+      query = uri?.queryParameters ?? const {};
+    } on FormatException {
+      uri = null;
+    }
     if (uri == null || uri.scheme != linkScheme) {
       return Uri(
         scheme: linkScheme,
@@ -112,7 +121,7 @@ class WindowsNotificationScheduler implements NotificationScheduler {
       ).toString();
     }
     return uri.replace(
-      queryParameters: {...uri.queryParameters, 'action': actionId},
+      queryParameters: {...query, 'action': actionId},
     ).toString();
   }
 
