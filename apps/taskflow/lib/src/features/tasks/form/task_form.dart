@@ -24,6 +24,7 @@ import '../../../core/forms/unsaved_guard.dart';
 import '../../../core/undo/undo_service.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
+import 'action_row.dart';
 import 'form_labels.dart';
 import 'form_providers.dart';
 import 'reminders_editor.dart';
@@ -45,7 +46,7 @@ Future<String?> showTaskForm(
     title: taskId == null ? l10n.taskFormTitleNew : l10n.taskFormTitleEdit,
     closeLabel: l10n.commonClose,
     resizeLabel: l10n.taskFormTitleEdit,
-    initialWidth: 560,
+    initialWidth: 640,
     maxWidth: 720,
     builder: (_) => TaskFormPanel(taskId: taskId, initial: initial),
   );
@@ -698,10 +699,7 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
       ),
       child: Padding(
         padding: const EdgeInsets.all(TfSpacing.s4),
-        child: Wrap(
-          alignment: WrapAlignment.end,
-          spacing: TfSpacing.s3,
-          runSpacing: TfSpacing.s3,
+        child: ActionRow(
           children: [
             TfButton.secondary(
               key: const ValueKey('task-cancel'),

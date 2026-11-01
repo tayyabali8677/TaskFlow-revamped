@@ -143,3 +143,13 @@ Next / for later tasks:
 - Shared pieces in `lib/src/core/`: `selection/selection_controller.dart` (Shift range, select-all-visible, invert, prune, clears on path change, `SelectionRegistry` for Escape), `view_state/view_state_store.dart` (over `PreferenceStore`, debounced), `forms/unsaved_guard.dart` (`UnsavedGuard`, wraps `TfUnsavedGuard`), `shortcuts/app_shortcuts.dart` (Ctrl/Cmd+K, Ctrl/Cmd+N, Ctrl/Cmd+Z, Escape; a `Focus` above the navigator that autofocuses, so it works from cold start; moved out of `DesktopShell`), `feedback/write_failed.dart` (`runWrite`: revert callback, localised toast, report).
 - Desktop sidebar: quiet Inbox count from `inboxCountProvider` (keeps the counts stream alive). It uses `TfCount` (muted text) on the navy rail: check contrast on a real screen; tf_ui documents that a count is "not supported on navy".
 - `pumpApp(useApp: true)` mounts the real `TaskFlowApp` (used by `test/app_test.dart`).
+
+## P1-T11 task form and P1-T12 quick capture (done)
+
+- `tf_data`: `TaskSaveCoordinator` (+ `TaskDraft`, `TaskBundle`) writes task, subtasks, tags and reminders in one transaction; test `task_save_coordinator_test.dart` proves a failure leaves nothing half-saved.
+- App: `features/tasks/form/` (`showTaskForm(context, {taskId, initial})`, controller, values/validation, subtasks and reminders editors, `form_labels.dart` shared with capture) and `features/capture/quick_capture.dart`. `captureLauncherProvider` now defaults to `QuickCaptureLauncher`; "More options" opens the form with title, project, priority, date and tags carried over.
+- Seam for T18: override `recurrenceEditLauncherProvider` (in `form_providers.dart`) and the form's "Edit repeat" button enables itself. Until then it is disabled with a reason; the summary of the rule is read-only (uses `RecurrenceRule.describeFull`, English text from tf_domain).
+- Seam for T10 (detail): call `showTaskForm(context, taskId: id)`. Wire it to list rows / "Edit" where needed; nothing opens it by route yet.
+- ARB: `taskForm*` (prefix `task` added to `l10n_conventions_test.dart`) and `capture*` blocks appended at the end. Old `shellCapture*` keys are still used by `PlaceholderCaptureLauncher`.
+- Screenshots (not committed as checks): `apps/taskflow/test/screenshots/form_screenshot_test.dart` writes `docs/screenshots/p1-form/`.
+- Omitted from the image (no data model): assignee, comments, attachments, links/dependencies, custom fields, preview card, sparkles/quotes, NLP chips, capture types, reminder in capture.

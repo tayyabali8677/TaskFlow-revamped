@@ -373,3 +373,8 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - Quick picks: "next week" is the next week-start day after today; "weekend" is the coming Saturday (today if Saturday; on Sunday the following Saturday).
 - Duration parser: bare number is minutes; hours may be fractional, minutes not; comma accepted as decimal; max 30 days; zero allowed (caller decides meaning).
 - Palette of 10 swatches reuses existing token colours; stored by stable `key`.
+
+## P1-T11/T12 decisions
+
+- A failed save keeps the form open with all edits (revert = re-enable), toast via `runWrite`; success closes with an Undo toast (edit: restores the previous draft through the coordinator, guarded by the task's HLC; create: deletes the new task).
+- Picker option providers (`formProjectsProvider`, `formTagsProvider`) are not auto-disposed, so opening and closing overlays never tears down a Drift stream.

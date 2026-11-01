@@ -324,3 +324,13 @@ the list afterwards. The restore itself uses bytes already read into memory.
 | T08 | n/a | `UndoService` entries expire (10 min default) and `UndoGuard` can refuse a stale undo | Audit: an old action must not be resurrected by a stray shortcut or overwrite a newer edit. |
 | T08 | n/a | App-wide shortcuts moved from `DesktopShell` to `core/shortcuts/app_shortcuts.dart` | Audit: they must work from a cold start, not only when focus is inside the shell. |
 | T08 | n/a | The hard-coded-text scan now flags 30 text parameters and multi-line `Text(` literals; its one new hit (Android channel description) is marked `l10n-ignore` | The old scan missed `description:` and a literal on the next line. |
+
+## P1-T11/T12 deviations
+
+- Inline-created projects and tags (picker "Create") are written at once, outside the form's save transaction, so they remain if the form is cancelled. The picker API needs the entity immediately.
+- Advanced fields are expanded by default from 600px up (the plan said collapsed below 600), and auto-expand when they hold values or errors.
+- Subtask reorder is up/down buttons (the tap alternative), no drag handle yet.
+- An unparseable estimate text shows the field's own message but does not block Save (the duration field reports no value for it).
+- Duplicate acts on the saved task (disabled while the form is dirty). Delete has the destructive confirm with counts but no Undo (no restore API exists in tf_data).
+- Quick capture opens via `tfPushOverlay` (non-modal queue) so its unsaved-changes guard can open on top of it. Sticky project/priority is in memory for the session, not persisted.
+- Added `material_symbols_icons` to the app's pubspec (same version as tf_ui) for icon buttons.

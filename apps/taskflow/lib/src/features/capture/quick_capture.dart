@@ -23,6 +23,7 @@ import '../../core/forms/unsaved_guard.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../tasks/form/action_row.dart';
 import '../tasks/form/form_labels.dart';
 import '../tasks/form/form_providers.dart';
 import '../tasks/form/task_form_values.dart';
@@ -420,21 +421,20 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
           style: muted,
         ),
         const SizedBox(height: TfSpacing.s3),
-        TfCheckbox(
-          key: const ValueKey('capture-sticky'),
-          value: _sticky,
-          label: l10n.captureSticky,
-          onChanged: (v) => setState(() => _sticky = v ?? false),
-        ),
+        Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TfCheckbox(
+              key: const ValueKey('capture-sticky'),
+              value: _sticky,
+              label: l10n.captureSticky,
+              onChanged: (v) => setState(() => _sticky = v ?? false),
+            )),
         if (!widget.asSheet) ...[
           const SizedBox(height: TfSpacing.s3),
           Text(l10n.captureKeys, style: muted),
         ],
         const SizedBox(height: TfSpacing.s5),
-        Wrap(
-          alignment: WrapAlignment.end,
-          spacing: TfSpacing.s3,
-          runSpacing: TfSpacing.s3,
+        ActionRow(
           children: [
             TfButton.tertiary(
               key: const ValueKey('capture-more'),
