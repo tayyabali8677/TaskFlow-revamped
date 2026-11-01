@@ -98,13 +98,19 @@ Primary keys are client-generated UUIDs stored as TEXT, never autoincrementing i
 
 ## Testing
 
-104 tests. The schema assertions run against **real SQLite**, reading what the database actually built rather than the Dart that describes it. A comment claiming a column collates BINARY and a column that does are different things, and only one of them survives someone editing the table.
+130 tests. The schema assertions run against **real SQLite**, reading what the database actually built rather than the Dart that describes it. A comment claiming a column collates BINARY and a column that does are different things, and only one of them survives someone editing the table.
 
 `hlc_ordering_test.dart` exists because section 5.1.4 of the sync spec insists the ordering test run against SQLite rather than Dart comparison. `Hlc.compareTo` and `ORDER BY hlc` are two different comparison implementations over the same values, and only the second decides what a merge sees.
 
 `migration_test.dart` upgrades a database built from the committed v1 schema dump (`drift_schemas/`) and asserts no row was lost or changed, the foreign key check is clean, and the new tables work. One such test per schema step, forever; add the next dump with `dart run drift_dev schema dump lib/src/database.dart drift_schemas/` and regenerate the helpers with `dart run drift_dev schema generate drift_schemas/ test/generated_migrations/`.
 
 The suite runs under the same five-timezone matrix as `tf_domain`: a calendar date that shifts with the timezone is just as wrong after it has been through SQLite as before.
+
+---
+
+## Import support
+
+`lib/src/import/` serves the legacy importer (`packages/tf_import`) and nothing else: `ImportWriter` (stamped upserts by caller-supplied id for the thirteen mapped tables, inside the caller's transaction, returning the written `hlc`), `ImportLedger` (the local-only `import_runs` / `import_records` tables) and `TaskNumberAllocator`. Money-bearing fields of transactions and transfers are immutable there: a changed amount throws `MoneyFactChangedException` instead of editing a fact in place (spec 04 section 6.1).
 
 ---
 
