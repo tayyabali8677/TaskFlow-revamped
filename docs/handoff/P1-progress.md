@@ -68,3 +68,17 @@ API: `create`/`update` take all v3 fields; `watchSmartView`, `watchById`, `count
 
 For T08/T09: a smart view is SQL prefilter + `SmartViewRule.matches` in Dart as the oracle, so lists and counts cannot drift from tf_domain. The Inbox 24h window is evaluated at emission time; a list does not re-emit when a task ages out of it (re-query on a day tick / app resume).
 `TaskFilter.includeClosed` only affects `watchForProject`. Search excludes archived unless `includeArchived: true`.
+## P1-T04 Recurrence and reminder repositories (tf_data): done
+
+New in `packages/tf_data/lib/src/repository/`, exported (appended) from `tf_data.dart`:
+`recurrence_rule_repository.dart` (`RecurrenceRuleEntry{id, taskId, rule, pausedAt}`; `create/update/pause/resume/delete/find/forTask/watchForTask/listAll/watchAll`; one live rule per task, `StateError` otherwise),
+`recurrence_override_repository.dart` (`upsert(ruleId, date, {status, rescheduledTo, priority, notes})` with id `recurrenceOverrideId(ruleId, date)`, revive-on-collision; `clear` = soft delete; `forRule/watchForRule` return domain `OccurrenceOverride`),
+`reminder_repository.dart` (`setForTask` diff-based, `listForTask/watchForTask`, `loadPlanInput()` (-> `ReminderPlanInput(...).plan(now:)`, for `ReminderPlanner`), `markDismissed`; `ReminderRepository.specFromRow` -> `ReminderSpec`),
+`reminder_registration_store.dart` (`ReminderRegistration`, `RegistrationStatus`; local-only: `upsert/find/markStatus/listAll/watchAll/forReminder/byStatus/firingBetween/applyBatch/replaceAll/deleteForReminder`, no stamping).
+Also `RecurrenceRule.endDate` getter added in tf_domain (additive).
+Tests: `test/recurrence_repositories_test.dart`, `test/reminder_repositories_test.dart`; tf_data 278 tests, tf_domain 382, apps/taskflow 169, green (tf_data also under TZ=Asia/Karachi).
+
+How later tasks consume it:
+- T18/T19: `RecurrenceRuleRepository.forTask/watchAll` for S-18/S-19; `RecurrenceOverrideRepository.forRule` feeds `RecurrenceSchedule`/`OccurrenceProjector`; complete/skip/reschedule/note are all `upsert` (it REPLACES the four fields; use `modify(ruleId, date, (cur) => cur.copyWith(...))` to keep e.g. status/notes); "clear override" is `clear`. A paused rule: `entry.isPaused`.
+- T20: `ReminderRepository.loadPlanInput()` gives the planner its inputs; the reconciler persists to `ReminderRegistrationStore` (`applyBatch` for a diff, `replaceAll` for a rebuild). Re-register from `reminders` on launch (the table is excluded from backups).
+- New reminders: the caller supplies the id (`Uuid.v7().toString()`); keep an id stable across an edit to keep the row (and its registrations).

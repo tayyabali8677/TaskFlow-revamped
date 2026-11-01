@@ -253,3 +253,11 @@ Open items found while building T22:
 | T02 | Existing `watchDueOrOverdue`/`listForProject` unchanged | Now also exclude templates and archived; Today also excludes `is_someday` | Matches the Today smart-view rule and the "every list excludes templates" requirement. |
 | T02 | `complete/reopen` | `update(status:)` now also keeps `completed_at` in step | One invariant for bulk and single edits. `reopen` sets `not_started` (prior in-progress state is not remembered). |
 | T02 | `bulkUpdate` returns failed ids | Missing ids are skipped and reported; a thrown write rolls back everything and returns all ids as `rolledBack` (does not rethrow) | Zero-changed guarantee is testable via the `onBeforeWrite` seam. |
+## P1-T04 (recurrence and reminder repositories)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T04 | tf_data only | Added `RecurrenceRule.endDate` (tf_domain, additive + test) | `RecurrenceEnd` is sealed with private subtypes, so persistence could not read the end date of an `onDate` rule. |
+| T04 | n/a | `end_kind` is written as `never`/`date`/`count`; both those and `onDate`/`afterOccurrences` are read | The P0 importer already writes `date`/`count`; the column doc comment says `onDate`/`afterOccurrences`. Writing the importer's spelling keeps imported and app-made rules identical. |
+| T04 | `listPendingBetween` | Replaced by `ReminderRepository.loadPlanInput()` returning `ReminderPlanInput` (reminders, `TaskSnapshot`s, `RecurrenceBinding`s, overrides) with `.plan(...)` | An anchor-date window misses large offsets, later occurrences of recurring tasks and undated tasks; the planner does the windowing. Audit fix. |
+| T04 | n/a | `export` lines appended at the end of `tf_data.dart`, not alphabetical | Concurrent lanes edit the same file; appending avoids conflicts. |

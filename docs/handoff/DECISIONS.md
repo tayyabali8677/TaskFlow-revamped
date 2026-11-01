@@ -296,3 +296,12 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 
 | T02-1 | Search and archived | `search()` excludes archived by default (`includeArchived` opt-in); smart views and project lists always exclude archived and templates | Archived is retained data, still findable on request. |
 | T02-2 | `reorder` semantics | `reorder(id, afterId:, beforeId:)` within the task's project list; neither given = move to end; gaps exhausted or tied positions (new tasks all start at 0) rebalance the whole list and restamp only changed rows | Uses `Position` from tf_domain. |
+## P1-T04 (recurrence and reminder repositories)
+
+- **T04-1 Override upsert replaces, not merges.** `upsert` stores exactly the four values given (absent = null). Callers doing a partial change read the current override first. Reason: a merge cannot express "remove the reschedule".
+- **T04-2 Reminder identity.** A reminder is identified by mode plus its used parameters (mirrors `uq_reminders_identity`). `setForTask` leaves identical ones untouched (keeps dismissed state), updates in place when the same id comes back with new parameters, tombstones the rest, and revives a tombstoned same-id row on re-add (undo).
+- **T04-3 Dismissal is not reset by editing the set.** Only `markDismissed` sets it; re-arming is a deliberate future action.
+- **T04-4 Registration store deletes physically.** It is local-only (no tombstone exists to write); registration ids are chosen by the reconciler.
+- **T04-5 Override edits.** `upsert` is the replace-all primitive; `modify(ruleId, date, edit)` is the in-transaction read-modify-write for S-19 flows (`OverrideState.copyWith` takes drift `Value`s so absent and set-to-null differ; an edit leaving nothing set clears the override; a tombstoned row starts clean).
+- **T04-6 P2 note: one live rule per task** is enforced only in repository code. P2 merge needs a deterministic winner (lowest hlc) and must tombstone the loser.
+- **T04-7 T20 flag: `reminders.dismissed_at` is per reminder, not per occurrence.** Dismissing one occurrence of a recurring task would suppress all later ones (the planner skips dismissed reminders). Default for T20: keep `dismissed_at` for one-off reminders only and store per-occurrence dismissal/fired state in `reminder_registrations` (status `fired`, with `occurrence_date`).

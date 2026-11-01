@@ -162,6 +162,13 @@ final class RecurrenceRule {
         _ => null,
       };
 
+  /// The end date when [end] is `onDate`, otherwise null. Lets persistence map
+  /// the sealed [RecurrenceEnd] without reaching into its private subtypes.
+  LocalDate? get endDate => switch (end) {
+        _OnDate(:final date) => date,
+        _ => null,
+      };
+
   /// The occurrence at [index], zero-based, or null if the rule has ended.
   ///
   /// Always computed from [startDate], never by stepping from the previous
