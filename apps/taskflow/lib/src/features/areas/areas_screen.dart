@@ -101,10 +101,12 @@ class _AreaListState extends ConsumerState<_AreaList> {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: TfButton.tertiary(
-              label: l10n.areasBack,
-              onPressed: () => goBackOr(context, const ProjectsRoute()),
-            ),
+            child: UnconstrainedBox(
+                alignment: Alignment.centerLeft,
+                child: TfButton.tertiary(
+                  label: l10n.areasBack,
+                  onPressed: () => goBackOr(context, const ProjectsRoute()),
+                )),
           ),
           Wrap(
             spacing: TfSpacing.s5,
@@ -118,10 +120,12 @@ class _AreaListState extends ConsumerState<_AreaList> {
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
               ),
-              TfButton.primary(
-                label: l10n.areasAdd,
-                onPressed: () => _startEdit(null),
-              ),
+              UnconstrainedBox(
+                  alignment: Alignment.centerLeft,
+                  child: TfButton.primary(
+                    label: l10n.areasAdd,
+                    onPressed: () => _startEdit(null),
+                  )),
             ],
           ),
           const SizedBox(height: TfSpacing.s3),
@@ -430,10 +434,12 @@ class _AreaDetail extends ConsumerWidget {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: TfButton.tertiary(
-              label: l10n.areasBack,
-              onPressed: () => goBackOr(context, const AreasRoute()),
-            ),
+            child: UnconstrainedBox(
+                alignment: Alignment.centerLeft,
+                child: TfButton.tertiary(
+                  label: l10n.areasBack,
+                  onPressed: () => goBackOr(context, const AreasRoute()),
+                )),
           ),
           Row(
             children: [
@@ -480,18 +486,25 @@ class _AreaDetail extends ConsumerWidget {
             spacing: TfSpacing.s3,
             runSpacing: TfSpacing.s3,
             children: [
-              TfButton.primary(
-                label: l10n.areasDetailAddProject,
-                onPressed: () => openProjectForm(context, ref, areaId: area.id),
-              ),
-              TfButton.secondary(
-                label: l10n.areasDetailEdit,
-                onPressed: () => showAreaSheet(context, area: area),
-              ),
-              TfButton.tertiary(
-                label: l10n.areasMenuShowProjects,
-                onPressed: () => _showInProjects(context, ref, area.id),
-              ),
+              UnconstrainedBox(
+                  alignment: Alignment.centerLeft,
+                  child: TfButton.primary(
+                    label: l10n.areasDetailAddProject,
+                    onPressed: () =>
+                        openProjectForm(context, ref, areaId: area.id),
+                  )),
+              UnconstrainedBox(
+                  alignment: Alignment.centerLeft,
+                  child: TfButton.secondary(
+                    label: l10n.areasDetailEdit,
+                    onPressed: () => showAreaSheet(context, area: area),
+                  )),
+              UnconstrainedBox(
+                  alignment: Alignment.centerLeft,
+                  child: TfButton.tertiary(
+                    label: l10n.areasMenuShowProjects,
+                    onPressed: () => _showInProjects(context, ref, area.id),
+                  )),
             ],
           ),
           const SizedBox(height: TfSpacing.s6),

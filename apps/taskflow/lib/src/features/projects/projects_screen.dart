@@ -85,18 +85,24 @@ class _Header extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: TfSpacing.s3),
-        TfButton.primary(
-          label: l10n.projectsAdd,
-          onPressed: () => openProjectForm(context, ref),
-        ),
-        TfButton.tertiary(
-          label: l10n.projectsAreasLink,
-          onPressed: () => const AreasRoute().go(context),
-        ),
-        TfButton.tertiary(
-          label: l10n.projectsTagsLink,
-          onPressed: () => const TagsRoute().go(context),
-        ),
+        UnconstrainedBox(
+            alignment: Alignment.centerLeft,
+            child: TfButton.primary(
+              label: l10n.projectsAdd,
+              onPressed: () => openProjectForm(context, ref),
+            )),
+        UnconstrainedBox(
+            alignment: Alignment.centerLeft,
+            child: TfButton.tertiary(
+              label: l10n.projectsAreasLink,
+              onPressed: () => const AreasRoute().go(context),
+            )),
+        UnconstrainedBox(
+            alignment: Alignment.centerLeft,
+            child: TfButton.tertiary(
+              label: l10n.projectsTagsLink,
+              onPressed: () => const TagsRoute().go(context),
+            )),
       ],
     );
   }
@@ -238,21 +244,23 @@ class _FiltersState extends ConsumerState<_Filters> {
                         notifier.setArea(v == allAreas ? null : v),
                   ),
                 ),
-              TfSegmentedControl<ProjectsLayout>(
-                semanticLabel: l10n.projectsLayoutLabel,
-                value: view.layout,
-                onChanged: notifier.setLayout,
-                segments: [
-                  TfSegment(
-                    value: ProjectsLayout.cards,
-                    label: l10n.projectsLayoutCards,
-                  ),
-                  TfSegment(
-                    value: ProjectsLayout.list,
-                    label: l10n.projectsLayoutList,
-                  ),
-                ],
-              ),
+              SizedBox(
+                  width: narrow ? box.maxWidth : 200,
+                  child: TfSegmentedControl<ProjectsLayout>(
+                    semanticLabel: l10n.projectsLayoutLabel,
+                    value: view.layout,
+                    onChanged: notifier.setLayout,
+                    segments: [
+                      TfSegment(
+                        value: ProjectsLayout.cards,
+                        label: l10n.projectsLayoutCards,
+                      ),
+                      TfSegment(
+                        value: ProjectsLayout.list,
+                        label: l10n.projectsLayoutList,
+                      ),
+                    ],
+                  )),
             ],
           ),
           const SizedBox(height: TfSpacing.s3),

@@ -98,10 +98,12 @@ class _TagsScreenState extends ConsumerState<TagsScreen> {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: TfButton.tertiary(
-              label: l10n.tagsBack,
-              onPressed: () => goBackOr(context, const ProjectsRoute()),
-            ),
+            child: UnconstrainedBox(
+                alignment: Alignment.centerLeft,
+                child: TfButton.tertiary(
+                  label: l10n.tagsBack,
+                  onPressed: () => goBackOr(context, const ProjectsRoute()),
+                )),
           ),
           Semantics(
             header: true,
@@ -158,21 +160,23 @@ class _TagsScreenState extends ConsumerState<TagsScreen> {
                           onCleared: () => setState(() => _query = ''),
                         ),
                       ),
-                      TfSegmentedControl<_Sort>(
-                        semanticLabel: l10n.tagsSortLabel,
-                        value: _sort,
-                        onChanged: (v) => setState(() => _sort = v),
-                        segments: [
-                          TfSegment(
-                            value: _Sort.name,
-                            label: l10n.tagsSortName,
-                          ),
-                          TfSegment(
-                            value: _Sort.usage,
-                            label: l10n.tagsSortUsage,
-                          ),
-                        ],
-                      ),
+                      SizedBox(
+                          width: 220,
+                          child: TfSegmentedControl<_Sort>(
+                            semanticLabel: l10n.tagsSortLabel,
+                            value: _sort,
+                            onChanged: (v) => setState(() => _sort = v),
+                            segments: [
+                              TfSegment(
+                                value: _Sort.name,
+                                label: l10n.tagsSortName,
+                              ),
+                              TfSegment(
+                                value: _Sort.usage,
+                                label: l10n.tagsSortUsage,
+                              ),
+                            ],
+                          )),
                     ],
                   ),
                   const SizedBox(height: TfSpacing.s4),
@@ -308,16 +312,18 @@ class _CreateRowState extends ConsumerState<_CreateRow> {
           if (_clashWith != null)
             Align(
               alignment: Alignment.centerLeft,
-              child: TfButton.tertiary(
-                label: l10n.tagsUseExisting(_clashWith!.name),
-                onPressed: () {
-                  _controller.clear();
-                  setState(() {
-                    _error = null;
-                    _clashWith = null;
-                  });
-                },
-              ),
+              child: UnconstrainedBox(
+                  alignment: Alignment.centerLeft,
+                  child: TfButton.tertiary(
+                    label: l10n.tagsUseExisting(_clashWith!.name),
+                    onPressed: () {
+                      _controller.clear();
+                      setState(() {
+                        _error = null;
+                        _clashWith = null;
+                      });
+                    },
+                  )),
             ),
         ],
       ),
@@ -634,13 +640,15 @@ class _RenameRowState extends ConsumerState<_RenameRow> {
             if (_clashWith != null)
               Align(
                 alignment: Alignment.centerLeft,
-                child: TfButton.tertiary(
-                  label: l10n.tagsMergeInstead(
-                    widget.tag.name,
-                    _clashWith!.name,
-                  ),
-                  onPressed: () => widget.onMerge(_clashWith!.id),
-                ),
+                child: UnconstrainedBox(
+                    alignment: Alignment.centerLeft,
+                    child: TfButton.tertiary(
+                      label: l10n.tagsMergeInstead(
+                        widget.tag.name,
+                        _clashWith!.name,
+                      ),
+                      onPressed: () => widget.onMerge(_clashWith!.id),
+                    )),
               ),
           ],
         ),

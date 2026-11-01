@@ -7,9 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/di/platform.dart';
-import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/tags/tags_screen.dart';
-import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../support/overlay_helpers.dart';
