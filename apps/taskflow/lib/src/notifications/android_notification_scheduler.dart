@@ -68,9 +68,23 @@ class AndroidNotificationScheduler implements NotificationScheduler {
         : NotificationPermission.denied;
   }
 
+  @override
+  bool get supportsActions => true;
+
+  @override
+  Future<NotificationPermission> permissionStatus() async {
+    final android = _android;
+    if (android == null) return NotificationPermission.notRequired;
+    final enabled = await android.areNotificationsEnabled();
+    return (enabled ?? false)
+        ? NotificationPermission.granted
+        : NotificationPermission.denied;
+  }
+
   /// Whether exact alarms can be set. On Android 14+ `SCHEDULE_EXACT_ALARM` is
   /// denied until the user allows it in system settings; without it
   /// [scheduleOnce] falls back to an inexact (still doze-tolerant) alarm.
+  @override
   Future<bool> canScheduleExact() async =>
       await _android?.canScheduleExactNotifications() ?? false;
 

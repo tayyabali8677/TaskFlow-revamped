@@ -175,6 +175,21 @@ final class ReminderRepository {
     });
   }
 
+  /// Emits whenever anything the reminder planner reads may have changed: a
+  /// task, reminder, recurrence rule or override was written (or tombstoned).
+  /// The reconciler (P1-T20) debounces it and re-plans. Emits nothing on
+  /// subscribe.
+  Stream<void> changes() => _db
+      .tableUpdates(
+        TableUpdateQuery.onAllTables([
+          _db.tasks,
+          _db.reminders,
+          _db.recurrenceRules,
+          _db.recurrenceOverrides,
+        ]),
+      )
+      .map((_) {});
+
   /// Marks the reminder dismissed now. Already-dismissed and missing
   /// reminders are left as they are; returns whether anything changed.
   Future<bool> markDismissed(String reminderId) {

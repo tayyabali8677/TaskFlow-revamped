@@ -333,6 +333,17 @@ void main() {
     });
 
     group('modify', () {
+      test('setStatus changes only the status of one occurrence', () async {
+        await overrides.upsert(ruleId, date,
+            rescheduledTo: LocalDate(2026, 1, 15), notes: 'keep');
+        final row =
+            await overrides.setStatus(ruleId, date, TaskStatus.completed);
+        expect(row!.status, TaskStatus.completed);
+        expect(row.rescheduledTo, LocalDate(2026, 1, 15));
+        expect(row.notes, 'keep');
+        expect(await rowCount(), 1);
+      });
+
       test('complete then reschedule keeps status and notes', () async {
         await overrides.upsert(ruleId, date,
             status: TaskStatus.completed, notes: 'done early');

@@ -52,6 +52,7 @@ const _prefixes = <String>{
   'tags',
   'tasks',
   'legacy', // Export for the old app (P1-T23)
+  'reminder', // reminder notification text (P1-T20)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

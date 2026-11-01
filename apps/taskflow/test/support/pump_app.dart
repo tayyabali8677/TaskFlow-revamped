@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/app.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
+import 'package:taskflow/src/features/reminders/reminder_service_providers.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
 import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
 import 'package:taskflow/src/notifications/notification_providers.dart';
@@ -154,6 +155,8 @@ Future<AppHarness> pumpApp(
       notificationSchedulerProvider.overrideWithValue(
         FakeNotificationScheduler(now: wallClock),
       ),
+      // No background reminder timers in widget tests of other features.
+      reminderServiceEnabledProvider.overrideWithValue(false),
       clockProvider.overrideWithValue(clock ?? () => wallClock),
       if (!realToday && clock == null)
         todayProvider.overrideWithValue(

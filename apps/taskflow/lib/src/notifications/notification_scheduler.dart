@@ -79,6 +79,19 @@ abstract interface class NotificationScheduler {
   /// Asks for permission to notify. Safe to call repeatedly.
   Future<NotificationPermission> requestPermission();
 
+  /// The current permission WITHOUT asking (the reconciler runs unattended
+  /// and must never pop a dialog).
+  Future<NotificationPermission> permissionStatus();
+
+  /// Whether a reminder fires at its exact minute. Android 14+ denies
+  /// `SCHEDULE_EXACT_ALARM` until the user allows it, and the scheduler then
+  /// falls back to an inexact (still Doze-tolerant) alarm. Always true where
+  /// the platform has no such switch.
+  Future<bool> canScheduleExact();
+
+  /// Whether buttons on a reminder ([ReminderAction]) work on this platform.
+  bool get supportsActions;
+
   /// Shows a notification at [when]. The platform, not this process, fires it:
   /// it must appear even if the app has been swiped away or closed.
   ///

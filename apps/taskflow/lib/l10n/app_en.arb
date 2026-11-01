@@ -370,5 +370,10 @@
   "@legacyExportSaved": {"placeholders": {"tasks": {"type": "int"}, "subtasks": {"type": "int"}, "repeating": {"type": "int"}, "organisation": {"type": "int"}}},
   "legacyExportEndConditions": "{count, plural, one{1 repeating task has an end condition the old app cannot keep.} other{{count} repeating tasks have an end condition the old app cannot keep.}}",
   "@legacyExportEndConditions": {"placeholders": {"count": {"type": "int"}}},
-  "legacyExportFailed": "The export could not be saved. Your data is unchanged."
+  "legacyExportFailed": "The export could not be saved. Your data is unchanged.",
+
+  "reminderNotificationBody": "Reminder",
+  "@reminderNotificationBody": {"description": "Body of a task reminder notification; the title is the task name."},
+  "reminderActionDone": "Mark done",
+  "reminderActionSnooze": "Snooze 10 min"
 }

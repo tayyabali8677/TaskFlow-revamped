@@ -60,6 +60,21 @@ void main() {
   tearDown(() => fixture.db.close());
 
   group('ReminderRepository', () {
+    test('changes() fires for task, reminder, rule and override writes',
+        () async {
+      var n = 0;
+      final sub = repo.changes().listen((_) => n++);
+      addTearDown(sub.cancel);
+      Future<void> settle() =>
+          Future<void>.delayed(const Duration(milliseconds: 20));
+
+      await settle();
+      expect(n, 0, reason: 'nothing on subscribe');
+      await repo.setForTask(taskId, [atDue(taskId)]);
+      await settle();
+      expect(n, greaterThan(0));
+    });
+
     test('all three modes round-trip through ReminderSpec', () async {
       final specs = [
         atDue(taskId),

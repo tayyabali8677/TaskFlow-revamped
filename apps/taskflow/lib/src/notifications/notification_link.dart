@@ -22,7 +22,12 @@ const String linkScheme = 'taskflow';
 
 /// A parsed `taskflow://` link.
 class NotificationLink {
-  const NotificationLink({required this.location, this.action});
+  const NotificationLink({
+    required this.location,
+    this.action,
+    this.taskId,
+    this.occurrence,
+  });
 
   /// Router location to open.
   final String location;
@@ -30,12 +35,29 @@ class NotificationLink {
   /// The `action` query parameter, for a toast button, or null.
   final String? action;
 
-  /// The link for task [taskId], optionally for a button [action].
-  static String forTask(String taskId, {String? action}) => Uri(
+  /// The task a `task` link names, else null.
+  final String? taskId;
+
+  /// The `occ` query parameter (`YYYY-MM-DD`): which occurrence of a
+  /// recurring task the reminder was for. Null for one-off reminders.
+  final String? occurrence;
+
+  /// The link for task [taskId], optionally for a button [action] and for one
+  /// [occurrence] of a recurring task.
+  static String forTask(String taskId, {String? action, String? occurrence}) =>
+      Uri(
         scheme: linkScheme,
         host: 'task',
         pathSegments: [taskId],
-        queryParameters: action == null ? null : {'action': action},
+        queryParameters: {
+          if (action != null) 'action': action,
+          if (occurrence != null) 'occ': occurrence,
+        }.isEmpty
+            ? null
+            : {
+                if (action != null) 'action': action,
+                if (occurrence != null) 'occ': occurrence,
+              },
       ).toString();
 
   /// Parses [raw]; null for anything that is not a recognised link (wrong
@@ -62,6 +84,8 @@ class NotificationLink {
         return NotificationLink(
           location: TaskDetailRoute(uri.pathSegments.first).location,
           action: action,
+          taskId: uri.pathSegments.first,
+          occurrence: uri.queryParameters['occ'],
         );
       case 'today':
         return NotificationLink(

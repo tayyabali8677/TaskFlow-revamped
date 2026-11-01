@@ -4,6 +4,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/reminders/reminder_reconciler.dart'
+    show reminderActionDone, reminderActionSnooze;
+import '../features/reminders/reminder_service_providers.dart';
 import '../l10n/l10n.dart';
 import 'notification_link.dart';
 import 'notification_providers.dart';
@@ -63,6 +66,11 @@ class _NotificationActivationListenerState
     try {
       await scheduler.initialize(strings: strings);
       _subscription = scheduler.activations.listen(_handle);
+      // Re-plan and register reminders at every launch (P1-T20). The service
+      // is quiet on failure; it never blocks the app.
+      if (ref.read(reminderServiceEnabledProvider)) {
+        ref.read(reminderTriggersProvider).start();
+      }
       final launch = await scheduler.launchActivation();
       if (launch != null) _handle(launch);
     } on Object catch (error, stack) {
@@ -79,6 +87,18 @@ class _NotificationActivationListenerState
   }
 
   void _handle(NotificationActivation activation) {
+    // A button (Mark done, Snooze) is an action, not a navigation.
+    final link = NotificationLink.tryParse(activation.payload);
+    final action = activation.actionId ?? link?.action;
+    if (ref.read(reminderServiceEnabledProvider) &&
+        (action == reminderActionDone || action == reminderActionSnooze)) {
+      unawaited(ref.read(reminderActionHandlerProvider).handle(activation));
+      return;
+    }
+    _navigate(activation);
+  }
+
+  void _navigate(NotificationActivation activation) {
     try {
       final link = NotificationLink.tryParse(activation.payload);
       ref.read(lastActivationProvider.notifier).record(activation, link);

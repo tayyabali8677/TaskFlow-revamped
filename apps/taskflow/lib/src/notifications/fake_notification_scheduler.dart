@@ -35,6 +35,19 @@ class FakeNotificationScheduler implements NotificationScheduler {
   /// What [requestPermission] answers.
   NotificationPermission permission;
 
+  /// What [canScheduleExact] answers.
+  bool exactAllowed = true;
+
+  /// Makes [scheduleOnce] throw (a platform failure), for failure-path tests.
+  Object? failScheduling;
+
+  /// Calls recorded for idempotency tests.
+  int scheduleCalls = 0;
+  int cancelCalls = 0;
+
+  @override
+  bool supportsActions = true;
+
   DateTime _now;
   bool initialized = false;
 
@@ -47,6 +60,9 @@ class FakeNotificationScheduler implements NotificationScheduler {
   NotificationActivation? _launch;
 
   DateTime get now => _now;
+
+  /// The reminders scheduled and not yet shown, by id (for assertions).
+  Map<int, FakeReminder> get pendingReminders => Map.unmodifiable(_pending);
 
   /// Moves the clock forward and "shows" every reminder that has come due, in
   /// time order. Returns the reminders shown by this call.
@@ -79,6 +95,12 @@ class FakeNotificationScheduler implements NotificationScheduler {
   Future<NotificationPermission> requestPermission() async => permission;
 
   @override
+  Future<NotificationPermission> permissionStatus() async => permission;
+
+  @override
+  Future<bool> canScheduleExact() async => exactAllowed;
+
+  @override
   Future<void> scheduleOnce({
     required int id,
     required String title,
@@ -89,6 +111,9 @@ class FakeNotificationScheduler implements NotificationScheduler {
   }) async {
     _requireInitialized();
     validateSchedule(id: id, when: when, now: _now);
+    scheduleCalls++;
+    final failure = failScheduling;
+    if (failure != null) throw failure;
     _pending[id] = FakeReminder(
       id: id,
       title: title,
@@ -102,6 +127,7 @@ class FakeNotificationScheduler implements NotificationScheduler {
   @override
   Future<void> cancel(int id) async {
     _requireInitialized();
+    cancelCalls++;
     _pending.remove(id);
   }
 

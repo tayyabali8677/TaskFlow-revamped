@@ -275,3 +275,26 @@ tests").
   and send the log.
 - Notification ids 9001 and 9002 belong to the spike screen; real reminders must
   not reuse them.
+
+---
+
+## Reminders and export back (P1-T20, P1-T23)
+
+**Reminders with the app closed.** Create a task due today with a reminder two minutes ahead, then close TaskFlow completely (swipe it away on Android, quit it on Windows).
+- [ ] It appears at the right minute, with the task name and two buttons (Mark done, Snooze 10 min).
+- [ ] Tapping the body opens that task. Mark done completes it; Snooze brings it back in 10 minutes.
+- [ ] Android: turn the phone off and on, then check a reminder set for later still fires (boot receiver). Try Doze (screen off for 30 minutes) and, on an aggressive OEM ROM, battery optimisation on and off.
+- [ ] Android 14+: with "Alarms and reminders" denied, reminders still fire (maybe a few minutes late). Allow it and check they fire on the minute.
+- [ ] Android 13+: deny notifications; nothing fires, no crash. Allow again; the next launch registers them.
+- [ ] Change the phone/PC time zone, then reopen: reminders fire at the same wall-clock time in the new zone.
+- [ ] A daily repeating task: complete or dismiss today's reminder; tomorrow's still fires.
+- [ ] Windows (installed MSIX): cancelling a reminder (complete the task) removes the scheduled toast. Unpackaged builds cannot cancel (spike doc).
+
+**Export for the old app.** Use a THROWAWAY browser profile for the old web app first.
+1. Settings > Data and backup > Export for the old app, save the `.taskflow` file.
+2. In the old app (throwaway profile, with a copy of your data imported) open Settings > Import/Export, choose the file and pick **MERGE**. Never Replace: Replace clears every table first, including habits, notes and money, which this file does not contain.
+- [ ] Tasks, subtasks, projects, areas and repeating tasks appear; a task edited in TaskFlow shows the new title; a task created in TaskFlow appears once (import the same file twice: no duplicates).
+- [ ] A task you edited in the old app AFTER the last TaskFlow import keeps its edit.
+- [ ] Habits, finance and notes in the old app are untouched.
+- [ ] The `.taskflow.gz` variant opens too.
+Only after that, repeat on your real profile, with the old app's own backup taken first.

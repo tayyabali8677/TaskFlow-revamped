@@ -198,6 +198,19 @@ final class RecurrenceOverrideRepository {
 
   /// Removes the override (soft delete), returning the occurrence to what the
   /// rule says. Returns whether a live override existed.
+  /// Sets only the status of one occurrence (complete, skip, reopen from a
+  /// notification button), keeping its other override fields.
+  Future<RecurrenceOverrideRow?> setStatus(
+    String ruleId,
+    LocalDate occurrenceDate,
+    TaskStatus status,
+  ) =>
+      modify(
+        ruleId,
+        occurrenceDate,
+        (cur) => cur.copyWith(status: Value(status)),
+      );
+
   Future<bool> clear(String ruleId, LocalDate occurrenceDate) async {
     final counts = await _tombstones.softDelete(
       'recurrence_overrides',

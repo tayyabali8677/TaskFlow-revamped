@@ -1714,6 +1714,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The export could not be saved. Your data is unchanged.'**
   String get legacyExportFailed;
+
+  /// Body of a task reminder notification; the title is the task name.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get reminderNotificationBody;
+
+  /// No description provided for @reminderActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get reminderActionDone;
+
+  /// No description provided for @reminderActionSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze 10 min'**
+  String get reminderActionSnooze;
 }
 
 class _AppLocalizationsDelegate

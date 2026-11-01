@@ -324,3 +324,23 @@ the list afterwards. The restore itself uses bytes already read into memory.
 | T08 | n/a | `UndoService` entries expire (10 min default) and `UndoGuard` can refuse a stale undo | Audit: an old action must not be resurrected by a stray shortcut or overwrite a newer edit. |
 | T08 | n/a | App-wide shortcuts moved from `DesktopShell` to `core/shortcuts/app_shortcuts.dart` | Audit: they must work from a cold start, not only when focus is inside the shell. |
 | T08 | n/a | The hard-coded-text scan now flags 30 text parameters and multi-line `Text(` literals; its one new hit (Android channel description) is marked `l10n-ignore` | The old scan missed `description:` and a literal on the next line. |
+
+## P1-T20, P1-T23, P1-T24 (reminder service, export back, importer v2)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T20 | `platform/notifications/` with `reminder_scheduler.dart`, `local_notifications_scheduler.dart` | Reused the P0 `lib/src/notifications/` abstraction (`NotificationScheduler`, Android, Windows, fake). Added `permissionStatus()`, `canScheduleExact()`, `supportsActions` to the interface; the reconciler lives in `features/reminders/` | The abstraction and both platform implementations already existed from the P0 spike; a second one would duplicate it. |
+| T20 | Reconciler registers "at most 100" | Planner cap stays 100; a second cap `osCap` (400) bounds planned + snoozed registrations (Android keeps ~500 alarms). The excess is counted in the status and registered later | Spike doc: Android limit; snoozes sit outside the planner cap. |
+| T20 | Per-occurrence dismissal | Implemented per DECISIONS T04-7 with NO new column: a `fired` registration with the planned fire time means "dismissed". Additive tf_data methods: `ReminderRepository.changes()` (change stream) and `RecurrenceOverrideRepository.setStatus` | The plan's own decision; both methods are tested in tf_data. |
+| T20 | Boot re-registration in Android manifest/receiver | Nothing added: the P0 manifest already declares `RECEIVE_BOOT_COMPLETED` and the plugin's boot receiver. The reconciler also compares with `pendingIds()` at every launch, so a lost alarm heals on the next start | Spike doc. Unverified on a device. |
+| T20 | Timezone/clock change | Detected by a one-minute tick comparing zone name/offset and the wall clock against the expected time (jump over 2 min), plus on resume and at local midnight. There is no OS broadcast for it in Flutter | No platform channel needed; worst case a change is noticed within a minute while the app runs, or at the next launch. |
+| T20 | Notification tap payload `taskflow://tasks/<id>?occ=` | `taskflow://task/<id>?occ=<date>` (the existing link host); `NotificationLink` gained `taskId` and `occurrence` | The existing, tested format; routing unchanged. |
+| T20 | Quiet hours, default offsets from settings | The reconciler takes a `quietHours` callback; nothing supplies one until T21 builds the settings | T21 owns those preferences. |
+| T23 | Exporter in `packages/tf_data/lib/src/export/` | `packages/tf_import/lib/src/export/` | It shares the mapper helpers (`combineNotes`, legacy time) and its round-trip tests need the import pipeline; tf_data cannot depend on tf_import. |
+| T23 | Ids of rows created in TaskFlow: fresh UUIDv4 | The row's own id (UUIDv7) | A fresh id on every export would make every later merge insert duplicates in the old app. Ids are opaque strings to it. |
+| T23 | `settings` from `legacy_json` if retained | `settings` is never exported | `writeSettings(data.settings)` overwrites the old app's settings wholesale; the importer does not keep them anyway. |
+| T23 | "Merge-safe" and "Full" outputs | Merge-safe only | No retained raw rows for the other tables. Replace mode cannot be made safe by file content (it clears every table first), so the file says so (`notice`, `mergeOnly`, `omittedTables`) and the UI warns. |
+| T23 | `.gz` only if the old app can open it | Offered: `ImportExportPanel.tsx` decompresses by the `.gz` file name | Checked in the old source. |
+| T23 | Progress with cancel in the export UI | Quiet working indicator, no cancel | The file is built in memory in well under a second; nothing is written until the save dialog returns, so cancelling leaves no partial file. |
+| T24 | Reminder only "if in the future" | Every `reminderAt` of an open task becomes a reminder, past ones included | The mapper must be deterministic (no clock); the planner ignores past reminders. |
+| T24 | Re-run "updates untouched rows only" | Also re-applies a mapping version bump to untouched rows (`reapply`), scoped per collection by `mappingChanges`; edited rows are reported as conflicts and never overwritten | Task brief; `mappingVersion` is now 2. |

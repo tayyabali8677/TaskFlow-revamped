@@ -71,6 +71,17 @@ class WindowsNotificationScheduler implements NotificationScheduler {
       NotificationPermission.notRequired;
 
   @override
+  Future<NotificationPermission> permissionStatus() async =>
+      NotificationPermission.notRequired;
+
+  /// Scheduled toasts have no exact/inexact switch.
+  @override
+  Future<bool> canScheduleExact() async => true;
+
+  @override
+  bool get supportsActions => true;
+
+  @override
   Future<void> scheduleOnce({
     required int id,
     required String title,

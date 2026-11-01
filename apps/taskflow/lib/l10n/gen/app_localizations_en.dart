@@ -1093,4 +1093,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get legacyExportFailed =>
       'The export could not be saved. Your data is unchanged.';
+
+  @override
+  String get reminderNotificationBody => 'Reminder';
+
+  @override
+  String get reminderActionDone => 'Mark done';
+
+  @override
+  String get reminderActionSnooze => 'Snooze 10 min';
 }
