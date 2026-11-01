@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/undo/undo_service.dart';
@@ -49,4 +50,37 @@ class UndoToaster {
       ),
     );
   }
+}
+
+/// Undoes a soft delete of [table]/[id] through [TombstoneService.restore],
+/// pinned to [deleteHlc] (what the delete stamped). Wrapped in
+/// [UndoGuard.ifUnchanged]: a row edited or deleted again since, or one whose
+/// parent is still deleted, makes the undo decline with the localised "it
+/// changed" message instead of failing or reviving an orphan.
+UndoAction guardedRestore(
+  TombstoneService tombstones,
+  String table,
+  String id, {
+  required String? deleteHlc,
+  bool unlinkDeadParents = false,
+  Future<void> Function()? after,
+}) {
+  return UndoGuard.ifUnchanged(
+    stillMatches: () async => deleteHlc != null,
+    undo: () async {
+      try {
+        await tombstones.restore(
+          table,
+          id,
+          expectedHlc: deleteHlc!,
+          unlinkDeadParents: unlinkDeadParents,
+        );
+      } on RestoreRefused {
+        throw const UndoRefused();
+      } on RestoreBlocked {
+        throw const UndoRefused();
+      }
+      await after?.call();
+    },
+  );
 }

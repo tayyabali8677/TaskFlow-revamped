@@ -397,21 +397,25 @@ class _TagRow extends ConsumerWidget {
       ],
     );
     if (!confirmed || !context.mounted) return;
+    String? deleteHlc;
     final ok = await runWrite(
       context,
       ref,
       where: 'tag.delete',
       write: () async {
-        await repo.delete(tag.id);
+        deleteHlc = (await repo.delete(tag.id)).deleteHlc;
       },
     );
     if (!ok) return;
     toaster.show(
       message: l10n.tagsToastDeleted(tag.name),
       debugLabel: 'tag.delete',
-      undo: () async {
-        await tombstones.restore('tags', tag.id);
-      },
+      undo: guardedRestore(
+        tombstones,
+        'tags',
+        tag.id,
+        deleteHlc: deleteHlc,
+      ),
     );
   }
 

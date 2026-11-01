@@ -3,12 +3,15 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/core/view_state/view_state_store.dart';
 import 'package:taskflow/src/di/data_providers.dart';
+import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/projects/project_detail_screen.dart';
 import 'package:taskflow/src/features/projects/project_form.dart';
+import 'package:taskflow/src/features/projects/projects_providers.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -263,6 +266,28 @@ void main() {
       expect(find.text('2 open'), findsOneWidget);
     });
 
+    testWidgets('Undo declines, with a message, when the project changed since',
+        (tester) async {
+      final app = await _pump(tester, seed: _world);
+      await _openMenu(app, 'Launch');
+      await tester.tap(find.text('Delete project'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TfButton, 'Delete project'));
+      await tester.pumpAndSettle();
+      expectToast('Deleted Launch.', action: 'Undo');
+
+      // Another device stamped the tombstone again.
+      await app.write(
+        () => app.db.customStatement(
+          "UPDATE projects SET hlc = 'zzzz-newer' WHERE name = 'Launch'",
+        ),
+      );
+      await tapToastAction(tester, 'Undo');
+      await app.settle();
+      expectToast('That item was changed since, so the undo was skipped.');
+      expect(find.text('Launch'), findsNothing);
+    });
+
     testWidgets('cancelling the delete changes nothing', (tester) async {
       final app = await _pump(tester, seed: _world);
       await _openMenu(app, 'Launch');
@@ -347,11 +372,84 @@ void main() {
       expect(find.text('This is no longer available'), findsOneWidget);
     });
 
+    testWidgets('a well-formed but nonexistent id shows the unavailable state',
+        (tester) async {
+      await pumpApp(
+        tester,
+        home: const ProjectDetailScreen(
+          projectId: '018f0000-0000-7000-8000-000000000000',
+        ),
+      );
+      expect(find.text('This is no longer available'), findsOneWidget);
+    });
+
+    testWidgets('detail renders at 360x640 and 2x text', (tester) async {
+      await detail(
+        tester,
+        size: const Size(360, 640),
+        textScale: 2,
+        brightness: Brightness.dark,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('Launch'), findsWidgets);
+    });
+
     testWidgets('a deleted project shows the unavailable state',
         (tester) async {
       final app = await detail(tester, withTasks: false);
       await app.write(() => app.projects.delete(launch.id));
       expect(find.text('This is no longer available'), findsOneWidget);
+    });
+  });
+
+  group('accessibility and lifecycle', () {
+    testWidgets('Android targets are at least 48px', (tester) async {
+      await _pump(
+        tester,
+        seed: _world,
+        size: const Size(360, 640),
+        platform: TfPlatformKind.android,
+      );
+      final targets = [
+        find.bySemanticsLabel('Actions for Launch'),
+        find.widgetWithText(TfButton, 'Add project'),
+      ];
+      for (final target in targets) {
+        expect(target, findsWidgets);
+        final size = tester.getSize(target.first);
+        expect(size.width, greaterThanOrEqualTo(48), reason: '$target');
+        expect(size.height, greaterThanOrEqualTo(48), reason: '$target');
+      }
+    });
+
+    testWidgets('providers dispose with the screen (no leaked subscription)',
+        (tester) async {
+      var disposed = 0;
+      final app = await pumpApp(
+        tester,
+        home: const ProjectsScreen(),
+        seed: _world,
+        overrides: [
+          viewStateStoreProvider.overrideWith((ref) async {
+            final prefs = await ref.watch(preferenceStoreProvider.future);
+            return ViewStateStore(prefs, debounce: Duration.zero);
+          }),
+          projectsGroupedProvider.overrideWith((ref) {
+            ref.onDispose(() => disposed++);
+            return ref.watch(projectRepositoryProvider).watchGroupedByArea();
+          }),
+        ],
+      );
+      expect(disposed, 0);
+      // Same scope, screen gone: only the screen's subscriptions end.
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: app.container,
+          child: const SizedBox(),
+        ),
+      );
+      await app.settle();
+      expect(disposed, 1);
     });
   });
 

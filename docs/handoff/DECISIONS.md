@@ -382,3 +382,10 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - **T15-4** Colour is stored as the palette key; `#rrggbb` imported values are shown but not offered by the picker.
 - **T16-1** Area delete confirm shows "projects moved to No area" and "open tasks kept"; with no projects it says only the area goes.
 - **T17-1** A tag clash is classified as "same name" (case/space only) or "too close to <existing>" for folded variants.
+
+## 2026-11-01 P1 organisation lane: undo of deletes (T15-T17 audit fixes)
+
+- `TombstoneService.restore` takes `expectedHlc` (surfaced as `SubtreeCounts.deleteHlc` from `softDelete`), refuses with `RestoreRefused` when the root changed since, and with `RestoreBlocked` when any parent edge is still deleted (an optional nullable parent, a project's area, is cleared instead with `unlinkDeadParents`).
+- The three screens' undo closures go through `guardedRestore` (undo_toaster.dart): `UndoGuard.ifUnchanged` plus mapping both errors to `UndoRefused`, so the user sees "That item was changed since, so the undo was skipped." and nothing is written.
+- Area-delete Undo re-assigns a moved project only if its hlc still equals the one read just after the delete; a project the user touched meanwhile stays where they put it.
+- Provider disposal is tested with an `onDispose` counter and by replacing the screen under the same `UncontrolledProviderScope`: `ProviderContainer.exists` is not a reliable signal in Riverpod 3, and replacing the scope itself disposes nothing.

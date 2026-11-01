@@ -4,9 +4,12 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/di/platform.dart';
+import 'package:taskflow/src/di/providers.dart';
+import 'package:taskflow/src/features/tags/tags_providers.dart';
 import 'package:taskflow/src/features/tags/tags_screen.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -183,6 +186,34 @@ void main() {
     });
   });
 
+  testWidgets('rename clashes with an Arabic/Urdu variant of another tag',
+      (tester) async {
+    final app = await _pump(
+      tester,
+      seed: (s) async {
+        await s.tag('later');
+        await s.tag('پاکستانی'); // Farsi/Urdu yeh U+06CC
+      },
+    );
+    await _menu(app, 'later');
+    await tester.tap(find.text('Rename'));
+    await tester.pumpAndSettle();
+    await _type(
+      tester,
+      find.byWidgetPredicate(
+        (w) => w is TfTextField && w.semanticLabel == 'Rename later',
+      ),
+      'پاکستاني', // Arabic yeh U+064A
+    );
+    await tester.tap(find.widgetWithText(TfButton, 'Save'));
+    await app.settle();
+    expect(
+        find.textContaining('too close to the existing tag'), findsOneWidget);
+    expect(find.text('Merge "later" into "پاکستانی" instead'), findsOneWidget);
+    final all = await app.write(() => app.tags.list());
+    expect(all.map((t) => t.name), contains('later'));
+  });
+
   group('merge', () {
     testWidgets('previews the exact counts, merges, and says it is final',
         (tester) async {
@@ -201,6 +232,19 @@ void main() {
       expect(find.text('Tasks that gain urgent'), findsOneWidget);
       expect(_countNextTo(tester, 'Tasks that gain urgent'), '1');
       expect(_countNextTo(tester, 'Tasks that already have urgent'), '1');
+      // The counts are on screen before the confirm button, and nothing has
+      // been merged yet.
+      expect(
+        tester.getTopLeft(find.text('Tasks that gain urgent')).dy,
+        lessThan(
+          tester.getTopLeft(find.widgetWithText(TfButton, 'Merge tags')).dy,
+        ),
+      );
+      expectNoToast('Merged errand into urgent. 1 task gained urgent.');
+      expect(
+        (await app.write(() => app.tags.list())).map((t) => t.name),
+        contains('errand'),
+      );
 
       await tester.tap(find.widgetWithText(TfButton, 'Merge tags'));
       await app.settle();
@@ -244,6 +288,75 @@ void main() {
       await app.settle();
       expect(find.text('urgent'), findsOneWidget);
       expect(find.text('2 tasks'), findsNWidgets(2));
+    });
+  });
+
+  testWidgets('Undo of a delete declines when the tag changed since',
+      (tester) async {
+    final app = await _pump(tester);
+    await _menu(app, 'later');
+    await tester.tap(find.text('Delete tag'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TfButton, 'Delete tag'));
+    await app.settle();
+    expectToast('Deleted later.', action: 'Undo');
+    await app.write(
+      () => app.db.customStatement(
+        "UPDATE tags SET hlc = 'zzzz-newer' WHERE name = 'later'",
+      ),
+    );
+    await tapToastAction(tester, 'Undo');
+    await app.settle();
+    expectToast('That item was changed since, so the undo was skipped.');
+    expect(find.text('later'), findsNothing);
+  });
+
+  group('accessibility and lifecycle', () {
+    testWidgets('Android targets are at least 48px', (tester) async {
+      await _pump(
+        tester,
+        size: const Size(360, 640),
+        platform: TfPlatformKind.android,
+      );
+      final target = find.bySemanticsLabel('Actions for urgent');
+      expect(target, findsWidgets);
+      final size = tester.getSize(target.first);
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+    });
+
+    testWidgets('providers dispose with the screen (no leaked subscription)',
+        (tester) async {
+      var disposed = 0;
+      var listened = 0;
+      final app = await pumpApp(
+        tester,
+        home: const TagsScreen(),
+        seed: _world,
+        overrides: [
+          tagsAllProvider.overrideWith((ref) {
+            listened++;
+            ref.onDispose(() => disposed++);
+            return ref.watch(tagRepositoryProvider).watchAll();
+          }),
+          tagUsageProvider.overrideWith((ref) {
+            listened++;
+            ref.onDispose(() => disposed++);
+            return ref.watch(tagRepositoryProvider).watchUsageCounts();
+          }),
+        ],
+      );
+      expect(listened, 2);
+      expect(disposed, 0);
+      // Same scope, screen gone: only the screen's subscriptions end.
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: app.container,
+          child: const SizedBox(),
+        ),
+      );
+      await app.settle();
+      expect(disposed, 2);
     });
   });
 

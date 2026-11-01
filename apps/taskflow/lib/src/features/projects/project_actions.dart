@@ -115,7 +115,6 @@ Future<bool> deleteProjectFlow(
 ) async {
   final repo = ref.read(projectRepositoryProvider);
   final tombstones = ref.read(tombstoneServiceProvider);
-  final areaRepo = ref.read(areaRepositoryProvider);
   final toaster = UndoToaster(context, ref);
   final l10n = context.l10n;
   SubtreeCounts counts;
@@ -164,14 +163,14 @@ Future<bool> deleteProjectFlow(
   toaster.show(
     message: l10n.projectsToastDeleted(project.name),
     debugLabel: 'project.delete',
-    undo: () async {
-      await tombstones.restore('projects', project.id);
-      // The area may have been deleted while the toast was up.
-      final areaId = project.areaId;
-      if (areaId != null && await areaRepo.find(areaId) == null) {
-        await repo.update(project.id, areaId: const Value<String?>(null));
-      }
-    },
+    // A project whose area was deleted meanwhile comes back unassigned.
+    undo: guardedRestore(
+      tombstones,
+      'projects',
+      project.id,
+      deleteHlc: counts.deleteHlc,
+      unlinkDeadParents: true,
+    ),
   );
   return true;
 }

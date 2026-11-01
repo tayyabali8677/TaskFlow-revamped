@@ -80,29 +80,42 @@ Future<bool> deleteAreaFlow(
   );
   if (!confirmed || !context.mounted) return false;
 
+  String? deleteHlc;
   final ok = await runWrite(
     context,
     ref,
     where: 'area.delete',
     write: () async {
-      await areas.deleteKeepingProjects(area.id);
+      deleteHlc = (await areas.deleteKeepingProjects(area.id)).deleteHlc;
     },
   );
   if (!ok) return false;
+  // Each moved project's hlc from just after the delete: Undo re-assigns only
+  // projects nobody touched since (one the user unassigned or moved stays).
+  final afterDelete = <String, String>{};
+  for (final id in movedIds) {
+    final p = await projects.find(id);
+    if (p != null) afterDelete[id] = p.hlc;
+  }
   toaster.show(
     message: n == 0
         ? l10n.areasToastDeletedEmpty(area.name)
         : l10n.areasToastDeleted(area.name, n),
     debugLabel: 'area.delete',
-    undo: () async {
-      await tombstones.restore('areas', area.id);
-      for (final id in movedIds) {
-        final p = await projects.find(id);
-        if (p != null && p.areaId == null) {
-          await projects.update(id, areaId: Value(area.id));
+    undo: guardedRestore(
+      tombstones,
+      'areas',
+      area.id,
+      deleteHlc: deleteHlc,
+      after: () async {
+        for (final entry in afterDelete.entries) {
+          final p = await projects.find(entry.key);
+          if (p != null && p.hlc == entry.value) {
+            await projects.update(entry.key, areaId: Value(area.id));
+          }
         }
-      }
-    },
+      },
+    ),
   );
   return true;
 }
