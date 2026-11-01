@@ -99,12 +99,13 @@ List<PlannedRow> mapSubtasks(
   return rows;
 }
 
+/// `sortOrder` stays in legacy_json: positions are re-ranked 0..n, and the
+/// export restores the original numbers while the order is unchanged.
 const Set<String> _mappedSubtaskKeys = {
   'id',
   'taskId',
   'name',
   'isDone',
-  'sortOrder',
 };
 
 final class _Sub {

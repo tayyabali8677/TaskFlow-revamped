@@ -24,3 +24,6 @@ export 'src/pipeline/import_report.dart';
 export 'src/pipeline/mapped_dataset.dart';
 export 'src/pipeline/pipeline_types.dart';
 export 'src/pipeline/source_archive.dart';
+export 'src/export/legacy_export.dart';
+export 'src/export/legacy_schema.dart';
+export 'src/export/legacy_validator.dart';
