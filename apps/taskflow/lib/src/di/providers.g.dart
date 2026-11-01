@@ -124,7 +124,7 @@ final class SyncContextProvider extends $FunctionalProvider<
   }
 }
 
-String _$syncContextHash() => r'0335dba05d24ad3bd5615ff2bdfb67d25a0a0a5c';
+String _$syncContextHash() => r'488b98b883c5e91be0c4d1bb4078177d3a497495';
 
 @ProviderFor(tombstoneService)
 final tombstoneServiceProvider = TombstoneServiceProvider._();
@@ -419,6 +419,191 @@ final class TaskTagRepositoryProvider extends $FunctionalProvider<
 }
 
 String _$taskTagRepositoryHash() => r'5031ccb273ef0437e0eefabc6c7d2df4ee7baa29';
+
+@ProviderFor(recurrenceRuleRepository)
+final recurrenceRuleRepositoryProvider = RecurrenceRuleRepositoryProvider._();
+
+final class RecurrenceRuleRepositoryProvider extends $FunctionalProvider<
+    RecurrenceRuleRepository,
+    RecurrenceRuleRepository,
+    RecurrenceRuleRepository> with $Provider<RecurrenceRuleRepository> {
+  RecurrenceRuleRepositoryProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'recurrenceRuleRepositoryProvider',
+          isAutoDispose: false,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$recurrenceRuleRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<RecurrenceRuleRepository> $createElement(
+          $ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  RecurrenceRuleRepository create(Ref ref) {
+    return recurrenceRuleRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RecurrenceRuleRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RecurrenceRuleRepository>(value),
+    );
+  }
+}
+
+String _$recurrenceRuleRepositoryHash() =>
+    r'3ffdcb7a9b12ed6515e93322c401b2c694bd65f9';
+
+@ProviderFor(recurrenceOverrideRepository)
+final recurrenceOverrideRepositoryProvider =
+    RecurrenceOverrideRepositoryProvider._();
+
+final class RecurrenceOverrideRepositoryProvider extends $FunctionalProvider<
+    RecurrenceOverrideRepository,
+    RecurrenceOverrideRepository,
+    RecurrenceOverrideRepository> with $Provider<RecurrenceOverrideRepository> {
+  RecurrenceOverrideRepositoryProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'recurrenceOverrideRepositoryProvider',
+          isAutoDispose: false,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$recurrenceOverrideRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<RecurrenceOverrideRepository> $createElement(
+          $ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  RecurrenceOverrideRepository create(Ref ref) {
+    return recurrenceOverrideRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RecurrenceOverrideRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RecurrenceOverrideRepository>(value),
+    );
+  }
+}
+
+String _$recurrenceOverrideRepositoryHash() =>
+    r'b1dca3b8e19a63f01add8d5222c52548ba928343';
+
+@ProviderFor(reminderRepository)
+final reminderRepositoryProvider = ReminderRepositoryProvider._();
+
+final class ReminderRepositoryProvider extends $FunctionalProvider<
+    ReminderRepository,
+    ReminderRepository,
+    ReminderRepository> with $Provider<ReminderRepository> {
+  ReminderRepositoryProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'reminderRepositoryProvider',
+          isAutoDispose: false,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$reminderRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ReminderRepository> $createElement(
+          $ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ReminderRepository create(Ref ref) {
+    return reminderRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ReminderRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ReminderRepository>(value),
+    );
+  }
+}
+
+String _$reminderRepositoryHash() =>
+    r'a6b6130c54c682a3a0b886bc826262b466efdf77';
+
+/// OS registrations of reminders. Local-only: no stamping, no tombstones, and
+/// excluded from backups (the reconciler rebuilds it from `reminders`).
+
+@ProviderFor(reminderRegistrationStore)
+final reminderRegistrationStoreProvider = ReminderRegistrationStoreProvider._();
+
+/// OS registrations of reminders. Local-only: no stamping, no tombstones, and
+/// excluded from backups (the reconciler rebuilds it from `reminders`).
+
+final class ReminderRegistrationStoreProvider extends $FunctionalProvider<
+    ReminderRegistrationStore,
+    ReminderRegistrationStore,
+    ReminderRegistrationStore> with $Provider<ReminderRegistrationStore> {
+  /// OS registrations of reminders. Local-only: no stamping, no tombstones, and
+  /// excluded from backups (the reconciler rebuilds it from `reminders`).
+  ReminderRegistrationStoreProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'reminderRegistrationStoreProvider',
+          isAutoDispose: false,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$reminderRegistrationStoreHash();
+
+  @$internal
+  @override
+  $ProviderElement<ReminderRegistrationStore> $createElement(
+          $ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ReminderRegistrationStore create(Ref ref) {
+    return reminderRegistrationStore(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ReminderRegistrationStore value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ReminderRegistrationStore>(value),
+    );
+  }
+}
+
+String _$reminderRegistrationStoreHash() =>
+    r'126d2db84920d6c13414c9bb98e241faf45d2e98';
 
 /// Wall-clock source for [today]. Override in tests.
 
