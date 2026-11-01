@@ -8,13 +8,14 @@
 ///   `taskflow://task/<id>`                 -> `/tasks/<id>`
 ///   `taskflow://task/<id>?action=<action>` -> same location, plus the action
 ///   `taskflow://today`                     -> `/today`
-/// The `/tasks/<id>` route does not exist yet (the task detail arrives in P1);
-/// until then it renders the router's not-found page, which still proves the
-/// link reached the router.
+/// `/tasks/<id>` is `TaskDetailRoute` (a placeholder until P1-T10 builds the
+/// detail panel); `app_routes.dart` is the single place that builds it.
 library;
 
-import '../router/app_router.dart';
 import 'package:tf_ui/tf_ui.dart';
+
+import '../router/app_router.dart';
+import '../router/app_routes.dart';
 
 /// The URI scheme of every in-app link.
 const String linkScheme = 'taskflow';
@@ -58,9 +59,8 @@ class NotificationLink {
         if (uri.pathSegments.isEmpty || uri.pathSegments.first.isEmpty) {
           return null;
         }
-        final id = Uri.encodeComponent(uri.pathSegments.first);
         return NotificationLink(
-          location: '${destinationPath(TfDestination.tasks)}/$id',
+          location: TaskDetailRoute(uri.pathSegments.first).location,
           action: action,
         );
       case 'today':

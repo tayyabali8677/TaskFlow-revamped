@@ -33,3 +33,29 @@ class PlaceholderScreen extends StatelessWidget {
     );
   }
 }
+
+/// Content for a route that is not a shell destination (a detail page, Areas,
+/// Tags) whose real screen has not been built yet. Same rules as
+/// [PlaceholderScreen]: a title and the "coming soon" line, nothing invented.
+class RoutePlaceholderScreen extends StatelessWidget {
+  const RoutePlaceholderScreen({super.key, required this.title});
+
+  /// The localised page title.
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(TfSpacing.s6),
+      children: [
+        Text(title, style: theme.textTheme.headlineLarge),
+        const SizedBox(height: TfSpacing.s4),
+        Text(
+          context.l10n.placeholderComingSoon,
+          style: theme.textTheme.bodyLarge,
+        ),
+      ],
+    );
+  }
+}

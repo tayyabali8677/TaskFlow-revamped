@@ -270,4 +270,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String routeNotFoundBody(String location) {
     return 'There is no page at $location.';
   }
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonDismiss => 'Dismiss';
+
+  @override
+  String get errorGenericTitle => 'Something went wrong';
+
+  @override
+  String get errorGenericBody =>
+      'Your data is safe. Try again, and if it keeps happening restart TaskFlow.';
+
+  @override
+  String get errorComponentTitle => 'This part could not be loaded';
+
+  @override
+  String get errorRetry => 'Try again';
+
+  @override
+  String get errorRetrying => 'Trying again';
+
+  @override
+  String get errorGoBack => 'Go back';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String get undoFailed => 'That change could not be undone.';
+
+  @override
+  String get tasksDetailTitle => 'Task';
+
+  @override
+  String get projectsDetailTitle => 'Project';
+
+  @override
+  String get areasTitle => 'Areas';
+
+  @override
+  String get tagsTitle => 'Tags';
+
+  @override
+  String get recurrenceTitle => 'Recurring tasks';
+
+  @override
+  String get searchPaletteTitle => 'Search and commands';
+
+  @override
+  String get searchPaletteBody =>
+      'Search and commands arrive in a later phase.';
 }

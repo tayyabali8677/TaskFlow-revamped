@@ -117,5 +117,30 @@
     "placeholders": {
       "location": {"type": "String"}
     }
-  }
+  },
+
+  "commonClose": "Close",
+  "commonDismiss": "Dismiss",
+  "@commonDismiss": {"description": "Accessible name of the close button on every toast."},
+
+  "errorGenericTitle": "Something went wrong",
+  "errorGenericBody": "Your data is safe. Try again, and if it keeps happening restart TaskFlow.",
+  "@errorGenericTitle": {"description": "Shown by ErrorBoundary for any provider error. It never includes the exception text."},
+  "errorComponentTitle": "This part could not be loaded",
+  "errorRetry": "Try again",
+  "errorRetrying": "Trying again",
+  "errorGoBack": "Go back",
+
+  "undoAction": "Undo",
+  "undoFailed": "That change could not be undone.",
+  "@undoFailed": {"description": "Error toast when the closure behind an Undo button throws."},
+
+  "tasksDetailTitle": "Task",
+  "projectsDetailTitle": "Project",
+  "areasTitle": "Areas",
+  "tagsTitle": "Tags",
+  "recurrenceTitle": "Recurring tasks",
+
+  "searchPaletteTitle": "Search and commands",
+  "searchPaletteBody": "Search and commands arrive in a later phase."
 }

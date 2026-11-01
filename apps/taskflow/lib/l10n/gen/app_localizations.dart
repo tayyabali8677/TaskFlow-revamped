@@ -537,6 +537,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no page at {location}.'**
   String routeNotFoundBody(String location);
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// Accessible name of the close button on every toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get commonDismiss;
+
+  /// Shown by ErrorBoundary for any provider error. It never includes the exception text.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorGenericTitle;
+
+  /// No description provided for @errorGenericBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe. Try again, and if it keeps happening restart TaskFlow.'**
+  String get errorGenericBody;
+
+  /// No description provided for @errorComponentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This part could not be loaded'**
+  String get errorComponentTitle;
+
+  /// No description provided for @errorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get errorRetry;
+
+  /// No description provided for @errorRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying again'**
+  String get errorRetrying;
+
+  /// No description provided for @errorGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get errorGoBack;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
+
+  /// Error toast when the closure behind an Undo button throws.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be undone.'**
+  String get undoFailed;
+
+  /// No description provided for @tasksDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get tasksDetailTitle;
+
+  /// No description provided for @projectsDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get projectsDetailTitle;
+
+  /// No description provided for @areasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas'**
+  String get areasTitle;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsTitle;
+
+  /// No description provided for @recurrenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring tasks'**
+  String get recurrenceTitle;
+
+  /// No description provided for @searchPaletteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and commands'**
+  String get searchPaletteTitle;
+
+  /// No description provided for @searchPaletteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and commands arrive in a later phase.'**
+  String get searchPaletteBody;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,7 @@
 /// in any `TZ` (run it once with `TZ=Pacific/Kiritimati`).
 library;
 
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -110,6 +111,8 @@ Future<AppHarness> pumpApp(
     (home == null) != (router == null),
     'pass exactly one of home and router',
   );
+  // Tests open several in-memory databases in one process on purpose.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.platformBrightnessTestValue = brightness;
