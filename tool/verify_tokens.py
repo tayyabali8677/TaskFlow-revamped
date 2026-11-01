@@ -135,6 +135,8 @@ CHECKS = [
     ("sidebar.text on hover",   "#E8EDF7", "#16314F", TEXT, "hovered row"),
     ("sidebar.wordmark",        "#FFFFFF", "#0F2747", TEXT, ""),
     ("sidebar.focusRing",       "#60A5FA", "#0F2747", UI,   ""),
+    ("sidebar.textMuted",       "#B2B8C5", "#0F2747", TEXT, "counts on the rail"),
+    ("sidebar.textMuted pill",  "#B2B8C5", "#1B3A63", TEXT, "counts on the active pill"),
     ("sidebar.textDisabled",    "#8798B0", "#0F2747", EXEMPT, "kept visible anyway, 5.1:1"),
     ("sidebar.divider",         "#2B4468", "#0F2747", EXEMPT, "decorative only"),
 

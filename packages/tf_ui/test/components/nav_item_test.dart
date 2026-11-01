@@ -121,6 +121,32 @@ void main() {
       expect(find.text('Not available yet'), findsOneWidget);
     });
 
+    testWidgets('on the navy rail the count uses the navy muted colour', (
+      tester,
+    ) async {
+      for (final brightness in tfBrightnesses.values) {
+        await tester.pumpWidget(
+          tfHarness(
+            SizedBox(
+              width: 240,
+              child: TfNavItem.sidebar(
+                icon: _icon(TfDestination.inbox),
+                label: 'Inbox',
+                tone: TfNavTone.onNavy,
+                selected: false,
+                onPressed: () {},
+                count: 6,
+              ),
+            ),
+            brightness: brightness,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final style = tester.widget<Text>(find.text('6')).style!;
+        expect(style.color, TfSidebarColors.textMuted);
+      }
+    });
+
     testWidgets('count is muted text, not a badge', (tester) async {
       await tester.pumpWidget(tfHarness(_sidebar(onPressed: () {}, count: 12)));
       expect(find.byType(TfBadge), findsNothing);

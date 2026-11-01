@@ -257,7 +257,11 @@ final class TfNavItem extends StatelessWidget {
                 ),
                 if (count != null && count! > 0) ...[
                   const SizedBox(width: TfSpacing.s3),
-                  TfCount(count: count!, semanticLabel: countSemanticLabel),
+                  TfCount(
+                    count: count!,
+                    semanticLabel: countSemanticLabel,
+                    color: _navy ? TfSidebarColors.textMuted : null,
+                  ),
                 ],
               ],
             ),
