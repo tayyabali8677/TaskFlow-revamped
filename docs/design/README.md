@@ -18,6 +18,22 @@ Approved images define composition, density, hierarchy and character. They are *
 
 ---
 
+## Do not copy from the images
+
+An unslop audit on 2026-10-31 found a few generated tells that recur across the set (clearest in `SH-01`). The images still set composition and density, but these specific elements are **not** part of the direction. Skip them when building screens:
+
+- **Sparkle icon on AI or planning actions** ("Plan my day"). Use a plain icon that says what the action does, or none.
+- **Motivational quotes and taglines.** The "Small steps make big progress" line beside the page title, and the sidebar footer "A more organized you." with `PLAN · FOCUS · ACCOMPLISH` in tracked uppercase. The page title and date are enough.
+- **Uppercase tracked labels** anywhere. Sentence case.
+- **Rows of identical stat cards**, each with an icon in a tinted circle and its own progress bar. A stat card is a label, a figure and a change with what it compares to. Give one card or the task list the lead; the rest stay compact.
+- **Calendar and schedule blocks in arbitrary hues.** Colour on an event means something (its area or project colour) or it is neutral.
+- **Every widget title in the same serif heading.** Tinos is for the page title and true display moments. Card and widget titles use Inter at label size.
+- **Red count badges on every icon.** A count is quiet muted text unless it needs action now.
+
+Signature detail to keep: the short copper rule (as beside the date in `SH-01`) marks "now" or "today", and nothing else.
+
+---
+
 ## The chain of authority
 
 ```
