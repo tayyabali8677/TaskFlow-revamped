@@ -249,3 +249,14 @@ corrections, `ImportReadback`).
 | D3 | Publisher and certificate | `CN=TaskFlowDev`; CI mints a throwaway self-signed cert per run (30 days), uploads only the `.cer` | No secret, no private key in the repo. A real cert is an owner action. |
 | T30 | Publisher display name, version, logo | `TaskFlow Dev`, `0.1.0.0`, generated navy tile with copper bar (`apps/taskflow/assets/msix/logo.png`, not a brand asset) | `logo_path` is read by msix only; it is not a Flutter asset. |
 | T30 | Windows runner naming | Executable stays `taskflow.exe`; window title and file metadata say "TaskFlow" | |
+
+## P1-T01 (schema v3)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T01-1 | `legacy_id` columns | Not added | P0 importer reuses legacy UUIDs as primary keys (2.E). `legacy_json` is added as planned. |
+| T01-2 | `tasks.is_template` | Added, default false | P0 DEVIATIONS item. Consumers listed in `P1-progress.md`. |
+| T01-3 | `import_records.mapping_version` | Added, backfilled from the run | P0 DEVIATIONS item (mapping bumps on unchanged rows). |
+| T01-4 | Enum-like text columns (`projects.status`, `reminders.mode`, `reminder_registrations.status`) | No CHECK, repository validates | Same as `tasks.status`. Only `due_time_minute` has a CHECK (the range is a hard invariant). |
+| T01-5 | `uq_reminders_identity` | Unique among live rows on (task, mode, offset, date, minute) via COALESCE | An identical reminder twice would double-notify. |
+| T01-6 | Migration step guard | `from < N && to >= N` | Lets `migrateAndValidate(db, 2)` stop at v2 for earlier step tests. |
