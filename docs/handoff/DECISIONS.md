@@ -373,3 +373,12 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - Quick picks: "next week" is the next week-start day after today; "weekend" is the coming Saturday (today if Saturday; on Sunday the following Saturday).
 - Duration parser: bare number is minutes; hours may be fractional, minutes not; comma accepted as decimal; max 30 days; zero allowed (caller decides meaning).
 - Palette of 10 swatches reuses existing token colours; stored by stable `key`.
+
+## P1-T15..T17 (projects, areas, tags)
+
+- **T15-1 Undo of a delete** uses `TombstoneService.restore(table, id)` (new, additive): revives the row and the cascading rows tombstoned by that same delete, matched by the delete's single HLC. A project undo re-checks that its area still exists. Tag delete undo restores its memberships the same way.
+- **T15-2 `UndoToaster`** (`features/projects/undo_toaster.dart`) captures overlay, localisations and undo stack up front, because the menu that started an archive/move/delete is unmounted by the time the write returns.
+- **T15-3** `tf_data` re-exports `Value` (the repositories' update parameter type) because the app may not import drift. `TagRepository.mergePreview` mirrors `merge` without writing. `ViewStateStore.readField/writeField` hold screen-specific strings (collapsed groups). `TfIcons` gained arrowUp/arrowDown/back/expandMore/pause/restore/merge/folderMove/filter.
+- **T15-4** Colour is stored as the palette key; `#rrggbb` imported values are shown but not offered by the picker.
+- **T16-1** Area delete confirm shows "projects moved to No area" and "open tasks kept"; with no projects it says only the area goes.
+- **T17-1** A tag clash is classified as "same name" (case/space only) or "too close to <existing>" for folded variants.

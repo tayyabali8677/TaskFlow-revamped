@@ -324,3 +324,14 @@ the list afterwards. The restore itself uses bytes already read into memory.
 | T08 | n/a | `UndoService` entries expire (10 min default) and `UndoGuard` can refuse a stale undo | Audit: an old action must not be resurrected by a stray shortcut or overwrite a newer edit. |
 | T08 | n/a | App-wide shortcuts moved from `DesktopShell` to `core/shortcuts/app_shortcuts.dart` | Audit: they must work from a cold start, not only when focus is inside the shell. |
 | T08 | n/a | The hard-coded-text scan now flags 30 text parameters and multi-line `Text(` literals; its one new hit (Android channel description) is marked `l10n-ignore` | The old scan missed `description:` and a literal on the next line. |
+
+## P1-T15..T17
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T15 | Detail tabs (Tasks/About), embeds T09 list | One page: header, quick add, own small task list | T09 is a concurrent lane; milestones/notes/stats have no data |
+| T15 | Drag projects between areas, duplicate, start/due dates in the form | "Move to area" menu only; no duplicate; no dates | Tap alternative first; scope |
+| T15 | Progress percentage | Quiet text counts only | docs/design/README.md "Do not copy from the images" |
+| T16 | `features/projects/areas_screen.dart` | `features/areas/` | Matches the existing folder layout |
+| T17 | "last used" column | Omitted | No data model |
+| all | ARB keys appended at the end | `projectsDetailTitle`, `areasTitle`, `tagsTitle` were moved from the middle of the file into the new blocks | The block-per-prefix convention test fails otherwise |
