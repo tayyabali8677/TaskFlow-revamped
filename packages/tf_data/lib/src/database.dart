@@ -10,7 +10,7 @@ import 'tables/tables.dart';
 
 part 'database.g.dart';
 
-/// Schema v1.
+/// Schema v2 (v1 plus the local-only import ledger).
 ///
 /// The connection is supplied by the caller, because it differs per platform
 /// and this package must not know which platform it is on. Tests pass an
@@ -34,13 +34,15 @@ part 'database.g.dart';
     FinanceCategories,
     Transactions,
     Transfers,
+    ImportRuns,
+    ImportRecords,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -48,6 +50,17 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           await m.createAll();
           for (final statement in _indexStatements) {
             await customStatement(statement);
+          }
+        },
+        onUpgrade: (m, from, to) async {
+          // One step per version, forever (A section 1.2): a user on v1 runs
+          // exactly the steps between their version and the current one.
+          if (from < 2) {
+            await m.createTable(importRuns);
+            await m.createTable(importRecords);
+            for (final statement in _importLedgerIndexStatements) {
+              await customStatement(statement);
+            }
           }
         },
         beforeOpen: (details) async {
@@ -109,6 +122,7 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
 /// Built from [dependencyGraph] rather than listed by hand, so a new edge
 /// cannot be declared without getting its index.
 final List<String> _indexStatements = [
+  ..._importLedgerIndexStatements,
   for (final edge in dependencyGraph)
     'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
         'ON ${edge.child} (${edge.childColumn})',
@@ -156,4 +170,16 @@ final List<String> _indexStatements = [
       'ON tags (name) WHERE deleted_at IS NULL',
   'CREATE UNIQUE INDEX IF NOT EXISTS uq_task_tags_pair '
       'ON task_tags (task_id, tag_id) WHERE deleted_at IS NULL',
+];
+
+/// Indexes for the v2 import ledger. Shared by `onCreate` and the v1 -> v2
+/// upgrade so the two paths cannot drift apart.
+const List<String> _importLedgerIndexStatements = [
+  // "What did this run touch" and "which ledger rows point at this target".
+  'CREATE INDEX IF NOT EXISTS idx_import_records_run_id '
+      'ON import_records (run_id)',
+  'CREATE INDEX IF NOT EXISTS idx_import_records_target '
+      'ON import_records (target_table, target_id)',
+  'CREATE INDEX IF NOT EXISTS idx_import_runs_source_sha256 '
+      'ON import_runs (source_sha256)',
 ];

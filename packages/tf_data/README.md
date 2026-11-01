@@ -98,9 +98,11 @@ Primary keys are client-generated UUIDs stored as TEXT, never autoincrementing i
 
 ## Testing
 
-54 tests. The schema assertions run against **real SQLite**, reading what the database actually built rather than the Dart that describes it. A comment claiming a column collates BINARY and a column that does are different things, and only one of them survives someone editing the table.
+104 tests. The schema assertions run against **real SQLite**, reading what the database actually built rather than the Dart that describes it. A comment claiming a column collates BINARY and a column that does are different things, and only one of them survives someone editing the table.
 
 `hlc_ordering_test.dart` exists because section 5.1.4 of the sync spec insists the ordering test run against SQLite rather than Dart comparison. `Hlc.compareTo` and `ORDER BY hlc` are two different comparison implementations over the same values, and only the second decides what a merge sees.
+
+`migration_test.dart` upgrades a database built from the committed v1 schema dump (`drift_schemas/`) and asserts no row was lost or changed, the foreign key check is clean, and the new tables work. One such test per schema step, forever; add the next dump with `dart run drift_dev schema dump lib/src/database.dart drift_schemas/` and regenerate the helpers with `dart run drift_dev schema generate drift_schemas/ test/generated_migrations/`.
 
 The suite runs under the same five-timezone matrix as `tf_domain`: a calendar date that shifts with the timezone is just as wrong after it has been through SQLite as before.
 
@@ -109,5 +111,4 @@ The suite runs under the same five-timezone matrix as `tf_domain`: a calendar da
 ## Not here yet
 
 - **Most per-entity repositories.** `TaskRepository` is the first (`lib/src/repository/task_repository.dart`) and the pattern the rest follow: every write stamps `hlc`/`updated_at`/`last_device_id` from `SyncContext`, every read filters `deleted_at`, deletion goes through `TombstoneService`, never a raw `DELETE`. Areas, Projects, Habits, Accounts and the rest are not built yet. Until they exist, "no feature code stamps a clock" is enforced by there being no feature code for those tables, not by a boundary a `custom_lint` rule can police.
-- **Migrations beyond v1.** Schema v1 creates; there is nothing to migrate from. The migration tests and schema dumps the audit requires arrive with v2, which is the first version where they can fail.
-- **The remaining tables.** Seventeen of roughly forty. The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.
+- **The remaining tables.** Nineteen of roughly forty (v2 added the two local-only import ledger tables, `import_runs` and `import_records`). The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.
