@@ -281,6 +281,104 @@ void main() {
     });
   });
 
+  group('watch', () {
+    final today = LocalDate(2026, 11, 1);
+
+    // Drift streams deliver on timers, so poll the latest emission instead of
+    // assuming a single event-queue turn.
+    Future<void> until<T>(List<T> seen, bool Function(T latest) ok) async {
+      final deadline = DateTime.now().add(const Duration(seconds: 5));
+      while (seen.isEmpty || !ok(seen.last)) {
+        if (DateTime.now().isAfter(deadline)) {
+          fail('stream never reached the expected state; saw $seen');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+    }
+
+    test('watchDueOrOverdue emits now and again after a write', () async {
+      final first = await repo.create(title: 'one', dueDate: today);
+      final seen = <List<String>>[];
+      final sub = repo
+          .watchDueOrOverdue(today)
+          .listen((rows) => seen.add(rows.map((r) => r.id).toList()));
+      addTearDown(sub.cancel);
+
+      await until(seen, (l) => l.length == 1);
+      expect(seen.last, [first.id]);
+
+      final second = await repo.create(title: 'two', dueDate: today);
+      await until(seen, (l) => l.length == 2);
+      expect(seen.last, unorderedEquals([first.id, second.id]));
+
+      await repo.setStatus(first.id, TaskStatus.completed);
+      await until(seen, (l) => l.length == 1 && l.single == second.id);
+
+      await repo.delete(second.id);
+      await until(seen, (l) => l.isEmpty);
+    });
+
+    test('watchDueOrOverdue matches listDueOrOverdue ordering', () async {
+      await repo.create(
+        title: 'late',
+        dueDate: LocalDate(2026, 10, 1),
+        priority: Priority.low,
+      );
+      await repo.create(title: 'hi', dueDate: today, priority: Priority.high);
+      await repo.create(title: 'lo', dueDate: today, priority: Priority.low);
+
+      final watched = await repo.watchDueOrOverdue(today).first;
+      final listed = await repo.listDueOrOverdue(today);
+
+      expect(watched.map((r) => r.id), listed.map((r) => r.id));
+    });
+
+    test('watchCompletedSince counts only recent, due, live completions',
+        () async {
+      final since = fixture.clock.millis;
+      final done = await repo.create(title: 'done', dueDate: today);
+      await repo.setStatus(done.id, TaskStatus.completed);
+      final future = await repo.create(
+        title: 'future done',
+        dueDate: LocalDate(2026, 11, 9),
+      );
+      await repo.setStatus(future.id, TaskStatus.completed);
+      final gone = await repo.create(title: 'gone', dueDate: today);
+      await repo.setStatus(gone.id, TaskStatus.completed);
+      await repo.delete(gone.id);
+      await repo.create(title: 'open', dueDate: today);
+
+      expect(
+        await repo
+            .watchCompletedSince(dueOnOrBefore: today, sinceMillis: since)
+            .first,
+        1,
+      );
+      expect(
+        await repo
+            .watchCompletedSince(
+              dueOnOrBefore: today,
+              sinceMillis: fixture.clock.millis + 1,
+            )
+            .first,
+        0,
+      );
+    });
+
+    test('watchHasAnyTask ignores tombstones and tracks creation', () async {
+      final seen = <bool>[];
+      final sub = repo.watchHasAnyTask().listen(seen.add);
+      addTearDown(sub.cancel);
+      await until(seen, (v) => !v);
+
+      final task = await repo.create(title: 'first');
+      await until(seen, (v) => v);
+
+      await repo.delete(task.id);
+      await until(seen, (v) => !v);
+    });
+  });
+
   group('listDueOrOverdue', () {
     final today = LocalDate(2026, 11, 1);
 

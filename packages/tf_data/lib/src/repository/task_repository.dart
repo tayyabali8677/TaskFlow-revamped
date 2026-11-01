@@ -112,8 +112,52 @@ final class TaskRepository {
   /// The comparison is on the stored ISO text, which sorts lexicographically in
   /// calendar order (see `LocalDateConverter`), so no `DateTime` is involved
   /// and the result cannot shift with the device timezone.
-  Future<List<TaskRow>> listDueOrOverdue(LocalDate today) {
+  Future<List<TaskRow>> listDueOrOverdue(LocalDate today) =>
+      _dueOrOverdueQuery(today).get();
+
+  /// [listDueOrOverdue] as a live stream: emits the current result, then again
+  /// whenever a write to `tasks` changes it (a task completed, deleted, moved
+  /// to another date, or created). Same filter and ordering as the one-shot.
+  Stream<List<TaskRow>> watchDueOrOverdue(LocalDate today) =>
+      _dueOrOverdueQuery(today).watch();
+
+  /// Live count of tasks that were completed at or after [sinceMillis] and are
+  /// due on or before [dueOnOrBefore]. The Today screen uses it to tell "all
+  /// done" (work was finished today) from "nothing due".
+  ///
+  /// [sinceMillis] is a UTC instant; the caller derives it from the start of
+  /// the local day, since only the caller knows the device's timezone.
+  Stream<int> watchCompletedSince({
+    required LocalDate dueOnOrBefore,
+    required int sinceMillis,
+  }) {
+    final count = _db.tasks.id.count();
+    final query = _db.selectOnly(_db.tasks)
+      ..addColumns([count])
+      ..where(
+        _db.tasks.deletedAt.isNull() &
+            _db.tasks.status.equalsValue(TaskStatus.completed) &
+            _db.tasks.dueDate.isNotNull() &
+            _db.tasks.dueDate
+                .isSmallerOrEqual(Variable<String>(dueOnOrBefore.toString())) &
+            _db.tasks.completedAt.isBiggerOrEqualValue(sinceMillis),
+      );
+    return query.map((row) => row.read(count) ?? 0).watchSingle();
+  }
+
+  /// Live "does any live task exist at all", in any status. Distinguishes a
+  /// brand-new install from one where everything is simply not due.
+  Stream<bool> watchHasAnyTask() {
     final query = _db.select(_db.tasks)
+      ..where((t) => t.deletedAt.isNull())
+      ..limit(1);
+    return query.watch().map((rows) => rows.isNotEmpty);
+  }
+
+  SimpleSelectStatement<$TasksTable, TaskRow> _dueOrOverdueQuery(
+    LocalDate today,
+  ) {
+    return _db.select(_db.tasks)
       ..where(
         (t) =>
             t.deletedAt.isNull() &
@@ -130,7 +174,6 @@ final class TaskRepository {
         (t) => OrderingTerm.asc(t.position),
         (t) => OrderingTerm.asc(t.taskNumber),
       ]);
-    return query.get();
   }
 
   /// Priority as its rank (0 most urgent), so SQL orders by urgency rather

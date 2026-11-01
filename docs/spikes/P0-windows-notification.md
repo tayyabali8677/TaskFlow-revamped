@@ -61,9 +61,9 @@ arrived. Link parsing is in Dart, so it cannot be affected by the Windows layer.
 
 * **Installed MSIX (target):** the app has identity from its manifest; toasts are
   attributed to the package. Identity name per D1: `TayyabAli.TaskFlow`. The MSIX is
-  produced by P0-T30 (`msix_config` and the `windows-msix` CI job), **not done in
-  this change**: `msix: 3.18.0` is only a dev dependency so far. The Windows owner
-  checklist below therefore depends on T30 landing.
+  produced by P0-T30: `msix_config` in `apps/taskflow/pubspec.yaml` (with a
+  `toast_activator` entry using the same CLSID as the code) and the `windows-msix`
+  CI job. Never built on Windows yet; the first CI run verifies it.
 * **Unpackaged (`flutter run`, a loose release folder):** works for schedule and
   show only. The plugin writes
   `HKCU\Software\Classes\AppUserModelId\TayyabAli.TaskFlow` and a COM class under
