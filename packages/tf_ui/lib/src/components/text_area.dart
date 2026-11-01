@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../foundation/text_input.dart';
 
@@ -22,6 +23,8 @@ final class TfTextArea extends StatelessWidget {
     this.reserveErrorSpace = true,
     this.disabledReason,
     this.autofocus = false,
+    this.inputFormatters,
+    this.contentDirection = false,
     super.key,
   });
 
@@ -38,6 +41,12 @@ final class TfTextArea extends StatelessWidget {
   final String? disabledReason;
   final bool autofocus;
 
+  /// Run before the field's own single-line filter.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Lay the text out in the direction of its first strong character.
+  final bool contentDirection;
+
   @override
   Widget build(BuildContext context) => TfTextInput(
         controller: controller,
@@ -52,6 +61,8 @@ final class TfTextArea extends StatelessWidget {
         reserveErrorSpace: reserveErrorSpace,
         disabledReason: disabledReason,
         autofocus: autofocus,
+        inputFormatters: inputFormatters,
+        contentDirection: contentDirection,
         multiline: true,
       );
 }

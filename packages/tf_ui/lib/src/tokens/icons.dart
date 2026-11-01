@@ -83,6 +83,12 @@ abstract final class TfIcons {
   static const IconData archive = Symbols.archive;
   static const IconData edit = Symbols.edit;
 
+  /// §18.5, small-control glyphs used by list editors (added with the task
+  /// form, P1-T11): remove a row, move a row up or down.
+  static const IconData close = Symbols.close;
+  static const IconData moveUp = Symbols.arrow_upward;
+  static const IconData moveDown = Symbols.arrow_downward;
+
   /// §18.5, sidebar collapse and expand.
   static const IconData collapseSidebar = Symbols.keyboard_double_arrow_left;
   static const IconData expandSidebar = Symbols.keyboard_double_arrow_right;

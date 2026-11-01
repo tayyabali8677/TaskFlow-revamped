@@ -6,6 +6,7 @@ library;
 import 'dart:ui' show SemanticsValidationResult;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../components/form_field.dart';
 import '../tokens/colors.dart';
@@ -13,6 +14,7 @@ import '../tokens/metrics.dart';
 import 'density_scope.dart';
 import 'disabled_reason.dart';
 import 'input_shell.dart';
+import 'text_direction.dart';
 
 final class TfTextInput extends StatefulWidget {
   const TfTextInput({
@@ -33,6 +35,8 @@ final class TfTextInput extends StatefulWidget {
     this.obscureText = false,
     this.autofocus = false,
     this.multiline = false,
+    this.inputFormatters,
+    this.contentDirection = false,
     this.minHeight,
     this.leading,
     this.trailing,
@@ -56,6 +60,14 @@ final class TfTextInput extends StatefulWidget {
   final bool obscureText;
   final bool autofocus;
   final bool multiline;
+
+  /// Formatters run before the field's own single-line filter.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Lays the text out in the direction of its first strong character
+  /// (Arabic, Urdu, Hebrew run right to left in an English interface). Needs
+  /// a [controller]; without one the ambient direction applies.
+  final bool contentDirection;
   final double? minHeight;
   final Widget? leading;
   final Widget? trailing;
@@ -85,27 +97,18 @@ final class _TfTextInputState extends State<TfTextInput> {
     final hintStyle = style?.copyWith(color: c.textMuted);
     final vertical = widget.multiline ? TfSpacing.s3 : 0.0;
 
-    final field = TextField(
-      controller: widget.controller,
-      focusNode: _node,
-      enabled: widget.enabled,
-      readOnly: widget.readOnly,
-      obscureText: widget.obscureText,
-      autofocus: widget.autofocus,
-      keyboardType:
-          widget.multiline ? TextInputType.multiline : widget.keyboardType,
-      textInputAction: widget.textInputAction,
-      minLines: widget.multiline ? 3 : 1,
-      maxLines: widget.multiline ? null : 1,
-      onChanged: widget.onChanged,
-      onSubmitted: widget.onSubmitted,
-      style: style,
-      cursorColor: c.textPrimary,
-      decoration: InputDecoration.collapsed(
-        hintText: widget.hintText,
-        hintStyle: hintStyle,
-      ),
-    );
+    Widget field = _buildField(style, hintStyle, null);
+    final controller = widget.controller;
+    if (widget.contentDirection && controller != null) {
+      field = ValueListenableBuilder<TextEditingValue>(
+        valueListenable: controller,
+        builder: (_, value, __) => _buildField(
+          style,
+          hintStyle,
+          tfContentDirection(value.text),
+        ),
+      );
+    }
 
     final row = Padding(
       padding: EdgeInsets.symmetric(
@@ -129,7 +132,38 @@ final class _TfTextInputState extends State<TfTextInput> {
         ],
       ),
     );
+    return _shell(hasError, row);
+  }
 
+  Widget _buildField(
+      TextStyle? style, TextStyle? hintStyle, TextDirection? direction) {
+    final c = TfColorSet.of(context);
+    return TextField(
+      textDirection: direction,
+      inputFormatters: widget.inputFormatters,
+      controller: widget.controller,
+      focusNode: _node,
+      enabled: widget.enabled,
+      readOnly: widget.readOnly,
+      obscureText: widget.obscureText,
+      autofocus: widget.autofocus,
+      keyboardType:
+          widget.multiline ? TextInputType.multiline : widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      minLines: widget.multiline ? 3 : 1,
+      maxLines: widget.multiline ? null : 1,
+      onChanged: widget.onChanged,
+      onSubmitted: widget.onSubmitted,
+      style: style,
+      cursorColor: c.textPrimary,
+      decoration: InputDecoration.collapsed(
+        hintText: widget.hintText,
+        hintStyle: hintStyle,
+      ),
+    );
+  }
+
+  Widget _shell(bool hasError, Widget row) {
     final shell = TfInputShell(
       focusNode: _node,
       enabled: widget.enabled,

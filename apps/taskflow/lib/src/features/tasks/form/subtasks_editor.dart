@@ -4,7 +4,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../l10n/l10n.dart';
@@ -148,19 +147,19 @@ class _SubtaskRowState extends State<_SubtaskRow> {
             ),
           ),
           TfIconButton(
-            icon: Symbols.arrow_upward,
+            icon: TfIcons.moveUp,
             semanticLabel: l10n.taskFormSubtaskUp,
             tooltip: l10n.taskFormSubtaskUp,
             onPressed: widget.onUp,
           ),
           TfIconButton(
-            icon: Symbols.arrow_downward,
+            icon: TfIcons.moveDown,
             semanticLabel: l10n.taskFormSubtaskDown,
             tooltip: l10n.taskFormSubtaskDown,
             onPressed: widget.onDown,
           ),
           TfIconButton(
-            icon: Symbols.close,
+            icon: TfIcons.close,
             semanticLabel: l10n.taskFormSubtaskRemove,
             tooltip: l10n.taskFormSubtaskRemove,
             onPressed: widget.onRemove,

@@ -4,7 +4,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -150,7 +149,7 @@ class _ReminderRow extends StatelessWidget {
               Expanded(child: detail),
             ],
             TfIconButton(
-              icon: Symbols.close,
+              icon: TfIcons.close,
               semanticLabel: l10n.taskFormReminderRemove,
               tooltip: l10n.taskFormReminderRemove,
               onPressed: onRemove,

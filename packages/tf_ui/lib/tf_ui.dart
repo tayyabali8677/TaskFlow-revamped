@@ -41,6 +41,7 @@ export 'src/components/banner.dart';
 export 'src/components/empty_state.dart';
 export 'src/components/error_state.dart';
 export 'src/components/skeleton.dart';
+export 'src/foundation/text_direction.dart';
 export 'src/foundation/tf_date.dart';
 export 'src/foundation/duration_parse.dart';
 export 'src/foundation/fold_text.dart';
