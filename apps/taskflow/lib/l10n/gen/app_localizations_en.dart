@@ -270,4 +270,653 @@ class AppLocalizationsEn extends AppLocalizations {
   String routeNotFoundBody(String location) {
     return 'There is no page at $location.';
   }
+
+  @override
+  String get settingsAppearanceTitle => 'Appearance';
+
+  @override
+  String get settingsDataTitle => 'Data and backup';
+
+  @override
+  String get settingsDataRowTitle => 'Backups and import';
+
+  @override
+  String get settingsDataRowBody =>
+      'Back up, restore, and bring in data from the old app.';
+
+  @override
+  String get settingsDataRowBackupFailed =>
+      'The last automatic backup did not finish. Open to see details.';
+
+  @override
+  String get dataBackupBackToSettings => 'Settings';
+
+  @override
+  String get dataBackupTitle => 'Data and backup';
+
+  @override
+  String get backupSectionTitle => 'Backups';
+
+  @override
+  String backupLocation(String path) {
+    return 'Backups are kept on this device in $path.';
+  }
+
+  @override
+  String backupKeepNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'TaskFlow keeps the newest $count backups.',
+      one: 'TaskFlow keeps the newest backup.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupLastBackup(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Last backup: $dateString';
+  }
+
+  @override
+  String get backupNever => 'No backup yet.';
+
+  @override
+  String backupAutoLabel(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Back up automatically every $_temp0';
+  }
+
+  @override
+  String backupAutoFailed(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'The automatic backup on $dateString did not finish. TaskFlow will try again tomorrow.';
+  }
+
+  @override
+  String get backupNowButton => 'Back up now';
+
+  @override
+  String get backupExportButton => 'Export to file';
+
+  @override
+  String get backupRestoreFileButton => 'Restore from file';
+
+  @override
+  String get backupBusyBackingUp => 'Backing up';
+
+  @override
+  String get backupBusyExporting => 'Preparing the export';
+
+  @override
+  String get backupBusyRestoring => 'Restoring. Do not close the app.';
+
+  @override
+  String get backupListTitle => 'Backups on this device';
+
+  @override
+  String get backupEmptyTitle => 'No backups yet';
+
+  @override
+  String get backupEmptyBody => 'Back up now to create the first one.';
+
+  @override
+  String backupEntryWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString at $timeString';
+  }
+
+  @override
+  String get backupVerified => 'Verified';
+
+  @override
+  String get backupDamaged => 'Damaged';
+
+  @override
+  String get backupRestoreButton => 'Restore';
+
+  @override
+  String get backupRestoreDamagedReason =>
+      'This backup is damaged and cannot be restored.';
+
+  @override
+  String get backupLoadError => 'The list of backups could not be read.';
+
+  @override
+  String sizeBytes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bytes',
+      one: '1 byte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sizeKilobytes(String value) {
+    return '$value KB';
+  }
+
+  @override
+  String sizeMegabytes(String value) {
+    return '$value MB';
+  }
+
+  @override
+  String get noticeBackedUp => 'Backup saved.';
+
+  @override
+  String get noticeBackupFailed =>
+      'The backup could not be saved. Your data is unchanged.';
+
+  @override
+  String get noticeExported => 'Backup exported.';
+
+  @override
+  String get noticeExportFailed =>
+      'The file could not be saved. Choose another location and try again.';
+
+  @override
+  String noticeRestored(int count, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return 'Restored $_temp0 from the backup of $dateString.';
+  }
+
+  @override
+  String get noticeRestoreFailed =>
+      'The restore did not finish. Your data was not changed.';
+
+  @override
+  String get noticeSafetyFailed =>
+      'Restore stopped: a backup of your current data could not be made first. Your data was not changed.';
+
+  @override
+  String get noticeOpenFailed => 'The file could not be opened.';
+
+  @override
+  String get backupRejectCorrupt => 'This file is damaged and cannot be read.';
+
+  @override
+  String get backupRejectNotABackup => 'This is not a TaskFlow backup file.';
+
+  @override
+  String get backupRejectNewer =>
+      'This backup was made by a newer version of TaskFlow. Update the app to restore it.';
+
+  @override
+  String get backupRejectChecksum =>
+      'This backup failed its integrity check. The file is damaged or was edited.';
+
+  @override
+  String get backupRejectInconsistent =>
+      'This backup does not fit this version of TaskFlow.';
+
+  @override
+  String get backupRejectRejected => 'This backup could not be applied.';
+
+  @override
+  String backupRejectedNothingChanged(String reason) {
+    return '$reason Nothing was changed.';
+  }
+
+  @override
+  String get restoreDialogTitle => 'Replace all data on this device?';
+
+  @override
+  String restoreDialogBody(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return 'Everything in TaskFlow on this device will be replaced with the backup from $dateString, which holds $_temp0. Anything you added or changed since then will be gone.';
+  }
+
+  @override
+  String get restoreDialogSafety =>
+      'Before anything is replaced, TaskFlow saves a backup of your current data automatically, so you can go back.';
+
+  @override
+  String restoreDialogTypePrompt(String word) {
+    return 'Type \"$word\" to confirm';
+  }
+
+  @override
+  String get restoreConfirmWord => 'restore';
+
+  @override
+  String get restoreDialogDisabledReason =>
+      'Type the word above to enable this button.';
+
+  @override
+  String get restoreDialogConfirm => 'Replace all data';
+
+  @override
+  String get dialogCancel => 'Cancel';
+
+  @override
+  String get importSectionTitle => 'Import from the old TaskFlow';
+
+  @override
+  String get importIntro =>
+      'Choose the export file from the old app. You see exactly what will change before anything is saved.';
+
+  @override
+  String get importChooseButton => 'Choose file';
+
+  @override
+  String get importPickerTitle => 'Choose a TaskFlow export';
+
+  @override
+  String get importReading => 'Reading the file';
+
+  @override
+  String get importErrNotJson =>
+      'This file is not a TaskFlow export: it could not be read as JSON.';
+
+  @override
+  String get importErrNotGzip =>
+      'This file looks compressed but could not be decompressed. It may be damaged.';
+
+  @override
+  String get importErrNotAnObject =>
+      'This file is not a TaskFlow export: it does not hold a data object.';
+
+  @override
+  String get importErrMissingVersion =>
+      'This file has no export version, so it is not a TaskFlow export.';
+
+  @override
+  String get importErrUnsupportedVersion =>
+      'This export has a version this app cannot read. Export again from the old app.';
+
+  @override
+  String get importErrMissingTasks =>
+      'This file has no tasks section, so it is not a full TaskFlow export.';
+
+  @override
+  String get importErrWrongCollectionType =>
+      'A section of this file has the wrong shape. The file may be damaged.';
+
+  @override
+  String get importErrTooLarge =>
+      'This file is far larger than any TaskFlow export and was not opened.';
+
+  @override
+  String get importErrUnknown => 'The file could not be opened.';
+
+  @override
+  String get importErrNothingChanged => 'Nothing was changed.';
+
+  @override
+  String get importChooseAnother => 'Choose another file';
+
+  @override
+  String get importCheckingTitle => 'Checking what would change';
+
+  @override
+  String get importCancel => 'Cancel';
+
+  @override
+  String get importPhasePlanning => 'Reading records';
+
+  @override
+  String get importPhaseArchiving => 'Keeping a copy of the file';
+
+  @override
+  String get importPhaseWriting => 'Saving records';
+
+  @override
+  String get importPhaseReconciling => 'Checking account balances';
+
+  @override
+  String get importPhaseCommitting => 'Finishing';
+
+  @override
+  String importProgressCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get importReviewTitle => 'Ready to import';
+
+  @override
+  String importFileLine(String name, String size) {
+    return '$name, $size';
+  }
+
+  @override
+  String importExportedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Exported $dateString';
+  }
+
+  @override
+  String importExportVersion(int version) {
+    return 'Export version $version';
+  }
+
+  @override
+  String importReadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records in the file',
+      one: '1 record in the file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDeferred(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records belong',
+      one: '1 record belongs',
+    );
+    return '$_temp0 to features that arrive in a later phase. They stay in your original file and are not imported yet.';
+  }
+
+  @override
+  String get importChangesTitle => 'What will change';
+
+  @override
+  String get importRecordsTitle => 'Records';
+
+  @override
+  String importCountNew(int count) {
+    return '$count new';
+  }
+
+  @override
+  String importCountUpdated(int count) {
+    return '$count updated';
+  }
+
+  @override
+  String importCountUnchanged(int count) {
+    return '$count unchanged';
+  }
+
+  @override
+  String importCountSkipped(int count) {
+    return '$count skipped';
+  }
+
+  @override
+  String importWarningsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count warnings',
+      one: '1 warning',
+      zero: 'No warnings',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWarningsMore(int count) {
+    return 'and $count more, listed in the saved report';
+  }
+
+  @override
+  String importMissingFromFile(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count records imported earlier are not in this file. They are kept.',
+      one: '1 record imported earlier is not in this file. It is kept.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importAllUnchangedTitle => 'Everything is already imported';
+
+  @override
+  String importAllUnchangedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count records',
+      one: 'The 1 record',
+    );
+    return '$_temp0 in this file are already in TaskFlow and unchanged. There is nothing to import.';
+  }
+
+  @override
+  String get importNothingNewTitle => 'Nothing new to import';
+
+  @override
+  String get importNothingNewBody =>
+      'Every record in this file is already in TaskFlow, or was deleted or changed here and is left alone.';
+
+  @override
+  String get importConfirmButton => 'Import';
+
+  @override
+  String get importDoneButton => 'Done';
+
+  @override
+  String get importConfirmTitle => 'Import into TaskFlow?';
+
+  @override
+  String importConfirmBody(int created, int updated) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created new records',
+      one: '1 new record',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated updated records',
+      one: '1 updated record',
+    );
+    return '$_temp0 and $_temp1 will be saved. Your existing data stays. If anything goes wrong, nothing is saved.';
+  }
+
+  @override
+  String get importRunningTitle => 'Importing';
+
+  @override
+  String get importResultDoneTitle => 'Import finished';
+
+  @override
+  String get importResultDoneBody => 'Your data is saved.';
+
+  @override
+  String get importResultFailedTitle => 'The import failed';
+
+  @override
+  String get importResultFailedBody =>
+      'Nothing was saved. Your data is unchanged.';
+
+  @override
+  String get importResultCancelledTitle => 'Import cancelled';
+
+  @override
+  String get importResultCancelledBody =>
+      'Nothing was saved. Your data is unchanged.';
+
+  @override
+  String get importBlockedTitle => 'Import stopped: balances do not match';
+
+  @override
+  String importBlockedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts have balances that do not match',
+      one: '1 account has a balance that does not match',
+    );
+    return '$_temp0 the old app. Nothing was saved.';
+  }
+
+  @override
+  String get importBlockedHelp =>
+      'Usually a record in the old app could not be imported exactly, for example an amount with fractions of a cent. Close this and fix it in the old app, or, if you understand the difference, import anyway.';
+
+  @override
+  String get importBlockedClose => 'Close';
+
+  @override
+  String get importOverrideButton => 'Import anyway';
+
+  @override
+  String get importOverrideTitle => 'Import despite mismatched balances?';
+
+  @override
+  String get importOverrideBody =>
+      'After this import the balances marked as not matching will differ from the old app. They are saved as they are, and the report records that you chose this. This is not the recommended choice.';
+
+  @override
+  String get importOverrideAck =>
+      'I understand the balances will not match the old app';
+
+  @override
+  String get importOverrideDisabledReason =>
+      'Tick the box above to enable this button.';
+
+  @override
+  String get importOverrideConfirm => 'Import anyway';
+
+  @override
+  String get reconTitle => 'Account balances';
+
+  @override
+  String reconAccountFallback(int number) {
+    return 'Account $number';
+  }
+
+  @override
+  String get reconStatusMatch => 'Matches the old app';
+
+  @override
+  String get reconStatusDrift =>
+      'Matches, but the old app\'s saved balance was off';
+
+  @override
+  String get reconStatusMismatch => 'Does not match the old app';
+
+  @override
+  String get reconStatusMismatchRounding =>
+      'Does not match: rounding difference';
+
+  @override
+  String reconDetail(String tf, String old) {
+    return 'TaskFlow $tf. The old app\'s records add up to $old.';
+  }
+
+  @override
+  String reconDetailDrift(String tf, String stored, String old) {
+    return 'TaskFlow $tf. The old app showed $stored but its own records add up to $old.';
+  }
+
+  @override
+  String get reconUnknown => 'an amount that could not be worked out';
+
+  @override
+  String reconSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records for this account could not be imported.',
+      one: '1 record for this account could not be imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportSaveJson => 'Save report (JSON)';
+
+  @override
+  String get reportSaveText => 'Save report (text)';
+
+  @override
+  String get reportSavePickerTitle => 'Save the import report';
+
+  @override
+  String get reportSaved => 'Report saved.';
+
+  @override
+  String get reportSaveFailed => 'The report could not be saved.';
+
+  @override
+  String get tableAreas => 'Areas';
+
+  @override
+  String get tableProjects => 'Projects';
+
+  @override
+  String get tableTasks => 'Tasks';
+
+  @override
+  String get tableSubtasks => 'Subtasks';
+
+  @override
+  String get tableTags => 'Tags';
+
+  @override
+  String get tableTaskTags => 'Tag links';
+
+  @override
+  String get tableRecurrenceRules => 'Repeat rules';
+
+  @override
+  String get tableRecurrenceOverrides => 'Repeat exceptions';
+
+  @override
+  String get tableHabits => 'Habits';
+
+  @override
+  String get tableHabitCompletions => 'Habit check-ins';
+
+  @override
+  String get tableHabitSkips => 'Habit skips';
+
+  @override
+  String get tableAccounts => 'Accounts';
+
+  @override
+  String get tableFinanceCategories => 'Finance categories';
+
+  @override
+  String get tableTransactions => 'Transactions';
+
+  @override
+  String get tableTransfers => 'Transfers';
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import 'l10n/l10n.dart';
+import 'features/settings/data_backup/auto_backup_lifecycle.dart';
 import 'notifications/notification_activation_listener.dart';
 import 'router/app_router.dart';
 
@@ -22,9 +23,11 @@ class TaskFlowApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      builder: (context, child) => NotificationActivationListener(
-        router: router,
-        child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => AutoBackupLifecycle(
+        child: NotificationActivationListener(
+          router: router,
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }
