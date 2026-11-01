@@ -269,3 +269,17 @@ corrections, `ImportReadback`).
 - `ReminderSpec` mirrors the T01 reminder columns (mode, offsetMinutes?, remindDate?, remindMinute?, dismissedAt?).
 - Quiet hours may bring back a reminder whose own time fell inside the window; it fires when quiet hours end. Intended.
 - OWNER TO CONFIRM: 09:00 default reminder time for tasks that have a due date but no due time. This is not in spec 01 S-24.
+
+## Task number prefix collisions (found 2026-11-01, blocks P2)
+
+A flaky test ("two offline devices never collide") was reproduced at 8 failures in 420 runs and traced to a real design gap, not a test bug.
+
+- The task number prefix is the first two hex characters of the device id's discriminator (`TaskNumberAllocator.prefix`). That discriminator is the low 64 bits of a v7 UUID, whose first byte carries fixed variant bits (`10`), leaving 6 random bits: 64 possible prefixes, not 256. Measured: 1.57% of random device pairs collide (about 1 in 64).
+- 04-SYNC-READINESS §4.3 says two offline devices never collide. They do about 1 time in 64: both issue the same number (for example `B8-1`) and the merge then violates the unique index `uq_tasks_task_number`.
+- Even a perfect 8-bit prefix would collide for about 1 pair in 256 and about 1 in 85 across three devices, so a longer prefix alone does not make the guarantee true.
+- Harmless today (one device, no sync). It must be resolved before sync ships.
+
+Default for P2 (needs the owner's OK because it changes the frozen format `<2hex>-<n>`, so record it in a new spec rather than editing 04): (1) derive the prefix from a hash of the full device id, with at least 4 base32 characters, so a collision is about 1 in a million per pair; (2) still resolve a collision deterministically at merge or first sync: the device with the lowest id keeps its number, the other is renumbered; (3) the UI keeps showing `TASK-<n>`.
+
+The test `two devices whose prefixes collide still get different numbers` in `packages/tf_data/test/task_repository_test.dart` is skipped with this reason. It fails when forced to run, and P2 must make it pass and remove the skip.
+

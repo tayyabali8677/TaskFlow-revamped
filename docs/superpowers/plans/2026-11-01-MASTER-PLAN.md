@@ -36,6 +36,7 @@ Each phase plan has its own decision list with defaults. Agents take the default
 
 - P2: deterministic `task_tags.id`, amends 04-SYNC-READINESS §7 (recorded in a new spec, frozen file untouched).
 - P2: P2 sync scope widened from tasks and projects to the whole task domain.
+- P2: task number prefix collisions. Measured at about 1 in 64 per device pair; the fix changes the frozen `<2hex>-<n>` format (see `docs/handoff/DECISIONS.md`). It must land before sync ships.
 - P6: reconcile against the old app's recomputed balance, not its stored balance field (the stored field is corrupted by `contributeToGoal`).
 
 ## Owner-only gates
