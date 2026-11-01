@@ -109,7 +109,10 @@ void main() {
     test('daily with no targetDays is every day, silently', () {
       final r = map([habit(1)]);
       expect(days(r), '1234567');
-      expect(r.warnings.where((w) => w.legacyId == uid(1)), isEmpty);
+      expect(
+          r.warnings.where(
+              (w) => w.legacyId == uid(1) && w.code != 'streakHistoryLost'),
+          isEmpty);
     });
     test('weekly with no targetDays is every day and flagged', () {
       final r = map([habit(1, frequency: 'weekly')]);
@@ -240,6 +243,24 @@ void main() {
       expect(r.skips[0].values['reason'], 'travel');
       expect(r.skips[1].values['reason'], isNull);
       expect(r.counters['habitSkipLogs']!.collapsedDuplicates, 1);
+    });
+  });
+
+  group('streak history', () {
+    test('warns when stored longestStreak exceeds the derivable run', () {
+      // habit() stores longestStreak 9; two consecutive days are derivable.
+      final r = map(
+          [habit(1)], [done(10, 1, '2026-04-01'), done(11, 1, '2026-04-02')]);
+      final w = r.warnings.where((w) => w.code == 'streakHistoryLost');
+      expect(w.single.legacyId, uid(1));
+      expect(w.single.message, isNot(contains('9')));
+    });
+    test('no warning when completions cover the stored longest run', () {
+      final dates = [for (var d = 1; d <= 9; d++) '2026-04-0$d'];
+      final r = map(
+          [habit(1)], [for (var i = 0; i < 9; i++) done(10 + i, 1, dates[i])]);
+      expect(
+          r.warnings.map((w) => w.code), isNot(contains('streakHistoryLost')));
     });
   });
 

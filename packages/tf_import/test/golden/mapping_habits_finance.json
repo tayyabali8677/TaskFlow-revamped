@@ -188,6 +188,30 @@
         "legacyId": "00000000-0000-4000-8000-000000000416",
         "code": "orphanHabit",
         "message": "habitId does not match an imported habit"
+      },
+      {
+        "collection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000401",
+        "code": "streakHistoryLost",
+        "message": "stored longestStreak exceeds the longest run in the imported completions; the earlier history is not in the export"
+      },
+      {
+        "collection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000402",
+        "code": "streakHistoryLost",
+        "message": "stored longestStreak exceeds the longest run in the imported completions; the earlier history is not in the export"
+      },
+      {
+        "collection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000403",
+        "code": "streakHistoryLost",
+        "message": "stored longestStreak exceeds the longest run in the imported completions; the earlier history is not in the export"
+      },
+      {
+        "collection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000404",
+        "code": "streakHistoryLost",
+        "message": "stored longestStreak exceeds the longest run in the imported completions; the earlier history is not in the export"
       }
     ],
     "counters": {

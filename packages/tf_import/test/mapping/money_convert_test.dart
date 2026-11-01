@@ -124,4 +124,29 @@ void main() {
       }
     });
   });
+
+  group('large magnitudes: clean 2-dp values are not rejected', () {
+    test('known cases', () {
+      expect(conv(123456789.01), 12345678901);
+      expect(conv(1e9 + 0.07), 100000000007);
+      expect(conv(9007199254740.99), 900719925474099);
+      expect(conv(200000000.07), 20000000007);
+      expect(rej(1e9 + 0.005), MoneyRejection.subMinorPrecision);
+      expect(rej(10.005), MoneyRejection.subMinorPrecision);
+    });
+    test('random clean 2-dp values up to 9e12 all convert exactly', () {
+      final rnd = Random(99);
+      for (var i = 0; i < 20000; i++) {
+        final minor = rnd.nextInt(1 << 30) * (1 + rnd.nextInt(2000));
+        expect(conv(minor / 100.0), minor, reason: '${minor / 100.0}');
+      }
+    });
+    test('sums of noisy doubles at 1e9 scale', () {
+      var s = 1e9;
+      for (var i = 0; i < 3; i++) {
+        s += 0.1;
+      }
+      expect(conv(s), 100000000030);
+    });
+  });
 }

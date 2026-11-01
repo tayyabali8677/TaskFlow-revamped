@@ -11,7 +11,9 @@
 /// 2. `exact * 10^decimals` is split into a whole part and a remainder. The
 ///    **residual** is the distance from that product to the nearest integer,
 ///    in minor units.
-/// 3. Residual below [floatArtefactTolerance] (1e-6 of a minor unit): a float
+/// 3. Residual within tolerance (the larger of [floatArtefactTolerance], 1e-6
+///    of a minor unit, and 4 spacings of the double) or a shortest
+///    round-trip form with at most `decimals` places: a float
 ///    artefact of a value that really has `decimals` places (`0.1 + 0.2`,
 ///    `19.99`). Rounded to the nearest integer.
 /// 4. Residual at or above the tolerance: the amount has sub-minor precision
@@ -31,6 +33,7 @@
 /// Callers that need a positive magnitude check the sign themselves.
 library;
 
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:tf_domain/tf_domain.dart';
@@ -123,8 +126,16 @@ MoneyConversion legacyNumberToMinor(
       final roundUp = (r << 1) >= denominator; // an exact half goes up
       whole = roundUp ? q + BigInt.one : q;
       final distance = roundUp ? denominator - r : r;
-      // distance / denominator < 1e-6  <=>  distance * 1e6 < denominator
-      final isArtefact = distance * BigInt.from(1000000) < denominator;
+      // Residual in minor units, compared with a tolerance that grows with
+      // the double's spacing: above ~1e8 major the spacing of a double
+      // exceeds 1e-6 of a paisa, so a clean 2-dp value cannot be exact.
+      final residual = distance.toDouble() / denominator.toDouble();
+      final tolerance = max(
+        floatArtefactTolerance,
+        4 * scale.toDouble() * pow(2, exponent).toDouble(),
+      );
+      final isArtefact =
+          residual <= tolerance || _shortestReprFits(d, currency.decimals);
       if (!isArtefact) {
         if (policy == SubMinorPolicy.reject) {
           return const MoneyConversion.rejected(
@@ -160,6 +171,15 @@ MoneyConversion _finish(BigInt signed) {
     return const MoneyConversion.rejected(MoneyRejection.outOfRange);
   }
   return MoneyConversion.converted(signed.toInt());
+}
+
+/// True when the shortest round-trip form of [d] has at most [decimals]
+/// fractional digits: the value really was written with that many places.
+bool _shortestReprFits(double d, int decimals) {
+  final text = d.abs().toString();
+  if (text.contains('e') || text.contains('E')) return false;
+  final dot = text.indexOf('.');
+  return dot < 0 || text.length - dot - 1 <= decimals;
 }
 
 /// Splits a finite non-negative double into `mantissa * 2^exponent`.

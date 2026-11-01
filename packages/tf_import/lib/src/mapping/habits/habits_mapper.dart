@@ -341,6 +341,34 @@ HabitsMappingResult mapHabits({
     },
   );
 
+  // The stored longestStreak can outlive the completions that produced it
+  // (the old app deleted completions with the habit's history trimmed). Flag
+  // habits whose derivable longest run is shorter; no values in the message.
+  final datesByHabit = <String, List<int>>{};
+  for (final row in completionRows) {
+    (datesByHabit[row.values['habitId']! as String] ??= [])
+        .add(LocalDate.parse(row.values['date']! as String).epochDay);
+  }
+  for (final row in habitRows) {
+    final stored = legacyStreaks[row.id]?.longestStreak;
+    if (stored == null) continue;
+    final days = (datesByHabit[row.id] ?? [])..sort();
+    var longest = 0;
+    var run = 0;
+    for (var i = 0; i < days.length; i++) {
+      run = (i > 0 && days[i] == days[i - 1] + 1) ? run + 1 : 1;
+      if (run > longest) longest = run;
+    }
+    if (stored > longest) {
+      warn(
+          _habitsKey,
+          row.legacyId,
+          'streakHistoryLost',
+          'stored longestStreak exceeds the longest run in the imported '
+              'completions; the earlier history is not in the export');
+    }
+  }
+
   return HabitsMappingResult(
     habits: habitRows,
     completions: completionRows,
