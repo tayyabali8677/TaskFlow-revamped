@@ -510,60 +510,73 @@ void main() {
     });
   });
 
+  // The app opens its database with `NativeDatabase.createInBackground` (a
+  // separate isolate), so the rollback has to hold on that path too, not only
+  // on the in-process connection.
+  final openers = <String, QueryExecutor Function(File)>{
+    'in-process connection': NativeDatabase.new,
+    'background isolate connection': NativeDatabase.createInBackground,
+  };
+
   group('upgrade is atomic', () {
-    test('a failure mid-upgrade rolls everything back and a retry succeeds',
-        () async {
-      final dir = Directory.systemTemp.createTempSync('tf_migration_');
-      addTearDown(() => dir.deleteSync(recursive: true));
-      final file = File('${dir.path}/db.sqlite');
+    for (final entry in openers.entries) {
+      final open = entry.value;
+      test(
+          'a failure mid-upgrade rolls everything back and a retry succeeds '
+          '(${entry.key})', () async {
+        final dir = Directory.systemTemp.createTempSync('tf_migration_');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final file = File('${dir.path}/db.sqlite');
 
-      // A real v2 database on disk.
-      final old = v2.DatabaseAtV2(NativeDatabase(file));
-      await old.customSelect('SELECT 1').get();
-      // Sabotage: a column the v3 step will try to add, so it fails AFTER the
-      // earlier addColumns (areas, projects, ...) have run.
-      await old.customStatement(
-        'ALTER TABLE tasks ADD COLUMN is_template INTEGER',
-      );
-      await old.close();
+        // A real v2 database on disk.
+        final old = v2.DatabaseAtV2(NativeDatabase(file));
+        await old.customSelect('SELECT 1').get();
+        // Sabotage: a column the v3 step will try to add, so it fails AFTER the
+        // earlier addColumns (areas, projects, ...) have run.
+        await old.customStatement(
+          'ALTER TABLE tasks ADD COLUMN is_template INTEGER',
+        );
+        await old.close();
 
-      Future<List<String>> columns(String table) async {
-        final raw = sqlite3.open(file.path);
-        final cols = [
-          for (final r in raw.select('PRAGMA table_xinfo($table)'))
-            r['name'] as String,
-          'v=${raw.select('PRAGMA user_version').first.values.first}',
-        ];
-        raw.dispose();
-        return cols;
-      }
+        Future<List<String>> columns(String table) async {
+          final raw = sqlite3.open(file.path);
+          final cols = [
+            for (final r in raw.select('PRAGMA table_xinfo($table)'))
+              r['name'] as String,
+            'v=${raw.select('PRAGMA user_version').first.values.first}',
+          ];
+          raw.dispose();
+          return cols;
+        }
 
-      final before = {
-        for (final t in ['areas', 'projects', 'tasks']) t: await columns(t),
-      };
-      expect(before['areas'], isNot(contains('description')));
+        final before = {
+          for (final t in ['areas', 'projects', 'tasks']) t: await columns(t),
+        };
+        expect(before['areas'], isNot(contains('description')));
 
-      final failing = TaskFlowDatabase(NativeDatabase(file));
-      await expectLater(
-        failing.customSelect('SELECT 1').get(),
-        throwsA(anything),
-      );
-      await failing.close();
+        final failing = TaskFlowDatabase(open(file));
+        await expectLater(
+          failing.customSelect('SELECT 1').get(),
+          throwsA(anything),
+        );
+        await failing.close();
 
-      for (final t in before.keys) {
-        expect(await columns(t), before[t], reason: '$t changed after failure');
-      }
+        for (final t in before.keys) {
+          expect(await columns(t), before[t],
+              reason: '$t changed after failure');
+        }
 
-      // Remove the sabotage; the retry must now succeed from a clean v2.
-      final fix = sqlite3.open(file.path);
-      fix.execute('ALTER TABLE tasks DROP COLUMN is_template');
-      fix.dispose();
+        // Remove the sabotage; the retry must now succeed from a clean v2.
+        final fix = sqlite3.open(file.path);
+        fix.execute('ALTER TABLE tasks DROP COLUMN is_template');
+        fix.dispose();
 
-      final retry = TaskFlowDatabase(NativeDatabase(file));
-      addTearDown(retry.close);
-      await retry.customSelect('SELECT 1').get();
-      expect(await columns('areas'), contains('description'));
-      expect(await retry.foreignKeyViolations(), isEmpty);
-    });
+        final retry = TaskFlowDatabase(open(file));
+        addTearDown(retry.close);
+        await retry.customSelect('SELECT 1').get();
+        expect(await columns('areas'), contains('description'));
+        expect(await retry.foreignKeyViolations(), isEmpty);
+      });
+    }
   });
 }
