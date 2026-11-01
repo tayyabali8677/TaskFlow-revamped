@@ -256,6 +256,15 @@ Open items found while building T22:
 | T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
 | T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |
 
+## P1-T02 task repository
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T02 | `TaskSnapshot.createdAt` from the sync `created_at` | `legacy_json.createdAt`, else the UUIDv7 id's embedded millisecond, else `updated_at` | No `created_at` column exists on any table (`SyncColumns` has hlc/updated_at/last_device_id/deleted_at). Native ids are v7 so they carry their creation time; imported ids are not. |
+| T02 | `Stream<List<TaskRow>>` from pure SQL | SQL prefilter then `SmartViewRule.matches` in Dart | Inbox needs creation time (JSON / id decode) and whitespace-trimmed category; one oracle keeps SQL and tf_domain from drifting. Prefilter is bounded (open, visible, unfiled, not parked). |
+| T02 | Existing `watchDueOrOverdue`/`listForProject` unchanged | Now also exclude templates and archived; Today also excludes `is_someday` | Matches the Today smart-view rule and the "every list excludes templates" requirement. |
+| T02 | `complete/reopen` | `update(status:)` now also keeps `completed_at` in step | One invariant for bulk and single edits. `reopen` sets `not_started` (prior in-progress state is not remembered). |
+| T02 | `bulkUpdate` returns failed ids | Missing ids are skipped and reported; a thrown write rolls back everything and returns all ids as `rolledBack` (does not rethrow) | Zero-changed guarantee is testable via the `onBeforeWrite` seam. |
 ## P1-T04 (recurrence and reminder repositories)
 
 | Task | Plan said | Done instead | Why |
@@ -271,3 +280,4 @@ Open items found while building T22:
 | T03 | D13: repository `delete` cascades "only when the caller passes `unassignFirst: false`" | `AreaRepository.deleteCascading(id)` (destructive, not for screens) and `deleteKeepingProjects(id)` (unassign then tombstone, one transaction; what screens use). No bare `delete`. | Audit: make the safe path the obvious one. |
 | T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |
 11. **A click now takes focus** (`TfInteractive`), without drawing the ring until the first key, so an overlay opened by pointer returns focus to its trigger and Tab continues from it. `TfButton` is now `minHeight 40` with vertical padding (grows when a label wraps at large text) instead of a fixed 40; chips likewise. `tfPushOverlay` falls back to the opener's focus scope if the trigger node was disposed. Toast hover and focus are tracked separately; errors announce assertively.
+| T02 | n/a (audit) | The Inbox SQL prefilter for dated tasks assumes ids are lowercase hex; a malformed id that looks v7 but is not hex could be counted differently from the list | Pathological only; real ids come from `Uuid.v7()` or legacy v4 ids. |

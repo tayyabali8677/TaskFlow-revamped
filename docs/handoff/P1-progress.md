@@ -67,6 +67,14 @@ How the other tasks consume it:
 Not done / for the schema lane: `ReminderSpec` and `TaskSnapshot` are my
 guesses at the T01 row shapes; adjust the mapper, not the planner, if T01 differs.
 
+## P1-T02 Task repository: done
+
+`packages/tf_data/lib/src/repository/task_repository.dart` + new `task_queries.dart` (value types `TaskFilter`, `TaskSort`, `TaskGroupBy`, `TaskPatch`, `BulkResult`/`BulkFailure`, and `snapshotOf`/`taskCreatedAt`). Tests: `test/task_repository_queries_test.dart` (35 tests; tf_data total 274, green under TZ=Asia/Karachi too; apps/taskflow 169).
+
+API: `create`/`update` take all v3 fields; `watchSmartView`, `watchById`, `countsBySmartView` + `watchCountsBySmartView`, `watchForProject`, `search`, `complete`/`reopen`/`setSomeday`, `bulkUpdate`, `reorder(id, afterId, beforeId)`, `duplicate`, `deleteCounts`. Existing Today methods unchanged in signature.
+
+For T08/T09: a smart view is SQL prefilter + `SmartViewRule.matches` in Dart as the oracle, so lists and counts cannot drift from tf_domain. The Inbox 24h window is evaluated at emission time; a list does not re-emit when a task ages out of it (re-query on a day tick / app resume).
+`TaskFilter.includeClosed` only affects `watchForProject`. Search excludes archived unless `includeArchived: true`.
 ## P1-T04 Recurrence and reminder repositories (tf_data): done
 
 New in `packages/tf_data/lib/src/repository/`, exported (appended) from `tf_data.dart`:
@@ -94,3 +102,10 @@ All in `packages/tf_data/lib/src/repository/`:
 
 Audit follow-up (T03): D12 import desync fixed (status end-to-end, golden regenerated), tag folding + transactional uniqueness, project create/update refuse non-live areas, usageCounts excludes archived/template, ProjectStatus in tf_domain, source scan test for physical DELETE.
 Note (T06 audit): F6 moves keyboard focus into the toast region, Escape returns it; toasts are not in Tab order. Error toasts announce assertively, others politely.
+
+### P1-T02 follow-ups (audit fixes)
+
+- Counts are all SQL; only dated, unfiled, recently-edited Inbox candidates are finished in Dart, reading just id/legacy_json/updated_at. Typical at 10,000 rows: counts ~50 ms, Today list ~30 ms (about 500 overdue). The perf test bounds are 100 ms.
+- `Stream.coalesce(window)` (`tf_data/src/util/coalesce.dart`): first event immediately, then at most one per window, always ending on the latest value; injectable `timer` for tests. Applied in the repository to `watchCountsBySmartView` (default 50 ms) and, opt-in via `coalesce:`, to `watchSmartView` and `watchForProject` (default off). **T08:** pass `coalesce: Duration(milliseconds: 50)` for the All view and counts providers; with a window the query itself is re-run once per window, not per write.
+- Search, text filters and title sort use `foldText` when the query has non-ASCII characters (Unicode lowercase, Latin accents, Arabic/Urdu variants). ASCII queries stay on SQL LIKE (diacritics-sensitive). `foldText` is not shared with the tag repository (it has no folding yet); move it to tf_domain if tags need it.
+- `taskCreatedAt` ignores future timestamps, never exceeds `updated_at`, and only reads well-formed v7 ids (version 7, variant 8-b, hex).
