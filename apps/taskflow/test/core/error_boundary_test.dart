@@ -67,7 +67,7 @@ void main() {
       await tester.pump();
       expect(reporter.recent, hasLength(1));
       expect(reporter.recent.single.where, 'TestScreen');
-      expect(reporter.recent.single.error.toString(), contains('secret'));
+      expect(reporter.recent.single.errorType, 'StateError');
     });
 
     testWidgets('retry calls back, and is absent without a callback',
@@ -181,14 +181,53 @@ void main() {
 
   group('ErrorReporter', () {
     test('is bounded and drops the oldest', () {
-      final reporter = ErrorReporter(capacity: 3, sink: (_) {});
+      final reporter =
+          ErrorReporter(capacity: 3, sink: (_) {}, debugMode: true);
       for (var i = 0; i < 5; i++) {
         reporter.report('e$i', null);
       }
-      expect(
-        reporter.recent.map((e) => e.error),
-        ['e2', 'e3', 'e4'],
-      );
+      expect(reporter.recent.map((e) => e.message), ['e2', 'e3', 'e4']);
+    });
+
+    const sql = 'SqliteException(1): INSERT INTO tasks (title) VALUES '
+        "('my private diary entry')";
+
+    test('release: console and log carry the type and area, never the text',
+        () {
+      final lines = <String>[];
+      final reporter = ErrorReporter(sink: lines.add, debugMode: false);
+      reporter.report(StateError(sql), StackTrace.current, where: 'tasks');
+
+      expect(lines.single, '[taskflow] error in tasks: StateError');
+      expect(lines.join(), isNot(contains('diary')));
+      final kept = reporter.recent.single;
+      expect(kept.errorType, 'StateError');
+      expect(kept.message, isEmpty);
+      expect(kept.where, 'tasks');
+    });
+
+    test('debug: the message is kept, truncated', () {
+      final lines = <String>[];
+      final reporter = ErrorReporter(sink: lines.add, debugMode: true);
+      reporter.report(StateError('x' * 1000), null);
+      expect(reporter.recent.single.message.length,
+          ErrorReporter.maxMessageLength + 3);
+      expect(lines.single, contains('StateError'));
+    });
+
+    test('the log does not hold the exception object or a stack trace', () {
+      final reporter = ErrorReporter(sink: (_) {}, debugMode: true);
+      reporter.report(StateError('x'), StackTrace.current);
+      final kept = reporter.recent.single;
+      // ReportedError has only strings and a time; nothing to retain.
+      expect(kept.errorType, isA<String>());
+      expect(kept.message, isA<String>());
+    });
+
+    test('the default mode follows kDebugMode (tests run in debug)', () {
+      final lines = <String>[];
+      ErrorReporter(sink: lines.add).report(StateError('shown'), null);
+      expect(lines.single, contains('shown'));
     });
 
     test('the same error object twice in a row is recorded once', () {
@@ -203,7 +242,8 @@ void main() {
     test('writes to the sink with the label, never anywhere a widget reads',
         () {
       final lines = <String>[];
-      ErrorReporter(sink: lines.add).report('boom', null, where: 'tasks');
+      ErrorReporter(sink: lines.add, debugMode: true)
+          .report('boom', null, where: 'tasks');
       expect(lines.single, contains('tasks'));
       expect(lines.single, contains('boom'));
     });
@@ -220,7 +260,7 @@ void main() {
       await expectLater(container.read(failing.future), throwsStateError);
 
       expect(reporter.recent, hasLength(1));
-      expect(reporter.recent.single.error, isA<StateError>());
+      expect(reporter.recent.single.errorType, 'StateError');
     });
   });
 }

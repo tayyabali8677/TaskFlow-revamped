@@ -50,7 +50,7 @@ class WindowsNotificationScheduler implements NotificationScheduler {
   Stream<NotificationActivation> get activations => _activations.stream;
 
   @override
-  Future<void> initialize() async {
+  Future<void> initialize({required NotificationStrings strings}) async {
     await _plugin.initialize(
       settings: const InitializationSettings(
         windows: WindowsInitializationSettings(

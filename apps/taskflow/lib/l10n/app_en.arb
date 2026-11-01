@@ -142,6 +142,10 @@
   "tagsTitle": "Tags",
   "recurrenceTitle": "Recurring tasks",
 
+  "remindersChannelName": "Reminders",
+  "remindersChannelDescription": "Task and habit reminders",
+  "@remindersChannelName": {"description": "Name of the Android notification channel, shown in system settings."},
+
   "searchPaletteTitle": "Search and commands",
   "searchPaletteBody": "Search and commands arrive in a later phase.",
 

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/l10n.dart';
 import 'notification_link.dart';
 import 'notification_providers.dart';
 import 'notification_scheduler.dart';
@@ -37,16 +38,30 @@ class _NotificationActivationListenerState
     extends ConsumerState<NotificationActivationListener> {
   StreamSubscription<NotificationActivation>? _subscription;
 
+  bool _started = false;
+
   @override
-  void initState() {
-    super.initState();
-    unawaited(_start());
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Localised text for the OS (channel name) needs the localisations, so
+    // start once they are available, not in initState.
+    if (_started) return;
+    _started = true;
+    final l10n = context.l10n;
+    unawaited(
+      _start(
+        NotificationStrings(
+          channelName: l10n.remindersChannelName,
+          channelDescription: l10n.remindersChannelDescription,
+        ),
+      ),
+    );
   }
 
-  Future<void> _start() async {
+  Future<void> _start(NotificationStrings strings) async {
     final scheduler = ref.read(notificationSchedulerProvider);
     try {
-      await scheduler.initialize();
+      await scheduler.initialize(strings: strings);
       _subscription = scheduler.activations.listen(_handle);
       final launch = await scheduler.launchActivation();
       if (launch != null) _handle(launch);

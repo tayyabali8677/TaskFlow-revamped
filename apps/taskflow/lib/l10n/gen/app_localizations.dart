@@ -628,6 +628,18 @@ abstract class AppLocalizations {
   /// **'Recurring tasks'**
   String get recurrenceTitle;
 
+  /// Name of the Android notification channel, shown in system settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersChannelName;
+
+  /// No description provided for @remindersChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Task and habit reminders'**
+  String get remindersChannelDescription;
+
   /// No description provided for @searchPaletteTitle.
   ///
   /// In en, this message translates to:

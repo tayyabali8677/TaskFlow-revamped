@@ -318,6 +318,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recurrenceTitle => 'Recurring tasks';
 
   @override
+  String get remindersChannelName => 'Reminders';
+
+  @override
+  String get remindersChannelDescription => 'Task and habit reminders';
+
+  @override
   String get searchPaletteTitle => 'Search and commands';
 
   @override
