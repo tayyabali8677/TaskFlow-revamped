@@ -280,6 +280,7 @@ void main() {
       ]);
       expect(rule.lastOccurrence.toString(), '2026-01-05');
       expect(rule.nextAfter(d('2026-01-05')), isNull);
+      expect(rule.endDate, d('2026-01-05'));
     });
 
     test('stops after a count', () {

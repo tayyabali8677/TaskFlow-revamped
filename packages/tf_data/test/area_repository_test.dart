@@ -48,7 +48,7 @@ void main() {
   test('list excludes a tombstoned area', () async {
     final kept = await repo.create(name: 'Kept');
     final gone = await repo.create(name: 'Gone');
-    await repo.delete(gone.id);
+    await repo.deleteKeepingProjects(gone.id);
 
     expect((await repo.list()).map((r) => r.id), [kept.id]);
   });
@@ -62,7 +62,7 @@ void main() {
       'archived': 0,
     });
 
-    final counts = await repo.delete(area.id);
+    final counts = await repo.deleteCascading(area.id);
 
     expect(counts.byTable['areas'], 1);
     expect(await fixture.isLive('projects', projectId), isFalse);

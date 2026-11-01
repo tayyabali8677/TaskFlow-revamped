@@ -266,6 +266,7 @@ Object? jsonValue(Object? v) => switch (v) {
       LocalDate() => v.toString(),
       TaskStatus() => v.dbValue,
       Priority() => v.dbValue,
+      ProjectStatus() => v.dbValue,
       Frequency() => v.dbValue,
       Currency() => v.code,
       _ => v,

@@ -48,17 +48,19 @@ Widget _select({
 void main() {
   group('TfSelect on desktop', () {
     for (final entry in tfBrightnesses.entries) {
-      testWidgets('closed shows the hint, then the selection (${entry.key})',
-          (tester) async {
-        await tester.pumpWidget(tfHarness(
-          _select(onChanged: (_) {}),
-          brightness: entry.value,
-        ));
+      testWidgets('closed shows the hint, then the selection (${entry.key})', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          tfHarness(_select(onChanged: (_) {}), brightness: entry.value),
+        );
         expect(find.text('Priority'), findsOneWidget);
-        await tester.pumpWidget(tfHarness(
-          _select(value: 'medium', onChanged: (_) {}),
-          brightness: entry.value,
-        ));
+        await tester.pumpWidget(
+          tfHarness(
+            _select(value: 'medium', onChanged: (_) {}),
+            brightness: entry.value,
+          ),
+        );
         expect(find.text('Medium'), findsOneWidget);
         expect(tester.getSize(find.byType(TfInputShell)).height, 40);
       });
@@ -67,8 +69,9 @@ void main() {
     testWidgets('opens on tap, selects with the mouse, closes', (tester) async {
       String? picked;
       await tester.pumpWidget(tfHarness(_select(onChanged: (v) => picked = v)));
-      final state =
-          tester.state<TfSelectState<String>>(find.byType(TfSelect<String>));
+      final state = tester.state<TfSelectState<String>>(
+        find.byType(TfSelect<String>),
+      );
       await tester.tap(find.byType(TfInputShell));
       await tester.pumpAndSettle();
       expect(state.isOpen, isTrue);
@@ -80,66 +83,81 @@ void main() {
       expect(find.text('Medium'), findsNothing);
     });
 
-    testWidgets('open list uses medium elevation and radius.md',
-        (tester) async {
+    testWidgets('open list uses medium elevation and radius.md', (
+      tester,
+    ) async {
       await tester.pumpWidget(tfHarness(_select(onChanged: (_) {})));
       await tester.tap(find.byType(TfInputShell));
       await tester.pumpAndSettle();
-      final box = tester.widget<DecoratedBox>(find
-          .ancestor(of: find.text('Low'), matching: find.byType(DecoratedBox))
-          .last);
+      final box = tester.widget<DecoratedBox>(
+        find
+            .ancestor(of: find.text('Low'), matching: find.byType(DecoratedBox))
+            .last,
+      );
       final d = box.decoration as BoxDecoration;
       expect(d.boxShadow, TfElevation.medium);
       expect(d.borderRadius, BorderRadius.circular(TfRadius.md));
     });
 
     testWidgets('selected row is tinted', (tester) async {
-      await tester
-          .pumpWidget(tfHarness(_select(value: 'medium', onChanged: (_) {})));
+      await tester.pumpWidget(
+        tfHarness(_select(value: 'medium', onChanged: (_) {})),
+      );
       await tester.tap(find.byType(TfInputShell));
       await tester.pumpAndSettle();
-      final row = tester.widget<Container>(find
-          .ancestor(
-              of: find.text('Medium').last, matching: find.byType(Container))
-          .first);
-      expect((row.decoration! as BoxDecoration).color,
-          TfColorSet.light.surfaceSubtle);
+      final row = tester.widget<Container>(
+        find
+            .ancestor(
+              of: find.text('Medium').last,
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      expect(
+        (row.decoration! as BoxDecoration).color,
+        TfColorSet.light.surfaceSubtle,
+      );
     });
 
-    testWidgets('keyboard: arrows skip disabled, Enter selects, Escape closes',
-        (tester) async {
-      String? picked;
-      final node = FocusNode();
-      addTearDown(node.dispose);
-      await tester.pumpWidget(
-          tfHarness(_select(onChanged: (v) => picked = v, node: node)));
-      node.requestFocus();
-      await tester.pump();
-      final state =
-          tester.state<TfSelectState<String>>(find.byType(TfSelect<String>));
+    testWidgets(
+      'keyboard: arrows skip disabled, Enter selects, Escape closes',
+      (tester) async {
+        String? picked;
+        final node = FocusNode();
+        addTearDown(node.dispose);
+        await tester.pumpWidget(
+          tfHarness(_select(onChanged: (v) => picked = v, node: node)),
+        );
+        node.requestFocus();
+        await tester.pump();
+        final state = tester.state<TfSelectState<String>>(
+          find.byType(TfSelect<String>),
+        );
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pumpAndSettle();
-      expect(state.isOpen, isTrue);
-      // Highlight starts on Low; down -> Medium; down skips disabled High.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-      expect(picked, 'urgent');
-      expect(state.isOpen, isFalse);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pumpAndSettle();
+        expect(state.isOpen, isTrue);
+        // Highlight starts on Low; down -> Medium; down skips disabled High.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(picked, 'urgent');
+        expect(state.isOpen, isFalse);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.space);
-      await tester.pumpAndSettle();
-      expect(state.isOpen, isTrue);
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      expect(state.isOpen, isFalse);
-      expect(node.hasFocus, isTrue);
-    });
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pumpAndSettle();
+        expect(state.isOpen, isTrue);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(state.isOpen, isFalse);
+        expect(node.hasFocus, isTrue);
+      },
+    );
 
-    testWidgets('disabled option is not selectable and shows its reason',
-        (tester) async {
+    testWidgets('disabled option is not selectable and shows its reason', (
+      tester,
+    ) async {
       String? picked;
       await tester.pumpWidget(tfHarness(_select(onChanged: (v) => picked = v)));
       await tester.tap(find.byType(TfInputShell));
@@ -154,8 +172,9 @@ void main() {
 
     testWidgets('tapping outside closes it', (tester) async {
       await tester.pumpWidget(tfHarness(_select(onChanged: (_) {})));
-      final state =
-          tester.state<TfSelectState<String>>(find.byType(TfSelect<String>));
+      final state = tester.state<TfSelectState<String>>(
+        find.byType(TfSelect<String>),
+      );
       await tester.tap(find.byType(TfInputShell));
       await tester.pumpAndSettle();
       await tester.tapAt(const Offset(5, 5));
@@ -164,19 +183,21 @@ void main() {
     });
 
     testWidgets('empty options show the empty message', (tester) async {
-      await tester.pumpWidget(tfHarness(
-        _select(onChanged: (_) {}, options: const []),
-      ));
+      await tester.pumpWidget(
+        tfHarness(_select(onChanged: (_) {}, options: const [])),
+      );
       await tester.tap(find.byType(TfInputShell));
       await tester.pumpAndSettle();
       expect(find.text('No options'), findsOneWidget);
     });
 
-    testWidgets('error state keeps height and shows the message',
-        (tester) async {
+    testWidgets('error state keeps height and shows the message', (
+      tester,
+    ) async {
       Future<Size> size(String? e) async {
-        await tester
-            .pumpWidget(tfHarness(_select(onChanged: (_) {}, errorText: e)));
+        await tester.pumpWidget(
+          tfHarness(_select(onChanged: (_) {}, errorText: e)),
+        );
         return tester.getSize(find.byType(TfSelect<String>));
       }
 
@@ -186,19 +207,21 @@ void main() {
     });
 
     testWidgets('disabled: not openable, shows reason', (tester) async {
-      await tester.pumpWidget(tfHarness(
-        const SizedBox(
-          width: 240,
-          child: TfSelect<String>(
-            options: _options,
-            value: null,
-            onChanged: null,
-            emptyMessage: 'none',
-            hintText: 'Priority',
-            disabledReason: 'Pick a project first',
+      await tester.pumpWidget(
+        tfHarness(
+          const SizedBox(
+            width: 240,
+            child: TfSelect<String>(
+              options: _options,
+              value: null,
+              onChanged: null,
+              emptyMessage: 'none',
+              hintText: 'Priority',
+              disabledReason: 'Pick a project first',
+            ),
           ),
         ),
-      ));
+      );
       await tester.tap(find.byType(TfInputShell));
       await tester.pumpAndSettle();
       expect(find.text('Low'), findsNothing);
@@ -207,11 +230,13 @@ void main() {
       expect(find.text('Pick a project first'), findsOneWidget);
     });
 
-    testWidgets('semantics: button with value and expanded state',
-        (tester) async {
+    testWidgets('semantics: button with value and expanded state', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
-      await tester
-          .pumpWidget(tfHarness(_select(value: 'low', onChanged: (_) {})));
+      await tester.pumpWidget(
+        tfHarness(_select(value: 'low', onChanged: (_) {})),
+      );
       final finder = find.bySemanticsLabel('Priority');
       expect(finder, findsOneWidget);
       final node = tester.getSemantics(finder);
@@ -222,20 +247,25 @@ void main() {
   });
 
   group('TfSelect on Android', () {
-    testWidgets('opens a bottom sheet instead of a floating menu',
-        (tester) async {
+    testWidgets('opens a bottom sheet instead of a floating menu', (
+      tester,
+    ) async {
       String? picked;
-      await tester.pumpWidget(tfHarness(
-        _select(onChanged: (v) => picked = v),
-        platform: TargetPlatform.android,
-      ));
+      await tester.pumpWidget(
+        tfHarness(
+          _select(onChanged: (v) => picked = v),
+          platform: TargetPlatform.android,
+        ),
+      );
       await tester.tap(find.byType(TfInputShell));
       await tester.pumpAndSettle();
       expect(find.byType(BottomSheet), findsOneWidget);
       expect(find.text('Choose priority'), findsOneWidget);
-      final row = tester.getSize(find
-          .ancestor(of: find.text('Low'), matching: find.byType(Container))
-          .first);
+      final row = tester.getSize(
+        find
+            .ancestor(of: find.text('Low'), matching: find.byType(Container))
+            .first,
+      );
       expect(row.height, greaterThanOrEqualTo(48));
       await tester.tap(find.text('Urgent'));
       await tester.pumpAndSettle();
@@ -276,18 +306,23 @@ void main() {
         );
 
     for (final entry in tfBrightnesses.entries) {
-      testWidgets('selected segment is primary fill (${entry.key})',
-          (tester) async {
+      testWidgets('selected segment is primary fill (${entry.key})', (
+        tester,
+      ) async {
         final c = _colors(entry.value);
-        await tester
-            .pumpWidget(seg(onChanged: (_) {}, brightness: entry.value));
+        await tester.pumpWidget(
+          seg(onChanged: (_) {}, brightness: entry.value),
+        );
         await tester.pumpAndSettle();
         final listFill = tester
-            .widget<AnimatedContainer>(find
-                .ancestor(
+            .widget<AnimatedContainer>(
+              find
+                  .ancestor(
                     of: find.text('List'),
-                    matching: find.byType(AnimatedContainer))
-                .first)
+                    matching: find.byType(AnimatedContainer),
+                  )
+                  .first,
+            )
             .decoration! as BoxDecoration;
         expect(listFill.color, c.primary);
         final label = tester.widget<Text>(find.text('List')).style!.color;
@@ -298,31 +333,38 @@ void main() {
     testWidgets('is 36px high on desktop and 48 on Android', (tester) async {
       await tester.pumpWidget(seg(onChanged: (_) {}));
       expect(
-          tester.getSize(find.byType(TfSegmentedControl<String>)).height, 36);
-      await tester
-          .pumpWidget(seg(onChanged: (_) {}, platform: TargetPlatform.android));
+        tester.getSize(find.byType(TfSegmentedControl<String>)).height,
+        36,
+      );
+      await tester.pumpWidget(
+        seg(onChanged: (_) {}, platform: TargetPlatform.android),
+      );
       await tester.pumpAndSettle();
       expect(
-          tester.getSize(find.byType(TfSegmentedControl<String>)).height, 48);
+        tester.getSize(find.byType(TfSegmentedControl<String>)).height,
+        48,
+      );
     });
 
     testWidgets('tap selects; Space selects focused segment', (tester) async {
       var value = 'list';
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => SizedBox(
-            width: 320,
-            child: TfSegmentedControl<String>(
-              segments: const [
-                TfSegment(value: 'list', label: 'List'),
-                TfSegment(value: 'board', label: 'Board'),
-              ],
-              value: value,
-              onChanged: (v) => setState(() => value = v),
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => SizedBox(
+              width: 320,
+              child: TfSegmentedControl<String>(
+                segments: const [
+                  TfSegment(value: 'list', label: 'List'),
+                  TfSegment(value: 'board', label: 'Board'),
+                ],
+                value: value,
+                onChanged: (v) => setState(() => value = v),
+              ),
             ),
           ),
         ),
-      ));
+      );
       await tester.tap(find.text('Board'));
       await tester.pump();
       expect(value, 'board');
@@ -334,8 +376,9 @@ void main() {
       expect(value, 'list');
     });
 
-    testWidgets('disabled segment exposes its reason and ignores taps',
-        (tester) async {
+    testWidgets('disabled segment exposes its reason and ignores taps', (
+      tester,
+    ) async {
       String? picked;
       await tester.pumpWidget(seg(onChanged: (v) => picked = v));
       await tester.tap(find.text('Calendar'));
@@ -345,21 +388,24 @@ void main() {
       expect(find.text('Needs dates'), findsOneWidget);
     });
 
-    testWidgets('7 segments in 320px do not overflow and scroll',
-        (tester) async {
-      await tester.pumpWidget(tfHarness(
-        SizedBox(
-          width: 320,
-          child: TfSegmentedControl<int>(
-            segments: [
-              for (var i = 0; i < 7; i++)
-                TfSegment(value: i, label: 'Segment $i'),
-            ],
-            value: 0,
-            onChanged: (_) {},
+    testWidgets('7 segments in 320px do not overflow and scroll', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        tfHarness(
+          SizedBox(
+            width: 320,
+            child: TfSegmentedControl<int>(
+              segments: [
+                for (var i = 0; i < 7; i++)
+                  TfSegment(value: i, label: 'Segment $i'),
+              ],
+              value: 0,
+              onChanged: (_) {},
+            ),
           ),
         ),
-      ));
+      );
       expect(tester.takeException(), isNull);
       expect(find.byType(SingleChildScrollView), findsOneWidget);
     });
@@ -420,14 +466,18 @@ void main() {
         tester.getRect(find.byKey(const ValueKey('tf-tab-indicator')));
 
     for (final entry in tfBrightnesses.entries) {
-      testWidgets('indicator is the primary colour (${entry.key})',
-          (tester) async {
-        await tester
-            .pumpWidget(tabs(onChanged: (_) {}, brightness: entry.value));
-        final box = tester.widget<ColoredBox>(find.descendant(
-          of: find.byKey(const ValueKey('tf-tab-indicator')),
-          matching: find.byType(ColoredBox),
-        ));
+      testWidgets('indicator is the primary colour (${entry.key})', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          tabs(onChanged: (_) {}, brightness: entry.value),
+        );
+        final box = tester.widget<ColoredBox>(
+          find.descendant(
+            of: find.byKey(const ValueKey('tf-tab-indicator')),
+            matching: find.byType(ColoredBox),
+          ),
+        );
         expect(box.color, _colors(entry.value).primary);
       });
     }
@@ -438,24 +488,27 @@ void main() {
       expect(indicator(tester).height, 2);
     });
 
-    testWidgets('tapping a tab calls onChanged and the indicator slides',
-        (tester) async {
+    testWidgets('tapping a tab calls onChanged and the indicator slides', (
+      tester,
+    ) async {
       var index = 0;
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => SizedBox(
-            width: 400,
-            child: TfTabs(
-              tabs: const [
-                TfTab(label: 'Tasks'),
-                TfTab(label: 'Calendar'),
-              ],
-              selectedIndex: index,
-              onChanged: (i) => setState(() => index = i),
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => SizedBox(
+              width: 400,
+              child: TfTabs(
+                tabs: const [
+                  TfTab(label: 'Tasks'),
+                  TfTab(label: 'Calendar'),
+                ],
+                selectedIndex: index,
+                onChanged: (i) => setState(() => index = i),
+              ),
             ),
           ),
         ),
-      ));
+      );
       final before = indicator(tester).left;
       await tester.tap(find.text('Calendar'));
       await tester.pump();
@@ -468,30 +521,37 @@ void main() {
       expect(index, 1);
     });
 
-    testWidgets('reduced motion jumps the indicator without frames',
-        (tester) async {
+    testWidgets('reduced motion jumps the indicator without frames', (
+      tester,
+    ) async {
       var index = 0;
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => SizedBox(
-            width: 400,
-            child: TfTabs(
-              tabs: const [TfTab(label: 'A'), TfTab(label: 'B')],
-              selectedIndex: index,
-              onChanged: (i) => setState(() => index = i),
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => SizedBox(
+              width: 400,
+              child: TfTabs(
+                tabs: const [
+                  TfTab(label: 'A'),
+                  TfTab(label: 'B'),
+                ],
+                selectedIndex: index,
+                onChanged: (i) => setState(() => index = i),
+              ),
             ),
           ),
+          disableAnimations: true,
         ),
-        disableAnimations: true,
-      ));
+      );
       await tester.tap(find.text('B'));
       await tester.pump();
       expect(tester.hasRunningAnimations, isFalse);
       expect(indicator(tester).left, greaterThan(0));
     });
 
-    testWidgets('disabled tab ignores taps and shows its reason',
-        (tester) async {
+    testWidgets('disabled tab ignores taps and shows its reason', (
+      tester,
+    ) async {
       var changed = false;
       await tester.pumpWidget(tabs(onChanged: (_) => changed = true));
       await tester.tap(find.text('Analytics'));
@@ -503,18 +563,23 @@ void main() {
 
     testWidgets('keyboard: Enter activates the focused tab', (tester) async {
       var index = 0;
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => SizedBox(
-            width: 400,
-            child: TfTabs(
-              tabs: const [TfTab(label: 'A'), TfTab(label: 'B')],
-              selectedIndex: index,
-              onChanged: (i) => setState(() => index = i),
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => SizedBox(
+              width: 400,
+              child: TfTabs(
+                tabs: const [
+                  TfTab(label: 'A'),
+                  TfTab(label: 'B'),
+                ],
+                selectedIndex: index,
+                onChanged: (i) => setState(() => index = i),
+              ),
             ),
           ),
         ),
-      ));
+      );
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -522,8 +587,9 @@ void main() {
       expect(index, 1);
     });
 
-    testWidgets('overflowing tabs scroll without an overflow error',
-        (tester) async {
+    testWidgets('overflowing tabs scroll without an overflow error', (
+      tester,
+    ) async {
       await tester.pumpWidget(tabs(onChanged: (_) {}, width: 160));
       expect(tester.takeException(), isNull);
     });
@@ -531,8 +597,9 @@ void main() {
     testWidgets('semantics: tab role, selected, enabled', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(tabs(onChanged: (_) {}));
-      final node =
-          tester.getSemantics(find.text('Tasks 12', findRichText: true));
+      final node = tester.getSemantics(
+        find.text('Tasks 12', findRichText: true),
+      );
       expect(node.role, SemanticsRole.tab);
       expect(node.flagsCollection.isSelected, Tristate.isTrue);
       handle.dispose();

@@ -30,6 +30,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.primary;
 
@@ -37,6 +38,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.secondary;
 
@@ -44,6 +46,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.tertiary;
 
@@ -51,6 +54,7 @@ final class TfButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.disabledReason,
+    this.autofocus = false,
     super.key,
   }) : _variant = _TfButtonVariant.destructive;
 
@@ -63,6 +67,9 @@ final class TfButton extends StatefulWidget {
   /// Why the button is disabled; shown as a tooltip on desktop and exposed as
   /// the semantics hint.
   final String? disabledReason;
+
+  /// Takes keyboard focus when first built (the default action of a dialog).
+  final bool autofocus;
 
   @override
   State<TfButton> createState() => TfButtonState();
@@ -146,15 +153,24 @@ final class TfButtonState extends State<TfButton> {
         enabled: !_disabled,
         child: TfInteractive(
           focusNode: focusNode,
+          autofocus: widget.autofocus,
           onActivate: widget.onPressed,
           cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
           builder: (context, state) {
             final palette = _colorsFor(tokens, state);
-            return AnimatedContainer(
+            // IntrinsicHeight: a Container with an alignment fills any height
+            // it is offered; this keeps it at its own (min 40) height.
+            return IntrinsicHeight(
+                child: AnimatedContainer(
               duration: motion.fast,
               curve: motion.standard,
-              height: TfSize.l,
-              padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
+              // 40 at normal text; grows with the label when it wraps at
+              // large text, so a second line never paints outside the pill.
+              constraints: const BoxConstraints(minHeight: TfSize.l),
+              padding: const EdgeInsets.symmetric(
+                horizontal: TfSpacing.s5,
+                vertical: TfSpacing.s3,
+              ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: palette.fill,
@@ -171,7 +187,7 @@ final class TfButtonState extends State<TfButton> {
                     .labelMedium
                     ?.copyWith(color: palette.label),
               ),
-            );
+            ));
           },
         ),
       ),

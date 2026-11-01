@@ -130,8 +130,11 @@ final class _ClearButton extends StatelessWidget {
           ),
           child: SizedBox.square(
             dimension: TfSize.xs,
-            child:
-                Icon(Symbols.close, size: TfIcons.inline, color: c.textMuted),
+            child: Icon(
+              Symbols.close,
+              size: TfIcons.inline,
+              color: c.textMuted,
+            ),
           ),
         ),
       ),

@@ -488,8 +488,11 @@ final class _OptionRow<T> extends StatelessWidget {
                   ),
                 ),
                 if (selected)
-                  Icon(Symbols.check,
-                      size: TfIcons.dense, color: c.textPrimary),
+                  Icon(
+                    Symbols.check,
+                    size: TfIcons.dense,
+                    color: c.textPrimary,
+                  ),
               ],
             ),
           ),

@@ -86,7 +86,16 @@ void main() {
         // Simulates two installs writing to what would, after sync, become
         // one merged table: two Fixtures sharing nothing, each allocating
         // its own next number with no coordination between them.
-        final other = Fixture(fixture.db);
+        // Random device ids collide on the prefix about 1 time in 64, so pick
+        // a second device whose prefix differs. The collision itself is the
+        // known gap in the skipped test below.
+        String prefixOf(DeviceId id) =>
+            id.hlcDiscriminator.substring(0, 2).toUpperCase();
+        var otherDevice = DeviceId.generate();
+        while (prefixOf(otherDevice) == prefixOf(fixture.device)) {
+          otherDevice = DeviceId.generate();
+        }
+        final other = Fixture(fixture.db, device: otherDevice);
         final otherRepo = TaskRepository(
           other.db,
           other.sync,
@@ -102,6 +111,31 @@ void main() {
           isNot(theirs.taskNumber.split('-').first),
         );
       });
+
+      test(
+        'two devices whose prefixes collide still get different numbers',
+        () async {
+          // Two separate installs, each with its own database, whose device
+          // ids share a prefix: both issue number 1 under the same prefix.
+          final other = Fixture(openTestDatabase(), device: fixture.device);
+          addTearDown(other.db.close);
+          await other.installDevice();
+          final otherRepo = TaskRepository(
+            other.db,
+            other.sync,
+            TombstoneService(other.db, other.sync),
+          );
+
+          final mine = await repo.create(title: 'Mine');
+          final theirs = await otherRepo.create(title: 'Theirs');
+
+          expect(mine.taskNumber, isNot(theirs.taskNumber));
+        },
+        skip: 'Known gap, resolved in P2: a device prefix is 6 random bits '
+            '(64 values), so two real devices collide about 1 time in 64 and '
+            'can issue the same number. See docs/handoff/DECISIONS.md '
+            '"Task number prefix collisions".',
+      );
 
       test('numbering resumes correctly after tasks already exist', () async {
         final first = await repo.create(title: 'First');

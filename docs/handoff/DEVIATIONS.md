@@ -252,3 +252,49 @@ Open items found while building T22:
 Known limit: the safety backup taken before a restore counts toward the newest-4
 rotation, so restoring from the oldest vault backup can rotate that file out of
 the list afterwards. The restore itself uses bytes already read into memory.
+## P1-T06 tf_ui wave A (overlays and states)
+
+1. **Scrim colour added** (`TfColorSet.scrim`): navy 40% light, near-black 60% dark. TOKENS has none. Decorative, no text on it, so no contrast pair; the new text/icon pairs on soft fills, error card and progress bar are in `tool/verify_tokens.py`.
+2. **`TfButton` and `TfInteractive` gained `autofocus`** (additive) so a dialog can focus its safe default (Cancel on destructive, Confirm otherwise).
+3. **Submenus drill in place** (a back row on top) instead of opening a second popover: works identically in a popover and a sheet. Uses `chevron_right`, now registered in TOKENS 18.5 (additive row) and as `TfIcons.chevronRight`.
+4. **Empty and error glyphs reuse 18.5 icons** (`inbox`, `search`, `check_circle`, `settings`, `info`, `error`); no new concepts.
+5. **Toasts cannot be reached by Tab** (they sit outside every route focus scope). F6 moves focus into the stack, Escape returns it (`TfOverlayScope`). Hover or focus pauses the timer; leaving restarts the full duration.
+6. **Shimmer is an opacity pulse**, not a gradient sweep (convention: no gradients). Static under reduced motion. Looping animations never settle, so tests pump fixed durations or pass `animate: false`.
+7. **Desktop does not use sheets**: `showTfSheet` always draws a bottom sheet (capped at 640 wide); desktop callers use `showTfPanel` or a menu, as 03 section 1 says.
+8. **Dialog title is Inter 16/600**, not Tinos (Tinos is for page titles). No icon in a tinted circle.
+9. **Known limit, not fixed**: `TfButton` is a fixed 40px tall, so at 2.0x text on a phone the label is tight inside it (no overflow).
+10. **Render helper**: headless Skia draws `BoxShadow` with a hard offset edge in the PNGs; unverified whether that is only the test renderer.
+## P1-T01 (schema v3)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T01 | `test/migration/migration_v1_to_v2_test.dart`, `test/generated/` | Extended the existing `test/migration_test.dart` and `test/generated_migrations/` | P0 already created the infrastructure with these names. Version numbers are +1 (v2 -> v3). |
+| T01 | `legacy_id` | Skipped | See DECISIONS T01-1. |
+| T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
+| T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |
+
+## P1-T02 task repository
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T02 | `TaskSnapshot.createdAt` from the sync `created_at` | `legacy_json.createdAt`, else the UUIDv7 id's embedded millisecond, else `updated_at` | No `created_at` column exists on any table (`SyncColumns` has hlc/updated_at/last_device_id/deleted_at). Native ids are v7 so they carry their creation time; imported ids are not. |
+| T02 | `Stream<List<TaskRow>>` from pure SQL | SQL prefilter then `SmartViewRule.matches` in Dart | Inbox needs creation time (JSON / id decode) and whitespace-trimmed category; one oracle keeps SQL and tf_domain from drifting. Prefilter is bounded (open, visible, unfiled, not parked). |
+| T02 | Existing `watchDueOrOverdue`/`listForProject` unchanged | Now also exclude templates and archived; Today also excludes `is_someday` | Matches the Today smart-view rule and the "every list excludes templates" requirement. |
+| T02 | `complete/reopen` | `update(status:)` now also keeps `completed_at` in step | One invariant for bulk and single edits. `reopen` sets `not_started` (prior in-progress state is not remembered). |
+| T02 | `bulkUpdate` returns failed ids | Missing ids are skipped and reported; a thrown write rolls back everything and returns all ids as `rolledBack` (does not rethrow) | Zero-changed guarantee is testable via the `onBeforeWrite` seam. |
+## P1-T04 (recurrence and reminder repositories)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T04 | tf_data only | Added `RecurrenceRule.endDate` (tf_domain, additive + test) | `RecurrenceEnd` is sealed with private subtypes, so persistence could not read the end date of an `onDate` rule. |
+| T04 | n/a | `end_kind` is written as `never`/`date`/`count`; both those and `onDate`/`afterOccurrences` are read | The P0 importer already writes `date`/`count`; the column doc comment says `onDate`/`afterOccurrences`. Writing the importer's spelling keeps imported and app-made rules identical. |
+| T04 | `listPendingBetween` | Replaced by `ReminderRepository.loadPlanInput()` returning `ReminderPlanInput` (reminders, `TaskSnapshot`s, `RecurrenceBinding`s, overrides) with `.plan(...)` | An anchor-date window misses large offsets, later occurrences of recurring tasks and undated tasks; the planner does the windowing. Audit fix. |
+| T04 | n/a | `export` lines appended at the end of `tf_data.dart`, not alphabetical | Concurrent lanes edit the same file; appending avoids conflicts. |
+## P1-T03 (organisation repositories)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T03 | D13: repository `delete` cascades "only when the caller passes `unassignFirst: false`" | `AreaRepository.deleteCascading(id)` (destructive, not for screens) and `deleteKeepingProjects(id)` (unassign then tombstone, one transaction; what screens use). No bare `delete`. | Audit: make the safe path the obvious one. |
+| T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |
+11. **A click now takes focus** (`TfInteractive`), without drawing the ring until the first key, so an overlay opened by pointer returns focus to its trigger and Tab continues from it. `TfButton` is now `minHeight 40` with vertical padding (grows when a label wraps at large text) instead of a fixed 40; chips likewise. `tfPushOverlay` falls back to the opener's focus scope if the trigger node was disposed. Toast hover and focus are tracked separately; errors announce assertively.
+| T02 | n/a (audit) | The Inbox SQL prefilter for dated tasks assumes ids are lowercase hex; a malformed id that looks v7 but is not hex could be counted differently from the list | Pathological only; real ids come from `Uuid.v7()` or legacy v4 ids. |

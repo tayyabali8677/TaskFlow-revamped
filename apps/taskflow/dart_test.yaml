@@ -1,0 +1,7 @@
+# The screenshot harness (test/screenshots) is a manual review tool, not a
+# check: it rewrites docs/screenshots/p0. Run it with
+#   flutter test --tags screenshot --update-goldens test/screenshots
+# Without --update-goldens its tests skip themselves, so the default
+# `flutter test` run (and CI) never touches the PNGs.
+tags:
+  screenshot:

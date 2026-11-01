@@ -15,11 +15,13 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../../shell/android_shell.dart' show androidFabSize;
+import '../../shell/page_column.dart';
 import 'today_providers.dart';
 
-/// Widest the column grows on a large window; reading a list across 1900px is
-/// harder, not better.
-const double _maxContentWidth = 760;
+/// Space kept below the last row on a phone so it scrolls clear of the add
+/// button: its size, the scaffold's 16px margin, and a further 16px of air.
+const double _fabClearance = androidFabSize + TfSpacing.s5 + TfSpacing.s5;
 
 /// The copper rule beside the date (docs/design/README.md signature detail).
 const double _copperRuleWidth = 24;
@@ -34,26 +36,26 @@ class TodayScreen extends ConsumerWidget {
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
     final data = ref.watch(todayDataProvider);
 
-    return Align(
-      alignment: Alignment.topLeft,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-        child: ListView(
-          key: const ValueKey(TfDestination.today),
-          padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, TfSpacing.s7),
-          children: [
-            const _Header(),
-            const SizedBox(height: TfSpacing.s5),
-            const _QuickAdd(),
-            const SizedBox(height: TfSpacing.s5),
-            data.when(
-              skipLoadingOnReload: true,
-              loading: () => const _Loading(),
-              error: (error, _) => const _LoadError(),
-              data: (today) => _Body(data: today),
-            ),
-          ],
-        ),
+    final bottom = width < 600
+        ? _fabClearance + MediaQuery.paddingOf(context).bottom
+        : TfSpacing.s7;
+
+    return PageColumn(
+      child: ListView(
+        key: const ValueKey(TfDestination.today),
+        padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, bottom),
+        children: [
+          const _Header(),
+          const SizedBox(height: TfSpacing.s5),
+          const _QuickAdd(),
+          const SizedBox(height: TfSpacing.s5),
+          data.when(
+            skipLoadingOnReload: true,
+            loading: () => const _Loading(),
+            error: (error, _) => const _LoadError(),
+            data: (today) => _Body(data: today),
+          ),
+        ],
       ),
     );
   }

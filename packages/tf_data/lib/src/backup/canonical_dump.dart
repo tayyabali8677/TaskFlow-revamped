@@ -11,7 +11,16 @@ import '../registry/table_registry.dart';
 /// A restore onto a new machine must keep that machine's own device identity;
 /// carrying the old one would make two installs claim to be the same device,
 /// which is the one thing the HLC tie-break cannot survive.
-const Set<String> backupExcludedTables = {'device', 'device_preferences'};
+///
+/// `reminder_registrations` is this device's cache of what it told the OS
+/// notification service. Restoring another device's "registered" rows would
+/// claim notifications exist that this OS does not have. The reminder
+/// reconciler re-registers from `reminders` on launch.
+const Set<String> backupExcludedTables = {
+  'device',
+  'device_preferences',
+  'reminder_registrations',
+};
 
 /// Every table a backup contains, parents before children (insert order).
 ///

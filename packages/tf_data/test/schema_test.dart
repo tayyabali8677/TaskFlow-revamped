@@ -8,9 +8,10 @@
 /// still true after somebody edits the table.
 library;
 
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 import 'package:test/test.dart';
 
 import 'support/fixture.dart';
@@ -409,6 +410,153 @@ void main() {
       expect(order.where((t) => t == 'task_tags'), hasLength(1));
     });
   });
+
+  group('schema v3 (P1)', () {
+    test('schemaVersion is at least 3', () {
+      expect(db.schemaVersion, greaterThanOrEqualTo(3));
+    });
+
+    test('reminders is Class 1, a tombstoning child of tasks', () async {
+      expect(specFor('reminders').syncClass, SyncClass.fieldLevelLww);
+      expect(
+        dependencyGraph.any((e) =>
+            e.parent == 'tasks' &&
+            e.child == 'reminders' &&
+            e.childColumn == 'task_id' &&
+            e.cascadesTombstone),
+        isTrue,
+      );
+      final fk = (await _foreignKeys(db, 'reminders')).single;
+      expect(fk['table'], 'tasks');
+      expect(fk['on_delete'], 'RESTRICT');
+    });
+
+    test('reminder_registrations is local-only with no foreign key', () async {
+      expect(specFor('reminder_registrations').syncClass, SyncClass.localOnly);
+      expect(await _foreignKeys(db, 'reminder_registrations'), isEmpty);
+      expect(
+        dependencyGraph.where((e) => e.child == 'reminder_registrations'),
+        isEmpty,
+      );
+    });
+
+    test('a tombstoned task can be purged only after its reminders', () {
+      final order = purgeOrder();
+      expect(order.indexOf('reminders'), lessThan(order.indexOf('tasks')));
+      expect(tombstoneOrderFrom('tasks'), contains('reminders'));
+    });
+
+    test('new task columns default sensibly and are not derived', () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      final tree = await fixture.seedTree();
+      final row = await db.customSelect('SELECT * FROM tasks WHERE id = ?',
+          variables: [Variable<String>(tree.taskId)]).getSingle();
+      expect(row.data['is_someday'], 0);
+      expect(row.data['is_pinned'], 0);
+      expect(row.data['is_archived'], 0);
+      expect(row.data['is_template'], 0);
+      for (final c in [
+        'start_date',
+        'due_time_minute',
+        'estimate_minutes',
+        'category',
+        'legacy_json',
+      ]) {
+        expect(row.data[c], isNull, reason: c);
+      }
+      final project = await db.customSelect(
+          'SELECT status FROM projects WHERE id = ?',
+          variables: [Variable<String>(tree.projectId)]).getSingle();
+      expect(project.data['status'], 'active');
+    });
+
+    test('due_time_minute is limited to 0..1439', () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      Future<String> withMinute(int? m) => fixture.insert('tasks', {
+            'task_number': 'M-${m ?? 'null'}',
+            'title': 't',
+            'status': TaskStatus.values.first.dbValue,
+            'priority': Priority.values.first.dbValue,
+            'due_time_minute': m,
+          });
+      await withMinute(0);
+      await withMinute(1439);
+      await withMinute(null);
+      for (final bad in [-1, 1440]) {
+        await expectLater(withMinute(bad), throwsA(isA<SqliteException>()));
+      }
+    });
+
+    test('an identical live reminder is refused, a tombstoned twin is not',
+        () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      final tree = await fixture.seedTree();
+      Future<String> reminder({int? deletedAt}) => fixture.insert('reminders', {
+            'task_id': tree.taskId,
+            'mode': 'before_due',
+            'offset_minutes': 15,
+            'deleted_at': deletedAt,
+          });
+      await reminder(deletedAt: 1700000000001);
+      await reminder();
+      await expectLater(reminder(), throwsA(isA<SqliteException>()));
+      // A different offset is a different reminder.
+      await fixture.insert('reminders', {
+        'task_id': tree.taskId,
+        'mode': 'before_due',
+        'offset_minutes': 60,
+      });
+    });
+
+    test('a task with reminders cannot be hard-deleted', () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      final tree = await fixture.seedTree();
+      await fixture.insert('reminders', {
+        'task_id': tree.taskId,
+        'mode': 'at_due',
+      });
+      await db.customStatement('DELETE FROM subtasks');
+      await db.customStatement('DELETE FROM task_tags');
+      await expectLater(
+        db.customStatement('DELETE FROM tasks WHERE id = ?', [tree.taskId]),
+        throwsA(isA<SqliteException>()),
+      );
+    });
+
+    test('registrations do not block anything and OS ids are unique when live',
+        () async {
+      Future<void> reg(String id, int os, String status) => db.customInsert(
+            'INSERT INTO reminder_registrations (id, reminder_id, '
+            'fire_at_utc_ms, os_id, status, registered_at) '
+            "VALUES ('$id', 'gone', 1, $os, '$status', 1)",
+          );
+      await reg('a', 7, 'registered');
+      await expectLater(
+        reg('b', 7, 'registered'),
+        throwsA(isA<SqliteException>()),
+      );
+      await reg('c', 7, 'cancelled');
+    });
+
+    test('list-query indexes exist and are partial on live rows', () async {
+      for (final name in [
+        'idx_tasks_due_date',
+        'idx_tasks_project_position',
+        'idx_tasks_status',
+      ]) {
+        final row = await db.customSelect(
+          "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?",
+          variables: [Variable<String>(name)],
+        ).getSingleOrNull();
+        expect(row, isNotNull, reason: name);
+        expect(row!.read<String>('sql'), contains('deleted_at IS NULL'));
+      }
+    });
+  });
 }
 
 // ─── SQLite introspection helpers ─────────────────────────────────────────
@@ -462,7 +610,7 @@ Future<List<List<String>>> _uniqueIndexColumns(
     if (index.read<int>('unique') != 1) continue;
     final name = index.read<String>('name');
     final info = await db.customSelect('PRAGMA index_info("$name")').get();
-    result.add([for (final row in info) row.read<String>('name')]);
+    result.add([for (final row in info) row.read<String?>("name") ?? "<expr>"]);
   }
   return result;
 }
@@ -477,7 +625,7 @@ Future<List<List<String>>> _indexedColumns(
   for (final index in indexes) {
     final name = index.read<String>('name');
     final info = await db.customSelect('PRAGMA index_info("$name")').get();
-    result.add([for (final row in info) row.read<String>('name')]);
+    result.add([for (final row in info) row.read<String?>("name") ?? "<expr>"]);
   }
   return result;
 }

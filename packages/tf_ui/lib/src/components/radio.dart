@@ -180,8 +180,9 @@ final class TfRadio<T> extends StatefulWidget {
 
 final class _TfRadioState<T> extends State<TfRadio<T>> {
   FocusNode? _owned;
-  late final _RadioEntry _entry =
-      _RadioEntry(widget.focusNode ?? (_owned ??= FocusNode()));
+  late final _RadioEntry _entry = _RadioEntry(
+    widget.focusNode ?? (_owned ??= FocusNode()),
+  );
   _RadioRegistry? _group;
 
   @override

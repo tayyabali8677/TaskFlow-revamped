@@ -75,12 +75,19 @@ abstract final class TfTheme {
     return TextTheme(
       // Display Heading: Tinos 48/400, line-height 1.1.
       displayLarge: tinos(size: 48, weight: FontWeight.w400, height: 1.1),
+      displayMedium: tinos(size: 48, weight: FontWeight.w400, height: 1.1),
+      displaySmall: tinos(size: 32, weight: FontWeight.w400, height: 1.2),
       // Page Heading: Tinos 32/400, line-height 1.2.
       headlineLarge: tinos(size: 32, weight: FontWeight.w400, height: 1.2),
+      headlineMedium: tinos(size: 32, weight: FontWeight.w400, height: 1.2),
+      headlineSmall: tinos(size: 20, weight: FontWeight.w400, height: 1.3),
       // Section Heading: Tinos 20/400, line-height 1.3.
       titleLarge: tinos(size: 20, weight: FontWeight.w400, height: 1.3),
+      titleMedium: inter(size: 14, weight: FontWeight.w500, height: 1.4),
+      titleSmall: inter(size: 14, weight: FontWeight.w500, height: 1.4),
       // Body: Inter 16/400, line-height 1.6.
       bodyLarge: inter(size: 16, weight: FontWeight.w400, height: 1.6),
+      bodyMedium: inter(size: 14, weight: FontWeight.w400, height: 1.4),
       // Caption: Inter 14/400, line-height 1.4, muted.
       bodySmall: inter(
         size: 14,

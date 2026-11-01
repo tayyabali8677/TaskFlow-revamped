@@ -4,7 +4,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show LogicalKeyboardKey;
+import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
@@ -31,12 +31,7 @@ final class TfInteractionState {
 /// focused control.
 List<BoxShadow>? tfFocusRing(TfColorSet colors, {required bool focused}) =>
     focused
-        ? [
-            BoxShadow(
-              color: colors.focusRing,
-              spreadRadius: TfFocusRing.width,
-            ),
-          ]
+        ? [BoxShadow(color: colors.focusRing, spreadRadius: TfFocusRing.width)]
         : null;
 
 typedef TfInteractiveBuilder = Widget Function(
@@ -57,6 +52,7 @@ final class TfInteractive extends StatefulWidget {
     this.activateOnEnter = true,
     this.skipTraversal = false,
     this.expandHitArea = true,
+    this.autofocus = false,
     super.key,
   });
 
@@ -86,6 +82,9 @@ final class TfInteractive extends StatefulWidget {
   /// changing how the child is drawn.
   final bool expandHitArea;
 
+  /// Takes keyboard focus when first built (dialog default actions).
+  final bool autofocus;
+
   @override
   State<TfInteractive> createState() => _TfInteractiveState();
 }
@@ -105,6 +104,12 @@ final class _TfInteractiveState extends State<TfInteractive> {
     _node.addListener(_onFocusChange);
   }
 
+  /// Set when a click (not the keyboard) gave this control focus. A click
+  /// takes focus so a keyboard user who clicked and then presses Tab continues
+  /// from the control, and an overlay it opens can return focus to it; that
+  /// pointer focus does not draw the ring, which comes back on the first key.
+  bool _pointerFocus = false;
+
   @override
   void didUpdateWidget(TfInteractive oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -115,6 +120,7 @@ final class _TfInteractiveState extends State<TfInteractive> {
   }
 
   void _onFocusChange() {
+    if (!_node.hasFocus) _pointerFocus = false;
     if (mounted) setState(() {});
   }
 
@@ -131,11 +137,18 @@ final class _TfInteractiveState extends State<TfInteractive> {
     final state = TfInteractionState(
       hovered: _hovered && !disabled,
       pressed: _pressed && !disabled,
-      focused: _node.hasFocus && !disabled,
+      focused: _node.hasFocus && !disabled && !_pointerFocus,
       disabled: disabled,
     );
     Widget content = Focus(
       focusNode: _node,
+      autofocus: widget.autofocus && !disabled,
+      onKeyEvent: (node, event) {
+        if (_pointerFocus && event is KeyDownEvent) {
+          setState(() => _pointerFocus = false);
+        }
+        return KeyEventResult.ignored;
+      },
       canRequestFocus: widget.canRequestFocus && !disabled,
       skipTraversal: widget.skipTraversal,
       child: widget.builder(context, state),
@@ -146,11 +159,7 @@ final class _TfInteractiveState extends State<TfInteractive> {
           minWidth: TfTouchTarget.android,
           minHeight: TfTouchTarget.android,
         ),
-        child: Align(
-          widthFactor: 1,
-          heightFactor: 1,
-          child: content,
-        ),
+        child: Align(widthFactor: 1, heightFactor: 1, child: content),
       );
     }
     return MouseRegion(
@@ -163,16 +172,25 @@ final class _TfInteractiveState extends State<TfInteractive> {
         onTapDown: disabled ? null : (_) => setState(() => _pressed = true),
         onTapCancel: disabled ? null : () => setState(() => _pressed = false),
         onTapUp: disabled ? null : (_) => setState(() => _pressed = false),
-        onTap: widget.onActivate,
+        onTap: disabled
+            ? null
+            : () {
+                if (widget.canRequestFocus && !_node.hasFocus) {
+                  _pointerFocus = true;
+                  _node.requestFocus();
+                }
+                widget.onActivate?.call();
+              },
         onLongPress: disabled ? null : widget.onLongPress,
         child: Shortcuts(
           shortcuts: <ShortcutActivator, Intent>{
             // The app-level defaults map Enter to activate; checkboxes and
             // toggles opt out explicitly.
-            const SingleActivator(LogicalKeyboardKey.enter):
-                widget.activateOnEnter
-                    ? const ActivateIntent()
-                    : const DoNothingIntent(),
+            const SingleActivator(
+              LogicalKeyboardKey.enter,
+            ): widget.activateOnEnter
+                ? const ActivateIntent()
+                : const DoNothingIntent(),
             const SingleActivator(LogicalKeyboardKey.space):
                 const ActivateIntent(),
           },

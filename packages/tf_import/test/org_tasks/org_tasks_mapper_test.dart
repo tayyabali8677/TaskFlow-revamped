@@ -79,30 +79,39 @@ void main() {
           1);
     });
 
-    test('project fields; status maps to archived', () {
+    test('project fields; legacy status passes through', () {
       final alpha = row(rich, 'projects', _p1);
       expect(alpha.values['areaId'], _a1);
       expect(alpha.values['name'], 'Fixture Project Alpha');
       expect(alpha.values['description'], 'Active project');
       expect(alpha.values['colour'], '#a855f7');
-      expect(alpha.values['archived'], false);
+      expect(alpha.values['status'], ProjectStatus.active);
       expect(alpha.dependsOn, [const RowRef('areas', _a1)]);
 
       final beta =
           row(rich, 'projects', '00000000-0000-4000-8000-000000000012');
-      expect(beta.values['archived'], false, reason: 'paused is not archived');
+      expect(beta.values['status'], ProjectStatus.paused);
       expect(beta.values['description'], isNull, reason: 'blank becomes null');
 
       final gamma =
           row(rich, 'projects', '00000000-0000-4000-8000-000000000013');
-      expect(gamma.values['archived'], true, reason: 'completed is archived');
+      expect(gamma.values['status'], ProjectStatus.completed);
       expect(gamma.values['areaId'], isNull);
       expect(gamma.dependsOn, isEmpty);
     });
 
-    test('the paused/completed distinction and icons are reported as gaps', () {
-      expect(rich.extras['gap.projects.status.paused'], 1);
-      expect(rich.extras['gap.projects.status.completed'], 1);
+    test('every legacy project status maps to its own status', () {
+      for (final st in ProjectStatus.values) {
+        final r = mapOrganisationAndTasks(only({
+          'projects': [
+            {'id': _p1, 'name': 'P', 'status': st.dbValue},
+          ],
+        }));
+        expect(row(r, 'projects', _p1).values['status'], st);
+      }
+    });
+
+    test('icons and area descriptions are reported as gaps', () {
       expect(rich.extras['gap.projects.icon'], 3);
       expect(rich.extras['gap.areas.description'], 1);
     });
@@ -125,7 +134,7 @@ void main() {
           {'id': _p1, 'name': 'P', 'status': 'someday'},
         ],
       }));
-      expect(row(r, 'projects', _p1).values['archived'], false);
+      expect(row(r, 'projects', _p1).values['status'], ProjectStatus.active);
       expect(warned(r, 'unknown_project_status').single.message,
           contains('someday'));
     });

@@ -449,7 +449,7 @@ final class ImportPipeline {
           description: v['description'] as String?,
           colour: v['colour'] as String?,
           position: v['position']! as int,
-          archived: v['archived']! as bool,
+          status: v['status']! as ProjectStatus,
           legacyUpdatedAtMillis: stamp,
         ));
       case 'tasks':

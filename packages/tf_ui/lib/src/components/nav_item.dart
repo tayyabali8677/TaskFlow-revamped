@@ -267,11 +267,10 @@ final class TfNavItem extends StatelessWidget {
   Widget _buildBottom(BuildContext context, TfInteractionState state) {
     final c = TfColorSet.of(context);
     final motion = TfMotion.of(context);
-    final text = Theme.of(context).textTheme.labelLarge!.copyWith(
-          fontSize: 12,
-          height: 1.2,
-          color: _textColor(c, state),
-        );
+    final text = Theme.of(context)
+        .textTheme
+        .labelLarge!
+        .copyWith(fontSize: 12, height: 1.2, color: _textColor(c, state));
 
     return AnimatedContainer(
       duration: motion.fast,
@@ -320,8 +319,12 @@ final class TfNavItem extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: TfSpacing.s1),
-              Text(label,
-                  maxLines: 1, overflow: TextOverflow.ellipsis, style: text),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: text,
+              ),
             ],
           ),
         ],

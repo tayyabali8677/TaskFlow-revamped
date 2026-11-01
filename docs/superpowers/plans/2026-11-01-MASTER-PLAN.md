@@ -24,8 +24,9 @@ P0 -> P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9, as ROADMAP §2 says. I
    - `flutter analyze --fatal-infos` / `dart analyze --fatal-infos`
    - every test in every package it touched, plus `python3 tool/verify_tokens.py` if colours changed
    - regenerated code committed (Drift, l10n)
+   - run `dart pub get` (or `flutter pub get`) in the package BEFORE `dart format`. The formatter picks its style from the package's language version in `.dart_tool/package_config.json`; without it, it applies the new tall style and rewrites files the project formats in the old style, which fails CI's format check. Never commit format-only churn: if `format --set-exit-if-changed` fails on files you did not touch, you skipped `pub get`.
 3. A separate audit agent reviews the diff against the task's acceptance criteria and the specs: correctness, sync columns on new tables, no `double` money, `LocalDate` for dates, no `drift` import in widgets, every string through `context.l10n`, design rules in `docs/design/README.md` ("Do not copy from the images").
-4. The coordinator merges to `main` only when the gate is green on the merged result, then pushes.
+4. The coordinator merges to `main` only when the gate is green on the merged result, then pushes. The gate is `tool/gate.sh` (format, analyze and test every package, stops on the first failure, exit code non-zero on any problem); push only as `tool/gate.sh && git push ...`. Two lanes that are each green can still fail together (the recurrence lane's local-only store tripped the organisation lane's new physical-delete scan), so the gate runs on the MERGED tree every time.
 
 Nothing is marked done that was not run. What cannot run in a headless Linux container (Windows, Android devices, notifications with the app closed, real 3-device sync, the 14-day use criteria) goes to `docs/handoff/OWNER-CHECKLIST.md` with exact steps.
 
@@ -35,6 +36,7 @@ Each phase plan has its own decision list with defaults. Agents take the default
 
 - P2: deterministic `task_tags.id`, amends 04-SYNC-READINESS §7 (recorded in a new spec, frozen file untouched).
 - P2: P2 sync scope widened from tasks and projects to the whole task domain.
+- P2: task number prefix collisions. Measured at about 1 in 64 per device pair; the fix changes the frozen `<2hex>-<n>` format (see `docs/handoff/DECISIONS.md`). It must land before sync ships.
 - P6: reconcile against the old app's recomputed balance, not its stored balance field (the stored field is corrupted by `contributeToGoal`).
 
 ## Owner-only gates

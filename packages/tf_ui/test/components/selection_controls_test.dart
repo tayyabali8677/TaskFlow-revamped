@@ -24,11 +24,11 @@ void main() {
     for (final entry in tfBrightnesses.entries) {
       final c = _colors(entry.value);
       group(entry.key, () {
-        testWidgets('unchecked, hover, checked, error, disabled',
-            (tester) async {
-          Future<void> pump(TfCheckbox box) => tester.pumpWidget(
-                tfHarness(box, brightness: entry.value),
-              );
+        testWidgets('unchecked, hover, checked, error, disabled', (
+          tester,
+        ) async {
+          Future<void> pump(TfCheckbox box) =>
+              tester.pumpWidget(tfHarness(box, brightness: entry.value));
           await pump(TfCheckbox(value: false, onChanged: (_) {}, label: 'A'));
           await tester.pumpAndSettle();
           expect(_decoration(tester, find.byType(TfCheckbox)).color, c.surface);
@@ -41,20 +41,24 @@ void main() {
 
           final gesture = await hover(tester, find.byType(TfCheckbox));
           await tester.pumpAndSettle();
-          expect(_decoration(tester, find.byType(TfCheckbox)).color,
-              c.surfaceSubtle);
+          expect(
+            _decoration(tester, find.byType(TfCheckbox)).color,
+            c.surfaceSubtle,
+          );
           await gesture.removePointer();
 
           await pump(TfCheckbox(value: true, onChanged: (_) {}, label: 'A'));
           await tester.pumpAndSettle();
           expect(_decoration(tester, find.byType(TfCheckbox)).color, c.primary);
 
-          await pump(TfCheckbox(
-            value: false,
-            onChanged: (_) {},
-            label: 'A',
-            error: true,
-          ));
+          await pump(
+            TfCheckbox(
+              value: false,
+              onChanged: (_) {},
+              label: 'A',
+              error: true,
+            ),
+          );
           await tester.pumpAndSettle();
           expect(
             (_decoration(tester, find.byType(TfCheckbox)).border! as Border)
@@ -64,10 +68,13 @@ void main() {
           );
 
           await pump(
-              const TfCheckbox(value: false, onChanged: null, label: 'A'));
+            const TfCheckbox(value: false, onChanged: null, label: 'A'),
+          );
           await tester.pumpAndSettle();
-          expect(_decoration(tester, find.byType(TfCheckbox)).color,
-              c.surfaceSubtle);
+          expect(
+            _decoration(tester, find.byType(TfCheckbox)).color,
+            c.surfaceSubtle,
+          );
           expect(
             (_decoration(tester, find.byType(TfCheckbox)).border! as Border)
                 .top
@@ -79,19 +86,23 @@ void main() {
         testWidgets('focus draws the ring', (tester) async {
           final node = FocusNode();
           addTearDown(node.dispose);
-          await tester.pumpWidget(tfHarness(
-            TfCheckbox(
-              value: false,
-              onChanged: (_) {},
-              label: 'A',
-              focusNode: node,
+          await tester.pumpWidget(
+            tfHarness(
+              TfCheckbox(
+                value: false,
+                onChanged: (_) {},
+                label: 'A',
+                focusNode: node,
+              ),
+              brightness: entry.value,
             ),
-            brightness: entry.value,
-          ));
+          );
           node.requestFocus();
           await tester.pumpAndSettle();
-          final shadows =
-              _decoration(tester, find.byType(TfCheckbox)).boxShadow;
+          final shadows = _decoration(
+            tester,
+            find.byType(TfCheckbox),
+          ).boxShadow;
           expect(shadows!.single.color, c.focusRing);
         });
       });
@@ -99,15 +110,17 @@ void main() {
 
     testWidgets('Space toggles, Enter does not', (tester) async {
       bool? value = false;
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => TfCheckbox(
-            value: value,
-            label: 'Task item',
-            onChanged: (v) => setState(() => value = v),
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => TfCheckbox(
+              value: value,
+              label: 'Task item',
+              onChanged: (v) => setState(() => value = v),
+            ),
           ),
         ),
-      ));
+      );
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -118,19 +131,22 @@ void main() {
       expect(value, isTrue);
     });
 
-    testWidgets('tristate cycles false, true, indeterminate, false',
-        (tester) async {
+    testWidgets('tristate cycles false, true, indeterminate, false', (
+      tester,
+    ) async {
       bool? value = false;
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => TfCheckbox(
-            value: value,
-            tristate: true,
-            label: 'All',
-            onChanged: (v) => setState(() => value = v),
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => TfCheckbox(
+              value: value,
+              tristate: true,
+              label: 'All',
+              onChanged: (v) => setState(() => value = v),
+            ),
           ),
         ),
-      ));
+      );
       final seen = <bool?>[];
       for (var i = 0; i < 3; i++) {
         await tester.tap(find.byType(TfCheckbox));
@@ -143,9 +159,16 @@ void main() {
     testWidgets('disabled is not focusable and ignores taps', (tester) async {
       final node = FocusNode();
       addTearDown(node.dispose);
-      await tester.pumpWidget(tfHarness(
-        TfCheckbox(value: false, onChanged: null, label: 'A', focusNode: node),
-      ));
+      await tester.pumpWidget(
+        tfHarness(
+          TfCheckbox(
+            value: false,
+            onChanged: null,
+            label: 'A',
+            focusNode: node,
+          ),
+        ),
+      );
       node.requestFocus();
       await tester.pump();
       expect(node.hasFocus, isFalse);
@@ -153,9 +176,11 @@ void main() {
 
     testWidgets('semantics: checked, mixed, label, enabled', (tester) async {
       final handle = tester.ensureSemantics();
-      await tester.pumpWidget(tfHarness(
-        TfCheckbox(value: true, onChanged: (_) {}, label: 'Task item'),
-      ));
+      await tester.pumpWidget(
+        tfHarness(
+          TfCheckbox(value: true, onChanged: (_) {}, label: 'Task item'),
+        ),
+      );
       expect(
         tester.getSemantics(find.byType(TfCheckbox)),
         matchesSemantics(
@@ -169,14 +194,16 @@ void main() {
           hasFocusAction: true,
         ),
       );
-      await tester.pumpWidget(tfHarness(
-        TfCheckbox(
-          value: null,
-          tristate: true,
-          onChanged: (_) {},
-          label: 'Task item',
+      await tester.pumpWidget(
+        tfHarness(
+          TfCheckbox(
+            value: null,
+            tristate: true,
+            onChanged: (_) {},
+            label: 'Task item',
+          ),
         ),
-      ));
+      );
       expect(
         tester.getSemantics(find.byType(TfCheckbox)),
         matchesSemantics(
@@ -193,19 +220,27 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('has a 48px row on Android and is 20px wide control',
-        (tester) async {
-      await tester.pumpWidget(tfHarness(
-        TfCheckbox(value: false, onChanged: (_) {}, label: 'A'),
-        platform: TargetPlatform.android,
-      ));
-      expect(tester.getSize(find.byType(TfCheckbox)).height,
-          greaterThanOrEqualTo(48));
-      final box = tester.getSize(find
-          .descendant(
+    testWidgets('has a 48px row on Android and is 20px wide control', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        tfHarness(
+          TfCheckbox(value: false, onChanged: (_) {}, label: 'A'),
+          platform: TargetPlatform.android,
+        ),
+      );
+      expect(
+        tester.getSize(find.byType(TfCheckbox)).height,
+        greaterThanOrEqualTo(48),
+      );
+      final box = tester.getSize(
+        find
+            .descendant(
               of: find.byType(TfCheckbox),
-              matching: find.byType(AnimatedContainer))
-          .first);
+              matching: find.byType(AnimatedContainer),
+            )
+            .first,
+      );
       expect(box, const Size(20, 20));
     });
   });
@@ -231,18 +266,20 @@ void main() {
 
     testWidgets('tap selects; Space selects the focused radio', (tester) async {
       String? value = 'a';
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => TfRadioGroup<String>(
-            groupValue: value,
-            onChanged: (v) => setState(() => value = v),
-            children: const [
-              TfRadio<String>(value: 'a', label: 'Personal'),
-              TfRadio<String>(value: 'b', label: 'Work'),
-            ],
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => TfRadioGroup<String>(
+              groupValue: value,
+              onChanged: (v) => setState(() => value = v),
+              children: const [
+                TfRadio<String>(value: 'a', label: 'Personal'),
+                TfRadio<String>(value: 'b', label: 'Work'),
+              ],
+            ),
           ),
         ),
-      ));
+      );
       await tester.tap(find.text('Work'));
       await tester.pump();
       expect(value, 'b');
@@ -254,41 +291,49 @@ void main() {
     });
 
     for (final entry in tfBrightnesses.entries) {
-      testWidgets('selected shows primary ring and dot (${entry.key})',
-          (tester) async {
+      testWidgets('selected shows primary ring and dot (${entry.key})', (
+        tester,
+      ) async {
         final c = _colors(entry.value);
-        await tester.pumpWidget(group(
-          value: 'a',
-          onChanged: (_) {},
-          brightness: entry.value,
-        ));
+        await tester.pumpWidget(
+          group(value: 'a', onChanged: (_) {}, brightness: entry.value),
+        );
         await tester.pumpAndSettle();
         final first = find.byType(TfRadio<String>).first;
         final d = _decoration(tester, first);
         expect(d.shape, BoxShape.circle);
         expect((d.border! as Border).top.color, c.primary);
-        final dot = tester.getSize(find
-            .descendant(of: first, matching: find.byType(AnimatedContainer))
-            .last);
+        final dot = tester.getSize(
+          find
+              .descendant(of: first, matching: find.byType(AnimatedContainer))
+              .last,
+        );
         expect(dot, const Size(8, 8));
         final second = find.byType(TfRadio<String>).last;
-        expect((_decoration(tester, second).border! as Border).top.color,
-            c.borderInteractive);
+        expect(
+          (_decoration(tester, second).border! as Border).top.color,
+          c.borderInteractive,
+        );
       });
     }
 
     testWidgets('whole-group disabled disables every radio', (tester) async {
       await tester.pumpWidget(group(value: 'a', onChanged: null));
-      final labels = tester.widgetList<Text>(find.descendant(
-        of: find.byType(TfRadioGroup<String>),
-        matching: find.byType(Text),
-      ));
-      expect(labels.map((t) => t.style!.color),
-          everyElement(TfColorSet.light.textDisabled));
+      final labels = tester.widgetList<Text>(
+        find.descendant(
+          of: find.byType(TfRadioGroup<String>),
+          matching: find.byType(Text),
+        ),
+      );
+      expect(
+        labels.map((t) => t.style!.color),
+        everyElement(TfColorSet.light.textDisabled),
+      );
     });
 
-    testWidgets('semantics: checked and in a mutually exclusive group',
-        (tester) async {
+    testWidgets('semantics: checked and in a mutually exclusive group', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(group(value: 'a', onChanged: (_) {}));
       expect(
@@ -310,14 +355,16 @@ void main() {
 
     testWidgets('a standalone radio works without a group', (tester) async {
       var picked = '';
-      await tester.pumpWidget(tfHarness(
-        TfRadio<String>(
-          value: 'x',
-          groupValue: 'y',
-          label: 'Solo',
-          onChanged: (v) => picked = v,
+      await tester.pumpWidget(
+        tfHarness(
+          TfRadio<String>(
+            value: 'x',
+            groupValue: 'y',
+            label: 'Solo',
+            onChanged: (v) => picked = v,
+          ),
         ),
-      ));
+      );
       await tester.tap(find.text('Solo'));
       expect(picked, 'x');
     });
@@ -339,12 +386,16 @@ void main() {
             );
         await pump(false);
         await tester.pumpAndSettle();
-        expect(_decoration(tester, find.byType(TfToggle)).color,
-            c.borderInteractive);
+        expect(
+          _decoration(tester, find.byType(TfToggle)).color,
+          c.borderInteractive,
+        );
         final gesture = await hover(tester, find.byType(TfToggle));
         await tester.pumpAndSettle();
         expect(
-            _decoration(tester, find.byType(TfToggle)).color, c.borderStrong);
+          _decoration(tester, find.byType(TfToggle)).color,
+          c.borderStrong,
+        );
         await gesture.removePointer();
         await pump(true);
         await tester.pumpAndSettle();
@@ -352,28 +403,35 @@ void main() {
         await pump(true, enabled: false);
         await tester.pumpAndSettle();
         expect(
-            _decoration(tester, find.byType(TfToggle)).color, c.textDisabled);
+          _decoration(tester, find.byType(TfToggle)).color,
+          c.textDisabled,
+        );
       });
     }
 
     testWidgets('track is 24px high; Space toggles', (tester) async {
       var value = false;
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) => TfToggle(
-            value: value,
-            label: 'Reminders',
-            onChanged: (v) => setState(() => value = v),
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) => TfToggle(
+              value: value,
+              label: 'Reminders',
+              onChanged: (v) => setState(() => value = v),
+            ),
           ),
         ),
-      ));
+      );
       expect(
         tester
-            .getSize(find
-                .descendant(
+            .getSize(
+              find
+                  .descendant(
                     of: find.byType(TfToggle),
-                    matching: find.byType(AnimatedContainer))
-                .first)
+                    matching: find.byType(AnimatedContainer),
+                  )
+                  .first,
+            )
             .height,
         24,
       );
@@ -384,35 +442,40 @@ void main() {
       expect(value, isTrue);
     });
 
-    testWidgets('async: pending, ignores taps, settles on success',
-        (tester) async {
+    testWidgets('async: pending, ignores taps, settles on success', (
+      tester,
+    ) async {
       var value = false;
       var calls = 0;
       final completer = Completer<void>();
       late StateSetter set;
-      await tester.pumpWidget(tfHarness(
-        StatefulBuilder(
-          builder: (context, setState) {
-            set = setState;
-            return TfToggle(
-              value: value,
-              label: 'Sync',
-              onChanged: (v) {
-                calls++;
-                return completer.future.then((_) => set(() => value = v));
-              },
-            );
-          },
+      await tester.pumpWidget(
+        tfHarness(
+          StatefulBuilder(
+            builder: (context, setState) {
+              set = setState;
+              return TfToggle(
+                value: value,
+                label: 'Sync',
+                onChanged: (v) {
+                  calls++;
+                  return completer.future.then((_) => set(() => value = v));
+                },
+              );
+            },
+          ),
         ),
-      ));
+      );
       final state = tester.state<TfToggleState>(find.byType(TfToggle));
       await tester.tap(find.byType(TfToggle));
       await tester.pump();
       expect(state.isPending, isTrue);
       // Shows the requested value while pending.
       await tester.pumpAndSettle();
-      expect(_decoration(tester, find.byType(TfToggle)).color,
-          TfColorSet.light.primary);
+      expect(
+        _decoration(tester, find.byType(TfToggle)).color,
+        TfColorSet.light.primary,
+      );
       await tester.tap(find.byType(TfToggle));
       await tester.pump();
       expect(calls, 1);
@@ -424,28 +487,34 @@ void main() {
 
     testWidgets('async failure reverts and calls onError', (tester) async {
       Object? error;
-      await tester.pumpWidget(tfHarness(
-        TfToggle(
-          value: false,
-          label: 'Sync',
-          onChanged: (v) async => throw StateError('write failed'),
-          onError: (e, _) => error = e,
+      await tester.pumpWidget(
+        tfHarness(
+          TfToggle(
+            value: false,
+            label: 'Sync',
+            onChanged: (v) async => throw StateError('write failed'),
+            onError: (e, _) => error = e,
+          ),
         ),
-      ));
+      );
       await tester.tap(find.byType(TfToggle));
       await tester.pumpAndSettle();
       expect(error, isA<StateError>());
-      expect(tester.state<TfToggleState>(find.byType(TfToggle)).isPending,
-          isFalse);
-      expect(_decoration(tester, find.byType(TfToggle)).color,
-          TfColorSet.light.borderInteractive);
+      expect(
+        tester.state<TfToggleState>(find.byType(TfToggle)).isPending,
+        isFalse,
+      );
+      expect(
+        _decoration(tester, find.byType(TfToggle)).color,
+        TfColorSet.light.borderInteractive,
+      );
     });
 
     testWidgets('semantics: toggled, label, enabled', (tester) async {
       final handle = tester.ensureSemantics();
-      await tester.pumpWidget(tfHarness(
-        TfToggle(value: true, label: 'Reminders', onChanged: (_) {}),
-      ));
+      await tester.pumpWidget(
+        tfHarness(TfToggle(value: true, label: 'Reminders', onChanged: (_) {})),
+      );
       expect(
         tester.getSemantics(find.byType(TfToggle)),
         matchesSemantics(
@@ -463,14 +532,16 @@ void main() {
     });
 
     testWidgets('disabled shows its reason on hover', (tester) async {
-      await tester.pumpWidget(tfHarness(
-        const TfToggle(
-          value: false,
-          label: 'Sync',
-          onChanged: null,
-          disabledReason: 'Sign in first',
+      await tester.pumpWidget(
+        tfHarness(
+          const TfToggle(
+            value: false,
+            label: 'Sync',
+            onChanged: null,
+            disabledReason: 'Sign in first',
+          ),
         ),
-      ));
+      );
       await hover(tester, find.byType(TfToggle));
       await tester.pump();
       expect(find.text('Sign in first'), findsOneWidget);

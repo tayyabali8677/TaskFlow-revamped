@@ -130,6 +130,23 @@ Two families: **Tinos** (serif, headings — a Google-Fonts metric match for Tim
 | Button Text | Inter | 14 | 500 | 1.0 | "Create Task" |
 | Numeric / Tabular | Inter (tabular figures) | 16 | 500 | 1.2 | "1,024" |
 
+**Material slot mapping.** `tf_ui` fills every one of Flutter's 15 `TextTheme` slots from the eight styles above, so no widget falls back to a platform font. Colour is `color.text.primary` except Caption.
+
+| Slot | Style |
+|---|---|
+| `displayLarge`, `displayMedium` | Display Heading |
+| `displaySmall` | Page Heading |
+| `headlineLarge`, `headlineMedium` | Page Heading |
+| `headlineSmall` | Section Heading |
+| `titleLarge` | Section Heading |
+| `titleMedium`, `titleSmall` | Label (UI) |
+| `bodyLarge` | Body |
+| `bodyMedium` | Caption size, primary colour |
+| `bodySmall` | Caption (muted) |
+| `labelLarge` | Label (UI) |
+| `labelMedium` | Button Text |
+| `labelSmall` | Numeric / Tabular |
+
 Numeric/tabular style must use `FontFeature.tabularFigures()` in Flutter wherever numbers appear in a column (finance rows, stat tiles) — the board calls this out as its own row, and it matters most in the finance module (`04-SYNC-READINESS.md`-adjacent work).
 
 ---
@@ -497,6 +514,7 @@ Arrows are used deliberately: direction survives greyscale, low vision and colou
 | Close | `close` |
 | Back | `arrow_back` |
 | Expand | `expand_more` |
+| Submenu indicator | `chevron_right` |
 | Undo | `undo` |
 | Collapse sidebar | `keyboard_double_arrow_left` |
 | Expand sidebar | `keyboard_double_arrow_right` |

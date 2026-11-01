@@ -43,6 +43,11 @@ Future<void> fillRandomly(
     final fkParent = {
       for (final f in fks) f.read<String>('from'): f.read<String>('table'),
     };
+    final createSql = (await db.customSelect(
+      'SELECT sql FROM sqlite_master WHERE name = ?',
+      variables: [Variable<String>(table)],
+    ).getSingle())
+        .read<String>('sql');
     ids[table] = [];
 
     for (var i = 0; i < rowsPerTable; i++) {
@@ -66,6 +71,11 @@ Future<void> fillRandomly(
           }
         } else if (name == 'deleted_at') {
           values[name] = rnd.nextInt(4) == 0 ? 1700000000000 + counter : null;
+        } else if (createSql.contains('"$name" IN (0, 1)')) {
+          // A drift bool column: INTEGER with a CHECK for 0 or 1.
+          values[name] = rnd.nextInt(2);
+        } else if (name == 'due_time_minute') {
+          values[name] = rnd.nextInt(1440);
         } else if (name == 'id' || isPk) {
           values[name] = 'id-$table-$counter';
         } else if (name == 'hlc') {

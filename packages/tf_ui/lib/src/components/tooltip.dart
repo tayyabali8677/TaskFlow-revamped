@@ -104,11 +104,10 @@ final class _TfTooltipState extends State<TfTooltip> {
 
   Widget _buildOverlay(BuildContext context) {
     final motion = TfMotion.of(context);
-    final textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: Colors.white,
-          fontSize: 12,
-          height: 1.3,
-        );
+    final textStyle = Theme.of(context)
+        .textTheme
+        .labelLarge
+        ?.copyWith(color: Colors.white, fontSize: 12, height: 1.3);
     final hint = widget.shortcutHint;
     return Positioned(
       left: 0,

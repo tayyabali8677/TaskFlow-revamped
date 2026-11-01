@@ -99,11 +99,10 @@ final class TfBadge extends StatelessWidget {
             text,
             maxLines: 1,
             softWrap: false,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontSize: 12,
-                  height: 1.0,
-                  color: textColor,
-                ),
+            style: Theme.of(context)
+                .textTheme
+                .labelLarge
+                ?.copyWith(fontSize: 12, height: 1.0, color: textColor),
           ),
         ),
       ),
