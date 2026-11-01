@@ -59,3 +59,18 @@ How the other tasks consume it:
 
 Not done / for the schema lane: `ReminderSpec` and `TaskSnapshot` are my
 guesses at the T01 row shapes; adjust the mapper, not the planner, if T01 differs.
+
+## P1-T04 Recurrence and reminder repositories (tf_data): done
+
+New in `packages/tf_data/lib/src/repository/`, exported (appended) from `tf_data.dart`:
+`recurrence_rule_repository.dart` (`RecurrenceRuleEntry{id, taskId, rule, pausedAt}`; `create/update/pause/resume/delete/find/forTask/watchForTask/listAll/watchAll`; one live rule per task, `StateError` otherwise),
+`recurrence_override_repository.dart` (`upsert(ruleId, date, {status, rescheduledTo, priority, notes})` with id `recurrenceOverrideId(ruleId, date)`, revive-on-collision; `clear` = soft delete; `forRule/watchForRule` return domain `OccurrenceOverride`),
+`reminder_repository.dart` (`setForTask` diff-based, `listForTask/watchForTask`, `listPendingBetween(from, to)`, `markDismissed`; `ReminderRepository.specFromRow` -> `ReminderSpec`),
+`reminder_registration_store.dart` (`ReminderRegistration`, `RegistrationStatus`; local-only: `upsert/find/markStatus/listAll/watchAll/forReminder/byStatus/firingBetween/applyBatch/replaceAll/deleteForReminder`, no stamping).
+Also `RecurrenceRule.endDate` getter added in tf_domain (additive).
+Tests: `test/recurrence_repositories_test.dart`, `test/reminder_repositories_test.dart`; tf_data 278 tests, tf_domain 382, apps/taskflow 169, green (tf_data also under TZ=Asia/Karachi).
+
+How later tasks consume it:
+- T18/T19: `RecurrenceRuleRepository.forTask/watchAll` for S-18/S-19; `RecurrenceOverrideRepository.forRule` feeds `RecurrenceSchedule`/`OccurrenceProjector`; complete/skip/reschedule/note are all `upsert` (it REPLACES the four fields, so read-modify-write to keep e.g. notes); "clear override" is `clear`. A paused rule: `entry.isPaused`.
+- T20: `ReminderRepository.listForTask/listPendingBetween` -> `ReminderSpec` for the planner; the reconciler persists to `ReminderRegistrationStore` (`applyBatch` for a diff, `replaceAll` for a rebuild). Re-register from `reminders` on launch (the table is excluded from backups).
+- New reminders: the caller supplies the id (`Uuid.v7().toString()`); keep an id stable across an edit to keep the row (and its registrations).

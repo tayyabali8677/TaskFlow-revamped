@@ -293,3 +293,10 @@ Default for P2 (needs the owner's OK because it changes the frozen format `<2hex
 
 The test `two devices whose prefixes collide still get different numbers` in `packages/tf_data/test/task_repository_test.dart` is skipped with this reason. It fails when forced to run, and P2 must make it pass and remove the skip.
 
+
+## P1-T04 (recurrence and reminder repositories)
+
+- **T04-1 Override upsert replaces, not merges.** `upsert` stores exactly the four values given (absent = null). Callers doing a partial change read the current override first. Reason: a merge cannot express "remove the reschedule".
+- **T04-2 Reminder identity.** A reminder is identified by mode plus its used parameters (mirrors `uq_reminders_identity`). `setForTask` leaves identical ones untouched (keeps dismissed state), updates in place when the same id comes back with new parameters, tombstones the rest, and revives a tombstoned same-id row on re-add (undo).
+- **T04-3 Dismissal is not reset by editing the set.** Only `markDismissed` sets it; re-arming is a deliberate future action.
+- **T04-4 Registration store deletes physically.** It is local-only (no tombstone exists to write); registration ids are chosen by the reconciler.

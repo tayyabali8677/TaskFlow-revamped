@@ -243,3 +243,12 @@ Open items found while building T22:
 | T01 | `legacy_id` | Skipped | See DECISIONS T01-1. |
 | T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
 | T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |
+
+## P1-T04 (recurrence and reminder repositories)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T04 | tf_data only | Added `RecurrenceRule.endDate` (tf_domain, additive + test) | `RecurrenceEnd` is sealed with private subtypes, so persistence could not read the end date of an `onDate` rule. |
+| T04 | n/a | `end_kind` is written as `never`/`date`/`count`; both those and `onDate`/`afterOccurrences` are read | The P0 importer already writes `date`/`count`; the column doc comment says `onDate`/`afterOccurrences`. Writing the importer's spelling keeps imported and app-made rules identical. |
+| T04 | `listPendingBetween` (unspecified) | Coarse candidates by anchor date (task due date, or the reminder's own date for `absolute`), undismissed, live task | Exact fire time needs due time, default time, quiet hours and recurrence: that is the planner's job. |
+| T04 | n/a | `export` lines appended at the end of `tf_data.dart`, not alphabetical | Concurrent lanes edit the same file; appending avoids conflicts. |
