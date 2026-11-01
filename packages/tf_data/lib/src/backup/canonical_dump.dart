@@ -1,0 +1,75 @@
+/// Reading every backed-up table out of the database in a stable order.
+library;
+
+import '../database.dart';
+import '../registry/table_registry.dart';
+
+/// Tables that belong to this install and never travel in a backup.
+///
+/// A restore onto a new machine must keep that machine's own device identity;
+/// carrying the old one would make two installs claim to be the same device,
+/// which is the one thing the HLC tie-break cannot survive.
+const Set<String> backupExcludedTables = {'device', 'device_preferences'};
+
+/// Every table a backup contains, parents before children (insert order).
+///
+/// Derived from [schemaTables] and [purgeOrder], so a table added to the
+/// registry is backed up automatically. Tombstones are ordinary rows here, and
+/// the local-only import ledger is included (it is the only record of what an
+/// import did, and it is immutable once written).
+List<String> backupTablesInInsertOrder() => [
+      for (final t in purgeOrder().reversed)
+        if (!backupExcludedTables.contains(t)) t,
+    ];
+
+/// One column of a table, as SQLite reports it.
+final class ColumnInfo {
+  const ColumnInfo(this.name, this.primaryKeyPosition);
+  final String name;
+
+  /// 1-based position in the primary key, or 0 when not part of it.
+  final int primaryKeyPosition;
+}
+
+/// Quotes an SQL identifier. Names come from the registry and SQLite itself,
+/// never from backup content, but quoting costs nothing.
+String quoteIdent(String name) => '"${name.replaceAll('"', '""')}"';
+
+extension BackupIntrospection on TaskFlowDatabase {
+  /// Columns of [table] in declaration order.
+  Future<List<ColumnInfo>> columnsOf(String table) async {
+    final rows =
+        await customSelect('PRAGMA table_info(${quoteIdent(table)})').get();
+    return [
+      for (final r in rows)
+        ColumnInfo(r.read<String>('name'), r.read<int>('pk')),
+    ];
+  }
+
+  /// Rows of [table] ordered by primary key, as raw column values.
+  Future<List<Map<String, Object?>>> rawRows(
+    String table, [
+    List<ColumnInfo>? columns,
+  ]) async {
+    final cols = columns ?? await columnsOf(table);
+    final pk = cols.where((c) => c.primaryKeyPosition > 0).toList()
+      ..sort((a, b) => a.primaryKeyPosition.compareTo(b.primaryKeyPosition));
+    final order = (pk.isEmpty ? cols : pk).map((c) => quoteIdent(c.name));
+    final rows = await customSelect(
+      'SELECT * FROM ${quoteIdent(table)} ORDER BY ${order.join(', ')}',
+    ).get();
+    return [for (final r in rows) Map<String, Object?>.of(r.data)];
+  }
+
+  /// Every backed-up table, sorted by primary key.
+  ///
+  /// The single definition of "the database's content" shared by the backup
+  /// checksum and the identical-restore tests.
+  Future<Map<String, List<Map<String, Object?>>>> dumpAll() async {
+    final out = <String, List<Map<String, Object?>>>{};
+    for (final t in backupTablesInInsertOrder()) {
+      out[t] = await rawRows(t);
+    }
+    return out;
+  }
+}

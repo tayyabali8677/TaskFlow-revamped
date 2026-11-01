@@ -44,3 +44,11 @@ while the owner is away. The owner may change any of them; the ones marked
 | T10 | Device label | Host name on desktop, "Android device" on Android | Stored in `device.label`; only a future sync screen shows it. |
 | T10 | Custom lint | Not used; `test/architecture_test.dart` enforces the repository boundary | Risk 6 in the P0 plan. |
 | T11 | Generated localisation files | Committed under `apps/taskflow/lib/l10n/gen`, as `tf_data` commits Drift output | A CI "generated code is current" check is part of the CI task. |
+
+## P0 Group D (backup)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| D9 | Auto-backup default and interval | ON, every 7 days, keep newest 4 per location (`BackupVault(keep: 4)`) | Policy object and UI toggle are T26. |
+| T25 | Backup checksum | SHA-256 over canonical JSON (sorted keys) of the `tables` object, verified before any write | A restore never trusts a file it has not fully verified. |
+| T25 | HLC after restore | Not touched by the restore | `device`/`device_preferences` are excluded, so the restoring install keeps its identity. Whoever builds the HLC clock must seed it from `MAX(hlc)` across tables at startup, or a restore from a device with a later clock can leave this device stamping "earlier" than its own data. Flagged for the sync-readiness owner. |

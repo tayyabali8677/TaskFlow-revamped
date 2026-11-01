@@ -1,0 +1,412 @@
+/// Creating, inspecting and restoring backups.
+///
+/// Pure Dart: bytes in, bytes out. Where the bytes live is `BackupStorage`'s
+/// business, so every rule here is testable without a filesystem.
+library;
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io' show gzip;
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart' as crypto;
+
+import '../database.dart';
+import 'backup_format.dart';
+import 'canonical_dump.dart';
+
+/// How a restore treats what is already in the database.
+enum RestoreMode {
+  /// The database ends up holding exactly the backup's content.
+  replaceAll,
+}
+
+/// What a finished restore did.
+final class RestoreReport {
+  const RestoreReport(this.manifest, this.restoredCounts);
+  final BackupManifest manifest;
+  final Map<String, int> restoredCounts;
+}
+
+/// Upgrades the decoded tables of schema version N to version N + 1, in place.
+typedef BackupTableMigration = void Function(
+  Map<String, List<Map<String, Object?>>> tables,
+);
+
+/// One step per schema version, forever, mirroring `MigrationStrategy`.
+///
+/// To change the Drift schema from N to N + 1, add an entry keyed N here that
+/// reshapes an N-era backup into the N + 1 shape. A test fails if
+/// `schemaVersion` outruns this table.
+final Map<int, BackupTableMigration> backupMigrations = {
+  // v1 had no import ledger. An older backup simply has no ledger rows.
+  1: (tables) {
+    tables.putIfAbsent('import_runs', () => []);
+    tables.putIfAbsent('import_records', () => []);
+  },
+};
+
+/// Upper bound on the decompressed size, so a hostile or damaged file cannot
+/// exhaust memory. A 20,000-task database is a few tens of MB.
+const int maxBackupBytes = 1024 * 1024 * 1024;
+
+final class BackupService {
+  BackupService(
+    this.db, {
+    required this.appVersion,
+    DateTime Function()? now,
+    this.onTableRestored,
+  }) : _now = now ?? DateTime.now;
+
+  final TaskFlowDatabase db;
+  final String appVersion;
+  final DateTime Function() _now;
+
+  /// Called after each table is written during [restore], inside the
+  /// transaction. Progress for the UI; tests also throw from it to prove a
+  /// mid-restore failure rolls back.
+  final void Function(String table)? onTableRestored;
+
+  /// Serialises the whole database into backup bytes.
+  ///
+  /// Reads inside one transaction so every table comes from the same
+  /// snapshot, even while the app keeps writing.
+  Future<Uint8List> createBackup() async {
+    final tables = await db.transaction(db.dumpAll);
+    final counts = {for (final e in tables.entries) e.key: e.value.length};
+    final deviceRows = await db.customSelect('SELECT id FROM device').get();
+    final deviceId =
+        deviceRows.isEmpty ? null : deviceRows.first.read<String>('id');
+
+    final doc = <String, Object?>{
+      'format': backupFormatName,
+      'formatVersion': backupFormatVersion,
+      'schemaVersion': db.schemaVersion,
+      'appVersion': appVersion,
+      'createdAt': _now().toUtc().toIso8601String(),
+      'deviceId': deviceId,
+      'tables': tables,
+      'counts': counts,
+      'sha256': _sha(canonicalJson(tables)),
+    };
+    return Uint8List.fromList(gzip.encode(utf8.encode(canonicalJson(doc))));
+  }
+
+  /// Validates [bytes] completely and describes them. Writes nothing.
+  Future<BackupManifest> inspect(Uint8List bytes) async =>
+      (await decode(bytes)).manifest;
+
+  /// Fully verified, migrated-to-current content of [bytes].
+  ///
+  /// Throws [BackupException]; never returns partially trusted data.
+  Future<DecodedBackup> decode(Uint8List bytes) async {
+    final Object? json;
+    try {
+      json = jsonDecode(utf8.decode(await _gunzip(bytes)));
+    } on BackupException {
+      rethrow;
+    } on Object catch (_) {
+      throw const BackupException(
+        BackupErrorKind.corrupt,
+        'The file is damaged: it could not be decompressed and read.',
+      );
+    }
+    if (json is! Map<String, Object?>) {
+      throw const BackupException(
+        BackupErrorKind.corrupt,
+        'The file is damaged: it does not contain a backup document.',
+      );
+    }
+    if (json['format'] != backupFormatName) {
+      throw const BackupException(
+        BackupErrorKind.notABackup,
+        'This is not a TaskFlow backup file.',
+      );
+    }
+
+    final formatVersion = json['formatVersion'];
+    final schemaVersion = json['schemaVersion'];
+    if (formatVersion is! int || schemaVersion is! int) {
+      throw const BackupException(
+        BackupErrorKind.corrupt,
+        'The backup header is missing its version numbers.',
+      );
+    }
+    if (formatVersion > backupFormatVersion) {
+      throw BackupException(
+        BackupErrorKind.newerVersion,
+        'This backup was made by a newer version of TaskFlow '
+        '(file format $formatVersion, this app reads $backupFormatVersion). '
+        'Update the app to restore it.',
+      );
+    }
+    if (schemaVersion > db.schemaVersion) {
+      throw BackupException(
+        BackupErrorKind.newerVersion,
+        'This backup was made by a newer version of TaskFlow '
+        '(data version $schemaVersion, this app uses ${db.schemaVersion}). '
+        'Update the app to restore it.',
+      );
+    }
+    if (formatVersion < 1 || schemaVersion < 1) {
+      throw const BackupException(
+        BackupErrorKind.corrupt,
+        'The backup header has an invalid version number.',
+      );
+    }
+
+    final rawTables = json['tables'];
+    final rawCounts = json['counts'];
+    final sha = json['sha256'];
+    final createdAtText = json['createdAt'];
+    if (rawTables is! Map<String, Object?> ||
+        rawCounts is! Map<String, Object?> ||
+        sha is! String ||
+        createdAtText is! String) {
+      throw const BackupException(
+        BackupErrorKind.corrupt,
+        'The backup is missing required sections.',
+      );
+    }
+    final createdAt = DateTime.tryParse(createdAtText);
+    if (createdAt == null) {
+      throw const BackupException(
+        BackupErrorKind.corrupt,
+        'The backup has an unreadable creation date.',
+      );
+    }
+
+    // The checksum covers exactly what a restore will write, as stored, before
+    // any migration touches it.
+    final tables = <String, List<Map<String, Object?>>>{};
+    for (final e in rawTables.entries) {
+      final rows = e.value;
+      if (rows is! List<Object?>) {
+        throw BackupException(
+          BackupErrorKind.corrupt,
+          'Table "${e.key}" is not a list of rows.',
+        );
+      }
+      final list = <Map<String, Object?>>[];
+      for (final r in rows) {
+        if (r is! Map<String, Object?>) {
+          throw BackupException(
+            BackupErrorKind.corrupt,
+            'Table "${e.key}" contains a malformed row.',
+          );
+        }
+        list.add(r);
+      }
+      tables[e.key] = list;
+    }
+    if (_sha(canonicalJson(tables)) != sha) {
+      throw const BackupException(
+        BackupErrorKind.checksumMismatch,
+        'The backup failed its integrity check. The file is damaged or was '
+        'edited; nothing was changed.',
+      );
+    }
+
+    // Counts as declared, checked against what is actually there.
+    for (final e in rawCounts.entries) {
+      if (e.value != (tables[e.key]?.length ?? -1)) {
+        throw BackupException(
+          BackupErrorKind.inconsistent,
+          'Row count for "${e.key}" does not match the file.',
+        );
+      }
+    }
+    if (rawCounts.length != tables.length) {
+      throw const BackupException(
+        BackupErrorKind.inconsistent,
+        'The table list and the row counts disagree.',
+      );
+    }
+
+    for (var v = schemaVersion; v < db.schemaVersion; v++) {
+      final step = backupMigrations[v];
+      if (step == null) {
+        throw BackupException(
+          BackupErrorKind.inconsistent,
+          'No upgrade path from backup data version $v.',
+        );
+      }
+      step(tables);
+    }
+
+    final expected = backupTablesInInsertOrder().toSet();
+    for (final t in tables.keys) {
+      if (!expected.contains(t)) {
+        throw BackupException(
+          BackupErrorKind.inconsistent,
+          'The backup contains an unknown table "$t".',
+        );
+      }
+    }
+    for (final t in expected) {
+      if (!tables.containsKey(t)) {
+        throw BackupException(
+          BackupErrorKind.inconsistent,
+          'The backup is missing table "$t".',
+        );
+      }
+    }
+
+    // Column sets must match the live schema exactly, so a restore never
+    // silently drops a field or leaves a NOT NULL column unset.
+    for (final t in expected) {
+      final columns = {for (final c in await db.columnsOf(t)) c.name};
+      for (final row in tables[t]!) {
+        if (row.length != columns.length || !columns.containsAll(row.keys)) {
+          throw BackupException(
+            BackupErrorKind.inconsistent,
+            'A row in "$t" does not match the current table layout.',
+          );
+        }
+        for (final k in row.keys.toList()) {
+          row[k] = decodeCell(row[k]);
+        }
+      }
+    }
+
+    return DecodedBackup(
+      BackupManifest(
+        formatVersion: formatVersion,
+        schemaVersion: schemaVersion,
+        appVersion: json['appVersion'] is String
+            ? json['appVersion']! as String
+            : 'unknown',
+        createdAt: createdAt.toUtc(),
+        deviceId:
+            json['deviceId'] is String ? json['deviceId']! as String : null,
+        counts: {for (final e in rawCounts.entries) e.key: e.value! as int},
+        sha256: sha,
+      ),
+      tables,
+    );
+  }
+
+  /// Replaces the database's content with the backup's, atomically.
+  ///
+  /// The file is verified completely before the first write. The write itself
+  /// is one transaction: any failure, including a foreign key violation found
+  /// at the end, rolls everything back and the previous content is untouched.
+  ///
+  /// This is the one place a physical `DELETE` of replicating rows is
+  /// legitimate: replace-all discards the whole database, so there is nothing
+  /// left to tombstone for. The backup carries the tombstones of what it holds.
+  Future<RestoreReport> restore(
+    Uint8List bytes, {
+    RestoreMode mode = RestoreMode.replaceAll,
+  }) async {
+    final decoded = await decode(bytes);
+    final order = backupTablesInInsertOrder();
+    final columnsByTable = {
+      for (final t in order) t: [for (final c in await db.columnsOf(t)) c.name],
+    };
+    final selfRefs = <String, List<String>>{
+      for (final t in order) t: await _selfReferencingColumns(t),
+    };
+
+    final restored = <String, int>{};
+    try {
+      await db.transaction(() async {
+        // Rows may arrive before the rows they reference (the backup is sorted
+        // by primary key, not by dependency inside a table); check at commit.
+        await db.customStatement('PRAGMA defer_foreign_keys = ON');
+
+        for (final t in order.reversed) {
+          // ON DELETE RESTRICT fires per row, even when deferred, so a table
+          // pointing at itself is detached before it is emptied.
+          final refs = selfRefs[t]!;
+          if (refs.isNotEmpty) {
+            await db.customStatement(
+              'UPDATE ${quoteIdent(t)} SET '
+              '${refs.map((c) => '${quoteIdent(c)} = NULL').join(', ')}',
+            );
+          }
+          await db.customStatement('DELETE FROM ${quoteIdent(t)}');
+        }
+
+        for (final t in order) {
+          final cols = columnsByTable[t]!;
+          final sql = 'INSERT INTO ${quoteIdent(t)} '
+              '(${cols.map(quoteIdent).join(', ')}) '
+              'VALUES (${List.filled(cols.length, '?').join(', ')})';
+          final rows = decoded.tables[t]!;
+          for (var start = 0; start < rows.length; start += 1000) {
+            final end = start + 1000 < rows.length ? start + 1000 : rows.length;
+            await db.batch((b) {
+              for (final row in rows.getRange(start, end)) {
+                b.customStatement(sql, [for (final c in cols) row[c]]);
+              }
+            });
+          }
+          restored[t] = rows.length;
+          onTableRestored?.call(t);
+        }
+
+        final violations = await db.foreignKeyViolations();
+        if (violations.isNotEmpty) {
+          throw BackupException(
+            BackupErrorKind.rejectedByDatabase,
+            'The backup points at rows it does not contain '
+            '(${violations.length} broken reference'
+            '${violations.length == 1 ? '' : 's'}). Nothing was changed.',
+          );
+        }
+        for (final t in order) {
+          final n = (await db
+                  .customSelect('SELECT COUNT(*) AS n FROM ${quoteIdent(t)}')
+                  .getSingle())
+              .read<int>('n');
+          if (n != restored[t]) {
+            throw BackupException(
+              BackupErrorKind.rejectedByDatabase,
+              'Table "$t" holds $n rows after restore, expected '
+              '${restored[t]}. Nothing was changed.',
+            );
+          }
+        }
+      });
+    } on BackupException {
+      rethrow;
+    } on Exception catch (e) {
+      throw BackupException(
+        BackupErrorKind.rejectedByDatabase,
+        'The database refused the backup ($e). Nothing was changed.',
+      );
+    }
+
+    // Raw SQL bypasses Drift's change tracking; tell watchers to reload.
+    db.markTablesUpdated(db.allTables);
+    return RestoreReport(decoded.manifest, restored);
+  }
+
+  Future<List<String>> _selfReferencingColumns(String table) async {
+    final rows = await db
+        .customSelect('PRAGMA foreign_key_list(${quoteIdent(table)})')
+        .get();
+    return [
+      for (final r in rows)
+        if (r.read<String>('table') == table) r.read<String>('from'),
+    ];
+  }
+
+  static String _sha(String text) =>
+      crypto.sha256.convert(utf8.encode(text)).toString();
+
+  static Future<List<int>> _gunzip(Uint8List bytes) async {
+    final out = BytesBuilder(copy: false);
+    await for (final chunk in gzip.decoder.bind(Stream.value(bytes))) {
+      out.add(chunk);
+      if (out.length > maxBackupBytes) {
+        throw const BackupException(
+          BackupErrorKind.corrupt,
+          'The file expands to an implausible size and was rejected.',
+        );
+      }
+    }
+    return out.takeBytes();
+  }
+}

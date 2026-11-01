@@ -8,6 +8,10 @@ library tf_data;
 
 // The generated row and companion classes come with it: repositories need
 // them, and hiding them would only push callers into raw SQL.
+export 'src/backup/backup_format.dart';
+export 'src/backup/backup_service.dart';
+export 'src/backup/backup_storage.dart';
+export 'src/backup/canonical_dump.dart';
 export 'src/database.dart';
 export 'src/import/import_ledger.dart';
 export 'src/import/import_writer.dart';
