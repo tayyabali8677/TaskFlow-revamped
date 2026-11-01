@@ -11,21 +11,22 @@ void main() {
   testWidgets(
       'the OS-visible channel text comes from the localisations, '
       'once, when the app starts the scheduler', (tester) async {
-    final fake = FakeNotificationScheduler(now: testNow);
     final router = GoRouter(
       routes: [GoRoute(path: '/', builder: (_, __) => const SizedBox())],
     );
     addTearDown(router.dispose);
 
-    await pumpApp(
+    // pumpApp provides the fake scheduler.
+    final app = await pumpApp(
       tester,
-      overrides: [notificationSchedulerProvider.overrideWithValue(fake)],
       home: NotificationActivationListener(
         router: router,
         child: const SizedBox(),
       ),
     );
 
+    final fake = app.container.read(notificationSchedulerProvider)
+        as FakeNotificationScheduler;
     expect(fake.initialized, isTrue);
     expect(fake.lastStrings!.channelName, 'Reminders');
     expect(fake.lastStrings!.channelDescription, 'Task and habit reminders');
