@@ -1,0 +1,91 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'notification_link.dart';
+import 'notification_providers.dart';
+import 'notification_scheduler.dart';
+
+/// Initialises the scheduler at startup and sends a tapped reminder to its
+/// screen.
+///
+/// Two paths, both needed: a tap that launched the app arrives through
+/// `launchActivation`; a tap while the app runs arrives on `activations`. The
+/// scheduler must be initialised at every launch, not lazily, or the Windows
+/// toast activator is not registered when a toast launches a closed app.
+///
+/// A failure to initialise never blocks the app: it is reported and reminders
+/// just do not work.
+class NotificationActivationListener extends ConsumerStatefulWidget {
+  const NotificationActivationListener({
+    super.key,
+    required this.router,
+    required this.child,
+  });
+
+  final GoRouter router;
+  final Widget child;
+
+  @override
+  ConsumerState<NotificationActivationListener> createState() =>
+      _NotificationActivationListenerState();
+}
+
+class _NotificationActivationListenerState
+    extends ConsumerState<NotificationActivationListener> {
+  StreamSubscription<NotificationActivation>? _subscription;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_start());
+  }
+
+  Future<void> _start() async {
+    final scheduler = ref.read(notificationSchedulerProvider);
+    try {
+      await scheduler.initialize();
+      _subscription = scheduler.activations.listen(_handle);
+      final launch = await scheduler.launchActivation();
+      if (launch != null) _handle(launch);
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'notifications',
+          context:
+              ErrorDescription('while starting the notification scheduler'),
+        ),
+      );
+    }
+  }
+
+  void _handle(NotificationActivation activation) {
+    try {
+      final link = NotificationLink.tryParse(activation.payload);
+      ref.read(lastActivationProvider.notifier).record(activation, link);
+      if (link != null) widget.router.go(link.location);
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'notifications',
+          context: ErrorDescription('while handling a reminder tap'),
+        ),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_subscription?.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

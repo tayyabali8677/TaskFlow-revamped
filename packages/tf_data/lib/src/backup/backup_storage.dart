@@ -48,9 +48,27 @@ class DirectoryBackupStorage implements BackupStorage {
       // Rename within one directory replaces atomically on POSIX and on
       // Windows (Dart uses MoveFileEx with replace).
       await temp.rename(target.path);
+      await _syncDirectory();
     } on Object {
       if (temp.existsSync()) await temp.delete();
       rethrow;
+    }
+  }
+
+  /// Best-effort fsync of the directory so the rename itself survives power
+  /// loss. Not possible on every platform (Windows cannot open a directory
+  /// for writing); a failure is ignored because the file content is already
+  /// flushed and verified by the vault.
+  Future<void> _syncDirectory() async {
+    try {
+      final raf = await File(directory.path).open();
+      try {
+        await raf.flush();
+      } finally {
+        await raf.close();
+      }
+    } on Object {
+      // Unsupported here; nothing to do.
     }
   }
 

@@ -31,6 +31,35 @@
 
   "placeholderComingSoon": "This area arrives in a later phase.",
 
+  "settingsAboutTitle": "About",
+  "settingsVersionRow": "Version {version}",
+  "@settingsVersionRow": {
+    "description": "Row in Settings > About. Long-pressing it opens the developer notification check (P0 spike).",
+    "placeholders": {"version": {"type": "String"}}
+  },
+
+  "spikeNotifTitle": "Notification check",
+  "spikeNotifIntro": "Developer check for reminders that fire while TaskFlow is closed. Schedule one, then close the app completely.",
+  "spikeRequestPermission": "Request permission",
+  "spikeFireIn10s": "Remind me in 10 seconds",
+  "spikeFireIn2m": "Remind me in 2 minutes",
+  "spikeCancelAll": "Cancel scheduled reminders",
+  "spikeActionOpen": "Open",
+  "spikeActionDone": "Done",
+  "spikeReminderTitle": "TaskFlow test reminder",
+  "spikeReminderBody": "If you can read this with the app closed, scheduling works.",
+  "spikePermissionResult": "Permission: {result}",
+  "@spikePermissionResult": {"placeholders": {"result": {"type": "String"}}},
+  "spikeScheduled": "Scheduled for {time}. Pending: {count}.",
+  "@spikeScheduled": {"placeholders": {"time": {"type": "String"}, "count": {"type": "int"}}},
+  "spikeCancelled": "Cancelled. Pending: {count}.",
+  "@spikeCancelled": {"placeholders": {"count": {"type": "int"}}},
+  "spikeActivated": "Opened from a reminder: {location}, action: {action}",
+  "@spikeActivated": {"placeholders": {"location": {"type": "String"}, "action": {"type": "String"}}},
+  "spikeActionNone": "none",
+  "spikeError": "Failed: {message}",
+  "@spikeError": {"placeholders": {"message": {"type": "String"}}},
+
   "bootstrapErrorTitle": "TaskFlow could not start",
   "bootstrapErrorBody": "The database could not be opened. Nothing was changed. The technical message is below.",
 

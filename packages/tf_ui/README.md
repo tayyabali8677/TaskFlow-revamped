@@ -23,8 +23,45 @@ Tinos and Inter are bundled as files in `fonts/`, not fetched via
 China (`docs/ROADMAP.md` section 4). See `fonts/LICENSES.md` for their
 licence.
 
-## Not here yet
+## Components: 22 of 22
 
-Only the Button family is built. The other 21 components from
-`docs/design/foundations/F-02-core-components.png` land in a later plan —
-see `docs/ROADMAP.md` P0 and the app-scaffold spec.
+All 22 items of `docs/design/foundations/F-02-core-components.png` are built,
+each with every documented state and a widget test in light and dark:
+
+| F-02 | Component | File |
+|---|---|---|
+| 1-4 | `TfButton.primary/secondary/tertiary/destructive` | `components/button.dart` |
+| 5 | `TfIconButton` (semantic label required) | `components/button.dart` |
+| 6 | `TfTextField` | `components/text_field.dart` |
+| 7 | `TfSearchField` | `components/search_field.dart` |
+| 8 | `TfTextArea` | `components/text_area.dart` |
+| 9 | `TfCheckbox` | `components/checkbox.dart` |
+| 10 | `TfRadio`, `TfRadioGroup` | `components/radio.dart` |
+| 11 | `TfToggle` (async, pending state) | `components/toggle.dart` |
+| 12 | `TfSelect` (menu on desktop, bottom sheet on Android) | `components/select.dart` |
+| 13 | `TfTabs` | `components/tabs.dart` |
+| 14 | `TfSegmentedControl` | `components/segmented_control.dart` |
+| 15 | `TfChip` (static, selectable, removable, add, coloured) | `components/chip.dart` |
+| 16-18 | `TfNavItem.top/sidebar/bottom`, `TfNavDestinationIcon` | `components/nav_item.dart` |
+| 19 | `TfTooltip` | `components/tooltip.dart` |
+| 20 | `TfBadge`, plus `TfCount` (muted text, used in navigation) | `components/badge.dart` |
+| 21 | `TfValidationMessage` | `components/validation_message.dart` |
+| 22 | `TfStatusIndicator` (six tones plus custom) | `components/status_indicator.dart` |
+
+Also: `TfPriorityIndicator`, and `TfFormField` (label, marker, help text and an
+error slot that reserves its height so an error never shifts the layout).
+
+Shared plumbing lives in `lib/src/foundation/`: `TfInteractive` (hover,
+pressed, focus, Enter/Space), `tfFocusRing`, `TfDensityScope` (40/32 on
+desktop, always 48 on Android), and the disabled-reason helper (tooltip on
+desktop, semantics hint everywhere).
+
+Conventions every component follows: all text comes from constructor
+parameters (no English in this package); colours from `TfColorSet.of`;
+durations only through `TfMotion.of`; a disabled control takes a
+`disabledReason`; `test/components/catalogue_test.dart` pumps every component
+in both themes, both densities, both platforms, at 1x and 2x text scale, in a
+phone and a desktop view, and fails on any Flutter exception.
+
+Where a build choice departs from a spec or plan, it is written down in
+`docs/handoff/DEVIATIONS.md`.

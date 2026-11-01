@@ -385,11 +385,11 @@ void main() {
     addTearDown(big.close);
     await big.customStatement(
       "INSERT INTO areas (id, hlc, updated_at, last_device_id, name, position, archived) "
-      "VALUES ('a', 'h', 1, 'd', 'A', 0, 0)",
+      "VALUES ('a', '00018bcfe568-0000-abcdef0123456789', 1, 'd', 'A', 0, 0)",
     );
     await big.customStatement(
       "INSERT INTO projects (id, hlc, updated_at, last_device_id, area_id, name, position, archived) "
-      "VALUES ('p', 'h', 1, 'd', 'a', 'P', 0, 0)",
+      "VALUES ('p', '00018bcfe568-0000-abcdef0123456789', 1, 'd', 'a', 'P', 0, 0)",
     );
     final cols = await big.columnsOf('tasks');
     await big.batch((b) {
@@ -400,7 +400,7 @@ void main() {
             for (final c in cols)
               switch (c.name) {
                 'id' => 't$i',
-                'hlc' => 'h',
+                'hlc' => '00018bcfe568-0000-abcdef0123456789',
                 'updated_at' => i,
                 'last_device_id' => 'd',
                 'project_id' => 'p',

@@ -4,18 +4,22 @@
 /// hover, focus, pressed, disabled.
 ///
 /// This file is the pattern every later `tf_ui` component copies: a
-/// [StatefulWidget] tracking hover/pressed itself (so no external state
-/// management is needed for purely visual state), reading colours from
-/// [TfColorSet.of], and exposing a [FocusNode] so a widget test can drive
-/// keyboard focus directly — see `test/components/button_test.dart`.
+/// [StatefulWidget] built on [TfInteractive] (hover, pressed, focus,
+/// Enter/Space), reading colours from [TfColorSet.of], and exposing a
+/// [FocusNode] so a widget test can drive keyboard focus directly. See
+/// `test/components/button_test.dart`.
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show LogicalKeyboardKey;
 
+import '../foundation/density_scope.dart';
+import '../foundation/disabled_reason.dart';
+import '../foundation/interactive.dart';
 import '../tokens/colors.dart';
+import '../tokens/icons.dart';
 import '../tokens/metrics.dart';
 import '../tokens/motion.dart';
+import 'tooltip.dart';
 
 enum _TfButtonVariant { primary, secondary, tertiary, destructive }
 
@@ -25,24 +29,28 @@ final class TfButton extends StatefulWidget {
   const TfButton.primary({
     required this.label,
     required this.onPressed,
+    this.disabledReason,
     super.key,
   }) : _variant = _TfButtonVariant.primary;
 
   const TfButton.secondary({
     required this.label,
     required this.onPressed,
+    this.disabledReason,
     super.key,
   }) : _variant = _TfButtonVariant.secondary;
 
   const TfButton.tertiary({
     required this.label,
     required this.onPressed,
+    this.disabledReason,
     super.key,
   }) : _variant = _TfButtonVariant.tertiary;
 
   const TfButton.destructive({
     required this.label,
     required this.onPressed,
+    this.disabledReason,
     super.key,
   }) : _variant = _TfButtonVariant.destructive;
 
@@ -52,6 +60,10 @@ final class TfButton extends StatefulWidget {
   /// Null means disabled.
   final VoidCallback? onPressed;
 
+  /// Why the button is disabled; shown as a tooltip on desktop and exposed as
+  /// the semantics hint.
+  final String? disabledReason;
+
   @override
   State<TfButton> createState() => TfButtonState();
 }
@@ -60,56 +72,64 @@ final class TfButton extends StatefulWidget {
 /// way `test/components/button_test.dart` does.
 final class TfButtonState extends State<TfButton> {
   final FocusNode focusNode = FocusNode(debugLabel: 'TfButton');
-  bool _hovered = false;
-  bool _pressed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    focusNode.addListener(_onFocusChange);
-  }
-
-  void _onFocusChange() => setState(() {});
 
   @override
   void dispose() {
-    focusNode.removeListener(_onFocusChange);
     focusNode.dispose();
     super.dispose();
   }
 
   bool get _disabled => widget.onPressed == null;
 
-  ({Color fill, Color? border, Color label}) _colorsFor(TfColorSet c) {
+  ({Color fill, Color? border, Color label}) _colorsFor(
+    TfColorSet c,
+    TfInteractionState s,
+  ) {
+    final pressed = s.pressed;
+    final hovered = s.hovered;
+    if (s.disabled) {
+      // Token colours only; the control is not also dimmed with opacity.
+      return (
+        fill: widget._variant == _TfButtonVariant.tertiary
+            ? Colors.transparent
+            : c.surfaceSubtle,
+        border: widget._variant == _TfButtonVariant.secondary
+            ? c.borderDivider
+            : null,
+        label: c.textDisabled,
+      );
+    }
     switch (widget._variant) {
       case _TfButtonVariant.primary:
-        final fill = _pressed
+        final fill = pressed
             ? c.primary.withValues(alpha: 0.85)
-            : _hovered
+            : hovered
                 ? c.primary.withValues(alpha: 0.92)
                 : c.primary;
         return (fill: fill, border: null, label: c.onPrimary);
       case _TfButtonVariant.secondary:
-        final fill = _pressed
+        final fill = pressed
             ? c.surfaceSubtle
-            : _hovered
+            : hovered
                 ? c.surfaceSubtle.withValues(alpha: 0.6)
                 : c.surface;
         return (fill: fill, border: c.borderInteractive, label: c.textPrimary);
       case _TfButtonVariant.tertiary:
-        final fill = _pressed
+        final fill = pressed
             ? c.surfaceSubtle
-            : _hovered
+            : hovered
                 ? c.surfaceSubtle.withValues(alpha: 0.6)
                 : Colors.transparent;
         return (fill: fill, border: null, label: c.textPrimary);
       case _TfButtonVariant.destructive:
-        final fill = _pressed
-            ? c.dangerText.withValues(alpha: 0.85)
-            : _hovered
-                ? c.dangerText.withValues(alpha: 0.92)
+        // Opaque, so the label contrast is exact: hover and pressed step
+        // toward the text colour, which always increases it.
+        final fill = pressed
+            ? Color.lerp(c.dangerText, c.textPrimary, 0.16)!
+            : hovered
+                ? Color.lerp(c.dangerText, c.textPrimary, 0.08)!
                 : c.dangerText;
-        return (fill: fill, border: null, label: Colors.white);
+        return (fill: fill, border: null, label: c.onDanger);
     }
   }
 
@@ -117,171 +137,113 @@ final class TfButtonState extends State<TfButton> {
   Widget build(BuildContext context) {
     final tokens = TfColorSet.of(context);
     final motion = TfMotion.of(context);
-    final palette = _colorsFor(tokens);
-    final opacity = _disabled ? 0.4 : 1.0;
 
-    return Semantics(
-      button: true,
-      enabled: !_disabled,
-      child: MouseRegion(
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
-        child: GestureDetector(
-          onTapDown: _disabled ? null : (_) => setState(() => _pressed = true),
-          onTapCancel: () => setState(() => _pressed = false),
-          onTapUp: (_) => setState(() => _pressed = false),
-          onTap: widget.onPressed,
-          child: Shortcuts(
-            shortcuts: const <ShortcutActivator, Intent>{
-              SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-              SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
-            },
-            child: Actions(
-              actions: <Type, Action<Intent>>{
-                ActivateIntent: CallbackAction<ActivateIntent>(
-                  onInvoke: (intent) {
-                    if (!_disabled) widget.onPressed?.call();
-                    return null;
-                  },
-                ),
-              },
-              child: Focus(
-                focusNode: focusNode,
-                child: AnimatedOpacity(
-                  opacity: opacity,
-                  duration: motion.fast,
-                  curve: motion.standard,
-                  child: AnimatedContainer(
-                    duration: motion.fast,
-                    curve: motion.standard,
-                    height: TfSize.l,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: palette.fill,
-                      borderRadius: BorderRadius.circular(TfRadius.md),
-                      border: palette.border != null
-                          ? Border.all(color: palette.border!)
-                          : null,
-                      boxShadow: focusNode.hasFocus
-                          ? [
-                              BoxShadow(
-                                color: tokens.focusRing,
-                                spreadRadius: TfFocusRing.width,
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: Text(
-                      widget.label,
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelMedium
-                          ?.copyWith(color: palette.label),
-                    ),
-                  ),
-                ),
+    return tfDisabledReason(
+      disabled: _disabled,
+      reason: widget.disabledReason,
+      child: Semantics(
+        button: true,
+        enabled: !_disabled,
+        child: TfInteractive(
+          focusNode: focusNode,
+          onActivate: widget.onPressed,
+          cursor: _disabled ? MouseCursor.defer : SystemMouseCursors.click,
+          builder: (context, state) {
+            final palette = _colorsFor(tokens, state);
+            return AnimatedContainer(
+              duration: motion.fast,
+              curve: motion.standard,
+              height: TfSize.l,
+              padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s5),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: palette.fill,
+                borderRadius: BorderRadius.circular(TfRadius.md),
+                border: palette.border != null
+                    ? Border.all(color: palette.border!)
+                    : null,
+                boxShadow: tfFocusRing(tokens, focused: state.focused),
               ),
-            ),
-          ),
+              child: Text(
+                widget.label,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelMedium
+                    ?.copyWith(color: palette.label),
+              ),
+            );
+          },
         ),
       ),
     );
   }
 }
 
-/// A square, icon-only button at `size.l` (40px).
-final class TfIconButton extends StatefulWidget {
-  const TfIconButton({required this.icon, required this.onPressed, super.key});
+/// A square, icon-only button: 40px on desktop, 48px on Android (sections 13
+/// and 14).
+///
+/// [semanticLabel] is required because an icon alone is not accessible
+/// (CI-INV C-01); [tooltip] adds the visible desktop label.
+final class TfIconButton extends StatelessWidget {
+  const TfIconButton({
+    required this.icon,
+    required this.onPressed,
+    required this.semanticLabel,
+    this.tooltip,
+    this.disabledReason,
+    super.key,
+  });
 
   final IconData icon;
   final VoidCallback? onPressed;
-
-  @override
-  State<TfIconButton> createState() => _TfIconButtonState();
-}
-
-final class _TfIconButtonState extends State<TfIconButton> {
-  final FocusNode _focusNode = FocusNode(debugLabel: 'TfIconButton');
-  bool _hovered = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _focusNode.addListener(_onFocusChange);
-  }
-
-  void _onFocusChange() => setState(() {});
-
-  @override
-  void dispose() {
-    _focusNode.removeListener(_onFocusChange);
-    _focusNode.dispose();
-    super.dispose();
-  }
+  final String semanticLabel;
+  final String? tooltip;
+  final String? disabledReason;
 
   @override
   Widget build(BuildContext context) {
     final tokens = TfColorSet.of(context);
     final motion = TfMotion.of(context);
-    final disabled = widget.onPressed == null;
+    final disabled = onPressed == null;
+    final side = TfDensityScope.controlHeight(context);
 
-    return Semantics(
+    Widget button = Semantics(
       button: true,
       enabled: !disabled,
-      child: MouseRegion(
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
+      label: semanticLabel,
+      child: TfInteractive(
+        onActivate: onPressed,
         cursor: disabled ? MouseCursor.defer : SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: widget.onPressed,
-          child: Shortcuts(
-            shortcuts: const <ShortcutActivator, Intent>{
-              SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-              SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
-            },
-            child: Actions(
-              actions: <Type, Action<Intent>>{
-                ActivateIntent: CallbackAction<ActivateIntent>(
-                  onInvoke: (intent) {
-                    if (!disabled) widget.onPressed?.call();
-                    return null;
-                  },
-                ),
-              },
-              child: Focus(
-                focusNode: _focusNode,
-                child: AnimatedContainer(
-                  duration: motion.fast,
-                  curve: motion.standard,
-                  width: TfTouchTarget.android,
-                  height: TfTouchTarget.android,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: _hovered && !disabled ? tokens.surfaceSubtle : null,
-                    borderRadius: BorderRadius.circular(TfRadius.md),
-                    boxShadow: _focusNode.hasFocus
-                        ? [
-                            BoxShadow(
-                              color: tokens.focusRing,
-                              spreadRadius: TfFocusRing.width,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Icon(
-                    widget.icon,
-                    size: 24,
-                    color: disabled ? tokens.textDisabled : tokens.textPrimary,
-                  ),
-                ),
-              ),
-            ),
+        builder: (context, state) => AnimatedContainer(
+          duration: motion.fast,
+          curve: motion.standard,
+          width: side,
+          height: side,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: state.pressed
+                ? tokens.surfaceSubtle
+                : state.hovered
+                    ? tokens.surfaceSubtle.withValues(alpha: 0.6)
+                    : null,
+            borderRadius: BorderRadius.circular(TfRadius.md),
+            boxShadow: tfFocusRing(tokens, focused: state.focused),
+          ),
+          child: Icon(
+            icon,
+            size: TfIcons.standard,
+            color: disabled ? tokens.textDisabled : tokens.textPrimary,
           ),
         ),
       ),
+    );
+    if (tooltip != null && !disabled) {
+      button = TfTooltip(message: tooltip!, child: button);
+    }
+    return tfDisabledReason(
+      disabled: disabled,
+      reason: disabledReason,
+      child: button,
     );
   }
 }

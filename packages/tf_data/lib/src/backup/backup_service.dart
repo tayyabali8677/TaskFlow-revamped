@@ -11,8 +11,11 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' as crypto;
 
+import 'package:tf_domain/tf_domain.dart';
+
 import '../database.dart';
 import 'backup_format.dart';
+import '../repository/sync_context.dart';
 import 'canonical_dump.dart';
 
 /// How a restore treats what is already in the database.
@@ -47,8 +50,15 @@ final Map<int, BackupTableMigration> backupMigrations = {
 };
 
 /// Upper bound on the decompressed size, so a hostile or damaged file cannot
-/// exhaust memory. A 20,000-task database is a few tens of MB.
-const int maxBackupBytes = 1024 * 1024 * 1024;
+/// exhaust memory on a phone.
+///
+/// Memory model: backup and restore hold the whole document in memory (the
+/// row maps, the canonical JSON string and the encoded bytes coexist, roughly
+/// 3-4x the JSON size). A 20,000-task database is a few tens of MB, so 256 MiB
+/// of JSON is far beyond any real database yet still survivable on a 2-4 GB
+/// Android device. Past that, a streaming format is the right answer, not a
+/// bigger constant.
+const int maxBackupBytes = 256 * 1024 * 1024;
 
 final class BackupService {
   BackupService(
@@ -56,6 +66,7 @@ final class BackupService {
     required this.appVersion,
     DateTime Function()? now,
     this.onTableRestored,
+    this.syncContext,
   }) : _now = now ?? DateTime.now;
 
   final TaskFlowDatabase db;
@@ -66,6 +77,11 @@ final class BackupService {
   /// transaction. Progress for the UI; tests also throw from it to prove a
   /// mid-restore failure rolls back.
   final void Function(String table)? onTableRestored;
+
+  /// The running clock of this install. After a committed restore it observes
+  /// the newest restored HLC, so the next local write sorts after every
+  /// restored row even when the backup came from a device whose clock ran ahead.
+  final SyncContext? syncContext;
 
   /// Serialises the whole database into backup bytes.
   ///
@@ -309,6 +325,7 @@ final class BackupService {
     };
 
     final restored = <String, int>{};
+    Hlc? newest;
     try {
       await db.transaction(() async {
         // Rows may arrive before the rows they reference (the backup is sorted
@@ -346,6 +363,18 @@ final class BackupService {
           onTableRestored?.call(t);
         }
 
+        // Parses every table's newest HLC; a malformed one rolls the restore
+        // back rather than seeding the clock from garbage.
+        try {
+          newest = await db.maxHlc();
+        } on FormatException catch (e) {
+          throw BackupException(
+            BackupErrorKind.rejectedByDatabase,
+            'The backup contains a malformed clock value (${e.message}). '
+            'Nothing was changed.',
+          );
+        }
+
         final violations = await db.foreignKeyViolations();
         if (violations.isNotEmpty) {
           throw BackupException(
@@ -380,6 +409,8 @@ final class BackupService {
 
     // Raw SQL bypasses Drift's change tracking; tell watchers to reload.
     db.markTablesUpdated(db.allTables);
+    final seen = newest;
+    if (seen != null) syncContext?.observe(seen);
     return RestoreReport(decoded.manifest, restored);
   }
 

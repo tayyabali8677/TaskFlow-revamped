@@ -18,6 +18,7 @@ final class TfColorSet {
     required this.surfaceSubtle,
     required this.primary,
     required this.onPrimary,
+    required this.onDanger,
     required this.copperText,
     required this.copperFill,
     required this.copperSubtle,
@@ -53,6 +54,9 @@ final class TfColorSet {
 
   /// Label colour on a [primary] fill.
   final Color onPrimary;
+
+  /// Label colour on a [dangerText] fill (destructive button).
+  final Color onDanger;
 
   // §3: copper. Text for words; fill for bars, icons and indicators.
   final Color copperText;
@@ -95,6 +99,7 @@ final class TfColorSet {
     surfaceSubtle: Color(0xFFF1EDE6),
     primary: Color(0xFF0F2747),
     onPrimary: Color(0xFFFFFFFF),
+    onDanger: Color(0xFFFFFFFF),
     copperText: Color(0xFFA0642C),
     copperFill: Color(0xFFB87333),
     copperSubtle: Color(0xFFE0B08A),
@@ -127,6 +132,7 @@ final class TfColorSet {
     surfaceSubtle: Color(0xFF1B263B),
     primary: Color(0xFFE8EDF7),
     onPrimary: Color(0xFF0B1220),
+    onDanger: Color(0xFF0B1220),
     copperText: Color(0xFFD28B57),
     copperFill: Color(0xFFD28B57),
     copperSubtle: Color(0x29D28B57),
@@ -194,18 +200,30 @@ enum TfStatusTone {
   /// TOKENS.md defines status colours for the light theme only. Dark reuses
   /// them until TOKENS.md defines dark values.
   final Color color;
+
+  /// The colour to draw in [brightness].
+  Color colorFor(Brightness brightness) => color;
 }
 
 /// The five priority levels as a visual tone (§16.2).
 enum TfPriorityLevel {
-  veryHigh(Color(0xFFB3261E)),
-  high(Color(0xFFA85410)),
-  medium(Color(0xFF6B5E16)),
-  low(Color(0xFF2F5E7A)),
-  veryLow(Color(0xFF617083));
+  veryHigh(Color(0xFFB3261E), Color(0xFFF0746C)),
+  high(Color(0xFFA85410), Color(0xFFE39052)),
+  medium(Color(0xFF6B5E16), Color(0xFFCDB84C)),
+  low(Color(0xFF2F5E7A), Color(0xFF6AA6C8)),
+  veryLow(Color(0xFF617083), Color(0xFF617083));
 
-  const TfPriorityLevel(this.color);
+  const TfPriorityLevel(this.color, this.darkColor);
 
-  /// Light-theme values. Dark reuses them until TOKENS.md defines dark values.
+  /// Light-theme values (TOKENS.md 16.2).
   final Color color;
+
+  /// Dark-theme values. TOKENS.md defines light values only, and four of the
+  /// light values fall below 3:1 on the dark surface, so these are lighter
+  /// steps of the same hues (each at least 3:1 on both dark surfaces; logged
+  /// in docs/handoff/DEVIATIONS.md). Very low keeps its value, which passes.
+  final Color darkColor;
+
+  Color colorFor(Brightness brightness) =>
+      brightness == Brightness.dark ? darkColor : color;
 }

@@ -51,4 +51,16 @@ while the owner is away. The owner may change any of them; the ones marked
 |---|---|---|---|
 | D9 | Auto-backup default and interval | ON, every 7 days, keep newest 4 per location (`BackupVault(keep: 4)`) | Policy object and UI toggle are T26. |
 | T25 | Backup checksum | SHA-256 over canonical JSON (sorted keys) of the `tables` object, verified before any write | A restore never trusts a file it has not fully verified. |
-| T25 | HLC after restore | Not touched by the restore | `device`/`device_preferences` are excluded, so the restoring install keeps its identity. Whoever builds the HLC clock must seed it from `MAX(hlc)` across tables at startup, or a restore from a device with a later clock can leave this device stamping "earlier" than its own data. Flagged for the sync-readiness owner. |
+| T25 | HLC after restore | Resolved: `TaskFlowDatabase.maxHlc()` seeds `SyncContext(last:)` at startup, and `BackupService(syncContext:)` observes the restored max after commit | `device`/`device_preferences` stay excluded. Lexicographic `MAX(hlc)` is sound because `Hlc.compareTo` agrees with string order (tested). `maxBackupBytes` lowered to 256 MiB. |
+
+## P0 Group E and F (notification spikes, CI)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T27 | Notification plugin, both platforms | `flutter_local_notifications` 22.3.3 (pulls `flutter_local_notifications_windows` 3.1.1), `timezone` 0.11.2 | Local only, no Play Services or FCM (ROADMAP section 4). Records: `docs/spikes/P0-android-notification.md`, `P0-windows-notification.md`. |
+| T27 | Android exact alarms | Declare `SCHEDULE_EXACT_ALARM`, request it, fall back to inexact when denied. `USE_EXACT_ALARM` rejected. | Play policy reserves `USE_EXACT_ALARM` for alarm and calendar apps. Revisit if the app is ever published to a store. |
+| T27 | One-shot reminders use UTC instants | `TZDateTime.from(when, tz.UTC)`; no device-zone lookup | A local zone is only needed for recurring reminders (P1). |
+| T28 | Windows approach | The same plugin; native wrapper deferred to P1 only if the owner test fails | See the decision table in the Windows record. |
+| T28 | Toast activator GUID and AUMID | GUID `b3d1c7a4-6f0e-4c52-9a1b-7e5d2f8a4c10`, AUMID `TayyabAli.TaskFlow` (matches D1) | Fixed forever once toasts are scheduled in the wild. |
+| T27 | Hidden entry | Long-press the version row in Settings > About; route `/settings/notification-check` | D16. |
+| T29 | APK in CI | Debug-signed, artifact kept 14 days; no release job | D2. |

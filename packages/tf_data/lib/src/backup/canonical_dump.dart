@@ -2,6 +2,8 @@
 library;
 
 import '../database.dart';
+import 'package:tf_domain/tf_domain.dart';
+
 import '../registry/table_registry.dart';
 
 /// Tables that belong to this install and never travel in a backup.
@@ -71,5 +73,27 @@ extension BackupIntrospection on TaskFlowDatabase {
       out[t] = await rawRows(t);
     }
     return out;
+  }
+
+  /// The greatest `hlc` stored in any replicating table, or null if none.
+  ///
+  /// `Hlc.toString` is fixed-width lowercase hex (`millis-counter-device`) and
+  /// `Hlc.compareTo` is documented and tested to agree exactly with comparing
+  /// those strings, so SQL `MAX(hlc)` (BINARY collation, per column
+  /// declaration) is the HLC maximum. The per-table results are then compared
+  /// with `Hlc.compareTo` anyway.
+  Future<Hlc?> maxHlc() async {
+    Hlc? best;
+    for (final spec in schemaTables) {
+      if (!spec.replicates) continue;
+      final row = await customSelect(
+        'SELECT MAX(hlc) AS m FROM ${quoteIdent(spec.name)}',
+      ).getSingle();
+      final text = row.read<String?>('m');
+      if (text == null) continue;
+      final h = Hlc.parse(text);
+      if (best == null || h.compareTo(best) > 0) best = h;
+    }
+    return best;
   }
 }
