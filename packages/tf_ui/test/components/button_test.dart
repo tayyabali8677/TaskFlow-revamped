@@ -6,9 +6,9 @@ import 'package:tf_ui/tf_ui.dart';
 import '../support/harness.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
-  theme: TfTheme.light(),
-  home: Scaffold(body: Center(child: child)),
-);
+      theme: TfTheme.light(),
+      home: Scaffold(body: Center(child: child)),
+    );
 
 void main() {
   group('TfButton.primary', () {

@@ -90,10 +90,10 @@ final class TfToggleState extends State<TfToggle> {
             final trackColor = disabled
                 ? (on ? c.textDisabled : c.borderDivider)
                 : on
-                ? c.primary
-                : state.hovered
-                ? c.borderStrong
-                : c.borderInteractive;
+                    ? c.primary
+                    : state.hovered
+                        ? c.borderStrong
+                        : c.borderInteractive;
             return Opacity(
               // Pending is a transient state, not a disabled one.
               opacity: isPending ? 0.6 : 1,

@@ -31,8 +31,8 @@ final class TfInteractionState {
 /// focused control.
 List<BoxShadow>? tfFocusRing(TfColorSet colors, {required bool focused}) =>
     focused
-    ? [BoxShadow(color: colors.focusRing, spreadRadius: TfFocusRing.width)]
-    : null;
+        ? [BoxShadow(color: colors.focusRing, spreadRadius: TfFocusRing.width)]
+        : null;
 
 typedef TfInteractiveBuilder = Widget Function(
   BuildContext context,
@@ -147,8 +147,7 @@ final class _TfInteractiveState extends State<TfInteractive> {
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      cursor:
-          widget.cursor ??
+      cursor: widget.cursor ??
           (disabled ? SystemMouseCursors.forbidden : SystemMouseCursors.click),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

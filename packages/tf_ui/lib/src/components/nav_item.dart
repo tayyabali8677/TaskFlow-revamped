@@ -39,12 +39,12 @@ final class TfNavDestinationIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Icon(
-    iconOf(destination),
-    size: size,
-    color: color,
-    fill: active ? TfIcons.activeFill : TfIcons.defaultFill,
-    weight: active ? TfIcons.activeWeight : TfIcons.defaultWeight,
-  );
+        iconOf(destination),
+        size: size,
+        color: color,
+        fill: active ? TfIcons.activeFill : TfIcons.defaultFill,
+        weight: active ? TfIcons.activeWeight : TfIcons.defaultWeight,
+      );
 }
 
 enum _TfNavKind { top, sidebar, bottom }
@@ -70,13 +70,13 @@ final class TfNavItem extends StatelessWidget {
     this.focusNode,
     this.skipTraversal = false,
     super.key,
-  }) : _kind = _TfNavKind.top,
-       count = null,
-       countSemanticLabel = null,
-       collapsed = false,
-       tone = TfNavTone.standard,
-       showBadgeDot = false,
-       badgeSemanticLabel = null;
+  })  : _kind = _TfNavKind.top,
+        count = null,
+        countSemanticLabel = null,
+        collapsed = false,
+        tone = TfNavTone.standard,
+        showBadgeDot = false,
+        badgeSemanticLabel = null;
 
   /// A sidebar row. [collapsed] shows the icon alone, with [label] as its
   /// tooltip and accessible name. [count] is shown as muted text.
@@ -93,9 +93,9 @@ final class TfNavItem extends StatelessWidget {
     this.focusNode,
     this.skipTraversal = false,
     super.key,
-  }) : _kind = _TfNavKind.sidebar,
-       showBadgeDot = false,
-       badgeSemanticLabel = null;
+  })  : _kind = _TfNavKind.sidebar,
+        showBadgeDot = false,
+        badgeSemanticLabel = null;
 
   /// A bottom navigation item: icon over label, 56px high. With
   /// [showBadgeDot], a small dot named by [badgeSemanticLabel] marks it.
@@ -110,12 +110,12 @@ final class TfNavItem extends StatelessWidget {
     this.focusNode,
     this.skipTraversal = false,
     super.key,
-  }) : _kind = _TfNavKind.bottom,
-       count = null,
-       countSemanticLabel = null,
-       collapsed = false,
-       tone = TfNavTone.standard,
-       assert(!showBadgeDot || badgeSemanticLabel != null);
+  })  : _kind = _TfNavKind.bottom,
+        count = null,
+        countSemanticLabel = null,
+        collapsed = false,
+        tone = TfNavTone.standard,
+        assert(!showBadgeDot || badgeSemanticLabel != null);
 
   /// Height of a bottom navigation item.
   static const double bottomHeight = TfSize.xxl;
@@ -172,15 +172,15 @@ final class TfNavItem extends StatelessWidget {
   Widget _iconWidget(TfColorSet c, TfInteractionState state) {
     final color = _navy
         ? (state.disabled
-              ? TfSidebarColors.textDisabled
-              : selected
-              ? TfSidebarColors.textActive
-              : TfSidebarColors.text)
+            ? TfSidebarColors.textDisabled
+            : selected
+                ? TfSidebarColors.textActive
+                : TfSidebarColors.text)
         : state.disabled
-        ? c.textDisabled
-        : selected
-        ? c.copperFill
-        : c.textSecondary;
+            ? c.textDisabled
+            : selected
+                ? c.copperFill
+                : c.textSecondary;
     return Icon(
       icon,
       size: TfIcons.standard,
@@ -204,15 +204,15 @@ final class TfNavItem extends StatelessWidget {
 
   Color _textColor(TfColorSet c, TfInteractionState state) => _navy
       ? (state.disabled
-            ? TfSidebarColors.textDisabled
-            : selected
-            ? TfSidebarColors.textActive
-            : TfSidebarColors.text)
+          ? TfSidebarColors.textDisabled
+          : selected
+              ? TfSidebarColors.textActive
+              : TfSidebarColors.text)
       : state.disabled
-      ? c.textDisabled
-      : selected
-      ? c.copperText
-      : c.textPrimary;
+          ? c.textDisabled
+          : selected
+              ? c.copperText
+              : c.textPrimary;
 
   Widget _buildRow(BuildContext context, TfInteractionState state) {
     final c = TfColorSet.of(context);
@@ -232,13 +232,13 @@ final class TfNavItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(TfRadius.md),
         boxShadow: _navy
             ? (state.focused
-                  ? const [
-                      BoxShadow(
-                        color: TfSidebarColors.focusRing,
-                        spreadRadius: TfFocusRing.width,
-                      ),
-                    ]
-                  : null)
+                ? const [
+                    BoxShadow(
+                      color: TfSidebarColors.focusRing,
+                      spreadRadius: TfFocusRing.width,
+                    ),
+                  ]
+                : null)
             : tfFocusRing(c, focused: state.focused),
       ),
       child: collapsed
@@ -267,7 +267,9 @@ final class TfNavItem extends StatelessWidget {
   Widget _buildBottom(BuildContext context, TfInteractionState state) {
     final c = TfColorSet.of(context);
     final motion = TfMotion.of(context);
-    final text = Theme.of(context).textTheme.labelLarge!
+    final text = Theme.of(context)
+        .textTheme
+        .labelLarge!
         .copyWith(fontSize: 12, height: 1.2, color: _textColor(c, state));
 
     return AnimatedContainer(

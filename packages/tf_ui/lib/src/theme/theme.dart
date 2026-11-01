@@ -44,13 +44,14 @@ abstract final class TfTheme {
       required double size,
       required FontWeight weight,
       required double height,
-    }) => TextStyle(
-      fontFamily: 'Tinos',
-      fontSize: size,
-      fontWeight: weight,
-      height: height,
-      color: colors.textPrimary,
-    );
+    }) =>
+        TextStyle(
+          fontFamily: 'Tinos',
+          fontSize: size,
+          fontWeight: weight,
+          height: height,
+          color: colors.textPrimary,
+        );
 
     TextStyle inter({
       required double size,
@@ -58,17 +59,18 @@ abstract final class TfTheme {
       required double height,
       Color? color,
       List<FontFeature>? features,
-    }) => TextStyle(
-      fontFamily: 'Inter',
-      fontSize: size,
-      fontWeight: weight,
-      height: height,
-      color: color ?? colors.textPrimary,
-      fontFeatures: features,
-      // Inter ships as one variable file; fontWeight alone does not move
-      // its wght axis.
-      fontVariations: [FontVariation.weight(weight.value.toDouble())],
-    );
+    }) =>
+        TextStyle(
+          fontFamily: 'Inter',
+          fontSize: size,
+          fontWeight: weight,
+          height: height,
+          color: color ?? colors.textPrimary,
+          fontFeatures: features,
+          // Inter ships as one variable file; fontWeight alone does not move
+          // its wght axis.
+          fontVariations: [FontVariation.weight(weight.value.toDouble())],
+        );
 
     return TextTheme(
       // Display Heading: Tinos 48/400, line-height 1.1.

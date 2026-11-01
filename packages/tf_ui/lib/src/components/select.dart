@@ -298,8 +298,8 @@ final class TfSelectState<T> extends State<TfSelect<T>> {
                               color: !_enabled
                                   ? c.textDisabled
                                   : hasValue
-                                  ? c.textPrimary
-                                  : c.textMuted,
+                                      ? c.textPrimary
+                                      : c.textMuted,
                             ),
                           ),
                         ),
@@ -422,8 +422,8 @@ final class _EmptyRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s4),
       child: Text(
         message,
-        style: Theme.of(context).textTheme.bodyLarge
-            ?.copyWith(color: c.textMuted),
+        style:
+            Theme.of(context).textTheme.bodyLarge?.copyWith(color: c.textMuted),
       ),
     );
   }
@@ -471,8 +471,8 @@ final class _OptionRow<T> extends StatelessWidget {
               color: selected
                   ? c.surfaceSubtle
                   : highlighted
-                  ? c.surfaceSubtle.withValues(alpha: 0.6)
-                  : null,
+                      ? c.surfaceSubtle.withValues(alpha: 0.6)
+                      : null,
               borderRadius: BorderRadius.circular(TfRadius.sm),
             ),
             child: Row(
@@ -483,8 +483,8 @@ final class _OptionRow<T> extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: enabled ? c.textPrimary : c.textDisabled,
-                    ),
+                          color: enabled ? c.textPrimary : c.textDisabled,
+                        ),
                   ),
                 ),
                 if (selected)

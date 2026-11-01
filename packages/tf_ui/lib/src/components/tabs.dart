@@ -200,8 +200,8 @@ final class _Tab extends StatelessWidget {
             final color = !enabled
                 ? c.textDisabled
                 : selected || state.hovered
-                ? c.textPrimary
-                : c.textSecondary;
+                    ? c.textPrimary
+                    : c.textSecondary;
             return AnimatedContainer(
               duration: motion.fast,
               curve: motion.standard,

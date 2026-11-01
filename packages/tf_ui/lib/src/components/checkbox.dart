@@ -44,10 +44,10 @@ final class TfCheckbox extends StatelessWidget {
 
   /// The next value a tap produces: false, true, then (tristate) null.
   bool? get _next => switch (value) {
-    false => true,
-    true => tristate ? null : false,
-    null => false,
-  };
+        false => true,
+        true => tristate ? null : false,
+        null => false,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -71,12 +71,12 @@ final class TfCheckbox extends StatelessWidget {
             final border = disabled
                 ? c.borderDivider
                 : error
-                ? c.dangerText
-                : on
-                ? c.primary
-                : state.hovered
-                ? c.borderStrong
-                : c.borderInteractive;
+                    ? c.dangerText
+                    : on
+                        ? c.primary
+                        : state.hovered
+                            ? c.borderStrong
+                            : c.borderInteractive;
             return TfSelectionRow(
               label: label,
               disabled: disabled,
@@ -89,10 +89,10 @@ final class TfCheckbox extends StatelessWidget {
                   color: disabled
                       ? c.surfaceSubtle
                       : on
-                      ? c.primary
-                      : state.hovered
-                      ? c.surfaceSubtle
-                      : c.surface,
+                          ? c.primary
+                          : state.hovered
+                              ? c.surfaceSubtle
+                              : c.surface,
                   borderRadius: BorderRadius.circular(TfRadius.sm),
                   border: Border.all(color: border),
                   boxShadow: tfFocusRing(c, focused: state.focused),

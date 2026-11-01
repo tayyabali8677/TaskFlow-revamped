@@ -29,20 +29,21 @@ Widget _select({
   FocusNode? node,
   String? errorText,
   List<TfSelectOption<String>> options = _options,
-}) => SizedBox(
-  width: 240,
-  child: TfSelect<String>(
-    options: options,
-    value: value,
-    onChanged: onChanged,
-    hintText: 'Priority',
-    emptyMessage: 'No options',
-    semanticLabel: 'Priority',
-    sheetTitle: 'Choose priority',
-    focusNode: node,
-    errorText: errorText,
-  ),
-);
+}) =>
+    SizedBox(
+      width: 240,
+      child: TfSelect<String>(
+        options: options,
+        value: value,
+        onChanged: onChanged,
+        hintText: 'Priority',
+        emptyMessage: 'No options',
+        semanticLabel: 'Priority',
+        sheetTitle: 'Choose priority',
+        focusNode: node,
+        errorText: errorText,
+      ),
+    );
 
 void main() {
   group('TfSelect on desktop', () {
@@ -280,28 +281,29 @@ void main() {
       Brightness brightness = Brightness.light,
       double width = 320,
       TargetPlatform platform = TargetPlatform.windows,
-    }) => tfHarness(
-      SizedBox(
-        width: width,
-        child: TfSegmentedControl<String>(
-          segments: const [
-            TfSegment(value: 'list', label: 'List'),
-            TfSegment(value: 'board', label: 'Board'),
-            TfSegment(
-              value: 'cal',
-              label: 'Calendar',
-              enabled: false,
-              disabledReason: 'Needs dates',
+    }) =>
+        tfHarness(
+          SizedBox(
+            width: width,
+            child: TfSegmentedControl<String>(
+              segments: const [
+                TfSegment(value: 'list', label: 'List'),
+                TfSegment(value: 'board', label: 'Board'),
+                TfSegment(
+                  value: 'cal',
+                  label: 'Calendar',
+                  enabled: false,
+                  disabledReason: 'Needs dates',
+                ),
+              ],
+              value: value,
+              onChanged: onChanged,
+              semanticLabel: 'View',
             ),
-          ],
-          value: value,
-          onChanged: onChanged,
-          semanticLabel: 'View',
-        ),
-      ),
-      brightness: brightness,
-      platform: platform,
-    );
+          ),
+          brightness: brightness,
+          platform: platform,
+        );
 
     for (final entry in tfBrightnesses.entries) {
       testWidgets('selected segment is primary fill (${entry.key})', (
@@ -312,18 +314,16 @@ void main() {
           seg(onChanged: (_) {}, brightness: entry.value),
         );
         await tester.pumpAndSettle();
-        final listFill =
-            tester
-                    .widget<AnimatedContainer>(
-                      find
-                          .ancestor(
-                            of: find.text('List'),
-                            matching: find.byType(AnimatedContainer),
-                          )
-                          .first,
-                    )
-                    .decoration!
-                as BoxDecoration;
+        final listFill = tester
+            .widget<AnimatedContainer>(
+              find
+                  .ancestor(
+                    of: find.text('List'),
+                    matching: find.byType(AnimatedContainer),
+                  )
+                  .first,
+            )
+            .decoration! as BoxDecoration;
         expect(listFill.color, c.primary);
         final label = tester.widget<Text>(find.text('List')).style!.color;
         expect(label, c.onPrimary);
@@ -439,27 +439,28 @@ void main() {
       Brightness brightness = Brightness.light,
       bool reduced = false,
       double width = 400,
-    }) => tfHarness(
-      SizedBox(
-        width: width,
-        child: TfTabs(
-          tabs: const [
-            TfTab(label: 'Tasks', count: '12'),
-            TfTab(label: 'Calendar'),
-            TfTab(
-              label: 'Analytics',
-              enabled: false,
-              disabledReason: 'Coming later',
+    }) =>
+        tfHarness(
+          SizedBox(
+            width: width,
+            child: TfTabs(
+              tabs: const [
+                TfTab(label: 'Tasks', count: '12'),
+                TfTab(label: 'Calendar'),
+                TfTab(
+                  label: 'Analytics',
+                  enabled: false,
+                  disabledReason: 'Coming later',
+                ),
+              ],
+              selectedIndex: index,
+              onChanged: onChanged,
+              semanticLabel: 'Sections',
             ),
-          ],
-          selectedIndex: index,
-          onChanged: onChanged,
-          semanticLabel: 'Sections',
-        ),
-      ),
-      brightness: brightness,
-      disableAnimations: reduced,
-    );
+          ),
+          brightness: brightness,
+          disableAnimations: reduced,
+        );
 
     Rect indicator(WidgetTester tester) =>
         tester.getRect(find.byKey(const ValueKey('tf-tab-indicator')));

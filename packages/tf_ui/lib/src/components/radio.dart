@@ -127,26 +127,25 @@ final class _TfRadioGroupState<T> extends State<TfRadioGroup<T>>
 
   @override
   Widget build(BuildContext context) => _RadioScope(
-    group: this,
-    groupValue: widget.groupValue,
-    onChanged: widget.onChanged == null
-        ? null
-        : (v) => widget.onChanged!(v as T),
-    child: Semantics(
-      container: true,
-      label: widget.semanticLabel,
-      child: Focus(
-        canRequestFocus: false,
-        onKeyEvent: _onKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          spacing: widget.spacing,
-          children: widget.children,
+        group: this,
+        groupValue: widget.groupValue,
+        onChanged:
+            widget.onChanged == null ? null : (v) => widget.onChanged!(v as T),
+        child: Semantics(
+          container: true,
+          label: widget.semanticLabel,
+          child: Focus(
+            canRequestFocus: false,
+            onKeyEvent: _onKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              spacing: widget.spacing,
+              children: widget.children,
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /// A labelled radio. Inside a [TfRadioGroup] the group supplies the selection;
@@ -248,16 +247,16 @@ final class _TfRadioState<T> extends State<TfRadio<T>> {
                 color: disabled
                     ? c.surfaceSubtle
                     : state.hovered && !selected
-                    ? c.surfaceSubtle
-                    : c.surface,
+                        ? c.surfaceSubtle
+                        : c.surface,
                 border: Border.all(
                   color: disabled
                       ? c.borderDivider
                       : selected
-                      ? c.primary
-                      : state.hovered
-                      ? c.borderStrong
-                      : c.borderInteractive,
+                          ? c.primary
+                          : state.hovered
+                              ? c.borderStrong
+                              : c.borderInteractive,
                   width: selected && !disabled ? _selectedBorder : 1,
                 ),
                 boxShadow: tfFocusRing(c, focused: state.focused),

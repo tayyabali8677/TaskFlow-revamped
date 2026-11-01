@@ -235,28 +235,29 @@ void main() {
     });
 
     Widget tabs(ValueChanged<int> onChanged, {int selected = 0}) => tfHarness(
-      Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: 400,
-            child: TfTabs(
-              tabs: const [
-                TfTab(label: 'A'),
-                TfTab(label: 'B'),
-                TfTab(label: 'C', enabled: false),
-                TfTab(label: 'D'),
-              ],
-              selectedIndex: selected,
-              onChanged: onChanged,
-            ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 400,
+                child: TfTabs(
+                  tabs: const [
+                    TfTab(label: 'A'),
+                    TfTab(label: 'B'),
+                    TfTab(label: 'C', enabled: false),
+                    TfTab(label: 'D'),
+                  ],
+                  selectedIndex: selected,
+                  onChanged: onChanged,
+                ),
+              ),
+              TfButton.primary(label: 'After', onPressed: () {}),
+            ],
           ),
-          TfButton.primary(label: 'After', onPressed: () {}),
-        ],
-      ),
-    );
+        );
 
-    testWidgets('tabs: arrows/Home/End move focus (skipping disabled), '
+    testWidgets(
+        'tabs: arrows/Home/End move focus (skipping disabled), '
         'Enter activates, one tab stop', (tester) async {
       final picked = <int>[];
       await tester.pumpWidget(tabs(picked.add));
@@ -349,73 +350,73 @@ void main() {
   group('disabled reason is in semantics', () {
     final cases = <String, Widget Function()>{
       'button': () => const TfButton.primary(
-        label: 'Go',
-        onPressed: null,
-        disabledReason: 'why',
-      ),
+            label: 'Go',
+            onPressed: null,
+            disabledReason: 'why',
+          ),
       'icon button': () => const TfIconButton(
-        icon: Icons.add,
-        semanticLabel: 'Add',
-        onPressed: null,
-        disabledReason: 'why',
-      ),
+            icon: Icons.add,
+            semanticLabel: 'Add',
+            onPressed: null,
+            disabledReason: 'why',
+          ),
       'text field': () => const SizedBox(
-        width: 200,
-        child: TfTextField(enabled: false, disabledReason: 'why'),
-      ),
+            width: 200,
+            child: TfTextField(enabled: false, disabledReason: 'why'),
+          ),
       'search field': () => const SizedBox(
-        width: 200,
-        child: TfSearchField(
-          clearLabel: 'c',
-          enabled: false,
-          disabledReason: 'why',
-        ),
-      ),
+            width: 200,
+            child: TfSearchField(
+              clearLabel: 'c',
+              enabled: false,
+              disabledReason: 'why',
+            ),
+          ),
       'checkbox': () => const TfCheckbox(
-        value: false,
-        onChanged: null,
-        label: 'L',
-        disabledReason: 'why',
-      ),
+            value: false,
+            onChanged: null,
+            label: 'L',
+            disabledReason: 'why',
+          ),
       'radio': () =>
           const TfRadio<int>(value: 1, label: 'L', disabledReason: 'why'),
       'toggle': () => const TfToggle(
-        value: false,
-        onChanged: null,
-        label: 'L',
-        disabledReason: 'why',
-      ),
+            value: false,
+            onChanged: null,
+            label: 'L',
+            disabledReason: 'why',
+          ),
       'select': () => const SizedBox(
-        width: 200,
-        child: TfSelect<int>(
-          options: [],
-          value: null,
-          onChanged: null,
-          emptyMessage: 'e',
-          disabledReason: 'why',
-        ),
-      ),
+            width: 200,
+            child: TfSelect<int>(
+              options: [],
+              value: null,
+              onChanged: null,
+              emptyMessage: 'e',
+              disabledReason: 'why',
+            ),
+          ),
       'selectable chip': () => const TfChip.selectable(
-        label: 'L',
-        selected: false,
-        onSelectedChanged: null,
-        disabledReason: 'why',
-      ),
+            label: 'L',
+            selected: false,
+            onSelectedChanged: null,
+            disabledReason: 'why',
+          ),
       'add chip': () =>
           const TfChip.add(label: 'L', onAdd: null, disabledReason: 'why'),
       'removable chip': () => const TfChip.removable(
-        label: 'L',
-        onRemove: null,
-        removeLabel: 'r',
-        disabledReason: 'why',
-      ),
+            label: 'L',
+            onRemove: null,
+            removeLabel: 'r',
+            disabledReason: 'why',
+          ),
       'nav item': () => const TfNavItem.sidebar(
-        icon: Icons.add,
-        label: 'L',
-        selected: false,
-        onPressed: null,
-        disabledReason: 'why',
-      ),
+            icon: Icons.add,
+            label: 'L',
+            selected: false,
+            onPressed: null,
+            disabledReason: 'why',
+          ),
     };
     for (final e in cases.entries) {
       testWidgets(e.key, (tester) async {
@@ -443,13 +444,13 @@ void main() {
 
   group('disabled uses token colours, not opacity', () {
     Finder dimmed(Finder of) => find.descendant(
-      of: of,
-      matching: find.byWidgetPredicate(
-        (w) =>
-            (w is Opacity && w.opacity < 1) ||
-            (w is AnimatedOpacity && w.opacity < 1),
-      ),
-    );
+          of: of,
+          matching: find.byWidgetPredicate(
+            (w) =>
+                (w is Opacity && w.opacity < 1) ||
+                (w is AnimatedOpacity && w.opacity < 1),
+          ),
+        );
 
     for (final entry in tfBrightnesses.entries) {
       testWidgets('disabled controls (${entry.key})', (tester) async {
@@ -497,19 +498,17 @@ void main() {
             brightness: entry.value,
           ),
         );
-        Color fill() =>
-            ((tester
-                        .widget<AnimatedContainer>(
-                          find
-                              .descendant(
-                                of: find.byType(TfButton),
-                                matching: find.byType(AnimatedContainer),
-                              )
-                              .first,
-                        )
-                        .decoration!)
-                    as BoxDecoration)
-                .color!;
+        Color fill() => ((tester
+                .widget<AnimatedContainer>(
+                  find
+                      .descendant(
+                        of: find.byType(TfButton),
+                        matching: find.byType(AnimatedContainer),
+                      )
+                      .first,
+                )
+                .decoration!) as BoxDecoration)
+            .color!;
         Color label() => tester.widget<Text>(find.text('Delete')).style!.color!;
         expect(label(), c.onDanger);
         expect(_contrast(label(), fill()), greaterThanOrEqualTo(4.5));

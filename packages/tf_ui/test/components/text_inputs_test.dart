@@ -22,9 +22,8 @@ BoxDecoration _border(WidgetTester tester) {
 
 void main() {
   for (final entry in tfBrightnesses.entries) {
-    final colors = entry.value == Brightness.dark
-        ? TfColorSet.dark
-        : TfColorSet.light;
+    final colors =
+        entry.value == Brightness.dark ? TfColorSet.dark : TfColorSet.light;
 
     group('TfTextField (${entry.key})', () {
       testWidgets('default border, then focus makes a 2px focus ring', (
@@ -354,9 +353,8 @@ void main() {
   group('TfValidationMessage', () {
     for (final entry in tfBrightnesses.entries) {
       testWidgets('uses text-family colours (${entry.key})', (tester) async {
-        final c = entry.value == Brightness.dark
-            ? TfColorSet.dark
-            : TfColorSet.light;
+        final c =
+            entry.value == Brightness.dark ? TfColorSet.dark : TfColorSet.light;
         await tester.pumpWidget(
           tfHarness(
             const Column(
@@ -387,9 +385,8 @@ void main() {
     }
 
     testWidgets('each kind has a distinct filled icon', (tester) async {
-      final icons = TfValidationKind.values
-          .map(TfValidationMessage.iconFor)
-          .toSet();
+      final icons =
+          TfValidationKind.values.map(TfValidationMessage.iconFor).toSet();
       expect(icons.length, 4);
     });
   });

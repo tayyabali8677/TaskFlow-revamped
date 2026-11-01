@@ -10,18 +10,16 @@ TfColorSet _colors(Brightness b) =>
 
 IconData _icon(TfDestination d) => TfIcons.destination[d]!;
 
-BoxDecoration _pill(WidgetTester tester) =>
-    tester
-            .widget<AnimatedContainer>(
-              find
-                  .descendant(
-                    of: find.byType(TfNavItem),
-                    matching: find.byType(AnimatedContainer),
-                  )
-                  .first,
-            )
-            .decoration!
-        as BoxDecoration;
+BoxDecoration _pill(WidgetTester tester) => tester
+    .widget<AnimatedContainer>(
+      find
+          .descendant(
+            of: find.byType(TfNavItem),
+            matching: find.byType(AnimatedContainer),
+          )
+          .first,
+    )
+    .decoration! as BoxDecoration;
 
 Widget _sidebar({
   bool selected = false,
@@ -87,8 +85,7 @@ void main() {
       await tester.pumpWidget(tfHarness(_sidebar(onPressed: () {})));
       expect(tester.getSize(find.byType(TfNavItem)).height, 40);
       expect(_pill(tester).borderRadius, BorderRadius.circular(TfRadius.md));
-      final left =
-          tester.getTopLeft(find.byType(Icon)).dx -
+      final left = tester.getTopLeft(find.byType(Icon)).dx -
           tester.getTopLeft(find.byType(TfNavItem)).dx;
       expect(left, TfSpacing.s4);
     });
@@ -203,21 +200,22 @@ void main() {
       bool dot = false,
       VoidCallback? onPressed,
       Brightness brightness = Brightness.light,
-    }) => tfHarness(
-      SizedBox(
-        width: 72,
-        child: TfNavItem.bottom(
-          icon: _icon(TfDestination.today),
-          label: 'Home',
-          selected: selected,
-          onPressed: onPressed,
-          showBadgeDot: dot,
-          badgeSemanticLabel: dot ? 'Has updates' : null,
-        ),
-      ),
-      brightness: brightness,
-      platform: TargetPlatform.android,
-    );
+    }) =>
+        tfHarness(
+          SizedBox(
+            width: 72,
+            child: TfNavItem.bottom(
+              icon: _icon(TfDestination.today),
+              label: 'Home',
+              selected: selected,
+              onPressed: onPressed,
+              showBadgeDot: dot,
+              badgeSemanticLabel: dot ? 'Has updates' : null,
+            ),
+          ),
+          brightness: brightness,
+          platform: TargetPlatform.android,
+        );
 
     testWidgets('is 56px high and at least 48 wide', (tester) async {
       await tester.pumpWidget(bottom(onPressed: () {}));
@@ -227,7 +225,8 @@ void main() {
     });
 
     for (final entry in tfBrightnesses.entries) {
-      testWidgets('active shows indicator, copper label, filled icon '
+      testWidgets(
+          'active shows indicator, copper label, filled icon '
           '(${entry.key})', (tester) async {
         final c = _colors(entry.value);
         await tester.pumpWidget(

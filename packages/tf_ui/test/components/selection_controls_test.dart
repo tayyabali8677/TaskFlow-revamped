@@ -250,18 +250,19 @@ void main() {
       required String? value,
       required ValueChanged<String>? onChanged,
       Brightness brightness = Brightness.light,
-    }) => tfHarness(
-      TfRadioGroup<String>(
-        groupValue: value,
-        onChanged: onChanged,
-        semanticLabel: 'Kind',
-        children: const [
-          TfRadio<String>(value: 'a', label: 'Personal'),
-          TfRadio<String>(value: 'b', label: 'Work'),
-        ],
-      ),
-      brightness: brightness,
-    );
+    }) =>
+        tfHarness(
+          TfRadioGroup<String>(
+            groupValue: value,
+            onChanged: onChanged,
+            semanticLabel: 'Kind',
+            children: const [
+              TfRadio<String>(value: 'a', label: 'Personal'),
+              TfRadio<String>(value: 'b', label: 'Work'),
+            ],
+          ),
+          brightness: brightness,
+        );
 
     testWidgets('tap selects; Space selects the focused radio', (tester) async {
       String? value = 'a';
@@ -374,15 +375,15 @@ void main() {
       testWidgets('off, hover, on, disabled (${entry.key})', (tester) async {
         final c = _colors(entry.value);
         Future<void> pump(bool v, {bool enabled = true}) => tester.pumpWidget(
-          tfHarness(
-            TfToggle(
-              value: v,
-              label: 'Reminders',
-              onChanged: enabled ? (_) {} : null,
-            ),
-            brightness: entry.value,
-          ),
-        );
+              tfHarness(
+                TfToggle(
+                  value: v,
+                  label: 'Reminders',
+                  onChanged: enabled ? (_) {} : null,
+                ),
+                brightness: entry.value,
+              ),
+            );
         await pump(false);
         await tester.pumpAndSettle();
         expect(

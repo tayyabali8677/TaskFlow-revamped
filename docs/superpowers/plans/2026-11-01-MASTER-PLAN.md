@@ -24,6 +24,7 @@ P0 -> P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8 -> P9, as ROADMAP §2 says. I
    - `flutter analyze --fatal-infos` / `dart analyze --fatal-infos`
    - every test in every package it touched, plus `python3 tool/verify_tokens.py` if colours changed
    - regenerated code committed (Drift, l10n)
+   - run `dart pub get` (or `flutter pub get`) in the package BEFORE `dart format`. The formatter picks its style from the package's language version in `.dart_tool/package_config.json`; without it, it applies the new tall style and rewrites files the project formats in the old style, which fails CI's format check. Never commit format-only churn: if `format --set-exit-if-changed` fails on files you did not touch, you skipped `pub get`.
 3. A separate audit agent reviews the diff against the task's acceptance criteria and the specs: correctness, sync columns on new tables, no `double` money, `LocalDate` for dates, no `drift` import in widgets, every string through `context.l10n`, design rules in `docs/design/README.md` ("Do not copy from the images").
 4. The coordinator merges to `main` only when the gate is green on the merged result, then pushes.
 

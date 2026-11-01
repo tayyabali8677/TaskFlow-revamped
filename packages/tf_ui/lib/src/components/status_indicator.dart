@@ -25,9 +25,9 @@ final class TfStatusIndicator extends StatelessWidget {
     required Color color,
     required this.label,
     super.key,
-  }) : tone = null,
-       customColor = color,
-       showGlyph = false;
+  })  : tone = null,
+        customColor = color,
+        showGlyph = false;
 
   final TfStatusTone? tone;
   final Color? customColor;
@@ -64,7 +64,9 @@ final class TfStatusIndicator extends StatelessWidget {
         Flexible(
           child: Text(
             label,
-            style: Theme.of(context).textTheme.labelLarge
+            style: Theme.of(context)
+                .textTheme
+                .labelLarge
                 ?.copyWith(color: c.textPrimary),
           ),
         ),

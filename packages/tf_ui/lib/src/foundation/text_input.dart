@@ -92,9 +92,8 @@ final class _TfTextInputState extends State<TfTextInput> {
       readOnly: widget.readOnly,
       obscureText: widget.obscureText,
       autofocus: widget.autofocus,
-      keyboardType: widget.multiline
-          ? TextInputType.multiline
-          : widget.keyboardType,
+      keyboardType:
+          widget.multiline ? TextInputType.multiline : widget.keyboardType,
       textInputAction: widget.textInputAction,
       minLines: widget.multiline ? 3 : 1,
       maxLines: widget.multiline ? null : 1,

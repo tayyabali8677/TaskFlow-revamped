@@ -8,18 +8,16 @@ import '../support/harness.dart';
 TfColorSet _colors(Brightness b) =>
     b == Brightness.dark ? TfColorSet.dark : TfColorSet.light;
 
-BoxDecoration _chipDecoration(WidgetTester tester) =>
-    tester
-            .widget<AnimatedContainer>(
-              find
-                  .descendant(
-                    of: find.byType(TfChip),
-                    matching: find.byType(AnimatedContainer),
-                  )
-                  .first,
-            )
-            .decoration!
-        as BoxDecoration;
+BoxDecoration _chipDecoration(WidgetTester tester) => tester
+    .widget<AnimatedContainer>(
+      find
+          .descendant(
+            of: find.byType(TfChip),
+            matching: find.byType(AnimatedContainer),
+          )
+          .first,
+    )
+    .decoration! as BoxDecoration;
 
 void main() {
   group('TfChip', () {
@@ -41,15 +39,15 @@ void main() {
         tester,
       ) async {
         Future<void> pump(bool selected) => tester.pumpWidget(
-          tfHarness(
-            TfChip.selectable(
-              label: 'Today',
-              selected: selected,
-              onSelectedChanged: (_) {},
-            ),
-            brightness: entry.value,
-          ),
-        );
+              tfHarness(
+                TfChip.selectable(
+                  label: 'Today',
+                  selected: selected,
+                  onSelectedChanged: (_) {},
+                ),
+                brightness: entry.value,
+              ),
+            );
         await pump(false);
         await tester.pumpAndSettle();
         expect(_chipDecoration(tester).color, c.surfaceSubtle);
@@ -444,9 +442,8 @@ void main() {
 
   group('TfPriorityIndicator', () {
     test('the five levels have five distinct glyphs', () {
-      final icons = TfPriorityLevel.values
-          .map((l) => TfIcons.priority[l])
-          .toSet();
+      final icons =
+          TfPriorityLevel.values.map((l) => TfIcons.priority[l]).toSet();
       expect(icons.length, 5);
     });
 

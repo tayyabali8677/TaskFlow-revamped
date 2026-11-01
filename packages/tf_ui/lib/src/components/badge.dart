@@ -22,8 +22,8 @@ final class TfBadge extends StatelessWidget {
     this.showZero = false,
     this.semanticLabel,
     super.key,
-  }) : label = null,
-       _dot = false;
+  })  : label = null,
+        _dot = false;
 
   /// A text badge such as "New" or "Updated". [label] comes from the caller.
   const TfBadge.label({
@@ -31,21 +31,21 @@ final class TfBadge extends StatelessWidget {
     this.variant = TfBadgeVariant.neutral,
     this.semanticLabel,
     super.key,
-  }) : count = null,
-       maxCount = 99,
-       showZero = false,
-       _dot = false;
+  })  : count = null,
+        maxCount = 99,
+        showZero = false,
+        _dot = false;
 
   /// A bare 8px dot. [semanticLabel] says what it means.
   const TfBadge.dot({
     required String this.semanticLabel,
     this.variant = TfBadgeVariant.accent,
     super.key,
-  }) : count = null,
-       label = null,
-       maxCount = 99,
-       showZero = false,
-       _dot = true;
+  })  : count = null,
+        label = null,
+        maxCount = 99,
+        showZero = false,
+        _dot = true;
 
   static const double height = TfSize.xs - 4;
 
@@ -58,10 +58,10 @@ final class TfBadge extends StatelessWidget {
   final bool _dot;
 
   (Color fill, Color text) _colors(TfColorSet c) => switch (variant) {
-    TfBadgeVariant.neutral => (c.surfaceSubtle, c.textSecondary),
-    TfBadgeVariant.accent => (c.infoSoft, c.infoText),
-    TfBadgeVariant.success => (c.successSoft, c.successText),
-  };
+        TfBadgeVariant.neutral => (c.surfaceSubtle, c.textSecondary),
+        TfBadgeVariant.accent => (c.infoSoft, c.infoText),
+        TfBadgeVariant.success => (c.successSoft, c.successText),
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +99,9 @@ final class TfBadge extends StatelessWidget {
             text,
             maxLines: 1,
             softWrap: false,
-            style: Theme.of(context).textTheme.labelLarge
+            style: Theme.of(context)
+                .textTheme
+                .labelLarge
                 ?.copyWith(fontSize: 12, height: 1.0, color: textColor),
           ),
         ),
@@ -134,10 +136,10 @@ final class TfCount extends StatelessWidget {
           text,
           maxLines: 1,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
-            color: c.textMuted,
-          ),
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                color: c.textMuted,
+              ),
         ),
       ),
     );
