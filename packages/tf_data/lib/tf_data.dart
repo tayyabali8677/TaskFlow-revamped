@@ -11,6 +11,7 @@ library tf_data;
 export 'src/database.dart';
 export 'src/registry/table_registry.dart';
 export 'src/repository/area_repository.dart';
+export 'src/repository/device_provisioning.dart';
 export 'src/repository/project_repository.dart';
 export 'src/repository/subtask_repository.dart';
 export 'src/repository/sync_context.dart';

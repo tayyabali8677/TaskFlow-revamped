@@ -1,0 +1,29 @@
+# Mirrors packages/tf_ui, on top of the Flutter lint set.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    todo: warning
+  exclude:
+    - build/**
+    - android/**
+    - windows/**
+    # Generated: l10n output and Riverpod code generation.
+    - lib/l10n/gen/**
+    - "**/*.g.dart"
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - cancel_subscriptions
+    - close_sinks
+    - prefer_final_locals
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - unnecessary_parenthesis
+    - use_super_parameters

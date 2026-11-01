@@ -1,0 +1,18 @@
+# Decisions taken by default
+
+Open points the frozen specs leave to the owner, resolved with the plan's default
+while the owner is away. The owner may change any of them; the ones marked
+"before first sideload" are cheap now and expensive later.
+
+## P0 Group B
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| D1 | Android application id and Windows identity | `com.tayyabali.taskflow` (`flutter create --org com.tayyabali`), MSIX identity `TayyabAli.TaskFlow` (not configured yet) | Rename before the first sideload: changing the Android id later makes installed builds un-updatable. |
+| D5 | Desktop below 600px and top-bar contents | Desktop always uses the sidebar family; shell chosen by platform, never by width | Applied in `AppShell`. The expanded/rail split belongs to the desktop shell task. |
+| T00 | Flutter version | Pinned to 3.47.9 (Dart 3.13.7) in CI and `docs/TOOLCHAIN.md` | Matches the version the work was built and tested on. |
+| T08 | Dependency pins | Exact versions in `apps/taskflow/pubspec.yaml`: drift 2.35.3, sqlite3 3.5.2, go_router 18.1.2, flutter_riverpod 3.4.3, riverpod_annotation 4.0.7, riverpod_generator 4.0.9, build_runner 2.16.2, path_provider 2.1.6, intl 0.20.3, msix 3.18.0 | Chosen by letting pub resolve against Flutter 3.47.9, then pinning the result. |
+| T08 | App `sdk:` constraint | `^3.6.0`, the same as `tf_ui` | |
+| T10 | Device label | Host name on desktop, "Android device" on Android | Stored in `device.label`; only a future sync screen shows it. |
+| T10 | Custom lint | Not used; `test/architecture_test.dart` enforces the repository boundary | Risk 6 in the P0 plan. |
+| T11 | Generated localisation files | Committed under `apps/taskflow/lib/l10n/gen`, as `tf_data` commits Drift output | A CI "generated code is current" check is part of the CI task. |

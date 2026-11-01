@@ -1,0 +1,44 @@
+{
+  "@@locale": "en",
+
+  "appName": "TaskFlow",
+  "@appName": {"description": "The product name. Shown in the window title, the sidebar wordmark and the task switcher."},
+
+  "destToday": "Today",
+  "destInbox": "Inbox",
+  "destTasks": "Tasks",
+  "destCalendar": "Calendar",
+  "destProjects": "Projects",
+  "destHabits": "Habits",
+  "destFocus": "Focus",
+  "destNotes": "Notes",
+  "destFinance": "Finance",
+  "destAnalytics": "Analytics",
+  "destAutomations": "Automations",
+  "destSettings": "Settings",
+  "@destToday": {"description": "Navigation label for the twelve shell destinations (00-STAGE-A-DECISIONS section 2.2)."},
+
+  "navMore": "More",
+  "@navMore": {"description": "Android bottom navigation item that opens the sheet listing the other destinations."},
+
+  "todayTitle": "Today",
+  "todayOverdue": "Overdue",
+  "todayDueToday": "Due today",
+  "todayEmptyNew": "No tasks yet. Add your first task to see it here.",
+  "todayEmptyNothingDue": "Nothing is due today.",
+  "todayAllDone": "Everything due has been done.",
+  "todayLoadError": "Today could not be loaded.",
+
+  "placeholderComingSoon": "This area arrives in a later phase.",
+
+  "bootstrapErrorTitle": "TaskFlow could not start",
+  "bootstrapErrorBody": "The database could not be opened. Nothing was changed. The technical message is below.",
+
+  "routeNotFoundTitle": "Page not found",
+  "routeNotFoundBody": "There is no page at {location}.",
+  "@routeNotFoundBody": {
+    "placeholders": {
+      "location": {"type": "String"}
+    }
+  }
+}
