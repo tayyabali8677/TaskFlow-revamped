@@ -306,8 +306,7 @@ abstract final class ReminderPlanner {
       consider(
         reminder,
         template,
-        _fire(reminder, o.effectiveDate,
-            o.dueTimeMinute ?? defaultTimeMinute),
+        _fire(reminder, o.effectiveDate, o.dueTimeMinute ?? defaultTimeMinute),
         o.scheduledDate,
       );
     }

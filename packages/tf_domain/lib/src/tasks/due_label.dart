@@ -47,7 +47,8 @@ final class DueLabel {
     if (completedOn != null) {
       final late = due.daysUntil(completedOn);
       return late > 0
-          ? DueLabel._(DueKind.completedLate, days: late, timeMinute: timeMinute)
+          ? DueLabel._(DueKind.completedLate,
+              days: late, timeMinute: timeMinute)
           : DueLabel._(DueKind.completedOnTime, timeMinute: timeMinute);
     }
 

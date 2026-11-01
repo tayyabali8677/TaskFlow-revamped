@@ -58,8 +58,8 @@ void main() {
       expect(m(SmartView.today, t(due: today, someday: true)), isFalse);
     });
     test('on hold but dated stays (old app behaviour)', () {
-      expect(m(SmartView.today, t(due: today, status: TaskStatus.onHold)),
-          isTrue);
+      expect(
+          m(SmartView.today, t(due: today, status: TaskStatus.onHold)), isTrue);
     });
   });
 
@@ -100,8 +100,7 @@ void main() {
     });
     test('closed someday is excluded', () {
       expect(
-          m(SmartView.someday,
-              t(someday: true, status: TaskStatus.completed)),
+          m(SmartView.someday, t(someday: true, status: TaskStatus.completed)),
           isFalse);
     });
   });
@@ -156,7 +155,11 @@ void main() {
       at(LocalDate(2028, 2, 29)),
       at(LocalDate(2028, 3, 29)),
       at(LocalDate(2028, 3, 30)),
-    ], [true, true, false]);
+    ], [
+      true,
+      true,
+      false
+    ]);
   });
 
   test('fromDb round-trips and rejects unknown', () {

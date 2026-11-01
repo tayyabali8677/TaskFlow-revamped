@@ -100,7 +100,8 @@ abstract final class OccurrenceProjector {
 
     // Overrides for dates the rule does not produce are stale rows (the rule
     // was edited). Ignore them rather than throw.
-    final valid = overrides.where((o) => binding.rule.includes(o.scheduledDate));
+    final valid =
+        overrides.where((o) => binding.rule.includes(o.scheduledDate));
     final schedule = RecurrenceSchedule(
       rule: binding.rule,
       defaultPriority: binding.defaultPriority,

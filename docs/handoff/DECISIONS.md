@@ -249,3 +249,14 @@ corrections, `ImportReadback`).
 | D3 | Publisher and certificate | `CN=TaskFlowDev`; CI mints a throwaway self-signed cert per run (30 days), uploads only the `.cer` | No secret, no private key in the repo. A real cert is an owner action. |
 | T30 | Publisher display name, version, logo | `TaskFlow Dev`, `0.1.0.0`, generated navy tile with copper bar (`apps/taskflow/assets/msix/logo.png`, not a brand asset) | `logo_path` is read by msix only; it is not a Flutter asset. |
 | T30 | Windows runner naming | Executable stays `taskflow.exe`; window title and file metadata say "TaskFlow" | |
+
+## P1-T05 (domain additions)
+
+- Smart views: Today/Upcoming/Anytime leave out tasks flagged `is_someday` (explicit parking) but keep dated `on_hold` tasks, as the old app did; Someday and All include them. Inbox excludes flagged-someday and on-hold tasks. Template host tasks and archived tasks are in no view.
+- Today also matches `scheduled_date == today` (D2). It does not match scheduled < today.
+- A recurrence skip is an override with status `cancelled`; the projector reports it as `isSkipped`. The template task status is never read for occurrences.
+- Overrides whose scheduled date the rule no longer produces are ignored by the projector instead of throwing (rule edits leave stale rows).
+- Reminders on a task without a due time use 09:00 as the base (`ReminderPlanner.defaultTimeMinute`, overridable). Quiet hours shift absolute reminders too. A dismissed reminder is skipped entirely.
+- Notification id = FNV-1a 31-bit of `reminderId|occurrenceDate` (empty date for one-off tasks, so editing a due date keeps the id and only the fire time changes). A 31-bit collision inside one plan is resolved by taking the next free id in fire order.
+- Task numbers: data form `<2 alnum>-<n>` upper-cased (matches `TaskNumberAllocator.prefix`), display `TASK-<n>`; bare legacy integers parse with no prefix.
+- Horizon/cap semantic: fire time must be strictly after now and at most now + horizon (after any quiet-hours shift); earliest `cap` kept.
