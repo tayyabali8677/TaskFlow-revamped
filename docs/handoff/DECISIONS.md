@@ -176,3 +176,60 @@ Code: `packages/tf_import/lib/src/mapping/org_tasks/`; shared vocabulary in
 - **Inactive templates -> `on_hold` host** is implemented: the old app does have
   `RecurringTask.isActive` (toggled in `lib/db/recurring.ts`; the schedule only
   reads active ones), and the rule row is still written.
+
+## P0-T22 (import pipeline: planner, runner, ledger policy, report, archive)
+
+Code: `packages/tf_import/lib/src/pipeline/`; public entry point `ImportPipeline`
+(`preflight`, `dryRun`, `run`). Writer additions in `tf_data` (`ImportWriter`
+corrections, `ImportReadback`).
+
+- **One transaction per run; planning happens inside it.** `run` decodes, maps
+  and archives outside the database, then opens one `db.transaction`, classifies
+  every row against the ledger and the stored rows (so the classification and
+  the writes see the same state), writes in plan order, reconciles from the
+  stored rows, writes the `import_runs` row and commits. Anything else rolls
+  back and the attempt is recorded afterwards in a separate small
+  `import_runs` row (`failed`, `cancelled`; a blocked run is stored as
+  `failed` with `failure.kind = reconciliationBlocked`). Run history is the only
+  thing a rolled-back or no-op run adds to the database.
+- **Per-row classification (plan 2.G).** `create`, `update`, `correct`
+  (superseding row), `unchanged`, `skip` (tombstoned, purged, or parent
+  deleted) and `conflict` (edited in TaskFlow after import, or a row already
+  holds the planned id with no ledger entry). `skip` and `conflict` never write.
+  Tombstoned rows are counted as `skippedDeleted`; they are never revived. A
+  child whose parent was skipped as deleted is skipped as `parentDeleted`.
+- **Money changes (spec 04 section 6.1).** When the source hash of a
+  transaction or transfer changed and a money-bearing field differs, the runner
+  calls `supersedeTransaction` / `supersedeTransfer`: a new row (id
+  `derivedLegacyId('correction', [table, currentTargetId, sourceHash])`,
+  `supersedes_id` = the current row), the original gets `superseded_by_id`
+  and keeps its facts. The ledger then points at the correction, so the next
+  change corrects the correction (a chain). A change only to category or
+  description is an in-place update.
+- **Ledger target id may differ from the planned id** (a tag the user already
+  had, or a correction). The planner builds an id map from the ledger; the
+  runner remaps parent references, and re-derives the `task_tags` id from the
+  tag id it actually got back.
+- **Reconciliation gate.** A blocking account (`mismatch` or `floatDrift`, see
+  T21) stops the commit **only if the run wrote an account, transaction or
+  transfer row**, unless `ownerOverride` is passed (recorded in the report as
+  `overrideApplied`). A re-run that writes no money is never blocked by an old
+  difference, so a user who has since started using finance in TaskFlow is not
+  locked out of importing tasks. Balances are computed from the stored rows the
+  ledger points at plus their supersession chains; rows made in TaskFlow are
+  not part of the old app's number and are excluded.
+- **Report.** `ImportReport` (`reportVersion: 1`) with sorted-key JSON
+  (`toJsonString`), a lossless `fromJson`, and `toSummaryText`. It lists all 49
+  collections (deferred ones with their phase), derived rows, per-table
+  planned / live / imported-live counts, finance lines, habit streak
+  comparison (informational, needs a `today`), warnings (first 1000 plus totals
+  by code), `missingFromSource` (count plus up to 50 ids per collection), gaps,
+  quirks and notes (for example "N attachment rows, 0 bytes recoverable").
+- **Source archive.** `SourceArchive` interface; `DirectorySourceArchive`
+  writes `<sha256>.taskflow.gz` (original bytes, gzip) via a temp file,
+  read-back verification and rename; `InMemorySourceArchive` for tests. The
+  archive is written before the transaction opens and kept even if the import
+  later fails (it is keyed by checksum and harmless).
+- **Progress and cancel.** `ProgressSink` receives `ImportProgress(phase, done,
+  total)`; writing reports every `progressEvery` rows (default 200). `CancelToken`
+  is checked per row and again right before commit.
