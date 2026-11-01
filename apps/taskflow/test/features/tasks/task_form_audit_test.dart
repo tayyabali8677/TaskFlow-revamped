@@ -309,7 +309,8 @@ void main() {
       await h.write(() => h.tasks.delete(task().id));
       await _tapKey(tester, 'task-save');
       await _settle(h, tester);
-      expect(find.text(_saveFailed), findsOneWidget);
+      expect(find.textContaining('deleted elsewhere'), findsOneWidget);
+      expect(find.text(_saveFailed), findsNothing);
       expect(await h.write(() => h.tasks.find(task().id)), isNull);
     });
   });

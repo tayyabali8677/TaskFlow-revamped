@@ -1954,6 +1954,24 @@ abstract class AppLocalizations {
   /// **'The task could not be saved. Your edits are still here.'**
   String get taskFormSaveFailed;
 
+  /// No description provided for @taskFormProjectGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That project no longer exists. Choose another; your edits are still here.'**
+  String get taskFormProjectGone;
+
+  /// No description provided for @taskFormTagGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag you picked no longer exists. Choose again; your edits are still here.'**
+  String get taskFormTagGone;
+
+  /// No description provided for @taskFormTaskDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was deleted elsewhere, so it could not be saved.'**
+  String get taskFormTaskDeleted;
+
   /// No description provided for @taskFormDelete.
   ///
   /// In en, this message translates to:

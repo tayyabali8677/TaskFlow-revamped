@@ -429,7 +429,8 @@ void main() {
       await _save(h, tester);
 
       expect(
-          find.text('The task could not be saved. Your edits are still here.'),
+          find.text(
+              'A tag you picked no longer exists. Choose again; your edits are still here.'),
           findsOneWidget);
       // The form is still open and usable, edits intact.
       expect(find.byKey(const ValueKey('task-title')), findsOneWidget);
@@ -437,6 +438,57 @@ void main() {
       // Nothing half-saved: no task, no reminder.
       expect(await _allTasks(h), isEmpty);
       expect(await h.write(() => h.db.select(h.db.reminders).get()), isEmpty);
+    });
+  });
+
+  group('things deleted elsewhere', () {
+    testWidgets('a project deleted elsewhere keeps the form and says so',
+        (tester) async {
+      late ProjectRow project;
+      final h = await _open(tester, seed: (s) async {
+        project = await s.project('Doomed');
+      });
+      await _type(tester, const ValueKey('task-title'), 'Needs a project');
+      await _tapKey(tester, 'task-project');
+      await tester.tap(find.text('Doomed').last);
+      await tester.pumpAndSettle();
+      await h.write(() => h.projects.delete(project.id));
+
+      await _save(h, tester);
+
+      expect(
+          find.textContaining('That project no longer exists'), findsOneWidget);
+      expect(find.text('Needs a project'), findsOneWidget);
+      expect(await _allTasks(h), isEmpty);
+    });
+
+    testWidgets('a task deleted elsewhere says so, not generic failure',
+        (tester) async {
+      late TaskRow task;
+      late AppHarness h;
+      h = await pumpApp(
+        tester,
+        seed: (s) async => task = await s.task('Old title'),
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showTaskForm(context, taskId: task.id),
+            child: const Text('open form'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open form'));
+      await tester.pumpAndSettle();
+      await h.settle();
+      await tester.pumpAndSettle();
+      await _type(tester, const ValueKey('task-title'), 'Edited');
+      await h.write(() => h.tasks.delete(task.id));
+
+      await _save(h, tester);
+
+      expect(find.textContaining('deleted elsewhere'), findsOneWidget);
+      expect(
+          find.textContaining('could not be saved. Your edits'), findsNothing);
+      expect(find.byKey(const ValueKey('task-title')), findsOneWidget);
     });
   });
 

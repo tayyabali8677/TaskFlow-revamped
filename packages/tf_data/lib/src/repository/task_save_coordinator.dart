@@ -59,6 +59,33 @@ final class TaskConflict implements Exception {
   String toString() => 'TaskConflict(${current.task.id})';
 }
 
+/// The project the draft points at no longer exists (deleted elsewhere while
+/// the form was open). Nothing was written; the caller asks for another.
+final class ProjectUnavailable implements Exception {
+  const ProjectUnavailable(this.projectId);
+
+  final String projectId;
+
+  @override
+  String toString() => 'ProjectUnavailable($projectId)';
+}
+
+/// A tag the draft uses no longer exists. Nothing was written.
+final class TagUnavailable implements Exception {
+  const TagUnavailable(this.tagId);
+
+  final String tagId;
+
+  @override
+  String toString() => 'TagUnavailable($tagId)';
+}
+
+/// The task being saved was deleted elsewhere. A [StateError] so older
+/// callers keep working; nothing was written.
+final class TaskGone extends StateError {
+  TaskGone(String id) : super('Task $id does not exist or is deleted.');
+}
+
 /// One subtask in a draft. A null [id] is a new subtask.
 final class SubtaskDraft {
   const SubtaskDraft({this.id, required this.title, this.done = false});
@@ -203,7 +230,7 @@ final class TaskBundle {
     final tags = tagIds.toList()..sort();
     final rems = [
       for (final r in reminders)
-        '${r.id}/${r.mode.name}/${r.offsetMinutes}/${r.remindDate}/${r.remindMinute}',
+        '${r.id}/${r.mode.name}/${r.offsetMinutes}/${r.remindDate}/${r.remindMinute}/${r.dismissedAt}',
     ]..sort();
     return [task.hlc, subs.join(','), tags.join(','), rems.join(',')].join('|');
   }
@@ -307,6 +334,7 @@ final class TaskSaveCoordinator {
   }) =>
       _db.transaction(() async {
         final title = _check(draft);
+        if (await _tasks.find(id) == null) throw TaskGone(id);
         if (expectedVersion != null) {
           final current = await load(id);
           if (current != null && current.version != expectedVersion) {
@@ -368,6 +396,17 @@ final class TaskSaveCoordinator {
     if (start != null && due != null && due.isBefore(start)) {
       throw ArgumentError.value(due, 'dueDate', 'before the start date');
     }
+    for (final r in draft.reminders) {
+      final offset = r.offsetMinutes;
+      if (offset != null && offset < 0) {
+        throw ArgumentError.value(offset, 'offsetMinutes', 'negative');
+      }
+      if ((r.mode == ReminderMode.atDue || r.mode == ReminderMode.beforeDue) &&
+          draft.dueDate == null) {
+        throw ArgumentError.value(
+            r.mode, 'reminders', 'a due-relative reminder needs a due date');
+      }
+    }
     for (final s in draft.subtasks) {
       if (_clean(s.title).length > TaskDraft.titleMaxLength) {
         throw ArgumentError.value(s.title.length, 'subtask', 'too long');
@@ -381,15 +420,23 @@ final class TaskSaveCoordinator {
   /// Runs inside the save's transaction, so it is undone with it.
   Future<TaskDraft> _resolvePending(TaskDraft draft) async {
     var projectId = draft.projectId;
+    var created = false;
     for (final pending in draft.pendingProjects) {
       if (pending.tempId != projectId) continue;
       projectId = (await _projects.create(name: pending.name.trim())).id;
+      created = true;
+    }
+    if (!created &&
+        projectId != null &&
+        await _projects.find(projectId) == null) {
+      throw ProjectUnavailable(projectId);
     }
     final pendingTags = {for (final t in draft.pendingTags) t.tempId: t};
     final tagIds = <String>{};
     for (final id in draft.tagIds) {
       final pending = pendingTags[id];
       if (pending == null) {
+        if (await _tags.find(id) == null) throw TagUnavailable(id);
         tagIds.add(id);
         continue;
       }

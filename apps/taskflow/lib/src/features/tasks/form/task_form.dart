@@ -170,6 +170,7 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
     final l10n = context.l10n;
     TaskBundle? saved;
     TaskConflict? conflict;
+    String? unavailable;
     final ok = await runWrite(
       context,
       ref,
@@ -188,10 +189,27 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
         } on TaskConflict catch (found) {
           // Not a failure: the task moved on. Handled below, with a choice.
           conflict = found;
+        } on ProjectUnavailable {
+          unavailable = l10n.taskFormProjectGone;
+        } on TagUnavailable {
+          unavailable = l10n.taskFormTagGone;
+        } on TaskGone {
+          unavailable = l10n.taskFormTaskDeleted;
         }
       },
     );
     if (!ok || !mounted) return false;
+    if (unavailable != null) {
+      // Not a crash: something the draft points at is gone. The form stays
+      // open and intact so the user can choose again.
+      c.saveFailed();
+      TfOverlayScope.maybeOf(context)?.showToast(TfToastData(
+        message: unavailable!,
+        dismissLabel: l10n.commonDismiss,
+        kind: TfToastKind.error,
+      ));
+      return false;
+    }
     if (conflict != null) {
       c.saveFailed();
       return _resolveConflict(conflict!, close: close);

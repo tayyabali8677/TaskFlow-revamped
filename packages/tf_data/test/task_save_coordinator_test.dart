@@ -199,7 +199,7 @@ void main() {
           tagIds: {'dead-tag'},
         ),
       ),
-      throwsA(isA<ArgumentError>()),
+      throwsA(isA<TagUnavailable>()),
     );
     final after = (await coordinator.load(created.task.id))!;
     expect(after.task.title, 'Original');
@@ -633,6 +633,110 @@ void main() {
         const TaskDraft(title: 'first line\r\n\nsecond\tline'),
       );
       expect(multi.task.title, 'first line second line');
+    });
+  });
+
+  group('audit follow-ups', () {
+    Future<void> refusedWith(TaskDraft draft, Matcher matcher) async {
+      final before = await snapshot();
+      await expectLater(coordinator.create(draft), throwsA(matcher));
+      expect(await snapshot(), before);
+    }
+
+    test('a due-relative reminder without a due date is refused', () async {
+      await refusedWith(
+        const TaskDraft(
+          title: 'T',
+          reminders: [ReminderDraft(mode: ReminderMode.atDue)],
+        ),
+        isA<ArgumentError>(),
+      );
+      await refusedWith(
+        const TaskDraft(
+          title: 'T',
+          reminders: [
+            ReminderDraft(mode: ReminderMode.beforeDue, offsetMinutes: 30),
+          ],
+        ),
+        isA<ArgumentError>(),
+      );
+    });
+
+    test('a negative reminder offset is refused', () async {
+      await refusedWith(
+        TaskDraft(
+          title: 'T',
+          dueDate: LocalDate(2026, 11, 5),
+          reminders: const [
+            ReminderDraft(mode: ReminderMode.beforeDue, offsetMinutes: -5),
+          ],
+        ),
+        isA<ArgumentError>(),
+      );
+    });
+
+    test('a project deleted elsewhere is ProjectUnavailable, nothing written',
+        () async {
+      final project = await projects.create(name: 'Gone');
+      await projects.delete(project.id);
+      await refusedWith(
+        TaskDraft(title: 'T', projectId: project.id),
+        isA<ProjectUnavailable>(),
+      );
+    });
+
+    test('a project that never existed is ProjectUnavailable on update',
+        () async {
+      final created = await coordinator.create(const TaskDraft(title: 'T'));
+      final before = await snapshot();
+      await expectLater(
+        coordinator.update(
+          created.task.id,
+          const TaskDraft(title: 'T', projectId: 'nope'),
+        ),
+        throwsA(isA<ProjectUnavailable>()),
+      );
+      expect(await snapshot(), before);
+    });
+
+    test('a tag deleted elsewhere is TagUnavailable, nothing written',
+        () async {
+      final tag = await tags.create(name: 'doomed');
+      await tags.delete(tag.id);
+      await refusedWith(
+        TaskDraft(title: 'T', tagIds: {tag.id}),
+        isA<TagUnavailable>(),
+      );
+    });
+
+    test('update of a deleted task throws TaskGone (a StateError)', () async {
+      final created = await coordinator.create(const TaskDraft(title: 'T'));
+      await tasks.delete(created.task.id);
+      await expectLater(
+        coordinator.update(created.task.id, const TaskDraft(title: 'U')),
+        throwsA(isA<TaskGone>()),
+      );
+    });
+
+    test('dismissing a reminder elsewhere changes the bundle version',
+        () async {
+      final created = await coordinator.create(TaskDraft(
+        title: 'T',
+        dueDate: LocalDate(2026, 11, 5),
+        reminders: const [ReminderDraft(mode: ReminderMode.atDue)],
+      ));
+      final opened = (await coordinator.load(created.task.id))!;
+      await reminders.markDismissed(opened.reminders.single.id);
+      final now = (await coordinator.load(created.task.id))!;
+      expect(now.version, isNot(opened.version));
+      await expectLater(
+        coordinator.update(
+          created.task.id,
+          opened.toDraft(),
+          expectedVersion: opened.version,
+        ),
+        throwsA(isA<TaskConflict>()),
+      );
     });
   });
 }

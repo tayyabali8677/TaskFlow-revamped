@@ -1206,6 +1206,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The task could not be saved. Your edits are still here.';
 
   @override
+  String get taskFormProjectGone =>
+      'That project no longer exists. Choose another; your edits are still here.';
+
+  @override
+  String get taskFormTagGone =>
+      'A tag you picked no longer exists. Choose again; your edits are still here.';
+
+  @override
+  String get taskFormTaskDeleted =>
+      'This task was deleted elsewhere, so it could not be saved.';
+
+  @override
   String get taskFormDelete => 'Delete task';
 
   @override
