@@ -75,7 +75,7 @@ final class DependencyEdge {
       '${cascadesTombstone ? '' : ' (restrict)'}';
 }
 
-/// Every table in schema v1, with its class.
+/// Every table in the current schema, with its class.
 ///
 /// A table missing from this list fails `table_registry_test.dart`, which
 /// compares it against the tables Drift actually generated.
@@ -84,6 +84,9 @@ const List<TableSpec> schemaTables = [
   // its children may cascade physically.
   TableSpec('device', SyncClass.localOnly),
   TableSpec('device_preferences', SyncClass.localOnly),
+  // Schema v2: what this install did with a legacy export. See tables.dart.
+  TableSpec('import_runs', SyncClass.localOnly),
+  TableSpec('import_records', SyncClass.localOnly),
 
   // Class 1: mutable records, resolved per field.
   TableSpec('areas', SyncClass.fieldLevelLww),

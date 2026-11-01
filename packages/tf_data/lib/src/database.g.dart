@@ -9774,6 +9774,941 @@ class TransfersCompanion extends UpdateCompanion<TransferRow> {
   }
 }
 
+class $ImportRunsTable extends ImportRuns
+    with TableInfo<$ImportRunsTable, ImportRunRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImportRunsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _startedAtMeta =
+      const VerificationMeta('startedAt');
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+      'started_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _finishedAtMeta =
+      const VerificationMeta('finishedAt');
+  @override
+  late final GeneratedColumn<int> finishedAt = GeneratedColumn<int>(
+      'finished_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _sourceSha256Meta =
+      const VerificationMeta('sourceSha256');
+  @override
+  late final GeneratedColumn<String> sourceSha256 = GeneratedColumn<String>(
+      'source_sha256', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _sourceExportedAtMeta =
+      const VerificationMeta('sourceExportedAt');
+  @override
+  late final GeneratedColumn<String> sourceExportedAt = GeneratedColumn<String>(
+      'source_exported_at', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _sourceVersionMeta =
+      const VerificationMeta('sourceVersion');
+  @override
+  late final GeneratedColumn<int> sourceVersion = GeneratedColumn<int>(
+      'source_version', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _mappingVersionMeta =
+      const VerificationMeta('mappingVersion');
+  @override
+  late final GeneratedColumn<int> mappingVersion = GeneratedColumn<int>(
+      'mapping_version', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _reportJsonMeta =
+      const VerificationMeta('reportJson');
+  @override
+  late final GeneratedColumn<String> reportJson = GeneratedColumn<String>(
+      'report_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        startedAt,
+        finishedAt,
+        sourceSha256,
+        sourceExportedAt,
+        sourceVersion,
+        mappingVersion,
+        status,
+        reportJson
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_runs';
+  @override
+  VerificationContext validateIntegrity(Insertable<ImportRunRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(_startedAtMeta,
+          startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta));
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('finished_at')) {
+      context.handle(
+          _finishedAtMeta,
+          finishedAt.isAcceptableOrUnknown(
+              data['finished_at']!, _finishedAtMeta));
+    }
+    if (data.containsKey('source_sha256')) {
+      context.handle(
+          _sourceSha256Meta,
+          sourceSha256.isAcceptableOrUnknown(
+              data['source_sha256']!, _sourceSha256Meta));
+    } else if (isInserting) {
+      context.missing(_sourceSha256Meta);
+    }
+    if (data.containsKey('source_exported_at')) {
+      context.handle(
+          _sourceExportedAtMeta,
+          sourceExportedAt.isAcceptableOrUnknown(
+              data['source_exported_at']!, _sourceExportedAtMeta));
+    }
+    if (data.containsKey('source_version')) {
+      context.handle(
+          _sourceVersionMeta,
+          sourceVersion.isAcceptableOrUnknown(
+              data['source_version']!, _sourceVersionMeta));
+    }
+    if (data.containsKey('mapping_version')) {
+      context.handle(
+          _mappingVersionMeta,
+          mappingVersion.isAcceptableOrUnknown(
+              data['mapping_version']!, _mappingVersionMeta));
+    } else if (isInserting) {
+      context.missing(_mappingVersionMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('report_json')) {
+      context.handle(
+          _reportJsonMeta,
+          reportJson.isAcceptableOrUnknown(
+              data['report_json']!, _reportJsonMeta));
+    } else if (isInserting) {
+      context.missing(_reportJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportRunRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportRunRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      startedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}started_at'])!,
+      finishedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}finished_at']),
+      sourceSha256: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}source_sha256'])!,
+      sourceExportedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}source_exported_at']),
+      sourceVersion: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}source_version']),
+      mappingVersion: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}mapping_version'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      reportJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}report_json'])!,
+    );
+  }
+
+  @override
+  $ImportRunsTable createAlias(String alias) {
+    return $ImportRunsTable(attachedDatabase, alias);
+  }
+}
+
+class ImportRunRow extends DataClass implements Insertable<ImportRunRow> {
+  final String id;
+
+  /// Wall-clock millis. Display and ordering of runs only.
+  final int startedAt;
+  final int? finishedAt;
+
+  /// Hex sha256 of the ORIGINAL file bytes (before gunzip).
+  final String sourceSha256;
+
+  /// The export's own `exportedAt`, verbatim, as the old app wrote it.
+  final String? sourceExportedAt;
+  final int? sourceVersion;
+
+  /// The mapping rules that produced this run's rows. Bumped whenever a rule
+  /// changes the output for existing input.
+  final int mappingVersion;
+
+  /// `completed`, `failed` or `cancelled`.
+  final String status;
+
+  /// The full machine-readable report (`reportVersion` 1), as JSON text.
+  final String reportJson;
+  const ImportRunRow(
+      {required this.id,
+      required this.startedAt,
+      this.finishedAt,
+      required this.sourceSha256,
+      this.sourceExportedAt,
+      this.sourceVersion,
+      required this.mappingVersion,
+      required this.status,
+      required this.reportJson});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['started_at'] = Variable<int>(startedAt);
+    if (!nullToAbsent || finishedAt != null) {
+      map['finished_at'] = Variable<int>(finishedAt);
+    }
+    map['source_sha256'] = Variable<String>(sourceSha256);
+    if (!nullToAbsent || sourceExportedAt != null) {
+      map['source_exported_at'] = Variable<String>(sourceExportedAt);
+    }
+    if (!nullToAbsent || sourceVersion != null) {
+      map['source_version'] = Variable<int>(sourceVersion);
+    }
+    map['mapping_version'] = Variable<int>(mappingVersion);
+    map['status'] = Variable<String>(status);
+    map['report_json'] = Variable<String>(reportJson);
+    return map;
+  }
+
+  ImportRunsCompanion toCompanion(bool nullToAbsent) {
+    return ImportRunsCompanion(
+      id: Value(id),
+      startedAt: Value(startedAt),
+      finishedAt: finishedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(finishedAt),
+      sourceSha256: Value(sourceSha256),
+      sourceExportedAt: sourceExportedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceExportedAt),
+      sourceVersion: sourceVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceVersion),
+      mappingVersion: Value(mappingVersion),
+      status: Value(status),
+      reportJson: Value(reportJson),
+    );
+  }
+
+  factory ImportRunRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportRunRow(
+      id: serializer.fromJson<String>(json['id']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      finishedAt: serializer.fromJson<int?>(json['finishedAt']),
+      sourceSha256: serializer.fromJson<String>(json['sourceSha256']),
+      sourceExportedAt: serializer.fromJson<String?>(json['sourceExportedAt']),
+      sourceVersion: serializer.fromJson<int?>(json['sourceVersion']),
+      mappingVersion: serializer.fromJson<int>(json['mappingVersion']),
+      status: serializer.fromJson<String>(json['status']),
+      reportJson: serializer.fromJson<String>(json['reportJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'finishedAt': serializer.toJson<int?>(finishedAt),
+      'sourceSha256': serializer.toJson<String>(sourceSha256),
+      'sourceExportedAt': serializer.toJson<String?>(sourceExportedAt),
+      'sourceVersion': serializer.toJson<int?>(sourceVersion),
+      'mappingVersion': serializer.toJson<int>(mappingVersion),
+      'status': serializer.toJson<String>(status),
+      'reportJson': serializer.toJson<String>(reportJson),
+    };
+  }
+
+  ImportRunRow copyWith(
+          {String? id,
+          int? startedAt,
+          Value<int?> finishedAt = const Value.absent(),
+          String? sourceSha256,
+          Value<String?> sourceExportedAt = const Value.absent(),
+          Value<int?> sourceVersion = const Value.absent(),
+          int? mappingVersion,
+          String? status,
+          String? reportJson}) =>
+      ImportRunRow(
+        id: id ?? this.id,
+        startedAt: startedAt ?? this.startedAt,
+        finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
+        sourceSha256: sourceSha256 ?? this.sourceSha256,
+        sourceExportedAt: sourceExportedAt.present
+            ? sourceExportedAt.value
+            : this.sourceExportedAt,
+        sourceVersion:
+            sourceVersion.present ? sourceVersion.value : this.sourceVersion,
+        mappingVersion: mappingVersion ?? this.mappingVersion,
+        status: status ?? this.status,
+        reportJson: reportJson ?? this.reportJson,
+      );
+  ImportRunRow copyWithCompanion(ImportRunsCompanion data) {
+    return ImportRunRow(
+      id: data.id.present ? data.id.value : this.id,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      finishedAt:
+          data.finishedAt.present ? data.finishedAt.value : this.finishedAt,
+      sourceSha256: data.sourceSha256.present
+          ? data.sourceSha256.value
+          : this.sourceSha256,
+      sourceExportedAt: data.sourceExportedAt.present
+          ? data.sourceExportedAt.value
+          : this.sourceExportedAt,
+      sourceVersion: data.sourceVersion.present
+          ? data.sourceVersion.value
+          : this.sourceVersion,
+      mappingVersion: data.mappingVersion.present
+          ? data.mappingVersion.value
+          : this.mappingVersion,
+      status: data.status.present ? data.status.value : this.status,
+      reportJson:
+          data.reportJson.present ? data.reportJson.value : this.reportJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportRunRow(')
+          ..write('id: $id, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('sourceSha256: $sourceSha256, ')
+          ..write('sourceExportedAt: $sourceExportedAt, ')
+          ..write('sourceVersion: $sourceVersion, ')
+          ..write('mappingVersion: $mappingVersion, ')
+          ..write('status: $status, ')
+          ..write('reportJson: $reportJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, startedAt, finishedAt, sourceSha256,
+      sourceExportedAt, sourceVersion, mappingVersion, status, reportJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportRunRow &&
+          other.id == this.id &&
+          other.startedAt == this.startedAt &&
+          other.finishedAt == this.finishedAt &&
+          other.sourceSha256 == this.sourceSha256 &&
+          other.sourceExportedAt == this.sourceExportedAt &&
+          other.sourceVersion == this.sourceVersion &&
+          other.mappingVersion == this.mappingVersion &&
+          other.status == this.status &&
+          other.reportJson == this.reportJson);
+}
+
+class ImportRunsCompanion extends UpdateCompanion<ImportRunRow> {
+  final Value<String> id;
+  final Value<int> startedAt;
+  final Value<int?> finishedAt;
+  final Value<String> sourceSha256;
+  final Value<String?> sourceExportedAt;
+  final Value<int?> sourceVersion;
+  final Value<int> mappingVersion;
+  final Value<String> status;
+  final Value<String> reportJson;
+  final Value<int> rowid;
+  const ImportRunsCompanion({
+    this.id = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.sourceSha256 = const Value.absent(),
+    this.sourceExportedAt = const Value.absent(),
+    this.sourceVersion = const Value.absent(),
+    this.mappingVersion = const Value.absent(),
+    this.status = const Value.absent(),
+    this.reportJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ImportRunsCompanion.insert({
+    required String id,
+    required int startedAt,
+    this.finishedAt = const Value.absent(),
+    required String sourceSha256,
+    this.sourceExportedAt = const Value.absent(),
+    this.sourceVersion = const Value.absent(),
+    required int mappingVersion,
+    required String status,
+    required String reportJson,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        startedAt = Value(startedAt),
+        sourceSha256 = Value(sourceSha256),
+        mappingVersion = Value(mappingVersion),
+        status = Value(status),
+        reportJson = Value(reportJson);
+  static Insertable<ImportRunRow> custom({
+    Expression<String>? id,
+    Expression<int>? startedAt,
+    Expression<int>? finishedAt,
+    Expression<String>? sourceSha256,
+    Expression<String>? sourceExportedAt,
+    Expression<int>? sourceVersion,
+    Expression<int>? mappingVersion,
+    Expression<String>? status,
+    Expression<String>? reportJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (startedAt != null) 'started_at': startedAt,
+      if (finishedAt != null) 'finished_at': finishedAt,
+      if (sourceSha256 != null) 'source_sha256': sourceSha256,
+      if (sourceExportedAt != null) 'source_exported_at': sourceExportedAt,
+      if (sourceVersion != null) 'source_version': sourceVersion,
+      if (mappingVersion != null) 'mapping_version': mappingVersion,
+      if (status != null) 'status': status,
+      if (reportJson != null) 'report_json': reportJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ImportRunsCompanion copyWith(
+      {Value<String>? id,
+      Value<int>? startedAt,
+      Value<int?>? finishedAt,
+      Value<String>? sourceSha256,
+      Value<String?>? sourceExportedAt,
+      Value<int?>? sourceVersion,
+      Value<int>? mappingVersion,
+      Value<String>? status,
+      Value<String>? reportJson,
+      Value<int>? rowid}) {
+    return ImportRunsCompanion(
+      id: id ?? this.id,
+      startedAt: startedAt ?? this.startedAt,
+      finishedAt: finishedAt ?? this.finishedAt,
+      sourceSha256: sourceSha256 ?? this.sourceSha256,
+      sourceExportedAt: sourceExportedAt ?? this.sourceExportedAt,
+      sourceVersion: sourceVersion ?? this.sourceVersion,
+      mappingVersion: mappingVersion ?? this.mappingVersion,
+      status: status ?? this.status,
+      reportJson: reportJson ?? this.reportJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (finishedAt.present) {
+      map['finished_at'] = Variable<int>(finishedAt.value);
+    }
+    if (sourceSha256.present) {
+      map['source_sha256'] = Variable<String>(sourceSha256.value);
+    }
+    if (sourceExportedAt.present) {
+      map['source_exported_at'] = Variable<String>(sourceExportedAt.value);
+    }
+    if (sourceVersion.present) {
+      map['source_version'] = Variable<int>(sourceVersion.value);
+    }
+    if (mappingVersion.present) {
+      map['mapping_version'] = Variable<int>(mappingVersion.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (reportJson.present) {
+      map['report_json'] = Variable<String>(reportJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportRunsCompanion(')
+          ..write('id: $id, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('sourceSha256: $sourceSha256, ')
+          ..write('sourceExportedAt: $sourceExportedAt, ')
+          ..write('sourceVersion: $sourceVersion, ')
+          ..write('mappingVersion: $mappingVersion, ')
+          ..write('status: $status, ')
+          ..write('reportJson: $reportJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ImportRecordsTable extends ImportRecords
+    with TableInfo<$ImportRecordsTable, ImportRecordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImportRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _legacyCollectionMeta =
+      const VerificationMeta('legacyCollection');
+  @override
+  late final GeneratedColumn<String> legacyCollection = GeneratedColumn<String>(
+      'legacy_collection', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _legacyIdMeta =
+      const VerificationMeta('legacyId');
+  @override
+  late final GeneratedColumn<String> legacyId = GeneratedColumn<String>(
+      'legacy_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _targetTableMeta =
+      const VerificationMeta('targetTable');
+  @override
+  late final GeneratedColumn<String> targetTable = GeneratedColumn<String>(
+      'target_table', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _targetIdMeta =
+      const VerificationMeta('targetId');
+  @override
+  late final GeneratedColumn<String> targetId = GeneratedColumn<String>(
+      'target_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _contentHashMeta =
+      const VerificationMeta('contentHash');
+  @override
+  late final GeneratedColumn<String> contentHash = GeneratedColumn<String>(
+      'content_hash', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _targetHlcMeta =
+      const VerificationMeta('targetHlc');
+  @override
+  late final GeneratedColumn<String> targetHlc = GeneratedColumn<String>(
+      'target_hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _runIdMeta = const VerificationMeta('runId');
+  @override
+  late final GeneratedColumn<String> runId = GeneratedColumn<String>(
+      'run_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        legacyCollection,
+        legacyId,
+        targetTable,
+        targetId,
+        contentHash,
+        targetHlc,
+        runId
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_records';
+  @override
+  VerificationContext validateIntegrity(Insertable<ImportRecordRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('legacy_collection')) {
+      context.handle(
+          _legacyCollectionMeta,
+          legacyCollection.isAcceptableOrUnknown(
+              data['legacy_collection']!, _legacyCollectionMeta));
+    } else if (isInserting) {
+      context.missing(_legacyCollectionMeta);
+    }
+    if (data.containsKey('legacy_id')) {
+      context.handle(_legacyIdMeta,
+          legacyId.isAcceptableOrUnknown(data['legacy_id']!, _legacyIdMeta));
+    } else if (isInserting) {
+      context.missing(_legacyIdMeta);
+    }
+    if (data.containsKey('target_table')) {
+      context.handle(
+          _targetTableMeta,
+          targetTable.isAcceptableOrUnknown(
+              data['target_table']!, _targetTableMeta));
+    } else if (isInserting) {
+      context.missing(_targetTableMeta);
+    }
+    if (data.containsKey('target_id')) {
+      context.handle(_targetIdMeta,
+          targetId.isAcceptableOrUnknown(data['target_id']!, _targetIdMeta));
+    } else if (isInserting) {
+      context.missing(_targetIdMeta);
+    }
+    if (data.containsKey('content_hash')) {
+      context.handle(
+          _contentHashMeta,
+          contentHash.isAcceptableOrUnknown(
+              data['content_hash']!, _contentHashMeta));
+    } else if (isInserting) {
+      context.missing(_contentHashMeta);
+    }
+    if (data.containsKey('target_hlc')) {
+      context.handle(_targetHlcMeta,
+          targetHlc.isAcceptableOrUnknown(data['target_hlc']!, _targetHlcMeta));
+    } else if (isInserting) {
+      context.missing(_targetHlcMeta);
+    }
+    if (data.containsKey('run_id')) {
+      context.handle(
+          _runIdMeta, runId.isAcceptableOrUnknown(data['run_id']!, _runIdMeta));
+    } else if (isInserting) {
+      context.missing(_runIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {legacyCollection, legacyId};
+  @override
+  ImportRecordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportRecordRow(
+      legacyCollection: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}legacy_collection'])!,
+      legacyId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}legacy_id'])!,
+      targetTable: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}target_table'])!,
+      targetId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}target_id'])!,
+      contentHash: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}content_hash'])!,
+      targetHlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}target_hlc'])!,
+      runId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}run_id'])!,
+    );
+  }
+
+  @override
+  $ImportRecordsTable createAlias(String alias) {
+    return $ImportRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class ImportRecordRow extends DataClass implements Insertable<ImportRecordRow> {
+  /// The `AppData` collection key, e.g. `tasks`, or a derived kind such as
+  /// `tags` for rows the legacy data only implies.
+  final String legacyCollection;
+
+  /// The legacy row id (or derived natural key), verbatim.
+  final String legacyId;
+
+  /// The destination table name.
+  final String targetTable;
+
+  /// The destination primary key.
+  final String targetId;
+
+  /// sha256 of the canonical JSON of the SOURCE record. Equal hash means the
+  /// source did not change since the last run.
+  final String contentHash;
+
+  /// The `hlc` the importer stamped on the target row. If the target's `hlc`
+  /// differs, the row was edited in Flutter since and must not be overwritten.
+  final String targetHlc;
+
+  /// The run that last wrote or confirmed this row.
+  final String runId;
+  const ImportRecordRow(
+      {required this.legacyCollection,
+      required this.legacyId,
+      required this.targetTable,
+      required this.targetId,
+      required this.contentHash,
+      required this.targetHlc,
+      required this.runId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['legacy_collection'] = Variable<String>(legacyCollection);
+    map['legacy_id'] = Variable<String>(legacyId);
+    map['target_table'] = Variable<String>(targetTable);
+    map['target_id'] = Variable<String>(targetId);
+    map['content_hash'] = Variable<String>(contentHash);
+    map['target_hlc'] = Variable<String>(targetHlc);
+    map['run_id'] = Variable<String>(runId);
+    return map;
+  }
+
+  ImportRecordsCompanion toCompanion(bool nullToAbsent) {
+    return ImportRecordsCompanion(
+      legacyCollection: Value(legacyCollection),
+      legacyId: Value(legacyId),
+      targetTable: Value(targetTable),
+      targetId: Value(targetId),
+      contentHash: Value(contentHash),
+      targetHlc: Value(targetHlc),
+      runId: Value(runId),
+    );
+  }
+
+  factory ImportRecordRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportRecordRow(
+      legacyCollection: serializer.fromJson<String>(json['legacyCollection']),
+      legacyId: serializer.fromJson<String>(json['legacyId']),
+      targetTable: serializer.fromJson<String>(json['targetTable']),
+      targetId: serializer.fromJson<String>(json['targetId']),
+      contentHash: serializer.fromJson<String>(json['contentHash']),
+      targetHlc: serializer.fromJson<String>(json['targetHlc']),
+      runId: serializer.fromJson<String>(json['runId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'legacyCollection': serializer.toJson<String>(legacyCollection),
+      'legacyId': serializer.toJson<String>(legacyId),
+      'targetTable': serializer.toJson<String>(targetTable),
+      'targetId': serializer.toJson<String>(targetId),
+      'contentHash': serializer.toJson<String>(contentHash),
+      'targetHlc': serializer.toJson<String>(targetHlc),
+      'runId': serializer.toJson<String>(runId),
+    };
+  }
+
+  ImportRecordRow copyWith(
+          {String? legacyCollection,
+          String? legacyId,
+          String? targetTable,
+          String? targetId,
+          String? contentHash,
+          String? targetHlc,
+          String? runId}) =>
+      ImportRecordRow(
+        legacyCollection: legacyCollection ?? this.legacyCollection,
+        legacyId: legacyId ?? this.legacyId,
+        targetTable: targetTable ?? this.targetTable,
+        targetId: targetId ?? this.targetId,
+        contentHash: contentHash ?? this.contentHash,
+        targetHlc: targetHlc ?? this.targetHlc,
+        runId: runId ?? this.runId,
+      );
+  ImportRecordRow copyWithCompanion(ImportRecordsCompanion data) {
+    return ImportRecordRow(
+      legacyCollection: data.legacyCollection.present
+          ? data.legacyCollection.value
+          : this.legacyCollection,
+      legacyId: data.legacyId.present ? data.legacyId.value : this.legacyId,
+      targetTable:
+          data.targetTable.present ? data.targetTable.value : this.targetTable,
+      targetId: data.targetId.present ? data.targetId.value : this.targetId,
+      contentHash:
+          data.contentHash.present ? data.contentHash.value : this.contentHash,
+      targetHlc: data.targetHlc.present ? data.targetHlc.value : this.targetHlc,
+      runId: data.runId.present ? data.runId.value : this.runId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportRecordRow(')
+          ..write('legacyCollection: $legacyCollection, ')
+          ..write('legacyId: $legacyId, ')
+          ..write('targetTable: $targetTable, ')
+          ..write('targetId: $targetId, ')
+          ..write('contentHash: $contentHash, ')
+          ..write('targetHlc: $targetHlc, ')
+          ..write('runId: $runId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(legacyCollection, legacyId, targetTable,
+      targetId, contentHash, targetHlc, runId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportRecordRow &&
+          other.legacyCollection == this.legacyCollection &&
+          other.legacyId == this.legacyId &&
+          other.targetTable == this.targetTable &&
+          other.targetId == this.targetId &&
+          other.contentHash == this.contentHash &&
+          other.targetHlc == this.targetHlc &&
+          other.runId == this.runId);
+}
+
+class ImportRecordsCompanion extends UpdateCompanion<ImportRecordRow> {
+  final Value<String> legacyCollection;
+  final Value<String> legacyId;
+  final Value<String> targetTable;
+  final Value<String> targetId;
+  final Value<String> contentHash;
+  final Value<String> targetHlc;
+  final Value<String> runId;
+  final Value<int> rowid;
+  const ImportRecordsCompanion({
+    this.legacyCollection = const Value.absent(),
+    this.legacyId = const Value.absent(),
+    this.targetTable = const Value.absent(),
+    this.targetId = const Value.absent(),
+    this.contentHash = const Value.absent(),
+    this.targetHlc = const Value.absent(),
+    this.runId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ImportRecordsCompanion.insert({
+    required String legacyCollection,
+    required String legacyId,
+    required String targetTable,
+    required String targetId,
+    required String contentHash,
+    required String targetHlc,
+    required String runId,
+    this.rowid = const Value.absent(),
+  })  : legacyCollection = Value(legacyCollection),
+        legacyId = Value(legacyId),
+        targetTable = Value(targetTable),
+        targetId = Value(targetId),
+        contentHash = Value(contentHash),
+        targetHlc = Value(targetHlc),
+        runId = Value(runId);
+  static Insertable<ImportRecordRow> custom({
+    Expression<String>? legacyCollection,
+    Expression<String>? legacyId,
+    Expression<String>? targetTable,
+    Expression<String>? targetId,
+    Expression<String>? contentHash,
+    Expression<String>? targetHlc,
+    Expression<String>? runId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (legacyCollection != null) 'legacy_collection': legacyCollection,
+      if (legacyId != null) 'legacy_id': legacyId,
+      if (targetTable != null) 'target_table': targetTable,
+      if (targetId != null) 'target_id': targetId,
+      if (contentHash != null) 'content_hash': contentHash,
+      if (targetHlc != null) 'target_hlc': targetHlc,
+      if (runId != null) 'run_id': runId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ImportRecordsCompanion copyWith(
+      {Value<String>? legacyCollection,
+      Value<String>? legacyId,
+      Value<String>? targetTable,
+      Value<String>? targetId,
+      Value<String>? contentHash,
+      Value<String>? targetHlc,
+      Value<String>? runId,
+      Value<int>? rowid}) {
+    return ImportRecordsCompanion(
+      legacyCollection: legacyCollection ?? this.legacyCollection,
+      legacyId: legacyId ?? this.legacyId,
+      targetTable: targetTable ?? this.targetTable,
+      targetId: targetId ?? this.targetId,
+      contentHash: contentHash ?? this.contentHash,
+      targetHlc: targetHlc ?? this.targetHlc,
+      runId: runId ?? this.runId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (legacyCollection.present) {
+      map['legacy_collection'] = Variable<String>(legacyCollection.value);
+    }
+    if (legacyId.present) {
+      map['legacy_id'] = Variable<String>(legacyId.value);
+    }
+    if (targetTable.present) {
+      map['target_table'] = Variable<String>(targetTable.value);
+    }
+    if (targetId.present) {
+      map['target_id'] = Variable<String>(targetId.value);
+    }
+    if (contentHash.present) {
+      map['content_hash'] = Variable<String>(contentHash.value);
+    }
+    if (targetHlc.present) {
+      map['target_hlc'] = Variable<String>(targetHlc.value);
+    }
+    if (runId.present) {
+      map['run_id'] = Variable<String>(runId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportRecordsCompanion(')
+          ..write('legacyCollection: $legacyCollection, ')
+          ..write('legacyId: $legacyId, ')
+          ..write('targetTable: $targetTable, ')
+          ..write('targetId: $targetId, ')
+          ..write('contentHash: $contentHash, ')
+          ..write('targetHlc: $targetHlc, ')
+          ..write('runId: $runId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$TaskFlowDatabase extends GeneratedDatabase {
   _$TaskFlowDatabase(QueryExecutor e) : super(e);
   late final $DeviceTable device = $DeviceTable(this);
@@ -9798,6 +10733,8 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
       $FinanceCategoriesTable(this);
   late final $TransactionsTable transactions = $TransactionsTable(this);
   late final $TransfersTable transfers = $TransfersTable(this);
+  late final $ImportRunsTable importRuns = $ImportRunsTable(this);
+  late final $ImportRecordsTable importRecords = $ImportRecordsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -9819,7 +10756,9 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
         accounts,
         financeCategories,
         transactions,
-        transfers
+        transfers,
+        importRuns,
+        importRecords
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(

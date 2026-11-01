@@ -75,6 +75,84 @@ class DevicePreferences extends Table {
   List<String> get customConstraints => ['UNIQUE (device_id, preference_key)'];
 }
 
+// ─── Import ledger (schema v2) ────────────────────────────────────────────
+//
+// Local-only: these describe what THIS install did with a legacy export, so
+// they never leave it. No tracking columns, no tombstone. The ledger is how a
+// re-import tells "unchanged" from "changed in the source" from "edited here
+// since" (P0 plan 2.G), and the target ids it records are deterministic, so two
+// devices importing the same file end up with identical rows regardless.
+//
+// Deliberately no foreign keys: the ledger refers to rows by (table, id) text
+// across many tables, and must outlive a tombstoned or purged target so a
+// re-import can report "absent from this export" or revive instead of
+// duplicating.
+
+/// One execution of the importer.
+@DataClassName('ImportRunRow')
+class ImportRuns extends Table {
+  TextColumn get id => text().customConstraint('NOT NULL COLLATE BINARY')();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  /// Wall-clock millis. Display and ordering of runs only.
+  IntColumn get startedAt => integer()();
+  IntColumn get finishedAt => integer().nullable()();
+
+  /// Hex sha256 of the ORIGINAL file bytes (before gunzip).
+  TextColumn get sourceSha256 => text()();
+
+  /// The export's own `exportedAt`, verbatim, as the old app wrote it.
+  TextColumn get sourceExportedAt => text().nullable()();
+  IntColumn get sourceVersion => integer().nullable()();
+
+  /// The mapping rules that produced this run's rows. Bumped whenever a rule
+  /// changes the output for existing input.
+  IntColumn get mappingVersion => integer()();
+
+  /// `completed`, `failed` or `cancelled`.
+  TextColumn get status => text()();
+
+  /// The full machine-readable report (`reportVersion` 1), as JSON text.
+  TextColumn get reportJson => text()();
+}
+
+/// Source -> target record of every legacy row the importer has written.
+@DataClassName('ImportRecordRow')
+class ImportRecords extends Table {
+  /// The `AppData` collection key, e.g. `tasks`, or a derived kind such as
+  /// `tags` for rows the legacy data only implies.
+  TextColumn get legacyCollection =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
+
+  /// The legacy row id (or derived natural key), verbatim.
+  TextColumn get legacyId =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
+
+  @override
+  Set<Column<Object>> get primaryKey => {legacyCollection, legacyId};
+
+  /// The destination table name.
+  TextColumn get targetTable => text()();
+
+  /// The destination primary key.
+  TextColumn get targetId =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
+
+  /// sha256 of the canonical JSON of the SOURCE record. Equal hash means the
+  /// source did not change since the last run.
+  TextColumn get contentHash => text()();
+
+  /// The `hlc` the importer stamped on the target row. If the target's `hlc`
+  /// differs, the row was edited in Flutter since and must not be overwritten.
+  TextColumn get targetHlc =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
+
+  /// The run that last wrote or confirmed this row.
+  TextColumn get runId => text()();
+}
+
 // ─── Organisation ─────────────────────────────────────────────────────────
 
 /// A top-level area of life. The root of the deepest subtree in the app.

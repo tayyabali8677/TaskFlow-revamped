@@ -1,0 +1,1090 @@
+{
+  "version": 2,
+  "exportedAt": "2026-10-31T10:00:00.000Z",
+  "settings": {
+    "categories": [
+      {
+        "id": "home",
+        "name": "Home",
+        "color": "#4ade80"
+      },
+      {
+        "id": "work",
+        "name": "Work",
+        "color": "#60a5fa"
+      }
+    ],
+    "assignees": [
+      {
+        "id": "me",
+        "name": "Me",
+        "avatar": "ME"
+      }
+    ],
+    "statuses": [
+      {
+        "id": "completed",
+        "name": "Completed"
+      },
+      {
+        "id": "not_started",
+        "name": "Not Started"
+      }
+    ],
+    "priorities": [
+      {
+        "id": "high",
+        "name": "High",
+        "color": "#f97316"
+      },
+      {
+        "id": "medium",
+        "name": "Medium",
+        "color": "#a855f7"
+      }
+    ],
+    "theme": "dark",
+    "storageType": "local",
+    "fontSize": "large",
+    "fontFamily": "sans",
+    "xp": 420,
+    "level": 3,
+    "streakShields": 2,
+    "autoBackup": true,
+    "lastAutoBackup": "2026-10-20"
+  },
+  "tasks": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Fixture task one",
+      "description": "Long description",
+      "status": "not_started",
+      "priority": "very_high",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [
+        "Work",
+        "urgent"
+      ],
+      "timeLogged": 0,
+      "timeEstimate": 45,
+      "scheduledFor": "2026-11-03T09:30:00.000Z",
+      "notes": "Short note",
+      "createdAt": "2026-10-02T08:00:00.000Z",
+      "updatedAt": "2026-10-02T09:00:00.000Z",
+      "taskNumber": 1,
+      "linkedProjectId": "00000000-0000-4000-8000-000000000011",
+      "isPinned": true,
+      "reminderAt": "2026-11-03T09:00:00.000Z",
+      "sectionId": "00000000-0000-4000-8000-000000000301",
+      "blockedBy": [
+        "00000000-0000-4000-8000-000000000102"
+      ],
+      "color": "#ff0000",
+      "startDate": "2026-11-01",
+      "coverEmoji": "📝",
+      "rating": 4,
+      "storyPoints": 5,
+      "linkedGoalId": "00000000-0000-4000-8000-000000000321",
+      "worldClockTz": "Asia/Karachi",
+      "voteCount": 2
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "name": "Fixture completed task",
+      "description": "",
+      "status": "completed",
+      "priority": "medium",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [],
+      "timeLogged": 30,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-03T08:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z",
+      "taskNumber": 2,
+      "linkedProjectId": "00000000-0000-4000-8000-000000000011"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000103",
+      "name": "Fixture tag collisions",
+      "description": "",
+      "status": "not_started",
+      "priority": "low",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [
+        "work",
+        " Work ",
+        "URGENT",
+        ""
+      ],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-04T08:00:00.000Z",
+      "updatedAt": "2026-10-04T09:00:00.000Z",
+      "taskNumber": 3
+    },
+    {
+      "id": "task-old-1",
+      "name": "Fixture legacy id and orphan project",
+      "description": "",
+      "status": "not_started",
+      "priority": "medium",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "",
+      "tags": [],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-05T08:00:00.000Z",
+      "updatedAt": "2026-10-05T09:00:00.000Z",
+      "taskNumber": 4,
+      "linkedProjectId": "00000000-0000-4000-8000-000000000999"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000105",
+      "name": "Fixture offset schedule",
+      "description": "",
+      "status": "in_progress",
+      "priority": "high",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": "2026-11-04T18:00:00.000+05:00",
+      "notes": "",
+      "createdAt": "2026-10-06T08:00:00.000Z",
+      "updatedAt": "2026-10-06T09:00:00.000Z",
+      "taskNumber": 5
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000106",
+      "name": "Fixture unknown status",
+      "description": "",
+      "status": "someday",
+      "priority": "medium",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-07T08:00:00.000Z",
+      "updatedAt": "2026-10-07T09:00:00.000Z",
+      "taskNumber": 6
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000107",
+      "name": "Fixture description only",
+      "description": "Only a description",
+      "status": "on_hold",
+      "priority": "very_low",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-08T08:00:00.000Z",
+      "updatedAt": "2026-10-08T09:00:00.000Z",
+      "taskNumber": 7
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000108",
+      "name": "Fixture no number",
+      "description": "",
+      "status": "cancelled",
+      "priority": "medium",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-11-10",
+      "tags": [
+        "later"
+      ],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-09T08:00:00.000Z",
+      "updatedAt": "2026-10-09T09:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000109",
+      "name": "Fixture pending",
+      "description": "",
+      "status": "pending",
+      "priority": "medium",
+      "category": "work",
+      "assignee": "me",
+      "dueDate": "2026-12-01",
+      "tags": [],
+      "timeLogged": 0,
+      "timeEstimate": 0,
+      "scheduledFor": null,
+      "notes": "",
+      "createdAt": "2026-10-10T08:00:00.000Z",
+      "updatedAt": "2026-10-10T09:00:00.000Z",
+      "taskNumber": 9
+    }
+  ],
+  "recurringTasks": [
+    {
+      "id": "00000000-0000-4000-8000-000000000201",
+      "name": "Fixture weekly review",
+      "frequency": "weekly",
+      "interval": 1,
+      "firstDate": "2026-10-04",
+      "category": "work",
+      "priority": "medium",
+      "assignee": "me",
+      "isActive": true,
+      "autoAdvance": true,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000202",
+      "name": "Fixture month end",
+      "frequency": "last_day_of_month",
+      "interval": 1,
+      "firstDate": "2026-10-31",
+      "category": "home",
+      "priority": "high",
+      "assignee": "me",
+      "isActive": true,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000203",
+      "name": "Fixture paused custom",
+      "frequency": "custom",
+      "interval": 3,
+      "firstDate": "2026-10-10",
+      "category": "home",
+      "priority": "low",
+      "assignee": "me",
+      "isActive": false,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    }
+  ],
+  "taskSchedule": [
+    {
+      "id": "00000000-0000-4000-8000-000000000211",
+      "recurringId": "00000000-0000-4000-8000-000000000201",
+      "occurrenceDate": "2026-10-11",
+      "status": "completed",
+      "overridePriority": null,
+      "overrideAssignee": null,
+      "overrideDate": null,
+      "notes": "done",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000212",
+      "recurringId": "00000000-0000-4000-8000-000000000201",
+      "occurrenceDate": "2026-10-18",
+      "status": "on_hold",
+      "overridePriority": "high",
+      "overrideAssignee": "me",
+      "overrideDate": "2026-10-19",
+      "notes": "moved",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000213",
+      "recurringId": "00000000-0000-4000-8000-000000000201",
+      "occurrenceDate": "2026-10-11",
+      "status": "completed",
+      "overridePriority": null,
+      "overrideAssignee": null,
+      "overrideDate": null,
+      "notes": "dup",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    }
+  ],
+  "subtasks": [
+    {
+      "id": "00000000-0000-4000-8000-000000000221",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "name": "Fixture step A",
+      "isDone": true,
+      "sortOrder": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000222",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "name": "Fixture step B",
+      "isDone": false,
+      "sortOrder": 1,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000223",
+      "taskId": "00000000-0000-4000-8000-000000000998",
+      "name": "Fixture orphan step",
+      "isDone": false,
+      "sortOrder": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "badges": [
+    {
+      "id": "00000000-0000-4000-8000-000000000601",
+      "badgeType": "first_task",
+      "earnedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "areas": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Fixture Work",
+      "color": "#60a5fa",
+      "description": "Synthetic area",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Fixture Home",
+      "color": "#4ade80",
+      "description": "",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "areaId": "00000000-0000-4000-8000-000000000001",
+      "name": "Fixture Project Alpha",
+      "color": "#a855f7",
+      "icon": "🚀",
+      "description": "Active project",
+      "status": "active",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "areaId": "00000000-0000-4000-8000-000000000002",
+      "name": "Fixture Project Beta",
+      "color": "#f87171",
+      "icon": "🏠",
+      "description": "",
+      "status": "paused",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000013",
+      "name": "Fixture Project Gamma",
+      "color": "#fbbf24",
+      "icon": "✅",
+      "description": "No area",
+      "status": "completed",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "00000000-0000-4000-8000-000000000611",
+      "projectId": "00000000-0000-4000-8000-000000000011",
+      "name": "Fixture milestone",
+      "description": "",
+      "dueDate": "2026-12-01",
+      "status": "upcoming",
+      "sortOrder": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "sections": [
+    {
+      "id": "00000000-0000-4000-8000-000000000301",
+      "name": "Fixture section",
+      "color": "#60a5fa",
+      "sortOrder": 0,
+      "isCollapsed": false,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "pages": [
+    {
+      "id": "00000000-0000-4000-8000-000000000621",
+      "title": "Fixture page",
+      "content": "# Heading\n\nBody",
+      "tags": [
+        "note"
+      ],
+      "icon": "📄",
+      "color": "#fff",
+      "isPinned": false,
+      "linkedTaskIds": [
+        "00000000-0000-4000-8000-000000000101"
+      ],
+      "wordCount": 3,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "noteVersions": [
+    {
+      "id": "00000000-0000-4000-8000-000000000631",
+      "pageId": "00000000-0000-4000-8000-000000000621",
+      "content": "# Heading",
+      "title": "Fixture page",
+      "savedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "noteFolders": [
+    {
+      "id": "00000000-0000-4000-8000-000000000641",
+      "name": "Fixture folder",
+      "color": "#fff",
+      "icon": "📁",
+      "sortOrder": 0,
+      "parentId": null,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "habits": [
+    {
+      "id": "00000000-0000-4000-8000-000000000401",
+      "name": "Fixture daily",
+      "description": "",
+      "frequency": "daily",
+      "targetDays": [],
+      "color": "#4ade80",
+      "icon": "💧",
+      "streak": 3,
+      "longestStreak": 9,
+      "createdAt": "2026-09-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000402",
+      "name": "Fixture MWF",
+      "description": "Weekly",
+      "frequency": "weekly",
+      "targetDays": [
+        1,
+        3,
+        5
+      ],
+      "color": "#60a5fa",
+      "icon": "🏋",
+      "streak": 0,
+      "longestStreak": 4,
+      "createdAt": "2026-09-05T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000403",
+      "name": "Fixture weekly no days",
+      "description": "",
+      "frequency": "weekly",
+      "targetDays": [],
+      "color": "#a855f7",
+      "icon": "📚",
+      "streak": 12,
+      "longestStreak": 12,
+      "isArchived": true,
+      "createdAt": "2026-09-10T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000404",
+      "name": "Fixture Sunday",
+      "description": "",
+      "frequency": "weekly",
+      "targetDays": [
+        0,
+        6
+      ],
+      "color": "#f87171",
+      "icon": "☀",
+      "streak": 1,
+      "longestStreak": 1,
+      "createdAt": "2026-09-12T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    }
+  ],
+  "habitCompletions": [
+    {
+      "id": "00000000-0000-4000-8000-000000000411",
+      "habitId": "00000000-0000-4000-8000-000000000401",
+      "date": "2026-10-01",
+      "completedAt": "2026-10-01T07:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000412",
+      "habitId": "00000000-0000-4000-8000-000000000401",
+      "date": "2026-10-02",
+      "completedAt": "2026-10-02T07:00:00.000+05:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000413",
+      "habitId": "00000000-0000-4000-8000-000000000401",
+      "date": "2026-10-03",
+      "completedAt": "2026-10-03T07:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000414",
+      "habitId": "00000000-0000-4000-8000-000000000401",
+      "date": "2026-10-03",
+      "completedAt": "2026-10-03T21:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000415",
+      "habitId": "00000000-0000-4000-8000-000000000402",
+      "date": "2026-10-05",
+      "completedAt": "2026-10-05T07:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000416",
+      "habitId": "00000000-0000-4000-8000-000000000997",
+      "date": "2026-10-05",
+      "completedAt": "2026-10-05T07:00:00.000Z"
+    }
+  ],
+  "habitChallenges": [
+    {
+      "id": "00000000-0000-4000-8000-000000000651",
+      "habitId": "00000000-0000-4000-8000-000000000401",
+      "title": "Fixture 30 days",
+      "targetDays": 30,
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-30",
+      "status": "active",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "habitSkipLogs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000421",
+      "habitId": "00000000-0000-4000-8000-000000000402",
+      "date": "2026-10-07",
+      "reason": "travel",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000422",
+      "habitId": "00000000-0000-4000-8000-000000000401",
+      "date": "2026-10-09",
+      "reason": "",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "moods": [
+    {
+      "id": "00000000-0000-4000-8000-000000000661",
+      "date": "2026-10-01",
+      "mood": 4,
+      "note": "",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "sleepLogs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000671",
+      "date": "2026-10-01",
+      "bedtime": "23:00",
+      "wakeTime": "06:30",
+      "durationMins": 450,
+      "quality": 4,
+      "notes": "",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "focusSessions": [
+    {
+      "id": "00000000-0000-4000-8000-000000000681",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "taskName": "Fixture task one",
+      "workMins": 25,
+      "breakMins": 5,
+      "completedAt": "2026-10-01T08:00:00.000Z",
+      "soundUsed": "none",
+      "date": "2026-10-01"
+    }
+  ],
+  "goals": [
+    {
+      "id": "00000000-0000-4000-8000-000000000321",
+      "title": "Fixture goal",
+      "description": "",
+      "quarter": "2026-Q4",
+      "color": "#fff",
+      "icon": "🎯",
+      "status": "active",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "keyResults": [
+    {
+      "id": "00000000-0000-4000-8000-000000000691",
+      "goalId": "00000000-0000-4000-8000-000000000321",
+      "title": "Fixture KR",
+      "targetValue": 10,
+      "currentValue": 2,
+      "unit": "tasks",
+      "sortOrder": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "sprints": [
+    {
+      "id": "00000000-0000-4000-8000-000000000701",
+      "name": "Fixture sprint",
+      "goal": "",
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-14",
+      "status": "completed",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "sprintTasks": [
+    {
+      "id": "00000000-0000-4000-8000-000000000711",
+      "sprintId": "00000000-0000-4000-8000-000000000701",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "addedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "readingItems": [
+    {
+      "id": "00000000-0000-4000-8000-000000000721",
+      "title": "Fixture article",
+      "url": "https://example.invalid/a",
+      "notes": "",
+      "tags": [],
+      "status": "to_read",
+      "priority": "medium",
+      "estimatedMins": 10,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "00000000-0000-4000-8000-000000000731",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "content": "Fixture comment",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "activityLog": [
+    {
+      "id": "00000000-0000-4000-8000-000000000741",
+      "action": "created",
+      "entityType": "task",
+      "entityId": "00000000-0000-4000-8000-000000000101",
+      "entityName": "Fixture task one",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "customFields": [
+    {
+      "id": "00000000-0000-4000-8000-000000000751",
+      "name": "Fixture field",
+      "type": "text",
+      "sortOrder": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "customFieldValues": [
+    {
+      "id": "00000000-0000-4000-8000-000000000761",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "fieldId": "00000000-0000-4000-8000-000000000751",
+      "value": "\"x\"",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "automationRules": [
+    {
+      "id": "00000000-0000-4000-8000-000000000771",
+      "name": "Fixture rule",
+      "isActive": true,
+      "trigger": "task_created",
+      "triggerValue": "{}",
+      "action": "add_tag",
+      "actionValue": "{\"tag\":\"x\"}",
+      "runCount": 0,
+      "lastRunAt": null,
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "automationLogs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000781",
+      "ruleId": "00000000-0000-4000-8000-000000000771",
+      "ruleName": "Fixture rule",
+      "taskId": null,
+      "status": "success",
+      "message": "ok",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "savedFilterViews": [
+    {
+      "id": "00000000-0000-4000-8000-000000000791",
+      "name": "Fixture view",
+      "icon": "⭐",
+      "filters": "{}",
+      "sortOrder": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "attachments": [
+    {
+      "id": "00000000-0000-4000-8000-000000000801",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "name": "fixture.png",
+      "type": "image/png",
+      "size": 2048,
+      "blob": {},
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "taskRelations": [
+    {
+      "id": "00000000-0000-4000-8000-000000000811",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "relatedTaskId": "00000000-0000-4000-8000-000000000102",
+      "type": "related_to",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "taskVotes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000821",
+      "taskId": "00000000-0000-4000-8000-000000000101",
+      "voterId": "me",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "rpgProfile": [
+    {
+      "id": "profile",
+      "statStrength": 10,
+      "statIntelligence": 20,
+      "statDiscipline": 30,
+      "statWisdom": 5,
+      "statFocus": 15,
+      "hardModeEnabled": false,
+      "hardModeLives": 3,
+      "hardModeStreak": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "rpgCards": [
+    {
+      "id": "00000000-0000-4000-8000-000000000831",
+      "cardKey": "fixture-card",
+      "earnedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "rpgProgram": [
+    {
+      "id": "program",
+      "active": true,
+      "startDate": "2026-10-01",
+      "title": "Fixture program",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "rpgProgramDays": [
+    {
+      "id": "00000000-0000-4000-8000-000000000841",
+      "day": 1,
+      "date": "2026-10-01",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "rpgSeasons": [
+    {
+      "id": "00000000-0000-4000-8000-000000000851",
+      "seasonNumber": 1,
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-30",
+      "status": "active",
+      "xpEarned": 100,
+      "tasksCompleted": 5,
+      "rivalXp": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "routineItems": [
+    {
+      "id": "00000000-0000-4000-8000-000000000861",
+      "name": "Fixture routine",
+      "type": "check",
+      "target": 1,
+      "icon": "☕",
+      "color": "#fff",
+      "sortOrder": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "routineLogs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000871",
+      "itemId": "00000000-0000-4000-8000-000000000861",
+      "date": "2026-10-01",
+      "value": 1,
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "financeAccounts": [
+    {
+      "id": "00000000-0000-4000-8000-000000000501",
+      "name": "Fixture Wallet",
+      "type": "cash",
+      "balance": 1500.5,
+      "baseBalance": 1000,
+      "color": "#4ade80",
+      "icon": "👛",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000502",
+      "name": "Fixture Mobile Wallet",
+      "type": "digital",
+      "balance": 250,
+      "baseBalance": 0,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000503",
+      "name": "Fixture Float Account",
+      "type": "cash",
+      "balance": 0.30000000000000004,
+      "baseBalance": 0.1,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    }
+  ],
+  "financeCategories": [
+    {
+      "id": "00000000-0000-4000-8000-000000000511",
+      "name": "Fixture Salary",
+      "type": "income",
+      "icon": "💰",
+      "color": "#4ade80",
+      "isDefault": true,
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000512",
+      "name": "Fixture Food",
+      "type": "expense",
+      "icon": "🍔",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "financeTransactions": [
+    {
+      "id": "00000000-0000-4000-8000-000000000521",
+      "amount": 19.99,
+      "type": "expense",
+      "accountId": "00000000-0000-4000-8000-000000000501",
+      "categoryId": "00000000-0000-4000-8000-000000000512",
+      "date": "2026-10-02",
+      "description": "Fixture txn 1",
+      "tags": [],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000522",
+      "amount": 0.30000000000000004,
+      "type": "income",
+      "accountId": "00000000-0000-4000-8000-000000000503",
+      "categoryId": "00000000-0000-4000-8000-000000000511",
+      "date": "2026-10-03",
+      "description": "Fixture txn 2",
+      "tags": [],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000523",
+      "amount": 500,
+      "type": "income",
+      "accountId": "00000000-0000-4000-8000-000000000501",
+      "categoryId": "00000000-0000-4000-8000-000000000511",
+      "date": "2026-10-04",
+      "description": "Fixture txn 3",
+      "tags": [
+        "salary"
+      ],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000524",
+      "amount": 10.005,
+      "type": "expense",
+      "accountId": "00000000-0000-4000-8000-000000000501",
+      "categoryId": "00000000-0000-4000-8000-000000000512",
+      "date": "2026-10-05",
+      "description": "Fixture txn 4",
+      "tags": [],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000525",
+      "amount": -5,
+      "type": "expense",
+      "accountId": "00000000-0000-4000-8000-000000000501",
+      "categoryId": "00000000-0000-4000-8000-000000000512",
+      "date": "2026-10-06",
+      "description": "Fixture txn 5",
+      "tags": [],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000526",
+      "amount": 12.5,
+      "type": "expense",
+      "accountId": "00000000-0000-4000-8000-000000000996",
+      "categoryId": "00000000-0000-4000-8000-000000000512",
+      "date": "2026-10-07",
+      "description": "Fixture txn 6",
+      "tags": [],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000527",
+      "amount": 7,
+      "type": "expense",
+      "accountId": "00000000-0000-4000-8000-000000000501",
+      "categoryId": "00000000-0000-4000-8000-000000000995",
+      "date": "2026-10-08",
+      "description": "Fixture txn 7",
+      "tags": [],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000528",
+      "amount": 3.25,
+      "type": "expense",
+      "accountId": "00000000-0000-4000-8000-000000000501",
+      "categoryId": "00000000-0000-4000-8000-000000000512",
+      "date": "2026-10-09",
+      "description": "Fixture txn 8",
+      "tags": [
+        "receipt",
+        "lunch"
+      ],
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-15T12:30:00.000Z",
+      "receiptImage": "data:image/png;base64,iVBORw0KGgo="
+    }
+  ],
+  "financeTransfers": [
+    {
+      "id": "00000000-0000-4000-8000-000000000541",
+      "fromAccountId": "00000000-0000-4000-8000-000000000501",
+      "toAccountId": "00000000-0000-4000-8000-000000000502",
+      "amount": 100,
+      "date": "2026-10-10",
+      "description": "Top up",
+      "charges": 2.5,
+      "chargesAccountId": "00000000-0000-4000-8000-000000000501",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000542",
+      "fromAccountId": "00000000-0000-4000-8000-000000000502",
+      "toAccountId": "00000000-0000-4000-8000-000000000502",
+      "amount": 5,
+      "date": "2026-10-11",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "financeBudgets": [
+    {
+      "id": "00000000-0000-4000-8000-000000000881",
+      "categoryId": "00000000-0000-4000-8000-000000000512",
+      "monthlyLimit": 300,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "financeSavingsGoals": [
+    {
+      "id": "00000000-0000-4000-8000-000000000891",
+      "name": "Fixture goal",
+      "targetAmount": 1000,
+      "savedAmount": 100,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "financeDebts": [
+    {
+      "id": "00000000-0000-4000-8000-000000000901",
+      "type": "borrowed",
+      "personName": "Fixture Person",
+      "originalAmount": 200,
+      "remaining": 150,
+      "date": "2026-10-01",
+      "isSettled": false,
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-01T08:00:00.000Z"
+    }
+  ],
+  "financeRepayments": [
+    {
+      "id": "00000000-0000-4000-8000-000000000911",
+      "debtId": "00000000-0000-4000-8000-000000000901",
+      "amount": 50,
+      "date": "2026-10-05",
+      "createdAt": "2026-10-01T08:00:00.000Z"
+    }
+  ]
+}

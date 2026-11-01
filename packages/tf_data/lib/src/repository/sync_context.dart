@@ -82,6 +82,33 @@ final class SyncContext {
         deviceId: deviceId,
       );
 
+  /// A stamp for a row written by the legacy importer.
+  ///
+  /// **The one exception to "`updated_at` is the wall clock now".** The
+  /// ordering key, [Stamp.hlc], is issued by this device's clock exactly as in
+  /// [stamp], so a merge sees an ordinary local write. Only the display value
+  /// [Stamp.updatedAt] is overridden with the legacy row's own `updatedAt`, so
+  /// imported tasks sort and show by when they were last touched in the old
+  /// app rather than all reading "just now". Per section 5 of the sync spec
+  /// `updated_at` is display-only and never decides a conflict, so this cannot
+  /// affect convergence.
+  ///
+  /// Reserved for `ImportWriter`; no feature code has a reason to call it.
+  Stamp importStamp({required int updatedAtMillis}) {
+    if (updatedAtMillis < 0) {
+      throw ArgumentError.value(
+        updatedAtMillis,
+        'updatedAtMillis',
+        'cannot be negative',
+      );
+    }
+    return Stamp._(
+      hlc: _clock.issue(),
+      updatedAt: updatedAtMillis,
+      deviceId: deviceId,
+    );
+  }
+
   /// Folds a clock reading observed from another device into this one.
   ///
   /// Called when merging, so that this device's next write sorts after anything

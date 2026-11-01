@@ -1,0 +1,2360 @@
+{
+  "attachments": {
+    "blobShapes": {
+      "emptyObject": 1
+    },
+    "declaredBytesTotal": 2048,
+    "recoverableBytes": 0,
+    "rows": 1
+  },
+  "collections": {
+    "activityLog": {
+      "approxBytes": 207,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "action": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "entityId": {
+          "string": 1
+        },
+        "entityName": {
+          "string": 1
+        },
+        "entityType": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "areas": {
+      "approxBytes": 377,
+      "count": 2,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 2
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 2
+          },
+          "maxDay": "2026-10-15",
+          "minDay": "2026-10-01"
+        }
+      },
+      "enums": {},
+      "extraKeys": [],
+      "fields": {
+        "color": {
+          "string": 2
+        },
+        "createdAt": {
+          "string": 2
+        },
+        "description": {
+          "string": 2
+        },
+        "id": {
+          "string": 2
+        },
+        "name": {
+          "string": 2
+        },
+        "updatedAt": {
+          "string": 2
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 2
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "attachments": {
+      "approxBytes": 196,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "blob": {
+          "object": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "size": {
+          "integer": 1
+        },
+        "taskId": {
+          "string": 1
+        },
+        "type": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "automationLogs": {
+      "approxBytes": 208,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "message": {
+          "string": 1
+        },
+        "ruleId": {
+          "string": 1
+        },
+        "ruleName": {
+          "string": 1
+        },
+        "status": {
+          "string": 1
+        },
+        "taskId": {
+          "null": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "automationRules": {
+      "approxBytes": 250,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "action": {
+          "string": 1
+        },
+        "actionValue": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "isActive": {
+          "boolean": 1
+        },
+        "lastRunAt": {
+          "null": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "runCount": {
+          "integer": 1
+        },
+        "trigger": {
+          "string": 1
+        },
+        "triggerValue": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "badges": {
+      "approxBytes": 110,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "badgeType": {
+          "string": 1
+        },
+        "earnedAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "comments": {
+      "approxBytes": 201,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "content": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "taskId": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "customFieldValues": {
+      "approxBytes": 199,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "fieldId": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "taskId": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        },
+        "value": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "customFields": {
+      "approxBytes": 137,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "sortOrder": {
+          "integer": 1
+        },
+        "type": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeAccounts": {
+      "approxBytes": 648,
+      "count": 3,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-15",
+          "minDay": "2026-10-15"
+        }
+      },
+      "enums": {
+        "type": {
+          "cash": 2,
+          "digital": 1
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "balance": {
+          "float": 2,
+          "integer": 1
+        },
+        "baseBalance": {
+          "float": 1,
+          "integer": 2
+        },
+        "color": {
+          "missing": 2,
+          "string": 1
+        },
+        "createdAt": {
+          "string": 3
+        },
+        "icon": {
+          "missing": 2,
+          "string": 1
+        },
+        "id": {
+          "string": 3
+        },
+        "name": {
+          "string": 3
+        },
+        "type": {
+          "string": 3
+        },
+        "updatedAt": {
+          "string": 3
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 3
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeBudgets": {
+      "approxBytes": 196,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "categoryId": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "monthlyLimit": {
+          "integer": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeCategories": {
+      "approxBytes": 309,
+      "count": 2,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 2
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        }
+      },
+      "enums": {
+        "type": {
+          "expense": 1,
+          "income": 1
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "color": {
+          "missing": 1,
+          "string": 1
+        },
+        "createdAt": {
+          "string": 2
+        },
+        "icon": {
+          "string": 2
+        },
+        "id": {
+          "string": 2
+        },
+        "isDefault": {
+          "boolean": 1,
+          "missing": 1
+        },
+        "name": {
+          "string": 2
+        },
+        "type": {
+          "string": 2
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 2
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeDebts": {
+      "approxBytes": 248,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "date": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "isSettled": {
+          "boolean": 1
+        },
+        "originalAmount": {
+          "integer": 1
+        },
+        "personName": {
+          "string": 1
+        },
+        "remaining": {
+          "integer": 1
+        },
+        "type": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeRepayments": {
+      "approxBytes": 166,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "amount": {
+          "integer": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "date": {
+          "string": 1
+        },
+        "debtId": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeSavingsGoals": {
+      "approxBytes": 185,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "savedAmount": {
+          "integer": 1
+        },
+        "targetAmount": {
+          "integer": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeTransactions": {
+      "approxBytes": 2632,
+      "count": 8,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 8
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "date": {
+          "formats": {
+            "date": 8
+          },
+          "maxDay": "2026-10-09",
+          "minDay": "2026-10-02"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 8
+          },
+          "maxDay": "2026-10-15",
+          "minDay": "2026-10-15"
+        }
+      },
+      "enums": {
+        "type": {
+          "expense": 6,
+          "income": 2
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "accountId": {
+          "string": 8
+        },
+        "amount": {
+          "float": 5,
+          "integer": 3
+        },
+        "categoryId": {
+          "string": 8
+        },
+        "createdAt": {
+          "string": 8
+        },
+        "date": {
+          "string": 8
+        },
+        "description": {
+          "string": 8
+        },
+        "id": {
+          "string": 8
+        },
+        "receiptImage": {
+          "missing": 7,
+          "string": 1
+        },
+        "tags": {
+          "array": 8
+        },
+        "type": {
+          "string": 8
+        },
+        "updatedAt": {
+          "string": 8
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 8
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "financeTransfers": {
+      "approxBytes": 546,
+      "count": 2,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 2
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "date": {
+          "formats": {
+            "date": 2
+          },
+          "maxDay": "2026-10-11",
+          "minDay": "2026-10-10"
+        }
+      },
+      "enums": {},
+      "extraKeys": [],
+      "fields": {
+        "amount": {
+          "integer": 2
+        },
+        "charges": {
+          "float": 1,
+          "missing": 1
+        },
+        "chargesAccountId": {
+          "missing": 1,
+          "string": 1
+        },
+        "createdAt": {
+          "string": 2
+        },
+        "date": {
+          "string": 2
+        },
+        "description": {
+          "missing": 1,
+          "string": 1
+        },
+        "fromAccountId": {
+          "string": 2
+        },
+        "id": {
+          "string": 2
+        },
+        "toAccountId": {
+          "string": 2
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 2
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "focusSessions": {
+      "approxBytes": 233,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "breakMins": {
+          "integer": 1
+        },
+        "completedAt": {
+          "string": 1
+        },
+        "date": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "soundUsed": {
+          "string": 1
+        },
+        "taskId": {
+          "string": 1
+        },
+        "taskName": {
+          "string": 1
+        },
+        "workMins": {
+          "integer": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "goals": {
+      "approxBytes": 230,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "color": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "description": {
+          "string": 1
+        },
+        "icon": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "quarter": {
+          "string": 1
+        },
+        "status": {
+          "string": 1
+        },
+        "title": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "habitChallenges": {
+      "approxBytes": 243,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "endDate": {
+          "string": 1
+        },
+        "habitId": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "startDate": {
+          "string": 1
+        },
+        "status": {
+          "string": 1
+        },
+        "targetDays": {
+          "integer": 1
+        },
+        "title": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "habitCompletions": {
+      "approxBytes": 942,
+      "count": 6,
+      "dates": {
+        "completedAt": {
+          "formats": {
+            "datetimeOffset": 1,
+            "datetimeZ": 5
+          },
+          "maxDay": "2026-10-05",
+          "minDay": "2026-10-01"
+        },
+        "date": {
+          "formats": {
+            "date": 6
+          },
+          "maxDay": "2026-10-05",
+          "minDay": "2026-10-01"
+        }
+      },
+      "enums": {},
+      "extraKeys": [],
+      "fields": {
+        "completedAt": {
+          "string": 6
+        },
+        "date": {
+          "string": 6
+        },
+        "habitId": {
+          "string": 6
+        },
+        "id": {
+          "string": 6
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 6
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "habitSkipLogs": {
+      "approxBytes": 339,
+      "count": 2,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 2
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "date": {
+          "formats": {
+            "date": 2
+          },
+          "maxDay": "2026-10-09",
+          "minDay": "2026-10-07"
+        }
+      },
+      "enums": {},
+      "extraKeys": [],
+      "fields": {
+        "createdAt": {
+          "string": 2
+        },
+        "date": {
+          "string": 2
+        },
+        "habitId": {
+          "string": 2
+        },
+        "id": {
+          "string": 2
+        },
+        "reason": {
+          "string": 2
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 2
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "habits": {
+      "approxBytes": 1081,
+      "count": 4,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 4
+          },
+          "maxDay": "2026-09-12",
+          "minDay": "2026-09-01"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 4
+          },
+          "maxDay": "2026-10-15",
+          "minDay": "2026-10-15"
+        }
+      },
+      "enums": {
+        "frequency": {
+          "daily": 1,
+          "weekly": 3
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "color": {
+          "string": 4
+        },
+        "createdAt": {
+          "string": 4
+        },
+        "description": {
+          "string": 4
+        },
+        "frequency": {
+          "string": 4
+        },
+        "icon": {
+          "string": 4
+        },
+        "id": {
+          "string": 4
+        },
+        "isArchived": {
+          "boolean": 1,
+          "missing": 3
+        },
+        "longestStreak": {
+          "integer": 4
+        },
+        "name": {
+          "string": 4
+        },
+        "streak": {
+          "integer": 4
+        },
+        "targetDays": {
+          "array": 4
+        },
+        "updatedAt": {
+          "string": 4
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 4
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "keyResults": {
+      "approxBytes": 257,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "currentValue": {
+          "integer": 1
+        },
+        "goalId": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "sortOrder": {
+          "integer": 1
+        },
+        "targetValue": {
+          "integer": 1
+        },
+        "title": {
+          "string": 1
+        },
+        "unit": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "milestones": {
+      "approxBytes": 277,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "description": {
+          "string": 1
+        },
+        "dueDate": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "projectId": {
+          "string": 1
+        },
+        "sortOrder": {
+          "integer": 1
+        },
+        "status": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "moods": {
+      "approxBytes": 125,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "date": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "mood": {
+          "integer": 1
+        },
+        "note": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "noteFolders": {
+      "approxBytes": 206,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "color": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "icon": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "parentId": {
+          "null": 1
+        },
+        "sortOrder": {
+          "integer": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "noteVersions": {
+      "approxBytes": 177,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "content": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "pageId": {
+          "string": 1
+        },
+        "savedAt": {
+          "string": 1
+        },
+        "title": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "pages": {
+      "approxBytes": 309,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "color": {
+          "string": 1
+        },
+        "content": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "icon": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "isPinned": {
+          "boolean": 1
+        },
+        "linkedTaskIds": {
+          "array": 1
+        },
+        "tags": {
+          "array": 1
+        },
+        "title": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        },
+        "wordCount": {
+          "integer": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "projects": {
+      "approxBytes": 779,
+      "count": 3,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-15",
+          "minDay": "2026-10-01"
+        }
+      },
+      "enums": {
+        "status": {
+          "active": 1,
+          "completed": 1,
+          "paused": 1
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "areaId": {
+          "missing": 1,
+          "string": 2
+        },
+        "color": {
+          "string": 3
+        },
+        "createdAt": {
+          "string": 3
+        },
+        "description": {
+          "string": 3
+        },
+        "icon": {
+          "string": 3
+        },
+        "id": {
+          "string": 3
+        },
+        "name": {
+          "string": 3
+        },
+        "status": {
+          "string": 3
+        },
+        "updatedAt": {
+          "string": 3
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 3
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "readingItems": {
+      "approxBytes": 264,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "estimatedMins": {
+          "integer": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "notes": {
+          "string": 1
+        },
+        "priority": {
+          "string": 1
+        },
+        "status": {
+          "string": 1
+        },
+        "tags": {
+          "array": 1
+        },
+        "title": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        },
+        "url": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "recurringTasks": {
+      "approxBytes": 875,
+      "count": 3,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "firstDate": {
+          "formats": {
+            "date": 3
+          },
+          "maxDay": "2026-10-31",
+          "minDay": "2026-10-04"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-15",
+          "minDay": "2026-10-01"
+        }
+      },
+      "enums": {
+        "frequency": {
+          "custom": 1,
+          "last_day_of_month": 1,
+          "weekly": 1
+        },
+        "priority": {
+          "high": 1,
+          "low": 1,
+          "medium": 1
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "assignee": {
+          "string": 3
+        },
+        "autoAdvance": {
+          "boolean": 1,
+          "missing": 2
+        },
+        "category": {
+          "string": 3
+        },
+        "createdAt": {
+          "string": 3
+        },
+        "firstDate": {
+          "string": 3
+        },
+        "frequency": {
+          "string": 3
+        },
+        "id": {
+          "string": 3
+        },
+        "interval": {
+          "integer": 3
+        },
+        "isActive": {
+          "boolean": 3
+        },
+        "name": {
+          "string": 3
+        },
+        "priority": {
+          "string": 3
+        },
+        "updatedAt": {
+          "string": 3
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 3
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "routineItems": {
+      "approxBytes": 216,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "color": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "icon": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "sortOrder": {
+          "integer": 1
+        },
+        "target": {
+          "integer": 1
+        },
+        "type": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "routineLogs": {
+      "approxBytes": 164,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "date": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "itemId": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        },
+        "value": {
+          "integer": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "rpgCards": {
+      "approxBytes": 110,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "cardKey": {
+          "string": 1
+        },
+        "earnedAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "rpgProfile": {
+      "approxBytes": 247,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "hardModeEnabled": {
+          "boolean": 1
+        },
+        "hardModeLives": {
+          "integer": 1
+        },
+        "hardModeStreak": {
+          "integer": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "statDiscipline": {
+          "integer": 1
+        },
+        "statFocus": {
+          "integer": 1
+        },
+        "statIntelligence": {
+          "integer": 1
+        },
+        "statStrength": {
+          "integer": 1
+        },
+        "statWisdom": {
+          "integer": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "other": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "rpgProgram": {
+      "approxBytes": 161,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "active": {
+          "boolean": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "startDate": {
+          "string": 1
+        },
+        "title": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "other": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "rpgProgramDays": {
+      "approxBytes": 114,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "date": {
+          "string": 1
+        },
+        "day": {
+          "integer": 1
+        },
+        "id": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "rpgSeasons": {
+      "approxBytes": 254,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "endDate": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "rivalXp": {
+          "integer": 1
+        },
+        "seasonNumber": {
+          "integer": 1
+        },
+        "startDate": {
+          "string": 1
+        },
+        "status": {
+          "string": 1
+        },
+        "tasksCompleted": {
+          "integer": 1
+        },
+        "updatedAt": {
+          "string": 1
+        },
+        "xpEarned": {
+          "integer": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "savedFilterViews": {
+      "approxBytes": 148,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "filters": {
+          "string": 1
+        },
+        "icon": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "sortOrder": {
+          "integer": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "sections": {
+      "approxBytes": 202,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "color": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "isCollapsed": {
+          "boolean": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "sortOrder": {
+          "integer": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "sleepLogs": {
+      "approxBytes": 185,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "bedtime": {
+          "string": 1
+        },
+        "createdAt": {
+          "string": 1
+        },
+        "date": {
+          "string": 1
+        },
+        "durationMins": {
+          "integer": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "notes": {
+          "string": 1
+        },
+        "quality": {
+          "integer": 1
+        },
+        "wakeTime": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "sprintTasks": {
+      "approxBytes": 182,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "addedAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "sprintId": {
+          "string": 1
+        },
+        "taskId": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "sprints": {
+      "approxBytes": 228,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "endDate": {
+          "string": 1
+        },
+        "goal": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "name": {
+          "string": 1
+        },
+        "startDate": {
+          "string": 1
+        },
+        "status": {
+          "string": 1
+        },
+        "updatedAt": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "subtasks": {
+      "approxBytes": 680,
+      "count": 3,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        }
+      },
+      "enums": {},
+      "extraKeys": [],
+      "fields": {
+        "createdAt": {
+          "string": 3
+        },
+        "id": {
+          "string": 3
+        },
+        "isDone": {
+          "boolean": 3
+        },
+        "name": {
+          "string": 3
+        },
+        "sortOrder": {
+          "integer": 3
+        },
+        "taskId": {
+          "string": 3
+        },
+        "updatedAt": {
+          "string": 3
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 3
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "taskRelations": {
+      "approxBytes": 209,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "relatedTaskId": {
+          "string": 1
+        },
+        "taskId": {
+          "string": 1
+        },
+        "type": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "taskSchedule": {
+      "approxBytes": 942,
+      "count": 3,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-01",
+          "minDay": "2026-10-01"
+        },
+        "occurrenceDate": {
+          "formats": {
+            "date": 3
+          },
+          "maxDay": "2026-10-18",
+          "minDay": "2026-10-11"
+        },
+        "overrideDate": {
+          "formats": {
+            "date": 1,
+            "null": 2
+          },
+          "maxDay": "2026-10-19",
+          "minDay": "2026-10-19"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 3
+          },
+          "maxDay": "2026-10-15",
+          "minDay": "2026-10-15"
+        }
+      },
+      "enums": {
+        "overridePriority": {
+          "<null>": 2,
+          "high": 1
+        },
+        "status": {
+          "completed": 2,
+          "on_hold": 1
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "createdAt": {
+          "string": 3
+        },
+        "id": {
+          "string": 3
+        },
+        "notes": {
+          "string": 3
+        },
+        "occurrenceDate": {
+          "string": 3
+        },
+        "overrideAssignee": {
+          "null": 2,
+          "string": 1
+        },
+        "overrideDate": {
+          "null": 2,
+          "string": 1
+        },
+        "overridePriority": {
+          "null": 2,
+          "string": 1
+        },
+        "recurringId": {
+          "string": 3
+        },
+        "status": {
+          "string": 3
+        },
+        "updatedAt": {
+          "string": 3
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 3
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "taskVotes": {
+      "approxBytes": 149,
+      "count": 1,
+      "dates": {},
+      "enums": {},
+      "extraKeys": null,
+      "fields": {
+        "createdAt": {
+          "string": 1
+        },
+        "id": {
+          "string": 1
+        },
+        "taskId": {
+          "string": 1
+        },
+        "voterId": {
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "uuid": 1
+      },
+      "nonObjectRows": 0,
+      "present": true
+    },
+    "tasks": {
+      "approxBytes": 3843,
+      "count": 9,
+      "dates": {
+        "createdAt": {
+          "formats": {
+            "datetimeZ": 9
+          },
+          "maxDay": "2026-10-10",
+          "minDay": "2026-10-02"
+        },
+        "dueDate": {
+          "formats": {
+            "date": 8,
+            "empty": 1
+          },
+          "maxDay": "2026-12-01",
+          "minDay": "2026-11-10"
+        },
+        "reminderAt": {
+          "formats": {
+            "datetimeZ": 1,
+            "missing": 8
+          },
+          "maxDay": "2026-11-03",
+          "minDay": "2026-11-03"
+        },
+        "scheduledFor": {
+          "formats": {
+            "datetimeOffset": 1,
+            "datetimeZ": 1,
+            "null": 7
+          },
+          "maxDay": "2026-11-04",
+          "minDay": "2026-11-03"
+        },
+        "startDate": {
+          "formats": {
+            "date": 1,
+            "missing": 8
+          },
+          "maxDay": "2026-11-01",
+          "minDay": "2026-11-01"
+        },
+        "updatedAt": {
+          "formats": {
+            "datetimeZ": 9
+          },
+          "maxDay": "2026-10-20",
+          "minDay": "2026-10-02"
+        }
+      },
+      "enums": {
+        "priority": {
+          "high": 1,
+          "low": 1,
+          "medium": 5,
+          "very_high": 1,
+          "very_low": 1
+        },
+        "status": {
+          "<other>": 1,
+          "cancelled": 1,
+          "completed": 1,
+          "in_progress": 1,
+          "not_started": 3,
+          "on_hold": 1,
+          "pending": 1
+        }
+      },
+      "extraKeys": [],
+      "fields": {
+        "assignee": {
+          "string": 9
+        },
+        "blockedBy": {
+          "array": 1,
+          "missing": 8
+        },
+        "category": {
+          "string": 9
+        },
+        "color": {
+          "missing": 8,
+          "string": 1
+        },
+        "coverEmoji": {
+          "missing": 8,
+          "string": 1
+        },
+        "createdAt": {
+          "string": 9
+        },
+        "description": {
+          "string": 9
+        },
+        "dueDate": {
+          "string": 9
+        },
+        "id": {
+          "string": 9
+        },
+        "isPinned": {
+          "boolean": 1,
+          "missing": 8
+        },
+        "linkedGoalId": {
+          "missing": 8,
+          "string": 1
+        },
+        "linkedProjectId": {
+          "missing": 6,
+          "string": 3
+        },
+        "name": {
+          "string": 9
+        },
+        "notes": {
+          "string": 9
+        },
+        "priority": {
+          "string": 9
+        },
+        "rating": {
+          "integer": 1,
+          "missing": 8
+        },
+        "reminderAt": {
+          "missing": 8,
+          "string": 1
+        },
+        "scheduledFor": {
+          "null": 7,
+          "string": 2
+        },
+        "sectionId": {
+          "missing": 8,
+          "string": 1
+        },
+        "startDate": {
+          "missing": 8,
+          "string": 1
+        },
+        "status": {
+          "string": 9
+        },
+        "storyPoints": {
+          "integer": 1,
+          "missing": 8
+        },
+        "tags": {
+          "array": 9
+        },
+        "taskNumber": {
+          "integer": 8,
+          "missing": 1
+        },
+        "timeEstimate": {
+          "integer": 9
+        },
+        "timeLogged": {
+          "integer": 9
+        },
+        "updatedAt": {
+          "string": 9
+        },
+        "voteCount": {
+          "integer": 1,
+          "missing": 8
+        },
+        "worldClockTz": {
+          "missing": 8,
+          "string": 1
+        }
+      },
+      "ids": {
+        "duplicateRows": 0,
+        "other": 1,
+        "uuid": 8
+      },
+      "nonObjectRows": 0,
+      "present": true
+    }
+  },
+  "duplicates": {
+    "habitCompletions (habitId, date)": 1,
+    "habitSkipLogs (habitId, date)": 0,
+    "taskSchedule (recurringId, occurrenceDate)": 1,
+    "tasks taskNumber": 0
+  },
+  "exportedAt": "2026-10-31T10:00:00.000Z",
+  "file": {
+    "byteLength": 30285,
+    "gzip": false,
+    "sha256": "a97f26c59fa6df76ed910847a6a493104253661649a70759352bd1a9b0e6f4d1"
+  },
+  "habits": {
+    "archived": 1,
+    "dailyWithTargetDays": 0,
+    "total": 4,
+    "weeklyWithEmptyTargetDays": 1,
+    "withStoredStreakAboveZero": 3
+  },
+  "idsSharedAcrossCollections": 0,
+  "money": {
+    "financeAccounts.balance": {
+      "negative": 0,
+      "precision": {
+        "1dp": 1,
+        "floatArtefact": 1,
+        "integer": 1
+      },
+      "zero": 0
+    },
+    "financeAccounts.baseBalance": {
+      "negative": 0,
+      "precision": {
+        "1dp": 1,
+        "integer": 2
+      },
+      "zero": 1
+    },
+    "financeTransactions.amount": {
+      "negative": 1,
+      "precision": {
+        "1dp": 1,
+        "2dp": 2,
+        "floatArtefact": 1,
+        "integer": 3,
+        "subMinor": 1
+      },
+      "zero": 0
+    },
+    "financeTransfers.amount": {
+      "negative": 0,
+      "precision": {
+        "integer": 2
+      },
+      "zero": 0
+    },
+    "financeTransfers.charges": {
+      "negative": 0,
+      "precision": {
+        "1dp": 1,
+        "absent": 1
+      },
+      "zero": 0
+    }
+  },
+  "orphans": {
+    "financeTransactions.accountId -> financeAccounts": 1,
+    "financeTransactions.categoryId -> financeCategories (non-empty)": 1,
+    "financeTransactions.categoryId empty or missing": 0,
+    "financeTransfers from == to": 1,
+    "financeTransfers.chargesAccountId -> financeAccounts": 0,
+    "financeTransfers.fromAccountId -> financeAccounts": 0,
+    "financeTransfers.toAccountId -> financeAccounts": 0,
+    "habitCompletions.habitId -> habits": 1,
+    "habitSkipLogs.habitId -> habits": 0,
+    "projects.areaId -> areas": 0,
+    "subtasks.taskId -> tasks": 1,
+    "taskSchedule.recurringId -> recurringTasks": 0,
+    "tasks.blockedBy -> tasks": 0,
+    "tasks.linkedProjectId -> projects": 1,
+    "tasks.sectionId -> sections": 0
+  },
+  "receipts": {
+    "longestChars": 34,
+    "totalChars": 34,
+    "transactionsWithReceipt": 1
+  },
+  "recurring": {
+    "autoAdvance": 1,
+    "inactive": 1,
+    "scheduleEntriesBeforeFirstDate": 0,
+    "tasksWithSameNameAsATemplate": 0,
+    "templates": 3
+  },
+  "settings": {
+    "keys": [
+      "assignees",
+      "autoBackup",
+      "categories",
+      "fontFamily",
+      "fontSize",
+      "lastAutoBackup",
+      "level",
+      "priorities",
+      "statuses",
+      "storageType",
+      "streakShields",
+      "theme",
+      "xp"
+    ],
+    "listLengths": {
+      "assignees": 1,
+      "categories": 2,
+      "priorities": 2,
+      "statuses": 2
+    },
+    "present": true
+  },
+  "shapeVersion": 1,
+  "tags": {
+    "distinctNormalised": 4,
+    "distinctRaw": 7,
+    "emptyStringTags": 1,
+    "normalisedGroupsWithMultipleSpellings": 2,
+    "occurrences": 7,
+    "tagsWithSurroundingWhitespace": 1,
+    "tasksWithTags": 3
+  },
+  "tasks": {
+    "blankDueDate": 1,
+    "completed": 1,
+    "completedWithBlankDueDate": 0,
+    "completedWithoutUpdatedAt": 0,
+    "total": 9,
+    "withBothDescriptionAndNotes": 1,
+    "withReminderAt": 1,
+    "withScheduledFor": 2,
+    "withoutTaskNumber": 1
+  },
+  "unknownTopLevelKeys": [],
+  "version": 2
+}

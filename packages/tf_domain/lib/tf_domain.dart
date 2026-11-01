@@ -14,6 +14,7 @@ export 'src/habits/streak.dart';
 export 'src/recurrence/recurrence_rule.dart';
 export 'src/recurrence/recurrence_schedule.dart';
 export 'src/sync/device_id.dart';
+export 'src/sync/legacy_id.dart';
 export 'src/sync/deterministic_id.dart';
 export 'src/sync/sync_class.dart';
 export 'src/sync/uuid.dart';

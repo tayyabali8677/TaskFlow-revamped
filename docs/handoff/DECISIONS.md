@@ -1,3 +1,31 @@
+# Defaults taken while the owner is away
+
+Newest last.
+
+## P0-T16..T23 (importer lane)
+
+- 2.E identity: legacy UUIDs are reused lower-cased; otherwise v5 under the
+  `legacy` namespace. A `|` inside a derived-id component throws
+  `ArgumentError`; the importer must catch it per record and report the record
+  as invalid rather than abort.
+- Schema v2 ledger tables (`import_runs`, `import_records`) have no foreign
+  keys. The ledger refers to rows by (table, id) across many tables and must
+  outlive a tombstoned or purged target.
+- `ImportWriter` never revives: an upsert (or ensure) that targets a
+  tombstoned row throws `TombstonedRowException` and writes nothing, for every
+  table. A deletion in TaskFlow must survive a re-import; T22 counts it as a
+  conflict. (Supersedes the earlier revive-on-collision default.)
+- Gzip input is inflated with a size cap (512 MiB) and rejected unless it is a
+  single member whose trailer matches.
+- `ensureTag` reuses an existing live tag with the same name, compared
+  case-insensitively (ASCII), and returns that tag's id; callers must use the
+  returned id. `ensureTaskTag` likewise reuses a live pair under any id.
+- `recurrence_rules.end_kind` values written by the importer: `never`, `date`,
+  `count` (no earlier writer defined them).
+- Natural-key upserts (`habit_completions`, `habit_skips`,
+  `recurrence_overrides`) take the id but reject any id other than the derived
+  one, so the primary key and unique constraint cannot disagree.
+
 # Decisions taken by default
 
 Open points the frozen specs leave to the owner, resolved with the plan's default

@@ -19,6 +19,7 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import '../import/task_number_allocator.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
@@ -54,7 +55,7 @@ final class TaskRepository {
     return _db.transaction(() async {
       final stamp = _sync.stamp();
       final id = Uuid.v7().toString();
-      final taskNumber = await _nextTaskNumber();
+      final taskNumber = await _numbers.next();
 
       await _db.into(_db.tasks).insert(
             TasksCompanion.insert(
@@ -223,39 +224,5 @@ final class TaskRepository {
   Future<SubtreeCounts> delete(String id) =>
       _tombstones.softDelete('tasks', id);
 
-  /// The next number for this device, formatted `<prefix>-<n>`.
-  ///
-  /// Section 4.3 of the sync spec picks device-prefixed numbering (`A-42`,
-  /// `B-17`) specifically so two offline devices can each allocate their own
-  /// next number without colliding and without waiting for a sync that has
-  /// not happened yet.
-  ///
-  /// The prefix here is derived from this device's own id rather than an
-  /// assigned ordinal letter. An ordinal requires devices to agree on join
-  /// order, which needs the sync transport this package does not build in
-  /// v1 — see `README.md`, "Cross-device sync: intended later. Not built
-  /// now." Hiding the prefix for a single-device user, which the same
-  /// section also calls for, is a presentation concern for `tf_ui`: this
-  /// repository always returns the full, unambiguous number, and the UI
-  /// decides whether to show the prefix.
-  Future<String> _nextTaskNumber() async {
-    final prefix = _devicePrefix();
-    final row = await _db.customSelect(
-      'SELECT MAX(CAST(SUBSTR(task_number, ?) AS INTEGER)) AS m '
-      'FROM tasks WHERE task_number LIKE ?',
-      variables: [
-        Variable<int>(prefix.length + 2),
-        Variable<String>('$prefix-%'),
-      ],
-    ).getSingle();
-    final max = row.read<int?>('m') ?? 0;
-    return '$prefix-${max + 1}';
-  }
-
-  /// A short, stable, per-device code. Two devices collide on this only if
-  /// they collide on [DeviceId.hlcDiscriminator] itself, which is exactly as
-  /// unlikely as two devices sharing a clock tie-break — a risk the sync
-  /// design already accepts elsewhere.
-  String _devicePrefix() =>
-      _sync.deviceId.hlcDiscriminator.substring(0, 2).toUpperCase();
+  late final TaskNumberAllocator _numbers = TaskNumberAllocator(_db, _sync);
 }

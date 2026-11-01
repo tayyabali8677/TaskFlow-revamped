@@ -207,6 +207,23 @@ void main() {
       // CREATE TABLE text, which is the only place SQLite keeps it.
       for (final spec in schemaTables) {
         final sql = await _createSql(db, spec.name);
+        if (spec.name == 'import_records') {
+          // Composite natural key, no `id` column. Every column that is
+          // compared as an identifier states the collation instead.
+          for (final column in [
+            'legacy_collection',
+            'legacy_id',
+            'target_id',
+            'target_hlc',
+          ]) {
+            expect(
+              RegExp('\\b$column\\b[^,]*COLLATE BINARY').hasMatch(sql),
+              isTrue,
+              reason: 'import_records.$column must state COLLATE BINARY',
+            );
+          }
+          continue;
+        }
         expect(
           RegExp(r'\bid\b[^,]*COLLATE BINARY').hasMatch(sql),
           isTrue,

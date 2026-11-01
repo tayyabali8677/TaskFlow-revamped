@@ -1,0 +1,23 @@
+# Mirrors tf_domain's strictness. The importer is the first thing to touch the
+# owner's real data, so it gets the same treatment as the rules it feeds.
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    todo: warning
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - cancel_subscriptions
+    - close_sinks
+    - prefer_final_locals
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - unnecessary_parenthesis
+    - use_super_parameters
+    - throw_in_finally
+    - avoid_slow_async_io

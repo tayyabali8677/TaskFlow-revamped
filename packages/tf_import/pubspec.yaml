@@ -1,0 +1,22 @@
+name: tf_import
+description: >-
+  TaskFlow legacy importer. Reads the old app's `.taskflow` / `.taskflow.gz`
+  export (AppData v2), maps it onto the tf_data schema, and reports what it
+  did. Pure Dart; no Flutter.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+# Exact versions: pubspec.lock is not committed, so a caret here would let two
+# machines resolve two different importers (ROADMAP section 5).
+dependencies:
+  crypto: 3.0.8
+  tf_data:
+    path: ../tf_data
+  tf_domain:
+    path: ../tf_domain
+
+dev_dependencies:
+  test: 1.31.1
