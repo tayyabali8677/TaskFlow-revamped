@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import 'l10n/l10n.dart';
+import 'notifications/notification_activation_listener.dart';
 import 'router/app_router.dart';
 
 /// The application root below the bootstrap gate.
@@ -11,6 +12,7 @@ class TaskFlowApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(appRouterProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
@@ -19,7 +21,11 @@ class TaskFlowApp extends ConsumerWidget {
       themeMode: ThemeMode.system,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      routerConfig: ref.watch(appRouterProvider),
+      routerConfig: router,
+      builder: (context, child) => NotificationActivationListener(
+        router: router,
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

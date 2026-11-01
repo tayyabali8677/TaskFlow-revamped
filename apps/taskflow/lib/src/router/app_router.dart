@@ -13,6 +13,7 @@ import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/settings/spikes/notification_spike_screen.dart';
 import '../features/tasks/tasks_screen.dart';
 import '../features/today/today_screen.dart';
 import '../l10n/l10n.dart';
@@ -22,6 +23,9 @@ part 'app_router.g.dart';
 
 /// The route path of [destination]: `/today`, `/inbox`, and so on.
 String destinationPath(TfDestination destination) => '/${destination.name}';
+
+/// Relative path (under `/settings`) of the hidden notification check.
+const String notificationSpikePath = 'notification-check';
 
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
@@ -71,6 +75,14 @@ GoRouter buildAppRouter({
                   path: destinationPath(destination),
                   name: destination.name,
                   builder: (context, state) => _screenFor(destination),
+                  routes: [
+                    if (destination == TfDestination.settings)
+                      GoRoute(
+                        path: notificationSpikePath,
+                        builder: (context, state) =>
+                            const NotificationSpikeScreen(),
+                      ),
+                  ],
                 ),
               ],
             ),

@@ -16,3 +16,15 @@ while the owner is away. The owner may change any of them; the ones marked
 | T10 | Device label | Host name on desktop, "Android device" on Android | Stored in `device.label`; only a future sync screen shows it. |
 | T10 | Custom lint | Not used; `test/architecture_test.dart` enforces the repository boundary | Risk 6 in the P0 plan. |
 | T11 | Generated localisation files | Committed under `apps/taskflow/lib/l10n/gen`, as `tf_data` commits Drift output | A CI "generated code is current" check is part of the CI task. |
+
+## P0 Group E and F (notification spikes, CI)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T27 | Notification plugin, both platforms | `flutter_local_notifications` 22.3.3 (pulls `flutter_local_notifications_windows` 3.1.1), `timezone` 0.11.2 | Local only, no Play Services or FCM (ROADMAP section 4). Records: `docs/spikes/P0-android-notification.md`, `P0-windows-notification.md`. |
+| T27 | Android exact alarms | Declare `SCHEDULE_EXACT_ALARM`, request it, fall back to inexact when denied. `USE_EXACT_ALARM` rejected. | Play policy reserves `USE_EXACT_ALARM` for alarm and calendar apps. Revisit if the app is ever published to a store. |
+| T27 | One-shot reminders use UTC instants | `TZDateTime.from(when, tz.UTC)`; no device-zone lookup | A local zone is only needed for recurring reminders (P1). |
+| T28 | Windows approach | The same plugin; native wrapper deferred to P1 only if the owner test fails | See the decision table in the Windows record. |
+| T28 | Toast activator GUID and AUMID | GUID `b3d1c7a4-6f0e-4c52-9a1b-7e5d2f8a4c10`, AUMID `TayyabAli.TaskFlow` (matches D1) | Fixed forever once toasts are scheduled in the wild. |
+| T27 | Hidden entry | Long-press the version row in Settings > About; route `/settings/notification-check` | D16. |
+| T29 | APK in CI | Debug-signed, artifact kept 14 days; no release job | D2. |
