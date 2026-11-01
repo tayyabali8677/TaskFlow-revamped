@@ -306,6 +306,10 @@ const _expectedComponentFiles = {
   // P1-T06, wave A: overlays and states.
   'adaptive_panel', 'banner', 'dialog', 'empty_state', 'error_state', 'menu',
   'overlay_scope', 'sheet', 'skeleton', 'toast', //
+  // P1-T07, wave B: pickers and task components.
+  'adaptive_picker', 'colour_picker', 'date_picker', 'due_label',
+  'duration_field', 'entity_picker', 'icon_picker', 'recurrence_summary',
+  'task_row', 'time_picker', //
 };
 
 void main() {

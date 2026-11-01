@@ -361,3 +361,8 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 **Decision.** No production change for the hang. The widget tests keep driving restore in the fake zone (`unawaited` + `settle`); the real-zone path is covered by the e2e test. To run the real connection without `path_provider`, `openAppConnection` now takes the support-directory resolver, supplied by `appSupportDirectoryProvider` (default `getApplicationSupportDirectory`). Behaviour in the app is unchanged.
 
 **Side note, not a bug today.** Vault file names have one-second resolution (`BackupVault.nameFor`). A safety backup taken in the same second as the backup the user is restoring would overwrite that file in the vault. The restore itself is unaffected (it holds the bytes in memory) and a person cannot confirm a dialog in under a second, but a future automated caller should not rely on distinct names.
+## P1-T07
+
+- Quick picks: "next week" is the next week-start day after today; "weekend" is the coming Saturday (today if Saturday; on Sunday the following Saturday).
+- Duration parser: bare number is minutes; hours may be fractional, minutes not; comma accepted as decimal; max 30 days; zero allowed (caller decides meaning).
+- Palette of 10 swatches reuses existing token colours; stored by stable `key`.

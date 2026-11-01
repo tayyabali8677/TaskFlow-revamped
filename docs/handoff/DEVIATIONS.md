@@ -298,3 +298,15 @@ the list afterwards. The restore itself uses bytes already read into memory.
 | T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |
 11. **A click now takes focus** (`TfInteractive`), without drawing the ring until the first key, so an overlay opened by pointer returns focus to its trigger and Tab continues from it. `TfButton` is now `minHeight 40` with vertical padding (grows when a label wraps at large text) instead of a fixed 40; chips likewise. `tfPushOverlay` falls back to the opener's focus scope if the trigger node was disposed. Toast hover and focus are tracked separately; errors announce assertively.
 | T02 | n/a (audit) | The Inbox SQL prefilter for dated tasks assumes ids are lowercase hex; a malformed id that looks v7 but is not hex could be counted differently from the list | Pathological only; real ids come from `Uuid.v7()` or legacy v4 ids. |
+
+## P1-T07 (pickers and task components)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T07 | `select.dart` adaptive picker | Kept `TfSelect`; added `adaptive_picker.dart` (`showTfAdaptivePicker`) used by every picker | `TfSelect` already switched menu/sheet. |
+| T07 | priority/status pickers in entity_picker | `TfEntityOption.priority/.status` factories on the generic panel | One list implementation. |
+| T07 | dates | `TfDate` value type in tf_ui | tf_ui cannot import tf_domain; avoids DST bugs. |
+| T07 | priority glyph beside title | Glyph sits at the end of the title line (with the pin) | A lone glyph on a metadata line looked wrong; hover actions cover it while hovered. |
+| T07 | icon picker "TOKENS 18.5 set" | 18 icons chosen from 18.5 and listed there (additive) | 18.5 has no project-icon list. |
+| T07 | n/a | Compact desktop rows >= 800px put metadata on the title line | Density closer to S-07. Reviewed in PNG at 1000px only. |
+| T07 | n/a | Hover action buttons stay focusable while invisible; focus reveals them | Keyboard users never meet a hidden control. |

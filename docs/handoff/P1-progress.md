@@ -109,3 +109,12 @@ Note (T06 audit): F6 moves keyboard focus into the toast region, Escape returns 
 - `Stream.coalesce(window)` (`tf_data/src/util/coalesce.dart`): first event immediately, then at most one per window, always ending on the latest value; injectable `timer` for tests. Applied in the repository to `watchCountsBySmartView` (default 50 ms) and, opt-in via `coalesce:`, to `watchSmartView` and `watchForProject` (default off). **T08:** pass `coalesce: Duration(milliseconds: 50)` for the All view and counts providers; with a window the query itself is re-run once per window, not per write.
 - Search, text filters and title sort use `foldText` when the query has non-ASCII characters (Unicode lowercase, Latin accents, Arabic/Urdu variants). ASCII queries stay on SQL LIKE (diacritics-sensitive). `foldText` is not shared with the tag repository (it has no folding yet); move it to tf_domain if tags need it.
 - `taskCreatedAt` ignores future timestamps, never exceeds `updated_at`, and only reads well-formed v7 ids (version 7, variant 8-b, hex).
+
+## P1-T07 tf_ui wave B: done
+
+Pickers (date, time, duration, entity single/multi with inline create, colour, icon), adaptive popover/sheet primitive, task row (+skeleton), due label, recurrence summary. tf_ui tests: 455 -> see final run (all green); gate: format, analyze --fatal-infos, verify_tokens (no new colours).
+For screens: pass `TfDate` (tf_ui's own y/m/d type; map from `LocalDate`), formatted display text and the `*Labels` objects from l10n. `TfTaskRow` is controlled; swipe callbacks never remove the row (the stream does). Entity picker `onCreate` returns the created `TfEntityOption` (or null on failure). Not built: typed date entry, custom colour, emoji grid, date range selection UI beyond `rangeEnd` highlight, crossing-midnight time, task-row error state (use `TfErrorState.component`).
+
+### P1-T07 audit follow-up
+
+Arabic/Persian digits and am/pm letters parse (`tfNormaliseDigits`); entity picker rows are lazy (5,000 items tested), folds Arabic/Urdu/Latin variants (`tfFoldText`) and refuses near-duplicate creates (`createExists`); compact task row is one line with fixed drop order, hover actions reserve their own width, priority colour only for high/very high; date picker `disabledReason(TfDate)`, dots under the numeral; row spoken label is composed (`completedLabel`). Ctrl+Home/End move the entity list highlight. Tests: tf_ui 816, apps/taskflow 235.

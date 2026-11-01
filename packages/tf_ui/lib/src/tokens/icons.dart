@@ -65,9 +65,51 @@ abstract final class TfIcons {
   /// §18.5, submenu indicator (added with the menu component, P1-T06).
   static const IconData chevronRight = Symbols.chevron_right;
 
+  /// §18.5, task metadata (added with the pickers, P1-T07).
+  static const IconData dueDate = Symbols.event;
+  static const IconData overdue = Symbols.event_busy;
+  static const IconData dueDone = Symbols.event_available;
+  static const IconData estimate = Symbols.timer;
+  static const IconData recurring = Symbols.repeat;
+  static const IconData reminder = Symbols.notifications;
+  static const IconData subtask = Symbols.checklist;
+  static const IconData tag = Symbols.label;
+  static const IconData pin = Symbols.push_pin;
+  static const IconData dragHandle = Symbols.drag_indicator;
+  static const IconData previous = Symbols.chevron_left;
+  static const IconData next = Symbols.chevron_right;
+  static const IconData check = Symbols.check;
+  static const IconData delete = Symbols.delete;
+  static const IconData archive = Symbols.archive;
+  static const IconData edit = Symbols.edit;
+
   /// §18.5, sidebar collapse and expand.
   static const IconData collapseSidebar = Symbols.keyboard_double_arrow_left;
   static const IconData expandSidebar = Symbols.keyboard_double_arrow_right;
+
+  /// §18.5, "Project icons": the curated set the icon picker offers, in
+  /// display order. The key is stable and safe to store; every glyph is already
+  /// a concept in the canonical map.
+  static const Map<String, IconData> projectIcons = {
+    'folder': Symbols.folder,
+    'task_alt': Symbols.task_alt,
+    'calendar_month': Symbols.calendar_month,
+    'flag': Symbols.flag,
+    'star': Symbols.star,
+    'label': Symbols.label,
+    'category': Symbols.category,
+    'list_alt': Symbols.list_alt,
+    'checklist': Symbols.checklist,
+    'edit_note': Symbols.edit_note,
+    'menu_book': Symbols.menu_book,
+    'bolt': Symbols.bolt,
+    'insights': Symbols.insights,
+    'directions_run': Symbols.directions_run,
+    'directions_walk': Symbols.directions_walk,
+    'local_fire_department': Symbols.local_fire_department,
+    'savings': Symbols.savings,
+    'account_balance_wallet': Symbols.account_balance_wallet,
+  };
 
   /// §18.5, "status" — always filled, paired with `TfStatusTone`'s colour.
   static const Map<TfStatusTone, IconData> status = {
