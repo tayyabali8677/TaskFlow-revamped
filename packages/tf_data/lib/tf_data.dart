@@ -14,6 +14,7 @@ export 'src/backup/backup_storage.dart';
 export 'src/backup/canonical_dump.dart';
 export 'src/database.dart';
 export 'src/import/import_ledger.dart';
+export 'src/import/import_readback.dart';
 export 'src/import/import_writer.dart';
 export 'src/import/task_number_allocator.dart';
 export 'src/registry/table_registry.dart';

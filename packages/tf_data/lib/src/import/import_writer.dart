@@ -682,6 +682,172 @@ final class ImportWriter {
     return stamp.hlcSql;
   }
 
+  // ─── Corrections (spec 04 section 6.1) ──────────────────────────────────
+
+  /// Whether the stored transaction [id] differs from the given money-bearing
+  /// values (account, type, amount, currency, date). False when no such row
+  /// exists. Lets a planner choose between an in-place update and a correction
+  /// without provoking [MoneyFactChangedException].
+  Future<bool> transactionMoneyChanged({
+    required String id,
+    required String accountId,
+    required String entryType,
+    required int amountMinor,
+    required Currency currency,
+    required LocalDate date,
+  }) async {
+    final existing = await _db.customSelect(
+      'SELECT account_id, entry_type, amount_minor, currency, date '
+      'FROM transactions WHERE id = ?',
+      variables: [Variable<String>(id)],
+    ).get();
+    if (existing.isEmpty) return false;
+    final r = existing.single;
+    return r.read<String>('account_id') != accountId ||
+        r.read<String>('entry_type') != entryType ||
+        r.read<int>('amount_minor') != amountMinor ||
+        r.read<String>('currency') != currency.code ||
+        r.read<String>('date') != date.toString();
+  }
+
+  /// The transfer counterpart of [transactionMoneyChanged].
+  Future<bool> transferMoneyChanged({
+    required String id,
+    required String fromAccountId,
+    required String toAccountId,
+    required int amountMinor,
+    required Currency currency,
+    required int feeMinor,
+    required String? feeAccountId,
+    required LocalDate date,
+  }) async {
+    final existing = await _db.customSelect(
+      'SELECT from_account_id, to_account_id, amount_minor, currency, '
+      'fee_minor, fee_account_id, date FROM transfers WHERE id = ?',
+      variables: [Variable<String>(id)],
+    ).get();
+    if (existing.isEmpty) return false;
+    final r = existing.single;
+    return r.read<String>('from_account_id') != fromAccountId ||
+        r.read<String>('to_account_id') != toAccountId ||
+        r.read<int>('amount_minor') != amountMinor ||
+        r.read<String>('currency') != currency.code ||
+        r.read<int>('fee_minor') != feeMinor ||
+        r.read<String?>('fee_account_id') != feeAccountId ||
+        r.read<String>('date') != date.toString();
+  }
+
+  /// Corrects transaction [oldId]: inserts [newId] as a row that supersedes
+  /// it and marks the original `superseded_by_id`. The original is retained
+  /// (spec 04 section 6.1, "Correct"); its money facts are never edited.
+  ///
+  /// Returns the new row's `hlc`. Refuses a tombstoned or already-superseded
+  /// original, and a [newId] that already exists.
+  Future<String> supersedeTransaction({
+    required String oldId,
+    required String newId,
+    required String accountId,
+    String? categoryId,
+    required String entryType,
+    required int amountMinor,
+    required Currency currency,
+    required LocalDate date,
+    String? description,
+    int? legacyUpdatedAtMillis,
+  }) async {
+    await _requireSupersedable('transactions', oldId, newId);
+    final stamp = _stamp(legacyUpdatedAtMillis);
+    await _db.into(_db.transactions).insert(
+          TransactionsCompanion(
+            id: Value(newId),
+            hlc: Value(stamp.hlcSql),
+            updatedAt: Value(stamp.updatedAt),
+            lastDeviceId: Value(stamp.deviceSql),
+            accountId: Value(accountId),
+            categoryId: Value(categoryId),
+            entryType: Value(entryType),
+            amountMinor: Value(amountMinor),
+            currency: Value(currency),
+            date: Value(date),
+            description: Value(description),
+            supersedesId: Value(oldId),
+          ),
+        );
+    await _markSuperseded('transactions', oldId, newId);
+    return stamp.hlcSql;
+  }
+
+  /// The transfer counterpart of [supersedeTransaction].
+  Future<String> supersedeTransfer({
+    required String oldId,
+    required String newId,
+    required String fromAccountId,
+    required String toAccountId,
+    required int amountMinor,
+    required Currency currency,
+    int feeMinor = 0,
+    String? feeAccountId,
+    required LocalDate date,
+    String? description,
+    int? legacyUpdatedAtMillis,
+  }) async {
+    await _requireSupersedable('transfers', oldId, newId);
+    final stamp = _stamp(legacyUpdatedAtMillis);
+    await _db.into(_db.transfers).insert(
+          TransfersCompanion(
+            id: Value(newId),
+            hlc: Value(stamp.hlcSql),
+            updatedAt: Value(stamp.updatedAt),
+            lastDeviceId: Value(stamp.deviceSql),
+            fromAccountId: Value(fromAccountId),
+            toAccountId: Value(toAccountId),
+            amountMinor: Value(amountMinor),
+            currency: Value(currency),
+            feeMinor: Value(feeMinor),
+            feeAccountId: Value(feeAccountId),
+            date: Value(date),
+            description: Value(description),
+            supersedesId: Value(oldId),
+          ),
+        );
+    await _markSuperseded('transfers', oldId, newId);
+    return stamp.hlcSql;
+  }
+
+  Future<void> _requireSupersedable(
+    String table,
+    String oldId,
+    String newId,
+  ) async {
+    final old = await _db.customSelect(
+      'SELECT deleted_at, superseded_by_id FROM $table WHERE id = ?',
+      variables: [Variable<String>(oldId)],
+    ).get();
+    if (old.isEmpty) {
+      throw StateError('$table/$oldId does not exist, so it cannot be '
+          'corrected.');
+    }
+    if (old.single.read<int?>('deleted_at') != null) {
+      throw TombstonedRowException(table, oldId);
+    }
+    if (old.single.read<String?>('superseded_by_id') != null) {
+      throw StateError('$table/$oldId was already corrected; correct its '
+          'current replacement instead.');
+    }
+    if (await _exists(table, newId)) {
+      throw StateError('$table/$newId already exists.');
+    }
+  }
+
+  Future<void> _markSuperseded(String table, String oldId, String newId) async {
+    final stamp = _stamp(null);
+    await _db.customStatement(
+      'UPDATE $table SET superseded_by_id = ?, hlc = ?, updated_at = ?, '
+      'last_device_id = ? WHERE id = ?',
+      [newId, stamp.hlcSql, stamp.updatedAt, stamp.deviceSql, oldId],
+    );
+  }
+
   // ─── Reporting ──────────────────────────────────────────────────────────
 
   /// Live row count of every table in the schema, keyed by table name.
