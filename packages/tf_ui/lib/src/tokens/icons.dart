@@ -83,6 +83,18 @@ abstract final class TfIcons {
   static const IconData archive = Symbols.archive;
   static const IconData edit = Symbols.edit;
 
+  /// §18.5, organisation screens (P1-T15..T17): reorder arrows, disclosure,
+  /// back, lifecycle and merge.
+  static const IconData arrowUp = Symbols.arrow_upward;
+  static const IconData arrowDown = Symbols.arrow_downward;
+  static const IconData back = Symbols.arrow_back;
+  static const IconData expandMore = Symbols.expand_more;
+  static const IconData pause = Symbols.pause_circle;
+  static const IconData restore = Symbols.restore;
+  static const IconData merge = Symbols.merge;
+  static const IconData folderMove = Symbols.drive_file_move;
+  static const IconData filter = Symbols.filter_list;
+
   /// §18.5, sidebar collapse and expand.
   static const IconData collapseSidebar = Symbols.keyboard_double_arrow_left;
   static const IconData expandSidebar = Symbols.keyboard_double_arrow_right;

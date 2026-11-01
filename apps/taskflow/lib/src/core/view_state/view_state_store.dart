@@ -98,6 +98,14 @@ class ViewStateStore {
   }
 
   /// Forgets everything saved for [screen].
+  /// A screen-specific string field (for example which groups are collapsed).
+  /// Same debounce and failure behaviour as the typed setters.
+  Future<String?> readField(String screen, String field) =>
+      _read(screen, field);
+
+  void writeField(String screen, String field, String? value) =>
+      _write(screen, field, value);
+
   void clear(String screen) {
     for (final field in const [
       'smartView',

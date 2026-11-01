@@ -6,6 +6,10 @@
 /// that depends on every feature author remembering it is not a rule.
 library tf_data;
 
+// Repository update methods take `Value` (absent = leave alone, `Value(null)` =
+// clear); the app may not import drift, so the one type is re-exported.
+export 'package:drift/drift.dart' show Value;
+
 // The generated row and companion classes come with it: repositories need
 // them, and hiding them would only push callers into raw SQL.
 export 'src/backup/auto_backup.dart';
