@@ -125,6 +125,80 @@ final class TombstoneService {
     });
   }
 
+  /// Undoes [softDelete] of [table]/[id]: revives the row and every cascading
+  /// descendant that was tombstoned by that same delete (they all carry the
+  /// root's `hlc` (one clock reading per delete); a child deleted earlier or later stays deleted).
+  /// One transaction, one fresh clock reading, so the revival wins the merge
+  /// against the tombstone it undoes. Throws [StateError] when the row is
+  /// missing or live. The caller checks anything outside the subtree (a
+  /// project's area may have been deleted since).
+  Future<SubtreeCounts> restore(String table, String id) async {
+    final spec = specFor(table);
+    if (!spec.replicates) {
+      throw ArgumentError.value(table, 'table', 'is local-only');
+    }
+    final stamp = _sync.stamp();
+    return _db.transaction(() async {
+      final row = await _db.customSelect(
+        'SELECT deleted_at, hlc FROM $table WHERE id = ?',
+        variables: [Variable<String>(id)],
+      ).getSingleOrNull();
+      final deletedAt = row?.read<int?>('deleted_at');
+      final hlc = row?.read<String>('hlc');
+      if (row == null || deletedAt == null || hlc == null) {
+        throw StateError('$table/$id is not a deleted row.');
+      }
+      final counts = <String, int>{};
+      await _revive(table, {id}, hlc, counts, stamp);
+      return SubtreeCounts(Map.unmodifiable(counts));
+    });
+  }
+
+  Future<void> _revive(
+    String table,
+    Set<String> ids,
+    String deleteHlc,
+    Map<String, int> counts,
+    Stamp stamp,
+  ) async {
+    if (ids.isEmpty) return;
+    if (!specFor(table).replicates) return;
+    final n = await _db.customUpdate(
+      'UPDATE $table SET deleted_at = NULL, hlc = ?, updated_at = ?, '
+      'last_device_id = ? WHERE id IN ${_placeholders(ids.length)} '
+      'AND deleted_at IS NOT NULL AND hlc = ?',
+      variables: [
+        Variable<String>(stamp.hlcSql),
+        Variable<int>(stamp.updatedAt),
+        Variable<String>(stamp.deviceSql),
+        for (final id in ids) Variable<String>(id),
+        Variable<String>(deleteHlc),
+      ],
+      updates: {
+        _db.allTables.firstWhere((t) => t.actualTableName == table),
+      },
+      updateKind: UpdateKind.update,
+    );
+    if (n > 0) counts[table] = (counts[table] ?? 0) + n;
+    for (final edge in cascadingChildrenOf(table)) {
+      final rows = await _db.customSelect(
+        'SELECT id FROM ${edge.child} WHERE ${edge.childColumn} IN '
+        '${_placeholders(ids.length)} AND deleted_at IS NOT NULL AND hlc = ?',
+        variables: [
+          for (final id in ids) Variable<String>(id),
+          Variable<String>(deleteHlc),
+        ],
+      ).get();
+      await _revive(
+        edge.child,
+        {for (final r in rows) r.read<String>('id')},
+        deleteHlc,
+        counts,
+        stamp,
+      );
+    }
+  }
+
   /// Refuses the delete if a restrict-by-policy child still has live rows.
   ///
   /// Checked up front and inside the transaction, so the answer cannot change
