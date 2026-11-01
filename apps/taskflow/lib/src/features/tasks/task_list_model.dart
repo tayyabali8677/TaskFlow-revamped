@@ -186,20 +186,21 @@ ReorderTarget? stepTarget(List<TaskRow> visible, int index, int delta) {
 /// A patch that puts back, on [before], exactly the fields [applied] changed.
 TaskPatch restorePatch(TaskRow before, TaskPatch applied) => TaskPatch(
       projectId: applied.projectId.present
-          ? Value(before.projectId)
-          : const Value.absent(),
-      status:
-          applied.status.present ? Value(before.status) : const Value.absent(),
+          ? PatchValue(before.projectId)
+          : const PatchValue.absent(),
+      status: applied.status.present
+          ? PatchValue(before.status)
+          : const PatchValue.absent(),
       priority: applied.priority.present
-          ? Value(before.priority)
-          : const Value.absent(),
+          ? PatchValue(before.priority)
+          : const PatchValue.absent(),
       dueDate: applied.dueDate.present
-          ? Value(before.dueDate)
-          : const Value.absent(),
+          ? PatchValue(before.dueDate)
+          : const PatchValue.absent(),
       isSomeday: applied.isSomeday.present
-          ? Value(before.isSomeday)
-          : const Value.absent(),
+          ? PatchValue(before.isSomeday)
+          : const PatchValue.absent(),
       isPinned: applied.isPinned.present
-          ? Value(before.isPinned)
-          : const Value.absent(),
+          ? PatchValue(before.isPinned)
+          : const PatchValue.absent(),
     );

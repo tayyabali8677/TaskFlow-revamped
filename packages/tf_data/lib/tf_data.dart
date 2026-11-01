@@ -6,10 +6,6 @@
 /// that depends on every feature author remembering it is not a rule.
 library tf_data;
 
-// Drift's "leave unchanged" marker, so features can build a TaskPatch without
-// importing Drift.
-export 'package:drift/drift.dart' show Value;
-
 // The generated row and companion classes come with it: repositories need
 // them, and hiding them would only push callers into raw SQL.
 export 'src/backup/auto_backup.dart';

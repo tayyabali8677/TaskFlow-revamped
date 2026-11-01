@@ -76,7 +76,7 @@ void main() {
     expect(stepTarget(rows, 0, 1)?.afterId, rows[2].id);
 
     final before = rows.first;
-    const applied = TaskPatch(priority: Value(Priority.high));
+    const applied = TaskPatch(priority: PatchValue(Priority.high));
     final restore = restorePatch(before, applied);
     expect(restore.priority.value, before.priority);
     expect(restore.status.present, isFalse);

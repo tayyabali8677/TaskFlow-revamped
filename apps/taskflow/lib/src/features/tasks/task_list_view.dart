@@ -603,7 +603,8 @@ class _Row extends ConsumerWidget {
     view.actions.applyPatch(
       {task.id},
       TaskPatch(
-        status: Value(complete ? TaskStatus.completed : TaskStatus.notStarted),
+        status:
+            PatchValue(complete ? TaskStatus.completed : TaskStatus.notStarted),
       ),
       message: (l10n, n) =>
           complete ? l10n.tasklistCompletedToast : l10n.tasklistReopenedToast,
@@ -620,7 +621,7 @@ class _Row extends ConsumerWidget {
     if (picked == null) return;
     await view.actions.applyPatch(
       {task.id},
-      TaskPatch(dueDate: Value(picked.date)),
+      TaskPatch(dueDate: PatchValue(picked.date)),
       message: (l10n, n) => l10n.tasklistDueSet(n),
     );
   }
@@ -666,7 +667,7 @@ class _Row extends ConsumerWidget {
               checked: task.priority == p,
               onSelected: () => actions.applyPatch(
                 {task.id},
-                TaskPatch(priority: Value(p)),
+                TaskPatch(priority: PatchValue(p)),
                 message: (l10n, n) => l10n.tasklistPrioritySet(n),
               ),
             ),
@@ -685,7 +686,7 @@ class _Row extends ConsumerWidget {
           if (picked == null) return;
           await actions.applyPatch(
             {task.id},
-            TaskPatch(projectId: Value(picked.id)),
+            TaskPatch(projectId: PatchValue(picked.id)),
             message: (l10n, n) => l10n.tasklistProjectSet(n),
           );
         },
@@ -705,7 +706,7 @@ class _Row extends ConsumerWidget {
             task.isPinned ? l10n.tasklistActionUnpin : l10n.tasklistActionPin,
         onSelected: () => actions.applyPatch(
           {task.id},
-          TaskPatch(isPinned: Value(!task.isPinned)),
+          TaskPatch(isPinned: PatchValue(!task.isPinned)),
           message: (l10n, n) =>
               task.isPinned ? l10n.tasklistUnpinned : l10n.tasklistPinnedToast,
         ),
@@ -716,7 +717,7 @@ class _Row extends ConsumerWidget {
             : l10n.tasklistActionSomeday,
         onSelected: () => actions.applyPatch(
           {task.id},
-          TaskPatch(isSomeday: Value(!task.isSomeday)),
+          TaskPatch(isSomeday: PatchValue(!task.isSomeday)),
           message: (l10n, n) => task.isSomeday
               ? l10n.tasklistSomedayCleared(n)
               : l10n.tasklistSomedaySet(n),

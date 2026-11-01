@@ -60,7 +60,7 @@ class BulkOps {
         (_) => _after(
           actions.applyPatch(
             selected(),
-            const TaskPatch(status: Value(TaskStatus.completed)),
+            const TaskPatch(status: PatchValue(TaskStatus.completed)),
             message: (l10n, n) => l10n.tasklistBulkCompleted(n),
           ),
         ),
@@ -84,7 +84,7 @@ class BulkOps {
         (_) => _after(
           actions.applyPatch(
             selected(),
-            const TaskPatch(isSomeday: Value(true)),
+            const TaskPatch(isSomeday: PatchValue(true)),
             message: (l10n, n) => l10n.tasklistSomedaySet(n),
           ),
         ),
@@ -104,7 +104,7 @@ class BulkOps {
     await _after(
       actions.applyPatch(
         selected(),
-        TaskPatch(dueDate: Value(picked.date)),
+        TaskPatch(dueDate: PatchValue(picked.date)),
         message: (l10n, n) => l10n.tasklistDueSet(n),
       ),
     );
@@ -116,7 +116,7 @@ class BulkOps {
     await _after(
       actions.applyPatch(
         selected(),
-        TaskPatch(priority: Value(picked.values.first)),
+        TaskPatch(priority: PatchValue(picked.values.first)),
         message: (l10n, n) => l10n.tasklistPrioritySet(n),
       ),
     );
@@ -130,7 +130,7 @@ class BulkOps {
     await _after(
       actions.applyPatch(
         selected(),
-        TaskPatch(projectId: Value(picked.id)),
+        TaskPatch(projectId: PatchValue(picked.id)),
         message: (l10n, n) => l10n.tasklistProjectSet(n),
       ),
     );

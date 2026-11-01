@@ -324,3 +324,12 @@ the list afterwards. The restore itself uses bytes already read into memory.
 | T08 | n/a | `UndoService` entries expire (10 min default) and `UndoGuard` can refuse a stale undo | Audit: an old action must not be resurrected by a stray shortcut or overwrite a newer edit. |
 | T08 | n/a | App-wide shortcuts moved from `DesktopShell` to `core/shortcuts/app_shortcuts.dart` | Audit: they must work from a cold start, not only when focus is inside the shell. |
 | T08 | n/a | The hard-coded-text scan now flags 30 text parameters and multi-line `Text(` literals; its one new hit (Android channel description) is marked `l10n-ignore` | The old scan missed `description:` and a literal on the next line. |
+| T09 | ARB keys prefixed `tasks...` | Prefix `tasklist` (added to `l10n_conventions_test.dart`) | `tasksDetailTitle` already sits mid-file, so a second `tasks` block at the end would fail the one-block rule. |
+| T09 | Sort by "created" | "Recently edited" (`updatedAt`) | `TaskSortField` has no created sort; created is derived, not stored. |
+| T09 | Filters remembered | Remembered for the session only | `ViewStateStore` has no filter field; view, sort, grouping, density and scroll persist. |
+| T09 | App router `/tasks` builder swap | No router change: `TasksScreen` keeps its name and is read from `app_router.dart` as before | Smaller edit to the shared file. It reads `?view/project/tag` itself. |
+| T09 | Drag reorder within a group | Manual sort only; neighbours must share the project | `TaskRepository.reorder` refuses neighbours from another project. Move up/down (menu, Alt+Up/Down) skip other projects. |
+| T09 | Recurrence/reminder icons on rows | Not shown | No cheap per-row source yet (T19/T21). |
+| T14 | Set status, shift due by N days, archive; progress dialog above 200 | Not built; the write is one transaction | Brief listed complete, due, priority, project, tags, someday, delete. |
+| T14 | Android contextual app bar replaces the top bar | Contextual bar replaces the page header inside the screen | The shell owns the real top bar. Back exits the mode (`PopScope`). |
+| T09/T14 | Features never touch Drift | `tf_data` additive: `PatchValue` typedef, `bulkDelete`, `bulkDeleteCounts`, `restoreDeleted`, `bulkRestore`, `TombstoneService.restore`, `TaskTagRepository.watchTagsByTask/bulkChangeTag/restoreTags`; `tf_ui` `TfIcons` gained 8 icons | Needed for undoable bulk edits and delete Undo (no restore existed). Tested in `bulk_task_ops_test.dart`. |

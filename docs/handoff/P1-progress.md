@@ -143,3 +143,11 @@ Next / for later tasks:
 - Shared pieces in `lib/src/core/`: `selection/selection_controller.dart` (Shift range, select-all-visible, invert, prune, clears on path change, `SelectionRegistry` for Escape), `view_state/view_state_store.dart` (over `PreferenceStore`, debounced), `forms/unsaved_guard.dart` (`UnsavedGuard`, wraps `TfUnsavedGuard`), `shortcuts/app_shortcuts.dart` (Ctrl/Cmd+K, Ctrl/Cmd+N, Ctrl/Cmd+Z, Escape; a `Focus` above the navigator that autofocuses, so it works from cold start; moved out of `DesktopShell`), `feedback/write_failed.dart` (`runWrite`: revert callback, localised toast, report).
 - Desktop sidebar: quiet Inbox count from `inboxCountProvider` (keeps the counts stream alive). It uses `TfCount` (muted text) on the navy rail: check contrast on a real screen; tf_ui documents that a count is "not supported on navy".
 - `pumpApp(useApp: true)` mounts the real `TaskFlowApp` (used by `test/app_test.dart`).
+
+## P1-T09 Tasks workspace (list) and P1-T14 selection and bulk: done
+
+`apps/taskflow/lib/src/features/tasks/`: `tasks_screen.dart` (one scrolling page: title, smart view tabs with live counts, filter bar, inline add, list), `task_list_view.dart` (sliver list, groups, keyboard, drag + menu reorder, row menu, Android swipe/long-press), `task_list_state.dart` (prefs via `ViewStateStore`, session filters), `task_list_model.dart` (pure grouping/reorder/restore patch), `task_actions.dart` (all writes, Undo, failure dialog), `task_filters_bar.dart`, `task_pickers.dart`, `inline_add.dart`, `smart_view_tabs.dart`, `bulk/bulk_bar.dart`, `bulk/bulk_actions.dart`.
+Keys: arrows/j/k, Home/End, Space, Enter, x, Delete, Ctrl+A, Shift+arrows (range), Alt+Up/Down (move). Escape and route change clear selection (existing registry).
+Tests: `test/features/tasks/*` (tasks_screen, bulk, task_list_model) and `tf_data/test/bulk_task_ops_test.dart`. Screenshots in `docs/screenshots/p1/` (desktop light/dark/grouped/selection/empty, Android light/dark/selection).
+Not done: Table/Board/Calendar (P3), saved views, row recurrence/reminder icons, status/shift-due/archive bulk actions, progress dialog. The first-use "Capture a task" button uses the capture launcher placeholder until T12.
+Visual notes: the disabled completion checkbox stays faintly visible beside the selection checkbox; Sort/Group are tertiary buttons (text-like).

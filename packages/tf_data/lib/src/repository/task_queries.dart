@@ -125,6 +125,10 @@ final class TaskSort {
 /// not group, but the type lives here so the sort/group state is one concept.
 enum TaskGroupBy { none, dueBucket, project, priority, tag }
 
+/// Drift's "leave unchanged" marker under a name features may use without
+/// importing Drift: `PatchValue(x)` sets, `PatchValue.absent()` leaves alone.
+typedef PatchValue<T> = Value<T>;
+
 /// A partial edit applied to many tasks by `bulkUpdate`.
 ///
 /// Same convention as `TaskRepository.update`: [Value.absent] leaves a field
