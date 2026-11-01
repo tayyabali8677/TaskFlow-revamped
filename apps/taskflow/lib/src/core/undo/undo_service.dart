@@ -13,6 +13,8 @@
 ///  * it checks whether the data still matches what the action produced if a
 ///    stale undo could clobber a newer edit (the repositories' conflict
 ///    behaviour is the reference);
+///  * it refuses to run when its data changed since (see [UndoGuard]) by
+///    throwing [UndoRefused];
 ///  * it throws on failure. The service reports the error and the toast says
 ///    the change could not be undone; nothing is ever shown as undone that
 ///    was not.
@@ -24,16 +26,58 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../errors/error_reporter.dart';
 
 /// The reversal of one action.
 typedef UndoAction = Future<void> Function();
 
+/// Thrown by an undo closure (usually through [UndoGuard]) that decided the
+/// data changed since the action, so reversing it could clobber a newer edit.
+/// Not an error: the service reports [UndoResult.refused] and nothing is
+/// written to the error log.
+class UndoRefused implements Exception {
+  const UndoRefused();
+}
+
+/// Guards for undo closures.
+abstract final class UndoGuard {
+  /// [undo], but only if [stillMatches] says the data is as the action left
+  /// it; otherwise throws [UndoRefused] before changing anything.
+  static UndoAction ifUnchanged({
+    required Future<bool> Function() stillMatches,
+    required UndoAction undo,
+  }) =>
+      () async {
+        if (!await stillMatches()) throw const UndoRefused();
+        await undo();
+      };
+
+  /// A [stillMatches] check for one row: the row's current HLC (null when it
+  /// is gone) must equal [expected], the HLC the action stamped on it.
+  static Future<bool> Function() sameHlc({
+    required String expected,
+    required Future<String?> Function() current,
+  }) =>
+      () async => await current() == expected;
+
+  /// All of [checks] must hold (a bulk action touching several rows).
+  static Future<bool> Function() all(
+    Iterable<Future<bool> Function()> checks,
+  ) =>
+      () async {
+        for (final check in checks) {
+          if (!await check()) return false;
+        }
+        return true;
+      };
+}
+
 /// A recorded action. Opaque to callers except for [id].
 @immutable
 final class UndoEntry {
-  const UndoEntry._(this.id, this.debugLabel, this._action);
+  const UndoEntry._(this.id, this.debugLabel, this._action, this.validUntil);
 
   /// Unique within one [UndoService].
   final int id;
@@ -41,6 +85,9 @@ final class UndoEntry {
   /// Developer label for logs and tests, never shown to the user.
   final String? debugLabel;
   final UndoAction _action;
+
+  /// After this instant the entry cannot be undone.
+  final DateTime validUntil;
 }
 
 /// How an undo ended.
@@ -51,33 +98,76 @@ enum UndoResult {
   /// The closure threw. The failure was reported; the entry is gone.
   failed,
 
+  /// The closure declined because the data changed since (see [UndoGuard]).
+  /// Nothing was written.
+  refused,
+
+  /// The entry outlived its validity and was dropped without running.
+  expired,
+
   /// Nothing to undo: already undone, evicted by the bound, or cleared.
   gone,
 }
 
 /// A bounded stack of undo closures.
 class UndoService extends ChangeNotifier {
-  UndoService({this.capacity = 20, void Function(Object, StackTrace)? onError})
-      : assert(capacity > 0),
+  UndoService({
+    this.capacity = 20,
+    this.validity = const Duration(minutes: 10),
+    DateTime Function()? clock,
+    void Function(Object, StackTrace)? onError,
+  })  : assert(capacity > 0),
+        _clock = clock ?? DateTime.now,
         _onError = onError;
 
   /// The most entries kept. Recording one more drops the oldest.
   final int capacity;
+
+  /// How long a new entry stays undoable unless `record` says otherwise. An
+  /// hour-old action must not be resurrected by a stray shortcut.
+  final Duration validity;
+  final DateTime Function() _clock;
   final void Function(Object error, StackTrace stackTrace)? _onError;
 
   final List<UndoEntry> _stack = [];
   int _nextId = 1;
   bool _disposed = false;
 
-  int get length => _stack.length;
-  bool get canUndo => _stack.isNotEmpty;
+  /// Entries still undoable.
+  int get length {
+    _pruneExpired();
+    return _stack.length;
+  }
 
-  /// Whether [entry] is still undoable.
-  bool contains(UndoEntry entry) => _stack.any((e) => e.id == entry.id);
+  bool get canUndo => length > 0;
 
-  /// Pushes [action]. Returns the entry, to hand to [undo].
-  UndoEntry record(UndoAction action, {String? debugLabel}) {
-    final entry = UndoEntry._(_nextId++, debugLabel, action);
+  /// Whether [entry] is still undoable (recorded, not undone, not expired).
+  bool contains(UndoEntry entry) {
+    _pruneExpired();
+    return _stack.any((e) => e.id == entry.id);
+  }
+
+  void _pruneExpired() {
+    final now = _clock();
+    final before = _stack.length;
+    _stack.removeWhere((e) => !now.isBefore(e.validUntil));
+    if (_stack.length != before) _notify();
+  }
+
+  /// Pushes [action], undoable for [validFor] (default [validity]). Returns the
+  /// entry, to hand to [undo].
+  UndoEntry record(
+    UndoAction action, {
+    String? debugLabel,
+    Duration? validFor,
+  }) {
+    _pruneExpired();
+    final entry = UndoEntry._(
+      _nextId++,
+      debugLabel,
+      action,
+      _clock().add(validFor ?? validity),
+    );
     _stack.add(entry);
     if (_stack.length > capacity) {
       _stack.removeRange(0, _stack.length - capacity);
@@ -93,9 +183,12 @@ class UndoService extends ChangeNotifier {
     if (index < 0) return UndoResult.gone;
     final taken = _stack.removeAt(index);
     _notify();
+    if (!_clock().isBefore(taken.validUntil)) return UndoResult.expired;
     try {
       await taken._action();
       return UndoResult.done;
+    } on UndoRefused {
+      return UndoResult.refused;
     } catch (error, stack) {
       _onError?.call(error, stack);
       return UndoResult.failed;
@@ -103,8 +196,11 @@ class UndoService extends ChangeNotifier {
   }
 
   /// Undoes the newest entry; [UndoResult.gone] when the stack is empty.
-  Future<UndoResult> undoLast() =>
-      _stack.isEmpty ? Future.value(UndoResult.gone) : undo(_stack.last);
+  /// Expired entries are skipped, never run.
+  Future<UndoResult> undoLast() {
+    _pruneExpired();
+    return _stack.isEmpty ? Future.value(UndoResult.gone) : undo(_stack.last);
+  }
 
   /// Forgets everything (sign-out, restore from backup: the closures would
   /// refer to rows that no longer exist).
@@ -131,6 +227,7 @@ class UndoService extends ChangeNotifier {
 final undoServiceProvider = Provider<UndoService>((ref) {
   final reporter = ref.watch(errorReporterProvider);
   final service = UndoService(
+    clock: ref.watch(clockProvider),
     onError: (error, stack) => reporter.report(error, stack, where: 'undo'),
   );
   ref.onDispose(service.dispose);
@@ -151,13 +248,15 @@ UndoEntry? showUndoToast(
   required String message,
   required UndoAction undo,
   String? debugLabel,
+  Duration? validFor,
   GlobalKey? subject,
 }) {
   final scope = TfOverlayScope.maybeOf(context);
   if (scope == null) return null;
   final l10n = context.l10n;
   final service = ref.read(undoServiceProvider);
-  final entry = service.record(undo, debugLabel: debugLabel);
+  final entry =
+      service.record(undo, debugLabel: debugLabel, validFor: validFor);
   scope.showToast(
     TfToastData(
       message: message,
@@ -167,12 +266,20 @@ UndoEntry? showUndoToast(
       onAction: () {
         unawaited(() async {
           final result = await service.undo(entry);
-          if (result == UndoResult.failed) {
+          final message = switch (result) {
+            UndoResult.failed => l10n.undoFailed,
+            UndoResult.refused => l10n.undoChanged,
+            UndoResult.expired => l10n.undoExpired,
+            UndoResult.done || UndoResult.gone => null,
+          };
+          if (message != null) {
             scope.showToast(
               TfToastData(
-                message: l10n.undoFailed,
+                message: message,
                 dismissLabel: l10n.commonDismiss,
-                kind: TfToastKind.error,
+                kind: result == UndoResult.failed
+                    ? TfToastKind.error
+                    : TfToastKind.warning,
               ),
             );
           }

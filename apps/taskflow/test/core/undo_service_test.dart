@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/core/errors/error_reporter.dart';
 import 'package:taskflow/src/core/undo/undo_service.dart';
+import 'package:taskflow/src/di/providers.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../support/overlay_helpers.dart';
@@ -109,6 +111,123 @@ void main() {
     });
   });
 
+  group('expiry', () {
+    test('an entry past its validity is not run and reports expired', () async {
+      var now = DateTime(2026, 11, 1, 9);
+      final service = UndoService(
+        validity: const Duration(minutes: 10),
+        clock: () => now,
+      );
+      var ran = false;
+      final entry = service.record(() async => ran = true);
+
+      now = now.add(const Duration(minutes: 10));
+      expect(await service.undo(entry), UndoResult.expired);
+      expect(ran, isFalse);
+      expect(service.contains(entry), isFalse);
+    });
+
+    test('an hour-old action cannot be resurrected by undoLast', () async {
+      var now = DateTime(2026, 11, 1, 9);
+      final service = UndoService(clock: () => now);
+      var ran = 0;
+      service.record(() async => ran++);
+      now = now.add(const Duration(hours: 1));
+
+      expect(service.canUndo, isFalse);
+      expect(service.length, 0);
+      expect(await service.undoLast(), UndoResult.gone);
+      expect(ran, 0);
+    });
+
+    test('undoLast skips an expired newer entry only when it is expired',
+        () async {
+      var now = DateTime(2026, 11, 1, 9);
+      final service = UndoService(clock: () => now);
+      final ran = <String>[];
+      service.record(() async => ran.add('long'),
+          validFor: const Duration(hours: 1));
+      service.record(() async => ran.add('short'),
+          validFor: const Duration(minutes: 1));
+
+      now = now.add(const Duration(minutes: 5));
+      expect(await service.undoLast(), UndoResult.done);
+      expect(ran, ['long']);
+    });
+
+    test('an entry still inside its window runs', () async {
+      var now = DateTime(2026, 11, 1, 9);
+      final service = UndoService(clock: () => now);
+      var ran = false;
+      final entry = service.record(() async => ran = true);
+      now = now.add(const Duration(minutes: 9, seconds: 59));
+      expect(await service.undo(entry), UndoResult.done);
+      expect(ran, isTrue);
+    });
+
+    test('listeners hear when entries expire', () {
+      var now = DateTime(2026, 11, 1, 9);
+      final service = UndoService(clock: () => now);
+      service.record(() async {});
+      var notified = 0;
+      service.addListener(() => notified++);
+      now = now.add(const Duration(days: 1));
+      expect(service.canUndo, isFalse);
+      expect(notified, 1);
+    });
+  });
+
+  group('UndoGuard', () {
+    test('runs the undo when the data is unchanged', () async {
+      final service = UndoService();
+      var ran = false;
+      final entry = service.record(
+        UndoGuard.ifUnchanged(
+          stillMatches: UndoGuard.sameHlc(
+            expected: 'h1',
+            current: () async => 'h1',
+          ),
+          undo: () async => ran = true,
+        ),
+      );
+      expect(await service.undo(entry), UndoResult.done);
+      expect(ran, isTrue);
+    });
+
+    test('refuses, writes nothing and logs no error when the row changed',
+        () async {
+      Object? reported;
+      final service = UndoService(onError: (e, _) => reported = e);
+      var ran = false;
+      final entry = service.record(
+        UndoGuard.ifUnchanged(
+          stillMatches: UndoGuard.sameHlc(
+            expected: 'h1',
+            current: () async => 'h2',
+          ),
+          undo: () async => ran = true,
+        ),
+      );
+      expect(await service.undo(entry), UndoResult.refused);
+      expect(ran, isFalse);
+      expect(reported, isNull);
+    });
+
+    test('a row that is gone counts as changed', () async {
+      final check =
+          UndoGuard.sameHlc(expected: 'h1', current: () async => null);
+      expect(await check(), isFalse);
+    });
+
+    test('all() needs every check', () async {
+      Future<bool> yes() async => true;
+      Future<bool> no() async => false;
+      expect(await UndoGuard.all([yes, yes])(), isTrue);
+      expect(await UndoGuard.all([yes, no])(), isFalse);
+      expect(await UndoGuard.all(const [])(), isTrue);
+    });
+  });
+
   group('undoServiceProvider', () {
     test('is one instance per scope and reports failures to the reporter',
         () async {
@@ -202,6 +321,75 @@ void main() {
 
       expectNoToast('Task deleted');
       expect(harness.container.read(undoServiceProvider).canUndo, isTrue);
+    });
+
+    testWidgets(
+        'Undo is reachable from the keyboard: F6 into the toast, '
+        'Enter activates it', (tester) async {
+      final (_, log) = await pumpButton(tester, undo: () async {});
+      await tapLabel(tester, 'Delete');
+      expectToast('Task deleted', action: 'Undo');
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.f6);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+
+      expect(log.where((e) => e == 'undo'), hasLength(1));
+      expectNoToast('Task deleted');
+    });
+
+    testWidgets('a stale undo is refused with a message and writes nothing',
+        (tester) async {
+      var stale = false;
+      var wrote = false;
+      await pumpApp(
+        tester,
+        home: Consumer(
+          builder: (context, ref, _) => TfButton.primary(
+            label: 'Delete',
+            onPressed: () => showUndoToast(
+              context,
+              ref,
+              message: 'Task deleted',
+              undo: UndoGuard.ifUnchanged(
+                stillMatches: () async => !stale,
+                undo: () async => wrote = true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tapLabel(tester, 'Delete');
+      stale = true; // the row was edited elsewhere meanwhile
+      await tapToastAction(tester, 'Undo');
+
+      expect(wrote, isFalse);
+      expectToast('That item was changed since, so the undo was skipped.');
+    });
+
+    testWidgets('an expired undo says it is too late', (tester) async {
+      var now = testNow;
+      await pumpApp(
+        tester,
+        clock: () => now,
+        home: Consumer(
+          builder: (context, ref, _) => TfButton.primary(
+            label: 'Delete',
+            onPressed: () => showUndoToast(
+              context,
+              ref,
+              message: 'Task deleted',
+              undo: () async {},
+              validFor: const Duration(seconds: 3),
+            ),
+          ),
+        ),
+      );
+      await tapLabel(tester, 'Delete');
+      now = now.add(const Duration(minutes: 1));
+      await tapToastAction(tester, 'Undo');
+      expectToast('It is too late to undo that.');
     });
 
     testWidgets('without an overlay scope nothing is recorded', (tester) async {

@@ -137,6 +137,8 @@
   "errorGoBack": "Go back",
 
   "undoAction": "Undo",
+  "undoChanged": "That item was changed since, so the undo was skipped.",
+  "undoExpired": "It is too late to undo that.",
   "undoFailed": "That change could not be undone.",
   "@undoFailed": {"description": "Error toast when the closure behind an Undo button throws."},
 

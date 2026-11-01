@@ -313,6 +313,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undoAction => 'Undo';
 
   @override
+  String get undoChanged =>
+      'That item was changed since, so the undo was skipped.';
+
+  @override
+  String get undoExpired => 'It is too late to undo that.';
+
+  @override
   String get undoFailed => 'That change could not be undone.';
 
   @override

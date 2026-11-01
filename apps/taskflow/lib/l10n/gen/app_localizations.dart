@@ -616,6 +616,18 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get undoAction;
 
+  /// No description provided for @undoChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'That item was changed since, so the undo was skipped.'**
+  String get undoChanged;
+
+  /// No description provided for @undoExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'It is too late to undo that.'**
+  String get undoExpired;
+
   /// Error toast when the closure behind an Undo button throws.
   ///
   /// In en, this message translates to:

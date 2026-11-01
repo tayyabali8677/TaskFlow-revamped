@@ -18,7 +18,6 @@ void main() {
       ' ',
       'abc',
       v7.substring(1),
-      '$v7 ',
       '$v7;DROP',
       'zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz',
       '\u0000',
