@@ -250,5 +250,5 @@ Open items found while building T22:
 |---|---|---|---|
 | T04 | tf_data only | Added `RecurrenceRule.endDate` (tf_domain, additive + test) | `RecurrenceEnd` is sealed with private subtypes, so persistence could not read the end date of an `onDate` rule. |
 | T04 | n/a | `end_kind` is written as `never`/`date`/`count`; both those and `onDate`/`afterOccurrences` are read | The P0 importer already writes `date`/`count`; the column doc comment says `onDate`/`afterOccurrences`. Writing the importer's spelling keeps imported and app-made rules identical. |
-| T04 | `listPendingBetween` (unspecified) | Coarse candidates by anchor date (task due date, or the reminder's own date for `absolute`), undismissed, live task | Exact fire time needs due time, default time, quiet hours and recurrence: that is the planner's job. |
+| T04 | `listPendingBetween` | Replaced by `ReminderRepository.loadPlanInput()` returning `ReminderPlanInput` (reminders, `TaskSnapshot`s, `RecurrenceBinding`s, overrides) with `.plan(...)` | An anchor-date window misses large offsets, later occurrences of recurring tasks and undated tasks; the planner does the windowing. Audit fix. |
 | T04 | n/a | `export` lines appended at the end of `tf_data.dart`, not alphabetical | Concurrent lanes edit the same file; appending avoids conflicts. |

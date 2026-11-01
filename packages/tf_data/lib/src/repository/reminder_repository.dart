@@ -9,8 +9,50 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'recurrence_override_repository.dart';
+import 'recurrence_rule_repository.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
+
+/// The inputs of `ReminderPlanner.plan`, ready to spread into the call.
+final class ReminderPlanInput {
+  const ReminderPlanInput({
+    required this.reminders,
+    required this.tasks,
+    required this.rules,
+    required this.overrides,
+  });
+
+  const ReminderPlanInput._empty()
+      : reminders = const [],
+        tasks = const [],
+        rules = const [],
+        overrides = const {};
+
+  final List<ReminderSpec> reminders;
+  final List<TaskSnapshot> tasks;
+  final List<RecurrenceBinding> rules;
+  final Map<String, List<OccurrenceOverride>> overrides;
+
+  /// Plans with the repository's data; other arguments as for
+  /// `ReminderPlanner.plan`.
+  List<PlannedNotification> plan({
+    required DateTime now,
+    Duration horizon = const Duration(days: 14),
+    int cap = 100,
+    QuietHours? quietHours,
+  }) =>
+      ReminderPlanner.plan(
+        reminders: reminders,
+        tasks: tasks,
+        rules: rules,
+        overrides: overrides,
+        now: now,
+        horizon: horizon,
+        cap: cap,
+        quietHours: quietHours,
+      );
+}
 
 /// Reads and writes for the `reminders` table.
 final class ReminderRepository {
@@ -240,38 +282,97 @@ final class ReminderRepository {
   Stream<List<ReminderSpec>> watchForTask(String taskId) =>
       _taskQuery(taskId).watch().map((rows) => rows.map(specFromRow).toList());
 
-  /// Undismissed reminders of live tasks whose **anchor date** lies in
-  /// [from]..[to] inclusive: the task's due date for `at_due` and `before_due`
-  /// (before applying the offset), the reminder's own date for `absolute`.
+  /// Everything `ReminderPlanner.plan` needs, for every task that can still
+  /// produce a notification. The planner does the windowing (horizon, offsets,
+  /// occurrences, quiet hours); this only selects and maps.
   ///
-  /// This is a coarse candidate query, not a fire-time query: the exact moment
-  /// depends on due time, default time, quiet hours and recurrence, which is
-  /// the `ReminderPlanner`'s job. Callers widen the window by the largest
-  /// offset they care about.
-  Future<List<ReminderSpec>> listPendingBetween(
-    LocalDate from,
-    LocalDate to,
-  ) async {
-    final query = _db.select(_db.reminders).join([
-      innerJoin(_db.tasks, _db.tasks.id.equalsExp(_db.reminders.taskId)),
-    ])
-      ..where(
-        _db.reminders.deletedAt.isNull() &
-            _db.reminders.dismissedAt.isNull() &
-            _db.tasks.deletedAt.isNull(),
-      )
-      ..orderBy([OrderingTerm.asc(_db.reminders.id)]);
+  /// Included: live, undismissed reminders of live tasks that are not
+  /// archived, someday or on hold, and that either have a live un-paused
+  /// recurrence rule (any status of the template host, since occurrences carry
+  /// their own) or are open non-template tasks. Excluded: closed or template
+  /// tasks without a rule, and everything belonging to a paused rule.
+  ///
+  /// Dismissal is per reminder, not per occurrence (see DECISIONS T04-5).
+  Future<ReminderPlanInput> loadPlanInput() async {
+    final reminderRows = await (_db.select(_db.reminders)
+          ..where((r) => r.deletedAt.isNull() & r.dismissedAt.isNull()))
+        .get();
+    if (reminderRows.isEmpty) return const ReminderPlanInput._empty();
 
-    final result = <ReminderSpec>[];
-    for (final row in await query.get()) {
-      final reminder = row.readTable(_db.reminders);
-      final spec = specFromRow(reminder);
-      final anchor = spec.mode == ReminderMode.absolute
-          ? spec.remindDate
-          : row.readTable(_db.tasks).dueDate;
-      if (anchor != null && anchor >= from && anchor <= to) result.add(spec);
+    final taskIds = {for (final r in reminderRows) r.taskId};
+    final taskRows = await (_db.select(_db.tasks)
+          ..where((t) => t.deletedAt.isNull() & t.id.isIn(taskIds)))
+        .get();
+    final ruleRows = await (_db.select(_db.recurrenceRules)
+          ..where((r) => r.deletedAt.isNull() & r.taskId.isIn(taskIds)))
+        .get();
+    final ruleByTask = {for (final r in ruleRows) r.taskId: r};
+
+    final tasks = <TaskSnapshot>[];
+    final bindings = <RecurrenceBinding>[];
+    final kept = <String>{};
+    for (final t in taskRows) {
+      if (t.isArchived || t.isSomeday || t.status == TaskStatus.onHold) {
+        continue;
+      }
+      final ruleRow = ruleByTask[t.id];
+      if (ruleRow != null) {
+        if (ruleRow.pausedAt != null) continue;
+        bindings.add(RecurrenceBinding(
+          taskId: t.id,
+          rule: RecurrenceRuleRepository.entryFromRow(ruleRow).rule,
+          defaultPriority: t.priority,
+        ));
+      } else if (t.isTemplate || t.status.isClosed) {
+        continue;
+      }
+      kept.add(t.id);
+      tasks.add(TaskSnapshot(
+        id: t.id,
+        title: t.title,
+        status: t.status,
+        // The table has no creation column; the planner does not read it.
+        createdAt: DateTime.fromMillisecondsSinceEpoch(
+          t.updatedAt,
+          isUtc: true,
+        ),
+        dueDate: t.dueDate,
+        scheduledDate: t.scheduledDate,
+        dueTimeMinute: t.dueTimeMinute,
+        estimateMinutes: t.estimateMinutes,
+        projectId: t.projectId,
+        category: t.category,
+        isSomeday: t.isSomeday,
+        isTemplate: t.isTemplate,
+        isArchived: t.isArchived,
+      ));
     }
-    return result;
+
+    final overrides = <String, List<OccurrenceOverride>>{};
+    if (bindings.isNotEmpty) {
+      final ruleIdToTask = {
+        for (final b in bindings) ruleByTask[b.taskId]!.id: b.taskId,
+      };
+      final overrideRows = await (_db.select(_db.recurrenceOverrides)
+            ..where(
+                (o) => o.deletedAt.isNull() & o.ruleId.isIn(ruleIdToTask.keys)))
+          .get();
+      for (final o in overrideRows) {
+        overrides
+            .putIfAbsent(ruleIdToTask[o.ruleId]!, () => [])
+            .add(RecurrenceOverrideRepository.toDomain(o));
+      }
+    }
+
+    return ReminderPlanInput(
+      reminders: [
+        for (final r in reminderRows)
+          if (kept.contains(r.taskId)) specFromRow(r),
+      ],
+      tasks: tasks,
+      rules: bindings,
+      overrides: overrides,
+    );
   }
 
   SimpleSelectStatement<$RemindersTable, ReminderRow> _taskQuery(

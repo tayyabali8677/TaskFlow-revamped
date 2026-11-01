@@ -17,6 +17,56 @@ import '../database.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
+/// The editable fields of one override.
+///
+/// [copyWith] takes drift `Value`s so "leave alone" (absent) and "set to null"
+/// (`Value(null)`) are distinct.
+final class OverrideState {
+  const OverrideState({
+    this.status,
+    this.rescheduledTo,
+    this.priority,
+    this.notes,
+  });
+
+  final TaskStatus? status;
+  final LocalDate? rescheduledTo;
+  final Priority? priority;
+  final String? notes;
+
+  /// Nothing set: equivalent to having no override at all.
+  bool get isEmpty =>
+      status == null &&
+      rescheduledTo == null &&
+      priority == null &&
+      notes == null;
+
+  OverrideState copyWith({
+    Value<TaskStatus?> status = const Value.absent(),
+    Value<LocalDate?> rescheduledTo = const Value.absent(),
+    Value<Priority?> priority = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+  }) =>
+      OverrideState(
+        status: status.present ? status.value : this.status,
+        rescheduledTo:
+            rescheduledTo.present ? rescheduledTo.value : this.rescheduledTo,
+        priority: priority.present ? priority.value : this.priority,
+        notes: notes.present ? notes.value : this.notes,
+      );
+
+  @override
+  bool operator ==(Object other) =>
+      other is OverrideState &&
+      other.status == status &&
+      other.rescheduledTo == rescheduledTo &&
+      other.priority == priority &&
+      other.notes == notes;
+
+  @override
+  int get hashCode => Object.hash(status, rescheduledTo, priority, notes);
+}
+
 /// Reads and writes for the `recurrence_overrides` table.
 final class RecurrenceOverrideRepository {
   RecurrenceOverrideRepository(this._db, this._sync, this._tombstones);
@@ -103,6 +153,46 @@ final class RecurrenceOverrideRepository {
         );
       }
       return (await find(ruleId, occurrenceDate))!;
+    });
+  }
+
+  /// Read-modify-write in one transaction: [edit] receives the current live
+  /// state (empty when there is no live override, so a tombstoned row starts
+  /// clean) and returns the new one, which is stored with [upsert]
+  /// (create/update/revive). Use this for the S-19 flows ("complete, then
+  /// reschedule" keeps status and notes); [upsert] stays the replace-all
+  /// primitive.
+  ///
+  /// If the edit leaves nothing set the override is cleared and null returned.
+  /// An exception from [edit] writes nothing.
+  Future<RecurrenceOverrideRow?> modify(
+    String ruleId,
+    LocalDate occurrenceDate,
+    OverrideState Function(OverrideState current) edit,
+  ) {
+    return _db.transaction(() async {
+      final row = await find(ruleId, occurrenceDate);
+      final current = row == null
+          ? const OverrideState()
+          : OverrideState(
+              status: row.status,
+              rescheduledTo: row.rescheduledTo,
+              priority: row.priority,
+              notes: row.notes,
+            );
+      final next = edit(current);
+      if (next.isEmpty) {
+        await clear(ruleId, occurrenceDate);
+        return null;
+      }
+      return upsert(
+        ruleId,
+        occurrenceDate,
+        status: next.status,
+        rescheduledTo: next.rescheduledTo,
+        priority: next.priority,
+        notes: next.notes,
+      );
     });
   }
 

@@ -1,6 +1,7 @@
 /// Tests for the recurrence rule and override repositories.
 library;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -329,6 +330,78 @@ void main() {
       await pumpEventQueue();
       await sub.cancel();
       expect(emissions, containsAllInOrder([0, 1, 0]));
+    });
+
+    group('modify', () {
+      test('complete then reschedule keeps status and notes', () async {
+        await overrides.upsert(ruleId, date,
+            status: TaskStatus.completed, notes: 'done early');
+        final row = await overrides.modify(
+          ruleId,
+          date,
+          (c) => c.copyWith(rescheduledTo: Value(LocalDate(2026, 1, 15))),
+        );
+        expect(row!.status, TaskStatus.completed);
+        expect(row.notes, 'done early');
+        expect(row.rescheduledTo, LocalDate(2026, 1, 15));
+        expect(await rowCount(), 1);
+      });
+
+      test('reschedule then complete keeps rescheduledTo', () async {
+        await overrides.modify(ruleId, date,
+            (c) => c.copyWith(rescheduledTo: Value(LocalDate(2026, 1, 15))));
+        final row = await overrides.modify(ruleId, date,
+            (c) => c.copyWith(status: const Value(TaskStatus.completed)));
+        expect(row!.rescheduledTo, LocalDate(2026, 1, 15));
+        expect(row.status, TaskStatus.completed);
+      });
+
+      test('absent leaves a field alone, Value(null) clears it', () async {
+        await overrides.upsert(ruleId, date,
+            status: TaskStatus.completed,
+            rescheduledTo: LocalDate(2026, 1, 15),
+            notes: 'n');
+        final row = await overrides.modify(
+            ruleId, date, (c) => c.copyWith(rescheduledTo: const Value(null)));
+        expect(row!.rescheduledTo, isNull);
+        expect(row.status, TaskStatus.completed);
+        expect(row.notes, 'n');
+      });
+
+      test('clearing the last field clears the override', () async {
+        await overrides.upsert(ruleId, date, notes: 'n');
+        final row = await overrides.modify(
+            ruleId, date, (c) => c.copyWith(notes: const Value(null)));
+        expect(row, isNull);
+        expect(await overrides.find(ruleId, date), isNull);
+      });
+
+      test('modify on a tombstoned row revives it from a clean state',
+          () async {
+        final first = await overrides.upsert(ruleId, date,
+            status: TaskStatus.completed, notes: 'old');
+        await overrides.clear(ruleId, date);
+        final row = await overrides.modify(ruleId, date,
+            (c) => c.copyWith(rescheduledTo: Value(LocalDate(2026, 1, 20))));
+        expect(row!.id, first.id);
+        expect(row.deletedAt, isNull);
+        expect(row.status, isNull);
+        expect(row.notes, isNull);
+        expect(row.rescheduledTo, LocalDate(2026, 1, 20));
+        expect(await rowCount(), 1);
+      });
+
+      test('a throwing edit writes nothing', () async {
+        await overrides.upsert(ruleId, date, status: TaskStatus.completed);
+        final issued = fixture.sync.lastIssued;
+        await expectLater(
+          overrides.modify(ruleId, date, (c) => throw StateError('boom')),
+          throwsStateError,
+        );
+        expect(fixture.sync.lastIssued, issued);
+        expect(
+            (await overrides.find(ruleId, date))!.status, TaskStatus.completed);
+      });
     });
 
     test('overrides feed RecurrenceSchedule unchanged', () async {

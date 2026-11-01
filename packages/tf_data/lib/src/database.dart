@@ -243,12 +243,13 @@ final List<String> _indexStatements = [
   // tool — SQLite evaluates the WHERE clause per row, so a tombstoned row
   // simply is not indexed and cannot conflict.
   //
-  // habit_completions, habit_skips and recurrence_overrides carry the same
-  // problem in principle (their naturalKey-derived ids would collide with a
-  // tombstoned row's id on "undo then redo"), but no repository touches
-  // those tables yet. Whoever builds one should either apply the same fix
-  // here or design deliberate revive-on-id-collision semantics instead —
-  // this is a known gap, not a decision that reusing an id is fine.
+  // habit_completions and habit_skips carry the same problem in principle
+  // (their naturalKey-derived ids would collide with a tombstoned row's id on
+  // "undo then redo"), but no repository touches those tables yet. Whoever
+  // builds one should either apply the same fix here or design deliberate
+  // revive-on-id-collision semantics instead. recurrence_overrides took the
+  // second route: `RecurrenceOverrideRepository.upsert` revives the tombstoned
+  // row with the same id.
   'CREATE UNIQUE INDEX IF NOT EXISTS uq_tasks_task_number '
       'ON tasks (task_number) WHERE deleted_at IS NULL',
   'CREATE UNIQUE INDEX IF NOT EXISTS uq_tags_name '

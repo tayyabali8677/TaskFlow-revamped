@@ -14,13 +14,15 @@ void main() {
   late String taskId;
   var counter = 0;
 
-  Future<String> newTask({String? dueDate}) => fixture.insert('tasks', {
+  Future<String> newTask({String? dueDate, Map<String, Object?>? extra}) =>
+      fixture.insert('tasks', {
         'task_number': 'R-${++counter}',
         'title': 'Task',
         'status': TaskStatus.notStarted.dbValue,
         'priority': Priority.medium.dbValue,
         'position': 0,
         'due_date': dueDate,
+        ...?extra,
       });
 
   ReminderSpec atDue(String tid, [String? id]) => ReminderSpec(
@@ -210,34 +212,130 @@ void main() {
       expect(byId[a.id]!.dismissed, isTrue);
     });
 
-    test('listPendingBetween anchors on due date or absolute date', () async {
-      final due = await newTask(dueDate: '2026-05-10');
-      final undated = await newTask();
-      final d1 = atDue(due);
-      final d2 = before(due, 60);
-      final abs = absolute(undated, LocalDate(2026, 5, 11), 600);
-      final far = absolute(undated, LocalDate(2026, 9, 1), 600);
-      await repo.setForTask(due, [d1, d2]);
-      await repo.setForTask(undated, [abs, far, atDue(undated)]);
+    group('loadPlanInput feeds ReminderPlanner', () {
+      final now = DateTime(2026, 5, 8, 12);
+      late RecurrenceRuleRepository rules;
+      late RecurrenceOverrideRepository overrides;
 
-      final hits = await repo.listPendingBetween(
-          LocalDate(2026, 5, 10), LocalDate(2026, 5, 11));
-      expect({for (final s in hits) s.id}, {d1.id, d2.id, abs.id});
+      setUp(() {
+        final tombstones = TombstoneService(fixture.db, fixture.sync);
+        rules = RecurrenceRuleRepository(fixture.db, fixture.sync, tombstones);
+        overrides =
+            RecurrenceOverrideRepository(fixture.db, fixture.sync, tombstones);
+      });
 
-      await repo.markDismissed(d1.id);
-      final after = await repo.listPendingBetween(
-          LocalDate(2026, 5, 10), LocalDate(2026, 5, 11));
-      expect({for (final s in after) s.id}, {d2.id, abs.id});
-    });
+      test('a large before_due offset fires days ahead of the due date',
+          () async {
+        final t = await newTask(dueDate: '2026-05-13');
+        await repo.setForTask(t, [before(t, 3 * 1440)]);
+        final plan = (await repo.loadPlanInput())
+            .plan(now: now, horizon: const Duration(days: 3));
+        expect(plan.single.fireAtLocal,
+            LocalMoment(LocalDate(2026, 5, 10), 9 * 60));
+      });
 
-    test('listPendingBetween drops reminders of deleted tasks', () async {
-      final due = await newTask(dueDate: '2026-05-10');
-      await repo.setForTask(due, [atDue(due)]);
-      await TombstoneService(fixture.db, fixture.sync).softDelete('tasks', due);
-      expect(
-          await repo.listPendingBetween(
-              LocalDate(2026, 5, 1), LocalDate(2026, 5, 31)),
-          isEmpty);
+      test('later occurrences of a recurring template are planned', () async {
+        final t =
+            await newTask(dueDate: '2026-05-01', extra: {'is_template': 1});
+        await rules.create(
+          taskId: t,
+          rule: RecurrenceRule(
+              frequency: Frequency.daily, startDate: LocalDate(2026, 5, 1)),
+        );
+        await repo.setForTask(t, [atDue(t)]);
+        final plan = (await repo.loadPlanInput())
+            .plan(now: now, horizon: const Duration(days: 3));
+        expect(plan.map((n) => n.occurrenceDate), [
+          LocalDate(2026, 5, 9),
+          LocalDate(2026, 5, 10),
+          LocalDate(2026, 5, 11),
+        ]);
+      });
+
+      test('overrides reach the planner (a completed occurrence is skipped)',
+          () async {
+        final t =
+            await newTask(dueDate: '2026-05-01', extra: {'is_template': 1});
+        final rule = await rules.create(
+          taskId: t,
+          rule: RecurrenceRule(
+              frequency: Frequency.daily, startDate: LocalDate(2026, 5, 1)),
+        );
+        await overrides.upsert(rule.id, LocalDate(2026, 5, 9),
+            status: TaskStatus.completed);
+        await repo.setForTask(t, [atDue(t)]);
+        final plan = (await repo.loadPlanInput())
+            .plan(now: now, horizon: const Duration(days: 3));
+        expect(plan.map((n) => n.occurrenceDate),
+            [LocalDate(2026, 5, 10), LocalDate(2026, 5, 11)]);
+      });
+
+      test('undated task: absolute plans, due-relative does not', () async {
+        final t = await newTask();
+        await repo.setForTask(t, [
+          atDue(t),
+          before(t, 30),
+          absolute(t, LocalDate(2026, 5, 9), 600),
+        ]);
+        final input = await repo.loadPlanInput();
+        expect(input.reminders, hasLength(3));
+        final plan = input.plan(now: now);
+        expect(
+            plan.single.fireAtLocal, LocalMoment(LocalDate(2026, 5, 9), 600));
+      });
+
+      test(
+          'closed, someday, on-hold, archived, template-without-rule and '
+          'paused-rule tasks are excluded', () async {
+        final open = await newTask(dueDate: '2026-05-09');
+        final closed = await newTask(
+            dueDate: '2026-05-09',
+            extra: {'status': TaskStatus.completed.dbValue});
+        final someday =
+            await newTask(dueDate: '2026-05-09', extra: {'is_someday': 1});
+        final hold = await newTask(
+            dueDate: '2026-05-09',
+            extra: {'status': TaskStatus.onHold.dbValue});
+        final archived =
+            await newTask(dueDate: '2026-05-09', extra: {'is_archived': 1});
+        final template =
+            await newTask(dueDate: '2026-05-09', extra: {'is_template': 1});
+        final paused =
+            await newTask(dueDate: '2026-05-09', extra: {'is_template': 1});
+        final pausedRule = await rules.create(
+          taskId: paused,
+          rule: RecurrenceRule(
+              frequency: Frequency.daily, startDate: LocalDate(2026, 5, 1)),
+        );
+        await rules.pause(pausedRule.id);
+        for (final t in [
+          open,
+          closed,
+          someday,
+          hold,
+          archived,
+          template,
+          paused,
+        ]) {
+          await repo.setForTask(t, [atDue(t)]);
+        }
+        final input = await repo.loadPlanInput();
+        expect({for (final r in input.reminders) r.taskId}, {open});
+        expect(input.plan(now: now).single.taskId, open);
+      });
+
+      test('dismissed reminders and deleted tasks are excluded', () async {
+        final a = await newTask(dueDate: '2026-05-09');
+        final b = await newTask(dueDate: '2026-05-09');
+        final ra = atDue(a);
+        await repo.setForTask(a, [ra]);
+        await repo.setForTask(b, [atDue(b)]);
+        await repo.markDismissed(ra.id);
+        await TombstoneService(fixture.db, fixture.sync).softDelete('tasks', b);
+        final input = await repo.loadPlanInput();
+        expect(input.reminders, isEmpty);
+        expect(input.plan(now: now), isEmpty);
+      });
     });
 
     test('watchForTask re-emits on soft delete', () async {
