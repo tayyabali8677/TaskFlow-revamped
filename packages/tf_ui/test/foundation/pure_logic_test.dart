@@ -157,9 +157,12 @@ void main() {
     test('addMonths clamps to the last day', () {
       expect(const TfDate(2024, 1, 31).addMonths(1), const TfDate(2024, 2, 29));
       expect(const TfDate(2023, 1, 31).addMonths(1), const TfDate(2023, 2, 28));
-      expect(const TfDate(2024, 2, 29).addMonths(12), const TfDate(2025, 2, 28));
-      expect(const TfDate(2026, 1, 15).addMonths(-1), const TfDate(2025, 12, 15));
-      expect(const TfDate(2026, 11, 30).addMonths(3), const TfDate(2027, 2, 28));
+      expect(
+          const TfDate(2024, 2, 29).addMonths(12), const TfDate(2025, 2, 28));
+      expect(
+          const TfDate(2026, 1, 15).addMonths(-1), const TfDate(2025, 12, 15));
+      expect(
+          const TfDate(2026, 11, 30).addMonths(3), const TfDate(2027, 2, 28));
     });
 
     test('weekday and difference', () {
@@ -178,7 +181,8 @@ void main() {
 
     test('toString and compare', () {
       expect(const TfDate(2026, 3, 5).toString(), '2026-03-05');
-      expect(const TfDate(2026, 3, 5).isBefore(const TfDate(2026, 3, 6)), isTrue);
+      expect(
+          const TfDate(2026, 3, 5).isBefore(const TfDate(2026, 3, 6)), isTrue);
       expect(const TfDate(2026, 3, 5), const TfDate(2026, 3, 5));
       expect(const TfDate(2026, 3, 5).compareTo(const TfDate(2025, 12, 31)), 1);
     });
