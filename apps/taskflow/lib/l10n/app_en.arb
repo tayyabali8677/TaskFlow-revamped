@@ -511,7 +511,6 @@
   "captureDueToday": "Today",
   "captureDueTomorrow": "Tomorrow",
   "captureDuePick": "Pick a date",
-  "captureDueClear": "Remove due date",
   "captureProject": "Project",
   "capturePriority": "Priority",
   "captureTags": "Tags",

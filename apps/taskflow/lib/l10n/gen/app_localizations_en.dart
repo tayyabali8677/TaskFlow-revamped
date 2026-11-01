@@ -1527,9 +1527,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureDuePick => 'Pick a date';
 
   @override
-  String get captureDueClear => 'Remove due date';
-
-  @override
   String get captureProject => 'Project';
 
   @override

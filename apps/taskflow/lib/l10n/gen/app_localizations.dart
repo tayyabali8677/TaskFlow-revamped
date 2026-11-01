@@ -2488,12 +2488,6 @@ abstract class AppLocalizations {
   /// **'Pick a date'**
   String get captureDuePick;
 
-  /// No description provided for @captureDueClear.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove due date'**
-  String get captureDueClear;
-
   /// No description provided for @captureProject.
   ///
   /// In en, this message translates to:
