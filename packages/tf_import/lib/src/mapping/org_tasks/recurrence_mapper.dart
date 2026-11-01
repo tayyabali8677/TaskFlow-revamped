@@ -133,9 +133,9 @@ RecurrencePlan mapRecurrence(
     }
     if (!active) ctx.count('quirk.recurrence.inactiveRules');
 
-    gap(ctx, 'recurringTasks.isActive', !active);
+    // category and assignee ride in the rule's legacy_json; autoAdvance has
+    // no behaviour here yet but is carried too.
     gap(ctx, 'recurringTasks.autoAdvance', r.autoAdvance ?? false);
-    gap(ctx, 'recurringTasks.category', nonBlank(r.category) != null);
     gap(ctx, 'recurringTasks.assignee', nonBlank(r.assignee) != null);
 
     final updated = updatedMillis(ctx, 'recurringTasks', r.id, r.updatedAt);
@@ -159,6 +159,9 @@ RecurrencePlan mapRecurrence(
           'notes': null,
           'status': active ? TaskStatus.notStarted : TaskStatus.onHold,
           'priority': priority,
+          // The host is a template, never a task the owner does (T01).
+          'isTemplate': true,
+          'category': nonBlank(r.category),
           // The old app never listed templates as tasks; a due date would make
           // the host look overdue. See DECISIONS (is_template, P1).
           'dueDate': null,
@@ -184,6 +187,11 @@ RecurrencePlan mapRecurrence(
           'startDate': c.start,
           'endDate': null,
           'endAfterOccurrences': null,
+          // Paused <=> the old `isActive` was false. When it was paused is
+          // unknown; the record's own updatedAt (or creation time) is the
+          // nearest fact, and it keeps the plan deterministic.
+          'pausedAt': active ? null : (updated ?? c.created ?? 0),
+          'legacyJson': legacyJsonOf(r.raw, _mappedRuleKeys),
           'legacyUpdatedAtMillis': updated,
         },
       ),
@@ -367,6 +375,17 @@ bool _newer(_Override a, _Override b) {
   final byTime = am.compareTo(bm);
   return byTime != 0 ? byTime > 0 : a.src.id.compareTo(b.src.id) > 0;
 }
+
+/// `interval` stays in legacy_json too: only `custom` rules use it here, but
+/// the old record may carry a value for other frequencies.
+const Set<String> _mappedRuleKeys = {
+  'id',
+  'name',
+  'frequency',
+  'firstDate',
+  'priority',
+  'isActive',
+};
 
 final class _Template {
   _Template(this.src, this.ruleId, this.frequency, this.start, this.created);

@@ -48,6 +48,7 @@ final class ImportLedger {
     required String contentHash,
     required String targetHlc,
     required String runId,
+    int mappingVersion = 0,
   }) =>
       _db.into(_db.importRecords).insertOnConflictUpdate(
             ImportRecordsCompanion.insert(
@@ -58,6 +59,7 @@ final class ImportLedger {
               contentHash: contentHash,
               targetHlc: targetHlc,
               runId: runId,
+              mappingVersion: Value(mappingVersion),
             ),
           );
 

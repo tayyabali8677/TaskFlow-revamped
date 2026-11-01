@@ -88,6 +88,7 @@ List<PlannedRow> mapSubtasks(
             'title': s.name!.trim(),
             'done': s.isDone ?? false,
             'position': i,
+            'legacyJson': legacyJsonOf(s.raw, _mappedSubtaskKeys),
             'legacyUpdatedAtMillis':
                 updatedMillis(ctx, 'subtasks', s.id, s.updatedAt),
           },
@@ -97,6 +98,14 @@ List<PlannedRow> mapSubtasks(
   }
   return rows;
 }
+
+const Set<String> _mappedSubtaskKeys = {
+  'id',
+  'taskId',
+  'name',
+  'isDone',
+  'sortOrder',
+};
 
 final class _Sub {
   _Sub(this.src, this.id, this.taskId);

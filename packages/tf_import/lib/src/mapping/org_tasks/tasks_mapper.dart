@@ -136,7 +136,9 @@ TasksPlan mapTasks(
     }
 
     final due = _date(ctx, t.id, 'dueDate', 'due_date', t.dueDate);
+    final start = _date(ctx, t.id, 'startDate', 'start_date', t.startDate);
     final scheduled = _scheduled(ctx, t);
+    final estimate = _estimate(ctx, t);
 
     final updated = updatedMillis(ctx, 'tasks', t.id, t.updatedAt);
     final completedAt = _completedAt(ctx, t, c.status, updated);
@@ -164,6 +166,21 @@ TasksPlan mapTasks(
           'scheduledDate': scheduled,
           'completedAt': completedAt,
           'position': positions[c.id],
+          'startDate': start,
+          'estimateMinutes': estimate,
+          'isPinned': t.isPinned ?? false,
+          'isTemplate': false,
+          'category': nonBlank(t.category),
+          'legacyJson': legacyJsonOf(
+            t.raw,
+            _mappedTaskKeys,
+            // A pointer to a project that is not in this import has no column
+            // to live in; keep it so the export does not silently drop it.
+            extra: {
+              if (legacyProject != null && c.projectId == null)
+                'linkedProjectId': legacyProject,
+            },
+          ),
           'legacyUpdatedAtMillis': updated,
         },
       ),
@@ -176,6 +193,32 @@ TasksPlan mapTasks(
     tasks: mapped,
     taskIds: Map.of(book.byLegacy),
   );
+}
+
+/// Old keys with a first-class destination column, kept current there and so
+/// not repeated in `legacy_json`. Everything else (including `description` and
+/// `notes` as they were SPLIT, `scheduledFor` with its time of day, the
+/// original `tags` order, `createdAt`, `updatedAt` as written, `category`,
+/// `reminderAt` and any key this version does not know) is carried verbatim.
+const Set<String> _mappedTaskKeys = {
+  'id',
+  'name',
+  'status',
+  'priority',
+  'dueDate',
+  'timeEstimate',
+  'isPinned',
+  'linkedProjectId',
+  'startDate',
+};
+
+/// `timeEstimate` (minutes, 0 = none) -> `estimate_minutes` (null = none).
+int? _estimate(MapperContext ctx, LegacyTask t) {
+  final e = t.timeEstimate;
+  if (e == null || e <= 0) return null;
+  final rounded = e.round();
+  if (rounded != e) ctx.count('quirk.tasks.estimateRounded');
+  return rounded < 1 ? null : rounded;
 }
 
 /// `dueDate` and similar: blank means "none"; anything else must be a date,
@@ -256,23 +299,18 @@ int? _completedAt(
 }
 
 void _countGaps(MapperContext ctx, LegacyTask t) {
-  gap(ctx, 'tasks.category', nonBlank(t.category) != null);
+  // Carried in legacy_json (round-tripped by the export, invisible in the UI):
   gap(ctx, 'tasks.assignee', nonBlank(t.assignee) != null);
   gap(ctx, 'tasks.timeLogged', (t.timeLogged ?? 0) > 0);
-  gap(ctx, 'tasks.timeEstimate', (t.timeEstimate ?? 0) > 0);
   gap(ctx, 'tasks.blockedBy', t.blockedBy.isNotEmpty);
   gap(ctx, 'tasks.sectionId', nonBlank(t.sectionId) != null);
-  gap(ctx, 'tasks.isPinned', t.isPinned ?? false);
   gap(ctx, 'tasks.color', nonBlank(t.color) != null);
-  gap(ctx, 'tasks.startDate', nonBlank(t.startDate) != null);
   gap(ctx, 'tasks.coverEmoji', nonBlank(t.coverEmoji) != null);
   gap(ctx, 'tasks.rating', t.rating != null);
   gap(ctx, 'tasks.storyPoints', t.storyPoints != null);
   gap(ctx, 'tasks.linkedGoalId', nonBlank(t.linkedGoalId) != null);
   gap(ctx, 'tasks.worldClockTz', nonBlank(t.worldClockTz) != null);
   gap(ctx, 'tasks.voteCount', (t.voteCount ?? 0) > 0);
-  gap(ctx, 'tasks.reminderAt', nonBlank(t.reminderAt) != null);
-  gap(ctx, 'tasks.createdAt', nonBlank(t.createdAt) != null);
 }
 
 final class _Task {

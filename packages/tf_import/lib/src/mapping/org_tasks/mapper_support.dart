@@ -172,6 +172,24 @@ void gap(MapperContext ctx, String key, bool hasValue) {
   if (hasValue) ctx.count('gap.$key');
 }
 
+/// The old record's fields that have no first-class column, as canonical JSON
+/// text for a `legacy_json` column: every key of [raw] except [mapped] (the
+/// keys the destination columns own and keep up to date) plus [extra]. Unknown
+/// keys are kept too, so a future field of the old app survives a round trip.
+/// Null when nothing is left.
+String? legacyJsonOf(
+  Map<String, Object?> raw,
+  Set<String> mapped, {
+  Map<String, Object?> extra = const {},
+}) {
+  final out = <String, Object?>{
+    for (final e in raw.entries)
+      if (!mapped.contains(e.key)) e.key: e.value,
+    ...extra,
+  };
+  return out.isEmpty ? null : canonicalJson(out);
+}
+
 /// Escapes the two characters that would break a derived id ("|" is the id
 /// separator) or collide with the escape itself.
 String escapeIdPart(String s) =>

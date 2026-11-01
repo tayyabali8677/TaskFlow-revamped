@@ -126,3 +126,29 @@ LocalDate? legacyDateInZone(String? text, tz.Location zone) {
   final local = tz.TZDateTime.fromMillisecondsSinceEpoch(zone, millis);
   return LocalDate(local.year, local.month, local.day);
 }
+
+/// The wall-clock date and minute-of-day of the instant [text] in [zone], or
+/// null when [text] is not a date-time. A string with no offset carries no
+/// instant: it is returned as written (the same rule as [legacyDateInZone]).
+({LocalDate date, int minute})? legacyLocalMoment(
+  String? text,
+  tz.Location zone,
+) {
+  final m = _match(text);
+  if (m == null || m.group(2) == null) return null;
+  final date = LocalDate.tryParse(m.group(1)!);
+  if (date == null) return null;
+  if (m.group(6) == null) {
+    final h = int.parse(m.group(2)!);
+    final min = int.parse(m.group(3)!);
+    if (h > 23 || min > 59) return null;
+    return (date: date, minute: h * 60 + min);
+  }
+  final millis = parseLegacyInstantMillis(text);
+  if (millis == null) return null;
+  final local = tz.TZDateTime.fromMillisecondsSinceEpoch(zone, millis);
+  return (
+    date: LocalDate(local.year, local.month, local.day),
+    minute: local.hour * 60 + local.minute,
+  );
+}

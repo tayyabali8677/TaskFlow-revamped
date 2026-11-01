@@ -105,7 +105,21 @@ final class ImportPlanner {
         skippedRefs.add(row.ref);
         actions.add(decide(PlanAction.skip, reason: PlanReason.tombstoned));
       } else if (rec.contentHash == row.contentHash) {
-        actions.add(decide(PlanAction.unchanged));
+        // Same source. A mapper fix since the row was written is applied only
+        // to rows nobody touched in TaskFlow: the ledger's `target_hlc` is
+        // the stamp of our own write, so a different `hlc` means an edit.
+        if (_ensureTables.contains(row.table) ||
+            !mappingChangedSince(rec.mappingVersion, row.legacyCollection)) {
+          actions.add(decide(PlanAction.unchanged));
+        } else if (parentDeleted) {
+          actions
+              .add(decide(PlanAction.skip, reason: PlanReason.parentDeleted));
+        } else if (state.hlc != rec.targetHlc) {
+          actions.add(decide(PlanAction.conflict,
+              reason: PlanReason.editedSinceMappingChange));
+        } else {
+          actions.add(decide(PlanAction.reapply));
+        }
       } else if (parentDeleted) {
         actions.add(decide(PlanAction.skip, reason: PlanReason.parentDeleted));
       } else if (state.hlc != rec.targetHlc) {

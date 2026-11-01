@@ -17,6 +17,12 @@ enum PlanAction {
   /// written (spec 04 section 6.1) and the original is kept.
   correct,
 
+  /// In the ledger, the source did not change, but the mapper has changed
+  /// since the row was written (`mappingVersion` bumped for its collection)
+  /// and the row is untouched in TaskFlow: written again with the new
+  /// mapping. Never chosen for an edited row (that is a [conflict]).
+  reapply,
+
   /// In the ledger and the source did not change: no write.
   unchanged,
 
@@ -44,6 +50,11 @@ enum PlanReason {
 
   /// A row with this id exists, but the ledger never recorded importing it.
   existsWithoutLedger,
+
+  /// The mapper improved since this row was imported, but the row was edited
+  /// in TaskFlow, so the improvement is not applied to it (rule 4). Reported
+  /// on every later run until the row is resolved.
+  editedSinceMappingChange,
 }
 
 /// One row and what will happen to it.
@@ -75,6 +86,7 @@ final class ActionCounts {
   int created = 0;
   int adopted = 0;
   int updated = 0;
+  int reapplied = 0;
   int corrected = 0;
   int unchanged = 0;
   int skippedDeleted = 0;
@@ -84,13 +96,14 @@ final class ActionCounts {
       created +
       adopted +
       updated +
+      reapplied +
       corrected +
       unchanged +
       skippedDeleted +
       conflictSkipped;
 
   /// Rows this run writes.
-  int get writes => created + adopted + updated + corrected;
+  int get writes => created + adopted + updated + reapplied + corrected;
 
   void addPlan(PlanAction action) {
     switch (action) {
@@ -98,6 +111,8 @@ final class ActionCounts {
         created++;
       case PlanAction.update:
         updated++;
+      case PlanAction.reapply:
+        reapplied++;
       case PlanAction.correct:
         corrected++;
       case PlanAction.unchanged:
@@ -113,6 +128,7 @@ final class ActionCounts {
         'created': created,
         'adopted': adopted,
         'updated': updated,
+        'reapplied': reapplied,
         'corrected': corrected,
         'unchanged': unchanged,
         'skippedDeleted': skippedDeleted,
@@ -123,6 +139,7 @@ final class ActionCounts {
     ..created = json['created']! as int
     ..adopted = json['adopted']! as int
     ..updated = json['updated']! as int
+    ..reapplied = (json['reapplied'] as int?) ?? 0
     ..corrected = json['corrected']! as int
     ..unchanged = json['unchanged']! as int
     ..skippedDeleted = json['skippedDeleted']! as int
@@ -193,6 +210,7 @@ final class ImportPlan {
         (a) =>
             a.action == PlanAction.create ||
             a.action == PlanAction.update ||
+            a.action == PlanAction.reapply ||
             a.action == PlanAction.correct,
       );
 

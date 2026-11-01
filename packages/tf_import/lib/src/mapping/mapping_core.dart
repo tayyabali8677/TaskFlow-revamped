@@ -14,7 +14,45 @@ import 'package:tf_domain/tf_domain.dart';
 /// Bump when a change alters the output for input the previous version already
 /// mapped (a different id, column value, skip decision or ordering). Adding a
 /// warning or a counter does not bump it. Stored in `import_runs`.
-const int mappingVersion = 1;
+///
+/// History:
+/// * 1: P0 mapper (organisation, tasks, tags, recurrence, habits, finance).
+/// * 2: P1-T24. Tasks gain `category`, `startDate`, `estimateMinutes`,
+///   `isPinned` and `legacy_json`; areas, projects, subtasks and rules gain
+///   their v3 columns; hosts are flagged `is_template`; `reminderAt` becomes an
+///   absolute reminder row.
+const int mappingVersion = 2;
+
+/// Which ledger collections each mapping version changed the OUTPUT of for
+/// records the previous version already mapped (the keys are the versions that
+/// introduced the change). A re-import re-applies a version bump to an
+/// unchanged row only when its collection is listed for a version newer than
+/// the version the ledger recorded (see `ImportPlanner`). Adding a collection
+/// that is new in a version (such as `reminders` in 2) needs no entry: a row
+/// the ledger has never seen is simply created.
+const Map<int, Set<String>> mappingChanges = {
+  2: {
+    'areas',
+    'projects',
+    'tasks',
+    'subtasks',
+    'recurringTasks',
+    'recurringTasks.host',
+  },
+};
+
+/// Whether a row recorded at [recordedVersion] in [collection] would be
+/// written differently by the current mapper.
+bool mappingChangedSince(int recordedVersion, String collection) {
+  for (final e in mappingChanges.entries) {
+    if (e.key > recordedVersion &&
+        e.key <= mappingVersion &&
+        e.value.contains(collection)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 /// A reference to a row that must already be written, for ordering and for
 /// orphan checks in the runner.

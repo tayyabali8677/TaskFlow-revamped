@@ -134,6 +134,8 @@ final class ImportWriter {
     String? icon,
     int position = 0,
     bool archived = false,
+    String? description,
+    String? legacyJson,
     int? legacyUpdatedAtMillis,
   }) async {
     await _refuseTombstoned('areas', id);
@@ -149,6 +151,8 @@ final class ImportWriter {
             icon: Value(icon),
             position: Value(position),
             archived: Value(archived),
+            description: Value(description),
+            legacyJson: Value(legacyJson),
           ),
         );
     return stamp.hlcSql;
@@ -164,6 +168,8 @@ final class ImportWriter {
     ProjectStatus status = ProjectStatus.active,
     LocalDate? startDate,
     LocalDate? dueDate,
+    String? icon,
+    String? legacyJson,
     int? legacyUpdatedAtMillis,
   }) async {
     await _refuseTombstoned('projects', id);
@@ -184,6 +190,8 @@ final class ImportWriter {
             archived: Value(status == ProjectStatus.archived),
             startDate: Value(startDate),
             dueDate: Value(dueDate),
+            icon: Value(icon),
+            legacyJson: Value(legacyJson),
           ),
         );
     return stamp.hlcSql;
@@ -207,6 +215,12 @@ final class ImportWriter {
     int? completedAt,
     int position = 0,
     String? taskNumber,
+    LocalDate? startDate,
+    int? estimateMinutes,
+    bool isPinned = false,
+    bool isTemplate = false,
+    String? category,
+    String? legacyJson,
     int? legacyUpdatedAtMillis,
   }) async {
     await _refuseTombstoned('tasks', id);
@@ -226,6 +240,12 @@ final class ImportWriter {
       scheduledDate: Value(scheduledDate),
       completedAt: Value(completedAt),
       position: Value(position),
+      startDate: Value(startDate),
+      estimateMinutes: Value(estimateMinutes),
+      isPinned: Value(isPinned),
+      isTemplate: Value(isTemplate),
+      category: Value(category),
+      legacyJson: Value(legacyJson),
     );
     if (exists) {
       // An existing task keeps its number: the companion carries none.
@@ -247,6 +267,7 @@ final class ImportWriter {
     required String title,
     bool done = false,
     int position = 0,
+    String? legacyJson,
     int? legacyUpdatedAtMillis,
   }) async {
     await _refuseTombstoned('subtasks', id);
@@ -261,6 +282,7 @@ final class ImportWriter {
             title: Value(title),
             done: Value(done),
             position: Value(position),
+            legacyJson: Value(legacyJson),
           ),
         );
     return stamp.hlcSql;
@@ -448,6 +470,8 @@ final class ImportWriter {
     required LocalDate startDate,
     LocalDate? endDate,
     int? endAfterOccurrences,
+    int? pausedAt,
+    String? legacyJson,
     int? legacyUpdatedAtMillis,
   }) async {
     if (endDate != null && endAfterOccurrences != null) {
@@ -480,6 +504,8 @@ final class ImportWriter {
             endKind: Value(kind),
             endDate: Value(endDate),
             endAfterOccurrences: Value(endAfterOccurrences),
+            pausedAt: Value(pausedAt),
+            legacyJson: Value(legacyJson),
           ),
         );
     return stamp.hlcSql;
@@ -515,6 +541,36 @@ final class ImportWriter {
             status: Value(status),
             priority: Value(priority),
             notes: Value(notes),
+          ),
+        );
+    return stamp.hlcSql;
+  }
+
+  // ─── Reminders ──────────────────────────────────────────────────────────
+
+  /// Creates or updates an **absolute** reminder (the only kind the old app
+  /// had: a single `reminderAt`). [remindDate] and [remindMinute] are floating
+  /// local time, like `tasks.due_time_minute`.
+  Future<String> upsertReminder({
+    required String id,
+    required String taskId,
+    required LocalDate remindDate,
+    required int remindMinute,
+    int? legacyUpdatedAtMillis,
+  }) async {
+    await _refuseTombstoned('reminders', id);
+    final stamp = _stamp(legacyUpdatedAtMillis);
+    await _db.into(_db.reminders).insertOnConflictUpdate(
+          RemindersCompanion(
+            id: Value(id),
+            hlc: Value(stamp.hlcSql),
+            updatedAt: Value(stamp.updatedAt),
+            lastDeviceId: Value(stamp.deviceSql),
+            taskId: Value(taskId),
+            mode: const Value('absolute'),
+            offsetMinutes: const Value(null),
+            remindDate: Value(remindDate),
+            remindMinute: Value(remindMinute),
           ),
         );
     return stamp.hlcSql;

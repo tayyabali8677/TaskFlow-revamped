@@ -798,9 +798,13 @@ void main() {
       await env.db.customStatement(
           'UPDATE import_runs SET mapping_version = 0 WHERE id = ?',
           [first.runId]);
+      await env.db
+          .customStatement('UPDATE import_records SET mapping_version = 1');
       final second = await importRich(env, json);
+      // The mapping fix is applied to the untouched rows (rule: reapply on
+      // version bump), and the report says so.
       expect(second.notes.join(),
-          contains('Mapping v0 -> v$mappingVersion was not applied'));
+          contains('Mapping v$mappingVersion was applied to'));
     });
 
     test('legacy id collisions are counted per collection', () async {

@@ -79,7 +79,6 @@ OrganisationPlan mapAreasAndProjects(
     final c = areaCandidates[i];
     final a = c.src;
     areaBook.ok();
-    gap(ctx, 'areas.description', nonBlank(a.description) != null);
     areaRows.add(
       PlannedRow(
         table: areasTable,
@@ -91,6 +90,8 @@ OrganisationPlan mapAreasAndProjects(
           'name': a.name!.trim(),
           'colour': nonBlank(a.color),
           'icon': null,
+          'description': nonBlank(a.description),
+          'legacyJson': legacyJsonOf(a.raw, _mappedAreaKeys),
           'position': i,
           'archived': false,
           'legacyUpdatedAtMillis':
@@ -152,7 +153,6 @@ OrganisationPlan mapAreasAndProjects(
     } else {
       projectStatus = ProjectStatus.fromDb(status);
     }
-    gap(ctx, 'projects.icon', nonBlank(p.icon) != null);
 
     final position = nextPosition[areaId] ?? 0;
     nextPosition[areaId] = position + 1;
@@ -172,6 +172,8 @@ OrganisationPlan mapAreasAndProjects(
           'colour': nonBlank(p.color),
           'position': position,
           'status': projectStatus,
+          'icon': nonBlank(p.icon),
+          'legacyJson': legacyJsonOf(p.raw, _mappedProjectKeys),
           'legacyUpdatedAtMillis':
               updatedMillis(ctx, 'projects', p.id, p.updatedAt),
         },
@@ -186,6 +188,18 @@ OrganisationPlan mapAreasAndProjects(
     projectIds: Map.of(projectBook.byLegacy),
   );
 }
+
+/// Old keys with a destination column; the rest goes to `legacy_json`.
+const Set<String> _mappedAreaKeys = {'id', 'name', 'color', 'description'};
+const Set<String> _mappedProjectKeys = {
+  'id',
+  'areaId',
+  'name',
+  'color',
+  'icon',
+  'description',
+  'status',
+};
 
 final class _Candidate<T> {
   _Candidate(this.src, this.id, this.created);

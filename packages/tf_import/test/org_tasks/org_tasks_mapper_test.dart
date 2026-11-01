@@ -111,9 +111,15 @@ void main() {
       }
     });
 
-    test('icons and area descriptions are reported as gaps', () {
-      expect(rich.extras['gap.projects.icon'], 3);
-      expect(rich.extras['gap.areas.description'], 1);
+    test('icons and area descriptions land in their v3 columns (mapping v2)',
+        () {
+      final icons = rich.rows
+          .where((r) => r.table == 'projects' && r.values['icon'] != null);
+      expect(icons, hasLength(3));
+      final descs = rich.rows
+          .where((r) => r.table == 'areas' && r.values['description'] != null);
+      expect(descs, hasLength(1));
+      expect(rich.extras.containsKey('gap.projects.icon'), isFalse);
     });
 
     test('a project in an unknown area is kept, without the area, and warned',
@@ -388,13 +394,22 @@ void main() {
       expect(row(r, 'tasks', 'loose').values['position'], 0);
     });
 
-    test('legacy fields with no column are counted, not silently lost', () {
-      expect(rich.extras['gap.tasks.category'], 8);
-      expect(rich.extras['gap.tasks.timeEstimate'], 1);
-      expect(rich.extras['gap.tasks.reminderAt'], 1);
-      expect(rich.extras['gap.tasks.isPinned'], 1);
+    test('legacy fields with no column are counted, and carried in legacy_json',
+        () {
       expect(rich.extras['gap.tasks.blockedBy'], 1);
-      expect(rich.extras['gap.tasks.createdAt'], 8);
+      expect(rich.extras.containsKey('gap.tasks.category'), isFalse);
+      final tasks = rich.rows.where((r) => r.table == 'tasks' && !r.derived);
+      // category is a column AND stays in legacy_json; createdAt rides there.
+      expect(tasks.where((r) => r.values['category'] != null), hasLength(8));
+      expect(
+          tasks.where((r) =>
+              (r.values['legacyJson'] as String?)?.contains('"createdAt"') ??
+              false),
+          hasLength(8));
+      expect(tasks.where((r) => r.values['isPinned'] == true), hasLength(1));
+      expect(tasks.where((r) => r.values['estimateMinutes'] != null),
+          hasLength(1));
+      expect(rich.extras['derived.reminders'], 1);
     });
 
     test('a wrong-typed field is reported and the record still maps', () {
@@ -617,7 +632,8 @@ void main() {
       expect(rule.values['frequency'], Frequency.custom);
       expect(rule.values['interval'], 3);
       expect(rich.extras['quirk.recurrence.inactiveRules'], 1);
-      expect(rich.extras['gap.recurringTasks.isActive'], 1);
+      expect(rule.values['pausedAt'], isNotNull);
+      expect(host.values['isTemplate'], isTrue);
     });
 
     test('unknown frequency or bad firstDate skips the template, reported', () {

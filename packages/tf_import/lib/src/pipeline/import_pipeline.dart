@@ -235,10 +235,16 @@ final class ImportPipeline {
         );
         final previous = await _previousCompleted(ledger);
         final extraNotes = <String>[];
-        if (previous != null && previous.mappingVersion != mappingVersion) {
-          extraNotes.add('Mapping v${previous.mappingVersion} -> '
-              'v$mappingVersion was not applied to unchanged rows; only rows '
-              'whose source changed use the new mapping.');
+        final reapplied =
+            plan!.actions.where((a) => a.action == PlanAction.reapply).length;
+        final heldBack = plan!.actions
+            .where((a) => a.reason == PlanReason.editedSinceMappingChange)
+            .length;
+        if (reapplied > 0 || heldBack > 0) {
+          extraNotes.add('Mapping v$mappingVersion was applied to $reapplied '
+              'unchanged row(s). $heldBack row(s) were edited in TaskFlow '
+              'since they were imported, so the new mapping was NOT applied '
+              'to them; nothing you changed was overwritten.');
         }
         final unclean = finance != null && !finance.clean;
         if (unclean && !ownerOverride) {
@@ -380,7 +386,10 @@ final class ImportPipeline {
           count((c) => c.skippedDeleted++);
         case PlanAction.conflict:
           count((c) => c.conflictSkipped++);
-        case PlanAction.create || PlanAction.update || PlanAction.correct:
+        case PlanAction.create ||
+              PlanAction.update ||
+              PlanAction.reapply ||
+              PlanAction.correct:
           try {
             final w = await _write(a, writer, ref);
             if (w.targetId != row.id) {
@@ -394,12 +403,15 @@ final class ImportPipeline {
               contentHash: row.contentHash,
               targetHlc: w.hlc,
               runId: runId,
+              mappingVersion: mappingVersion,
             );
             switch (a.action) {
               case PlanAction.create:
                 count((c) => w.wrote ? c.created++ : c.adopted++);
               case PlanAction.update:
                 count((c) => w.wrote ? c.updated++ : c.unchanged++);
+              case PlanAction.reapply:
+                count((c) => w.wrote ? c.reapplied++ : c.unchanged++);
               default:
                 count((c) => c.corrected++);
             }
@@ -439,6 +451,8 @@ final class ImportPipeline {
           icon: v['icon'] as String?,
           position: v['position']! as int,
           archived: v['archived']! as bool,
+          description: v['description'] as String?,
+          legacyJson: v['legacyJson'] as String?,
           legacyUpdatedAtMillis: stamp,
         ));
       case 'projects':
@@ -450,6 +464,8 @@ final class ImportPipeline {
           colour: v['colour'] as String?,
           position: v['position']! as int,
           status: v['status']! as ProjectStatus,
+          icon: v['icon'] as String?,
+          legacyJson: v['legacyJson'] as String?,
           legacyUpdatedAtMillis: stamp,
         ));
       case 'tasks':
@@ -464,6 +480,20 @@ final class ImportPipeline {
           scheduledDate: v['scheduledDate'] as LocalDate?,
           completedAt: v['completedAt'] as int?,
           position: v['position']! as int,
+          startDate: v['startDate'] as LocalDate?,
+          estimateMinutes: v['estimateMinutes'] as int?,
+          isPinned: (v['isPinned'] as bool?) ?? false,
+          isTemplate: (v['isTemplate'] as bool?) ?? false,
+          category: v['category'] as String?,
+          legacyJson: v['legacyJson'] as String?,
+          legacyUpdatedAtMillis: stamp,
+        ));
+      case 'reminders':
+        return plain(await w.upsertReminder(
+          id: id,
+          taskId: ref('tasks', v['taskId']),
+          remindDate: v['remindDate']! as LocalDate,
+          remindMinute: v['remindMinute']! as int,
           legacyUpdatedAtMillis: stamp,
         ));
       case 'subtasks':
@@ -473,6 +503,7 @@ final class ImportPipeline {
           title: v['title']! as String,
           done: v['done']! as bool,
           position: v['position']! as int,
+          legacyJson: v['legacyJson'] as String?,
           legacyUpdatedAtMillis: stamp,
         ));
       case 'tags':
@@ -535,6 +566,8 @@ final class ImportPipeline {
           startDate: v['startDate']! as LocalDate,
           endDate: v['endDate'] as LocalDate?,
           endAfterOccurrences: v['endAfterOccurrences'] as int?,
+          pausedAt: v['pausedAt'] as int?,
+          legacyJson: v['legacyJson'] as String?,
           legacyUpdatedAtMillis: stamp,
         ));
       case 'recurrence_overrides':

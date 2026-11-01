@@ -496,6 +496,7 @@ final class ImportReport {
       final parts = <String>[
         if (n.created > 0) '${n.created} ${verb}new',
         if (n.updated > 0) '${n.updated} ${verb}updated',
+        if (n.reapplied > 0) '${n.reapplied} ${verb}re-applied (mapping fix)',
         if (n.corrected > 0) '${n.corrected} ${verb}corrected',
         if (n.unchanged > 0) '${n.unchanged} unchanged',
         if (n.skippedDeleted > 0) '${n.skippedDeleted} skipped (deleted here)',
