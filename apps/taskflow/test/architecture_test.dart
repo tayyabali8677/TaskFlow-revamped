@@ -6,32 +6,43 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+/// [source] with `//` and `/* */` comments removed, newlines kept.
+String stripComments(String source) {
+  return source.replaceAllMapped(
+    RegExp(r'/\*[\s\S]*?\*/|//[^\n]*'),
+    (m) => m[0]!.replaceAll(RegExp(r'[^\n]'), ''),
+  );
+}
+
+final _directive = RegExp(
+  r"""\b(?:import|export)\s+['"]([^'"]+)['"]""",
+);
+
 /// Violations of the boundary in [source], which lives at [path] (relative to
-/// the app, forward slashes).
+/// the app, forward slashes). Matches whole directives, so a line break inside
+/// an import does not hide it, and catches relative imports that reach into
+/// `tf_data/lib/src`.
 List<String> findArchitectureViolations(String path, String source) {
   if (path.startsWith('lib/src/di/')) return const [];
+  final code = stripComments(source);
   final violations = <String>[];
-  final lines = source.split('\n');
-  for (var i = 0; i < lines.length; i++) {
-    final line = lines[i];
-    final trimmed = line.trimLeft();
-    if (trimmed.startsWith('//')) continue;
-    final at = '$path:${i + 1}';
-    if (RegExp(r'''^\s*(?:import|export)\s+['"]package:drift/''')
-        .hasMatch(line)) {
+  int lineOf(int offset) =>
+      '\n'.allMatches(code.substring(0, offset)).length + 1;
+
+  for (final m in _directive.allMatches(code)) {
+    final uri = m[1]!;
+    final at = '$path:${lineOf(m.start)}';
+    if (uri.startsWith('package:drift/')) {
       violations.add('$at imports package:drift');
-    }
-    if (RegExp(r'''^\s*(?:import|export)\s+['"]package:sqlite3/''')
-        .hasMatch(line)) {
+    } else if (uri.startsWith('package:sqlite3/')) {
       violations.add('$at imports package:sqlite3');
+    } else if (uri.startsWith('package:tf_data/src/') ||
+        RegExp(r'tf_data/lib/src/').hasMatch(uri)) {
+      violations.add('$at imports tf_data/src');
     }
-    if (RegExp(r'''^\s*(?:import|export)\s+['"]package:tf_data/src/''')
-        .hasMatch(line)) {
-      violations.add('$at imports package:tf_data/src/');
-    }
-    if (RegExp(r'\bTaskFlowDatabase\b').hasMatch(line)) {
-      violations.add('$at references TaskFlowDatabase');
-    }
+  }
+  for (final m in RegExp(r'\bTaskFlowDatabase\b').allMatches(code)) {
+    violations.add('$path:${lineOf(m.start)} references TaskFlowDatabase');
   }
   return violations;
 }
@@ -76,6 +87,33 @@ void main() {
           'final TaskFlowDatabase db;',
         ),
         hasLength(1),
+      );
+    });
+
+    test('flags a multi-line import and a relative path into tf_data/src', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "import\n    'package:drift/drift.dart';",
+        ),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "import '../../../../packages/tf_data/lib/src/database.dart';",
+        ),
+        hasLength(1),
+      );
+    });
+
+    test('ignores block comments and strings of comments', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "/* import 'package:drift/drift.dart'; */\n// TaskFlowDatabase",
+        ),
+        isEmpty,
       );
     });
 

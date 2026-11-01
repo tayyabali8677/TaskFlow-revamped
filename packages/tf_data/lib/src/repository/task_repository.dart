@@ -147,18 +147,20 @@ final class TaskRepository {
   /// Re-selecting `completed` keeps an existing `completed_at` rather than
   /// moving it, so completing an already-completed task does not rewrite when
   /// it was finished.
-  Future<TaskRow> setStatus(String id, TaskStatus status) async {
-    final existing = await find(id);
-    if (existing == null) {
-      throw StateError('Task $id does not exist or is deleted.');
-    }
-    final Value<int?> completedAt;
-    if (status == TaskStatus.completed) {
-      completedAt = Value(existing.completedAt ?? _sync.nowMillis);
-    } else {
-      completedAt = const Value(null);
-    }
-    return update(id, status: Value(status), completedAt: completedAt);
+  Future<TaskRow> setStatus(String id, TaskStatus status) {
+    return _db.transaction(() async {
+      final existing = await find(id);
+      if (existing == null) {
+        throw StateError('Task $id does not exist or is deleted.');
+      }
+      final Value<int?> completedAt;
+      if (status == TaskStatus.completed) {
+        completedAt = Value(existing.completedAt ?? _sync.nowMillis);
+      } else {
+        completedAt = const Value(null);
+      }
+      return update(id, status: Value(status), completedAt: completedAt);
+    });
   }
 
   /// Applies a partial edit, re-stamping the tracking columns.

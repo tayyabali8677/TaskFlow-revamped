@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,5 +54,28 @@ void main() {
     expect(find.byType(BootstrapErrorScreen), findsOneWidget);
     expect(find.textContaining('disk is on fire'), findsOneWidget);
     expect(find.text('TaskFlow could not start'), findsOneWidget);
+  });
+
+  testWidgets('a FileSystemException reaches the error screen promptly', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        retry: (retryCount, error) => null,
+        overrides: [
+          databaseProvider.overrideWith(
+            (ref) => Future<TaskFlowDatabase>.error(
+              const FileSystemException('cannot open', '/x/taskflow.sqlite'),
+            ),
+          ),
+        ],
+        child: const BootstrapGate(child: SizedBox.shrink()),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(BootstrapErrorScreen), findsOneWidget);
+    expect(find.textContaining('cannot open'), findsOneWidget);
   });
 }
