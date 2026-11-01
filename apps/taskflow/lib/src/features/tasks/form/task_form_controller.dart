@@ -12,12 +12,19 @@ import 'package:tf_domain/tf_domain.dart';
 import 'task_form_values.dart';
 
 class TaskFormController extends ChangeNotifier {
-  TaskFormController(TaskFormValues initial)
-      : _initial = initial,
+  TaskFormController(
+    TaskFormValues initial, {
+    Map<String, String> pendingTags = const {},
+    bool carried = false,
+  })  : _carried = carried,
+        _initial = initial,
         _values = initial,
-        _nextKey = _maxKey(initial) + 1;
+        _nextKey = _maxKey(initial) + 1 {
+    _pendingTags.addAll(pendingTags);
+  }
 
   TaskFormValues _initial;
+  bool _carried;
   TaskFormValues _values;
   int _nextKey;
   bool _titleTouched = false;
@@ -26,7 +33,6 @@ class TaskFormController extends ChangeNotifier {
   TaskFormErrors? _errors;
   final Map<String, String> _pendingProjects = {};
   final Map<String, String> _pendingTags = {};
-  int _nextPending = 0;
 
   static int _maxKey(TaskFormValues v) => [
         -1,
@@ -47,7 +53,7 @@ class TaskFormController extends ChangeNotifier {
 
   /// Remembers a project to create on save and returns its temporary id.
   String addPendingProject(String name) {
-    final id = 'pending-project-${_nextPending++}';
+    final id = newPendingId('project');
     _pendingProjects[id] = name;
     notifyListeners();
     return id;
@@ -55,7 +61,7 @@ class TaskFormController extends ChangeNotifier {
 
   /// Remembers a tag to create on save and returns its temporary id.
   String addPendingTag(String name) {
-    final id = 'pending-tag-${_nextPending++}';
+    final id = newPendingId('tag');
     _pendingTags[id] = name;
     notifyListeners();
     return id;
@@ -74,7 +80,7 @@ class TaskFormController extends ChangeNotifier {
         ],
       );
 
-  bool get isDirty => !_values.sameAs(_initial);
+  bool get isDirty => _carried || !_values.sameAs(_initial);
 
   TaskFormErrors get errors => _errors ??= validate(_values);
 
@@ -208,6 +214,7 @@ class TaskFormController extends ChangeNotifier {
   /// task, or fresh defaults for "save and add another").
   void markSaved(TaskFormValues next) {
     _saving = false;
+    _carried = false;
     _initial = next;
     _values = next;
     _pendingProjects.clear();

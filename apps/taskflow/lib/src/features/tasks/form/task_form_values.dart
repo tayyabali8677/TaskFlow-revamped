@@ -33,6 +33,8 @@ final class TaskFormInitial {
     this.startDate,
     this.isSomeday = false,
     this.tagIds = const {},
+    this.pendingTags = const {},
+    this.carried = false,
   });
 
   final String title;
@@ -44,7 +46,22 @@ final class TaskFormInitial {
   final LocalDate? startDate;
   final bool isSomeday;
   final Set<String> tagIds;
+
+  /// Tags the user made in capture and has not saved: temporary id to name.
+  /// [tagIds] refers to them; the form creates them with the task.
+  final Map<String, String> pendingTags;
+
+  /// The values came from something the user already typed (quick capture's
+  /// "More options"), so closing the form without saving would lose it and
+  /// must ask, even though nothing changed inside the form yet.
+  final bool carried;
 }
+
+int _pendingCounter = 0;
+
+/// A temporary id for a project or tag that exists only in a form so far.
+/// Never collides with a stored id (those are UUIDs).
+String newPendingId(String kind) => 'pending-$kind-${_pendingCounter++}';
 
 /// One subtask row. [key] identifies it across reorders and renames; [id] is
 /// the stored subtask, or null for one not saved yet.

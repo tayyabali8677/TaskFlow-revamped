@@ -126,7 +126,11 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
   void _attach(TaskFormValues values, [TaskBundle? bundle]) {
     _c?.removeListener(_changed);
     final old = _c;
-    _c = TaskFormController(values)..addListener(_changed);
+    _c = TaskFormController(
+      values,
+      pendingTags: bundle == null ? widget.initial.pendingTags : const {},
+      carried: bundle == null && widget.initial.carried,
+    )..addListener(_changed);
     // The old controller may still be notifying; dispose after this frame.
     if (old != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
@@ -789,6 +793,23 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
       ],
     );
 
+    final cancel = TfButton.secondary(
+      key: const ValueKey('task-cancel'),
+      label: l10n.taskFormCancel,
+      onPressed: () => Navigator.of(context).maybePop(),
+    );
+    final saveAdd = TfButton.secondary(
+      key: const ValueKey('task-save-add'),
+      label: l10n.taskFormSaveAndAdd,
+      disabledReason: saveReason,
+      onPressed: canSave ? () => _save(addAnother: true) : null,
+    );
+    final save = TfButton.primary(
+      key: const ValueKey('task-save'),
+      label: l10n.taskFormSave,
+      disabledReason: saveReason,
+      onPressed: canSave ? _save : null,
+    );
     final footer = DecoratedBox(
       decoration: BoxDecoration(
         color: c0.surface,
@@ -796,27 +817,28 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
       ),
       child: Padding(
         padding: const EdgeInsets.all(TfSpacing.s4),
-        child: ActionRow(
-          children: [
-            TfButton.secondary(
-              key: const ValueKey('task-cancel'),
-              label: l10n.taskFormCancel,
-              onPressed: () => Navigator.of(context).maybePop(),
-            ),
-            if (!_editing)
-              TfButton.secondary(
-                key: const ValueKey('task-save-add'),
-                label: l10n.taskFormSaveAndAdd,
-                disabledReason: saveReason,
-                onPressed: canSave ? () => _save(addAnother: true) : null,
-              ),
-            TfButton.primary(
-              key: const ValueKey('task-save'),
-              label: l10n.taskFormSave,
-              disabledReason: saveReason,
-              onPressed: canSave ? _save : null,
-            ),
-          ],
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Three buttons fit one row from 440; below that "Save and add
+            // another" goes on its own line above Cancel and Save, which
+            // keep sharing a row when they fit. A phone's save bar stays two
+            // buttons tall, not three.
+            final narrow = box.maxWidth < 440 && !_editing;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (narrow) ...[saveAdd, const SizedBox(height: TfSpacing.s3)],
+                ActionRow(
+                  children: [
+                    cancel,
+                    if (!_editing && !narrow) saveAdd,
+                    save,
+                  ],
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

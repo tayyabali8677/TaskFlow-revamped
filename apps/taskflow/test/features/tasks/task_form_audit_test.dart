@@ -124,6 +124,8 @@ const _somedayNote =
     'Someday tasks stay out of Today and Upcoming, even with a date.';
 
 void main() {
+  layoutTests();
+
   // ─── Risk 2: no orphan project or tag from an unsaved form ──────────────
 
   group('inline-created projects and tags', () {
@@ -579,6 +581,110 @@ void main() {
       await _chord(tester, LogicalKeyboardKey.keyN);
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('capture-title')), findsOneWidget);
+    });
+  });
+}
+
+// ─── Risk 8: layouts at large text, dark theme, the Android save bar ──────
+
+void layoutTests() {
+  group('layouts', () {
+    for (final (name, platform, size, scale, brightness) in [
+      (
+        'phone 2x dark',
+        TfPlatformKind.android,
+        const Size(360, 640),
+        2.0,
+        Brightness.dark
+      ),
+      (
+        'desktop 2x',
+        TfPlatformKind.desktop,
+        const Size(1280, 800),
+        2.0,
+        Brightness.light
+      ),
+      (
+        'desktop 2x dark',
+        TfPlatformKind.desktop,
+        const Size(1280, 800),
+        2.0,
+        Brightness.dark
+      ),
+    ]) {
+      testWidgets('edit form with children, no overflow: $name',
+          (tester) async {
+        late TaskRow task;
+        final h = await pumpApp(
+          tester,
+          home: _page(taskId: () => task.id),
+          seed: (s) async {
+            task = await s.task(
+                'A task with a fairly long title '
+                'that needs room to wrap at large text sizes',
+                dueInDays: 2,
+                estimateMinutes: 90,
+                pinned: true);
+            await s.subtask(task, 'First subtask');
+            await s.subtask(task, 'Second subtask', position: 1);
+          },
+          platform: platform,
+          size: size,
+          textScale: scale,
+          brightness: brightness,
+        );
+        await tester.tap(find.text('open form'));
+        await tester.pumpAndSettle();
+        await _settle(h, tester);
+        expect(tester.takeException(), isNull);
+        // Scroll through the whole form: nothing may overflow on the way.
+        final scrollable = find.byType(SingleChildScrollView).first;
+        for (var i = 0; i < 6; i++) {
+          await tester.drag(scrollable, const Offset(0, -400));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        }
+        expect(find.byKey(const ValueKey('task-save')), findsOneWidget);
+      });
+    }
+
+    testWidgets('Android: the new-task save bar is two buttons tall, not three',
+        (tester) async {
+      await _open(
+        tester,
+        platform: TfPlatformKind.android,
+        size: const Size(390, 800),
+      );
+      final cancel =
+          tester.getTopLeft(find.byKey(const ValueKey('task-cancel')));
+      final save = tester.getTopLeft(find.byKey(const ValueKey('task-save')));
+      final add =
+          tester.getTopLeft(find.byKey(const ValueKey('task-save-add')));
+      expect(save.dy, cancel.dy, reason: 'Cancel and Save share a row');
+      expect(add.dy, lessThan(save.dy), reason: 'Save and add another above');
+      for (final key in ['task-cancel', 'task-save', 'task-save-add']) {
+        expect(tester.getSize(find.byKey(ValueKey(key))).height,
+            greaterThanOrEqualTo(48),
+            reason: key);
+      }
+    });
+
+    testWidgets('Android edit: Cancel and Save share a row', (tester) async {
+      late TaskRow task;
+      final h = await pumpApp(
+        tester,
+        home: _page(taskId: () => task.id),
+        seed: (s) async => task = await s.task('T'),
+        platform: TfPlatformKind.android,
+        size: const Size(390, 800),
+      );
+      await tester.tap(find.text('open form'));
+      await tester.pumpAndSettle();
+      await _settle(h, tester);
+      final cancel =
+          tester.getTopLeft(find.byKey(const ValueKey('task-cancel')));
+      final save = tester.getTopLeft(find.byKey(const ValueKey('task-save')));
+      expect(save.dy, cancel.dy);
     });
   });
 }

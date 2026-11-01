@@ -1,4 +1,5 @@
-/// Buttons side by side when there is room, stacked when there is not. Buttons
+/// Buttons side by side when they fit (three at desktop width, two on a
+/// phone), stacked when they do not. Buttons
 /// fill their width, so in a plain `Wrap` each would take a whole line.
 library;
 
@@ -12,10 +13,18 @@ class ActionRow extends StatelessWidget {
   /// stacked, where the thumb is).
   final List<Widget> children;
 
+  /// What one button needs at normal text size to show a short label.
+  static const double _minButtonWidth = 132;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, box) {
-          if (box.maxWidth >= 440) {
+          // Larger text needs wider buttons: at 2x two buttons no longer
+          // share a phone's width, and then they stack.
+          final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+          final need = children.length * _minButtonWidth * scale +
+              (children.length - 1) * TfSpacing.s3;
+          if (box.maxWidth >= need) {
             return Row(
               children: [
                 for (var i = 0; i < children.length; i++) ...[

@@ -101,6 +101,9 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
   String? _projectId;
   Priority? _priority;
   Set<String> _tagIds = {};
+
+  /// Tags made from the picker, by temporary id. Written with the task.
+  final Map<String, String> _pendingTags = {};
   bool _sticky = false;
   bool _busy = false;
 
@@ -134,34 +137,57 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
 
   Future<void> _add({required bool close}) async {
     if (!_canAdd) return;
-    _busy = true;
-    setState(() {});
     final coordinator = ref.read(taskSaveCoordinatorProvider);
     final tasks = ref.read(taskRepositoryProvider);
     final l10n = context.l10n;
     final title = _trimmed;
+    if (close) {
+      // Add-and-close keeps the dialog (and Add disabled) until it is done.
+      _busy = true;
+    } else {
+      // Rapid entry: the field is free for the next title at once, so a key
+      // pressed while this one saves lands in an empty field, not after the
+      // old text. A failure puts the old title back (below).
+      _title.clear();
+    }
+    setState(() {});
+    final draft = TaskDraft(
+      title: title,
+      projectId: _projectId,
+      priority: _priority ?? Priority.medium,
+      dueDate: _due,
+      tagIds: _tagIds,
+      pendingTags: [
+        for (final e in _pendingTags.entries)
+          PendingTag(tempId: e.key, name: e.value),
+      ],
+    );
     TaskBundle? saved;
     final ok = await runWrite(
       context,
       ref,
       where: 'capture.add',
       message: l10n.captureFailed,
+      revert: () {
+        _busy = false;
+        if (!close) {
+          // Nothing typed since: the title comes back as it was. Something
+          // typed since: both are kept, the failed one first.
+          final now = _title.text;
+          _title.text = now.trim().isEmpty ? title : '$title $now';
+          _title.selection = TextSelection.collapsed(
+            offset: _title.text.length,
+          );
+        }
+        if (mounted) setState(() {});
+      },
       write: () async {
-        saved = await coordinator.create(TaskDraft(
-          title: title,
-          projectId: _projectId,
-          priority: _priority ?? Priority.medium,
-          dueDate: _due,
-          tagIds: _tagIds,
-        ));
+        saved = await coordinator.create(draft);
       },
     );
     _busy = false;
     if (!mounted) return;
-    if (!ok) {
-      setState(() {});
-      return;
-    }
+    if (!ok) return;
     final id = saved!.task.id;
     final hlc = saved!.task.hlc;
     showUndoToast(
@@ -189,8 +215,10 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
       Navigator.of(context).pop();
       return;
     }
-    // Rapid entry: clear the title, keep the chosen chips.
-    _title.clear();
+    // The tags made for this task exist now; the next task starts clean of
+    // them but keeps the chosen chips (their real ids).
+    _tagIds = saved!.tagIds;
+    _pendingTags.clear();
     setState(() {});
     _focus.requestFocus();
   }
@@ -202,6 +230,8 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
       priority: _priority,
       dueDate: _due,
       tagIds: _tagIds,
+      pendingTags: Map.of(_pendingTags),
+      carried: true,
     ));
   }
 
@@ -302,19 +332,20 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
         multiple: true,
         options: [
           for (final t in tags) TfEntityOption(value: t.id, label: t.name),
+          for (final e in _pendingTags.entries)
+            TfEntityOption(value: e.key, label: e.value),
         ],
         selected: selected,
         labels: tagPickerLabels(context),
         onChanged: (v) => selected = v,
         onDone: () => close(const _Picked<void>(null)),
+        // Nothing is written here: the tag is made with the task on Add.
         onCreate: (name) async {
-          try {
-            final row =
-                await ref.read(tagRepositoryProvider).create(name: name);
-            return TfEntityOption(value: row.id, label: row.name);
-          } catch (_) {
-            return null;
-          }
+          final clean = name.trim();
+          if (clean.isEmpty) return null;
+          final id = newPendingId('tag');
+          _pendingTags[id] = clean;
+          return TfEntityOption(value: id, label: clean);
         },
       ),
     );
@@ -335,6 +366,8 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
     final tagNames = [
       for (final t in tags ?? const <TagRow>[])
         if (_tagIds.contains(t.id)) t.name,
+      for (final e in _pendingTags.entries)
+        if (_tagIds.contains(e.key)) e.value,
     ];
     final today = _today;
     final tomorrow = today.addDays(1);
@@ -413,6 +446,9 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
               : null,
           reserveErrorSpace: false,
           textInputAction: TextInputAction.done,
+          inputFormatters: titleFormatters,
+          contentDirection: true,
+          foldPastedLineBreaks: true,
           onChanged: (_) => setState(() {}),
           onSubmitted: (_) => unawaited(_add(close: false)),
         ),
