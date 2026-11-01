@@ -1,6 +1,7 @@
 /// Plan rows 7 and 8 of section 2.C: `areas` and `projects`.
 library;
 
+import 'package:tf_domain/tf_domain.dart';
 import '../../legacy/v2/legacy_models.dart';
 import '../mapping_core.dart';
 import 'legacy_time.dart';
@@ -29,7 +30,6 @@ const String areasTable = 'areas';
 const String projectsTable = 'projects';
 
 /// Legacy `Project.status` values (`OLD/types/index.ts`).
-const Set<String> _archivedStatuses = {'completed', 'archived'};
 const Set<String> _knownProjectStatuses = {
   'active',
   'paused',
@@ -140,7 +140,7 @@ OrganisationPlan mapAreasAndProjects(
     }
 
     final status = p.status;
-    var archived = false;
+    var projectStatus = ProjectStatus.active;
     if (status == null || !_knownProjectStatuses.contains(status)) {
       ctx.warn(
         'projects',
@@ -150,9 +150,7 @@ OrganisationPlan mapAreasAndProjects(
             'archived; the project is imported as active.',
       );
     } else {
-      archived = _archivedStatuses.contains(status);
-      gap(ctx, 'projects.status.paused', status == 'paused');
-      gap(ctx, 'projects.status.completed', status == 'completed');
+      projectStatus = ProjectStatus.fromDb(status);
     }
     gap(ctx, 'projects.icon', nonBlank(p.icon) != null);
 
@@ -173,7 +171,7 @@ OrganisationPlan mapAreasAndProjects(
           'description': nonBlank(p.description),
           'colour': nonBlank(p.color),
           'position': position,
-          'archived': archived,
+          'status': projectStatus,
           'legacyUpdatedAtMillis':
               updatedMillis(ctx, 'projects', p.id, p.updatedAt),
         },

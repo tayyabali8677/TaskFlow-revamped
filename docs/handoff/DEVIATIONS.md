@@ -252,3 +252,9 @@ Open items found while building T22:
 | T04 | n/a | `end_kind` is written as `never`/`date`/`count`; both those and `onDate`/`afterOccurrences` are read | The P0 importer already writes `date`/`count`; the column doc comment says `onDate`/`afterOccurrences`. Writing the importer's spelling keeps imported and app-made rules identical. |
 | T04 | `listPendingBetween` | Replaced by `ReminderRepository.loadPlanInput()` returning `ReminderPlanInput` (reminders, `TaskSnapshot`s, `RecurrenceBinding`s, overrides) with `.plan(...)` | An anchor-date window misses large offsets, later occurrences of recurring tasks and undated tasks; the planner does the windowing. Audit fix. |
 | T04 | n/a | `export` lines appended at the end of `tf_data.dart`, not alphabetical | Concurrent lanes edit the same file; appending avoids conflicts. |
+## P1-T03 (organisation repositories)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T03 | D13: repository `delete` cascades "only when the caller passes `unassignFirst: false`" | `AreaRepository.deleteCascading(id)` (destructive, not for screens) and `deleteKeepingProjects(id)` (unassign then tombstone, one transaction; what screens use). No bare `delete`. | Audit: make the safe path the obvious one. |
+| T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |

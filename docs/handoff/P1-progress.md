@@ -74,3 +74,15 @@ How later tasks consume it:
 - T18/T19: `RecurrenceRuleRepository.forTask/watchAll` for S-18/S-19; `RecurrenceOverrideRepository.forRule` feeds `RecurrenceSchedule`/`OccurrenceProjector`; complete/skip/reschedule/note are all `upsert` (it REPLACES the four fields; use `modify(ruleId, date, (cur) => cur.copyWith(...))` to keep e.g. status/notes); "clear override" is `clear`. A paused rule: `entry.isPaused`.
 - T20: `ReminderRepository.loadPlanInput()` gives the planner its inputs; the reconciler persists to `ReminderRegistrationStore` (`applyBatch` for a diff, `replaceAll` for a rebuild). Re-register from `reminders` on launch (the table is excluded from backups).
 - New reminders: the caller supplies the id (`Uuid.v7().toString()`); keep an id stable across an edit to keep the row (and its registrations).
+## P1-T03 Organisation repositories: done
+
+All in `packages/tf_data/lib/src/repository/`:
+- `project_repository.dart`: `ProjectStatus` (D12, `archived` mirrored), `create(status, icon)`, `update(status, icon)`, `setStatus`, `moveToArea`, `taskCounts(projectId, today)` / `watchTaskCounts` (derived open/done/overdue, excludes templates, archived, tombstoned), `watchGroupedByArea` / `groupedByArea` (empty areas kept, unassigned group last), `watchAll`, `deleteCounts`.
+- `area_repository.dart`: `reorder`, `watchWithCounts` / `listWithCounts` (project count + open task count), `unassignProjects`, `deleteKeepingProjects` / `deleteCascading`, `deleteCounts`, `watchAll`, `description`.
+- `tag_repository.dart`: `rename`, `TagNameTaken`, `merge` (one transaction, returns `TagMergeResult`), `usageCounts` / `watchUsageCounts` (`TagUsage.tasks`), `deleteCounts`, `watchAll`.
+- `task_tag_repository.dart`: `setTagsForTask` (diff, one transaction, `SetTagsResult`), `watchTagsForTask`.
+- `subtask_repository.dart`: `toggle`, `reorder(taskId, ids)`, `progress` / `watchProgress` / `progressForTasks`, `watchForTask`.
+- Tests: `tag_merge_test.dart`, `project_org_test.dart`, `task_tag_subtask_org_test.dart`, helpers in `test/support/org_helpers.dart`. tf_data: 278 tests (+1 skipped), also green under TZ=Asia/Karachi; apps/taskflow: 169.
+- Screens (T11, T13, T14) should call `areas.deleteKeepingProjects(id)` after the consequence text from `deleteCounts` / project count; see DEVIATIONS.
+
+Audit follow-up (T03): D12 import desync fixed (status end-to-end, golden regenerated), tag folding + transactional uniqueness, project create/update refuse non-live areas, usageCounts excludes archived/template, ProjectStatus in tf_domain, source scan test for physical DELETE.
