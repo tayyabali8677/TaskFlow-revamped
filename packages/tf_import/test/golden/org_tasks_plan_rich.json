@@ -676,7 +676,7 @@
       "contentHash": "f0ff1e6e3f4cb9e388363dd9eb49f2b71c8a1260c25d21c8e267ad5961c043dc",
       "values": {
         "done": true,
-        "legacyJson": "{\"createdAt\":\"2026-10-01T08:00:00.000Z\",\"updatedAt\":\"2026-10-01T08:00:00.000Z\"}",
+        "legacyJson": "{\"createdAt\":\"2026-10-01T08:00:00.000Z\",\"sortOrder\":0,\"updatedAt\":\"2026-10-01T08:00:00.000Z\"}",
         "legacyUpdatedAtMillis": 1790841600000,
         "position": 0,
         "taskId": "00000000-0000-4000-8000-000000000101",
@@ -695,7 +695,7 @@
       "contentHash": "f9d22322664975b1be002aed56b69185949bf5f1b6c48846589ff1ee9ca6ecac",
       "values": {
         "done": false,
-        "legacyJson": "{\"createdAt\":\"2026-10-01T08:00:00.000Z\",\"updatedAt\":\"2026-10-01T08:00:00.000Z\"}",
+        "legacyJson": "{\"createdAt\":\"2026-10-01T08:00:00.000Z\",\"sortOrder\":1,\"updatedAt\":\"2026-10-01T08:00:00.000Z\"}",
         "legacyUpdatedAtMillis": 1790841600000,
         "position": 1,
         "taskId": "00000000-0000-4000-8000-000000000101",

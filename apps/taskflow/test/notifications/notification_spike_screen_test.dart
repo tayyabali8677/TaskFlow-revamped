@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:taskflow/src/features/reminders/reminder_service_providers.dart';
 import 'package:taskflow/src/features/settings/spikes/notification_spike_screen.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
 import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
@@ -14,7 +15,11 @@ import 'package:tf_ui/tf_ui.dart';
 
 Widget _app(GoRouter router, FakeNotificationScheduler fake) {
   return ProviderScope(
-    overrides: [notificationSchedulerProvider.overrideWithValue(fake)],
+    overrides: [
+      notificationSchedulerProvider.overrideWithValue(fake),
+      // These tests have no database; the reminder service is tested elsewhere.
+      reminderServiceEnabledProvider.overrideWithValue(false),
+    ],
     child: MaterialApp.router(
       theme: TfTheme.light(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
