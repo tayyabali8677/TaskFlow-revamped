@@ -244,6 +244,30 @@ exact step and any message. Do not retry repeatedly on the same file.
 
 ---
 
+## How to run the end-to-end data test (no device needed)
+
+Headless, real zone, a real file database on a background isolate (the same
+connection the app opens), temp folders for the database and the backup vault:
+
+```
+export PATH=/root/flutter/bin:$PATH   # or wherever Flutter is
+cd apps/taskflow
+flutter test test/e2e/data_lifecycle_test.dart
+```
+
+It takes about 15 seconds and covers: first launch (device row, WAL, foreign keys),
+importing the synthetic export (preflight, dry run, run, reconciliation MATCH), Today
+and the smart views, back up now, create/complete/delete, restore back to the exact
+earlier rows (every table, compared row by row), the clock sorting after restored
+data, corrupted / tampered / newer-schema backups refused with the data untouched, a
+second import creating zero rows, and close-and-reopen keeping everything and the
+device id. It also runs inside `tool/gate.sh` with the rest of the app tests. The
+widget tests in `test/features/settings/data_backup/` cover the screens; why they
+cannot call restore from `runAsync` is in `DECISIONS.md` ("Restore hang in widget
+tests").
+
+---
+
 ## Notes
 
 - The CI `flutter build apk --debug` step, the Gradle half of `check_no_gms.sh` and
