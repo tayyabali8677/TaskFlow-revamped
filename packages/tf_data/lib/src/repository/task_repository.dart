@@ -21,6 +21,7 @@ import 'package:tf_domain/tf_domain.dart';
 import '../database.dart';
 import '../import/task_number_allocator.dart';
 import 'sync_context.dart';
+import 'task_queries.dart';
 import 'tombstones.dart';
 
 /// Reads and writes for the `tasks` table.
@@ -46,11 +47,21 @@ final class TaskRepository {
     Priority priority = Priority.medium,
     LocalDate? dueDate,
     LocalDate? scheduledDate,
+    LocalDate? startDate,
+    int? dueTimeMinute,
+    int? estimateMinutes,
+    bool isSomeday = false,
+    bool isPinned = false,
+    String? category,
     int position = 0,
   }) async {
     if (title.trim().isEmpty) {
       throw ArgumentError.value(title, 'title', 'cannot be blank');
     }
+    TaskPatch(
+      dueTimeMinute: Value(dueTimeMinute),
+      estimateMinutes: Value(estimateMinutes),
+    ).validate();
 
     return _db.transaction(() async {
       final stamp = _sync.stamp();
@@ -71,6 +82,12 @@ final class TaskRepository {
               priority: priority,
               dueDate: Value(dueDate),
               scheduledDate: Value(scheduledDate),
+              startDate: Value(startDate),
+              dueTimeMinute: Value(dueTimeMinute),
+              estimateMinutes: Value(estimateMinutes),
+              isSomeday: Value(isSomeday),
+              isPinned: Value(isPinned),
+              category: Value(category),
               position: Value(position),
             ),
           );
@@ -96,7 +113,7 @@ final class TaskRepository {
             (projectId == null
                 ? t.projectId.isNull()
                 : t.projectId.equals(projectId)) &
-            t.deletedAt.isNull(),
+            _visible(t),
       )
       ..orderBy([(t) => OrderingTerm.asc(t.position)]);
     return query.get();
@@ -135,7 +152,7 @@ final class TaskRepository {
     final query = _db.selectOnly(_db.tasks)
       ..addColumns([count])
       ..where(
-        _db.tasks.deletedAt.isNull() &
+        _visible(_db.tasks) &
             _db.tasks.status.equalsValue(TaskStatus.completed) &
             _db.tasks.dueDate.isNotNull() &
             _db.tasks.dueDate
@@ -149,7 +166,7 @@ final class TaskRepository {
   /// brand-new install from one where everything is simply not due.
   Stream<bool> watchHasAnyTask() {
     final query = _db.select(_db.tasks)
-      ..where((t) => t.deletedAt.isNull())
+      ..where((t) => t.deletedAt.isNull() & t.isTemplate.equals(false))
       ..limit(1);
     return query.watch().map((rows) => rows.isNotEmpty);
   }
@@ -160,7 +177,8 @@ final class TaskRepository {
     return _db.select(_db.tasks)
       ..where(
         (t) =>
-            t.deletedAt.isNull() &
+            _visible(t) &
+            t.isSomeday.equals(false) &
             t.dueDate.isNotNull() &
             t.dueDate.isSmallerOrEqual(Variable<String>(today.toString())) &
             t.status.isNotInValues([
@@ -226,38 +244,91 @@ final class TaskRepository {
     Value<Priority> priority = const Value.absent(),
     Value<LocalDate?> dueDate = const Value.absent(),
     Value<LocalDate?> scheduledDate = const Value.absent(),
+    Value<LocalDate?> startDate = const Value.absent(),
+    Value<int?> dueTimeMinute = const Value.absent(),
+    Value<int?> estimateMinutes = const Value.absent(),
+    Value<bool> isSomeday = const Value.absent(),
+    Value<bool> isPinned = const Value.absent(),
+    Value<bool> isArchived = const Value.absent(),
+    Value<String?> category = const Value.absent(),
     Value<int?> completedAt = const Value.absent(),
     Value<int> position = const Value.absent(),
   }) async {
-    if (title.present && (title.value.trim().isEmpty)) {
-      throw ArgumentError.value(title.value, 'title', 'cannot be blank');
-    }
+    final patch = TaskPatch(
+      projectId: projectId,
+      title: title,
+      notes: notes,
+      status: status,
+      priority: priority,
+      dueDate: dueDate,
+      scheduledDate: scheduledDate,
+      startDate: startDate,
+      dueTimeMinute: dueTimeMinute,
+      estimateMinutes: estimateMinutes,
+      isSomeday: isSomeday,
+      isPinned: isPinned,
+      isArchived: isArchived,
+      category: category,
+    )..validate();
 
     return _db.transaction(() async {
       final existing = await find(id);
       if (existing == null) {
         throw StateError('Task $id does not exist or is deleted.');
       }
-
-      final stamp = _sync.stamp();
-      await (_db.update(_db.tasks)..where((t) => t.id.equals(id))).write(
-        TasksCompanion(
-          hlc: Value(stamp.hlcSql),
-          updatedAt: Value(stamp.updatedAt),
-          lastDeviceId: Value(stamp.deviceSql),
-          projectId: projectId,
-          title: title,
-          notes: notes,
-          status: status,
-          priority: priority,
-          dueDate: dueDate,
-          scheduledDate: scheduledDate,
-          completedAt: completedAt,
-          position: position,
-        ),
+      await _write(
+        existing,
+        patch,
+        completedAt: completedAt,
+        position: position,
       );
       return (await find(id))!;
     });
+  }
+
+  /// Writes [patch] onto [existing] with a fresh stamp. Caller owns the
+  /// transaction and has validated the patch.
+  ///
+  /// Keeps `completed_at` in step with `status` unless the caller supplied
+  /// [completedAt] itself: completing stamps now (keeping an earlier time if
+  /// the task was already completed); any other status clears it.
+  Future<void> _write(
+    TaskRow existing,
+    TaskPatch patch, {
+    Value<int?> completedAt = const Value.absent(),
+    Value<int> position = const Value.absent(),
+  }) async {
+    var completed = completedAt;
+    if (!completed.present && patch.status.present) {
+      completed = switch (patch.status.value) {
+        TaskStatus.completed => Value(existing.completedAt ?? _sync.nowMillis),
+        _ => const Value(null),
+      };
+    }
+    final stamp = _sync.stamp();
+    await (_db.update(_db.tasks)..where((t) => t.id.equals(existing.id))).write(
+      TasksCompanion(
+        hlc: Value(stamp.hlcSql),
+        updatedAt: Value(stamp.updatedAt),
+        lastDeviceId: Value(stamp.deviceSql),
+        projectId: patch.projectId,
+        title: patch.title,
+        notes: patch.notes,
+        status: patch.status,
+        priority: patch.priority,
+        dueDate: patch.dueDate,
+        scheduledDate: patch.scheduledDate,
+        startDate: patch.startDate,
+        dueTimeMinute: patch.dueTimeMinute,
+        estimateMinutes: patch.estimateMinutes,
+        isSomeday: patch.isSomeday,
+        isPinned: patch.isPinned,
+        isArchived: patch.isArchived,
+        category: patch.category,
+        completedAt: completed,
+        position: position,
+      ),
+    );
   }
 
   /// Soft-deletes [id] and everything the dependency graph says a task owns —
@@ -266,6 +337,520 @@ final class TaskRepository {
   /// cascade would lose the delete on every other device.
   Future<SubtreeCounts> delete(String id) =>
       _tombstones.softDelete('tasks', id);
+
+  // ── P1-T02: queries ────────────────────────────────────────────────────
+
+  /// The common visibility rule for every list, count and search: not
+  /// tombstoned, not a recurring-template host, not archived.
+  Expression<bool> _visible($TasksTable t) =>
+      t.deletedAt.isNull() &
+      t.isTemplate.equals(false) &
+      t.isArchived.equals(false);
+
+  Expression<bool> _open($TasksTable t) =>
+      t.status.isNotInValues([TaskStatus.completed, TaskStatus.cancelled]);
+
+  /// A live task by id, or null once it is deleted. Re-emits on every change
+  /// to the row and on its soft delete.
+  Stream<TaskRow?> watchById(String id) => (_db.select(_db.tasks)
+        ..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
+      .watchSingleOrNull();
+
+  /// The tasks in a smart view as a live list.
+  ///
+  /// The rules come from `tf_domain` ([SmartView.rule]) and are applied in two
+  /// steps so SQL and Dart cannot disagree:
+  ///  1. SQL translates the rule into a WHERE that is exact except where the
+  ///     rule needs data SQL cannot see cheaply: the Inbox 24-hour clause
+  ///     (creation time comes from `legacy_json` or the UUIDv7 id, see
+  ///     [snapshotOf]) and whitespace-only categories. For those the SQL is a
+  ///     bounded superset (open, visible, not parked, no project).
+  ///  2. `SmartViewRule.matches` runs over the rows as the final word.
+  ///
+  /// [today] is the device-local date supplied by the caller. The clock used
+  /// for the Inbox 24-hour window is the sync clock at emission time; the list
+  /// does not re-emit by itself when a task ages out of that window.
+  Stream<List<TaskRow>> watchSmartView(
+    SmartView view, {
+    required LocalDate today,
+    TaskFilter filter = TaskFilter.none,
+    TaskSort? sort,
+  }) {
+    final rule = view.rule;
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) => _viewPrefilter(t, rule, today) & _filterExpr(t, filter),
+      )
+      ..orderBy(_orderings(sort));
+    return query.watch().map((rows) => _applyRule(rows, rule, today));
+  }
+
+  List<TaskRow> _applyRule(
+    List<TaskRow> rows,
+    SmartViewRule rule,
+    LocalDate today,
+  ) {
+    final now = DateTime.fromMillisecondsSinceEpoch(
+      _sync.nowMillis,
+      isUtc: true,
+    );
+    return [
+      for (final row in rows)
+        if (rule.matches(snapshotOf(row), today: today, now: now)) row,
+    ];
+  }
+
+  /// Open-task count for every smart view. Derived on each call, never stored.
+  ///
+  /// Views whose SQL is exact are counted in SQL; Inbox and Anytime fetch
+  /// their bounded candidates and finish in Dart (see [watchSmartView]).
+  Future<Map<SmartView, int>> countsBySmartView(LocalDate today) async {
+    final counts = <SmartView, int>{};
+    for (final view in SmartView.values) {
+      counts[view] = await _countView(view, today);
+    }
+    return counts;
+  }
+
+  /// [countsBySmartView] as a live stream: emits once, then again after any
+  /// write to `tasks` (including soft deletes).
+  Stream<Map<SmartView, int>> watchCountsBySmartView(LocalDate today) {
+    final probe = _db.selectOnly(_db.tasks)..addColumns([_db.tasks.id.count()]);
+    return probe.watch().asyncMap((_) => countsBySmartView(today));
+  }
+
+  Future<int> _countView(SmartView view, LocalDate today) async {
+    final rule = view.rule;
+    if (rule.isInbox || rule.orUndatedNotInbox) {
+      final rows = await (_db.select(_db.tasks)
+            ..where((t) => _viewPrefilter(t, rule, today)))
+          .get();
+      return _applyRule(rows, rule, today).length;
+    }
+    final count = _db.tasks.id.count();
+    final query = _db.selectOnly(_db.tasks)
+      ..addColumns([count])
+      ..where(_viewPrefilter(_db.tasks, rule, today));
+    return query.map((r) => r.read(count) ?? 0).getSingle();
+  }
+
+  /// SQL form of [rule]; a superset of `rule.matches` only for the Inbox
+  /// clock and blank-category cases (see [watchSmartView]).
+  Expression<bool> _viewPrefilter(
+    $TasksTable t,
+    SmartViewRule rule,
+    LocalDate today,
+  ) {
+    final base = _visible(t) & _open(t);
+    if (rule.isInbox) {
+      return base &
+          t.isSomeday.equals(false) &
+          t.status.equalsValue(TaskStatus.onHold).not() &
+          t.projectId.isNull();
+    }
+    if (rule.matchesEveryOpenTask) return base;
+
+    Variable<String> day(int offset) =>
+        Variable<String>(today.addDays(offset).toString());
+
+    final branches = <Expression<bool>>[];
+    if (rule.orOnHold) branches.add(t.status.equalsValue(TaskStatus.onHold));
+    if (rule.orScheduledToday) {
+      branches.add(t.scheduledDate.equalsValue(today));
+    }
+    if (rule.hasDueWindow) {
+      Expression<bool> window = t.dueDate.isNotNull();
+      final after = rule.dueAfterDays;
+      final upTo = rule.dueOnOrBeforeDays;
+      if (after != null) window = window & t.dueDate.isBiggerThan(day(after));
+      if (upTo != null) {
+        window = window & t.dueDate.isSmallerOrEqual(day(upTo));
+      }
+      branches.add(window);
+    }
+    if (rule.orUndatedNotInbox) {
+      branches.add(
+        t.dueDate.isNull() &
+            t.status.equalsValue(TaskStatus.onHold).not() &
+            (t.projectId.isNotNull() | t.category.isNotNull()),
+      );
+    }
+
+    Expression<bool> notSomeday = const Constant(false);
+    if (branches.isNotEmpty) {
+      notSomeday = t.isSomeday.equals(false) & branches.reduce((a, b) => a | b);
+    }
+    final Expression<bool> someday =
+        rule.orSomedayFlag ? t.isSomeday.equals(true) : const Constant(false);
+    return base & (someday | notSomeday);
+  }
+
+  Expression<bool> _filterExpr($TasksTable t, TaskFilter f) {
+    Expression<bool> e = const Constant(true);
+    final statuses = f.statuses;
+    if (statuses != null) e = e & t.status.isInValues(statuses.toList());
+    final priorities = f.priorities;
+    if (priorities != null) e = e & t.priority.isInValues(priorities.toList());
+    if (f.projectId != null) e = e & t.projectId.equals(f.projectId!);
+    if (f.pinnedOnly) e = e & t.isPinned.equals(true);
+    final text = f.text?.trim();
+    if (text != null && text.isNotEmpty) e = e & _textMatch(t, text);
+    final tagId = f.tagId;
+    if (tagId != null) {
+      final tt = _db.taskTags;
+      e = e &
+          existsQuery(
+            _db.selectOnly(tt)
+              ..addColumns([tt.id])
+              ..where(
+                tt.taskId.equalsExp(t.id) &
+                    tt.tagId.equals(tagId) &
+                    tt.deletedAt.isNull(),
+              ),
+          );
+    }
+    return e;
+  }
+
+  Expression<bool> _textMatch($TasksTable t, String text) {
+    final pattern = '%${escapeLike(text)}%';
+    return t.title.like(pattern, escapeChar: r'\') |
+        t.notes.like(pattern, escapeChar: r'\');
+  }
+
+  /// Escapes `\`, `%` and `_` so user text matches literally in a LIKE with
+  /// `ESCAPE '\'`.
+  static String escapeLike(String s) =>
+      s.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
+
+  List<OrderingTerm Function($TasksTable)> _orderings(TaskSort? sort) {
+    final dir =
+        (sort?.descending ?? false) ? OrderingMode.desc : OrderingMode.asc;
+    OrderingTerm tail($TasksTable t) => OrderingTerm.asc(t.id);
+    switch (sort?.field ?? TaskSortField.dueDate) {
+      case TaskSortField.manual:
+        return [(t) => OrderingTerm(expression: t.position, mode: dir), tail];
+      case TaskSortField.dueDate:
+        return [
+          (t) => OrderingTerm.asc(t.dueDate.isNull()),
+          (t) => OrderingTerm(expression: t.dueDate, mode: dir),
+          (t) => OrderingTerm.asc(_priorityRank(t)),
+          (t) => OrderingTerm.asc(t.position),
+          tail,
+        ];
+      case TaskSortField.priority:
+        return [
+          (t) => OrderingTerm(expression: _priorityRank(t), mode: dir),
+          (t) => OrderingTerm.asc(t.dueDate.isNull()),
+          (t) => OrderingTerm.asc(t.dueDate),
+          (t) => OrderingTerm.asc(t.position),
+          tail,
+        ];
+      case TaskSortField.title:
+        return [
+          (t) => OrderingTerm(expression: t.title.lower(), mode: dir),
+          tail,
+        ];
+      case TaskSortField.updatedAt:
+        return [(t) => OrderingTerm(expression: t.updatedAt, mode: dir), tail];
+    }
+  }
+
+  /// A project's live tasks (or the project-less ones for null) as a stream.
+  /// Closed tasks are listed only when `filter.includeClosed` is set.
+  Stream<List<TaskRow>> watchForProject(
+    String? projectId, {
+    TaskFilter filter = TaskFilter.none,
+    TaskSort? sort = TaskSort.manual,
+  }) {
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) =>
+            _visible(t) &
+            (projectId == null
+                ? t.projectId.isNull()
+                : t.projectId.equals(projectId)) &
+            (filter.includeClosed ? const Constant(true) : _open(t)) &
+            _filterExpr(t, filter),
+      )
+      ..orderBy(_orderings(sort));
+    return query.watch();
+  }
+
+  /// Title/notes substring search over live, non-template tasks. `%`, `_`,
+  /// `\` and quotes in [q] are literal. Archived tasks are excluded unless
+  /// [includeArchived]. Open tasks first, then most recently edited.
+  Future<List<TaskRow>> search(
+    String q, {
+    int limit = 50,
+    bool includeArchived = false,
+  }) {
+    final text = q.trim();
+    if (text.isEmpty || limit < 1) return Future.value(const []);
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) =>
+            t.deletedAt.isNull() &
+            t.isTemplate.equals(false) &
+            (includeArchived
+                ? const Constant(true)
+                : t.isArchived.equals(false)) &
+            _textMatch(t, text),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.asc(_open(t).not()),
+        (t) => OrderingTerm.desc(t.updatedAt),
+        (t) => OrderingTerm.asc(t.id),
+      ])
+      ..limit(limit);
+    return query.get();
+  }
+
+  // ── P1-T02: writes ─────────────────────────────────────────────────────
+
+  /// Marks [id] completed and stamps `completed_at` in the same write. An
+  /// already-completed task keeps its original completion time.
+  Future<TaskRow> complete(String id) => setStatus(id, TaskStatus.completed);
+
+  /// Reopens a closed task as not started, clearing `completed_at` in the same
+  /// write. An already-open task is returned unchanged.
+  Future<TaskRow> reopen(String id) {
+    return _db.transaction(() async {
+      final existing = await find(id);
+      if (existing == null) {
+        throw StateError('Task $id does not exist or is deleted.');
+      }
+      if (existing.status.isOpen) return existing;
+      return setStatus(id, TaskStatus.notStarted);
+    });
+  }
+
+  /// Parks ([value] true) or unparks a task.
+  Future<TaskRow> setSomeday(String id, [bool value = true]) =>
+      update(id, isSomeday: Value(value));
+
+  /// Applies [patch] to every task in [ids] in ONE transaction.
+  ///
+  /// Ids with no live task are reported as [BulkFailureReason.notFound] and
+  /// skipped; a patch naming a missing project fails every id before any
+  /// write. If a write throws, the transaction rolls back (zero rows changed)
+  /// and every id comes back as [BulkFailureReason.rolledBack].
+  ///
+  /// [onBeforeWrite] is a test seam called before each row's write.
+  Future<BulkResult> bulkUpdate(
+    Set<String> ids,
+    TaskPatch patch, {
+    void Function(String id)? onBeforeWrite,
+  }) async {
+    patch.validate();
+    if (ids.isEmpty || patch.isEmpty) {
+      return const BulkResult(updated: [], failed: []);
+    }
+    final order = ids.toList()..sort();
+    try {
+      return await _db.transaction(() async {
+        final project = patch.projectId;
+        if (project.present && project.value != null) {
+          final found = await (_db.select(_db.projects)
+                ..where(
+                  (p) => p.id.equals(project.value!) & p.deletedAt.isNull(),
+                ))
+              .getSingleOrNull();
+          if (found == null) {
+            return BulkResult(
+              updated: const [],
+              failed: [
+                for (final id in order)
+                  BulkFailure(id, BulkFailureReason.projectNotFound),
+              ],
+            );
+          }
+        }
+        final updated = <String>[];
+        final failed = <BulkFailure>[];
+        for (final id in order) {
+          final existing = await find(id);
+          if (existing == null) {
+            failed.add(BulkFailure(id, BulkFailureReason.notFound));
+            continue;
+          }
+          onBeforeWrite?.call(id);
+          await _write(existing, patch);
+          updated.add(id);
+        }
+        return BulkResult(updated: updated, failed: failed);
+      });
+    } on Object catch (e) {
+      return BulkResult(
+        updated: const [],
+        failed: [
+          for (final id in order)
+            BulkFailure(id, BulkFailureReason.rolledBack, '$e'),
+        ],
+      );
+    }
+  }
+
+  /// Moves [id] between two siblings: after [afterId] and/or before
+  /// [beforeId]. With neither, it goes to the end of its list.
+  ///
+  /// The list is the task's project (or the project-less list), ordered by
+  /// position. Uses the gap allocator: one row is restamped normally; when no
+  /// gap is left (or positions are tied, as new tasks all start at 0) the
+  /// whole list is rebalanced and only rows whose position changed are
+  /// restamped.
+  Future<TaskRow> reorder(
+    String id, {
+    String? afterId,
+    String? beforeId,
+  }) {
+    return _db.transaction(() async {
+      final moving = await find(id);
+      if (moving == null) {
+        throw StateError('Task $id does not exist or is deleted.');
+      }
+      await _place(moving, afterId: afterId, beforeId: beforeId);
+      return (await find(id))!;
+    });
+  }
+
+  Future<void> _place(
+    TaskRow moving, {
+    String? afterId,
+    String? beforeId,
+  }) async {
+    final siblings = await (_db.select(_db.tasks)
+          ..where(
+            (t) =>
+                _visible(t) &
+                (moving.projectId == null
+                    ? t.projectId.isNull()
+                    : t.projectId.equals(moving.projectId!)) &
+                t.id.equals(moving.id).not(),
+          )
+          ..orderBy([
+            (t) => OrderingTerm.asc(t.position),
+            (t) => OrderingTerm.asc(t.id),
+          ]))
+        .get();
+
+    int? indexOf(String? other) {
+      if (other == null) return null;
+      final i = siblings.indexWhere((s) => s.id == other);
+      if (i < 0) {
+        throw ArgumentError.value(
+          other,
+          'neighbour',
+          'is not a live task in the same list',
+        );
+      }
+      return i;
+    }
+
+    final afterIndex = indexOf(afterId);
+    final beforeIndex = indexOf(beforeId);
+    final int at; // index in `siblings` at which the task is inserted
+    if (afterIndex != null) {
+      at = afterIndex + 1;
+    } else if (beforeIndex != null) {
+      at = beforeIndex;
+    } else {
+      at = siblings.length;
+    }
+
+    final positions = [for (final s in siblings) s.position];
+    final direct = Position.insertAt(positions, at);
+    if (direct != null && !Position.needsRebalance(positions)) {
+      if (direct != moving.position) {
+        await _write(moving, const TaskPatch(), position: Value(direct));
+      }
+      return;
+    }
+
+    // No room (or ties): rebalance the whole list with the task inserted.
+    final ordered = [...siblings]..insert(at, moving);
+    final fresh = Position.rebalance(ordered.length);
+    for (var i = 0; i < ordered.length; i++) {
+      if (ordered[i].position != fresh[i]) {
+        await _write(ordered[i], const TaskPatch(), position: Value(fresh[i]));
+      }
+    }
+  }
+
+  /// Copies [id] with its live subtasks and tag memberships, in one
+  /// transaction. The copy is open (not started, no completion time), not
+  /// archived, and sits directly after the original. Recurrence rules and
+  /// reminders are not copied. Template hosts cannot be duplicated.
+  Future<TaskRow> duplicate(String id, {String? title}) {
+    return _db.transaction(() async {
+      final src = await find(id);
+      if (src == null) {
+        throw StateError('Task $id does not exist or is deleted.');
+      }
+      if (src.isTemplate) {
+        throw StateError('Task $id is a recurrence template host.');
+      }
+      final copy = await create(
+        projectId: src.projectId,
+        title: title ?? src.title,
+        notes: src.notes,
+        priority: src.priority,
+        dueDate: src.dueDate,
+        scheduledDate: src.scheduledDate,
+        startDate: src.startDate,
+        dueTimeMinute: src.dueTimeMinute,
+        estimateMinutes: src.estimateMinutes,
+        isSomeday: src.isSomeday,
+        isPinned: src.isPinned,
+        category: src.category,
+        position: src.position,
+      );
+
+      final subtasks = await (_db.select(_db.subtasks)
+            ..where((s) => s.taskId.equals(id) & s.deletedAt.isNull())
+            ..orderBy([(s) => OrderingTerm.asc(s.position)]))
+          .get();
+      for (final s in subtasks) {
+        final stamp = _sync.stamp();
+        await _db.into(_db.subtasks).insert(
+              SubtasksCompanion.insert(
+                id: Uuid.v7().toString(),
+                hlc: stamp.hlcSql,
+                updatedAt: stamp.updatedAt,
+                lastDeviceId: stamp.deviceSql,
+                taskId: copy.id,
+                title: s.title,
+                position: Value(s.position),
+              ),
+            );
+      }
+
+      final links = await (_db.select(_db.taskTags)
+            ..where((l) => l.taskId.equals(id) & l.deletedAt.isNull()))
+          .get();
+      for (final l in links) {
+        final stamp = _sync.stamp();
+        await _db.into(_db.taskTags).insert(
+              TaskTagsCompanion.insert(
+                id: Uuid.v7().toString(),
+                hlc: stamp.hlcSql,
+                updatedAt: stamp.updatedAt,
+                lastDeviceId: stamp.deviceSql,
+                taskId: copy.id,
+                tagId: l.tagId,
+              ),
+            );
+      }
+
+      await _place((await find(copy.id))!, afterId: id);
+      return (await find(copy.id))!;
+    });
+  }
+
+  /// What deleting [id] would tombstone, for the destructive-confirm dialog.
+  /// Same walk as [delete], so the numbers match what then happens.
+  Future<SubtreeCounts> deleteCounts(String id) =>
+      _tombstones.subtreeCounts('tasks', id);
 
   late final TaskNumberAllocator _numbers = TaskNumberAllocator(_db, _sync);
 }

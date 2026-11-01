@@ -59,3 +59,12 @@ How the other tasks consume it:
 
 Not done / for the schema lane: `ReminderSpec` and `TaskSnapshot` are my
 guesses at the T01 row shapes; adjust the mapper, not the planner, if T01 differs.
+
+## P1-T02 Task repository: done
+
+`packages/tf_data/lib/src/repository/task_repository.dart` + new `task_queries.dart` (value types `TaskFilter`, `TaskSort`, `TaskGroupBy`, `TaskPatch`, `BulkResult`/`BulkFailure`, and `snapshotOf`/`taskCreatedAt`). Tests: `test/task_repository_queries_test.dart` (35 tests; tf_data total 274, green under TZ=Asia/Karachi too; apps/taskflow 169).
+
+API: `create`/`update` take all v3 fields; `watchSmartView`, `watchById`, `countsBySmartView` + `watchCountsBySmartView`, `watchForProject`, `search`, `complete`/`reopen`/`setSomeday`, `bulkUpdate`, `reorder(id, afterId, beforeId)`, `duplicate`, `deleteCounts`. Existing Today methods unchanged in signature.
+
+For T08/T09: a smart view is SQL prefilter + `SmartViewRule.matches` in Dart as the oracle, so lists and counts cannot drift from tf_domain. The Inbox 24h window is evaluated at emission time; a list does not re-emit when a task ages out of it (re-query on a day tick / app resume).
+`TaskFilter.includeClosed` only affects `watchForProject`. Search excludes archived unless `includeArchived: true`.

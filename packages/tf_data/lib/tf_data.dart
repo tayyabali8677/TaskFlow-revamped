@@ -29,3 +29,4 @@ export 'src/repository/task_tag_repository.dart';
 export 'src/repository/tombstones.dart';
 export 'src/tables/converters.dart';
 export 'src/tables/tables.dart';
+export 'src/repository/task_queries.dart';

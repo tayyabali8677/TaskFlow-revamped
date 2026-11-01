@@ -243,3 +243,13 @@ Open items found while building T22:
 | T01 | `legacy_id` | Skipped | See DECISIONS T01-1. |
 | T01 | n/a | The v1 -> v2 step creates `import_records` from frozen v2 DDL instead of `m.createTable(importRecords)` | `createTable` emits the current shape, so a v1 database got `mapping_version` early and the v3 step failed with a duplicate column (and the v2 dump check failed). Behaviour for released v2 databases is unchanged. |
 | T01 | n/a | `test/support/random_db.dart` fills drift bool columns with 0/1 and `due_time_minute` in range | New CHECKs made the random filler skip almost every row of those tables. |
+
+## P1-T02 task repository
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T02 | `TaskSnapshot.createdAt` from the sync `created_at` | `legacy_json.createdAt`, else the UUIDv7 id's embedded millisecond, else `updated_at` | No `created_at` column exists on any table (`SyncColumns` has hlc/updated_at/last_device_id/deleted_at). Native ids are v7 so they carry their creation time; imported ids are not. |
+| T02 | `Stream<List<TaskRow>>` from pure SQL | SQL prefilter then `SmartViewRule.matches` in Dart | Inbox needs creation time (JSON / id decode) and whitespace-trimmed category; one oracle keeps SQL and tf_domain from drifting. Prefilter is bounded (open, visible, unfiled, not parked). |
+| T02 | Existing `watchDueOrOverdue`/`listForProject` unchanged | Now also exclude templates and archived; Today also excludes `is_someday` | Matches the Today smart-view rule and the "every list excludes templates" requirement. |
+| T02 | `complete/reopen` | `update(status:)` now also keeps `completed_at` in step | One invariant for bulk and single edits. `reopen` sets `not_started` (prior in-progress state is not remembered). |
+| T02 | `bulkUpdate` returns failed ids | Missing ids are skipped and reported; a thrown write rolls back everything and returns all ids as `rolledBack` (does not rethrow) | Zero-changed guarantee is testable via the `onBeforeWrite` seam. |

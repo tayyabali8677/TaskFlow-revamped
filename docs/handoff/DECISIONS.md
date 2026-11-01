@@ -293,3 +293,6 @@ Default for P2 (needs the owner's OK because it changes the frozen format `<2hex
 
 The test `two devices whose prefixes collide still get different numbers` in `packages/tf_data/test/task_repository_test.dart` is skipped with this reason. It fails when forced to run, and P2 must make it pass and remove the skip.
 
+
+| T02-1 | Search and archived | `search()` excludes archived by default (`includeArchived` opt-in); smart views and project lists always exclude archived and templates | Archived is retained data, still findable on request. |
+| T02-2 | `reorder` semantics | `reorder(id, afterId:, beforeId:)` within the task's project list; neither given = move to end; gaps exhausted or tied positions (new tasks all start at 0) rebalance the whole list and restamp only changed rows | Uses `Position` from tf_domain. |
