@@ -16,7 +16,16 @@ dart test
 | The 49 collection keys, mapped vs deferred, owning phase | `lib/src/legacy/collections.dart` | P0-T19 |
 | Typed tolerant readers for the 13 mapped collections (schema v2 of the export) | `lib/src/legacy/v2/` | P0-T19 |
 | Synthetic fixtures with deliberate quirks | `test/fixtures/synthetic/` | P0-T19 |
+| Export-shape probe (`dart tool/inspect_export.dart <file>` from the repo root, or `dart run tf_import:inspect_export <file>` here) | `lib/src/probe/`, `bin/inspect_export.dart`, `/tool/inspect_export.dart` | P0-T23 |
 | Mapping layer, pipeline, report | not yet | P0-T20..T22 |
+
+## Inspecting a real export without sharing it
+
+```bash
+dart tool/inspect_export.dart ~/Downloads/taskflow-backup-2026-10-31.taskflow.gz
+```
+
+Writes `export-shape.json` and prints a summary: collection counts, per-field presence and JS type histograms, id shapes (uuid / other / empty / duplicate), date ranges and formats, orphan counts, money precision classes, tag-normalisation collisions, inactive recurring templates, attachment blob shapes and receipt sizes. It contains no titles, notes, tags, amounts or ids; enum fields name only the old app's own values and count anything else as `<other>`. A test greps the output for every free-text value of the fixtures. The golden for the rich fixture is `test/golden/export_shape_rich.json` (regenerate with `UPDATE_GOLDENS=1 dart test`). Exit codes: 0 ok, 2 unreadable file (with the reason), 64 usage, 66 no such file.
 
 ## The export format
 
