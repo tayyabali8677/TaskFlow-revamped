@@ -1,0 +1,153 @@
+/// The repository boundary (`00-STAGE-A-DECISIONS.md` section 1.2): widgets
+/// never see Drift or `tf_data/src/*`. Only `lib/src/di/` may open a database.
+library;
+
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// [source] with `//` and `/* */` comments removed, newlines kept.
+String stripComments(String source) {
+  return source.replaceAllMapped(
+    RegExp(r'/\*[\s\S]*?\*/|//[^\n]*'),
+    (m) => m[0]!.replaceAll(RegExp(r'[^\n]'), ''),
+  );
+}
+
+final _directive = RegExp(
+  r"""\b(?:import|export)\s+['"]([^'"]+)['"]""",
+);
+
+/// Violations of the boundary in [source], which lives at [path] (relative to
+/// the app, forward slashes). Matches whole directives, so a line break inside
+/// an import does not hide it, and catches relative imports that reach into
+/// `tf_data/lib/src`.
+List<String> findArchitectureViolations(String path, String source) {
+  if (path.startsWith('lib/src/di/')) return const [];
+  final code = stripComments(source);
+  final violations = <String>[];
+  int lineOf(int offset) =>
+      '\n'.allMatches(code.substring(0, offset)).length + 1;
+
+  for (final m in _directive.allMatches(code)) {
+    final uri = m[1]!;
+    final at = '$path:${lineOf(m.start)}';
+    if (uri.startsWith('package:drift/')) {
+      violations.add('$at imports package:drift');
+    } else if (uri.startsWith('package:sqlite3/')) {
+      violations.add('$at imports package:sqlite3');
+    } else if (uri.startsWith('package:tf_data/src/') ||
+        RegExp(r'tf_data/lib/src/').hasMatch(uri)) {
+      violations.add('$at imports tf_data/src');
+    }
+  }
+  for (final m in RegExp(r'\bTaskFlowDatabase\b').allMatches(code)) {
+    violations.add('$path:${lineOf(m.start)} references TaskFlowDatabase');
+  }
+  return violations;
+}
+
+void main() {
+  group('scanner', () {
+    test('flags drift, sqlite3 and tf_data/src imports', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "import 'package:drift/drift.dart';",
+        ),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          'import "package:sqlite3/sqlite3.dart";',
+        ),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "import 'package:tf_data/src/database.dart';",
+        ),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "export 'package:drift/native.dart';",
+        ),
+        hasLength(1),
+      );
+    });
+
+    test('flags TaskFlowDatabase outside di', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          'final TaskFlowDatabase db;',
+        ),
+        hasLength(1),
+      );
+    });
+
+    test('flags a multi-line import and a relative path into tf_data/src', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "import\n    'package:drift/drift.dart';",
+        ),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "import '../../../../packages/tf_data/lib/src/database.dart';",
+        ),
+        hasLength(1),
+      );
+    });
+
+    test('ignores block comments and strings of comments', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "/* import 'package:drift/drift.dart'; */\n// TaskFlowDatabase",
+        ),
+        isEmpty,
+      );
+    });
+
+    test('allows the public tf_data barrel and comments', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/x.dart',
+          "import 'package:tf_data/tf_data.dart';\n"
+              '// TaskFlowDatabase is only named in di',
+        ),
+        isEmpty,
+      );
+    });
+
+    test('allows everything inside lib/src/di/', () {
+      expect(
+        findArchitectureViolations(
+          'lib/src/di/providers.dart',
+          "import 'package:drift/drift.dart';\nTaskFlowDatabase x;",
+        ),
+        isEmpty,
+      );
+    });
+  });
+
+  test('app source respects the repository boundary', () {
+    final violations = <String>[];
+    for (final entity in Directory('lib').listSync(recursive: true)) {
+      if (entity is! File || !entity.path.endsWith('.dart')) continue;
+      final path = entity.path.replaceAll(r'\', '/');
+      violations.addAll(
+        findArchitectureViolations(path, entity.readAsStringSync()),
+      );
+    }
+    expect(violations, isEmpty, reason: violations.join('\n'));
+  });
+}

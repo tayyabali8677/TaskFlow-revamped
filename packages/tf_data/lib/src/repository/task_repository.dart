@@ -19,6 +19,7 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import '../import/task_number_allocator.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
@@ -54,7 +55,7 @@ final class TaskRepository {
     return _db.transaction(() async {
       final stamp = _sync.stamp();
       final id = Uuid.v7().toString();
-      final taskNumber = await _nextTaskNumber();
+      final taskNumber = await _numbers.next();
 
       await _db.into(_db.tasks).insert(
             TasksCompanion.insert(
@@ -99,6 +100,68 @@ final class TaskRepository {
       )
       ..orderBy([(t) => OrderingTerm.asc(t.position)]);
     return query.get();
+  }
+
+  /// Every live, unfinished task due on or before [today], most urgent first.
+  ///
+  /// "Unfinished" means status other than `completed` and `cancelled`. Tasks
+  /// with no due date are not included: overdue is a statement about a date.
+  /// Ordered by due date, then priority rank (most urgent first), then
+  /// `position`.
+  ///
+  /// The comparison is on the stored ISO text, which sorts lexicographically in
+  /// calendar order (see `LocalDateConverter`), so no `DateTime` is involved
+  /// and the result cannot shift with the device timezone.
+  Future<List<TaskRow>> listDueOrOverdue(LocalDate today) {
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) =>
+            t.deletedAt.isNull() &
+            t.dueDate.isNotNull() &
+            t.dueDate.isSmallerOrEqual(Variable<String>(today.toString())) &
+            t.status.isNotInValues([
+              TaskStatus.completed,
+              TaskStatus.cancelled,
+            ]),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.dueDate),
+        (t) => OrderingTerm.asc(_priorityRank(t)),
+        (t) => OrderingTerm.asc(t.position),
+        (t) => OrderingTerm.asc(t.taskNumber),
+      ]);
+    return query.get();
+  }
+
+  /// Priority as its rank (0 most urgent), so SQL orders by urgency rather
+  /// than by the alphabetical order of the stored text.
+  Expression<int> _priorityRank($TasksTable t) {
+    return CustomExpression<int>(
+      "CASE ${t.priority.name} WHEN 'very_high' THEN 0 WHEN 'high' THEN 1 "
+      "WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END",
+    );
+  }
+
+  /// Moves [id] to [status], keeping `completed_at` consistent with it:
+  /// stamped with now when completing, cleared when reopening.
+  ///
+  /// Re-selecting `completed` keeps an existing `completed_at` rather than
+  /// moving it, so completing an already-completed task does not rewrite when
+  /// it was finished.
+  Future<TaskRow> setStatus(String id, TaskStatus status) {
+    return _db.transaction(() async {
+      final existing = await find(id);
+      if (existing == null) {
+        throw StateError('Task $id does not exist or is deleted.');
+      }
+      final Value<int?> completedAt;
+      if (status == TaskStatus.completed) {
+        completedAt = Value(existing.completedAt ?? _sync.nowMillis);
+      } else {
+        completedAt = const Value(null);
+      }
+      return update(id, status: Value(status), completedAt: completedAt);
+    });
   }
 
   /// Applies a partial edit, re-stamping the tracking columns.
@@ -161,39 +224,5 @@ final class TaskRepository {
   Future<SubtreeCounts> delete(String id) =>
       _tombstones.softDelete('tasks', id);
 
-  /// The next number for this device, formatted `<prefix>-<n>`.
-  ///
-  /// Section 4.3 of the sync spec picks device-prefixed numbering (`A-42`,
-  /// `B-17`) specifically so two offline devices can each allocate their own
-  /// next number without colliding and without waiting for a sync that has
-  /// not happened yet.
-  ///
-  /// The prefix here is derived from this device's own id rather than an
-  /// assigned ordinal letter. An ordinal requires devices to agree on join
-  /// order, which needs the sync transport this package does not build in
-  /// v1 — see `README.md`, "Cross-device sync: intended later. Not built
-  /// now." Hiding the prefix for a single-device user, which the same
-  /// section also calls for, is a presentation concern for `tf_ui`: this
-  /// repository always returns the full, unambiguous number, and the UI
-  /// decides whether to show the prefix.
-  Future<String> _nextTaskNumber() async {
-    final prefix = _devicePrefix();
-    final row = await _db.customSelect(
-      'SELECT MAX(CAST(SUBSTR(task_number, ?) AS INTEGER)) AS m '
-      'FROM tasks WHERE task_number LIKE ?',
-      variables: [
-        Variable<int>(prefix.length + 2),
-        Variable<String>('$prefix-%'),
-      ],
-    ).getSingle();
-    final max = row.read<int?>('m') ?? 0;
-    return '$prefix-${max + 1}';
-  }
-
-  /// A short, stable, per-device code. Two devices collide on this only if
-  /// they collide on [DeviceId.hlcDiscriminator] itself, which is exactly as
-  /// unlikely as two devices sharing a clock tie-break — a risk the sync
-  /// design already accepts elsewhere.
-  String _devicePrefix() =>
-      _sync.deviceId.hlcDiscriminator.substring(0, 2).toUpperCase();
+  late final TaskNumberAllocator _numbers = TaskNumberAllocator(_db, _sync);
 }

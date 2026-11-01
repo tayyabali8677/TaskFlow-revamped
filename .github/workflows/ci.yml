@@ -100,6 +100,34 @@ jobs:
         working-directory: packages/tf_data
         run: dart test
 
+  # ── Importer ─────────────────────────────────────────────────────────────
+  # tf_import reads the old app's export and writes through tf_data. Pure Dart.
+  import:
+    name: tf_import
+    runs-on: ubuntu-latest
+    needs: [domain, data]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Resolve dependencies
+        working-directory: packages/tf_import
+        run: dart pub get
+
+      - name: Check formatting
+        working-directory: packages/tf_import
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        working-directory: packages/tf_import
+        run: dart analyze --fatal-infos
+
+      - name: Test
+        working-directory: packages/tf_import
+        run: dart test
+
   # ── Design system ────────────────────────────────────────────────────────
   # tf_ui has no dependency on tf_domain or tf_data (no business logic, no
   # database), so it runs independently rather than gated behind them.
@@ -111,6 +139,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.47.9'
 
       - name: Resolve dependencies
         working-directory: packages/tf_ui

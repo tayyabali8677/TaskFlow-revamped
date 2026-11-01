@@ -60,6 +60,13 @@ final class SyncContext {
 
   static int _systemWallClock() => DateTime.now().millisecondsSinceEpoch;
 
+  /// The current wall clock in millis UTC, from the same source stamps use.
+  ///
+  /// For domain timestamps that are values rather than tracking columns, such
+  /// as a task's `completed_at`, so tests that control the clock control those
+  /// too.
+  int get nowMillis => _wallClock();
+
   /// The most recent reading issued, for tests and diagnostics.
   Hlc get lastIssued => _clock.last;
 

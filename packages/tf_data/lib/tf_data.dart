@@ -14,6 +14,7 @@ export 'src/import/import_writer.dart';
 export 'src/import/task_number_allocator.dart';
 export 'src/registry/table_registry.dart';
 export 'src/repository/area_repository.dart';
+export 'src/repository/device_provisioning.dart';
 export 'src/repository/project_repository.dart';
 export 'src/repository/subtask_repository.dart';
 export 'src/repository/sync_context.dart';

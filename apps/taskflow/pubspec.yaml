@@ -1,0 +1,46 @@
+name: taskflow
+description: TaskFlow, local-first task and life manager for Windows and Android.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.35.0"
+
+# Every version is pinned exactly (docs/ROADMAP.md section 5); pubspec.lock is
+# not committed, so these lines are the only record of what the app builds with.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  tf_domain:
+    path: ../../packages/tf_domain
+  tf_data:
+    path: ../../packages/tf_data
+  tf_ui:
+    path: ../../packages/tf_ui
+  # drift and sqlite3 are used only by lib/src/di/database_connection.dart,
+  # the single place a native connection is opened (architecture_test.dart).
+  # sqlite3 3.x ships its native library through build hooks, so the separate
+  # (now end-of-life) sqlite3_flutter_libs package is not needed.
+  drift: 2.35.3
+  sqlite3: 3.5.2
+  path: 1.9.1
+  path_provider: 2.1.6
+  go_router: 18.1.2
+  flutter_riverpod: 3.4.3
+  riverpod_annotation: 4.0.7
+  intl: 0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+  build_runner: 2.16.2
+  riverpod_generator: 4.0.9
+  msix: 3.18.0
+
+flutter:
+  uses-material-design: true
+  generate: true

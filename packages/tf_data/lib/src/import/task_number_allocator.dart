@@ -1,9 +1,5 @@
-/// Allocation of device-prefixed task numbers (`A-42`), shared by the importer.
-///
-/// This duplicates the logic of `TaskRepository._nextTaskNumber` on purpose and
-/// is slated to replace it. Extracting it from `task_repository.dart` now would
-/// touch a file another lane is editing; the extraction is a mechanical
-/// follow-up (see `docs/handoff/DEVIATIONS.md`).
+/// Allocation of device-prefixed task numbers (`A-42`), shared by
+/// `TaskRepository` and the importer so there is one implementation.
 library;
 
 import 'package:drift/drift.dart';
