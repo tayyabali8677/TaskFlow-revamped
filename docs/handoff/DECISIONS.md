@@ -260,3 +260,22 @@ corrections, `ImportReadback`).
 | T01-4 | Enum-like text columns (`projects.status`, `reminders.mode`, `reminder_registrations.status`) | No CHECK, repository validates | Same as `tasks.status`. Only `due_time_minute` has a CHECK (the range is a hard invariant). |
 | T01-5 | `uq_reminders_identity` | Unique among live rows on (task, mode, offset, date, minute) via COALESCE | An identical reminder twice would double-notify. |
 | T01-6 | Migration step guard | `from < N && to >= N` | Lets `migrateAndValidate(db, 2)` stop at v2 for earlier step tests. |
+## P1-T05 (domain additions)
+
+- Smart views: Today/Upcoming/Anytime leave out tasks flagged `is_someday` (explicit parking) but keep dated `on_hold` tasks, as the old app did; Someday and All include them. Inbox excludes flagged-someday and on-hold tasks. Template host tasks and archived tasks are in no view.
+- Today also matches `scheduled_date == today` (D2). It does not match scheduled < today.
+- A recurrence skip is an override with status `cancelled`; the projector reports it as `isSkipped`. The template task status is never read for occurrences.
+- Overrides whose scheduled date the rule no longer produces are ignored by the projector instead of throwing (rule edits leave stale rows).
+- Reminders on a task without a due time use 09:00 as the base (`ReminderPlanner.defaultTimeMinute`, overridable). Quiet hours shift absolute reminders too. A dismissed reminder is skipped entirely.
+- Notification id = FNV-1a 31-bit of `reminderId|occurrenceDate` (empty date for one-off tasks, so editing a due date keeps the id and only the fire time changes). A 31-bit collision inside one plan is resolved by taking the next free id in fire order.
+- Task numbers: data form `<2 alnum>-<n>` upper-cased (matches `TaskNumberAllocator.prefix`), display `TASK-<n>`; bare legacy integers parse with no prefix.
+- Horizon/cap semantic: fire time must be strictly after now and at most now + horizon (after any quiet-hours shift); earliest `cap` kept.
+
+### P1-T05 audit follow-ups
+
+- Correction: on-hold tasks are Someday-only when undated (never Anytime). Dated on-hold tasks stay in the date views (Today/Upcoming) as in the old app, and also appear in Someday.
+- Zone rule for reminders: nonexistent local time moves to the next valid minute; ambiguous time takes the first occurrence; `fireAtLocal` shows the resolved time. `ZoneResolver` is injectable.
+- Planner reads a UTC `now` via `toLocal()`.
+- `ReminderSpec` mirrors the T01 reminder columns (mode, offsetMinutes?, remindDate?, remindMinute?, dismissedAt?).
+- Quiet hours may bring back a reminder whose own time fell inside the window; it fires when quiet hours end. Intended.
+- OWNER TO CONFIRM: 09:00 default reminder time for tasks that have a due date but no due time. This is not in spec 01 S-24.
