@@ -251,6 +251,7 @@ abstract final class TfSidebarColors {
   static const Color text = Color(0xFFE8EDF7);
   static const Color textActive = Color(0xFFE0B08A);
   static const Color textDisabled = Color(0xFF8798B0);
+  static const Color textMuted = Color(0xFFB2B8C5);
   static const Color pillActive = Color(0xFF1B3A63);
   static const Color pillHover = Color(0xFF16314F);
   static const Color divider = Color(0xFF2B4468);

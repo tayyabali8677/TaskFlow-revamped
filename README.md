@@ -6,39 +6,40 @@ A ground-up rebuild of [TaskFlow](https://github.com/tayyabali8677/taskflow) (Ne
 
 ---
 
-## Status: Phase 0 in progress
+## Status: P0 complete, P1 in progress
 
-**The plan from here is [`docs/ROADMAP.md`](docs/ROADMAP.md):** ten phases (P0–P9), each ending when an area of daily use has actually moved off the old web app, not when its screens exist.
+**The plan is [`docs/ROADMAP.md`](docs/ROADMAP.md)** (ten phases, P0 to P9, each ending when an area of daily use has actually moved off the old web app). **The build plan is [`docs/superpowers/plans/2026-11-01-MASTER-PLAN.md`](docs/superpowers/plans/2026-11-01-MASTER-PLAN.md)**, with one detailed plan per phase beside it. **Where things stand right now is [`docs/handoff/STATUS.md`](docs/handoff/STATUS.md).**
 
 | Stage | State |
 |---|---|
-| Audit of the original app | Complete |
-| Stage A: platform and architecture decisions | **Frozen, fully resolved** (including information architecture) |
-| Stage B: screen, component and overlay specification | **Frozen** |
-| Reference-image design | **Complete — 65 of 65 images landed** |
-| Design tokens | **Written** — `docs/design/TOKENS.md` |
-| Roadmap | **Adopted** — `docs/ROADMAP.md` |
-| P0: scaffold and import | **In progress.** `tf_domain` and `tf_data` (task-core repositories) built and tested; app scaffold spec approved; importer/backup and notification spikes not yet specced |
+| Specs, design references, tokens, roadmap | Frozen and complete |
+| P0: scaffold and import | **Built and tested.** App shell (desktop and Android), Today on real data, full importer with reconciliation, backup and restore, notification spikes, CI. Owner checks on real devices and a real export are listed in `docs/handoff/OWNER-CHECKLIST.md` |
+| P1: daily driver | **In progress.** Data layer, design system and app plumbing are done. Task list, forms, capture, projects, areas, tags, reminders, export back to the old app and importer v2 are being built |
+| P2 to P9 | Planned in detail, not started |
 
-All 65 reference images are approved and in `docs/design/` — foundations, both shells, every core and structurally-unique screen, the system/overlay/pattern boards, the three canvas patterns, and 10 extra screens beyond the original spec. `docs/design/TOKENS.md` extracts the exact colour, type, spacing, radius, elevation and component values from them. `tf_ui` and the screens are built against the tokens and the approved direction, not improvised. See `docs/design/README.md` for the full picture, including a few open gaps (motion, icon set) still owed before implementation.
+Run everything the merge gate runs with `tool/gate.sh` (format, analyze and test every package). The cloud box needs Flutter on `PATH`.
 
 ---
 
 ## What is in here
 
 ```
+apps/
+  taskflow/            The Flutter app: shells, routing, Today, Settings (import, backup, restore).
+packages/
+  tf_domain/           Pure Dart rules: money, dates, HLC, recurrence, smart views, reminder planner, ledger.
+  tf_data/             Drift schema v3, sync enforcement, repositories, backup and restore.
+  tf_import/           Reader, mappers and pipeline for the old app's export, with reconciliation.
+  tf_ui/               Design system: tokens, theme, components, overlays, pickers, task row.
 docs/
-  ROADMAP.md           Phases P0–P9, exit criteria, decisions. The plan.
+  ROADMAP.md           Phases P0 to P9, exit criteria, decisions. The plan.
   specs/               Frozen Stage A/B specification. The contract.
   design/              65 approved reference images plus TOKENS.md.
-  superpowers/specs/   Per-phase design specs.
-packages/
-  tf_domain/           Pure Dart rules: money, dates, HLC, recurrence, streaks, ledger.
-  tf_data/             Drift schema v1, sync enforcement, task-core repositories.
-tool/                  verify_tokens.py (contrast checks, run in CI).
+  superpowers/plans/   The master plan and the per-phase build plans.
+  handoff/             STATUS, OWNER-CHECKLIST, DECISIONS, DEVIATIONS, per-phase progress.
+  screenshots/         Rendered screens from the real app, refreshed by a test harness.
+tool/                  gate.sh (the merge gate) and verify_tokens.py (contrast checks).
 ```
-
-No Flutter app yet. `apps/taskflow` and `packages/tf_ui` arrive with the P0 app scaffold.
 
 ---
 

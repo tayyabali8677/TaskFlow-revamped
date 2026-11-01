@@ -617,6 +617,7 @@ themes, as the tooltip does. Copper appears only on the active item.
 | `sidebar.pillHover` | `#16314F` | | Hovered row (text 11.28:1) |
 | `sidebar.wordmark` | `#FFFFFF` | 14.98:1 | Wordmark |
 | `sidebar.focusRing` | `#60A5FA` | 5.89:1 | Focus ring (needs 3:1) |
+| `sidebar.textMuted` | `#B2B8C5` | 7.4:1 (5.8:1 on the active pill) | Quiet counts on the rail (added 2026-11-01: the light-theme `text.muted` is about 3:1 on navy) |
 | `sidebar.textDisabled` | `#8798B0` | 5.10:1 | Disabled row |
 | `sidebar.divider` | `#2B4468` | decorative | Rules |
 
