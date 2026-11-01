@@ -176,3 +176,12 @@ Code: `packages/tf_import/lib/src/mapping/org_tasks/`; shared vocabulary in
 - **Inactive templates -> `on_hold` host** is implemented: the old app does have
   `RecurringTask.isActive` (toggled in `lib/db/recurring.ts`; the schedule only
   reads active ones), and the rule row is still written.
+
+## P0-T30 (MSIX)
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| D1 | MSIX identity name | `TayyabAli.TaskFlow`, configured | Also the AUMID in the Windows scheduler. Rename before first sideload. |
+| D3 | Publisher and certificate | `CN=TaskFlowDev`; CI mints a throwaway self-signed cert per run (30 days), uploads only the `.cer` | No secret, no private key in the repo. A real cert is an owner action. |
+| T30 | Publisher display name, version, logo | `TaskFlow Dev`, `0.1.0.0`, generated navy tile with copper bar (`apps/taskflow/assets/msix/logo.png`, not a brand asset) | `logo_path` is read by msix only; it is not a Flutter asset. |
+| T30 | Windows runner naming | Executable stays `taskflow.exe`; window title and file metadata say "TaskFlow" | |

@@ -160,3 +160,13 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
   (Jan 31 -> Feb 28). Imported monthly rules from the 29th to 31st will
   therefore produce different future dates than the old app showed. Domain
   behaviour is kept.
+
+## P0-T30 / P0-T31 (MSIX job, timezone matrix)
+
+| Plan said | Done instead | Why |
+|---|---|---|
+| Scaffold spec section 7 / 10: `dart run msix:build` | `dart run msix:create` | Verified against the msix 3.18.0 README and `bin/`: `create` builds and packs; `build` only writes the unpacked manifest files, `pack` packs them. The spec wording is a typo. |
+| Plan T30: `dart run msix:create --store false --build-windows true` | `--build-windows false` after an explicit `flutter build windows --release`; no `--store` at all | `store` is declared with `addFlag`, so `--store false` leaves a stray `false` and the code only checks `wasParsed('store')`: it would turn Store mode ON (requires a Store publisher, skips signing). Building separately also gives a clearer failure step. |
+| Plan T30: `capabilities` minimal | No `capabilities:` key | msix always adds `runFullTrust`; nothing else is needed (no `internetClient`). |
+| Plan T30: `msix_config` listing | Added `toast_activator` (CLSID equal to `WindowsNotificationScheduler.activatorGuid`) and `architecture: x64` | Needed for a toast click to start a closed packaged app (COM ExeServer + ToastNotificationActivation); see `docs/spikes/P0-windows-notification.md`. |
+| Plan T31: add tf_import to the matrix | Done (`needs` now includes `import`). The matrix already had UTC, Asia/Karachi, Pacific/Chatham, America/Los_Angeles and Pacific/Kiritimati, so no zone was added | `tf_import` tests pass locally under Kiritimati, Los_Angeles and Karachi. The `tf_data` migration/backup tests are covered because the job runs the whole `tf_data` suite. |
