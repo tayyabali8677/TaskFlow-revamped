@@ -32,8 +32,8 @@ final class TfDensityScope extends InheritedWidget {
   /// always 48 on Android (sections 13 and 14).
   static double controlHeight(BuildContext context) =>
       tfIsTouchPlatform(context)
-          ? TfDensity.androidRow
-          : of(context).desktopRow;
+      ? TfDensity.androidRow
+      : of(context).desktopRow;
 
   @override
   bool updateShouldNotify(TfDensityScope oldWidget) =>

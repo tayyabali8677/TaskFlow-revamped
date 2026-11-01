@@ -40,18 +40,18 @@ final class TfTextArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TfTextInput(
-        controller: controller,
-        focusNode: focusNode,
-        hintText: hintText,
-        semanticLabel: semanticLabel,
-        onChanged: onChanged,
-        enabled: enabled,
-        readOnly: readOnly,
-        hasError: hasError,
-        errorText: errorText,
-        reserveErrorSpace: reserveErrorSpace,
-        disabledReason: disabledReason,
-        autofocus: autofocus,
-        multiline: true,
-      );
+    controller: controller,
+    focusNode: focusNode,
+    hintText: hintText,
+    semanticLabel: semanticLabel,
+    onChanged: onChanged,
+    enabled: enabled,
+    readOnly: readOnly,
+    hasError: hasError,
+    errorText: errorText,
+    reserveErrorSpace: reserveErrorSpace,
+    disabledReason: disabledReason,
+    autofocus: autofocus,
+    multiline: true,
+  );
 }

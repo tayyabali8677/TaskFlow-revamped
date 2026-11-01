@@ -104,22 +104,22 @@ final class TfButtonState extends State<TfButton> {
         final fill = pressed
             ? c.primary.withValues(alpha: 0.85)
             : hovered
-                ? c.primary.withValues(alpha: 0.92)
-                : c.primary;
+            ? c.primary.withValues(alpha: 0.92)
+            : c.primary;
         return (fill: fill, border: null, label: c.onPrimary);
       case _TfButtonVariant.secondary:
         final fill = pressed
             ? c.surfaceSubtle
             : hovered
-                ? c.surfaceSubtle.withValues(alpha: 0.6)
-                : c.surface;
+            ? c.surfaceSubtle.withValues(alpha: 0.6)
+            : c.surface;
         return (fill: fill, border: c.borderInteractive, label: c.textPrimary);
       case _TfButtonVariant.tertiary:
         final fill = pressed
             ? c.surfaceSubtle
             : hovered
-                ? c.surfaceSubtle.withValues(alpha: 0.6)
-                : Colors.transparent;
+            ? c.surfaceSubtle.withValues(alpha: 0.6)
+            : Colors.transparent;
         return (fill: fill, border: null, label: c.textPrimary);
       case _TfButtonVariant.destructive:
         // Opaque, so the label contrast is exact: hover and pressed step
@@ -127,8 +127,8 @@ final class TfButtonState extends State<TfButton> {
         final fill = pressed
             ? Color.lerp(c.dangerText, c.textPrimary, 0.16)!
             : hovered
-                ? Color.lerp(c.dangerText, c.textPrimary, 0.08)!
-                : c.dangerText;
+            ? Color.lerp(c.dangerText, c.textPrimary, 0.08)!
+            : c.dangerText;
         return (fill: fill, border: null, label: c.onDanger);
     }
   }
@@ -166,9 +166,7 @@ final class TfButtonState extends State<TfButton> {
               ),
               child: Text(
                 widget.label,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelMedium
+                style: Theme.of(context).textTheme.labelMedium
                     ?.copyWith(color: palette.label),
               ),
             );
@@ -224,8 +222,8 @@ final class TfIconButton extends StatelessWidget {
             color: state.pressed
                 ? tokens.surfaceSubtle
                 : state.hovered
-                    ? tokens.surfaceSubtle.withValues(alpha: 0.6)
-                    : null,
+                ? tokens.surfaceSubtle.withValues(alpha: 0.6)
+                : null,
             borderRadius: BorderRadius.circular(TfRadius.md),
             boxShadow: tfFocusRing(tokens, focused: state.focused),
           ),

@@ -6,11 +6,14 @@ import '../support/harness.dart';
 
 void main() {
   group('TfTooltip', () {
-    testWidgets('hover shows the message and leaving removes it',
-        (tester) async {
-      await tester.pumpWidget(tfHarness(
-        const TfTooltip(message: 'Create a new task', child: Text('target')),
-      ));
+    testWidgets('hover shows the message and leaving removes it', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        tfHarness(
+          const TfTooltip(message: 'Create a new task', child: Text('target')),
+        ),
+      );
       expect(find.text('Create a new task'), findsNothing);
       final gesture = await hover(tester, find.text('target'));
       await tester.pump();
@@ -21,25 +24,30 @@ void main() {
     });
 
     testWidgets('shows a shortcut hint when given', (tester) async {
-      await tester.pumpWidget(tfHarness(
-        const TfTooltip(
-          message: 'New task',
-          shortcutHint: 'Ctrl+N',
-          child: Text('target'),
+      await tester.pumpWidget(
+        tfHarness(
+          const TfTooltip(
+            message: 'New task',
+            shortcutHint: 'Ctrl+N',
+            child: Text('target'),
+          ),
         ),
-      ));
+      );
       await hover(tester, find.text('target'));
       await tester.pump();
       expect(find.text('Ctrl+N'), findsOneWidget);
     });
 
-    testWidgets('uses the dark fill with white text in both themes',
-        (tester) async {
+    testWidgets('uses the dark fill with white text in both themes', (
+      tester,
+    ) async {
       for (final brightness in Brightness.values) {
-        await tester.pumpWidget(tfHarness(
-          const TfTooltip(message: 'Tip', child: Text('target')),
-          brightness: brightness,
-        ));
+        await tester.pumpWidget(
+          tfHarness(
+            const TfTooltip(message: 'Tip', child: Text('target')),
+            brightness: brightness,
+          ),
+        );
         final gesture = await hover(tester, find.text('target'));
         await tester.pump();
         final box = tester.widget<DecoratedBox>(
@@ -50,22 +58,23 @@ void main() {
         );
         final decoration = box.decoration as BoxDecoration;
         expect(decoration.color, TfColorSet.tooltip);
+        expect(decoration.borderRadius, BorderRadius.circular(TfRadius.sm));
         expect(
-          decoration.borderRadius,
-          BorderRadius.circular(TfRadius.sm),
+          tester.widget<Text>(find.text('Tip')).style?.color,
+          const Color(0xFFFFFFFF),
         );
-        expect(tester.widget<Text>(find.text('Tip')).style?.color,
-            const Color(0xFFFFFFFF));
         await gesture.removePointer();
         await tester.pumpWidget(const SizedBox());
       }
     });
 
     testWidgets('long press shows it on Android', (tester) async {
-      await tester.pumpWidget(tfHarness(
-        const TfTooltip(message: 'Tip', child: Text('target')),
-        platform: TargetPlatform.android,
-      ));
+      await tester.pumpWidget(
+        tfHarness(
+          const TfTooltip(message: 'Tip', child: Text('target')),
+          platform: TargetPlatform.android,
+        ),
+      );
       await tester.longPress(find.text('target'));
       await tester.pump();
       expect(find.text('Tip'), findsOneWidget);
@@ -74,21 +83,26 @@ void main() {
     });
 
     testWidgets('hover does not show it on Android', (tester) async {
-      await tester.pumpWidget(tfHarness(
-        const TfTooltip(message: 'Tip', child: Text('target')),
-        platform: TargetPlatform.android,
-      ));
+      await tester.pumpWidget(
+        tfHarness(
+          const TfTooltip(message: 'Tip', child: Text('target')),
+          platform: TargetPlatform.android,
+        ),
+      );
       await hover(tester, find.text('target'));
       await tester.pump();
       expect(find.text('Tip'), findsNothing);
     });
 
-    testWidgets('needs no animation frames with reduced motion',
-        (tester) async {
-      await tester.pumpWidget(tfHarness(
-        const TfTooltip(message: 'Tip', child: Text('target')),
-        disableAnimations: true,
-      ));
+    testWidgets('needs no animation frames with reduced motion', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        tfHarness(
+          const TfTooltip(message: 'Tip', child: Text('target')),
+          disableAnimations: true,
+        ),
+      );
       await hover(tester, find.text('target'));
       expect(tester.hasRunningAnimations, isFalse);
       expect(find.text('Tip'), findsOneWidget);
@@ -96,9 +110,9 @@ void main() {
 
     testWidgets('exposes the message as a semantics tooltip', (tester) async {
       final handle = tester.ensureSemantics();
-      await tester.pumpWidget(tfHarness(
-        const TfTooltip(message: 'Tip', child: Text('target')),
-      ));
+      await tester.pumpWidget(
+        tfHarness(const TfTooltip(message: 'Tip', child: Text('target'))),
+      );
       expect(
         tester.getSemantics(find.text('target')),
         matchesSemantics(label: 'target', tooltip: 'Tip'),
@@ -114,49 +128,66 @@ void main() {
       required TargetPlatform platform,
     }) async {
       late double h;
-      await tester.pumpWidget(tfHarness(
-        Builder(builder: (context) {
-          h = TfDensityScope.controlHeight(context);
-          return const SizedBox();
-        }),
-        density: density,
-        platform: platform,
-      ));
+      await tester.pumpWidget(
+        tfHarness(
+          Builder(
+            builder: (context) {
+              h = TfDensityScope.controlHeight(context);
+              return const SizedBox();
+            },
+          ),
+          density: density,
+          platform: platform,
+        ),
+      );
       return h;
     }
 
     testWidgets('comfortable is 40 on desktop', (tester) async {
       expect(
-        await heightOf(tester,
-            density: TfDensity.comfortable, platform: TargetPlatform.windows),
+        await heightOf(
+          tester,
+          density: TfDensity.comfortable,
+          platform: TargetPlatform.windows,
+        ),
         40,
       );
     });
 
     testWidgets('compact is 32 on desktop', (tester) async {
       expect(
-        await heightOf(tester,
-            density: TfDensity.compact, platform: TargetPlatform.windows),
+        await heightOf(
+          tester,
+          density: TfDensity.compact,
+          platform: TargetPlatform.windows,
+        ),
         32,
       );
     });
 
     testWidgets('compact is still 48 on Android', (tester) async {
       expect(
-        await heightOf(tester,
-            density: TfDensity.compact, platform: TargetPlatform.android),
+        await heightOf(
+          tester,
+          density: TfDensity.compact,
+          platform: TargetPlatform.android,
+        ),
         48,
       );
     });
 
     testWidgets('defaults to comfortable without a scope', (tester) async {
       late TfDensity d;
-      await tester.pumpWidget(MaterialApp(
-        home: Builder(builder: (context) {
-          d = TfDensityScope.of(context);
-          return const SizedBox();
-        }),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              d = TfDensityScope.of(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
       expect(d, TfDensity.comfortable);
     });
   });

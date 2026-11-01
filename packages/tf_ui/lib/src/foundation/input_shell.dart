@@ -95,14 +95,16 @@ final class _TfInputShellState extends State<TfInputShell> {
       borderColor = c.borderInteractive;
       borderWidth = 1;
     }
-    final fill =
-        !widget.enabled || widget.readOnly ? c.surfaceSubtle : c.surface;
+    final fill = !widget.enabled || widget.readOnly
+        ? c.surfaceSubtle
+        : c.surface;
     final radius = BorderRadius.circular(TfRadius.md);
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      cursor: widget.cursor ??
+      cursor:
+          widget.cursor ??
           (widget.enabled
               ? SystemMouseCursors.text
               : SystemMouseCursors.forbidden),

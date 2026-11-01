@@ -44,14 +44,13 @@ abstract final class TfTheme {
       required double size,
       required FontWeight weight,
       required double height,
-    }) =>
-        TextStyle(
-          fontFamily: 'Tinos',
-          fontSize: size,
-          fontWeight: weight,
-          height: height,
-          color: colors.textPrimary,
-        );
+    }) => TextStyle(
+      fontFamily: 'Tinos',
+      fontSize: size,
+      fontWeight: weight,
+      height: height,
+      color: colors.textPrimary,
+    );
 
     TextStyle inter({
       required double size,
@@ -59,28 +58,34 @@ abstract final class TfTheme {
       required double height,
       Color? color,
       List<FontFeature>? features,
-    }) =>
-        TextStyle(
-          fontFamily: 'Inter',
-          fontSize: size,
-          fontWeight: weight,
-          height: height,
-          color: color ?? colors.textPrimary,
-          fontFeatures: features,
-          // Inter ships as one variable file; fontWeight alone does not move
-          // its wght axis.
-          fontVariations: [FontVariation.weight(weight.value.toDouble())],
-        );
+    }) => TextStyle(
+      fontFamily: 'Inter',
+      fontSize: size,
+      fontWeight: weight,
+      height: height,
+      color: color ?? colors.textPrimary,
+      fontFeatures: features,
+      // Inter ships as one variable file; fontWeight alone does not move
+      // its wght axis.
+      fontVariations: [FontVariation.weight(weight.value.toDouble())],
+    );
 
     return TextTheme(
       // Display Heading: Tinos 48/400, line-height 1.1.
       displayLarge: tinos(size: 48, weight: FontWeight.w400, height: 1.1),
+      displayMedium: tinos(size: 48, weight: FontWeight.w400, height: 1.1),
+      displaySmall: tinos(size: 32, weight: FontWeight.w400, height: 1.2),
       // Page Heading: Tinos 32/400, line-height 1.2.
       headlineLarge: tinos(size: 32, weight: FontWeight.w400, height: 1.2),
+      headlineMedium: tinos(size: 32, weight: FontWeight.w400, height: 1.2),
+      headlineSmall: tinos(size: 20, weight: FontWeight.w400, height: 1.3),
       // Section Heading: Tinos 20/400, line-height 1.3.
       titleLarge: tinos(size: 20, weight: FontWeight.w400, height: 1.3),
+      titleMedium: inter(size: 14, weight: FontWeight.w500, height: 1.4),
+      titleSmall: inter(size: 14, weight: FontWeight.w500, height: 1.4),
       // Body: Inter 16/400, line-height 1.6.
       bodyLarge: inter(size: 16, weight: FontWeight.w400, height: 1.6),
+      bodyMedium: inter(size: 14, weight: FontWeight.w400, height: 1.4),
       // Caption: Inter 14/400, line-height 1.4, muted.
       bodySmall: inter(
         size: 14,

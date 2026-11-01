@@ -22,219 +22,276 @@ List<_Case> _components() {
   return <_Case>[
     (
       name: 'F-02 1 primary button',
-      build: () => TfButton.primary(label: 'Create task', onPressed: noop)
+      build: () => TfButton.primary(label: 'Create task', onPressed: noop),
     ),
     (
       name: 'F-02 2 secondary button',
-      build: () => TfButton.secondary(label: 'Cancel', onPressed: noop)
+      build: () => TfButton.secondary(label: 'Cancel', onPressed: noop),
     ),
     (
       name: 'F-02 3 tertiary button',
-      build: () => TfButton.tertiary(label: 'More', onPressed: noop)
+      build: () => TfButton.tertiary(label: 'More', onPressed: noop),
     ),
     (
       name: 'F-02 4 destructive button',
-      build: () => TfButton.destructive(label: 'Delete', onPressed: noop)
+      build: () => TfButton.destructive(label: 'Delete', onPressed: noop),
     ),
     (
       name: 'F-02 4 disabled button',
       build: () => const TfButton.primary(
-          label: 'Save', onPressed: null, disabledReason: 'Fill the title')
+        label: 'Save',
+        onPressed: null,
+        disabledReason: 'Fill the title',
+      ),
     ),
     (
       name: 'F-02 5 icon button',
       build: () => TfIconButton(
-          icon: Icons.add,
-          semanticLabel: 'Add',
-          tooltip: 'Add',
-          onPressed: noop)
+        icon: Icons.add,
+        semanticLabel: 'Add',
+        tooltip: 'Add',
+        onPressed: noop,
+      ),
     ),
     (
       name: 'F-02 6 text field',
-      build: () => const TfTextField(hintText: 'Task name')
+      build: () => const TfTextField(hintText: 'Task name'),
     ),
     (
       name: 'F-02 6 text field error',
       build: () => const TfTextField(
-          errorText: 'Please enter a task name that is not empty')
+        errorText: 'Please enter a task name that is not empty',
+      ),
     ),
     (
       name: 'F-02 6 text field disabled',
       build: () => const TfTextField(
-          enabled: false, hintText: 'Task name', disabledReason: 'Locked')
+        enabled: false,
+        hintText: 'Task name',
+        disabledReason: 'Locked',
+      ),
     ),
     (
       name: 'F-02 7 search field',
       build: () =>
-          const TfSearchField(clearLabel: 'Clear', hintText: 'Search tasks')
+          const TfSearchField(clearLabel: 'Clear', hintText: 'Search tasks'),
     ),
     (
       name: 'F-02 8 text area',
-      build: () => const TfTextArea(hintText: 'Add more details')
+      build: () => const TfTextArea(hintText: 'Add more details'),
     ),
     (
       name: 'F-02 9 checkbox',
       build: () => TfCheckbox(
-          value: true,
-          onChanged: (_) {},
-          label: 'A task with quite a long label that should wrap')
+        value: true,
+        onChanged: (_) {},
+        label: 'A task with quite a long label that should wrap',
+      ),
     ),
     (
       name: 'F-02 9 checkbox tristate',
       build: () => TfCheckbox(
-          value: null, tristate: true, onChanged: (_) {}, label: 'Select all')
+        value: null,
+        tristate: true,
+        onChanged: (_) {},
+        label: 'Select all',
+      ),
     ),
     (
       name: 'F-02 10 radio group',
       build: () => TfRadioGroup<int>(
-              groupValue: 1,
-              onChanged: (_) {},
-              children: const [
-                TfRadio<int>(value: 1, label: 'Personal'),
-                TfRadio<int>(value: 2, label: 'Work')
-              ])
+        groupValue: 1,
+        onChanged: (_) {},
+        children: const [
+          TfRadio<int>(value: 1, label: 'Personal'),
+          TfRadio<int>(value: 2, label: 'Work'),
+        ],
+      ),
     ),
     (
       name: 'F-02 11 toggle',
       build: () => TfToggle(
-          value: true,
-          onChanged: (_) {},
-          label: 'Reminders enabled on this device')
+        value: true,
+        onChanged: (_) {},
+        label: 'Reminders enabled on this device',
+      ),
     ),
     (
       name: 'F-02 12 select',
       build: () => TfSelect<int>(
-          options: options,
-          value: 2,
-          onChanged: (_) {},
-          emptyMessage: 'No options',
-          hintText: 'Priority')
+        options: options,
+        value: 2,
+        onChanged: (_) {},
+        emptyMessage: 'No options',
+        hintText: 'Priority',
+      ),
     ),
     (
       name: 'F-02 13 tabs',
-      build: () => TfTabs(tabs: const [
-            TfTab(label: 'Tasks', count: '12'),
-            TfTab(label: 'Calendar'),
-            TfTab(label: 'Analytics'),
-            TfTab(label: 'Settings')
-          ], selectedIndex: 0, onChanged: (_) {})
+      build: () => TfTabs(
+        tabs: const [
+          TfTab(label: 'Tasks', count: '12'),
+          TfTab(label: 'Calendar'),
+          TfTab(label: 'Analytics'),
+          TfTab(label: 'Settings'),
+        ],
+        selectedIndex: 0,
+        onChanged: (_) {},
+      ),
     ),
     (
       name: 'F-02 14 segmented control',
-      build: () => TfSegmentedControl<int>(segments: [
-            for (var i = 0; i < 7; i++) TfSegment(value: i, label: 'Segment $i')
-          ], value: 0, onChanged: (_) {})
+      build: () => TfSegmentedControl<int>(
+        segments: [
+          for (var i = 0; i < 7; i++) TfSegment(value: i, label: 'Segment $i'),
+        ],
+        value: 0,
+        onChanged: (_) {},
+      ),
     ),
     (
       name: 'F-02 15 chips',
-      build: () => Wrap(spacing: 8, runSpacing: 8, children: [
-            const TfChip(label: 'Project'),
-            TfChip.selectable(
-                label: 'Today', selected: true, onSelectedChanged: (_) {}),
-            TfChip.removable(
-                label: 'High priority tag name',
-                removeLabel: 'Remove',
-                onRemove: noop),
-            TfChip.add(label: 'Add tag', onAdd: noop),
-            const TfChip(label: 'Coloured', color: Color(0xFF7A5AA8))
-          ])
+      build: () => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          const TfChip(label: 'Project'),
+          TfChip.selectable(
+            label: 'Today',
+            selected: true,
+            onSelectedChanged: (_) {},
+          ),
+          TfChip.removable(
+            label: 'High priority tag name',
+            removeLabel: 'Remove',
+            onRemove: noop,
+          ),
+          TfChip.add(label: 'Add tag', onAdd: noop),
+          const TfChip(label: 'Coloured', color: Color(0xFF7A5AA8)),
+        ],
+      ),
     ),
     (
       name: 'F-02 16 top nav item',
       build: () => TfNavItem.top(
-          icon: Icons.home, label: 'Home', selected: true, onPressed: noop)
+        icon: Icons.home,
+        label: 'Home',
+        selected: true,
+        onPressed: noop,
+      ),
     ),
     (
       name: 'F-02 17 sidebar nav item',
       build: () => TfNavItem.sidebar(
-          icon: Icons.task_alt,
-          label: 'Tasks',
-          selected: false,
-          count: 120,
-          onPressed: noop)
+        icon: Icons.task_alt,
+        label: 'Tasks',
+        selected: false,
+        count: 120,
+        onPressed: noop,
+      ),
     ),
     (
       name: 'F-02 17 sidebar nav item collapsed',
       build: () => TfNavItem.sidebar(
-          icon: Icons.task_alt,
-          label: 'Tasks',
-          selected: true,
-          collapsed: true,
-          onPressed: noop)
+        icon: Icons.task_alt,
+        label: 'Tasks',
+        selected: true,
+        collapsed: true,
+        onPressed: noop,
+      ),
     ),
     (
       name: 'F-02 18 bottom nav item',
       build: () => SizedBox(
-          width: 72,
-          child: TfNavItem.bottom(
-              icon: Icons.home,
-              label: 'Home',
-              selected: true,
-              showBadgeDot: true,
-              badgeSemanticLabel: 'Updates',
-              onPressed: noop))
+        width: 72,
+        child: TfNavItem.bottom(
+          icon: Icons.home,
+          label: 'Home',
+          selected: true,
+          showBadgeDot: true,
+          badgeSemanticLabel: 'Updates',
+          onPressed: noop,
+        ),
+      ),
     ),
     (
       name: 'F-02 19 tooltip',
       build: () => const TfTooltip(
-          message: 'Create a new task',
-          shortcutHint: 'Ctrl+N',
-          child: Text('Hover me'))
+        message: 'Create a new task',
+        shortcutHint: 'Ctrl+N',
+        child: Text('Hover me'),
+      ),
     ),
     (
       name: 'F-02 20 badges',
-      build: () => const Wrap(spacing: 8, children: [
-            TfBadge.count(count: 120),
-            TfBadge.label(label: 'Updated', variant: TfBadgeVariant.success),
-            TfBadge.dot(semanticLabel: 'Unread'),
-            TfCount(count: 7)
-          ])
+      build: () => const Wrap(
+        spacing: 8,
+        children: [
+          TfBadge.count(count: 120),
+          TfBadge.label(label: 'Updated', variant: TfBadgeVariant.success),
+          TfBadge.dot(semanticLabel: 'Unread'),
+          TfCount(count: 7),
+        ],
+      ),
     ),
     (
       name: 'F-02 21 validation messages',
-      build: () =>
-          const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            TfValidationMessage(
-                kind: TfValidationKind.success, message: 'Looks good'),
-            TfValidationMessage(
-                kind: TfValidationKind.error,
-                message:
-                    'Please enter a valid email address that we can reach you on'),
-            TfValidationMessage(
-                kind: TfValidationKind.warning,
-                message: 'This field is required'),
-            TfValidationMessage(
-                kind: TfValidationKind.info,
-                message: 'Use at least 8 characters')
-          ])
+      build: () => const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TfValidationMessage(
+            kind: TfValidationKind.success,
+            message: 'Looks good',
+          ),
+          TfValidationMessage(
+            kind: TfValidationKind.error,
+            message:
+                'Please enter a valid email address that we can reach you on',
+          ),
+          TfValidationMessage(
+            kind: TfValidationKind.warning,
+            message: 'This field is required',
+          ),
+          TfValidationMessage(
+            kind: TfValidationKind.info,
+            message: 'Use at least 8 characters',
+          ),
+        ],
+      ),
     ),
     (
       name: 'F-02 22 status indicators',
-      build: () =>
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (final t in TfStatusTone.values)
-              TfStatusIndicator(tone: t, label: 'Status ${t.name}'),
-            const TfStatusIndicator.custom(
-                color: Color(0xFF123456), label: 'In review')
-          ])
+      build: () => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final t in TfStatusTone.values)
+            TfStatusIndicator(tone: t, label: 'Status ${t.name}'),
+          const TfStatusIndicator.custom(
+            color: Color(0xFF123456),
+            label: 'In review',
+          ),
+        ],
+      ),
     ),
     (
       name: 'priority indicators',
-      build: () =>
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (final l in TfPriorityLevel.values)
-              TfPriorityIndicator(
-                  level: l, label: l.name, semanticLabel: l.name)
-          ])
+      build: () => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final l in TfPriorityLevel.values)
+            TfPriorityIndicator(level: l, label: l.name, semanticLabel: l.name),
+        ],
+      ),
     ),
     (
       name: 'form field',
       build: () => const TfFormField(
-          label: 'Title',
-          markerText: 'Optional',
-          helpText: 'Shown on the card',
-          errorText: 'Required',
-          child: TfTextField(hasError: true, reserveErrorSpace: false))
+        label: 'Title',
+        markerText: 'Optional',
+        helpText: 'Shown on the card',
+        errorText: 'Required',
+        child: TfTextField(hasError: true, reserveErrorSpace: false),
+      ),
     ),
   ];
 }
@@ -289,13 +346,13 @@ void main() {
   group('catalogue renders without exceptions', () {
     const views = {
       'phone 360x640': Size(360, 640),
-      'desktop 1280x800': Size(1280, 800)
+      'desktop 1280x800': Size(1280, 800),
     };
     for (final brightness in tfBrightnesses.entries) {
       for (final density in TfDensity.values) {
         for (final platform in const [
           TargetPlatform.windows,
-          TargetPlatform.android
+          TargetPlatform.android,
         ]) {
           for (final scale in const [1.0, 2.0]) {
             for (final view in views.entries) {
@@ -307,20 +364,22 @@ void main() {
                 tester.view.devicePixelRatio = 1;
                 addTearDown(tester.view.reset);
                 for (final c in _components()) {
-                  await tester.pumpWidget(tfHarness(
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: SizedBox(
-                        width: view.value.width - 32,
-                        child: c.build(),
+                  await tester.pumpWidget(
+                    tfHarness(
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: SizedBox(
+                          width: view.value.width - 32,
+                          child: c.build(),
+                        ),
                       ),
+                      brightness: brightness.value,
+                      density: density,
+                      platform: platform,
+                      textScale: scale,
+                      center: false,
                     ),
-                    brightness: brightness.value,
-                    density: density,
-                    platform: platform,
-                    textScale: scale,
-                    center: false,
-                  ));
+                  );
                   await tester.pumpAndSettle();
                   final error = tester.takeException();
                   expect(error, isNull, reason: 'component "${c.name}"');

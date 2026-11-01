@@ -31,13 +31,8 @@ final class TfInteractionState {
 /// focused control.
 List<BoxShadow>? tfFocusRing(TfColorSet colors, {required bool focused}) =>
     focused
-        ? [
-            BoxShadow(
-              color: colors.focusRing,
-              spreadRadius: TfFocusRing.width,
-            ),
-          ]
-        : null;
+    ? [BoxShadow(color: colors.focusRing, spreadRadius: TfFocusRing.width)]
+    : null;
 
 typedef TfInteractiveBuilder = Widget Function(
   BuildContext context,
@@ -146,17 +141,14 @@ final class _TfInteractiveState extends State<TfInteractive> {
           minWidth: TfTouchTarget.android,
           minHeight: TfTouchTarget.android,
         ),
-        child: Align(
-          widthFactor: 1,
-          heightFactor: 1,
-          child: content,
-        ),
+        child: Align(widthFactor: 1, heightFactor: 1, child: content),
       );
     }
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      cursor: widget.cursor ??
+      cursor:
+          widget.cursor ??
           (disabled ? SystemMouseCursors.forbidden : SystemMouseCursors.click),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -169,10 +161,11 @@ final class _TfInteractiveState extends State<TfInteractive> {
           shortcuts: <ShortcutActivator, Intent>{
             // The app-level defaults map Enter to activate; checkboxes and
             // toggles opt out explicitly.
-            const SingleActivator(LogicalKeyboardKey.enter):
-                widget.activateOnEnter
-                    ? const ActivateIntent()
-                    : const DoNothingIntent(),
+            const SingleActivator(
+              LogicalKeyboardKey.enter,
+            ): widget.activateOnEnter
+                ? const ActivateIntent()
+                : const DoNothingIntent(),
             const SingleActivator(LogicalKeyboardKey.space):
                 const ActivateIntent(),
           },

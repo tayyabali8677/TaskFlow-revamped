@@ -10,13 +10,18 @@ TfColorSet _colors(Brightness b) =>
 
 IconData _icon(TfDestination d) => TfIcons.destination[d]!;
 
-BoxDecoration _pill(WidgetTester tester) => tester
-    .widget<AnimatedContainer>(find
-        .descendant(
-            of: find.byType(TfNavItem),
-            matching: find.byType(AnimatedContainer))
-        .first)
-    .decoration! as BoxDecoration;
+BoxDecoration _pill(WidgetTester tester) =>
+    tester
+            .widget<AnimatedContainer>(
+              find
+                  .descendant(
+                    of: find.byType(TfNavItem),
+                    matching: find.byType(AnimatedContainer),
+                  )
+                  .first,
+            )
+            .decoration!
+        as BoxDecoration;
 
 Widget _sidebar({
   bool selected = false,
@@ -44,32 +49,37 @@ void main() {
     for (final entry in tfBrightnesses.entries) {
       final c = _colors(entry.value);
       testWidgets('default, hover, active (${entry.key})', (tester) async {
-        await tester.pumpWidget(tfHarness(
-          _sidebar(onPressed: () {}),
-          brightness: entry.value,
-        ));
+        await tester.pumpWidget(
+          tfHarness(_sidebar(onPressed: () {}), brightness: entry.value),
+        );
         await tester.pumpAndSettle();
         expect(_pill(tester).color, Colors.transparent);
         expect(tester.widget<Icon>(find.byType(Icon)).color, c.textSecondary);
         expect(
-            tester.widget<Icon>(find.byType(Icon)).fill, TfIcons.defaultFill);
+          tester.widget<Icon>(find.byType(Icon)).fill,
+          TfIcons.defaultFill,
+        );
 
         final g = await hover(tester, find.byType(TfNavItem));
         await tester.pumpAndSettle();
         expect(_pill(tester).color, c.surfaceSubtle.withValues(alpha: 0.6));
         await g.removePointer();
 
-        await tester.pumpWidget(tfHarness(
-          _sidebar(selected: true, onPressed: () {}),
-          brightness: entry.value,
-        ));
+        await tester.pumpWidget(
+          tfHarness(
+            _sidebar(selected: true, onPressed: () {}),
+            brightness: entry.value,
+          ),
+        );
         await tester.pumpAndSettle();
         expect(_pill(tester).color, c.surfaceSubtle);
         final icon = tester.widget<Icon>(find.byType(Icon));
         expect(icon.color, c.copperFill);
         expect(icon.fill, TfIcons.activeFill);
         expect(
-            tester.widget<Text>(find.text('Tasks')).style!.color, c.copperText);
+          tester.widget<Text>(find.text('Tasks')).style!.color,
+          c.copperText,
+        );
       });
     }
 
@@ -77,7 +87,8 @@ void main() {
       await tester.pumpWidget(tfHarness(_sidebar(onPressed: () {})));
       expect(tester.getSize(find.byType(TfNavItem)).height, 40);
       expect(_pill(tester).borderRadius, BorderRadius.circular(TfRadius.md));
-      final left = tester.getTopLeft(find.byType(Icon)).dx -
+      final left =
+          tester.getTopLeft(find.byType(Icon)).dx -
           tester.getTopLeft(find.byType(TfNavItem)).dx;
       expect(left, TfSpacing.s4);
     });
@@ -87,7 +98,8 @@ void main() {
       final node = FocusNode();
       addTearDown(node.dispose);
       await tester.pumpWidget(
-          tfHarness(_sidebar(onPressed: () => presses++, node: node)));
+        tfHarness(_sidebar(onPressed: () => presses++, node: node)),
+      );
       node.requestFocus();
       await tester.pumpAndSettle();
       expect(_pill(tester).boxShadow, isNotNull);
@@ -99,9 +111,11 @@ void main() {
     testWidgets('disabled: not focusable, shows reason', (tester) async {
       final node = FocusNode();
       addTearDown(node.dispose);
-      await tester.pumpWidget(tfHarness(
-        _sidebar(onPressed: null, node: node, reason: 'Not available yet'),
-      ));
+      await tester.pumpWidget(
+        tfHarness(
+          _sidebar(onPressed: null, node: node, reason: 'Not available yet'),
+        ),
+      );
       node.requestFocus();
       await tester.pump();
       expect(node.hasFocus, isFalse);
@@ -114,15 +128,19 @@ void main() {
       await tester.pumpWidget(tfHarness(_sidebar(onPressed: () {}, count: 12)));
       expect(find.byType(TfBadge), findsNothing);
       expect(find.byType(TfCount), findsOneWidget);
-      expect(tester.widget<Text>(find.text('12')).style!.color,
-          TfColorSet.light.textMuted);
+      expect(
+        tester.widget<Text>(find.text('12')).style!.color,
+        TfColorSet.light.textMuted,
+      );
     });
 
-    testWidgets('collapsed shows the icon only, with tooltip and label',
-        (tester) async {
+    testWidgets('collapsed shows the icon only, with tooltip and label', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
-          tfHarness(_sidebar(collapsed: true, onPressed: () {}, count: 3)));
+        tfHarness(_sidebar(collapsed: true, onPressed: () {}, count: 3)),
+      );
       expect(find.text('Tasks'), findsNothing);
       expect(find.byType(TfCount), findsNothing);
       expect(tester.getSize(find.byType(TfNavItem)), const Size(40, 40));
@@ -135,8 +153,9 @@ void main() {
 
     testWidgets('semantics: button, selected, enabled', (tester) async {
       final handle = tester.ensureSemantics();
-      await tester
-          .pumpWidget(tfHarness(_sidebar(selected: true, onPressed: () {})));
+      await tester.pumpWidget(
+        tfHarness(_sidebar(selected: true, onPressed: () {})),
+      );
       expect(
         tester.getSemantics(find.byType(TfNavItem)),
         matchesSemantics(
@@ -157,20 +176,24 @@ void main() {
 
   group('TfNavItem.top', () {
     testWidgets('renders icon and label, active is copper', (tester) async {
-      await tester.pumpWidget(tfHarness(
-        SizedBox(
-          width: 240,
-          child: TfNavItem.top(
-            icon: _icon(TfDestination.today),
-            label: 'Home',
-            selected: true,
-            onPressed: () {},
+      await tester.pumpWidget(
+        tfHarness(
+          SizedBox(
+            width: 240,
+            child: TfNavItem.top(
+              icon: _icon(TfDestination.today),
+              label: 'Home',
+              selected: true,
+              onPressed: () {},
+            ),
           ),
         ),
-      ));
+      );
       expect(find.text('Home'), findsOneWidget);
-      expect(tester.widget<Text>(find.text('Home')).style!.color,
-          TfColorSet.light.copperText);
+      expect(
+        tester.widget<Text>(find.text('Home')).style!.color,
+        TfColorSet.light.copperText,
+      );
     });
   });
 
@@ -180,22 +203,21 @@ void main() {
       bool dot = false,
       VoidCallback? onPressed,
       Brightness brightness = Brightness.light,
-    }) =>
-        tfHarness(
-          SizedBox(
-            width: 72,
-            child: TfNavItem.bottom(
-              icon: _icon(TfDestination.today),
-              label: 'Home',
-              selected: selected,
-              onPressed: onPressed,
-              showBadgeDot: dot,
-              badgeSemanticLabel: dot ? 'Has updates' : null,
-            ),
-          ),
-          brightness: brightness,
-          platform: TargetPlatform.android,
-        );
+    }) => tfHarness(
+      SizedBox(
+        width: 72,
+        child: TfNavItem.bottom(
+          icon: _icon(TfDestination.today),
+          label: 'Home',
+          selected: selected,
+          onPressed: onPressed,
+          showBadgeDot: dot,
+          badgeSemanticLabel: dot ? 'Has updates' : null,
+        ),
+      ),
+      brightness: brightness,
+      platform: TargetPlatform.android,
+    );
 
     testWidgets('is 56px high and at least 48 wide', (tester) async {
       await tester.pumpWidget(bottom(onPressed: () {}));
@@ -205,21 +227,20 @@ void main() {
     });
 
     for (final entry in tfBrightnesses.entries) {
-      testWidgets(
-          'active shows indicator, copper label, filled icon '
+      testWidgets('active shows indicator, copper label, filled icon '
           '(${entry.key})', (tester) async {
         final c = _colors(entry.value);
-        await tester.pumpWidget(bottom(
-          selected: true,
-          onPressed: () {},
-          brightness: entry.value,
-        ));
+        await tester.pumpWidget(
+          bottom(selected: true, onPressed: () {}, brightness: entry.value),
+        );
         await tester.pumpAndSettle();
         final icon = tester.widget<Icon>(find.byType(Icon));
         expect(icon.fill, 1);
         expect(icon.color, c.copperFill);
         expect(
-            tester.widget<Text>(find.text('Home')).style!.color, c.copperText);
+          tester.widget<Text>(find.text('Home')).style!.color,
+          c.copperText,
+        );
         expect(
           tester.getSize(find.byKey(const ValueKey('tf-nav-indicator'))).width,
           24,
@@ -227,8 +248,9 @@ void main() {
       });
     }
 
-    testWidgets('inactive has an outline icon and no indicator width',
-        (tester) async {
+    testWidgets('inactive has an outline icon and no indicator width', (
+      tester,
+    ) async {
       await tester.pumpWidget(bottom(onPressed: () {}));
       await tester.pumpAndSettle();
       expect(tester.widget<Icon>(find.byType(Icon)).fill, 0);
@@ -258,17 +280,20 @@ void main() {
   });
 
   group('TfNavDestinationIcon', () {
-    testWidgets('maps every destination and switches fill when active',
-        (tester) async {
+    testWidgets('maps every destination and switches fill when active', (
+      tester,
+    ) async {
       for (final d in TfDestination.values) {
         await tester.pumpWidget(
-            tfHarness(TfNavDestinationIcon(destination: d, active: true)));
+          tfHarness(TfNavDestinationIcon(destination: d, active: true)),
+        );
         final icon = tester.widget<Icon>(find.byType(Icon));
         expect(icon.icon, TfIcons.destination[d]);
         expect(icon.fill, TfIcons.activeFill);
       }
-      await tester.pumpWidget(tfHarness(
-          const TfNavDestinationIcon(destination: TfDestination.today)));
+      await tester.pumpWidget(
+        tfHarness(const TfNavDestinationIcon(destination: TfDestination.today)),
+      );
       expect(tester.widget<Icon>(find.byType(Icon)).fill, TfIcons.defaultFill);
     });
   });

@@ -195,15 +195,15 @@ final class _Segment<T> extends StatelessWidget {
             final fill = selected
                 ? c.primary
                 : state.pressed
-                    ? c.borderDivider
-                    : state.hovered
-                        ? c.surface
-                        : Colors.transparent;
+                ? c.borderDivider
+                : state.hovered
+                ? c.surface
+                : Colors.transparent;
             final label = !enabled
                 ? c.textDisabled
                 : selected
-                    ? c.onPrimary
-                    : c.textPrimary;
+                ? c.onPrimary
+                : c.textPrimary;
             // The tile is the full control height (the hit area); the
             // visible segment sits inside it with the outer padding.
             return SizedBox(

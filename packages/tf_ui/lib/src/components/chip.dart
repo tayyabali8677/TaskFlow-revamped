@@ -28,14 +28,14 @@ final class TfChip extends StatelessWidget {
     this.color,
     this.maxWidth = _defaultMaxWidth,
     super.key,
-  })  : _kind = _TfChipKind.static,
-        disabledReason = null,
-        selected = false,
-        onSelectedChanged = null,
-        onRemove = null,
-        removeLabel = null,
-        onAdd = null,
-        focusNode = null;
+  }) : _kind = _TfChipKind.static,
+       disabledReason = null,
+       selected = false,
+       onSelectedChanged = null,
+       onRemove = null,
+       removeLabel = null,
+       onAdd = null,
+       focusNode = null;
 
   /// A filter-style chip that toggles. A null [onSelectedChanged] disables it.
   const TfChip.selectable({
@@ -47,10 +47,10 @@ final class TfChip extends StatelessWidget {
     this.focusNode,
     this.disabledReason,
     super.key,
-  })  : _kind = _TfChipKind.selectable,
-        onRemove = null,
-        removeLabel = null,
-        onAdd = null;
+  }) : _kind = _TfChipKind.selectable,
+       onRemove = null,
+       removeLabel = null,
+       onAdd = null;
 
   /// A chip with a remove (x) control. Delete or Backspace removes it while
   /// focused. [removeLabel] is the accessible name of the x, for example
@@ -64,10 +64,10 @@ final class TfChip extends StatelessWidget {
     this.focusNode,
     this.disabledReason,
     super.key,
-  })  : _kind = _TfChipKind.removable,
-        selected = false,
-        onSelectedChanged = null,
-        onAdd = null;
+  }) : _kind = _TfChipKind.removable,
+       selected = false,
+       onSelectedChanged = null,
+       onAdd = null;
 
   /// The dashed "Add tag" chip. A null [onAdd] disables it.
   const TfChip.add({
@@ -77,12 +77,12 @@ final class TfChip extends StatelessWidget {
     this.focusNode,
     this.disabledReason,
     super.key,
-  })  : _kind = _TfChipKind.add,
-        color = null,
-        selected = false,
-        onSelectedChanged = null,
-        onRemove = null,
-        removeLabel = null;
+  }) : _kind = _TfChipKind.add,
+       color = null,
+       selected = false,
+       onSelectedChanged = null,
+       onRemove = null,
+       removeLabel = null;
 
   static const double _defaultMaxWidth = 200;
   static const double height = TfSize.s;
@@ -257,7 +257,8 @@ final class TfChip extends StatelessWidget {
     }
     if (truncated) chip = TfTooltip(message: label, child: chip);
     return tfDisabledReason(
-      disabled: _kind != _TfChipKind.static &&
+      disabled:
+          _kind != _TfChipKind.static &&
           (onSelectedChanged == null && onRemove == null && onAdd == null),
       reason: disabledReason,
       child: chip,
@@ -349,10 +350,10 @@ final class _RemoveButton extends StatelessWidget {
   final bool expand;
 
   Widget icon(TfColorSet c) => Icon(
-        Symbols.close,
-        size: TfIcons.inline,
-        color: onRemove == null ? c.textDisabled : c.textMuted,
-      );
+    Symbols.close,
+    size: TfIcons.inline,
+    color: onRemove == null ? c.textDisabled : c.textMuted,
+  );
 
   @override
   Widget build(BuildContext context) {

@@ -73,17 +73,29 @@ final class TfRovingFocus {
     int? target;
     if (key == LogicalKeyboardKey.arrowRight ||
         (vertical && key == LogicalKeyboardKey.arrowDown)) {
-      target =
-          tfRovingNext(from: from, delta: 1, count: count, enabled: enabled);
+      target = tfRovingNext(
+        from: from,
+        delta: 1,
+        count: count,
+        enabled: enabled,
+      );
     } else if (key == LogicalKeyboardKey.arrowLeft ||
         (vertical && key == LogicalKeyboardKey.arrowUp)) {
-      target =
-          tfRovingNext(from: from, delta: -1, count: count, enabled: enabled);
+      target = tfRovingNext(
+        from: from,
+        delta: -1,
+        count: count,
+        enabled: enabled,
+      );
     } else if (key == LogicalKeyboardKey.home) {
       target = tfRovingNext(from: -1, delta: 1, count: count, enabled: enabled);
     } else if (key == LogicalKeyboardKey.end) {
-      target =
-          tfRovingNext(from: count, delta: -1, count: count, enabled: enabled);
+      target = tfRovingNext(
+        from: count,
+        delta: -1,
+        count: count,
+        enabled: enabled,
+      );
     } else {
       return KeyEventResult.ignored;
     }

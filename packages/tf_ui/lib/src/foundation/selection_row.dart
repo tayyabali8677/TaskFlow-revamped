@@ -37,9 +37,8 @@ final class TfSelectionRow extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: disabled ? c.textDisabled : c.textPrimary,
-                  ),
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(color: disabled ? c.textDisabled : c.textPrimary),
             ),
           ),
         ],

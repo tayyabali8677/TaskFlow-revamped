@@ -25,18 +25,18 @@ final class TfValidationMessage extends StatelessWidget {
   final String message;
 
   static IconData iconFor(TfValidationKind kind) => switch (kind) {
-        TfValidationKind.success => Symbols.check_circle,
-        TfValidationKind.error => Symbols.error,
-        TfValidationKind.warning => Symbols.warning,
-        TfValidationKind.info => Symbols.info,
-      };
+    TfValidationKind.success => Symbols.check_circle,
+    TfValidationKind.error => Symbols.error,
+    TfValidationKind.warning => Symbols.warning,
+    TfValidationKind.info => Symbols.info,
+  };
 
   static Color colorFor(TfColorSet c, TfValidationKind kind) => switch (kind) {
-        TfValidationKind.success => c.successText,
-        TfValidationKind.error => c.dangerText,
-        TfValidationKind.warning => c.warningText,
-        TfValidationKind.info => c.infoText,
-      };
+    TfValidationKind.success => c.successText,
+    TfValidationKind.error => c.dangerText,
+    TfValidationKind.warning => c.warningText,
+    TfValidationKind.info => c.infoText,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -62,8 +62,8 @@ final class TfValidationMessage extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style:
-                  Theme.of(context).textTheme.bodySmall?.copyWith(color: color),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: color),
             ),
           ),
         ],

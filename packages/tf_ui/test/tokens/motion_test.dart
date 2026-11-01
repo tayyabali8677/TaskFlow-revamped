@@ -5,10 +5,14 @@ import 'package:tf_ui/tf_ui.dart';
 void main() {
   testWidgets('normal motion uses the documented durations', (tester) async {
     late TfMotion motion;
-    await tester.pumpWidget(Builder(builder: (context) {
-      motion = TfMotion.of(context);
-      return const SizedBox();
-    }));
+    await tester.pumpWidget(
+      Builder(
+        builder: (context) {
+          motion = TfMotion.of(context);
+          return const SizedBox();
+        },
+      ),
+    );
 
     expect(motion.reduced, isFalse);
     expect(motion.fast, const Duration(milliseconds: 120));
@@ -20,23 +24,28 @@ void main() {
   });
 
   testWidgets(
-      'reduced motion per section 17.5: fast/base become 0, slow becomes 100ms',
-      (tester) async {
-    late TfMotion motion;
-    await tester.pumpWidget(MediaQuery(
-      data: const MediaQueryData(disableAnimations: true),
-      child: Builder(builder: (context) {
-        motion = TfMotion.of(context);
-        return const SizedBox();
-      }),
-    ));
+    'reduced motion per section 17.5: fast/base become 0, slow becomes 100ms',
+    (tester) async {
+      late TfMotion motion;
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Builder(
+            builder: (context) {
+              motion = TfMotion.of(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
 
-    expect(motion.reduced, isTrue);
-    expect(motion.fast, Duration.zero);
-    expect(motion.base, Duration.zero);
-    expect(motion.slow, const Duration(milliseconds: 100));
-    expect(motion.deliberate, Duration.zero);
-    expect(motion.allowsMovement, isFalse);
-    expect(motion.celebrate, Curves.linear);
-  });
+      expect(motion.reduced, isTrue);
+      expect(motion.fast, Duration.zero);
+      expect(motion.base, Duration.zero);
+      expect(motion.slow, const Duration(milliseconds: 100));
+      expect(motion.deliberate, Duration.zero);
+      expect(motion.allowsMovement, isFalse);
+      expect(motion.celebrate, Curves.linear);
+    },
+  );
 }

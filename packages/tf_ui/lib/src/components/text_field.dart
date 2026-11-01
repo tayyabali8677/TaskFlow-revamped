@@ -60,21 +60,21 @@ final class TfTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TfTextInput(
-        controller: controller,
-        focusNode: focusNode,
-        hintText: hintText,
-        semanticLabel: semanticLabel,
-        onChanged: onChanged,
-        onSubmitted: onSubmitted,
-        enabled: enabled,
-        readOnly: readOnly,
-        hasError: hasError,
-        errorText: errorText,
-        reserveErrorSpace: reserveErrorSpace,
-        disabledReason: disabledReason,
-        keyboardType: keyboardType,
-        textInputAction: textInputAction,
-        obscureText: obscureText,
-        autofocus: autofocus,
-      );
+    controller: controller,
+    focusNode: focusNode,
+    hintText: hintText,
+    semanticLabel: semanticLabel,
+    onChanged: onChanged,
+    onSubmitted: onSubmitted,
+    enabled: enabled,
+    readOnly: readOnly,
+    hasError: hasError,
+    errorText: errorText,
+    reserveErrorSpace: reserveErrorSpace,
+    disabledReason: disabledReason,
+    keyboardType: keyboardType,
+    textInputAction: textInputAction,
+    obscureText: obscureText,
+    autofocus: autofocus,
+  );
 }

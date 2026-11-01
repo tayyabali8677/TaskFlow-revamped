@@ -60,23 +60,25 @@ void main() {
   });
 
   testWidgets(
-      'TfColorSet.of falls back to brightness when no TfColors extension '
-      'is registered', (tester) async {
-    late BuildContext capturedContext;
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: ThemeData(brightness: Brightness.dark),
-        home: Builder(
-          builder: (context) {
-            capturedContext = context;
-            return const SizedBox.shrink();
-          },
+    'TfColorSet.of falls back to brightness when no TfColors extension '
+    'is registered',
+    (tester) async {
+      late BuildContext capturedContext;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: Brightness.dark),
+          home: Builder(
+            builder: (context) {
+              capturedContext = context;
+              return const SizedBox.shrink();
+            },
+          ),
         ),
-      ),
-    );
+      );
 
-    expect(TfColorSet.of(capturedContext), TfColorSet.dark);
-  });
+      expect(TfColorSet.of(capturedContext), TfColorSet.dark);
+    },
+  );
 }
 
 /// WCAG relative luminance and contrast ratio, mirroring the formula
