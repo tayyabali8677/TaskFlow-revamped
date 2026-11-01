@@ -134,7 +134,7 @@ class _NavRow extends StatelessWidget {
                 ),
                 const SizedBox(width: TfSpacing.s3),
                 Icon(
-                  Icons.chevron_right,
+                  TfIcons.chevronRight,
                   size: TfIcons.standard,
                   color: c.textSecondary,
                 ),
