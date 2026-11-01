@@ -2,6 +2,7 @@
 /// not at all.
 library;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -30,7 +31,15 @@ void main() {
     reminders = ReminderRepository(db, fixture.sync, tomb);
     tags = TagRepository(db, fixture.sync, tomb);
     projects = ProjectRepository(db, fixture.sync, tomb);
-    coordinator = TaskSaveCoordinator(db, tasks, subtasks, taskTags, reminders);
+    coordinator = TaskSaveCoordinator(
+      db,
+      tasks,
+      subtasks,
+      taskTags,
+      reminders,
+      tags: tags,
+      projects: projects,
+    );
   });
 
   tearDown(() => db.close());
@@ -224,5 +233,406 @@ void main() {
       throwsA(isA<StateError>()),
     );
     expect(await coordinator.load(created.task.id), isNull);
+  });
+
+  // ───────────────────────────────────────────────────────────────────────
+  // Audit: atomicity at every step, row for row.
+  // ───────────────────────────────────────────────────────────────────────
+
+  /// Every row of every table, as plain data (hlc and updated_at included).
+  Future<Map<String, List<String>>> snapshot() async {
+    final out = <String, List<String>>{};
+    for (final table in db.allTables) {
+      final name = table.actualTableName;
+      final rows = await db.customSelect('SELECT * FROM $name').get();
+      out[name] = [for (final r in rows) r.data.toString()]..sort();
+    }
+    return out;
+  }
+
+  Future<void> failOn(String when, String table) => db.customStatement(
+        'CREATE TRIGGER injected_failure BEFORE $when ON $table '
+        "BEGIN SELECT RAISE(ABORT, 'injected failure'); END",
+      );
+
+  Future<void> clearFailure() =>
+      db.customStatement('DROP TRIGGER IF EXISTS injected_failure');
+
+  /// A draft that touches every table.
+  TaskDraft everything({
+    String? projectId,
+    Set<String> tagIds = const {},
+    List<SubtaskDraft> subtasks = const [],
+    List<ReminderDraft> reminders = const [],
+  }) =>
+      TaskDraft(
+        title: 'Everything',
+        notes: 'n',
+        projectId: projectId,
+        dueDate: LocalDate(2026, 11, 5),
+        tagIds: tagIds,
+        pendingProjects: const [PendingProject(tempId: 'tmp-p', name: 'New P')],
+        pendingTags: const [PendingTag(tempId: 'tmp-t', name: 'New T')],
+        subtasks: subtasks,
+        reminders: reminders,
+      );
+
+  group('atomic at every step', () {
+    // Each entry makes one table's write fail; the whole save must vanish.
+    const steps = <String, (String, String)>{
+      'task row': ('INSERT', 'tasks'),
+      'inline project': ('INSERT', 'projects'),
+      'inline tag': ('INSERT', 'tags'),
+      'subtask': ('INSERT', 'subtasks'),
+      'tag membership': ('INSERT', 'task_tags'),
+      'reminder': ('INSERT', 'reminders'),
+    };
+
+    for (final entry in steps.entries) {
+      test('create: a failure at the ${entry.key} leaves every row as it was',
+          () async {
+        await projects.create(name: 'Existing');
+        final before = await snapshot();
+        await failOn(entry.value.$1, entry.value.$2);
+        await expectLater(
+          coordinator.create(everything(
+            projectId: 'tmp-p',
+            tagIds: {'tmp-t'},
+            subtasks: const [SubtaskDraft(title: 's')],
+            reminders: const [ReminderDraft(mode: ReminderMode.atDue)],
+          )),
+          throwsA(anything),
+        );
+        await clearFailure();
+        expect(await snapshot(), before);
+      });
+    }
+
+    const updateSteps = <String, (String, String)>{
+      'task row': ('UPDATE', 'tasks'),
+      'inline project': ('INSERT', 'projects'),
+      'inline tag': ('INSERT', 'tags'),
+      'subtask rename or removal': ('UPDATE', 'subtasks'),
+      'new subtask': ('INSERT', 'subtasks'),
+      'tag membership': ('INSERT', 'task_tags'),
+      'reminder removal': ('UPDATE', 'reminders'),
+      'new reminder': ('INSERT', 'reminders'),
+    };
+
+    for (final entry in updateSteps.entries) {
+      test('update: a failure at the ${entry.key} leaves every row as it was',
+          () async {
+        final old = await tags.create(name: 'old');
+        final project = await projects.create(name: 'Old project');
+        final created = await coordinator.create(TaskDraft(
+          title: 'Original',
+          projectId: project.id,
+          dueDate: LocalDate(2026, 11, 5),
+          tagIds: {old.id},
+          subtasks: const [SubtaskDraft(title: 'a'), SubtaskDraft(title: 'b')],
+          reminders: const [ReminderDraft(mode: ReminderMode.atDue)],
+        ));
+        final [a, _] = created.subtasks;
+        final before = await snapshot();
+        await failOn(entry.value.$1, entry.value.$2);
+        await expectLater(
+          coordinator.update(
+            created.task.id,
+            everything(
+              projectId: 'tmp-p',
+              tagIds: {'tmp-t'},
+              subtasks: [
+                SubtaskDraft(id: a.id, title: 'a renamed'),
+                const SubtaskDraft(title: 'c'),
+              ],
+              reminders: const [
+                ReminderDraft(mode: ReminderMode.beforeDue, offsetMinutes: 5),
+              ],
+            ),
+          ),
+          throwsA(anything),
+        );
+        await clearFailure();
+        expect(await snapshot(), before);
+      });
+    }
+
+    test('the failure injection really fires (control)', () async {
+      await failOn('INSERT', 'tasks');
+      await expectLater(
+        coordinator.create(const TaskDraft(title: 'x')),
+        throwsA(anything),
+      );
+    });
+  });
+
+  // ───────────────────────────────────────────────────────────────────────
+  // Audit: inline-created projects and tags exist only if the save does.
+  // ───────────────────────────────────────────────────────────────────────
+
+  group('pending projects and tags', () {
+    test('are created inside the save and referenced by the task', () async {
+      final saved = await coordinator.create(
+        const TaskDraft(
+          title: 'Uses new things',
+          projectId: 'tmp-p',
+          tagIds: {'tmp-t'},
+          pendingProjects: [PendingProject(tempId: 'tmp-p', name: '  New P ')],
+          pendingTags: [PendingTag(tempId: 'tmp-t', name: 'New T')],
+        ),
+      );
+      final project = await projects.find(saved.task.projectId!);
+      expect(project!.name, 'New P');
+      final tagId = saved.tagIds.single;
+      expect(tagId, isNot('tmp-t'));
+      expect((await tags.find(tagId))!.name, 'New T');
+    });
+
+    test('a pending entity the task does not use is never created', () async {
+      await coordinator.create(
+        const TaskDraft(
+          title: 'Dropped them again',
+          pendingProjects: [PendingProject(tempId: 'tmp-p', name: 'Unused')],
+          pendingTags: [PendingTag(tempId: 'tmp-t', name: 'Unused')],
+        ),
+      );
+      expect(await db.select(db.projects).get(), isEmpty);
+      expect(await db.select(db.tags).get(), isEmpty);
+    });
+
+    test('a refused save (blank title) creates neither', () async {
+      await expectLater(
+        coordinator.create(
+          const TaskDraft(
+            title: ' ',
+            projectId: 'tmp-p',
+            pendingProjects: [PendingProject(tempId: 'tmp-p', name: 'P')],
+          ),
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(await db.select(db.projects).get(), isEmpty);
+    });
+
+    test('a tag created elsewhere meanwhile is reused, not duplicated',
+        () async {
+      final elsewhere = await tags.create(name: 'Errands');
+      final saved = await coordinator.create(
+        const TaskDraft(
+          title: 'T',
+          tagIds: {'tmp-t'},
+          pendingTags: [PendingTag(tempId: 'tmp-t', name: 'errands')],
+        ),
+      );
+      expect(saved.tagIds, {elsewhere.id});
+      expect(await db.select(db.tags).get(), hasLength(1));
+    });
+
+    test('an edit can create them too', () async {
+      final created = await coordinator.create(const TaskDraft(title: 'T'));
+      final updated = await coordinator.update(
+        created.task.id,
+        created.toDraft().copyWith(
+          projectId: 'tmp-p',
+          tagIds: {'tmp-t'},
+          pendingProjects: const [
+            PendingProject(tempId: 'tmp-p', name: 'P'),
+          ],
+          pendingTags: const [PendingTag(tempId: 'tmp-t', name: 'T')],
+        ),
+      );
+      expect((await projects.find(updated.task.projectId!))!.name, 'P');
+      expect(updated.tagIds, hasLength(1));
+    });
+  });
+
+  // ───────────────────────────────────────────────────────────────────────
+  // Audit: lost updates.
+  // ───────────────────────────────────────────────────────────────────────
+
+  group('lost update', () {
+    test('a task changed elsewhere since open is a conflict, not overwritten',
+        () async {
+      final created = await coordinator.create(const TaskDraft(title: 'Mine'));
+      final opened = (await coordinator.load(created.task.id))!;
+      await tasks.update(created.task.id, title: const Value('Theirs'));
+      final before = await snapshot();
+
+      await expectLater(
+        coordinator.update(
+          created.task.id,
+          opened.toDraft().copyWith(title: 'Mine, edited'),
+          expectedVersion: opened.version,
+        ),
+        throwsA(isA<TaskConflict>().having(
+          (c) => c.current.task.title,
+          'current',
+          'Theirs',
+        )),
+      );
+      expect(await snapshot(), before);
+    });
+
+    test('a subtask ticked elsewhere since open is a conflict too', () async {
+      final created = await coordinator.create(const TaskDraft(
+        title: 'T',
+        subtasks: [SubtaskDraft(title: 'a')],
+      ));
+      final opened = (await coordinator.load(created.task.id))!;
+      await subtasks.update(opened.subtasks.single.id, done: const Value(true));
+      await expectLater(
+        coordinator.update(
+          created.task.id,
+          opened.toDraft().copyWith(title: 'T2'),
+          expectedVersion: opened.version,
+        ),
+        throwsA(isA<TaskConflict>()),
+      );
+    });
+
+    test('a tag added elsewhere since open is a conflict too', () async {
+      final created = await coordinator.create(const TaskDraft(title: 'T'));
+      final opened = (await coordinator.load(created.task.id))!;
+      final tag = await tags.create(name: 'x');
+      await taskTags.add(taskId: created.task.id, tagId: tag.id);
+      await expectLater(
+        coordinator.update(
+          created.task.id,
+          opened.toDraft().copyWith(title: 'T2'),
+          expectedVersion: opened.version,
+        ),
+        throwsA(isA<TaskConflict>()),
+      );
+    });
+
+    test('an unchanged task saves, and the new version differs', () async {
+      final created = await coordinator.create(const TaskDraft(title: 'Mine'));
+      final opened = (await coordinator.load(created.task.id))!;
+      final saved = await coordinator.update(
+        created.task.id,
+        opened.toDraft().copyWith(title: 'Mine, edited'),
+        expectedVersion: opened.version,
+      );
+      expect(saved.task.title, 'Mine, edited');
+      expect(saved.version, isNot(opened.version));
+      // Loading again gives the same version the save returned.
+      expect((await coordinator.load(created.task.id))!.version, saved.version);
+    });
+
+    test('overwrite is possible by passing the current version', () async {
+      final created = await coordinator.create(const TaskDraft(title: 'Mine'));
+      final opened = (await coordinator.load(created.task.id))!;
+      await tasks.update(created.task.id, title: const Value('Theirs'));
+      final current = (await coordinator.load(created.task.id))!;
+      final saved = await coordinator.update(
+        created.task.id,
+        opened.toDraft().copyWith(title: 'Mine, edited'),
+        expectedVersion: current.version,
+      );
+      expect(saved.task.title, 'Mine, edited');
+    });
+
+    test('a task deleted elsewhere is a StateError, not a conflict', () async {
+      final created = await coordinator.create(const TaskDraft(title: 'Mine'));
+      final opened = (await coordinator.load(created.task.id))!;
+      await tasks.delete(created.task.id);
+      await expectLater(
+        coordinator.update(
+          created.task.id,
+          opened.toDraft(),
+          expectedVersion: opened.version,
+        ),
+        throwsA(isA<StateError>()),
+      );
+    });
+  });
+
+  // ───────────────────────────────────────────────────────────────────────
+  // Audit: the rules hold at the write, not only in the form.
+  // ───────────────────────────────────────────────────────────────────────
+
+  group('draft rules at the write', () {
+    Future<void> refused(TaskDraft draft) async {
+      final before = await snapshot();
+      await expectLater(
+        coordinator.create(draft),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(await snapshot(), before);
+    }
+
+    test('a title over the limit', () async {
+      await refused(TaskDraft(title: 'x' * (TaskDraft.titleMaxLength + 1)));
+    });
+
+    test('a title of exactly the limit is accepted, trimmed first', () async {
+      final saved = await coordinator.create(
+        TaskDraft(title: ' ${'x' * TaskDraft.titleMaxLength} '),
+      );
+      expect(saved.task.title.length, TaskDraft.titleMaxLength);
+    });
+
+    test('a time of day without a date', () async {
+      await refused(const TaskDraft(title: 'T', dueTimeMinute: 540));
+    });
+
+    test('a time of day outside the day', () async {
+      await refused(TaskDraft(
+        title: 'T',
+        dueDate: LocalDate(2026, 11, 5),
+        dueTimeMinute: 24 * 60,
+      ));
+    });
+
+    test('an estimate below one minute or above the limit', () async {
+      await refused(const TaskDraft(title: 'T', estimateMinutes: -5));
+      await refused(const TaskDraft(
+        title: 'T',
+        estimateMinutes: TaskDraft.estimateMaxMinutes + 1,
+      ));
+    });
+
+    test('a start date after the due date', () async {
+      await refused(TaskDraft(
+        title: 'T',
+        startDate: LocalDate(2026, 11, 6),
+        dueDate: LocalDate(2026, 11, 5),
+      ));
+    });
+
+    test('a subtask title over the limit', () async {
+      await refused(TaskDraft(
+        title: 'T',
+        subtasks: [SubtaskDraft(title: 'x' * (TaskDraft.titleMaxLength + 1))],
+      ));
+    });
+
+    test('someday with a due date is allowed (a parked task keeps its date)',
+        () async {
+      final saved = await coordinator.create(TaskDraft(
+        title: 'T',
+        isSomeday: true,
+        dueDate: LocalDate(2026, 11, 5),
+      ));
+      expect(saved.task.isSomeday, isTrue);
+      expect(saved.task.dueDate, LocalDate(2026, 11, 5));
+    });
+
+    test('Urdu, Arabic and multi-line titles are stored as given, trimmed',
+        () async {
+      final urdu = await coordinator.create(
+        const TaskDraft(title: '  دودھ خریدیں  '),
+      );
+      expect(urdu.task.title, 'دودھ خریدیں');
+      final arabic = await coordinator.create(
+        const TaskDraft(title: 'اشتري الحليب ١٢٣'),
+      );
+      expect(arabic.task.title, 'اشتري الحليب ١٢٣');
+      // The coordinator folds line breaks in a title into single spaces.
+      final multi = await coordinator.create(
+        const TaskDraft(title: 'first line\r\n\nsecond\tline'),
+      );
+      expect(multi.task.title, 'first line second line');
+    });
   });
 }

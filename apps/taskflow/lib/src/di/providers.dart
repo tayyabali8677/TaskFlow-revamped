@@ -144,6 +144,8 @@ TaskSaveCoordinator taskSaveCoordinator(Ref ref) => TaskSaveCoordinator(
       ref.watch(subtaskRepositoryProvider),
       ref.watch(taskTagRepositoryProvider),
       ref.watch(reminderRepositoryProvider),
+      tags: ref.watch(tagRepositoryProvider),
+      projects: ref.watch(projectRepositoryProvider),
     );
 
 /// OS registrations of reminders. Local-only: no stamping, no tombstones, and
