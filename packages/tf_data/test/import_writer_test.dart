@@ -491,6 +491,121 @@ void main() {
       expect(() => xf(fee: 11), throwsA(isA<MoneyFactChangedException>()));
     });
 
+    test('a correction supersedes the original and keeps it', () async {
+      const fix = 'aaaaaaaa-0000-4000-8000-000000000050';
+      await txnWith();
+      expect(
+        await writer.transactionMoneyChanged(
+          id: txn,
+          accountId: a,
+          entryType: 'expense',
+          amountMinor: 1000,
+          currency: Currency.pkr,
+          date: date,
+        ),
+        isFalse,
+      );
+      expect(
+        await writer.transactionMoneyChanged(
+          id: txn,
+          accountId: a,
+          entryType: 'expense',
+          amountMinor: 1200,
+          currency: Currency.pkr,
+          date: date,
+        ),
+        isTrue,
+      );
+      final before = await fixture.read<String>('transactions', txn, 'hlc');
+      final hlc = await writer.supersedeTransaction(
+        oldId: txn,
+        newId: fix,
+        accountId: a,
+        entryType: 'expense',
+        amountMinor: 1200,
+        currency: Currency.pkr,
+        date: date,
+      );
+      expect(await count('transactions'), 2);
+      expect(await fixture.read<String>('transactions', fix, 'supersedes_id'),
+          txn);
+      expect(await fixture.read<String>('transactions', fix, 'hlc'), hlc);
+      expect(
+          await fixture.read<String>('transactions', txn, 'superseded_by_id'),
+          fix);
+      expect(
+          await fixture.read<int>('transactions', txn, 'amount_minor'), 1000);
+      expect(await fixture.read<String>('transactions', txn, 'hlc'),
+          isNot(before));
+      // The original cannot be corrected twice, and the new id is taken.
+      await expectLater(
+        writer.supersedeTransaction(
+          oldId: txn,
+          newId: 'aaaaaaaa-0000-4000-8000-000000000051',
+          accountId: a,
+          entryType: 'expense',
+          amountMinor: 1300,
+          currency: Currency.pkr,
+          date: date,
+        ),
+        throwsStateError,
+      );
+    });
+
+    test('a transfer is corrected the same way, and a tombstone refuses',
+        () async {
+      const fix = 'aaaaaaaa-0000-4000-8000-000000000052';
+      Future<String> xf({int amount = 500}) => writer.upsertTransfer(
+            id: xfer,
+            fromAccountId: a,
+            toAccountId: b,
+            amountMinor: amount,
+            currency: Currency.pkr,
+            date: date,
+          );
+      await xf();
+      expect(
+        await writer.transferMoneyChanged(
+          id: xfer,
+          fromAccountId: a,
+          toAccountId: b,
+          amountMinor: 600,
+          currency: Currency.pkr,
+          feeMinor: 0,
+          feeAccountId: null,
+          date: date,
+        ),
+        isTrue,
+      );
+      await db.customStatement(
+          'UPDATE transfers SET deleted_at = 5 WHERE id = ?', [xfer]);
+      await expectLater(
+        writer.supersedeTransfer(
+          oldId: xfer,
+          newId: fix,
+          fromAccountId: a,
+          toAccountId: b,
+          amountMinor: 600,
+          currency: Currency.pkr,
+          date: date,
+        ),
+        throwsA(isA<TombstonedRowException>()),
+      );
+      await db.customStatement(
+          'UPDATE transfers SET deleted_at = NULL WHERE id = ?', [xfer]);
+      await writer.supersedeTransfer(
+        oldId: xfer,
+        newId: fix,
+        fromAccountId: a,
+        toAccountId: b,
+        amountMinor: 600,
+        currency: Currency.pkr,
+        date: date,
+      );
+      expect(
+          await fixture.read<String>('transfers', fix, 'supersedes_id'), xfer);
+    });
+
     test('a self-transfer violates the table CHECK', () async {
       expect(
         () => writer.upsertTransfer(

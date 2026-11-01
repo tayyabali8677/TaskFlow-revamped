@@ -191,6 +191,30 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
   therefore produce different future dates than the old app showed. Domain
   behaviour is kept.
 
+## P0-T22 (import pipeline)
+
+| Plan said | Done instead | Why |
+|---|---|---|
+| `run(LegacySource, {writer, sync, ...})` | `ImportPipeline(db:, sync:).run(source, {originalBytes, progress, cancel, ownerOverride, today})` | `ImportWriter` caches the task-number counter and must be built fresh per transaction; the pipeline also needs the database for the transaction and read-back. |
+| Source archive implementation lives in the app | `DirectorySourceArchive` (pure `dart:io`) lives in `tf_import`, next to the interface | Tested headless; the app only supplies a directory. |
+| Status `MATCH` / `DRIFT` / `MISMATCH` | The T21 four-value enum is reported as is (`match`, `drift`, `floatDrift`, `mismatch`); text shows `MISMATCH (rounding)` for `floatDrift`. Both blocking statuses gate the commit | Already settled by the T21 deviation (compare with RECOMPUTED, not stored). |
+| MISMATCH blocks commit | Blocks always, except an unchanged fingerprint vs the previous completed run commits with a warning (see DECISIONS T22) | An old, understood mismatch must not lock out every later import. |
+| Acceptance 2: dumps byte-identical for "17+2" tables | Identical for every table except `import_runs`, which gains one row per attempt by design | A run must be recorded (task requirement); `import_records` (the ledger) is byte-identical. |
+| Acceptance 6: "exception injected in the writer on row N" | The test injects the failure with a SQLite trigger that aborts the first subtask insert | `ImportWriter` is a `final class`; the trigger exercises the same rollback path through the real writer. |
+| Correction rows only described in T18 notes | Added `ImportWriter.transactionMoneyChanged/transferMoneyChanged/supersedeTransaction/supersedeTransfer` and `ImportReadback` to `tf_data` | The runner needs them; `MoneyFactChangedException` stays the writer's guard for any caller that skips the planner. |
+| New test dependencies | `tf_import` dev-depends on `drift 2.31.0` and `sqlite3 2.9.4` (the versions `tf_data` resolves), for in-memory databases in tests | `lib/` imports neither. |
+
+Open items found while building T22:
+- **Mapping version bumps are not applied to unchanged rows.** The ledger stores
+  the hash of the SOURCE record only, so a new mapping version that changes the
+  output for an unchanged source record is not re-applied. P1 backfills (D4)
+  need a `mapping_version` column on `import_records` (or hash the mapped values
+  too). Not done here: it needs a schema v3.
+- Legacy `taskNumber` is not stored in the ledger (no column); it stays in the
+  plan `meta` and the archived source.
+- A row that exists under a planned id with no ledger entry is a `conflict`
+  (`existsWithoutLedger`), including a habit completion ticked in TaskFlow
+  before the first import. It is reported, not merged.
 ## P0-T30 / P0-T31 (MSIX job, timezone matrix)
 
 | Plan said | Done instead | Why |
