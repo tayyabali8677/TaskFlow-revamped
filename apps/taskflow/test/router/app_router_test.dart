@@ -102,11 +102,11 @@ void main() {
   group('every P1 route resolves inside the shell', () {
     final table = <String, (Finder Function(), TfDestination)>{
       '/tasks': (
-        () => find.byKey(ValueKey(TfDestination.tasks)),
+        () => find.byKey(const ValueKey(TfDestination.tasks)),
         TfDestination.tasks
       ),
       '/inbox': (
-        () => find.byKey(ValueKey(TfDestination.inbox)),
+        () => find.byKey(const ValueKey(TfDestination.inbox)),
         TfDestination.inbox
       ),
       '/projects': (() => find.byType(ProjectsScreen), TfDestination.projects),
