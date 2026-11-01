@@ -149,10 +149,35 @@ void main() {
       final p = (await projects.create(name: 'P', areaId: a)).id;
       await insertTask(f, projectId: p);
       final preview = await areas.deleteCounts(a);
-      final done = await areas.delete(a);
+      final done = await areas.deleteCascading(a);
       expect(done.byTable, preview.byTable);
       expect(done.byTable['projects'], 1);
       expect(done.byTable['tasks'], 1);
+    });
+  });
+
+  group('area must be live', () {
+    test('create and update refuse a deleted or missing area', () async {
+      final a = (await areas.create(name: 'A')).id;
+      await areas.deleteKeepingProjects(a);
+      await expectLater(
+        projects.create(name: 'P', areaId: a),
+        throwsArgumentError,
+      );
+      await expectLater(
+        projects.create(name: 'P', areaId: 'missing'),
+        throwsArgumentError,
+      );
+      expect(await projects.listForArea(null), isEmpty);
+
+      final p = await projects.create(name: 'P');
+      await expectLater(
+        projects.update(p.id, areaId: Value(a)),
+        throwsArgumentError,
+      );
+      expect((await projects.find(p.id))!.areaId, isNull);
+      // Clearing is always allowed.
+      await projects.update(p.id, areaId: const Value(null));
     });
   });
 
@@ -173,7 +198,7 @@ void main() {
 
     test('moveToArea refuses a deleted area and changes nothing', () async {
       final a = (await areas.create(name: 'A')).id;
-      await areas.delete(a);
+      await areas.deleteCascading(a);
       final p = await projects.create(name: 'P');
       await expectLater(projects.moveToArea(p.id, a), throwsArgumentError);
       expect((await projects.find(p.id))!.areaId, isNull);
@@ -198,7 +223,7 @@ void main() {
       await pumpEventQueue();
       expect(emissions.last[1].projects, isEmpty);
 
-      await areas.delete(b);
+      await areas.deleteKeepingProjects(b);
       await pumpEventQueue();
       expect(emissions.last.map((g) => g.area?.id), [a, null]);
       await sub.cancel();
@@ -227,12 +252,12 @@ void main() {
       expect(await areas.unassignProjects(a), 0);
     });
 
-    test('delete(unassignFirst: true) tombstones only the area', () async {
+    test('deleteKeepingProjects tombstones only the area', () async {
       final a = (await areas.create(name: 'A')).id;
       final p = await projects.create(name: 'P', areaId: a);
       final t = await insertTask(f, projectId: p.id);
 
-      final counts = await areas.delete(a, unassignFirst: true);
+      final counts = await areas.deleteKeepingProjects(a);
 
       expect(counts.byTable, {'areas': 1});
       expect(await f.isLive('areas', a), isFalse);

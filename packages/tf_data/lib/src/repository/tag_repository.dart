@@ -7,6 +7,7 @@ import 'package:tf_domain/tf_domain.dart';
 import '../database.dart';
 import 'membership_rows.dart';
 import 'sync_context.dart';
+import 'tag_name_folding.dart';
 import 'tombstones.dart';
 
 /// Reads and writes for the `tags` table.
@@ -17,53 +18,63 @@ final class TagRepository {
   final SyncContext _sync;
   final TombstoneService _tombstones;
 
-  /// Creates a tag. Throws [StateError] on a duplicate name rather than
-  /// letting the `UNIQUE (name)` constraint surface a raw Drift exception —
-  /// two tags named "urgent" is a user mistake, not a sync conflict, so it is
-  /// caught here and given a message that says what actually happened.
+  /// Creates a tag. Throws [TagNameTaken] (a [StateError]) when another live
+  /// tag has the same folded name (see [foldTagName]), rather than letting the
+  /// unique index surface a raw Drift exception. The check and the insert run
+  /// in one transaction.
   Future<TagRow> create({required String name, String? colour}) async {
+    final trimmed = _validName(name);
+    return _db.transaction(() async {
+      final clash = await _findClash(trimmed);
+      if (clash != null) throw TagNameTaken(trimmed, clash.id);
+
+      final stamp = _sync.stamp();
+      final id = Uuid.v7().toString();
+      await _db.into(_db.tags).insert(
+            TagsCompanion.insert(
+              id: id,
+              hlc: stamp.hlcSql,
+              updatedAt: stamp.updatedAt,
+              lastDeviceId: stamp.deviceSql,
+              name: trimmed,
+              colour: Value(colour),
+            ),
+          );
+      return (await find(id))!;
+    });
+  }
+
+  /// The trimmed name, or [ArgumentError] when it is blank once invisible
+  /// characters are folded away.
+  static String _validName(String name) {
     final trimmed = name.trim();
-    if (trimmed.isEmpty) {
+    if (foldTagName(trimmed).isEmpty) {
       throw ArgumentError.value(name, 'name', 'cannot be blank');
     }
-    final clash = await _findClash(trimmed);
-    if (clash != null) throw TagNameTaken(trimmed, clash.id);
-
-    final stamp = _sync.stamp();
-    final id = Uuid.v7().toString();
-    await _db.into(_db.tags).insert(
-          TagsCompanion.insert(
-            id: id,
-            hlc: stamp.hlcSql,
-            updatedAt: stamp.updatedAt,
-            lastDeviceId: stamp.deviceSql,
-            name: trimmed,
-            colour: Value(colour),
-          ),
-        );
-    return (await find(id))!;
+    return trimmed;
   }
 
   Future<TagRow?> find(String id) => (_db.select(_db.tags)
         ..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
       .getSingleOrNull();
 
-  /// A live tag whose name equals [name] ignoring case and surrounding
-  /// whitespace, other than [exceptId].
+  /// A live tag whose folded name equals that of [name], other than
+  /// [exceptId]. Compared in Dart (see [foldTagName]); SQL `lower()` only folds
+  /// ASCII, and a personal tag list is small enough that loading names is free.
   ///
-  /// Compared in Dart rather than with SQL `lower()`, which only folds ASCII;
-  /// a personal tag list is small enough that loading the names is free.
+  /// P2 note: the `uq_tags_name` index is exact-match, so a concurrent writer
+  /// on another device can still produce two folded-equal names after a merge.
+  /// Closing that needs a stored folded-name column with a unique index, which
+  /// is a schema bump and its own step.
   Future<TagRow?> _findClash(String name, {String? exceptId}) async {
-    final wanted = _fold(name);
+    final wanted = foldTagName(name);
     final rows =
         await (_db.select(_db.tags)..where((t) => t.deletedAt.isNull())).get();
     for (final row in rows) {
-      if (row.id != exceptId && _fold(row.name) == wanted) return row;
+      if (row.id != exceptId && foldTagName(row.name) == wanted) return row;
     }
     return null;
   }
-
-  static String _fold(String name) => name.trim().toLowerCase();
 
   /// Every live tag, alphabetical — tags have no user-set position, unlike
   /// areas, projects, tasks and subtasks.
@@ -79,32 +90,30 @@ final class TagRepository {
     Value<String> name = const Value.absent(),
     Value<String?> colour = const Value.absent(),
   }) async {
-    String? trimmedName;
-    if (name.present) {
-      trimmedName = name.value.trim();
-      if (trimmedName.isEmpty) {
-        throw ArgumentError.value(name.value, 'name', 'cannot be blank');
+    final trimmedName = name.present ? _validName(name.value) : null;
+    return _db.transaction(() async {
+      if (trimmedName != null) {
+        final clash = await _findClash(trimmedName, exceptId: id);
+        if (clash != null) throw TagNameTaken(trimmedName, clash.id);
       }
-      final clash = await _findClash(trimmedName, exceptId: id);
-      if (clash != null) throw TagNameTaken(trimmedName, clash.id);
-    }
 
-    final existing = await find(id);
-    if (existing == null) {
-      throw StateError('Tag $id does not exist or is deleted.');
-    }
+      final existing = await find(id);
+      if (existing == null) {
+        throw StateError('Tag $id does not exist or is deleted.');
+      }
 
-    final stamp = _sync.stamp();
-    await (_db.update(_db.tags)..where((t) => t.id.equals(id))).write(
-      TagsCompanion(
-        hlc: Value(stamp.hlcSql),
-        updatedAt: Value(stamp.updatedAt),
-        lastDeviceId: Value(stamp.deviceSql),
-        name: trimmedName == null ? name : Value(trimmedName),
-        colour: colour,
-      ),
-    );
-    return (await find(id))!;
+      final stamp = _sync.stamp();
+      await (_db.update(_db.tags)..where((t) => t.id.equals(id))).write(
+        TagsCompanion(
+          hlc: Value(stamp.hlcSql),
+          updatedAt: Value(stamp.updatedAt),
+          lastDeviceId: Value(stamp.deviceSql),
+          name: trimmedName == null ? name : Value(trimmedName),
+          colour: colour,
+        ),
+      );
+      return (await find(id))!;
+    });
   }
 
   /// Renames [id]. Throws [TagNameTaken] if another live tag already has that
@@ -166,7 +175,8 @@ final class TagRepository {
   }
 
   /// Live usage per tag id, for every live tag (tags in use by nothing report
-  /// zero). Counts live memberships on live, non-template tasks. Tasks are the
+  /// zero). Counts live memberships on live tasks that are neither templates
+  /// nor archived (consistent with `ProjectRepository.taskCounts`). Tasks are the
   /// only taggable entity for now; more fields join [TagUsage] later.
   Future<Map<String, TagUsage>> usageCounts() async {
     final rows =
@@ -187,7 +197,7 @@ final class TagRepository {
       'FROM tags g '
       'LEFT JOIN task_tags m ON m.tag_id = g.id AND m.deleted_at IS NULL '
       'LEFT JOIN tasks t ON t.id = m.task_id AND t.deleted_at IS NULL '
-      'AND t.is_template = 0 '
+      'AND t.is_template = 0 AND t.is_archived = 0 '
       'WHERE g.deleted_at IS NULL GROUP BY g.id';
 
   Map<String, TagUsage> _parseUsage(List<QueryRow> rows) => {

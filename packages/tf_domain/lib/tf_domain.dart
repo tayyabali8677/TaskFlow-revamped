@@ -5,6 +5,7 @@
 /// impossible to couple to a widget.
 library tf_domain;
 
+export 'src/enums/project_status.dart';
 export 'src/enums/priority.dart';
 export 'src/enums/task_status.dart';
 export 'src/finance/ledger.dart';

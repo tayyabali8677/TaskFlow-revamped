@@ -50,8 +50,6 @@
     "derived.taskTags": 5,
     "gap.areas.description": 1,
     "gap.projects.icon": 3,
-    "gap.projects.status.completed": 1,
-    "gap.projects.status.paused": 1,
     "gap.recurringTasks.assignee": 3,
     "gap.recurringTasks.autoAdvance": 1,
     "gap.recurringTasks.category": 3,
@@ -157,13 +155,13 @@
       "derived": false,
       "contentHash": "e416e4fe3cef0c9fb548287a4eef60148b54314e805c679c0082da3f3805d501",
       "values": {
-        "archived": false,
         "areaId": "00000000-0000-4000-8000-000000000001",
         "colour": "#a855f7",
         "description": "Active project",
         "legacyUpdatedAtMillis": 1792067400000,
         "name": "Fixture Project Alpha",
-        "position": 0
+        "position": 0,
+        "status": "active"
       },
       "dependsOn": [
         "areas/00000000-0000-4000-8000-000000000001"
@@ -177,13 +175,13 @@
       "derived": false,
       "contentHash": "477fbd47c7fed47003068a86e4cdec15b83ada1945be7abcf9a58af879582a4c",
       "values": {
-        "archived": false,
         "areaId": "00000000-0000-4000-8000-000000000002",
         "colour": "#f87171",
         "description": null,
         "legacyUpdatedAtMillis": 1790841600000,
         "name": "Fixture Project Beta",
-        "position": 0
+        "position": 0,
+        "status": "paused"
       },
       "dependsOn": [
         "areas/00000000-0000-4000-8000-000000000002"
@@ -197,13 +195,13 @@
       "derived": false,
       "contentHash": "c047ce0c0f3dab5a11ede2109c65609f8d22d794543dc8ee42b13db40dc63500",
       "values": {
-        "archived": true,
         "areaId": null,
         "colour": "#fbbf24",
         "description": "No area",
         "legacyUpdatedAtMillis": 1790841600000,
         "name": "Fixture Project Gamma",
-        "position": 0
+        "position": 0,
+        "status": "completed"
       },
       "dependsOn": []
     },

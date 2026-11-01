@@ -196,25 +196,26 @@ final class AreaRepository {
     });
   }
 
-  /// What [delete] would tombstone with `unassignFirst: false`, for the
-  /// confirm dialog. With `unassignFirst: true` only the area row goes.
+  /// What [deleteCascading] would tombstone, for the confirm dialog. For the
+  /// safe path ([deleteKeepingProjects]) only the area row goes.
   Future<SubtreeCounts> deleteCounts(String id) =>
       _tombstones.subtreeCounts('areas', id);
 
-  /// Soft-deletes [id].
-  ///
-  /// Default (`unassignFirst: false`): cascades to the area's projects, their
-  /// tasks and so on, as the dependency graph in 04 requires. With
-  /// `unassignFirst: true` the projects are first detached
-  /// ([unassignProjects]) and only the area is tombstoned, in one
-  /// transaction; this is what the delete flow uses (D13).
-  Future<SubtreeCounts> delete(String id, {bool unassignFirst = false}) {
-    if (!unassignFirst) return _tombstones.softDelete('areas', id);
+  /// Deletes the area but keeps its projects (and their tasks): the projects
+  /// are detached ([unassignProjects]) and then the area is tombstoned, in one
+  /// transaction. **This is what screens use** (01 S-27, D13).
+  Future<SubtreeCounts> deleteKeepingProjects(String id) {
     return _db.transaction(() async {
       await unassignProjects(id);
       return _tombstones.softDelete('areas', id);
     });
   }
+
+  /// Soft-deletes the area and, per the dependency graph in 04, every project,
+  /// task and subtask beneath it. Destructive: not for screens, which should
+  /// call [deleteKeepingProjects]. Kept for completeness and sync-graph tests.
+  Future<SubtreeCounts> deleteCascading(String id) =>
+      _tombstones.softDelete('areas', id);
 }
 
 /// An area with its derived counts.

@@ -35,6 +35,60 @@ void main() {
       expect((await tags.find(other.id))!.name, 'later');
     });
 
+    test('Urdu, Arabic and Persian variants of one name clash', () async {
+      await tags.create(name: 'کتاب\u200C خانه'); // Persian kaf, ZWNJ
+      final other = await tags.create(name: 'other');
+      for (final name in [
+        'كتاب خانه', // Arabic kaf, plain space
+        'کتاب\u00A0خانه', // NBSP
+        'کتــاب خانه', // tatweel
+        '  کتاب   خانه ', // extra spaces
+      ]) {
+        await expectLater(
+            tags.rename(other.id, name), throwsA(isA<TagNameTaken>()),
+            reason: name);
+      }
+      await tags.create(name: 'پاکستان'); // yeh forms
+      for (final name in ['پاكستان', 'پاکستان\u064B']) {
+        await expectLater(
+            tags.rename(other.id, name), throwsA(isA<TagNameTaken>()),
+            reason: name);
+      }
+      await tags.create(name: 'علي');
+      await expectLater(
+          tags.rename(other.id, 'علی'), throwsA(isA<TagNameTaken>()));
+      await expectLater(
+          tags.rename(other.id, 'علىَ'), throwsA(isA<TagNameTaken>()));
+      await tags.create(name: 'مدرسہ');
+      await expectLater(
+          tags.rename(other.id, 'مدرسه'), throwsA(isA<TagNameTaken>()));
+      await tags.create(name: 'q١٢٣');
+      await expectLater(
+          tags.rename(other.id, 'Q۱۲۳'), throwsA(isA<TagNameTaken>()));
+      await expectLater(
+          tags.rename(other.id, 'q123'), throwsA(isA<TagNameTaken>()));
+    });
+
+    test('different words and distinct letters do not clash', () async {
+      await tags.create(name: 'کتاب');
+      await tags.create(name: 'کتب');
+      await tags.create(name: 'ڈاک'); // ڈ is not د
+      await tags.create(name: 'داک');
+      await tags.create(name: 'ٹ');
+      await tags.create(name: 'ت');
+      await tags.create(name: 'عالم');
+      await tags.create(name: 'اعلم');
+      await tags.create(name: 'work 1');
+      await tags.create(name: 'work 2');
+      await tags.create(name: 'ab c');
+      await tags.create(name: 'abc'); // a space is significant
+      expect(await tags.list(), hasLength(12));
+    });
+
+    test('a name of only invisible characters is blank', () async {
+      expect(() => tags.create(name: '\u200C\u200D'), throwsArgumentError);
+    });
+
     test('create also rejects a case-different duplicate', () async {
       await tags.create(name: 'Urgent');
       expect(() => tags.create(name: ' urgent'), throwsA(isA<TagNameTaken>()));
@@ -173,6 +227,13 @@ void main() {
       final usage = await tags.usageCounts();
       expect(usage[used]!.tasks, 1);
       expect(usage[unused]!.tasks, 0);
+    });
+
+    test('archived tasks are excluded, like project taskCounts', () async {
+      final t = (await tags.create(name: 't')).id;
+      await links.add(taskId: await insertTask(f), tagId: t);
+      await links.add(taskId: await insertTask(f, archived: true), tagId: t);
+      expect((await tags.usageCounts())[t]!.tasks, 1);
     });
 
     test('watchUsageCounts re-emits when a membership is soft deleted',

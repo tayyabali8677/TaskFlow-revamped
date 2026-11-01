@@ -31,27 +31,42 @@ final class ProjectRepository {
       throw ArgumentError.value(name, 'name', 'cannot be blank');
     }
 
-    final stamp = _sync.stamp();
-    final id = Uuid.v7().toString();
-    await _db.into(_db.projects).insert(
-          ProjectsCompanion.insert(
-            id: id,
-            hlc: stamp.hlcSql,
-            updatedAt: stamp.updatedAt,
-            lastDeviceId: stamp.deviceSql,
-            areaId: Value(areaId),
-            name: name,
-            description: Value(description),
-            colour: Value(colour),
-            icon: Value(icon),
-            status: Value(status.dbValue),
-            archived: Value(status == ProjectStatus.archived),
-            position: Value(position),
-            startDate: Value(startDate),
-            dueDate: Value(dueDate),
-          ),
-        );
-    return (await find(id))!;
+    return _db.transaction(() async {
+      await _requireLiveArea(areaId);
+      final stamp = _sync.stamp();
+      final id = Uuid.v7().toString();
+      await _db.into(_db.projects).insert(
+            ProjectsCompanion.insert(
+              id: id,
+              hlc: stamp.hlcSql,
+              updatedAt: stamp.updatedAt,
+              lastDeviceId: stamp.deviceSql,
+              areaId: Value(areaId),
+              name: name,
+              description: Value(description),
+              colour: Value(colour),
+              icon: Value(icon),
+              status: Value(status.dbValue),
+              archived: Value(status == ProjectStatus.archived),
+              position: Value(position),
+              startDate: Value(startDate),
+              dueDate: Value(dueDate),
+            ),
+          );
+      return (await find(id))!;
+    });
+  }
+
+  /// Throws [ArgumentError] unless [areaId] is null or a live area. Call
+  /// inside the same transaction as the write it guards.
+  Future<void> _requireLiveArea(String? areaId) async {
+    if (areaId == null) return;
+    final area = await (_db.select(_db.areas)
+          ..where((a) => a.id.equals(areaId) & a.deletedAt.isNull()))
+        .getSingleOrNull();
+    if (area == null) {
+      throw ArgumentError.value(areaId, 'areaId', 'is not a live area');
+    }
   }
 
   Future<ProjectRow?> find(String id) => (_db.select(_db.projects)
@@ -89,52 +104,56 @@ final class ProjectRepository {
       throw ArgumentError.value(name.value, 'name', 'cannot be blank');
     }
 
-    final existing = await find(id);
-    if (existing == null) {
-      throw StateError('Project $id does not exist or is deleted.');
-    }
-
-    // D12: `status` is the source of truth and `archived` its mirror. A caller
-    // may speak either dialect, but not contradict itself.
-    ProjectStatus? newStatus = status.present ? status.value : null;
-    if (archived.present) {
-      if (newStatus != null &&
-          (newStatus == ProjectStatus.archived) != archived.value) {
-        throw ArgumentError(
-            'status ${newStatus.dbValue} contradicts archived: ${archived.value}');
+    return _db.transaction(() async {
+      if (areaId.present) await _requireLiveArea(areaId.value);
+      final existing = await find(id);
+      if (existing == null) {
+        throw StateError('Project $id does not exist or is deleted.');
       }
-      if (newStatus == null) {
-        final current = existing.projectStatus;
-        if (archived.value && current != ProjectStatus.archived) {
-          newStatus = ProjectStatus.archived;
-        } else if (!archived.value && current == ProjectStatus.archived) {
-          newStatus = ProjectStatus.active;
+
+      // D12: `status` is the source of truth and `archived` its mirror. A caller
+      // may speak either dialect, but not contradict itself.
+      ProjectStatus? newStatus = status.present ? status.value : null;
+      if (archived.present) {
+        if (newStatus != null &&
+            (newStatus == ProjectStatus.archived) != archived.value) {
+          throw ArgumentError(
+              'status ${newStatus.dbValue} contradicts archived: ${archived.value}');
+        }
+        if (newStatus == null) {
+          final current = existing.projectStatus;
+          if (archived.value && current != ProjectStatus.archived) {
+            newStatus = ProjectStatus.archived;
+          } else if (!archived.value && current == ProjectStatus.archived) {
+            newStatus = ProjectStatus.active;
+          }
         }
       }
-    }
 
-    final stamp = _sync.stamp();
-    await (_db.update(_db.projects)..where((p) => p.id.equals(id))).write(
-      ProjectsCompanion(
-        hlc: Value(stamp.hlcSql),
-        updatedAt: Value(stamp.updatedAt),
-        lastDeviceId: Value(stamp.deviceSql),
-        areaId: areaId,
-        name: name,
-        description: description,
-        colour: colour,
-        icon: icon,
-        status:
-            newStatus == null ? const Value.absent() : Value(newStatus.dbValue),
-        position: position,
-        archived: newStatus == null
-            ? const Value.absent()
-            : Value(newStatus == ProjectStatus.archived),
-        startDate: startDate,
-        dueDate: dueDate,
-      ),
-    );
-    return (await find(id))!;
+      final stamp = _sync.stamp();
+      await (_db.update(_db.projects)..where((p) => p.id.equals(id))).write(
+        ProjectsCompanion(
+          hlc: Value(stamp.hlcSql),
+          updatedAt: Value(stamp.updatedAt),
+          lastDeviceId: Value(stamp.deviceSql),
+          areaId: areaId,
+          name: name,
+          description: description,
+          colour: colour,
+          icon: icon,
+          status: newStatus == null
+              ? const Value.absent()
+              : Value(newStatus.dbValue),
+          position: position,
+          archived: newStatus == null
+              ? const Value.absent()
+              : Value(newStatus == ProjectStatus.archived),
+          startDate: startDate,
+          dueDate: dueDate,
+        ),
+      );
+      return (await find(id))!;
+    });
   }
 
   /// Sets only the lifecycle status (and the mirrored `archived` flag).
@@ -145,14 +164,7 @@ final class ProjectRepository {
   /// Throws [ArgumentError] if the target area is not live.
   Future<ProjectRow> moveToArea(String id, String? areaId) {
     return _db.transaction(() async {
-      if (areaId != null) {
-        final area = await (_db.select(_db.areas)
-              ..where((a) => a.id.equals(areaId) & a.deletedAt.isNull()))
-            .getSingleOrNull();
-        if (area == null) {
-          throw ArgumentError.value(areaId, 'areaId', 'is not a live area');
-        }
-      }
+      await _requireLiveArea(areaId);
       final maxPos = _db.projects.position.max();
       final last = await (_db.selectOnly(_db.projects)
             ..addColumns([maxPos])
@@ -268,24 +280,6 @@ final class ProjectRepository {
   /// Soft-deletes [id] and its tasks, all the way down.
   Future<SubtreeCounts> delete(String id) =>
       _tombstones.softDelete('projects', id);
-}
-
-/// Project lifecycle (D12). The `archived` column mirrors `archived` here.
-enum ProjectStatus {
-  active('active'),
-  paused('paused'),
-  completed('completed'),
-  archived('archived');
-
-  const ProjectStatus(this.dbValue);
-
-  final String dbValue;
-
-  static ProjectStatus fromDb(String value) => values.firstWhere(
-        (s) => s.dbValue == value,
-        orElse: () =>
-            throw ArgumentError.value(value, 'value', 'unknown project status'),
-      );
 }
 
 extension ProjectRowStatus on ProjectRow {

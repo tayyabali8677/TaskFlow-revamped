@@ -248,5 +248,5 @@ Open items found while building T22:
 
 | Task | Plan said | Done instead | Why |
 |---|---|---|---|
-| T03 | D13: repository `delete` cascades "only when the caller passes `unassignFirst: false`" (implies unassign is the default) | `AreaRepository.delete(id, {unassignFirst = false})`: default stays the cascading delete (existing behaviour and tests); the UX layer must pass `unassignFirst: true` (or call `unassignProjects` first) | The assignment text says the repository delete cascades per 04 and the UX offers "move projects out first". Changing the default would silently alter existing callers. |
+| T03 | D13: repository `delete` cascades "only when the caller passes `unassignFirst: false`" | `AreaRepository.deleteCascading(id)` (destructive, not for screens) and `deleteKeepingProjects(id)` (unassign then tombstone, one transaction; what screens use). No bare `delete`. | Audit: make the safe path the obvious one. |
 | T03 | Files only in the five repositories | Added non-exported `membership_rows.dart` and new test files instead of editing the barrel | Single id-derivation point; the barrel needed no new exports. |

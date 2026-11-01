@@ -250,6 +250,37 @@ void main() {
           'Edited in TaskFlow');
     });
 
+    test('every legacy project status lands in status, archived mirrors it',
+        () async {
+      final json = await rich();
+      const p1 = '00000000-0000-4000-8000-000000000011';
+      for (final st in ProjectStatus.values) {
+        byId(json, 'projects', p1)['status'] = st.dbValue;
+        await importRich(env, json);
+        expect(await env.value<String>('projects', p1, 'status'), st.dbValue);
+        expect(await env.value<int>('projects', p1, 'archived'),
+            st == ProjectStatus.archived ? 1 : 0,
+            reason: st.dbValue);
+      }
+    });
+
+    test('a project status changed in TaskFlow survives a re-import', () async {
+      final json = await rich();
+      const p1 = '00000000-0000-4000-8000-000000000011';
+      await importRich(env, json);
+      final projects = ProjectRepository(
+        env.db,
+        env.sync,
+        TombstoneService(env.db, env.sync),
+      );
+      await projects.setStatus(p1, ProjectStatus.paused);
+
+      byId(json, 'projects', p1)['status'] = 'completed';
+      await importRich(env, json);
+
+      expect(await env.value<String>('projects', p1, 'status'), 'paused');
+    });
+
     test('a record removed from the source is reported and kept', () async {
       final json = await rich();
       await importRich(env, json);
