@@ -3,6 +3,8 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../support/harness.dart';
+
 Widget _wrap(Widget child) => MaterialApp(
       theme: TfTheme.light(),
       home: Scaffold(body: Center(child: child)),
@@ -94,16 +96,195 @@ void main() {
     });
   });
 
+  group('TfButton states', () {
+    for (final entry in tfBrightnesses.entries) {
+      group(entry.key, () {
+        Color? fillOf(WidgetTester tester) {
+          final container = tester.widget<AnimatedContainer>(
+            find.descendant(
+              of: find.byType(TfButton),
+              matching: find.byType(AnimatedContainer),
+            ),
+          );
+          return (container.decoration! as BoxDecoration).color;
+        }
+
+        testWidgets('hover and pressed change the fill', (tester) async {
+          final colors = entry.value == Brightness.dark
+              ? TfColorSet.dark
+              : TfColorSet.light;
+          await tester.pumpWidget(tfHarness(
+            TfButton.primary(label: 'Go', onPressed: () {}),
+            brightness: entry.value,
+          ));
+          expect(fillOf(tester), colors.primary);
+          final gesture = await hover(tester, find.byType(TfButton));
+          await tester.pumpAndSettle();
+          expect(fillOf(tester), colors.primary.withValues(alpha: 0.92));
+          await gesture.down(tester.getCenter(find.byType(TfButton)));
+          await tester.pumpAndSettle();
+          expect(fillOf(tester), colors.primary.withValues(alpha: 0.85));
+          await gesture.up();
+        });
+
+        testWidgets('focus draws the ring', (tester) async {
+          await tester.pumpWidget(tfHarness(
+            TfButton.secondary(label: 'Go', onPressed: () {}),
+            brightness: entry.value,
+          ));
+          tester
+              .state<TfButtonState>(find.byType(TfButton))
+              .focusNode
+              .requestFocus();
+          await tester.pumpAndSettle();
+          final container = tester.widget<AnimatedContainer>(
+            find.descendant(
+              of: find.byType(TfButton),
+              matching: find.byType(AnimatedContainer),
+            ),
+          );
+          final shadows = (container.decoration! as BoxDecoration).boxShadow;
+          expect(shadows, isNotNull);
+          expect(shadows!.single.spreadRadius, TfFocusRing.width);
+        });
+      });
+    }
+
+    testWidgets('disabled button does not fire on Enter', (tester) async {
+      await tester.pumpWidget(tfHarness(
+        const TfButton.primary(label: 'Go', onPressed: null),
+      ));
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      // Nothing to assert beyond not throwing; disabled is not focusable.
+      final state = tester.state<TfButtonState>(find.byType(TfButton));
+      expect(state.focusNode.hasFocus, isFalse);
+    });
+
+    testWidgets('disabledReason is a tooltip and a semantics hint',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(tfHarness(
+        const TfButton.primary(
+          label: 'Save',
+          onPressed: null,
+          disabledReason: 'Fill in a title first',
+        ),
+      ));
+      expect(
+        tester.getSemantics(find.byType(TfButton)),
+        matchesSemantics(
+          isButton: true,
+          hasEnabledState: true,
+          label: 'Save',
+          hint: 'Fill in a title first',
+          tooltip: 'Fill in a title first',
+        ),
+      );
+      await hover(tester, find.byType(TfButton));
+      await tester.pump();
+      expect(find.text('Fill in a title first'), findsOneWidget);
+      handle.dispose();
+    });
+  });
+
   group('TfIconButton', () {
-    testWidgets('is a square Android touch-target size', (tester) async {
+    testWidgets('is a 48px square on Android', (tester) async {
       await tester.pumpWidget(_wrap(
         TfIconButton(
           icon: TfIcons.destination[TfDestination.today]!,
+          semanticLabel: 'Today',
           onPressed: () {},
         ),
       ));
       final size = tester.getSize(find.byType(TfIconButton));
       expect(size, const Size(TfTouchTarget.android, TfTouchTarget.android));
+    });
+
+    testWidgets('is 40px on desktop, 32px compact, 48px compact on Android',
+        (tester) async {
+      Future<double> side(TfDensity d, TargetPlatform p) async {
+        await tester.pumpWidget(tfHarness(
+          TfIconButton(
+            icon: Icons.add,
+            semanticLabel: 'Add',
+            onPressed: () {},
+          ),
+          density: d,
+          platform: p,
+        ));
+        await tester.pumpAndSettle();
+        return tester.getSize(find.byType(TfIconButton)).width;
+      }
+
+      expect(await side(TfDensity.comfortable, TargetPlatform.windows), 40);
+      expect(await side(TfDensity.compact, TargetPlatform.windows), 32);
+      expect(await side(TfDensity.compact, TargetPlatform.android), 48);
+    });
+
+    testWidgets('exposes its semantic label and activates with Space',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      var presses = 0;
+      await tester.pumpWidget(tfHarness(
+        TfIconButton(
+          icon: Icons.add,
+          semanticLabel: 'Add task',
+          onPressed: () => presses++,
+        ),
+      ));
+      expect(
+        tester.getSemantics(find.byType(TfIconButton)),
+        matchesSemantics(
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          isFocusable: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+          label: 'Add task',
+        ),
+      );
+      // Tab to focus, then Space.
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(presses, 1);
+      handle.dispose();
+    });
+
+    testWidgets('tooltip appears on hover when provided', (tester) async {
+      await tester.pumpWidget(tfHarness(
+        TfIconButton(
+          icon: Icons.add,
+          semanticLabel: 'Add task',
+          tooltip: 'Add task',
+          onPressed: () {},
+        ),
+      ));
+      await hover(tester, find.byType(TfIconButton));
+      await tester.pump();
+      expect(find.text('Add task'), findsOneWidget);
+    });
+
+    testWidgets('shows a focus ring when focused', (tester) async {
+      await tester.pumpWidget(tfHarness(
+        TfIconButton(
+          icon: Icons.add,
+          semanticLabel: 'Add task',
+          onPressed: () {},
+        ),
+      ));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      final container = tester.widget<AnimatedContainer>(
+        find.descendant(
+          of: find.byType(TfIconButton),
+          matching: find.byType(AnimatedContainer),
+        ),
+      );
+      expect((container.decoration! as BoxDecoration).boxShadow, isNotNull);
     });
   });
 }

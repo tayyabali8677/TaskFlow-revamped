@@ -11,3 +11,6 @@ export 'src/tokens/metrics.dart';
 export 'src/tokens/motion.dart';
 export 'src/theme/theme.dart';
 export 'src/components/button.dart';
+export 'src/components/tooltip.dart';
+export 'src/foundation/density_scope.dart';
+export 'src/foundation/interactive.dart';
