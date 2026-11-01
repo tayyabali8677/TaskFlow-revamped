@@ -60,6 +60,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navExpandSidebar => 'Expand sidebar';
 
   @override
+  String navInboxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks in Inbox',
+      one: '$count task in Inbox',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get navMoreSheetTitle => 'More destinations';
 
   @override
@@ -285,6 +296,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonClose => 'Close';
 
   @override
+  String get commonUnsavedTitle => 'Discard your changes?';
+
+  @override
+  String get commonUnsavedMessage =>
+      'You have unsaved changes. If you leave now they are lost.';
+
+  @override
+  String get commonUnsavedDiscard => 'Discard';
+
+  @override
+  String get commonUnsavedKeepEditing => 'Keep editing';
+
+  @override
+  String get commonUnsavedSave => 'Save';
+
+  @override
   String get commonLoading => 'Loading';
 
   @override
@@ -310,7 +337,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorGoBack => 'Go back';
 
   @override
+  String get errorWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
   String get undoAction => 'Undo';
+
+  @override
+  String get undoDone => 'Undone.';
 
   @override
   String get undoChanged =>

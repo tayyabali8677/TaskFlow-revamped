@@ -25,6 +25,8 @@
   "navCollapseSidebar": "Collapse sidebar",
   "navExpandSidebar": "Expand sidebar",
   "@navCollapseSidebar": {"description": "Tooltip and accessible name of the desktop sidebar toggle while the sidebar is expanded."},
+  "navInboxCount": "{count, plural, one{{count} task in Inbox} other{{count} tasks in Inbox}}",
+  "@navInboxCount": {"description": "Accessible name of the quiet count beside Inbox in the sidebar.", "placeholders": {"count": {"type": "int"}}},
   "navMoreSheetTitle": "More destinations",
 
   "shellSearchHint": "Search tasks, notes, projects",
@@ -123,6 +125,11 @@
   },
 
   "commonClose": "Close",
+  "commonUnsavedTitle": "Discard your changes?",
+  "commonUnsavedMessage": "You have unsaved changes. If you leave now they are lost.",
+  "commonUnsavedDiscard": "Discard",
+  "commonUnsavedKeepEditing": "Keep editing",
+  "commonUnsavedSave": "Save",
   "commonLoading": "Loading",
   "@commonLoading": {"description": "Accessible name of a skeleton placeholder while data loads."},
   "commonDismiss": "Dismiss",
@@ -136,7 +143,11 @@
   "errorRetrying": "Trying again",
   "errorGoBack": "Go back",
 
+  "errorWriteFailed": "That change could not be saved. It was put back.",
+  "@errorWriteFailed": {"description": "Error toast after an optimistic edit failed and the screen reverted it."},
+
   "undoAction": "Undo",
+  "undoDone": "Undone.",
   "undoChanged": "That item was changed since, so the undo was skipped.",
   "undoExpired": "It is too late to undo that.",
   "undoFailed": "That change could not be undone.",

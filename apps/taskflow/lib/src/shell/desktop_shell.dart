@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../features/capture/capture_launcher.dart';
+import '../features/inbox/inbox_providers.dart';
 import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
 
@@ -48,28 +49,9 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
   /// Tab on a page with nothing focusable would otherwise stay in the page's
   /// empty route scope and never reach the sidebar: send it to the sidebar's
   /// Tab stop instead. Pages with controls keep Flutter's own traversal.
-  ///
-  /// Also the app-wide shortcuts that open the two overlays: Ctrl+K (Cmd+K on
-  /// macOS) for the command palette and Ctrl+N for quick capture. They are
-  /// in-app only (decision D5: no OS-global hotkey) and do nothing while a
-  /// modal is already open.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final keyboard = HardwareKeyboard.instance;
-    final command = keyboard.isControlPressed || keyboard.isMetaPressed;
-    if (command && !keyboard.isShiftPressed && !keyboard.isAltPressed) {
-      final key = event.logicalKey;
-      if (key == LogicalKeyboardKey.keyK || key == LogicalKeyboardKey.keyN) {
-        if (!tfModalIsOpen(context)) {
-          if (key == LogicalKeyboardKey.keyK) {
-            _openPalette();
-          } else {
-            _openCapture();
-          }
-        }
-        return KeyEventResult.handled;
-      }
-    }
     if (event.logicalKey != LogicalKeyboardKey.tab || keyboard.isShiftPressed) {
       return KeyEventResult.ignored;
     }
@@ -135,7 +117,7 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
   }
 }
 
-class _Sidebar extends StatelessWidget {
+class _Sidebar extends ConsumerWidget {
   const _Sidebar({
     required this.roving,
     required this.expanded,
@@ -155,9 +137,13 @@ class _Sidebar extends StatelessWidget {
   static final int _count = TfDestination.values.length;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    // Watching the count keeps the always-mounted counts stream alive for as
+    // long as the sidebar is on screen. Null (not yet loaded) shows nothing,
+    // never a false zero.
+    final inboxCount = ref.watch(inboxCountProvider);
     // Rows are 32px, 40px when text is enlarged so the label still fits.
     final enlarged = MediaQuery.textScalerOf(context).scale(14) > 20;
     final density = enlarged ? TfDensity.comfortable : TfDensity.compact;
@@ -226,7 +212,13 @@ class _Sidebar extends StatelessWidget {
                           if (i > 0) const SizedBox(height: TfSpacing.s1),
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: _item(context, i, destination, tabStop),
+                            child: _item(
+                              context,
+                              i,
+                              destination,
+                              tabStop,
+                              inboxCount,
+                            ),
                           ),
                         ],
                       ],
@@ -276,8 +268,13 @@ class _Sidebar extends StatelessWidget {
     int index,
     TfDestination destination,
     int tabStop,
+    int? inboxCount,
   ) {
+    final count = destination == TfDestination.inbox ? inboxCount : null;
     return TfNavItem.sidebar(
+      count: count,
+      countSemanticLabel:
+          count == null ? null : context.l10n.navInboxCount(count),
       key: ValueKey('nav-${destination.name}'),
       icon: TfNavDestinationIcon.iconOf(destination),
       label: destinationLabel(context, destination),

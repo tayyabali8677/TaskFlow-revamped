@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import 'core/shortcuts/app_shortcuts.dart';
 import 'di/platform.dart';
 import 'l10n/l10n.dart';
 import 'features/settings/data_backup/auto_backup_lifecycle.dart';
@@ -31,9 +32,11 @@ class TaskFlowApp extends ConsumerWidget {
       builder: (context, child) => AutoBackupLifecycle(
         child: NotificationActivationListener(
           router: router,
-          child: TfOverlayScope(
-            toastBottomInset: android ? androidToastBottomInset : 0,
-            child: child ?? const SizedBox.shrink(),
+          child: AppShortcuts(
+            child: TfOverlayScope(
+              toastBottomInset: android ? androidToastBottomInset : 0,
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         ),
       ),

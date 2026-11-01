@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/core/errors/error_reporter.dart';
 import 'package:taskflow/src/core/undo/undo_service.dart';
-import 'package:taskflow/src/di/providers.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../support/overlay_helpers.dart';

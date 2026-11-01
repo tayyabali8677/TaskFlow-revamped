@@ -196,6 +196,12 @@ abstract class AppLocalizations {
   /// **'Expand sidebar'**
   String get navExpandSidebar;
 
+  /// Accessible name of the quiet count beside Inbox in the sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task in Inbox} other{{count} tasks in Inbox}}'**
+  String navInboxCount(int count);
+
   /// No description provided for @navMoreSheetTitle.
   ///
   /// In en, this message translates to:
@@ -562,6 +568,36 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get commonClose;
 
+  /// No description provided for @commonUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get commonUnsavedTitle;
+
+  /// No description provided for @commonUnsavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. If you leave now they are lost.'**
+  String get commonUnsavedMessage;
+
+  /// No description provided for @commonUnsavedDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get commonUnsavedDiscard;
+
+  /// No description provided for @commonUnsavedKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get commonUnsavedKeepEditing;
+
+  /// No description provided for @commonUnsavedSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonUnsavedSave;
+
   /// Accessible name of a skeleton placeholder while data loads.
   ///
   /// In en, this message translates to:
@@ -610,11 +646,23 @@ abstract class AppLocalizations {
   /// **'Go back'**
   String get errorGoBack;
 
+  /// Error toast after an optimistic edit failed and the screen reverted it.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get errorWriteFailed;
+
   /// No description provided for @undoAction.
   ///
   /// In en, this message translates to:
   /// **'Undo'**
   String get undoAction;
+
+  /// No description provided for @undoDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone.'**
+  String get undoDone;
 
   /// No description provided for @undoChanged.
   ///

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -175,9 +176,17 @@ GoRouter buildAppRouter({
   );
 }
 
+/// The root navigator's key. Overlays opened from outside the widget tree
+/// below the router (app-wide shortcuts) reach the navigator through it.
+final appNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(
+  (ref) => GlobalKey<NavigatorState>(debugLabel: 'root'),
+);
+
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
-  final router = buildAppRouter();
+  final router = buildAppRouter(
+    navigatorKey: ref.watch(appNavigatorKeyProvider),
+  );
   ref.onDispose(router.dispose);
   return router;
 }

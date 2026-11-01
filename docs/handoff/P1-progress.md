@@ -125,3 +125,13 @@ Next / for later tasks:
 - The desktop search field is a launcher and not a Tab stop; Ctrl+K is the keyboard route. T22 may make it a real focus stop (the `shiftTabIntoSidebar` test helper then needs one more Shift+Tab).
 - Remaining hard-coded user text: the Android notification channel name and description (`android_notification_scheduler.dart`, marked `l10n-ignore`); T20 localises them.
 - Half-finished: nothing.
+
+### T08 audit follow-up (done)
+
+- `ErrorReporter` keeps only `errorType` + (debug only) a truncated message, never the exception or stack; release console shows area + type. `recent` must never be exported as-is.
+- Android notification channel text is localised: `NotificationScheduler.initialize({required NotificationStrings strings})`, built from `AppLocalizations` in `NotificationActivationListener`. The `l10n-ignore` is gone.
+- Detail routes: `core/routes/route_ids.dart` (`isUuid`, `validRouteId`) and `UnavailableRouteState`; task and project detail show it for malformed, unknown or tombstoned ids (tests for each).
+- `UndoService`: `validity` (default 10 min, `validFor` per entry), results `refused` / `expired`, `UndoGuard.ifUnchanged` / `sameHlc` / `all`, `showUndoResult`. Toast Undo is keyboard-reachable (F6 then Enter, tested).
+- Shared pieces in `lib/src/core/`: `selection/selection_controller.dart` (Shift range, select-all-visible, invert, prune, clears on path change, `SelectionRegistry` for Escape), `view_state_store/view_state_store.dart` (over `PreferenceStore`, debounced), `forms/unsaved_guard.dart` (`UnsavedGuard`, wraps `TfUnsavedGuard`), `shortcuts/app_shortcuts.dart` (Ctrl/Cmd+K, Ctrl/Cmd+N, Ctrl/Cmd+Z, Escape; a `Focus` above the navigator that autofocuses, so it works from cold start; moved out of `DesktopShell`), `feedback/write_failed.dart` (`runWrite`: revert callback, localised toast, report).
+- Desktop sidebar: quiet Inbox count from `inboxCountProvider` (keeps the counts stream alive). It uses `TfCount` (muted text) on the navy rail: check contrast on a real screen; tf_ui documents that a count is "not supported on navy".
+- `pumpApp(useApp: true)` mounts the real `TaskFlowApp` (used by `test/app_test.dart`).

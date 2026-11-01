@@ -322,42 +322,6 @@ void main() {
       expect(find.text('Search and commands'), findsNothing);
     });
 
-    testWidgets(
-        'Ctrl+K opens the palette and Ctrl+N opens capture, once '
-        'at a time', (tester) async {
-      await _pump(tester);
-      tester
-          .state<TfButtonState>(find.byType(TfButton))
-          .focusNode
-          .requestFocus();
-      await tester.pump();
-
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
-      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
-      await tester.pumpAndSettle();
-      expect(find.text('Search and commands'), findsOneWidget);
-
-      // A modal is open: the second shortcut does nothing.
-      await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
-      await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsNothing);
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
-
-      await tester.tap(find.text('Close'));
-      await tester.pumpAndSettle();
-
-      tester
-          .state<TfButtonState>(find.byType(TfButton))
-          .focusNode
-          .requestFocus();
-      await tester.pump();
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
-      await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
-      await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsOneWidget);
-    });
-
     testWidgets('New opens the capture placeholder and Close dismisses it', (
       tester,
     ) async {

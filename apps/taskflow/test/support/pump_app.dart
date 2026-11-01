@@ -16,9 +16,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:taskflow/src/app.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
+import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
+import 'package:taskflow/src/notifications/notification_providers.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
@@ -102,6 +105,9 @@ class AppHarness {
 ///   provider runs off the clock and the test must advance time itself.
 /// * [clock] replaces the fixed clock with a function the test can move, and
 ///   implies [realToday]; writes are still stamped at [now].
+/// * [useApp] mounts the real `TaskFlowApp` (router, overlay scope, app-wide
+///   shortcuts, toast inset) instead of a bare `MaterialApp`; pass neither
+///   [home] nor [router] then.
 /// * [platform] sets `platformKindProvider` and the theme platform together.
 /// * [overrides] are added last, so they win.
 Future<AppHarness> pumpApp(
@@ -120,10 +126,13 @@ Future<AppHarness> pumpApp(
   double textScale = 1,
   Brightness brightness = Brightness.light,
   bool overlayScope = true,
+  bool useApp = false,
 }) async {
   assert(
-    (home == null) != (router == null),
-    'pass exactly one of home and router',
+    useApp
+        ? home == null && router == null
+        : (home == null) != (router == null),
+    'pass exactly one of home and router, or useApp: true with neither',
   );
   // Tests open several in-memory databases in one process on purpose.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -141,6 +150,10 @@ Future<AppHarness> pumpApp(
     overrides: [
       databaseProvider.overrideWith((ref) async => database),
       platformKindProvider.overrideWithValue(platform),
+      // The real plugin needs a device; reminders are exercised with the fake.
+      notificationSchedulerProvider.overrideWithValue(
+        FakeNotificationScheduler(now: wallClock),
+      ),
       clockProvider.overrideWithValue(clock ?? () => wallClock),
       if (!realToday && clock == null)
         todayProvider.overrideWithValue(
@@ -188,25 +201,29 @@ Future<AppHarness> pumpApp(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: router != null
-          ? MaterialApp.router(
-              routerConfig: router,
-              theme: theme,
-              darkTheme: darkTheme,
-              themeMode: ThemeMode.system,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              builder: scoped,
-            )
-          : MaterialApp(
-              theme: theme,
-              darkTheme: darkTheme,
-              themeMode: ThemeMode.system,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              builder: scoped,
-              home: home is Scaffold ? home : Scaffold(body: home),
-            ),
+      child: useApp
+          ? const TaskFlowApp()
+          : router != null
+              ? MaterialApp.router(
+                  routerConfig: router,
+                  theme: theme,
+                  darkTheme: darkTheme,
+                  themeMode: ThemeMode.system,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  builder: scoped,
+                )
+              : MaterialApp(
+                  theme: theme,
+                  darkTheme: darkTheme,
+                  themeMode: ThemeMode.system,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  builder: scoped,
+                  home: home is Scaffold ? home : Scaffold(body: home),
+                ),
     ),
   );
   await harness.settle();

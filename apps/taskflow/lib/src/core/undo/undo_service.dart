@@ -266,26 +266,40 @@ UndoEntry? showUndoToast(
       onAction: () {
         unawaited(() async {
           final result = await service.undo(entry);
-          final message = switch (result) {
-            UndoResult.failed => l10n.undoFailed,
-            UndoResult.refused => l10n.undoChanged,
-            UndoResult.expired => l10n.undoExpired,
-            UndoResult.done || UndoResult.gone => null,
-          };
-          if (message != null) {
-            scope.showToast(
-              TfToastData(
-                message: message,
-                dismissLabel: l10n.commonDismiss,
-                kind: result == UndoResult.failed
-                    ? TfToastKind.error
-                    : TfToastKind.warning,
-              ),
-            );
-          }
+          showUndoResult(scope, l10n, result);
         }());
       },
     ),
   );
   return entry;
+}
+
+/// Tells the user how an undo ended: nothing for [UndoResult.done] when the
+/// toast's own button was pressed (the change is its own feedback), and a
+/// message for every other outcome.
+void showUndoResult(
+  TfOverlayController scope,
+  AppLocalizations l10n,
+  UndoResult result, {
+  bool confirmDone = false,
+}) {
+  final message = switch (result) {
+    UndoResult.failed => l10n.undoFailed,
+    UndoResult.refused => l10n.undoChanged,
+    UndoResult.expired => l10n.undoExpired,
+    UndoResult.done => confirmDone ? l10n.undoDone : null,
+    UndoResult.gone => null,
+  };
+  if (message == null) return;
+  scope.showToast(
+    TfToastData(
+      message: message,
+      dismissLabel: l10n.commonDismiss,
+      kind: switch (result) {
+        UndoResult.failed => TfToastKind.error,
+        UndoResult.done => TfToastKind.success,
+        _ => TfToastKind.warning,
+      },
+    ),
+  );
 }
