@@ -555,6 +555,7 @@ class _Row extends ConsumerWidget {
               SizedBox(
                 width:
                     touch ? TfTouchTarget.android : TfTouchTarget.desktop + 8,
+                height: touch ? TfTouchTarget.android : TfTouchTarget.desktop,
                 child: Center(
                   child: TfCheckbox(
                     value: selected,

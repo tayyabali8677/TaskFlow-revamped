@@ -107,23 +107,27 @@ class BulkBar extends StatelessWidget {
                     children: [
                       for (final b in primary)
                         Builder(
-                          builder: (ctx) => b.destructive
-                              ? TfButton.tertiary(
-                                  label: b.label,
-                                  onPressed: () => b.run(ctx),
-                                )
-                              : TfButton.secondary(
-                                  label: b.label,
-                                  onPressed: () => b.run(ctx),
-                                ),
+                          builder: (ctx) => IntrinsicWidth(
+                            child: b.destructive
+                                ? TfButton.tertiary(
+                                    label: b.label,
+                                    onPressed: () => b.run(ctx),
+                                  )
+                                : TfButton.secondary(
+                                    label: b.label,
+                                    onPressed: () => b.run(ctx),
+                                  ),
+                          ),
                         ),
                       Builder(
-                        builder: (ctx) => TfButton.tertiary(
-                          label: l10n.tasklistSelectMenu,
-                          onPressed: () => showTfMenu(
-                            ctx,
-                            semanticLabel: l10n.tasklistSelectMenu,
-                            entries: selectEntries,
+                        builder: (ctx) => IntrinsicWidth(
+                          child: TfButton.tertiary(
+                            label: l10n.tasklistSelectMenu,
+                            onPressed: () => showTfMenu(
+                              ctx,
+                              semanticLabel: l10n.tasklistSelectMenu,
+                              entries: selectEntries,
+                            ),
                           ),
                         ),
                       ),

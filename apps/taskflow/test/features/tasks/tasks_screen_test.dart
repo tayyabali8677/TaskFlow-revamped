@@ -120,8 +120,7 @@ void main() {
       });
     }
 
-    tw('All shows every open task, never a completed one',
-        (tester) async {
+    tw('All shows every open task, never a completed one', (tester) async {
       await open(tester);
       await tab(tester, 'All');
       expect(find.text('Send invoice'), findsOneWidget);
@@ -130,8 +129,7 @@ void main() {
     });
   });
 
-  tw('a write from elsewhere shows up without a refresh',
-      (tester) async {
+  tw('a write from elsewhere shows up without a refresh', (tester) async {
     final app = await open(tester);
     expect(find.text('Brand new'), findsNothing);
     await app.write(
@@ -184,8 +182,7 @@ void main() {
   });
 
   group('complete and undo', () {
-    tw('completing removes the task and Undo brings it back',
-        (tester) async {
+    tw('completing removes the task and Undo brings it back', (tester) async {
       final app = await open(tester);
       await tester.tap(find.bySemanticsLabel('Complete Send invoice'));
       await app.settle();
@@ -206,8 +203,7 @@ void main() {
   });
 
   group('delete', () {
-    tw('confirms with real counts, deletes, and Undo restores',
-        (tester) async {
+    tw('confirms with real counts, deletes, and Undo restores', (tester) async {
       final app = await open(tester, seed: (s) async {
         final t = await s.task('Has parts', dueInDays: 0);
         await s.subtask(t, 'one');
@@ -342,8 +338,7 @@ void main() {
     ]) {
       for (final dark in [false, true]) {
         for (final scale in [1.0, 2.0]) {
-          tw('$label ${dark ? 'dark' : 'light'} x$scale',
-              (tester) async {
+          tw('$label ${dark ? 'dark' : 'light'} x$scale', (tester) async {
             await open(
               tester,
               size: size,

@@ -140,12 +140,14 @@ class _TaskFiltersBarState extends ConsumerState<TaskFiltersBar> {
 
     Widget menuButton(String label, List<TfMenuEntry> entries, String sem) =>
         Builder(
-          builder: (ctx) => TfButton.tertiary(
-            label: label,
-            onPressed: () => showTfMenu(
-              ctx,
-              entries: entries,
-              semanticLabel: sem,
+          builder: (ctx) => IntrinsicWidth(
+            child: TfButton.tertiary(
+              label: label,
+              onPressed: () => showTfMenu(
+                ctx,
+                entries: entries,
+                semanticLabel: sem,
+              ),
             ),
           ),
         );
@@ -242,10 +244,12 @@ class _TaskFiltersBarState extends ConsumerState<TaskFiltersBar> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               ...active,
-              TfButton.tertiary(
-                label: l10n.tasklistFilterClearAll,
-                onPressed: () =>
-                    ref.read(taskListFiltersProvider.notifier).clear(),
+              IntrinsicWidth(
+                child: TfButton.tertiary(
+                  label: l10n.tasklistFilterClearAll,
+                  onPressed: () =>
+                      ref.read(taskListFiltersProvider.notifier).clear(),
+                ),
               ),
             ],
           ),
