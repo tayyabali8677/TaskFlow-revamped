@@ -251,8 +251,9 @@ final class TaskFormValues {
           : identical(dueTimeMinute, _keep)
               ? this.dueTimeMinute
               : dueTimeMinute as int?,
-      startDate:
-          identical(startDate, _keep) ? this.startDate : startDate as LocalDate?,
+      startDate: identical(startDate, _keep)
+          ? this.startDate
+          : startDate as LocalDate?,
       estimateMinutes: identical(estimateMinutes, _keep)
           ? this.estimateMinutes
           : estimateMinutes as int?,
@@ -302,8 +303,7 @@ final class TaskFormValues {
         dueDate: dueDate,
         startDate: startDate,
         dueTimeMinute: dueDate == null ? null : dueTimeMinute,
-        estimateMinutes:
-            (estimateMinutes ?? 0) <= 0 ? null : estimateMinutes,
+        estimateMinutes: (estimateMinutes ?? 0) <= 0 ? null : estimateMinutes,
         isSomeday: isSomeday,
         isPinned: isPinned,
         tagIds: tagIds,

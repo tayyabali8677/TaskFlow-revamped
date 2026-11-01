@@ -50,6 +50,7 @@ const _prefixes = <String>{
   'reminders',
   'search',
   'tags',
+  'task', // task form (taskForm...)
   'tasks',
 };
 

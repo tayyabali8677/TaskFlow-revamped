@@ -553,6 +553,58 @@ final class ReminderRepositoryProvider extends $FunctionalProvider<
 String _$reminderRepositoryHash() =>
     r'a6b6130c54c682a3a0b886bc826262b466efdf77';
 
+/// The task form's atomic save (task, subtasks, tags, reminders in one
+/// transaction).
+
+@ProviderFor(taskSaveCoordinator)
+final taskSaveCoordinatorProvider = TaskSaveCoordinatorProvider._();
+
+/// The task form's atomic save (task, subtasks, tags, reminders in one
+/// transaction).
+
+final class TaskSaveCoordinatorProvider extends $FunctionalProvider<
+    TaskSaveCoordinator,
+    TaskSaveCoordinator,
+    TaskSaveCoordinator> with $Provider<TaskSaveCoordinator> {
+  /// The task form's atomic save (task, subtasks, tags, reminders in one
+  /// transaction).
+  TaskSaveCoordinatorProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'taskSaveCoordinatorProvider',
+          isAutoDispose: false,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$taskSaveCoordinatorHash();
+
+  @$internal
+  @override
+  $ProviderElement<TaskSaveCoordinator> $createElement(
+          $ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TaskSaveCoordinator create(Ref ref) {
+    return taskSaveCoordinator(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TaskSaveCoordinator value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TaskSaveCoordinator>(value),
+    );
+  }
+}
+
+String _$taskSaveCoordinatorHash() =>
+    r'9aa008ede859d1a369bd1d58ef6205f6642d342c';
+
 /// OS registrations of reminders. Local-only: no stamping, no tombstones, and
 /// excluded from backups (the reconciler rebuilds it from `reminders`).
 

@@ -1647,6 +1647,906 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfers'**
   String get tableTransfers;
+
+  /// No description provided for @taskFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get taskFormTitleNew;
+
+  /// No description provided for @taskFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get taskFormTitleEdit;
+
+  /// No description provided for @taskFormGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is no longer here'**
+  String get taskFormGoneTitle;
+
+  /// No description provided for @taskFormGoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted. Nothing was changed.'**
+  String get taskFormGoneBody;
+
+  /// No description provided for @taskFormFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get taskFormFieldTitle;
+
+  /// No description provided for @taskFormFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get taskFormFieldNotes;
+
+  /// No description provided for @taskFormFieldProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get taskFormFieldProject;
+
+  /// No description provided for @taskFormFieldTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get taskFormFieldTags;
+
+  /// No description provided for @taskFormFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get taskFormFieldStatus;
+
+  /// No description provided for @taskFormFieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get taskFormFieldPriority;
+
+  /// No description provided for @taskFormFieldDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get taskFormFieldDueDate;
+
+  /// No description provided for @taskFormFieldDueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Due time'**
+  String get taskFormFieldDueTime;
+
+  /// No description provided for @taskFormFieldStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get taskFormFieldStartDate;
+
+  /// No description provided for @taskFormFieldEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get taskFormFieldEstimate;
+
+  /// No description provided for @taskFormFieldReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get taskFormFieldReminders;
+
+  /// No description provided for @taskFormFieldRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get taskFormFieldRepeat;
+
+  /// No description provided for @taskFormFieldSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get taskFormFieldSubtasks;
+
+  /// No description provided for @taskFormRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get taskFormRequired;
+
+  /// No description provided for @taskFormTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get taskFormTitleHint;
+
+  /// No description provided for @taskFormNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes'**
+  String get taskFormNotesHint;
+
+  /// No description provided for @taskFormProjectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get taskFormProjectHint;
+
+  /// No description provided for @taskFormTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tags'**
+  String get taskFormTagsHint;
+
+  /// No description provided for @taskFormDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get taskFormDateHint;
+
+  /// No description provided for @taskFormTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No time'**
+  String get taskFormTimeHint;
+
+  /// No description provided for @taskFormEstimateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 1h 30m'**
+  String get taskFormEstimateHint;
+
+  /// No description provided for @taskFormStatusNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get taskFormStatusNotStarted;
+
+  /// No description provided for @taskFormStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get taskFormStatusInProgress;
+
+  /// No description provided for @taskFormStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get taskFormStatusPending;
+
+  /// No description provided for @taskFormStatusOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get taskFormStatusOnHold;
+
+  /// No description provided for @taskFormStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get taskFormStatusCompleted;
+
+  /// No description provided for @taskFormStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get taskFormStatusCancelled;
+
+  /// No description provided for @taskFormErrTitleBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the task a title.'**
+  String get taskFormErrTitleBlank;
+
+  /// No description provided for @taskFormErrTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles can be up to {max} characters.'**
+  String taskFormErrTitleTooLong(int max);
+
+  /// No description provided for @taskFormErrDueBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The due date is before the start date.'**
+  String get taskFormErrDueBeforeStart;
+
+  /// No description provided for @taskFormErrEstimateTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate can be up to 7 days.'**
+  String get taskFormErrEstimateTooLong;
+
+  /// No description provided for @taskFormErrEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a time such as 45m or 1h 30m.'**
+  String get taskFormErrEstimateInvalid;
+
+  /// No description provided for @taskFormErrSubtaskTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask titles can be up to {max} characters.'**
+  String taskFormErrSubtaskTooLong(int max);
+
+  /// No description provided for @taskFormErrReminderNeedsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a due date for this reminder.'**
+  String get taskFormErrReminderNeedsDue;
+
+  /// No description provided for @taskFormErrReminderIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and a time.'**
+  String get taskFormErrReminderIncomplete;
+
+  /// No description provided for @taskFormDueTimeNeedsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a due date first.'**
+  String get taskFormDueTimeNeedsDate;
+
+  /// No description provided for @taskFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get taskFormSave;
+
+  /// No description provided for @taskFormSaveAndAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and add another'**
+  String get taskFormSaveAndAdd;
+
+  /// No description provided for @taskFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get taskFormCancel;
+
+  /// No description provided for @taskFormSaveDisabledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a title to save.'**
+  String get taskFormSaveDisabledTitle;
+
+  /// No description provided for @taskFormSaveDisabledFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the highlighted fields to save.'**
+  String get taskFormSaveDisabledFix;
+
+  /// No description provided for @taskFormSaveDisabledNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no changes to save.'**
+  String get taskFormSaveDisabledNoChange;
+
+  /// No description provided for @taskFormToastCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task added.'**
+  String get taskFormToastCreated;
+
+  /// No description provided for @taskFormToastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task updated.'**
+  String get taskFormToastUpdated;
+
+  /// No description provided for @taskFormToastDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task duplicated.'**
+  String get taskFormToastDuplicated;
+
+  /// No description provided for @taskFormToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted.'**
+  String get taskFormToastDeleted;
+
+  /// No description provided for @taskFormSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be saved. Your edits are still here.'**
+  String get taskFormSaveFailed;
+
+  /// No description provided for @taskFormDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get taskFormDelete;
+
+  /// No description provided for @taskFormDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this task?'**
+  String get taskFormDeleteTitle;
+
+  /// No description provided for @taskFormDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes “{title}” and what belongs to it.'**
+  String taskFormDeleteMessage(String title);
+
+  /// No description provided for @taskFormDeleteTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get taskFormDeleteTask;
+
+  /// No description provided for @taskFormDeleteSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get taskFormDeleteSubtasks;
+
+  /// No description provided for @taskFormDeleteTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag links'**
+  String get taskFormDeleteTags;
+
+  /// No description provided for @taskFormDeleteReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get taskFormDeleteReminders;
+
+  /// No description provided for @taskFormDeleteRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat rules'**
+  String get taskFormDeleteRules;
+
+  /// No description provided for @taskFormDeleteOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other items'**
+  String get taskFormDeleteOther;
+
+  /// No description provided for @taskFormDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get taskFormDeleteConfirm;
+
+  /// No description provided for @taskFormDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be deleted.'**
+  String get taskFormDeleteFailed;
+
+  /// No description provided for @taskFormDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get taskFormDuplicate;
+
+  /// No description provided for @taskFormDuplicateDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your changes first.'**
+  String get taskFormDuplicateDisabled;
+
+  /// No description provided for @taskFormDuplicateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be duplicated.'**
+  String get taskFormDuplicateFailed;
+
+  /// No description provided for @taskFormSubtaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subtask'**
+  String get taskFormSubtaskHint;
+
+  /// No description provided for @taskFormSubtaskAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get taskFormSubtaskAdd;
+
+  /// No description provided for @taskFormSubtaskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask title'**
+  String get taskFormSubtaskTitle;
+
+  /// No description provided for @taskFormSubtaskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskFormSubtaskDone;
+
+  /// No description provided for @taskFormSubtaskRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove subtask'**
+  String get taskFormSubtaskRemove;
+
+  /// No description provided for @taskFormSubtaskUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move subtask up'**
+  String get taskFormSubtaskUp;
+
+  /// No description provided for @taskFormSubtaskDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move subtask down'**
+  String get taskFormSubtaskDown;
+
+  /// No description provided for @taskFormReminderAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get taskFormReminderAdd;
+
+  /// No description provided for @taskFormReminderRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reminder'**
+  String get taskFormReminderRemove;
+
+  /// No description provided for @taskFormReminderAtDue.
+  ///
+  /// In en, this message translates to:
+  /// **'At due time'**
+  String get taskFormReminderAtDue;
+
+  /// No description provided for @taskFormReminderBeforeDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Before due'**
+  String get taskFormReminderBeforeDue;
+
+  /// No description provided for @taskFormReminderAbsolute.
+  ///
+  /// In en, this message translates to:
+  /// **'At a set time'**
+  String get taskFormReminderAbsolute;
+
+  /// No description provided for @taskFormReminderMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder type'**
+  String get taskFormReminderMode;
+
+  /// No description provided for @taskFormReminderOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'How long before'**
+  String get taskFormReminderOffset;
+
+  /// No description provided for @taskFormReminderDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder date'**
+  String get taskFormReminderDate;
+
+  /// No description provided for @taskFormReminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get taskFormReminderTime;
+
+  /// No description provided for @taskFormOffsetMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute before} other{{count} minutes before}}'**
+  String taskFormOffsetMinutes(int count);
+
+  /// No description provided for @taskFormOffsetHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour before} other{{count} hours before}}'**
+  String taskFormOffsetHours(int count);
+
+  /// No description provided for @taskFormOffsetDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day before} other{{count} days before}}'**
+  String taskFormOffsetDays(int count);
+
+  /// No description provided for @taskFormRepeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get taskFormRepeatNone;
+
+  /// No description provided for @taskFormRepeatPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get taskFormRepeatPaused;
+
+  /// No description provided for @taskFormRepeatEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repeat'**
+  String get taskFormRepeatEdit;
+
+  /// No description provided for @taskFormRepeatDisabledNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the task first, then set how it repeats.'**
+  String get taskFormRepeatDisabledNew;
+
+  /// No description provided for @taskFormRepeatDisabledLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing repeats from here arrives with the recurring tasks update.'**
+  String get taskFormRepeatDisabledLater;
+
+  /// No description provided for @taskFormSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday'**
+  String get taskFormSomeday;
+
+  /// No description provided for @taskFormPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get taskFormPinned;
+
+  /// No description provided for @taskFormMoreShow.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get taskFormMoreShow;
+
+  /// No description provided for @taskFormMoreHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer options'**
+  String get taskFormMoreHide;
+
+  /// No description provided for @taskFormProjectSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search projects'**
+  String get taskFormProjectSearch;
+
+  /// No description provided for @taskFormProjectNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects match.'**
+  String get taskFormProjectNoResults;
+
+  /// No description provided for @taskFormProjectEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet. Type a name to create one.'**
+  String get taskFormProjectEmpty;
+
+  /// No description provided for @taskFormProjectPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get taskFormProjectPicker;
+
+  /// No description provided for @taskFormProjectLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading projects'**
+  String get taskFormProjectLoading;
+
+  /// No description provided for @taskFormProjectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get taskFormProjectNone;
+
+  /// No description provided for @taskFormProjectCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project “{name}”'**
+  String taskFormProjectCreate(String name);
+
+  /// No description provided for @taskFormProjectCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The project could not be created.'**
+  String get taskFormProjectCreateFailed;
+
+  /// No description provided for @taskFormProjectExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A project called “{name}” already exists.'**
+  String taskFormProjectExists(String name);
+
+  /// No description provided for @taskFormTagSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags'**
+  String get taskFormTagSearch;
+
+  /// No description provided for @taskFormTagNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags match.'**
+  String get taskFormTagNoResults;
+
+  /// No description provided for @taskFormTagEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet. Type a name to create one.'**
+  String get taskFormTagEmpty;
+
+  /// No description provided for @taskFormTagPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tags'**
+  String get taskFormTagPicker;
+
+  /// No description provided for @taskFormTagLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading tags'**
+  String get taskFormTagLoading;
+
+  /// No description provided for @taskFormTagCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create tag “{name}”'**
+  String taskFormTagCreate(String name);
+
+  /// No description provided for @taskFormTagCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The tag could not be created.'**
+  String get taskFormTagCreateFailed;
+
+  /// No description provided for @taskFormTagExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag called “{name}” already exists.'**
+  String taskFormTagExists(String name);
+
+  /// No description provided for @taskFormPickerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get taskFormPickerClose;
+
+  /// No description provided for @taskFormPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskFormPickerDone;
+
+  /// Calendar heading, for example November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String taskFormMonthTitle(DateTime date);
+
+  /// Full date read aloud, for example Sunday, November 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String taskFormDayName(DateTime date);
+
+  /// Date shown in a field, for example Sun, Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String taskFormDateValue(DateTime date);
+
+  /// No description provided for @taskFormDatePrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get taskFormDatePrev;
+
+  /// No description provided for @taskFormDateNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get taskFormDateNext;
+
+  /// No description provided for @taskFormDateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get taskFormDateToday;
+
+  /// No description provided for @taskFormDateTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get taskFormDateTomorrow;
+
+  /// No description provided for @taskFormDateNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get taskFormDateNextWeek;
+
+  /// No description provided for @taskFormDateWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get taskFormDateWeekend;
+
+  /// No description provided for @taskFormDateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get taskFormDateClear;
+
+  /// No description provided for @taskFormDateHasTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'has tasks'**
+  String get taskFormDateHasTasks;
+
+  /// No description provided for @taskFormDateTodayMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get taskFormDateTodayMarker;
+
+  /// No description provided for @taskFormDatePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get taskFormDatePicker;
+
+  /// No description provided for @taskFormTimeEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get taskFormTimeEntry;
+
+  /// No description provided for @taskFormTimeEntryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a time, for example 9:30'**
+  String get taskFormTimeEntryHint;
+
+  /// No description provided for @taskFormTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a time.'**
+  String get taskFormTimeInvalid;
+
+  /// No description provided for @taskFormTimeClear.
+  ///
+  /// In en, this message translates to:
+  /// **'No time'**
+  String get taskFormTimeClear;
+
+  /// No description provided for @taskFormTimePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get taskFormTimePicker;
+
+  /// No description provided for @captureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick capture'**
+  String get captureTitle;
+
+  /// No description provided for @captureInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get captureInputLabel;
+
+  /// No description provided for @captureInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get captureInputHint;
+
+  /// No description provided for @captureAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get captureAdd;
+
+  /// No description provided for @captureClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get captureClose;
+
+  /// No description provided for @captureMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get captureMore;
+
+  /// No description provided for @captureKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter adds and keeps this open. Ctrl+Enter adds and closes. Esc closes.'**
+  String get captureKeys;
+
+  /// No description provided for @captureDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get captureDueToday;
+
+  /// No description provided for @captureDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get captureDueTomorrow;
+
+  /// No description provided for @captureDuePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get captureDuePick;
+
+  /// No description provided for @captureDueClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove due date'**
+  String get captureDueClear;
+
+  /// No description provided for @captureProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get captureProject;
+
+  /// No description provided for @capturePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get capturePriority;
+
+  /// No description provided for @captureTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get captureTags;
+
+  /// No description provided for @captureDestinationInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to your Inbox'**
+  String get captureDestinationInbox;
+
+  /// No description provided for @captureDestinationProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to {name}'**
+  String captureDestinationProject(String name);
+
+  /// No description provided for @captureBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a title to add the task.'**
+  String get captureBlank;
+
+  /// No description provided for @captureAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added “{title}”.'**
+  String captureAdded(String title);
+
+  /// No description provided for @captureFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be added. What you typed is still here.'**
+  String get captureFailed;
+
+  /// No description provided for @captureSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember project and priority'**
+  String get captureSticky;
 }
 
 class _AppLocalizationsDelegate
