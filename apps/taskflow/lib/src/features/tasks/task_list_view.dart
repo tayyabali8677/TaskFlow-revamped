@@ -44,6 +44,7 @@ class TaskListView extends ConsumerStatefulWidget {
     this.density = TfDensity.comfortable,
     this.padding = EdgeInsets.zero,
     this.header,
+    this.empty,
   });
 
   final List<TaskSection> sections;
@@ -56,6 +57,9 @@ class TaskListView extends ConsumerStatefulWidget {
 
   /// Shown above the first section (inline add).
   final Widget? header;
+
+  /// Shown under the header when there are no rows (empty or loading state).
+  final Widget? empty;
 
   /// Optimistic completion state by task id.
   final ValueNotifier<Map<String, bool>> pending;
@@ -224,6 +228,7 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
     _rebuildOrder();
     final slivers = <Widget>[
       if (widget.header != null) SliverToBoxAdapter(child: widget.header),
+      if (widget.empty != null) SliverToBoxAdapter(child: widget.empty),
     ];
     for (final section in widget.sections) {
       final grouped = section.by != TaskGroupBy.none;

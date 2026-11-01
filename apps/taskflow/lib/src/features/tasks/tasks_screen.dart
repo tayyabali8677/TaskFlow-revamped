@@ -196,6 +196,55 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
         );
         final contextualTop = selecting && (narrow || touch);
 
+        final header = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.tasklistTitle,
+                style: Theme.of(context).textTheme.headlineLarge,
+              ),
+            ),
+            const SizedBox(height: TfSpacing.s4),
+            SmartViewTabs(
+              selected: prefs.view,
+              counts: counts,
+              onChanged: (v) {
+                ref.read(taskListPrefsProvider.notifier).setView(v);
+                selection.clear();
+                if (scroll.hasClients) scroll.jumpTo(0);
+              },
+            ),
+            const SizedBox(height: TfSpacing.s4),
+            TaskFiltersBar(prefs: prefs),
+            const SizedBox(height: TfSpacing.s3),
+            InlineAdd(
+              hint: _addHint(l10n, prefs.view),
+              onAdd: (t) => _add(t, prefs),
+            ),
+            const SizedBox(height: TfSpacing.s3),
+          ],
+        );
+        Widget list(List<TaskSection> sections, Widget? empty) => TaskListView(
+              key: const ValueKey('task-list'),
+              sections: sections,
+              header: header,
+              empty: empty,
+              actions: _actions,
+              selection: selection,
+              scroll: scroll,
+              sort: prefs.sort,
+              density: prefs.density,
+              pending: _pending,
+              padding: EdgeInsets.fromLTRB(
+                gutter,
+                contextualTop ? TfSpacing.s4 : gutter,
+                gutter,
+                bottomInset,
+              ),
+            );
+
         return PopScope(
           canPop: !selecting,
           onPopInvokedWithResult: (didPop, _) {
@@ -208,64 +257,22 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (contextualTop)
-                    bar
-                  else
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, 0),
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.tasklistTitle,
-                          style: Theme.of(context).textTheme.headlineLarge,
-                        ),
-                      ),
-                    ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      gutter,
-                      TfSpacing.s4,
-                      gutter,
-                      0,
-                    ),
-                    child: SmartViewTabs(
-                      selected: prefs.view,
-                      counts: counts,
-                      onChanged: (v) {
-                        ref.read(taskListPrefsProvider.notifier).setView(v);
-                        selection.clear();
-                        if (scroll.hasClients) scroll.jumpTo(0);
-                      },
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      gutter,
-                      TfSpacing.s4,
-                      gutter,
-                      TfSpacing.s3,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        TaskFiltersBar(prefs: prefs),
-                        const SizedBox(height: TfSpacing.s3),
-                        InlineAdd(
-                          hint: _addHint(l10n, prefs.view),
-                          onAdd: (t) => _add(t, prefs),
-                        ),
-                      ],
-                    ),
-                  ),
+                  if (contextualTop) bar,
                   Expanded(
                     child: ErrorBoundary<List<TaskRow>>(
                       value: tasks,
                       reportAs: 'TasksList',
                       onRetry: () => ref.invalidate(taskListTasksProvider),
+                      loading: (context) => list(
+                          const [],
+                          TfSkeletonList(
+                            semanticLabel: l10n.commonLoading,
+                          )),
                       data: (context, rows) => rows.isEmpty
-                          ? _empty(context, prefs, filters, counts)
-                          : TaskListView(
-                              sections: groupTasks(
+                          ? list(
+                              const [], _empty(context, prefs, filters, counts))
+                          : list(
+                              groupTasks(
                                 rows,
                                 prefs.groupBy,
                                 today: today,
@@ -274,18 +281,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                                 },
                                 tagsByTask: tagsByTask,
                               ),
-                              actions: _actions,
-                              selection: selection,
-                              scroll: scroll,
-                              sort: prefs.sort,
-                              density: prefs.density,
-                              pending: _pending,
-                              padding: EdgeInsets.fromLTRB(
-                                gutter,
-                                0,
-                                gutter,
-                                bottomInset,
-                              ),
+                              null,
                             ),
                     ),
                   ),
@@ -318,11 +314,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final l10n = context.l10n;
     final hasAny = ref.watch(hasAnyTaskProvider);
     final doneToday = ref.watch(completedTodayCountProvider).value ?? 0;
-    Widget wrap(Widget child) => Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(TfSpacing.s6),
-            child: child,
-          ),
+    Widget wrap(Widget child) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: TfSpacing.s6),
+          child: child,
         );
 
     if (!filters.isEmpty) {
@@ -338,7 +332,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       );
     }
     if (!hasAny.hasValue) {
-      return TfSkeletonList(semanticLabel: l10n.commonLoading);
+      return TfSkeletonList(semanticLabel: l10n.commonLoading, rows: 4);
     }
     if (!hasAny.requireValue) {
       return wrap(
