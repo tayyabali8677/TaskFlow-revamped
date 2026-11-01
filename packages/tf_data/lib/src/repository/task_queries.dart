@@ -240,19 +240,25 @@ final class BulkResult {
 }
 
 /// Maps a stored task to the pure-domain [TaskSnapshot] the smart-view rules
-/// evaluate.
+/// evaluate. [now] is the instant used to discard future creation times.
 ///
-/// `createdAt` has no sync column, so it is derived, best source first:
-///  1. `legacy_json.createdAt` (ISO text from the old app), so an imported
-///     task keeps its real age and does not flood the Inbox for 24 hours;
-///  2. the millisecond embedded in a UUIDv7 id (every natively created task);
-///  3. `updated_at` (legacy ids are not v7; the importer stores the old
-///     `updatedAt` there).
-TaskSnapshot snapshotOf(TaskRow row) => TaskSnapshot(
+/// See [taskCreatedAt] for how `createdAt` is derived.
+///
+/// [withCreatedAt] false skips the derivation (JSON decode, id parse) and
+/// reports the epoch; only the Inbox rule reads `createdAt`, so list code
+/// turns it off for every other view.
+TaskSnapshot snapshotOf(
+  TaskRow row, {
+  DateTime? now,
+  bool withCreatedAt = true,
+}) =>
+    TaskSnapshot(
       id: row.id,
       title: row.title,
       status: row.status,
-      createdAt: taskCreatedAt(row),
+      createdAt: withCreatedAt
+          ? taskCreatedAt(row, now: now)
+          : DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
       dueDate: row.dueDate,
       scheduledDate: row.scheduledDate,
       dueTimeMinute: row.dueTimeMinute,
@@ -264,13 +270,41 @@ TaskSnapshot snapshotOf(TaskRow row) => TaskSnapshot(
       isArchived: row.isArchived,
     );
 
-/// See [snapshotOf] for the precedence.
-DateTime taskCreatedAt(TaskRow row) {
-  final legacy = _legacyCreatedAt(row.legacyJson);
-  if (legacy != null) return legacy;
-  final fromId = _uuidV7Time(row.id);
-  if (fromId != null) return fromId;
-  return DateTime.fromMillisecondsSinceEpoch(row.updatedAt, isUtc: true);
+/// When a task was created. There is no sync `created_at` column, so it is
+/// derived, best source first:
+///  1. `legacy_json.createdAt` (ISO text or epoch millis from the old app), so
+///     an imported task keeps its real age and does not flood the Inbox;
+///  2. the millisecond embedded in a well-formed UUIDv7 id (native tasks);
+///  3. `updated_at`.
+/// A candidate in the future of [now] is ignored (a skewed clock must not keep
+/// a dated task in the Inbox forever), and the result never exceeds
+/// `updated_at` (a task cannot be created after its last edit).
+DateTime taskCreatedAt(TaskRow row, {DateTime? now}) => createdAtFrom(
+      id: row.id,
+      legacyJson: row.legacyJson,
+      updatedAtMillis: row.updatedAt,
+      now: now,
+    );
+
+/// [taskCreatedAt] from just the columns it reads, for queries that select
+/// only those.
+DateTime createdAtFrom({
+  required String id,
+  required String? legacyJson,
+  required int updatedAtMillis,
+  DateTime? now,
+}) {
+  final limit = (now ?? DateTime.now()).toUtc();
+  final updated = DateTime.fromMillisecondsSinceEpoch(
+    updatedAtMillis,
+    isUtc: true,
+  );
+  for (final candidate in [_legacyCreatedAt(legacyJson), _uuidV7Time(id)]) {
+    if (candidate != null && !candidate.isAfter(limit)) {
+      return candidate.isAfter(updated) ? updated : candidate;
+    }
+  }
+  return updated;
 }
 
 DateTime? _legacyCreatedAt(String? json) {
@@ -289,13 +323,82 @@ DateTime? _legacyCreatedAt(String? json) {
   return null;
 }
 
+final RegExp _v7 = RegExp(
+  r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-'
+  r'[0-9a-fA-F]{12}$',
+);
+
 DateTime? _uuidV7Time(String id) {
-  // 8-4-4-4-12 with the version nibble '7' at index 14.
-  if (id.length != 36 || id[14] != '7') return null;
-  final millis = int.tryParse(
+  if (id.length != 36 || id[14] != '7' || !_v7.hasMatch(id)) return null;
+  final millis = int.parse(
     id.substring(0, 8) + id.substring(9, 13),
     radix: 16,
   );
-  if (millis == null) return null;
   return DateTime.fromMillisecondsSinceEpoch(millis, isUtc: true);
+}
+
+/// Whitespace as Dart's `String.trim` sees it, for the SQL `TRIM` that must
+/// agree with `TaskSnapshot.hasCategory`.
+const String dartWhitespace = '\u0009\u000A\u000B\u000C\u000D \u0085'
+    '          '
+    '       　﻿';
+
+/// True when [s] has any non-ASCII code unit.
+bool hasNonAscii(String s) => s.codeUnits.any((c) => c > 0x7F);
+
+const Map<String, String> _latinFold = {
+  'àáâãäåāăą': 'a',
+  'çćĉċč': 'c',
+  'ďđ': 'd',
+  'èéêëēĕėęě': 'e',
+  'ĝğġģ': 'g',
+  'ìíîïĩīĭį': 'i',
+  'ñńņň': 'n',
+  'òóôõöøōŏő': 'o',
+  'ŕŗř': 'r',
+  'śŝşš': 's',
+  'ţťŧ': 't',
+  'ùúûüũūŭůűų': 'u',
+  'ýÿŷ': 'y',
+  'źżž': 'z',
+};
+
+/// Case- and variant-insensitive form for matching and sorting text.
+///
+/// Lowercases (Unicode-aware, so Cyrillic works), strips Latin diacritics, and
+/// folds Arabic/Urdu variants: diacritics and tatweel removed, alef forms to
+/// bare alef, yeh/alef-maksura/Farsi-yeh to one yeh, Arabic/Persian kaf to
+/// one kaf, teh-marbuta and the heh forms to heh.
+String foldText(String input) {
+  final lower = input.toLowerCase();
+  final out = StringBuffer();
+  for (final rune in lower.runes) {
+    if ((rune >= 0x064B && rune <= 0x065F) ||
+        rune == 0x0670 ||
+        rune == 0x0640) {
+      continue;
+    }
+    switch (rune) {
+      case 0x0622 || 0x0623 || 0x0625 || 0x0671:
+        out.writeCharCode(0x0627);
+      case 0x0649 || 0x064A || 0x06CC || 0x06D2:
+        out.writeCharCode(0x06CC);
+      case 0x0643 || 0x06A9:
+        out.writeCharCode(0x06A9);
+      case 0x0629 || 0x06C1 || 0x06BE || 0x06D5:
+        out.writeCharCode(0x0647);
+      default:
+        var mapped = String.fromCharCode(rune);
+        if (rune > 0x7F) {
+          for (final e in _latinFold.entries) {
+            if (e.key.contains(mapped)) {
+              mapped = e.value;
+              break;
+            }
+          }
+        }
+        out.write(mapped);
+    }
+  }
+  return out.toString();
 }

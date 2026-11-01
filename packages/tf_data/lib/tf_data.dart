@@ -34,3 +34,4 @@ export 'src/repository/recurrence_override_repository.dart';
 export 'src/repository/recurrence_rule_repository.dart';
 export 'src/repository/reminder_registration_store.dart';
 export 'src/repository/reminder_repository.dart';
+export 'src/util/coalesce.dart';

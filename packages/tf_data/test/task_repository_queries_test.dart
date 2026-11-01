@@ -342,7 +342,7 @@ void main() {
         () async {
       final seen = <int>[];
       final sub = repo
-          .watchCountsBySmartView(today)
+          .watchCountsBySmartView(today, coalesce: Duration.zero)
           .listen((c) => seen.add(c[SmartView.all]!));
       await pumpEventQueue();
       final t = await repo.create(title: 'a');

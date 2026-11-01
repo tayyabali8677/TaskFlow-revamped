@@ -23,6 +23,7 @@ import '../import/task_number_allocator.dart';
 import 'sync_context.dart';
 import 'task_queries.dart';
 import 'tombstones.dart';
+import '../util/coalesce.dart';
 
 /// Reads and writes for the `tasks` table.
 final class TaskRepository {
@@ -375,14 +376,79 @@ final class TaskRepository {
     required LocalDate today,
     TaskFilter filter = TaskFilter.none,
     TaskSort? sort,
+    Duration coalesce = Duration.zero,
   }) {
     final rule = view.rule;
+    final dartText = _dartTextOf(filter);
     final query = _db.select(_db.tasks)
       ..where(
-        (t) => _viewPrefilter(t, rule, today) & _filterExpr(t, filter),
+        (t) =>
+            _viewPrefilter(t, rule, today) &
+            _filterExpr(t, filter, sqlText: dartText == null),
       )
       ..orderBy(_orderings(sort));
-    return query.watch().map((rows) => _applyRule(rows, rule, today));
+    return _watchQuery(query, coalesce, [_db.tasks, _db.taskTags]).map(
+      (rows) => _postProcess(_applyRule(rows, rule, today), dartText, sort),
+    );
+  }
+
+  /// Text filters with non-ASCII characters cannot use SQLite's ASCII-only
+  /// LIKE folding; they are applied in Dart after the SQL narrowing.
+  String? _dartTextOf(TaskFilter f) {
+    final text = f.text?.trim();
+    return text != null && text.isNotEmpty && hasNonAscii(text) ? text : null;
+  }
+
+  /// Dart-side text match and title sort (Unicode-aware folding, see
+  /// [foldText]); a no-op for ASCII text and non-title sorts.
+  List<TaskRow> _postProcess(
+    List<TaskRow> rows,
+    String? dartText,
+    TaskSort? sort,
+  ) {
+    var out = rows;
+    if (dartText != null) {
+      final needle = foldText(dartText);
+      out = [
+        for (final r in out)
+          if (foldText(r.title).contains(needle) ||
+              foldText(r.notes ?? '').contains(needle))
+            r,
+      ];
+    }
+    if (sort?.field == TaskSortField.title) {
+      final sign = sort!.descending ? -1 : 1;
+      final keys = {for (final r in out) r.id: foldText(r.title)};
+      out = [...out]..sort((a, b) {
+          final c = keys[a.id]!.compareTo(keys[b.id]!);
+          return c != 0 ? sign * c : a.id.compareTo(b.id);
+        });
+    }
+    return out;
+  }
+
+  /// A live select. With a [coalesce] window the query is re-run at most once
+  /// per window after writes to [tables] (the first run is immediate), which
+  /// cuts the cost of write bursts; zero means Drift's own immediate watch.
+  Stream<List<TaskRow>> _watchQuery(
+    SimpleSelectStatement<$TasksTable, TaskRow> query,
+    Duration coalesce,
+    List<ResultSetImplementation<dynamic, dynamic>> tables,
+  ) {
+    if (coalesce <= Duration.zero) return query.watch();
+    return _triggers(tables, coalesce).asyncMap((_) => query.get());
+  }
+
+  Stream<void> _triggers(
+    List<ResultSetImplementation<dynamic, dynamic>> tables,
+    Duration window,
+  ) {
+    Stream<void> source() async* {
+      yield null;
+      yield* _db.tableUpdates(TableUpdateQuery.onAllTables(tables));
+    }
+
+    return source().coalesce(window);
   }
 
   List<TaskRow> _applyRule(
@@ -390,20 +456,27 @@ final class TaskRepository {
     SmartViewRule rule,
     LocalDate today,
   ) {
-    final now = DateTime.fromMillisecondsSinceEpoch(
-      _sync.nowMillis,
-      isUtc: true,
-    );
+    final now = _nowUtc();
     return [
       for (final row in rows)
-        if (rule.matches(snapshotOf(row), today: today, now: now)) row,
+        if (rule.matches(
+          snapshotOf(row, now: now, withCreatedAt: rule.isInbox),
+          today: today,
+          now: now,
+        ))
+          row,
     ];
   }
 
+  DateTime _nowUtc() =>
+      DateTime.fromMillisecondsSinceEpoch(_sync.nowMillis, isUtc: true);
+
   /// Open-task count for every smart view. Derived on each call, never stored.
   ///
-  /// Views whose SQL is exact are counted in SQL; Inbox and Anytime fetch
-  /// their bounded candidates and finish in Dart (see [watchSmartView]).
+  /// Every view is counted in SQL. Only the Inbox's "dated but created in the
+  /// last 24 hours" clause finishes in Dart, over just the dated, unfiled,
+  /// recently-edited candidates and only the columns that determine age.
+  /// Typical: a few ms at 1k tasks, tens of ms at 10k (see the perf test).
   Future<Map<SmartView, int>> countsBySmartView(LocalDate today) async {
     final counts = <SmartView, int>{};
     for (final view in SmartView.values) {
@@ -412,27 +485,77 @@ final class TaskRepository {
     return counts;
   }
 
-  /// [countsBySmartView] as a live stream: emits once, then again after any
-  /// write to `tasks` (including soft deletes).
-  Stream<Map<SmartView, int>> watchCountsBySmartView(LocalDate today) {
-    final probe = _db.selectOnly(_db.tasks)..addColumns([_db.tasks.id.count()]);
-    return probe.watch().asyncMap((_) => countsBySmartView(today));
-  }
+  /// [countsBySmartView] as a live stream: emits once, then again after
+  /// writes to `tasks` (including soft deletes), at most once per
+  /// [coalesce] window (default 50 ms; the last state is always emitted).
+  Stream<Map<SmartView, int>> watchCountsBySmartView(
+    LocalDate today, {
+    Duration coalesce = const Duration(milliseconds: 50),
+  }) =>
+      _triggers([_db.tasks], coalesce)
+          .asyncMap((_) => countsBySmartView(today));
 
   Future<int> _countView(SmartView view, LocalDate today) async {
     final rule = view.rule;
-    if (rule.isInbox || rule.orUndatedNotInbox) {
-      final rows = await (_db.select(_db.tasks)
-            ..where((t) => _viewPrefilter(t, rule, today)))
-          .get();
-      return _applyRule(rows, rule, today).length;
+    final tasks = _db.tasks;
+    final count = tasks.id.count();
+    Future<int> sqlCount(Expression<bool> where) {
+      final query = _db.selectOnly(tasks)
+        ..addColumns([count])
+        ..where(where);
+      return query.map((r) => r.read(count) ?? 0).getSingle();
     }
-    final count = _db.tasks.id.count();
-    final query = _db.selectOnly(_db.tasks)
-      ..addColumns([count])
-      ..where(_viewPrefilter(_db.tasks, rule, today));
-    return query.map((r) => r.read(count) ?? 0).getSingle();
+
+    final prefilter = _viewPrefilter(tasks, rule, today);
+    if (!rule.isInbox) return sqlCount(prefilter);
+
+    final undated = await sqlCount(prefilter & tasks.dueDate.isNull());
+    final now = _nowUtc();
+    final ages = await (_db.selectOnly(tasks)
+          ..addColumns([tasks.id, tasks.legacyJson, tasks.updatedAt])
+          ..where(prefilter & tasks.dueDate.isNotNull()))
+        .map(
+          (r) => createdAtFrom(
+            id: r.read(tasks.id)!,
+            legacyJson: r.read(tasks.legacyJson),
+            updatedAtMillis: r.read(tasks.updatedAt)!,
+            now: now,
+          ),
+        )
+        .get();
+    final fresh = ages
+        .where(
+          (c) => now.difference(c) < const Duration(hours: inboxFreshHours),
+        )
+        .length;
+    return undated + fresh;
   }
+
+  /// SQL superset of "created within the last 24 hours" for dated tasks. v7
+  /// ids sort by time, so the id compares against the cutoff's 12-hex-digit
+  /// prefix (`xxxxxxxx-xxxx`); ids that are not v7-shaped, and tasks with a
+  /// legacy_json, fall back to the updated_at bound alone.
+  Expression<bool> _maybeFresh($TasksTable t) {
+    final cutoff =
+        _sync.nowMillis - const Duration(hours: inboxFreshHours).inMilliseconds;
+    final hex = cutoff.toRadixString(16).padLeft(12, '0');
+    final prefix = '${hex.substring(0, 8)}-${hex.substring(8)}';
+    return t.updatedAt.isBiggerThanValue(cutoff) &
+        (t.legacyJson.isNotNull() |
+            const CustomExpression<bool>(
+              "NOT (length(id) = 36 AND substr(id, 15, 1) = '7' "
+              "AND substr(id, 20, 1) IN ('8','9','a','b','A','B'))",
+            ) |
+            t.id.isBiggerOrEqualValue(prefix));
+  }
+
+  Expression<bool> _noCategory($TasksTable t) =>
+      t.category.isNull() |
+      const CustomExpression<bool>("TRIM(category, '$dartWhitespace') = ''");
+
+  Expression<bool> _hasCategory($TasksTable t) =>
+      t.category.isNotNull() &
+      const CustomExpression<bool>("TRIM(category, '$dartWhitespace') <> ''");
 
   /// SQL form of [rule]; a superset of `rule.matches` only for the Inbox
   /// clock and blank-category cases (see [watchSmartView]).
@@ -446,7 +569,14 @@ final class TaskRepository {
       return base &
           t.isSomeday.equals(false) &
           t.status.equalsValue(TaskStatus.onHold).not() &
-          t.projectId.isNull();
+          t.projectId.isNull() &
+          _noCategory(t) &
+          // A dated task is Inbox only while created < 24h ago. Creation
+          // never post-dates the last edit, so a stale updated_at rules it
+          // out; and where creation comes from a v7 id (no legacy_json), a
+          // time-ordered id older than the cutoff rules it out too. Anything
+          // else stays a candidate for the exact Dart check.
+          (t.dueDate.isNull() | _maybeFresh(t));
     }
     if (rule.matchesEveryOpenTask) return base;
 
@@ -472,7 +602,7 @@ final class TaskRepository {
       branches.add(
         t.dueDate.isNull() &
             t.status.equalsValue(TaskStatus.onHold).not() &
-            (t.projectId.isNotNull() | t.category.isNotNull()),
+            (t.projectId.isNotNull() | _hasCategory(t)),
       );
     }
 
@@ -485,7 +615,11 @@ final class TaskRepository {
     return base & (someday | notSomeday);
   }
 
-  Expression<bool> _filterExpr($TasksTable t, TaskFilter f) {
+  Expression<bool> _filterExpr(
+    $TasksTable t,
+    TaskFilter f, {
+    bool sqlText = true,
+  }) {
     Expression<bool> e = const Constant(true);
     final statuses = f.statuses;
     if (statuses != null) e = e & t.status.isInValues(statuses.toList());
@@ -494,7 +628,9 @@ final class TaskRepository {
     if (f.projectId != null) e = e & t.projectId.equals(f.projectId!);
     if (f.pinnedOnly) e = e & t.isPinned.equals(true);
     final text = f.text?.trim();
-    if (text != null && text.isNotEmpty) e = e & _textMatch(t, text);
+    if (sqlText && text != null && text.isNotEmpty) {
+      e = e & _textMatch(t, text);
+    }
     final tagId = f.tagId;
     if (tagId != null) {
       final tt = _db.taskTags;
@@ -562,7 +698,9 @@ final class TaskRepository {
     String? projectId, {
     TaskFilter filter = TaskFilter.none,
     TaskSort? sort = TaskSort.manual,
+    Duration coalesce = Duration.zero,
   }) {
+    final dartText = _dartTextOf(filter);
     final query = _db.select(_db.tasks)
       ..where(
         (t) =>
@@ -571,22 +709,29 @@ final class TaskRepository {
                 ? t.projectId.isNull()
                 : t.projectId.equals(projectId)) &
             (filter.includeClosed ? const Constant(true) : _open(t)) &
-            _filterExpr(t, filter),
+            _filterExpr(t, filter, sqlText: dartText == null),
       )
       ..orderBy(_orderings(sort));
-    return query.watch();
+    return _watchQuery(query, coalesce, [_db.tasks, _db.taskTags])
+        .map((rows) => _postProcess(rows, dartText, sort));
   }
 
   /// Title/notes substring search over live, non-template tasks. `%`, `_`,
   /// `\` and quotes in [q] are literal. Archived tasks are excluded unless
   /// [includeArchived]. Open tasks first, then most recently edited.
+  ///
+  /// ASCII queries use SQL LIKE (ASCII case-insensitive). A query with any
+  /// non-ASCII character is matched in Dart on [foldText] (Unicode lowercase,
+  /// Latin accents, Arabic/Urdu variants) over id/title/notes of the live
+  /// candidates, then only the winning rows are loaded.
   Future<List<TaskRow>> search(
     String q, {
     int limit = 50,
     bool includeArchived = false,
-  }) {
+  }) async {
     final text = q.trim();
-    if (text.isEmpty || limit < 1) return Future.value(const []);
+    if (text.isEmpty || limit < 1) return const [];
+    if (hasNonAscii(text)) return _searchFolded(text, limit, includeArchived);
     final query = _db.select(_db.tasks)
       ..where(
         (t) =>
@@ -604,6 +749,46 @@ final class TaskRepository {
       ])
       ..limit(limit);
     return query.get();
+  }
+
+  Future<List<TaskRow>> _searchFolded(
+    String text,
+    int limit,
+    bool includeArchived,
+  ) async {
+    final needle = foldText(text);
+    final tasks = _db.tasks;
+    final candidates = await (_db.selectOnly(tasks)
+          ..addColumns([tasks.id, tasks.title, tasks.notes])
+          ..where(
+            tasks.deletedAt.isNull() &
+                tasks.isTemplate.equals(false) &
+                (includeArchived
+                    ? const Constant(true)
+                    : tasks.isArchived.equals(false)),
+          ))
+        .map(
+          (r) => (
+            id: r.read(tasks.id)!,
+            title: foldText(r.read(tasks.title)!),
+            notes: foldText(r.read(tasks.notes) ?? ''),
+          ),
+        )
+        .get();
+    final hits = {
+      for (final c in candidates)
+        if (c.title.contains(needle) || c.notes.contains(needle)) c.id,
+    };
+    if (hits.isEmpty) return const [];
+    return (_db.select(tasks)
+          ..where((t) => t.id.isIn(hits))
+          ..orderBy([
+            (t) => OrderingTerm.asc(_open(t).not()),
+            (t) => OrderingTerm.desc(t.updatedAt),
+            (t) => OrderingTerm.asc(t.id),
+          ])
+          ..limit(limit))
+        .get();
   }
 
   // ── P1-T02: writes ─────────────────────────────────────────────────────
@@ -699,6 +884,10 @@ final class TaskRepository {
   /// gap is left (or positions are tied, as new tasks all start at 0) the
   /// whole list is rebalanced and only rows whose position changed are
   /// restamped.
+  ///
+  /// Reorder never changes a task's project: a neighbour from another list
+  /// throws [ArgumentError]. To move across projects, `bulkUpdate` the
+  /// `projectId` and then reorder (or set `position`) in the new list.
   Future<TaskRow> reorder(
     String id, {
     String? afterId,
@@ -780,7 +969,9 @@ final class TaskRepository {
   /// Copies [id] with its live subtasks and tag memberships, in one
   /// transaction. The copy is open (not started, no completion time), not
   /// archived, and sits directly after the original. Recurrence rules and
-  /// reminders are not copied. Template hosts cannot be duplicated.
+  /// reminders are NOT copied (a copy of a recurring task is a one-off), and
+  /// subtasks are copied with `done` reset to false. Template hosts cannot be
+  /// duplicated.
   Future<TaskRow> duplicate(String id, {String? title}) {
     return _db.transaction(() async {
       final src = await find(id);

@@ -82,3 +82,10 @@ How later tasks consume it:
 - T18/T19: `RecurrenceRuleRepository.forTask/watchAll` for S-18/S-19; `RecurrenceOverrideRepository.forRule` feeds `RecurrenceSchedule`/`OccurrenceProjector`; complete/skip/reschedule/note are all `upsert` (it REPLACES the four fields; use `modify(ruleId, date, (cur) => cur.copyWith(...))` to keep e.g. status/notes); "clear override" is `clear`. A paused rule: `entry.isPaused`.
 - T20: `ReminderRepository.loadPlanInput()` gives the planner its inputs; the reconciler persists to `ReminderRegistrationStore` (`applyBatch` for a diff, `replaceAll` for a rebuild). Re-register from `reminders` on launch (the table is excluded from backups).
 - New reminders: the caller supplies the id (`Uuid.v7().toString()`); keep an id stable across an edit to keep the row (and its registrations).
+
+### P1-T02 follow-ups (audit fixes)
+
+- Counts are all SQL; only dated, unfiled, recently-edited Inbox candidates are finished in Dart, reading just id/legacy_json/updated_at. Typical at 10,000 rows: counts ~50 ms, Today list ~30 ms (about 500 overdue). The perf test bounds are 100 ms.
+- `Stream.coalesce(window)` (`tf_data/src/util/coalesce.dart`): first event immediately, then at most one per window, always ending on the latest value; injectable `timer` for tests. Applied in the repository to `watchCountsBySmartView` (default 50 ms) and, opt-in via `coalesce:`, to `watchSmartView` and `watchForProject` (default off). **T08:** pass `coalesce: Duration(milliseconds: 50)` for the All view and counts providers; with a window the query itself is re-run once per window, not per write.
+- Search, text filters and title sort use `foldText` when the query has non-ASCII characters (Unicode lowercase, Latin accents, Arabic/Urdu variants). ASCII queries stay on SQL LIKE (diacritics-sensitive). `foldText` is not shared with the tag repository (it has no folding yet); move it to tf_domain if tags need it.
+- `taskCreatedAt` ignores future timestamps, never exceeds `updated_at`, and only reads well-formed v7 ids (version 7, variant 8-b, hex).
