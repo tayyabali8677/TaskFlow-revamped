@@ -169,6 +169,18 @@ void main() {
       expect(await links.taskIdsForTag(target), hasLength(3));
     });
 
+    test('the preview equals the result and writes nothing', () async {
+      final preview = await tags.mergePreview(source, target);
+      expect(await tags.find(source), isNotNull);
+      final result = await tags.merge(source, target);
+      expect(preview.membershipsAdded, result.membershipsAdded);
+      expect(
+        preview.membershipsAlreadyPresent,
+        result.membershipsAlreadyPresent,
+      );
+      expect(preview.membershipsTombstoned, result.membershipsTombstoned);
+    });
+
     test('is atomic: an injected failure leaves everything unchanged',
         () async {
       // Fails on the very last step, after the memberships were added.

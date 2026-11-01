@@ -134,10 +134,8 @@ Future<bool> deleteProjectFlow(
   if (!context.mounted) return false;
   final tasks = counts.byTable['tasks'] ?? 0;
   final subtasks = counts.byTable['subtasks'] ?? 0;
-  final other = counts.total -
-      (counts.byTable['projects'] ?? 0) -
-      tasks -
-      subtasks;
+  final other =
+      counts.total - (counts.byTable['projects'] ?? 0) - tasks - subtasks;
   final confirmed = await showTfDestructiveDialog(
     context,
     title: l10n.projectsDeleteTitle(project.name),

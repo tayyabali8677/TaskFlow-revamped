@@ -31,7 +31,9 @@ Future<ProjectRow?> openProjectForm(
   final l10n = context.l10n;
   return showTfPanel<ProjectRow>(
     context,
-    title: project == null ? l10n.projectsFormTitleNew : l10n.projectsFormTitleEdit,
+    title: project == null
+        ? l10n.projectsFormTitleNew
+        : l10n.projectsFormTitleEdit,
     closeLabel: l10n.commonClose,
     resizeLabel: l10n.projectsFormResize,
     compact: TfPanelCompact.fullRoute,
@@ -278,7 +280,8 @@ class _ProjectFormState extends ConsumerState<ProjectForm> {
             ),
           ),
           _Footer(
-            saveLabel: editing ? l10n.projectsFormSave : l10n.projectsFormCreate,
+            saveLabel:
+                editing ? l10n.projectsFormSave : l10n.projectsFormCreate,
             cancelLabel: l10n.projectsCancel,
             saving: _saving,
             onSave: _save,

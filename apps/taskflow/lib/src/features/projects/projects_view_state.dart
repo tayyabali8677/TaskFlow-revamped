@@ -136,10 +136,9 @@ class ProjectsViewNotifier extends Notifier<ProjectsView> {
                 .where((v) => v.name == status)
                 .firstOrNull ??
             state.status,
-        layout: ProjectsLayout.values
-                .where((v) => v.name == layout)
-                .firstOrNull ??
-            state.layout,
+        layout:
+            ProjectsLayout.values.where((v) => v.name == layout).firstOrNull ??
+                state.layout,
         collapsed: collapsed == null || collapsed.isEmpty
             ? state.collapsed
             : collapsed.split(',').toSet(),
@@ -168,8 +167,9 @@ class ProjectsViewNotifier extends Notifier<ProjectsView> {
     _write('layout', value.name);
   }
 
-  void setArea(String? areaId) => state =
-      areaId == null ? state.copyWith(clearArea: true) : state.copyWith(areaId: areaId);
+  void setArea(String? areaId) => state = areaId == null
+      ? state.copyWith(clearArea: true)
+      : state.copyWith(areaId: areaId);
 
   void setQuery(String value) => state = state.copyWith(query: value);
 

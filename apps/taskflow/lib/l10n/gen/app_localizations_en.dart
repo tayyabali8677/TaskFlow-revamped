@@ -360,15 +360,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksDetailTitle => 'Task';
 
   @override
-  String get projectsDetailTitle => 'Project';
-
-  @override
-  String get areasTitle => 'Areas';
-
-  @override
-  String get tagsTitle => 'Tags';
-
-  @override
   String get recurrenceTitle => 'Recurring tasks';
 
   @override
@@ -1043,4 +1034,813 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tableTransfers => 'Transfers';
+
+  @override
+  String get projectsTitle => 'Projects';
+
+  @override
+  String get projectsAdd => 'Add project';
+
+  @override
+  String get projectsAreasLink => 'Areas';
+
+  @override
+  String get projectsTagsLink => 'Tags';
+
+  @override
+  String get projectsCancel => 'Cancel';
+
+  @override
+  String get projectsSearchHint => 'Search projects';
+
+  @override
+  String get projectsSearchLabel => 'Search projects';
+
+  @override
+  String get projectsClearSearch => 'Clear search';
+
+  @override
+  String get projectsFilterStatusLabel => 'Filter by status';
+
+  @override
+  String get projectsFilterAll => 'All';
+
+  @override
+  String get projectsFilterAreaLabel => 'Filter by area';
+
+  @override
+  String get projectsFilterAllAreas => 'All areas';
+
+  @override
+  String get projectsAreaNone => 'No area';
+
+  @override
+  String get projectsLayoutLabel => 'Layout';
+
+  @override
+  String get projectsLayoutCards => 'Cards';
+
+  @override
+  String get projectsLayoutList => 'List';
+
+  @override
+  String get projectsStatusActive => 'Active';
+
+  @override
+  String get projectsStatusPaused => 'Paused';
+
+  @override
+  String get projectsStatusCompleted => 'Completed';
+
+  @override
+  String get projectsStatusArchived => 'Archived';
+
+  @override
+  String projectsGroupToggle(String name) {
+    return 'Show or hide $name';
+  }
+
+  @override
+  String projectsGroupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '$count project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectsGroupAddProject(String name) {
+    return 'Add a project to $name';
+  }
+
+  @override
+  String get projectsGroupEmpty => 'No projects in this area yet.';
+
+  @override
+  String get projectsGroupEmptyFiltered => 'No projects here match the filter.';
+
+  @override
+  String projectsCountOpen(int count) {
+    return '$count open';
+  }
+
+  @override
+  String projectsCountDone(int count) {
+    return '$count done';
+  }
+
+  @override
+  String projectsCountOverdue(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String get projectsCountsNone => 'No tasks yet';
+
+  @override
+  String get projectsEmptyTitle => 'No projects yet';
+
+  @override
+  String get projectsEmptyBody =>
+      'A project is a goal with tasks. Areas group projects by part of your life, such as Work or Home. A project can also have no area.';
+
+  @override
+  String get projectsEmptySetUpAreas => 'Set up areas';
+
+  @override
+  String get projectsNoResultsTitle => 'No projects match';
+
+  @override
+  String get projectsNoResultsBody => 'Try another status, area or search.';
+
+  @override
+  String get projectsNoResultsClear => 'Clear filters';
+
+  @override
+  String projectsMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get projectsMenuEdit => 'Edit';
+
+  @override
+  String get projectsMenuPause => 'Pause';
+
+  @override
+  String get projectsMenuResume => 'Resume';
+
+  @override
+  String get projectsMenuComplete => 'Mark completed';
+
+  @override
+  String get projectsMenuReopen => 'Reopen';
+
+  @override
+  String get projectsMenuArchive => 'Archive';
+
+  @override
+  String get projectsMenuRestore => 'Restore';
+
+  @override
+  String get projectsMenuMoveToArea => 'Move to area';
+
+  @override
+  String get projectsMenuDelete => 'Delete project';
+
+  @override
+  String projectsToastPaused(String name) {
+    return 'Paused $name.';
+  }
+
+  @override
+  String projectsToastResumed(String name) {
+    return 'Resumed $name.';
+  }
+
+  @override
+  String projectsToastCompleted(String name) {
+    return 'Marked $name completed.';
+  }
+
+  @override
+  String projectsToastReopened(String name) {
+    return 'Reopened $name.';
+  }
+
+  @override
+  String projectsToastArchived(String name) {
+    return 'Archived $name.';
+  }
+
+  @override
+  String projectsToastRestored(String name) {
+    return 'Restored $name.';
+  }
+
+  @override
+  String projectsToastMovedNone(String name) {
+    return 'Moved $name out of its area.';
+  }
+
+  @override
+  String projectsToastDeleted(String name) {
+    return 'Deleted $name.';
+  }
+
+  @override
+  String projectsToastMoved(String name, String area) {
+    return 'Moved $name to $area.';
+  }
+
+  @override
+  String projectsDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get projectsDeleteMessage =>
+      'This deletes the project and everything in it. You can undo it for a few minutes.';
+
+  @override
+  String get projectsDeleteMessageEmpty =>
+      'This project has no tasks. You can undo the delete for a few minutes.';
+
+  @override
+  String get projectsDeleteConfirm => 'Delete project';
+
+  @override
+  String get projectsDeleteTasks => 'Tasks deleted';
+
+  @override
+  String get projectsDeleteSubtasks => 'Subtasks deleted';
+
+  @override
+  String get projectsDeleteOther =>
+      'Other items deleted (reminders, repeat rules, tag links)';
+
+  @override
+  String get projectsFormTitleNew => 'New project';
+
+  @override
+  String get projectsFormTitleEdit => 'Edit project';
+
+  @override
+  String get projectsFormResize => 'Resize panel';
+
+  @override
+  String get projectsFormSave => 'Save';
+
+  @override
+  String get projectsFormCreate => 'Create project';
+
+  @override
+  String get projectsFieldName => 'Name';
+
+  @override
+  String get projectsFieldArea => 'Area';
+
+  @override
+  String get projectsFieldColour => 'Colour';
+
+  @override
+  String get projectsFieldIcon => 'Icon';
+
+  @override
+  String get projectsFieldDescription => 'Description';
+
+  @override
+  String get projectsFieldStatus => 'Status';
+
+  @override
+  String get projectsFieldOptional => 'Optional';
+
+  @override
+  String get projectsErrorNameRequired => 'Give the project a name.';
+
+  @override
+  String projectsErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get projectsErrorAreaGone =>
+      'That area was deleted. Choose another, or no area.';
+
+  @override
+  String get projectsColourNone => 'Not set';
+
+  @override
+  String get projectsColourCopper => 'Copper';
+
+  @override
+  String get projectsColourBlue => 'Blue';
+
+  @override
+  String get projectsColourGreen => 'Green';
+
+  @override
+  String get projectsColourAmber => 'Amber';
+
+  @override
+  String get projectsColourPurple => 'Purple';
+
+  @override
+  String get projectsColourRed => 'Red';
+
+  @override
+  String get projectsColourSlate => 'Slate';
+
+  @override
+  String get projectsColourOlive => 'Olive';
+
+  @override
+  String get projectsColourGrey => 'Grey';
+
+  @override
+  String get projectsColourNavy => 'Navy';
+
+  @override
+  String get projectsIconNone => 'Not set';
+
+  @override
+  String get projectsIconFolder => 'Folder';
+
+  @override
+  String get projectsIconTasks => 'Tasks';
+
+  @override
+  String get projectsIconCalendar => 'Calendar';
+
+  @override
+  String get projectsIconFlag => 'Flag';
+
+  @override
+  String get projectsIconStar => 'Star';
+
+  @override
+  String get projectsIconLabel => 'Label';
+
+  @override
+  String get projectsIconCategory => 'Category';
+
+  @override
+  String get projectsIconList => 'List';
+
+  @override
+  String get projectsIconChecklist => 'Checklist';
+
+  @override
+  String get projectsIconNote => 'Note';
+
+  @override
+  String get projectsIconBook => 'Book';
+
+  @override
+  String get projectsIconBolt => 'Lightning';
+
+  @override
+  String get projectsIconInsights => 'Chart';
+
+  @override
+  String get projectsIconRun => 'Running';
+
+  @override
+  String get projectsIconWalk => 'Walking';
+
+  @override
+  String get projectsIconFire => 'Flame';
+
+  @override
+  String get projectsIconSavings => 'Savings';
+
+  @override
+  String get projectsIconWallet => 'Wallet';
+
+  @override
+  String get projectsDetailBack => 'Back to Projects';
+
+  @override
+  String get projectsDetailEdit => 'Edit project';
+
+  @override
+  String get projectsDetailTasksHeading => 'Tasks';
+
+  @override
+  String get projectsDetailShowCompleted => 'Show completed';
+
+  @override
+  String get projectsDetailAddHint => 'Add a task to this project';
+
+  @override
+  String get projectsDetailAddLabel => 'Add a task to this project';
+
+  @override
+  String get projectsDetailAddButton => 'Add task';
+
+  @override
+  String get projectsDetailAddFailed => 'The task could not be added.';
+
+  @override
+  String get projectsDetailEmptyTitle => 'No tasks in this project';
+
+  @override
+  String projectsDetailEmptyBody(String name) {
+    return 'Add the first task above. It goes into $name.';
+  }
+
+  @override
+  String get projectsDetailEmptyAction => 'Add a task';
+
+  @override
+  String get projectsDetailAllDoneTitle => 'Everything here is done';
+
+  @override
+  String get projectsDetailAllDoneBody =>
+      'Show completed tasks to see them again.';
+
+  @override
+  String projectsDetailCheckbox(String title) {
+    return 'Complete $title';
+  }
+
+  @override
+  String get projectsDueToday => 'Today';
+
+  @override
+  String get projectsDueTomorrow => 'Tomorrow';
+
+  @override
+  String get areasTitle => 'Areas';
+
+  @override
+  String get areasBack => 'Back';
+
+  @override
+  String get areasCancel => 'Cancel';
+
+  @override
+  String get areasAdd => 'Add area';
+
+  @override
+  String get areasIntro =>
+      'Areas are the parts of your life that projects belong to, such as Work or Home. A project can also have no area.';
+
+  @override
+  String get areasEmptyTitle => 'No areas yet';
+
+  @override
+  String get areasEmptyBody =>
+      'An area groups related projects, for example Work, Home or Health. You can also keep projects without any area.';
+
+  @override
+  String get areasGoToAreas => 'Go to Areas';
+
+  @override
+  String areasCountProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '$count project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String areasCountOpenTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open tasks',
+      one: '$count open task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String areasMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get areasMenuEdit => 'Edit';
+
+  @override
+  String get areasMenuShowProjects => 'Show in Projects';
+
+  @override
+  String get areasMenuMoveUp => 'Move up';
+
+  @override
+  String get areasMenuMoveDown => 'Move down';
+
+  @override
+  String get areasMenuDelete => 'Delete area';
+
+  @override
+  String areasMoveUpLabel(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String areasMoveDownLabel(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String get areasMoveFirst => 'It is already first.';
+
+  @override
+  String get areasMoveLast => 'It is already last.';
+
+  @override
+  String areasDragHandle(String name) {
+    return 'Drag to reorder $name';
+  }
+
+  @override
+  String get areasFormTitleNew => 'New area';
+
+  @override
+  String get areasFormTitleEdit => 'Edit area';
+
+  @override
+  String get areasFormCreate => 'Create area';
+
+  @override
+  String get areasFormSave => 'Save';
+
+  @override
+  String get areasFieldName => 'Name';
+
+  @override
+  String get areasFieldColour => 'Colour';
+
+  @override
+  String get areasFieldDescription => 'Description';
+
+  @override
+  String get areasFieldOptional => 'Optional';
+
+  @override
+  String get areasErrorNameRequired => 'Give the area a name.';
+
+  @override
+  String areasErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String areasDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get areasDeleteMessage =>
+      'Its projects are moved out first, into No area. Only the area is deleted: its projects and their tasks are kept.';
+
+  @override
+  String get areasDeleteMessageEmpty =>
+      'This area has no projects. Only the area is deleted.';
+
+  @override
+  String get areasDeleteConfirm => 'Move projects out and delete area';
+
+  @override
+  String get areasDeleteConfirmEmpty => 'Delete area';
+
+  @override
+  String get areasDeleteProjectsKept => 'Projects moved to No area';
+
+  @override
+  String get areasDeleteTasksKept => 'Open tasks kept';
+
+  @override
+  String areasToastDeleted(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count projects are now in No area.',
+      one: 'Its project is now in No area.',
+    );
+    return 'Deleted $name. $_temp0';
+  }
+
+  @override
+  String areasToastDeletedEmpty(String name) {
+    return 'Deleted $name.';
+  }
+
+  @override
+  String get areasDetailAddProject => 'Add project';
+
+  @override
+  String get areasDetailEdit => 'Edit area';
+
+  @override
+  String get areasDetailEmptyTitle => 'No projects in this area';
+
+  @override
+  String get areasDetailEmptyBody =>
+      'Add a project here, or move an existing one with its menu.';
+
+  @override
+  String get tagsTitle => 'Tags';
+
+  @override
+  String get tagsBack => 'Back';
+
+  @override
+  String get tagsCancel => 'Cancel';
+
+  @override
+  String get tagsAddHint => 'New tag name';
+
+  @override
+  String get tagsAddLabel => 'New tag name';
+
+  @override
+  String get tagsAddButton => 'Add tag';
+
+  @override
+  String tagsUseExisting(String name) {
+    return 'Keep \"$name\" instead';
+  }
+
+  @override
+  String get tagsSearchHint => 'Search tags';
+
+  @override
+  String get tagsSearchLabel => 'Search tags';
+
+  @override
+  String get tagsClearSearch => 'Clear search';
+
+  @override
+  String get tagsSortLabel => 'Sort tags';
+
+  @override
+  String get tagsSortName => 'Name';
+
+  @override
+  String get tagsSortUsage => 'Most used';
+
+  @override
+  String get tagsEmptyTitle => 'No tags yet';
+
+  @override
+  String get tagsEmptyBody =>
+      'Tags mark tasks across projects, such as errand or waiting. Add one above, then put it on any task.';
+
+  @override
+  String get tagsEmptyAction => 'Add a tag';
+
+  @override
+  String get tagsNoResultsTitle => 'No tags match';
+
+  @override
+  String get tagsNoResultsBody => 'Try a different search.';
+
+  @override
+  String get tagsNoResultsClear => 'Clear search';
+
+  @override
+  String tagsUsage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tagsErrorNameRequired => 'Give the tag a name.';
+
+  @override
+  String tagsErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String tagsErrorTaken(String name) {
+    return 'A tag called \"$name\" already exists.';
+  }
+
+  @override
+  String tagsErrorSimilar(String name) {
+    return 'That is too close to the existing tag \"$name\".';
+  }
+
+  @override
+  String tagsMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get tagsMenuRename => 'Rename';
+
+  @override
+  String get tagsMenuColour => 'Change colour';
+
+  @override
+  String get tagsMenuShowTasks => 'Show tasks';
+
+  @override
+  String get tagsMenuMerge => 'Merge into another tag';
+
+  @override
+  String get tagsMenuDelete => 'Delete tag';
+
+  @override
+  String get tagsColourLabel => 'Tag colour';
+
+  @override
+  String tagsRenameLabel(String name) {
+    return 'Rename $name';
+  }
+
+  @override
+  String get tagsRenameSave => 'Save';
+
+  @override
+  String tagsMergeInstead(String name, String other) {
+    return 'Merge \"$name\" into \"$other\" instead';
+  }
+
+  @override
+  String tagsMergeTitle(String name) {
+    return 'Merge $name';
+  }
+
+  @override
+  String tagsMergeMessage(String name) {
+    return 'Every task tagged $name gets the tag you choose, then $name is removed.';
+  }
+
+  @override
+  String get tagsMergeTargetLabel => 'Keep this tag';
+
+  @override
+  String get tagsMergeTargetHint => 'Choose a tag';
+
+  @override
+  String tagsMergeOption(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+    );
+    return '$name ($_temp0)';
+  }
+
+  @override
+  String get tagsMergeNoOthers => 'There is no other tag to merge into.';
+
+  @override
+  String tagsMergeGain(String name) {
+    return 'Tasks that gain $name';
+  }
+
+  @override
+  String tagsMergeAlready(String name) {
+    return 'Tasks that already have $name';
+  }
+
+  @override
+  String tagsMergeRemoved(String name) {
+    return 'Tag $name removed';
+  }
+
+  @override
+  String get tagsMergeIrreversible => 'A merge cannot be undone.';
+
+  @override
+  String get tagsMergeConfirm => 'Merge tags';
+
+  @override
+  String get tagsMergeNeedTarget => 'Choose which tag to keep first.';
+
+  @override
+  String get tagsMergeBusy => 'Merging';
+
+  @override
+  String get tagsMergeFailed => 'The merge failed and nothing was changed.';
+
+  @override
+  String tagsToastMerged(String source, String target, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks gained',
+      one: '$count task gained',
+    );
+    return 'Merged $source into $target. $_temp0 $target.';
+  }
+
+  @override
+  String tagsDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get tagsDeleteMessage =>
+      'The tag is removed from every task. The tasks themselves are kept.';
+
+  @override
+  String get tagsDeleteConfirm => 'Delete tag';
+
+  @override
+  String get tagsDeleteTasks => 'Tasks losing this tag';
+
+  @override
+  String tagsToastDeleted(String name) {
+    return 'Deleted $name.';
+  }
 }
