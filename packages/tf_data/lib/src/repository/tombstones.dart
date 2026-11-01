@@ -125,6 +125,74 @@ final class TombstoneService {
     });
   }
 
+  /// Undoes a [softDelete] of [table]/[id]: revives the row and every
+  /// descendant that carries the same tombstone time, in one transaction, with
+  /// one new causal stamp (newer than the tombstone, so it wins a merge).
+  ///
+  /// Only rows deleted together with the target come back; a subtask deleted on
+  /// its own earlier carries a different tombstone time and stays deleted.
+  /// Returns what was revived (empty when [id] is not deleted).
+  Future<SubtreeCounts> restore(String table, String id) async {
+    final spec = specFor(table);
+    if (!spec.replicates) {
+      throw ArgumentError.value(table, 'table', 'is local-only');
+    }
+    final row = await _db.customSelect(
+      'SELECT deleted_at FROM $table WHERE id = ?',
+      variables: [Variable<String>(id)],
+    ).getSingleOrNull();
+    final at = row?.read<int?>('deleted_at');
+    if (at == null) return const SubtreeCounts({});
+    final stamp = _sync.stamp();
+    return _db.transaction(() async {
+      final counts = <String, int>{};
+      await _revive(table, {id}, at, counts, stamp);
+      return SubtreeCounts(Map.unmodifiable(counts));
+    });
+  }
+
+  Future<void> _revive(
+    String table,
+    Set<String> ids,
+    int at,
+    Map<String, int> counts,
+    Stamp stamp,
+  ) async {
+    if (ids.isEmpty || !specFor(table).replicates) return;
+    final marks = _placeholders(ids.length);
+    final idVars = [for (final id in ids) Variable<String>(id)];
+    final revived = await _db.customUpdate(
+      'UPDATE $table SET deleted_at = NULL, hlc = ?, updated_at = ?, '
+      'last_device_id = ? WHERE id IN $marks AND deleted_at = ?',
+      variables: [
+        Variable<String>(stamp.hlcSql),
+        Variable<int>(stamp.updatedAt),
+        Variable<String>(stamp.deviceSql),
+        ...idVars,
+        Variable<int>(at),
+      ],
+      updates: {
+        _db.allTables.firstWhere((t) => t.actualTableName == table),
+      },
+      updateKind: UpdateKind.update,
+    );
+    if (revived > 0) counts[table] = (counts[table] ?? 0) + revived;
+    for (final edge in cascadingChildrenOf(table)) {
+      final children = await _db.customSelect(
+        'SELECT id FROM ${edge.child} '
+        'WHERE ${edge.childColumn} IN $marks AND deleted_at = ?',
+        variables: [...idVars, Variable<int>(at)],
+      ).get();
+      await _revive(
+        edge.child,
+        {for (final r in children) r.read<String>('id')},
+        at,
+        counts,
+        stamp,
+      );
+    }
+  }
+
   /// Refuses the delete if a restrict-by-policy child still has live rows.
   ///
   /// Checked up front and inside the transaction, so the answer cannot change

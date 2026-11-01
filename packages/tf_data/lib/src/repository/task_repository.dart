@@ -876,6 +876,96 @@ final class TaskRepository {
     }
   }
 
+  /// Puts every task in [patches] back to the given values in ONE
+  /// transaction (the undo of a bulk edit: each task had its own previous
+  /// values). Unknown ids are reported like in [bulkUpdate]; a failing write
+  /// rolls everything back.
+  Future<BulkResult> bulkRestore(Map<String, TaskPatch> patches) async {
+    for (final p in patches.values) {
+      p.validate();
+    }
+    final order = patches.keys.toList()..sort();
+    try {
+      return await _db.transaction(() async {
+        final updated = <String>[];
+        final failed = <BulkFailure>[];
+        for (final id in order) {
+          final existing = await find(id);
+          if (existing == null) {
+            failed.add(BulkFailure(id, BulkFailureReason.notFound));
+            continue;
+          }
+          await _write(existing, patches[id]!);
+          updated.add(id);
+        }
+        return BulkResult(updated: updated, failed: failed);
+      });
+    } on Object catch (e) {
+      return BulkResult(
+        updated: const [],
+        failed: [
+          for (final id in order)
+            BulkFailure(id, BulkFailureReason.rolledBack, '$e'),
+        ],
+      );
+    }
+  }
+
+  /// Soft-deletes every task in [ids] (and what each owns) in ONE transaction.
+  /// Ids with no live task are [BulkFailureReason.notFound]; a write that
+  /// throws rolls the whole batch back.
+  ///
+  /// [onBeforeWrite] is a test seam called before each delete.
+  Future<BulkResult> bulkDelete(
+    Set<String> ids, {
+    void Function(String id)? onBeforeWrite,
+  }) async {
+    final order = ids.toList()..sort();
+    try {
+      return await _db.transaction(() async {
+        final updated = <String>[];
+        final failed = <BulkFailure>[];
+        for (final id in order) {
+          if (await find(id) == null) {
+            failed.add(BulkFailure(id, BulkFailureReason.notFound));
+            continue;
+          }
+          onBeforeWrite?.call(id);
+          await _tombstones.softDelete('tasks', id);
+          updated.add(id);
+        }
+        return BulkResult(updated: updated, failed: failed);
+      });
+    } on Object catch (e) {
+      return BulkResult(
+        updated: const [],
+        failed: [
+          for (final id in order)
+            BulkFailure(id, BulkFailureReason.rolledBack, '$e'),
+        ],
+      );
+    }
+  }
+
+  /// What deleting all of [ids] would tombstone, summed (same walk as the
+  /// delete, for the destructive-confirm dialog).
+  Future<SubtreeCounts> bulkDeleteCounts(Set<String> ids) async {
+    final total = <String, int>{};
+    for (final id in ids) {
+      final c = await _tombstones.subtreeCounts('tasks', id);
+      c.byTable.forEach((k, v) => total[k] = (total[k] ?? 0) + v);
+    }
+    return SubtreeCounts(Map.unmodifiable(total));
+  }
+
+  /// Undoes a delete: revives each task in [ids] with what was deleted along
+  /// with it, in one transaction.
+  Future<void> restoreDeleted(Set<String> ids) => _db.transaction(() async {
+        for (final id in ids) {
+          await _tombstones.restore('tasks', id);
+        }
+      });
+
   /// Moves [id] between two siblings: after [afterId] and/or before
   /// [beforeId]. With neither, it goes to the end of its list.
   ///

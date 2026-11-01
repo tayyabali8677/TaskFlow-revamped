@@ -1,0 +1,174 @@
+/// Tests for the P1-T09/T14 additions: bulk delete and restore, bulk restore of
+/// field values, bulk tag change, the all-tags stream, and tombstone restore.
+library;
+
+import 'package:drift/drift.dart' hide isNull, isNotNull;
+import 'package:test/test.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
+
+import 'support/fixture.dart';
+
+void main() {
+  late Fixture fixture;
+  late TaskFlowDatabase db;
+  late TaskRepository tasks;
+  late TaskTagRepository links;
+  late TagRepository tags;
+  late SubtaskRepository subtasks;
+
+  setUp(() async {
+    db = openTestDatabase();
+    fixture = Fixture(db);
+    await fixture.installDevice();
+    final tomb = TombstoneService(db, fixture.sync);
+    tasks = TaskRepository(db, fixture.sync, tomb);
+    links = TaskTagRepository(db, fixture.sync, tomb);
+    tags = TagRepository(db, fixture.sync, tomb);
+    subtasks = SubtaskRepository(db, fixture.sync, tomb);
+  });
+  tearDown(() => db.close());
+
+  Future<void> failOnUpdateOf(String id) => db.customStatement(
+        "CREATE TRIGGER boom BEFORE UPDATE ON tasks WHEN NEW.id = '$id' "
+        "BEGIN SELECT RAISE(ABORT, 'injected'); END",
+      );
+
+  group('bulkDelete and restoreDeleted', () {
+    test('deletes every task with its subtasks and restore brings them back',
+        () async {
+      final a = await tasks.create(title: 'A');
+      final b = await tasks.create(title: 'B');
+      await subtasks.create(taskId: a.id, title: 'sub');
+      final counts = await tasks.bulkDeleteCounts({a.id, b.id});
+      expect(counts.byTable['tasks'], 2);
+      expect(counts.byTable['subtasks'], 1);
+
+      final result = await tasks.bulkDelete({a.id, b.id});
+      expect(result.isComplete, isTrue);
+      expect(result.updated, hasLength(2));
+      expect(await tasks.find(a.id), isNull);
+      expect(await subtasks.watchForTask(a.id).first, isEmpty);
+
+      await tasks.restoreDeleted({a.id, b.id});
+      expect(await tasks.find(a.id), isNotNull);
+      expect(await tasks.find(b.id), isNotNull);
+      expect(await subtasks.watchForTask(a.id).first, hasLength(1));
+    });
+
+    test('restore leaves a subtask that was deleted earlier on its own',
+        () async {
+      final a = await tasks.create(title: 'A');
+      final keep = await subtasks.create(taskId: a.id, title: 'keep');
+      final gone = await subtasks.create(taskId: a.id, title: 'gone');
+      await TombstoneService(db, fixture.sync).softDelete('subtasks', gone.id);
+      fixture.clock.advance(const Duration(seconds: 5));
+      await tasks.bulkDelete({a.id});
+      fixture.clock.advance(const Duration(seconds: 5));
+      await tasks.restoreDeleted({a.id});
+      final live = await subtasks.watchForTask(a.id).first;
+      expect([for (final s in live) s.id], [keep.id]);
+    });
+
+    test('an unknown id is reported and the rest still deleted', () async {
+      final a = await tasks.create(title: 'A');
+      final result = await tasks.bulkDelete({a.id, 'nope'});
+      expect(result.updated, [a.id]);
+      expect(result.failed.single.reason, BulkFailureReason.notFound);
+    });
+
+    test('a failing write rolls the whole batch back', () async {
+      final a = await tasks.create(title: 'A');
+      final b = await tasks.create(title: 'B');
+      final result = await tasks.bulkDelete(
+        {a.id, b.id},
+        onBeforeWrite: (id) {
+          if (id == b.id) throw StateError('injected');
+        },
+      );
+      expect(result.updated, isEmpty);
+      expect(result.failed, hasLength(2));
+      expect(
+        result.failed.every((f) => f.reason == BulkFailureReason.rolledBack),
+        isTrue,
+      );
+      expect(await tasks.find(a.id), isNotNull);
+      expect(await tasks.find(b.id), isNotNull);
+    });
+  });
+
+  group('bulkRestore', () {
+    test('puts each task back to its own previous values', () async {
+      final a = await tasks.create(title: 'A', priority: Priority.low);
+      final b = await tasks.create(title: 'B', priority: Priority.high);
+      await tasks.bulkUpdate(
+        {a.id, b.id},
+        const TaskPatch(priority: Value(Priority.veryHigh)),
+      );
+      final result = await tasks.bulkRestore({
+        a.id: const TaskPatch(priority: Value(Priority.low)),
+        b.id: const TaskPatch(priority: Value(Priority.high)),
+      });
+      expect(result.isComplete, isTrue);
+      expect((await tasks.find(a.id))!.priority, Priority.low);
+      expect((await tasks.find(b.id))!.priority, Priority.high);
+    });
+
+    test('is all or nothing when one write fails', () async {
+      final a = await tasks.create(title: 'A', priority: Priority.low);
+      final b = await tasks.create(title: 'B', priority: Priority.low);
+      await failOnUpdateOf(b.id);
+      final result = await tasks.bulkRestore({
+        a.id: const TaskPatch(priority: Value(Priority.high)),
+        b.id: const TaskPatch(priority: Value(Priority.high)),
+      });
+      expect(result.updated, isEmpty);
+      expect((await tasks.find(a.id))!.priority, Priority.low);
+    });
+  });
+
+  group('tags in bulk', () {
+    test('add and remove one tag across tasks, writing only differences',
+        () async {
+      final a = await tasks.create(title: 'A');
+      final b = await tasks.create(title: 'B');
+      final t = await tags.create(name: 'urgent');
+      await links.add(taskId: a.id, tagId: t.id);
+
+      final added = await links.bulkChangeTag({a.id, b.id}, t.id, add: true);
+      expect(added.isComplete, isTrue);
+      expect(await links.taskIdsForTag(t.id), unorderedEquals([a.id, b.id]));
+
+      final removed = await links.bulkChangeTag({a.id, b.id}, t.id, add: false);
+      expect(removed.updated, hasLength(2));
+      expect(await links.taskIdsForTag(t.id), isEmpty);
+    });
+
+    test('an unknown tag fails every id and writes nothing', () async {
+      final a = await tasks.create(title: 'A');
+      final result = await links.bulkChangeTag({a.id}, 'missing', add: true);
+      expect(result.updated, isEmpty);
+      expect(result.failed.single.reason, BulkFailureReason.rolledBack);
+    });
+
+    test('restoreTags undoes a change in one transaction', () async {
+      final a = await tasks.create(title: 'A');
+      final t = await tags.create(name: 'x');
+      await links.bulkChangeTag({a.id}, t.id, add: true);
+      await links.restoreTags({a.id: <String>{}});
+      expect(await links.tagIdsForTask(a.id), isEmpty);
+    });
+
+    test('watchTagsByTask maps tasks to alphabetical live tags', () async {
+      final a = await tasks.create(title: 'A');
+      final b = await tasks.create(title: 'B');
+      final z = await tags.create(name: 'zeta');
+      final y = await tags.create(name: 'alpha');
+      await links.add(taskId: a.id, tagId: z.id);
+      await links.add(taskId: a.id, tagId: y.id);
+      final map = await links.watchTagsByTask().first;
+      expect([for (final t in map[a.id]!) t.name], ['alpha', 'zeta']);
+      expect(map.containsKey(b.id), isFalse);
+    });
+  });
+}
