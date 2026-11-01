@@ -19,6 +19,8 @@ final class TfInputShell extends StatefulWidget {
     this.enabled = true,
     this.readOnly = false,
     this.hasError = false,
+    this.onTap,
+    this.cursor,
     super.key,
   });
 
@@ -33,6 +35,10 @@ final class TfInputShell extends StatefulWidget {
   final bool enabled;
   final bool readOnly;
   final bool hasError;
+
+  /// Defaults to focusing the input.
+  final VoidCallback? onTap;
+  final MouseCursor? cursor;
 
   @override
   State<TfInputShell> createState() => _TfInputShellState();
@@ -96,12 +102,15 @@ final class _TfInputShellState extends State<TfInputShell> {
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      cursor: widget.enabled
-          ? SystemMouseCursors.text
-          : SystemMouseCursors.forbidden,
+      cursor: widget.cursor ??
+          (widget.enabled
+              ? SystemMouseCursors.text
+              : SystemMouseCursors.forbidden),
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
-        onTap: widget.enabled ? widget.focusNode.requestFocus : null,
+        onTap: widget.enabled
+            ? (widget.onTap ?? widget.focusNode.requestFocus)
+            : null,
         child: AnimatedContainer(
           duration: motion.fast,
           curve: motion.standard,

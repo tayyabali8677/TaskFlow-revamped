@@ -22,3 +22,6 @@ export 'src/foundation/interactive.dart';
 export 'src/components/checkbox.dart';
 export 'src/components/radio.dart';
 export 'src/components/toggle.dart';
+export 'src/components/segmented_control.dart';
+export 'src/components/select.dart';
+export 'src/components/tabs.dart';
