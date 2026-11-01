@@ -44,3 +44,21 @@ while the owner is away. The owner may change any of them; the ones marked
 | T10 | Device label | Host name on desktop, "Android device" on Android | Stored in `device.label`; only a future sync screen shows it. |
 | T10 | Custom lint | Not used; `test/architecture_test.dart` enforces the repository boundary | Risk 6 in the P0 plan. |
 | T11 | Generated localisation files | Committed under `apps/taskflow/lib/l10n/gen`, as `tf_data` commits Drift output | A CI "generated code is current" check is part of the CI task. |
+
+## P0-T21 (habits and finance mapping)
+
+Defaults taken while the owner is away. All are reported as warnings with record ids; none is silent.
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| T21-1 | Negative transaction, transfer or fee amount | Record skipped (`negativeAmount`) | Direction lives in `type`. The old UI forbids it, so it can only come from CSV or damage. |
+| T21-2 | Zero amount | Accepted with warning `zeroAmount` | Moves nothing. |
+| T21-3 | Account without `baseBalance` | Account skipped, its rows become orphans | Old app computes NaN. Not opened at an invented zero. |
+| T21-4 | Unknown or missing account `type` | Imported as `cash` with warning | Classification only. `cash` is `cash`, `digital` is `wallet`. |
+| T21-5 | Transfer charge with no usable `chargesAccountId` | `fee_minor = 0`, warning `droppedCharge` | Old app charged nobody (confirmed in `recalcBalance`). `fee_account_id` is always set explicitly, because null means "sender" in the new schema. |
+| T21-6 | Weekly habit with empty `targetDays` | `1234567`, warning | The old app never reads `targetDays` or `frequency` (all creators pass `[]`; streak counts consecutive days), so every legacy habit behaved daily. |
+| T21-7 | Daily habit with non-empty `targetDays` | Days kept, warning | The old type comment implies a subset; no UI can create it. |
+| T21-8 | Habit `startDate` | Earliest valid completion, else `createdAt` date, else caller-supplied `fallbackStartDate`, else habit skipped | Deterministic: the mapper never reads the clock. |
+| T21-9 | Duplicate (habit, date) completion or skip | Earliest `completedAt`/`createdAt` wins, ties by file order; others counted as collapsed | Independent of file order. |
+| T21-10 | Transaction `date` with a time part | Date part as written, warning `dateTruncated` | Same rule as `scheduledFor`. |
+| T21-11 | Oracle iteration order | Order the export lists records (primary-key order, which is Dexie's order for `where('accountId')`) | Matters only for double rounding. |

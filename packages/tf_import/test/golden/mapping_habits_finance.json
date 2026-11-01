@@ -1,0 +1,558 @@
+{
+  "habits": {
+    "rows": [
+      {
+        "table": "habits",
+        "id": "00000000-0000-4000-8000-000000000401",
+        "legacyCollection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000401",
+        "values": {
+          "name": "Fixture daily",
+          "colour": "#4ade80",
+          "icon": "💧",
+          "scheduleDays": "1234567",
+          "startDate": "2026-10-01",
+          "shieldsAvailable": 0,
+          "archived": false,
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "62fd1bba688d44da46ea93b73b414644a27a7b9ff04955d6e02eb406c916c128",
+        "dependsOn": []
+      },
+      {
+        "table": "habits",
+        "id": "00000000-0000-4000-8000-000000000402",
+        "legacyCollection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000402",
+        "values": {
+          "name": "Fixture MWF",
+          "colour": "#60a5fa",
+          "icon": "🏋",
+          "scheduleDays": "135",
+          "startDate": "2026-10-05",
+          "shieldsAvailable": 0,
+          "archived": false,
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "c5e3254feacf840dd89593e5cd1c2651d2ea0f178645e6019df9592f9a347965",
+        "dependsOn": []
+      },
+      {
+        "table": "habits",
+        "id": "00000000-0000-4000-8000-000000000403",
+        "legacyCollection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000403",
+        "values": {
+          "name": "Fixture weekly no days",
+          "colour": "#a855f7",
+          "icon": "📚",
+          "scheduleDays": "1234567",
+          "startDate": "2026-09-10",
+          "shieldsAvailable": 0,
+          "archived": true,
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "7aaae90921099895487edfef86e4b4c97042d615d863be0b7e77df76991fb390",
+        "dependsOn": []
+      },
+      {
+        "table": "habits",
+        "id": "00000000-0000-4000-8000-000000000404",
+        "legacyCollection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000404",
+        "values": {
+          "name": "Fixture Sunday",
+          "colour": "#f87171",
+          "icon": "☀",
+          "scheduleDays": "67",
+          "startDate": "2026-09-12",
+          "shieldsAvailable": 0,
+          "archived": false,
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "e3006f7bcb8a60c129510547f35daa81eff03b8411b26f6c7a5860382f6e3fd3",
+        "dependsOn": []
+      },
+      {
+        "table": "habit_completions",
+        "id": "b340d3e5-49e2-52b9-bdd3-93af70f24ff6",
+        "legacyCollection": "habitCompletions",
+        "legacyId": "00000000-0000-4000-8000-000000000411",
+        "values": {
+          "habitId": "00000000-0000-4000-8000-000000000401",
+          "date": "2026-10-01",
+          "recordedAt": 1790838000000,
+          "legacyUpdatedAtMillis": 1790838000000
+        },
+        "contentHash": "28d671e24f57924cc5c286d438dada26a3361c4490f386e3fd5bc7736fe8f0c2",
+        "dependsOn": [
+          "habits:00000000-0000-4000-8000-000000000401"
+        ]
+      },
+      {
+        "table": "habit_completions",
+        "id": "d67667d9-4bf3-52ad-a43b-9662896ccd85",
+        "legacyCollection": "habitCompletions",
+        "legacyId": "00000000-0000-4000-8000-000000000412",
+        "values": {
+          "habitId": "00000000-0000-4000-8000-000000000401",
+          "date": "2026-10-02",
+          "recordedAt": 1790906400000,
+          "legacyUpdatedAtMillis": 1790906400000
+        },
+        "contentHash": "ad0debe2a80cab21bc8ec9fd00274ad6eefdac54ac90090ef9f7c79de149647a",
+        "dependsOn": [
+          "habits:00000000-0000-4000-8000-000000000401"
+        ]
+      },
+      {
+        "table": "habit_completions",
+        "id": "a03ce65f-0680-58dd-b088-054c24b77197",
+        "legacyCollection": "habitCompletions",
+        "legacyId": "00000000-0000-4000-8000-000000000413",
+        "values": {
+          "habitId": "00000000-0000-4000-8000-000000000401",
+          "date": "2026-10-03",
+          "recordedAt": 1791010800000,
+          "legacyUpdatedAtMillis": 1791010800000
+        },
+        "contentHash": "8fcc99b392ce55f069fd6c6944ca4f8fdb7a04a79d8afa1894605fe9e6e69cb6",
+        "dependsOn": [
+          "habits:00000000-0000-4000-8000-000000000401"
+        ]
+      },
+      {
+        "table": "habit_completions",
+        "id": "c2b2791f-7f79-59cb-b97b-4a1dc1666ac6",
+        "legacyCollection": "habitCompletions",
+        "legacyId": "00000000-0000-4000-8000-000000000415",
+        "values": {
+          "habitId": "00000000-0000-4000-8000-000000000402",
+          "date": "2026-10-05",
+          "recordedAt": 1791183600000,
+          "legacyUpdatedAtMillis": 1791183600000
+        },
+        "contentHash": "be7b9344935a3285fe3dc34388ea173a082f9451e46f44b00a142e096d03f017",
+        "dependsOn": [
+          "habits:00000000-0000-4000-8000-000000000402"
+        ]
+      },
+      {
+        "table": "habit_skips",
+        "id": "a81058b9-40e1-5c17-9594-1ec0adf4e439",
+        "legacyCollection": "habitSkipLogs",
+        "legacyId": "00000000-0000-4000-8000-000000000421",
+        "values": {
+          "habitId": "00000000-0000-4000-8000-000000000402",
+          "date": "2026-10-07",
+          "reason": "travel",
+          "legacyUpdatedAtMillis": 1790841600000
+        },
+        "contentHash": "0f43946bad855885fb1c8293bcf95ea1eb708b24ff8c69ad091a16af8cbcd944",
+        "dependsOn": [
+          "habits:00000000-0000-4000-8000-000000000402"
+        ]
+      },
+      {
+        "table": "habit_skips",
+        "id": "460503f1-804e-5976-97a0-3f82b8f07a37",
+        "legacyCollection": "habitSkipLogs",
+        "legacyId": "00000000-0000-4000-8000-000000000422",
+        "values": {
+          "habitId": "00000000-0000-4000-8000-000000000401",
+          "date": "2026-10-09",
+          "reason": null,
+          "legacyUpdatedAtMillis": 1790841600000
+        },
+        "contentHash": "a09f7c4fae2873a3498354e419dcf1b8e9c31122a29be9b619ff8802b69ebdab",
+        "dependsOn": [
+          "habits:00000000-0000-4000-8000-000000000401"
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "collection": "habits",
+        "legacyId": "00000000-0000-4000-8000-000000000403",
+        "code": "weeklyWithoutTargetDays",
+        "message": "weekly habit with no targetDays; the old app never reads targetDays and counts every calendar day, so it is imported as every day"
+      },
+      {
+        "collection": "habits",
+        "legacyId": "*",
+        "code": "shieldsDefaulted",
+        "message": "streak shields are one global setting in the old app, not per habit; 4 habits import with 0 shields"
+      },
+      {
+        "collection": "habitCompletions",
+        "legacyId": "00000000-0000-4000-8000-000000000416",
+        "code": "orphanHabit",
+        "message": "habitId does not match an imported habit"
+      }
+    ],
+    "counters": {
+      "habits": {
+        "read": 4,
+        "mapped": 4,
+        "collapsedDuplicates": 0,
+        "skippedOrphans": 0,
+        "skippedInvalid": 0
+      },
+      "habitCompletions": {
+        "read": 6,
+        "mapped": 4,
+        "collapsedDuplicates": 1,
+        "skippedOrphans": 1,
+        "skippedInvalid": 0
+      },
+      "habitSkipLogs": {
+        "read": 2,
+        "mapped": 2,
+        "collapsedDuplicates": 0,
+        "skippedOrphans": 0,
+        "skippedInvalid": 0
+      }
+    },
+    "legacyStreaks": {
+      "00000000-0000-4000-8000-000000000401": {
+        "streak": 3,
+        "longestStreak": 9
+      },
+      "00000000-0000-4000-8000-000000000402": {
+        "streak": 0,
+        "longestStreak": 4
+      },
+      "00000000-0000-4000-8000-000000000403": {
+        "streak": 12,
+        "longestStreak": 12
+      },
+      "00000000-0000-4000-8000-000000000404": {
+        "streak": 1,
+        "longestStreak": 1
+      }
+    },
+    "collapsed": {
+      "habitCompletions/00000000-0000-4000-8000-000000000414": "habitCompletions/00000000-0000-4000-8000-000000000413"
+    },
+    "lossCounts": {
+      "habits.description": 1
+    }
+  },
+  "finance": {
+    "currency": "PKR",
+    "rows": [
+      {
+        "table": "accounts",
+        "id": "00000000-0000-4000-8000-000000000501",
+        "legacyCollection": "financeAccounts",
+        "legacyId": "00000000-0000-4000-8000-000000000501",
+        "values": {
+          "name": "Fixture Wallet",
+          "kind": "cash",
+          "currency": "PKR",
+          "openingBalanceMinor": 100000,
+          "archived": false,
+          "position": 0,
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "87d009f369c8fc67b947bf483d45d6549007d428c55fdeb253c2cc6536b3247c",
+        "dependsOn": []
+      },
+      {
+        "table": "accounts",
+        "id": "00000000-0000-4000-8000-000000000502",
+        "legacyCollection": "financeAccounts",
+        "legacyId": "00000000-0000-4000-8000-000000000502",
+        "values": {
+          "name": "Fixture Mobile Wallet",
+          "kind": "wallet",
+          "currency": "PKR",
+          "openingBalanceMinor": 0,
+          "archived": false,
+          "position": 1,
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "3bf7ec5a2abffcd274f3756e9a188f2ebab4cc922d5bf3050ba42d02c76c2d86",
+        "dependsOn": []
+      },
+      {
+        "table": "accounts",
+        "id": "00000000-0000-4000-8000-000000000503",
+        "legacyCollection": "financeAccounts",
+        "legacyId": "00000000-0000-4000-8000-000000000503",
+        "values": {
+          "name": "Fixture Float Account",
+          "kind": "cash",
+          "currency": "PKR",
+          "openingBalanceMinor": 10,
+          "archived": false,
+          "position": 2,
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "0ee77984afb644fc6b7d297524dcbabc97245c84935e6909be2030341e047c6a",
+        "dependsOn": []
+      },
+      {
+        "table": "finance_categories",
+        "id": "00000000-0000-4000-8000-000000000511",
+        "legacyCollection": "financeCategories",
+        "legacyId": "00000000-0000-4000-8000-000000000511",
+        "values": {
+          "name": "Fixture Salary",
+          "kind": "income",
+          "colour": "#4ade80",
+          "icon": "💰",
+          "legacyUpdatedAtMillis": 1790841600000
+        },
+        "contentHash": "22492a0a5acd1568695644189700a87aad77e56a61a28a9959d55a94e4eb7db0",
+        "dependsOn": []
+      },
+      {
+        "table": "finance_categories",
+        "id": "00000000-0000-4000-8000-000000000512",
+        "legacyCollection": "financeCategories",
+        "legacyId": "00000000-0000-4000-8000-000000000512",
+        "values": {
+          "name": "Fixture Food",
+          "kind": "expense",
+          "colour": null,
+          "icon": "🍔",
+          "legacyUpdatedAtMillis": 1790841600000
+        },
+        "contentHash": "179ee880a380bdbceea46a14a5cf9f4331f3575f9af450312991d6d05d1d715d",
+        "dependsOn": []
+      },
+      {
+        "table": "transactions",
+        "id": "00000000-0000-4000-8000-000000000521",
+        "legacyCollection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000521",
+        "values": {
+          "accountId": "00000000-0000-4000-8000-000000000501",
+          "categoryId": "00000000-0000-4000-8000-000000000512",
+          "entryType": "expense",
+          "amountMinor": 1999,
+          "currency": "PKR",
+          "date": "2026-10-02",
+          "description": "Fixture txn 1",
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "dc90dc03ec2f6fe44f40df4ffb0061f705161b9f594a4dc0514e159b4a97a0fc",
+        "dependsOn": [
+          "accounts:00000000-0000-4000-8000-000000000501",
+          "finance_categories:00000000-0000-4000-8000-000000000512"
+        ]
+      },
+      {
+        "table": "transactions",
+        "id": "00000000-0000-4000-8000-000000000522",
+        "legacyCollection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000522",
+        "values": {
+          "accountId": "00000000-0000-4000-8000-000000000503",
+          "categoryId": "00000000-0000-4000-8000-000000000511",
+          "entryType": "income",
+          "amountMinor": 30,
+          "currency": "PKR",
+          "date": "2026-10-03",
+          "description": "Fixture txn 2",
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "b3472b32ad7dbd48faccc60dad44d0962e60e882f8ddc908ce2c37b1e0205d6f",
+        "dependsOn": [
+          "accounts:00000000-0000-4000-8000-000000000503",
+          "finance_categories:00000000-0000-4000-8000-000000000511"
+        ]
+      },
+      {
+        "table": "transactions",
+        "id": "00000000-0000-4000-8000-000000000523",
+        "legacyCollection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000523",
+        "values": {
+          "accountId": "00000000-0000-4000-8000-000000000501",
+          "categoryId": "00000000-0000-4000-8000-000000000511",
+          "entryType": "income",
+          "amountMinor": 50000,
+          "currency": "PKR",
+          "date": "2026-10-04",
+          "description": "Fixture txn 3",
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "7c49c7a8813c85f02eae02d67fd5c0b98d0a0b762b26e93415d2cf44fb1e2f49",
+        "dependsOn": [
+          "accounts:00000000-0000-4000-8000-000000000501",
+          "finance_categories:00000000-0000-4000-8000-000000000511"
+        ]
+      },
+      {
+        "table": "transactions",
+        "id": "00000000-0000-4000-8000-000000000527",
+        "legacyCollection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000527",
+        "values": {
+          "accountId": "00000000-0000-4000-8000-000000000501",
+          "categoryId": null,
+          "entryType": "expense",
+          "amountMinor": 700,
+          "currency": "PKR",
+          "date": "2026-10-08",
+          "description": "Fixture txn 7",
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "a6f46b2abb07417d8c69a1d8703a6295081b5331f7e75aa3903ad9414e4ec18d",
+        "dependsOn": [
+          "accounts:00000000-0000-4000-8000-000000000501"
+        ]
+      },
+      {
+        "table": "transactions",
+        "id": "00000000-0000-4000-8000-000000000528",
+        "legacyCollection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000528",
+        "values": {
+          "accountId": "00000000-0000-4000-8000-000000000501",
+          "categoryId": "00000000-0000-4000-8000-000000000512",
+          "entryType": "expense",
+          "amountMinor": 325,
+          "currency": "PKR",
+          "date": "2026-10-09",
+          "description": "Fixture txn 8",
+          "legacyUpdatedAtMillis": 1792067400000
+        },
+        "contentHash": "ac2e356bbc17eaed90df7149be37a18e1a930fcf8461927d067478c916c5b566",
+        "dependsOn": [
+          "accounts:00000000-0000-4000-8000-000000000501",
+          "finance_categories:00000000-0000-4000-8000-000000000512"
+        ]
+      },
+      {
+        "table": "transfers",
+        "id": "00000000-0000-4000-8000-000000000541",
+        "legacyCollection": "financeTransfers",
+        "legacyId": "00000000-0000-4000-8000-000000000541",
+        "values": {
+          "fromAccountId": "00000000-0000-4000-8000-000000000501",
+          "toAccountId": "00000000-0000-4000-8000-000000000502",
+          "amountMinor": 10000,
+          "currency": "PKR",
+          "feeMinor": 250,
+          "feeAccountId": "00000000-0000-4000-8000-000000000501",
+          "date": "2026-10-10",
+          "description": "Top up",
+          "legacyUpdatedAtMillis": 1790841600000
+        },
+        "contentHash": "0f0aaf73d56b0b15223515f5e89f1b727128130f52e227d50d7c3054f09a7107",
+        "dependsOn": [
+          "accounts:00000000-0000-4000-8000-000000000501",
+          "accounts:00000000-0000-4000-8000-000000000502",
+          "accounts:00000000-0000-4000-8000-000000000501"
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "collection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000524",
+        "code": "subMinorPrecision",
+        "message": "amount amount has sub-minor precision"
+      },
+      {
+        "collection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000525",
+        "code": "negativeAmount",
+        "message": "amount is negative; direction belongs in type, so the record is not imported"
+      },
+      {
+        "collection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000526",
+        "code": "orphanAccount",
+        "message": "accountId does not match an imported account"
+      },
+      {
+        "collection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000527",
+        "code": "unknownCategory",
+        "message": "categoryId does not match an imported category; imported uncategorised"
+      },
+      {
+        "collection": "financeTransfers",
+        "legacyId": "00000000-0000-4000-8000-000000000542",
+        "code": "selfTransfer",
+        "message": "from and to are the same account; the table forbids it"
+      }
+    ],
+    "counters": {
+      "financeAccounts": {
+        "read": 3,
+        "mapped": 3,
+        "collapsedDuplicates": 0,
+        "skippedOrphans": 0,
+        "skippedInvalid": 0
+      },
+      "financeCategories": {
+        "read": 2,
+        "mapped": 2,
+        "collapsedDuplicates": 0,
+        "skippedOrphans": 0,
+        "skippedInvalid": 0
+      },
+      "financeTransactions": {
+        "read": 8,
+        "mapped": 5,
+        "collapsedDuplicates": 0,
+        "skippedOrphans": 1,
+        "skippedInvalid": 2
+      },
+      "financeTransfers": {
+        "read": 2,
+        "mapped": 1,
+        "collapsedDuplicates": 0,
+        "skippedOrphans": 0,
+        "skippedInvalid": 1
+      }
+    },
+    "skippedMoney": [
+      {
+        "collection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000524",
+        "code": "subMinorPrecision",
+        "affectedLegacyAccountIds": [
+          "00000000-0000-4000-8000-000000000501"
+        ]
+      },
+      {
+        "collection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000525",
+        "code": "negativeAmount",
+        "affectedLegacyAccountIds": [
+          "00000000-0000-4000-8000-000000000501"
+        ]
+      },
+      {
+        "collection": "financeTransactions",
+        "legacyId": "00000000-0000-4000-8000-000000000526",
+        "code": "orphanAccount",
+        "affectedLegacyAccountIds": [
+          "00000000-0000-4000-8000-000000000996"
+        ]
+      },
+      {
+        "collection": "financeTransfers",
+        "legacyId": "00000000-0000-4000-8000-000000000542",
+        "code": "selfTransfer",
+        "affectedLegacyAccountIds": [
+          "00000000-0000-4000-8000-000000000502",
+          "00000000-0000-4000-8000-000000000502"
+        ]
+      }
+    ],
+    "lossCounts": {
+      "financeAccounts.color": 1,
+      "financeAccounts.icon": 1,
+      "financeCategories.isDefault": 1,
+      "financeTransactions.tags": 2,
+      "financeTransactions.receiptImage": 1
+    }
+  }
+}

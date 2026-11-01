@@ -44,3 +44,15 @@ them would be recorded here instead.
 
 Workflow note: the plan names `docs/handoff/P0-DEVIATIONS.md`; the master plan and
 this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
+
+## P0-T21 (mapping layer v1: habits and finance)
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T21 | Convert with `toStringAsFixed(decimals+4)`, parse digits, round if residual < 1e-6 | Exact conversion from the IEEE-754 bits with `BigInt` (`money_convert.dart`); same 1e-6 residual rule, same default of rejecting sub-minor amounts | No dependence on how a platform prints a double. Equivalent to JS `toFixed` on the exact value (`1.005` is 1.00, `2.675` is 2.67 under the optional lenient policy). Range limit is 2^53 minor units; NaN, Infinity and out-of-range return a reported rejection. |
+| T21 / P4-P6 7.1 item 8 | Addendum says round half away; T21 says reject `10.005` | Default `SubMinorPolicy.reject` (T21 acceptance); `roundHalfAwayFromZero` is one option away in `FinanceMappingOptions` | Silently inventing or dropping a fraction of a paisa is the owner's call. Skipped records are named per account in the reconciliation, so the gap is visible. |
+| T21 / P4-P6 7.1 item 9 | Oracle as a Node/TS script in `tool/finance_oracle/` | Pure Dart `LegacyBalanceOracle` (loop copied from `recalcBalance`, commit 9c4a4803) | `double` arithmetic in Dart is bit-identical to JS, and the oracle must run inside `dart test` and the importer. It has NOT been cross-checked against a real Node run; an owner/CI check with the real export is advisable (open item). |
+| T21 / plan 2.F | `MATCH` when tf == stored; `DRIFT` when stored != recomputed | Gate compares tf with RECOMPUTED (addendum 7.1 item 7). `match`, `drift` (stored stale, non-blocking), `floatDrift` (double sum vs integer sum differ, blocking), `mismatch` (a money record was skipped or oracle NaN, blocking) | Stored `balance` is a cache known to be corrupt after `contributeToGoal`. |
+| T21 | `MappingOptions` | `FinanceMappingOptions` and `HabitsMappingOptions` | Avoids a name clash with T20's mapper context. |
+| T21 | Shared mapper types in `mapping/v1/` | Minimal shared file `lib/src/mapping/planned_row.dart` (`PlannedRow`, `MappingWarning`, `CollectionCounters`, `sourceContentHash`) | T20 is built concurrently; the coordinator should merge this with T20's `PlannedRow`/context. |
+| T21 | Habits `streak` ignored | Surfaced in `HabitsMappingResult.legacyStreaks` | For the informational comparison in the report. |

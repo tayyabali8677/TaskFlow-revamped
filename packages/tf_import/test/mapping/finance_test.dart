@@ -222,8 +222,8 @@ void main() {
         [],
       );
       expect(plan.accounts, isEmpty);
-      expect(plan.warnings.map((w) => w.code),
-          ['notANumber', 'infiniteAmount']);
+      expect(
+          plan.warnings.map((w) => w.code), ['notANumber', 'infiniteAmount']);
     });
 
     test('category kind and unknown category handling', () {
@@ -372,7 +372,11 @@ void main() {
 
   group('mapper: transfers', () {
     test('fee maps to feeMinor and an explicit feeAccountId', () {
-      final plan = map([acct(1), acct(2), acct(3)], [], [
+      final plan = map([
+        acct(1),
+        acct(2),
+        acct(3)
+      ], [], [
         xfer(1, 1, 2, 100, charges: 2.5, chargesAccount: 2),
         xfer(2, 1, 2, 100, charges: 2.5, chargesAccount: 3),
       ]);
@@ -383,7 +387,8 @@ void main() {
     });
 
     test('charges with no chargesAccountId are dropped and reported', () {
-      final plan = map([acct(1), acct(2)], [], [xfer(1, 1, 2, 100, charges: 5)]);
+      final plan =
+          map([acct(1), acct(2)], [], [xfer(1, 1, 2, 100, charges: 5)]);
       expect(plan.transfers.single.values['feeMinor'], 0);
       expect(plan.transfers.single.values['feeAccountId'], isNull);
       expect(plan.warnings.single.code, 'droppedCharge');
@@ -407,7 +412,10 @@ void main() {
     });
 
     test('negative or NaN charges reject the whole transfer', () {
-      final plan = map([acct(1), acct(2)], [], [
+      final plan = map([
+        acct(1),
+        acct(2)
+      ], [], [
         xfer(1, 1, 2, 5, charges: -1, chargesAccount: 1),
         xfer(2, 1, 2, 5, charges: double.nan, chargesAccount: 1),
         xfer(3, 1, 2, 5, charges: 1.005, chargesAccount: 1),
@@ -614,7 +622,8 @@ void main() {
 }
 
 /// A random amount, as the double the old app would hold for it.
-double _randomMajor(Random rnd, {int max = 5000000, bool allowNegative = false}) {
+double _randomMajor(Random rnd,
+    {int max = 5000000, bool allowNegative = false}) {
   final paisa = rnd.nextInt(max * 100);
   final sign = allowNegative && rnd.nextInt(4) == 0 ? -1 : 1;
   return sign * paisa / 100.0;
