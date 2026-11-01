@@ -389,30 +389,30 @@ final class TfTaskRowState extends State<TfTaskRow> {
           Positioned(
             right: TfSpacing.s3,
             top: verticalPad,
-            child: ExcludeFocus(
-              excluding: !revealed,
-              child: IgnorePointer(
-                ignoring: !revealed,
-                child: Opacity(
-                  opacity: revealed ? 1 : 0,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: c.surface,
-                      borderRadius: BorderRadius.circular(TfRadius.md),
-                      border: Border.all(color: c.borderDivider),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final a in w.actions)
-                          TfIconButton(
-                            icon: a.icon,
-                            semanticLabel: a.label,
-                            tooltip: a.label,
-                            onPressed: a.onPressed,
-                          ),
-                      ],
-                    ),
+            // Hidden buttons stay focusable on purpose: Tab onto one makes the
+            // row focus-within, which reveals them, so keyboard users never
+            // meet an invisible control.
+            child: IgnorePointer(
+              ignoring: !revealed,
+              child: Opacity(
+                opacity: revealed ? 1 : 0,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    borderRadius: BorderRadius.circular(TfRadius.md),
+                    border: Border.all(color: c.borderDivider),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final a in w.actions)
+                        TfIconButton(
+                          icon: a.icon,
+                          semanticLabel: a.label,
+                          tooltip: a.label,
+                          onPressed: a.onPressed,
+                        ),
+                    ],
                   ),
                 ),
               ),
@@ -511,18 +511,25 @@ final class TfTaskRowState extends State<TfTaskRow> {
             w.endSwipe!.onTriggered,
     };
 
-    return Focus(
-      focusNode: _node,
-      onKeyEvent: _onKey,
-      child: Semantics(
-        container: true,
-        explicitChildNodes: true,
-        label: w.semanticLabel,
-        selected: w.selected,
-        onTap: w.onOpen,
-        onLongPress: w.onLongPress,
-        customSemanticsActions: customActions,
-        child: row,
+    // A group of its own: reading-order traversal would otherwise sort the hover
+    // buttons (which sit a few pixels into the next row's band) after the next
+    // row, and Tab would skip them. Inside the group the order is the tree's:
+    // the row, then its actions.
+    return FocusTraversalGroup(
+      policy: WidgetOrderTraversalPolicy(),
+      child: Focus(
+        focusNode: _node,
+        onKeyEvent: _onKey,
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: w.semanticLabel,
+          selected: w.selected,
+          onTap: w.onOpen,
+          onLongPress: w.onLongPress,
+          customSemanticsActions: customActions,
+          child: row,
+        ),
       ),
     );
   }
