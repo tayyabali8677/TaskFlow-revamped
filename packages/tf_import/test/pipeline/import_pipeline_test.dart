@@ -133,6 +133,17 @@ void main() {
           await env.db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
     });
 
+    test('a dry run reports progress and honours cancel', () async {
+      final events = <ImportProgress>[];
+      await env.pipeline().dryRun(sourceOf(await rich()), progress: events.add);
+      expect(events, isNotEmpty);
+      final cancel = CancelToken()..cancel();
+      await expectLater(
+        env.pipeline().dryRun(sourceOf(await rich()), cancel: cancel),
+        throwsA(isA<ImportCancelled>()),
+      );
+    });
+
     test('a dry run writes nothing, and matches the real run', () async {
       final json = await rich();
       final before = await env.dump(exclude: const []);
@@ -193,11 +204,12 @@ void main() {
 
     test('the second run needs no override: it writes no money', () async {
       final json = await rich();
-      await importRich(env, json);
+      final first = await importRich(env, json);
       final second = await env.pipeline().run(sourceOf(json));
       expect(second.status, ImportRunStatus.completed);
       expect(second.finance!.clean, isFalse); // still reported
-      expect(second.finance!.blockedRun, isFalse);
+      expect(second.notes.join(), contains('still unreconciled since run'));
+      expect(second.notes.join(), contains(first.runId));
     });
 
     test('a changed title updates exactly that row and advances its hlc',
@@ -350,7 +362,11 @@ void main() {
       final report = await importRich(env, json);
       expect(report.status, ImportRunStatus.failed);
       expect(report.applied, isFalse);
-      expect(report.failure!.message, contains('injected failure'));
+      // No raw exception text (it can carry user content) is stored.
+      expect(report.failure!.message, isNot(contains('injected failure')));
+      expect(report.failure!.message, contains('nothing was saved'));
+      final stored = (await ImportLedger(env.db).listRuns()).single.reportJson;
+      expect(stored, isNot(contains('injected failure')));
 
       // Compare everything except the two run-history tables' attempt row.
       await env.db.customStatement('DROP TRIGGER boom');
@@ -422,6 +438,7 @@ void main() {
     test('a changed amount becomes a superseding row, never an edit', () async {
       final json = await rich();
       final first = await importRich(env, json);
+      final before = await _row(env, 'transactions', _txn1);
       final original =
           await env.value<int>('transactions', _txn1, 'amount_minor');
 
@@ -437,6 +454,16 @@ void main() {
       // The original keeps its amount and points at its replacement.
       expect(await env.value<int>('transactions', _txn1, 'amount_minor'),
           original);
+      // Every column of the original except the supersession link and its
+      // tracking stamp is exactly as imported.
+      final after = await _row(env, 'transactions', _txn1);
+      for (final k in before.keys) {
+        if (const {'superseded_by_id', 'hlc', 'updated_at', 'last_device_id'}
+            .contains(k)) {
+          continue;
+        }
+        expect(after[k], before[k], reason: k);
+      }
       final newId =
           (await env.value<String>('transactions', _txn1, 'superseded_by_id'))!;
       expect(await env.value<int>('transactions', newId, 'amount_minor'), 2550);
@@ -625,6 +652,140 @@ void main() {
       final report = await env.pipeline().run(sourceOf(json));
       expect(report.finance!.accounts.single.tfMinor, 60);
       expect(report.toJsonString(), isNot(contains('0.6')));
+    });
+  });
+
+  group('reconciliation gate on runs that write no money', () {
+    Map<String, Object?> src(num stored, {num amount = 10.005}) => {
+          'version': 2,
+          'exportedAt': '2026-10-31T10:00:00.000Z',
+          'tasks': <Object?>[],
+          'recurringTasks': <Object?>[],
+          'taskSchedule': <Object?>[],
+          'subtasks': <Object?>[],
+          'badges': <Object?>[],
+          'financeAccounts': [
+            {
+              'id': '00000000-0000-4000-8000-000000000001',
+              'name': 'A',
+              'type': 'cash',
+              'baseBalance': 100,
+              'balance': stored,
+              'createdAt': '2026-01-01T00:00:00.000Z',
+              'updatedAt': '2026-01-01T00:00:00.000Z',
+            },
+          ],
+          'financeTransactions': [
+            {
+              'id': '00000000-0000-4000-8000-000000000011',
+              'accountId': '00000000-0000-4000-8000-000000000001',
+              'amount': amount,
+              'type': 'expense',
+              'date': '2026-02-01',
+              'createdAt': '2026-02-01T00:00:00.000Z',
+              'updatedAt': '2026-02-01T00:00:00.000Z',
+            },
+          ],
+          'tags': <Object?>[],
+        };
+
+    Map<String, Object?> withBadTxn(Map<String, Object?> j) {
+      (j['financeTransactions']! as List<Object?>).add({
+        'id': '00000000-0000-4000-8000-000000000012',
+        'accountId': '00000000-0000-4000-8000-000000000001',
+        'amount': 10.005,
+        'type': 'expense',
+        'date': '2026-02-02',
+        'createdAt': '2026-02-01T00:00:00.000Z',
+        'updatedAt': '2026-02-01T00:00:00.000Z',
+      });
+      return j;
+    }
+
+    Map<String, Object?> withTask(Map<String, Object?> j, String id) {
+      (j['tasks']! as List<Object?>).add({
+        'id': id,
+        'name': 'T',
+        'status': 'not_started',
+        'priority': 'medium',
+        'tags': <String>[],
+        'createdAt': '2026-10-02T08:00:00.000Z',
+        'updatedAt': '2026-10-02T09:00:00.000Z',
+      });
+      return j;
+    }
+
+    test('an old mismatch does not lock out a no-money run, with a warning',
+        () async {
+      final first =
+          await env.pipeline().run(sourceOf(src(100)), ownerOverride: true);
+      final next = withTask(src(100), '00000000-0000-4000-8000-0000000000a1');
+      final r = await env.pipeline().run(sourceOf(next));
+      expect(r.status, ImportRunStatus.completed);
+      expect(
+          r.notes.join(),
+          contains('still unreconciled since run '
+              '${first.runId}'));
+      expect(await env.count('tasks'), 1);
+    });
+
+    test('an unchanged mismatch re-run commits with the warning', () async {
+      await env.pipeline().run(sourceOf(src(100)), ownerOverride: true);
+      final r = await env.pipeline().run(sourceOf(src(100)));
+      expect(r.status, ImportRunStatus.completed);
+      expect(r.notes.join(), contains('still unreconciled'));
+    });
+
+    test('a NEW mismatch blocks even when no money row is written', () async {
+      // Run 1 is clean: the amount imports.
+      final ok = await env.pipeline().run(sourceOf(src(100, amount: 10)));
+      expect(ok.status, ImportRunStatus.completed);
+      // Run 2: the money record became unimportable (a mismatch), nothing
+      // else about money is written, and a task is added.
+      final next = withBadTxn(withTask(
+          src(100, amount: 10), '00000000-0000-4000-8000-0000000000a2'));
+      final before = await env.dump();
+      final r = await env.pipeline().run(sourceOf(next));
+      expect(r.status, ImportRunStatus.blocked);
+      expect(await env.dump(), before);
+    });
+
+    test('the owner override commits a new mismatch', () async {
+      await env.pipeline().run(sourceOf(src(100, amount: 10)));
+      final next = withBadTxn(withTask(
+          src(100, amount: 10), '00000000-0000-4000-8000-0000000000a2'));
+      final r = await env.pipeline().run(sourceOf(next), ownerOverride: true);
+      expect(r.status, ImportRunStatus.completed);
+      expect(r.finance!.overrideApplied, isTrue);
+    });
+  });
+
+  group('report notes', () {
+    test('a mapping version change is called out', () async {
+      final json = await rich();
+      final first = await importRich(env, json);
+      await env.db.customStatement(
+          'UPDATE import_runs SET mapping_version = 0 WHERE id = ?',
+          [first.runId]);
+      final second = await importRich(env, json);
+      expect(second.notes.join(),
+          contains('Mapping v0 -> v$mappingVersion was not applied'));
+    });
+
+    test('legacy id collisions are counted per collection', () async {
+      final json = await rich();
+      const lower = 'aaaaaaaa-0000-4000-8000-00000000000a';
+      final area =
+          copyJson(byId(json, 'areas', '00000000-0000-4000-8000-000000000001'));
+      (json['areas']! as List<Object?>).addAll([
+        {...area, 'id': lower},
+        {...area, 'id': lower.toUpperCase()},
+      ]);
+      final report = await importRich(env, json);
+      expect(report.idCollisions['areas'], 1);
+      expect(report.toSummaryText(), contains('collide'));
+      expect(ImportReport.fromJsonString(report.toJsonString()).idCollisions,
+          {'areas': 1});
     });
   });
 
@@ -932,4 +1093,12 @@ Future<List<String>> _rowsWithoutTracking(TestEnv e, String table) async {
   }
   out.sort();
   return out;
+}
+
+Future<Map<String, Object?>> _row(TestEnv e, String table, String id) async {
+  final rows = await e.db.customSelect(
+    'SELECT * FROM $table WHERE id = ?',
+    variables: [Variable.withString(id)],
+  ).get();
+  return Map.of(rows.single.data);
 }

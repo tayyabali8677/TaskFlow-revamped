@@ -210,14 +210,22 @@ corrections, `ImportReadback`).
   had, or a correction). The planner builds an id map from the ledger; the
   runner remaps parent references, and re-derives the `task_tags` id from the
   tag id it actually got back.
-- **Reconciliation gate.** A blocking account (`mismatch` or `floatDrift`, see
-  T21) stops the commit **only if the run wrote an account, transaction or
-  transfer row**, unless `ownerOverride` is passed (recorded in the report as
-  `overrideApplied`). A re-run that writes no money is never blocked by an old
-  difference, so a user who has since started using finance in TaskFlow is not
-  locked out of importing tasks. Balances are computed from the stored rows the
-  ledger points at plus their supersession chains; rows made in TaskFlow are
-  not part of the old app's number and are excluded.
+- **Reconciliation gate.** Any blocking account (`mismatch` or `floatDrift`,
+  see T21) stops the commit (status `blocked`, stored in `import_runs` as
+  `failed` with `failure.kind = reconciliationBlocked`) unless `ownerOverride`
+  is passed (recorded as `overrideApplied`). Exception: if the blocking
+  accounts' fingerprint (account id, status, TaskFlow minor balance) equals the
+  previous completed run's, the run commits with a prominent note "still
+  unreconciled since run X", so one old mismatch does not lock out every later
+  import. A new or changed mismatch always blocks. Balances come from the
+  stored rows the ledger points at plus their supersession chains; rows made
+  in TaskFlow are excluded.
+- **Failures store no raw exception text** (it can include SQL and bound
+  values, i.e. user content): `failure.message` holds the exception type and a
+  fixed sentence.
+- **Report notes** call out a mapping-version change since the previous
+  completed run (not applied to unchanged rows) and `idCollisions` counts
+  legacy ids that map to the same new id, per collection.
 - **Report.** `ImportReport` (`reportVersion: 1`) with sorted-key JSON
   (`toJsonString`), a lossless `fromJson`, and `toSummaryText`. It lists all 49
   collections (deferred ones with their phase), derived rows, per-table

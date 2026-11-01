@@ -271,6 +271,7 @@ final class ImportReport {
     required this.gaps,
     required this.quirks,
     required this.notes,
+    this.idCollisions = const {},
     this.archive,
     this.failure,
     this.settingsKeys,
@@ -324,6 +325,9 @@ final class ImportReport {
   /// Plain-language facts the owner must know.
   final List<String> notes;
 
+  /// Records skipped because two legacy ids map to one new id, per collection.
+  final Map<String, int> idCollisions;
+
   /// Number of keys in the legacy `settings` object (not imported in P0).
   final int? settingsKeys;
   final List<String> unknownTopLevelKeys;
@@ -370,6 +374,7 @@ final class ImportReport {
         'gaps': gaps,
         'quirks': quirks,
         'notes': notes,
+        'idCollisions': idCollisions,
       };
 
   /// The stable JSON text: keys sorted at every depth.
@@ -444,6 +449,7 @@ final class ImportReport {
       gaps: ints('gaps'),
       quirks: ints('quirks'),
       notes: [for (final n in (j['notes']! as List<Object?>)) n! as String],
+      idCollisions: ints('idCollisions'),
     );
   }
 
@@ -548,6 +554,10 @@ final class ImportReport {
         b.writeln('  ${e.key}: ${e.value.count}');
       }
       b.writeln();
+    }
+    if (idCollisions.isNotEmpty) {
+      b.writeln('Legacy ids that collide (records skipped): '
+          '${idCollisions.entries.map((e) => '${e.key} ${e.value}').join(', ')}.');
     }
     for (final n in notes) {
       b.writeln(n);

@@ -108,8 +108,19 @@ final class ImportPipeline {
   ImportPreflight preflight(LegacySource source) => ImportPreflight.of(source);
 
   /// What a run would do, without writing anything.
-  Future<ImportPlan> dryRun(LegacySource source) async {
+  Future<ImportPlan> dryRun(
+    LegacySource source, {
+    ProgressSink? progress,
+    CancelToken? cancel,
+  }) async {
+    void check() {
+      if (cancel != null && cancel.isCancelled) throw const ImportCancelled();
+    }
+
+    progress?.call(const ImportProgress(ImportPhase.planning, 0, 0));
+    check();
     final mapped = mapDataset(LegacyDataset.parse(source), options: mapping);
+    check();
     return ImportPlanner(ImportLedger(db), ImportWriter(db, sync)).plan(mapped);
   }
 
@@ -183,20 +194,39 @@ final class ImportPipeline {
                     DateTime.fromMillisecondsSinceEpoch(sync.nowMillis),
               ),
         );
-        final wroteMoney = ['accounts', 'transactions', 'transfers'].any(
-          (t) => (applied.tables[t]?.writes ?? 0) > 0,
-        );
-        final blocked = finance != null && !finance.clean && wroteMoney;
+        final previous = await _previousCompleted(ledger);
+        final extraNotes = <String>[];
+        if (previous != null && previous.mappingVersion != mappingVersion) {
+          extraNotes.add('Mapping v${previous.mappingVersion} -> '
+              'v$mappingVersion was not applied to unchanged rows; only rows '
+              'whose source changed use the new mapping.');
+        }
+        final unclean = finance != null && !finance.clean;
+        if (unclean && !ownerOverride) {
+          final same = previous?.finance != null &&
+              _fingerprint(previous!.finance!.accounts) ==
+                  _fingerprint(finance.accounts);
+          if (!same) {
+            throw _BlockedByReconciliation(
+              FinanceReport(
+                accounts: finance.accounts,
+                blockedRun: true,
+                overrideApplied: false,
+              ),
+              habits,
+            );
+          }
+          extraNotes.add('WARNING: still unreconciled since run '
+              '${previous.runId}: the same account balances do not match '
+              'the old app as they did then.');
+        }
         final financeReport = finance == null
             ? null
             : FinanceReport(
                 accounts: finance.accounts,
-                blockedRun: wroteMoney,
-                overrideApplied: blocked && ownerOverride,
+                blockedRun: true,
+                overrideApplied: unclean && ownerOverride,
               );
-        if (blocked && !ownerOverride) {
-          throw _BlockedByReconciliation(financeReport!, habits);
-        }
 
         final report = await _buildReport(
           runId: runId,
@@ -212,6 +242,7 @@ final class ImportPipeline {
           habits: habits,
           ledger: ledger,
           writer: writer,
+          extraNotes: extraNotes,
         );
         progress?.call(const ImportProgress(ImportPhase.committing, 0, 0));
         check();
@@ -260,7 +291,11 @@ final class ImportPipeline {
         plan,
         archived,
         ImportRunStatus.failed,
-        ImportFailure('error', '$e'),
+        ImportFailure(
+          'error',
+          'The import failed (${e.runtimeType}); nothing was saved. '
+              'Details are not stored because they can contain your data.',
+        ),
       );
     }
   }
@@ -652,6 +687,30 @@ final class ImportPipeline {
     return lines;
   }
 
+  Future<_PreviousRun?> _previousCompleted(ImportLedger ledger) async {
+    for (final r in await ledger.listRuns()) {
+      if (r.status != 'completed') continue;
+      try {
+        return _PreviousRun(
+          r.id,
+          r.mappingVersion,
+          ImportReport.fromJsonString(r.reportJson).finance,
+        );
+      } on Object {
+        return _PreviousRun(r.id, r.mappingVersion, null);
+      }
+    }
+    return null;
+  }
+
+  static String _fingerprint(List<AccountReconciliation> accounts) {
+    final parts = [
+      for (final a in accounts)
+        if (a.blocking) '${a.newAccountId}|${a.status.name}|${a.tfMinor}',
+    ]..sort();
+    return parts.join(';');
+  }
+
   // ─── Reports ──────────────────────────────────────────────────────────
 
   Future<void> _putRun(
@@ -748,6 +807,7 @@ final class ImportPipeline {
     required ImportLedger? ledger,
     required ImportWriter? writer,
     ImportFailure? failure,
+    List<String> extraNotes = const [],
   }) async {
     final dataset = mapped?.dataset;
     final collections = <CollectionReport>[];
@@ -865,6 +925,13 @@ final class ImportPipeline {
           'This is a bug in the importer; report it.');
     }
 
+    final idCollisions = <String, int>{};
+    for (final w in warnings) {
+      if (w.code == 'id_collision') {
+        idCollisions[w.collection] = (idCollisions[w.collection] ?? 0) + 1;
+      }
+    }
+
     final settings = source.settings;
     return ImportReport(
       runId: runId,
@@ -890,11 +957,20 @@ final class ImportPipeline {
       missingFromSource: missing,
       gaps: gaps,
       quirks: quirks,
-      notes: notes,
+      notes: [...notes, ...extraNotes],
+      idCollisions: idCollisions,
       settingsKeys: settings?.length,
       unknownTopLevelKeys: source.unknownTopLevelKeys,
     );
   }
+}
+
+final class _PreviousRun {
+  const _PreviousRun(this.runId, this.mappingVersion, this.finance);
+
+  final String runId;
+  final int mappingVersion;
+  final FinanceReport? finance;
 }
 
 final class _Written {
