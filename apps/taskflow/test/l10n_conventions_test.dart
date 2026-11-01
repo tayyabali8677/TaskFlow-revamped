@@ -1,0 +1,262 @@
+/// ARB conventions (see `lib/l10n/README.md`): keys are feature-prefixed and
+/// grouped in one block per feature, every key a widget reads exists, every
+/// key is read somewhere, placeholders are declared and used, plurals have an
+/// `other` branch, and no message hand-builds a plural with "(s)".
+library;
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:taskflow/l10n/gen/app_localizations_en.dart';
+
+import 'support/source_scan.dart';
+
+/// The feature prefixes a key may start with. Add one here, and a block to the
+/// ARB, when a new feature folder needs strings. A key is `<prefix>` followed
+/// by an upper-case letter: `tasksDetailTitle` has the prefix `tasks`.
+const _prefixes = <String>{
+  'app', // product name
+  'bootstrap', // fatal start-up screen
+  'common', // words shared by several features: Close, Loading
+  'dest', // the twelve shell destinations
+  'error', // ErrorBoundary and error states
+  'nav', // navigation chrome
+  'placeholder', // not-yet-built screens
+  'priority', // the five priority names
+  'route', // router-level pages
+  'settings', // Settings
+  'shell', // shell chrome: search, New
+  'spike', // developer notification check
+  'today', // Today
+  'undo', // undo toasts
+  // P1 features (folders under lib/src/features)
+  'areas',
+  'capture',
+  'inbox',
+  'projects',
+  'recurrence',
+  'reminders',
+  'search',
+  'tags',
+  'tasks',
+};
+
+/// Keys read only through generated code that this scan cannot see, or
+/// reserved for a task that is about to land. Keep empty if possible.
+const _allowUnused = <String>{};
+
+String _prefixOf(String key) {
+  final m = RegExp(r'^[a-z]+').firstMatch(key);
+  return m?.group(0) ?? key;
+}
+
+/// Names after `l10n.` that are not message keys.
+const _notKeys = {'localeName'};
+
+void main() {
+  final arb = jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+      as Map<String, dynamic>;
+  final keys = [
+    for (final k in arb.keys)
+      if (!k.startsWith('@')) k,
+  ];
+
+  group('ARB structure', () {
+    test('every key is lowerCamelCase with a known feature prefix', () {
+      final bad = <String>[];
+      for (final key in keys) {
+        if (!RegExp(r'^[a-z][a-zA-Z0-9]*$').hasMatch(key)) {
+          bad.add('$key: not lowerCamelCase');
+          continue;
+        }
+        final prefix = _prefixOf(key);
+        if (!_prefixes.contains(prefix)) {
+          bad.add('$key: unknown prefix "$prefix" (add it to _prefixes)');
+        } else if (key.length > prefix.length &&
+            !RegExp(r'[A-Z]').hasMatch(key[prefix.length])) {
+          bad.add('$key: prefix "$prefix" must end at a capital letter');
+        }
+      }
+      expect(bad, isEmpty, reason: bad.join('\n'));
+    });
+
+    test('keys of one feature form a single block', () {
+      // A prefix may not reappear after another prefix started: parallel
+      // agents append a block per feature, so interleaving means a merge
+      // went wrong or a key was dropped in the wrong place.
+      final seen = <String>{};
+      String? current;
+      final bad = <String>[];
+      for (final key in keys) {
+        final prefix = _prefixOf(key);
+        if (prefix == current) continue;
+        if (seen.contains(prefix)) {
+          bad.add('$key: block "$prefix" is split');
+        }
+        seen.add(prefix);
+        current = prefix;
+      }
+      expect(bad, isEmpty, reason: bad.join('\n'));
+    });
+
+    test('every message is a non-empty string and metadata matches a key', () {
+      for (final key in keys) {
+        expect(arb[key], isA<String>(), reason: key);
+        expect((arb[key] as String).trim(), isNotEmpty, reason: key);
+      }
+      for (final meta in arb.keys.where((k) => k.startsWith('@'))) {
+        if (meta.startsWith('@@')) continue;
+        expect(keys, contains(meta.substring(1)),
+            reason: '$meta has no message');
+      }
+    });
+
+    test(
+        'placeholders: every one used is declared, every one declared is '
+        'used', () {
+      final bad = <String>[];
+      for (final key in keys) {
+        final message = arb[key] as String;
+        final used = _placeholdersIn(message);
+        final meta = arb['@$key'] as Map<String, dynamic>?;
+        final declared =
+            ((meta?['placeholders'] as Map<String, dynamic>?) ?? {})
+                .keys
+                .toSet();
+        for (final name in used.difference(declared)) {
+          bad.add('$key: {$name} is not declared in @$key.placeholders');
+        }
+        for (final name in declared.difference(used)) {
+          bad.add('$key: placeholder "$name" is declared but not used');
+        }
+      }
+      expect(bad, isEmpty, reason: bad.join('\n'));
+    });
+
+    test('plural and select messages have an "other" branch', () {
+      final bad = [
+        for (final key in keys)
+          if (RegExp(r'\{\w+,\s*(plural|select)\s*,').hasMatch(
+                arb[key] as String,
+              ) &&
+              !(arb[key] as String).contains('other{'))
+            key,
+      ];
+      expect(bad, isEmpty, reason: 'no "other" branch: ${bad.join(', ')}');
+    });
+
+    test('no message builds a plural by hand with "(s)"', () {
+      final bad = [
+        for (final key in keys)
+          if ((arb[key] as String).contains('(s)')) key,
+      ];
+      expect(bad, isEmpty, reason: 'use an ICU plural: ${bad.join(', ')}');
+    });
+
+    test('placeholder-bearing messages carry a description for translators',
+        () {
+      // Only for the date formats, where the expected shape is not obvious.
+      for (final key in keys) {
+        final meta = arb['@$key'] as Map<String, dynamic>?;
+        final placeholders = meta?['placeholders'] as Map<String, dynamic>?;
+        if (placeholders == null) continue;
+        final hasDate = placeholders.values.any(
+          (p) => (p as Map<String, dynamic>)['type'] == 'DateTime',
+        );
+        if (hasDate) {
+          expect(meta!['description'], isNotNull,
+              reason: '$key formats a date; say what it looks like');
+        }
+      }
+    });
+  });
+
+  group('usage', () {
+    final used = <String, List<String>>{};
+    for (final (path, source) in appSourceFiles()) {
+      final code = stripComments(source);
+      // `l10n.key` (not the file name in an import path) and the long form.
+      final reads = RegExp(
+        r'(?<![/\w])l10n\.([a-z][A-Za-z0-9]*)'
+        r'|AppLocalizations\.of\([^)]*\)\.([a-z][A-Za-z0-9]*)',
+      );
+      for (final m in reads.allMatches(code)) {
+        used.putIfAbsent(m.group(1) ?? m.group(2)!, () => []).add(path);
+      }
+    }
+    used.removeWhere((name, _) => _notKeys.contains(name));
+
+    test('every key a widget reads exists in the ARB', () {
+      final missing = [
+        for (final name in used.keys)
+          if (!keys.contains(name)) '$name (${used[name]!.first})',
+      ];
+      expect(missing, isEmpty, reason: missing.join('\n'));
+    });
+
+    test('every key in the ARB is read somewhere', () {
+      final unused = [
+        for (final key in keys)
+          if (!used.containsKey(key) && !_allowUnused.contains(key)) key,
+      ];
+      expect(unused, isEmpty,
+          reason: 'delete these or use them: ${unused.join(', ')}');
+    });
+
+    test('the scan sees real usage (guards the regex itself)', () {
+      expect(used.keys, contains('appName'));
+      expect(used.keys, contains('undoAction'));
+    });
+  });
+
+  group('plural examples', () {
+    final l10n = AppLocalizationsEn();
+
+    test('todayTaskCount: one, other and zero', () {
+      expect(l10n.todayTaskCount(1), '1 task');
+      expect(l10n.todayTaskCount(2), '2 tasks');
+      expect(l10n.todayTaskCount(0), '0 tasks');
+      expect(l10n.todayTaskCount(1200), '1200 tasks');
+    });
+  });
+
+  test('the generated class covers every key (gen-l10n is current)', () {
+    final generated =
+        File('lib/l10n/gen/app_localizations.dart').readAsStringSync();
+    final missing = [
+      for (final key in keys)
+        if (!RegExp('\\b$key\\b').hasMatch(generated)) key,
+    ];
+    expect(missing, isEmpty,
+        reason: 'run `flutter gen-l10n`: ${missing.join(', ')}');
+  });
+
+  test('the template ARB is the only locale for now', () {
+    final arbs = Directory('lib/l10n')
+        .listSync()
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.arb'))
+        .map((f) => f.uri.pathSegments.last);
+    expect(arbs, ['app_en.arb']);
+    expect(AppLocalizationsEn().localeName, 'en');
+    expect(const Locale('en'), isNotNull);
+  });
+}
+
+/// Names of the placeholders [message] uses: `{name}` and the first argument
+/// of `{name, plural, ...}`. Branch text inside plural/select is scanned too,
+/// so `{count}` inside `other{...}` counts as a use of `count`.
+Set<String> _placeholdersIn(String message) {
+  final names = <String>{};
+  for (final m
+      in RegExp(r'\{\s*([A-Za-z_]\w*)\s*(?:,|\})').allMatches(message)) {
+    final name = m.group(1)!;
+    // `other{...}` / `=1{...}` branch openers are not placeholders.
+    names.add(name);
+  }
+  names.removeWhere(
+      (n) => const {'other', 'zero', 'one', 'two', 'few', 'many'}.contains(n));
+  return names;
+}

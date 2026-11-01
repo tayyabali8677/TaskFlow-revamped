@@ -21,6 +21,8 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../support/pump_app.dart';
+
 final _today = LocalDate(2026, 11, 1);
 final _yesterday = LocalDate(2026, 10, 31);
 final _lastWeek = LocalDate(2026, 10, 25);
@@ -29,12 +31,15 @@ final _tomorrow = LocalDate(2026, 11, 2);
 /// 09:00 local on [_today]: when every write in these tests "happens".
 final _now = DateTime(2026, 11, 1, 9);
 
+/// Today on the shared `pumpApp`: the screen inside a Scaffold, optionally with
+/// stand-ins for the Android FAB and bottom bar.
 class _Harness {
   _Harness(this.tester, this.db);
 
   final WidgetTester tester;
   final TaskFlowDatabase db;
   late ProviderContainer container;
+  late AppHarness _app;
 
   TaskRepository get tasks => container.read(taskRepositoryProvider);
 
@@ -48,92 +53,47 @@ class _Harness {
     Future<void> Function()? seed,
     bool androidChrome = false,
   }) async {
-    tester.view.physicalSize = size;
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-
-    container = ProviderContainer(
-      overrides: [
-        databaseProvider.overrideWith((ref) async => db),
-        // A clock exercises the real `todayProvider`; otherwise pin the date.
-        if (clock != null)
-          clockProvider.overrideWithValue(clock)
-        else
-          todayProvider.overrideWithValue(today ?? _today),
-        syncContextProvider.overrideWith((ref) async {
-          final id = await ref.watch(deviceProvider.future);
-          return SyncContext(
-            deviceId: id,
-            wallClock: () => _now.millisecondsSinceEpoch,
-          );
-        }),
-        ...overrides,
-      ],
-    );
-    addTearDown(dispose);
-
-    await tester.runAsync(() => container.read(syncContextProvider.future));
-    if (seed != null) await tester.runAsync(seed);
-
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: MaterialApp(
-          theme:
-              brightness == Brightness.dark ? TfTheme.dark() : TfTheme.light(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
-            child: child!,
-          ),
-          home: Scaffold(
-            body: const TodayScreen(),
-            // Stand-ins with the shell's real FAB size and a bottom bar, so
-            // the Scaffold places the button exactly as the Android shell does.
-            floatingActionButton: androidChrome
-                ? const SizedBox.square(
-                    key: ValueKey('test-fab'),
-                    dimension: androidFabSize,
-                  )
-                : null,
-            bottomNavigationBar:
-                androidChrome ? const SizedBox(height: 64) : null,
-          ),
-        ),
+    _app = await pumpApp(
+      tester,
+      db: db,
+      now: _now,
+      today: today ?? _today,
+      clock: clock,
+      size: size,
+      textScale: textScale,
+      brightness: brightness,
+      overrides: overrides,
+      seed: seed == null
+          ? null
+          : (s) {
+              container = s.container;
+              return seed();
+            },
+      home: Scaffold(
+        body: const TodayScreen(),
+        // Stand-ins with the shell's real FAB size and a bottom bar, so the
+        // Scaffold places the button exactly as the Android shell does.
+        floatingActionButton: androidChrome
+            ? const SizedBox.square(
+                key: ValueKey('test-fab'),
+                dimension: androidFabSize,
+              )
+            : null,
+        bottomNavigationBar: androidChrome ? const SizedBox(height: 64) : null,
       ),
     );
-    await settle();
+    container = _app.container;
   }
-
-  bool _disposed = false;
 
   /// Unmounts the screen and disposes the container, cancelling the
   /// midnight-rollover timer that the real `todayProvider` schedules. Tests
   /// that use the real provider call this before they finish.
-  Future<void> dispose() async {
-    if (_disposed) return;
-    _disposed = true;
-    await tester.pumpWidget(const SizedBox());
-    container.dispose();
-    await tester.pump(const Duration(milliseconds: 50));
-  }
+  Future<void> dispose() => _app.dispose();
 
   /// Lets Drift's timer-driven streams deliver, then rebuilds.
-  Future<void> settle() async {
-    for (var i = 0; i < 3; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
-      );
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-  }
+  Future<void> settle() => _app.settle();
 
-  Future<void> write(Future<void> Function() body) async {
-    await tester.runAsync(body);
-    await settle();
-  }
+  Future<void> write(Future<void> Function() body) => _app.write(body);
 }
 
 void main() {

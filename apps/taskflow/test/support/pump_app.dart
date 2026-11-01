@@ -33,7 +33,13 @@ final LocalDate testToday = LocalDate(2026, 11, 1);
 
 /// What `pumpApp` hands back: the pieces a test needs to read and write.
 class AppHarness {
-  AppHarness._(this.tester, this.db, this.container, this.router);
+  AppHarness._(
+    this.tester,
+    this.db,
+    this.container,
+    this.router, {
+    required this.ownsDb,
+  });
 
   final WidgetTester tester;
   final TaskFlowDatabase db;
@@ -41,6 +47,10 @@ class AppHarness {
 
   /// The router when the app was pumped with one, else null.
   final GoRouter? router;
+
+  /// Whether `pumpApp` made [db] (and so closes it). A database passed in
+  /// belongs to the test.
+  final bool ownsDb;
 
   bool _disposed = false;
 
@@ -79,7 +89,7 @@ class AppHarness {
     await tester.pumpWidget(const SizedBox());
     container.dispose();
     await tester.pump(const Duration(milliseconds: 50));
-    await tester.runAsync(db.close);
+    if (ownsDb) await tester.runAsync(db.close);
   }
 }
 
@@ -88,8 +98,10 @@ class AppHarness {
 /// * [seed] runs after the providers exist and before the first frame, with
 ///   writes stamped at [now].
 /// * [now] is the fixed wall clock. With [realToday] false (default) the
-///   `todayProvider` is pinned to its date; with true the real provider runs
-///   off the clock and the test must advance time itself.
+///   `todayProvider` is pinned to its date (or to [today]); with true the real
+///   provider runs off the clock and the test must advance time itself.
+/// * [clock] replaces the fixed clock with a function the test can move, and
+///   implies [realToday]; writes are still stamped at [now].
 /// * [platform] sets `platformKindProvider` and the theme platform together.
 /// * [overrides] are added last, so they win.
 Future<AppHarness> pumpApp(
@@ -100,6 +112,8 @@ Future<AppHarness> pumpApp(
   Future<void> Function(Seeder seed)? seed,
   TaskFlowDatabase? db,
   DateTime? now,
+  DateTime Function()? clock,
+  LocalDate? today,
   bool realToday = false,
   TfPlatformKind platform = TfPlatformKind.desktop,
   Size size = const Size(1280, 800),
@@ -127,10 +141,11 @@ Future<AppHarness> pumpApp(
     overrides: [
       databaseProvider.overrideWith((ref) async => database),
       platformKindProvider.overrideWithValue(platform),
-      clockProvider.overrideWithValue(() => wallClock),
-      if (!realToday)
-        todayProvider
-            .overrideWithValue(LocalDate.today(clock: () => wallClock)),
+      clockProvider.overrideWithValue(clock ?? () => wallClock),
+      if (!realToday && clock == null)
+        todayProvider.overrideWithValue(
+          today ?? LocalDate.today(clock: () => wallClock),
+        ),
       syncContextProvider.overrideWith((ref) async {
         final id = await ref.watch(deviceProvider.future);
         return SyncContext(
@@ -143,7 +158,13 @@ Future<AppHarness> pumpApp(
   );
 
   await tester.runAsync(() => container.read(syncContextProvider.future));
-  final harness = AppHarness._(tester, database, container, router);
+  final harness = AppHarness._(
+    tester,
+    database,
+    container,
+    router,
+    ownsDb: db == null,
+  );
   addTearDown(harness.dispose);
   if (seed != null) await tester.runAsync(() => seed(harness.seed));
 

@@ -50,8 +50,8 @@ class AndroidNotificationScheduler implements NotificationScheduler {
     await _android?.createNotificationChannel(
       const AndroidNotificationChannel(
         channelId,
-        'Reminders',
-        description: 'Task and habit reminders',
+        'Reminders', // l10n-ignore: channel name, localised in P1-T20
+        description: 'Task and habit reminders', // l10n-ignore: see above
         importance: Importance.high,
       ),
     );
