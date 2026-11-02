@@ -67,3 +67,20 @@ See `docs/handoff/DECISIONS.md`, section "P4 data layer".
 The simulator's exact reference comparison (`checkZeroLoss`, `_exactTables` in `tf_sync`) covers only the base task tables; the P3 and P4 tables are covered by convergence (I1), the orphan check (I6), the per-device checks in `driftChecks` and the named scenarios. Extending the reference model to them means a change in `tf_sync`, not done here.
 
 Importer mappers, reconciliation, old-app work; all screens and providers; tf_domain additions of the plan (`WeeklyReviewSummary`, `BurnoutIndicator`, `RoutineDay` as a domain type, `Quarter`, `MilestoneState`: the small pure parts live next to their repositories); `app_settings` (the wellness goals for water, steps and sleep are not stored anywhere yet); habit packs; challenge progress persistence beyond the user's own status.
+
+## UI lane: habits and routine screens (2026-11-02)
+
+Built in `apps/taskflow` (features `habits` and `routine`, repositories through `di/life_providers.dart`): P4-T04 Habits S-36 with habit form, skip, backfill; P4-T05 Habit detail S-37 and challenges S-38 (`/habits/:id`); P4-T07 Routine S-39 (`/routine`, in the Habits branch) and the Today mini widget. ARB prefixes `habits`, `habitd`, `chal`, `routine`.
+
+Deviations from the plan, all deliberate:
+
+- `tf_ui` has no habit tile, streak indicator, progress ring or year heatmap (C-29, C-31, C-56, C-57, C-61 are not in the package). The app draws its own small versions in `features/habits/habit_widgets.dart`, `year_heatmap.dart`, `rate_bars.dart`. Moving them into `tf_ui` is a later task.
+- Habit packs (O-16) are five starter buttons on the empty state, named in the ARB, instead of a pack picker and a `tf_domain` const table.
+- Shield confirm (O-14) is not built: shields apply automatically inside the streak calculation (`shieldsAvailable` on the habit, `shieldsUsed` shown on the detail screen). There is no "use a shield now" action because the repository has no shield-spending record.
+- Habit export (S-90 hook) is not built; there is no unified export flow yet.
+- The reminder time is stored on the habit only; nothing schedules a notification for it.
+- Challenge status is derived (`ChallengeProgress`) and only "abandoned" is written, so completed and failed are never stored.
+- Challenges have no live stream in `HabitRepository`; code that writes one invalidates the board and detail providers (`refreshHabitViews`). A challenge changed by sync does not refresh an open Habits screen until a habit, completion or skip changes.
+- The heatmap grid is one labelled region for assistive technology; the "Choose a day" field beside it is the keyboard and screen-reader route to any day.
+- On the Habits list only today's strip cell is a keyboard tab stop; other days are reached with the row menu "Log or skip a day".
+- In widget tests, two repository writes in one `tester.runAsync` while a habit stream is mounted can hang; the tests do one write per `h.write`. Not seen outside tests.

@@ -20,6 +20,7 @@ import '../../shell/page_column.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
 import '../recurrence/occurrence_section.dart';
+import '../routine/routine_mini_widget.dart';
 import 'today_providers.dart';
 
 /// Space kept below the last row on a phone so it scrolls clear of the add
@@ -57,6 +58,7 @@ class TodayScreen extends ConsumerWidget {
           const SizedBox(height: TfSpacing.s5),
           const _QuickAdd(),
           const SizedBox(height: TfSpacing.s5),
+          const RoutineMiniWidget(),
           data.when(
             skipLoadingOnReload: true,
             loading: () => const _Loading(),

@@ -9697,6 +9697,12 @@ abstract class AppLocalizations {
   /// **'Start a challenge'**
   String get habitsMenuChallenge;
 
+  /// No description provided for @habitsRoutineLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily routine'**
+  String get habitsRoutineLink;
+
   /// No description provided for @habitdBack.
   ///
   /// In en, this message translates to:
@@ -10086,6 +10092,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The window is shorter than the number of days to complete.'**
   String get chalErrorWindow;
+
+  /// No description provided for @routineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily routine'**
+  String get routineTitle;
+
+  /// No description provided for @routineAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get routineAdd;
+
+  /// No description provided for @routineHabitsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get routineHabitsLink;
+
+  /// No description provided for @routineCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get routineCancel;
+
+  /// No description provided for @routineRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get routineRetry;
+
+  /// No description provided for @routineLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your routine could not be loaded'**
+  String get routineLoadErrorTitle;
+
+  /// No description provided for @routineLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was lost. Try again in a moment.'**
+  String get routineLoadError;
+
+  /// No description provided for @routinePrevDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get routinePrevDay;
+
+  /// No description provided for @routineNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get routineNextDay;
+
+  /// No description provided for @routineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to today'**
+  String get routineToday;
+
+  /// The day the routine shows, for example Sun, Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String routineDateLabel(DateTime date);
+
+  /// No description provided for @routineSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String routineSummary(int done, int total);
+
+  /// No description provided for @routineAllArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item is archived. Restore one below to use it again.'**
+  String get routineAllArchived;
+
+  /// No description provided for @routineColToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get routineColToday;
+
+  /// No description provided for @routineColItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get routineColItem;
+
+  /// No description provided for @routineColStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get routineColStreak;
+
+  /// No description provided for @routineColDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} days'**
+  String routineColDays(int days);
+
+  /// No description provided for @routineStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  String routineStreakDays(int count);
+
+  /// No description provided for @routineTargetText.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} a day'**
+  String routineTargetText(int count);
+
+  /// No description provided for @routineCheckLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: {name}'**
+  String routineCheckLabel(String name);
+
+  /// No description provided for @routineDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer: {name}'**
+  String routineDecrease(String name);
+
+  /// No description provided for @routineIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'More: {name}'**
+  String routineIncrease(String name);
+
+  /// No description provided for @routineValueText.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {target}'**
+  String routineValueText(int value, int target);
+
+  /// No description provided for @routineValueEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the value of {name}, now {value} of {target}'**
+  String routineValueEdit(String name, int value, int target);
+
+  /// No description provided for @routineOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} over'**
+  String routineOver(int count);
+
+  /// One day of an item's history as read aloud. The date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {value} of {target}'**
+  String routineHistoryCell(DateTime date, int value, int target);
+
+  /// No description provided for @routineStripLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, the last {days} days'**
+  String routineStripLabel(String name, int days);
+
+  /// No description provided for @routineHistoryShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show history'**
+  String get routineHistoryShow;
+
+  /// No description provided for @routineHistoryHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide history'**
+  String get routineHistoryHide;
+
+  /// No description provided for @routineMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String routineMenuLabel(String name);
+
+  /// No description provided for @routineMenuSetValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Set value'**
+  String get routineMenuSetValue;
+
+  /// No description provided for @routineMenuClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this day'**
+  String get routineMenuClear;
+
+  /// No description provided for @routineMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get routineMenuEdit;
+
+  /// No description provided for @routineMenuMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get routineMenuMoveUp;
+
+  /// No description provided for @routineMenuMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get routineMenuMoveDown;
+
+  /// No description provided for @routineMenuArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get routineMenuArchive;
+
+  /// No description provided for @routineMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get routineMenuDelete;
+
+  /// No description provided for @routineShowArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1 archived item} other{Show {count} archived items}}'**
+  String routineShowArchived(int count);
+
+  /// No description provided for @routineHideArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide archived items'**
+  String get routineHideArchived;
+
+  /// No description provided for @routineUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore to the list'**
+  String get routineUnarchive;
+
+  /// No description provided for @routineToastArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived {name}'**
+  String routineToastArchived(String name);
+
+  /// No description provided for @routineToastUnarchived.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is back in the list'**
+  String routineToastUnarchived(String name);
+
+  /// No description provided for @routineToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}'**
+  String routineToastDeleted(String name);
+
+  /// No description provided for @routineDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String routineDeleteTitle(String name);
+
+  /// No description provided for @routineDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The item and everything logged for it leave the routine. You can undo this for a few minutes.'**
+  String get routineDeleteMessage;
+
+  /// No description provided for @routineDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get routineDeleteConfirm;
+
+  /// No description provided for @routineDeleteLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged days'**
+  String get routineDeleteLogs;
+
+  /// No description provided for @routineEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A short checklist for every day'**
+  String get routineEmptyTitle;
+
+  /// No description provided for @routineEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The routine is for small things you do every day, like taking vitamins or drinking eight glasses of water. Unlike a habit it has no weekly schedule and no skipped days: each day starts fresh. For things on chosen days with streak protection, use Habits.'**
+  String get routineEmptyBody;
+
+  /// No description provided for @routineEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get routineEmptyAction;
+
+  /// No description provided for @routineEmptyHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Habits'**
+  String get routineEmptyHabits;
+
+  /// No description provided for @routineStartersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with one of these'**
+  String get routineStartersTitle;
+
+  /// No description provided for @routineStarterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String routineStarterAdd(String name);
+
+  /// No description provided for @routineStarterWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water'**
+  String get routineStarterWater;
+
+  /// No description provided for @routineStarterVitamins.
+  ///
+  /// In en, this message translates to:
+  /// **'Take vitamins'**
+  String get routineStarterVitamins;
+
+  /// No description provided for @routineStarterStretch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch'**
+  String get routineStarterStretch;
+
+  /// No description provided for @routineFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New routine item'**
+  String get routineFormTitleNew;
+
+  /// No description provided for @routineFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine item'**
+  String get routineFormTitleEdit;
+
+  /// No description provided for @routineFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the routine item form'**
+  String get routineFormResize;
+
+  /// No description provided for @routineFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get routineFormCreate;
+
+  /// No description provided for @routineFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get routineFormSave;
+
+  /// No description provided for @routineFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get routineFieldName;
+
+  /// No description provided for @routineFieldKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get routineFieldKind;
+
+  /// No description provided for @routineKindCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check off'**
+  String get routineKindCheck;
+
+  /// No description provided for @routineKindCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter'**
+  String get routineKindCounter;
+
+  /// No description provided for @routineFieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target per day'**
+  String get routineFieldTarget;
+
+  /// No description provided for @routineFieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get routineFieldIcon;
+
+  /// No description provided for @routineFieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get routineFieldColour;
+
+  /// No description provided for @routineFieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get routineFieldOptional;
+
+  /// No description provided for @routineErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the item a name.'**
+  String get routineErrorNameRequired;
+
+  /// No description provided for @routineErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String routineErrorNameTooLong(int max);
+
+  /// No description provided for @routineErrorTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 9999.'**
+  String get routineErrorTarget;
+
+  /// No description provided for @routineSetValueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {name}'**
+  String routineSetValueTitle(String name);
+
+  /// No description provided for @routineSetValueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The target is {target} a day.'**
+  String routineSetValueHint(int target);
+
+  /// No description provided for @routineSetValueField.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get routineSetValueField;
+
+  /// No description provided for @routineSetValueSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get routineSetValueSave;
+
+  /// No description provided for @routineErrorValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number, 0 or more.'**
+  String get routineErrorValue;
+
+  /// No description provided for @routineMiniTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get routineMiniTitle;
+
+  /// No description provided for @routineMiniCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String routineMiniCount(int done, int total);
+
+  /// No description provided for @routineMiniOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open routine'**
+  String get routineMiniOpen;
 }
 
 class _AppLocalizationsDelegate

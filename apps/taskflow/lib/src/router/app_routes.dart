@@ -13,6 +13,7 @@
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
+/// | `/routine`          | [RoutineRoute]       | Habits       |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
@@ -46,6 +47,7 @@ const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
 const String habitsPath = '/habits';
+const String routinePath = '/routine';
 const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
@@ -137,6 +139,14 @@ final class HabitsRoute extends AppRoute {
 
   @override
   String get location => habitsPath;
+}
+
+/// The daily routine (S-39).
+final class RoutineRoute extends AppRoute {
+  const RoutineRoute();
+
+  @override
+  String get location => routinePath;
 }
 
 /// One habit's history and statistics (S-37), with its challenges (S-38).

@@ -6214,6 +6214,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitsMenuChallenge => 'Start a challenge';
 
   @override
+  String get habitsRoutineLink => 'Daily routine';
+
+  @override
   String get habitdBack => 'All habits';
 
   @override
@@ -6484,4 +6487,313 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chalErrorWindow =>
       'The window is shorter than the number of days to complete.';
+
+  @override
+  String get routineTitle => 'Daily routine';
+
+  @override
+  String get routineAdd => 'Add item';
+
+  @override
+  String get routineHabitsLink => 'Habits';
+
+  @override
+  String get routineCancel => 'Cancel';
+
+  @override
+  String get routineRetry => 'Try again';
+
+  @override
+  String get routineLoadErrorTitle => 'Your routine could not be loaded';
+
+  @override
+  String get routineLoadError => 'Nothing was lost. Try again in a moment.';
+
+  @override
+  String get routinePrevDay => 'Previous day';
+
+  @override
+  String get routineNextDay => 'Next day';
+
+  @override
+  String get routineToday => 'Back to today';
+
+  @override
+  String routineDateLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String routineSummary(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get routineAllArchived =>
+      'Every item is archived. Restore one below to use it again.';
+
+  @override
+  String get routineColToday => 'Today';
+
+  @override
+  String get routineColItem => 'Item';
+
+  @override
+  String get routineColStreak => 'Streak';
+
+  @override
+  String routineColDays(int days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String routineStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineTargetText(int count) {
+    return '$count a day';
+  }
+
+  @override
+  String routineCheckLabel(String name) {
+    return 'Done: $name';
+  }
+
+  @override
+  String routineDecrease(String name) {
+    return 'Fewer: $name';
+  }
+
+  @override
+  String routineIncrease(String name) {
+    return 'More: $name';
+  }
+
+  @override
+  String routineValueText(int value, int target) {
+    return '$value of $target';
+  }
+
+  @override
+  String routineValueEdit(String name, int value, int target) {
+    return 'Set the value of $name, now $value of $target';
+  }
+
+  @override
+  String routineOver(int count) {
+    return '$count over';
+  }
+
+  @override
+  String routineHistoryCell(DateTime date, int value, int target) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString: $value of $target';
+  }
+
+  @override
+  String routineStripLabel(String name, int days) {
+    return '$name, the last $days days';
+  }
+
+  @override
+  String get routineHistoryShow => 'Show history';
+
+  @override
+  String get routineHistoryHide => 'Hide history';
+
+  @override
+  String routineMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get routineMenuSetValue => 'Set value';
+
+  @override
+  String get routineMenuClear => 'Clear this day';
+
+  @override
+  String get routineMenuEdit => 'Edit';
+
+  @override
+  String get routineMenuMoveUp => 'Move up';
+
+  @override
+  String get routineMenuMoveDown => 'Move down';
+
+  @override
+  String get routineMenuArchive => 'Archive';
+
+  @override
+  String get routineMenuDelete => 'Delete';
+
+  @override
+  String routineShowArchived(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count archived items',
+      one: 'Show 1 archived item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routineHideArchived => 'Hide archived items';
+
+  @override
+  String get routineUnarchive => 'Restore to the list';
+
+  @override
+  String routineToastArchived(String name) {
+    return 'Archived $name';
+  }
+
+  @override
+  String routineToastUnarchived(String name) {
+    return '$name is back in the list';
+  }
+
+  @override
+  String routineToastDeleted(String name) {
+    return 'Deleted $name';
+  }
+
+  @override
+  String routineDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get routineDeleteMessage =>
+      'The item and everything logged for it leave the routine. You can undo this for a few minutes.';
+
+  @override
+  String get routineDeleteConfirm => 'Delete item';
+
+  @override
+  String get routineDeleteLogs => 'Logged days';
+
+  @override
+  String get routineEmptyTitle => 'A short checklist for every day';
+
+  @override
+  String get routineEmptyBody =>
+      'The routine is for small things you do every day, like taking vitamins or drinking eight glasses of water. Unlike a habit it has no weekly schedule and no skipped days: each day starts fresh. For things on chosen days with streak protection, use Habits.';
+
+  @override
+  String get routineEmptyAction => 'Add an item';
+
+  @override
+  String get routineEmptyHabits => 'Go to Habits';
+
+  @override
+  String get routineStartersTitle => 'Or start with one of these';
+
+  @override
+  String routineStarterAdd(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get routineStarterWater => 'Drink water';
+
+  @override
+  String get routineStarterVitamins => 'Take vitamins';
+
+  @override
+  String get routineStarterStretch => 'Stretch';
+
+  @override
+  String get routineFormTitleNew => 'New routine item';
+
+  @override
+  String get routineFormTitleEdit => 'Edit routine item';
+
+  @override
+  String get routineFormResize => 'Resize the routine item form';
+
+  @override
+  String get routineFormCreate => 'Add item';
+
+  @override
+  String get routineFormSave => 'Save';
+
+  @override
+  String get routineFieldName => 'Name';
+
+  @override
+  String get routineFieldKind => 'Type';
+
+  @override
+  String get routineKindCheck => 'Check off';
+
+  @override
+  String get routineKindCounter => 'Counter';
+
+  @override
+  String get routineFieldTarget => 'Target per day';
+
+  @override
+  String get routineFieldIcon => 'Icon';
+
+  @override
+  String get routineFieldColour => 'Colour';
+
+  @override
+  String get routineFieldOptional => 'Optional';
+
+  @override
+  String get routineErrorNameRequired => 'Give the item a name.';
+
+  @override
+  String routineErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get routineErrorTarget => 'Enter a whole number from 1 to 9999.';
+
+  @override
+  String routineSetValueTitle(String name) {
+    return 'Set $name';
+  }
+
+  @override
+  String routineSetValueHint(int target) {
+    return 'The target is $target a day.';
+  }
+
+  @override
+  String get routineSetValueField => 'Value';
+
+  @override
+  String get routineSetValueSave => 'Save';
+
+  @override
+  String get routineErrorValue => 'Enter a whole number, 0 or more.';
+
+  @override
+  String get routineMiniTitle => 'Routine';
+
+  @override
+  String routineMiniCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get routineMiniOpen => 'Open routine';
 }

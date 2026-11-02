@@ -123,7 +123,10 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
           key: const ValueKey(TfDestination.habits),
           padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, TfSpacing.s8),
           children: [
-            _Header(onAdd: () => openHabitForm(context)),
+            _Header(
+              onAdd: () => openHabitForm(context),
+              onRoutine: () => const RoutineRoute().go(context),
+            ),
             const SizedBox(height: TfSpacing.s5),
             board.when(
               skipLoadingOnReload: true,
@@ -156,9 +159,10 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.onAdd});
+  const _Header({required this.onAdd, required this.onRoutine});
 
   final VoidCallback onAdd;
+  final VoidCallback onRoutine;
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +178,17 @@ class _Header extends StatelessWidget {
           header: true,
           child: Text(l10n.habitsTitle, style: theme.textTheme.headlineLarge),
         ),
-        TfButton.primary(label: l10n.habitsAdd, onPressed: onAdd),
+        Wrap(
+          spacing: TfSpacing.s3,
+          runSpacing: TfSpacing.s3,
+          children: [
+            TfButton.tertiary(
+              label: l10n.habitsRoutineLink,
+              onPressed: onRoutine,
+            ),
+            TfButton.primary(label: l10n.habitsAdd, onPressed: onAdd),
+          ],
+        ),
       ],
     );
   }
