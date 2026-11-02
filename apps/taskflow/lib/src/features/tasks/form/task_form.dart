@@ -27,6 +27,7 @@ import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
 import '../../projects/undo_toaster.dart';
 import '../../recurrence/recurrence_actions.dart';
+import '../../settings/notifications/notification_settings.dart';
 import 'action_row.dart';
 import 'form_labels.dart';
 import 'form_providers.dart';
@@ -132,6 +133,8 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
       values,
       pendingTags: bundle == null ? widget.initial.pendingTags : const {},
       carried: bundle == null && widget.initial.carried,
+      defaultReminderOffset:
+          ref.read(notificationSettingsProvider).defaultOffsetMinutes,
     )..addListener(_changed);
     // The old controller may still be notifying; dispose after this frame.
     if (old != null) {

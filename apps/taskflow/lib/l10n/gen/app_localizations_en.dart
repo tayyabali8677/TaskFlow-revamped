@@ -4132,4 +4132,346 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taskdetailDeletedMessage =>
       'Your text could not be saved because the task was deleted elsewhere. Copy it to keep it.';
+
+  @override
+  String get notifsBack => 'Back to Settings';
+
+  @override
+  String get notifsRemindersTitle => 'Reminders';
+
+  @override
+  String get notifsRemindersIntro =>
+      'Everything scheduled to notify you, in your local time.';
+
+  @override
+  String get notifsSettingsTitle => 'Notification settings';
+
+  @override
+  String get notifsSettingsIntro =>
+      'Reminders are scheduled on this device. They arrive even when TaskFlow is closed.';
+
+  @override
+  String get notifsSectionTitle => 'Notifications';
+
+  @override
+  String get notifsRowSettingsTitle => 'Notification settings';
+
+  @override
+  String get notifsRowSettingsBody =>
+      'Permission, quiet hours and the default reminder time';
+
+  @override
+  String get notifsRowRemindersTitle => 'Reminders';
+
+  @override
+  String get notifsRowRemindersBody => 'Everything scheduled to notify you';
+
+  @override
+  String get notifsLoading => 'Loading reminders';
+
+  @override
+  String get notifsLoadError => 'Reminders could not be loaded.';
+
+  @override
+  String get notifsEmptyTitle => 'No reminders scheduled';
+
+  @override
+  String get notifsEmptyBody =>
+      'Add a reminder to a task and it shows up here.';
+
+  @override
+  String get notifsSourceTask => 'Task';
+
+  @override
+  String get notifsRepeatOnce => 'Once';
+
+  @override
+  String get notifsRepeatRepeating => 'Repeating task';
+
+  @override
+  String get notifsRepeatSnoozed => 'Snoozed';
+
+  @override
+  String notifsFireAt(DateTime date, String time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString at $time';
+  }
+
+  @override
+  String get notifsStatusScheduled => 'Scheduled';
+
+  @override
+  String get notifsStatusFailed => 'Not registered';
+
+  @override
+  String get notifsErrPermissionDenied =>
+      'Notifications are not allowed, so the system was not given this reminder.';
+
+  @override
+  String get notifsErrPastTime => 'The time had already passed.';
+
+  @override
+  String get notifsErrInvalidId => 'The system refused this reminder\'s id.';
+
+  @override
+  String get notifsErrIdCollision =>
+      'Another reminder uses the same system id.';
+
+  @override
+  String get notifsErrPlatform => 'The system did not accept this reminder.';
+
+  @override
+  String get notifsErrCancelFailed =>
+      'The system could not cancel this reminder.';
+
+  @override
+  String get notifsRetry => 'Try again';
+
+  @override
+  String get notifsChangeTime => 'Change time';
+
+  @override
+  String get notifsCancelReminder => 'Cancel reminder';
+
+  @override
+  String get notifsCancelAll => 'Cancel all';
+
+  @override
+  String get notifsTest => 'Send a test notification';
+
+  @override
+  String get notifsTestTitle => 'TaskFlow test';
+
+  @override
+  String get notifsTestBody => 'If you can read this, reminders reach you.';
+
+  @override
+  String get notifsTestSent => 'A test notification arrives in a few seconds.';
+
+  @override
+  String get notifsTestFailed =>
+      'The test notification could not be scheduled. See the problems above.';
+
+  @override
+  String get notifsCancelTitle => 'Cancel this reminder?';
+
+  @override
+  String notifsCancelMessage(String title) {
+    return '$title will not remind you at this time. The task stays.';
+  }
+
+  @override
+  String notifsCancelMessageRepeating(String title) {
+    return 'Only this day\'s reminder is cancelled. Other days of $title still remind you.';
+  }
+
+  @override
+  String get notifsCancelConfirm => 'Cancel reminder';
+
+  @override
+  String get notifsKeep => 'Keep it';
+
+  @override
+  String get notifsCancelAllTitle => 'Cancel all reminders?';
+
+  @override
+  String notifsCancelAllMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This cancels the $count reminders listed here.',
+      one: 'This cancels the 1 reminder listed here.',
+    );
+    return '$_temp0 Your tasks stay.';
+  }
+
+  @override
+  String get notifsCancelAllConfirm => 'Cancel all';
+
+  @override
+  String get notifsCancelledToast => 'Reminder cancelled.';
+
+  @override
+  String get notifsCancelledAllToast => 'All reminders cancelled.';
+
+  @override
+  String get notifsPermDeniedTitle => 'Notifications are turned off';
+
+  @override
+  String get notifsPermDeniedAndroid =>
+      'Android is blocking TaskFlow\'s notifications, so reminders cannot appear. Allow them to get reminders again.';
+
+  @override
+  String get notifsPermDeniedWindows =>
+      'Windows notifications are turned off for TaskFlow, so reminders cannot appear. Turn them on in Windows settings.';
+
+  @override
+  String get notifsAllow => 'Allow notifications';
+
+  @override
+  String get notifsOpenSettings => 'Open system settings';
+
+  @override
+  String get notifsRationaleTitle => 'Allow reminders to notify you?';
+
+  @override
+  String get notifsRationaleBody =>
+      'TaskFlow asks your system for permission so a reminder can appear when its time comes, even when the app is closed. Nothing leaves your device.';
+
+  @override
+  String get notifsRationaleContinue => 'Continue';
+
+  @override
+  String get notifsRationaleCancel => 'Not now';
+
+  @override
+  String get notifsExactTitle => 'Reminders may arrive a few minutes late';
+
+  @override
+  String get notifsExactBody =>
+      'Android has not allowed exact alarms for TaskFlow. Reminders still fire, but not on the exact minute.';
+
+  @override
+  String get notifsExactAction => 'Allow exact alarms';
+
+  @override
+  String notifsFailedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders could not be set',
+      one: '1 reminder could not be set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifsFailedBody =>
+      'The system did not accept them. Each one below says why.';
+
+  @override
+  String get notifsBatteryTitle => 'Some phones stop reminders to save battery';
+
+  @override
+  String get notifsBatteryBody =>
+      'If reminders arrive late or not at all, exclude TaskFlow from battery optimisation.';
+
+  @override
+  String get notifsBatteryAction => 'Open battery settings';
+
+  @override
+  String get notifsFocusTitle => 'Focus assist can hold reminders back';
+
+  @override
+  String get notifsFocusBody =>
+      'While Focus or Do Not Disturb is on, Windows may keep notifications out of sight. They wait in the notification centre.';
+
+  @override
+  String get notifsFocusAction => 'Open notification settings';
+
+  @override
+  String get notifsManualAndroid =>
+      'Open Android Settings, then Apps, TaskFlow, Notifications.';
+
+  @override
+  String get notifsManualAndroidBattery =>
+      'Open Android Settings, then Battery, and set TaskFlow to Unrestricted.';
+
+  @override
+  String get notifsManualWindows =>
+      'Open Windows Settings, then System, Notifications, and turn on TaskFlow.';
+
+  @override
+  String get notifsPermissionHeading => 'Permission';
+
+  @override
+  String get notifsPermAllowed => 'Notifications are allowed.';
+
+  @override
+  String get notifsPermBlocked => 'Notifications are blocked.';
+
+  @override
+  String get notifsTypesHeading => 'What to notify about';
+
+  @override
+  String get notifsTypeTask => 'Task reminders';
+
+  @override
+  String get notifsTypeHabit => 'Habit reminders';
+
+  @override
+  String get notifsTypeStreak => 'Streak at risk';
+
+  @override
+  String get notifsTypeTrigger => 'Scheduled triggers';
+
+  @override
+  String get notifsTypeCelebration => 'Celebration sounds';
+
+  @override
+  String get notifsArrivesHabits => 'Arrives with Habits.';
+
+  @override
+  String get notifsArrivesAutomations => 'Arrives with Automations.';
+
+  @override
+  String get notifsArrivesProgression => 'Arrives with Progression.';
+
+  @override
+  String get notifsQuietHeading => 'Quiet hours';
+
+  @override
+  String get notifsQuietToggle => 'Hold reminders during quiet hours';
+
+  @override
+  String get notifsQuietHelp =>
+      'A reminder that falls inside quiet hours arrives when they end.';
+
+  @override
+  String get notifsQuietFrom => 'Quiet hours start';
+
+  @override
+  String get notifsQuietTo => 'Quiet hours end';
+
+  @override
+  String get notifsQuietSame => 'Start and end must be different times.';
+
+  @override
+  String get notifsDefaultHeading => 'Default reminder';
+
+  @override
+  String get notifsDefaultHelp =>
+      'Used when you add a reminder to a task that has a due date.';
+
+  @override
+  String get notifsDefaultLabel => 'Default reminder time';
+
+  @override
+  String get notifsDefaultAtDue => 'At due time';
+
+  @override
+  String get notifsSeeReminders => 'See scheduled reminders';
+
+  @override
+  String get notifsEditTitle => 'Change reminder time';
+
+  @override
+  String get notifsEditSave => 'Save';
+
+  @override
+  String get notifsEditCancel => 'Cancel';
+
+  @override
+  String get notifsEditRemove => 'Remove reminder';
+
+  @override
+  String get notifsEditIncomplete => 'Pick a date and a time.';
+
+  @override
+  String get notifsEditSavedToast => 'Reminder time changed.';
+
+  @override
+  String get notifsEmptyAction => 'Go to Tasks';
 }
