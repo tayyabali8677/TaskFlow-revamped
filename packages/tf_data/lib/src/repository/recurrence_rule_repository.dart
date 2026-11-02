@@ -12,8 +12,48 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'recurrence_override_repository.dart';
 import 'sync_context.dart';
+import 'task_queries.dart';
+import 'task_repository.dart';
 import 'tombstones.dart';
+
+/// Thrown by [RecurrenceRuleRepository.create] when the task already has a
+/// live rule. A `StateError` subtype so older callers keep working; the rule
+/// form catches this one and says so beside the field.
+final class RuleAlreadyExists extends StateError {
+  RuleAlreadyExists(this.taskId)
+      : super('Task $taskId already has a recurrence rule.');
+
+  final String taskId;
+}
+
+/// A rule with its template host task and its live overrides: everything the
+/// lists need to project occurrences, read in one go.
+final class RecurrenceSeries {
+  const RecurrenceSeries({
+    required this.entry,
+    required this.template,
+    required this.overrides,
+  });
+
+  final RecurrenceRuleEntry entry;
+
+  /// The host task (title, priority, due time, estimate, project).
+  final TaskRow template;
+  final List<OccurrenceOverride> overrides;
+
+  /// The domain binding. A paused rule projects nothing; the template's
+  /// priority is the default for occurrences without their own.
+  RecurrenceBinding get binding => RecurrenceBinding(
+        taskId: entry.taskId,
+        rule: entry.rule,
+        paused: entry.isPaused,
+        defaultPriority: template.priority,
+      );
+
+  TaskSnapshot get snapshot => snapshotOf(template, withCreatedAt: false);
+}
 
 /// A stored rule: the domain formula plus the persistence facts around it.
 final class RecurrenceRuleEntry {
@@ -118,15 +158,21 @@ final class RecurrenceRuleRepository {
 
   /// Creates the rule for [taskId]. Throws [StateError] if the task is missing
   /// or deleted, or already has a live rule.
+  ///
+  /// With [hostTask] the task becomes a template host (`is_template`), so it
+  /// stops appearing as a task of its own and its occurrences take its place
+  /// in the lists. Done in the same transaction as the rule.
   Future<RecurrenceRuleEntry> create({
     required String taskId,
     required RecurrenceRule rule,
+    bool hostTask = false,
   }) {
     return _db.transaction(() async {
       await _requireLiveTask(taskId);
       if (await _liveRow(taskId: taskId) != null) {
-        throw StateError('Task $taskId already has a recurrence rule.');
+        throw RuleAlreadyExists(taskId);
       }
+      if (hostTask) await _flagTemplate(taskId);
       final stamp = _sync.stamp();
       final id = Uuid.v7().toString();
       final c = columnsFor(rule);
@@ -147,6 +193,40 @@ final class RecurrenceRuleRepository {
           );
       return (await find(id))!;
     });
+  }
+
+  /// A new series from scratch: the template task and its rule in one
+  /// transaction (S-18 "New rule"). A failure on either leaves nothing.
+  Future<RecurrenceRuleEntry> createWithTemplate({
+    required String title,
+    required RecurrenceRule rule,
+    Priority priority = Priority.medium,
+    String? projectId,
+    int? dueTimeMinute,
+    int? estimateMinutes,
+  }) {
+    return _db.transaction(() async {
+      final task = await TaskRepository(_db, _sync, _tombstones).create(
+        title: title.trim(),
+        priority: priority,
+        projectId: projectId,
+        dueTimeMinute: dueTimeMinute,
+        estimateMinutes: estimateMinutes,
+      );
+      return create(taskId: task.id, rule: rule, hostTask: true);
+    });
+  }
+
+  Future<void> _flagTemplate(String taskId) async {
+    final stamp = _sync.stamp();
+    await (_db.update(_db.tasks)..where((t) => t.id.equals(taskId))).write(
+      TasksCompanion(
+        hlc: Value(stamp.hlcSql),
+        updatedAt: Value(stamp.updatedAt),
+        lastDeviceId: Value(stamp.deviceSql),
+        isTemplate: const Value(true),
+      ),
+    );
   }
 
   /// Replaces the formula of rule [id]. Pause state is untouched.
@@ -232,6 +312,52 @@ final class RecurrenceRuleRepository {
         .watch()
         .map((rows) => rows.isEmpty ? null : entryFromRow(rows.first));
   }
+
+  /// Every live rule with its live template task and live overrides, in rule
+  /// (creation) order. A rule whose template is gone is left out.
+  Future<List<RecurrenceSeries>> listSeries() async {
+    final joined = await (_db.select(_db.recurrenceRules).join([
+      innerJoin(
+        _db.tasks,
+        _db.tasks.id.equalsExp(_db.recurrenceRules.taskId),
+      ),
+    ])
+          ..where(
+            _db.recurrenceRules.deletedAt.isNull() &
+                _db.tasks.deletedAt.isNull(),
+          )
+          ..orderBy([OrderingTerm.asc(_db.recurrenceRules.id)]))
+        .get();
+    if (joined.isEmpty) return const [];
+    final ids = {for (final r in joined) r.readTable(_db.recurrenceRules).id};
+    final overrideRows = await (_db.select(_db.recurrenceOverrides)
+          ..where((o) => o.deletedAt.isNull() & o.ruleId.isIn(ids))
+          ..orderBy([(o) => OrderingTerm.asc(o.occurrenceDate)]))
+        .get();
+    final byRule = <String, List<OccurrenceOverride>>{};
+    for (final o in overrideRows) {
+      byRule
+          .putIfAbsent(o.ruleId, () => [])
+          .add(RecurrenceOverrideRepository.toDomain(o));
+    }
+    return [
+      for (final r in joined)
+        RecurrenceSeries(
+          entry: entryFromRow(r.readTable(_db.recurrenceRules)),
+          template: r.readTable(_db.tasks),
+          overrides: byRule[r.readTable(_db.recurrenceRules).id] ?? const [],
+        ),
+    ];
+  }
+
+  /// Live [listSeries]: re-emits on any write to rules, overrides or tasks.
+  Stream<List<RecurrenceSeries>> watchSeries() => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {_db.recurrenceRules, _db.recurrenceOverrides, _db.tasks},
+      )
+      .watch()
+      .asyncMap((_) => listSeries());
 
   /// Every live rule, in id (creation) order.
   Future<List<RecurrenceRuleEntry>> listAll() =>
