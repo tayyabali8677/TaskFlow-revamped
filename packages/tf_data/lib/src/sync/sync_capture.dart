@@ -1,0 +1,109 @@
+/// Helpers around the sync bookkeeping tables: which columns are tracked, the
+/// backfill that seeds field clocks and the outbox, and the two switches the
+/// capture triggers respect. Implements plan section 2.3.
+library;
+
+import '../database.dart';
+import '../registry/table_registry.dart';
+
+/// `sync_state` key that lifts the BEFORE DELETE guard (garbage collection and
+/// restore-replace-all only).
+const String gcRunningKey = 'gc_running';
+
+/// `sync_state` key holding the hash of the installed triggers.
+const String triggerHashKey = 'trigger_hash';
+
+/// Columns that describe the row rather than carry a replicated value.
+///
+/// `hlc`, `updated_at` and `last_device_id` are the per-row envelope (rebuilt
+/// from the winning field when a row is merged); `id` is the identity. Every
+/// other column, `deleted_at` included, is a field with its own clock.
+const Set<String> rowEnvelopeColumns = {
+  'id',
+  'hlc',
+  'updated_at',
+  'last_device_id',
+};
+
+String _q(String name) => '"${name.replaceAll('"', '""')}"';
+
+extension SyncCaptureOps on TaskFlowDatabase {
+  /// The replicated field columns of [table], in declaration order: every
+  /// column except the row envelope and the spec's `localColumns`.
+  Future<List<String>> trackedColumns(String table) async {
+    final local = specFor(table).localColumns.toSet();
+    final rows = await customSelect('PRAGMA table_info(${_q(table)})').get();
+    return [
+      for (final r in rows)
+        if (!rowEnvelopeColumns.contains(r.read<String>('name')) &&
+            !local.contains(r.read<String>('name')))
+          r.read<String>('name'),
+    ];
+  }
+
+  /// Makes sure the single `sync_apply_state` row exists.
+  Future<void> seedSyncApplyState() => customStatement(
+        'INSERT OR IGNORE INTO sync_apply_state (id, applying) VALUES (1, 0)',
+      );
+
+  /// Rebuilds every field clock and every outbox row of the enabled tables
+  /// from the rows themselves: each tracked column's clock is the row's `hlc`,
+  /// and every row (tombstones included) is queued.
+  ///
+  /// Used by the v3 -> v4 migration (the initial sync payload) and after a
+  /// restore (the restored content is new to every peer). Clears the previous
+  /// clocks and queue of the enabled tables first, so it is idempotent. Call
+  /// it inside a transaction; the triggers do not fire for this (they only
+  /// watch the entity tables).
+  Future<void> rebuildSyncCapture() async {
+    await customStatement('DELETE FROM sync_field_clock');
+    await customStatement('DELETE FROM sync_outbox');
+    for (final spec in syncEnabledTables) {
+      final t = spec.name;
+      for (final c in await trackedColumns(t)) {
+        await customStatement(
+          'INSERT INTO sync_field_clock '
+          '(entity_table, row_id, column_name, hlc, prev_hlc) '
+          "SELECT '$t', id, '$c', hlc, NULL FROM ${_q(t)}",
+        );
+      }
+      await customStatement(
+        'INSERT INTO sync_outbox (entity_table, row_id) '
+        "SELECT '$t', id FROM ${_q(t)} ORDER BY id",
+      );
+    }
+  }
+
+  /// Runs [body] with the capture triggers inert (`applying = 1`), restoring
+  /// the flag afterwards. For applying remote changes, bulk loads and
+  /// migrations that must not be captured.
+  ///
+  /// Call it inside the transaction that does the work: then a failure rolls
+  /// the flag back with everything else.
+  Future<T> withCaptureSuspended<T>(Future<T> Function() body) async {
+    await seedSyncApplyState();
+    await customStatement('UPDATE sync_apply_state SET applying = 1');
+    try {
+      return await body();
+    } finally {
+      await customStatement('UPDATE sync_apply_state SET applying = 0');
+    }
+  }
+
+  /// Runs [body] with the hard-delete guard lifted. Garbage collection and
+  /// restore-replace-all are the only legitimate physical deleters of
+  /// replicating rows. Same transaction advice as [withCaptureSuspended].
+  Future<T> withPhysicalDeleteAllowed<T>(Future<T> Function() body) async {
+    await customStatement(
+      'INSERT INTO sync_state (key, value) VALUES (\'$gcRunningKey\', \'1\') '
+      'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
+    );
+    try {
+      return await body();
+    } finally {
+      await customStatement(
+        "DELETE FROM sync_state WHERE key = '$gcRunningKey'",
+      );
+    }
+  }
+}

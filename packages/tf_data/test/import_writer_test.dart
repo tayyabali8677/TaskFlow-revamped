@@ -30,6 +30,12 @@ void main() {
   const task = 'aaaaaaaa-0000-4000-8000-000000000003';
   final date = LocalDate.parse('2026-03-03');
 
+  // Test setup that marks a row deleted by hand is not a stamped write; stand
+  // the capture triggers and their stamp guard down for it (like applying a
+  // remote change).
+  Future<void> unstamped(String sql, [List<Object?> args = const []]) =>
+      db.withCaptureSuspended(() => db.customStatement(sql, args));
+
   Future<int> count(String table, {bool live = true}) async {
     final where = live ? ' WHERE deleted_at IS NULL' : '';
     final row = await db
@@ -270,7 +276,7 @@ void main() {
 
     test('a tombstoned tag is refused, not revived', () async {
       await writer.ensureTag(id: tagA, name: 'urgent');
-      await db.customStatement(
+      await unstamped(
         'UPDATE tags SET deleted_at = 5 WHERE id = ?',
         [tagA],
       );
@@ -286,7 +292,7 @@ void main() {
       await writer.ensureTag(id: tagA, name: 'urgent');
       const tt = 'cccccccc-0000-4000-8000-000000000001';
       await writer.ensureTaskTag(id: tt, taskId: task, tagId: tagA);
-      await db.customStatement(
+      await unstamped(
         'UPDATE task_tags SET deleted_at = 5 WHERE id = ?',
         [tt],
       );
@@ -334,7 +340,7 @@ void main() {
         date: date,
         recordedAt: 1,
       );
-      await db.customStatement(
+      await unstamped(
         'UPDATE habit_completions SET deleted_at = 5 WHERE id = ?',
         [id],
       );
@@ -577,7 +583,7 @@ void main() {
         ),
         isTrue,
       );
-      await db.customStatement(
+      await unstamped(
           'UPDATE transfers SET deleted_at = 5 WHERE id = ?', [xfer]);
       await expectLater(
         writer.supersedeTransfer(
@@ -591,7 +597,7 @@ void main() {
         ),
         throwsA(isA<TombstonedRowException>()),
       );
-      await db.customStatement(
+      await unstamped(
           'UPDATE transfers SET deleted_at = NULL WHERE id = ?', [xfer]);
       await writer.supersedeTransfer(
         oldId: xfer,
@@ -643,7 +649,9 @@ void main() {
 
       expect(await writer.canonicalDump(), before);
       expect(await writer.liveCounts(), {
-        for (final s in schemaTables) s.name: s.name == 'device' ? 1 : 0,
+        for (final s in schemaTables)
+          if (!syncBookkeepingTables.contains(s.name))
+            s.name: s.name == 'device' ? 1 : 0,
       });
     });
 
@@ -711,7 +719,7 @@ void main() {
         id: 'aaaaaaaa-0000-4000-8000-0000000000ff',
         name: 'gone',
       );
-      await db.customStatement(
+      await unstamped(
         'UPDATE areas SET deleted_at = 5 WHERE id = ?',
         ['aaaaaaaa-0000-4000-8000-0000000000ff'],
       );
@@ -796,13 +804,13 @@ void main() {
               openingBalanceMinor: 0));
       add('subtasks', sub, () async {
         await writer.upsertSubtask(id: sub, taskId: task, title: 'a');
-        await db.customStatement(
+        await unstamped(
             'UPDATE subtasks SET deleted_at = 5 WHERE id = ?', [sub]);
         return writer.upsertSubtask(id: sub, taskId: task, title: 'b');
       });
       add('finance_categories', cat, () async {
         await writer.upsertFinanceCategory(id: cat, name: 'a', kind: 'expense');
-        await db.customStatement(
+        await unstamped(
             'UPDATE finance_categories SET deleted_at = 5 WHERE id = ?', [cat]);
         return writer.upsertFinanceCategory(
             id: cat, name: 'b', kind: 'expense');
@@ -810,7 +818,7 @@ void main() {
       add('habit_skips', habitSkipId(habit, date).toString(), () async {
         final id = habitSkipId(habit, date).toString();
         await writer.upsertHabitSkip(id: id, habitId: habit, date: date);
-        await db.customStatement(
+        await unstamped(
             'UPDATE habit_skips SET deleted_at = 5 WHERE id = ?', [id]);
         return writer.upsertHabitSkip(id: id, habitId: habit, date: date);
       });
@@ -820,7 +828,7 @@ void main() {
             taskId: task,
             frequency: Frequency.daily,
             startDate: date);
-        await db.customStatement(
+        await unstamped(
             'UPDATE recurrence_rules SET deleted_at = 5 WHERE id = ?', [rule]);
         return writer.upsertRecurrenceRule(
             id: rule,
@@ -837,7 +845,7 @@ void main() {
         final id = recurrenceOverrideId(rule2, date).toString();
         await writer.upsertRecurrenceOverride(
             id: id, ruleId: rule2, occurrenceDate: date);
-        await db.customStatement(
+        await unstamped(
             'UPDATE recurrence_overrides SET deleted_at = 5 WHERE id = ?',
             [id]);
         return writer.upsertRecurrenceOverride(
@@ -852,7 +860,7 @@ void main() {
             currency: Currency.pkr,
             date: date);
         await go();
-        await db.customStatement(
+        await unstamped(
             'UPDATE transactions SET deleted_at = 5 WHERE id = ?', [txn]);
         return go();
       });
@@ -865,7 +873,7 @@ void main() {
             currency: Currency.pkr,
             date: date);
         await go();
-        await db.customStatement(
+        await unstamped(
             'UPDATE transfers SET deleted_at = 5 WHERE id = ?', [xfer]);
         return go();
       });
@@ -879,7 +887,7 @@ void main() {
         // their own row tombstone it themselves.
         if (['areas', 'projects', 'tasks', 'habits', 'accounts']
             .contains(table)) {
-          await db.customStatement(
+          await unstamped(
               'UPDATE $table SET deleted_at = 5 WHERE id = ?', [id]);
         }
         await expectLater(
@@ -892,8 +900,7 @@ void main() {
     });
 
     test('the refused row is left exactly as it was', () async {
-      await db.customStatement(
-          'UPDATE areas SET deleted_at = 5 WHERE id = ?', [area]);
+      await unstamped('UPDATE areas SET deleted_at = 5 WHERE id = ?', [area]);
       final before = await writer.canonicalDump();
       await expectLater(
         writer.upsertArea(id: area, name: 'renamed'),

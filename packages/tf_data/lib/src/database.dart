@@ -5,14 +5,20 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import 'registry/table_registry.dart';
+import 'sync/membership_ids.dart';
+import 'sync/sync_capture.dart';
+import 'sync/sync_trigger_installer.dart';
 import 'tables/converters.dart';
+import 'tables/sync_tables.dart';
 import 'tables/tables.dart';
 
 part 'database.g.dart';
 
-/// Schema v3: v2 (v1 plus the local-only import ledger) plus the P1 task
-/// fields, project status, `legacy_json`, reminders and their local-only OS
-/// registrations.
+/// Schema v4: v3 (v2, which is v1 plus the local-only import ledger, plus the
+/// P1 task fields, project status, `legacy_json`, reminders and their
+/// local-only OS registrations) plus the seven local-only sync tables, the
+/// capture triggers over the sync-enabled tables, and deterministic
+/// `task_tags` ids.
 ///
 /// The connection is supplied by the caller, because it differs per platform
 /// and this package must not know which platform it is on. Tests pass an
@@ -40,13 +46,20 @@ part 'database.g.dart';
     ImportRecords,
     Reminders,
     ReminderRegistrations,
+    SyncFieldClocks,
+    SyncOutboxEntries,
+    SyncApplyStates,
+    SyncStateEntries,
+    SyncPeers,
+    SyncConflicts,
+    SyncParkedRows,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -55,6 +68,7 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           for (final statement in _indexStatements) {
             await customStatement(statement);
           }
+          await seedSyncApplyState();
         },
         onUpgrade: (m, from, to) async {
           // ATOMIC. Drift does not wrap onUpgrade in a transaction and only
@@ -81,6 +95,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
             if (from < 3 && to >= 3) {
               await _migrateV2ToV3(m);
             }
+            if (from < 4 && to >= 4) {
+              await _migrateV3ToV4(m);
+            }
           });
         },
         beforeOpen: (details) async {
@@ -104,6 +121,16 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           // Wait rather than throw when another connection holds the write
           // lock. The default is to fail instantly with SQLITE_BUSY.
           await customStatement('PRAGMA busy_timeout = 5000');
+
+          // The capture and hardening triggers (sync P2-T11). After the
+          // pragmas, and after any upgrade, so they always describe the
+          // columns the database has NOW. Idempotent, hash-gated.
+          //
+          // Skipped when a test deliberately stops the upgrade before v4
+          // (`migrateAndValidate(db, 2)`): the sync tables do not exist yet.
+          if (details.versionNow >= 4) {
+            await SyncTriggerInstaller(this).install();
+          }
 
           if (details.wasCreated) {
             // Nothing to seed yet. The device row is written by the app on
@@ -173,6 +200,68 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     }
     for (final statement in _indexStatementsFor('reminders')) {
       await customStatement(statement);
+    }
+  }
+
+  /// v4. Append-only: never edit once released.
+  ///
+  /// 1. Creates the seven local-only sync tables (no entity table changes).
+  /// 2. Rewrites `task_tags.id` to the deterministic `taskTagId` (P2 D5) and
+  ///    collapses duplicate pairs: per (task, tag) one row takes the
+  ///    deterministic id, the live row if there is one, else the newest
+  ///    tombstone; the others keep their old id and stay tombstoned (a live
+  ///    duplicate cannot exist, the partial unique index forbids it). Ledger
+  ///    rows pointing at a renamed membership follow it. Nothing is
+  ///    re-stamped: as far as the clocks are concerned the memberships did not
+  ///    change.
+  /// 3. Backfills a field clock (= the row's `hlc`) for every tracked column of
+  ///    every row of the sync-enabled tables, and queues every such row in the
+  ///    outbox. That queue is the initial sync payload.
+  ///
+  /// The triggers are NOT installed here: `beforeOpen` does that after the
+  /// upgrade, so none of the statements above is captured twice. A later
+  /// migration that adds a column to a sync-enabled table, or edits its rows,
+  /// runs with the triggers installed: it must add the column's field clocks
+  /// itself and wrap row edits in `withCaptureSuspended` if they are not
+  /// meant to be stamped changes.
+  Future<void> _migrateV3ToV4(Migrator m) async {
+    await m.createTable(syncFieldClocks);
+    await m.createTable(syncOutboxEntries);
+    await m.createTable(syncApplyStates);
+    await m.createTable(syncStateEntries);
+    await m.createTable(syncPeers);
+    await m.createTable(syncConflicts);
+    await m.createTable(syncParkedRows);
+    await seedSyncApplyState();
+
+    await _rewriteMembershipIds();
+    await rebuildSyncCapture();
+  }
+
+  Future<void> _rewriteMembershipIds() async {
+    final rows = await customSelect(
+      'SELECT id, task_id, tag_id, deleted_at, hlc FROM task_tags',
+    ).get();
+    final rewrites = membershipIdRewrites([
+      for (final r in rows)
+        MembershipRow(
+          id: r.read<String>('id'),
+          taskId: r.read<String>('task_id'),
+          tagId: r.read<String>('tag_id'),
+          isLive: r.read<int?>('deleted_at') == null,
+          hlc: r.read<String>('hlc'),
+        ),
+    ]);
+    for (final e in rewrites.entries) {
+      await customStatement(
+        'UPDATE task_tags SET id = ? WHERE id = ?',
+        [e.value, e.key],
+      );
+      await customStatement(
+        'UPDATE import_records SET target_id = ? '
+        "WHERE target_table = 'task_tags' AND target_id = ?",
+        [e.value, e.key],
+      );
     }
   }
 

@@ -317,9 +317,12 @@ void main() {
       await tombstones.softDelete('areas', tree.areaId);
 
       // Revive one task, simulating a stale edit arriving from another device.
-      await db.customStatement(
-        'UPDATE tasks SET deleted_at = NULL WHERE id = ?',
-        [tree.taskId],
+      // (Applying a remote change: capture and the stamp guard stand down.)
+      await db.withCaptureSuspended(
+        () => db.customStatement(
+          'UPDATE tasks SET deleted_at = NULL WHERE id = ?',
+          [tree.taskId],
+        ),
       );
 
       await collector.purge(
@@ -372,9 +375,19 @@ void main() {
         // on BackupService.restore.
         if (path.endsWith('backup/backup_service.dart')) continue;
 
+        // A DELETE of a LOCAL-ONLY table (the sync bookkeeping, say) has no
+        // tombstone to write, so it is allowed anywhere. Anything else, or a
+        // dynamic table name, is an offender.
         final source = await entity.readAsString();
-        if (RegExp(r'DELETE\s+FROM', caseSensitive: false).hasMatch(source)) {
-          offenders.add(entity.path);
+        for (final m in RegExp(
+          r'DELETE\s+FROM\s+["`]?([\w$\{\}.]+)',
+          caseSensitive: false,
+        ).allMatches(source)) {
+          final target = m.group(1)!;
+          final spec = schemaTables.where((s) => s.name == target);
+          if (spec.isEmpty || spec.single.replicates) {
+            offenders.add('${entity.path}: DELETE FROM $target');
+          }
         }
       }
 

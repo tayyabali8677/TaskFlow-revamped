@@ -16,10 +16,17 @@ import '../registry/table_registry.dart';
 /// notification service. Restoring another device's "registered" rows would
 /// claim notifications exist that this OS does not have. The reminder
 /// reconciler re-registers from `reminders` on launch.
+///
+/// The seven `sync_*` tables (schema v4) are this install's bookkeeping: what
+/// it has queued, seen and parked. A restore rebuilds the field clocks and the
+/// outbox from the restored rows (`rebuildSyncCapture`); peers, cursors and
+/// conflicts are about THIS device's relationship with the others and must not
+/// travel to another machine.
 const Set<String> backupExcludedTables = {
   'device',
   'device_preferences',
   'reminder_registrations',
+  ...syncBookkeepingTables,
 };
 
 /// Every table a backup contains, parents before children (insert order).

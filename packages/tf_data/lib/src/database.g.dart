@@ -12589,6 +12589,2125 @@ class ReminderRegistrationsCompanion
   }
 }
 
+class $SyncFieldClocksTable extends SyncFieldClocks
+    with TableInfo<$SyncFieldClocksTable, SyncFieldClockRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncFieldClocksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entityTableMeta =
+      const VerificationMeta('entityTable');
+  @override
+  late final GeneratedColumn<String> entityTable = GeneratedColumn<String>(
+      'entity_table', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _rowIdMeta = const VerificationMeta('rowId');
+  @override
+  late final GeneratedColumn<String> rowId = GeneratedColumn<String>(
+      'row_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _columnNameMeta =
+      const VerificationMeta('columnName');
+  @override
+  late final GeneratedColumn<String> columnName = GeneratedColumn<String>(
+      'column_name', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _prevHlcMeta =
+      const VerificationMeta('prevHlc');
+  @override
+  late final GeneratedColumn<String> prevHlc = GeneratedColumn<String>(
+      'prev_hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NULL COLLATE BINARY');
+  @override
+  List<GeneratedColumn> get $columns =>
+      [entityTable, rowId, columnName, hlc, prevHlc];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_field_clock';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncFieldClockRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity_table')) {
+      context.handle(
+          _entityTableMeta,
+          entityTable.isAcceptableOrUnknown(
+              data['entity_table']!, _entityTableMeta));
+    } else if (isInserting) {
+      context.missing(_entityTableMeta);
+    }
+    if (data.containsKey('row_id')) {
+      context.handle(
+          _rowIdMeta, rowId.isAcceptableOrUnknown(data['row_id']!, _rowIdMeta));
+    } else if (isInserting) {
+      context.missing(_rowIdMeta);
+    }
+    if (data.containsKey('column_name')) {
+      context.handle(
+          _columnNameMeta,
+          columnName.isAcceptableOrUnknown(
+              data['column_name']!, _columnNameMeta));
+    } else if (isInserting) {
+      context.missing(_columnNameMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('prev_hlc')) {
+      context.handle(_prevHlcMeta,
+          prevHlc.isAcceptableOrUnknown(data['prev_hlc']!, _prevHlcMeta));
+    } else if (isInserting) {
+      context.missing(_prevHlcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entityTable, rowId, columnName};
+  @override
+  SyncFieldClockRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncFieldClockRow(
+      entityTable: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}entity_table'])!,
+      rowId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}row_id'])!,
+      columnName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}column_name'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      prevHlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}prev_hlc'])!,
+    );
+  }
+
+  @override
+  $SyncFieldClocksTable createAlias(String alias) {
+    return $SyncFieldClocksTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+}
+
+class SyncFieldClockRow extends DataClass
+    implements Insertable<SyncFieldClockRow> {
+  final String entityTable;
+  final String rowId;
+  final String columnName;
+
+  /// The clock of the write that last changed the field. `COLLATE BINARY` for
+  /// the same reason as on the entity tables (04-SR 5.1.2).
+  final String hlc;
+
+  /// The field's clock before that write: the "what did the writer see" input
+  /// of concurrent long-text detection (plan 2.4, Class 6).
+  final String prevHlc;
+  const SyncFieldClockRow(
+      {required this.entityTable,
+      required this.rowId,
+      required this.columnName,
+      required this.hlc,
+      required this.prevHlc});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entity_table'] = Variable<String>(entityTable);
+    map['row_id'] = Variable<String>(rowId);
+    map['column_name'] = Variable<String>(columnName);
+    map['hlc'] = Variable<String>(hlc);
+    map['prev_hlc'] = Variable<String>(prevHlc);
+    return map;
+  }
+
+  SyncFieldClocksCompanion toCompanion(bool nullToAbsent) {
+    return SyncFieldClocksCompanion(
+      entityTable: Value(entityTable),
+      rowId: Value(rowId),
+      columnName: Value(columnName),
+      hlc: Value(hlc),
+      prevHlc: Value(prevHlc),
+    );
+  }
+
+  factory SyncFieldClockRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncFieldClockRow(
+      entityTable: serializer.fromJson<String>(json['entityTable']),
+      rowId: serializer.fromJson<String>(json['rowId']),
+      columnName: serializer.fromJson<String>(json['columnName']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      prevHlc: serializer.fromJson<String>(json['prevHlc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entityTable': serializer.toJson<String>(entityTable),
+      'rowId': serializer.toJson<String>(rowId),
+      'columnName': serializer.toJson<String>(columnName),
+      'hlc': serializer.toJson<String>(hlc),
+      'prevHlc': serializer.toJson<String>(prevHlc),
+    };
+  }
+
+  SyncFieldClockRow copyWith(
+          {String? entityTable,
+          String? rowId,
+          String? columnName,
+          String? hlc,
+          String? prevHlc}) =>
+      SyncFieldClockRow(
+        entityTable: entityTable ?? this.entityTable,
+        rowId: rowId ?? this.rowId,
+        columnName: columnName ?? this.columnName,
+        hlc: hlc ?? this.hlc,
+        prevHlc: prevHlc ?? this.prevHlc,
+      );
+  SyncFieldClockRow copyWithCompanion(SyncFieldClocksCompanion data) {
+    return SyncFieldClockRow(
+      entityTable:
+          data.entityTable.present ? data.entityTable.value : this.entityTable,
+      rowId: data.rowId.present ? data.rowId.value : this.rowId,
+      columnName:
+          data.columnName.present ? data.columnName.value : this.columnName,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      prevHlc: data.prevHlc.present ? data.prevHlc.value : this.prevHlc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFieldClockRow(')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId, ')
+          ..write('columnName: $columnName, ')
+          ..write('hlc: $hlc, ')
+          ..write('prevHlc: $prevHlc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entityTable, rowId, columnName, hlc, prevHlc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncFieldClockRow &&
+          other.entityTable == this.entityTable &&
+          other.rowId == this.rowId &&
+          other.columnName == this.columnName &&
+          other.hlc == this.hlc &&
+          other.prevHlc == this.prevHlc);
+}
+
+class SyncFieldClocksCompanion extends UpdateCompanion<SyncFieldClockRow> {
+  final Value<String> entityTable;
+  final Value<String> rowId;
+  final Value<String> columnName;
+  final Value<String> hlc;
+  final Value<String> prevHlc;
+  const SyncFieldClocksCompanion({
+    this.entityTable = const Value.absent(),
+    this.rowId = const Value.absent(),
+    this.columnName = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.prevHlc = const Value.absent(),
+  });
+  SyncFieldClocksCompanion.insert({
+    required String entityTable,
+    required String rowId,
+    required String columnName,
+    required String hlc,
+    required String prevHlc,
+  })  : entityTable = Value(entityTable),
+        rowId = Value(rowId),
+        columnName = Value(columnName),
+        hlc = Value(hlc),
+        prevHlc = Value(prevHlc);
+  static Insertable<SyncFieldClockRow> custom({
+    Expression<String>? entityTable,
+    Expression<String>? rowId,
+    Expression<String>? columnName,
+    Expression<String>? hlc,
+    Expression<String>? prevHlc,
+  }) {
+    return RawValuesInsertable({
+      if (entityTable != null) 'entity_table': entityTable,
+      if (rowId != null) 'row_id': rowId,
+      if (columnName != null) 'column_name': columnName,
+      if (hlc != null) 'hlc': hlc,
+      if (prevHlc != null) 'prev_hlc': prevHlc,
+    });
+  }
+
+  SyncFieldClocksCompanion copyWith(
+      {Value<String>? entityTable,
+      Value<String>? rowId,
+      Value<String>? columnName,
+      Value<String>? hlc,
+      Value<String>? prevHlc}) {
+    return SyncFieldClocksCompanion(
+      entityTable: entityTable ?? this.entityTable,
+      rowId: rowId ?? this.rowId,
+      columnName: columnName ?? this.columnName,
+      hlc: hlc ?? this.hlc,
+      prevHlc: prevHlc ?? this.prevHlc,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entityTable.present) {
+      map['entity_table'] = Variable<String>(entityTable.value);
+    }
+    if (rowId.present) {
+      map['row_id'] = Variable<String>(rowId.value);
+    }
+    if (columnName.present) {
+      map['column_name'] = Variable<String>(columnName.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (prevHlc.present) {
+      map['prev_hlc'] = Variable<String>(prevHlc.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFieldClocksCompanion(')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId, ')
+          ..write('columnName: $columnName, ')
+          ..write('hlc: $hlc, ')
+          ..write('prevHlc: $prevHlc')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncOutboxEntriesTable extends SyncOutboxEntries
+    with TableInfo<$SyncOutboxEntriesTable, SyncOutboxRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncOutboxEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _seqMeta = const VerificationMeta('seq');
+  @override
+  late final GeneratedColumn<int> seq = GeneratedColumn<int>(
+      'seq', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _entityTableMeta =
+      const VerificationMeta('entityTable');
+  @override
+  late final GeneratedColumn<String> entityTable = GeneratedColumn<String>(
+      'entity_table', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _rowIdMeta = const VerificationMeta('rowId');
+  @override
+  late final GeneratedColumn<String> rowId = GeneratedColumn<String>(
+      'row_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  @override
+  List<GeneratedColumn> get $columns => [seq, entityTable, rowId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_outbox';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncOutboxRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('seq')) {
+      context.handle(
+          _seqMeta, seq.isAcceptableOrUnknown(data['seq']!, _seqMeta));
+    }
+    if (data.containsKey('entity_table')) {
+      context.handle(
+          _entityTableMeta,
+          entityTable.isAcceptableOrUnknown(
+              data['entity_table']!, _entityTableMeta));
+    } else if (isInserting) {
+      context.missing(_entityTableMeta);
+    }
+    if (data.containsKey('row_id')) {
+      context.handle(
+          _rowIdMeta, rowId.isAcceptableOrUnknown(data['row_id']!, _rowIdMeta));
+    } else if (isInserting) {
+      context.missing(_rowIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {seq};
+  @override
+  SyncOutboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncOutboxRow(
+      seq: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}seq'])!,
+      entityTable: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}entity_table'])!,
+      rowId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}row_id'])!,
+    );
+  }
+
+  @override
+  $SyncOutboxEntriesTable createAlias(String alias) {
+    return $SyncOutboxEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncOutboxRow extends DataClass implements Insertable<SyncOutboxRow> {
+  final int seq;
+  final String entityTable;
+  final String rowId;
+  const SyncOutboxRow(
+      {required this.seq, required this.entityTable, required this.rowId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['seq'] = Variable<int>(seq);
+    map['entity_table'] = Variable<String>(entityTable);
+    map['row_id'] = Variable<String>(rowId);
+    return map;
+  }
+
+  SyncOutboxEntriesCompanion toCompanion(bool nullToAbsent) {
+    return SyncOutboxEntriesCompanion(
+      seq: Value(seq),
+      entityTable: Value(entityTable),
+      rowId: Value(rowId),
+    );
+  }
+
+  factory SyncOutboxRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncOutboxRow(
+      seq: serializer.fromJson<int>(json['seq']),
+      entityTable: serializer.fromJson<String>(json['entityTable']),
+      rowId: serializer.fromJson<String>(json['rowId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'seq': serializer.toJson<int>(seq),
+      'entityTable': serializer.toJson<String>(entityTable),
+      'rowId': serializer.toJson<String>(rowId),
+    };
+  }
+
+  SyncOutboxRow copyWith({int? seq, String? entityTable, String? rowId}) =>
+      SyncOutboxRow(
+        seq: seq ?? this.seq,
+        entityTable: entityTable ?? this.entityTable,
+        rowId: rowId ?? this.rowId,
+      );
+  SyncOutboxRow copyWithCompanion(SyncOutboxEntriesCompanion data) {
+    return SyncOutboxRow(
+      seq: data.seq.present ? data.seq.value : this.seq,
+      entityTable:
+          data.entityTable.present ? data.entityTable.value : this.entityTable,
+      rowId: data.rowId.present ? data.rowId.value : this.rowId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncOutboxRow(')
+          ..write('seq: $seq, ')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(seq, entityTable, rowId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncOutboxRow &&
+          other.seq == this.seq &&
+          other.entityTable == this.entityTable &&
+          other.rowId == this.rowId);
+}
+
+class SyncOutboxEntriesCompanion extends UpdateCompanion<SyncOutboxRow> {
+  final Value<int> seq;
+  final Value<String> entityTable;
+  final Value<String> rowId;
+  const SyncOutboxEntriesCompanion({
+    this.seq = const Value.absent(),
+    this.entityTable = const Value.absent(),
+    this.rowId = const Value.absent(),
+  });
+  SyncOutboxEntriesCompanion.insert({
+    this.seq = const Value.absent(),
+    required String entityTable,
+    required String rowId,
+  })  : entityTable = Value(entityTable),
+        rowId = Value(rowId);
+  static Insertable<SyncOutboxRow> custom({
+    Expression<int>? seq,
+    Expression<String>? entityTable,
+    Expression<String>? rowId,
+  }) {
+    return RawValuesInsertable({
+      if (seq != null) 'seq': seq,
+      if (entityTable != null) 'entity_table': entityTable,
+      if (rowId != null) 'row_id': rowId,
+    });
+  }
+
+  SyncOutboxEntriesCompanion copyWith(
+      {Value<int>? seq, Value<String>? entityTable, Value<String>? rowId}) {
+    return SyncOutboxEntriesCompanion(
+      seq: seq ?? this.seq,
+      entityTable: entityTable ?? this.entityTable,
+      rowId: rowId ?? this.rowId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (entityTable.present) {
+      map['entity_table'] = Variable<String>(entityTable.value);
+    }
+    if (rowId.present) {
+      map['row_id'] = Variable<String>(rowId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncOutboxEntriesCompanion(')
+          ..write('seq: $seq, ')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncApplyStatesTable extends SyncApplyStates
+    with TableInfo<$SyncApplyStatesTable, SyncApplyStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncApplyStatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints: 'NOT NULL CHECK (id = 1)');
+  static const VerificationMeta _applyingMeta =
+      const VerificationMeta('applying');
+  @override
+  late final GeneratedColumn<int> applying = GeneratedColumn<int>(
+      'applying', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns => [id, applying];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_apply_state';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncApplyStateRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('applying')) {
+      context.handle(_applyingMeta,
+          applying.isAcceptableOrUnknown(data['applying']!, _applyingMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncApplyStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncApplyStateRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      applying: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}applying'])!,
+    );
+  }
+
+  @override
+  $SyncApplyStatesTable createAlias(String alias) {
+    return $SyncApplyStatesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncApplyStateRow extends DataClass
+    implements Insertable<SyncApplyStateRow> {
+  final int id;
+  final int applying;
+  const SyncApplyStateRow({required this.id, required this.applying});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['applying'] = Variable<int>(applying);
+    return map;
+  }
+
+  SyncApplyStatesCompanion toCompanion(bool nullToAbsent) {
+    return SyncApplyStatesCompanion(
+      id: Value(id),
+      applying: Value(applying),
+    );
+  }
+
+  factory SyncApplyStateRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncApplyStateRow(
+      id: serializer.fromJson<int>(json['id']),
+      applying: serializer.fromJson<int>(json['applying']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'applying': serializer.toJson<int>(applying),
+    };
+  }
+
+  SyncApplyStateRow copyWith({int? id, int? applying}) => SyncApplyStateRow(
+        id: id ?? this.id,
+        applying: applying ?? this.applying,
+      );
+  SyncApplyStateRow copyWithCompanion(SyncApplyStatesCompanion data) {
+    return SyncApplyStateRow(
+      id: data.id.present ? data.id.value : this.id,
+      applying: data.applying.present ? data.applying.value : this.applying,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncApplyStateRow(')
+          ..write('id: $id, ')
+          ..write('applying: $applying')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, applying);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncApplyStateRow &&
+          other.id == this.id &&
+          other.applying == this.applying);
+}
+
+class SyncApplyStatesCompanion extends UpdateCompanion<SyncApplyStateRow> {
+  final Value<int> id;
+  final Value<int> applying;
+  const SyncApplyStatesCompanion({
+    this.id = const Value.absent(),
+    this.applying = const Value.absent(),
+  });
+  SyncApplyStatesCompanion.insert({
+    this.id = const Value.absent(),
+    this.applying = const Value.absent(),
+  });
+  static Insertable<SyncApplyStateRow> custom({
+    Expression<int>? id,
+    Expression<int>? applying,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (applying != null) 'applying': applying,
+    });
+  }
+
+  SyncApplyStatesCompanion copyWith({Value<int>? id, Value<int>? applying}) {
+    return SyncApplyStatesCompanion(
+      id: id ?? this.id,
+      applying: applying ?? this.applying,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (applying.present) {
+      map['applying'] = Variable<int>(applying.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncApplyStatesCompanion(')
+          ..write('id: $id, ')
+          ..write('applying: $applying')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncStateEntriesTable extends SyncStateEntries
+    with TableInfo<$SyncStateEntriesTable, SyncStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncStateEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+      'key', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+      'value', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_state';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncStateRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+          _keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+          _valueMeta, value.isAcceptableOrUnknown(data['value']!, _valueMeta));
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  SyncStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncStateRow(
+      key: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      value: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}value'])!,
+    );
+  }
+
+  @override
+  $SyncStateEntriesTable createAlias(String alias) {
+    return $SyncStateEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncStateRow extends DataClass implements Insertable<SyncStateRow> {
+  final String key;
+  final String value;
+  const SyncStateRow({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  SyncStateEntriesCompanion toCompanion(bool nullToAbsent) {
+    return SyncStateEntriesCompanion(
+      key: Value(key),
+      value: Value(value),
+    );
+  }
+
+  factory SyncStateRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncStateRow(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  SyncStateRow copyWith({String? key, String? value}) => SyncStateRow(
+        key: key ?? this.key,
+        value: value ?? this.value,
+      );
+  SyncStateRow copyWithCompanion(SyncStateEntriesCompanion data) {
+    return SyncStateRow(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStateRow(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncStateRow &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class SyncStateEntriesCompanion extends UpdateCompanion<SyncStateRow> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const SyncStateEntriesCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncStateEntriesCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  })  : key = Value(key),
+        value = Value(value);
+  static Insertable<SyncStateRow> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncStateEntriesCompanion copyWith(
+      {Value<String>? key, Value<String>? value, Value<int>? rowid}) {
+    return SyncStateEntriesCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncStateEntriesCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncPeersTable extends SyncPeers
+    with TableInfo<$SyncPeersTable, SyncPeerRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncPeersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _peerIdMeta = const VerificationMeta('peerId');
+  @override
+  late final GeneratedColumn<String> peerId = GeneratedColumn<String>(
+      'peer_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+      'label', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _platformMeta =
+      const VerificationMeta('platform');
+  @override
+  late final GeneratedColumn<String> platform = GeneratedColumn<String>(
+      'platform', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _schemaVersionMeta =
+      const VerificationMeta('schemaVersion');
+  @override
+  late final GeneratedColumn<int> schemaVersion = GeneratedColumn<int>(
+      'schema_version', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _lastSeenMsMeta =
+      const VerificationMeta('lastSeenMs');
+  @override
+  late final GeneratedColumn<int> lastSeenMs = GeneratedColumn<int>(
+      'last_seen_ms', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _ackedJsonMeta =
+      const VerificationMeta('ackedJson');
+  @override
+  late final GeneratedColumn<String> ackedJson = GeneratedColumn<String>(
+      'acked_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _staleMeta = const VerificationMeta('stale');
+  @override
+  late final GeneratedColumn<int> stale = GeneratedColumn<int>(
+      'stale', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns =>
+      [peerId, label, platform, schemaVersion, lastSeenMs, ackedJson, stale];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_peer';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncPeerRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('peer_id')) {
+      context.handle(_peerIdMeta,
+          peerId.isAcceptableOrUnknown(data['peer_id']!, _peerIdMeta));
+    } else if (isInserting) {
+      context.missing(_peerIdMeta);
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+          _labelMeta, label.isAcceptableOrUnknown(data['label']!, _labelMeta));
+    }
+    if (data.containsKey('platform')) {
+      context.handle(_platformMeta,
+          platform.isAcceptableOrUnknown(data['platform']!, _platformMeta));
+    }
+    if (data.containsKey('schema_version')) {
+      context.handle(
+          _schemaVersionMeta,
+          schemaVersion.isAcceptableOrUnknown(
+              data['schema_version']!, _schemaVersionMeta));
+    }
+    if (data.containsKey('last_seen_ms')) {
+      context.handle(
+          _lastSeenMsMeta,
+          lastSeenMs.isAcceptableOrUnknown(
+              data['last_seen_ms']!, _lastSeenMsMeta));
+    }
+    if (data.containsKey('acked_json')) {
+      context.handle(_ackedJsonMeta,
+          ackedJson.isAcceptableOrUnknown(data['acked_json']!, _ackedJsonMeta));
+    }
+    if (data.containsKey('stale')) {
+      context.handle(
+          _staleMeta, stale.isAcceptableOrUnknown(data['stale']!, _staleMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {peerId};
+  @override
+  SyncPeerRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncPeerRow(
+      peerId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}peer_id'])!,
+      label: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}label']),
+      platform: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}platform']),
+      schemaVersion: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}schema_version']),
+      lastSeenMs: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}last_seen_ms']),
+      ackedJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}acked_json']),
+      stale: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}stale'])!,
+    );
+  }
+
+  @override
+  $SyncPeersTable createAlias(String alias) {
+    return $SyncPeersTable(attachedDatabase, alias);
+  }
+}
+
+class SyncPeerRow extends DataClass implements Insertable<SyncPeerRow> {
+  final String peerId;
+  final String? label;
+  final String? platform;
+  final int? schemaVersion;
+  final int? lastSeenMs;
+
+  /// JSON map of the highest clock this peer has acknowledged per peer.
+  final String? ackedJson;
+  final int stale;
+  const SyncPeerRow(
+      {required this.peerId,
+      this.label,
+      this.platform,
+      this.schemaVersion,
+      this.lastSeenMs,
+      this.ackedJson,
+      required this.stale});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['peer_id'] = Variable<String>(peerId);
+    if (!nullToAbsent || label != null) {
+      map['label'] = Variable<String>(label);
+    }
+    if (!nullToAbsent || platform != null) {
+      map['platform'] = Variable<String>(platform);
+    }
+    if (!nullToAbsent || schemaVersion != null) {
+      map['schema_version'] = Variable<int>(schemaVersion);
+    }
+    if (!nullToAbsent || lastSeenMs != null) {
+      map['last_seen_ms'] = Variable<int>(lastSeenMs);
+    }
+    if (!nullToAbsent || ackedJson != null) {
+      map['acked_json'] = Variable<String>(ackedJson);
+    }
+    map['stale'] = Variable<int>(stale);
+    return map;
+  }
+
+  SyncPeersCompanion toCompanion(bool nullToAbsent) {
+    return SyncPeersCompanion(
+      peerId: Value(peerId),
+      label:
+          label == null && nullToAbsent ? const Value.absent() : Value(label),
+      platform: platform == null && nullToAbsent
+          ? const Value.absent()
+          : Value(platform),
+      schemaVersion: schemaVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(schemaVersion),
+      lastSeenMs: lastSeenMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSeenMs),
+      ackedJson: ackedJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ackedJson),
+      stale: Value(stale),
+    );
+  }
+
+  factory SyncPeerRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncPeerRow(
+      peerId: serializer.fromJson<String>(json['peerId']),
+      label: serializer.fromJson<String?>(json['label']),
+      platform: serializer.fromJson<String?>(json['platform']),
+      schemaVersion: serializer.fromJson<int?>(json['schemaVersion']),
+      lastSeenMs: serializer.fromJson<int?>(json['lastSeenMs']),
+      ackedJson: serializer.fromJson<String?>(json['ackedJson']),
+      stale: serializer.fromJson<int>(json['stale']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'peerId': serializer.toJson<String>(peerId),
+      'label': serializer.toJson<String?>(label),
+      'platform': serializer.toJson<String?>(platform),
+      'schemaVersion': serializer.toJson<int?>(schemaVersion),
+      'lastSeenMs': serializer.toJson<int?>(lastSeenMs),
+      'ackedJson': serializer.toJson<String?>(ackedJson),
+      'stale': serializer.toJson<int>(stale),
+    };
+  }
+
+  SyncPeerRow copyWith(
+          {String? peerId,
+          Value<String?> label = const Value.absent(),
+          Value<String?> platform = const Value.absent(),
+          Value<int?> schemaVersion = const Value.absent(),
+          Value<int?> lastSeenMs = const Value.absent(),
+          Value<String?> ackedJson = const Value.absent(),
+          int? stale}) =>
+      SyncPeerRow(
+        peerId: peerId ?? this.peerId,
+        label: label.present ? label.value : this.label,
+        platform: platform.present ? platform.value : this.platform,
+        schemaVersion:
+            schemaVersion.present ? schemaVersion.value : this.schemaVersion,
+        lastSeenMs: lastSeenMs.present ? lastSeenMs.value : this.lastSeenMs,
+        ackedJson: ackedJson.present ? ackedJson.value : this.ackedJson,
+        stale: stale ?? this.stale,
+      );
+  SyncPeerRow copyWithCompanion(SyncPeersCompanion data) {
+    return SyncPeerRow(
+      peerId: data.peerId.present ? data.peerId.value : this.peerId,
+      label: data.label.present ? data.label.value : this.label,
+      platform: data.platform.present ? data.platform.value : this.platform,
+      schemaVersion: data.schemaVersion.present
+          ? data.schemaVersion.value
+          : this.schemaVersion,
+      lastSeenMs:
+          data.lastSeenMs.present ? data.lastSeenMs.value : this.lastSeenMs,
+      ackedJson: data.ackedJson.present ? data.ackedJson.value : this.ackedJson,
+      stale: data.stale.present ? data.stale.value : this.stale,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncPeerRow(')
+          ..write('peerId: $peerId, ')
+          ..write('label: $label, ')
+          ..write('platform: $platform, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('lastSeenMs: $lastSeenMs, ')
+          ..write('ackedJson: $ackedJson, ')
+          ..write('stale: $stale')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      peerId, label, platform, schemaVersion, lastSeenMs, ackedJson, stale);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncPeerRow &&
+          other.peerId == this.peerId &&
+          other.label == this.label &&
+          other.platform == this.platform &&
+          other.schemaVersion == this.schemaVersion &&
+          other.lastSeenMs == this.lastSeenMs &&
+          other.ackedJson == this.ackedJson &&
+          other.stale == this.stale);
+}
+
+class SyncPeersCompanion extends UpdateCompanion<SyncPeerRow> {
+  final Value<String> peerId;
+  final Value<String?> label;
+  final Value<String?> platform;
+  final Value<int?> schemaVersion;
+  final Value<int?> lastSeenMs;
+  final Value<String?> ackedJson;
+  final Value<int> stale;
+  final Value<int> rowid;
+  const SyncPeersCompanion({
+    this.peerId = const Value.absent(),
+    this.label = const Value.absent(),
+    this.platform = const Value.absent(),
+    this.schemaVersion = const Value.absent(),
+    this.lastSeenMs = const Value.absent(),
+    this.ackedJson = const Value.absent(),
+    this.stale = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncPeersCompanion.insert({
+    required String peerId,
+    this.label = const Value.absent(),
+    this.platform = const Value.absent(),
+    this.schemaVersion = const Value.absent(),
+    this.lastSeenMs = const Value.absent(),
+    this.ackedJson = const Value.absent(),
+    this.stale = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : peerId = Value(peerId);
+  static Insertable<SyncPeerRow> custom({
+    Expression<String>? peerId,
+    Expression<String>? label,
+    Expression<String>? platform,
+    Expression<int>? schemaVersion,
+    Expression<int>? lastSeenMs,
+    Expression<String>? ackedJson,
+    Expression<int>? stale,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (peerId != null) 'peer_id': peerId,
+      if (label != null) 'label': label,
+      if (platform != null) 'platform': platform,
+      if (schemaVersion != null) 'schema_version': schemaVersion,
+      if (lastSeenMs != null) 'last_seen_ms': lastSeenMs,
+      if (ackedJson != null) 'acked_json': ackedJson,
+      if (stale != null) 'stale': stale,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncPeersCompanion copyWith(
+      {Value<String>? peerId,
+      Value<String?>? label,
+      Value<String?>? platform,
+      Value<int?>? schemaVersion,
+      Value<int?>? lastSeenMs,
+      Value<String?>? ackedJson,
+      Value<int>? stale,
+      Value<int>? rowid}) {
+    return SyncPeersCompanion(
+      peerId: peerId ?? this.peerId,
+      label: label ?? this.label,
+      platform: platform ?? this.platform,
+      schemaVersion: schemaVersion ?? this.schemaVersion,
+      lastSeenMs: lastSeenMs ?? this.lastSeenMs,
+      ackedJson: ackedJson ?? this.ackedJson,
+      stale: stale ?? this.stale,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (peerId.present) {
+      map['peer_id'] = Variable<String>(peerId.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (platform.present) {
+      map['platform'] = Variable<String>(platform.value);
+    }
+    if (schemaVersion.present) {
+      map['schema_version'] = Variable<int>(schemaVersion.value);
+    }
+    if (lastSeenMs.present) {
+      map['last_seen_ms'] = Variable<int>(lastSeenMs.value);
+    }
+    if (ackedJson.present) {
+      map['acked_json'] = Variable<String>(ackedJson.value);
+    }
+    if (stale.present) {
+      map['stale'] = Variable<int>(stale.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncPeersCompanion(')
+          ..write('peerId: $peerId, ')
+          ..write('label: $label, ')
+          ..write('platform: $platform, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('lastSeenMs: $lastSeenMs, ')
+          ..write('ackedJson: $ackedJson, ')
+          ..write('stale: $stale, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncConflictsTable extends SyncConflicts
+    with TableInfo<$SyncConflictsTable, SyncConflictRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncConflictsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _entityTableMeta =
+      const VerificationMeta('entityTable');
+  @override
+  late final GeneratedColumn<String> entityTable = GeneratedColumn<String>(
+      'entity_table', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _rowIdMeta = const VerificationMeta('rowId');
+  @override
+  late final GeneratedColumn<String> rowId = GeneratedColumn<String>(
+      'row_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _columnNameMeta =
+      const VerificationMeta('columnName');
+  @override
+  late final GeneratedColumn<String> columnName = GeneratedColumn<String>(
+      'column_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _lostValueMeta =
+      const VerificationMeta('lostValue');
+  @override
+  late final GeneratedColumn<String> lostValue = GeneratedColumn<String>(
+      'lost_value', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _lostHlcMeta =
+      const VerificationMeta('lostHlc');
+  @override
+  late final GeneratedColumn<String> lostHlc = GeneratedColumn<String>(
+      'lost_hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _lostDeviceMeta =
+      const VerificationMeta('lostDevice');
+  @override
+  late final GeneratedColumn<String> lostDevice = GeneratedColumn<String>(
+      'lost_device', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _keptHlcMeta =
+      const VerificationMeta('keptHlc');
+  @override
+  late final GeneratedColumn<String> keptHlc = GeneratedColumn<String>(
+      'kept_hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _resolvedMeta =
+      const VerificationMeta('resolved');
+  @override
+  late final GeneratedColumn<int> resolved = GeneratedColumn<int>(
+      'resolved', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        entityTable,
+        rowId,
+        columnName,
+        lostValue,
+        lostHlc,
+        lostDevice,
+        keptHlc,
+        createdAt,
+        resolved
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_conflict';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncConflictRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('entity_table')) {
+      context.handle(
+          _entityTableMeta,
+          entityTable.isAcceptableOrUnknown(
+              data['entity_table']!, _entityTableMeta));
+    } else if (isInserting) {
+      context.missing(_entityTableMeta);
+    }
+    if (data.containsKey('row_id')) {
+      context.handle(
+          _rowIdMeta, rowId.isAcceptableOrUnknown(data['row_id']!, _rowIdMeta));
+    } else if (isInserting) {
+      context.missing(_rowIdMeta);
+    }
+    if (data.containsKey('column_name')) {
+      context.handle(
+          _columnNameMeta,
+          columnName.isAcceptableOrUnknown(
+              data['column_name']!, _columnNameMeta));
+    } else if (isInserting) {
+      context.missing(_columnNameMeta);
+    }
+    if (data.containsKey('lost_value')) {
+      context.handle(_lostValueMeta,
+          lostValue.isAcceptableOrUnknown(data['lost_value']!, _lostValueMeta));
+    }
+    if (data.containsKey('lost_hlc')) {
+      context.handle(_lostHlcMeta,
+          lostHlc.isAcceptableOrUnknown(data['lost_hlc']!, _lostHlcMeta));
+    } else if (isInserting) {
+      context.missing(_lostHlcMeta);
+    }
+    if (data.containsKey('lost_device')) {
+      context.handle(
+          _lostDeviceMeta,
+          lostDevice.isAcceptableOrUnknown(
+              data['lost_device']!, _lostDeviceMeta));
+    }
+    if (data.containsKey('kept_hlc')) {
+      context.handle(_keptHlcMeta,
+          keptHlc.isAcceptableOrUnknown(data['kept_hlc']!, _keptHlcMeta));
+    } else if (isInserting) {
+      context.missing(_keptHlcMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('resolved')) {
+      context.handle(_resolvedMeta,
+          resolved.isAcceptableOrUnknown(data['resolved']!, _resolvedMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncConflictRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncConflictRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      entityTable: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}entity_table'])!,
+      rowId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}row_id'])!,
+      columnName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}column_name'])!,
+      lostValue: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}lost_value']),
+      lostHlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}lost_hlc'])!,
+      lostDevice: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}lost_device']),
+      keptHlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kept_hlc'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}created_at'])!,
+      resolved: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}resolved'])!,
+    );
+  }
+
+  @override
+  $SyncConflictsTable createAlias(String alias) {
+    return $SyncConflictsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncConflictRow extends DataClass implements Insertable<SyncConflictRow> {
+  final String id;
+  final String entityTable;
+  final String rowId;
+  final String columnName;
+  final String? lostValue;
+  final String lostHlc;
+  final String? lostDevice;
+  final String keptHlc;
+  final int createdAt;
+  final int resolved;
+  const SyncConflictRow(
+      {required this.id,
+      required this.entityTable,
+      required this.rowId,
+      required this.columnName,
+      this.lostValue,
+      required this.lostHlc,
+      this.lostDevice,
+      required this.keptHlc,
+      required this.createdAt,
+      required this.resolved});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['entity_table'] = Variable<String>(entityTable);
+    map['row_id'] = Variable<String>(rowId);
+    map['column_name'] = Variable<String>(columnName);
+    if (!nullToAbsent || lostValue != null) {
+      map['lost_value'] = Variable<String>(lostValue);
+    }
+    map['lost_hlc'] = Variable<String>(lostHlc);
+    if (!nullToAbsent || lostDevice != null) {
+      map['lost_device'] = Variable<String>(lostDevice);
+    }
+    map['kept_hlc'] = Variable<String>(keptHlc);
+    map['created_at'] = Variable<int>(createdAt);
+    map['resolved'] = Variable<int>(resolved);
+    return map;
+  }
+
+  SyncConflictsCompanion toCompanion(bool nullToAbsent) {
+    return SyncConflictsCompanion(
+      id: Value(id),
+      entityTable: Value(entityTable),
+      rowId: Value(rowId),
+      columnName: Value(columnName),
+      lostValue: lostValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lostValue),
+      lostHlc: Value(lostHlc),
+      lostDevice: lostDevice == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lostDevice),
+      keptHlc: Value(keptHlc),
+      createdAt: Value(createdAt),
+      resolved: Value(resolved),
+    );
+  }
+
+  factory SyncConflictRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncConflictRow(
+      id: serializer.fromJson<String>(json['id']),
+      entityTable: serializer.fromJson<String>(json['entityTable']),
+      rowId: serializer.fromJson<String>(json['rowId']),
+      columnName: serializer.fromJson<String>(json['columnName']),
+      lostValue: serializer.fromJson<String?>(json['lostValue']),
+      lostHlc: serializer.fromJson<String>(json['lostHlc']),
+      lostDevice: serializer.fromJson<String?>(json['lostDevice']),
+      keptHlc: serializer.fromJson<String>(json['keptHlc']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      resolved: serializer.fromJson<int>(json['resolved']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'entityTable': serializer.toJson<String>(entityTable),
+      'rowId': serializer.toJson<String>(rowId),
+      'columnName': serializer.toJson<String>(columnName),
+      'lostValue': serializer.toJson<String?>(lostValue),
+      'lostHlc': serializer.toJson<String>(lostHlc),
+      'lostDevice': serializer.toJson<String?>(lostDevice),
+      'keptHlc': serializer.toJson<String>(keptHlc),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'resolved': serializer.toJson<int>(resolved),
+    };
+  }
+
+  SyncConflictRow copyWith(
+          {String? id,
+          String? entityTable,
+          String? rowId,
+          String? columnName,
+          Value<String?> lostValue = const Value.absent(),
+          String? lostHlc,
+          Value<String?> lostDevice = const Value.absent(),
+          String? keptHlc,
+          int? createdAt,
+          int? resolved}) =>
+      SyncConflictRow(
+        id: id ?? this.id,
+        entityTable: entityTable ?? this.entityTable,
+        rowId: rowId ?? this.rowId,
+        columnName: columnName ?? this.columnName,
+        lostValue: lostValue.present ? lostValue.value : this.lostValue,
+        lostHlc: lostHlc ?? this.lostHlc,
+        lostDevice: lostDevice.present ? lostDevice.value : this.lostDevice,
+        keptHlc: keptHlc ?? this.keptHlc,
+        createdAt: createdAt ?? this.createdAt,
+        resolved: resolved ?? this.resolved,
+      );
+  SyncConflictRow copyWithCompanion(SyncConflictsCompanion data) {
+    return SyncConflictRow(
+      id: data.id.present ? data.id.value : this.id,
+      entityTable:
+          data.entityTable.present ? data.entityTable.value : this.entityTable,
+      rowId: data.rowId.present ? data.rowId.value : this.rowId,
+      columnName:
+          data.columnName.present ? data.columnName.value : this.columnName,
+      lostValue: data.lostValue.present ? data.lostValue.value : this.lostValue,
+      lostHlc: data.lostHlc.present ? data.lostHlc.value : this.lostHlc,
+      lostDevice:
+          data.lostDevice.present ? data.lostDevice.value : this.lostDevice,
+      keptHlc: data.keptHlc.present ? data.keptHlc.value : this.keptHlc,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      resolved: data.resolved.present ? data.resolved.value : this.resolved,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflictRow(')
+          ..write('id: $id, ')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId, ')
+          ..write('columnName: $columnName, ')
+          ..write('lostValue: $lostValue, ')
+          ..write('lostHlc: $lostHlc, ')
+          ..write('lostDevice: $lostDevice, ')
+          ..write('keptHlc: $keptHlc, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('resolved: $resolved')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, entityTable, rowId, columnName, lostValue,
+      lostHlc, lostDevice, keptHlc, createdAt, resolved);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncConflictRow &&
+          other.id == this.id &&
+          other.entityTable == this.entityTable &&
+          other.rowId == this.rowId &&
+          other.columnName == this.columnName &&
+          other.lostValue == this.lostValue &&
+          other.lostHlc == this.lostHlc &&
+          other.lostDevice == this.lostDevice &&
+          other.keptHlc == this.keptHlc &&
+          other.createdAt == this.createdAt &&
+          other.resolved == this.resolved);
+}
+
+class SyncConflictsCompanion extends UpdateCompanion<SyncConflictRow> {
+  final Value<String> id;
+  final Value<String> entityTable;
+  final Value<String> rowId;
+  final Value<String> columnName;
+  final Value<String?> lostValue;
+  final Value<String> lostHlc;
+  final Value<String?> lostDevice;
+  final Value<String> keptHlc;
+  final Value<int> createdAt;
+  final Value<int> resolved;
+  final Value<int> rowid;
+  const SyncConflictsCompanion({
+    this.id = const Value.absent(),
+    this.entityTable = const Value.absent(),
+    this.rowId = const Value.absent(),
+    this.columnName = const Value.absent(),
+    this.lostValue = const Value.absent(),
+    this.lostHlc = const Value.absent(),
+    this.lostDevice = const Value.absent(),
+    this.keptHlc = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.resolved = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncConflictsCompanion.insert({
+    required String id,
+    required String entityTable,
+    required String rowId,
+    required String columnName,
+    this.lostValue = const Value.absent(),
+    required String lostHlc,
+    this.lostDevice = const Value.absent(),
+    required String keptHlc,
+    required int createdAt,
+    this.resolved = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        entityTable = Value(entityTable),
+        rowId = Value(rowId),
+        columnName = Value(columnName),
+        lostHlc = Value(lostHlc),
+        keptHlc = Value(keptHlc),
+        createdAt = Value(createdAt);
+  static Insertable<SyncConflictRow> custom({
+    Expression<String>? id,
+    Expression<String>? entityTable,
+    Expression<String>? rowId,
+    Expression<String>? columnName,
+    Expression<String>? lostValue,
+    Expression<String>? lostHlc,
+    Expression<String>? lostDevice,
+    Expression<String>? keptHlc,
+    Expression<int>? createdAt,
+    Expression<int>? resolved,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (entityTable != null) 'entity_table': entityTable,
+      if (rowId != null) 'row_id': rowId,
+      if (columnName != null) 'column_name': columnName,
+      if (lostValue != null) 'lost_value': lostValue,
+      if (lostHlc != null) 'lost_hlc': lostHlc,
+      if (lostDevice != null) 'lost_device': lostDevice,
+      if (keptHlc != null) 'kept_hlc': keptHlc,
+      if (createdAt != null) 'created_at': createdAt,
+      if (resolved != null) 'resolved': resolved,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncConflictsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? entityTable,
+      Value<String>? rowId,
+      Value<String>? columnName,
+      Value<String?>? lostValue,
+      Value<String>? lostHlc,
+      Value<String?>? lostDevice,
+      Value<String>? keptHlc,
+      Value<int>? createdAt,
+      Value<int>? resolved,
+      Value<int>? rowid}) {
+    return SyncConflictsCompanion(
+      id: id ?? this.id,
+      entityTable: entityTable ?? this.entityTable,
+      rowId: rowId ?? this.rowId,
+      columnName: columnName ?? this.columnName,
+      lostValue: lostValue ?? this.lostValue,
+      lostHlc: lostHlc ?? this.lostHlc,
+      lostDevice: lostDevice ?? this.lostDevice,
+      keptHlc: keptHlc ?? this.keptHlc,
+      createdAt: createdAt ?? this.createdAt,
+      resolved: resolved ?? this.resolved,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (entityTable.present) {
+      map['entity_table'] = Variable<String>(entityTable.value);
+    }
+    if (rowId.present) {
+      map['row_id'] = Variable<String>(rowId.value);
+    }
+    if (columnName.present) {
+      map['column_name'] = Variable<String>(columnName.value);
+    }
+    if (lostValue.present) {
+      map['lost_value'] = Variable<String>(lostValue.value);
+    }
+    if (lostHlc.present) {
+      map['lost_hlc'] = Variable<String>(lostHlc.value);
+    }
+    if (lostDevice.present) {
+      map['lost_device'] = Variable<String>(lostDevice.value);
+    }
+    if (keptHlc.present) {
+      map['kept_hlc'] = Variable<String>(keptHlc.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (resolved.present) {
+      map['resolved'] = Variable<int>(resolved.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflictsCompanion(')
+          ..write('id: $id, ')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId, ')
+          ..write('columnName: $columnName, ')
+          ..write('lostValue: $lostValue, ')
+          ..write('lostHlc: $lostHlc, ')
+          ..write('lostDevice: $lostDevice, ')
+          ..write('keptHlc: $keptHlc, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('resolved: $resolved, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncParkedRowsTable extends SyncParkedRows
+    with TableInfo<$SyncParkedRowsTable, SyncParkedRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncParkedRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entityTableMeta =
+      const VerificationMeta('entityTable');
+  @override
+  late final GeneratedColumn<String> entityTable = GeneratedColumn<String>(
+      'entity_table', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _rowIdMeta = const VerificationMeta('rowId');
+  @override
+  late final GeneratedColumn<String> rowId = GeneratedColumn<String>(
+      'row_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _stateJsonMeta =
+      const VerificationMeta('stateJson');
+  @override
+  late final GeneratedColumn<String> stateJson = GeneratedColumn<String>(
+      'state_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+      'reason', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [entityTable, rowId, stateJson, reason];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_parked';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncParkedRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity_table')) {
+      context.handle(
+          _entityTableMeta,
+          entityTable.isAcceptableOrUnknown(
+              data['entity_table']!, _entityTableMeta));
+    } else if (isInserting) {
+      context.missing(_entityTableMeta);
+    }
+    if (data.containsKey('row_id')) {
+      context.handle(
+          _rowIdMeta, rowId.isAcceptableOrUnknown(data['row_id']!, _rowIdMeta));
+    } else if (isInserting) {
+      context.missing(_rowIdMeta);
+    }
+    if (data.containsKey('state_json')) {
+      context.handle(_stateJsonMeta,
+          stateJson.isAcceptableOrUnknown(data['state_json']!, _stateJsonMeta));
+    } else if (isInserting) {
+      context.missing(_stateJsonMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(_reasonMeta,
+          reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta));
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entityTable, rowId};
+  @override
+  SyncParkedRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncParkedRow(
+      entityTable: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}entity_table'])!,
+      rowId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}row_id'])!,
+      stateJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}state_json'])!,
+      reason: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}reason'])!,
+    );
+  }
+
+  @override
+  $SyncParkedRowsTable createAlias(String alias) {
+    return $SyncParkedRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncParkedRow extends DataClass implements Insertable<SyncParkedRow> {
+  final String entityTable;
+  final String rowId;
+  final String stateJson;
+  final String reason;
+  const SyncParkedRow(
+      {required this.entityTable,
+      required this.rowId,
+      required this.stateJson,
+      required this.reason});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entity_table'] = Variable<String>(entityTable);
+    map['row_id'] = Variable<String>(rowId);
+    map['state_json'] = Variable<String>(stateJson);
+    map['reason'] = Variable<String>(reason);
+    return map;
+  }
+
+  SyncParkedRowsCompanion toCompanion(bool nullToAbsent) {
+    return SyncParkedRowsCompanion(
+      entityTable: Value(entityTable),
+      rowId: Value(rowId),
+      stateJson: Value(stateJson),
+      reason: Value(reason),
+    );
+  }
+
+  factory SyncParkedRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncParkedRow(
+      entityTable: serializer.fromJson<String>(json['entityTable']),
+      rowId: serializer.fromJson<String>(json['rowId']),
+      stateJson: serializer.fromJson<String>(json['stateJson']),
+      reason: serializer.fromJson<String>(json['reason']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entityTable': serializer.toJson<String>(entityTable),
+      'rowId': serializer.toJson<String>(rowId),
+      'stateJson': serializer.toJson<String>(stateJson),
+      'reason': serializer.toJson<String>(reason),
+    };
+  }
+
+  SyncParkedRow copyWith(
+          {String? entityTable,
+          String? rowId,
+          String? stateJson,
+          String? reason}) =>
+      SyncParkedRow(
+        entityTable: entityTable ?? this.entityTable,
+        rowId: rowId ?? this.rowId,
+        stateJson: stateJson ?? this.stateJson,
+        reason: reason ?? this.reason,
+      );
+  SyncParkedRow copyWithCompanion(SyncParkedRowsCompanion data) {
+    return SyncParkedRow(
+      entityTable:
+          data.entityTable.present ? data.entityTable.value : this.entityTable,
+      rowId: data.rowId.present ? data.rowId.value : this.rowId,
+      stateJson: data.stateJson.present ? data.stateJson.value : this.stateJson,
+      reason: data.reason.present ? data.reason.value : this.reason,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncParkedRow(')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId, ')
+          ..write('stateJson: $stateJson, ')
+          ..write('reason: $reason')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entityTable, rowId, stateJson, reason);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncParkedRow &&
+          other.entityTable == this.entityTable &&
+          other.rowId == this.rowId &&
+          other.stateJson == this.stateJson &&
+          other.reason == this.reason);
+}
+
+class SyncParkedRowsCompanion extends UpdateCompanion<SyncParkedRow> {
+  final Value<String> entityTable;
+  final Value<String> rowId;
+  final Value<String> stateJson;
+  final Value<String> reason;
+  final Value<int> rowid;
+  const SyncParkedRowsCompanion({
+    this.entityTable = const Value.absent(),
+    this.rowId = const Value.absent(),
+    this.stateJson = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncParkedRowsCompanion.insert({
+    required String entityTable,
+    required String rowId,
+    required String stateJson,
+    required String reason,
+    this.rowid = const Value.absent(),
+  })  : entityTable = Value(entityTable),
+        rowId = Value(rowId),
+        stateJson = Value(stateJson),
+        reason = Value(reason);
+  static Insertable<SyncParkedRow> custom({
+    Expression<String>? entityTable,
+    Expression<String>? rowId,
+    Expression<String>? stateJson,
+    Expression<String>? reason,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entityTable != null) 'entity_table': entityTable,
+      if (rowId != null) 'row_id': rowId,
+      if (stateJson != null) 'state_json': stateJson,
+      if (reason != null) 'reason': reason,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncParkedRowsCompanion copyWith(
+      {Value<String>? entityTable,
+      Value<String>? rowId,
+      Value<String>? stateJson,
+      Value<String>? reason,
+      Value<int>? rowid}) {
+    return SyncParkedRowsCompanion(
+      entityTable: entityTable ?? this.entityTable,
+      rowId: rowId ?? this.rowId,
+      stateJson: stateJson ?? this.stateJson,
+      reason: reason ?? this.reason,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entityTable.present) {
+      map['entity_table'] = Variable<String>(entityTable.value);
+    }
+    if (rowId.present) {
+      map['row_id'] = Variable<String>(rowId.value);
+    }
+    if (stateJson.present) {
+      map['state_json'] = Variable<String>(stateJson.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncParkedRowsCompanion(')
+          ..write('entityTable: $entityTable, ')
+          ..write('rowId: $rowId, ')
+          ..write('stateJson: $stateJson, ')
+          ..write('reason: $reason, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$TaskFlowDatabase extends GeneratedDatabase {
   _$TaskFlowDatabase(QueryExecutor e) : super(e);
   late final $DeviceTable device = $DeviceTable(this);
@@ -12618,6 +14737,17 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
   late final $RemindersTable reminders = $RemindersTable(this);
   late final $ReminderRegistrationsTable reminderRegistrations =
       $ReminderRegistrationsTable(this);
+  late final $SyncFieldClocksTable syncFieldClocks =
+      $SyncFieldClocksTable(this);
+  late final $SyncOutboxEntriesTable syncOutboxEntries =
+      $SyncOutboxEntriesTable(this);
+  late final $SyncApplyStatesTable syncApplyStates =
+      $SyncApplyStatesTable(this);
+  late final $SyncStateEntriesTable syncStateEntries =
+      $SyncStateEntriesTable(this);
+  late final $SyncPeersTable syncPeers = $SyncPeersTable(this);
+  late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
+  late final $SyncParkedRowsTable syncParkedRows = $SyncParkedRowsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -12643,7 +14773,14 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
         importRuns,
         importRecords,
         reminders,
-        reminderRegistrations
+        reminderRegistrations,
+        syncFieldClocks,
+        syncOutboxEntries,
+        syncApplyStates,
+        syncStateEntries,
+        syncPeers,
+        syncConflicts,
+        syncParkedRows
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(

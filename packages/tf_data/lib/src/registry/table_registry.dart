@@ -22,7 +22,15 @@ import 'package:tf_domain/tf_domain.dart';
 
 /// One table's declaration.
 final class TableSpec {
-  const TableSpec(this.name, this.syncClass, {this.naturalKey});
+  const TableSpec(
+    this.name,
+    this.syncClass, {
+    this.naturalKey,
+    this.syncEnabled = false,
+    this.immutableColumns = const [],
+    this.longTextColumns = const [],
+    this.localColumns = const [],
+  });
 
   /// The SQL table name, exactly as it appears in the generated schema.
   final String name;
@@ -35,6 +43,26 @@ final class TableSpec {
   /// Present exactly when the table's ids are derived rather than generated.
   /// The unique constraint and the primary key then agree by construction.
   final List<String>? naturalKey;
+
+  /// Whether this table takes part in sync NOW (P2 recipe step 6).
+  ///
+  /// Distinct from [replicates]: every Class 1, 2, 4 and 5 table carries the
+  /// tracking columns from day one, but only the enabled ones get the capture
+  /// triggers, field clocks and outbox rows, and (from T12) travel to peers.
+  /// A table is enabled in the phase that ships its repository and its
+  /// simulation. Always false for a table that does not [replicates].
+  final bool syncEnabled;
+
+  /// Class 2 money-bearing columns. A remote change to one is quarantined as
+  /// an anomaly, never applied (04-SR 6.1).
+  final List<String> immutableColumns;
+
+  /// Class 6 long-text columns: a concurrent edit keeps the loser in
+  /// `sync_conflict` instead of discarding it (plan 2.4).
+  final List<String> longTextColumns;
+
+  /// Cache columns that stay on this install: no field clock, no wire.
+  final List<String> localColumns;
 
   /// Whether rows here need the four tracking columns and a tombstone.
   bool get replicates => syncClass.replicates;
@@ -89,27 +117,47 @@ const List<TableSpec> schemaTables = [
   TableSpec('import_records', SyncClass.localOnly),
   // Schema v3: this device's OS notification registrations. Local cache.
   TableSpec('reminder_registrations', SyncClass.localOnly),
+  // Schema v4: sync bookkeeping. What this install has seen, queued and
+  // parked. See sync_tables.dart.
+  TableSpec('sync_field_clock', SyncClass.localOnly),
+  TableSpec('sync_outbox', SyncClass.localOnly),
+  TableSpec('sync_apply_state', SyncClass.localOnly),
+  TableSpec('sync_state', SyncClass.localOnly),
+  TableSpec('sync_peer', SyncClass.localOnly),
+  TableSpec('sync_conflict', SyncClass.localOnly),
+  TableSpec('sync_parked', SyncClass.localOnly),
 
   // Class 1: mutable records, resolved per field.
-  TableSpec('areas', SyncClass.fieldLevelLww),
-  TableSpec('projects', SyncClass.fieldLevelLww),
-  TableSpec('tasks', SyncClass.fieldLevelLww),
-  TableSpec('subtasks', SyncClass.fieldLevelLww),
-  TableSpec('tags', SyncClass.fieldLevelLww),
+  TableSpec('areas', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'projects',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['description'],
+  ),
+  TableSpec(
+    'tasks',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['notes'],
+  ),
+  TableSpec('subtasks', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec('tags', SyncClass.fieldLevelLww, syncEnabled: true),
   TableSpec('habits', SyncClass.fieldLevelLww),
-  TableSpec('recurrence_rules', SyncClass.fieldLevelLww),
+  TableSpec('recurrence_rules', SyncClass.fieldLevelLww, syncEnabled: true),
   // Schema v3.
-  TableSpec('reminders', SyncClass.fieldLevelLww),
+  TableSpec('reminders', SyncClass.fieldLevelLww, syncEnabled: true),
   TableSpec('accounts', SyncClass.fieldLevelLww),
   TableSpec('finance_categories', SyncClass.fieldLevelLww),
   TableSpec(
     'recurrence_overrides',
     SyncClass.fieldLevelLww,
     naturalKey: ['rule_id', 'occurrence_date'],
+    syncEnabled: true,
   ),
 
   // Class 5: membership rows, each with its own id, clock and tombstone.
-  TableSpec('task_tags', SyncClass.setMembership),
+  TableSpec('task_tags', SyncClass.setMembership, syncEnabled: true),
 
   // Class 2: append-only facts, merged by union.
   TableSpec(
@@ -244,6 +292,31 @@ const List<DependencyEdge> dependencyGraph = [
     cascadesTombstone: true,
   ),
 ];
+
+/// The seven local-only tables sync keeps about this install (schema v4).
+///
+/// Neither backed up nor part of an import report: they describe THIS device's
+/// relationship with its peers, and are rebuilt from the rows after a restore.
+const Set<String> syncBookkeepingTables = {
+  'sync_field_clock',
+  'sync_outbox',
+  'sync_apply_state',
+  'sync_state',
+  'sync_peer',
+  'sync_conflict',
+  'sync_parked',
+};
+
+/// The tables that take part in sync now, in registry order.
+///
+/// P2 scope (plan 1.3, D4): the task domain. `reminders` is included although
+/// the plan's list predates it: it is a tombstoning child of `tasks`, and the
+/// plan's own rationale (a parent's tombstone cascades into its children, so
+/// syncing the parent alone diverges the cascade) applies to it unchanged.
+List<TableSpec> get syncEnabledTables => [
+      for (final s in schemaTables)
+        if (s.syncEnabled) s,
+    ];
 
 /// Looks up a table's declaration.
 ///

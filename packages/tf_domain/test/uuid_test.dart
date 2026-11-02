@@ -108,6 +108,16 @@ void main() {
       expect(completion, isNot(skip));
     });
 
+    test('a task-tag membership id is v5, stable and pair-specific', () {
+      final id = taskTagId('task-1', 'tag-1');
+      expect(id.version, 5);
+      expect(taskTagId('task-1', 'tag-1'), id);
+      expect(taskTagId('tag-1', 'task-1'), isNot(id));
+      expect(taskTagId('task-1', 'tag-2'), isNot(id));
+      // Frozen: changing this rewrites every membership id on every device.
+      expect(id.toString(), '45291cad-8aa8-5e51-b2b4-4d524ff7944d');
+    });
+
     test('a separator inside a key component is rejected', () {
       // ['a|b', 'c'] and ['a', 'b|c'] both join to 'a|b|c'. Allowing that would
       // silently merge two distinct facts onto one row.
