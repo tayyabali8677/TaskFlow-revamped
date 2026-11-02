@@ -748,7 +748,12 @@ final class SyncEngine {
     final lastShape = await store.getState(_kPubSchema);
     final reshaped =
         lastShape != null && lastShape != '${config.schemaVersion}';
-    if (batch.isEmpty && !reshaped) return;
+    if (batch.isEmpty && !reshaped) {
+      // Nothing to publish, but the queue may still name rows that no longer
+      // exist (garbage collected, dropped, replaced by a restore). Trim it.
+      await store.clearOutbox(batch);
+      return;
+    }
     final seq = await _nextSeq();
     final snapshot = reshaped;
     final rows = snapshot ? await store.readAll() : batch.rows;

@@ -646,6 +646,28 @@ final class TombstoneCollector {
     return Map.unmodifiable(removed);
   }
 
+  /// Physically removes one row of a sync-enabled table together with its
+  /// field clocks and queue entries. Garbage collection and a resync after a
+  /// garbage-collection epoch are the only callers (the sync store's purge and
+  /// drop); both run inside `withPhysicalDeleteAllowed`, which lifts the
+  /// database's hard-delete guard. Keeping the statement here keeps this file
+  /// the only place that deletes replicating rows (04-SR 5.3.5).
+  Future<void> removeRow(String table, String id) async {
+    final spec = specFor(table);
+    if (!spec.syncEnabled) {
+      throw ArgumentError.value(table, 'table', 'does not sync');
+    }
+    await _db.customStatement('DELETE FROM $table WHERE id = ?', [id]);
+    await _db.customStatement(
+      'DELETE FROM sync_field_clock WHERE entity_table = ? AND row_id = ?',
+      [table, id],
+    );
+    await _db.customStatement(
+      'DELETE FROM sync_outbox WHERE entity_table = ? AND row_id = ?',
+      [table, id],
+    );
+  }
+
   /// How many tombstones exist per table, for the database health screen.
   Future<Map<String, int>> tombstoneCounts() async {
     final counts = <String, int>{};

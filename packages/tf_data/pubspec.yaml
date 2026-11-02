@@ -15,6 +15,9 @@ dependencies:
   drift: ^2.20.0
   tf_domain:
     path: ../tf_domain
+  # The sync engine and the ReplicaStore contract the Drift store implements.
+  tf_sync:
+    path: ../tf_sync
 
 dev_dependencies:
   build_runner: ^2.4.0
