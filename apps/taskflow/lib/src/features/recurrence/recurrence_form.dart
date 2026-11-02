@@ -261,7 +261,8 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
           final twoColumns = wide && box.maxWidth >= _twoColumnWidth;
           final fields = _fields(context, check, today);
           final preview = RecurrencePreview(
-            rule: check.rule,
+            // The preview needs only the rule's own fields, not the title.
+            rule: checkDraft(_draft).rule,
             today: today,
             count: twoColumns ? previewCountWide : previewCountCompact,
           );

@@ -400,9 +400,7 @@ final class RecurrenceRuleRepository {
 
   Future<RecurrenceRuleRow> _requireLive(String id) async {
     final row = await _liveRow(id: id);
-    if (row == null) {
-      throw StateError('Recurrence rule $id does not exist or is deleted.');
-    }
+    if (row == null) throw RecurrenceRuleGone(id);
     return row;
   }
 

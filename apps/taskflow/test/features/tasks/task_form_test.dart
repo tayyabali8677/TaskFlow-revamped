@@ -705,7 +705,8 @@ void main() {
   });
 
   group('recurrence seam', () {
-    testWidgets('Edit repeat is disabled with a reason until T18 lands',
+    testWidgets(
+        'Edit repeat is disabled with a reason on a task that is not saved yet',
         (tester) async {
       await _open(tester);
       final button = tester
