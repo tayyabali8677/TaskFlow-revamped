@@ -67,6 +67,7 @@ void main() {
     await tester.pumpWidget(_app(router, fake));
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.textContaining('Version'), 100);
     await tester.longPress(find.textContaining('Version'));
     await tester.pumpAndSettle();
     expect(find.byType(NotificationSpikeScreen), findsOneWidget);
