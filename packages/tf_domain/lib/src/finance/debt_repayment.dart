@@ -180,6 +180,10 @@ final class DebtRepayment with LedgerLifecycle {
     if (isVoided) {
       throw StateError('Cannot reverse a voided repayment ($id).');
     }
+    if (isSuperseded) {
+      throw StateError('Repayment $id was corrected by $supersededById, so '
+          'it no longer counts. Reverse that one instead.');
+    }
     return DebtRepayment(
       id: newId,
       debtId: debtId,

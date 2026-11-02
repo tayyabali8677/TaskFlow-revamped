@@ -195,6 +195,17 @@ final class LedgerEntry with LedgerLifecycle {
     if (isVoided) {
       throw StateError('Cannot reverse a voided record ($id).');
     }
+    if (isSuperseded) {
+      throw StateError('Record $id was corrected by $supersededById, so it '
+          'no longer counts. Reverse that one instead.');
+    }
+    if (isReversal) {
+      // CategoryFlow reads an income-typed reversal as a refunded expense and
+      // an expense-typed one as a clawed-back income. Reversing a reversal
+      // would flip the type back and be read the wrong way round.
+      throw StateError('Record $id is itself a reversal of $reversesId. '
+          'Record a new entry instead of reversing a reversal.');
+    }
     return LedgerEntry(
       id: newId,
       amount: amount,
@@ -423,6 +434,10 @@ final class Transfer with LedgerLifecycle {
   Transfer reverse({required String newId, required LocalDate on}) {
     if (isVoided) {
       throw StateError('Cannot reverse a voided transfer ($id).');
+    }
+    if (isSuperseded) {
+      throw StateError('Transfer $id was corrected by $supersededById, so it '
+          'no longer counts. Reverse that one instead.');
     }
     return Transfer(
       id: newId,

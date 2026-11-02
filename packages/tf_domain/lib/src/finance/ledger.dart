@@ -13,6 +13,7 @@ library;
 
 import '../value_objects/local_date.dart';
 import '../value_objects/money.dart';
+import 'category_flow.dart';
 import 'debt_repayment.dart';
 import 'ledger_record.dart';
 import 'savings_contribution.dart';
@@ -363,8 +364,9 @@ final class Ledger {
 
   /// Total spent per category over [from]..[to].
   ///
-  /// Only expenses, only live records. Uncategorised spending is keyed by the
-  /// empty string rather than dropped, so the totals still add up.
+  /// Only live records, refunds netting off (see [CategoryFlow]). Uncategorised
+  /// spending is keyed by the empty string rather than dropped, so the totals
+  /// still add up.
   Map<String, Money> spendByCategory(
     LocalDate from,
     LocalDate to,
@@ -372,12 +374,14 @@ final class Ledger {
   ) {
     final totals = <String, Money>{};
     for (final entry in _entries) {
-      if (!entry.countsTowardBalance) continue;
-      if (entry.type != EntryType.expense) continue;
       if (entry.date < from || entry.date > to) continue;
+      // CategoryFlow nets refunds and ignores voided or superseded records,
+      // the same rule budgets and analytics use.
+      final spend = CategoryFlow.spending(entry);
+      if (spend.isZero) continue;
 
       final key = entry.categoryId ?? '';
-      totals[key] = (totals[key] ?? Money.zero(currency)) + entry.amount;
+      totals[key] = (totals[key] ?? Money.zero(currency)) + spend;
     }
     return Map.unmodifiable(totals);
   }
@@ -392,13 +396,9 @@ final class Ledger {
     var expense = Money.zero(currency);
 
     for (final entry in _entries) {
-      if (!entry.countsTowardBalance) continue;
       if (entry.date < from || entry.date > to) continue;
-      if (entry.type == EntryType.income) {
-        income += entry.amount;
-      } else {
-        expense += entry.amount;
-      }
+      income += CategoryFlow.income(entry);
+      expense += CategoryFlow.spending(entry);
     }
 
     return (income: income, expense: expense, net: income - expense);
