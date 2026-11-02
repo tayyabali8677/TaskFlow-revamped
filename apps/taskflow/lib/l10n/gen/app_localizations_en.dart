@@ -6003,4 +6003,111 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tasktableTooNarrow =>
       'The table needs a wider window, so your tasks are shown as a list.';
+
+  @override
+  String get capparseHeading => 'Found in your text';
+
+  @override
+  String get capparseTeach =>
+      'Type naturally: tomorrow at 4pm, p1 to p5, +project, @tag, #category, ~30m, every weekday.';
+
+  @override
+  String get capparseTypeDate => 'Date';
+
+  @override
+  String get capparseTypeTime => 'Time';
+
+  @override
+  String get capparseTypeEstimate => 'Estimate';
+
+  @override
+  String get capparseTypePriority => 'Priority';
+
+  @override
+  String get capparseTypeProject => 'Project';
+
+  @override
+  String get capparseTypeTag => 'Tag';
+
+  @override
+  String get capparseTypeCategory => 'Category';
+
+  @override
+  String get capparseTypeRepeat => 'Repeat';
+
+  @override
+  String get capparseStateDetected => 'found';
+
+  @override
+  String get capparseStateConfirmed => 'confirmed';
+
+  @override
+  String get capparseStateRejected => 'left as text';
+
+  @override
+  String get capparseStateChoose => 'needs your choice';
+
+  @override
+  String get capparseHintDetected =>
+      'Press Enter to confirm, Delete to leave it as text.';
+
+  @override
+  String get capparseHintConfirmed => 'Press Delete to leave it as text.';
+
+  @override
+  String get capparseHintRejected => 'Press Enter to use it again.';
+
+  @override
+  String get capparseHintChoose => 'Press Enter to choose.';
+
+  @override
+  String capparseChipSemantic(
+      String type, String value, String state, String hint) {
+    return '$type, $value, $state. $hint';
+  }
+
+  @override
+  String capparseRemove(String type) {
+    return 'Leave $type as text';
+  }
+
+  @override
+  String capparseNewProject(String name) {
+    return 'New project $name';
+  }
+
+  @override
+  String capparseCreateProject(String name) {
+    return 'Create project $name';
+  }
+
+  @override
+  String capparseUseReading(String value) {
+    return 'Use $value';
+  }
+
+  @override
+  String get capparseKeepText => 'Keep as text';
+
+  @override
+  String capparseChoiceMenu(String type) {
+    return 'Choose for $type';
+  }
+
+  @override
+  String capparseDestinationNew(String name) {
+    return 'Goes to a new project, $name';
+  }
+
+  @override
+  String get capparseNeedsTitle =>
+      'Add what the task is, besides the details found above.';
+
+  @override
+  String capparseRepeatOffer(String frequency) {
+    return 'Make it repeat? Found: $frequency.';
+  }
+
+  @override
+  String get capparseRepeatAction => 'Set up repeat';
 }

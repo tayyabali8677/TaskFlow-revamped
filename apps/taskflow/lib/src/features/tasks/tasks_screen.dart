@@ -24,6 +24,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../capture/capture_launcher.dart';
+import '../capture/capture_interpret.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
 import '../recurrence/occurrence_section.dart';
@@ -34,6 +35,7 @@ import 'board/board_providers.dart';
 import 'board/board_view.dart';
 import 'bulk/bulk_actions.dart';
 import 'bulk/bulk_bar.dart';
+import 'form/form_providers.dart';
 import 'inline_add.dart';
 import 'smart_view_tabs.dart';
 import 'task_actions.dart';
@@ -138,6 +140,71 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
             Position.step;
       }
     }
+    // The same parser as quick capture. With no chips to confirm here, only
+    // what is certain applies (a date, a priority, a project or tag that
+    // exists, an estimate); a guess, a project that does not exist and a
+    // repeat phrase stay in the title as typed. Nothing found, or nothing
+    // left of the title: the text is the title, as before.
+    // Names are read now, not from a value that may not have arrived yet.
+    final List<ProjectRow> projects;
+    final List<TagRow> tags;
+    final loadedProjects = ref.read(formProjectsProvider).value;
+    final loadedTags = ref.read(formTagsProvider).value;
+    if (loadedProjects != null && loadedTags != null) {
+      projects = loadedProjects;
+      tags = loadedTags;
+    } else {
+      projects = await ref.read(formProjectsProvider.future);
+      tags = await ref.read(formTagsProvider.future);
+      if (!mounted) return false;
+    }
+    final result = TaskParser(clock: ref.read(clockProvider)).parse(
+      title,
+      projectNames: [
+        for (final p in projects)
+          if (p.status != ProjectStatus.archived.dbValue) p.name,
+      ],
+      knownTags: [for (final t in tags) t.name],
+    );
+    final interp = interpret(
+      result,
+      ChipDecisions.none.reject(result.tokensOf(TokenType.recurrence)),
+    );
+    if (interp.applied.isNotEmpty && interp.hasTitle) {
+      final names = resolveNames(
+        interp,
+        projects: projects,
+        tags: tags,
+        fallbackProjectId: filters.projectId,
+        baseTagIds: {if (filters.tagId != null) filters.tagId!},
+      );
+      final draft = TaskDraft(
+        title: interp.title,
+        status: status,
+        projectId: names.projectId,
+        priority: interp.priority ?? Priority.medium,
+        dueDate: interp.due ?? ctx.dueDate,
+        dueTimeMinute: interp.timeMinute,
+        estimateMinutes: interp.estimateMinutes,
+        category: interp.category,
+        isSomeday: ctx.isSomeday && interp.due == null,
+        tagIds: names.tagIds,
+        pendingTags: names.pendingTags,
+      );
+      final coordinator = ref.read(taskSaveCoordinatorProvider);
+      return runWrite(
+        context,
+        ref,
+        where: 'tasks.create',
+        message: context.l10n.tasklistAddFailed,
+        write: () async {
+          final saved = await coordinator.create(draft);
+          if (position != 0) {
+            await repo.update(saved.task.id, position: Value(position));
+          }
+        },
+      );
+    }
     return runWrite(
       context,
       ref,
@@ -190,6 +257,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final today = ref.watch(todayProvider);
     final projects = ref.watch(taskListProjectsProvider);
     final tagsByTask = ref.watch(taskTagsByTaskProvider).value ?? const {};
+    // Kept loaded so the inline add can read the names the parser matches.
+    ref
+      ..watch(formProjectsProvider)
+      ..watch(formTagsProvider);
     final scroll = _scrollFor(prefs);
     final bottomInset =
         narrow && touch ? androidFabSize + TfSpacing.s7 : TfSpacing.s7;

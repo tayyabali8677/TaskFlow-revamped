@@ -1,12 +1,19 @@
-/// Quick capture (S-02, basic): one title field, manual chips for due date,
-/// project, priority and tags, and "More options" that opens the full form
-/// with the typed title carried over.
+/// Quick capture (S-02): one text field, manual chips for due date, project,
+/// priority and tags, and live parse chips for what the text says.
+///
+/// As the person types, `TaskParser` finds a date, a time, an estimate, a
+/// priority, a project, tags, a category and a repeat phrase, instantly and
+/// with no await. Each shows as a chip (detected, confirmed, rejected, or
+/// needing a choice) and as a highlight in the text itself. A person confirms
+/// or rejects each chip; rejecting leaves its words in the title. What the
+/// chips say and the title that is left are saved in ONE transaction, and the
+/// title is never empty (Add refuses, with the reason, instead of inventing
+/// one). See `capture_interpret.dart` for the rules.
 ///
 /// Enter adds the task and keeps the overlay open for the next one (rapid
 /// entry); Ctrl+Enter adds and closes; Escape closes (asking first when a
-/// title is typed). There is no natural-language parsing here: that is P3.
-/// A dialog on desktop, a bottom sheet on Android (the sheet rises above the
-/// keyboard by itself).
+/// title is typed). A dialog on desktop, a bottom sheet on Android (the sheet
+/// rises above the keyboard by itself).
 library;
 
 import 'dart:async';
@@ -24,10 +31,15 @@ import '../../core/forms/unsaved_guard.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../recurrence/recurrence_form.dart';
+import '../recurrence/rule_draft.dart';
+import '../recurrence/rule_text.dart';
 import '../tasks/form/action_row.dart';
 import '../tasks/form/form_labels.dart';
 import '../tasks/form/form_providers.dart';
+import '../tasks/task_display.dart' show estimateText;
 import '../tasks/form/task_form_values.dart';
+import 'capture_interpret.dart';
 import 'capture_launcher.dart';
 
 /// Project and priority remembered from the last capture, when the user turns
@@ -94,9 +106,102 @@ class _Picked<T> {
   final T value;
 }
 
+/// The text field's controller: draws the words the parser recognised so they
+/// stand out from the rest of the title (and never by colour alone: applied
+/// words are also underlined). The tokens are set by the state just before
+/// each build; one whose span no longer matches the text is ignored, so a
+/// stale token can never style the wrong characters.
+class _TokenController extends TextEditingController {
+  List<ParsedToken> tokens = const [];
+  ChipDecisions decisions = ChipDecisions.none;
+
+  @override
+  TextSpan buildTextSpan({
+    required BuildContext context,
+    TextStyle? style,
+    required bool withComposing,
+  }) {
+    if (tokens.isEmpty || (withComposing && value.isComposingRangeValid)) {
+      return super.buildTextSpan(
+        context: context,
+        style: style,
+        withComposing: withComposing,
+      );
+    }
+    final c = TfColorSet.of(context);
+    final spans = <InlineSpan>[];
+    var cursor = 0;
+    for (final t in tokens) {
+      if (t.start < cursor ||
+          t.end > text.length ||
+          text.substring(t.start, t.end) != t.text) {
+        continue;
+      }
+      if (t.start > cursor) {
+        spans.add(TextSpan(text: text.substring(cursor, t.start)));
+      }
+      final TextStyle? mark = switch (chipStateOf(t, decisions)) {
+        TfTokenState.detected || TfTokenState.confirmed => TextStyle(
+            backgroundColor: c.infoSoft,
+            decoration: TextDecoration.underline,
+            decorationColor: c.infoFill,
+          ),
+        TfTokenState.ambiguous => TextStyle(
+            backgroundColor: c.warningSoft,
+            decoration: TextDecoration.underline,
+            decorationStyle: TextDecorationStyle.dashed,
+            decorationColor: c.warningFill,
+          ),
+        TfTokenState.rejected => null,
+      };
+      spans.add(TextSpan(text: t.text, style: mark));
+      cursor = t.end;
+    }
+    if (cursor < text.length) spans.add(TextSpan(text: text.substring(cursor)));
+    return TextSpan(style: style, children: spans);
+  }
+}
+
+/// What saving would write, from the manual chips and the parse chips
+/// together. A parsed token that applies wins over the manual choice for its
+/// field (the manual chips say so by showing the parsed value).
+class _Effective {
+  const _Effective({
+    required this.title,
+    required this.projectId,
+    required this.projectLabel,
+    required this.projectIsNew,
+    required this.pendingProjects,
+    required this.tagIds,
+    required this.pendingTags,
+    this.due,
+    this.timeMinute,
+    this.estimateMinutes,
+    this.priority,
+    this.category,
+    this.recurrence,
+  });
+
+  final String title;
+  final String? projectId;
+  final String? projectLabel;
+  final bool projectIsNew;
+  final List<PendingProject> pendingProjects;
+  final Set<String> tagIds;
+  final List<PendingTag> pendingTags;
+  final LocalDate? due;
+  final int? timeMinute;
+  final int? estimateMinutes;
+  final Priority? priority;
+  final String? category;
+  final RecurrenceHint? recurrence;
+}
+
 class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
-  final _title = TextEditingController();
+  final _title = _TokenController();
   final _focus = FocusNode();
+  late final TaskParser _parser = TaskParser(clock: ref.read(clockProvider));
+  ChipDecisions _decisions = ChipDecisions.none;
   LocalDate? _due;
   String? _projectId;
   Priority? _priority;
@@ -130,37 +235,107 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
     super.dispose();
   }
 
-  String get _trimmed => _title.text.trim();
-  bool get _tooLong => _trimmed.length > taskTitleMaxLength;
-  bool get _canAdd => _trimmed.isNotEmpty && !_tooLong && !_busy;
   LocalDate get _today => ref.read(todayProvider);
 
+  // ─── What the text says ────────────────────────────────────────────────
+
+  ParseResult _parse() {
+    final projects = ref.read(formProjectsProvider).value ?? const [];
+    final tags = ref.read(formTagsProvider).value ?? const [];
+    return _parser.parse(
+      _title.text,
+      projectNames: [
+        for (final p in projects)
+          if (p.status != ProjectStatus.archived.dbValue) p.name,
+      ],
+      knownTags: [for (final t in tags) t.name],
+    );
+  }
+
+  _Effective _effective(ParseResult result) {
+    final interp = interpret(result, _decisions);
+    final projects = ref.read(formProjectsProvider).value ?? const [];
+    final tags = ref.read(formTagsProvider).value ?? const [];
+
+    final names = resolveNames(
+      interp,
+      projects: projects,
+      tags: tags,
+      fallbackProjectId: _projectId,
+      baseTagIds: _tagIds,
+      basePendingTags: [
+        for (final e in _pendingTags.entries)
+          if (_tagIds.contains(e.key)) PendingTag(tempId: e.key, name: e.value),
+      ],
+    );
+
+    var due = interp.due ?? _due;
+    // A time of day needs a day: "at 4pm" on its own means today.
+    if (interp.timeMinute != null && due == null) due = _today;
+    return _Effective(
+      title: interp.title,
+      projectId: names.projectId,
+      projectLabel: names.projectLabel,
+      projectIsNew: names.projectIsNew,
+      pendingProjects: names.pendingProjects,
+      tagIds: names.tagIds,
+      pendingTags: names.pendingTags,
+      due: due,
+      timeMinute: interp.timeMinute,
+      estimateMinutes: interp.estimateMinutes,
+      priority: interp.priority ?? _priority,
+      category: interp.category,
+      recurrence: interp.recurrence,
+    );
+  }
+
+  bool _tooLong(_Effective e) => e.title.length > taskTitleMaxLength;
+  bool _canAdd(_Effective e) => e.title.isNotEmpty && !_tooLong(e) && !_busy;
+
+  /// The person set a field by hand: the words that were filling it become
+  /// plain text again, so the field has one author.
+  void _handOver(Set<TokenType> types) {
+    final tokens = _parse().tokens.where(
+          (t) => types.contains(t.type) && applies(t, _decisions),
+        );
+    if (tokens.isNotEmpty) _decisions = _decisions.reject(tokens);
+  }
+
   Future<void> _add({required bool close}) async {
-    if (!_canAdd) return;
+    final parse = _parse();
+    final eff = _effective(parse);
+    if (!_canAdd(eff)) return;
     final coordinator = ref.read(taskSaveCoordinatorProvider);
     final tasks = ref.read(taskRepositoryProvider);
+    final tagRepo = ref.read(tagRepositoryProvider);
     final l10n = context.l10n;
-    final title = _trimmed;
+    final title = eff.title;
+    final typed = _title.text;
+    final decisions = _decisions;
+    final scope = TfOverlayScope.maybeOf(context);
+    final rootContext = Navigator.of(context, rootNavigator: true).context;
     if (close) {
       // Add-and-close keeps the dialog (and Add disabled) until it is done.
       _busy = true;
     } else {
       // Rapid entry: the field is free for the next title at once, so a key
       // pressed while this one saves lands in an empty field, not after the
-      // old text. A failure puts the old title back (below).
+      // old text. A failure puts the old text back (below).
       _title.clear();
+      _decisions = ChipDecisions.none;
     }
     setState(() {});
     final draft = TaskDraft(
       title: title,
-      projectId: _projectId,
-      priority: _priority ?? Priority.medium,
-      dueDate: _due,
-      tagIds: _tagIds,
-      pendingTags: [
-        for (final e in _pendingTags.entries)
-          PendingTag(tempId: e.key, name: e.value),
-      ],
+      projectId: eff.projectId,
+      priority: eff.priority ?? Priority.medium,
+      dueDate: eff.due,
+      dueTimeMinute: eff.timeMinute,
+      estimateMinutes: eff.estimateMinutes,
+      category: eff.category,
+      tagIds: eff.tagIds,
+      pendingProjects: eff.pendingProjects,
+      pendingTags: eff.pendingTags,
     );
     TaskBundle? saved;
     final ok = await runWrite(
@@ -171,10 +346,16 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
       revert: () {
         _busy = false;
         if (!close) {
-          // Nothing typed since: the title comes back as it was. Something
-          // typed since: both are kept, the failed one first.
+          // Nothing typed since: the text comes back as it was, with what
+          // the person had decided about its chips. Something typed since:
+          // both are kept, the failed one first.
           final now = _title.text;
-          _title.text = now.trim().isEmpty ? title : '$title $now';
+          if (now.trim().isEmpty) {
+            _title.text = typed;
+            _decisions = decisions;
+          } else {
+            _title.text = '$typed $now';
+          }
           _title.selection = TextSelection.collapsed(
             offset: _title.text.length,
           );
@@ -202,6 +383,25 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
         },
       ),
     );
+    final repeat = eff.recurrence;
+    if (repeat != null && scope != null) {
+      // The rule form is the one place a repeat is made: offer it, prefilled
+      // with what was typed. The overlay may be gone by then, so it opens
+      // over the root navigator.
+      final prefill = ruleDraftFor(repeat, from: eff.due ?? _today);
+      scope.showToast(
+        TfToastData(
+          message: l10n.capparseRepeatOffer(
+            frequencyName(l10n, repeat.frequency),
+          ),
+          dismissLabel: l10n.commonDismiss,
+          actionLabel: l10n.capparseRepeatAction,
+          onAction: () => unawaited(
+            openRecurrenceForm(rootContext, taskId: id, prefill: prefill),
+          ),
+        ),
+      );
+    }
     final sticky = ref.read(captureStickyProvider);
     sticky.enabled = _sticky;
     if (_sticky) {
@@ -216,21 +416,47 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
       return;
     }
     // The tags made for this task exist now; the next task starts clean of
-    // them but keeps the chosen chips (their real ids).
-    _tagIds = saved!.tagIds;
+    // what the text said but keeps the chips chosen by hand (their real ids).
+    final keep = {
+      for (final e in _pendingTags.entries)
+        if (_tagIds.contains(e.key)) e.value.toLowerCase(),
+    };
+    final real = _tagIds.where((i) => !_pendingTags.containsKey(i)).toSet();
+    final made = keep.isEmpty ? const <TagRow>[] : await tagRepo.list();
+    if (!mounted) return;
+    _tagIds = {
+      ...real,
+      for (final t in made)
+        if (keep.contains(t.name.toLowerCase())) t.id,
+    };
     _pendingTags.clear();
     setState(() {});
     _focus.requestFocus();
   }
 
   void _more() {
+    final eff = _effective(_parse());
+    final tagIds = <String>{};
+    final pendingTags = <String, String>{};
+    for (final id in eff.tagIds) {
+      final pending = eff.pendingTags.where((p) => p.tempId == id);
+      if (pending.isEmpty) {
+        tagIds.add(id);
+      } else {
+        pendingTags[id] = pending.first.name;
+        tagIds.add(id);
+      }
+    }
     Navigator.of(context).pop(TaskFormInitial(
-      title: _trimmed,
-      projectId: _projectId,
-      priority: _priority,
-      dueDate: _due,
-      tagIds: _tagIds,
-      pendingTags: Map.of(_pendingTags),
+      title: eff.title,
+      // A project that does not exist yet is not carried: the form creates
+      // none from a name.
+      projectId: eff.projectIsNew ? null : eff.projectId,
+      priority: eff.priority,
+      dueDate: eff.due,
+      dueTimeMinute: eff.timeMinute,
+      tagIds: tagIds,
+      pendingTags: pendingTags,
       carried: true,
     ));
   }
@@ -252,26 +478,31 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
 
   Future<void> _pickDate(BuildContext anchor) async {
     final l10n = context.l10n;
+    final current = _effective(_parse()).due;
     final picked = await _pick<TfDate?>(
       anchor,
       l10n.captureDuePick,
       (close) => TfDatePickerPanel(
         labels: datePickerLabels(context),
         today: tfToday(_today),
-        selected: toTfDate(_due),
+        selected: toTfDate(current),
         autofocus: true,
         onPicked: (d) => close(_Picked(d)),
       ),
     );
     // Dismissing reports nothing; choosing "No date" reports a null date.
     if (!mounted || picked == null) return;
-    setState(() => _due = fromTfDate(picked.value));
+    setState(() {
+      _handOver({TokenType.date, TokenType.time});
+      _due = fromTfDate(picked.value);
+    });
   }
 
   Future<void> _pickProject(BuildContext anchor) async {
     final l10n = context.l10n;
     final projects =
         ref.read(formProjectsProvider).value ?? const <ProjectRow>[];
+    final current = _effective(_parse()).projectId;
     final picked = await _pick<String?>(
       anchor,
       l10n.captureProject,
@@ -281,17 +512,23 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
             if (p.status != ProjectStatus.archived.dbValue)
               TfEntityOption(value: p.id, label: p.name),
         ],
-        selected: _projectId == null ? const [] : [_projectId!],
+        selected: current == null || current.startsWith('pending-')
+            ? const []
+            : [current],
         labels: projectPickerLabels(context),
         onChanged: (v) => close(_Picked(v.isEmpty ? null : v.first)),
       ),
     );
     if (!mounted || picked == null) return;
-    setState(() => _projectId = picked.value);
+    setState(() {
+      _handOver({TokenType.project});
+      _projectId = picked.value;
+    });
   }
 
   Future<void> _pickPriority(BuildContext anchor) async {
     final l10n = context.l10n;
+    final current = _effective(_parse()).priority;
     final picked = await _pick<Priority>(
       anchor,
       l10n.capturePriority,
@@ -301,7 +538,7 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
           for (final p in Priority.values)
             TfEntityOption.priority(p, priorityLevel(p), priorityName(l10n, p)),
         ],
-        selected: _priority == null ? const [] : [_priority!],
+        selected: current == null ? const [] : [current],
         labels: TfEntityPickerLabels(
           searchHint: l10n.capturePriority,
           searchLabel: l10n.capturePriority,
@@ -318,7 +555,10 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
       ),
     );
     if (!mounted || picked == null) return;
-    setState(() => _priority = picked.value);
+    setState(() {
+      _handOver({TokenType.priority});
+      _priority = picked.value;
+    });
   }
 
   Future<void> _pickTags(BuildContext anchor) async {
@@ -353,27 +593,165 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
     setState(() => _tagIds = selected.toSet());
   }
 
+  // ─── The parse chips ───────────────────────────────────────────────────
+
+  String _typeName(AppLocalizations l10n, ParsedToken t) => switch (t.type) {
+        TokenType.date => l10n.capparseTypeDate,
+        TokenType.time => l10n.capparseTypeTime,
+        TokenType.estimate => l10n.capparseTypeEstimate,
+        TokenType.priority => l10n.capparseTypePriority,
+        TokenType.project => l10n.capparseTypeProject,
+        TokenType.tag => l10n.capparseTypeTag,
+        TokenType.category => l10n.capparseTypeCategory,
+        TokenType.recurrence => l10n.capparseTypeRepeat,
+      };
+
+  String _valueText(BuildContext context, ParsedToken t) {
+    final l10n = context.l10n;
+    switch (t.type) {
+      case TokenType.date:
+        final d = t.value as LocalDate;
+        if (d == _today) return l10n.captureDueToday;
+        if (d == _today.addDays(1)) return l10n.captureDueTomorrow;
+        return dateText(context, d);
+      case TokenType.time:
+        final m = t.value as int;
+        return MaterialLocalizations.of(context).formatTimeOfDay(
+          TimeOfDay(hour: m ~/ 60, minute: m % 60),
+          alwaysUse24HourFormat: uses24Hour(context),
+        );
+      case TokenType.estimate:
+        return estimateText(l10n, t.value as int) ?? t.text;
+      case TokenType.priority:
+        return priorityName(l10n, t.value as Priority);
+      case TokenType.project:
+        return t.match == TokenMatch.unknown
+            ? l10n.capparseNewProject(t.value as String)
+            : t.value as String;
+      case TokenType.tag:
+      case TokenType.category:
+        return t.text;
+      case TokenType.recurrence:
+        return frequencyName(l10n, (t.value as RecurrenceHint).frequency);
+    }
+  }
+
+  Future<void> _choose(BuildContext anchor, ParsedToken t) async {
+    final l10n = context.l10n;
+    final keep = TfMenuItem(
+      label: l10n.capparseKeepText,
+      onSelected: () => setState(() => _decisions = _decisions.reject([t])),
+    );
+    final value = _valueText(context, t);
+    final List<TfMenuEntry> entries;
+    if (t.type == TokenType.project && t.match == TokenMatch.ambiguous) {
+      entries = [
+        for (final name in t.candidates)
+          TfMenuItem(
+            label: name,
+            onSelected: () => setState(
+              () => _decisions = _decisions.confirm(t, projectName: name),
+            ),
+          ),
+        const TfMenuDivider(),
+        keep,
+      ];
+    } else if (t.type == TokenType.project) {
+      entries = [
+        TfMenuItem(
+          label: l10n.capparseCreateProject(t.value as String),
+          onSelected: () => setState(() => _decisions = _decisions.confirm(t)),
+        ),
+        const TfMenuDivider(),
+        keep,
+      ];
+    } else {
+      entries = [
+        TfMenuItem(
+          label: l10n.capparseUseReading(value),
+          onSelected: () => setState(() => _decisions = _decisions.confirm(t)),
+        ),
+        const TfMenuDivider(),
+        keep,
+      ];
+    }
+    await showTfMenu(
+      anchor,
+      entries: entries,
+      semanticLabel: l10n.capparseChoiceMenu(_typeName(l10n, t)),
+    );
+  }
+
+  Widget _chip(BuildContext context, ParsedToken t) {
+    final l10n = context.l10n;
+    final state = chipStateOf(t, _decisions);
+    final type = _typeName(l10n, t);
+    final value = _valueText(context, t);
+    final stateText = switch (state) {
+      TfTokenState.detected => l10n.capparseStateDetected,
+      TfTokenState.confirmed => l10n.capparseStateConfirmed,
+      TfTokenState.rejected => l10n.capparseStateRejected,
+      TfTokenState.ambiguous => l10n.capparseStateChoose,
+    };
+    final hint = switch (state) {
+      TfTokenState.detected => l10n.capparseHintDetected,
+      TfTokenState.confirmed => l10n.capparseHintConfirmed,
+      TfTokenState.rejected => l10n.capparseHintRejected,
+      TfTokenState.ambiguous => l10n.capparseHintChoose,
+    };
+    return Builder(
+      builder: (anchor) => TfParsedTokenChip(
+        key: ValueKey('capture-chip-${tokenKey(t)}'),
+        type: chipTypeOf(t.type),
+        state: state,
+        label: value,
+        semanticLabel: l10n.capparseChipSemantic(type, value, stateText, hint),
+        rejectLabel: l10n.capparseRemove(type),
+        onPrimary: switch (state) {
+          TfTokenState.detected => () =>
+              setState(() => _decisions = _decisions.confirm(t)),
+          TfTokenState.confirmed => null,
+          TfTokenState.rejected => () =>
+              setState(() => _decisions = _decisions.restore(t)),
+          TfTokenState.ambiguous => () => unawaited(_choose(anchor, t)),
+        },
+        onReject: () => setState(() => _decisions = _decisions.reject([t])),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final c = TfColorSet.of(context);
     final projects = ref.watch(formProjectsProvider).value;
     final tags = ref.watch(formTagsProvider).value;
-    String? projectName;
+    final parse = _parse();
+    final eff = _effective(parse);
+    // The text field draws the words the parser found.
+    _title
+      ..tokens = parse.tokens
+      ..decisions = _decisions;
+    String? projectName = eff.projectLabel;
     for (final p in projects ?? const <ProjectRow>[]) {
-      if (p.id == _projectId) projectName = p.name;
+      if (p.id == eff.projectId) projectName = p.name;
     }
     final tagNames = [
       for (final t in tags ?? const <TagRow>[])
-        if (_tagIds.contains(t.id)) t.name,
-      for (final e in _pendingTags.entries)
-        if (_tagIds.contains(e.key)) e.value,
+        if (eff.tagIds.contains(t.id)) t.name,
+      for (final p in eff.pendingTags) p.name,
     ];
     final today = _today;
     final tomorrow = today.addDays(1);
-    final customDue = _due != null && _due != today && _due != tomorrow;
+    final due = eff.due;
+    final customDue = due != null && due != today && due != tomorrow;
 
-    final reason = _trimmed.isEmpty ? l10n.captureBlank : null;
+    final typedSomething = _title.text.trim().isNotEmpty;
+    final String? reason = !typedSomething
+        ? l10n.captureBlank
+        : eff.title.isEmpty
+            ? l10n.capparseNeedsTitle
+            : null;
     final chips = Wrap(
       spacing: TfSpacing.s3,
       runSpacing: TfSpacing.s3,
@@ -381,20 +759,25 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
         TfChip.selectable(
           key: const ValueKey('capture-due-today'),
           label: l10n.captureDueToday,
-          selected: _due == today,
-          onSelectedChanged: (on) => setState(() => _due = on ? today : null),
+          selected: due == today,
+          onSelectedChanged: (on) => setState(() {
+            _handOver({TokenType.date, TokenType.time});
+            _due = on ? today : null;
+          }),
         ),
         TfChip.selectable(
           key: const ValueKey('capture-due-tomorrow'),
           label: l10n.captureDueTomorrow,
-          selected: _due == tomorrow,
-          onSelectedChanged: (on) =>
-              setState(() => _due = on ? tomorrow : null),
+          selected: due == tomorrow,
+          onSelectedChanged: (on) => setState(() {
+            _handOver({TokenType.date, TokenType.time});
+            _due = on ? tomorrow : null;
+          }),
         ),
         Builder(
           builder: (ctx) => TfChip.selectable(
             key: const ValueKey('capture-due-pick'),
-            label: customDue ? dateText(context, _due!) : l10n.captureDuePick,
+            label: customDue ? dateText(context, due) : l10n.captureDuePick,
             selected: customDue,
             onSelectedChanged: (_) => unawaited(_pickDate(ctx)),
           ),
@@ -410,10 +793,10 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
         Builder(
           builder: (ctx) => TfChip.selectable(
             key: const ValueKey('capture-priority'),
-            label: _priority == null
+            label: eff.priority == null
                 ? l10n.capturePriority
-                : priorityName(l10n, _priority!),
-            selected: _priority != null,
+                : priorityName(l10n, eff.priority!),
+            selected: eff.priority != null,
             onSelectedChanged: (_) => unawaited(_pickPriority(ctx)),
           ),
         ),
@@ -430,6 +813,36 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
 
     final muted =
         Theme.of(context).textTheme.bodySmall?.copyWith(color: c.textMuted);
+    final parsedBlock = parse.tokens.isEmpty
+        ? null
+        : Semantics(
+            container: true,
+            label: l10n.capparseHeading,
+            child: DecoratedBox(
+              key: const ValueKey('capture-parsed'),
+              decoration: BoxDecoration(
+                color: c.surfaceSubtle,
+                borderRadius: BorderRadius.circular(TfRadius.md),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(TfSpacing.s4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.capparseHeading, style: muted),
+                    const SizedBox(height: TfSpacing.s3),
+                    Wrap(
+                      spacing: TfSpacing.s3,
+                      runSpacing: TfSpacing.s3,
+                      children: [
+                        for (final t in parse.tokens) _chip(context, t),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
     final form = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -441,7 +854,7 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
           autofocus: true,
           hintText: l10n.captureInputHint,
           semanticLabel: l10n.captureInputLabel,
-          errorText: _tooLong
+          errorText: _tooLong(eff)
               ? l10n.taskFormErrTitleTooLong(taskTitleMaxLength)
               : null,
           reserveErrorSpace: false,
@@ -449,16 +862,36 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
           inputFormatters: titleFormatters,
           contentDirection: true,
           foldPastedLineBreaks: true,
-          onChanged: (_) => setState(() {}),
+          onChanged: (_) => setState(() {
+            _decisions = _decisions.keepOnly(_parse().tokens);
+          }),
           onSubmitted: (_) => unawaited(_add(close: false)),
         ),
+        if (!typedSomething) ...[
+          const SizedBox(height: TfSpacing.s3),
+          Text(l10n.capparseTeach, style: muted),
+        ],
+        if (parsedBlock != null) ...[
+          const SizedBox(height: TfSpacing.s4),
+          parsedBlock,
+        ],
+        if (typedSomething && eff.title.isEmpty) ...[
+          const SizedBox(height: TfSpacing.s3),
+          Text(
+            l10n.capparseNeedsTitle,
+            key: const ValueKey('capture-needs-title'),
+            style: muted,
+          ),
+        ],
         const SizedBox(height: TfSpacing.s4),
         chips,
         const SizedBox(height: TfSpacing.s4),
         Text(
-          projectName == null
-              ? l10n.captureDestinationInbox
-              : l10n.captureDestinationProject(projectName),
+          eff.projectIsNew
+              ? l10n.capparseDestinationNew(projectName ?? '')
+              : projectName == null
+                  ? l10n.captureDestinationInbox
+                  : l10n.captureDestinationProject(projectName),
           style: muted,
         ),
         const SizedBox(height: TfSpacing.s3),
@@ -491,7 +924,7 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
               key: const ValueKey('capture-add'),
               label: l10n.captureAdd,
               disabledReason: reason,
-              onPressed: _canAdd ? () => _add(close: false) : null,
+              onPressed: _canAdd(eff) ? () => _add(close: false) : null,
             ),
           ],
         ),
@@ -499,7 +932,7 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
     );
 
     return UnsavedGuard(
-      dirty: _trimmed.isNotEmpty,
+      dirty: typedSomething,
       child: CallbackShortcuts(
         bindings: {
           const SingleActivator(LogicalKeyboardKey.enter, control: true): () =>

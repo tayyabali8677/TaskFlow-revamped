@@ -48,6 +48,21 @@ enum RuleNote {
   neverEnds,
 }
 
+/// The rule form's starting point for a repeat phrase typed in quick capture
+/// ("every weekday", "every 3 days", "every monday"). [from] is where the
+/// series would begin; for a named weekday it is the next such day on or after
+/// it.
+RuleDraft ruleDraftFor(RecurrenceHint hint, {required LocalDate from}) {
+  final weekday = hint.weekday;
+  final start =
+      weekday == null ? from : from.addDays((weekday - from.weekday + 7) % 7);
+  return RuleDraft(
+    frequency: hint.frequency,
+    startDate: start,
+    interval: '${hint.interval}',
+  );
+}
+
 /// What the person has entered.
 final class RuleDraft {
   const RuleDraft({

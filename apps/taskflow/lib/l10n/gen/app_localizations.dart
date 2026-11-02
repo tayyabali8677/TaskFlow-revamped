@@ -9378,6 +9378,181 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The table needs a wider window, so your tasks are shown as a list.'**
   String get tasktableTooNarrow;
+
+  /// No description provided for @capparseHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Found in your text'**
+  String get capparseHeading;
+
+  /// No description provided for @capparseTeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Type naturally: tomorrow at 4pm, p1 to p5, +project, @tag, #category, ~30m, every weekday.'**
+  String get capparseTeach;
+
+  /// No description provided for @capparseTypeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get capparseTypeDate;
+
+  /// No description provided for @capparseTypeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get capparseTypeTime;
+
+  /// No description provided for @capparseTypeEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get capparseTypeEstimate;
+
+  /// No description provided for @capparseTypePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get capparseTypePriority;
+
+  /// No description provided for @capparseTypeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get capparseTypeProject;
+
+  /// No description provided for @capparseTypeTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get capparseTypeTag;
+
+  /// No description provided for @capparseTypeCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get capparseTypeCategory;
+
+  /// No description provided for @capparseTypeRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get capparseTypeRepeat;
+
+  /// No description provided for @capparseStateDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'found'**
+  String get capparseStateDetected;
+
+  /// No description provided for @capparseStateConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'confirmed'**
+  String get capparseStateConfirmed;
+
+  /// No description provided for @capparseStateRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'left as text'**
+  String get capparseStateRejected;
+
+  /// No description provided for @capparseStateChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'needs your choice'**
+  String get capparseStateChoose;
+
+  /// No description provided for @capparseHintDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Enter to confirm, Delete to leave it as text.'**
+  String get capparseHintDetected;
+
+  /// No description provided for @capparseHintConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Delete to leave it as text.'**
+  String get capparseHintConfirmed;
+
+  /// No description provided for @capparseHintRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Enter to use it again.'**
+  String get capparseHintRejected;
+
+  /// No description provided for @capparseHintChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Enter to choose.'**
+  String get capparseHintChoose;
+
+  /// Spoken name of a parse chip, for example: Date, Tomorrow, found. Press Enter to confirm, Delete to leave it as text.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, {value}, {state}. {hint}'**
+  String capparseChipSemantic(
+      String type, String value, String state, String hint);
+
+  /// No description provided for @capparseRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {type} as text'**
+  String capparseRemove(String type);
+
+  /// No description provided for @capparseNewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New project {name}'**
+  String capparseNewProject(String name);
+
+  /// No description provided for @capparseCreateProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project {name}'**
+  String capparseCreateProject(String name);
+
+  /// No description provided for @capparseUseReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {value}'**
+  String capparseUseReading(String value);
+
+  /// No description provided for @capparseKeepText.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as text'**
+  String get capparseKeepText;
+
+  /// No description provided for @capparseChoiceMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose for {type}'**
+  String capparseChoiceMenu(String type);
+
+  /// No description provided for @capparseDestinationNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to a new project, {name}'**
+  String capparseDestinationNew(String name);
+
+  /// No description provided for @capparseNeedsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what the task is, besides the details found above.'**
+  String get capparseNeedsTitle;
+
+  /// No description provided for @capparseRepeatOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it repeat? Found: {frequency}.'**
+  String capparseRepeatOffer(String frequency);
+
+  /// No description provided for @capparseRepeatAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up repeat'**
+  String get capparseRepeatAction;
 }
 
 class _AppLocalizationsDelegate

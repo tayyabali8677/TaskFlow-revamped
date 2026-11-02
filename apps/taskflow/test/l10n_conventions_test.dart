@@ -68,6 +68,7 @@ const _prefixes = <String>{
   'viewmode', // Tasks view switch: list, board, table (P3-T09, T10)
   'kanban', // Tasks board (P3-T09)
   'tasktable', // Tasks table (P3-T10)
+  'capparse', // Quick capture parse chips (P3-T12)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
