@@ -10,6 +10,12 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <!-- Alarms are cleared by a reboot; the boot receiver below restores them. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Sync over the local network (P2-T16): this app serves and calls paired
+         devices on the same Wi-Fi. No internet service is contacted. The
+         multicast permission is for the discovery beacons. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
     <application
         android:label="TaskFlow"
         android:name="${applicationName}"

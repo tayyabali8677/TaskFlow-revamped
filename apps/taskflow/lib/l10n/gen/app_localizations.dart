@@ -7414,6 +7414,786 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back up, restore and import'**
   String get paletteSettingBackupHint;
+
+  /// No description provided for @syncSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get syncSectionTitle;
+
+  /// No description provided for @syncRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync between devices'**
+  String get syncRowTitle;
+
+  /// No description provided for @syncRowBodyOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your tasks the same on your PC and your phone'**
+  String get syncRowBodyOff;
+
+  /// No description provided for @syncRowBodyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get syncRowBodyOn;
+
+  /// No description provided for @syncBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to settings'**
+  String get syncBack;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get syncTitle;
+
+  /// No description provided for @syncLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync settings could not be loaded.'**
+  String get syncLoadFailed;
+
+  /// No description provided for @syncSetupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync keeps your tasks the same on all your devices, without any account or server. Your data goes only between your own devices and is encrypted with a pairing code that only you hold.'**
+  String get syncSetupIntro;
+
+  /// No description provided for @syncSetupNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of this device'**
+  String get syncSetupNameLabel;
+
+  /// No description provided for @syncSetupNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example Desk PC'**
+  String get syncSetupNameHint;
+
+  /// No description provided for @syncSetupHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How should your devices connect?'**
+  String get syncSetupHowTitle;
+
+  /// No description provided for @syncSetupLanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Same Wi-Fi'**
+  String get syncSetupLanTitle;
+
+  /// No description provided for @syncSetupLanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices on the same network find each other. Both need to be open in TaskFlow to sync.'**
+  String get syncSetupLanBody;
+
+  /// No description provided for @syncSetupFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared folder'**
+  String get syncSetupFolderTitle;
+
+  /// No description provided for @syncSetupFolderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a folder that another tool keeps identical on your PCs, such as Syncthing or OneDrive.'**
+  String get syncSetupFolderBody;
+
+  /// No description provided for @syncSetupFolderAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on Android. Use Same Wi-Fi on your phone.'**
+  String get syncSetupFolderAndroid;
+
+  /// No description provided for @syncSetupFolderPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose folder'**
+  String get syncSetupFolderPick;
+
+  /// No description provided for @syncSetupFolderDialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the shared sync folder'**
+  String get syncSetupFolderDialog;
+
+  /// No description provided for @syncSetupFolderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder chosen yet.'**
+  String get syncSetupFolderNone;
+
+  /// No description provided for @syncSetupFolderPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder: {path}'**
+  String syncSetupFolderPicked(String path);
+
+  /// No description provided for @syncSetupCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing code'**
+  String get syncSetupCodeTitle;
+
+  /// No description provided for @syncSetupNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new group'**
+  String get syncSetupNewTitle;
+
+  /// No description provided for @syncSetupNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the first device. It makes a code that you enter on the others.'**
+  String get syncSetupNewBody;
+
+  /// No description provided for @syncSetupJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a code'**
+  String get syncSetupJoinTitle;
+
+  /// No description provided for @syncSetupJoinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another device already shows a code. Enter it here.'**
+  String get syncSetupJoinBody;
+
+  /// No description provided for @syncSetupWarnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this code private. Anyone who has it can read your synced data. You can show it again later in Sync.'**
+  String get syncSetupWarnCode;
+
+  /// No description provided for @syncSetupCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from your other device'**
+  String get syncSetupCodeLabel;
+
+  /// No description provided for @syncSetupCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters and digits, for example 0G4W2-...'**
+  String get syncSetupCodeHint;
+
+  /// No description provided for @syncSetupNeedFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder first.'**
+  String get syncSetupNeedFolder;
+
+  /// No description provided for @syncSetupNeedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code from your other device first.'**
+  String get syncSetupNeedCode;
+
+  /// No description provided for @syncSetupGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on sync'**
+  String get syncSetupGo;
+
+  /// No description provided for @syncCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not valid. It has 26 letters and digits; dashes and spaces do not matter.'**
+  String get syncCodeInvalid;
+
+  /// No description provided for @syncCodeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get syncCodeCopy;
+
+  /// No description provided for @syncCodePaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get syncCodePaste;
+
+  /// No description provided for @syncCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied.'**
+  String get syncCodeCopied;
+
+  /// No description provided for @syncStatusIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to sync.'**
+  String get syncStatusIdle;
+
+  /// No description provided for @syncStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get syncStatusRunning;
+
+  /// No description provided for @syncStatusUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date.'**
+  String get syncStatusUpToDate;
+
+  /// No description provided for @syncStatusPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced, but some devices did not answer'**
+  String get syncStatusPartial;
+
+  /// No description provided for @syncStatusPartialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answering: {devices}. They will be tried again.'**
+  String syncStatusPartialBody(String devices);
+
+  /// No description provided for @syncStatusUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot reach your other devices'**
+  String get syncStatusUnreachable;
+
+  /// No description provided for @syncStatusUnreachableLan.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure the other devices are on, open in TaskFlow, and on the same Wi-Fi network. Nothing is lost; changes wait until they can be sent.'**
+  String get syncStatusUnreachableLan;
+
+  /// No description provided for @syncStatusUnreachableFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure the folder is available and the tool that syncs it is running. Nothing is lost; changes wait until they can be sent.'**
+  String get syncStatusUnreachableFolder;
+
+  /// No description provided for @syncStatusUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update TaskFlow on this device to sync'**
+  String get syncStatusUpdate;
+
+  /// No description provided for @syncStatusUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another device runs a newer version. Nothing is lost; this device waits until it is updated.'**
+  String get syncStatusUpdateBody;
+
+  /// No description provided for @syncStatusCatchingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Catching up with your other devices'**
+  String get syncStatusCatchingUp;
+
+  /// No description provided for @syncStatusCatchingUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This device was away for a long time. It is reading a fresh copy before it sends anything, so old deleted items cannot come back.'**
+  String get syncStatusCatchingUpBody;
+
+  /// No description provided for @syncStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync did not work'**
+  String get syncStatusFailed;
+
+  /// No description provided for @syncStatusFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Sync now again. If it keeps failing, copy the comparison data below and report it.'**
+  String get syncStatusFailedBody;
+
+  /// No description provided for @syncNeverSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet.'**
+  String get syncNeverSynced;
+
+  /// Date such as Nov 2 and time such as 9:41 AM, both of the same moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {date} at {time}.'**
+  String syncLastSync(DateTime date, DateTime time);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncNowRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is already running.'**
+  String get syncNowRunning;
+
+  /// No description provided for @syncClockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock problem'**
+  String get syncClockTitle;
+
+  /// No description provided for @syncClockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes from a device whose clock is more than a day ahead are held back, so one wrong clock cannot disturb the others. Correct the date and time on that device, then press Sync now. Nothing is lost while it waits.'**
+  String get syncClockBody;
+
+  /// No description provided for @syncDevicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get syncDevicesTitle;
+
+  /// No description provided for @syncThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get syncThisDevice;
+
+  /// No description provided for @syncNameSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save name'**
+  String get syncNameSave;
+
+  /// No description provided for @syncDeviceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other device yet. Set up sync on your other device with the same pairing code.'**
+  String get syncDeviceNone;
+
+  /// Date such as Nov 2 and time such as 9:41 AM, both of the same moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {date} at {time}'**
+  String syncDeviceSeen(DateTime date, DateTime time);
+
+  /// No description provided for @syncDeviceStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Not seen for a long time. Forget it if you no longer use it.'**
+  String get syncDeviceStale;
+
+  /// No description provided for @syncDeviceNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs a newer version than this device.'**
+  String get syncDeviceNewer;
+
+  /// No description provided for @syncDeviceOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs an older version. It needs an update.'**
+  String get syncDeviceOlder;
+
+  /// No description provided for @syncDeviceForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get syncDeviceForget;
+
+  /// No description provided for @syncForgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget {name}?'**
+  String syncForgetTitle(String name);
+
+  /// No description provided for @syncForgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Other devices stop waiting for it before they clean up old deletions. If it comes back after a long time it will first catch up from a fresh copy. Nothing on this device is deleted.'**
+  String get syncForgetBody;
+
+  /// No description provided for @syncPlatformWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows PC'**
+  String get syncPlatformWindows;
+
+  /// No description provided for @syncPlatformAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android phone'**
+  String get syncPlatformAndroid;
+
+  /// No description provided for @syncPlatformOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get syncPlatformOther;
+
+  /// No description provided for @syncNearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Found on this network'**
+  String get syncNearbyTitle;
+
+  /// No description provided for @syncNearbyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No device found yet. Open TaskFlow on the other device and wait a few seconds.'**
+  String get syncNearbyNone;
+
+  /// No description provided for @syncAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a device by address'**
+  String get syncAddressTitle;
+
+  /// No description provided for @syncAddressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some Wi-Fi networks stop devices from finding each other. Type the address shown on the other device.'**
+  String get syncAddressBody;
+
+  /// No description provided for @syncMyAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can be reached at: {addresses}'**
+  String syncMyAddresses(String addresses);
+
+  /// No description provided for @syncAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get syncAddressLabel;
+
+  /// No description provided for @syncAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'192.168.1.20:47601'**
+  String get syncAddressHint;
+
+  /// No description provided for @syncAddressAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get syncAddressAdd;
+
+  /// No description provided for @syncAddressRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get syncAddressRemove;
+
+  /// No description provided for @syncAddressInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not an address like 192.168.1.20:47601.'**
+  String get syncAddressInvalid;
+
+  /// No description provided for @syncCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing code'**
+  String get syncCodeTitle;
+
+  /// No description provided for @syncCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter this code on your other devices. Anyone who has it can read your synced data.'**
+  String get syncCodeBody;
+
+  /// No description provided for @syncCodeHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'*****-*****-*****-*****-*****-*'**
+  String get syncCodeHidden;
+
+  /// No description provided for @syncCodeShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get syncCodeShow;
+
+  /// No description provided for @syncCodeHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get syncCodeHide;
+
+  /// No description provided for @syncHealthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get syncHealthTitle;
+
+  /// No description provided for @syncHealthNothingWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waiting to be sent.'**
+  String get syncHealthNothingWaiting;
+
+  /// No description provided for @syncHealthWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change waiting to be sent.} other{{count} changes waiting to be sent.}}'**
+  String syncHealthWaiting(int count);
+
+  /// No description provided for @syncHealthDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} deleted item kept for safety.} other{{count} deleted items kept for safety.}}'**
+  String syncHealthDeleted(int count);
+
+  /// No description provided for @syncHealthHeldBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change from another device held back.} other{{count} changes from other devices held back.}}'**
+  String syncHealthHeldBack(int count);
+
+  /// No description provided for @syncHealthReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} replaced note version kept.} other{{count} replaced note versions kept.}}'**
+  String syncHealthReplaced(int count);
+
+  /// No description provided for @syncHealthDailyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No daily check yet.'**
+  String get syncHealthDailyNone;
+
+  /// No description provided for @syncHealthDailyMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Last daily check: {matched} of {total} devices show the same data.'**
+  String syncHealthDailyMatch(int matched, int total);
+
+  /// No description provided for @syncHealthDailyDiffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Last daily check: {differing} of {total} devices showed different data. That can be a delay; look again after the next sync.'**
+  String syncHealthDailyDiffer(int differing, int total);
+
+  /// No description provided for @syncCompareCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy comparison data'**
+  String get syncCompareCopy;
+
+  /// No description provided for @syncCompareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison data copied.'**
+  String get syncCompareCopied;
+
+  /// No description provided for @syncAttnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a look'**
+  String get syncAttnTitle;
+
+  /// No description provided for @syncAttnNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs your attention.'**
+  String get syncAttnNone;
+
+  /// No description provided for @syncAttnRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} file from another device could not be opened.} other{{count} files from other devices could not be opened.}}'**
+  String syncAttnRejected(int count);
+
+  /// No description provided for @syncAttnRejectedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually the pairing code differs between the devices. Check that every device uses the same code. Nothing was changed or deleted.'**
+  String get syncAttnRejectedWhy;
+
+  /// No description provided for @syncAttnIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} file was still being copied.} other{{count} files were still being copied.}}'**
+  String syncAttnIncomplete(int count);
+
+  /// No description provided for @syncAttnIncompleteWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The tool that syncs the folder had not finished. It is read again at the next sync.'**
+  String get syncAttnIncompleteWhy;
+
+  /// No description provided for @syncAttnHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} file kept for a different version.} other{{count} files kept for a different version.}}'**
+  String syncAttnHeld(int count);
+
+  /// No description provided for @syncAttnHeldWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another device runs a different version of TaskFlow. The changes are kept and applied once both are on the same version.'**
+  String get syncAttnHeldWhy;
+
+  /// No description provided for @syncAttnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {name}'**
+  String syncAttnItem(String kind, String name);
+
+  /// No description provided for @syncKindTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get syncKindTask;
+
+  /// No description provided for @syncKindSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask'**
+  String get syncKindSubtask;
+
+  /// No description provided for @syncKindProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get syncKindProject;
+
+  /// No description provided for @syncKindArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get syncKindArea;
+
+  /// No description provided for @syncKindTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get syncKindTag;
+
+  /// No description provided for @syncKindTaskTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag on a task'**
+  String get syncKindTaskTag;
+
+  /// No description provided for @syncKindRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat rule'**
+  String get syncKindRepeat;
+
+  /// No description provided for @syncKindRepeatException.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat exception'**
+  String get syncKindRepeatException;
+
+  /// No description provided for @syncKindReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get syncKindReminder;
+
+  /// No description provided for @syncKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get syncKindOther;
+
+  /// No description provided for @syncFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'notes'**
+  String get syncFieldNotes;
+
+  /// No description provided for @syncFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'description'**
+  String get syncFieldDescription;
+
+  /// No description provided for @syncFieldOther.
+  ///
+  /// In en, this message translates to:
+  /// **'text'**
+  String get syncFieldOther;
+
+  /// No description provided for @syncConflictBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Two devices changed the {field} at the same time. The later change is shown. This earlier version is kept here so you can copy it back:'**
+  String syncConflictBody(String field);
+
+  /// No description provided for @syncConflictEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'(empty)'**
+  String get syncConflictEmpty;
+
+  /// No description provided for @syncParkedClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by a device whose clock is more than a day ahead. Held back until its clock is corrected.'**
+  String get syncParkedClock;
+
+  /// No description provided for @syncParkedMissingParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the project or task it belongs to. It is applied automatically when that arrives.'**
+  String get syncParkedMissingParent;
+
+  /// No description provided for @syncParkedAwaitingSurvivor.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be merged with a duplicate. It is applied automatically.'**
+  String get syncParkedAwaitingSurvivor;
+
+  /// No description provided for @syncParkedQuarantine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by a device that was away for a long time. Held back so deleted items cannot come back.'**
+  String get syncParkedQuarantine;
+
+  /// No description provided for @syncParkedConstraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be applied because it clashes with something on this device, for example the same name. It is kept and nothing was deleted.'**
+  String get syncParkedConstraint;
+
+  /// No description provided for @syncOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off sync'**
+  String get syncOffTitle;
+
+  /// No description provided for @syncOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops syncing on this device and forgets the pairing code. Your data stays here. Other devices keep waiting for this one for up to 83 days; use Forget on them to stop that.'**
+  String get syncOffBody;
+
+  /// No description provided for @syncOffButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off sync on this device'**
+  String get syncOffButton;
+
+  /// No description provided for @syncOffConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off sync?'**
+  String get syncOffConfirmTitle;
+
+  /// No description provided for @syncOffConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This device stops syncing and forgets the pairing code. To sync again you will enter the code again.'**
+  String get syncOffConfirmBody;
+
+  /// No description provided for @syncOffConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get syncOffConfirm;
 }
 
 class _AppLocalizationsDelegate

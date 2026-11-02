@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../di/sync_providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
 import 'data_backup/backup_controller.dart';
@@ -26,6 +27,7 @@ class SettingsScreen extends ConsumerWidget {
     // A failed automatic backup surfaces here, quietly, as a second line on the
     // Data and backup row. Loading and errors show nothing.
     final failed = ref.watch(backupStatusProvider).asData?.value.lastFailure;
+    final syncOn = ref.watch(syncSettingsProvider).value?.isSetUp ?? false;
     return ListView(
       key: const ValueKey(TfDestination.settings),
       padding: const EdgeInsets.all(TfSpacing.s6),
@@ -60,6 +62,16 @@ class SettingsScreen extends ConsumerWidget {
           body: l10n.notifsRowRemindersBody,
           onTap: () => context.go(
             '${destinationPath(TfDestination.settings)}/$remindersPath',
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s6),
+        Text(l10n.syncSectionTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: TfSpacing.s2),
+        _NavRow(
+          title: l10n.syncRowTitle,
+          body: syncOn ? l10n.syncRowBodyOn : l10n.syncRowBodyOff,
+          onTap: () => context.go(
+            '${destinationPath(TfDestination.settings)}/$syncPath',
           ),
         ),
         const SizedBox(height: TfSpacing.s6),

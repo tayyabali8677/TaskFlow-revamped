@@ -4623,4 +4623,513 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paletteSettingBackupHint => 'Back up, restore and import';
+
+  @override
+  String get syncSectionTitle => 'Sync';
+
+  @override
+  String get syncRowTitle => 'Sync between devices';
+
+  @override
+  String get syncRowBodyOff =>
+      'Keep your tasks the same on your PC and your phone';
+
+  @override
+  String get syncRowBodyOn => 'On';
+
+  @override
+  String get syncBack => 'Back to settings';
+
+  @override
+  String get syncTitle => 'Sync';
+
+  @override
+  String get syncLoadFailed => 'The sync settings could not be loaded.';
+
+  @override
+  String get syncSetupIntro =>
+      'Sync keeps your tasks the same on all your devices, without any account or server. Your data goes only between your own devices and is encrypted with a pairing code that only you hold.';
+
+  @override
+  String get syncSetupNameLabel => 'Name of this device';
+
+  @override
+  String get syncSetupNameHint => 'For example Desk PC';
+
+  @override
+  String get syncSetupHowTitle => 'How should your devices connect?';
+
+  @override
+  String get syncSetupLanTitle => 'Same Wi-Fi';
+
+  @override
+  String get syncSetupLanBody =>
+      'Devices on the same network find each other. Both need to be open in TaskFlow to sync.';
+
+  @override
+  String get syncSetupFolderTitle => 'Shared folder';
+
+  @override
+  String get syncSetupFolderBody =>
+      'Use a folder that another tool keeps identical on your PCs, such as Syncthing or OneDrive.';
+
+  @override
+  String get syncSetupFolderAndroid =>
+      'Not available on Android. Use Same Wi-Fi on your phone.';
+
+  @override
+  String get syncSetupFolderPick => 'Choose folder';
+
+  @override
+  String get syncSetupFolderDialog => 'Choose the shared sync folder';
+
+  @override
+  String get syncSetupFolderNone => 'No folder chosen yet.';
+
+  @override
+  String syncSetupFolderPicked(String path) {
+    return 'Folder: $path';
+  }
+
+  @override
+  String get syncSetupCodeTitle => 'Pairing code';
+
+  @override
+  String get syncSetupNewTitle => 'Start a new group';
+
+  @override
+  String get syncSetupNewBody =>
+      'This is the first device. It makes a code that you enter on the others.';
+
+  @override
+  String get syncSetupJoinTitle => 'Join with a code';
+
+  @override
+  String get syncSetupJoinBody =>
+      'Another device already shows a code. Enter it here.';
+
+  @override
+  String get syncSetupWarnCode =>
+      'Keep this code private. Anyone who has it can read your synced data. You can show it again later in Sync.';
+
+  @override
+  String get syncSetupCodeLabel => 'Code from your other device';
+
+  @override
+  String get syncSetupCodeHint => 'Letters and digits, for example 0G4W2-...';
+
+  @override
+  String get syncSetupNeedFolder => 'Choose a folder first.';
+
+  @override
+  String get syncSetupNeedCode =>
+      'Enter the code from your other device first.';
+
+  @override
+  String get syncSetupGo => 'Turn on sync';
+
+  @override
+  String get syncCodeInvalid =>
+      'That code is not valid. It has 26 letters and digits; dashes and spaces do not matter.';
+
+  @override
+  String get syncCodeCopy => 'Copy';
+
+  @override
+  String get syncCodePaste => 'Paste';
+
+  @override
+  String get syncCodeCopied => 'Code copied.';
+
+  @override
+  String get syncStatusIdle => 'Ready to sync.';
+
+  @override
+  String get syncStatusRunning => 'Syncing...';
+
+  @override
+  String get syncStatusUpToDate => 'Up to date.';
+
+  @override
+  String get syncStatusPartial => 'Synced, but some devices did not answer';
+
+  @override
+  String syncStatusPartialBody(String devices) {
+    return 'Not answering: $devices. They will be tried again.';
+  }
+
+  @override
+  String get syncStatusUnreachable => 'Cannot reach your other devices';
+
+  @override
+  String get syncStatusUnreachableLan =>
+      'Make sure the other devices are on, open in TaskFlow, and on the same Wi-Fi network. Nothing is lost; changes wait until they can be sent.';
+
+  @override
+  String get syncStatusUnreachableFolder =>
+      'Make sure the folder is available and the tool that syncs it is running. Nothing is lost; changes wait until they can be sent.';
+
+  @override
+  String get syncStatusUpdate => 'Update TaskFlow on this device to sync';
+
+  @override
+  String get syncStatusUpdateBody =>
+      'Another device runs a newer version. Nothing is lost; this device waits until it is updated.';
+
+  @override
+  String get syncStatusCatchingUp => 'Catching up with your other devices';
+
+  @override
+  String get syncStatusCatchingUpBody =>
+      'This device was away for a long time. It is reading a fresh copy before it sends anything, so old deleted items cannot come back.';
+
+  @override
+  String get syncStatusFailed => 'Sync did not work';
+
+  @override
+  String get syncStatusFailedBody =>
+      'Try Sync now again. If it keeps failing, copy the comparison data below and report it.';
+
+  @override
+  String get syncNeverSynced => 'Not synced yet.';
+
+  @override
+  String syncLastSync(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Last synced $dateString at $timeString.';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncNowRunning => 'Sync is already running.';
+
+  @override
+  String get syncClockTitle => 'Clock problem';
+
+  @override
+  String get syncClockBody =>
+      'Changes from a device whose clock is more than a day ahead are held back, so one wrong clock cannot disturb the others. Correct the date and time on that device, then press Sync now. Nothing is lost while it waits.';
+
+  @override
+  String get syncDevicesTitle => 'Devices';
+
+  @override
+  String get syncThisDevice => 'This device';
+
+  @override
+  String get syncNameSave => 'Save name';
+
+  @override
+  String get syncDeviceNone =>
+      'No other device yet. Set up sync on your other device with the same pairing code.';
+
+  @override
+  String syncDeviceSeen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Last seen $dateString at $timeString';
+  }
+
+  @override
+  String get syncDeviceStale =>
+      'Not seen for a long time. Forget it if you no longer use it.';
+
+  @override
+  String get syncDeviceNewer => 'Runs a newer version than this device.';
+
+  @override
+  String get syncDeviceOlder => 'Runs an older version. It needs an update.';
+
+  @override
+  String get syncDeviceForget => 'Forget';
+
+  @override
+  String syncForgetTitle(String name) {
+    return 'Forget $name?';
+  }
+
+  @override
+  String get syncForgetBody =>
+      'Other devices stop waiting for it before they clean up old deletions. If it comes back after a long time it will first catch up from a fresh copy. Nothing on this device is deleted.';
+
+  @override
+  String get syncPlatformWindows => 'Windows PC';
+
+  @override
+  String get syncPlatformAndroid => 'Android phone';
+
+  @override
+  String get syncPlatformOther => 'Device';
+
+  @override
+  String get syncNearbyTitle => 'Found on this network';
+
+  @override
+  String get syncNearbyNone =>
+      'No device found yet. Open TaskFlow on the other device and wait a few seconds.';
+
+  @override
+  String get syncAddressTitle => 'Add a device by address';
+
+  @override
+  String get syncAddressBody =>
+      'Some Wi-Fi networks stop devices from finding each other. Type the address shown on the other device.';
+
+  @override
+  String syncMyAddresses(String addresses) {
+    return 'This device can be reached at: $addresses';
+  }
+
+  @override
+  String get syncAddressLabel => 'Address';
+
+  @override
+  String get syncAddressHint => '192.168.1.20:47601';
+
+  @override
+  String get syncAddressAdd => 'Add';
+
+  @override
+  String get syncAddressRemove => 'Remove';
+
+  @override
+  String get syncAddressInvalid =>
+      'That is not an address like 192.168.1.20:47601.';
+
+  @override
+  String get syncCodeTitle => 'Pairing code';
+
+  @override
+  String get syncCodeBody =>
+      'Enter this code on your other devices. Anyone who has it can read your synced data.';
+
+  @override
+  String get syncCodeHidden => '*****-*****-*****-*****-*****-*';
+
+  @override
+  String get syncCodeShow => 'Show';
+
+  @override
+  String get syncCodeHide => 'Hide';
+
+  @override
+  String get syncHealthTitle => 'Health';
+
+  @override
+  String get syncHealthNothingWaiting => 'Nothing waiting to be sent.';
+
+  @override
+  String syncHealthWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting to be sent.',
+      one: '$count change waiting to be sent.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncHealthDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deleted items kept for safety.',
+      one: '$count deleted item kept for safety.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncHealthHeldBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes from other devices held back.',
+      one: '$count change from another device held back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncHealthReplaced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count replaced note versions kept.',
+      one: '$count replaced note version kept.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncHealthDailyNone => 'No daily check yet.';
+
+  @override
+  String syncHealthDailyMatch(int matched, int total) {
+    return 'Last daily check: $matched of $total devices show the same data.';
+  }
+
+  @override
+  String syncHealthDailyDiffer(int differing, int total) {
+    return 'Last daily check: $differing of $total devices showed different data. That can be a delay; look again after the next sync.';
+  }
+
+  @override
+  String get syncCompareCopy => 'Copy comparison data';
+
+  @override
+  String get syncCompareCopied => 'Comparison data copied.';
+
+  @override
+  String get syncAttnTitle => 'Needs a look';
+
+  @override
+  String get syncAttnNone => 'Nothing needs your attention.';
+
+  @override
+  String syncAttnRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files from other devices could not be opened.',
+      one: '$count file from another device could not be opened.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncAttnRejectedWhy =>
+      'Usually the pairing code differs between the devices. Check that every device uses the same code. Nothing was changed or deleted.';
+
+  @override
+  String syncAttnIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files were still being copied.',
+      one: '$count file was still being copied.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncAttnIncompleteWhy =>
+      'The tool that syncs the folder had not finished. It is read again at the next sync.';
+
+  @override
+  String syncAttnHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files kept for a different version.',
+      one: '$count file kept for a different version.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncAttnHeldWhy =>
+      'Another device runs a different version of TaskFlow. The changes are kept and applied once both are on the same version.';
+
+  @override
+  String syncAttnItem(String kind, String name) {
+    return '$kind: $name';
+  }
+
+  @override
+  String get syncKindTask => 'Task';
+
+  @override
+  String get syncKindSubtask => 'Subtask';
+
+  @override
+  String get syncKindProject => 'Project';
+
+  @override
+  String get syncKindArea => 'Area';
+
+  @override
+  String get syncKindTag => 'Tag';
+
+  @override
+  String get syncKindTaskTag => 'Tag on a task';
+
+  @override
+  String get syncKindRepeat => 'Repeat rule';
+
+  @override
+  String get syncKindRepeatException => 'Repeat exception';
+
+  @override
+  String get syncKindReminder => 'Reminder';
+
+  @override
+  String get syncKindOther => 'Item';
+
+  @override
+  String get syncFieldNotes => 'notes';
+
+  @override
+  String get syncFieldDescription => 'description';
+
+  @override
+  String get syncFieldOther => 'text';
+
+  @override
+  String syncConflictBody(String field) {
+    return 'Two devices changed the $field at the same time. The later change is shown. This earlier version is kept here so you can copy it back:';
+  }
+
+  @override
+  String get syncConflictEmpty => '(empty)';
+
+  @override
+  String get syncParkedClock =>
+      'Sent by a device whose clock is more than a day ahead. Held back until its clock is corrected.';
+
+  @override
+  String get syncParkedMissingParent =>
+      'Waiting for the project or task it belongs to. It is applied automatically when that arrives.';
+
+  @override
+  String get syncParkedAwaitingSurvivor =>
+      'Waiting to be merged with a duplicate. It is applied automatically.';
+
+  @override
+  String get syncParkedQuarantine =>
+      'Sent by a device that was away for a long time. Held back so deleted items cannot come back.';
+
+  @override
+  String get syncParkedConstraint =>
+      'Could not be applied because it clashes with something on this device, for example the same name. It is kept and nothing was deleted.';
+
+  @override
+  String get syncOffTitle => 'Turn off sync';
+
+  @override
+  String get syncOffBody =>
+      'Stops syncing on this device and forgets the pairing code. Your data stays here. Other devices keep waiting for this one for up to 83 days; use Forget on them to stop that.';
+
+  @override
+  String get syncOffButton => 'Turn off sync on this device';
+
+  @override
+  String get syncOffConfirmTitle => 'Turn off sync?';
+
+  @override
+  String get syncOffConfirmBody =>
+      'This device stops syncing and forgets the pairing code. To sync again you will enter the code again.';
+
+  @override
+  String get syncOffConfirm => 'Turn off';
 }

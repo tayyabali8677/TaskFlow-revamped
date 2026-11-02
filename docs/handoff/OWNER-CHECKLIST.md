@@ -384,3 +384,44 @@ Android first-time permission (known gap: the real app does not ask yet): open S
 - Android notification and battery system pages cannot be opened by the app; it shows manual steps instead.
 - The hidden entry to the Notification check (long-press on Version) has no keyboard route.
 - Start the 14-day clock only after A to D pass, and list what you miss in the Tasks area.
+
+## P2 sync on real devices (P2-T16, P2-T18)
+
+Nothing here could run in the headless container. The full script, with the scripted conflict scenarios and the 7-day soak table, is `docs/runbooks/p2-sync-proof.md`. Do these in order; each box is a thing that only hardware shows.
+
+Devices: **A** and **B** are the two Windows PCs, **C** is the phone. Same build (MSIX and APK of the same commit) on all three.
+
+### G. Pairing and transports
+
+1. Windows A: install the MSIX, open Settings, **Sync between devices**. Choose **Same Wi-Fi**, **Start a new group**, press **Turn on sync**. Windows asks about the firewall: allow **Private networks**.
+   - [ ] The firewall prompt appeared once and the screen shows "Ready to sync". If no prompt appeared and B/C cannot connect later, open Windows Security, Firewall, Allow an app, and tick TaskFlow for Private. Result: `______`
+2. Windows A: **Show** the pairing code, **Copy** it. Result: `______`
+3. Windows B: Settings, Sync, **Same Wi-Fi**, **Join with a code**, **Paste** (or type) the code, **Turn on sync**.
+   - [ ] Within a minute B lists A under Devices (found by the network beacon). Result: `______`
+4. Android C: install the APK, Settings, Sync. **Shared folder** must be greyed out with the explanation. Choose **Same Wi-Fi**, **Join with a code**, type or paste the code, **Turn on sync**.
+   - [ ] C lists A and B, or you had to use **Add a device by address** (write down which: some routers block device-to-device broadcast, and Android needs a multicast lock that this build does not take). Result: `______`
+5. Make a task on A, press **Sync now** on A, then on B and C.
+   - [ ] It appears on both within 10 seconds of their Sync now. Result: `______`
+6. Wrong code: on a spare install (or after Turn off on C) join with a code that differs by one character.
+   - [ ] It shows no devices and A's Needs a look stays empty (A rejects the requests; nothing is stored). Result: `______`
+7. Folder transport, Windows only: on A and B choose **Shared folder** instead, pick the folder that Syncthing/OneDrive shares between them, same code.
+   - [ ] A task made on A reaches B after the folder tool has copied the files and B presses Sync now. Open the folder: the files are unreadable (no task titles visible in a text editor). Result: `______`
+8. Turn Wi-Fi off on C, make a task on C, turn Wi-Fi on, wait 3 seconds after the last edit with the app open.
+   - [ ] It syncs by itself (3-second wait after a write; also on returning to the app and every 5 minutes). The status line says what happened. Result: `______`
+9. Clock: set C's clock two days ahead, edit a task on C, press Sync now on A.
+   - [ ] A shows **Clock problem** and the change is under Needs a look, not applied. Fix C's clock and Sync now on A: it applies. Result: `______`
+10. **Forget** B on A, then **Turn off sync on this device** on B.
+    - [ ] Both ask first. B returns to the set-up screen and keeps its tasks. Result: `______`
+11. Largest font size on the phone: Sync screen reachable, nothing cut off, every button usable. Result: `______`
+
+### H. Scripted conflict test and soak (exit criteria E6, E7)
+
+- [ ] Run the four scenarios in `docs/runbooks/p2-sync-proof.md` section 2 (`dart run bin/conflict_script.dart steps` in `packages/tf_sync` prints the same list). After each, **Copy comparison data** on all three and run `verify`. Result: `______`
+- [ ] Seven days of normal use on all three devices, one comparison line per day (section 3 of the runbook). Result: `______`
+
+### I. Known limits of this build (not bugs to report)
+
+- Sync runs only while the app is open (start, return to the app, 3 seconds after a write, every 5 minutes). Nothing syncs while the app is closed.
+- The phone cannot use the shared-folder transport.
+- Discovery uses a network broadcast; on Android it may not receive beacons. The typed address always works.
+- The pairing code is stored on each device in the app's private database (not in backups, not synced). Anyone who can read that database or the code can read the synced data.
