@@ -11,9 +11,15 @@ import 'sync/sync_trigger_installer.dart';
 import 'tables/converters.dart';
 import 'tables/sync_tables.dart';
 import 'tables/tables.dart';
+import 'tables/tables_p4.dart';
 
 part 'database.g.dart';
 
+/// Schema v6: v5 plus the P4 tables (habit challenges, routine, wellness,
+/// goals with key results and links, milestones, rituals, weekly reviews), four
+/// new `habits` columns, `tasks.milestone_id`, and sync enabled for `habits`,
+/// `habit_completions` and `habit_skips`.
+///
 /// Schema v5: v4 (v3 (v2, which is v1 plus the local-only import ledger, plus
 /// the P1 task fields, project status, `legacy_json`, reminders and their
 /// local-only OS registrations) plus the seven local-only sync tables, the
@@ -57,13 +63,26 @@ part 'database.g.dart';
     FocusSessions,
     EnergyZones,
     FocusTimerStates,
+    HabitChallenges,
+    RoutineItems,
+    RoutineLogs,
+    MoodLogs,
+    SleepLogs,
+    GratitudeEntries,
+    WellnessDays,
+    Goals,
+    KeyResults,
+    GoalLinks,
+    Milestones,
+    RitualLogs,
+    WeeklyReviews,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -104,6 +123,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
             }
             if (from < 5 && to >= 5) {
               await _migrateV4ToV5(m);
+            }
+            if (from < 6 && to >= 6) {
+              await _migrateV5ToV6(m);
             }
           });
         },
@@ -244,7 +266,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     await seedSyncApplyState();
 
     await _rewriteMembershipIds();
-    await rebuildSyncCapture();
+    // Frozen at the tables that synced in v4. `habits` and its history exist
+    // by now but are enabled by v6, whose step backfills them.
+    await rebuildSyncCapture(only: _v4SyncTables);
   }
 
   /// v5. Append-only: never edit once released.
@@ -279,6 +303,80 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
       'INSERT OR IGNORE INTO sync_field_clock '
       '(entity_table, row_id, column_name, hlc, prev_hlc) '
       "SELECT 'tasks', id, 'scheduled_start_minute', hlc, NULL FROM tasks",
+    );
+  }
+
+  /// v6. Append-only: never edit once released.
+  ///
+  /// 1. Four new `habits` columns and `tasks.milestone_id` (all nullable or
+  ///    constant-default, so nothing is rewritten).
+  /// 2. The thirteen P4 tables, all new, so `createTable` (today's definition)
+  ///    is correct here; a later change to one needs its own step with frozen
+  ///    DDL. Their generic and partial-unique indexes follow.
+  /// 3. Sync is enabled for `habits`, `habit_completions` and `habit_skips`,
+  ///    which have existed since v1 but had no field clocks or outbox rows:
+  ///    a clock (= the row's `hlc`) for every tracked column of every row, and
+  ///    one outbox entry per row, which is the initial sync payload. Written
+  ///    to the sync tables directly, with `NOT EXISTS` / `OR IGNORE`, so a
+  ///    walk from v3 (whose v4 step already built clocks for these tables)
+  ///    neither duplicates nor overwrites.
+  /// 4. A field clock for the new `tasks` column of every task (queued
+  ///    nothing: the column is null everywhere, which is what a v5 peer's row
+  ///    means).
+  ///
+  /// The triggers for the newly enabled tables, and the rebuilt ones for
+  /// `tasks`, are installed by `beforeOpen` after this returns, so none of the
+  /// statements above is captured twice.
+  Future<void> _migrateV5ToV6(Migrator m) async {
+    await m.addColumn(habits, habits.description);
+    await m.addColumn(habits, habits.reminderTime);
+    await m.addColumn(habits, habits.position);
+    await m.addColumn(habits, habits.stackAfterHabitId);
+
+    await m.addColumn(tasks, tasks.milestoneId);
+    await m.createTable(milestones);
+    for (final table in <TableInfo<Table, dynamic>>[
+      habitChallenges,
+      routineItems,
+      routineLogs,
+      moodLogs,
+      sleepLogs,
+      gratitudeEntries,
+      wellnessDays,
+      goals,
+      keyResults,
+      goalLinks,
+      ritualLogs,
+      weeklyReviews,
+    ]) {
+      await m.createTable(table);
+    }
+    for (final statement in [
+      for (final t in _v6NewTables) ..._indexStatementsFor(t),
+      ..._v6IndexStatements,
+    ]) {
+      await customStatement(statement);
+    }
+
+    for (final t in const ['habits', 'habit_completions', 'habit_skips']) {
+      for (final c in await trackedColumns(t)) {
+        await customStatement(
+          'INSERT OR IGNORE INTO sync_field_clock '
+          '(entity_table, row_id, column_name, hlc, prev_hlc) '
+          "SELECT '$t', id, '$c', hlc, NULL FROM \"$t\"",
+        );
+      }
+      await customStatement(
+        'INSERT INTO sync_outbox (entity_table, row_id) '
+        "SELECT '$t', id FROM \"$t\" WHERE NOT EXISTS (SELECT 1 FROM "
+        "sync_outbox o WHERE o.entity_table = '$t' AND o.row_id = \"$t\".id) "
+        'ORDER BY id',
+      );
+    }
+    await customStatement(
+      'INSERT OR IGNORE INTO sync_field_clock '
+      '(entity_table, row_id, column_name, hlc, prev_hlc) '
+      "SELECT 'tasks', id, 'milestone_id', hlc, NULL FROM tasks",
     );
   }
 
@@ -342,6 +440,7 @@ final List<String> _indexStatements = [
   ..._importLedgerIndexStatements,
   ..._v3IndexStatements,
   ..._v5IndexStatements,
+  ..._v6IndexStatements,
   for (final edge in dependencyGraph)
     'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
         'ON ${edge.child} (${edge.childColumn})',
@@ -464,6 +563,77 @@ const List<String> _v5IndexStatements = [
       'ON focus_sessions (local_date) WHERE deleted_at IS NULL',
   'CREATE INDEX IF NOT EXISTS idx_focus_sessions_task_id '
       'ON focus_sessions (task_id) WHERE deleted_at IS NULL',
+];
+
+/// The tables that took part in sync in schema v4 (what `_migrateV3ToV4`
+/// backfills). Never edit.
+const Set<String> _v4SyncTables = {
+  'areas',
+  'projects',
+  'tasks',
+  'subtasks',
+  'tags',
+  'task_tags',
+  'recurrence_rules',
+  'recurrence_overrides',
+  'reminders',
+};
+
+/// The tables v6 creates (their generic indexes come from the registry).
+const List<String> _v6NewTables = [
+  'habit_challenges',
+  'routine_items',
+  'routine_logs',
+  'mood_logs',
+  'sleep_logs',
+  'gratitude_entries',
+  'wellness_days',
+  'goals',
+  'key_results',
+  'goal_links',
+  'milestones',
+  'ritual_logs',
+  'weekly_reviews',
+];
+
+/// Schema v6 indexes that are not derived from the registry. Shared by
+/// `onCreate` and the v5 -> v6 upgrade.
+///
+/// The unique ones are the natural keys among LIVE rows (partial, so a
+/// tombstone never blocks a key that is free again). The ids are derived from
+/// the same keys, so two devices that write the same fact write the same row
+/// and these never collide across devices.
+const List<String> _v6IndexStatements = [
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_routine_logs_item_date '
+      'ON routine_logs (item_id, date) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_mood_logs_date '
+      'ON mood_logs (date) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_sleep_logs_date '
+      'ON sleep_logs (date) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_wellness_days_date '
+      'ON wellness_days (date) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_gratitude_entries_slot '
+      'ON gratitude_entries (date, position) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_ritual_logs_kind_date '
+      'ON ritual_logs (kind, date) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_weekly_reviews_week '
+      'ON weekly_reviews (week_start) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_goal_links_target '
+      'ON goal_links (goal_id, target_type, target_id) WHERE deleted_at IS NULL',
+  // List queries: a day's routine, a quarter's goals, "what serves this
+  // target", a project's milestones by date.
+  'CREATE INDEX IF NOT EXISTS idx_routine_logs_date '
+      'ON routine_logs (date) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_goals_quarter '
+      'ON goals (quarter) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_goal_links_target '
+      'ON goal_links (target_type, target_id) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_milestones_due_date '
+      'ON milestones (due_date) WHERE deleted_at IS NULL',
+  // The tasks of a milestone (a soft reference, so not derived from an edge).
+  'CREATE INDEX IF NOT EXISTS idx_tasks_milestone_id '
+      'ON tasks (milestone_id) WHERE deleted_at IS NULL '
+      'AND milestone_id IS NOT NULL',
 ];
 
 /// `import_records` exactly as schema v2 defined it. Never edit.

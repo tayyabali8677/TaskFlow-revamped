@@ -152,6 +152,110 @@ final class RealRows implements ContractRows {
         'position': position,
       });
 
+  // ── Schema v6 (P4) ──────────────────────────────────────────────────────
+
+  RowState habit(String id, String at, {String name = 'Read'}) =>
+      _row('habits', id, at, {
+        'name': name,
+        'colour': null,
+        'icon': null,
+        'schedule_days': '1234567',
+        'start_date': '2026-01-01',
+        'shields_available': 0,
+        'archived': 0,
+        'description': 'd',
+        'reminder_time': null,
+        'position': 0,
+        'stack_after_habit_id': null,
+      });
+
+  /// The completion of [habitId] on [date], under its deterministic id.
+  RowState completion(
+    String habitId,
+    String date,
+    String at, {
+    int recordedAt = 1000,
+    String dev = devA,
+  }) =>
+      _row(
+        'habit_completions',
+        habitCompletionId(habitId, LocalDate.parse(date)).toString(),
+        at,
+        {'habit_id': habitId, 'date': date, 'recorded_at': recordedAt},
+        dev: dev,
+      );
+
+  RowState mood(
+    String date,
+    String at, {
+    int level = 3,
+    String? note,
+    String? id,
+    String dev = devA,
+  }) =>
+      _row(
+        'mood_logs',
+        id ?? moodLogId(LocalDate.parse(date)).toString(),
+        at,
+        {'date': date, 'level': level, 'note': note},
+        dev: dev,
+      );
+
+  RowState goal(String id, String at, {String quarter = '2026-Q4'}) =>
+      _row('goals', id, at, {
+        'title': 'Ship',
+        'description': null,
+        'quarter': quarter,
+        'icon': null,
+        'colour': null,
+        'status': 'active',
+        'position': 0,
+      });
+
+  RowState keyResult(String id, String goalId, String at) =>
+      _row('key_results', id, at, {
+        'goal_id': goalId,
+        'title': 'Users',
+        'current_value': 2.0,
+        'target_value': 10.0,
+        'unit': null,
+        'position': 0,
+      });
+
+  RowState milestone(String id, String projectId, String at) =>
+      _row('milestones', id, at, {
+        'project_id': projectId,
+        'name': 'Beta',
+        'description': null,
+        'due_date': null,
+        'status': 'upcoming',
+        'position': 0,
+      });
+
+  RowState ritual(String kind, String date, String at, {String? intention}) =>
+      _row(
+        'ritual_logs',
+        ritualLogId(kind, LocalDate.parse(date)),
+        at,
+        {
+          'kind': kind,
+          'date': date,
+          'intention': intention,
+          'reflection': null,
+          'wins': null,
+          'task_ids_json': null,
+          'step': 0,
+          'completed_at': null,
+        },
+      );
+
+  RowState goalLink(String goalId, String targetId, String at) => _row(
+        'goal_links',
+        goalLinkId(goalId, 'task', targetId),
+        at,
+        {'goal_id': goalId, 'target_type': 'task', 'target_id': targetId},
+      );
+
   RowState rule(String id, String taskId, String at) =>
       _row('recurrence_rules', id, at, {
         'task_id': taskId,

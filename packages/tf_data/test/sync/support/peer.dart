@@ -62,6 +62,24 @@ final class Peer {
           db,
           context,
           TombstoneService(db, context),
+        ),
+        habits = HabitRepository(db, context, TombstoneService(db, context)),
+        routine = RoutineRepository(db, context, TombstoneService(db, context)),
+        mood = MoodRepository(db, context, TombstoneService(db, context)),
+        sleep = SleepRepository(db, context, TombstoneService(db, context)),
+        gratitude =
+            GratitudeRepository(db, context, TombstoneService(db, context)),
+        wellnessDays =
+            WellnessDayRepository(db, context, TombstoneService(db, context)),
+        goals = GoalRepository(db, context, TombstoneService(db, context)),
+        milestones =
+            MilestoneRepository(db, context, TombstoneService(db, context)),
+        rituals = RitualRepository(db, context, TombstoneService(db, context)),
+        reviews = WeeklyReviewRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+          TaskRepository(db, context, TombstoneService(db, context)),
         );
 
   static Future<Peer> open({
@@ -132,6 +150,16 @@ final class Peer {
   final SchedulingRepository scheduling;
   final FocusSessionRepository focusSessions;
   final EnergyZoneRepository energyZones;
+  final HabitRepository habits;
+  final RoutineRepository routine;
+  final MoodRepository mood;
+  final SleepRepository sleep;
+  final GratitudeRepository gratitude;
+  final WellnessDayRepository wellnessDays;
+  final GoalRepository goals;
+  final MilestoneRepository milestones;
+  final RitualRepository rituals;
+  final WeeklyReviewRepository reviews;
 
   String get id => service.deviceId;
 

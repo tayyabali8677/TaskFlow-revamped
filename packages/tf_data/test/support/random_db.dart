@@ -74,6 +74,8 @@ Future<void> fillRandomly(
         } else if (createSql.contains('"$name" IN (0, 1)')) {
           // A drift bool column: INTEGER with a CHECK for 0 or 1.
           values[name] = rnd.nextInt(2);
+        } else if (_constrained['$table.$name'] != null) {
+          values[name] = _constrained['$table.$name']!(rnd, counter);
         } else if (name == 'due_time_minute' ||
             name == 'scheduled_start_minute') {
           values[name] = rnd.nextInt(1440);
@@ -136,3 +138,38 @@ Future<void> fillRandomly(
     }
   }
 }
+
+String _hhmm(Random r) => '${r.nextInt(24).toString().padLeft(2, '0')}:'
+    '${r.nextInt(60).toString().padLeft(2, '0')}';
+
+/// Columns whose CHECK needs a value of a specific shape (schema v6). Dates
+/// are made unique per row so the natural-key indexes accept most of them.
+final Map<String, Object? Function(Random, int)> _constrained = {
+  'mood_logs.level': (r, _) => 1 + r.nextInt(5),
+  'sleep_logs.bedtime': (r, _) => _hhmm(r),
+  'sleep_logs.wake_time': (r, _) => _hhmm(r),
+  'sleep_logs.quality': (r, _) => r.nextBool() ? null : 1 + r.nextInt(5),
+  'routine_items.kind': (r, _) => r.nextBool() ? 'check' : 'counter',
+  'routine_items.target': (r, _) => 1 + r.nextInt(9),
+  'routine_logs.value': (r, _) => r.nextInt(20),
+  'wellness_days.water_count': (r, _) => r.nextInt(12),
+  'wellness_days.steps': (r, _) => r.nextInt(20000),
+  'gratitude_entries.position': (r, _) => r.nextInt(3),
+  'goals.quarter': (r, _) => '2026-Q${1 + r.nextInt(4)}',
+  'goals.status': (r, _) =>
+      const ['active', 'achieved', 'abandoned'][r.nextInt(3)],
+  'key_results.current_value': (r, _) => r.nextDouble() * 100,
+  'key_results.target_value': (r, _) => 1 + r.nextDouble() * 100,
+  'goal_links.target_type': (r, _) =>
+      const ['task', 'habit', 'project'][r.nextInt(3)],
+  'milestones.status': (r, _) =>
+      const ['upcoming', 'in_progress', 'completed', 'missed'][r.nextInt(4)],
+  'habit_challenges.target_days': (r, _) => 1 + r.nextInt(30),
+  'habit_challenges.start_date': (r, _) => '2026-01-01',
+  'habit_challenges.end_date': (r, _) => '2026-02-01',
+  'habit_challenges.status': (r, _) =>
+      const ['active', 'completed', 'failed', 'abandoned'][r.nextInt(4)],
+  'ritual_logs.kind': (r, _) => r.nextBool() ? 'morning' : 'evening',
+  'ritual_logs.step': (r, _) => r.nextInt(5),
+  'weekly_reviews.step': (r, _) => r.nextInt(5),
+};

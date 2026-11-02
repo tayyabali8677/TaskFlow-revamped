@@ -286,16 +286,16 @@ void main() {
     });
 
     test('rows of tables that do not sync are not guarded', () async {
-      final id = await fixture.insert('habits', {
-        'name': 'Read',
-        'schedule_days': '1234567',
-        'start_date': '2026-01-01',
-        'shields_available': 0,
-        'archived': 0,
+      // Finance syncs in a later phase.
+      final id = await fixture.insert('accounts', {
+        'name': 'Cash',
+        'kind': 'cash',
+        'currency': 'PKR',
+        'opening_balance_minor': 0,
       });
       await db.customStatement(
-          "UPDATE habits SET name = 'Write' WHERE id = ?", [id]);
-      expect(await clocks('habits', id), isEmpty);
+          "UPDATE accounts SET name = 'Wallet' WHERE id = ?", [id]);
+      expect(await clocks('accounts', id), isEmpty);
     });
   });
 
@@ -391,7 +391,8 @@ void main() {
       }
     });
 
-    test('the enabled set is the task domain plus time, all replicating', () {
+    test('the enabled set is tasks, time and P4 life tables, all replicating',
+        () {
       expect(
         {for (final s in syncEnabledTables) s.name},
         {
@@ -407,6 +408,23 @@ void main() {
           // Schema v5 (P3).
           'focus_sessions',
           'energy_zones',
+          // Schema v6 (P4).
+          'habits',
+          'habit_completions',
+          'habit_skips',
+          'habit_challenges',
+          'routine_items',
+          'routine_logs',
+          'mood_logs',
+          'sleep_logs',
+          'wellness_days',
+          'gratitude_entries',
+          'goals',
+          'key_results',
+          'goal_links',
+          'milestones',
+          'ritual_logs',
+          'weekly_reviews',
         },
       );
       for (final s in syncEnabledTables) {

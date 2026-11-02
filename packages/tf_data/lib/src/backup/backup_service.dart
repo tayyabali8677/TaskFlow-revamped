@@ -150,6 +150,38 @@ final Map<int, BackupTableMigration> backupMigrations = {
     tables.putIfAbsent('focus_sessions', () => []);
     tables.putIfAbsent('energy_zones', () => []);
   },
+  // v5 -> v6 (P4): the four new `habits` columns take the defaults the SQL
+  // migration gives existing rows, `tasks.milestone_id` is null, and the
+  // thirteen P4 tables are empty. Keep in step with
+  // `TaskFlowDatabase._migrateV5ToV6`.
+  5: (tables) {
+    for (final row in tables['habits'] ?? const <Map<String, Object?>>[]) {
+      row.putIfAbsent('description', () => null);
+      row.putIfAbsent('reminder_time', () => null);
+      row.putIfAbsent('position', () => 0);
+      row.putIfAbsent('stack_after_habit_id', () => null);
+    }
+    for (final row in tables['tasks'] ?? const <Map<String, Object?>>[]) {
+      row.putIfAbsent('milestone_id', () => null);
+    }
+    for (final t in const [
+      'habit_challenges',
+      'routine_items',
+      'routine_logs',
+      'mood_logs',
+      'sleep_logs',
+      'gratitude_entries',
+      'wellness_days',
+      'goals',
+      'key_results',
+      'goal_links',
+      'milestones',
+      'ritual_logs',
+      'weekly_reviews',
+    ]) {
+      tables.putIfAbsent(t, () => []);
+    }
+  },
 };
 
 /// Upper bound on the decompressed size, so a hostile or damaged file cannot

@@ -425,11 +425,320 @@ final class DriftSimDevice implements SimNode {
         ]);
         return true;
       default:
-        throw ArgumentError('Unknown extension op ${op.kind}');
+        return _life(op);
     }
   }
 
   LocalDate _simDay(int offset) => LocalDate(2026, 1, 1).addDays(offset);
+
+  /// A Monday: the weeks of the sim start here (2026-01-05).
+  LocalDate _simWeek(int n) => LocalDate(2026, 1, 5).addDays(7 * n);
+
+  /// The real id of the live row [sym] names in [table], or null.
+  Future<String?> _liveId(String table, Object? sym) async {
+    final real = _real(sym);
+    return await _live(table, real) ? real : null;
+  }
+
+  /// A repository refusing a value on purpose (a stacking cycle, a task of
+  /// another project) is a person being told no: the op is skipped.
+  Future<bool> _guard(Future<void> Function() body) async {
+    try {
+      await body();
+      return true;
+    } on ArgumentError {
+      return false;
+    }
+  }
+
+  /// The P4 ops: habits, routine, wellness, goals, milestones, rituals and
+  /// weekly reviews. Symbolic ids: `hb` habits, `ri` routine items, `gl`
+  /// goals, `kr` key results, `ms` milestones (the base script owns `a`, `p`,
+  /// `t`, `s` and `g`).
+  Future<bool> _life(ExtOp op) async {
+    final p = op.params;
+    switch (op.kind) {
+      // ── habits ──────────────────────────────────────────────────────────
+      case 'habit-new':
+        final h = await peer.habits.create(
+          name: p['name']! as String,
+          startDate: LocalDate(2026, 1, 1),
+          scheduleDays: (p['days'] as String?) ?? '1234567',
+        );
+        shared.real[p['id']! as String] = h.id;
+        return true;
+      case 'habit-edit':
+        final id = await _liveId('habits', p['habit']);
+        if (id == null) return false;
+        await peer.habits.update(
+          id,
+          name: p.containsKey('name')
+              ? Value(p['name']! as String)
+              : const Value.absent(),
+          description: p.containsKey('desc')
+              ? Value(p['desc'] as String?)
+              : const Value.absent(),
+          reminderTime: p.containsKey('remind')
+              ? Value(p['remind'] as String?)
+              : const Value.absent(),
+        );
+        return true;
+      case 'habit-done':
+      case 'habit-undo':
+      case 'habit-skip':
+      case 'habit-unskip':
+        final id = await _liveId('habits', p['habit']);
+        if (id == null) return false;
+        final day = _simDay(p['day']! as int);
+        switch (op.kind) {
+          case 'habit-done':
+            await peer.habits.complete(id, day);
+            return true;
+          case 'habit-undo':
+            return peer.habits.uncomplete(id, day);
+          case 'habit-skip':
+            await peer.habits.skip(id, day, reason: p['reason'] as String?);
+            return true;
+          default:
+            return peer.habits.unskip(id, day);
+        }
+      case 'habit-stack':
+        final id = await _liveId('habits', p['habit']);
+        final after = await _liveId('habits', p['after']);
+        if (id == null || after == null) return false;
+        return _guard(() => peer.habits.setStack(id, after));
+      case 'habit-challenge':
+        final id = await _liveId('habits', p['habit']);
+        if (id == null) return false;
+        await peer.habits.createChallenge(
+          habitId: id,
+          title: 'c${p['n']}',
+          targetDays: 5 + (p['n']! as int) % 20,
+          startDate: _simDay(p['day']! as int),
+          endDate: _simDay((p['day']! as int) + 30),
+        );
+        return true;
+      case 'habit-del':
+        final id = await _liveId('habits', p['habit']);
+        if (id == null) return false;
+        await peer.habits.delete(id);
+        return true;
+      // ── routine ─────────────────────────────────────────────────────────
+      case 'routine-new':
+        final counter = p['counter'] == true;
+        final i = await peer.routine.createItem(
+          name: p['name']! as String,
+          kind: counter ? 'counter' : 'check',
+          target: counter ? 8 : 1,
+        );
+        shared.real[p['id']! as String] = i.id;
+        return true;
+      case 'routine-set':
+      case 'routine-inc':
+        final id = await _liveId('routine_items', p['item']);
+        if (id == null) return false;
+        final day = _simDay(p['day']! as int);
+        if (op.kind == 'routine-set') {
+          await peer.routine.setValue(id, day, p['value']! as int);
+        } else {
+          await peer.routine.increment(id, day);
+        }
+        return true;
+      case 'routine-del':
+        final id = await _liveId('routine_items', p['item']);
+        if (id == null) return false;
+        await peer.routine.deleteItem(id);
+        return true;
+
+      // ── wellness ────────────────────────────────────────────────────────
+      case 'mood':
+        await peer.mood.log(
+          _simDay(p['day']! as int),
+          p['level']! as int,
+          note: p['note'] as String?,
+        );
+        return true;
+      case 'mood-clear':
+        return peer.mood.clear(_simDay(p['day']! as int));
+      case 'sleep':
+        await peer.sleep.log(
+          _simDay(p['day']! as int),
+          bedtime: p['bed']! as String,
+          wakeTime: p['wake']! as String,
+          quality: p['q'] as int?,
+          notes: p['notes'] as String?,
+        );
+        return true;
+      case 'grat':
+        await peer.gratitude.setEntry(
+          _simDay(p['day']! as int),
+          p['pos']! as int,
+          p['text']! as String,
+        );
+        return true;
+      case 'water':
+        await peer.wellnessDays.setWater(
+          _simDay(p['day']! as int),
+          p['n']! as int,
+        );
+        return true;
+      case 'steps':
+        await peer.wellnessDays.setSteps(
+          _simDay(p['day']! as int),
+          p['n']! as int,
+        );
+        return true;
+
+      // ── goals ───────────────────────────────────────────────────────────
+      case 'goal-new':
+        final g = await peer.goals.create(
+          title: p['title']! as String,
+          quarter: p['quarter']! as String,
+        );
+        shared.real[p['id']! as String] = g.id;
+        return true;
+      case 'goal-edit':
+        final id = await _liveId('goals', p['goal']);
+        if (id == null) return false;
+        await peer.goals.update(
+          id,
+          title: p.containsKey('title')
+              ? Value(p['title']! as String)
+              : const Value.absent(),
+          quarter: p.containsKey('quarter')
+              ? Value(p['quarter']! as String)
+              : const Value.absent(),
+          status: p.containsKey('status')
+              ? Value(p['status']! as String)
+              : const Value.absent(),
+          description: p.containsKey('desc')
+              ? Value(p['desc'] as String?)
+              : const Value.absent(),
+        );
+        return true;
+      case 'kr-new':
+        final goal = await _liveId('goals', p['goal']);
+        if (goal == null) return false;
+        final k = await peer.goals.addKeyResult(
+          goal,
+          title: p['title']! as String,
+          target: (p['target']! as int).toDouble(),
+        );
+        shared.real[p['id']! as String] = k.id;
+        return true;
+      case 'kr-set':
+        final id = await _liveId('key_results', p['kr']);
+        if (id == null) return false;
+        await peer.goals.setProgress(id, (p['value']! as int).toDouble());
+        return true;
+      case 'goal-link':
+      case 'goal-unlink':
+        final goal = await _liveId('goals', p['goal']);
+        if (goal == null) return false;
+        final isHabit = p.containsKey('habit');
+        final target = isHabit
+            ? await _liveId('habits', p['habit'])
+            : await _liveId('tasks', p['task']);
+        if (target == null) return false;
+        final type = isHabit ? 'habit' : 'task';
+        if (op.kind == 'goal-link') {
+          await peer.goals.link(goal, type, target);
+          return true;
+        }
+        return peer.goals.unlink(goal, type, target);
+      case 'goal-del':
+        final id = await _liveId('goals', p['goal']);
+        if (id == null) return false;
+        await peer.goals.delete(id);
+        return true;
+
+      // ── milestones ──────────────────────────────────────────────────────
+      case 'ms-new':
+        final project = await _liveId('projects', p['project']);
+        if (project == null) return false;
+        final m = await peer.milestones.create(
+          projectId: project,
+          name: p['name']! as String,
+        );
+        shared.real[p['id']! as String] = m.id;
+        return true;
+      case 'ms-edit':
+        final id = await _liveId('milestones', p['ms']);
+        if (id == null) return false;
+        await peer.milestones.update(
+          id,
+          name: p.containsKey('name')
+              ? Value(p['name']! as String)
+              : const Value.absent(),
+          dueDate: p.containsKey('due')
+              ? Value(_simDay(p['due']! as int))
+              : const Value.absent(),
+          status: p.containsKey('status')
+              ? Value(p['status']! as String)
+              : const Value.absent(),
+        );
+        return true;
+      case 'ms-link':
+        final ms = await _liveId('milestones', p['ms']);
+        final task = await _liveId('tasks', p['task']);
+        if (ms == null || task == null) return false;
+        return _guard(() => peer.milestones.linkTask(ms, task));
+      case 'ms-unlink':
+        final task = await _liveId('tasks', p['task']);
+        if (task == null) return false;
+        return peer.milestones.unlinkTask(task);
+      case 'ms-del':
+        final id = await _liveId('milestones', p['ms']);
+        if (id == null) return false;
+        await peer.milestones.delete(id);
+        return true;
+
+      // ── rituals and reviews ─────────────────────────────────────────────
+      case 'ritual':
+        final day = _simDay(p['day']! as int);
+        final kind = p['kind']! as String;
+        await peer.rituals.start(kind, day);
+        await peer.rituals.saveDraft(
+          kind,
+          day,
+          intention: p.containsKey('intention')
+              ? Value(p['intention'] as String?)
+              : const Value.absent(),
+          reflection: p.containsKey('reflection')
+              ? Value(p['reflection'] as String?)
+              : const Value.absent(),
+          step: Value(p['step']! as int),
+        );
+        return true;
+      case 'ritual-done':
+        final day = _simDay(p['day']! as int);
+        final kind = p['kind']! as String;
+        if (await peer.rituals.find(kind, day) == null) return false;
+        await peer.rituals.complete(kind, day);
+        return true;
+      case 'ritual-discard':
+        return peer.rituals.discard(
+          p['kind']! as String,
+          _simDay(p['day']! as int),
+        );
+      case 'review':
+        final week = _simWeek(p['week']! as int);
+        await peer.reviews.start(week);
+        await peer.reviews.saveDraft(
+          week,
+          reflection: Value(p['reflection'] as String?),
+          step: Value(p['step']! as int),
+        );
+        return true;
+      case 'review-done':
+        final week = _simWeek(p['week']! as int);
+        if (await peer.reviews.find(week) == null) return false;
+        await peer.reviews.complete(week);
+        return true;
+      default:
+        throw ArgumentError('Unknown extension op ${op.kind}');
+    }
+  }
 
   // --------------------------------------------------------------- record
 

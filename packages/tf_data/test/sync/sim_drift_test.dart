@@ -82,19 +82,341 @@ ExtOp _timeOp(Random t, int devices, int n) {
   });
 }
 
+/// The P4 life ops of one scenario: habits, routine, wellness, goals,
+/// milestones, rituals and reviews. Symbolic ids `hb`, `ri`, `gl`, `kr`, `ms`
+/// are minted here; an op on an id the device does not hold yet (or any more)
+/// is skipped by the device, as with the base script's `t1`..`t12`.
+///
+/// There is deliberately no restore op for habits or goals: restoring a parent
+/// with its children is not a synchronised operation (design D13), so a
+/// random script that did it would diverge by design. The delete is generated;
+/// its local undo is tested in the repository tests.
+final class _LifeGen {
+  _LifeGen(this.r, this.devices);
+
+  final Random r;
+  final int devices;
+  var hb = 0, ri = 0, gl = 0, kr = 0, ms = 0, n = 0;
+
+  /// Which device minted each symbolic id. A person mostly works on the device
+  /// where the thing was made, so most follow-up ops go there; the rest go to
+  /// a random device, which only has the row once a sync has delivered it.
+  final Map<String, int> _maker = {};
+
+  /// What the base script has made so far, so milestone and link ops name rows
+  /// that exist: projects, tasks, and each project's tasks.
+  final List<String> projects = [];
+  final List<String> tasks = [];
+  final Map<String, List<String>> projectTasks = {};
+  final Map<String, String> _msProject = {};
+
+  String _pick(String prefix, int count) =>
+      '$prefix${1 + r.nextInt(count < 1 ? 1 : count)}';
+
+  int _dev(String sym) {
+    final maker = _maker[sym];
+    return maker != null && r.nextInt(100) < 75 ? maker : r.nextInt(devices);
+  }
+
+  /// An op on the row [sym] names, usually on the device that made it.
+  ExtOp _on(String sym, String kind, Map<String, Object?> params) =>
+      ExtOp(_dev(sym), kind, params);
+
+  /// A creation op: remembers the maker.
+  ExtOp _make(String sym, String kind, Map<String, Object?> params) {
+    final d = r.nextInt(devices);
+    _maker[sym] = d;
+    return ExtOp(d, kind, {'id': sym, ...params});
+  }
+
+  ExtOp _makeMilestone() {
+    final withTasks = [
+      for (final p in projects)
+        if ((projectTasks[p] ?? const []).isNotEmpty) p,
+    ];
+    final pool = withTasks.isNotEmpty ? withTasks : projects;
+    final project = pool.isEmpty ? 'p1' : pool[r.nextInt(pool.length)];
+    final id = 'ms${++ms}';
+    _msProject[id] = project;
+    return _make(id, 'ms-new', {'project': project, 'name': 'milestone $ms'});
+  }
+
+  String _taskOfMilestone(String m) {
+    final own = projectTasks[_msProject[m]] ?? const [];
+    if (own.isNotEmpty) return own[r.nextInt(own.length)];
+    return tasks.isEmpty ? 't1' : tasks[r.nextInt(tasks.length)];
+  }
+
+  ExtOp next() {
+    int day() => r.nextInt(10);
+    String text() => 'text-${++n}';
+    String task() => tasks.isEmpty ? 't1' : tasks[r.nextInt(tasks.length)];
+    String quarter() => '2026-Q${1 + r.nextInt(4)}';
+    const times = ['21:30', '23:15', '00:45', '06:30', '07:10'];
+    ExtOp loose(String kind, Map<String, Object?> p) =>
+        ExtOp(r.nextInt(devices), kind, p);
+
+    ExtOp habitOp(String kind, Map<String, Object?> Function() p) {
+      final h = _pick('hb', hb);
+      return _on(h, kind, {'habit': h, ...p()});
+    }
+
+    final table = <(int, ExtOp Function())>[
+      (
+        6,
+        () => hb < 6
+            ? _make('hb${++hb}', 'habit-new', {
+                'name': 'habit $hb',
+                'days': r.nextBool() ? '1234567' : '135',
+              })
+            : habitOp('habit-done', () => {'day': day()})
+      ),
+      (22, () => habitOp('habit-done', () => {'day': day()})),
+      (7, () => habitOp('habit-undo', () => {'day': day()})),
+      (4, () => habitOp('habit-skip', () => {'day': day(), 'reason': text()})),
+      (2, () => habitOp('habit-unskip', () => {'day': day()})),
+      (
+        4,
+        () => habitOp(
+            'habit-edit',
+            () => {
+                  if (r.nextBool()) 'name': text() else 'desc': text(),
+                  if (r.nextInt(3) == 0) 'remind': times[r.nextInt(5)],
+                })
+      ),
+      (2, () => habitOp('habit-stack', () => {'after': _pick('hb', hb)})),
+      (2, () => habitOp('habit-del', () => {})),
+      (2, () => habitOp('habit-challenge', () => {'day': day(), 'n': ++n})),
+      (
+        2,
+        () => ri < 4
+            ? _make('ri${++ri}', 'routine-new',
+                {'name': 'item $ri', 'counter': r.nextBool()})
+            : () {
+                final i = _pick('ri', ri);
+                return _on(i, 'routine-inc', {'item': i, 'day': day()});
+              }()
+      ),
+      (
+        6,
+        () {
+          final i = _pick('ri', ri);
+          return _on(i, 'routine-set',
+              {'item': i, 'day': day(), 'value': r.nextInt(12)});
+        }
+      ),
+      (
+        4,
+        () {
+          final i = _pick('ri', ri);
+          return _on(i, 'routine-inc', {'item': i, 'day': day()});
+        }
+      ),
+      (
+        1,
+        () {
+          final i = _pick('ri', ri);
+          return _on(i, 'routine-del', {'item': i});
+        }
+      ),
+      (
+        6,
+        () => loose('mood', {
+              'day': day(),
+              'level': 1 + r.nextInt(5),
+              if (r.nextBool()) 'note': text(),
+            })
+      ),
+      (1, () => loose('mood-clear', {'day': day()})),
+      (
+        4,
+        () => loose('sleep', {
+              'day': day(),
+              'bed': times[r.nextInt(5)],
+              'wake': times[r.nextInt(5)],
+              if (r.nextBool()) 'q': 1 + r.nextInt(5),
+              if (r.nextBool()) 'notes': text(),
+            })
+      ),
+      (
+        4,
+        () => loose('grat', {'day': day(), 'pos': r.nextInt(3), 'text': text()})
+      ),
+      (3, () => loose('water', {'day': day(), 'n': r.nextInt(12)})),
+      (2, () => loose('steps', {'day': day(), 'n': r.nextInt(20000)})),
+      (
+        3,
+        () => gl < 5
+            ? _make('gl${++gl}', 'goal-new',
+                {'title': 'goal $gl', 'quarter': quarter()})
+            : () {
+                final k = _pick('kr', kr);
+                return _on(k, 'kr-set', {'kr': k, 'value': r.nextInt(30)});
+              }()
+      ),
+      (
+        4,
+        () {
+          final g = _pick('gl', gl);
+          return _on(g, 'goal-edit', {
+            'goal': g,
+            if (r.nextBool()) 'title': text() else 'quarter': quarter(),
+            if (r.nextInt(4) == 0)
+              'status': const ['active', 'achieved', 'abandoned'][r.nextInt(3)],
+          });
+        }
+      ),
+      (
+        7,
+        () {
+          final g = _pick('gl', gl);
+          final id = 'kr${++kr}';
+          final d = _dev(g);
+          _maker[id] = d;
+          return ExtOp(d, 'kr-new', {
+            'id': id,
+            'goal': g,
+            'title': text(),
+            'target': 5 + r.nextInt(50),
+          });
+        }
+      ),
+      (
+        6,
+        () {
+          final k = _pick('kr', kr);
+          return _on(k, 'kr-set', {'kr': k, 'value': r.nextInt(60)});
+        }
+      ),
+      (
+        6,
+        () {
+          final g = _pick('gl', gl);
+          return _on(
+              g,
+              'goal-link',
+              r.nextBool()
+                  ? {'goal': g, 'task': task()}
+                  : {'goal': g, 'habit': _pick('hb', hb)});
+        }
+      ),
+      (
+        2,
+        () {
+          final g = _pick('gl', gl);
+          return _on(g, 'goal-unlink', {'goal': g, 'task': task()});
+        }
+      ),
+      (
+        1,
+        () {
+          final g = _pick('gl', gl);
+          return _on(g, 'goal-del', {'goal': g});
+        }
+      ),
+      (
+        4,
+        () => ms < 4
+            ? _makeMilestone()
+            : () {
+                final m = _pick('ms', ms);
+                return _on(
+                    m, 'ms-link', {'ms': m, 'task': _taskOfMilestone(m)});
+              }()
+      ),
+      (
+        2,
+        () {
+          final m = _pick('ms', ms);
+          return _on(m, 'ms-edit', {
+            'ms': m,
+            if (r.nextBool()) 'name': text() else 'due': day(),
+            if (r.nextInt(4) == 0)
+              'status': const [
+                'upcoming',
+                'in_progress',
+                'completed'
+              ][r.nextInt(3)],
+          });
+        }
+      ),
+      (
+        5,
+        () {
+          final m = _pick('ms', ms);
+          return _on(m, 'ms-link', {'ms': m, 'task': _taskOfMilestone(m)});
+        }
+      ),
+      (1, () => loose('ms-unlink', {'task': task()})),
+      (
+        1,
+        () {
+          final m = _pick('ms', ms);
+          return _on(m, 'ms-del', {'ms': m});
+        }
+      ),
+      (
+        4,
+        () => loose('ritual', {
+              'kind': r.nextBool() ? 'morning' : 'evening',
+              'day': r.nextInt(4),
+              if (r.nextBool()) 'intention': text() else 'reflection': text(),
+              'step': r.nextInt(5),
+            })
+      ),
+      (
+        1,
+        () => loose('ritual-done',
+            {'kind': r.nextBool() ? 'morning' : 'evening', 'day': r.nextInt(4)})
+      ),
+      (
+        1,
+        () => loose('ritual-discard',
+            {'kind': r.nextBool() ? 'morning' : 'evening', 'day': r.nextInt(4)})
+      ),
+      (
+        3,
+        () => loose('review', {
+              'week': r.nextInt(3),
+              'reflection': text(),
+              'step': r.nextInt(5),
+            })
+      ),
+      (1, () => loose('review-done', {'week': r.nextInt(3)})),
+    ];
+    final total = table.fold<int>(0, (a, e) => a + e.$1);
+    var roll = r.nextInt(total);
+    for (final (weight, build) in table) {
+      if (roll < weight) return build();
+      roll -= weight;
+    }
+    throw StateError('unreachable');
+  }
+}
+
 /// The random scenario of [seed]: the simulator's tree, tag and membership
 /// script plus recurrence rules and reminders on the tasks it makes, and
 /// (from an independent stream, so the older ops of a seed never change) the
-/// P3 time ops.
+/// P3 time ops and the P4 life ops.
 List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
   final base = generateScenario(seed, devices: devices, length: length);
   final r = Random(seed * 7919 + 13);
   final time = Random(seed * 104729 + 31);
+  final life = _LifeGen(Random(seed * 130003 + 57), devices);
+  final lifeGate = Random(seed * 130043 + 59);
   final out = <SimOp>[];
   var reminder = 0;
   var timeOps = 0;
   for (final op in base) {
     out.add(op);
+    if (op is CreateOp && op.table == 'projects') life.projects.add(op.id);
+    if (op is CreateOp && op.table == 'tasks') {
+      life.tasks.add(op.id);
+      final project = op.values['project_id'];
+      if (project is String) {
+        life.projectTasks.putIfAbsent(project, () => []).add(op.id);
+      }
+    }
     if (op is CreateOp && op.table == 'tasks' && r.nextInt(100) < 35) {
       out.add(ExtOp(r.nextInt(devices), 'rule-set', {
         'task': op.id,
@@ -117,6 +439,9 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
     if (time.nextInt(100) < 14) {
       out.add(_timeOp(time, devices, ++timeOps));
     }
+    // The P4 stream is drawn after the P3 one, from its own generator, so every
+    // older op of every seed is unchanged.
+    if (lifeGate.nextInt(100) < 40) out.add(life.next());
   }
   return out;
 }
@@ -179,6 +504,47 @@ Future<List<String>> driftChecks(SimWorld w) async {
       'COUNT(*) > 1)',
     );
     if (dupSession != 0) out.add('${p.id}: a session exists twice');
+
+    // P4 life tables. No live child under a deleted parent (the merge's orphan
+    // guard), no fact table in conflict, and every reader copes with whatever
+    // two devices' edits merged into (a stacking cycle, a milestone link to a
+    // deleted milestone).
+    for (final (child, column, parent) in const [
+      ('habit_completions', 'habit_id', 'habits'),
+      ('habit_skips', 'habit_id', 'habits'),
+      ('habit_challenges', 'habit_id', 'habits'),
+      ('routine_logs', 'item_id', 'routine_items'),
+      ('key_results', 'goal_id', 'goals'),
+      ('goal_links', 'goal_id', 'goals'),
+      ('milestones', 'project_id', 'projects'),
+    ]) {
+      final n = await p.count(
+        'SELECT COUNT(*) AS n FROM $child c JOIN $parent x '
+        'ON x.id = c.$column WHERE c.deleted_at IS NULL '
+        'AND x.deleted_at IS NOT NULL',
+      );
+      if (n != 0) out.add('${p.id}: $n live $child under a deleted $parent');
+    }
+    for (final c in await p.service.store.readConflicts()) {
+      if (const {
+        'habit_completions',
+        'habit_skips',
+        'routine_logs',
+        'wellness_days',
+        'key_results',
+        'goal_links',
+      }.contains(c.table)) {
+        out.add('${p.id}: ${c.table}.${c.column} of ${c.rowId} in conflict');
+      }
+    }
+    try {
+      await p.habits.listWithToday(LocalDate(2026, 1, 5));
+      await p.goals.listWithProgress();
+      await p.milestones.viewsAll(LocalDate(2026, 1, 5));
+      await p.routine.day(LocalDate(2026, 1, 5));
+    } on Object catch (e) {
+      out.add('${p.id}: a P4 reader failed: $e');
+    }
   }
   // A rule that was set on a task that is still alive exists exactly once.
   final model = ReferenceModel(w.schema, w.writes);
@@ -226,7 +592,7 @@ void main() {
     final adapter = await SyncSchemaAdapter.build(db);
     await db.close();
     _config = SimConfig(
-      schemaVersion: 5,
+      schemaVersion: 6,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators.take(3).toList(),
       nodeFactory: driftSimNode,
@@ -249,7 +615,7 @@ void main() {
   test('random scenarios, 5 devices, longer scripts', () async {
     final config = SimConfig(
       deviceCount: 5,
-      schemaVersion: 5,
+      schemaVersion: 6,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators,
       nodeFactory: driftSimNode,
@@ -290,6 +656,47 @@ void main() {
     expect(blocks, greaterThan(0));
     expect(sessions, greaterThan(0));
     expect(zones, greaterThan(0));
+  });
+
+  test('the random scenarios reach the P4 tables', () async {
+    final seen = <String, int>{};
+    for (final seed in [for (var i = 1; i <= 24; i++) i]) {
+      final o = await runScenario(
+        driftScenario(seed),
+        _config,
+        seed: seed,
+        extra: driftChecks,
+      );
+      addTearDown(o.world.stop);
+      expect(o.violations, isEmpty, reason: 'seed $seed');
+      final p = (o.world.devices.first as DriftSimDevice).peer;
+      for (final t in const [
+        'habits',
+        'habit_completions',
+        'habit_skips',
+        'habit_challenges',
+        'routine_items',
+        'routine_logs',
+        'mood_logs',
+        'sleep_logs',
+        'gratitude_entries',
+        'wellness_days',
+        'goals',
+        'key_results',
+        'goal_links',
+        'milestones',
+        'ritual_logs',
+        'weekly_reviews',
+      ]) {
+        seen[t] =
+            (seen[t] ?? 0) + await p.count('SELECT COUNT(*) AS n FROM $t');
+      }
+    }
+    expect({
+      for (final e in seen.entries)
+        if (e.value == 0) e.key
+    }, isEmpty,
+        reason: 'every P4 table is written by the random scripts: $seen');
   });
 
   group('named scenarios', () {
@@ -735,6 +1142,336 @@ void main() {
             1);
       }
     });
+
+    // ── P4 life tables ────────────────────────────────────────────────────
+
+    test('two devices complete one habit day offline: one row on each',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'habit-new', {'id': 'hb1', 'name': 'Read'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'habit-done', {'habit': 'hb1', 'day': 3}),
+        const ExtOp(1, 'habit-done', {'habit': 'hb1', 'day': 3}),
+        const ExtOp(2, 'habit-done', {'habit': 'hb1', 'day': 3}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final ids = <Object?>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM habit_completions'), 1);
+        ids.addAll(await column(p, 'SELECT id FROM habit_completions', 'id'));
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM habit_completions '
+                'WHERE deleted_at IS NULL'),
+            1);
+      }
+      expect(ids, hasLength(1), reason: 'the same deterministic id everywhere');
+    });
+
+    test(
+        'a day undone on one device while done again on another converges '
+        'to one row', () async {
+      await named([
+        const ExtOp(0, 'habit-new', {'id': 'hb1', 'name': 'Read'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'habit-done', {'habit': 'hb1', 'day': 3}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'habit-undo', {'habit': 'hb1', 'day': 3}),
+        const ExtOp(1, 'habit-undo', {'habit': 'hb1', 'day': 3}),
+        const ExtOp(1, 'habit-done', {'habit': 'hb1', 'day': 3}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+    });
+
+    test(
+        'a habit deleted on one device while another completes a day '
+        'offline: the late completion is not resurrected', () async {
+      final w = await named([
+        const ExtOp(0, 'habit-new', {'id': 'hb1', 'name': 'Read'}),
+        const ExtOp(0, 'habit-done', {'habit': 'hb1', 'day': 1}),
+        const ExtOp(0, 'habit-done', {'habit': 'hb1', 'day': 2}),
+        const ExtOp(0, 'habit-skip', {'habit': 'hb1', 'day': 3}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'habit-del', {'habit': 'hb1'}),
+        // Offline on another device meanwhile.
+        const ExtOp(1, 'habit-done', {'habit': 'hb1', 'day': 4}),
+        const ExtOp(1, 'habit-challenge', {'habit': 'hb1', 'day': 4, 'n': 7}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM habits '
+                'WHERE deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM habit_completions '
+                'WHERE deleted_at IS NULL'),
+            0,
+            reason: 'no live completion under a deleted habit (device $i)');
+        expect(await p.count('SELECT COUNT(*) AS n FROM habit_completions'), 3,
+            reason: 'the rows are kept as tombstones');
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM habit_challenges '
+                'WHERE deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM habit_skips '
+                'WHERE deleted_at IS NULL'),
+            0);
+      }
+    });
+
+    test('a habit stacked in a cycle by two devices is read without error',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'habit-new', {'id': 'hb1', 'name': 'A'}),
+        const ExtOp(0, 'habit-new', {'id': 'hb2', 'name': 'B'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'habit-stack', {'habit': 'hb1', 'after': 'hb2'}),
+        const ExtOp(1, 'habit-stack', {'habit': 'hb2', 'after': 'hb1'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        final today = await p.habits.listWithToday(LocalDate(2026, 1, 5));
+        expect(today, hasLength(2));
+        final afterOf = {
+          for (final t in today)
+            if (t.stackAfterHabitId != null) t.habit.id: t.stackAfterHabitId!,
+        };
+        expect(findStackCycle(afterOf), isNotNull,
+            reason: 'the merge closed a cycle; readers must not loop on it');
+      }
+    });
+
+    test('a routine counter set on two devices keeps the later value',
+        () async {
+      final w = await named([
+        const ExtOp(
+            0, 'routine-new', {'id': 'ri1', 'name': 'Water', 'counter': true}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'routine-set', {'item': 'ri1', 'day': 2, 'value': 3}),
+        const AdvanceOp(50),
+        const ExtOp(1, 'routine-set', {'item': 'ri1', 'day': 2, 'value': 5}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final values = <Object?>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM routine_logs'), 1);
+        values
+            .addAll(await column(p, 'SELECT value FROM routine_logs', 'value'));
+      }
+      expect(values, hasLength(1), reason: 'all devices agree');
+    });
+
+    test('one mood per day from two devices is one row; both notes are kept',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'mood', {'day': 4, 'level': 2, 'note': 'rough'}),
+        const ExtOp(1, 'mood', {'day': 4, 'level': 4, 'note': 'better'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final lost = <String>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM mood_logs'), 1);
+        for (final c in await w.devices[i].store.readConflicts()) {
+          if (c.table == 'mood_logs' && c.column == 'note') {
+            lost.add(c.lostValue! as String);
+          }
+        }
+      }
+      expect(lost, hasLength(1), reason: 'the note that lost is recoverable');
+      expect({'rough', 'better'}, contains(lost.single));
+    });
+
+    test('a title edit and a quarter move on two devices both survive',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'goal-new',
+            {'id': 'gl1', 'title': 'Ship', 'quarter': '2026-Q1'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'goal-edit', {'goal': 'gl1', 'title': 'Launch'}),
+        const ExtOp(1, 'goal-edit', {'goal': 'gl1', 'quarter': '2026-Q3'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final row = await column(
+            at(w, i), 'SELECT title || quarter AS tq FROM goals', 'tq');
+        expect(row, ['Launch2026-Q3'], reason: 'device $i');
+      }
+    });
+
+    test('key result values and links from two devices merge', () async {
+      final w = await named([
+        _task(0, 't1'),
+        const ExtOp(0, 'goal-new',
+            {'id': 'gl1', 'title': 'Ship', 'quarter': '2026-Q1'}),
+        const ExtOp(0, 'kr-new',
+            {'id': 'kr1', 'goal': 'gl1', 'title': 'Users', 'target': 10}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'kr-set', {'kr': 'kr1', 'value': 4}),
+        const ExtOp(1, 'goal-link', {'goal': 'gl1', 'task': 't1'}),
+        const ExtOp(2, 'goal-link', {'goal': 'gl1', 'task': 't1'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await column(
+                p, 'SELECT current_value FROM key_results', 'current_value'),
+            [4.0]);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM goal_links '
+                'WHERE deleted_at IS NULL'),
+            1,
+            reason: 'two devices linking one target is one membership');
+      }
+    });
+
+    test('concurrent ritual edits keep the losing text recoverable', () async {
+      final w = await named([
+        const ExtOp(0, 'ritual', {
+          'kind': 'morning',
+          'day': 1,
+          'intention': 'base',
+          'step': 1,
+        }),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'ritual', {
+          'kind': 'morning',
+          'day': 1,
+          'intention': 'from zero',
+          'step': 2,
+        }),
+        const ExtOp(1, 'ritual', {
+          'kind': 'morning',
+          'day': 1,
+          'intention': 'from one',
+          'step': 3,
+        }),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final lost = <String>{};
+      for (var i = 0; i < 3; i++) {
+        expect(
+            await at(w, i).count('SELECT COUNT(*) AS n FROM ritual_logs'), 1);
+        for (final c in await w.devices[i].store.readConflicts()) {
+          if (c.table == 'ritual_logs' && c.column == 'intention') {
+            lost.add(c.lostValue! as String);
+          }
+        }
+      }
+      expect(lost, hasLength(1));
+      expect({'from zero', 'from one'}, contains(lost.single));
+    });
+
+    test(
+        'a milestone deleted while another device links a task to it leaves '
+        'a link that reads as none', () async {
+      final w = await named([
+        const CreateOp(0, 'projects', 'p1',
+            {'name': 'P', 'description': 'd', 'area_id': null}),
+        _task(0, 't1', project: 'p1'),
+        _task(0, 't2', project: 'p1'),
+        const ExtOp(
+            0, 'ms-new', {'id': 'ms1', 'project': 'p1', 'name': 'Beta'}),
+        const ExtOp(0, 'ms-link', {'ms': 'ms1', 'task': 't1'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'ms-del', {'ms': 'ms1'}),
+        const ExtOp(1, 'ms-link', {'ms': 'ms1', 'task': 't2'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM milestones '
+                'WHERE deleted_at IS NULL'),
+            0);
+        final tasks = await p.db
+            .customSelect(
+                'SELECT id FROM tasks WHERE deleted_at IS NULL ORDER BY id')
+            .get();
+        for (final t in tasks) {
+          expect(
+              await p.milestones.milestoneOfTask(t.read<String>('id')), isNull,
+              reason: 'a link to a deleted milestone reads as no link');
+        }
+        expect(await p.db.foreignKeyViolations(), isEmpty);
+      }
+    });
+
+    test(
+        'sleep on one day from two devices is one row; water and steps '
+        'edited after the day exists both survive', () async {
+      final w = await named([
+        const ExtOp(
+            0, 'sleep', {'day': 2, 'bed': '23:15', 'wake': '06:30', 'q': 3}),
+        const ExtOp(1, 'sleep', {'day': 2, 'bed': '00:45', 'wake': '07:10'}),
+        const ExtOp(0, 'water', {'day': 2, 'n': 1}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'water', {'day': 2, 'n': 4}),
+        const ExtOp(1, 'steps', {'day': 2, 'n': 3000}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM sleep_logs'), 1);
+        expect(await p.count('SELECT COUNT(*) AS n FROM wellness_days'), 1);
+        expect(
+            await column(
+                p,
+                "SELECT water_count || '/' || steps AS ws FROM wellness_days",
+                'ws'),
+            ['4/3000'],
+            reason: 'water from one device and steps from the other both stay');
+      }
+    });
+
+    test(
+        'water and steps both created offline on one day: one row, one '
+        'device wins both fields (the other field is not merged)', () async {
+      final w = await named([
+        const ExtOp(0, 'water', {'day': 2, 'n': 4}),
+        const ExtOp(1, 'steps', {'day': 2, 'n': 3000}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final seen = <Object?>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM wellness_days'), 1);
+        seen.addAll(await column(
+            p,
+            "SELECT water_count || '/' || steps AS ws FROM wellness_days",
+            'ws'));
+      }
+      expect(seen, hasLength(1), reason: 'all devices agree');
+    });
   });
 
   group('the oracles can fail', () {
@@ -847,6 +1584,44 @@ void main() {
       await corrupt(
         w.devices.first as DriftSimDevice,
         'UPDATE focus_sessions SET actual_seconds = 1',
+      );
+      expect((await checkConvergence(w)).join(), isNot(isEmpty));
+    });
+
+    test('a habit completion changed on one device is a divergence (I1)',
+        () async {
+      final w = SimWorld(_config, seed: 1);
+      await w.run([
+        const ExtOp(0, 'habit-new', {'id': 'hb1', 'name': 'Read'}),
+        const ExtOp(0, 'habit-done', {'habit': 'hb1', 'day': 2}),
+        const SyncOp(0),
+        const SyncOp(1),
+        const SyncOp(2),
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      addTearDown(w.stop);
+      expect(await checkAllInvariants(w), isEmpty);
+      await corrupt(
+        w.devices.last as DriftSimDevice,
+        'UPDATE habit_completions SET recorded_at = 0',
+      );
+      expect((await checkConvergence(w)).join(), contains('habit_completions'));
+    });
+
+    test('a mood changed on one device is a divergence (I1)', () async {
+      final w = SimWorld(_config, seed: 1);
+      await w.run([
+        const ExtOp(0, 'mood', {'day': 1, 'level': 3}),
+        const SyncOp(0),
+        const SyncOp(1),
+        const SyncOp(2),
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      addTearDown(w.stop);
+      expect(await checkAllInvariants(w), isEmpty);
+      await corrupt(
+        w.devices.first as DriftSimDevice,
+        'UPDATE mood_logs SET level = 5',
       );
       expect((await checkConvergence(w)).join(), isNot(isEmpty));
     });

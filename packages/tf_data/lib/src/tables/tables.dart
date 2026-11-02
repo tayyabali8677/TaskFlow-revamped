@@ -1,4 +1,4 @@
-/// The schema (currently v5; see `TaskFlowDatabase.schemaVersion`).
+/// The schema (currently v6; see `TaskFlowDatabase.schemaVersion`).
 ///
 /// Every table here is assigned a [SyncClass] in `table_registry.dart`, and a
 /// test fails the build if one is not. Every parent-child edge is declared
@@ -294,6 +294,22 @@ class Tasks extends Table with SyncColumns {
   IntColumn get scheduledStartMinute => integer().nullable().customConstraint(
       'NULL CHECK (scheduled_start_minute IS NULL OR '
       '(scheduled_start_minute >= 0 AND scheduled_start_minute <= 1439))')();
+
+  // ── Schema v6 (P4) ──────────────────────────────────────────────────────
+
+  /// The milestone this task counts toward, if any (`milestones`, declared in
+  /// `tables_p4.dart`). A Class 1 field of the task.
+  ///
+  /// **A soft reference: no foreign key and no dependency edge, on purpose.**
+  /// The sync store applies a batch with foreign keys deferred, so a task that
+  /// links a milestone which has not arrived yet (made on a third device)
+  /// would fail the WHOLE batch at commit; and a restrict-style key would
+  /// block the garbage collector from purging a milestone tombstone that a
+  /// concurrent link still points at. Instead the milestone repository clears
+  /// this column on the tasks when it deletes a milestone, and readers treat a
+  /// link to a deleted or missing milestone as no link.
+  TextColumn get milestoneId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
 }
 
 @DataClassName('SubtaskRow')
@@ -358,6 +374,28 @@ class Habits extends Table with SyncColumns {
   IntColumn get shieldsAvailable => integer().withDefault(const Constant(0))();
 
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
+
+  // ── Schema v6 (P4) ──────────────────────────────────────────────────────
+
+  /// Class 6 long text (a concurrent edit keeps the loser in `sync_conflict`).
+  TextColumn get description => text().nullable()();
+
+  /// Local wall-clock time of day the habit is reminded at, `HH:mm`. Floating
+  /// local time, like a task's due time. Scheduling is the reminder service's.
+  TextColumn get reminderTime => text().nullable()();
+
+  IntColumn get position => integer().withDefault(const Constant(0))();
+
+  /// Habit stacking ("after habit A"). **A soft reference: no foreign key**,
+  /// for the reason given on `Tasks.milestoneId` (a stack that names a habit
+  /// which has not arrived yet must not fail a sync batch, and a tombstone
+  /// that something still names must stay purgeable). A stack that points at a
+  /// deleted or missing habit is read as no stack; a delete writes nothing
+  /// here, so a delete and its undo have nothing to put back. Cycles are
+  /// refused by the repository; two devices can still close one by concurrent
+  /// edits, which readers must tolerate (`findStackCycle`).
+  TextColumn get stackAfterHabitId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
 
   // Note there is no `streak` or `longest_streak` column. Both are Class 3,
   // derived on demand from the completions below. The old app stored them and
