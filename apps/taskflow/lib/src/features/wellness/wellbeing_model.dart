@@ -13,21 +13,21 @@ import 'package:tf_domain/tf_domain.dart';
 import 'wellness_model.dart';
 
 /// A calendar week, Monday to Sunday (ISO).
-final class WeekRange {
-  const WeekRange._(this.monday);
+final class WellbeingWeek {
+  const WellbeingWeek._(this.monday);
 
   /// The week that contains [date].
-  factory WeekRange.of(LocalDate date) {
+  factory WellbeingWeek.of(LocalDate date) {
     // `weekday` is 1 (Monday) to 7 (Sunday).
-    return WeekRange._(date.addDays(1 - date.weekday));
+    return WellbeingWeek._(date.addDays(1 - date.weekday));
   }
 
   final LocalDate monday;
 
   LocalDate get sunday => monday.addDays(6);
 
-  WeekRange get previous => WeekRange._(monday.addDays(-7));
-  WeekRange get next => WeekRange._(monday.addDays(7));
+  WellbeingWeek get previous => WellbeingWeek._(monday.addDays(-7));
+  WellbeingWeek get next => WellbeingWeek._(monday.addDays(7));
 
   /// The seven days, Monday first.
   List<LocalDate> get days => [for (var i = 0; i < 7; i++) monday.addDays(i)];
@@ -36,7 +36,7 @@ final class WeekRange {
 
   @override
   bool operator ==(Object other) =>
-      other is WeekRange && other.monday == monday;
+      other is WellbeingWeek && other.monday == monday;
 
   @override
   int get hashCode => monday.hashCode;
@@ -63,7 +63,7 @@ final class WeekMetrics {
   });
 
   factory WeekMetrics.of(
-    WeekRange week, {
+    WellbeingWeek week, {
     required List<MoodLogRow> moods,
     required List<SleepLogRow> sleeps,
     required List<WellnessDayRow> days,
@@ -174,7 +174,7 @@ final class WellbeingReport {
   });
 
   factory WellbeingReport.build(
-    WeekRange week, {
+    WellbeingWeek week, {
     required List<MoodLogRow> moods,
     required List<SleepLogRow> sleeps,
     required List<WellnessDayRow> days,
@@ -198,7 +198,7 @@ final class WellbeingReport {
         ),
       );
 
-  final WeekRange week;
+  final WellbeingWeek week;
   final WeekMetrics current;
   final WeekMetrics previous;
 

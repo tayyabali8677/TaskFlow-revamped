@@ -85,6 +85,8 @@ const _prefixes = <String>{
   'wbr', // Weekly wellbeing report S-45 and burnout card (P4-T10)
   'goals', // Goals S-29 (P4-T12)
   'miles', // Milestones S-28 (P4-T13)
+  'review', // Weekly review S-31 (P4-T16)
+  'ritual', // Daily ritual wizard S-05 (P4-T15)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

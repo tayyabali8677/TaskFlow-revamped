@@ -10,7 +10,7 @@ import 'package:tf_domain/tf_domain.dart';
 
 // 2026-11-01 is a Sunday; the week is Mon 2026-10-26 to Sun 2026-11-01.
 final LocalDate sunday = LocalDate(2026, 11, 1);
-final WeekRange week = WeekRange.of(sunday);
+final WellbeingWeek week = WellbeingWeek.of(sunday);
 
 MoodLogRow mood(LocalDate d, int level) => MoodLogRow(
       id: 'm$d',
@@ -53,13 +53,13 @@ GratitudeEntryRow grat(LocalDate d, int pos) => GratitudeEntryRow(
     );
 
 void main() {
-  group('WeekRange', () {
+  group('WellbeingWeek', () {
     test('a week runs Monday to Sunday', () {
       expect(week.monday, LocalDate(2026, 10, 26));
       expect(week.sunday, sunday);
       expect(week.days, hasLength(7));
-      expect(WeekRange.of(LocalDate(2026, 10, 26)), week);
-      expect(WeekRange.of(LocalDate(2026, 10, 29)), week);
+      expect(WellbeingWeek.of(LocalDate(2026, 10, 26)), week);
+      expect(WellbeingWeek.of(LocalDate(2026, 10, 29)), week);
     });
 
     test('previous and next move by seven days', () {
@@ -69,7 +69,7 @@ void main() {
     });
 
     test('a week across a year end', () {
-      final w = WeekRange.of(LocalDate(2027, 1, 1));
+      final w = WellbeingWeek.of(LocalDate(2027, 1, 1));
       expect(w.monday, LocalDate(2026, 12, 28));
       expect(w.sunday, LocalDate(2027, 1, 3));
     });

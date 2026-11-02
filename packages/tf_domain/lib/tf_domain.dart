@@ -46,6 +46,7 @@ export 'src/time/focus_timer.dart';
 export 'src/time/plan_capacity.dart';
 export 'src/time/schedule_entry.dart';
 export 'src/time/week_math.dart';
+export 'src/time/week_range.dart';
 export 'src/sync/device_id.dart';
 export 'src/sync/legacy_id.dart';
 export 'src/sync/deterministic_id.dart';

@@ -163,6 +163,71 @@ final class TaskRepository {
     return query.map((row) => row.read(count) ?? 0).watchSingle();
   }
 
+  /// Live tasks completed at or after [fromMillis] and before [toMillis]
+  /// (UTC instants; the caller derives them from local midnights, since only
+  /// it knows the timezone), oldest completion first. The weekly review's
+  /// "what got done".
+  Future<List<TaskRow>> listCompletedBetween({
+    required int fromMillis,
+    required int toMillis,
+  }) =>
+      (_db.select(_db.tasks)
+            ..where(
+              (t) =>
+                  _visible(t) &
+                  t.status.equalsValue(TaskStatus.completed) &
+                  t.completedAt.isBiggerOrEqualValue(fromMillis) &
+                  t.completedAt.isSmallerThanValue(toMillis),
+            )
+            ..orderBy([
+              (t) => OrderingTerm.asc(t.completedAt),
+              (t) => OrderingTerm.asc(t.id),
+            ]))
+          .get();
+
+  /// Live, unfinished tasks whose due date or scheduled date falls on or
+  /// before [to] and, when [from] is given, on or after it. A task qualifies
+  /// by its scheduled date, or by its due date unless it has been scheduled
+  /// after [to] (moved on to a later day, so it no longer slipped). The weekly
+  /// review's "what slipped" (with [from] the
+  /// week's Monday) and its carry-over candidates (without it, so overdue
+  /// tasks from earlier weeks are offered too). Most urgent date first.
+  Future<List<TaskRow>> listOpenWithDateIn({
+    LocalDate? from,
+    required LocalDate to,
+  }) {
+    final hi = to.toString();
+    final lo = from?.toString();
+    return (_db.select(_db.tasks)
+          ..where((t) {
+            Expression<bool> within(GeneratedColumn<String> c) =>
+                c.isNotNull() &
+                c.isSmallerOrEqual(Variable<String>(hi)) &
+                (lo == null
+                    ? const Constant(true)
+                    : c.isBiggerOrEqual(Variable<String>(lo)));
+            return _visible(t) &
+                _open(t) &
+                (within(t.scheduledDate) |
+                    (within(t.dueDate) &
+                        (t.scheduledDate.isNull() |
+                            t.scheduledDate
+                                .isSmallerOrEqual(Variable<String>(hi)))));
+          })
+          ..orderBy([
+            // The earlier of the two dates (a missing one sorts last).
+            (t) => OrderingTerm.asc(
+                  const CustomExpression<String>(
+                    "MIN(COALESCE(due_date, '9999-12-31'), "
+                    "COALESCE(scheduled_date, '9999-12-31'))",
+                  ),
+                ),
+            (t) => OrderingTerm.asc(t.position),
+            (t) => OrderingTerm.asc(t.id),
+          ]))
+        .get();
+  }
+
   /// Live "does any live task exist at all", in any status. Distinguishes a
   /// brand-new install from one where everything is simply not due.
   Stream<bool> watchHasAnyTask() {

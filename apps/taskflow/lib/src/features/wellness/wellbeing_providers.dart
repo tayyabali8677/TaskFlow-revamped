@@ -62,8 +62,8 @@ final reportDayProvider = NotifierProvider<WellnessDateNotifier, LocalDate?>(
 // ── report ──────────────────────────────────────────────────────────────
 
 /// The report of [week], live: this week's logs against the week before.
-final wellbeingReportProvider =
-    StreamProvider.autoDispose.family<WellbeingReport, WeekRange>((ref, week) {
+final wellbeingReportProvider = StreamProvider.autoDispose
+    .family<WellbeingReport, WellbeingWeek>((ref, week) {
   final mood = ref.watch(moodRepositoryProvider);
   final sleep = ref.watch(sleepRepositoryProvider);
   final days = ref.watch(wellnessDayRepositoryProvider);

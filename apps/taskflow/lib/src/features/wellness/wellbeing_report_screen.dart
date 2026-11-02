@@ -35,8 +35,8 @@ class WellbeingReportScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final today = ref.watch(todayProvider);
-    final thisWeek = WeekRange.of(today);
-    final week = WeekRange.of(ref.watch(reportDayProvider) ?? today);
+    final thisWeek = WellbeingWeek.of(today);
+    final week = WellbeingWeek.of(ref.watch(reportDayProvider) ?? today);
     final report = ref.watch(wellbeingReportProvider(week));
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
@@ -75,7 +75,7 @@ class WellbeingReportScreen extends ConsumerWidget {
               today: today,
               onChanged: (day) => ref
                   .read(reportDayProvider.notifier)
-                  .goTo(WeekRange.of(day) == thisWeek ? null : day),
+                  .goTo(WellbeingWeek.of(day) == thisWeek ? null : day),
             ),
             const SizedBox(height: TfSpacing.s5),
             report.when(
@@ -110,8 +110,8 @@ class _WeekNavigator extends StatelessWidget {
     required this.onChanged,
   });
 
-  final WeekRange week;
-  final WeekRange thisWeek;
+  final WellbeingWeek week;
+  final WellbeingWeek thisWeek;
   final LocalDate today;
   final ValueChanged<LocalDate> onChanged;
 
