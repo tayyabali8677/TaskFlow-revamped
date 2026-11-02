@@ -52,7 +52,7 @@ class RecurrencePreview extends StatelessWidget {
     final from = r.startDate > today ? r.startDate : today;
     final dates = r.preview(count, from: from);
     final notes = notesFor(r, today);
-    final example = clampExample(r, r.preview(24, from: r.startDate));
+    final example = clampExample(r, r.preview(24, from: from));
     final firstDay = r.startDate.day;
 
     String noteText(RuleNote n) => switch (n) {

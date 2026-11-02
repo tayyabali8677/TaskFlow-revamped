@@ -5468,7 +5468,7 @@ abstract class AppLocalizations {
   /// No description provided for @rruleDateClamped.
   ///
   /// In en, this message translates to:
-  /// **'{date}, last day of a short month'**
+  /// **'{date} (last day)'**
   String rruleDateClamped(String date);
 
   /// No description provided for @rruleNoteShortMonth.

@@ -55,10 +55,12 @@ class RecurrenceScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
               ),
-              TfButton.primary(
-                key: const ValueKey('rules-new'),
-                label: l10n.rruleListNew,
-                onPressed: () => openRecurrenceForm(context),
+              IntrinsicWidth(
+                child: TfButton.primary(
+                  key: const ValueKey('rules-new'),
+                  label: l10n.rruleListNew,
+                  onPressed: () => openRecurrenceForm(context),
+                ),
               ),
             ],
           ),
@@ -205,49 +207,55 @@ class _RuleRow extends ConsumerWidget {
                   button: true,
                   label: l10n.rruleListEditLabel(title),
                   excludeSemantics: true,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: text.titleMedium,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: TfSpacing.s2),
-                      TfRecurrenceSummary(
-                        summary: ruleDescription(l10n, rule, locale: locale),
-                        state: state,
-                        stateLabel: switch (state) {
-                          TfRecurrenceState.paused => l10n.rruleListPaused,
-                          TfRecurrenceState.ended => l10n.rruleListEnded,
-                          TfRecurrenceState.active => null,
-                        },
-                        nextText: nextText,
-                        overrideText: overrideText,
-                      ),
-                      if (changed > 0)
-                        Padding(
-                          padding: const EdgeInsets.only(top: TfSpacing.s2),
-                          child: Text(
-                            l10n.rruleListChanged(changed),
-                            style: text.bodySmall?.copyWith(
-                              color: c.textSecondary,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: text.titleMedium,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: TfSpacing.s2),
+                        TfRecurrenceSummary(
+                          summary: ruleDescription(l10n, rule, locale: locale),
+                          state: state,
+                          stateLabel: switch (state) {
+                            TfRecurrenceState.paused => l10n.rruleListPaused,
+                            TfRecurrenceState.ended => l10n.rruleListEnded,
+                            TfRecurrenceState.active => null,
+                          },
+                          nextText: nextText,
+                          overrideText: overrideText,
+                        ),
+                        if (changed > 0)
+                          Padding(
+                            padding: const EdgeInsets.only(top: TfSpacing.s2),
+                            child: Text(
+                              l10n.rruleListChanged(changed),
+                              style: text.bodySmall?.copyWith(
+                                color: c.textSecondary,
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
             const SizedBox(width: TfSpacing.s3),
-            if (!narrow) ...[
-              TfButton.tertiary(
-                key: ValueKey('rule-pause-${entry.id}'),
-                label:
-                    entry.isPaused ? l10n.rruleMenuResume : l10n.rruleMenuPause,
-                onPressed: togglePause,
+            if (!narrow && !ended) ...[
+              IntrinsicWidth(
+                child: TfButton.tertiary(
+                  key: ValueKey('rule-pause-${entry.id}'),
+                  label: entry.isPaused
+                      ? l10n.rruleMenuResume
+                      : l10n.rruleMenuPause,
+                  onPressed: togglePause,
+                ),
               ),
               const SizedBox(width: TfSpacing.s2),
             ],

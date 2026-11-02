@@ -27,6 +27,7 @@ import '../../core/feedback/write_failed.dart';
 import '../../core/forms/unsaved_guard.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../tasks/form/action_row.dart';
 import '../tasks/form/form_labels.dart'
     show dateText, fromTfDate, tfToday, toTfDate;
 import '../tasks/task_pickers.dart';
@@ -607,11 +608,16 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
       ],
       if (_hasRule) ...[
         const SizedBox(height: TfSpacing.s5),
-        TfToggle(
-          key: const ValueKey('rule-active'),
-          value: !_paused,
-          label: l10n.rruleActiveLabel,
-          onChanged: (active) => setState(() => _paused = !active),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: IntrinsicWidth(
+            child: TfToggle(
+              key: const ValueKey('rule-active'),
+              value: !_paused,
+              label: l10n.rruleActiveLabel,
+              onChanged: (active) => setState(() => _paused = !active),
+            ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.only(top: TfSpacing.s2),
@@ -623,10 +629,12 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
         const SizedBox(height: TfSpacing.s6),
         Align(
           alignment: Alignment.centerLeft,
-          child: TfButton.tertiary(
-            key: const ValueKey('rule-delete'),
-            label: l10n.rruleDeleteButton,
-            onPressed: _saving ? null : _delete,
+          child: IntrinsicWidth(
+            child: TfButton.tertiary(
+              key: const ValueKey('rule-delete'),
+              label: l10n.rruleDeleteButton,
+              onPressed: _saving ? null : _delete,
+            ),
           ),
         ),
       ],
@@ -643,10 +651,7 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
       ),
       child: Padding(
         padding: const EdgeInsets.all(TfSpacing.s4),
-        child: Wrap(
-          alignment: WrapAlignment.end,
-          spacing: TfSpacing.s3,
-          runSpacing: TfSpacing.s3,
+        child: ActionRow(
           children: [
             TfButton.secondary(
               key: const ValueKey('rule-cancel'),

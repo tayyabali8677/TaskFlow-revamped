@@ -255,7 +255,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text('Mon, Nov 30, 2026, last day of a short month'),
+        find.text('Mon, Nov 30, 2026 (last day)'),
         findsOneWidget,
       );
       // Ten dates on the wide layout.

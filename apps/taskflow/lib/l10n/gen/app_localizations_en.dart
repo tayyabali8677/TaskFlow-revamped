@@ -3428,7 +3428,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rruleDateClamped(String date) {
-    return '$date, last day of a short month';
+    return '$date (last day)';
   }
 
   @override

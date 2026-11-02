@@ -425,3 +425,11 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - Android new-task save bar: "Save and add another" on its own line above a Cancel/Save row; two-button rows stay on one line whenever they fit at the current text scale.
 
 - **T23-4 A repeating task made in TaskFlow exports only as `recurringTasks`.** The old app has no task row for a series; exporting the host also as a task would show it twice. Hosts with a live rule are excluded from `tasks`.
+
+## P1-T18 / T19 (recurrence UI)
+
+- T18-1 A task given a rule becomes the template host (`is_template`, same transaction) and leaves the task lists; its occurrences replace it. Deleting the series deletes the host subtree (rule, overrides, reminders, subtasks) with exact counts and a hardened Undo. Occurrences are not tasks, so no completed history survives a series delete.
+- T19-1 Windows by effective date: Today = 30 days back to today, Upcoming = tomorrow to +30 days, All = Today window plus 14 days, Inbox/Anytime/Someday none. Open occurrences older than 30 days (counted back 400 days) collapse into one "N older overdue" row with "Skip them all" (D18). Tab counts add every open occurrence including collapsed ones; counts and lists share `occurrencesFor`.
+- T19-2 Occurrences show in a "Repeating" block after the task sections (not interleaved), in Tasks and Today. Search, project, tag and priority filters apply; the collapsed row is hidden while a filter is active.
+- T19-3 "Complete and advance": completing writes status completed on that occurrence only; the next one simply appears. Auto-advance (smart skip) is not exposed (no column).
+- T19-4 Undo of every occurrence change is guarded by the override row's hlc; saving the sheet with the template's own priority means no override.

@@ -1081,7 +1081,7 @@
   "@rruleInDays": {"placeholders": {"count": {"type": "int"}}},
   "rruleDaysAgo": "{count, plural, one{{count} day ago} other{{count} days ago}}",
   "@rruleDaysAgo": {"placeholders": {"count": {"type": "int"}}},
-  "rruleDateClamped": "{date}, last day of a short month",
+  "rruleDateClamped": "{date} (last day)",
   "@rruleDateClamped": {"placeholders": {"date": {"type": "String"}}},
   "rruleNoteShortMonth": "Months with fewer than {day} days use their last day instead.",
   "@rruleNoteShortMonth": {"placeholders": {"day": {"type": "int"}}},
