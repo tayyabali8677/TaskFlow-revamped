@@ -21,8 +21,8 @@ SimWorld world({int devices = 3, SimDriverFactory? driver}) => SimWorld(
       seed: 1,
     );
 
-EngineDriver drv(SimWorld w, int i) => w.devices[i].driver as EngineDriver;
-SimDevice dev(SimWorld w, int i) => w.devices[i];
+EngineDriver drv(SimWorld w, int i) => w.device(i).driver as EngineDriver;
+SimDevice dev(SimWorld w, int i) => w.device(i);
 
 Future<void> syncAll(SimWorld w, {int rounds = 3}) async {
   for (var r = 0; r < rounds; r++) {

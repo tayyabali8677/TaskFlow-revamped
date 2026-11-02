@@ -10,6 +10,13 @@ import '../registry/table_registry.dart';
 /// restore-replace-all only).
 const String gcRunningKey = 'gc_running';
 
+/// `sync_state` key set by a backup restore: JSON `{"horizon": <newest clock
+/// of the restored data>, "at": <millis>}`. While it is present, a remote
+/// value that replaces a restored value is recorded in `sync_conflict`.
+/// `SyncService` removes it after the first clean sync (it also clears the
+/// per-peer read positions at restore time, so every log is read again).
+const String restoreReconcileKey = 'restore.reconcile';
+
 /// `sync_state` key holding the hash of the installed triggers.
 const String triggerHashKey = 'trigger_hash';
 

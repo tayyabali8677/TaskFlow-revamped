@@ -32,15 +32,24 @@ Future<SimOutcome> runScenario(
   ExtraChecks? extra,
   bool reference = true,
   bool order = true,
+  bool close = false,
 }) async {
   final world = SimWorld(config, seed: seed);
-  await world.run(ops);
-  final rounds = await world.settle();
-  final v = <String>[];
-  if (rounds < 0) v.add('never settled: devices kept finding work to do');
-  v.addAll(await checkAllInvariants(world, reference: reference, order: order));
-  if (extra != null) v.addAll(await extra(world));
-  return SimOutcome(v, world, rounds);
+  try {
+    await world.run(ops);
+    final rounds = await world.settle();
+    final v = <String>[];
+    if (rounds < 0) v.add('never settled: devices kept finding work to do');
+    v.addAll(
+      await checkAllInvariants(world, reference: reference, order: order),
+    );
+    if (extra != null) v.addAll(await extra(world));
+    return SimOutcome(v, world, rounds);
+  } finally {
+    // Only for worlds whose nodes hold resources (a database); the caller
+    // must be done with the world by then.
+    if (close) await world.stop();
+  }
 }
 
 /// A failing seed with its minimal script.
@@ -82,6 +91,7 @@ Future<SimFailure?> checkSeed(
     extra: extra,
     reference: reference,
     order: order,
+    close: true,
   );
   if (first.ok) return null;
   final minimal = await shrinkScenario(
@@ -93,6 +103,7 @@ Future<SimFailure?> checkSeed(
       extra: extra,
       reference: reference,
       order: order,
+      close: true,
     ))
         .ok,
   );
@@ -103,6 +114,7 @@ Future<SimFailure?> checkSeed(
     extra: extra,
     reference: reference,
     order: order,
+    close: true,
   );
   return SimFailure(seed, ops, minimal, last.violations);
 }

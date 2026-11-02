@@ -24,7 +24,20 @@ final class SimConfig {
     this.maxClockOffsetMs = 10000,
     this.maxDriftPpm = 1000,
     this.resolvesDuplicates = false,
+    this.deviceIds,
+    this.nodeFactory,
+    this.schema,
   });
+
+  /// The schema the oracles reason with; the toy schema when null.
+  final SyncSchemaDescriptor? schema;
+
+  /// Ids of the devices (sync id and clock discriminator, 16 lowercase hex
+  /// characters), one per device; [deviceIdFor] when null.
+  final List<String>? deviceIds;
+
+  /// Builds the devices; the in-memory [SimDevice] when null.
+  final SimNodeFactory? nodeFactory;
 
   final int deviceCount;
 
@@ -48,15 +61,44 @@ final class SimConfig {
   final bool resolvesDuplicates;
 }
 
+/// Everything a [SimNode] is built from.
+final class SimNodeSpec {
+  const SimNodeSpec({
+    required this.index,
+    required this.id,
+    required this.schema,
+    required this.wall,
+    required this.mailbox,
+    required this.schemaVersion,
+    required this.driver,
+    required this.merge,
+    required this.onWrite,
+    required this.time,
+  });
+
+  final int index;
+  final String id;
+  final SyncSchemaDescriptor schema;
+  final SimClock wall;
+  final Mailbox mailbox;
+  final int schemaVersion;
+  final SimDriverFactory driver;
+  final MergeFn? merge;
+  final void Function(WriteRecord) onWrite;
+  final SimTime time;
+}
+
+typedef SimNodeFactory = SimNode Function(SimNodeSpec spec);
+
 final class SimWorld {
   SimWorld(this.config, {required this.seed})
       : time = SimTime(),
-        schema = buildSimSchema() {
+        schema = config.schema ?? buildSimSchema() {
     final rng = Random(seed);
     network = SimNetwork(time, Random(seed ^ 0x5eed));
     hub = InMemoryMailboxHub(nowMs: () => time.nowMs);
     for (var i = 0; i < config.deviceCount; i++) {
-      final id = deviceIdFor(i);
+      final id = config.deviceIds?[i] ?? deviceIdFor(i);
       final clock = SimClock(
         time,
         offsetMs: config.maxClockOffsetMs == 0
@@ -68,18 +110,31 @@ final class SimWorld {
             : rng.nextInt(2 * config.maxDriftPpm + 1) - config.maxDriftPpm,
       );
       final Mailbox mailbox = SimMailbox(hub, hub.mailbox(id), network);
+      final spec = SimNodeSpec(
+        index: i,
+        id: id,
+        schema: schema,
+        wall: clock,
+        mailbox: mailbox,
+        schemaVersion: config.schemaVersion,
+        driver: config.driver,
+        merge: config.merge,
+        onWrite: writes.add,
+        time: time,
+      );
       devices.add(
-        SimDevice(
-          index: i,
-          id: id,
-          schema: schema,
-          wall: clock,
-          mailbox: mailbox,
-          schemaVersion: config.schemaVersion,
-          driver: config.driver,
-          merge: config.merge,
-          onWrite: writes.add,
-        ),
+        config.nodeFactory?.call(spec) ??
+            SimDevice(
+              index: i,
+              id: id,
+              schema: schema,
+              wall: clock,
+              mailbox: mailbox,
+              schemaVersion: config.schemaVersion,
+              driver: config.driver,
+              merge: config.merge,
+              onWrite: writes.add,
+            ),
       );
     }
   }
@@ -94,7 +149,10 @@ final class SimWorld {
   final SyncSchemaDescriptor schema;
   late final SimNetwork network;
   late final InMemoryMailboxHub hub;
-  final List<SimDevice> devices = [];
+  final List<SimNode> devices = [];
+
+  /// Device [i] as the in-memory device (tests of the toy world).
+  SimDevice device(int i) => devices[i] as SimDevice;
 
   /// Every acknowledged local write, in the order made.
   final List<WriteRecord> writes = [];
@@ -127,6 +185,24 @@ final class SimWorld {
       if (e.device == device && e.atEvent <= event) v = e.version;
     }
     return v;
+  }
+
+  bool _started = false;
+
+  /// Opens every node. Idempotent; [run] and [settle] call it.
+  Future<void> start() async {
+    if (_started) return;
+    _started = true;
+    for (final d in devices) {
+      await d.open();
+    }
+  }
+
+  /// Closes every node. The world cannot be used afterwards.
+  Future<void> stop() async {
+    for (final d in devices) {
+      await d.close();
+    }
   }
 
   /// Runs one op.
@@ -168,6 +244,8 @@ final class SimWorld {
         _count(await devices[op.device].exec(op));
       case LedgerAppendOp():
         _count(await devices[op.device].exec(op));
+      case ExtOp():
+        _count(await devices[op.device].exec(op));
     }
   }
 
@@ -180,6 +258,7 @@ final class SimWorld {
   }
 
   Future<void> run(Iterable<SimOp> ops) async {
+    await start();
     for (final op in ops) {
       await step(op);
     }
@@ -189,6 +268,7 @@ final class SimWorld {
   /// anything left to publish and all show the same data, twice running. Returns the number
   /// of rounds it took, or -1 if it never settled within [maxRounds].
   Future<int> settle({int maxRounds = 40}) async {
+    await start();
     network.heal();
     // A device whose clock is days off parks everything newer than a day
     // (the skew guard), so convergence needs the clocks fixed, which is what
@@ -213,7 +293,7 @@ final class SimWorld {
   Future<bool> _quiet() async {
     String? first;
     for (final d in devices) {
-      if (d.store.outboxLength != 0) return false;
+      if (await d.pendingLocal() != 0) return false;
       if ((await d.store.readParked()).isNotEmpty) return false;
       final dg = await d.store.digest();
       first ??= dg;

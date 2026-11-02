@@ -38,6 +38,10 @@ enum ParkReason {
   /// The row came from a device behind the group's garbage-collection epoch
   /// and is unknown here, so it might be a resurrection of a purged row.
   quarantine,
+
+  /// The database refused the row (a unique index other than the ones a
+  /// resolver handles). Kept for diagnostics, never retried by the engine.
+  constraint,
 }
 
 /// A remote row held back, with the reason.

@@ -1,0 +1,405 @@
+/// A simulated device backed by a real in-memory database and the real
+/// repositories (P2-T13).
+///
+/// The tf_sync simulator drives it with its usual scripts. Every op goes
+/// through the repository API, so stamping, the capture triggers, the
+/// cascade rules and the hard-delete guard are all exercised. The oracle
+/// (`ReferenceModel`) is fed from what each op wrote, read back as the
+/// field clocks the triggers recorded; it never looks at the other
+/// devices.
+library;
+
+import 'package:drift/drift.dart' show Value, Variable;
+import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_sync/testing.dart' hide canonicalJson;
+
+import 'peer.dart';
+
+/// Symbolic ids of a script to the real ids the repositories made, shared by
+/// the devices of one world.
+final class DriftSimShared {
+  final Map<String, String> real = {};
+
+  /// Rows each device took a backup of (named scenarios).
+  final Map<String, List<int>> backups = {};
+}
+
+final Expando<DriftSimShared> _shared = Expando('DriftSimShared');
+
+/// What the symbolic generator calls a task status, as the real enum.
+TaskStatus simStatus(Object? v) => switch (v) {
+      'done' => TaskStatus.completed,
+      'waiting' => TaskStatus.onHold,
+      _ => TaskStatus.notStarted,
+    };
+
+/// The node factory for `SimConfig.nodeFactory`.
+SimNode driftSimNode(SimNodeSpec spec) => DriftSimDevice(
+      spec,
+      _shared[spec.time] ??= DriftSimShared(),
+    );
+
+final class DriftSimDevice implements SimNode {
+  DriftSimDevice(this.spec, this.shared) : schemaVersion = spec.schemaVersion;
+
+  final SimNodeSpec spec;
+  final DriftSimShared shared;
+  Peer? _peer;
+
+  Peer get peer => _peer!;
+
+  @override
+  int get index => spec.index;
+  @override
+  String get id => spec.id;
+  @override
+  SimClock get wall => spec.wall;
+  @override
+  Mailbox get mailbox => spec.mailbox;
+  @override
+  int schemaVersion;
+  @override
+  ReplicaStore get store => peer.service.store;
+  @override
+  final List<String> problems = [];
+
+  String _maxStamp = '';
+
+  @override
+  Future<void> open() async {
+    _peer ??= await Peer.openWith(
+      discriminator: spec.id,
+      mailbox: spec.mailbox,
+      wallMs: spec.wall.now,
+    );
+  }
+
+  @override
+  Future<void> close() async => _peer?.close();
+
+  @override
+  Future<void> sync() async {
+    await peer.service.sync();
+  }
+
+  @override
+  Future<int> pendingLocal() => peer.service.store.outboxLength();
+
+  // ------------------------------------------------------------------ ops
+
+  @override
+  Future<bool> exec(SimOp op) async {
+    final before = peer.context.lastIssued.toString();
+    final seqRow = await peer.db
+        .customSelect('SELECT MAX(seq) AS m FROM sync_outbox')
+        .getSingle();
+    final seqBefore = seqRow.read<int?>('m') ?? 0;
+    bool done;
+    try {
+      done = await _run(op);
+    } on StateError {
+      // A repository refused (name taken, parent gone, restore refused):
+      // the op is skipped, as a person could not have done it.
+      done = false;
+    }
+    if (done) await _record(before, seqBefore);
+    return done;
+  }
+
+  Future<bool> _run(SimOp op) async {
+    switch (op) {
+      case CreateOp():
+        return _create(op);
+      case EditOp():
+        return _edit(op);
+      case DeleteOp():
+        return _delete(op);
+      case ReviveOp():
+        return _revive(op);
+      case MemberAddOp():
+        return _memberAdd(op);
+      case MemberRemoveOp():
+        return _memberRemove(op);
+      case LedgerAppendOp():
+        return false; // finance does not sync yet
+      case ExtOp():
+        return _ext(op);
+      default:
+        throw ArgumentError('Not a data op: ${op.runtimeType}');
+    }
+  }
+
+  String? _real(Object? sym) => sym is String ? shared.real[sym] : null;
+
+  Future<bool> _live(String table, String? realId) async {
+    if (realId == null) return false;
+    final rows = await peer.db.customSelect(
+      'SELECT 1 FROM $table WHERE id = ? AND deleted_at IS NULL',
+      variables: [Variable<String>(realId)],
+    ).get();
+    return rows.isNotEmpty;
+  }
+
+  LocalDate? _due(Object? v) =>
+      v is int ? LocalDate(2026, 1, 1).addDays(v) : null;
+
+  Future<bool> _create(CreateOp op) async {
+    final v = op.values;
+    switch (op.table) {
+      case 'areas':
+        final a = await peer.areas.create(name: v['name']! as String);
+        shared.real[op.id] = a.id;
+      case 'projects':
+        String? area;
+        if (v['area_id'] != null) {
+          area = _real(v['area_id']);
+          if (!await _live('areas', area)) return false;
+        }
+        final p = await peer.projects.create(
+          areaId: area,
+          name: v['name']! as String,
+          description: v['description'] as String?,
+        );
+        shared.real[op.id] = p.id;
+      case 'tasks':
+        String? project;
+        if (v['project_id'] != null) {
+          project = _real(v['project_id']);
+          if (!await _live('projects', project)) return false;
+        }
+        final t = await peer.tasks.create(
+          projectId: project,
+          title: v['title']! as String,
+          notes: v['notes'] as String?,
+          status: simStatus(v['status']),
+          dueDate: _due(v['due']),
+        );
+        shared.real[op.id] = t.id;
+      case 'subtasks':
+        final task = _real(v['task_id']);
+        if (!await _live('tasks', task)) return false;
+        final s = await peer.subtasks.create(
+          taskId: task!,
+          title: v['title']! as String,
+        );
+        shared.real[op.id] = s.id;
+      case 'tags':
+        final t = await peer.tags.create(name: v['name']! as String);
+        shared.real[op.id] = t.id;
+      default:
+        return false;
+    }
+    return true;
+  }
+
+  Future<bool> _edit(EditOp op) async {
+    final real = _real(op.id);
+    if (!await _live(op.table, real)) return false;
+    final v = op.values;
+    switch (op.table) {
+      case 'areas':
+        await peer.areas.update(
+          real!,
+          name: v.containsKey('name')
+              ? Value(v['name']! as String)
+              : const Value.absent(),
+        );
+      case 'projects':
+        await peer.projects.update(
+          real!,
+          name: v.containsKey('name')
+              ? Value(v['name']! as String)
+              : const Value.absent(),
+          description: v.containsKey('description')
+              ? Value(v['description'] as String?)
+              : const Value.absent(),
+        );
+      case 'tasks':
+        await peer.tasks.update(
+          real!,
+          title: v.containsKey('title')
+              ? Value(v['title']! as String)
+              : const Value.absent(),
+          notes: v.containsKey('notes')
+              ? Value(v['notes'] as String?)
+              : const Value.absent(),
+          dueDate: v.containsKey('due')
+              ? Value(_due(v['due']))
+              : const Value.absent(),
+          status: v.containsKey('status')
+              ? Value(simStatus(v['status']))
+              : const Value.absent(),
+        );
+      case 'subtasks':
+        await peer.subtasks.update(
+          real!,
+          title: v.containsKey('title')
+              ? Value(v['title']! as String)
+              : const Value.absent(),
+          done: v.containsKey('done')
+              ? Value(v['done']! as bool)
+              : const Value.absent(),
+        );
+      default:
+        return false;
+    }
+    return true;
+  }
+
+  Future<bool> _delete(DeleteOp op) async {
+    final real = _real(op.id);
+    if (!await _live(op.table, real)) return false;
+    switch (op.table) {
+      case 'projects':
+        await peer.projects.delete(real!);
+      case 'tasks':
+        await peer.tasks.delete(real!);
+      case 'subtasks':
+        await peer.subtasks.delete(real!);
+      default:
+        return false;
+    }
+    return true;
+  }
+
+  Future<bool> _revive(ReviveOp op) async {
+    if (op.table != 'subtasks') return false;
+    final real = _real(op.id);
+    if (real == null) return false;
+    final rows = await peer.db.customSelect(
+      'SELECT hlc, deleted_at FROM subtasks WHERE id = ?',
+      variables: [Variable<String>(real)],
+    ).get();
+    if (rows.isEmpty || rows.single.read<int?>('deleted_at') == null) {
+      return false;
+    }
+    await peer.tombstones.restore(
+      'subtasks',
+      real,
+      expectedHlc: rows.single.read<String>('hlc'),
+    );
+    return true;
+  }
+
+  Future<bool> _memberAdd(MemberAddOp op) async {
+    final task = _real(op.taskId);
+    final tag = _real(op.tagId);
+    if (!await _live('tasks', task) || !await _live('tags', tag)) {
+      return false;
+    }
+    if ((await peer.taskTags.tagIdsForTask(task!)).contains(tag)) return false;
+    await peer.taskTags.add(taskId: task, tagId: tag!);
+    return true;
+  }
+
+  Future<bool> _memberRemove(MemberRemoveOp op) async {
+    final task = _real(op.taskId);
+    final tag = _real(op.tagId);
+    if (task == null || tag == null) return false;
+    if (!(await peer.taskTags.tagIdsForTask(task)).contains(tag)) return false;
+    await peer.taskTags.remove(taskId: task, tagId: tag);
+    return true;
+  }
+
+  /// The ops of this package: recurrence rules, reminders and backups.
+  Future<bool> _ext(ExtOp op) async {
+    switch (op.kind) {
+      case 'rule-set':
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        final rule = RecurrenceRule(
+          frequency: Frequency.values.byName(op.params['freq']! as String),
+          startDate: LocalDate(2026, 1, 1),
+        );
+        final live = await peer.db.customSelect(
+          'SELECT id FROM recurrence_rules WHERE task_id = ? '
+          'AND deleted_at IS NULL',
+          variables: [Variable<String>(task!)],
+        ).get();
+        if (live.isEmpty) {
+          await peer.rules.create(taskId: task, rule: rule);
+        } else {
+          await peer.rules.update(live.first.read<String>('id'), rule);
+        }
+        return true;
+      case 'reminder-add':
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        final current = await peer.reminders.listForTask(task!);
+        await peer.reminders.setForTask(task, [
+          ...current,
+          ReminderSpec(
+            id: Uuid.v7().toString(),
+            taskId: task,
+            mode: ReminderMode.beforeDue,
+            offsetMinutes: op.params['offset']! as int,
+          ),
+        ]);
+        return true;
+      case 'reminder-clear':
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        await peer.reminders.setForTask(task!, const []);
+        return true;
+      default:
+        throw ArgumentError('Unknown extension op ${op.kind}');
+    }
+  }
+
+  // --------------------------------------------------------------- record
+
+  /// Reads back what the op wrote: every field of every row it touched whose
+  /// clock is above [before]. These are the acknowledged local writes the
+  /// oracle replays.
+  Future<void> _record(String before, int seqBefore) async {
+    final touched = await peer.db.customSelect(
+      'SELECT DISTINCT entity_table, row_id FROM sync_outbox WHERE seq > ?',
+      variables: [Variable<int>(seqBefore)],
+    ).get();
+    final stamps = <String>{};
+    for (final t in touched) {
+      final table = t.read<String>('entity_table');
+      final row = await store.read(table, t.read<String>('row_id'));
+      if (row == null) continue;
+      // The oracle names a membership by its pair, whatever id it has.
+      final recordId = table == 'task_tags'
+          ? '${row.fields['task_id']!.value}|${row.fields['tag_id']!.value}'
+          : row.id;
+      void rec(String column, FieldValue f) {
+        if (f.hlc.compareTo(before) <= 0) return;
+        stamps.add(f.hlc);
+        spec.onWrite(
+          WriteRecord(
+            table: table,
+            id: recordId,
+            column: column,
+            value: f.value,
+            hlc: f.hlc,
+            prev: f.prev,
+            device: id,
+          ),
+        );
+      }
+
+      for (final e in row.fields.entries) {
+        rec(e.key, e.value);
+      }
+      rec('deleted_at', row.deletedAt);
+    }
+    // I7: an op that wrote must have moved the device clock strictly
+    // forward, whatever the wall clock did meanwhile.
+    final after = peer.context.lastIssued.toString();
+    if (touched.isNotEmpty && after.compareTo(before) <= 0) {
+      problems.add('device $id: clock $after is not above $before');
+    }
+    for (final s in stamps) {
+      if (s.compareTo(_maxStamp) <= 0) {
+        problems.add('device $id: stamp $s is not above $_maxStamp');
+      }
+    }
+    if (stamps.isNotEmpty) {
+      final top = (stamps.toList()..sort()).last;
+      if (top.compareTo(_maxStamp) > 0) _maxStamp = top;
+    }
+  }
+}

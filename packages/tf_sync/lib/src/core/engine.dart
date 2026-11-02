@@ -226,13 +226,18 @@ final class SyncEngine {
   final int Function() _wallMs;
   final Map<String, UniqueResolver> _resolvers;
 
+  /// Prefix of the store keys that hold how far each peer's log has been read.
+  /// A store that is replaced wholesale (a backup restore) clears them so
+  /// every log is read again.
+  static const String peerLogKeyPrefix = 'sync.peer.';
+
   static const String _kSeq = 'sync.seq';
   static const String _kEpoch = 'sync.epoch';
   static const String _kForgotten = 'sync.forgotten';
   static const String _kKnown = 'sync.knownPeers';
   static const String _kOwnMax = 'sync.ownMax';
   static const String _kPubSchema = 'sync.pubSchema';
-  static String _kPeer(String id) => 'sync.peer.$id';
+  static String _kPeer(String id) => '$peerLogKeyPrefix$id';
 
   Future<int> _epoch() async =>
       int.tryParse(await store.getState(_kEpoch) ?? '') ?? 0;
@@ -358,6 +363,50 @@ final class SyncEngine {
       res.errors.add('meta: ${e.message}');
     }
     if (behind) res.status = rs;
+    return res;
+  }
+
+  /// Applies this device's own published log again. After a backup restore the
+  /// restored rows can be older than edits this device made and published
+  /// since the backup; peers never send those back (each device forwards only
+  /// its own writes), so without this the device would stay behind the group
+  /// for good. Merging is idempotent: rows that are already current change
+  /// nothing.
+  Future<SyncResult> reingestOwnLog() async {
+    final res = SyncResult._(SyncStatus.ok);
+    try {
+      final refs = await mailbox.listSegments(config.deviceId);
+      for (final ref in refs) {
+        final Segment seg;
+        try {
+          seg = codec.decode(await mailbox.getSegment(ref), expect: ref);
+        } on MailboxException catch (e) {
+          res.errors.add('${ref.path}: ${e.message}');
+          continue;
+        } on SegmentFormatException {
+          continue;
+        }
+        final action = classifySegment(
+          seg,
+          ownSchema: config.schemaVersion,
+          ownProtocol: config.protocolVersion,
+          shims: config.shims,
+        );
+        if (action == SegmentAction.hold) continue;
+        final rows = action == SegmentAction.ingestWithShim
+            ? config.shims[seg.schemaVersion]!(seg.rows)
+            : seg.rows;
+        try {
+          await _applyRemote(rows, behindEpoch: false, res: res);
+          res.pulledSegments++;
+        } on DescriptorException catch (e) {
+          res.errors.add('${ref.path}: ${e.message}');
+        }
+      }
+    } on MailboxException catch (e) {
+      res.status = SyncStatus.unreachable;
+      res.errors.add(e.message);
+    }
     return res;
   }
 
@@ -699,7 +748,12 @@ final class SyncEngine {
     final lastShape = await store.getState(_kPubSchema);
     final reshaped =
         lastShape != null && lastShape != '${config.schemaVersion}';
-    if (batch.isEmpty && !reshaped) return;
+    if (batch.isEmpty && !reshaped) {
+      // Nothing to publish, but the queue may still name rows that no longer
+      // exist (garbage collected, dropped, replaced by a restore). Trim it.
+      await store.clearOutbox(batch);
+      return;
+    }
     final seq = await _nextSeq();
     final snapshot = reshaped;
     final rows = snapshot ? await store.readAll() : batch.rows;
@@ -801,6 +855,30 @@ final class SyncEngine {
   }
 
   // ------------------------------------------------------------------ gc
+
+  /// The garbage-collection plan from the newest meta this device has seen of
+  /// every peer: who counts, who is stale, and the rule a tombstone must
+  /// satisfy. Reads no mailbox, so it works offline. Forgotten devices are
+  /// left out.
+  Future<GcPlan> gcPlan() async => planGc(
+        ownId: config.deviceId,
+        peers: (await _known()).values,
+        forgotten: await _forgotten(),
+        nowMs: _wallMs(),
+        policy: config.gc,
+      );
+
+  /// The newest meta this device has seen of every peer it has not forgotten.
+  Future<List<PeerMeta>> knownPeers() async {
+    final forgotten = await _forgotten();
+    return [
+      for (final m in (await _known()).values)
+        if (!forgotten.contains(m.deviceId)) m,
+    ];
+  }
+
+  /// This device's garbage-collection epoch.
+  Future<int> gcEpoch() => _epoch();
 
   /// Purges tombstones that are old enough and acknowledged by every active
   /// peer. When a stale peer was left out, the group epoch advances and a

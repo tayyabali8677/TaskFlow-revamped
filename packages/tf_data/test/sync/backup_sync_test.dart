@@ -143,6 +143,44 @@ void main() {
         before + 1);
   });
 
+  test('a restore clears the read positions and leaves the reconcile marker',
+      () async {
+    await target.customStatement(
+      "INSERT INTO sync_state (key, value) VALUES ('sync.peer.p1', 'x'), "
+      "('sync.peer.p2', 'y'), ('sync.seq', '7')",
+    );
+    await serviceFor(target).restore(await serviceFor(source).createBackup());
+
+    // Every peer's log is read again; our own sequence number stays.
+    expect(
+        await count(target,
+            "SELECT COUNT(*) AS n FROM sync_state WHERE key LIKE 'sync.peer.%'"),
+        0);
+    expect(
+        await count(target,
+            "SELECT COUNT(*) AS n FROM sync_state WHERE key = 'sync.seq'"),
+        1);
+    // The marker names the newest restored clock.
+    final marker = jsonDecode((await target
+            .customSelect(
+                "SELECT value FROM sync_state WHERE key = '$restoreReconcileKey'")
+            .getSingle())
+        .read<String>('value')) as Map<String, Object?>;
+    expect(marker['horizon'], (await target.maxHlc())!.toString());
+    expect(marker['at'], DateTime.utc(2026, 11, 2, 12).millisecondsSinceEpoch);
+  });
+
+  test('restoring an empty database sets no marker', () async {
+    final empty = openTestDatabase();
+    addTearDown(empty.close);
+    await Fixture(empty).installDevice();
+    await serviceFor(target).restore(await serviceFor(empty).createBackup());
+    expect(
+        await count(target,
+            "SELECT COUNT(*) AS n FROM sync_state WHERE key = '$restoreReconcileKey'"),
+        0);
+  });
+
   test('a restore that fails leaves the bookkeeping and the guards untouched',
       () async {
     await fillRandomly(target, Random(3));

@@ -48,9 +48,45 @@ abstract interface class SimSyncDriver {
 }
 
 /// Builds the driver of a device once its store and mailbox exist.
-typedef SimDriverFactory = SimSyncDriver Function(SimDevice device);
+typedef SimDriverFactory = SimSyncDriver Function(SimNode device);
 
-final class SimDevice {
+/// What the world, the drivers and the invariants need of a device. The
+/// in-memory [SimDevice] is one; a test package can supply another (a real
+/// database behind real repositories) and run the same scenarios and checks.
+abstract interface class SimNode {
+  int get index;
+
+  /// Both the sync device id and the HLC discriminator.
+  String get id;
+  SimClock get wall;
+  Mailbox get mailbox;
+
+  /// Shape version this device runs. Raised by tests to model an upgrade.
+  int get schemaVersion;
+  set schemaVersion(int value);
+
+  /// The data, as the sync engine sees it.
+  ReplicaStore get store;
+
+  /// Violations noticed while writing (a stamp that did not increase).
+  List<String> get problems;
+
+  /// Runs a data or extension op. Returns false when it was skipped.
+  Future<bool> exec(SimOp op);
+
+  Future<void> sync();
+
+  /// Rows written here and not yet published.
+  Future<int> pendingLocal();
+
+  /// Prepares the node (opens its database). Called once, before any op.
+  Future<void> open();
+
+  /// Releases what [open] acquired. Called when a world is finished with.
+  Future<void> close();
+}
+
+final class SimDevice implements SimNode {
   SimDevice({
     required this.index,
     required this.id,
@@ -67,17 +103,23 @@ final class SimDevice {
     this.driver = driver(this);
   }
 
+  @override
   final int index;
 
   /// Both the sync device id and the HLC discriminator.
+  @override
   final String id;
   final SyncSchemaDescriptor schema;
+  @override
   final SimClock wall;
+  @override
   final Mailbox mailbox;
 
   /// Shape version this device runs. Raised by tests to model an upgrade.
+  @override
   int schemaVersion;
   final HlcClock clock;
+  @override
   late final InMemoryReplicaStore store;
   late final SimSyncDriver driver;
   final void Function(WriteRecord) onWrite;
@@ -86,6 +128,7 @@ final class SimDevice {
   final List<String> stamps;
 
   /// Violations noticed while writing (a stamp that did not increase).
+  @override
   final List<String> problems = [];
 
   String _stamp() {
@@ -132,6 +175,7 @@ final class SimDevice {
   }
 
   /// Runs a data op. Returns false when it was skipped.
+  @override
   Future<bool> exec(SimOp op) async {
     switch (op) {
       case CreateOp():
@@ -158,7 +202,17 @@ final class SimDevice {
     }
   }
 
+  @override
   Future<void> sync() => driver.sync();
+
+  @override
+  Future<int> pendingLocal() async => store.outboxLength;
+
+  @override
+  Future<void> open() async {}
+
+  @override
+  Future<void> close() async {}
 
   Future<bool> _create(
     String table,

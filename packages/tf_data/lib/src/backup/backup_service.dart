@@ -12,6 +12,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart' as crypto;
 
 import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_sync/tf_sync.dart' show SyncEngine;
 
 import '../database.dart';
 import '../sync/membership_ids.dart';
@@ -484,6 +485,8 @@ final class BackupService {
           );
         }
 
+        await _markRestoreForSync(newest);
+
         final violations = await db.foreignKeyViolations();
         if (violations.isNotEmpty) {
           throw BackupException(
@@ -521,6 +524,36 @@ final class BackupService {
     final seen = newest;
     if (seen != null) syncContext?.observe(seen);
     return RestoreReport(decoded.manifest, restored);
+  }
+
+  /// What a restore means for sync (DECISIONS, "Backup restore and field
+  /// clocks"): the restored rows keep their own clocks, so they can never
+  /// beat an edit a peer made after the backup; they are queued and published
+  /// like a first sync. Two things keep the group from drifting apart
+  /// silently. The per-peer read positions are cleared, so every log is read
+  /// again from the start (the restored copy missed whatever came after the
+  /// backup, and peers do not resend it). And a marker holding the newest
+  /// restored clock tells the sync store to record any restored value a remote
+  /// edit replaces in `sync_conflict`.
+  Future<void> _markRestoreForSync(Hlc? newest) async {
+    await db.customStatement(
+      'DELETE FROM sync_state WHERE key LIKE ?',
+      ['${SyncEngine.peerLogKeyPrefix}%'],
+    );
+    await db.customStatement(
+      "DELETE FROM sync_state WHERE key = '$restoreReconcileKey'",
+    );
+    if (newest == null) return;
+    await db.customStatement(
+      'INSERT INTO sync_state (key, value) VALUES (?, ?)',
+      [
+        restoreReconcileKey,
+        jsonEncode({
+          'horizon': newest.toString(),
+          'at': _now().millisecondsSinceEpoch,
+        }),
+      ],
+    );
   }
 
   Future<List<String>> _selfReferencingColumns(String table) async {

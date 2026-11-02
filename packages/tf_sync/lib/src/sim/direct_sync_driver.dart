@@ -14,7 +14,7 @@ import 'sim_device.dart';
 final class DirectSyncDriver implements SimSyncDriver {
   DirectSyncDriver(this.device);
 
-  final SimDevice device;
+  final SimNode device;
   final SegmentCodec _codec = const SegmentCodec();
   final Set<SegmentRef> _applied = {};
   int _seq = 0;
