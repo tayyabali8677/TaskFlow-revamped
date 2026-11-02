@@ -86,8 +86,9 @@ class _MoodEntryState extends ConsumerState<MoodEntry> {
   }
 
   Future<void> _remove() async {
-    await _actions.clearMood(widget.date);
-    if (!mounted) return;
+    // A failed removal leaves the day as it was, so what is typed stays.
+    final removed = await _actions.clearMood(widget.date);
+    if (!mounted || !removed) return;
     setState(() {
       _levelTouched = false;
       _noteTouched = false;

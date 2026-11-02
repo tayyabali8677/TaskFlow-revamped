@@ -112,8 +112,9 @@ class _SleepEntryState extends ConsumerState<SleepEntry> {
   }
 
   Future<void> _remove() async {
-    await _actions.clearSleep(widget.date);
-    if (!mounted) return;
+    // A failed removal leaves the night as it was, so what is typed stays.
+    final removed = await _actions.clearSleep(widget.date);
+    if (!mounted || !removed) return;
     setState(() {
       _bedTouched = _wakeTouched = _qualityTouched = _notesTouched = false;
       _notes.text = '';

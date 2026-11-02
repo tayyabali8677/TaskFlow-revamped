@@ -9,6 +9,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/feedback/write_failed.dart';
+import '../../core/forms/changed_value.dart';
 import '../../core/forms/unsaved_guard.dart';
 import '../../di/life_providers.dart';
 import '../../l10n/l10n.dart';
@@ -126,11 +127,11 @@ class _RoutineItemFormState extends ConsumerState<RoutineItemForm> {
               )
             : await repo.updateItem(
                 existing.id,
-                name: Value(name),
-                kind: Value(_kind),
-                target: Value(target!),
-                icon: Value(_icon),
-                colour: Value(_colour),
+                name: changed(name, existing.name),
+                kind: changed(_kind, existing.kind),
+                target: changed(target!, existing.target),
+                icon: changed(_icon, existing.icon),
+                colour: changed(_colour, existing.colour),
               );
       },
     );

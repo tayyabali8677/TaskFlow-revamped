@@ -10,6 +10,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/feedback/write_failed.dart';
+import '../../core/forms/changed_value.dart';
 import '../../core/forms/unsaved_guard.dart';
 import '../../di/life_providers.dart';
 import '../../l10n/l10n.dart';
@@ -132,11 +133,14 @@ class _GoalFormState extends ConsumerState<GoalForm> {
               )
             : await repo.update(
                 existing.id,
-                title: Value(title),
-                description: Value(description.isEmpty ? null : description),
-                quarter: Value(_quarter),
-                icon: Value(_icon),
-                colour: Value(_colour),
+                title: changed(title, existing.title),
+                description: changed(
+                  description.isEmpty ? null : description,
+                  existing.description,
+                ),
+                quarter: changed(_quarter, existing.quarter),
+                icon: changed(_icon, existing.icon),
+                colour: changed(_colour, existing.colour),
               );
       },
     );
@@ -399,10 +403,10 @@ class _KeyResultFormState extends ConsumerState<KeyResultForm> {
               )
             : await repo.updateKeyResult(
                 existing.id,
-                title: Value(title),
-                current: Value(current!),
-                target: Value(target!),
-                unit: Value(unit.isEmpty ? null : unit),
+                title: changed(title, existing.title),
+                current: changed(current!, existing.currentValue),
+                target: changed(target!, existing.targetValue),
+                unit: changed(unit.isEmpty ? null : unit, existing.unit),
               );
       },
     );

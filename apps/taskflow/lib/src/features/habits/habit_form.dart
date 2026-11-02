@@ -15,6 +15,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/feedback/write_failed.dart';
+import '../../core/forms/changed_value.dart';
 import '../../core/forms/unsaved_guard.dart';
 import '../../di/life_providers.dart';
 import '../../di/providers.dart';
@@ -167,15 +168,20 @@ class _HabitFormState extends ConsumerState<HabitForm> {
                 )
               : await repo.update(
                   existing.id,
-                  name: Value(name),
-                  startDate: Value(_start),
-                  scheduleDays: Value(_daysDigits),
-                  colour: Value(_colour),
-                  icon: Value(_icon),
-                  description: Value(description.isEmpty ? null : description),
-                  shieldsAvailable: Value(_shields),
-                  reminderTime: Value(_hhmm(_reminder)),
-                  stackAfterHabitId: Value(stack),
+                  name: changed(name, existing.name),
+                  startDate: changed(_start, existing.startDate),
+                  scheduleDays: changed(_daysDigits, existing.scheduleDays),
+                  colour: changed(_colour, existing.colour),
+                  icon: changed(_icon, existing.icon),
+                  description: changed(
+                    description.isEmpty ? null : description,
+                    existing.description,
+                  ),
+                  shieldsAvailable:
+                      changed(_shields, existing.shieldsAvailable),
+                  reminderTime:
+                      changed(_hhmm(_reminder), existing.reminderTime),
+                  stackAfterHabitId: changed(stack, existing.stackAfterHabitId),
                 );
         } on ArgumentError catch (e) {
           // A stack that would close a circle, or one that points at a habit

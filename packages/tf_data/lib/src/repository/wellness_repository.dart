@@ -316,16 +316,23 @@ final class GratitudeRepository {
         ]);
 
   /// Lines whose text contains [query] (case-insensitive), newest day first.
-  Future<List<GratitudeEntryRow>> search(String query) {
+  Future<List<GratitudeEntryRow>> search(String query) async {
     final q = query.trim().toLowerCase();
-    if (q.isEmpty) return Future.value(const []);
-    final select = _db.select(_db.gratitudeEntries)
-      ..where((g) => g.deletedAt.isNull() & g.body.lower().contains(q))
-      ..orderBy([
-        (g) => OrderingTerm.desc(g.date),
-        (g) => OrderingTerm.asc(g.position),
-      ]);
-    return select.get();
+    if (q.isEmpty) return const [];
+    // Matched in Dart, not with SQL LIKE: SQLite folds the case of ASCII
+    // letters only (an "École" line would never match "école"), and `%` and
+    // `_` in what the person typed would act as wildcards.
+    final rows = await (_db.select(_db.gratitudeEntries)
+          ..where((g) => g.deletedAt.isNull())
+          ..orderBy([
+            (g) => OrderingTerm.desc(g.date),
+            (g) => OrderingTerm.asc(g.position),
+          ]))
+        .get();
+    return [
+      for (final r in rows)
+        if (r.body.toLowerCase().contains(q)) r,
+    ];
   }
 }
 

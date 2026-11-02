@@ -76,8 +76,9 @@ class WellnessActions {
     return true;
   }
 
-  /// Removes the day's mood, with a guarded Undo.
-  Future<void> clearMood(LocalDate date) async {
+  /// Removes the day's mood, with a guarded Undo. Resolves with whether the
+  /// mood was removed (false when the write failed or there was none).
+  Future<bool> clearMood(LocalDate date) async {
     final l10n = context.l10n;
     final toaster = UndoToaster(context, ref);
     MoodLogRow? before;
@@ -92,7 +93,7 @@ class WellnessActions {
       },
     );
     final previous = before;
-    if (!ok || !cleared || previous == null) return;
+    if (!ok || !cleared || previous == null) return false;
     toaster.show(
       message: l10n.moodToastRemoved,
       debugLabel: 'mood.clear',
@@ -104,6 +105,7 @@ class WellnessActions {
         },
       ),
     );
+    return true;
   }
 
   // ── sleep ─────────────────────────────────────────────────────────────
@@ -161,8 +163,9 @@ class WellnessActions {
     return true;
   }
 
-  /// Removes the night, with a guarded Undo.
-  Future<void> clearSleep(LocalDate date) async {
+  /// Removes the night, with a guarded Undo. Resolves with whether it was
+  /// removed (false when the write failed or there was none).
+  Future<bool> clearSleep(LocalDate date) async {
     final l10n = context.l10n;
     final toaster = UndoToaster(context, ref);
     SleepLogRow? before;
@@ -177,7 +180,7 @@ class WellnessActions {
       },
     );
     final previous = before;
-    if (!ok || !cleared || previous == null) return;
+    if (!ok || !cleared || previous == null) return false;
     toaster.show(
       message: l10n.sleepToastRemoved,
       debugLabel: 'sleep.clear',
@@ -194,6 +197,7 @@ class WellnessActions {
         },
       ),
     );
+    return true;
   }
 
   // ── water and steps ───────────────────────────────────────────────────

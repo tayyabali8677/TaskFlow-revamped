@@ -371,6 +371,8 @@ final class TaskRepository {
         _ => const Value(null),
       };
     }
+    final leavesProject =
+        patch.projectId.present && patch.projectId.value != existing.projectId;
     final stamp = _sync.stamp();
     await (_db.update(_db.tasks)..where((t) => t.id.equals(existing.id))).write(
       TasksCompanion(
@@ -378,6 +380,12 @@ final class TaskRepository {
         updatedAt: Value(stamp.updatedAt),
         lastDeviceId: Value(stamp.deviceSql),
         projectId: patch.projectId,
+        // A milestone belongs to one project: a task that leaves its project
+        // leaves the milestone too (it would otherwise count in, and be
+        // listed under, a milestone of a project it is no longer in).
+        milestoneId: leavesProject && existing.milestoneId != null
+            ? const Value(null)
+            : const Value.absent(),
         title: patch.title,
         notes: patch.notes,
         status: patch.status,

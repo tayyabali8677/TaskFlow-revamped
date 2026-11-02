@@ -312,7 +312,10 @@ final class MilestoneRepository {
 
   /// The live tasks linked to [milestoneId], by position.
   Future<List<TaskRow>> tasksOf(String milestoneId) => (_db.select(_db.tasks)
-        ..where((t) => t.milestoneId.equals(milestoneId) & t.deletedAt.isNull())
+        ..where((t) =>
+            t.milestoneId.equals(milestoneId) &
+            t.deletedAt.isNull() &
+            t.isTemplate.equals(false))
         ..orderBy([
           (t) => OrderingTerm.asc(t.position),
           (t) => OrderingTerm.asc(t.id),
@@ -352,7 +355,9 @@ final class MilestoneRepository {
       'SELECT milestone_id, COUNT(*) AS n, '
       "SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS done "
       'FROM tasks WHERE deleted_at IS NULL AND milestone_id IS NOT NULL '
-      "AND status <> 'cancelled' GROUP BY milestone_id",
+      // A recurrence template host is not a task anyone does: counting it
+      // would hold the milestone below 100% with nothing visible to finish.
+      "AND is_template = 0 AND status <> 'cancelled' GROUP BY milestone_id",
       readsFrom: {_db.tasks},
     ).get();
     final counts = {
@@ -385,7 +390,11 @@ final class MilestoneRepository {
   /// (one stamped write) and the milestone tombstoned, in ONE transaction.
   Future<MilestoneDeletion> delete(String id) {
     return _db.transaction(() async {
-      final linked = await tasksOf(id);
+      // Every linked row, template hosts included: none may keep naming a
+      // deleted milestone.
+      final linked = await (_db.select(_db.tasks)
+            ..where((t) => t.milestoneId.equals(id) & t.deletedAt.isNull()))
+          .get();
       var hlc = '';
       if (linked.isNotEmpty) {
         hlc = await _setTaskMilestone([for (final t in linked) t.id], null);
