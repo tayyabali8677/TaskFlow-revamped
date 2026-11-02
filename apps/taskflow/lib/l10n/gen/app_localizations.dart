@@ -9102,6 +9102,588 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your tasks are safe. Try again in a moment.'**
   String get planLoadError;
+
+  /// No description provided for @habitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add habit'**
+  String get habitsAdd;
+
+  /// No description provided for @habitsSummaryToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {due} due today are done'**
+  String habitsSummaryToday(int done, int due);
+
+  /// No description provided for @habitsSummaryNoneDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due today'**
+  String get habitsSummaryNoneDue;
+
+  /// No description provided for @habitsSummaryStreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 active streak} other{{count} active streaks}}'**
+  String habitsSummaryStreaks(int count);
+
+  /// No description provided for @habitsSummaryArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 archived habit} other{{count} archived habits}}'**
+  String habitsSummaryArchived(int count);
+
+  /// No description provided for @habitsSummarySeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get habitsSummarySeparator;
+
+  /// No description provided for @habitsShowArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1 archived habit} other{Show {count} archived habits}}'**
+  String habitsShowArchived(int count);
+
+  /// No description provided for @habitsHideArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide archived habits'**
+  String get habitsHideArchived;
+
+  /// No description provided for @habitsUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore to the list'**
+  String get habitsUnarchive;
+
+  /// No description provided for @habitsAllArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Every habit is archived. Restore one below to track it again.'**
+  String get habitsAllArchived;
+
+  /// No description provided for @habitsColHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit'**
+  String get habitsColHabit;
+
+  /// No description provided for @habitsColStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get habitsColStreak;
+
+  /// No description provided for @habitsColBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get habitsColBest;
+
+  /// No description provided for @habitsColRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get habitsColRate;
+
+  /// No description provided for @habitsColDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} days'**
+  String habitsColDays(int days);
+
+  /// No description provided for @habitsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  String habitsDays(int count);
+
+  /// No description provided for @habitsStreakLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak {current}, best {best}'**
+  String habitsStreakLine(String current, String best);
+
+  /// No description provided for @habitsStreakLineRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak {current}, best {best}. Not due today.'**
+  String habitsStreakLineRest(String current, String best);
+
+  /// No description provided for @habitsRateText.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String habitsRateText(int percent);
+
+  /// No description provided for @habitsRateSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {percent} percent of the days over the last {days} days'**
+  String habitsRateSemantics(int percent, int days);
+
+  /// No description provided for @habitsToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today: {name}'**
+  String habitsToggleLabel(String name);
+
+  /// No description provided for @habitsAtRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'At risk'**
+  String get habitsAtRisk;
+
+  /// No description provided for @habitsChallengeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge {done} of {target}'**
+  String habitsChallengeBadge(int done, int target);
+
+  /// No description provided for @habitsStripLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, the last {days} days'**
+  String habitsStripLabel(String name, int days);
+
+  /// One day of a habit strip as read aloud, for example Mon, Nov 2, done.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {state}'**
+  String habitsCellLabel(DateTime date, String state);
+
+  /// No description provided for @habitsStateDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get habitsStateDone;
+
+  /// No description provided for @habitsStateSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'skipped'**
+  String get habitsStateSkipped;
+
+  /// No description provided for @habitsStateMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'missed'**
+  String get habitsStateMissed;
+
+  /// No description provided for @habitsStateNotScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'not scheduled'**
+  String get habitsStateNotScheduled;
+
+  /// No description provided for @habitsStateFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'to do'**
+  String get habitsStateFuture;
+
+  /// No description provided for @habitsMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String habitsMenuLabel(String name);
+
+  /// No description provided for @habitsMenuDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Log or skip a day'**
+  String get habitsMenuDay;
+
+  /// No description provided for @habitsMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get habitsMenuEdit;
+
+  /// No description provided for @habitsMenuMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get habitsMenuMoveUp;
+
+  /// No description provided for @habitsMenuMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get habitsMenuMoveDown;
+
+  /// No description provided for @habitsMenuArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get habitsMenuArchive;
+
+  /// No description provided for @habitsMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get habitsMenuDelete;
+
+  /// No description provided for @habitsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get habitsCancel;
+
+  /// No description provided for @habitsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get habitsClose;
+
+  /// No description provided for @habitsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get habitsRetry;
+
+  /// No description provided for @habitsLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your habits could not be loaded'**
+  String get habitsLoadErrorTitle;
+
+  /// No description provided for @habitsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was lost. Try again in a moment.'**
+  String get habitsLoadError;
+
+  /// No description provided for @habitsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits you repeat, counted for you'**
+  String get habitsEmptyTitle;
+
+  /// No description provided for @habitsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A habit is something you do on chosen days of the week. Check it off each day and its streak and rate are worked out from the days you did it.'**
+  String get habitsEmptyBody;
+
+  /// No description provided for @habitsStartersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with one of these'**
+  String get habitsStartersTitle;
+
+  /// No description provided for @habitsStarterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String habitsStarterAdd(String name);
+
+  /// No description provided for @habitsStarterWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water'**
+  String get habitsStarterWater;
+
+  /// No description provided for @habitsStarterWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Go for a walk'**
+  String get habitsStarterWalk;
+
+  /// No description provided for @habitsStarterRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get habitsStarterRead;
+
+  /// No description provided for @habitsStarterStretch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch'**
+  String get habitsStarterStretch;
+
+  /// No description provided for @habitsStarterJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Write in a journal'**
+  String get habitsStarterJournal;
+
+  /// No description provided for @habitsDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a day for {name}'**
+  String habitsDayTitle(String name);
+
+  /// No description provided for @habitsDayDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get habitsDayDate;
+
+  /// No description provided for @habitsDayState.
+  ///
+  /// In en, this message translates to:
+  /// **'This day: {state}'**
+  String habitsDayState(String state);
+
+  /// No description provided for @habitsDayMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get habitsDayMarkDone;
+
+  /// No description provided for @habitsDayRemoveDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove completion'**
+  String get habitsDayRemoveDone;
+
+  /// No description provided for @habitsDaySkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this day'**
+  String get habitsDaySkip;
+
+  /// No description provided for @habitsDayUpdateSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Update skip'**
+  String get habitsDayUpdateSkip;
+
+  /// No description provided for @habitsDayRemoveSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove skip'**
+  String get habitsDayRemoveSkip;
+
+  /// No description provided for @habitsSkipReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get habitsSkipReason;
+
+  /// No description provided for @habitsSkipReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel, ill, a rest day'**
+  String get habitsSkipReasonHint;
+
+  /// Toast after logging a past day. The date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {name} done on {date}'**
+  String habitsToastDone(String name, DateTime date);
+
+  /// Toast after removing a past completion. The date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed the completion of {name} on {date}'**
+  String habitsToastRemoved(String name, DateTime date);
+
+  /// Toast after skipping a day. The date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped {name} on {date}'**
+  String habitsToastSkipped(String name, DateTime date);
+
+  /// Toast after taking a skip back. The date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed the skip of {name} on {date}'**
+  String habitsToastUnskipped(String name, DateTime date);
+
+  /// No description provided for @habitsToastArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived {name}'**
+  String habitsToastArchived(String name);
+
+  /// No description provided for @habitsToastUnarchived.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is back in the list'**
+  String habitsToastUnarchived(String name);
+
+  /// No description provided for @habitsToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}'**
+  String habitsToastDeleted(String name);
+
+  /// No description provided for @habitsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String habitsDeleteTitle(String name);
+
+  /// No description provided for @habitsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The habit and its history leave the list. You can undo this for a few minutes.'**
+  String get habitsDeleteMessage;
+
+  /// No description provided for @habitsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit'**
+  String get habitsDeleteConfirm;
+
+  /// No description provided for @habitsDeleteCompletions.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed days'**
+  String get habitsDeleteCompletions;
+
+  /// No description provided for @habitsDeleteSkips.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped days'**
+  String get habitsDeleteSkips;
+
+  /// No description provided for @habitsDeleteChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get habitsDeleteChallenges;
+
+  /// No description provided for @habitsFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New habit'**
+  String get habitsFormTitleNew;
+
+  /// No description provided for @habitsFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get habitsFormTitleEdit;
+
+  /// No description provided for @habitsFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the habit form'**
+  String get habitsFormResize;
+
+  /// No description provided for @habitsFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add habit'**
+  String get habitsFormCreate;
+
+  /// No description provided for @habitsFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get habitsFormSave;
+
+  /// No description provided for @habitsFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get habitsFieldName;
+
+  /// No description provided for @habitsFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get habitsFieldDescription;
+
+  /// No description provided for @habitsFieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get habitsFieldOptional;
+
+  /// No description provided for @habitsFieldDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat on'**
+  String get habitsFieldDays;
+
+  /// No description provided for @habitsFieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get habitsFieldColour;
+
+  /// No description provided for @habitsFieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get habitsFieldIcon;
+
+  /// No description provided for @habitsFieldStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get habitsFieldStart;
+
+  /// No description provided for @habitsFieldReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get habitsFieldReminder;
+
+  /// No description provided for @habitsReminderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get habitsReminderNone;
+
+  /// No description provided for @habitsFieldShields.
+  ///
+  /// In en, this message translates to:
+  /// **'Shields'**
+  String get habitsFieldShields;
+
+  /// No description provided for @habitsShieldsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A shield covers one missed day so it does not break the streak.'**
+  String get habitsShieldsHelp;
+
+  /// No description provided for @habitsFieldStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Do this after'**
+  String get habitsFieldStack;
+
+  /// No description provided for @habitsStackNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No habit before it'**
+  String get habitsStackNone;
+
+  /// No description provided for @habitsStackCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'That would make habits follow each other in a circle.'**
+  String get habitsStackCycle;
+
+  /// No description provided for @habitsErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the habit a name.'**
+  String get habitsErrorNameRequired;
+
+  /// No description provided for @habitsErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String habitsErrorNameTooLong(int max);
+
+  /// No description provided for @habitsErrorDaysRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get habitsErrorDaysRequired;
 }
 
 class _AppLocalizationsDelegate

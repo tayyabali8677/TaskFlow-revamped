@@ -65,6 +65,7 @@ const _prefixes = <String>{
   'cal', // Calendar week and month (P3-T05, T06)
   'energy', // Energy zones editor (P3-T08)
   'plan', // Daily plan (P3-T07)
+  'habits', // Habits list S-36 (P4-T04)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

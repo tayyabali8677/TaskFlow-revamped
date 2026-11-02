@@ -5817,4 +5817,393 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planLoadError => 'Your tasks are safe. Try again in a moment.';
+
+  @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String get habitsAdd => 'Add habit';
+
+  @override
+  String habitsSummaryToday(int done, int due) {
+    return '$done of $due due today are done';
+  }
+
+  @override
+  String get habitsSummaryNoneDue => 'Nothing is due today';
+
+  @override
+  String habitsSummaryStreaks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active streaks',
+      one: '1 active streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsSummaryArchived(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count archived habits',
+      one: '1 archived habit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitsSummarySeparator => ', ';
+
+  @override
+  String habitsShowArchived(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count archived habits',
+      one: 'Show 1 archived habit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitsHideArchived => 'Hide archived habits';
+
+  @override
+  String get habitsUnarchive => 'Restore to the list';
+
+  @override
+  String get habitsAllArchived =>
+      'Every habit is archived. Restore one below to track it again.';
+
+  @override
+  String get habitsColHabit => 'Habit';
+
+  @override
+  String get habitsColStreak => 'Streak';
+
+  @override
+  String get habitsColBest => 'Best';
+
+  @override
+  String get habitsColRate => 'Rate';
+
+  @override
+  String habitsColDays(int days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String habitsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsStreakLine(String current, String best) {
+    return 'Streak $current, best $best';
+  }
+
+  @override
+  String habitsStreakLineRest(String current, String best) {
+    return 'Streak $current, best $best. Not due today.';
+  }
+
+  @override
+  String habitsRateText(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String habitsRateSemantics(int percent, int days) {
+    return 'Completed $percent percent of the days over the last $days days';
+  }
+
+  @override
+  String habitsToggleLabel(String name) {
+    return 'Done today: $name';
+  }
+
+  @override
+  String get habitsAtRisk => 'At risk';
+
+  @override
+  String habitsChallengeBadge(int done, int target) {
+    return 'Challenge $done of $target';
+  }
+
+  @override
+  String habitsStripLabel(String name, int days) {
+    return '$name, the last $days days';
+  }
+
+  @override
+  String habitsCellLabel(DateTime date, String state) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString, $state';
+  }
+
+  @override
+  String get habitsStateDone => 'done';
+
+  @override
+  String get habitsStateSkipped => 'skipped';
+
+  @override
+  String get habitsStateMissed => 'missed';
+
+  @override
+  String get habitsStateNotScheduled => 'not scheduled';
+
+  @override
+  String get habitsStateFuture => 'to do';
+
+  @override
+  String habitsMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get habitsMenuDay => 'Log or skip a day';
+
+  @override
+  String get habitsMenuEdit => 'Edit';
+
+  @override
+  String get habitsMenuMoveUp => 'Move up';
+
+  @override
+  String get habitsMenuMoveDown => 'Move down';
+
+  @override
+  String get habitsMenuArchive => 'Archive';
+
+  @override
+  String get habitsMenuDelete => 'Delete';
+
+  @override
+  String get habitsCancel => 'Cancel';
+
+  @override
+  String get habitsClose => 'Close';
+
+  @override
+  String get habitsRetry => 'Try again';
+
+  @override
+  String get habitsLoadErrorTitle => 'Your habits could not be loaded';
+
+  @override
+  String get habitsLoadError => 'Nothing was lost. Try again in a moment.';
+
+  @override
+  String get habitsEmptyTitle => 'Habits you repeat, counted for you';
+
+  @override
+  String get habitsEmptyBody =>
+      'A habit is something you do on chosen days of the week. Check it off each day and its streak and rate are worked out from the days you did it.';
+
+  @override
+  String get habitsStartersTitle => 'Or start with one of these';
+
+  @override
+  String habitsStarterAdd(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get habitsStarterWater => 'Drink water';
+
+  @override
+  String get habitsStarterWalk => 'Go for a walk';
+
+  @override
+  String get habitsStarterRead => 'Read';
+
+  @override
+  String get habitsStarterStretch => 'Stretch';
+
+  @override
+  String get habitsStarterJournal => 'Write in a journal';
+
+  @override
+  String habitsDayTitle(String name) {
+    return 'Log a day for $name';
+  }
+
+  @override
+  String get habitsDayDate => 'Day';
+
+  @override
+  String habitsDayState(String state) {
+    return 'This day: $state';
+  }
+
+  @override
+  String get habitsDayMarkDone => 'Mark done';
+
+  @override
+  String get habitsDayRemoveDone => 'Remove completion';
+
+  @override
+  String get habitsDaySkip => 'Skip this day';
+
+  @override
+  String get habitsDayUpdateSkip => 'Update skip';
+
+  @override
+  String get habitsDayRemoveSkip => 'Remove skip';
+
+  @override
+  String get habitsSkipReason => 'Reason';
+
+  @override
+  String get habitsSkipReasonHint => 'Travel, ill, a rest day';
+
+  @override
+  String habitsToastDone(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Marked $name done on $dateString';
+  }
+
+  @override
+  String habitsToastRemoved(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Removed the completion of $name on $dateString';
+  }
+
+  @override
+  String habitsToastSkipped(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Skipped $name on $dateString';
+  }
+
+  @override
+  String habitsToastUnskipped(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Removed the skip of $name on $dateString';
+  }
+
+  @override
+  String habitsToastArchived(String name) {
+    return 'Archived $name';
+  }
+
+  @override
+  String habitsToastUnarchived(String name) {
+    return '$name is back in the list';
+  }
+
+  @override
+  String habitsToastDeleted(String name) {
+    return 'Deleted $name';
+  }
+
+  @override
+  String habitsDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get habitsDeleteMessage =>
+      'The habit and its history leave the list. You can undo this for a few minutes.';
+
+  @override
+  String get habitsDeleteConfirm => 'Delete habit';
+
+  @override
+  String get habitsDeleteCompletions => 'Completed days';
+
+  @override
+  String get habitsDeleteSkips => 'Skipped days';
+
+  @override
+  String get habitsDeleteChallenges => 'Challenges';
+
+  @override
+  String get habitsFormTitleNew => 'New habit';
+
+  @override
+  String get habitsFormTitleEdit => 'Edit habit';
+
+  @override
+  String get habitsFormResize => 'Resize the habit form';
+
+  @override
+  String get habitsFormCreate => 'Add habit';
+
+  @override
+  String get habitsFormSave => 'Save';
+
+  @override
+  String get habitsFieldName => 'Name';
+
+  @override
+  String get habitsFieldDescription => 'Description';
+
+  @override
+  String get habitsFieldOptional => 'Optional';
+
+  @override
+  String get habitsFieldDays => 'Repeat on';
+
+  @override
+  String get habitsFieldColour => 'Colour';
+
+  @override
+  String get habitsFieldIcon => 'Icon';
+
+  @override
+  String get habitsFieldStart => 'Start date';
+
+  @override
+  String get habitsFieldReminder => 'Reminder time';
+
+  @override
+  String get habitsReminderNone => 'No reminder';
+
+  @override
+  String get habitsFieldShields => 'Shields';
+
+  @override
+  String get habitsShieldsHelp =>
+      'A shield covers one missed day so it does not break the streak.';
+
+  @override
+  String get habitsFieldStack => 'Do this after';
+
+  @override
+  String get habitsStackNone => 'No habit before it';
+
+  @override
+  String get habitsStackCycle =>
+      'That would make habits follow each other in a circle.';
+
+  @override
+  String get habitsErrorNameRequired => 'Give the habit a name.';
+
+  @override
+  String habitsErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get habitsErrorDaysRequired => 'Choose at least one day.';
 }

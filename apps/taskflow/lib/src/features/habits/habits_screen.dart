@@ -1,14 +1,427 @@
-import 'package:flutter/widgets.dart';
+/// Habits (S-36): the daily habit surface.
+///
+/// A list of habits with today's check, current and best streak, the recent
+/// completion rate and a strip of recent days. Check off today, check off or
+/// remove a past day, skip a day with a reason, add, edit, archive, reorder
+/// and delete. Streaks and rates are derived from the history on every read
+/// (`tf_domain` habit statistics), never stored.
+///
+/// A check-off shows at once and, if the write fails, goes back visibly with a
+/// toast (SI S-36 "Error"). Every write and its guarded Undo live in
+/// `habit_actions.dart`.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
-import '../placeholder_screen.dart';
+import '../../l10n/l10n.dart';
+import '../projects/entity_menu.dart';
+import 'day_dialog.dart';
+import 'habit_actions.dart';
+import 'habit_form.dart';
+import 'habit_labels.dart';
+import 'habit_model.dart';
+import 'habit_row.dart';
+import 'habit_widgets.dart';
+import 'habits_providers.dart';
 
-/// Placeholder for the habits destination; the real screen arrives in a later
-/// phase.
-class HabitsScreen extends StatelessWidget {
+/// Widest the habits column grows.
+const double _maxWidth = 1400;
+
+class HabitsScreen extends ConsumerStatefulWidget {
   const HabitsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const PlaceholderScreen(destination: TfDestination.habits);
+  ConsumerState<HabitsScreen> createState() => _HabitsScreenState();
+}
+
+class _HabitsScreenState extends ConsumerState<HabitsScreen> {
+  late final HabitActions _actions = HabitActions(context, ref);
+
+  Future<void> _dayDialog(HabitRowModel model, LocalDate initial) async {
+    final choice = await showDayDialog(context, model: model, initial: initial);
+    if (choice == null || !mounted) return;
+    switch (choice.action) {
+      case DayAction.markDone:
+        if (!model.history.completions.contains(choice.date)) {
+          await _actions.toggleDay(model, choice.date);
+        }
+      case DayAction.removeDone:
+        if (model.history.completions.contains(choice.date)) {
+          await _actions.toggleDay(model, choice.date);
+        }
+      case DayAction.skip:
+        await _actions.skipDay(model.habit, choice.date, choice.reason);
+      case DayAction.removeSkip:
+        await _actions.unskipDay(model.habit, choice.date);
+    }
+  }
+
+  List<TfMenuEntry> _menu(
+    BuildContext context,
+    HabitRowModel model,
+    List<HabitRowModel> all,
+    int index,
+  ) {
+    final l10n = context.l10n;
+    final ids = [for (final m in all) m.habit.id];
+    return [
+      TfMenuItem(
+        label: l10n.habitsMenuDay,
+        icon: TfIcons.skip,
+        onSelected: () => _dayDialog(model, model.today),
+      ),
+      TfMenuItem(
+        label: l10n.habitsMenuEdit,
+        icon: TfIcons.edit,
+        onSelected: () => openHabitForm(this.context, habit: model.habit),
+      ),
+      TfMenuItem(
+        label: l10n.habitsMenuMoveUp,
+        icon: TfIcons.moveUp,
+        onSelected: index == 0 ? null : () => _actions.moveBy(ids, index, -1),
+      ),
+      TfMenuItem(
+        label: l10n.habitsMenuMoveDown,
+        icon: TfIcons.moveDown,
+        onSelected: index == all.length - 1
+            ? null
+            : () => _actions.moveBy(ids, index, 1),
+      ),
+      const TfMenuDivider(),
+      TfMenuItem(
+        label: l10n.habitsMenuArchive,
+        icon: TfIcons.archive,
+        onSelected: () => _actions.archive(model.habit),
+      ),
+      TfMenuItem(
+        label: l10n.habitsMenuDelete,
+        icon: TfIcons.delete,
+        destructive: true,
+        onSelected: () => _actions.delete(model.habit),
+      ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final board = ref.watch(habitBoardProvider);
+    final width = MediaQuery.sizeOf(context).width;
+    final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _maxWidth),
+        child: ListView(
+          key: const ValueKey(TfDestination.habits),
+          padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, TfSpacing.s8),
+          children: [
+            _Header(onAdd: () => openHabitForm(context)),
+            const SizedBox(height: TfSpacing.s5),
+            board.when(
+              skipLoadingOnReload: true,
+              loading: () => TfSkeletonList(
+                semanticLabel: l10n.commonLoading,
+                rows: 4,
+                twoLines: true,
+              ),
+              error: (error, _) => TfErrorState.component(
+                title: l10n.habitsLoadErrorTitle,
+                message: l10n.habitsLoadError,
+                retryLabel: l10n.habitsRetry,
+                onRetry: () => ref.invalidate(habitBoardProvider),
+              ),
+              data: (data) => data.isEmpty
+                  ? _Empty(actions: _actions)
+                  : _Body(
+                      board: data,
+                      menuFor: _menu,
+                      onToggle: _actions.toggleDay,
+                      onUnarchive: _actions.unarchive,
+                      onDelete: _actions.delete,
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: TfSpacing.s4,
+      runSpacing: TfSpacing.s3,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(l10n.habitsTitle, style: theme.textTheme.headlineLarge),
+        ),
+        TfButton.primary(label: l10n.habitsAdd, onPressed: onAdd),
+      ],
+    );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body({
+    required this.board,
+    required this.menuFor,
+    required this.onToggle,
+    required this.onUnarchive,
+    required this.onDelete,
+  });
+
+  final HabitBoard board;
+  final List<TfMenuEntry> Function(
+    BuildContext context,
+    HabitRowModel model,
+    List<HabitRowModel> all,
+    int index,
+  ) menuFor;
+  final Future<void> Function(HabitRowModel model, LocalDate date) onToggle;
+  final Future<void> Function(HabitRow habit) onUnarchive;
+  final Future<bool> Function(HabitRow habit) onDelete;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final c = TfColorSet.of(context);
+    final pending = ref.watch(pendingChecksProvider);
+    final showArchived = ref.watch(showArchivedHabitsProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Summary(board: board),
+        const SizedBox(height: TfSpacing.s5),
+        if (board.active.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: TfSpacing.s6),
+            child: Text(
+              l10n.habitsAllArchived,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: c.textSecondary,
+                  ),
+            ),
+          )
+        else
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.surface,
+              border: Border.all(color: c.borderDivider),
+              borderRadius: BorderRadius.circular(TfRadius.lg),
+            ),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final wide = habitRowIsWide(context, box.maxWidth);
+                final days = habitStripDays(box.maxWidth, wide: wide);
+                return Column(
+                  children: [
+                    if (wide) ...[
+                      HabitTableHeader(stripDays: days),
+                      Divider(height: 1, color: c.borderDivider),
+                    ],
+                    for (var i = 0; i < board.active.length; i++) ...[
+                      if (i > 0) Divider(height: 1, color: c.borderDivider),
+                      HabitRowTile(
+                        key: ValueKey('habit-${board.active[i].habit.id}'),
+                        model: board.active[i],
+                        pending: pending,
+                        width: box.maxWidth,
+                        onToggle: (d) => onToggle(board.active[i], d),
+                        onOpen: null,
+                        menu: EntityMenuButton(
+                          label: l10n.habitsMenuLabel(
+                            board.active[i].habit.name,
+                          ),
+                          entriesBuilder: () => menuFor(
+                              context, board.active[i], board.active, i),
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
+          ),
+        if (board.archived.isNotEmpty) ...[
+          const SizedBox(height: TfSpacing.s5),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TfButton.tertiary(
+              label: showArchived
+                  ? l10n.habitsHideArchived
+                  : l10n.habitsShowArchived(board.archived.length),
+              onPressed: () =>
+                  ref.read(showArchivedHabitsProvider.notifier).toggle(),
+            ),
+          ),
+          if (showArchived) ...[
+            const SizedBox(height: TfSpacing.s3),
+            for (final habit in board.archived)
+              _ArchivedRow(
+                key: ValueKey('archived-${habit.id}'),
+                habit: habit,
+                onUnarchive: () => onUnarchive(habit),
+                onDelete: () => onDelete(habit),
+              ),
+          ],
+        ],
+      ],
+    );
+  }
+}
+
+/// One line of today's picture: how many due habits are done, how many
+/// streaks run, how many habits are archived. No stat cards.
+class _Summary extends StatelessWidget {
+  const _Summary({required this.board});
+
+  final HabitBoard board;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final c = TfColorSet.of(context);
+    final due = board.dueToday;
+    final done = board.doneToday;
+    final headline = due == 0
+        ? l10n.habitsSummaryNoneDue
+        : l10n.habitsSummaryToday(done, due);
+    final detail = [
+      l10n.habitsSummaryStreaks(board.activeStreaks),
+      if (board.archived.isNotEmpty)
+        l10n.habitsSummaryArchived(board.archived.length),
+    ].join(l10n.habitsSummarySeparator);
+    return Row(
+      key: const ValueKey('habits-summary'),
+      children: [
+        ProgressRing(
+          value: due == 0 ? 0 : done / due,
+          size: 48,
+          stroke: 5,
+        ),
+        const SizedBox(width: TfSpacing.s4),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(headline, style: theme.textTheme.titleMedium),
+              Text(
+                detail,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: c.textSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ArchivedRow extends StatelessWidget {
+  const _ArchivedRow({
+    super.key,
+    required this.habit,
+    required this.onUnarchive,
+    required this.onDelete,
+  });
+
+  final HabitRow habit;
+  final VoidCallback onUnarchive;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: TfSpacing.s2),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: TfSpacing.s3,
+        runSpacing: TfSpacing.s2,
+        children: [
+          Icon(habitIcon(habit.icon), size: TfIcons.dense),
+          Text(habit.name, style: Theme.of(context).textTheme.titleSmall),
+          TfButton.secondary(
+            label: l10n.habitsUnarchive,
+            onPressed: onUnarchive,
+          ),
+          TfButton.tertiary(label: l10n.habitsMenuDelete, onPressed: onDelete),
+        ],
+      ),
+    );
+  }
+}
+
+/// First use: what habits are for, and starters to add in one tap rather than
+/// a bare create button (SI S-36 "Empty").
+class _Empty extends StatelessWidget {
+  const _Empty({required this.actions});
+
+  final HabitActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final starters = [
+      (l10n.habitsStarterWater, 'bolt'),
+      (l10n.habitsStarterWalk, 'directions_walk'),
+      (l10n.habitsStarterRead, 'menu_book'),
+      (l10n.habitsStarterStretch, 'directions_run'),
+      (l10n.habitsStarterJournal, 'edit_note'),
+    ];
+    return Column(
+      key: const ValueKey('habits-empty'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TfEmptyState.firstUse(
+          title: l10n.habitsEmptyTitle,
+          message: l10n.habitsEmptyBody,
+          actionLabel: l10n.habitsAdd,
+          onAction: () => openHabitForm(context),
+        ),
+        const SizedBox(height: TfSpacing.s5),
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.habitsStartersTitle,
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s3),
+        Wrap(
+          spacing: TfSpacing.s3,
+          runSpacing: TfSpacing.s3,
+          children: [
+            for (final (name, icon) in starters)
+              TfButton.secondary(
+                label: l10n.habitsStarterAdd(name),
+                onPressed: () => actions.addStarter(name, icon),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
 }
