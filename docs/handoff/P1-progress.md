@@ -216,3 +216,31 @@ Omitted (no data model): auto-advance toggle, category, assignee, repeat-on week
 - Omitted, no data model: assignee, comments, attachments, links, time zone, votes, custom fields, activity feed beyond created / edited / completed times, time logged (P3), prev/next arrows, tabs.
 - Not done: Inbox process-one-at-a-time mode and "convert to project" (cut order R12); due time editing in detail (shown, edited in the form); drawer width is session-only; detail edits have no per-field Undo.
 - Tests: `test/features/tasks/task_detail_test.dart` (20), `test/features/inbox/inbox_screen_test.dart` (18), router test updated. Renders: `test/screenshots/detail_inbox_screenshot_test.dart` (SHOT_DIR).
+
+## P1-T25 hardening, accessibility, owner checklist: done for what exists (2026-11-02)
+
+Skipped by the 2026-11-02 scope change: anything about the old app, import or export (the "export and load into a throwaway browser profile" and importer reconciliation items of the original T25 text).
+
+New tests, all in `apps/taskflow/test/hardening/` (run one file at a time):
+- `narrow_scale_test.dart` (35): Today, Tasks, Inbox, Projects, Areas, Tags, Recurrence, Settings, Data and backup, task detail and project detail routes, pumped through the real router and shell at 360 x 740 and 2x text scale on desktop and Android; dark theme on Tasks, Inbox and Settings; empty database on five list screens; the task form, quick capture, rule form and search placeholder opened as overlays at 360 px and 2x. Any overflow or build error fails.
+- `semantics_labels_test.dart` (19): walks the semantics tree of every P1 screen on both platform kinds and fails on any tappable, toggleable or text-entry node with no label, value or hint on itself, an ancestor or a descendant.
+- `focus_order_test.dart` (7): Tab through Tasks, Inbox, Projects, Areas, Tags, Recurrence and Settings on desktop; stops are on screen and run top to bottom (at most one wrap).
+- `states_test.dart` (10): failed and pending loads on Inbox, Projects, Areas, Tags and Recurrence at 360 px and 2x: retry offered, exception text never shown, no "No ..." empty text while loading. (Tasks list and Today already had these in `bulk_test.dart` and `today_screen_test.dart`.)
+- `reachability_test.dart` (2): Tasks links to Recurring tasks; Projects links to Areas and Tags, on both platform kinds.
+
+Bugs found and fixed:
+- Inbox header (title and count) and the task detail Subtasks heading were `Row`s that overflowed at 2x text on a 360 px screen; now `Wrap`s.
+- The list of repeating tasks (`/recurrence`) had no link anywhere in the app. Added a "Recurring tasks" button beside the Tasks title.
+- The Today loading spinner had no accessible name; it now announces "Loading".
+
+No colours changed, so `tool/verify_tokens.py` was not needed. No new strings (the new link reuses `recurrenceTitle`), so no ARB or allowlist change.
+
+Checked and fine: every icon-only button is a `TfIconButton` (the label is a required argument), so no unlabelled icon buttons; each list screen has loading, empty and error states; Settings has a single focusable row, so its Tab order is trivially fine.
+
+Not done (big):
+- P1-T21 Settings reminders screen: permission request and status, quiet hours, exact-alarm button. Consequence: the real app never requests the Android 13+ notification permission; only the hidden Notification check page does.
+- P1-T22 real search palette (placeholder only).
+- ST-11 scale run (10,000 tasks, 50 projects, `EXPLAIN QUERY PLAN` index assertions) and a coverage report were not run: the box is limited to single targeted test runs.
+- The long-press on Version (hidden entry to the Notification check) has no keyboard route.
+- Today's quick add reports failure through a SnackBar rather than the app toast host.
+- Windows and Android behaviour (reminders with the app closed, TalkBack, largest system font, real keyboard feel) is unverified; steps are in `OWNER-CHECKLIST.md`, section "P1 daily-driver checks on devices".

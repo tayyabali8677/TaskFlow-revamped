@@ -1,19 +1,22 @@
 # Status
 
-Updated 2026-11-02 (the owner was away; work ran unattended). Update it at the end of every working session.
+Updated 2026-11-02 (the owner was away; work ran unattended). P1-T25 hardening pass added. Update it at the end of every working session.
 
 ## Where we are
 
 - **P0 (scaffold and import): built and tested.** Needs the owner's checks on real devices and a real export (below).
-- **P1 (daily driver): about two thirds built.** On main and gated: schema v3, all repositories, smart views, reminder planner, the whole design system, the app plumbing, and these screens and services:
+- **P1 (daily driver): built except two pieces.** On main and gated: schema v3, all repositories, smart views, the reminder planner and reconciler, the whole design system, the app plumbing, and these screens and services:
   - Tasks list with smart views, filters, grouping, sorting and bulk actions, with undo that skips rows that changed
   - Task form and quick capture, saved in one transaction
+  - Task detail (drawer on wide windows, page on narrow) and Inbox triage with keyboard and swipe
   - Projects, project detail, areas, tags, tag merge, with safe delete-undo
-  - Reminder scheduling (behind a notification abstraction), export back to the old app, importer v2
-- **Left in P1 (wave two):** task detail, inbox, recurrence rule form and occurrences in lists, reminders and notification settings screen, command palette and search, P1 hardening and the owner checklist. See the P1 plan (P1-T10, T13, T18, T19, T21, T22, T25).
+  - Recurrence: rule form, rule list (reached from a link beside the Tasks title), occurrences in Today and Tasks with skip, move and put back
+  - Reminder scheduling and reconciling behind a notification abstraction (Windows toast, Android alarms; the fake scheduler in tests)
+  - P1-T25 hardening: every P1 screen is tested at 360 px wide and 2x text scale on both platform kinds (plus dark theme and empty data), has no unnamed interactive control in its semantics tree, tabs in reading order, and shows a retry (never the exception text) when a load fails.
+- **Not built in P1:** the Settings reminders screen (P1-T21: permission request and status, quiet hours, exact alarms) and the real search palette (P1-T22; Ctrl+K and the Search control open a placeholder). Until T21 lands the app never asks for the Android 13+ notification permission, so reminders are silent on a fresh install (only the hidden Notification check page asks).
 - **P2 to P9: planned in detail** in `docs/superpowers/plans/`, not started.
 
-Automated tests passing on main at the last gate (Karachi time zone): tf_domain 382, tf_data 490, tf_import 319, tf_ui 821, apps/taskflow 727.
+Automated test counts at the last full gate (before wave two and T25; rerun `tool/gate.sh` for current numbers): tf_domain 382, tf_data 490, tf_import 319, tf_ui 821, apps/taskflow 727. T25 added 73 widget tests under `apps/taskflow/test/hardening/`, run singly, not yet through the full gate.
 
 ## What works today (headless-verified)
 
@@ -29,7 +32,7 @@ Automated tests passing on main at the last gate (Karachi time zone): tf_domain 
 ## Needs the owner
 
 1. **GitHub Actions does not run.** Jobs fail in 2 seconds with no runner assigned, which is usually a billing or spending-limit block (Settings, Billing and plans, Actions). Until fixed, CI has never run on any of this work. Local `tool/gate.sh` is the only check.
-2. **Device checks** in `docs/handoff/OWNER-CHECKLIST.md`: install the test MSIX, native file pickers, notifications with the app closed, the Android build.
+2. **Device checks** in `docs/handoff/OWNER-CHECKLIST.md`: install the test MSIX, native file pickers, the Android build, and the new section "P1 daily-driver checks on devices" (task capture, reminders with the app closed on Windows and Android, search palette placeholder, recurrence, narrow window, dark mode, TalkBack, largest fonts).
 3. **Decisions that change frozen specs** (agents took the default, nothing is final until you agree):
    - Task number prefixes collide about 1 time in 64 per pair of devices (measured). Fix proposed for P2: longer prefix plus deterministic renumbering at merge. See `DECISIONS.md`, "Task number prefix collisions".
    - P2: deterministic ids for task-tag links (amends 04 section 7), and a wider P2 sync scope than "tasks and projects".

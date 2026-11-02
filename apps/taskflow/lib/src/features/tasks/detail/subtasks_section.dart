@@ -123,13 +123,14 @@ class _SubtasksSectionState extends ConsumerState<SubtasksSection> {
       key: const ValueKey('detail-subtasks'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
+        Wrap(
+          spacing: TfSpacing.s3,
+          crossAxisAlignment: WrapCrossAlignment.end,
           children: [
             Semantics(
               header: true,
               child: Text(l10n.taskdetailSubtasks, style: text.titleSmall),
             ),
-            const SizedBox(width: TfSpacing.s3),
             if (rows.isNotEmpty)
               Text(
                 l10n.taskdetailSubtaskProgress(done, rows.length),

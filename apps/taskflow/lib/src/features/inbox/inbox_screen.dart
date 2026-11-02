@@ -364,9 +364,11 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+        // A Wrap, not a Row: at 2x text the title and the count stack
+        // instead of running off a narrow screen.
+        Wrap(
+          spacing: TfSpacing.s4,
+          crossAxisAlignment: WrapCrossAlignment.end,
           children: [
             Semantics(
               header: true,
@@ -375,7 +377,6 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                 style: text.headlineLarge,
               ),
             ),
-            const SizedBox(width: TfSpacing.s4),
             if (count != null)
               Text(
                 l10n.inboxCount(count),

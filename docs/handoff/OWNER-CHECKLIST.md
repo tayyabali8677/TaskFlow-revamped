@@ -298,3 +298,92 @@ tests").
 - [ ] Habits, finance and notes in the old app are untouched.
 - [ ] The `.taskflow.gz` variant opens too.
 Only after that, repeat on your real profile, with the old app's own backup taken first.
+
+---
+
+## P1 daily-driver checks on devices (P1-T25)
+
+Scope note (2026-11-02): the old web app has no real data, so the sections above about importing from it and "Export for the old app" are no longer needed. Skip them. Everything below is about using TaskFlow itself.
+
+Not built yet, so do not look for it: the reminders screen in Settings (P1-T21) and the real search palette (P1-T22). Reminders are made in the task form; Search opens a placeholder. See "Known gaps" at the end of this section.
+
+Write the device and version next to each result: Windows version `______`, Android phone and version `______`.
+
+### A. Task capture (Windows and Android)
+
+Windows:
+1. Press **Ctrl+N** anywhere. A "Quick capture" dialog opens with the cursor in the title field. Result: `______`
+2. Type `Buy milk`, press **Enter**. The field clears and a toast says "Added “Buy milk”." with **Undo**. Press **Esc**. Open **Inbox** in the sidebar: the task is there. Result: `______`
+3. Press Ctrl+N again, type a title, choose **Tomorrow**, pick a project and a priority, press **Ctrl+Enter** (adds and closes). Open **Tasks**, tab **Upcoming**: it is listed. Result: `______`
+4. Press Ctrl+N, type a title, press **More options**: the full task form opens with your title kept. Press **Tab** through it; the order should run top to bottom and every control should show a visible focus ring. Save. Result: `______`
+5. Keyboard only: in **Inbox** press Down to focus a row, then `t` (due today), `p` (project), `c` (complete). Press **Ctrl+Z**: the last change is undone. Result: `______`
+
+Android:
+6. Tap the round **+** button. A bottom sheet opens with the keyboard up and the title field focused. Add two tasks in a row (the sheet stays open). Result: `______`
+7. Open **Inbox**: swipe a row right (due today) and another left (Someday). Each shows an Undo toast. Result: `______`
+8. Turn on TalkBack (Settings, Accessibility). Swipe through Inbox: every row reads title and priority, every button has a spoken name (no "unlabelled button"). Result: `______`
+9. Set font size and display size to the largest (Settings, Display). Open Today, Tasks, Inbox, Projects, Tags and the task form: nothing is cut off and every button is reachable by scrolling. Result: `______`
+
+### B. Reminders with the app closed
+
+Needs the MSIX from "MSIX: build and install" for Windows (an unpackaged build cannot cancel toasts) and the CI debug APK for Android.
+
+Android first-time permission (known gap: the real app does not ask yet): open Settings, long-press **Version**, tap **Request permission** on the Notification check page and allow it (Android 13 and newer). Then continue.
+
+1. Create a task: title `Reminder test`, **Due date** today, **Due time** two minutes from now (the time field is only enabled once a date is set). Under **Reminders** press **Add reminder**, set **Reminder type** to **At due time**. Save.
+2. Close the app completely. Android: recent apps, swipe it away. Windows: close the window and confirm no `taskflow.exe` in Task Manager (Details tab).
+3. Wait for the due time.
+   - [ ] A notification with the task name appears within a minute, with **Mark done** and **Snooze 10 min**. Android: `______` Windows: `______`
+4. Tap the notification body.
+   - [ ] TaskFlow opens on that task (a drawer on a wide Windows window, a full page on the phone). Result: `______`
+5. Repeat 1 to 3, then press **Mark done** on the notification.
+   - [ ] The task is completed when you open the app and the notification is gone. Result: `______`
+6. Repeat once more and press **Snooze 10 min**.
+   - [ ] It comes back about 10 minutes later. Result: `______`
+7. On a task due in 8 minutes add a reminder of type **Before due**, **How long before** 5 minutes.
+   - [ ] It fires 5 minutes before the due time. Result: `______`
+8. A task with a due date but no time reminds at 09:00 (a default taken without your OK, see `DECISIONS.md`). Create one due tomorrow with no time and a reminder.
+   - [ ] Fires at 09:00 tomorrow. Result: `______`
+9. Complete or delete a task before its reminder time and wait past that time.
+   - [ ] Nothing fires. Windows MSIX only; unpackaged builds cannot cancel. Result: `______`
+10. Android: restart the phone after scheduling a reminder for later.
+    - [ ] It still fires after the restart. Result: `______`
+11. Android 14 and newer: Settings, Apps, Special access, **Alarms and reminders**: deny TaskFlow, schedule a reminder, close the app.
+    - [ ] It still fires, possibly a few minutes late. Allow it and repeat: it fires on the minute. Result: `______`
+12. Android 13 and newer: deny notifications for TaskFlow in system settings, schedule, close.
+    - [ ] Nothing fires and nothing crashes. Allow again and open TaskFlow once: the next reminder fires. Result: `______`
+13. Change the system time zone, then open the app.
+    - [ ] A reminder set for 15:00 still fires at 15:00 in the new zone. Result: `______`
+
+### C. Search palette (placeholder today)
+
+1. Windows: press **Ctrl+K**, or click the Search field in the top bar. A dialog titled "Search and commands" opens saying it arrives in a later phase, with a **Close** button. **Esc** closes it. Result: `______`
+2. Android: tap the search button in the top bar. A full-height sheet opens with the same message and **Close**. The back gesture closes it. Result: `______`
+3. At the largest font size the message and the Close button are fully visible. Result: `______`
+
+When the real palette lands, extend this section: type three letters of a task title and see it listed; Enter opens it; Esc closes.
+
+### D. Recurrence
+
+1. Open **Tasks**. Tap the **Recurring tasks** link beside the page title. (Before P1-T25 there was no link anywhere; if you cannot find it, that is a bug.)
+2. Press **New repeating task**: title `Water the plants`, **Every day**, start today. The "Next dates" preview shows the coming days. Save. Result: `______`
+3. Open **Today**: the plants appear under a "Repeating" heading. Complete it: it leaves today and comes back tomorrow (move the system date forward one day to check, then back). Result: `______`
+4. Open the menu of a repeating row: **Skip this one**, **Move to another day**, **Put back to the repeat**. Each shows an Undo toast and changes only that day. Result: `______`
+5. Edit the rule to **Every week**, then delete the rule from the form. The confirm says how many changed days are affected and Undo restores them. Result: `______`
+6. Give a repeating task a reminder, complete today's occurrence, close the app. Tomorrow's reminder still fires. Result: `______`
+7. At the largest font size open the rule form on the phone: all fields reachable, Save visible. Result: `______`
+
+### E. Projects, Areas, Tags, narrow window, dark mode
+
+- [ ] **Projects**: create a project, an area (link **Areas** at the top) and a tag (link **Tags**). Delete each: the confirm shows real counts and Undo restores the same rows. Result: `______`
+- [ ] **Tags**: merge two tags; the dialog says it cannot be undone. Result: `______`
+- [ ] Windows: drag the window to its narrowest width. Every screen stays usable and nothing overlaps. Result: `______`
+- [ ] Dark mode (Windows: Settings, Personalisation, Colours; Android: Display, Dark theme): read Today, Tasks, Inbox and the task form. Anything hard to read is a bug; note the screen and the text. Result: `______`
+
+### F. Known gaps found while hardening
+
+- The real app never asks for the notification permission (Android 13 and newer); only the hidden Notification check page does. Reminders stay silent until it is granted.
+- There is no Settings screen for reminders (quiet hours, permission status, "Allow exact alarms").
+- Search and commands is a placeholder (P1-T22).
+- The hidden entry to the Notification check (long-press on Version) has no keyboard route.
+- Start the 14-day clock only after A to D pass, and list what you miss in the Tasks area.
