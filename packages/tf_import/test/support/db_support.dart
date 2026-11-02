@@ -101,3 +101,11 @@ Uint8List bytesOf(Map<String, Object?> json) => plainPretty(json);
 /// Deep copy through JSON, so a test can mutate the fixture safely.
 Map<String, Object?> copyJson(Map<String, Object?> json) =>
     jsonDecode(jsonEncode(json)) as Map<String, Object?>;
+
+/// Raw SQL that edits rows behind the repositories' back (test setup that
+/// pretends an older import, or a hand edit). Capture is suspended so the
+/// sync guard that rejects unstamped writes does not fire.
+extension RawEdit on TaskFlowDatabase {
+  Future<void> rawEdit(String sql, [List<Object?> args = const []]) =>
+      withCaptureSuspended(() => customStatement(sql, args));
+}

@@ -224,11 +224,10 @@ void main() {
   group('reapply on mapping version bump', () {
     Future<void> pretendOldMapping() async {
       // What a v1 import left behind: no v3 columns, ledger at version 1.
-      await env.db.customStatement(
-          "UPDATE tasks SET category = NULL, estimate_minutes = NULL, "
-          "is_pinned = 0, start_date = NULL, legacy_json = NULL");
       await env.db
-          .customStatement('UPDATE import_records SET mapping_version = 1');
+          .rawEdit("UPDATE tasks SET category = NULL, estimate_minutes = NULL, "
+              "is_pinned = 0, start_date = NULL, legacy_json = NULL");
+      await env.db.rawEdit('UPDATE import_records SET mapping_version = 1');
     }
 
     test('applies the fix to untouched rows', () async {
@@ -266,10 +265,9 @@ void main() {
     test('an edited row only gets legacy_json and category backfilled',
         () async {
       await run();
-      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL, '
+      await env.db.rawEdit('UPDATE tasks SET legacy_json = NULL, '
           'category = NULL, estimate_minutes = NULL');
-      await env.db
-          .customStatement('UPDATE import_records SET mapping_version = 1');
+      await env.db.rawEdit('UPDATE import_records SET mapping_version = 1');
       final repo =
           TaskRepository(env.db, env.sync, TombstoneService(env.db, env.sync));
       env.clock.millis += 300000;
@@ -291,7 +289,7 @@ void main() {
           reason: 'legacy_json is replicated, so it is stamped');
 
       // A value that is there is never overwritten.
-      await env.db.customStatement(
+      await env.db.rawEdit(
           "UPDATE tasks SET legacy_json = '{\"keep\":1}', category = 'mine' "
           'WHERE id = ?',
           [_t1]);
@@ -311,8 +309,7 @@ void main() {
 
     test('rows at the current version are left alone', () async {
       await run();
-      await env.db
-          .customStatement("UPDATE tasks SET category = 'changed-by-hand'");
+      await env.db.rawEdit("UPDATE tasks SET category = 'changed-by-hand'");
       final report = await run();
       expect(report.tables.every((t) => t.counts.writes == 0), isTrue);
     });

@@ -371,8 +371,8 @@ void main() {
       const area = '00000000-0000-4000-8000-000000000001';
       final w = ImportWriter(env.db, env.sync);
       await w.upsertArea(id: area, name: 'Gone');
-      await env.db.customStatement(
-          'UPDATE areas SET deleted_at = 5 WHERE id = ?', [area]);
+      await env.db
+          .rawEdit('UPDATE areas SET deleted_at = 5 WHERE id = ?', [area]);
       final report = await importRich(env, await rich());
       final areas = report.collections.singleWhere((c) => c.key == 'areas');
       expect(areas.counts.skippedDeleted, 1);
@@ -386,7 +386,7 @@ void main() {
       final before = await env.dump();
       // Make the database refuse the first subtask insert, which happens
       // after areas, projects and tasks were already written.
-      await env.db.customStatement(
+      await env.db.rawEdit(
         'CREATE TRIGGER boom BEFORE INSERT ON subtasks '
         "BEGIN SELECT RAISE(ABORT, 'injected failure'); END",
       );
@@ -400,7 +400,7 @@ void main() {
       expect(stored, isNot(contains('injected failure')));
 
       // Compare everything except the two run-history tables' attempt row.
-      await env.db.customStatement('DROP TRIGGER boom');
+      await env.db.rawEdit('DROP TRIGGER boom');
       expect(await env.dump(exclude: const ['import_runs', 'sqlite_master']),
           before);
       expect(await ImportLedger(env.db).count(), 0);
@@ -795,11 +795,10 @@ void main() {
     test('a mapping version change is called out', () async {
       final json = await rich();
       final first = await importRich(env, json);
-      await env.db.customStatement(
+      await env.db.rawEdit(
           'UPDATE import_runs SET mapping_version = 0 WHERE id = ?',
           [first.runId]);
-      await env.db
-          .customStatement('UPDATE import_records SET mapping_version = 1');
+      await env.db.rawEdit('UPDATE import_records SET mapping_version = 1');
       final second = await importRich(env, json);
       // The mapping fix is applied to the untouched rows (rule: reapply on
       // version bump), and the report says so.

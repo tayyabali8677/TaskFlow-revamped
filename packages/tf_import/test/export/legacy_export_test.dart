@@ -375,9 +375,8 @@ void main() {
         () async {
       // The reproduction: NULL legacy_json, ledger at mapping 1, edit, import.
       await _import(env, await rich());
-      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL');
-      await env.db
-          .customStatement('UPDATE import_records SET mapping_version = 1');
+      await env.db.rawEdit('UPDATE tasks SET legacy_json = NULL');
+      await env.db.rawEdit('UPDATE import_records SET mapping_version = 1');
       env.clock.millis = 1800000000000;
       await _tasks(env).update(t1, title: const Value('Edited before v2'));
       // Re-import with the backfill disabled would leave it NULL; export the
@@ -393,7 +392,7 @@ void main() {
         () async {
       // Nothing left over to keep is legitimate: it must not be skipped.
       await _import(env, await rich());
-      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL');
+      await env.db.rawEdit('UPDATE tasks SET legacy_json = NULL');
       env.clock.millis = 1800000000000;
       await _tasks(env).update(t1, title: const Value('Edited under v2'));
       final x = await _exporter(env).build();
@@ -405,9 +404,8 @@ void main() {
         () async {
       final source = await rich();
       await _import(env, source);
-      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL');
-      await env.db
-          .customStatement('UPDATE import_records SET mapping_version = 1');
+      await env.db.rawEdit('UPDATE tasks SET legacy_json = NULL');
+      await env.db.rawEdit('UPDATE import_records SET mapping_version = 1');
       env.clock.millis = 1800000000000;
       await _tasks(env).update(t1, title: const Value('Edited before v2'));
       await _import(env, source);
@@ -443,7 +441,7 @@ void main() {
       await _import(env, await rich());
       // A UUIDv7 id carries its creation time (2023-11-14T22:13:20.000Z).
       const id = '018bcfe5-6800-7000-8000-000000000001';
-      await env.db.customStatement(
+      await env.db.rawEdit(
           'UPDATE recurrence_overrides SET id = ? WHERE id = (SELECT id FROM '
           'recurrence_overrides ORDER BY id LIMIT 1)',
           [id]);
