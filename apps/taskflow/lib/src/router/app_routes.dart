@@ -14,6 +14,7 @@
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
+/// | `/wellness`, `/wellness/mood`, `/wellness/sleep` | [WellnessRoute], [MoodRoute], [SleepRoute] | Habits |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
@@ -48,7 +49,12 @@ const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
 const String habitsPath = '/habits';
 const String routinePath = '/routine';
+const String wellnessPath = '/wellness';
 const String searchPath = '/search';
+
+/// Relative paths (under [wellnessPath]) of the wellness sub-sections.
+const String moodSegment = 'mood';
+const String sleepSegment = 'sleep';
 
 /// Name of the `:id` parameter of every detail route.
 const String idParam = 'id';
@@ -147,6 +153,30 @@ final class RoutineRoute extends AppRoute {
 
   @override
   String get location => routinePath;
+}
+
+/// The wellness hub (S-40).
+final class WellnessRoute extends AppRoute {
+  const WellnessRoute();
+
+  @override
+  String get location => wellnessPath;
+}
+
+/// The mood tracker (S-41).
+final class MoodRoute extends AppRoute {
+  const MoodRoute();
+
+  @override
+  String get location => '$wellnessPath/$moodSegment';
+}
+
+/// The sleep tracker (S-42).
+final class SleepRoute extends AppRoute {
+  const SleepRoute();
+
+  @override
+  String get location => '$wellnessPath/$sleepSegment';
 }
 
 /// One habit's history and statistics (S-37), with its challenges (S-38).

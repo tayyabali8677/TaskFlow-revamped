@@ -10,6 +10,9 @@ import 'package:taskflow/src/features/inbox/inbox_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:taskflow/src/features/search/search_screen.dart';
 import 'package:taskflow/src/features/tags/tags_screen.dart';
+import 'package:taskflow/src/features/wellness/mood_screen.dart';
+import 'package:taskflow/src/features/wellness/sleep_screen.dart';
+import 'package:taskflow/src/features/wellness/wellness_hub_screen.dart';
 import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/router/app_router.dart';
@@ -130,6 +133,9 @@ void main() {
         () => find.byKey(const ValueKey('recurrence')),
         TfDestination.tasks
       ),
+      '/wellness': (() => find.byType(WellnessHubScreen), TfDestination.habits),
+      '/wellness/mood': (() => find.byType(MoodScreen), TfDestination.habits),
+      '/wellness/sleep': (() => find.byType(SleepScreen), TfDestination.habits),
     };
 
     for (final entry in table.entries) {

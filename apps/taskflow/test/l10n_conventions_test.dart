@@ -73,6 +73,9 @@ const _prefixes = <String>{
   'habitd', // Habit detail S-37 (P4-T05)
   'chal', // Habit challenges S-38 (P4-T05)
   'routine', // Daily routine S-39 and the Today widget (P4-T07)
+  'well', // Wellness hub S-40 and shared wellness chrome (P4-T09)
+  'mood', // Mood tracker S-41 (P4-T09)
+  'sleep', // Sleep tracker S-42 (P4-T09)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

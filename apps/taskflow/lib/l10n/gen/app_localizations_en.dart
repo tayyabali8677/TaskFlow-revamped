@@ -7089,4 +7089,536 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineMiniOpen => 'Open routine';
+
+  @override
+  String get wellTitle => 'Wellness';
+
+  @override
+  String get wellHabitsLink => 'Habits';
+
+  @override
+  String get wellGoalsButton => 'Daily goals';
+
+  @override
+  String get wellRetry => 'Try again';
+
+  @override
+  String get wellCancel => 'Cancel';
+
+  @override
+  String get wellOptional => 'Optional';
+
+  @override
+  String get wellNone => 'None yet';
+
+  @override
+  String get wellNothingChanged => 'Nothing has changed.';
+
+  @override
+  String get wellCardMood => 'Mood';
+
+  @override
+  String get wellCardSleep => 'Sleep';
+
+  @override
+  String get wellCardWater => 'Water';
+
+  @override
+  String get wellCardSteps => 'Steps';
+
+  @override
+  String get wellCardGratitude => 'Gratitude';
+
+  @override
+  String wellCardErrorTitle(String card) {
+    return '$card could not be loaded';
+  }
+
+  @override
+  String get wellCardError =>
+      'The other cards still work. Try again in a moment.';
+
+  @override
+  String wellTrendTitle(int days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String wellChartDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String wellNumber(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
+
+  @override
+  String wellCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String wellDurationHm(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String wellDurationHours(int hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String wellDurationMinutes(int minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String get wellStatAverage => 'Average';
+
+  @override
+  String get wellStatDailyAverage => 'Daily average';
+
+  @override
+  String get wellStatStreak => 'Current streak';
+
+  @override
+  String get wellStatGoalStreak => 'Days in a row at goal';
+
+  @override
+  String wellStreakValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+      zero: 'None yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wellPrevDay => 'Previous day';
+
+  @override
+  String get wellNextDay => 'Next day';
+
+  @override
+  String get wellToday => 'Today';
+
+  @override
+  String get wellGoalReached => 'Goal reached';
+
+  @override
+  String get wellGoalsTitle => 'Daily goals';
+
+  @override
+  String get wellGoalsResize => 'Resize the daily goals sheet';
+
+  @override
+  String get wellGoalsNote =>
+      'Goals are kept on this device and are not shared with your other devices.';
+
+  @override
+  String get wellGoalWater => 'Water, glasses a day';
+
+  @override
+  String get wellGoalSteps => 'Steps a day';
+
+  @override
+  String get wellGoalSleep => 'Sleep, hours a night';
+
+  @override
+  String get wellGoalsSave => 'Save goals';
+
+  @override
+  String wellGoalsErrorNumber(int max) {
+    return 'Enter a whole number from 1 to $max.';
+  }
+
+  @override
+  String get wellGoalsErrorSleep =>
+      'Enter hours from 1 minute to 16 hours, for example 7.5.';
+
+  @override
+  String wellWaterLabel(int count, int goal) {
+    return '$count of $goal glasses';
+  }
+
+  @override
+  String get wellWaterMore => 'One more glass';
+
+  @override
+  String get wellWaterLess => 'One less glass';
+
+  @override
+  String wellWaterChartLabel(int days, String average, int logged) {
+    return 'Water over the last $days days: $average glasses a day on $logged logged days.';
+  }
+
+  @override
+  String wellWaterChartEmpty(int days) {
+    return 'No water logged in the last $days days.';
+  }
+
+  @override
+  String wellStepsLabel(String count, String goal) {
+    return '$count of $goal steps';
+  }
+
+  @override
+  String get wellStepsField => 'Steps today';
+
+  @override
+  String get wellStepsHint => 'Type your step count';
+
+  @override
+  String get wellStepsSave => 'Save steps';
+
+  @override
+  String get wellStepsError => 'Enter a whole number of steps, 0 or more.';
+
+  @override
+  String wellStepsChartLabel(int days, String average, int logged) {
+    return 'Steps over the last $days days: $average a day on $logged logged days.';
+  }
+
+  @override
+  String wellStepsChartEmpty(int days) {
+    return 'No steps logged in the last $days days.';
+  }
+
+  @override
+  String get wellGratEmpty =>
+      'Nothing written today. Note up to three things you are glad of.';
+
+  @override
+  String wellGratCount(int count, int slots) {
+    return '$count of $slots written today';
+  }
+
+  @override
+  String get wellGratWrite => 'Write today\'s gratitude';
+
+  @override
+  String get wellGratEdit => 'Edit today\'s lines';
+
+  @override
+  String wellGratSheetTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Gratitude for $dateString';
+  }
+
+  @override
+  String get wellGratResize => 'Resize the gratitude sheet';
+
+  @override
+  String get wellGratErrorTitle => 'Gratitude could not be loaded';
+
+  @override
+  String wellGratLine(int number) {
+    return 'Line $number';
+  }
+
+  @override
+  String get wellGratHint => 'Something you are glad of';
+
+  @override
+  String get wellGratSave => 'Save lines';
+
+  @override
+  String wellGratChartLabel(int days, int total, int daysLogged) {
+    return 'Gratitude over the last $days days: $total lines on $daysLogged days.';
+  }
+
+  @override
+  String wellGratDaysValue(int logged, int days) {
+    return '$logged of $days';
+  }
+
+  @override
+  String get wellGratStatDays => 'Days written';
+
+  @override
+  String get moodTitle => 'Mood';
+
+  @override
+  String get moodOpen => 'Mood history';
+
+  @override
+  String get moodLevelAwful => 'Awful';
+
+  @override
+  String get moodLevelBad => 'Bad';
+
+  @override
+  String get moodLevelOkay => 'Okay';
+
+  @override
+  String get moodLevelGood => 'Good';
+
+  @override
+  String get moodLevelGreat => 'Great';
+
+  @override
+  String get moodSelectorLabel => 'How you feel';
+
+  @override
+  String get moodPromptToday => 'How do you feel today?';
+
+  @override
+  String moodPromptDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'How did you feel on $dateString?';
+  }
+
+  @override
+  String get moodNotLogged => 'Not logged yet. Choose how you feel.';
+
+  @override
+  String moodLoggedAs(String name) {
+    return 'Logged as $name. Choose another level to change it.';
+  }
+
+  @override
+  String get moodNoteField => 'Note';
+
+  @override
+  String get moodNoteHint => 'Add a note';
+
+  @override
+  String get moodChooseLevel => 'Choose how you feel first.';
+
+  @override
+  String get moodNothingChanged => 'Nothing has changed.';
+
+  @override
+  String get moodLog => 'Log mood';
+
+  @override
+  String get moodUpdate => 'Update mood';
+
+  @override
+  String get moodRemove => 'Remove entry';
+
+  @override
+  String get moodToastUpdated => 'Mood updated';
+
+  @override
+  String get moodToastRemoved => 'Mood removed';
+
+  @override
+  String get moodDateField => 'Day';
+
+  @override
+  String moodChartTitle(int days) {
+    return 'Mood, last $days days';
+  }
+
+  @override
+  String moodChartLabel(int days, String average, int logged) {
+    return 'Mood over the last $days days: average $average of 5 on $logged logged days.';
+  }
+
+  @override
+  String moodChartEmpty(int days) {
+    return 'No mood logged in the last $days days.';
+  }
+
+  @override
+  String moodAverageValue(String value) {
+    return '$value of 5';
+  }
+
+  @override
+  String get moodHistoryTitle => 'Entries';
+
+  @override
+  String get moodHistoryEmpty =>
+      'No mood logged in the last 30 days. Log today\'s above to start.';
+
+  @override
+  String moodHistoryDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String moodHistoryRow(String date, String name) {
+    return '$date, $name';
+  }
+
+  @override
+  String moodHistoryRowNote(String date, String name, String note) {
+    return '$date, $name. $note';
+  }
+
+  @override
+  String get sleepTitle => 'Sleep';
+
+  @override
+  String get sleepOpen => 'Sleep history';
+
+  @override
+  String get sleepPromptToday => 'Last night';
+
+  @override
+  String sleepPromptDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'The night ending on $dateString';
+  }
+
+  @override
+  String get sleepNotLogged => 'Last night is not logged yet.';
+
+  @override
+  String sleepLoggedAs(String duration) {
+    return 'Logged: $duration. Change the times to edit it.';
+  }
+
+  @override
+  String get sleepBedtime => 'Bedtime';
+
+  @override
+  String get sleepWake => 'Wake time';
+
+  @override
+  String get sleepTimeHint => 'Choose a time';
+
+  @override
+  String sleepDuration(String duration) {
+    return 'Slept $duration';
+  }
+
+  @override
+  String get sleepDurationUnknown =>
+      'Choose both times to see how long you slept.';
+
+  @override
+  String get sleepCrossesMidnight =>
+      'The night crossed midnight: you woke the next day.';
+
+  @override
+  String get sleepSameTime => 'Same time twice counts as a full 24 hours.';
+
+  @override
+  String sleepGoalMet(String goal) {
+    return 'Goal of $goal met.';
+  }
+
+  @override
+  String sleepGoalShort(String short, String goal) {
+    return '$short under the $goal goal.';
+  }
+
+  @override
+  String get sleepQualityField => 'Quality';
+
+  @override
+  String get sleepQualityHelp =>
+      '1 is poor, 5 is excellent. Choose it again to clear it.';
+
+  @override
+  String get sleepNotesField => 'Notes';
+
+  @override
+  String get sleepNotesHint => 'How did you sleep?';
+
+  @override
+  String get sleepChooseTimes => 'Choose a bedtime and a wake time first.';
+
+  @override
+  String get sleepNothingChanged => 'Nothing has changed.';
+
+  @override
+  String get sleepLog => 'Log sleep';
+
+  @override
+  String get sleepUpdate => 'Update sleep';
+
+  @override
+  String get sleepRemove => 'Remove night';
+
+  @override
+  String get sleepToastUpdated => 'Sleep updated';
+
+  @override
+  String get sleepToastRemoved => 'Sleep removed';
+
+  @override
+  String get sleepDateField => 'Night ending on';
+
+  @override
+  String sleepGoalButton(String duration) {
+    return 'Goal: $duration';
+  }
+
+  @override
+  String sleepChartTitle(int days) {
+    return 'Sleep, last $days days';
+  }
+
+  @override
+  String sleepChartLabel(int days, String average, int logged) {
+    return 'Sleep over the last $days days: $average a night on $logged logged nights.';
+  }
+
+  @override
+  String sleepChartEmpty(int days) {
+    return 'No sleep logged in the last $days days.';
+  }
+
+  @override
+  String get sleepStatAverage => 'Average night';
+
+  @override
+  String get sleepStatConsistency => 'Bedtime varies by';
+
+  @override
+  String get sleepConsistencyNeedsTwo => 'Needs 2 nights';
+
+  @override
+  String get sleepHistoryTitle => 'Nights';
+
+  @override
+  String get sleepHistoryEmpty =>
+      'No sleep logged in the last 30 days. Log last night above to start.';
+
+  @override
+  String sleepHistoryDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String sleepHistoryRow(String date, String duration) {
+    return '$date, $duration';
+  }
+
+  @override
+  String sleepHistoryRowQuality(String date, String duration, int quality) {
+    return '$date, $duration, quality $quality of 5';
+  }
+
+  @override
+  String sleepHistoryTimes(String bed, String wake) {
+    return '$bed to $wake';
+  }
 }

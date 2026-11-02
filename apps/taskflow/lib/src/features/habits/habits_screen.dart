@@ -126,6 +126,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
             _Header(
               onAdd: () => openHabitForm(context),
               onRoutine: () => const RoutineRoute().go(context),
+              onWellness: () => const WellnessRoute().go(context),
             ),
             const SizedBox(height: TfSpacing.s5),
             board.when(
@@ -159,10 +160,15 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.onAdd, required this.onRoutine});
+  const _Header({
+    required this.onAdd,
+    required this.onRoutine,
+    required this.onWellness,
+  });
 
   final VoidCallback onAdd;
   final VoidCallback onRoutine;
+  final VoidCallback onWellness;
 
   @override
   Widget build(BuildContext context) {
@@ -185,6 +191,10 @@ class _Header extends StatelessWidget {
             TfButton.tertiary(
               label: l10n.habitsRoutineLink,
               onPressed: onRoutine,
+            ),
+            TfButton.tertiary(
+              label: l10n.wellTitle,
+              onPressed: onWellness,
             ),
             TfButton.primary(label: l10n.habitsAdd, onPressed: onAdd),
           ],

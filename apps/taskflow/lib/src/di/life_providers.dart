@@ -30,3 +30,57 @@ final routineRepositoryProvider = Provider<RoutineRepository>(
     ref.watch(tombstoneServiceProvider),
   ),
 );
+
+/// One mood per day.
+final moodRepositoryProvider = Provider<MoodRepository>(
+  (ref) => MoodRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// One night of sleep per day.
+final sleepRepositoryProvider = Provider<SleepRepository>(
+  (ref) => SleepRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Gratitude lines.
+final gratitudeRepositoryProvider = Provider<GratitudeRepository>(
+  (ref) => GratitudeRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Water and steps per day.
+final wellnessDayRepositoryProvider = Provider<WellnessDayRepository>(
+  (ref) => WellnessDayRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Goals, key results and links.
+final goalRepositoryProvider = Provider<GoalRepository>(
+  (ref) => GoalRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Milestones of projects.
+final milestoneRepositoryProvider = Provider<MilestoneRepository>(
+  (ref) => MilestoneRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);

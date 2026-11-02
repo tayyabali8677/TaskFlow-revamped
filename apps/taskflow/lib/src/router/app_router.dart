@@ -21,6 +21,9 @@ import '../features/routine/routine_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
 import '../features/search/search_screen.dart';
+import '../features/wellness/mood_screen.dart';
+import '../features/wellness/sleep_screen.dart';
+import '../features/wellness/wellness_hub_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
 import '../features/settings/notifications/reminders_screen.dart';
@@ -168,6 +171,23 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: routinePath,
             name: 'routine',
             builder: (context, state) => const RoutineScreen(),
+          ),
+          GoRoute(
+            path: wellnessPath,
+            name: 'wellness',
+            builder: (context, state) => const WellnessHubScreen(),
+            routes: [
+              GoRoute(
+                path: moodSegment,
+                name: 'mood',
+                builder: (context, state) => const MoodScreen(),
+              ),
+              GoRoute(
+                path: sleepSegment,
+                name: 'sleep',
+                builder: (context, state) => const SleepScreen(),
+              ),
+            ],
           ),
         ],
       TfDestination.projects => [

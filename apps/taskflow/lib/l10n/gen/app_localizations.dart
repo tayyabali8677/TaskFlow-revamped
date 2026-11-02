@@ -11023,6 +11023,822 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open routine'**
   String get routineMiniOpen;
+
+  /// No description provided for @wellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellness'**
+  String get wellTitle;
+
+  /// No description provided for @wellHabitsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get wellHabitsLink;
+
+  /// No description provided for @wellGoalsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals'**
+  String get wellGoalsButton;
+
+  /// No description provided for @wellRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get wellRetry;
+
+  /// No description provided for @wellCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get wellCancel;
+
+  /// No description provided for @wellOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get wellOptional;
+
+  /// No description provided for @wellNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get wellNone;
+
+  /// No description provided for @wellNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed.'**
+  String get wellNothingChanged;
+
+  /// No description provided for @wellCardMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get wellCardMood;
+
+  /// No description provided for @wellCardSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get wellCardSleep;
+
+  /// No description provided for @wellCardWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get wellCardWater;
+
+  /// No description provided for @wellCardSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get wellCardSteps;
+
+  /// No description provided for @wellCardGratitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude'**
+  String get wellCardGratitude;
+
+  /// No description provided for @wellCardErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{card} could not be loaded'**
+  String wellCardErrorTitle(String card);
+
+  /// No description provided for @wellCardError.
+  ///
+  /// In en, this message translates to:
+  /// **'The other cards still work. Try again in a moment.'**
+  String get wellCardError;
+
+  /// No description provided for @wellTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} days'**
+  String wellTrendTitle(int days);
+
+  /// A date under the end of a chart, for example Nov 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String wellChartDate(DateTime date);
+
+  /// A whole number grouped for the locale, for example 7,842.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String wellNumber(int value);
+
+  /// No description provided for @wellCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/{max}'**
+  String wellCount(int count, int max);
+
+  /// No description provided for @wellDurationHm.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String wellDurationHm(int hours, int minutes);
+
+  /// No description provided for @wellDurationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h'**
+  String wellDurationHours(int hours);
+
+  /// No description provided for @wellDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m'**
+  String wellDurationMinutes(int minutes);
+
+  /// No description provided for @wellStatAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get wellStatAverage;
+
+  /// No description provided for @wellStatDailyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average'**
+  String get wellStatDailyAverage;
+
+  /// No description provided for @wellStatStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get wellStatStreak;
+
+  /// No description provided for @wellStatGoalStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a row at goal'**
+  String get wellStatGoalStreak;
+
+  /// No description provided for @wellStreakValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None yet} one{1 day} other{{count} days}}'**
+  String wellStreakValue(int count);
+
+  /// No description provided for @wellPrevDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get wellPrevDay;
+
+  /// No description provided for @wellNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get wellNextDay;
+
+  /// No description provided for @wellToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get wellToday;
+
+  /// No description provided for @wellGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get wellGoalReached;
+
+  /// No description provided for @wellGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals'**
+  String get wellGoalsTitle;
+
+  /// No description provided for @wellGoalsResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the daily goals sheet'**
+  String get wellGoalsResize;
+
+  /// No description provided for @wellGoalsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals are kept on this device and are not shared with your other devices.'**
+  String get wellGoalsNote;
+
+  /// No description provided for @wellGoalWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water, glasses a day'**
+  String get wellGoalWater;
+
+  /// No description provided for @wellGoalSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps a day'**
+  String get wellGoalSteps;
+
+  /// No description provided for @wellGoalSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, hours a night'**
+  String get wellGoalSleep;
+
+  /// No description provided for @wellGoalsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save goals'**
+  String get wellGoalsSave;
+
+  /// No description provided for @wellGoalsErrorNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to {max}.'**
+  String wellGoalsErrorNumber(int max);
+
+  /// No description provided for @wellGoalsErrorSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter hours from 1 minute to 16 hours, for example 7.5.'**
+  String get wellGoalsErrorSleep;
+
+  /// No description provided for @wellWaterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {goal} glasses'**
+  String wellWaterLabel(int count, int goal);
+
+  /// No description provided for @wellWaterMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One more glass'**
+  String get wellWaterMore;
+
+  /// No description provided for @wellWaterLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One less glass'**
+  String get wellWaterLess;
+
+  /// No description provided for @wellWaterChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Water over the last {days} days: {average} glasses a day on {logged} logged days.'**
+  String wellWaterChartLabel(int days, String average, int logged);
+
+  /// No description provided for @wellWaterChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No water logged in the last {days} days.'**
+  String wellWaterChartEmpty(int days);
+
+  /// No description provided for @wellStepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {goal} steps'**
+  String wellStepsLabel(String count, String goal);
+
+  /// No description provided for @wellStepsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps today'**
+  String get wellStepsField;
+
+  /// No description provided for @wellStepsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your step count'**
+  String get wellStepsHint;
+
+  /// No description provided for @wellStepsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save steps'**
+  String get wellStepsSave;
+
+  /// No description provided for @wellStepsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of steps, 0 or more.'**
+  String get wellStepsError;
+
+  /// No description provided for @wellStepsChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps over the last {days} days: {average} a day on {logged} logged days.'**
+  String wellStepsChartLabel(int days, String average, int logged);
+
+  /// No description provided for @wellStepsChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps logged in the last {days} days.'**
+  String wellStepsChartEmpty(int days);
+
+  /// No description provided for @wellGratEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written today. Note up to three things you are glad of.'**
+  String get wellGratEmpty;
+
+  /// No description provided for @wellGratCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {slots} written today'**
+  String wellGratCount(int count, int slots);
+
+  /// No description provided for @wellGratWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today\'s gratitude'**
+  String get wellGratWrite;
+
+  /// No description provided for @wellGratEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit today\'s lines'**
+  String get wellGratEdit;
+
+  /// Title of the gratitude sheet, for example Gratitude for Sun, Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude for {date}'**
+  String wellGratSheetTitle(DateTime date);
+
+  /// No description provided for @wellGratResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the gratitude sheet'**
+  String get wellGratResize;
+
+  /// No description provided for @wellGratErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude could not be loaded'**
+  String get wellGratErrorTitle;
+
+  /// No description provided for @wellGratLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {number}'**
+  String wellGratLine(int number);
+
+  /// No description provided for @wellGratHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Something you are glad of'**
+  String get wellGratHint;
+
+  /// No description provided for @wellGratSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save lines'**
+  String get wellGratSave;
+
+  /// No description provided for @wellGratChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude over the last {days} days: {total} lines on {daysLogged} days.'**
+  String wellGratChartLabel(int days, int total, int daysLogged);
+
+  /// No description provided for @wellGratDaysValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{logged} of {days}'**
+  String wellGratDaysValue(int logged, int days);
+
+  /// No description provided for @wellGratStatDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days written'**
+  String get wellGratStatDays;
+
+  /// No description provided for @moodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get moodTitle;
+
+  /// No description provided for @moodOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood history'**
+  String get moodOpen;
+
+  /// No description provided for @moodLevelAwful.
+  ///
+  /// In en, this message translates to:
+  /// **'Awful'**
+  String get moodLevelAwful;
+
+  /// No description provided for @moodLevelBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get moodLevelBad;
+
+  /// No description provided for @moodLevelOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get moodLevelOkay;
+
+  /// No description provided for @moodLevelGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moodLevelGood;
+
+  /// No description provided for @moodLevelGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get moodLevelGreat;
+
+  /// No description provided for @moodSelectorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How you feel'**
+  String get moodSelectorLabel;
+
+  /// No description provided for @moodPromptToday.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel today?'**
+  String get moodPromptToday;
+
+  /// Card title for a past day, for example How did you feel on Sat, Oct 31?
+  ///
+  /// In en, this message translates to:
+  /// **'How did you feel on {date}?'**
+  String moodPromptDate(DateTime date);
+
+  /// No description provided for @moodNotLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not logged yet. Choose how you feel.'**
+  String get moodNotLogged;
+
+  /// No description provided for @moodLoggedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged as {name}. Choose another level to change it.'**
+  String moodLoggedAs(String name);
+
+  /// No description provided for @moodNoteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get moodNoteField;
+
+  /// No description provided for @moodNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get moodNoteHint;
+
+  /// No description provided for @moodChooseLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you feel first.'**
+  String get moodChooseLevel;
+
+  /// No description provided for @moodNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed.'**
+  String get moodNothingChanged;
+
+  /// No description provided for @moodLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log mood'**
+  String get moodLog;
+
+  /// No description provided for @moodUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update mood'**
+  String get moodUpdate;
+
+  /// No description provided for @moodRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove entry'**
+  String get moodRemove;
+
+  /// No description provided for @moodToastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood updated'**
+  String get moodToastUpdated;
+
+  /// No description provided for @moodToastRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood removed'**
+  String get moodToastRemoved;
+
+  /// No description provided for @moodDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get moodDateField;
+
+  /// No description provided for @moodChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood, last {days} days'**
+  String moodChartTitle(int days);
+
+  /// No description provided for @moodChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood over the last {days} days: average {average} of 5 on {logged} logged days.'**
+  String moodChartLabel(int days, String average, int logged);
+
+  /// No description provided for @moodChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mood logged in the last {days} days.'**
+  String moodChartEmpty(int days);
+
+  /// No description provided for @moodAverageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of 5'**
+  String moodAverageValue(String value);
+
+  /// No description provided for @moodHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get moodHistoryTitle;
+
+  /// No description provided for @moodHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mood logged in the last 30 days. Log today\'s above to start.'**
+  String get moodHistoryEmpty;
+
+  /// A day in the mood list, for example Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String moodHistoryDate(DateTime date);
+
+  /// No description provided for @moodHistoryRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {name}'**
+  String moodHistoryRow(String date, String name);
+
+  /// No description provided for @moodHistoryRowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {name}. {note}'**
+  String moodHistoryRowNote(String date, String name, String note);
+
+  /// No description provided for @sleepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get sleepTitle;
+
+  /// No description provided for @sleepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep history'**
+  String get sleepOpen;
+
+  /// No description provided for @sleepPromptToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night'**
+  String get sleepPromptToday;
+
+  /// Card title for a past night, for example The night ending on Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'The night ending on {date}'**
+  String sleepPromptDate(DateTime date);
+
+  /// No description provided for @sleepNotLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night is not logged yet.'**
+  String get sleepNotLogged;
+
+  /// No description provided for @sleepLoggedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged: {duration}. Change the times to edit it.'**
+  String sleepLoggedAs(String duration);
+
+  /// No description provided for @sleepBedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime'**
+  String get sleepBedtime;
+
+  /// No description provided for @sleepWake.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake time'**
+  String get sleepWake;
+
+  /// No description provided for @sleepTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get sleepTimeHint;
+
+  /// No description provided for @sleepDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept {duration}'**
+  String sleepDuration(String duration);
+
+  /// No description provided for @sleepDurationUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose both times to see how long you slept.'**
+  String get sleepDurationUnknown;
+
+  /// No description provided for @sleepCrossesMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'The night crossed midnight: you woke the next day.'**
+  String get sleepCrossesMidnight;
+
+  /// No description provided for @sleepSameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Same time twice counts as a full 24 hours.'**
+  String get sleepSameTime;
+
+  /// No description provided for @sleepGoalMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal of {goal} met.'**
+  String sleepGoalMet(String goal);
+
+  /// No description provided for @sleepGoalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{short} under the {goal} goal.'**
+  String sleepGoalShort(String short, String goal);
+
+  /// No description provided for @sleepQualityField.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get sleepQualityField;
+
+  /// No description provided for @sleepQualityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'1 is poor, 5 is excellent. Choose it again to clear it.'**
+  String get sleepQualityHelp;
+
+  /// No description provided for @sleepNotesField.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get sleepNotesField;
+
+  /// No description provided for @sleepNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep?'**
+  String get sleepNotesHint;
+
+  /// No description provided for @sleepChooseTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a bedtime and a wake time first.'**
+  String get sleepChooseTimes;
+
+  /// No description provided for @sleepNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed.'**
+  String get sleepNothingChanged;
+
+  /// No description provided for @sleepLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log sleep'**
+  String get sleepLog;
+
+  /// No description provided for @sleepUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update sleep'**
+  String get sleepUpdate;
+
+  /// No description provided for @sleepRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove night'**
+  String get sleepRemove;
+
+  /// No description provided for @sleepToastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep updated'**
+  String get sleepToastUpdated;
+
+  /// No description provided for @sleepToastRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep removed'**
+  String get sleepToastRemoved;
+
+  /// No description provided for @sleepDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Night ending on'**
+  String get sleepDateField;
+
+  /// No description provided for @sleepGoalButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {duration}'**
+  String sleepGoalButton(String duration);
+
+  /// No description provided for @sleepChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, last {days} days'**
+  String sleepChartTitle(int days);
+
+  /// No description provided for @sleepChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep over the last {days} days: {average} a night on {logged} logged nights.'**
+  String sleepChartLabel(int days, String average, int logged);
+
+  /// No description provided for @sleepChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep logged in the last {days} days.'**
+  String sleepChartEmpty(int days);
+
+  /// No description provided for @sleepStatAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average night'**
+  String get sleepStatAverage;
+
+  /// No description provided for @sleepStatConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime varies by'**
+  String get sleepStatConsistency;
+
+  /// No description provided for @sleepConsistencyNeedsTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 2 nights'**
+  String get sleepConsistencyNeedsTwo;
+
+  /// No description provided for @sleepHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nights'**
+  String get sleepHistoryTitle;
+
+  /// No description provided for @sleepHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep logged in the last 30 days. Log last night above to start.'**
+  String get sleepHistoryEmpty;
+
+  /// The day a night ended in the sleep list, for example Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String sleepHistoryDate(DateTime date);
+
+  /// No description provided for @sleepHistoryRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {duration}'**
+  String sleepHistoryRow(String date, String duration);
+
+  /// No description provided for @sleepHistoryRowQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {duration}, quality {quality} of 5'**
+  String sleepHistoryRowQuality(String date, String duration, int quality);
+
+  /// No description provided for @sleepHistoryTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{bed} to {wake}'**
+  String sleepHistoryTimes(String bed, String wake);
 }
 
 class _AppLocalizationsDelegate
