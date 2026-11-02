@@ -100,7 +100,10 @@ void main() {
         // `sync_field_clock.hlc` is the clock OF a replicated field of another
         // table, not a tracking column of its own row: it has no `updated_at`,
         // no `last_device_id` and no tombstone.
-        if (spec.name != 'sync_field_clock') {
+        //
+        // `notes_fts.hlc` is the clock of the NOTE it indexes (an unindexed
+        // column of a derived search index), not a tracking column.
+        if (spec.name != 'sync_field_clock' && spec.name != 'notes_fts') {
           expect(columns, isNot(contains('hlc')), reason: spec.name);
         }
         expect(columns, isNot(contains('updated_at')), reason: spec.name);
@@ -123,6 +126,17 @@ void main() {
         'sleep_logs': ['duration_minutes', 'duration'],
         'gratitude_entries': ['word_count'],
         'weekly_reviews': ['completion_rate', 'summary'],
+        // Schema v7: all computed from the body or the links.
+        'notes': [
+          'word_count',
+          'excerpt',
+          'backlink_count',
+          'link_count',
+          'task_count',
+          'plain_text',
+        ],
+        'reading_items': ['is_overdue', 'queue_minutes'],
+        'templates': ['task_count', 'item_count'],
       };
       for (final entry in forbidden.entries) {
         final columns = await _columnNames(db, entry.key);
@@ -221,7 +235,20 @@ void main() {
       // Collation is not exposed by PRAGMA table_info, so this reads the stored
       // CREATE TABLE text, which is the only place SQLite keeps it.
       for (final spec in schemaTables) {
+        // A virtual table: no columns of its own to state a collation on.
+        if (spec.name == 'notes_fts') continue;
         final sql = await _createSql(db, spec.name);
+        if (spec.name == 'note_link_index') {
+          // Composite key, no `id`.
+          for (final column in ['source_note_id', 'target_id']) {
+            expect(
+              RegExp('\\b$column\\b[^,]*COLLATE BINARY').hasMatch(sql),
+              isTrue,
+              reason: 'note_link_index.$column must state COLLATE BINARY',
+            );
+          }
+          continue;
+        }
         if (spec.name == 'import_records') {
           // Composite natural key, no `id` column. Every column that is
           // compared as an identifier states the collation instead.
@@ -979,6 +1006,290 @@ void main() {
     });
   });
 
+  group('schema v7 (P5 notes, reading list, templates)', () {
+    const classes = <String, SyncClass>{
+      'note_folders': SyncClass.fieldLevelLww,
+      'notes': SyncClass.fieldLevelLww,
+      'note_versions': SyncClass.appendOnly,
+      'note_tags': SyncClass.setMembership,
+      'note_task_links': SyncClass.setMembership,
+      'reading_items': SyncClass.fieldLevelLww,
+      'reading_item_tags': SyncClass.setMembership,
+      'templates': SyncClass.fieldLevelLww,
+      'template_items': SyncClass.fieldLevelLww,
+    };
+
+    test('schemaVersion is at least 7', () {
+      expect(db.schemaVersion, greaterThanOrEqualTo(7));
+    });
+
+    test('every synced P5 table has its class and takes part in sync', () {
+      for (final e in classes.entries) {
+        final spec = specFor(e.key);
+        expect(spec.syncClass, e.value, reason: e.key);
+        expect(spec.syncEnabled, isTrue, reason: e.key);
+      }
+    });
+
+    test('the derived indexes are local-only and never sync', () {
+      for (final t in ['note_link_index', 'notes_fts']) {
+        final spec = specFor(t);
+        expect(spec.syncClass, SyncClass.localOnly, reason: t);
+        expect(spec.syncEnabled, isFalse, reason: t);
+        expect(spec.replicates, isFalse, reason: t);
+        expect(backupExcludedTables, contains(t), reason: t);
+        expect(syncEnabledTables.map((s) => s.name), isNot(contains(t)));
+        expect(backupTablesInInsertOrder(), isNot(contains(t)));
+      }
+    });
+
+    test('the note body is Class 6 text inside a Class 1 row', () {
+      expect(specFor('notes').longTextColumns, ['body']);
+      expect(specFor('reading_items').longTextColumns, ['notes']);
+      expect(specFor('templates').longTextColumns, ['description', 'body']);
+      expect(specFor('note_folders').longTextColumns, isEmpty);
+    });
+
+    test('memberships carry their natural key, versions are immutable', () {
+      expect(specFor('note_tags').naturalKey, ['note_id', 'tag_id']);
+      expect(specFor('note_task_links').naturalKey, ['note_id', 'task_id']);
+      expect(specFor('reading_item_tags').naturalKey,
+          ['reading_item_id', 'tag_id']);
+      expect(specFor('note_versions').immutableColumns, [
+        'note_id',
+        'title',
+        'body',
+        'body_format',
+        'saved_at',
+        'reason',
+      ]);
+    });
+
+    test('the edges are declared; the soft references have none', () {
+      bool has(String p, String c, String col) => dependencyGraph.any((e) =>
+          e.parent == p &&
+          e.child == c &&
+          e.childColumn == col &&
+          e.cascadesTombstone);
+      expect(has('notes', 'note_versions', 'note_id'), isTrue);
+      expect(has('notes', 'note_tags', 'note_id'), isTrue);
+      expect(has('notes', 'note_task_links', 'note_id'), isTrue);
+      expect(has('tags', 'note_tags', 'tag_id'), isTrue);
+      expect(has('tasks', 'note_task_links', 'task_id'), isTrue);
+      expect(
+          has('reading_items', 'reading_item_tags', 'reading_item_id'), isTrue);
+      expect(has('tags', 'reading_item_tags', 'tag_id'), isTrue);
+      expect(has('templates', 'template_items', 'template_id'), isTrue);
+      for (final (table, column) in const [
+        ('note_folders', 'parent_id'),
+        ('notes', 'folder_id'),
+        ('reading_items', 'converted_task_id'),
+      ]) {
+        expect(
+          dependencyGraph
+              .where((e) => e.child == table && e.childColumn == column),
+          isEmpty,
+          reason: '$table.$column is a soft reference',
+        );
+      }
+      expect(dependencyGraph.where((e) => e.child == e.parent), isEmpty);
+    });
+
+    test(
+        'soft references have no foreign key, so a late parent cannot fail '
+        'a batch', () async {
+      for (final t in ['note_folders', 'notes', 'reading_items']) {
+        expect(await _foreignKeys(db, t), isEmpty, reason: t);
+      }
+      expect(await _foreignKeys(db, 'note_link_index'), isEmpty);
+    });
+
+    test(
+        'the children are RESTRICT and the pair indexes are partial on '
+        'live rows', () async {
+      for (final t in [
+        'note_versions',
+        'note_tags',
+        'note_task_links',
+        'reading_item_tags',
+        'template_items',
+      ]) {
+        final fks = await _foreignKeys(db, t);
+        expect(fks, isNotEmpty, reason: t);
+        for (final fk in fks) {
+          expect(fk['on_delete'], 'RESTRICT', reason: '$t.${fk['from']}');
+        }
+      }
+      for (final name in [
+        'uq_note_tags_pair',
+        'uq_note_task_links_pair',
+        'uq_reading_item_tags_pair',
+        'uq_templates_builtin_key',
+      ]) {
+        final row = await db.customSelect(
+          "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?",
+          variables: [Variable<String>(name)],
+        ).getSingleOrNull();
+        expect(row, isNotNull, reason: name);
+        expect(row!.read<String>('sql'), contains('UNIQUE'), reason: name);
+        expect(row.read<String>('sql'), contains('deleted_at IS NULL'),
+            reason: name);
+      }
+    });
+
+    test('the purge order puts each P5 child before its parent', () {
+      final order = purgeOrder();
+      for (final (child, parent) in const [
+        ('note_versions', 'notes'),
+        ('note_tags', 'notes'),
+        ('note_tags', 'tags'),
+        ('note_task_links', 'notes'),
+        ('note_task_links', 'tasks'),
+        ('reading_item_tags', 'reading_items'),
+        ('reading_item_tags', 'tags'),
+        ('template_items', 'templates'),
+      ]) {
+        expect(order.indexOf(child), lessThan(order.indexOf(parent)),
+            reason: '$child before $parent');
+      }
+    });
+
+    test(
+        'notes_fts is an FTS5 trigram table and the link index is keyed by '
+        'the link', () async {
+      final fts = await _createSql(db, 'notes_fts');
+      expect(fts.toLowerCase(), contains('fts5'));
+      expect(fts.toLowerCase(), contains('trigram'));
+      expect(await _columnNames(db, 'notes_fts'),
+          ['title', 'body', 'note_id', 'hlc']);
+      final keys = await _uniqueIndexColumns(db, 'note_link_index');
+      expect(keys.any((c) => c.length == 3), isTrue,
+          reason: 'one row per (source, kind, target)');
+    });
+
+    group('constraints refuse impossible rows', () {
+      late Fixture f;
+      setUp(() async {
+        f = Fixture(db);
+        await f.installDevice();
+      });
+
+      Future<void> refuses(String table, Map<String, Object?> v) async {
+        await expectLater(
+          f.insert(table, v),
+          throwsA(isA<SqliteException>()),
+          reason: '$table $v',
+        );
+      }
+
+      test('folders, notes, versions', () async {
+        await refuses('note_folders', {'name': 'x', 'position': -1});
+        await expectLater(
+          f.insert('note_folders', {'name': 'x', 'parent_id': 'self'},
+              id: 'self'),
+          throwsA(isA<SqliteException>()),
+          reason: 'a folder cannot be its own parent',
+        );
+        await refuses('notes', {'created_at': 1, 'body_format': ''});
+        final note = await f.insert('notes', {'created_at': 1});
+        expect(
+            await f.read<String>('notes', note, 'body'), '[{"insert":"\\n"}]');
+        expect(await f.read<String>('notes', note, 'body_format'), 'delta_v1');
+        expect(await f.read<String>('notes', note, 'title'), '');
+        await refuses('note_versions', {
+          'note_id': note,
+          'body': 'b',
+          'saved_at': 1,
+          'reason': 'whenever',
+        });
+        await refuses('note_versions', {
+          'note_id': note,
+          'body': 'b',
+          'saved_at': -1,
+          'reason': 'manual',
+        });
+        for (final reason in [
+          'autosave',
+          'manual',
+          'pre_restore',
+          'conflict_loser',
+        ]) {
+          await f.insert('note_versions', {
+            'note_id': note,
+            'body': 'b',
+            'saved_at': 1,
+            'reason': reason,
+          });
+        }
+      });
+
+      test('reading items and templates', () async {
+        for (final bad in <Map<String, Object?>>[
+          {'status': 'done'},
+          {'rating': 0},
+          {'rating': 6},
+          {'est_minutes': -5},
+        ]) {
+          await refuses('reading_items', {'title': 't', 'added_at': 1, ...bad});
+        }
+        // A malformed URL is accepted: the screen flags it (SI S-57).
+        await f.insert('reading_items',
+            {'title': 't', 'added_at': 1, 'url': 'not a url at all'});
+        await refuses('templates', {'kind': 'habit', 'name': 'x'});
+        await refuses(
+            'templates', {'kind': 'task', 'name': 'x', 'estimated_days': -1});
+        await refuses(
+            'templates', {'kind': 'task', 'name': 'x', 'is_builtin': 1});
+        final t = await f.insert('templates', {'kind': 'task', 'name': 'x'});
+        await refuses('template_items',
+            {'template_id': t, 'title': 'i', 'item_kind': 'habit'});
+        await refuses('template_items',
+            {'template_id': t, 'title': 'i', 'day_offset': -1});
+        await refuses('template_items',
+            {'template_id': t, 'title': 'i', 'estimate_minutes': -1});
+      });
+
+      test(
+          'a live twin of a pair or built-in key is refused, a tombstoned '
+          'one is not', () async {
+        final note = await f.insert('notes', {'created_at': 1});
+        final tag = await f.insert('tags', {'name': 'idea'});
+        final first = await f
+            .insert('note_tags', {'note_id': note, 'tag_id': tag}, id: 'nt1');
+        await expectLater(
+          f.insert('note_tags', {'note_id': note, 'tag_id': tag}, id: 'nt2'),
+          throwsA(isA<SqliteException>()),
+        );
+        await db.withCaptureSuspended(() => db.customStatement(
+            'UPDATE note_tags SET deleted_at = 1 WHERE id = ?', [first]));
+        await f.insert('note_tags', {'note_id': note, 'tag_id': tag},
+            id: 'nt3');
+
+        await f.insert(
+            'templates',
+            {
+              'kind': 'task',
+              'name': 'a',
+              'is_builtin': 1,
+              'builtin_key': 'k1',
+            },
+            id: 'tp1');
+        await expectLater(
+          f.insert(
+              'templates',
+              {
+                'kind': 'task',
+                'name': 'b',
+                'is_builtin': 1,
+                'builtin_key': 'k1',
+              },
+              id: 'tp2'),
+          throwsA(isA<SqliteException>()),
+        );
+      });
+    });
+  });
+
   group('schema v3 (P1)', () {
     test('schemaVersion is at least 3', () {
       expect(db.schemaVersion, greaterThanOrEqualTo(3));
@@ -1141,7 +1452,9 @@ Future<List<String>> _tableNames(TaskFlowDatabase db) async {
   final rows = await db
       .customSelect(
         "SELECT name FROM sqlite_master WHERE type = 'table' "
-        "AND name NOT LIKE 'sqlite_%'",
+        "AND name NOT LIKE 'sqlite_%' "
+        // The five shadow tables SQLite keeps for the notes_fts virtual table.
+        "AND name NOT LIKE 'notes\\_fts\\_%' ESCAPE '\\'",
       )
       .get();
   return [for (final row in rows) row.read<String>('name')]..sort();

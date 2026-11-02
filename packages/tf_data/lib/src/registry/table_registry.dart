@@ -128,6 +128,11 @@ const List<TableSpec> schemaTables = [
   TableSpec('sync_parked', SyncClass.localOnly),
   // Schema v5: where this install's focus timer stood. A singleton.
   TableSpec('focus_timer_state', SyncClass.localOnly),
+  // Schema v7: derived indexes over note bodies, rebuilt from the notes
+  // themselves (never synced, never backed up). `notes_fts` is an FTS5 virtual
+  // table; its shadow tables (`notes_fts_*`) are SQLite's and are not listed.
+  TableSpec('note_link_index', SyncClass.localOnly),
+  TableSpec('notes_fts', SyncClass.localOnly),
 
   // Class 1: mutable records, resolved per field.
   TableSpec('areas', SyncClass.fieldLevelLww, syncEnabled: true),
@@ -212,6 +217,30 @@ const List<TableSpec> schemaTables = [
     longTextColumns: ['description'],
   ),
 
+  // Schema v7 (P5). The note body is Class 6 text inside a Class 1 row: the
+  // title, folder, pin and colour merge per field, and two devices editing the
+  // body keep the later one with the loser recoverable in `sync_conflict`.
+  TableSpec('note_folders', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'notes',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['body'],
+  ),
+  TableSpec(
+    'reading_items',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['notes'],
+  ),
+  TableSpec(
+    'templates',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['description', 'body'],
+  ),
+  TableSpec('template_items', SyncClass.fieldLevelLww, syncEnabled: true),
+
   // Class 6: prose a person wrote in a sitting. The loser of a concurrent
   // edit is kept in `sync_conflict`, not discarded.
   TableSpec(
@@ -246,6 +275,26 @@ const List<TableSpec> schemaTables = [
     syncEnabled: true,
   ),
 
+  // Schema v7 (P5).
+  TableSpec(
+    'note_tags',
+    SyncClass.setMembership,
+    naturalKey: ['note_id', 'tag_id'],
+    syncEnabled: true,
+  ),
+  TableSpec(
+    'note_task_links',
+    SyncClass.setMembership,
+    naturalKey: ['note_id', 'task_id'],
+    syncEnabled: true,
+  ),
+  TableSpec(
+    'reading_item_tags',
+    SyncClass.setMembership,
+    naturalKey: ['reading_item_id', 'tag_id'],
+    syncEnabled: true,
+  ),
+
   // Class 2: append-only facts, merged by union.
   // Schema v6 (P4). Un-completing tombstones the row and completing again
   // revives the same deterministic id, so the only fields that ever change are
@@ -266,6 +315,23 @@ const List<TableSpec> schemaTables = [
     naturalKey: ['habit_id', 'date'],
     syncEnabled: true,
     immutableColumns: ['habit_id', 'date'],
+  ),
+  // Schema v7 (P5). A version is a snapshot: its content never changes after
+  // the append (a person deleting one is a tombstone). Ids are random, so two
+  // devices never write the same version with different content; a differing
+  // remote copy of one is quarantined as an anomaly, not applied.
+  TableSpec(
+    'note_versions',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: [
+      'note_id',
+      'title',
+      'body',
+      'body_format',
+      'saved_at',
+      'reason',
+    ],
   ),
   TableSpec('transactions', SyncClass.appendOnly),
   TableSpec('transfers', SyncClass.appendOnly),
@@ -436,6 +502,59 @@ const List<DependencyEdge> dependencyGraph = [
     cascadesTombstone: false,
   ),
 
+  // Schema v7 (P5). `note_folders.parent_id`, `notes.folder_id` and
+  // `reading_items.converted_task_id` are soft references with no edge (see
+  // tables_p5.dart). Deleting a note takes its history, tags and task links
+  // with it; deleting a tag or a task takes only the membership.
+  DependencyEdge(
+    parent: 'notes',
+    child: 'note_versions',
+    childColumn: 'note_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'notes',
+    child: 'note_tags',
+    childColumn: 'note_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'notes',
+    child: 'note_task_links',
+    childColumn: 'note_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tags',
+    child: 'note_tags',
+    childColumn: 'tag_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'note_task_links',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'reading_items',
+    child: 'reading_item_tags',
+    childColumn: 'reading_item_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tags',
+    child: 'reading_item_tags',
+    childColumn: 'tag_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'templates',
+    child: 'template_items',
+    childColumn: 'template_id',
+    cascadesTombstone: true,
+  ),
+
   // Local-only, so this is the one edge where a physical cascade is correct.
   DependencyEdge(
     parent: 'device',
@@ -463,7 +582,8 @@ const Set<String> syncBookkeepingTables = {
 ///
 /// P2 scope (plan 1.3, D4): the task domain. P3 adds `focus_sessions` and
 /// `energy_zones` (schema v5); the running timer stays local. P4 adds the
-/// habits, routine, wellness, goals and reflection tables (schema v6). `reminders` is included although
+/// habits, routine, wellness, goals and reflection tables (schema v6); P5 adds
+/// the notes, reading list and template tables (schema v7). `reminders` is included although
 /// the plan's list predates it: it is a tombstoning child of `tasks`, and the
 /// plan's own rationale (a parent's tombstone cascades into its children, so
 /// syncing the parent alone diverges the cascade) applies to it unchanged.

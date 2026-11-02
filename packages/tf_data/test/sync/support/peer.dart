@@ -80,6 +80,29 @@ final class Peer {
           context,
           TombstoneService(db, context),
           TaskRepository(db, context, TombstoneService(db, context)),
+        ),
+        noteFolders =
+            NoteFolderRepository(db, context, TombstoneService(db, context)),
+        notes = NoteRepository(db, context, TombstoneService(db, context)),
+        noteVersions =
+            NoteVersionRepository(db, context, TombstoneService(db, context)),
+        noteLinks =
+            NoteLinkRepository(db, context, TombstoneService(db, context)),
+        reading = ReadingRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+          TaskRepository(db, context, TombstoneService(db, context)),
+        ),
+        templates =
+            TemplateRepository(db, context, TombstoneService(db, context)),
+        templateApplier = TemplateApplier(
+          db,
+          TemplateRepository(db, context, TombstoneService(db, context)),
+          TaskRepository(db, context, TombstoneService(db, context)),
+          ProjectRepository(db, context, TombstoneService(db, context)),
+          MilestoneRepository(db, context, TombstoneService(db, context)),
+          NoteRepository(db, context, TombstoneService(db, context)),
         );
 
   static Future<Peer> open({
@@ -160,6 +183,13 @@ final class Peer {
   final MilestoneRepository milestones;
   final RitualRepository rituals;
   final WeeklyReviewRepository reviews;
+  final NoteFolderRepository noteFolders;
+  final NoteRepository notes;
+  final NoteVersionRepository noteVersions;
+  final NoteLinkRepository noteLinks;
+  final ReadingRepository reading;
+  final TemplateRepository templates;
+  final TemplateApplier templateApplier;
 
   String get id => service.deviceId;
 

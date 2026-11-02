@@ -9,6 +9,7 @@ library;
 
 import 'dart:math';
 
+import 'package:drift/drift.dart' show Variable;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -394,6 +395,203 @@ final class _LifeGen {
   }
 }
 
+/// The P5 ops of one scenario: note folders, notes (bodies, versions, tags,
+/// task links), the reading list and templates. Symbolic ids `nf`, `nt`, `rd`,
+/// `tp` are minted here; tags are the base script's `g1`.., tasks its `t1`... An
+/// op on an id the device does not hold yet (or any more) is skipped.
+///
+/// There is no restore of a deleted note in the random scripts, for the same
+/// reason as habits and goals (design D13): restoring a parent with its
+/// children is a local undo, not a synchronised operation.
+final class _NotesGen {
+  _NotesGen(this.r, this.devices);
+
+  final Random r;
+  final int devices;
+  var nf = 0, nt = 0, rd = 0, tp = 0, n = 0;
+  final Map<String, int> _maker = {};
+
+  String _pick(String prefix, int count) =>
+      '$prefix${1 + r.nextInt(count < 1 ? 1 : count)}';
+
+  int _dev(String sym) {
+    final maker = _maker[sym];
+    return maker != null && r.nextInt(100) < 75 ? maker : r.nextInt(devices);
+  }
+
+  ExtOp _on(String sym, String kind, Map<String, Object?> params) =>
+      ExtOp(_dev(sym), kind, params);
+
+  ExtOp _make(String sym, String kind, Map<String, Object?> params) {
+    final d = r.nextInt(devices);
+    _maker[sym] = d;
+    return ExtOp(d, kind, {'id': sym, ...params});
+  }
+
+  ExtOp next() {
+    String text() => 'words ${++n} alpha${r.nextInt(5)}';
+    // The first few tags and tasks are the ones the base script makes early and
+    // every device soon holds, so memberships and links actually happen.
+    // Tags are named from a tiny pool, so two devices often make the same one
+    // (and the duplicate-tag merge has notes and reading items to move).
+    String tag() => const ['alpha', 'beta', 'gamma'][r.nextInt(3)];
+    String task() => 't${1 + r.nextInt(4)}';
+    String? maybe(String? s) => r.nextInt(3) == 0 ? s : null;
+    ExtOp loose(String kind, Map<String, Object?> p) =>
+        ExtOp(r.nextInt(devices), kind, p);
+
+    ExtOp noteOp(String kind, Map<String, Object?> Function() p) {
+      final id = _pick('nt', nt);
+      return _on(id, kind, {'note': id, ...p()});
+    }
+
+    ExtOp readOp(String kind, Map<String, Object?> Function() p) {
+      final id = _pick('rd', rd);
+      return _on(id, kind, {'item': id, ...p()});
+    }
+
+    ExtOp tmplOp(String kind, Map<String, Object?> Function() p) {
+      final id = _pick('tp', tp);
+      return _on(id, kind, {'tpl': id, ...p()});
+    }
+
+    ExtOp folderOp(String kind, Map<String, Object?> Function() p) {
+      final id = _pick('nf', nf);
+      return _on(id, kind, {'folder': id, ...p()});
+    }
+
+    final table = <(int, ExtOp Function())>[
+      (
+        6,
+        () => nt < 10
+            ? _make('nt${++nt}', 'note-new', {
+                'title': 'note $nt',
+                'text': text(),
+                'folder': nf > 0 && r.nextBool() ? _pick('nf', nf) : null,
+                'link': nt > 1 ? maybe(_pick('nt', nt - 1)) : null,
+                'linkTask': maybe(task()),
+              })
+            : noteOp('note-save', () => {'text': text()})
+      ),
+      (
+        24,
+        () => noteOp(
+            'note-save',
+            () => {
+                  'text': text(),
+                  'manual': r.nextInt(8) == 0,
+                  'link': maybe(_pick('nt', nt)),
+                  'linkTask': maybe(task()),
+                })
+      ),
+      (5, () => noteOp('note-title', () => {'title': 'title ${++n}'})),
+      (3, () => noteOp('note-pin', () => {'pinned': r.nextBool()})),
+      (
+        5,
+        () => noteOp(
+            'note-move',
+            () => {
+                  'folder':
+                      r.nextInt(4) == 0 || nf == 0 ? null : _pick('nf', nf),
+                })
+      ),
+      (16, () => noteOp('note-tag', () => {'tagName': tag()})),
+      (4, () => noteOp('note-untag', () => {'tagName': tag()})),
+      (10, () => noteOp('note-link', () => {'task': task()})),
+      (2, () => noteOp('note-unlink', () => {'task': task()})),
+      (3, () => noteOp('note-snap', () => {})),
+      (2, () => noteOp('note-restore-version', () => {'n': r.nextInt(50)})),
+      (3, () => noteOp('note-del', () => {})),
+      (
+        4,
+        () => nf < 5
+            ? _make('nf${++nf}', 'nfolder-new', {
+                'name': 'folder $nf',
+                'parent': nf > 1 && r.nextBool() ? _pick('nf', nf - 1) : null,
+              })
+            : folderOp('nfolder-rename', () => {'name': 'folder ${++n}'})
+      ),
+      (
+        4,
+        () => folderOp(
+            'nfolder-move',
+            () => {
+                  'parent':
+                      r.nextInt(4) == 0 || nf == 0 ? null : _pick('nf', nf),
+                })
+      ),
+      (2, () => folderOp('nfolder-rename', () => {'name': 'folder ${++n}'})),
+      (2, () => folderOp('nfolder-del', () => {})),
+      (
+        4,
+        () => rd < 8
+            ? _make('rd${++rd}', 'read-new', {
+                'title': 'read $rd',
+                'url': r.nextBool() ? 'https://example.com/$rd' : 'not a url',
+                'est': r.nextBool() ? 10 + r.nextInt(50) : null,
+              })
+            : readOp('read-edit', () => {'title': 'read ${++n}'})
+      ),
+      (
+        6,
+        () => readOp(
+            'read-status',
+            () => {
+                  'status': const [
+                    'toRead',
+                    'reading',
+                    'read',
+                    'abandoned'
+                  ][r.nextInt(4)],
+                  'rating': 1 + r.nextInt(5),
+                })
+      ),
+      (2, () => readOp('read-edit', () => {'notes': text()})),
+      (10, () => readOp('read-tag', () => {'tagName': tag()})),
+      (1, () => readOp('read-untag', () => {'tagName': tag()})),
+      (1, () => readOp('read-convert', () => {})),
+      (1, () => readOp('read-del', () => {})),
+      (
+        3,
+        () => tp < 6
+            ? _make('tp${++tp}', 'tmpl-new',
+                {'name': 'template $tp', 'items': 1 + r.nextInt(4)})
+            : tmplOp('tmpl-items', () => {'items': 1 + r.nextInt(4)})
+      ),
+      (
+        2,
+        () => tmplOp(
+            'tmpl-items',
+            () => {
+                  'items': 1 + r.nextInt(4),
+                  'tag': String.fromCharCode(97 + r.nextInt(3)),
+                })
+      ),
+      (1, () => tmplOp('tmpl-edit', () => {'desc': text()})),
+      (1, () => tmplOp('tmpl-edit', () => {'name': 'template ${++n}'})),
+      (
+        1,
+        () => tp < 6
+            ? _make('tp${++tp}', 'tmpl-dup', {
+                'tpl': _pick('tp', tp - 1),
+                'name': 'copy $tp',
+              })
+            : tmplOp('tmpl-del', () => {})
+      ),
+      (1, () => tmplOp('tmpl-del', () => {})),
+      (2, () => loose('tmpl-seed', {})),
+      (1, () => loose('tmpl-apply', {'day': r.nextInt(10)})),
+    ];
+    final total = table.fold<int>(0, (a, e) => a + e.$1);
+    var roll = r.nextInt(total);
+    for (final (weight, build) in table) {
+      if (roll < weight) return build();
+      roll -= weight;
+    }
+    throw StateError('unreachable');
+  }
+}
+
 /// The random scenario of [seed]: the simulator's tree, tag and membership
 /// script plus recurrence rules and reminders on the tasks it makes, and
 /// (from an independent stream, so the older ops of a seed never change) the
@@ -404,6 +602,9 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
   final time = Random(seed * 104729 + 31);
   final life = _LifeGen(Random(seed * 130003 + 57), devices);
   final lifeGate = Random(seed * 130043 + 59);
+  // A fourth, independent stream for the P5 ops (notes, reading, templates).
+  final notesGen = _NotesGen(Random(seed * 150001 + 71), devices);
+  final notesGate = Random(seed * 150011 + 73);
   final out = <SimOp>[];
   var reminder = 0;
   var timeOps = 0;
@@ -442,6 +643,7 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
     // The P4 stream is drawn after the P3 one, from its own generator, so every
     // older op of every seed is unchanged.
     if (lifeGate.nextInt(100) < 40) out.add(life.next());
+    if (notesGate.nextInt(100) < 35) out.add(notesGen.next());
   }
   return out;
 }
@@ -545,6 +747,72 @@ Future<List<String>> driftChecks(SimWorld w) async {
     } on Object catch (e) {
       out.add('${p.id}: a P4 reader failed: $e');
     }
+
+    // P5 notes tables. No live child under a deleted parent, no fact or
+    // membership table in conflict (only the long text of a note, a reading
+    // item and a template may be), the derived indexes agree with the notes
+    // on every device (the rebuild-on-apply rule), and every reader copes
+    // with whatever the merge produced (a folder cycle, a note in a folder
+    // that is gone).
+    for (final (child, column, parent) in const [
+      ('note_versions', 'note_id', 'notes'),
+      ('note_tags', 'note_id', 'notes'),
+      ('note_tags', 'tag_id', 'tags'),
+      ('note_task_links', 'note_id', 'notes'),
+      ('note_task_links', 'task_id', 'tasks'),
+      ('reading_item_tags', 'reading_item_id', 'reading_items'),
+      ('reading_item_tags', 'tag_id', 'tags'),
+      ('template_items', 'template_id', 'templates'),
+    ]) {
+      final n = await p.count(
+        'SELECT COUNT(*) AS n FROM $child c JOIN $parent x '
+        'ON x.id = c.$column WHERE c.deleted_at IS NULL '
+        'AND x.deleted_at IS NOT NULL',
+      );
+      if (n != 0) out.add('${p.id}: $n live $child under a deleted $parent');
+    }
+    for (final c in await p.service.store.readConflicts()) {
+      if (const {
+        'note_versions',
+        'note_tags',
+        'note_task_links',
+        'reading_item_tags',
+        'note_folders',
+        'template_items',
+      }.contains(c.table)) {
+        out.add('${p.id}: ${c.table}.${c.column} of ${c.rowId} in conflict');
+      }
+    }
+    final indexer = NoteIndexer(p.db);
+    if (!await indexer.isConsistent()) {
+      out.add('${p.id}: the note search/backlink indexes disagree with the '
+          'notes');
+    }
+    // Two live memberships for one pair cannot exist (the unique index), and
+    // the built-in templates are one set however many devices seeded them.
+    final builtin = await p.count(
+      'SELECT COUNT(*) AS n FROM (SELECT builtin_key FROM templates '
+      'WHERE deleted_at IS NULL AND builtin_key IS NOT NULL '
+      'GROUP BY builtin_key HAVING COUNT(*) > 1)',
+    );
+    if (builtin != 0) out.add('${p.id}: a built-in template exists twice');
+    try {
+      final tree = await p.noteFolders.tree();
+      for (final id in tree.flatten().map((x) => x.id)) {
+        tree.ancestors(id);
+      }
+      await p.notes.list();
+      await p.notes.list(filter: const NoteFilter(unfiled: true));
+      await p.notes.counts();
+      await p.reading.queue();
+      await p.templates.list();
+      for (final x in await p.notes.list(limit: 5)) {
+        await p.noteLinks.linkedTaskCount(x.id);
+        await p.noteLinks.backlinksOfNote(x.id);
+      }
+    } on Object catch (e) {
+      out.add('${p.id}: a P5 reader failed: $e');
+    }
   }
   // A rule that was set on a task that is still alive exists exactly once.
   final model = ReferenceModel(w.schema, w.writes);
@@ -592,7 +860,7 @@ void main() {
     final adapter = await SyncSchemaAdapter.build(db);
     await db.close();
     _config = SimConfig(
-      schemaVersion: 6,
+      schemaVersion: 7,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators.take(3).toList(),
       nodeFactory: driftSimNode,
@@ -615,7 +883,7 @@ void main() {
   test('random scenarios, 5 devices, longer scripts', () async {
     final config = SimConfig(
       deviceCount: 5,
-      schemaVersion: 6,
+      schemaVersion: 7,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators,
       nodeFactory: driftSimNode,
@@ -697,6 +965,44 @@ void main() {
         if (e.value == 0) e.key
     }, isEmpty,
         reason: 'every P4 table is written by the random scripts: $seen');
+  });
+
+  test('the random scenarios reach the P5 tables', () async {
+    final seen = <String, int>{};
+    for (final seed in [for (var i = 1; i <= 24; i++) i]) {
+      final o = await runScenario(
+        driftScenario(seed),
+        _config,
+        seed: seed,
+        extra: driftChecks,
+      );
+      addTearDown(o.world.stop);
+      expect(o.violations, isEmpty, reason: 'seed $seed');
+      for (final t in const [
+        'note_folders',
+        'notes',
+        'note_versions',
+        'note_tags',
+        'note_task_links',
+        'reading_items',
+        'reading_item_tags',
+        'templates',
+        'template_items',
+        'note_link_index',
+        'notes_fts',
+      ]) {
+        for (final d in o.world.devices) {
+          final p = (d as DriftSimDevice).peer;
+          seen[t] =
+              (seen[t] ?? 0) + await p.count('SELECT COUNT(*) AS n FROM $t');
+        }
+      }
+    }
+    expect({
+      for (final e in seen.entries)
+        if (e.value == 0) e.key
+    }, isEmpty,
+        reason: 'every P5 table is written by the random scripts: $seen');
   });
 
   group('named scenarios', () {
@@ -1472,6 +1778,373 @@ void main() {
       }
       expect(seen, hasLength(1), reason: 'all devices agree');
     });
+    // ── P5: notes, reading list, templates ─────────────────────────────────
+
+    ExtOp note(int d, String id, String text,
+            {String? folder, String title = 'A note'}) =>
+        ExtOp(d, 'note-new',
+            {'id': id, 'title': title, 'text': text, 'folder': folder});
+    ExtOp save(int d, String id, String text) =>
+        ExtOp(d, 'note-save', {'note': id, 'text': text});
+
+    Future<String> noteId(Peer p, String title) async =>
+        (await p.db.customSelect('SELECT id FROM notes WHERE title = ?',
+                variables: [Variable<String>(title)]).getSingle())
+            .read<String>('id');
+
+    Future<String> bodyText(Peer p, String id) async => NoteDocument.parse(
+            (await p.db.customSelect('SELECT body FROM notes WHERE id = ?',
+                    variables: [Variable<String>(id)]).getSingle())
+                .read<String>('body'))
+        .plainText;
+
+    test(
+        'two devices edit one note body: both texts survive, the loser can '
+        'be kept as a version and restored', () async {
+      final w = await named([
+        note(0, 'nt1', 'start'),
+        ...settleAll,
+        ...settleAll,
+        save(0, 'nt1', 'from zero'),
+        save(1, 'nt1', 'from one'),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final id = await noteId(at(w, 0), 'A note');
+      final finals = {
+        for (var i = 0; i < 3; i++) await bodyText(at(w, i), id),
+      };
+      expect(finals, hasLength(1), reason: 'every device holds the same body');
+      final winner = finals.single;
+      expect({'from zero', 'from one'}, contains(winner));
+      final loser = winner == 'from zero' ? 'from one' : 'from zero';
+
+      NoteBodyConflict? kept;
+      Peer? keeper;
+      final lostTexts = <String>{};
+      for (var i = 0; i < 3; i++) {
+        for (final c in await at(w, i).noteVersions.conflictsOf(id)) {
+          lostTexts.add(NoteDocument.parse(c.lostBody).plainText);
+          kept ??= c;
+          keeper ??= at(w, i);
+        }
+      }
+      expect(lostTexts, {loser}, reason: 'exactly the losing text is kept');
+
+      final v = await keeper!.noteVersions.keepConflictAsVersion(kept!.id);
+      expect(NoteDocument.parse(v.body).plainText, loser);
+      final restored = await keeper.noteVersions.restore(v.id);
+      expect(NoteDocument.parse(restored.note.body).plainText, loser);
+      final found = await NoteSearchRepository(
+        keeper.db,
+        keeper.context,
+        keeper.tombstones,
+      ).search(loser);
+      expect(found.map((h) => h.note.id), [id]);
+    });
+
+    test(
+        'a title edit on one device and a pin and move on another all '
+        'survive', () async {
+      final w = await named([
+        const ExtOp(0, 'nfolder-new', {'id': 'nf1', 'name': 'Inbox'}),
+        note(0, 'nt1', 'body'),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'note-title', {'note': 'nt1', 'title': 'Renamed'}),
+        const ExtOp(1, 'note-pin', {'note': 'nt1', 'pinned': true}),
+        const ExtOp(1, 'note-move', {'note': 'nt1', 'folder': 'nf1'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final row = await at(w, i)
+            .db
+            .customSelect('SELECT title, pinned, folder_id FROM notes')
+            .getSingle();
+        expect(row.read<String>('title'), 'Renamed', reason: 'device $i');
+        expect(row.read<int>('pinned'), 1);
+        expect(row.read<String?>('folder_id'), isNotNull);
+        expect(
+            await at(w, i).notes.list(
+                filter: NoteFilter(folderId: row.read<String>('folder_id'))),
+            hasLength(1));
+        expect(
+            await NoteSearchRepository(
+                    at(w, i).db, at(w, i).context, at(w, i).tombstones)
+                .search('renamed'),
+            hasLength(1));
+      }
+    });
+
+    test(
+        'a note deleted on one device while another tags and edits it is '
+        'deleted everywhere, with its tags and index entries', () async {
+      final w = await named([
+        note(0, 'nt1', 'gone soon'),
+        const ExtOp(0, 'note-tag', {'note': 'nt1', 'tagName': 'alpha'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'note-del', {'note': 'nt1'}),
+        save(1, 'nt1', 'edited meanwhile'),
+        const ExtOp(1, 'note-tag', {'note': 'nt1', 'tagName': 'beta'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM notes WHERE deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM note_tags WHERE deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM note_versions WHERE deleted_at IS NULL'),
+            0);
+        expect(await p.count('SELECT COUNT(*) AS n FROM notes_fts'), 0);
+        expect(await p.count('SELECT COUNT(*) AS n FROM note_link_index'), 0);
+      }
+    });
+
+    test(
+        'a folder deleted on one device while another files a new note in '
+        'it: the note reads as unfiled everywhere', () async {
+      final w = await named([
+        const ExtOp(0, 'nfolder-new', {'id': 'nf1', 'name': 'Old'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'nfolder-del', {'folder': 'nf1'}),
+        note(1, 'nt1', 'late arrival', folder: 'nf1'),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        final folder =
+            (await p.db.customSelect('SELECT id FROM note_folders').getSingle())
+                .read<String>('id');
+        expect(await p.noteFolders.find(folder), isNull);
+        expect([
+          for (final n
+              in await p.notes.list(filter: const NoteFilter(unfiled: true)))
+            n.title
+        ], [
+          'A note'
+        ], reason: 'device $i');
+        expect(
+            await p.notes.list(filter: NoteFilter(folderId: folder)), isEmpty);
+        expect((await p.notes.counts()).unfiled, 1);
+      }
+    });
+
+    test(
+        'folders moved into each other on two devices: every device draws '
+        'the same tree with no loop', () async {
+      final w = await named([
+        const ExtOp(0, 'nfolder-new', {'id': 'nf1', 'name': 'A'}),
+        const ExtOp(0, 'nfolder-new', {'id': 'nf2', 'name': 'B'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'nfolder-move', {'folder': 'nf1', 'parent': 'nf2'}),
+        const ExtOp(1, 'nfolder-move', {'folder': 'nf2', 'parent': 'nf1'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final shapes = <String>{};
+      for (var i = 0; i < 3; i++) {
+        final tree = await at(w, i).noteFolders.tree();
+        for (final id in tree.flatten().map((x) => x.id)) {
+          tree.ancestors(id);
+        }
+        shapes.add([
+          for (final f in await at(w, i).noteFolders.list())
+            '${f.id}>${tree.parentOf(f.id)}',
+        ].join(','));
+        expect(tree.rootIds, hasLength(1), reason: 'the loop is cut once');
+      }
+      expect(shapes, hasLength(1), reason: 'the same tree on every device');
+    });
+
+    test(
+        'the same tag made on two devices is one tag and keeps its notes '
+        'and reading items', () async {
+      final w = await named([
+        note(0, 'nt1', 'tagged note'),
+        const ExtOp(0, 'read-new', {'id': 'rd1', 'title': 'tagged read'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'note-tag', {'note': 'nt1', 'tagName': 'alpha'}),
+        const ExtOp(1, 'read-tag', {'item': 'rd1', 'tagName': 'alpha'}),
+        ...settleAll,
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count(
+                "SELECT COUNT(*) AS n FROM tags WHERE name = 'alpha' AND deleted_at IS NULL"),
+            1,
+            reason: 'one live tag on device $i');
+        final id = await noteId(p, 'A note');
+        expect(await p.notes.tagIdsOf(id), hasLength(1));
+        final item = (await p.reading.list()).single;
+        expect(await p.reading.tagIdsOf(item.id), hasLength(1));
+        expect((await p.notes.tagIdsOf(id)).single,
+            (await p.reading.tagIdsOf(item.id)).single,
+            reason: 'both point at the surviving tag');
+      }
+    });
+
+    test(
+        'a tag removed on one device and re-added on another converges on '
+        'one membership row', () async {
+      final w = await named([
+        note(0, 'nt1', 'x'),
+        const ExtOp(0, 'note-tag', {'note': 'nt1', 'tagName': 'alpha'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'note-untag', {'note': 'nt1', 'tagName': 'alpha'}),
+        const ExtOp(1, 'note-untag', {'note': 'nt1', 'tagName': 'alpha'}),
+        const ExtOp(1, 'note-tag', {'note': 'nt1', 'tagName': 'alpha'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final lives = <int>{};
+      for (var i = 0; i < 3; i++) {
+        expect(await at(w, i).count('SELECT COUNT(*) AS n FROM note_tags'), 1,
+            reason: 'one deterministic row, however often it flipped');
+        lives.add(await at(w, i).count(
+            'SELECT COUNT(*) AS n FROM note_tags WHERE deleted_at IS NULL'));
+      }
+      expect(lives, hasLength(1), reason: 'every device agrees');
+    });
+
+    test('built-in templates seeded offline on three devices are one set',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'tmpl-seed', {}),
+        const ExtOp(1, 'tmpl-seed', {}),
+        const ExtOp(2, 'tmpl-seed', {}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final items = builtinTemplates.fold<int>(0, (a, b) => a + b.items.length);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM templates'),
+            builtinTemplates.length);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM template_items'), items);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM templates WHERE deleted_at IS NOT NULL'),
+            0);
+      }
+    });
+
+    test(
+        'a reading item converted to a task on one device while another '
+        'marks it read: both survive', () async {
+      final w = await named([
+        const ExtOp(0, 'read-new', {'id': 'rd1', 'title': 'Paper', 'est': 30}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'read-convert', {'item': 'rd1'}),
+        const ExtOp(
+            1, 'read-status', {'item': 'rd1', 'status': 'read', 'rating': 4}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        final item = (await p.reading.list()).single;
+        expect(item.status, 'read');
+        expect(item.rating, 4);
+        expect(item.convertedTaskId, isNotNull);
+        expect(await p.tasks.find(item.convertedTaskId!), isNotNull,
+            reason: 'the task arrived on device $i');
+      }
+    });
+
+    test(
+        'two devices appending to one note\'s history: the history is the '
+        'union', () async {
+      final w = await named([
+        note(0, 'nt1', 'start'),
+        ...settleAll,
+        ...settleAll,
+        save(0, 'nt1', 'first words'),
+        save(1, 'nt1', 'other words'),
+        const ExtOp(1, 'note-snap', {'note': 'nt1'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final counts = <int>{};
+      for (var i = 0; i < 3; i++) {
+        counts.add(
+            await at(w, i).count('SELECT COUNT(*) AS n FROM note_versions'));
+      }
+      expect(counts, hasLength(1));
+      expect(counts.single, greaterThanOrEqualTo(2));
+    });
+
+    test(
+        'a task deleted on one device while another links a note to it: no '
+        'live link remains', () async {
+      final w = await named([
+        _task(0, 't1'),
+        note(0, 'nt1', 'about the task'),
+        ...settleAll,
+        ...settleAll,
+        const DeleteOp(0, 'tasks', 't1'),
+        const ExtOp(1, 'note-link', {'note': 'nt1', 'task': 't1'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM note_task_links WHERE deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM notes WHERE deleted_at IS NULL'),
+            1);
+      }
+    });
+
+    test(
+        'a link written in a note on one device gives a backlink on the '
+        'others', () async {
+      final w = await named([
+        note(0, 'nt1', 'target'),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(1, 'note-new', {
+          'id': 'nt2',
+          'title': 'Source',
+          'text': 'points at it',
+          'link': 'nt1',
+        }),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        final target = await noteId(p, 'A note');
+        expect([
+          for (final n in await p.noteLinks.backlinksOfNote(target)) n.title
+        ], [
+          'Source'
+        ], reason: 'device $i rebuilt its backlink index on apply');
+      }
+    });
   });
 
   group('the oracles can fail', () {
@@ -1624,6 +2297,65 @@ void main() {
         'UPDATE mood_logs SET level = 5',
       );
       expect((await checkConvergence(w)).join(), isNot(isEmpty));
+    });
+
+    Future<SimWorld> withNote() async {
+      final w = SimWorld(_config, seed: 1);
+      await w.run([
+        const ExtOp(0, 'note-new', {
+          'id': 'nt1',
+          'title': 'N',
+          'text': 'some body',
+          'folder': null,
+        }),
+        const ExtOp(0, 'note-tag', {'note': 'nt1', 'tagName': 'alpha'}),
+        const SyncOp(0),
+        const SyncOp(1),
+        const SyncOp(2),
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      addTearDown(w.stop);
+      expect(await checkAllInvariants(w), isEmpty);
+      expect(await driftChecks(w), isEmpty);
+      return w;
+    }
+
+    test('a note body changed on one device is a divergence (I1)', () async {
+      final w = await withNote();
+      await corrupt(
+        w.devices.last as DriftSimDevice,
+        "UPDATE notes SET body = '[{\"insert\":\"tampered\\\\n\"}]'",
+      );
+      expect((await checkConvergence(w)).join(), contains('notes'));
+    });
+
+    test('a note membership changed on one device is a divergence (I1)',
+        () async {
+      final w = await withNote();
+      await corrupt(
+        w.devices.first as DriftSimDevice,
+        'UPDATE note_tags SET deleted_at = 1',
+      );
+      expect((await checkConvergence(w)).join(), contains('note_tags'));
+    });
+
+    test('a search index that fell behind the notes is caught', () async {
+      final w = await withNote();
+      await (w.devices.first as DriftSimDevice)
+          .peer
+          .db
+          .customStatement('DELETE FROM notes_fts');
+      expect((await driftChecks(w)).join(), contains('indexes disagree'));
+    });
+
+    test('a live membership under a deleted note is caught (I6)', () async {
+      final w = await withNote();
+      await corrupt(
+        w.devices.first as DriftSimDevice,
+        'UPDATE notes SET deleted_at = 1',
+      );
+      final problems = (await driftChecks(w)).join();
+      expect(problems, contains('live note_tags under a deleted notes'));
     });
   });
 }

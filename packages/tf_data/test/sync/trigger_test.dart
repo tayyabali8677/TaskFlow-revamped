@@ -391,7 +391,8 @@ void main() {
       }
     });
 
-    test('the enabled set is tasks, time and P4 life tables, all replicating',
+    test(
+        'the enabled set is tasks, time, P4 life and P5 notes tables, all replicating',
         () {
       expect(
         {for (final s in syncEnabledTables) s.name},
@@ -425,6 +426,16 @@ void main() {
           'milestones',
           'ritual_logs',
           'weekly_reviews',
+          // Schema v7 (P5).
+          'note_folders',
+          'notes',
+          'note_versions',
+          'note_tags',
+          'note_task_links',
+          'reading_items',
+          'reading_item_tags',
+          'templates',
+          'template_items',
         },
       );
       for (final s in syncEnabledTables) {
@@ -433,6 +444,10 @@ void main() {
       // Class 6 columns are declared where the plan says.
       expect(specFor('tasks').longTextColumns, ['notes']);
       expect(specFor('projects').longTextColumns, ['description']);
+      expect(specFor('notes').longTextColumns, ['body']);
+      // The derived indexes are per install: no triggers, no clocks.
+      expect(specFor('notes_fts').syncEnabled, isFalse);
+      expect(specFor('note_link_index').syncEnabled, isFalse);
       // The timer's running state is per install: no triggers, no clocks.
       expect(specFor('focus_timer_state').syncEnabled, isFalse);
     });

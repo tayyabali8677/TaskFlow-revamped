@@ -256,6 +256,167 @@ final class RealRows implements ContractRows {
         {'goal_id': goalId, 'target_type': 'task', 'target_id': targetId},
       );
 
+  // ── schema v7 (P5) ──────────────────────────────────────────────────────
+
+  RowState noteFolder(String id, String at,
+          {String name = 'Folder', String? parentId, String dev = devA}) =>
+      _row(
+        'note_folders',
+        id,
+        at,
+        {
+          'name': name,
+          'parent_id': parentId,
+          'icon': null,
+          'colour': null,
+          'position': 0,
+        },
+        dev: dev,
+      );
+
+  RowState note(
+    String id,
+    String at, {
+    String title = 'Note',
+    String body = '[{"insert":"hello\\n"}]',
+    String? folderId,
+    String dev = devA,
+  }) =>
+      _row(
+        'notes',
+        id,
+        at,
+        {
+          'folder_id': folderId,
+          'title': title,
+          'icon': null,
+          'colour': null,
+          'pinned': 0,
+          'body': body,
+          'body_format': 'delta_v1',
+          'created_at': 1000,
+        },
+        dev: dev,
+      );
+
+  RowState noteVersion(
+    String id,
+    String noteId,
+    String at, {
+    String body = '[{"insert":"v\\n"}]',
+    String reason = 'autosave',
+    String dev = devA,
+  }) =>
+      _row(
+        'note_versions',
+        id,
+        at,
+        {
+          'note_id': noteId,
+          'title': 'Note',
+          'body': body,
+          'body_format': 'delta_v1',
+          'saved_at': 1000,
+          'reason': reason,
+        },
+        dev: dev,
+      );
+
+  RowState noteTag(String noteId, String tagId, String at,
+          {String dev = devA}) =>
+      _row(
+        'note_tags',
+        noteTagId(noteId, tagId),
+        at,
+        {'note_id': noteId, 'tag_id': tagId},
+        dev: dev,
+      );
+
+  RowState noteTaskLink(String noteId, String taskId, String at,
+          {String dev = devA}) =>
+      _row(
+        'note_task_links',
+        noteTaskLinkId(noteId, taskId),
+        at,
+        {'note_id': noteId, 'task_id': taskId},
+        dev: dev,
+      );
+
+  RowState readingItem(String id, String at,
+          {String title = 'Paper',
+          String? convertedTaskId,
+          String dev = devA}) =>
+      _row(
+        'reading_items',
+        id,
+        at,
+        {
+          'title': title,
+          'url': 'https://example.com',
+          'notes': null,
+          'status': 'to_read',
+          'priority': null,
+          'est_minutes': 20,
+          'rating': null,
+          'added_at': 1000,
+          'status_changed_at': null,
+          'converted_task_id': convertedTaskId,
+        },
+        dev: dev,
+      );
+
+  RowState readingItemTag(String itemId, String tagId, String at,
+          {String dev = devA}) =>
+      _row(
+        'reading_item_tags',
+        readingItemTagId(itemId, tagId),
+        at,
+        {'reading_item_id': itemId, 'tag_id': tagId},
+        dev: dev,
+      );
+
+  RowState template(String id, String at,
+          {String kind = 'task',
+          String name = 'Template',
+          String dev = devA}) =>
+      _row(
+        'templates',
+        id,
+        at,
+        {
+          'kind': kind,
+          'name': name,
+          'emoji': null,
+          'description': null,
+          'category': null,
+          'default_priority': null,
+          'estimated_days': null,
+          'body': null,
+          'body_format': 'delta_v1',
+          'is_builtin': 0,
+          'builtin_key': null,
+        },
+        dev: dev,
+      );
+
+  RowState templateItem(String id, String templateId, String at,
+          {String dev = devA}) =>
+      _row(
+        'template_items',
+        id,
+        at,
+        {
+          'template_id': templateId,
+          'item_kind': 'task',
+          'title': 'Step',
+          'day_offset': 0,
+          'priority': null,
+          'estimate_minutes': null,
+          'position': 0,
+        },
+        dev: dev,
+      );
+
   RowState rule(String id, String taskId, String at) =>
       _row('recurrence_rules', id, at, {
         'task_id': taskId,

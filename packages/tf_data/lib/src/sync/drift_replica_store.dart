@@ -41,6 +41,7 @@ import 'package:tf_domain/tf_domain.dart' show Hlc;
 import 'package:tf_sync/tf_sync.dart';
 
 import '../database.dart';
+import '../repository/note_indexer.dart';
 import '../repository/sync_context.dart';
 import '../repository/tombstones.dart';
 import 'sync_capture.dart';
@@ -308,6 +309,16 @@ final class DriftReplicaStore implements ReplicaStore {
     await db.withCaptureSuspended(() async {
       await _run('PRAGMA defer_foreign_keys = ON');
       await _apply(rows, ctx);
+      // Rebuild on apply: the search and backlink indexes are derived from the
+      // note bodies, and a remote edit, delete or revive (or a cascade the
+      // orphan guard made) changes a body without going through
+      // `NoteRepository`. Same transaction as the rows, so a reader never sees
+      // new notes with the old index.
+      final noteIds = {
+        for (final ref in ctx.changed)
+          if (ref.table == 'notes') ref.id,
+      };
+      if (noteIds.isNotEmpty) await NoteIndexer(db).reindexIds(noteIds);
     });
     if (ctx.touched.isNotEmpty) {
       db.markTablesUpdated([
@@ -827,8 +838,10 @@ final class DriftReplicaStore implements ReplicaStore {
 
   // ------------------------------------------------------------ gc / drop
 
-  Future<void> _remove(String table, String id) =>
-      TombstoneCollector(db).removeRow(table, id);
+  Future<void> _remove(String table, String id) async {
+    await TombstoneCollector(db).removeRow(table, id);
+    if (table == 'notes') await NoteIndexer(db).removeNote(id);
+  }
 
   @override
   Future<int> purgeTombstones(
