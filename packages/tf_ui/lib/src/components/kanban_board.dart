@@ -117,45 +117,58 @@ final class TfKanbanBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Tab goes column by column, each from its first card to its footer. The
+    // cards are built lazily after layout, so tree order would visit every
+    // column's footer (built at once) before any card; naming the order makes
+    // it independent of build timing (P3-T18).
     return Semantics(
       container: true,
       label: labels.boardLabel,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          Widget col(int i) => _Column(
-                column: columns[i],
-                index: i,
-                columns: columns,
-                labels: labels,
-                onCardMoved: onCardMoved,
+      child: FocusTraversalGroup(
+        policy: OrderedTraversalPolicy(),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            Widget col(int i) => FocusTraversalOrder(
+                  order: NumericFocusOrder(i.toDouble()),
+                  child: FocusTraversalGroup(
+                    policy: ReadingOrderTraversalPolicy(),
+                    child: _Column(
+                      column: columns[i],
+                      index: i,
+                      columns: columns,
+                      labels: labels,
+                      onCardMoved: onCardMoved,
+                    ),
+                  ),
+                );
+            if (box.maxWidth < snapBelow) {
+              return PageView.builder(
+                padEnds: false,
+                controller: PageController(viewportFraction: 0.88),
+                itemCount: columns.length,
+                itemBuilder: (context, i) => Padding(
+                  padding: const EdgeInsets.only(right: TfSpacing.s3),
+                  child: col(i),
+                ),
               );
-          if (box.maxWidth < snapBelow) {
-            return PageView.builder(
-              padEnds: false,
-              controller: PageController(viewportFraction: 0.88),
-              itemCount: columns.length,
-              itemBuilder: (context, i) => Padding(
-                padding: const EdgeInsets.only(right: TfSpacing.s3),
-                child: col(i),
+            }
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < columns.length; i++)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        end: TfSpacing.s3,
+                      ),
+                      child: SizedBox(width: columnWidth, child: col(i)),
+                    ),
+                ],
               ),
             );
-          }
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < columns.length; i++)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      end: TfSpacing.s3,
-                    ),
-                    child: SizedBox(width: columnWidth, child: col(i)),
-                  ),
-              ],
-            ),
-          );
-        },
+          },
+        ),
       ),
     );
   }

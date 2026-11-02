@@ -25,6 +25,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../../support/pump_app.dart';
+import '../../support/seed.dart';
 
 /// 09:00 on Monday 2 November 2026, local time.
 final DateTime focusBase = DateTime(2026, 11, 2, 9);
@@ -135,6 +136,7 @@ Future<FocusEnv> openFocus(
   double textScale = 1,
   Brightness brightness = Brightness.light,
   List<Override> overrides = const [],
+  Future<void> Function(Seeder seed)? seed,
   bool load = true,
 }) async {
   final wall = clock ?? TestWallClock(tester);
@@ -151,6 +153,7 @@ Future<FocusEnv> openFocus(
     router: router,
     db: database,
     now: focusBase,
+    seed: seed,
     clock: wall.call,
     scheduler: fake,
     platform: platform,

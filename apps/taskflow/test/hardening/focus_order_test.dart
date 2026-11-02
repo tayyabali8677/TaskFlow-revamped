@@ -4,13 +4,13 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/router/app_router.dart';
 
 import '../support/pump_app.dart';
+import 'hardening_support.dart' show tabWalk;
 
 /// Tabs through the page and returns the focused widget's rect at each stop.
 Future<List<Rect>> _walk(WidgetTester tester, String location) async {
@@ -31,22 +31,12 @@ Future<List<Rect>> _walk(WidgetTester tester, String location) async {
   await app.settle();
   await tester.pumpAndSettle();
 
-  final stops = <Rect>[];
-  final seen = <String>{};
-  for (var i = 0; i < 80; i++) {
-    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-    await tester.pump();
-    final focus = FocusManager.instance.primaryFocus;
-    final ctx = focus?.context;
-    if (focus == null || ctx == null) continue;
-    final box = ctx.findRenderObject();
-    if (box is! RenderBox || !box.attached) continue;
-    final rect = box.localToGlobal(Offset.zero) & box.size;
-    stops.add(rect);
-    if (!seen.add('${rect.left},${rect.top},${rect.width}')) {
-      break; // came back round to a stop already visited: the cycle closed
-    }
-  }
+  // One pass through the page. The walk is a closed cycle (Tab wraps from the
+  // last stop to the first; the empty toast region no longer traps it), and
+  // the top bar's New button is the last stop before the wrap: cut there.
+  final all = [for (final s in await tabWalk(tester)) s.rect];
+  final end = all.indexWhere((r) => r.left > 200 && r.top < 30);
+  final stops = end < 0 ? all : all.sublist(0, end);
   await tester.pumpWidget(const SizedBox());
   await tester.pump(const Duration(seconds: 12));
   return stops;
@@ -76,7 +66,7 @@ void main() {
       // Page content: stops right of the sidebar.
       final page = [
         for (final r in stops)
-          if (r.left > 260) r
+          if (r.left > 200) r
       ];
       expect(page, isNotEmpty, reason: 'no focusable control on the page');
       for (final r in page) {

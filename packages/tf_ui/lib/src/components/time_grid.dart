@@ -572,18 +572,45 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
             ),
           );
 
-          return Column(
-            children: [
-              header,
-              if (allDayRow != null) allDayRow,
-              Divider(height: 1, thickness: 1, color: c.borderDivider),
-              Expanded(
-                child: SingleChildScrollView(
-                  controller: _initialised(_scroll, hourH),
-                  child: body,
+          // The day header and the all-day row never take more than 60% of
+          // the grid's height: with large text in a short space they scroll
+          // instead of overflowing, and the hours keep the rest (P3-T18).
+          final top = Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [header, if (allDayRow != null) allDayRow],
+          );
+          // Tab reads the day header and the all-day row first, then the
+          // hours. The hours are scrolled, so their group sits "above" the
+          // header geometrically and a reading-order walk would visit the
+          // blocks first; naming the order makes it independent of scrolling.
+          return FocusTraversalGroup(
+            policy: OrderedTraversalPolicy(),
+            child: Column(
+              children: [
+                FocusTraversalOrder(
+                  order: const NumericFocusOrder(0),
+                  child: FocusTraversalGroup(
+                    child: box.maxHeight.isFinite
+                        ? ConstrainedBox(
+                            constraints:
+                                BoxConstraints(maxHeight: box.maxHeight * 0.6),
+                            child: SingleChildScrollView(child: top),
+                          )
+                        : top,
+                  ),
                 ),
-              ),
-            ],
+                Divider(height: 1, thickness: 1, color: c.borderDivider),
+                Expanded(
+                  child: FocusTraversalOrder(
+                    order: const NumericFocusOrder(1),
+                    child: SingleChildScrollView(
+                      controller: _initialised(_scroll, hourH),
+                      child: body,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           );
         },
       ),
