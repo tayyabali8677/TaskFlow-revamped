@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-02 (the owner was away; work ran unattended). P1-T25 hardening pass added. Update it at the end of every working session.
+Updated 2026-11-02 (the owner was away; work ran unattended). P1 and P2 built, P3 about half built, P4 to P6 started (domain logic done). Update it at the end of every working session.
 
 ## Where we are
 
@@ -14,7 +14,10 @@ Updated 2026-11-02 (the owner was away; work ran unattended). P1-T25 hardening p
   - Reminder scheduling and reconciling behind a notification abstraction (Windows toast, Android alarms; the fake scheduler in tests)
   - P1-T25 hardening: every P1 screen is tested at 360 px wide and 2x text scale on both platform kinds (plus dark theme and empty data), has no unnamed interactive control in its semantics tree, tabs in reading order, and shows a retry (never the exception text) when a load fails.
 - **Reminders and search:** a Reminders screen (Settings, Reminders: list, change, cancel, test notification) and Notification settings (permission, quiet hours, default time, per-platform advice) are built. The command palette (Ctrl+K, Android search route) searches tasks, projects, areas, tags and commands. Not verified on a real device: opening Android system pages, notifications with the app closed.
-- **P2 to P9: planned in detail** in `docs/superpowers/plans/`, not started.
+- **P2 (sync): built, gated, not proven on real devices.** On main: the merge engine (field-level, property-tested), a simulator that checks convergence and zero loss over thousands of seeded runs (also on real SQLite databases), schema v4 capture triggers (audited, 4 bugs fixed), transports (shared folder, same Wi-Fi over HTTP, LAN discovery), AES-GCM encryption with a pairing code, garbage collection of deleted rows, and a Sync settings screen (`/settings/sync`: set up, pair, status, diagnostics). The real-device proof (3 devices, 7 days) is the owner's: `docs/runbooks/p2-sync-proof.md` and the checklist, sections G to I. Needs the owner's OK: task-number prefix change, deterministic task-tag ids, wider sync scope (see DECISIONS.md).
+- **P3 (time): about half.** On main: time logic and natural-language parser (tf_domain), time components (tf_ui), schema v5 (focus sessions, energy zones, scheduling) with repositories and sync, Calendar week and month, Daily plan, Energy zones. Left: board and table views, capture with parse chips (in progress), focus timer and hub, Android foreground service, floating widget, hardening.
+- **P4 to P6:** domain logic on main (habit statistics, notes logic, money and ledger extension, finance calculators; the money code was audited, seven bugs fixed). Data layer for P4 in progress. Screens not started.
+- **P7, P9:** planned, not started. P8 is dropped (old app has no data).
 
 Automated test counts at the last full gate (before wave two and T25; rerun `tool/gate.sh` for current numbers): tf_domain 382, tf_data 490, tf_import 319, tf_ui 821, apps/taskflow 727. T25 added 73 widget tests under `apps/taskflow/test/hardening/`, run singly, not yet through the full gate.
 
