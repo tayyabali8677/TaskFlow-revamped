@@ -11,6 +11,7 @@ export 'src/enums/task_status.dart';
 export 'src/finance/ledger.dart';
 export 'src/finance/ledger_record.dart';
 export 'src/habits/habit_schedule.dart';
+export 'src/habits/habit_stats.dart';
 export 'src/habits/streak.dart';
 export 'src/recurrence/occurrence_projector.dart';
 export 'src/recurrence/recurrence_rule.dart';
