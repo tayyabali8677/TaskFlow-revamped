@@ -68,6 +68,7 @@ const _prefixes = <String>{
   'fnotify', // Focus phase-end notification text (P3-T13)
   'focus', // Focus hub, settings and recovery notices (P3-T15)
   'fhist', // Focus history (P3-T15)
+  'fmini', // Floating focus widget (P3-T16)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

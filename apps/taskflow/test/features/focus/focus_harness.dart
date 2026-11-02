@@ -14,6 +14,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/time_providers.dart';
 import 'package:taskflow/src/features/focus/focus_controller.dart';
@@ -118,6 +119,7 @@ final class FocusEnv {
 Future<FocusEnv> openFocus(
   WidgetTester tester, {
   Widget? home,
+  GoRouter? router,
   TaskFlowDatabase? db,
   FakeNotificationScheduler? scheduler,
   TestWallClock? clock,
@@ -137,7 +139,8 @@ Future<FocusEnv> openFocus(
   if (db == null) addTearDown(() => tester.runAsync(database.close));
   final h = await pumpApp(
     tester,
-    home: home ?? const SizedBox.shrink(),
+    home: router == null ? (home ?? const SizedBox.shrink()) : null,
+    router: router,
     db: database,
     now: focusBase,
     clock: wall.call,

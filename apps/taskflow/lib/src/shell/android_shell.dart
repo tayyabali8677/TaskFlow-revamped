@@ -6,6 +6,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../features/capture/capture_launcher.dart';
 import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
+import 'focus_overlay.dart';
 
 /// The four destinations with their own slot in the bottom bar, in order; the
 /// fifth slot is "More" (`00-STAGE-A-DECISIONS.md` section 2.2).
@@ -97,43 +98,57 @@ class AndroidShell extends ConsumerWidget {
           label: l10n.shellCaptureTitle,
           onPressed: () => launchCapture(context, ref, asSheet: true),
         ),
-        bottomNavigationBar: DecoratedBox(
-          decoration: BoxDecoration(
-            color: c.surface,
-            border: Border(top: BorderSide(color: c.borderDivider)),
-          ),
-          child: SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: TfSpacing.s3,
-                vertical: TfSpacing.s2,
-              ),
-              child: Row(
-                children: [
-                  for (final destination in androidPrimaryDestinations)
-                    Expanded(
-                      child: TfNavItem.bottom(
-                        key: ValueKey('bottom-${destination.name}'),
-                        icon: TfNavDestinationIcon.iconOf(destination),
-                        label: destinationLabel(context, destination),
-                        selected: destination == current,
-                        onPressed: () => _goTo(destination),
-                      ),
-                    ),
-                  Expanded(
-                    child: TfNavItem.bottom(
-                      key: const ValueKey('bottom-more'),
-                      icon: TfIcons.more,
-                      label: l10n.navMore,
-                      selected: onMore,
-                      onPressed: () => _openMore(context),
-                    ),
-                  ),
-                ],
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // The focus timer sits in the bottom bar, above the navigation:
+            // the add button floats above the whole bar, so none of the
+            // three can overlap.
+            FocusMiniBar(
+              hidden: isFocusHubPath(
+                navigationShell.shellRouteContext.routerState.uri.path,
               ),
             ),
-          ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: c.surface,
+                border: Border(top: BorderSide(color: c.borderDivider)),
+              ),
+              child: SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: TfSpacing.s3,
+                    vertical: TfSpacing.s2,
+                  ),
+                  child: Row(
+                    children: [
+                      for (final destination in androidPrimaryDestinations)
+                        Expanded(
+                          child: TfNavItem.bottom(
+                            key: ValueKey('bottom-${destination.name}'),
+                            icon: TfNavDestinationIcon.iconOf(destination),
+                            label: destinationLabel(context, destination),
+                            selected: destination == current,
+                            onPressed: () => _goTo(destination),
+                          ),
+                        ),
+                      Expanded(
+                        child: TfNavItem.bottom(
+                          key: const ValueKey('bottom-more'),
+                          icon: TfIcons.more,
+                          label: l10n.navMore,
+                          selected: onMore,
+                          onPressed: () => _openMore(context),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

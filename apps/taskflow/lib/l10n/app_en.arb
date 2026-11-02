@@ -2030,5 +2030,14 @@
   "fhistEmptyRangeBody": "Try a longer range.",
   "fhistLoadErrorTitle": "The history could not be loaded",
   "fhistLoadError": "Your sessions are safe. Try again in a moment.",
-  "fhistRetry": "Try again"
+  "fhistRetry": "Try again",
+
+  "fminiRegion": "Focus timer",
+  "fminiOpen": "Open Focus",
+  "fminiPause": "Pause focus",
+  "fminiResume": "Resume focus",
+  "fminiStop": "Stop focus",
+  "fminiNext": "Start the next phase",
+  "fminiRestored": "Session restored",
+  "fminiReview": "Review your focus time"
 }

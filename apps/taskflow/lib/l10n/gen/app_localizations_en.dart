@@ -6199,4 +6199,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fhistRetry => 'Try again';
+
+  @override
+  String get fminiRegion => 'Focus timer';
+
+  @override
+  String get fminiOpen => 'Open Focus';
+
+  @override
+  String get fminiPause => 'Pause focus';
+
+  @override
+  String get fminiResume => 'Resume focus';
+
+  @override
+  String get fminiStop => 'Stop focus';
+
+  @override
+  String get fminiNext => 'Start the next phase';
+
+  @override
+  String get fminiRestored => 'Session restored';
+
+  @override
+  String get fminiReview => 'Review your focus time';
 }

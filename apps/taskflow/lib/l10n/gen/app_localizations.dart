@@ -9714,6 +9714,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get fhistRetry;
+
+  /// No description provided for @fminiRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get fminiRegion;
+
+  /// No description provided for @fminiOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Focus'**
+  String get fminiOpen;
+
+  /// No description provided for @fminiPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause focus'**
+  String get fminiPause;
+
+  /// No description provided for @fminiResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume focus'**
+  String get fminiResume;
+
+  /// No description provided for @fminiStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop focus'**
+  String get fminiStop;
+
+  /// No description provided for @fminiNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the next phase'**
+  String get fminiNext;
+
+  /// No description provided for @fminiRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Session restored'**
+  String get fminiRestored;
+
+  /// No description provided for @fminiReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your focus time'**
+  String get fminiReview;
 }
 
 class _AppLocalizationsDelegate
