@@ -85,6 +85,7 @@ const _prefixes = <String>{
   'wbr', // Weekly wellbeing report S-45 and burnout card (P4-T10)
   'goals', // Goals S-29 (P4-T12)
   'miles', // Milestones S-28 (P4-T13)
+  'fgs', // Focus foreground-service notification, Android (P3-T14)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

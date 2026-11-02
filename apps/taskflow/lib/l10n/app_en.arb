@@ -2979,5 +2979,13 @@
   "milesOverviewEmptyBody": "A milestone is a dated checkpoint inside a project. Add one from a project's page and it appears here with the others.",
   "milesGroupMissed": "Missed",
   "milesGroupOpen": "Coming up",
-  "milesGroupCompleted": "Completed"
+  "milesGroupCompleted": "Completed",
+  "fgsChannelName": "Focus session",
+  "fgsChannelDescription": "Shows the running focus timer while TaskFlow is in the background.",
+  "fgsBodyFree": "Free session",
+  "fgsTitlePaused": "{phase}, paused",
+  "@fgsTitlePaused": {"placeholders": {"phase": {"type": "String"}}},
+  "fgsBodyPaused": "{time} left",
+  "@fgsBodyPaused": {"placeholders": {"time": {"type": "String"}}},
+  "fgsEnd": "End session"
 }

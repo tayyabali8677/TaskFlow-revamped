@@ -9110,4 +9110,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get milesGroupCompleted => 'Completed';
+
+  @override
+  String get fgsChannelName => 'Focus session';
+
+  @override
+  String get fgsChannelDescription =>
+      'Shows the running focus timer while TaskFlow is in the background.';
+
+  @override
+  String get fgsBodyFree => 'Free session';
+
+  @override
+  String fgsTitlePaused(String phase) {
+    return '$phase, paused';
+  }
+
+  @override
+  String fgsBodyPaused(String time) {
+    return '$time left';
+  }
+
+  @override
+  String get fgsEnd => 'End session';
 }
