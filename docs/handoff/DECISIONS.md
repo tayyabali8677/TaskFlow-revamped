@@ -574,3 +574,16 @@ Code: `apps/taskflow/lib/src/features/sync/`, `apps/taskflow/lib/src/di/sync_pro
 - **P2-T16-7 `SyncService.create(codec:)`.** Added the optional `codec` parameter so segments are sealed (design D3); before, the facade always wrote plain segments.
 - **P2-T18-1 One source for the scripted scenarios.** `proofScenarios` is data; the runbook embeds `renderProofMarkdown()` verbatim (a test fails if they differ), `conflict_script steps` prints it, and the same actions run headlessly on three simulated devices with the documented expected values. `conflict_script verify` compares the JSON the app puts on the clipboard ("Copy comparison data").
 - **P2-T18-2 Not done.** The daily digest comparison is in the app, not in `SyncMaintenance` (tf_data changed only by the `codec` parameter). The soak handoff template is the table in the runbook.
+
+## Money ledger: open questions from the P6 audit (2026-11-02)
+
+The audit fixed seven bugs (see the tf_domain `audit_*` tests). These are design questions it could not settle. Defaults stay as built until the owner says otherwise.
+
+- Two live reversals of the same record are not prevented. A refund can be recorded twice and both count. Needs a guard in the repository layer (P6-T04).
+- Voiding an original that still has a live reversal leaves the reversal counting. Default: the repository should refuse to void a record that has a live reversal.
+- A reversed transfer returns the principal and not the fee (a bank keeps the fee).
+- Refunds count against the month they are dated in, so a month can show negative spend, which a budget shows as "no spend yet".
+- Typed amounts: `12.500` in a two-decimal currency is accepted (extra zeros), nonzero extra digits are rejected. `1,5` style grouping is rejected.
+- Debt creation does not move an account. Only repayments do.
+- A level-payment loan over a long term at a high rate can end with a final payment far from the level one. The schedule still ends at exactly zero.
+- Web (53-bit int) behaviour of ledger folds was reasoned about, not run. Windows and Android are the targets, so this is low risk.
