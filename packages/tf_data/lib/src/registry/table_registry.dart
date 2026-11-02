@@ -126,6 +126,8 @@ const List<TableSpec> schemaTables = [
   TableSpec('sync_peer', SyncClass.localOnly),
   TableSpec('sync_conflict', SyncClass.localOnly),
   TableSpec('sync_parked', SyncClass.localOnly),
+  // Schema v5: where this install's focus timer stood. A singleton.
+  TableSpec('focus_timer_state', SyncClass.localOnly),
 
   // Class 1: mutable records, resolved per field.
   TableSpec('areas', SyncClass.fieldLevelLww, syncEnabled: true),
@@ -156,6 +158,9 @@ const List<TableSpec> schemaTables = [
     syncEnabled: true,
   ),
 
+  // Schema v5 (P3).
+  TableSpec('energy_zones', SyncClass.fieldLevelLww, syncEnabled: true),
+
   // Class 5: membership rows, each with its own id, clock and tombstone.
   TableSpec('task_tags', SyncClass.setMembership, syncEnabled: true),
 
@@ -172,6 +177,26 @@ const List<TableSpec> schemaTables = [
   ),
   TableSpec('transactions', SyncClass.appendOnly),
   TableSpec('transfers', SyncClass.appendOnly),
+  // Schema v5 (P3). A finished focus phase is a fact: every measured column
+  // is immutable (a remote change to one is quarantined, never applied), so
+  // only the tombstone can change after the append.
+  TableSpec(
+    'focus_sessions',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: [
+      'task_id',
+      'task_title_snapshot',
+      'kind',
+      'started_at',
+      'ended_at',
+      'planned_seconds',
+      'actual_seconds',
+      'completed',
+      'local_date',
+      'sound_used',
+    ],
+  ),
 ];
 
 /// Every parent-child edge in the current schema.
@@ -309,7 +334,8 @@ const Set<String> syncBookkeepingTables = {
 
 /// The tables that take part in sync now, in registry order.
 ///
-/// P2 scope (plan 1.3, D4): the task domain. `reminders` is included although
+/// P2 scope (plan 1.3, D4): the task domain. P3 adds `focus_sessions` and
+/// `energy_zones` (schema v5); the running timer stays local. `reminders` is included although
 /// the plan's list predates it: it is a tombstoning child of `tasks`, and the
 /// plan's own rationale (a parent's tombstone cascades into its children, so
 /// syncing the parent alone diverges the cascade) applies to it unchanged.

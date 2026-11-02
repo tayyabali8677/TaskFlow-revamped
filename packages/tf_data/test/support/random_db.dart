@@ -74,8 +74,20 @@ Future<void> fillRandomly(
         } else if (createSql.contains('"$name" IN (0, 1)')) {
           // A drift bool column: INTEGER with a CHECK for 0 or 1.
           values[name] = rnd.nextInt(2);
-        } else if (name == 'due_time_minute') {
+        } else if (name == 'due_time_minute' ||
+            name == 'scheduled_start_minute') {
           values[name] = rnd.nextInt(1440);
+        } else if (table == 'energy_zones' && name == 'start_minute') {
+          values[name] = rnd.nextInt(700);
+        } else if (table == 'energy_zones' && name == 'end_minute') {
+          values[name] = 720 + rnd.nextInt(720);
+        } else if (table == 'focus_sessions' &&
+            (name == 'planned_seconds' || name == 'actual_seconds')) {
+          values[name] = rnd.nextInt(6000);
+        } else if (table == 'focus_sessions' && name == 'started_at') {
+          values[name] = 1700000000000 + rnd.nextInt(1 << 20);
+        } else if (table == 'focus_sessions' && name == 'ended_at') {
+          values[name] = (values['started_at']! as int) + rnd.nextInt(1 << 20);
         } else if (name == 'id' || isPk) {
           values[name] = 'id-$table-$counter';
         } else if (name == 'hlc') {

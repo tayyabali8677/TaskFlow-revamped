@@ -80,6 +80,7 @@ final class RealRows implements ContractRows {
         'start_date': null,
         'due_time_minute': null,
         'estimate_minutes': null,
+        'scheduled_start_minute': null,
         'is_someday': 0,
         'is_pinned': 0,
         'is_archived': 0,
@@ -107,6 +108,48 @@ final class RealRows implements ContractRows {
       _row('task_tags', taskTagId(taskId, tagId).toString(), at, {
         'task_id': taskId,
         'tag_id': tagId,
+      });
+
+  RowState focusSession(
+    String id,
+    String at, {
+    String? taskId,
+    String kind = 'work',
+    int seconds = 1500,
+    String dev = devA,
+  }) =>
+      _row(
+        'focus_sessions',
+        id,
+        at,
+        {
+          'task_id': taskId,
+          'task_title_snapshot': taskId == null ? null : 'snapshot',
+          'kind': kind,
+          'started_at': 1000,
+          'ended_at': 1000 + seconds * 1000,
+          'planned_seconds': seconds,
+          'actual_seconds': seconds,
+          'completed': 1,
+          'local_date': '2026-11-02',
+          'sound_used': null,
+        },
+        dev: dev,
+      );
+
+  RowState energyZone(
+    String id,
+    String at, {
+    int start = 360,
+    int end = 720,
+    String level = 'peak',
+    int position = 0,
+  }) =>
+      _row('energy_zones', id, at, {
+        'start_minute': start,
+        'end_minute': end,
+        'level': level,
+        'position': position,
       });
 
   RowState rule(String id, String taskId, String at) =>

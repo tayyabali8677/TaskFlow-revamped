@@ -391,7 +391,7 @@ void main() {
       }
     });
 
-    test('the enabled set is the task domain, all replicating', () {
+    test('the enabled set is the task domain plus time, all replicating', () {
       expect(
         {for (final s in syncEnabledTables) s.name},
         {
@@ -404,6 +404,9 @@ void main() {
           'recurrence_rules',
           'recurrence_overrides',
           'reminders',
+          // Schema v5 (P3).
+          'focus_sessions',
+          'energy_zones',
         },
       );
       for (final s in syncEnabledTables) {
@@ -412,6 +415,8 @@ void main() {
       // Class 6 columns are declared where the plan says.
       expect(specFor('tasks').longTextColumns, ['notes']);
       expect(specFor('projects').longTextColumns, ['description']);
+      // The timer's running state is per install: no triggers, no clocks.
+      expect(specFor('focus_timer_state').syncEnabled, isFalse);
     });
 
     test('install is idempotent and hash-gated', () async {

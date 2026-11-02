@@ -307,17 +307,17 @@ void main() {
         discriminator: peerDiscriminators[3],
         hub: hub,
         clock: clock,
-        schemaVersion: 3,
+        schemaVersion: 4,
       );
       addTearDown(old.close);
 
       await a.areas.create(name: 'from the new build');
-      await a.service.sync(); // publishes meta at schema 4
+      await a.service.sync(); // publishes meta at schema 5
 
       final area = await old.areas.create(name: 'made on the old build');
       final blocked = await old.service.sync();
       expect(blocked.status, SyncStatus.blocked);
-      expect(blocked.updateRequiredSchema, 4);
+      expect(blocked.updateRequiredSchema, 5);
       expect(await hub.mailbox(old.id).listSegments(old.id), isEmpty);
       expect(await old.count('SELECT COUNT(*) AS n FROM areas'), 1);
 

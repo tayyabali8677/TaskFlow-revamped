@@ -22,10 +22,15 @@ import '../registry/table_registry.dart';
 /// outbox from the restored rows (`rebuildSyncCapture`); peers, cursors and
 /// conflicts are about THIS device's relationship with the others and must not
 /// travel to another machine.
+///
+/// `focus_timer_state` (schema v5) is where THIS install's focus timer stood.
+/// Restoring it would bring back a timer that is not running here; the finished
+/// sessions it produced are in `focus_sessions` and do travel.
 const Set<String> backupExcludedTables = {
   'device',
   'device_preferences',
   'reminder_registrations',
+  'focus_timer_state',
   ...syncBookkeepingTables,
 };
 

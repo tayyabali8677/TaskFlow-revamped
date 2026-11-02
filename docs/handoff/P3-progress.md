@@ -1,0 +1,59 @@
+# P3 progress
+
+Current phase P3 (time). Newest entries last. Lane: data layer only (`packages/tf_data`); no `apps/` and no `tf_ui` work here.
+
+## P3-T00 preflight (2026-11-02)
+
+Branch base: P2 sync work merged from `ccr-29c55dca-bt1mvo`; P3-T02 (time logic) and P3-T11 (parser) already in `tf_domain`.
+
+1. `schemaVersion` before this lane: **4** (`_migrateV3ToV4`). P3 takes **v5** (`_migrateV4ToV5`). Dumps v1..v4 exist in `packages/tf_data/drift_schemas/`.
+2. P2 mechanism exists: `DriftReplicaStore`, `SyncService`, `SyncSchemaAdapter` (reads the registry), capture triggers (`SyncTriggerInstaller`, generated from `syncEnabledTables`), `TableSpec.syncEnabled`. A new synced table needs a registry entry, not engine code. Recipe: P2 plan section 7.
+3. Test harness: `packages/tf_data/test/sync/` (`sim_drift_test.dart`, `support/drift_sim_device.dart` = real repositories on real SQLite, `support/drift_store_harness.dart`, `drift_replica_store_test.dart`, `trigger_test.dart`). Simulator core in `packages/tf_sync/lib/src/sim`.
+4. Domain time logic present (P3-T02): `block_layout`, `week_math`, `plan_capacity`, `energy_profile` (`EnergyZone`, `EnergyProfile.normalise`), `focus_timer` (`FocusTimer.toJson/fromJson/restore`, `FocusRecord` with deterministic id), `schedule_entry`. Parser (P3-T11) present.
+5. Present: `OccurrenceProjector`, `ReminderPlanner` (tf_domain), `Reminders` table and repository. **Absent in this checkout:** `ReminderScheduler` (P1-T20) and the app-side overlay/picker wiring. Not needed by this lane (data layer); needed by P3-T13 (focus notifications).
+6. P3-T17 is **not blocked**: P2 produced a sync engine and a merge harness, so the extension is built in this lane.
+7. Skipped by the master plan (scope change 2026-11-02): P3-T19 (import/export mappers for time tables).
+8. Images listed in the plan exist under `docs/design/` (S-06, S-21, S-22, S-46, S-47, CV-03, BD-04, F-03). Not used by this lane.
+9. Lane order: T00 (this file), T01 (schema v5), T03 (repositories), T17 (sync extension). Each its own commit.
+10. Gate used in this lane (CPU limited): `dart analyze --fatal-infos`, format check, and only the tests added or touched plus `migration_test`, `trigger_test`, `schema_test`, `drift_replica_store_test`, one process at a time.
+
+## P3-T01 schema v5 (done)
+
+- `schemaVersion` 5, step `_migrateV4ToV5` (inside the one upgrade transaction). Dump `drift_schemas/drift_schema_v5.json`, generated `test/generated_migrations/schema_v5.dart`, regenerated `database.g.dart`.
+- `tasks.scheduled_start_minute` (nullable, CHECK 0..1439). **There is no separate blocks table**: a time block is `scheduled_date` + `scheduled_start_minute` + `estimate_minutes` (plan T01). Moving a block is one Class 1 field edit.
+- `focus_sessions` (Class 2 appendOnly, sync-enabled, every measured column in `immutableColumns`, NO foreign key and NO dependency edge: history outlives its task). `energy_zones` (Class 1, sync-enabled, standalone). `focus_timer_state` (LOCAL-ONLY singleton `id = 'singleton'`, not backed up).
+- Migration back-fills a field clock (= row hlc) for the new `tasks` column on every existing task and queues nothing. The trigger installer and `rebuildSyncCapture` now skip enabled tables that do not exist yet, so an upgrade passing through v4 on its way to v5 works.
+- Backup: both synced tables travel automatically (registry-derived); `focus_timer_state` is in `backupExcludedTables`; `backupMigrations[4]` upgrades v4 backups.
+- Handshake: the sync schema version is `db.schemaVersion`, so the bump to 5 is the handshake bump (there is no separate `syncSchemaEpoch` constant in the code). A v4 build in a v5 group is `blocked` until it updates.
+- Existing tests updated: schema (version), trigger (enabled set), migration (fresh vs upgraded now compare at v5; trigger count 44), audit_migration, sync_service (skew test), backup_v2_restore, `random_db` (constraint-aware values for the new columns).
+
+## P3-T03 repositories (done)
+
+Files in `packages/tf_data/lib/src/repository/`, all exported from `tf_data.dart`:
+
+- `scheduling_repository.dart` `SchedulingRepository`: `scheduleBlock`, `moveBlock`, `resizeBlock`, `unschedule({keepDate})`, `undo(ScheduleChange)`, `watchScheduledBetween`, `watchUnscheduledFor`, `dayDensity` / `watchDayDensity` (tasks by scheduled date, else due date, plus open recurring occurrences via `OccurrenceProjector`; weights 5..1). **Deviation:** a separate repository instead of additions to `task_repository.dart` (hot file, parallel lanes). Overlapping blocks are allowed. A write that changes nothing is not stamped. Undo is guarded by the hlc the change left on the task (`ScheduleUndoRefused` when the task changed or was deleted since).
+- `focus_session_repository.dart` `FocusSessionRepository`: `append` / `appendAll` (idempotent by deterministic id `uuidv5(device|FocusRecord.id)`, never revives a deleted session), `watchRange`, `totalsByDay`, `timeLoggedSeconds`, `streak(today:)`, `delete` / `restore(expectedHlc)` through `TombstoneService`.
+- `focus_timer_state_store.dart` `FocusTimerStateStore`: `read`, `commit(step)`, `transition(op)`, `recover(now)` (state and finished-phase rows in one transaction; replays are no-ops), `clear`. `FocusSettingsStore` over `device_preferences` (`focus.settings`, `focus.daily_goal_minutes`, default 120). The store is on the `no_raw_delete_test` local-only allowlist.
+- `energy_zone_repository.dart` `EnergyZoneRepository`: `profile` / `watchProfile` (normalised, so a merged overlap is repaired on read), `seedDefaultIfEmpty` (deterministic ids so two installs merge as one; an emptied profile stays empty), `replaceProfile` (validates, refuses overlap with `EnergyZoneOverlap`, updates in place, one transaction), `removeZone` / `restoreZone` (overlap-checked inside the restore transaction).
+- `time_ids.dart`: the frozen namespace and the two id functions.
+
+For the app lane (P3-T13): call `FocusTimerStateStore.recover(nowMs)` at launch; `FocusRestore.recovered` drives the "recovered" banner; route every timer action through `transition`; schedule the phase-end notification from `FocusPhaseStarted` events.
+
+## P3-T17 sync extension (done)
+
+The P2 recipe (plan section 7) for the three tables:
+
+1. Classify: `focus_sessions` Class 2 appendOnly, `energy_zones` Class 1, `focus_timer_state` local-only (registry; `schema_test`).
+2. Schema: SyncColumns, indexes on `deleted_at` and `hlc`, partial list indexes; no foreign keys (sessions keep history, zones are standalone).
+3. Identity: sessions `uuidv5(device|startedAt|task|kind)` (device-scoped on purpose, so no registry `naturalKey`); default zones `uuidv5(start)` so two installs that seed merge as one; everything else `Uuid.v7()`.
+4. Edges: none for the new tables (asserted both ways in `schema_test`); `tasks.scheduled_start_minute` rides the existing task row.
+5. Repositories stamp and tombstone like the rest (`scheduling_repository_test`, `focus_session_repository_test`, `energy_zone_repository_test`; `no_raw_delete_test` holds).
+6. Descriptor: `SyncSchemaAdapter` needed no change (it reads the registry); `focus_sessions` lists every measured column in `immutableColumns`. Store tests in `test/sync/drift_store_time_test.dart`: title edit vs reschedule from two devices, immutability anomaly, impossible rows parked, no echo into the outbox, GC purge.
+7. Migration: the v5 step back-fills the new task column's clocks; triggers regenerate; the handshake uses `db.schemaVersion` (5).
+8. Simulation: `DriftSimDevice` gained `sched`, `move`, `resize`, `unsched`, `focus`, `focus-del`, `zones-seed`, `zones-cut`. `driftScenario` appends time ops from an independent random stream (`seed * 104729 + 31`), so every older op of every seed is unchanged. 200 seeds x 3 devices and 12 seeds x 5 devices pass with the time tables enabled, with extra per-device checks (no overlap in the visible profile, no session in conflict, no block outside the day, no duplicate session). Eight named scenarios, two oracle-can-fail tests and a test that the random scripts reach all three tables. Replay with `SIM_SEED=n`.
+9. Class-specific: Class 1 (different fields of a block or a zone survive), Class 2 (union per device, a changed measured value is refused, delete reaches everyone).
+10. GC: the registry-driven tests cover the new tables; a session tombstone is purged in `drift_store_time_test`.
+11. Files: none. 12. UI: none. 13. Phase exit needs the owner's devices (runbook conflict script for the task time fields, `focus_sessions`, `energy_zones`): not run here.
+14. Docs: this file and `packages/tf_data/README.md`.
+
+Open risks: a v4 build in a v5 group is blocked until it updates; two devices that cut the energy profile differently converge on rows that overlap and are only repaired on read (the next save writes the repaired shape); a profile cleared on one device while a never-synced device seeds the defaults can bring the default zones back.

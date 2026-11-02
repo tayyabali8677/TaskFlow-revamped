@@ -25,6 +25,7 @@ const _v3Columns = {
     'is_template',
     'category',
     'legacy_json',
+    'scheduled_start_minute',
   ],
   'subtasks': ['legacy_json'],
   'recurrence_rules': ['paused_at', 'legacy_json'],
@@ -37,8 +38,10 @@ Uint8List _asV2(Uint8List bytes) {
   doc['schemaVersion'] = 2;
   final tables = doc['tables']! as Map<String, Object?>;
   final counts = doc['counts']! as Map<String, Object?>;
-  tables.remove('reminders');
-  counts.remove('reminders');
+  for (final t in ['reminders', 'focus_sessions', 'energy_zones']) {
+    tables.remove(t);
+    counts.remove(t);
+  }
   for (final e in _v3Columns.entries) {
     for (final row in tables[e.key]! as List<Object?>) {
       (row! as Map<String, Object?>).removeWhere((k, _) => e.value.contains(k));

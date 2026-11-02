@@ -14,11 +14,12 @@ import 'tables/tables.dart';
 
 part 'database.g.dart';
 
-/// Schema v4: v3 (v2, which is v1 plus the local-only import ledger, plus the
-/// P1 task fields, project status, `legacy_json`, reminders and their
+/// Schema v5: v4 (v3 (v2, which is v1 plus the local-only import ledger, plus
+/// the P1 task fields, project status, `legacy_json`, reminders and their
 /// local-only OS registrations) plus the seven local-only sync tables, the
 /// capture triggers over the sync-enabled tables, and deterministic
-/// `task_tags` ids.
+/// `task_tags` ids) plus the P3 time tables: `tasks.scheduled_start_minute`,
+/// `focus_sessions`, `energy_zones` and the local-only `focus_timer_state`.
 ///
 /// The connection is supplied by the caller, because it differs per platform
 /// and this package must not know which platform it is on. Tests pass an
@@ -53,13 +54,16 @@ part 'database.g.dart';
     SyncPeers,
     SyncConflicts,
     SyncParkedRows,
+    FocusSessions,
+    EnergyZones,
+    FocusTimerStates,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -98,6 +102,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
             if (from < 4 && to >= 4) {
               await _migrateV3ToV4(m);
             }
+            if (from < 5 && to >= 5) {
+              await _migrateV4ToV5(m);
+            }
           });
         },
         beforeOpen: (details) async {
@@ -128,6 +135,8 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           //
           // Skipped when a test deliberately stops the upgrade before v4
           // (`migrateAndValidate(db, 2)`): the sync tables do not exist yet.
+          // Tables enabled by a later version (v5: the time tables) are
+          // skipped by the installer while they do not exist.
           if (details.versionNow >= 4) {
             await SyncTriggerInstaller(this).install();
           }
@@ -238,6 +247,41 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     await rebuildSyncCapture();
   }
 
+  /// v5. Append-only: never edit once released.
+  ///
+  /// 1. `tasks.scheduled_start_minute` (nullable, so nothing is rewritten).
+  /// 2. The time tables: `focus_sessions`, `energy_zones` (both sync-enabled)
+  ///    and the local-only `focus_timer_state`, with their indexes. All three
+  ///    are new, so `createTable` (which emits today's definition) is correct
+  ///    here; a later change to one needs its own step with frozen DDL.
+  /// 3. A field clock for the new column of every existing task (= the row's
+  ///    `hlc`, like the v4 backfill), so "a clock for every tracked column of
+  ///    every row" keeps holding. Written to `sync_field_clock` directly: the
+  ///    triggers do not see an ALTER, and nothing is queued, because as far as
+  ///    sync is concerned no task changed (the new field is null everywhere,
+  ///    which is also what a v4 peer's row means).
+  ///
+  /// The triggers for the new tables, and the rebuilt ones for `tasks`, are
+  /// installed by `beforeOpen` after this returns.
+  Future<void> _migrateV4ToV5(Migrator m) async {
+    await m.addColumn(tasks, tasks.scheduledStartMinute);
+    await m.createTable(focusSessions);
+    await m.createTable(energyZones);
+    await m.createTable(focusTimerStates);
+    for (final statement in [
+      ..._indexStatementsFor('focus_sessions'),
+      ..._indexStatementsFor('energy_zones'),
+      ..._v5IndexStatements,
+    ]) {
+      await customStatement(statement);
+    }
+    await customStatement(
+      'INSERT OR IGNORE INTO sync_field_clock '
+      '(entity_table, row_id, column_name, hlc, prev_hlc) '
+      "SELECT 'tasks', id, 'scheduled_start_minute', hlc, NULL FROM tasks",
+    );
+  }
+
   Future<void> _rewriteMembershipIds() async {
     final rows = await customSelect(
       'SELECT id, task_id, tag_id, deleted_at, hlc FROM task_tags',
@@ -297,6 +341,7 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
 final List<String> _indexStatements = [
   ..._importLedgerIndexStatements,
   ..._v3IndexStatements,
+  ..._v5IndexStatements,
   for (final edge in dependencyGraph)
     'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
         'ON ${edge.child} (${edge.childColumn})',
@@ -405,6 +450,20 @@ const List<String> _v3IndexStatements = [
       'ON reminder_registrations (fire_at_utc_ms)',
   'CREATE UNIQUE INDEX IF NOT EXISTS uq_reminder_registrations_os_id '
       "ON reminder_registrations (os_id) WHERE status = 'registered'",
+];
+
+/// Schema v5 indexes that are not derived from the registry. Shared by
+/// `onCreate` and the v4 -> v5 upgrade. Partial on live rows, matching how
+/// every repository reads.
+const List<String> _v5IndexStatements = [
+  // The calendar and daily plan read "tasks scheduled between two dates".
+  'CREATE INDEX IF NOT EXISTS idx_tasks_scheduled_date '
+      'ON tasks (scheduled_date) WHERE deleted_at IS NULL',
+  // History and per-day totals; time logged per task.
+  'CREATE INDEX IF NOT EXISTS idx_focus_sessions_local_date '
+      'ON focus_sessions (local_date) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_focus_sessions_task_id '
+      'ON focus_sessions (task_id) WHERE deleted_at IS NULL',
 ];
 
 /// `import_records` exactly as schema v2 defined it. Never edit.

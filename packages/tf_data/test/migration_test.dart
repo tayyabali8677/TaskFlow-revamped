@@ -22,6 +22,7 @@ import 'generated_migrations/schema.dart';
 import 'generated_migrations/schema_v1.dart' as v1;
 import 'generated_migrations/schema_v2.dart' as v2;
 import 'generated_migrations/schema_v3.dart' as v3;
+import 'generated_migrations/schema_v4.dart' as v4;
 
 void main() {
   late SchemaVerifier verifier;
@@ -405,7 +406,7 @@ void main() {
       final schema = await verifier.schemaAt(2);
       final upgraded = TaskFlowDatabase(schema.newConnection());
       addTearDown(upgraded.close);
-      await verifier.migrateAndValidate(upgraded, 4);
+      await verifier.migrateAndValidate(upgraded, 5);
 
       final fresh = TaskFlowDatabase(NativeDatabase.memory());
       addTearDown(fresh.close);
@@ -455,7 +456,7 @@ void main() {
       final schema = await verifier.schemaAt(2);
       final upgraded = TaskFlowDatabase(schema.newConnection());
       addTearDown(upgraded.close);
-      await verifier.migrateAndValidate(upgraded, 4);
+      await verifier.migrateAndValidate(upgraded, 5);
       final fresh = TaskFlowDatabase(NativeDatabase.memory());
       addTearDown(fresh.close);
       await fresh.customSelect('SELECT 1').get();
@@ -799,7 +800,8 @@ void main() {
       await verifier.migrateAndValidate(db, 4);
 
       var expectedClocks = 0;
-      for (final spec in syncEnabledTables) {
+      for (final spec
+          in syncEnabledTables.where((s) => enabled.contains(s.name))) {
         final tracked = await db.trackedColumns(spec.name);
         final data = await rows(db, spec.name);
         for (final row in data) {
@@ -873,7 +875,7 @@ void main() {
       ]);
       expect(
         await SyncTriggerInstaller(db).installedNames(),
-        SyncTriggerInstaller(db).expectedNames().toSet(),
+        SyncTriggerInstaller(db).expectedNames(enabled).toSet(),
       );
       expect(
         (await db
@@ -894,7 +896,9 @@ void main() {
       await oldDb.close();
       final db = TaskFlowDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 4);
+      // To the current version: `maxHlc` reads every replicating table of the
+      // registry, including the ones v5 adds.
+      await verifier.migrateAndValidate(db, 5);
 
       final sync = SyncContext(
         deviceId: DeviceId.generate(),
@@ -924,7 +928,7 @@ void main() {
       final schema = await verifier.schemaAt(3);
       final upgraded = TaskFlowDatabase(schema.newConnection());
       addTearDown(upgraded.close);
-      await verifier.migrateAndValidate(upgraded, 4);
+      await verifier.migrateAndValidate(upgraded, 5);
       final fresh = TaskFlowDatabase(NativeDatabase.memory());
       addTearDown(fresh.close);
       await fresh.customSelect('SELECT 1').get();
@@ -972,7 +976,7 @@ void main() {
       expect(again, isEmpty);
     });
 
-    test('a v1 database walks all three steps', () async {
+    test('a v1 database walks all three steps (to v4)', () async {
       final schema = await verifier.schemaAt(1);
       final db = TaskFlowDatabase(schema.newConnection());
       addTearDown(db.close);
@@ -1057,11 +1061,407 @@ void main() {
         addTearDown(retry.close);
         await retry.customSelect('SELECT 1').get();
         final after = state();
-        expect(after.first, 'v=4');
+        // The retry walks v3 -> v4 -> v5 in one open.
+        expect(after.first, 'v=5');
         expect(after, contains('table:sync_field_clock'));
         expect(after, contains('tt:${taskTagId('t1', 'g1')}'));
         expect(after, isNot(contains('tt:tt1')));
-        expect(after.where((s) => s.startsWith('trigger:')), hasLength(36));
+        expect(after.where((s) => s.startsWith('trigger:')), hasLength(44));
+        expect(await retry.foreignKeyViolations(), isEmpty);
+      });
+    }
+  });
+
+  group('v4 -> v5 (P3 time: scheduled start, focus sessions, energy zones)',
+      () {
+    // A populated v4 database as the v4 triggers would have left it: a field
+    // clock for every tracked column of every row and one outbox entry per
+    // row.
+    Future<void> seedV4(DatabaseConnectionUser oldDb) async {
+      final sync = SyncContext(
+        deviceId: DeviceId.generate(),
+        wallClock: () => 1700000000000,
+      );
+      Future<void> put(String table, Map<String, Object?> values) async {
+        final stamp = sync.stamp();
+        final all = <String, Object?>{
+          ...values,
+          'hlc': stamp.hlcSql,
+          'updated_at': stamp.updatedAt,
+          'last_device_id': stamp.deviceSql,
+        };
+        await oldDb.customInsert(
+          'INSERT INTO $table (${all.keys.join(', ')}) '
+          'VALUES (${List.filled(all.length, '?').join(', ')})',
+          variables: [for (final v in all.values) Variable(v)],
+        );
+        const envelope = {'id', 'hlc', 'updated_at', 'last_device_id'};
+        final cols =
+            await oldDb.customSelect('PRAGMA table_info($table)').get();
+        for (final c in cols) {
+          final name = c.read<String>('name');
+          if (envelope.contains(name)) continue;
+          await oldDb.customInsert(
+            'INSERT INTO sync_field_clock (entity_table, row_id, column_name, '
+            'hlc, prev_hlc) VALUES (?, ?, ?, ?, NULL)',
+            variables: [
+              Variable<String>(table),
+              Variable<String>(values['id']! as String),
+              Variable<String>(name),
+              Variable<String>(stamp.hlcSql),
+            ],
+          );
+        }
+        await oldDb.customInsert(
+          'INSERT INTO sync_outbox (entity_table, row_id) VALUES (?, ?)',
+          variables: [
+            Variable<String>(table),
+            Variable<String>(values['id']! as String),
+          ],
+        );
+      }
+
+      await oldDb.customInsert(
+        'INSERT INTO device (id, label, platform, created_at) '
+        'VALUES (?, ?, ?, ?)',
+        variables: [
+          Variable<String>(sync.deviceId.toString()),
+          const Variable<String>('Old install'),
+          const Variable<String>('windows'),
+          const Variable<int>(1700000000000),
+        ],
+      );
+      for (final n in [1, 2, 3]) {
+        await put('tasks', {
+          'id': 't$n',
+          'task_number': 'A-$n',
+          'title': 'Task $n',
+          'status': TaskStatus.values.first.dbValue,
+          'priority': Priority.values.first.dbValue,
+          'scheduled_date': n == 1 ? '2026-11-02' : null,
+          'estimate_minutes': n == 1 ? 45 : null,
+          if (n == 3) 'deleted_at': 1700000000001,
+        });
+      }
+      await put('reminders', {'id': 'rem1', 'task_id': 't1', 'mode': 'at_due'});
+    }
+
+    Future<List<Map<String, Object?>>> rows(
+      DatabaseConnectionUser db,
+      String table,
+    ) async =>
+        [
+          for (final r
+              in await db.customSelect('SELECT * FROM $table ORDER BY 1').get())
+            Map<String, Object?>.of(r.data),
+        ];
+
+    Future<TaskFlowDatabase> upgraded() async {
+      final schema = await verifier.schemaAt(4);
+      final oldDb = v4.DatabaseAtV4(schema.newConnection());
+      await seedV4(oldDb);
+      await oldDb.close();
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 5);
+      return db;
+    }
+
+    test('keeps every row, adds the scheduled start as null, FK clean',
+        () async {
+      final schema = await verifier.schemaAt(4);
+      final oldDb = v4.DatabaseAtV4(schema.newConnection());
+      await seedV4(oldDb);
+      final before = {
+        for (final t in ['tasks', 'reminders', 'device', 'sync_outbox'])
+          t: await rows(oldDb, t),
+      };
+      await oldDb.close();
+
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 5);
+
+      final tasks = await rows(db, 'tasks');
+      expect(tasks, hasLength(3));
+      for (final row in tasks) {
+        expect(row.remove('scheduled_start_minute'), isNull,
+            reason: 'the new column defaults to null');
+      }
+      expect(tasks, before['tasks'], reason: 'nothing else changed');
+      expect(await rows(db, 'reminders'), before['reminders']);
+      expect(await rows(db, 'device'), before['device']);
+      expect(await rows(db, 'sync_outbox'), before['sync_outbox'],
+          reason: 'the upgrade queues nothing: no row changed meaning');
+      for (final t in ['focus_sessions', 'energy_zones', 'focus_timer_state']) {
+        expect(await rows(db, t), isEmpty, reason: t);
+      }
+      expect(await db.foreignKeyViolations(), isEmpty);
+      expect(await db.foreignKeysEnabled(), isTrue);
+    });
+
+    test('every task row gets a field clock for the new column (= row hlc)',
+        () async {
+      final db = await upgraded();
+      final tasks = await rows(db, 'tasks');
+      for (final row in tasks) {
+        final clock = await db.customSelect(
+          'SELECT hlc, prev_hlc FROM sync_field_clock WHERE entity_table = '
+          "'tasks' AND row_id = ? AND column_name = 'scheduled_start_minute'",
+          variables: [Variable<String>(row['id']! as String)],
+        ).getSingleOrNull();
+        expect(clock, isNotNull, reason: 'task ${row['id']}');
+        expect(clock!.read<String>('hlc'), row['hlc']);
+        expect(clock.read<String?>('prev_hlc'), isNull);
+      }
+      // Every tracked column of every task has exactly one clock.
+      final tracked = await db.trackedColumns('tasks');
+      expect(tracked, contains('scheduled_start_minute'));
+      for (final row in tasks) {
+        final n = (await db.customSelect(
+          'SELECT COUNT(*) AS n FROM sync_field_clock WHERE entity_table = '
+          "'tasks' AND row_id = ?",
+          variables: [Variable<String>(row['id']! as String)],
+        ).getSingle())
+            .read<int>('n');
+        expect(n, tracked.length, reason: 'task ${row['id']}');
+      }
+    });
+
+    test('the new tables are registered, indexed and have all triggers',
+        () async {
+      final db = await upgraded();
+      final installer = SyncTriggerInstaller(db);
+      expect(
+          await installer.installedNames(), installer.expectedNames().toSet());
+      expect(installer.expectedNames(), hasLength(44));
+      for (final t in ['focus_sessions', 'energy_zones']) {
+        for (final k in ['ai', 'au', 'bu', 'bd']) {
+          expect(await installer.installedNames(), contains('tf_sync_${t}_$k'));
+        }
+      }
+      final names = {
+        for (final r in await db
+            .customSelect("SELECT name FROM sqlite_master WHERE type = 'index'")
+            .get())
+          r.read<String>('name'),
+      };
+      expect(
+        names,
+        containsAll(<String>[
+          'idx_focus_sessions_deleted_at',
+          'idx_focus_sessions_hlc',
+          'idx_focus_sessions_local_date',
+          'idx_focus_sessions_task_id',
+          'idx_energy_zones_deleted_at',
+          'idx_energy_zones_hlc',
+          'idx_tasks_scheduled_date',
+        ]),
+      );
+    });
+
+    test('writes to the new column and the new tables are captured', () async {
+      final db = await upgraded();
+      final sync = SyncContext(
+        deviceId: DeviceId.generate(),
+        wallClock: () => 1800000000000,
+        last: await db.maxHlc(),
+      );
+      final before = (await db
+              .customSelect("SELECT hlc FROM tasks WHERE id = 't1'")
+              .getSingle())
+          .read<String>('hlc');
+      final stamp = sync.stamp();
+      await db.customStatement(
+        'UPDATE tasks SET scheduled_start_minute = 540, hlc = ?, '
+        "updated_at = ?, last_device_id = ? WHERE id = 't1'",
+        [stamp.hlcSql, stamp.updatedAt, stamp.deviceSql],
+      );
+      final clock = await db
+          .customSelect(
+            "SELECT hlc, prev_hlc FROM sync_field_clock WHERE entity_table = "
+            "'tasks' AND row_id = 't1' AND column_name = 'scheduled_start_minute'",
+          )
+          .getSingle();
+      expect(clock.read<String>('hlc'), stamp.hlcSql);
+      expect(clock.read<String?>('prev_hlc'), before);
+
+      await expectLater(
+        db.customStatement(
+          "UPDATE tasks SET scheduled_start_minute = 600 WHERE id = 't1'",
+        ),
+        throwsA(anything),
+        reason: 'the stamp guard covers the new column',
+      );
+
+      final s2 = sync.stamp();
+      await db.customStatement(
+        'INSERT INTO energy_zones (id, start_minute, end_minute, level, '
+        "position, hlc, updated_at, last_device_id) VALUES ('z1', 360, 720, "
+        "'peak', 0, ?, ?, ?)",
+        [s2.hlcSql, s2.updatedAt, s2.deviceSql],
+      );
+      final s3 = sync.stamp();
+      await db.customStatement(
+        'INSERT INTO focus_sessions (id, kind, started_at, ended_at, '
+        'planned_seconds, actual_seconds, completed, local_date, hlc, '
+        "updated_at, last_device_id) VALUES ('f1', 'work', 1, 2, 60, 60, 1, "
+        "'2026-11-02', ?, ?, ?)",
+        [s3.hlcSql, s3.updatedAt, s3.deviceSql],
+      );
+      for (final (table, id) in [
+        ('energy_zones', 'z1'),
+        ('focus_sessions', 'f1'),
+      ]) {
+        final n = (await db.customSelect(
+          'SELECT COUNT(*) AS n FROM sync_field_clock WHERE entity_table = ? '
+          'AND row_id = ?',
+          variables: [Variable<String>(table), Variable<String>(id)],
+        ).getSingle())
+            .read<int>('n');
+        expect(n, (await db.trackedColumns(table)).length, reason: table);
+        expect(
+          (await db.customSelect(
+            'SELECT COUNT(*) AS n FROM sync_outbox WHERE entity_table = ? '
+            'AND row_id = ?',
+            variables: [Variable<String>(table), Variable<String>(id)],
+          ).getSingle())
+              .read<int>('n'),
+          1,
+          reason: table,
+        );
+      }
+      await expectLater(
+        db.customStatement("DELETE FROM focus_sessions WHERE id = 'f1'"),
+        throwsA(anything),
+        reason: 'no hard delete outside garbage collection',
+      );
+      expect(await db.foreignKeyViolations(), isEmpty);
+    });
+
+    test('a fresh install and an install upgraded from v4 are identical',
+        () async {
+      final db = await upgraded();
+      final fresh = TaskFlowDatabase(NativeDatabase.memory());
+      addTearDown(fresh.close);
+      await fresh.customSelect('SELECT 1').get();
+      expect(await _shape(db), await _shape(fresh));
+
+      Future<Map<String, String?>> indexes(TaskFlowDatabase d) async => {
+            for (final r in await d
+                .customSelect(
+                  "SELECT name, sql FROM sqlite_master WHERE type = 'index' "
+                  "AND (tbl_name IN ('focus_sessions', 'energy_zones', "
+                  "'focus_timer_state') OR name = 'idx_tasks_scheduled_date')",
+                )
+                .get())
+              r.read<String>('name'): r.read<String?>('sql'),
+          };
+      expect(await indexes(db), await indexes(fresh));
+      expect(await indexes(db), isNotEmpty);
+    });
+
+    test('a v1 database walks all four steps', () async {
+      final schema = await verifier.schemaAt(1);
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 5);
+      expect(await db.foreignKeyViolations(), isEmpty);
+      final installer = SyncTriggerInstaller(db);
+      expect(
+          await installer.installedNames(), installer.expectedNames().toSet());
+    });
+  });
+
+  group('v5 upgrade is atomic', () {
+    for (final entry in openers.entries) {
+      final open = entry.value;
+      test(
+          'a failure after the new column and the first new table rolls '
+          'everything back and a retry succeeds (${entry.key})', () async {
+        final dir = Directory.systemTemp.createTempSync('tf_migration_v5_');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final file = File('${dir.path}/db.sqlite');
+
+        final old = v4.DatabaseAtV4(NativeDatabase(file));
+        await old.customSelect('SELECT 1').get();
+        for (final stmt in [
+          "INSERT INTO tasks (id, task_number, title, status, priority, hlc, "
+              "updated_at, last_device_id) VALUES ('t1', 'A-1', 'T', "
+              "'${TaskStatus.values.first.dbValue}', "
+              "'${Priority.values.first.dbValue}', 'h1', 1, 'd')",
+          // Sabotage: a table the v5 step will try to create AFTER it added
+          // the tasks column and created focus_sessions.
+          'CREATE TABLE energy_zones (sabotage INTEGER)',
+        ]) {
+          await old.customStatement(stmt);
+        }
+        await old.close();
+
+        List<String> state() {
+          final raw = sqlite3.open(file.path);
+          try {
+            return [
+              'v=${raw.select('PRAGMA user_version').first.values.first}',
+              for (final r in raw.select('PRAGMA table_xinfo(tasks)'))
+                'tasks.${r['name']}',
+              for (final r in raw.select(
+                "SELECT name FROM sqlite_master WHERE type = 'table' "
+                "AND name IN ('focus_sessions', 'energy_zones', "
+                "'focus_timer_state') ORDER BY name",
+              ))
+                'table:${r['name']}',
+              for (final r in raw.select(
+                'SELECT COUNT(*) AS n FROM sync_field_clock',
+              ))
+                'clocks:${r['n']}',
+              for (final r in raw.select(
+                "SELECT name FROM sqlite_master WHERE type = 'trigger' "
+                "AND name LIKE 'tf\\_sync\\_%' ESCAPE '\\'",
+              ))
+                'trigger:${r['name']}',
+            ];
+          } finally {
+            raw.dispose();
+          }
+        }
+
+        final before = state();
+        expect(before.first, 'v=4');
+        expect(before, isNot(contains('tasks.scheduled_start_minute')));
+        expect(before, contains('table:energy_zones'));
+
+        final failing = TaskFlowDatabase(open(file));
+        await expectLater(
+          failing.customSelect('SELECT 1').get(),
+          throwsA(anything),
+        );
+        await failing.close();
+        expect(state(), before,
+            reason: 'column, tables, clocks, version and triggers rolled back');
+
+        final fix = sqlite3.open(file.path);
+        fix.execute('DROP TABLE energy_zones');
+        fix.dispose();
+
+        final retry = TaskFlowDatabase(open(file));
+        addTearDown(retry.close);
+        await retry.customSelect('SELECT 1').get();
+        final after = state();
+        expect(after.first, 'v=5');
+        expect(after, contains('tasks.scheduled_start_minute'));
+        expect(
+          after,
+          containsAll(<String>[
+            'table:energy_zones',
+            'table:focus_sessions',
+            'table:focus_timer_state',
+          ]),
+        );
+        // Only the new column's clock for the one task: the raw v4 insert
+        // above carried none of its own.
+        expect(after, contains('clocks:1'));
+        expect(after.where((s) => s.startsWith('trigger:')), hasLength(44));
         expect(await retry.foreignKeyViolations(), isEmpty);
       });
     }
