@@ -28,7 +28,8 @@ final class SyncService {
     required this.mailbox,
   });
 
-  /// Builds the store and engine for [db].
+  /// Builds the store and engine for [db]. [schemaVersion] defaults to the
+  /// database's; only tests that model a build lagging behind pass another.
   ///
   /// [mailbox] must write as this device: its `ownDeviceId` is the clock
   /// discriminator of [context.deviceId] (16 lowercase hex characters), the
@@ -43,6 +44,7 @@ final class SyncService {
     GcPolicy gc = const GcPolicy(),
     SkewGuard skewGuard = const SkewGuard(),
     Map<int, SchemaShim> shims = const {},
+    int? schemaVersion,
   }) async {
     final adapter = await SyncSchemaAdapter.build(db);
     final resolvers = taskDomainResolvers();
@@ -57,7 +59,7 @@ final class SyncService {
         deviceId: context.deviceId.hlcDiscriminator,
         label: label,
         platform: platform,
-        schemaVersion: db.schemaVersion,
+        schemaVersion: schemaVersion ?? db.schemaVersion,
         gc: gc,
         skewGuard: skewGuard,
         shims: shims,

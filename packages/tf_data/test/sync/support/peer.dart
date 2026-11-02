@@ -34,7 +34,7 @@ final class Peer {
     required this.device,
     required this.context,
     required this.service,
-    required this.clock,
+    this.clock,
   })  : tombstones = TombstoneService(db, context),
         areas = AreaRepository(db, context, TombstoneService(db, context)),
         projects =
@@ -59,19 +59,41 @@ final class Peer {
     required TestClock clock,
     GcPolicy gc = const GcPolicy(),
     TaskFlowDatabase? database,
+    int? schemaVersion,
+  }) =>
+      openWith(
+        discriminator: discriminator,
+        mailbox: hub.mailbox(discriminator),
+        wallMs: clock.call,
+        clock: clock,
+        gc: gc,
+        database: database,
+        schemaVersion: schemaVersion,
+      );
+
+  /// Like [open] for any mailbox and wall clock (the simulator's).
+  static Future<Peer> openWith({
+    required String discriminator,
+    required Mailbox mailbox,
+    required int Function() wallMs,
+    TestClock? clock,
+    GcPolicy gc = const GcPolicy(),
+    TaskFlowDatabase? database,
+    int? schemaVersion,
   }) async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     final db = database ?? openTestDatabase();
     final device = deviceWithDiscriminator(discriminator);
-    final context = SyncContext(deviceId: device, wallClock: clock.call);
+    final context = SyncContext(deviceId: device, wallClock: wallMs);
     final service = await SyncService.create(
       db: db,
       context: context,
-      mailbox: hub.mailbox(discriminator),
-      wallMs: clock.call,
+      mailbox: mailbox,
+      wallMs: wallMs,
       label: discriminator,
       platform: 'test',
       gc: gc,
+      schemaVersion: schemaVersion,
     );
     return Peer._(
       db: db,
@@ -86,7 +108,7 @@ final class Peer {
   final DeviceId device;
   final SyncContext context;
   final SyncService service;
-  final TestClock clock;
+  final TestClock? clock;
   final TombstoneService tombstones;
   final AreaRepository areas;
   final ProjectRepository projects;

@@ -297,4 +297,75 @@ void main() {
       await expectConverged([a, b]);
     });
   });
+
+  group('schema skew', () {
+    test(
+        'a build behind the group neither pushes nor acknowledges; after the '
+        'upgrade its held work goes out', () async {
+      final a = peers[0];
+      final old = await Peer.open(
+        discriminator: peerDiscriminators[3],
+        hub: hub,
+        clock: clock,
+        schemaVersion: 3,
+      );
+      addTearDown(old.close);
+
+      await a.areas.create(name: 'from the new build');
+      await a.service.sync(); // publishes meta at schema 4
+
+      final area = await old.areas.create(name: 'made on the old build');
+      final blocked = await old.service.sync();
+      expect(blocked.status, SyncStatus.blocked);
+      expect(blocked.updateRequiredSchema, 4);
+      expect(await hub.mailbox(old.id).listSegments(old.id), isEmpty);
+      expect(await old.count('SELECT COUNT(*) AS n FROM areas'), 1);
+
+      // The user updates the app: same database, new build.
+      final upgraded = await SyncService.create(
+        db: old.db,
+        context: old.context,
+        mailbox: hub.mailbox(old.id),
+        wallMs: clock.call,
+      );
+      final ok = await upgraded.sync();
+      expect(ok.status, SyncStatus.ok);
+      expect(ok.pushedSeq, isNotNull);
+      await a.service.sync();
+      expect((await a.areas.find(area.id))!.name, 'made on the old build');
+      expect(await old.areas.list(), hasLength(2));
+    });
+  });
+
+  test(
+      'the same reminder added to one task on two installs parks the second '
+      'copy on each (known gap, no resolver)', () async {
+    final a = peers[0];
+    final b = peers[1];
+    final task = await a.tasks.create(title: 'T');
+    await settle([a, b]);
+    ReminderSpec spec() => ReminderSpec(
+          id: Uuid.v7().toString(),
+          taskId: task.id,
+          mode: ReminderMode.beforeDue,
+          offsetMinutes: 15,
+        );
+    await a.reminders.setForTask(task.id, [spec()]);
+    await b.reminders.setForTask(task.id, [spec()]);
+
+    // Nothing throws and the rest of every batch still applies.
+    final rounds = <SyncResult>[];
+    for (var i = 0; i < 3; i++) {
+      clock.advance(const Duration(seconds: 20));
+      rounds.add(await a.service.sync());
+      rounds.add(await b.service.sync());
+    }
+    expect(rounds.every((r) => r.status == SyncStatus.ok), isTrue);
+    for (final p in [a, b]) {
+      final parked = await p.service.store.readParked();
+      expect(parked.map((x) => x.reason), [ParkReason.constraint],
+          reason: p.id);
+      expect(await p.reminders.listForTask(task.id), hasLength(1));
+    }
+  });
 }

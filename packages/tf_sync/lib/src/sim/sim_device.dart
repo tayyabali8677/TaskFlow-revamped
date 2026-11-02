@@ -78,6 +78,12 @@ abstract interface class SimNode {
 
   /// Rows written here and not yet published.
   Future<int> pendingLocal();
+
+  /// Prepares the node (opens its database). Called once, before any op.
+  Future<void> open();
+
+  /// Releases what [open] acquired. Called when a world is finished with.
+  Future<void> close();
 }
 
 final class SimDevice implements SimNode {
@@ -201,6 +207,12 @@ final class SimDevice implements SimNode {
 
   @override
   Future<int> pendingLocal() async => store.outboxLength;
+
+  @override
+  Future<void> open() async {}
+
+  @override
+  Future<void> close() async {}
 
   Future<bool> _create(
     String table,

@@ -187,6 +187,24 @@ final class SimWorld {
     return v;
   }
 
+  bool _started = false;
+
+  /// Opens every node. Idempotent; [run] and [settle] call it.
+  Future<void> start() async {
+    if (_started) return;
+    _started = true;
+    for (final d in devices) {
+      await d.open();
+    }
+  }
+
+  /// Closes every node. The world cannot be used afterwards.
+  Future<void> stop() async {
+    for (final d in devices) {
+      await d.close();
+    }
+  }
+
   /// Runs one op.
   Future<void> step(SimOp op) async {
     switch (op) {
@@ -240,6 +258,7 @@ final class SimWorld {
   }
 
   Future<void> run(Iterable<SimOp> ops) async {
+    await start();
     for (final op in ops) {
       await step(op);
     }
@@ -249,6 +268,7 @@ final class SimWorld {
   /// anything left to publish and all show the same data, twice running. Returns the number
   /// of rounds it took, or -1 if it never settled within [maxRounds].
   Future<int> settle({int maxRounds = 40}) async {
+    await start();
     network.heal();
     // A device whose clock is days off parks everything newer than a day
     // (the skew guard), so convergence needs the clocks fixed, which is what
