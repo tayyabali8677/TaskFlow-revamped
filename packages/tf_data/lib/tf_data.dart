@@ -35,6 +35,7 @@ export 'src/repository/habit_repository.dart';
 export 'src/repository/life_ids.dart';
 export 'src/repository/milestone_repository.dart';
 export 'src/repository/project_repository.dart';
+export 'src/repository/reflection_repository.dart';
 export 'src/repository/routine_repository.dart';
 export 'src/repository/scheduling_repository.dart';
 export 'src/repository/subtask_repository.dart';
