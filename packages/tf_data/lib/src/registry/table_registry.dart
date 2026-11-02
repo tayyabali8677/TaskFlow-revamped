@@ -308,9 +308,9 @@ const List<DependencyEdge> dependencyGraph = [
     childColumn: 'area_id',
     cascadesTombstone: true,
   ),
-  // Listed BEFORE projects -> tasks on purpose: restoring a project revives
-  // its children in edge order, and a task is only revived once every parent it
-  // points at is live, including the milestone it counts toward.
+  // `tasks.milestone_id` and `habits.stack_after_habit_id` are soft references
+  // with no edge (see their columns): a foreign key to a row that may not have
+  // arrived yet would fail a whole sync batch.
   DependencyEdge(
     parent: 'projects',
     child: 'milestones',
@@ -386,15 +386,6 @@ const List<DependencyEdge> dependencyGraph = [
     child: 'goal_links',
     childColumn: 'goal_id',
     cascadesTombstone: true,
-  ),
-  // Restrict-by-policy: deleting a milestone keeps its tasks. The milestone
-  // repository unlinks them in the same transaction (a documented exception to
-  // "restrict means refuse": the user never has to unlink by hand).
-  DependencyEdge(
-    parent: 'milestones',
-    child: 'tasks',
-    childColumn: 'milestone_id',
-    cascadesTombstone: false,
   ),
 
   // Deleting a habit takes its history with it. The completions are meaningless

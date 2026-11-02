@@ -300,14 +300,16 @@ class Tasks extends Table with SyncColumns {
   /// The milestone this task counts toward, if any (`milestones`, declared in
   /// `tables_p4.dart`). A Class 1 field of the task.
   ///
-  /// `RESTRICT`, with a restrict-by-policy edge `milestones -> tasks` and no
-  /// tombstone cascade: deleting a milestone keeps its tasks. The milestone
-  /// repository clears this column on the tasks in the same transaction as the
-  /// delete, so the restrict never fires for a delete made through it, and a
-  /// remote tombstone of the milestone leaves a link to a deleted row, which
-  /// readers treat as no link.
-  TextColumn get milestoneId => text().nullable().customConstraint(
-      'NULL COLLATE BINARY REFERENCES milestones(id) ON DELETE RESTRICT')();
+  /// **A soft reference: no foreign key and no dependency edge, on purpose.**
+  /// The sync store applies a batch with foreign keys deferred, so a task that
+  /// links a milestone which has not arrived yet (made on a third device)
+  /// would fail the WHOLE batch at commit; and a restrict-style key would
+  /// block the garbage collector from purging a milestone tombstone that a
+  /// concurrent link still points at. Instead the milestone repository clears
+  /// this column on the tasks when it deletes a milestone, and readers treat a
+  /// link to a deleted or missing milestone as no link.
+  TextColumn get milestoneId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
 }
 
 @DataClassName('SubtaskRow')
@@ -384,15 +386,16 @@ class Habits extends Table with SyncColumns {
 
   IntColumn get position => integer().withDefault(const Constant(0))();
 
-  /// Habit stacking ("after habit A"). A self reference, so it is deliberately
-  /// not a dependency edge (a habit cannot be its own parent in the sync
-  /// descriptor). `RESTRICT` and never cleared by a delete: a stack that points
-  /// at a deleted habit is read as no stack, so a delete and its undo write
-  /// nothing here. Cycles are refused by the repository; two devices can still
-  /// close one by concurrent edits, which readers must tolerate
-  /// (`findStackCycle`).
-  TextColumn get stackAfterHabitId => text().nullable().customConstraint(
-      'NULL COLLATE BINARY REFERENCES habits(id) ON DELETE RESTRICT')();
+  /// Habit stacking ("after habit A"). **A soft reference: no foreign key**,
+  /// for the reason given on `Tasks.milestoneId` (a stack that names a habit
+  /// which has not arrived yet must not fail a sync batch, and a tombstone
+  /// that something still names must stay purgeable). A stack that points at a
+  /// deleted or missing habit is read as no stack; a delete writes nothing
+  /// here, so a delete and its undo have nothing to put back. Cycles are
+  /// refused by the repository; two devices can still close one by concurrent
+  /// edits, which readers must tolerate (`findStackCycle`).
+  TextColumn get stackAfterHabitId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
 
   // Note there is no `streak` or `longest_streak` column. Both are Class 3,
   // derived on demand from the completions below. The old app stored them and

@@ -794,7 +794,7 @@
             "getter_name": "milestoneId",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": "NULL COLLATE BINARY REFERENCES milestones(id) ON DELETE RESTRICT",
+            "customConstraints": "NULL COLLATE BINARY",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": []
@@ -1315,7 +1315,7 @@
             "getter_name": "stackAfterHabitId",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": "NULL COLLATE BINARY REFERENCES habits(id) ON DELETE RESTRICT",
+            "customConstraints": "NULL COLLATE BINARY",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": []
@@ -5647,7 +5647,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"tasks\" (\"id\" TEXT NOT NULL COLLATE BINARY, \"hlc\" TEXT NOT NULL COLLATE BINARY, \"updated_at\" INTEGER NOT NULL, \"last_device_id\" TEXT NOT NULL COLLATE BINARY, \"deleted_at\" INTEGER NULL, \"project_id\" TEXT NULL COLLATE BINARY REFERENCES projects(id) ON DELETE RESTRICT, \"task_number\" TEXT NOT NULL, \"title\" TEXT NOT NULL, \"notes\" TEXT NULL, \"status\" TEXT NOT NULL, \"priority\" TEXT NOT NULL, \"due_date\" TEXT NULL, \"scheduled_date\" TEXT NULL, \"completed_at\" INTEGER NULL, \"position\" INTEGER NOT NULL DEFAULT 0, \"start_date\" TEXT NULL, \"due_time_minute\" INTEGER NULL CHECK (due_time_minute IS NULL OR (due_time_minute >= 0 AND due_time_minute <= 1439)), \"estimate_minutes\" INTEGER NULL, \"is_someday\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_someday\" IN (0, 1)), \"is_pinned\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_pinned\" IN (0, 1)), \"is_archived\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_archived\" IN (0, 1)), \"is_template\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_template\" IN (0, 1)), \"category\" TEXT NULL, \"legacy_json\" TEXT NULL, \"scheduled_start_minute\" INTEGER NULL CHECK (scheduled_start_minute IS NULL OR (scheduled_start_minute >= 0 AND scheduled_start_minute <= 1439)), \"milestone_id\" TEXT NULL COLLATE BINARY REFERENCES milestones(id) ON DELETE RESTRICT, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"tasks\" (\"id\" TEXT NOT NULL COLLATE BINARY, \"hlc\" TEXT NOT NULL COLLATE BINARY, \"updated_at\" INTEGER NOT NULL, \"last_device_id\" TEXT NOT NULL COLLATE BINARY, \"deleted_at\" INTEGER NULL, \"project_id\" TEXT NULL COLLATE BINARY REFERENCES projects(id) ON DELETE RESTRICT, \"task_number\" TEXT NOT NULL, \"title\" TEXT NOT NULL, \"notes\" TEXT NULL, \"status\" TEXT NOT NULL, \"priority\" TEXT NOT NULL, \"due_date\" TEXT NULL, \"scheduled_date\" TEXT NULL, \"completed_at\" INTEGER NULL, \"position\" INTEGER NOT NULL DEFAULT 0, \"start_date\" TEXT NULL, \"due_time_minute\" INTEGER NULL CHECK (due_time_minute IS NULL OR (due_time_minute >= 0 AND due_time_minute <= 1439)), \"estimate_minutes\" INTEGER NULL, \"is_someday\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_someday\" IN (0, 1)), \"is_pinned\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_pinned\" IN (0, 1)), \"is_archived\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_archived\" IN (0, 1)), \"is_template\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_template\" IN (0, 1)), \"category\" TEXT NULL, \"legacy_json\" TEXT NULL, \"scheduled_start_minute\" INTEGER NULL CHECK (scheduled_start_minute IS NULL OR (scheduled_start_minute >= 0 AND scheduled_start_minute <= 1439)), \"milestone_id\" TEXT NULL COLLATE BINARY, PRIMARY KEY (\"id\"));"
         }
       ]
     },
@@ -5683,7 +5683,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"habits\" (\"id\" TEXT NOT NULL COLLATE BINARY, \"hlc\" TEXT NOT NULL COLLATE BINARY, \"updated_at\" INTEGER NOT NULL, \"last_device_id\" TEXT NOT NULL COLLATE BINARY, \"deleted_at\" INTEGER NULL, \"name\" TEXT NOT NULL, \"colour\" TEXT NULL, \"icon\" TEXT NULL, \"schedule_days\" TEXT NOT NULL, \"start_date\" TEXT NOT NULL, \"shields_available\" INTEGER NOT NULL DEFAULT 0, \"archived\" INTEGER NOT NULL DEFAULT 0 CHECK (\"archived\" IN (0, 1)), \"description\" TEXT NULL, \"reminder_time\" TEXT NULL, \"position\" INTEGER NOT NULL DEFAULT 0, \"stack_after_habit_id\" TEXT NULL COLLATE BINARY REFERENCES habits(id) ON DELETE RESTRICT, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"habits\" (\"id\" TEXT NOT NULL COLLATE BINARY, \"hlc\" TEXT NOT NULL COLLATE BINARY, \"updated_at\" INTEGER NOT NULL, \"last_device_id\" TEXT NOT NULL COLLATE BINARY, \"deleted_at\" INTEGER NULL, \"name\" TEXT NOT NULL, \"colour\" TEXT NULL, \"icon\" TEXT NULL, \"schedule_days\" TEXT NOT NULL, \"start_date\" TEXT NOT NULL, \"shields_available\" INTEGER NOT NULL DEFAULT 0, \"archived\" INTEGER NOT NULL DEFAULT 0 CHECK (\"archived\" IN (0, 1)), \"description\" TEXT NULL, \"reminder_time\" TEXT NULL, \"position\" INTEGER NOT NULL DEFAULT 0, \"stack_after_habit_id\" TEXT NULL COLLATE BINARY, PRIMARY KEY (\"id\"));"
         }
       ]
     },

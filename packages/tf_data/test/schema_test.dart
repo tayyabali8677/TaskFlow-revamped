@@ -785,7 +785,7 @@ void main() {
       expect(specFor('weekly_reviews').longTextColumns, ['reflection']);
     });
 
-    test('the new edges are declared; milestones -> tasks is restrict', () {
+    test('the new edges are declared; soft references have none', () {
       bool has(String p, String c, String col, bool cascades) =>
           dependencyGraph.any((e) =>
               e.parent == p &&
@@ -797,33 +797,29 @@ void main() {
       expect(has('goals', 'key_results', 'goal_id', true), isTrue);
       expect(has('goals', 'goal_links', 'goal_id', true), isTrue);
       expect(has('projects', 'milestones', 'project_id', true), isTrue);
-      expect(has('milestones', 'tasks', 'milestone_id', false), isTrue);
+      expect(
+        dependencyGraph.where(
+            (e) => e.child == 'tasks' && e.childColumn == 'milestone_id'),
+        isEmpty,
+        reason: 'tasks.milestone_id is a soft reference',
+      );
       // The self reference and the polymorphic link target have no edge.
       expect(dependencyGraph.where((e) => e.child == e.parent), isEmpty);
       expect(
           dependencyGraph.where((e) => e.child == 'goal_links'), hasLength(1));
     });
 
-    test(
-        'restoring a project revives milestones before the tasks that '
-        'point at them', () {
-      final order = [
-        for (final e in cascadingChildrenOf('projects')) e.child,
-      ];
-      expect(order.indexOf('milestones'), lessThan(order.indexOf('tasks')));
-    });
-
-    test('purge order puts milestones after the tasks that reference them', () {
+    test('purge order puts each P4 child before its parent', () {
       final order = purgeOrder();
-      expect(order.indexOf('tasks'), lessThan(order.indexOf('milestones')));
       expect(order.indexOf('milestones'), lessThan(order.indexOf('projects')));
       expect(
           order.indexOf('habit_challenges'), lessThan(order.indexOf('habits')));
       expect(order.indexOf('key_results'), lessThan(order.indexOf('goals')));
     });
 
-    test('habits gained their columns; the stack reference is RESTRICT',
-        () async {
+    test(
+        'habits and tasks gained their columns; both new references are '
+        'soft (no foreign key)', () async {
       final columns = await _columnNames(db, 'habits');
       expect(
         columns,
@@ -834,16 +830,18 @@ void main() {
           'stack_after_habit_id',
         ]),
       );
-      final fk = (await _foreignKeys(db, 'habits')).single;
-      expect(fk['table'], 'habits');
-      expect(fk['from'], 'stack_after_habit_id');
-      expect(fk['on_delete'], 'RESTRICT');
+      expect(await _foreignKeys(db, 'habits'), isEmpty,
+          reason: 'a stack naming a habit that has not arrived must not fail '
+              'a sync batch');
       expect(await _columnNames(db, 'tasks'), contains('milestone_id'));
       final tasksFks = await _foreignKeys(db, 'tasks');
-      expect(
-        tasksFks.where((f) => f['from'] == 'milestone_id').single['on_delete'],
-        'RESTRICT',
-      );
+      expect(tasksFks.where((f) => f['from'] == 'milestone_id'), isEmpty);
+      final index = await db
+          .customSelect(
+            "SELECT sql FROM sqlite_master WHERE name = 'idx_tasks_milestone_id'",
+          )
+          .getSingle();
+      expect(index.read<String>('sql'), contains('deleted_at IS NULL'));
     });
 
     test(

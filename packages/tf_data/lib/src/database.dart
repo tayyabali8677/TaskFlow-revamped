@@ -333,9 +333,8 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     await m.addColumn(habits, habits.position);
     await m.addColumn(habits, habits.stackAfterHabitId);
 
-    // `milestones` before the tasks column that references it.
-    await m.createTable(milestones);
     await m.addColumn(tasks, tasks.milestoneId);
+    await m.createTable(milestones);
     for (final table in <TableInfo<Table, dynamic>>[
       habitChallenges,
       routineItems,
@@ -354,7 +353,6 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     }
     for (final statement in [
       for (final t in _v6NewTables) ..._indexStatementsFor(t),
-      ..._indexStatementsFor('tasks'),
       ..._v6IndexStatements,
     ]) {
       await customStatement(statement);
@@ -632,6 +630,10 @@ const List<String> _v6IndexStatements = [
       'ON goal_links (target_type, target_id) WHERE deleted_at IS NULL',
   'CREATE INDEX IF NOT EXISTS idx_milestones_due_date '
       'ON milestones (due_date) WHERE deleted_at IS NULL',
+  // The tasks of a milestone (a soft reference, so not derived from an edge).
+  'CREATE INDEX IF NOT EXISTS idx_tasks_milestone_id '
+      'ON tasks (milestone_id) WHERE deleted_at IS NULL '
+      'AND milestone_id IS NOT NULL',
 ];
 
 /// `import_records` exactly as schema v2 defined it. Never edit.

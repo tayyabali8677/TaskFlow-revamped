@@ -6,10 +6,12 @@
 /// tasks linked to it ([MilestoneView]).
 ///
 /// A task counts toward a milestone through `tasks.milestone_id`, a Class 1
-/// field of the task. The edge `milestones -> tasks` is restrict-by-policy with
-/// no tombstone cascade: deleting a milestone KEEPS its tasks and clears the
-/// link on each of them in the same transaction ([MilestoneDeletion] remembers
-/// which, so the undo can put them back).
+/// field of the task and a SOFT reference (no foreign key, no edge: see the
+/// column). Deleting a milestone KEEPS its tasks and clears the link on each of
+/// them in the same transaction ([MilestoneDeletion] remembers which, so the
+/// undo can put them back). A concurrent link from another device can still
+/// leave a task pointing at a deleted milestone; every read here treats that as
+/// no link.
 library;
 
 import 'package:drift/drift.dart';

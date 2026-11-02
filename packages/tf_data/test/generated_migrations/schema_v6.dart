@@ -489,8 +489,7 @@ class Tasks extends Table with TableInfo {
       'milestone_id', aliasedName, true,
       type: DriftSqlType.string,
       requiredDuringInsert: false,
-      $customConstraints:
-          'NULL COLLATE BINARY REFERENCES milestones(id)ON DELETE RESTRICT');
+      $customConstraints: 'NULL COLLATE BINARY');
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -539,109 +538,6 @@ class Tasks extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const ['PRIMARY KEY(id)'];
-  @override
-  bool get dontWriteConstraints => true;
-}
-
-class Milestones extends Table with TableInfo {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  Milestones(this.attachedDatabase, [this._alias]);
-  late final GeneratedColumn<String> id = GeneratedColumn<String>(
-      'id', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: true,
-      $customConstraints: 'NOT NULL COLLATE BINARY');
-  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
-      'hlc', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: true,
-      $customConstraints: 'NOT NULL COLLATE BINARY');
-  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
-      'updated_at', aliasedName, false,
-      type: DriftSqlType.int,
-      requiredDuringInsert: true,
-      $customConstraints: 'NOT NULL');
-  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
-      'last_device_id', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: true,
-      $customConstraints: 'NOT NULL COLLATE BINARY');
-  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
-      'deleted_at', aliasedName, true,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      $customConstraints: 'NULL');
-  late final GeneratedColumn<String> projectId = GeneratedColumn<String>(
-      'project_id', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: true,
-      $customConstraints:
-          'NOT NULL COLLATE BINARY REFERENCES projects(id)ON DELETE RESTRICT');
-  late final GeneratedColumn<String> name = GeneratedColumn<String>(
-      'name', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: true,
-      $customConstraints: 'NOT NULL');
-  late final GeneratedColumn<String> description = GeneratedColumn<String>(
-      'description', aliasedName, true,
-      type: DriftSqlType.string,
-      requiredDuringInsert: false,
-      $customConstraints: 'NULL');
-  late final GeneratedColumn<String> dueDate = GeneratedColumn<String>(
-      'due_date', aliasedName, true,
-      type: DriftSqlType.string,
-      requiredDuringInsert: false,
-      $customConstraints: 'NULL');
-  late final GeneratedColumn<String> status = GeneratedColumn<String>(
-      'status', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: false,
-      $customConstraints: 'NOT NULL DEFAULT \'upcoming\'',
-      defaultValue: const CustomExpression('\'upcoming\''));
-  late final GeneratedColumn<int> position = GeneratedColumn<int>(
-      'position', aliasedName, false,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      $customConstraints: 'NOT NULL DEFAULT 0',
-      defaultValue: const CustomExpression('0'));
-  @override
-  List<GeneratedColumn> get $columns => [
-        id,
-        hlc,
-        updatedAt,
-        lastDeviceId,
-        deletedAt,
-        projectId,
-        name,
-        description,
-        dueDate,
-        status,
-        position
-      ];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'milestones';
-  @override
-  Set<GeneratedColumn> get $primaryKey => {id};
-  @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
-  }
-
-  @override
-  Milestones createAlias(String alias) {
-    return Milestones(attachedDatabase, alias);
-  }
-
-  @override
-  List<String> get customConstraints => const [
-        'PRIMARY KEY(id)',
-        'CHECK(status IN (\'upcoming\', \'in_progress\', \'completed\', \'missed\'))'
-      ];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -961,8 +857,7 @@ class Habits extends Table with TableInfo {
       GeneratedColumn<String>('stack_after_habit_id', aliasedName, true,
           type: DriftSqlType.string,
           requiredDuringInsert: false,
-          $customConstraints:
-              'NULL COLLATE BINARY REFERENCES habits(id)ON DELETE RESTRICT');
+          $customConstraints: 'NULL COLLATE BINARY');
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -3795,6 +3690,109 @@ class GoalLinks extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
+class Milestones extends Table with TableInfo {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  Milestones(this.attachedDatabase, [this._alias]);
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL');
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL');
+  late final GeneratedColumn<String> projectId = GeneratedColumn<String>(
+      'project_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints:
+          'NOT NULL COLLATE BINARY REFERENCES projects(id)ON DELETE RESTRICT');
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL');
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+      'description', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL');
+  late final GeneratedColumn<String> dueDate = GeneratedColumn<String>(
+      'due_date', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL');
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NOT NULL DEFAULT \'upcoming\'',
+      defaultValue: const CustomExpression('\'upcoming\''));
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+      'position', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints: 'NOT NULL DEFAULT 0',
+      defaultValue: const CustomExpression('0'));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        projectId,
+        name,
+        description,
+        dueDate,
+        status,
+        position
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'milestones';
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
+    throw UnsupportedError('TableInfo.map in schema verification code');
+  }
+
+  @override
+  Milestones createAlias(String alias) {
+    return Milestones(attachedDatabase, alias);
+  }
+
+  @override
+  List<String> get customConstraints => const [
+        'PRIMARY KEY(id)',
+        'CHECK(status IN (\'upcoming\', \'in_progress\', \'completed\', \'missed\'))'
+      ];
+  @override
+  bool get dontWriteConstraints => true;
+}
+
 class RitualLogs extends Table with TableInfo {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -4021,7 +4019,6 @@ class DatabaseAtV6 extends GeneratedDatabase {
   late final Areas areas = Areas(this);
   late final Projects projects = Projects(this);
   late final Tasks tasks = Tasks(this);
-  late final Milestones milestones = Milestones(this);
   late final Subtasks subtasks = Subtasks(this);
   late final Tags tags = Tags(this);
   late final TaskTags taskTags = TaskTags(this);
@@ -4060,6 +4057,7 @@ class DatabaseAtV6 extends GeneratedDatabase {
   late final Goals goals = Goals(this);
   late final KeyResults keyResults = KeyResults(this);
   late final GoalLinks goalLinks = GoalLinks(this);
+  late final Milestones milestones = Milestones(this);
   late final RitualLogs ritualLogs = RitualLogs(this);
   late final WeeklyReviews weeklyReviews = WeeklyReviews(this);
   @override
@@ -4072,7 +4070,6 @@ class DatabaseAtV6 extends GeneratedDatabase {
         areas,
         projects,
         tasks,
-        milestones,
         subtasks,
         tags,
         taskTags,
@@ -4109,6 +4106,7 @@ class DatabaseAtV6 extends GeneratedDatabase {
         goals,
         keyResults,
         goalLinks,
+        milestones,
         ritualLogs,
         weeklyReviews
       ];
