@@ -3544,4 +3544,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskdetailResize => 'Resize task panel';
+
+  @override
+  String get taskdetailDraftToast => 'Notes not saved, tap to restore';
+
+  @override
+  String get taskdetailDraftConflictToast =>
+      'The task changed elsewhere, so your text was not saved. Tap to restore.';
+
+  @override
+  String get taskdetailDraftDeletedToast =>
+      'The task was deleted, so your text could not be saved.';
+
+  @override
+  String get taskdetailDraftRestore => 'Restore';
+
+  @override
+  String get taskdetailDraftDiscard => 'Discard';
+
+  @override
+  String get taskdetailDraftCopy => 'Copy text';
+
+  @override
+  String get taskdetailDraftCopied => 'Copied';
+
+  @override
+  String get taskdetailDraftBanner => 'You have unsaved text from earlier.';
+
+  @override
+  String get taskdetailDeletedTitle => 'This task was deleted';
+
+  @override
+  String get taskdetailDeletedMessage =>
+      'Your text could not be saved because the task was deleted elsewhere. Copy it to keep it.';
 }

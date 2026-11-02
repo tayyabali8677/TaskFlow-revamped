@@ -831,10 +831,17 @@ final class TaskRepository {
   /// ([BulkResult.previous]) and the hlc its write stamped ([BulkResult.hlcs]),
   /// so an undo never relies on values read before the write.
   ///
+  /// With [expectedHlcs] (a task's `hlc` as the caller last saw it) each row
+  /// is written only if its current hlc still equals that stamp. The check and
+  /// the writes share the transaction; on a mismatch nothing is written and a
+  /// [TaskChangedElsewhere] is thrown (not folded into the result: the caller
+  /// must keep its edit and ask). A task with no entry is not checked.
+  ///
   /// [onBeforeWrite] is a test seam called before each row's write.
   Future<BulkResult> bulkUpdate(
     Set<String> ids,
     TaskPatch patch, {
+    Map<String, String>? expectedHlcs,
     void Function(String id)? onBeforeWrite,
   }) async {
     patch.validate();
@@ -872,6 +879,10 @@ final class TaskRepository {
             failed.add(BulkFailure(id, BulkFailureReason.notFound));
             continue;
           }
+          final expected = expectedHlcs?[id];
+          if (expected != null && existing.hlc != expected) {
+            throw TaskChangedElsewhere(id, expected, existing.hlc);
+          }
           onBeforeWrite?.call(id);
           hlcs[id] = await _write(existing, patch);
           previous[id] = existing;
@@ -884,6 +895,8 @@ final class TaskRepository {
           hlcs: hlcs,
         );
       });
+    } on TaskChangedElsewhere {
+      rethrow;
     } on Object catch (e) {
       return BulkResult(
         updated: const [],

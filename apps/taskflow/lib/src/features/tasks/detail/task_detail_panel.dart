@@ -4,12 +4,23 @@
 /// transaction, stamped by the repository). Notes and the title are text, so
 /// they save after a short pause and show a visible saved or unsaved state;
 /// text that is typed is never lost: it is flushed when the panel closes, when
-/// the route pops and when the panel is disposed.
+/// the route pops, when the app is backgrounded and when the panel is
+/// disposed.
+///
+/// Newer data is never overwritten silently either. Every write carries the
+/// hlc this panel last saw (`expectedHlcs`); a task that moved meanwhile makes
+/// the write fail with `TaskChangedElsewhere` and the panel shows the conflict
+/// banner with the typed text kept.
 ///
 /// The task is watched live. A change that did not come from this panel (an
 /// import, another screen, later another device) refreshes what is shown and
 /// says so in a banner. If the person has unsaved text edits at that moment
 /// the panel asks instead of overwriting either side.
+///
+/// When the panel is disposed with text that cannot be saved (a failed write,
+/// a pending conflict, a task deleted elsewhere) that text is parked in the
+/// [ParkedTextStore], a toast says so, and the next detail of that task offers
+/// to restore or discard it. A pending conflict is never flushed on dispose.
 ///
 /// Not built, because no data model backs them: assignee, comments,
 /// attachments, links and relations, time zone, votes, custom fields, story
@@ -22,6 +33,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -33,6 +45,7 @@ import '../../../core/feedback/write_failed.dart';
 import '../../../core/routes/unavailable_route_state.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
+import '../../../router/app_routes.dart';
 import '../form/form_labels.dart' show offsetLabel, titleFormatters;
 import '../form/form_providers.dart';
 import '../../projects/projects_providers.dart';
@@ -42,6 +55,7 @@ import '../task_list_providers.dart';
 import '../task_pickers.dart';
 import '../tasks_providers.dart';
 import 'detail_providers.dart';
+import 'draft_store.dart';
 import 'subtasks_section.dart';
 
 /// How long typing must pause before notes are saved.
@@ -70,10 +84,17 @@ class TaskDetailPanel extends ConsumerStatefulWidget {
   ConsumerState<TaskDetailPanel> createState() => _TaskDetailPanelState();
 }
 
-class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
+class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
+    with WidgetsBindingObserver {
   // Read in initState: dispose must not touch `ref`.
   late final TaskRepository _repo;
   late final ErrorReporter _reporter;
+  late final ParkedTextStore _drafts;
+
+  // Captured while the context is alive: the dispose-time toast outlives it.
+  TfOverlayController? _toasts;
+  GoRouter? _router;
+  late AppLocalizations _l10n;
   late final TaskActions _actions = TaskActions(() => context, ref);
 
   final _title = TextEditingController();
@@ -107,6 +128,28 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
 
   bool _disposed = false;
 
+  /// The hlc of the newest version this panel knows is the stored one: the
+  /// stamp of its own last write, or of the newest row it adopted. Every write
+  /// is guarded with it.
+  String? _knownHlc;
+
+  /// Own writes run one after another, so each guard sees the stamp of the
+  /// one before it (and the dispose flush waits for an in-flight save).
+  Future<void> _queue = Future.value();
+
+  /// Unsaved text parked by an earlier visit, offered for restore.
+  ParkedText? _pendingDraft;
+
+  /// The task disappeared (deleted elsewhere) while the panel was open.
+  bool _gone = false;
+
+  /// This panel is deleting the task itself: not "deleted elsewhere".
+  bool _deleting = false;
+
+  /// The person chose to drop the unsaved text: dispose must not park or
+  /// flush it.
+  bool _discarded = false;
+
   String get _id => widget.taskId;
 
   bool get _titleDirty =>
@@ -114,24 +157,34 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
   bool get _notesDirty =>
       _baseline != null && _notes.text != (_baseline!.notes ?? '');
   bool get _hasUnsaved =>
-      _titleDirty ||
-      _notesDirty ||
-      _notesState == NotesSave.saving ||
-      _notesState == NotesSave.failed;
+      !_gone &&
+      (_titleDirty ||
+          _notesDirty ||
+          _notesState == NotesSave.saving ||
+          _notesState == NotesSave.failed);
 
   @override
   void initState() {
     super.initState();
     _repo = ref.read(taskRepositoryProvider);
     _reporter = ref.read(errorReporterProvider);
+    _drafts = ref.read(parkedTextStoreProvider);
+    _pendingDraft = _drafts.of(_id);
+    _drafts.addListener(_onDrafts);
+    WidgetsBinding.instance.addObserver(this);
     _titleFocus.addListener(() {
       if (!_titleFocus.hasFocus) _commitTitle();
     });
     ref.listenManual<AsyncValue<TaskRow?>>(
       taskByIdProvider(_id),
       (previous, next) {
+        if (!next.hasValue) return;
         final row = next.value;
-        if (row == null) return;
+        if (row == null) {
+          _taskGone();
+          return;
+        }
+        if (_gone) setState(() => _gone = false); // brought back (Undo)
         _latest = row;
         _handleRow(row);
       },
@@ -140,36 +193,188 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _toasts = TfOverlayScope.maybeOf(context);
+    _router = GoRouter.maybeOf(context);
+    _l10n = context.l10n;
+  }
+
+  void _onDrafts() {
+    // The store can change while another panel is being torn down.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final draft = _drafts.of(_id);
+      if (draft != _pendingDraft) setState(() => _pendingDraft = draft);
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.inactive) {
+      unawaited(_flushNow());
+    }
+  }
+
+  /// Saves typed text now (the app is going away: the debounce must not be the
+  /// only thing standing between the text and the database).
+  Future<void> _flushNow() async {
+    _debounce?.cancel();
+    if (_disposed || _baseline == null || _conflict != null || _gone) return;
+    await _commitTitle();
+    if (!_disposed && _notesDirty) await _saveNotes();
+  }
+
+  @override
   void dispose() {
     _disposed = true;
+    WidgetsBinding.instance.removeObserver(this);
+    _drafts.removeListener(_onDrafts);
     _debounce?.cancel();
-    // Text that was typed is never lost to a pop: write what is pending with
-    // the repository captured at start (no widget state is read after this).
-    final base = _baseline;
-    if (base != null) {
-      final patch = TaskPatch(
-        title: _titleDirty && _title.text.trim().isNotEmpty
-            ? PatchValue(_title.text.trim())
-            : const PatchValue.absent(),
-        notes: _notesDirty
-            ? PatchValue(_notes.text.isEmpty ? null : _notes.text)
-            : const PatchValue.absent(),
-      );
-      if (!patch.isEmpty) {
-        unawaited(
-          _repo.bulkUpdate({_id}, patch).then<void>((_) {}).catchError(
-                (Object error, StackTrace stack) =>
-                    _reporter.report(error, stack, where: 'detail.flush'),
-              ),
-        );
-      }
-    }
+    if (!_discarded) _parkOrFlush();
     _title.dispose();
     _notes.dispose();
     _titleFocus.dispose();
     _notesFocus.dispose();
     _rootFocus.dispose();
     super.dispose();
+  }
+
+  /// Text that was typed is never lost to a pop. Nothing here reads widget
+  /// state: only fields captured while the panel was alive.
+  ///
+  /// * a pending conflict is NOT written (it would overwrite the newer
+  ///   version unseen): the text is parked and the person told;
+  /// * a task deleted elsewhere cannot take the text: parked, with Copy;
+  /// * otherwise the text is parked first, then written with the expected
+  ///   hlc; success un-parks it, any failure leaves it parked and says so.
+  void _parkOrFlush() {
+    final base = _baseline;
+    if (base == null) return;
+    final title = _titleDirty && _title.text.trim().isNotEmpty
+        ? _title.text.trim()
+        : null;
+    final notes = _notesDirty ? _notes.text : null;
+    if (title == null && notes == null) return;
+
+    if (_gone) {
+      _park(title, notes, DraftReason.taskDeleted);
+      _deletedToast(title, notes);
+      return;
+    }
+    if (_conflict != null) {
+      _park(title, notes, DraftReason.conflict);
+      _restoreToast(_l10n.taskdetailDraftConflictToast);
+      return;
+    }
+    final before = _drafts.of(_id);
+    final stored = _park(title, notes, DraftReason.saveFailed);
+    unawaited(_flushParked(title, notes, before, stored));
+  }
+
+  ParkedText? _park(String? title, String? notes, DraftReason reason) =>
+      _drafts.keep(
+        _id,
+        ParkedText(title: title, notes: notes, reason: reason),
+      );
+
+  Future<void> _flushParked(
+    String? title,
+    String? notes,
+    ParkedText? before,
+    ParkedText? stored,
+  ) async {
+    final patch = TaskPatch(
+      title: title != null ? PatchValue(title) : const PatchValue.absent(),
+      notes: notes != null
+          ? PatchValue(notes.isEmpty ? null : notes)
+          : const PatchValue.absent(),
+    );
+    try {
+      await _queue; // an in-flight save of ours settles first
+      final known = _knownHlc;
+      final result = await _repo.bulkUpdate(
+        {_id},
+        patch,
+        expectedHlcs: known == null ? null : {_id: known},
+      );
+      if (result.isComplete && result.updated.isNotEmpty) {
+        // Saved: un-park what this flush wrote, keep whatever was parked
+        // before it for another field.
+        _drafts.resolve(_id, stored, remaining: before?.without(title, notes));
+        return;
+      }
+      final gone =
+          result.failed.any((f) => f.reason == BulkFailureReason.notFound);
+      if (gone) {
+        _drafts.keep(
+          _id,
+          ParkedText(
+              title: title, notes: notes, reason: DraftReason.taskDeleted),
+        );
+        _deletedToast(title, notes);
+      } else {
+        _reporter.report(
+          StateError('detail flush refused: ${result.failed}'),
+          StackTrace.current,
+          where: 'detail.flush',
+        );
+        _restoreToast(_l10n.taskdetailDraftToast);
+      }
+    } on TaskChangedElsewhere {
+      _drafts.keep(
+        _id,
+        ParkedText(title: title, notes: notes, reason: DraftReason.conflict),
+      );
+      _restoreToast(_l10n.taskdetailDraftConflictToast);
+    } catch (error, stack) {
+      _reporter.report(error, stack, where: 'detail.flush');
+      _restoreToast(_l10n.taskdetailDraftToast);
+    }
+  }
+
+  /// A toast through the scope captured at start; tapping it reopens the task,
+  /// where the draft waits behind a Restore / Discard banner.
+  void _restoreToast(String message) {
+    final router = _router;
+    final id = _id;
+    _toast(
+      TfToastData(
+        message: message,
+        dismissLabel: _l10n.commonDismiss,
+        kind: TfToastKind.warning,
+        duration: const Duration(seconds: 12),
+        actionLabel: router == null ? null : _l10n.taskdetailDraftRestore,
+        onAction: router == null
+            ? null
+            : () => router.go(TaskDetailRoute(id).location),
+      ),
+    );
+  }
+
+  void _deletedToast(String? title, String? notes) {
+    final text =
+        [if (title != null) title, if (notes != null) notes].join('\n\n');
+    _toast(
+      TfToastData(
+        message: _l10n.taskdetailDraftDeletedToast,
+        dismissLabel: _l10n.commonDismiss,
+        kind: TfToastKind.warning,
+        duration: const Duration(seconds: 12),
+        actionLabel: _l10n.taskdetailDraftCopy,
+        onAction: () => unawaited(Clipboard.setData(ClipboardData(text: text))),
+      ),
+    );
+  }
+
+  void _toast(TfToastData data) {
+    try {
+      _toasts?.showToast(data);
+    } on Object {
+      // The whole app is going away with the panel: nothing left to tell.
+    }
   }
 
   // ─── Live row, changed elsewhere ───────────────────────────────────────
@@ -181,6 +386,9 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
       return;
     }
     if (row.hlc == base.hlc) return;
+    // A late emission of a version older than one already known.
+    final known = _knownHlc;
+    if (known != null && row.hlc.compareTo(known) < 0) return;
     if (_ownHlcs.contains(row.hlc)) {
       _adopt(row);
       return;
@@ -203,6 +411,8 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
     final keepTitle = _titleDirty;
     final keepNotes = _notesDirty;
     _baseline = row;
+    final known = _knownHlc;
+    if (known == null || row.hlc.compareTo(known) >= 0) _knownHlc = row.hlc;
     if (!keepTitle && _title.text != row.title) _title.text = row.title;
     final notes = row.notes ?? '';
     if (!keepNotes && _notes.text != notes) _notes.text = notes;
@@ -224,6 +434,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
     setState(() {
       _conflict = null;
       _baseline = row;
+      _knownHlc = row.hlc;
       // Only what was being edited is kept; the rest follows the new version.
       if (!_conflictTitle) _title.text = row.title;
       if (!_conflictNotes) _notes.text = row.notes ?? '';
@@ -240,6 +451,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
     setState(() {
       _conflict = null;
       _baseline = row;
+      _knownHlc = row.hlc;
       _title.text = row.title;
       _notes.text = row.notes ?? '';
       _notesState = NotesSave.saved;
@@ -249,21 +461,87 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
 
   // ─── Writes ────────────────────────────────────────────────────────────
 
-  /// Writes [patch] through the repository. Returns true when it was
-  /// applied; on failure the caller's [runWrite] reports and the UI, which
-  /// renders from the live row, shows the old value again.
-  Future<void> _writePatch(TaskPatch patch) async {
-    _inflight++;
-    try {
-      final result = await _repo.bulkUpdate({_id}, patch);
-      if (!result.isComplete || result.updated.isEmpty) {
-        throw StateError('detail write refused: ${result.failed}');
+  /// Runs [op] after every earlier own write has settled.
+  Future<T> _serial<T>(Future<T> Function() op) {
+    final done = Completer<void>();
+    final prev = _queue;
+    _queue = done.future;
+    return () async {
+      await prev;
+      try {
+        return await op();
+      } finally {
+        done.complete();
       }
-      final hlc = result.hlcs[_id];
-      if (hlc != null) _ownHlcs.add(hlc);
-    } finally {
-      _inflight--;
+    }();
+  }
+
+  /// Writes [patch] through the repository, guarded by the hlc this panel last
+  /// saw. Throws when it was not applied; the caller's [runWrite] reports and
+  /// the UI, which renders from the live row, shows the old value again.
+  ///
+  /// A task that moved meanwhile throws [TaskChangedElsewhere] after the
+  /// conflict (or the refresh) has been shown; nothing was written.
+  Future<void> _writePatch(TaskPatch patch) {
+    _inflight++;
+    return _serial(() async {
+      try {
+        final known = _knownHlc;
+        final result = await _repo.bulkUpdate(
+          {_id},
+          patch,
+          expectedHlcs: known == null ? null : {_id: known},
+        );
+        if (!result.isComplete || result.updated.isEmpty) {
+          throw StateError('detail write refused: ${result.failed}');
+        }
+        final hlc = result.hlcs[_id];
+        if (hlc != null) {
+          _ownHlcs.add(hlc);
+          _knownHlc = hlc;
+        }
+      } on TaskChangedElsewhere {
+        await _outsideChange();
+        rethrow;
+      } finally {
+        _inflight--;
+      }
+    });
+  }
+
+  /// A write found the task moved: look at the stored version now and show it
+  /// (the conflict banner when there is typed text, else a refresh).
+  Future<void> _outsideChange() async {
+    final row = await _repo.find(_id);
+    if (_disposed) return;
+    if (row == null) {
+      _taskGone();
+      return;
     }
+    _latest = row;
+    if (_titleDirty || _notesDirty) {
+      _conflictTitle = _titleDirty;
+      _conflictNotes = _notesDirty;
+      if (mounted) setState(() => _conflict = row);
+    } else {
+      _adopt(row);
+      if (mounted) setState(() => _changedNotice = true);
+    }
+  }
+
+  /// The task is gone (deleted elsewhere). Typed text cannot be saved: it is
+  /// parked, and the panel says so and offers Copy.
+  void _taskGone() {
+    if (_deleting || _baseline == null || _disposed) return;
+    _debounce?.cancel();
+    final title = _titleDirty && _title.text.trim().isNotEmpty
+        ? _title.text.trim()
+        : null;
+    final notes = _notesDirty ? _notes.text : null;
+    if (title != null || notes != null) {
+      _park(title, notes, DraftReason.taskDeleted);
+    }
+    if (mounted) setState(() => _gone = true);
   }
 
   Future<bool> _field(TaskPatch patch, {String where = 'detail.field'}) async {
@@ -280,7 +558,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
 
   Future<void> _commitTitle() async {
     final base = _baseline;
-    if (base == null || _conflict != null) return;
+    if (base == null || _conflict != null || _gone) return;
     final value = _title.text.trim();
     if (value.isEmpty) {
       _title.text = base.title; // a blank title is not a rename
@@ -313,6 +591,8 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
   Future<bool> _saveNotes() async {
     _debounce?.cancel();
     if (_disposed || _baseline == null) return true;
+    // Never write over what was not seen, nor into a deleted task.
+    if (_conflict != null || _gone) return false;
     final text = _notes.text;
     if (text == (_baseline!.notes ?? '') && _notesState != NotesSave.failed) {
       return true;
@@ -329,6 +609,11 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
       _afterWrite();
       if (_notesState == NotesSave.unsaved) _scheduleNotes();
       return true;
+    } on TaskChangedElsewhere {
+      // The conflict (or refresh) is already showing; the text stays.
+      if (!_disposed) setState(() => _notesState = NotesSave.unsaved);
+      _afterWrite();
+      return false;
     } catch (error, stack) {
       _reporter.report(error, stack, where: 'detail.notes');
       if (!_disposed) setState(() => _notesState = NotesSave.failed);
@@ -340,9 +625,17 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
   /// Saves pending text, then leaves. When the notes cannot be saved the
   /// person decides, instead of the text disappearing.
   Future<void> _close() async {
+    if (_gone) {
+      // The text is parked and was announced; nothing can be saved.
+      widget.onClose();
+      return;
+    }
     await _commitTitle();
-    if (_notesDirty || _notesState == NotesSave.failed) {
-      final ok = await _saveNotes();
+    if (_titleDirty ||
+        _notesDirty ||
+        _notesState == NotesSave.failed ||
+        _conflict != null) {
+      final ok = await _saveNotes() && !_titleDirty;
       if (!ok && mounted) {
         final l10n = context.l10n;
         final choice = await showTfUnsavedChangesDialog(
@@ -353,8 +646,9 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
           cancelLabel: l10n.commonUnsavedKeepEditing,
         );
         if (choice != TfUnsavedChoice.discard) return;
-        // Discard: the pending text must not be re-flushed by dispose.
-        _notes.text = _baseline?.notes ?? '';
+        // Discard: the pending text must not be parked or flushed by dispose.
+        _discarded = true;
+        _drafts.clear(_id);
       }
     }
     if (mounted) widget.onClose();
@@ -382,10 +676,13 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
   Future<void> _delete(TaskRow task) async {
     // Typed text is moot for a deleted task.
     _debounce?.cancel();
+    _deleting = true; // the row vanishing is ours, not "deleted elsewhere"
     final deleted = await _actions.delete({task.id});
-    if (deleted && mounted) {
-      _notes.text = _baseline?.notes ?? '';
-      widget.onClose();
+    if (deleted) {
+      _discarded = true; // never flush or park text for a task we deleted
+      if (mounted) widget.onClose();
+    } else {
+      _deleting = false;
     }
   }
 
@@ -434,7 +731,6 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final async = ref.watch(taskByIdProvider(_id));
     void toList() => widget.onClose();
     return PopScope(
@@ -452,14 +748,114 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
           onRetry: () => ref.invalidate(taskByIdProvider(_id)),
           onBack: toList,
           data: (context, task) => task == null
-              ? UnavailableRouteState(
-                  actionLabel: l10n.routeUnavailableGoToTasks,
-                  onAction: toList,
-                )
+              ? _unavailable(context, toList)
               : _body(context, task),
         ),
       ),
     );
+  }
+
+  /// No task: the calm unavailable state, and when text was being typed, the
+  /// message that it could not be saved with a way to keep it.
+  Widget _unavailable(BuildContext context, VoidCallback toList) {
+    final l10n = context.l10n;
+    final unavailable = UnavailableRouteState(
+      actionLabel: l10n.routeUnavailableGoToTasks,
+      onAction: toList,
+    );
+    final draft = _gone ? _drafts.of(_id) : null;
+    if (draft == null) return unavailable;
+    final text = [
+      if (draft.title != null) draft.title!,
+      if (draft.notes != null) draft.notes!,
+    ].join('\n\n');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(TfSpacing.s4),
+          child: TfBanner(
+            key: const ValueKey('detail-deleted-banner'),
+            kind: TfBannerKind.warning,
+            title: l10n.taskdetailDeletedTitle,
+            message: l10n.taskdetailDeletedMessage,
+            actionLabel: l10n.taskdetailDraftCopy,
+            onAction: () {
+              unawaited(Clipboard.setData(ClipboardData(text: text)));
+              _toasts?.showToast(
+                TfToastData(
+                  message: l10n.taskdetailDraftCopied,
+                  dismissLabel: l10n.commonDismiss,
+                ),
+              );
+            },
+          ),
+        ),
+        Expanded(child: unavailable),
+      ],
+    );
+  }
+
+  /// Offers the text an earlier visit could not save.
+  Widget _draftBanner(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: TfSpacing.s4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TfBanner(
+            key: const ValueKey('detail-draft-banner'),
+            kind: TfBannerKind.warning,
+            message: l10n.taskdetailDraftBanner,
+          ),
+          const SizedBox(height: TfSpacing.s3),
+          Wrap(
+            spacing: TfSpacing.s3,
+            runSpacing: TfSpacing.s3,
+            children: [
+              TfButton.primary(
+                key: const ValueKey('detail-draft-restore'),
+                label: l10n.taskdetailDraftRestore,
+                onPressed: _restoreDraft,
+              ),
+              TfButton.secondary(
+                key: const ValueKey('detail-draft-discard'),
+                label: l10n.taskdetailDraftDiscard,
+                onPressed: _discardDraft,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Puts the parked text back into the editors (as unsaved edits, saved by
+  /// the usual autosave). Notes already typed since are kept below it.
+  void _restoreDraft() {
+    final draft = _pendingDraft;
+    if (draft == null || _baseline == null) return;
+    _drafts.clear(_id);
+    setState(() {
+      _pendingDraft = null;
+      final title = draft.title;
+      if (title != null && !_titleDirty) _title.text = title;
+      final notes = draft.notes;
+      if (notes != null) {
+        final typed = _notes.text;
+        _notes.text =
+            _notesDirty && typed != notes ? '$notes\n\n$typed' : notes;
+      }
+      _notesState = _notesDirty ? NotesSave.unsaved : _notesState;
+    });
+    if (_notesDirty) _scheduleNotes();
+    if (_titleDirty) unawaited(_commitTitle());
+  }
+
+  void _discardDraft() {
+    _drafts.clear(_id);
+    setState(() => _pendingDraft = null);
   }
 
   Widget _body(BuildContext context, TaskRow task) {
@@ -487,6 +883,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (_pendingDraft != null) _draftBanner(context),
                 if (_conflict != null) _conflictBanner(context),
                 if (_changedNotice && _conflict == null)
                   Padding(
@@ -1025,21 +1422,32 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel> {
               header: true,
               child: Text(l10n.taskFormFieldNotes, style: text.titleSmall),
             ),
-            const Spacer(),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                label,
-                key: const ValueKey('detail-notes-state'),
-                style: text.bodySmall?.copyWith(color: color),
+            const SizedBox(width: TfSpacing.s3),
+            // The state and the retry button wrap instead of overflowing the
+            // narrow drawer (the failed state is the widest).
+            Expanded(
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: TfSpacing.s3,
+                children: [
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      label,
+                      key: const ValueKey('detail-notes-state'),
+                      style: text.bodySmall?.copyWith(color: color),
+                    ),
+                  ),
+                  if (_notesState == NotesSave.failed)
+                    TfButton.tertiary(
+                      key: const ValueKey('detail-notes-retry'),
+                      label: l10n.errorRetry,
+                      onPressed: () => unawaited(_saveNotes()),
+                    ),
+                ],
               ),
             ),
-            if (_notesState == NotesSave.failed)
-              TfButton.tertiary(
-                key: const ValueKey('detail-notes-retry'),
-                label: l10n.errorRetry,
-                onPressed: () => unawaited(_saveNotes()),
-              ),
           ],
         ),
         const SizedBox(height: TfSpacing.s3),

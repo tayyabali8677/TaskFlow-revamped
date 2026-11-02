@@ -1118,5 +1118,15 @@
   "taskdetailSubtaskMoveEdge": "It is already at the end of the list.",
   "taskdetailSubtaskDelete": "Delete subtask",
   "taskdetailSubtaskFailed": "The subtask change could not be saved.",
-  "taskdetailResize": "Resize task panel"
+  "taskdetailResize": "Resize task panel",
+  "taskdetailDraftToast": "Notes not saved, tap to restore",
+  "taskdetailDraftConflictToast": "The task changed elsewhere, so your text was not saved. Tap to restore.",
+  "taskdetailDraftDeletedToast": "The task was deleted, so your text could not be saved.",
+  "taskdetailDraftRestore": "Restore",
+  "taskdetailDraftDiscard": "Discard",
+  "taskdetailDraftCopy": "Copy text",
+  "taskdetailDraftCopied": "Copied",
+  "taskdetailDraftBanner": "You have unsaved text from earlier.",
+  "taskdetailDeletedTitle": "This task was deleted",
+  "taskdetailDeletedMessage": "Your text could not be saved because the task was deleted elsewhere. Copy it to keep it."
 }

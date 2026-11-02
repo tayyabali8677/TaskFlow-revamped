@@ -5632,6 +5632,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resize task panel'**
   String get taskdetailResize;
+
+  /// No description provided for @taskdetailDraftToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes not saved, tap to restore'**
+  String get taskdetailDraftToast;
+
+  /// No description provided for @taskdetailDraftConflictToast.
+  ///
+  /// In en, this message translates to:
+  /// **'The task changed elsewhere, so your text was not saved. Tap to restore.'**
+  String get taskdetailDraftConflictToast;
+
+  /// No description provided for @taskdetailDraftDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'The task was deleted, so your text could not be saved.'**
+  String get taskdetailDraftDeletedToast;
+
+  /// No description provided for @taskdetailDraftRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get taskdetailDraftRestore;
+
+  /// No description provided for @taskdetailDraftDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get taskdetailDraftDiscard;
+
+  /// No description provided for @taskdetailDraftCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get taskdetailDraftCopy;
+
+  /// No description provided for @taskdetailDraftCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get taskdetailDraftCopied;
+
+  /// No description provided for @taskdetailDraftBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved text from earlier.'**
+  String get taskdetailDraftBanner;
+
+  /// No description provided for @taskdetailDeletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was deleted'**
+  String get taskdetailDeletedTitle;
+
+  /// No description provided for @taskdetailDeletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your text could not be saved because the task was deleted elsewhere. Copy it to keep it.'**
+  String get taskdetailDeletedMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -4,11 +4,14 @@
 /// (the list renders from the live query) and says so.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/errors/error_reporter.dart';
 import '../../../core/feedback/write_failed.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
@@ -74,7 +77,7 @@ class _SubtasksSectionState extends ConsumerState<SubtasksSection> {
         },
       );
 
-  Future<void> _rename(SubtaskRow row, String title) => runWrite(
+  Future<bool> _rename(SubtaskRow row, String title) => runWrite(
         context,
         ref,
         where: 'detail.subtask.rename',
@@ -149,6 +152,8 @@ class _SubtasksSectionState extends ConsumerState<SubtasksSection> {
           _SubtaskTile(
             key: ValueKey('subtask-${rows[i].id}'),
             row: rows[i],
+            repo: _repo,
+            reporter: ref.read(errorReporterProvider),
             isFirst: i == 0,
             isLast: i == rows.length - 1,
             onToggle: () => _toggle(rows[i]),
@@ -216,6 +221,8 @@ class _SubtaskTile extends StatefulWidget {
   const _SubtaskTile({
     super.key,
     required this.row,
+    required this.repo,
+    required this.reporter,
     required this.isFirst,
     required this.isLast,
     required this.onToggle,
@@ -226,10 +233,16 @@ class _SubtaskTile extends StatefulWidget {
   });
 
   final SubtaskRow row;
+
+  /// Captured by the section: a rename still being typed when the tile goes
+  /// away (the panel closes, Escape, a destination switch) is written from
+  /// `dispose`, where no `ref` or context may be used.
+  final SubtaskRepository repo;
+  final ErrorReporter reporter;
   final bool isFirst;
   final bool isLast;
   final VoidCallback onToggle;
-  final ValueChanged<String> onRename;
+  final Future<bool> Function(String title) onRename;
   final VoidCallback onDelete;
   final VoidCallback onUp;
   final VoidCallback onDown;
@@ -243,12 +256,25 @@ class _SubtaskTileState extends State<_SubtaskTile> {
       TextEditingController(text: widget.row.title);
   final FocusNode _focus = FocusNode();
 
+  /// The last value sent for saving, so focus loss followed by dispose does
+  /// not write it twice.
+  String? _sent;
+  TfOverlayController? _toasts;
+  late AppLocalizations _l10n;
+
   @override
   void initState() {
     super.initState();
     _focus.addListener(() {
       if (!_focus.hasFocus) _commit();
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _toasts = TfOverlayScope.maybeOf(context);
+    _l10n = context.l10n;
   }
 
   @override
@@ -262,9 +288,39 @@ class _SubtaskTileState extends State<_SubtaskTile> {
 
   @override
   void dispose() {
+    // A rename that was typed but not committed is never lost to a pop.
+    final value = _text.text.trim();
+    if (value.isNotEmpty && value != widget.row.title && value != _sent) {
+      unawaited(
+          _writeOnDispose(widget.repo, widget.reporter, widget.row.id, value));
+    }
     _text.dispose();
     _focus.dispose();
     super.dispose();
+  }
+
+  Future<void> _writeOnDispose(
+    SubtaskRepository repo,
+    ErrorReporter reporter,
+    String id,
+    String value,
+  ) async {
+    try {
+      await repo.update(id, title: Value(value));
+    } catch (error, stack) {
+      reporter.report(error, stack, where: 'detail.subtask.rename.dispose');
+      try {
+        _toasts?.showToast(
+          TfToastData(
+            message: _l10n.taskdetailSubtaskFailed,
+            dismissLabel: _l10n.commonDismiss,
+            kind: TfToastKind.error,
+          ),
+        );
+      } on Object {
+        // The scope went away with the tile.
+      }
+    }
   }
 
   void _commit() {
@@ -273,7 +329,14 @@ class _SubtaskTileState extends State<_SubtaskTile> {
       _text.text = widget.row.title; // a blank title is not a rename
       return;
     }
-    if (value != widget.row.title) widget.onRename(value);
+    if (value != widget.row.title && value != _sent) {
+      _sent = value;
+      unawaited(
+        widget.onRename(value).then((ok) {
+          if (!ok && _sent == value) _sent = null; // a retry may send it again
+        }),
+      );
+    }
   }
 
   @override

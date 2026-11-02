@@ -285,6 +285,72 @@ void main() {
     }
   });
 
+  group('bulkUpdate expectedHlcs', () {
+    test('writes when the hlc still matches and returns the new stamp',
+        () async {
+      final a = await tasks.create(title: 'A');
+      final r = await tasks.bulkUpdate(
+        {a.id},
+        const TaskPatch(notes: PatchValue('n')),
+        expectedHlcs: {a.id: a.hlc},
+      );
+      expect(r.isComplete, isTrue);
+      expect((await tasks.find(a.id))!.notes, 'n');
+      expect((await tasks.find(a.id))!.hlc, r.hlcs[a.id]);
+    });
+
+    test('throws TaskChangedElsewhere and writes nothing on a mismatch',
+        () async {
+      final a = await tasks.create(title: 'A');
+      final b = await tasks.create(title: 'B');
+      final moved = await tasks.update(b.id, title: const Value('B2'));
+      await expectLater(
+        tasks.bulkUpdate(
+          {a.id, b.id},
+          const TaskPatch(notes: PatchValue('mine')),
+          expectedHlcs: {a.id: a.hlc, b.id: b.hlc},
+        ),
+        throwsA(
+          isA<TaskChangedElsewhere>()
+              .having((e) => e.id, 'id', b.id)
+              .having((e) => e.actualHlc, 'actual', moved.hlc),
+        ),
+      );
+      // The earlier id in the batch was rolled back too.
+      expect((await tasks.find(a.id))!.notes, isNull);
+      expect((await tasks.find(b.id))!.notes, isNull);
+      expect((await tasks.find(b.id))!.title, 'B2');
+    });
+
+    test('an edit racing in before the transaction is caught', () async {
+      final a = await tasks.create(title: 'A');
+      tasks.debugBeforeBulkUpdate = () async {
+        await tasks.update(a.id, notes: const Value('theirs'));
+      };
+      await expectLater(
+        tasks.bulkUpdate(
+          {a.id},
+          const TaskPatch(notes: PatchValue('mine')),
+          expectedHlcs: {a.id: a.hlc},
+        ),
+        throwsA(isA<TaskChangedElsewhere>()),
+      );
+      expect((await tasks.find(a.id))!.notes, 'theirs');
+    });
+
+    test('a deleted task is still reported as notFound', () async {
+      final a = await tasks.create(title: 'A');
+      await tasks.delete(a.id);
+      final r = await tasks.bulkUpdate(
+        {a.id},
+        const TaskPatch(notes: PatchValue('x')),
+        expectedHlcs: {a.id: a.hlc},
+      );
+      expect(r.updated, isEmpty);
+      expect(r.failed.single.reason, BulkFailureReason.notFound);
+    });
+  });
+
   group('tags in bulk', () {
     test('add and remove one tag across tasks, writing only differences',
         () async {
