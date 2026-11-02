@@ -399,3 +399,10 @@ the list afterwards. The restore itself uses bytes already read into memory.
 - **Pairing code.** The plan says a 6-word code. `PairingSecret` (tf_sync) is a 26-character code (128 bits), so the screen shows, copies and accepts that. There is no QR code (no camera plugin).
 - **Folder transport on Android.** Disabled with an explanation, as the P2 design says (scoped storage).
 - **tf_sync pubspec.** `test` was a regular dependency, which made `flutter pub get` fail in apps/taskflow; fixed upstream on the integration branch (test_api and matcher instead), merged here.
+
+## P3-T14 / P3-T18 deviations
+
+- **Foreground service plugin.** The plan's default (D6) is `flutter_foreground_task`. The P0 spike chose `flutter_local_notifications` for reminders, and that plugin (pinned at 22.3.3) already ships a foreground service with a chronometer and action buttons, so it is used: no second plugin, no Kotlin. Service type is `specialUse` (nothing standard fits a timer); Google Play needs a declaration for it before a store release.
+- **Notification buttons open the app.** Pause, Resume and End carry `showsUserInterface`, so the tap runs in the main isolate with the controller and database. A silent background action would need its own isolate and database access.
+- **Hardening scope.** The width matrix is 360 px at 2x text on both platforms, light and dark (not also 600, 1024 and 1440 for every screen), and the performance checks of P3-T18 (500 blocks, 3,000 tasks, `EXPLAIN QUERY PLAN`) were not added.
+- **Shared components changed for P3-T18 (tf_ui):** `TfTimeGrid` (header capped at 60% and scrollable, named Tab order), `TfKanbanBoard` (named column order), `TfToastHost` (the empty region is not a Tab stop). The P1 `focus_order_test.dart` was adapted: its walk now ends at the top bar's New button because Tab no longer gets trapped before it.
