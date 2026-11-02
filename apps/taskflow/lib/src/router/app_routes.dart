@@ -14,6 +14,7 @@
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
+/// | `/goals`           | [GoalsRoute]         | Habits       |
 /// | `/wellness`, `/wellness/{mood,sleep,gratitude,water,report}` | [WellnessRoute], [MoodRoute], [SleepRoute], [GratitudeRoute], [WaterStepsRoute], [WellbeingReportRoute] | Habits |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
@@ -50,6 +51,7 @@ const String energyZonesPath = '/plan/energy';
 const String habitsPath = '/habits';
 const String routinePath = '/routine';
 const String wellnessPath = '/wellness';
+const String goalsPath = '/goals';
 const String searchPath = '/search';
 
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
@@ -156,6 +158,15 @@ final class RoutineRoute extends AppRoute {
 
   @override
   String get location => routinePath;
+}
+
+/// Goals (S-29), reached from the Habits header (decision D-6: no sidebar
+/// item).
+final class GoalsRoute extends AppRoute {
+  const GoalsRoute();
+
+  @override
+  String get location => goalsPath;
 }
 
 /// The wellness hub (S-40).

@@ -12391,6 +12391,714 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: no data yet, left out of the total.'**
   String wbrFactorNoData(String name);
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get goalsAdd;
+
+  /// No description provided for @goalsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get goalsCancel;
+
+  /// No description provided for @goalsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get goalsRetry;
+
+  /// No description provided for @goalsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get goalsOptional;
+
+  /// No description provided for @goalsQuarterFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q1'**
+  String goalsQuarterFirst(int year);
+
+  /// No description provided for @goalsQuarterSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q2'**
+  String goalsQuarterSecond(int year);
+
+  /// No description provided for @goalsQuarterThird.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q3'**
+  String goalsQuarterThird(int year);
+
+  /// No description provided for @goalsQuarterFourth.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q4'**
+  String goalsQuarterFourth(int year);
+
+  /// No description provided for @goalsQuarterField.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get goalsQuarterField;
+
+  /// No description provided for @goalsPrevQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous quarter'**
+  String get goalsPrevQuarter;
+
+  /// No description provided for @goalsNextQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next quarter'**
+  String get goalsNextQuarter;
+
+  /// No description provided for @goalsThisQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'This quarter'**
+  String get goalsThisQuarter;
+
+  /// No description provided for @goalsLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals could not be loaded'**
+  String get goalsLoadErrorTitle;
+
+  /// No description provided for @goalsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goals are safe. Try again in a moment.'**
+  String get goalsLoadError;
+
+  /// No description provided for @goalsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals for {quarter} yet'**
+  String goalsEmptyTitle(String quarter);
+
+  /// No description provided for @goalsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal is something you want to reach this quarter. Give it two or three key results, which are numbers you can measure, such as books read or kilometres run. Its progress is the average of its key results, and you can link the tasks, habits and projects that serve it.'**
+  String get goalsEmptyBody;
+
+  /// No description provided for @goalsEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a goal'**
+  String get goalsEmptyAction;
+
+  /// No description provided for @goalsEmptyOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Other quarters have goals:'**
+  String get goalsEmptyOthers;
+
+  /// No description provided for @goalsGoToQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'{quarter} ({count})'**
+  String goalsGoToQuarter(String quarter, int count);
+
+  /// No description provided for @goalsCheckInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly check-in'**
+  String get goalsCheckInTitle;
+
+  /// No description provided for @goalsCheckInMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your key results so this quarter\'s progress stays honest.'**
+  String get goalsCheckInMessage;
+
+  /// No description provided for @goalsCheckInDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for this week'**
+  String get goalsCheckInDone;
+
+  /// No description provided for @goalsStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get goalsStatusActive;
+
+  /// No description provided for @goalsStatusAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get goalsStatusAchieved;
+
+  /// No description provided for @goalsStatusAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned'**
+  String get goalsStatusAbandoned;
+
+  /// No description provided for @goalsNoKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No key results yet, so there is no progress to show.'**
+  String get goalsNoKeyResults;
+
+  /// No description provided for @goalsNoKeyResultsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key result to measure this goal.'**
+  String get goalsNoKeyResultsHelp;
+
+  /// No description provided for @goalsProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress of {goal}'**
+  String goalsProgressLabel(String goal);
+
+  /// No description provided for @goalsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String goalsPercent(int percent);
+
+  /// No description provided for @goalsNothingLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing linked yet'**
+  String get goalsNothingLinked;
+
+  /// No description provided for @goalsNothingLinkedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task, habit or project that serves this goal.'**
+  String get goalsNothingLinkedHelp;
+
+  /// No description provided for @goalsListSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get goalsListSeparator;
+
+  /// No description provided for @goalsCountTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task} other{{count} tasks}}'**
+  String goalsCountTasks(int count);
+
+  /// No description provided for @goalsCountHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 habit} other{{count} habits}}'**
+  String goalsCountHabits(int count);
+
+  /// No description provided for @goalsCountProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 project} other{{count} projects}}'**
+  String goalsCountProjects(int count);
+
+  /// No description provided for @goalsShowKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1 key result} other{Show {count} key results}}'**
+  String goalsShowKeyResults(int count);
+
+  /// No description provided for @goalsHideKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide key results'**
+  String get goalsHideKeyResults;
+
+  /// No description provided for @goalsAddKeyResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key result'**
+  String get goalsAddKeyResult;
+
+  /// No description provided for @goalsKeyResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key results'**
+  String get goalsKeyResultsTitle;
+
+  /// No description provided for @goalsLinkedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked work'**
+  String get goalsLinkedTitle;
+
+  /// No description provided for @goalsOpenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {goal}'**
+  String goalsOpenLabel(String goal);
+
+  /// No description provided for @goalsMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {goal}'**
+  String goalsMenuLabel(String goal);
+
+  /// No description provided for @goalsMenuOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open details'**
+  String get goalsMenuOpen;
+
+  /// No description provided for @goalsMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get goalsMenuEdit;
+
+  /// No description provided for @goalsMenuAddKeyResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key result'**
+  String get goalsMenuAddKeyResult;
+
+  /// No description provided for @goalsMenuLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task, habit or project'**
+  String get goalsMenuLink;
+
+  /// No description provided for @goalsMenuAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark achieved'**
+  String get goalsMenuAchieved;
+
+  /// No description provided for @goalsMenuAbandon.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon'**
+  String get goalsMenuAbandon;
+
+  /// No description provided for @goalsMenuReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get goalsMenuReopen;
+
+  /// No description provided for @goalsMenuDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to the next quarter'**
+  String get goalsMenuDuplicate;
+
+  /// No description provided for @goalsMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get goalsMenuDelete;
+
+  /// No description provided for @goalsKrValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {target}'**
+  String goalsKrValue(num current, num target);
+
+  /// No description provided for @goalsKrValueUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {target} {unit}'**
+  String goalsKrValueUnit(num current, num target, String unit);
+
+  /// No description provided for @goalsKrEditValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {value}. Change the value.'**
+  String goalsKrEditValue(String title, String value);
+
+  /// No description provided for @goalsKrLessFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower {title}'**
+  String goalsKrLessFor(String title);
+
+  /// No description provided for @goalsKrMoreFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise {title}'**
+  String goalsKrMoreFor(String title);
+
+  /// No description provided for @goalsKrProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress of {title}'**
+  String goalsKrProgressLabel(String title);
+
+  /// No description provided for @goalsKrMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String goalsKrMenuLabel(String title);
+
+  /// No description provided for @goalsKrLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the value'**
+  String get goalsKrLess;
+
+  /// No description provided for @goalsKrMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the value'**
+  String get goalsKrMore;
+
+  /// No description provided for @goalsKrUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get goalsKrUpdate;
+
+  /// No description provided for @goalsKrTargetLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {target} {unit}'**
+  String goalsKrTargetLine(num target, String unit);
+
+  /// No description provided for @goalsFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get goalsFormTitleNew;
+
+  /// No description provided for @goalsFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get goalsFormTitleEdit;
+
+  /// No description provided for @goalsFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the goal form'**
+  String get goalsFormResize;
+
+  /// No description provided for @goalsFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create goal'**
+  String get goalsFormCreate;
+
+  /// No description provided for @goalsFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get goalsFormSave;
+
+  /// No description provided for @goalsFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get goalsFieldTitle;
+
+  /// No description provided for @goalsFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get goalsFieldDescription;
+
+  /// No description provided for @goalsDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this goal matters'**
+  String get goalsDescriptionHint;
+
+  /// No description provided for @goalsFieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get goalsFieldIcon;
+
+  /// No description provided for @goalsFieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get goalsFieldColour;
+
+  /// No description provided for @goalsErrorTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the goal a title.'**
+  String get goalsErrorTitleRequired;
+
+  /// No description provided for @goalsErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String goalsErrorTooLong(int max);
+
+  /// No description provided for @goalsErrorNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, 0 or more.'**
+  String get goalsErrorNumber;
+
+  /// No description provided for @goalsErrorTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a target above 0.'**
+  String get goalsErrorTarget;
+
+  /// No description provided for @goalsKrFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New key result'**
+  String get goalsKrFormTitleNew;
+
+  /// No description provided for @goalsKrFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit key result'**
+  String get goalsKrFormTitleEdit;
+
+  /// No description provided for @goalsKrFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the key result sheet'**
+  String get goalsKrFormResize;
+
+  /// No description provided for @goalsKrAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add key result'**
+  String get goalsKrAdd;
+
+  /// No description provided for @goalsKrFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key result'**
+  String get goalsKrFieldTitle;
+
+  /// No description provided for @goalsKrTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, books finished'**
+  String get goalsKrTitleHint;
+
+  /// No description provided for @goalsKrFieldCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get goalsKrFieldCurrent;
+
+  /// No description provided for @goalsKrFieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target value'**
+  String get goalsKrFieldTarget;
+
+  /// No description provided for @goalsKrFieldUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get goalsKrFieldUnit;
+
+  /// No description provided for @goalsKrUnitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, books'**
+  String get goalsKrUnitHint;
+
+  /// No description provided for @goalsLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to this goal'**
+  String get goalsLinkTitle;
+
+  /// No description provided for @goalsLinkResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the link sheet'**
+  String get goalsLinkResize;
+
+  /// No description provided for @goalsLinkType.
+  ///
+  /// In en, this message translates to:
+  /// **'What to link'**
+  String get goalsLinkType;
+
+  /// No description provided for @goalsLinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get goalsLinkTask;
+
+  /// No description provided for @goalsLinkHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit'**
+  String get goalsLinkHabit;
+
+  /// No description provided for @goalsLinkProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get goalsLinkProject;
+
+  /// No description provided for @goalsLinkSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get goalsLinkSearch;
+
+  /// No description provided for @goalsLinkSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get goalsLinkSearchClear;
+
+  /// No description provided for @goalsLinkTypeToSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Type part of a task\'s title to find it.'**
+  String get goalsLinkTypeToSearch;
+
+  /// No description provided for @goalsLinkNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to link here. Everything that matches is already linked.'**
+  String get goalsLinkNone;
+
+  /// No description provided for @goalsLinkErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be loaded'**
+  String get goalsLinkErrorTitle;
+
+  /// No description provided for @goalsLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get goalsLinkError;
+
+  /// No description provided for @goalsLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {name}'**
+  String goalsLinkAction(String name);
+
+  /// No description provided for @goalsUnlinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {name}'**
+  String goalsUnlinkAction(String name);
+
+  /// No description provided for @goalsLinkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (done)'**
+  String goalsLinkDone(String name);
+
+  /// No description provided for @goalsDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get goalsDetailTitle;
+
+  /// No description provided for @goalsDetailResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the goal panel'**
+  String get goalsDetailResize;
+
+  /// No description provided for @goalsDetailErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal could not be loaded'**
+  String get goalsDetailErrorTitle;
+
+  /// No description provided for @goalsDetailGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal no longer exists.'**
+  String get goalsDetailGone;
+
+  /// No description provided for @goalsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {goal}?'**
+  String goalsDeleteTitle(String goal);
+
+  /// No description provided for @goalsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal and what belongs to it are removed. You can undo this right after.'**
+  String get goalsDeleteMessage;
+
+  /// No description provided for @goalsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get goalsDeleteConfirm;
+
+  /// No description provided for @goalsDeleteKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Key results'**
+  String get goalsDeleteKeyResults;
+
+  /// No description provided for @goalsDeleteLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get goalsDeleteLinks;
+
+  /// No description provided for @goalsToastAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} marked achieved'**
+  String goalsToastAchieved(String goal);
+
+  /// No description provided for @goalsToastAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} abandoned'**
+  String goalsToastAbandoned(String goal);
+
+  /// No description provided for @goalsToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} reopened'**
+  String goalsToastReopened(String goal);
+
+  /// No description provided for @goalsToastDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} copied to {quarter}'**
+  String goalsToastDuplicated(String goal, String quarter);
+
+  /// No description provided for @goalsToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} deleted'**
+  String goalsToastDeleted(String goal);
+
+  /// No description provided for @goalsToastKeyResultDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} deleted'**
+  String goalsToastKeyResultDeleted(String title);
+
+  /// No description provided for @goalsToastUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlinked'**
+  String goalsToastUnlinked(String name);
 }
 
 class _AppLocalizationsDelegate

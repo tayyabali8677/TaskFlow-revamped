@@ -746,6 +746,44 @@ void main() {
       }
     }
 
+    testWidgets('the goals and gratitude sheets open on a phone',
+        (tester) async {
+      final h = await _open(
+        tester,
+        platform: TfPlatformKind.android,
+        size: const Size(360, 2800),
+        textScale: 2,
+      );
+      await _tapText(tester, 'Daily goals');
+      expect(find.text('Water, glasses a day'), findsOneWidget);
+      await tester.enterText(
+        find
+            .descendant(
+              of: find.byType(GoalsSheet),
+              matching: find.byType(EditableText),
+            )
+            .first,
+        '9',
+      );
+      await tester.pump();
+      await _tapText(tester, 'Save goals');
+      expect(find.text('0 of 9 glasses'), findsOneWidget);
+      await _tapText(tester, "Write today's gratitude");
+      final lines = find.descendant(
+        of: find.byType(GratitudeLines),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(lines.first, 'Phone sheet');
+      await tester.pump();
+      await _tapText(tester, 'Save lines');
+      await h.settle();
+      expect(
+        (await h.write(() => _grat(h).forDate(testToday))).single.body,
+        'Phone sheet',
+      );
+      await _unmount(tester);
+    });
+
     testWidgets('touch level tiles keep 48 px targets', (tester) async {
       await _open(
         tester,

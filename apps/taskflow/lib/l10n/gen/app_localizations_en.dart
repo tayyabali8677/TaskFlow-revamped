@@ -7983,4 +7983,475 @@ class AppLocalizationsEn extends AppLocalizations {
   String wbrFactorNoData(String name) {
     return '$name: no data yet, left out of the total.';
   }
+
+  @override
+  String get goalsTitle => 'Goals';
+
+  @override
+  String get goalsAdd => 'Add goal';
+
+  @override
+  String get goalsCancel => 'Cancel';
+
+  @override
+  String get goalsRetry => 'Try again';
+
+  @override
+  String get goalsOptional => 'Optional';
+
+  @override
+  String goalsQuarterFirst(int year) {
+    return '$year Q1';
+  }
+
+  @override
+  String goalsQuarterSecond(int year) {
+    return '$year Q2';
+  }
+
+  @override
+  String goalsQuarterThird(int year) {
+    return '$year Q3';
+  }
+
+  @override
+  String goalsQuarterFourth(int year) {
+    return '$year Q4';
+  }
+
+  @override
+  String get goalsQuarterField => 'Quarter';
+
+  @override
+  String get goalsPrevQuarter => 'Previous quarter';
+
+  @override
+  String get goalsNextQuarter => 'Next quarter';
+
+  @override
+  String get goalsThisQuarter => 'This quarter';
+
+  @override
+  String get goalsLoadErrorTitle => 'Goals could not be loaded';
+
+  @override
+  String get goalsLoadError => 'Your goals are safe. Try again in a moment.';
+
+  @override
+  String goalsEmptyTitle(String quarter) {
+    return 'No goals for $quarter yet';
+  }
+
+  @override
+  String get goalsEmptyBody =>
+      'A goal is something you want to reach this quarter. Give it two or three key results, which are numbers you can measure, such as books read or kilometres run. Its progress is the average of its key results, and you can link the tasks, habits and projects that serve it.';
+
+  @override
+  String get goalsEmptyAction => 'Add a goal';
+
+  @override
+  String get goalsEmptyOthers => 'Other quarters have goals:';
+
+  @override
+  String goalsGoToQuarter(String quarter, int count) {
+    return '$quarter ($count)';
+  }
+
+  @override
+  String get goalsCheckInTitle => 'Weekly check-in';
+
+  @override
+  String get goalsCheckInMessage =>
+      'Update your key results so this quarter\'s progress stays honest.';
+
+  @override
+  String get goalsCheckInDone => 'Done for this week';
+
+  @override
+  String get goalsStatusActive => 'Active';
+
+  @override
+  String get goalsStatusAchieved => 'Achieved';
+
+  @override
+  String get goalsStatusAbandoned => 'Abandoned';
+
+  @override
+  String get goalsNoKeyResults =>
+      'No key results yet, so there is no progress to show.';
+
+  @override
+  String get goalsNoKeyResultsHelp => 'Add a key result to measure this goal.';
+
+  @override
+  String goalsProgressLabel(String goal) {
+    return 'Progress of $goal';
+  }
+
+  @override
+  String goalsPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get goalsNothingLinked => 'Nothing linked yet';
+
+  @override
+  String get goalsNothingLinkedHelp =>
+      'Link a task, habit or project that serves this goal.';
+
+  @override
+  String get goalsListSeparator => ', ';
+
+  @override
+  String goalsCountTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalsCountHabits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habits',
+      one: '1 habit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalsCountProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '1 project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalsShowKeyResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count key results',
+      one: 'Show 1 key result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalsHideKeyResults => 'Hide key results';
+
+  @override
+  String get goalsAddKeyResult => 'Add a key result';
+
+  @override
+  String get goalsKeyResultsTitle => 'Key results';
+
+  @override
+  String get goalsLinkedTitle => 'Linked work';
+
+  @override
+  String goalsOpenLabel(String goal) {
+    return 'Open $goal';
+  }
+
+  @override
+  String goalsMenuLabel(String goal) {
+    return 'Actions for $goal';
+  }
+
+  @override
+  String get goalsMenuOpen => 'Open details';
+
+  @override
+  String get goalsMenuEdit => 'Edit';
+
+  @override
+  String get goalsMenuAddKeyResult => 'Add a key result';
+
+  @override
+  String get goalsMenuLink => 'Link a task, habit or project';
+
+  @override
+  String get goalsMenuAchieved => 'Mark achieved';
+
+  @override
+  String get goalsMenuAbandon => 'Abandon';
+
+  @override
+  String get goalsMenuReopen => 'Reopen';
+
+  @override
+  String get goalsMenuDuplicate => 'Copy to the next quarter';
+
+  @override
+  String get goalsMenuDelete => 'Delete';
+
+  @override
+  String goalsKrValue(num current, num target) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$currentString of $targetString';
+  }
+
+  @override
+  String goalsKrValueUnit(num current, num target, String unit) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$currentString of $targetString $unit';
+  }
+
+  @override
+  String goalsKrEditValue(String title, String value) {
+    return '$title: $value. Change the value.';
+  }
+
+  @override
+  String goalsKrLessFor(String title) {
+    return 'Lower $title';
+  }
+
+  @override
+  String goalsKrMoreFor(String title) {
+    return 'Raise $title';
+  }
+
+  @override
+  String goalsKrProgressLabel(String title) {
+    return 'Progress of $title';
+  }
+
+  @override
+  String goalsKrMenuLabel(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get goalsKrLess => 'Lower the value';
+
+  @override
+  String get goalsKrMore => 'Raise the value';
+
+  @override
+  String get goalsKrUpdate => 'Update value';
+
+  @override
+  String goalsKrTargetLine(num target, String unit) {
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return 'Target: $targetString $unit';
+  }
+
+  @override
+  String get goalsFormTitleNew => 'New goal';
+
+  @override
+  String get goalsFormTitleEdit => 'Edit goal';
+
+  @override
+  String get goalsFormResize => 'Resize the goal form';
+
+  @override
+  String get goalsFormCreate => 'Create goal';
+
+  @override
+  String get goalsFormSave => 'Save';
+
+  @override
+  String get goalsFieldTitle => 'Goal';
+
+  @override
+  String get goalsFieldDescription => 'Description';
+
+  @override
+  String get goalsDescriptionHint => 'Why this goal matters';
+
+  @override
+  String get goalsFieldIcon => 'Icon';
+
+  @override
+  String get goalsFieldColour => 'Colour';
+
+  @override
+  String get goalsErrorTitleRequired => 'Give the goal a title.';
+
+  @override
+  String goalsErrorTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get goalsErrorNumber => 'Enter a number, 0 or more.';
+
+  @override
+  String get goalsErrorTarget => 'Enter a target above 0.';
+
+  @override
+  String get goalsKrFormTitleNew => 'New key result';
+
+  @override
+  String get goalsKrFormTitleEdit => 'Edit key result';
+
+  @override
+  String get goalsKrFormResize => 'Resize the key result sheet';
+
+  @override
+  String get goalsKrAdd => 'Add key result';
+
+  @override
+  String get goalsKrFieldTitle => 'Key result';
+
+  @override
+  String get goalsKrTitleHint => 'For example, books finished';
+
+  @override
+  String get goalsKrFieldCurrent => 'Current value';
+
+  @override
+  String get goalsKrFieldTarget => 'Target value';
+
+  @override
+  String get goalsKrFieldUnit => 'Unit';
+
+  @override
+  String get goalsKrUnitHint => 'For example, books';
+
+  @override
+  String get goalsLinkTitle => 'Link to this goal';
+
+  @override
+  String get goalsLinkResize => 'Resize the link sheet';
+
+  @override
+  String get goalsLinkType => 'What to link';
+
+  @override
+  String get goalsLinkTask => 'Task';
+
+  @override
+  String get goalsLinkHabit => 'Habit';
+
+  @override
+  String get goalsLinkProject => 'Project';
+
+  @override
+  String get goalsLinkSearch => 'Search by name';
+
+  @override
+  String get goalsLinkSearchClear => 'Clear the search';
+
+  @override
+  String get goalsLinkTypeToSearch =>
+      'Type part of a task\'s title to find it.';
+
+  @override
+  String get goalsLinkNone =>
+      'Nothing to link here. Everything that matches is already linked.';
+
+  @override
+  String get goalsLinkErrorTitle => 'The list could not be loaded';
+
+  @override
+  String get goalsLinkError => 'Try again in a moment.';
+
+  @override
+  String goalsLinkAction(String name) {
+    return 'Link $name';
+  }
+
+  @override
+  String goalsUnlinkAction(String name) {
+    return 'Unlink $name';
+  }
+
+  @override
+  String goalsLinkDone(String name) {
+    return '$name (done)';
+  }
+
+  @override
+  String get goalsDetailTitle => 'Goal';
+
+  @override
+  String get goalsDetailResize => 'Resize the goal panel';
+
+  @override
+  String get goalsDetailErrorTitle => 'The goal could not be loaded';
+
+  @override
+  String get goalsDetailGone => 'This goal no longer exists.';
+
+  @override
+  String goalsDeleteTitle(String goal) {
+    return 'Delete $goal?';
+  }
+
+  @override
+  String get goalsDeleteMessage =>
+      'The goal and what belongs to it are removed. You can undo this right after.';
+
+  @override
+  String get goalsDeleteConfirm => 'Delete goal';
+
+  @override
+  String get goalsDeleteKeyResults => 'Key results';
+
+  @override
+  String get goalsDeleteLinks => 'Links';
+
+  @override
+  String goalsToastAchieved(String goal) {
+    return '$goal marked achieved';
+  }
+
+  @override
+  String goalsToastAbandoned(String goal) {
+    return '$goal abandoned';
+  }
+
+  @override
+  String goalsToastReopened(String goal) {
+    return '$goal reopened';
+  }
+
+  @override
+  String goalsToastDuplicated(String goal, String quarter) {
+    return '$goal copied to $quarter';
+  }
+
+  @override
+  String goalsToastDeleted(String goal) {
+    return '$goal deleted';
+  }
+
+  @override
+  String goalsToastKeyResultDeleted(String title) {
+    return '$title deleted';
+  }
+
+  @override
+  String goalsToastUnlinked(String name) {
+    return '$name unlinked';
+  }
 }

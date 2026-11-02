@@ -10,6 +10,7 @@ import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_screen.dart';
+import '../features/goals/goals_screen.dart';
 import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
@@ -174,6 +175,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: routinePath,
             name: 'routine',
             builder: (context, state) => const RoutineScreen(),
+          ),
+          GoRoute(
+            path: goalsPath,
+            name: 'goals',
+            builder: (context, state) => const GoalsScreen(),
           ),
           GoRoute(
             path: wellnessPath,

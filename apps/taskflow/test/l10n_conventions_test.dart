@@ -79,6 +79,7 @@ const _prefixes = <String>{
   'grat', // Gratitude journal S-43 (P4-T10)
   'hydr', // Water and steps S-44 (P4-T10)
   'wbr', // Weekly wellbeing report S-45 and burnout card (P4-T10)
+  'goals', // Goals S-29 (P4-T12)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

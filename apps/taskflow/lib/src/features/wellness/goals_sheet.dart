@@ -42,7 +42,7 @@ Future<bool?> openGoalsSheet(BuildContext context) {
     title: l10n.wellGoalsTitle,
     closeLabel: l10n.commonClose,
     resizeLabel: l10n.wellGoalsResize,
-    compact: TfPanelCompact.bottomSheet,
+    compact: TfPanelCompact.fullRoute,
     builder: (ctx) => const GoalsSheet(),
   );
 }

@@ -79,6 +79,7 @@ void main() {
       expect(const AreasRoute().location, '/areas');
       expect(const HabitsRoute().location, '/habits');
       expect(const RoutineRoute().location, '/routine');
+      expect(const GoalsRoute().location, '/goals');
       expect(const WellnessRoute().location, '/wellness');
       expect(const MoodRoute().location, '/wellness/mood');
       expect(const SleepRoute().location, '/wellness/sleep');

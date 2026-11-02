@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/core/routes/unavailable_route_state.dart';
 import 'package:taskflow/src/features/areas/areas_screen.dart';
+import 'package:taskflow/src/features/goals/goals_screen.dart';
 import 'package:taskflow/src/features/inbox/inbox_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:taskflow/src/features/search/search_screen.dart';
@@ -136,6 +137,7 @@ void main() {
         () => find.byKey(const ValueKey('recurrence')),
         TfDestination.tasks
       ),
+      '/goals': (() => find.byType(GoalsScreen), TfDestination.habits),
       '/wellness': (() => find.byType(WellnessHubScreen), TfDestination.habits),
       '/wellness/mood': (() => find.byType(MoodScreen), TfDestination.habits),
       '/wellness/sleep': (() => find.byType(SleepScreen), TfDestination.habits),

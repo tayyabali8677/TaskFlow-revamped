@@ -5,6 +5,7 @@
 /// receive the repositories, never the database.
 library;
 
+import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 
@@ -83,4 +84,40 @@ final milestoneRepositoryProvider = Provider<MilestoneRepository>(
     _sync(ref),
     ref.watch(tombstoneServiceProvider),
   ),
+);
+
+/// Emits whenever a goal, a key result or a goal link changes (also when sync
+/// writes one). The goals board recomputes from it: a key result edit changes
+/// a goal's progress without touching the goals table.
+final goalChangesProvider = Provider<Stream<void>>(
+  (ref) {
+    final db = _db(ref);
+    return db
+        .tableUpdates(
+          TableUpdateQuery.onAllTables([
+            db.goals,
+            db.keyResults,
+            db.goalLinks,
+            // A linked task, habit or project renamed or deleted changes a
+            // card's names and counts.
+            db.tasks,
+            db.habits,
+            db.projects,
+          ]),
+        )
+        .map((_) {});
+  },
+);
+
+/// Emits whenever a milestone or a task changes: a milestone's completeness
+/// comes from its linked tasks.
+final milestoneChangesProvider = Provider<Stream<void>>(
+  (ref) {
+    final db = _db(ref);
+    return db
+        .tableUpdates(
+          TableUpdateQuery.onAllTables([db.milestones, db.tasks, db.projects]),
+        )
+        .map((_) {});
+  },
 );
