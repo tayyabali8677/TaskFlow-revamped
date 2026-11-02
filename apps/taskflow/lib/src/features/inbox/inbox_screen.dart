@@ -119,6 +119,15 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     return [for (final k in keyed) k.$1];
   }
 
+  /// The row after [id] in display order (else the one before), or null.
+  String? _neighbour(String id) {
+    final ordered = _ordered(_rows);
+    final i = ordered.indexWhere((r) => r.id == id);
+    if (i < 0) return null;
+    final j = i + 1 < ordered.length ? i + 1 : i - 1;
+    return j < 0 ? null : ordered[j].id;
+  }
+
   Set<String> _targets(TaskRow row, SelectionController selection) {
     if (!selection.isActive || !selection.contains(row.id)) return {row.id};
     final listed = {for (final r in _rows) r.id};
@@ -466,12 +475,21 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     return ValueListenableBuilder<String?>(
       valueListenable: _active,
       builder: (context, activeId, _) {
-        // The task being sorted, or the first one while none is chosen.
+        // The task being sorted. Once a task is showing it STAYS the target:
+        // a new capture, a re-sort or the task leaving the list must never
+        // silently swap another task under the buttons. While none is chosen
+        // the first is shown and pinned (after this frame).
         TaskRow? current;
         for (final r in ordered) {
           if (r.id == activeId) current = r;
         }
-        current ??= ordered.isEmpty ? null : ordered.first;
+        if (activeId == null && ordered.isNotEmpty) {
+          current = ordered.first;
+          final pin = current.id;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _active.value == null) _active.value = pin;
+          });
+        }
         return Container(
           key: const ValueKey('triage-pane'),
           width: _panelWidth,
@@ -497,6 +515,8 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                     task: current,
                     triage: _triage,
                     showKeys: true,
+                    // Sorted away by this panel: move on to the neighbour.
+                    onDone: () => _active.value = _neighbour(current!.id),
                   ),
                 ),
         );
