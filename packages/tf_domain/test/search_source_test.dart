@@ -41,4 +41,12 @@ void main() {
         hit == const SearchResult(kind: SearchKind.tag, id: '1', title: 'milk'),
         isFalse);
   });
+
+  test('a completed task is not equal to an open one', () {
+    const open = SearchResult(kind: SearchKind.task, id: '1', title: 'a');
+    const done = SearchResult(
+        kind: SearchKind.task, id: '1', title: 'a', completed: true);
+    expect(open == done, isFalse);
+    expect(open.completed, isFalse);
+  });
 }

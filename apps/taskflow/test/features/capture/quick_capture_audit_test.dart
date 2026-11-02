@@ -223,9 +223,9 @@ void main() {
       await _openApp(tester);
       await _title(tester, 'Typing');
       await _chord(tester, LogicalKeyboardKey.keyK);
-      expect(find.text('Search and commands'), findsOneWidget);
+      expect(find.byKey(const ValueKey('palette-input')), findsOneWidget);
       await pressEscape(tester);
-      expect(find.text('Search and commands'), findsNothing);
+      expect(find.byKey(const ValueKey('palette-input')), findsNothing);
       expect(find.byKey(const ValueKey('capture-title')), findsOneWidget);
       expect(find.text('Typing'), findsOneWidget);
     });

@@ -58,6 +58,7 @@ const _prefixes = <String>{
   'rrule', // recurrence rule form and rule list (P1-T18)
   'occ', // occurrences of repeating tasks in lists (P1-T19)
   'rstop', // stop repeating, keep the task; host notice and Open task
+  'palette', // command palette and search (P1-T22)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

@@ -16,6 +16,7 @@ import '../features/notes/notes_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
+import '../features/search/search_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/settings/spikes/notification_spike_screen.dart';
@@ -153,6 +154,12 @@ GoRouter buildAppRouter({
       GoRoute(
         path: '/',
         redirect: (context, state) => destinationPath(TfDestination.today),
+      ),
+      GoRoute(
+        path: searchPath,
+        name: 'search',
+        builder: (context, state) =>
+            SearchScreen(initialQuery: SearchRoute.fromState(state).query),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

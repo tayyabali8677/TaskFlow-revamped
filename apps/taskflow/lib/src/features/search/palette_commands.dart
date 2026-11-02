@@ -1,0 +1,146 @@
+/// The commands the palette can run (S-83): actions and "go to" shortcuts.
+///
+/// A command is data plus a [PaletteCommand.run] closure. Titles are already
+/// localised when a list is built, so the palette never needs a second lookup.
+/// Commands run after the palette has closed, from the context that opened it.
+///
+/// Extension point: a later phase adds its commands (Start focus, Add
+/// transaction, ...) by appending a builder to [defaultPaletteCommandBuilders].
+/// Those two are deliberately not registered yet: a command that cannot do its
+/// job is worse than a missing one.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tf_ui/tf_ui.dart';
+
+import '../../core/shortcuts/capture_entry.dart';
+import '../../core/theme/theme_mode_controller.dart';
+import '../../l10n/l10n.dart';
+import '../../router/app_router.dart';
+
+/// What a command gets when it runs: a live context (the one that opened the
+/// palette, or the root navigator's) and the provider container.
+final class PaletteRun {
+  const PaletteRun(this.context, this.container);
+
+  final BuildContext context;
+  final ProviderContainer container;
+}
+
+final class PaletteCommand {
+  const PaletteCommand({
+    required this.id,
+    required this.title,
+    required this.run,
+    required this.icon,
+    this.subtitle,
+    this.keywords = const [],
+  });
+
+  /// Stable id, also the id of the [SearchResult] the palette shows for it.
+  final String id;
+  final String title;
+  final String? subtitle;
+
+  /// Extra words that find the command (lower case or not: matching folds).
+  final List<String> keywords;
+  final IconData icon;
+  final Future<void> Function(PaletteRun run) run;
+}
+
+/// A function that makes a list of commands once localisations exist.
+typedef PaletteCommandBuilder = List<PaletteCommand> Function(
+  AppLocalizations l10n,
+);
+
+/// Command ids that the tests and the suggestion list refer to.
+abstract final class PaletteCommandIds {
+  static const createTask = 'create-task';
+  static const goToday = 'go-today';
+  static const goInbox = 'go-inbox';
+  static const goTasks = 'go-tasks';
+  static const goCalendar = 'go-calendar';
+  static const goProjects = 'go-projects';
+  static const goSettings = 'go-settings';
+  static const toggleTheme = 'toggle-theme';
+  static const exportData = 'export-data';
+}
+
+PaletteCommand _go(
+  String id,
+  String title,
+  TfDestination destination,
+  AppLocalizations l10n,
+) =>
+    PaletteCommand(
+      id: id,
+      title: title,
+      subtitle: l10n.paletteCmdNavigation,
+      icon: TfIcons.destination[destination]!,
+      keywords: [destination.name],
+      run: (run) async => run.context.go(destinationPath(destination)),
+    );
+
+/// The commands of phase 1.
+List<PaletteCommand> phase1PaletteCommands(AppLocalizations l10n) => [
+      PaletteCommand(
+        id: PaletteCommandIds.createTask,
+        title: l10n.paletteCmdCreateTask,
+        subtitle: l10n.paletteCmdCreateTaskHint,
+        icon: TfIcons.add,
+        keywords: const ['new', 'add', 'task'],
+        run: (run) => openQuickCapture(run.context, run.container),
+      ),
+      _go(PaletteCommandIds.goToday, l10n.paletteCmdGoToday,
+          TfDestination.today, l10n),
+      _go(PaletteCommandIds.goInbox, l10n.paletteCmdGoInbox,
+          TfDestination.inbox, l10n),
+      _go(PaletteCommandIds.goTasks, l10n.paletteCmdGoTasks,
+          TfDestination.tasks, l10n),
+      _go(PaletteCommandIds.goCalendar, l10n.paletteCmdGoCalendar,
+          TfDestination.calendar, l10n),
+      _go(PaletteCommandIds.goProjects, l10n.paletteCmdGoProjects,
+          TfDestination.projects, l10n),
+      _go(PaletteCommandIds.goSettings, l10n.paletteCmdGoSettings,
+          TfDestination.settings, l10n),
+      PaletteCommand(
+        id: PaletteCommandIds.toggleTheme,
+        title: l10n.paletteCmdToggleTheme,
+        subtitle: l10n.paletteCmdToggleThemeHint,
+        icon: Icons.contrast,
+        keywords: const ['dark', 'light', 'appearance', 'mode'],
+        run: (run) async => run.container
+            .read(themeModeProvider.notifier)
+            .toggleFrom(Theme.of(run.context).brightness),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.exportData,
+        title: l10n.paletteCmdExport,
+        subtitle: l10n.paletteCmdExportHint,
+        icon: TfIcons.destination[TfDestination.settings]!,
+        keywords: const ['backup', 'download', 'save'],
+        run: (run) async => run.context.go(
+          '${destinationPath(TfDestination.settings)}/$dataBackupPath',
+        ),
+      ),
+    ];
+
+/// Builders of every registered command list. Append to extend.
+final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
+  phase1PaletteCommands,
+];
+
+final paletteCommandBuildersProvider = Provider<List<PaletteCommandBuilder>>(
+  (ref) => defaultPaletteCommandBuilders,
+);
+
+/// The ids shown as suggestions when the query is empty, in order.
+const List<String> suggestedCommandIds = [
+  PaletteCommandIds.createTask,
+  PaletteCommandIds.goToday,
+  PaletteCommandIds.goInbox,
+  PaletteCommandIds.goTasks,
+  PaletteCommandIds.toggleTheme,
+];

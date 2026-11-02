@@ -64,6 +64,17 @@ void main() {
       expect(const AreasRoute().location, '/areas');
     });
 
+    test('search carries the query, encoded, and omits a blank one', () {
+      expect(const SearchRoute().location, '/search');
+      expect(const SearchRoute('  ').location, '/search');
+      expect(const SearchRoute('a b&c').location, '/search?q=a+b%26c');
+      expect(
+        Uri.parse(const SearchRoute('caf\u00e9 #1').location)
+            .queryParameters['q'],
+        'caf\u00e9 #1',
+      );
+    });
+
     test('detail routes carry the id as a path parameter', () {
       expect(const TaskDetailRoute('t1').location, '/tasks/t1');
       expect(const ProjectDetailRoute('p1').location, '/projects/p1');

@@ -315,11 +315,11 @@ void main() {
       await _pump(tester);
       await tester.tap(find.byKey(const ValueKey('shell-search')));
       await tester.pumpAndSettle();
-      expect(find.text('Search and commands'), findsOneWidget);
+      expect(find.byKey(const ValueKey('palette-input')), findsOneWidget);
 
-      await tester.tap(find.text('Close'));
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
-      expect(find.text('Search and commands'), findsNothing);
+      expect(find.byKey(const ValueKey('palette-input')), findsNothing);
     });
 
     testWidgets('New opens quick capture and Close dismisses it', (

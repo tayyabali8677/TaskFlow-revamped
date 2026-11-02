@@ -17,6 +17,7 @@
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
 /// | `/areas`, `/areas/:id` | [AreasRoute]      | Projects     |
 /// | `/tags`             | [TagsRoute]          | Projects     |
+/// | `/search?q=`        | [SearchRoute]        | none (full screen) |
 ///
 /// Areas and tags organise projects and tasks but are not among the twelve
 /// destinations (app scaffold spec section 3), so they live in the branch of
@@ -37,6 +38,7 @@ const String projectsPath = '/projects';
 const String areasPath = '/areas';
 const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
+const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
 const String idParam = 'id';
@@ -174,6 +176,24 @@ final class RecurrenceRoute extends AppRoute {
 
   @override
   String get location => recurrencePath;
+}
+
+/// The full results screen of the command palette (S-83): the Android search
+/// route and the desktop "Show more results" page. Outside the shell, so it is
+/// full screen on both platforms.
+final class SearchRoute extends AppRoute {
+  const SearchRoute([this.query = '']);
+
+  factory SearchRoute.fromState(GoRouterState state) =>
+      SearchRoute(state.uri.queryParameters['q'] ?? '');
+
+  final String query;
+
+  @override
+  String get location => Uri(
+        path: searchPath,
+        queryParameters: query.trim().isEmpty ? null : {'q': query},
+      ).toString();
 }
 
 String? _nonBlank(String? value) =>

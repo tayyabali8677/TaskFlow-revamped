@@ -1,23 +1,26 @@
 /// The seam between the shell's Search control and the command palette.
 ///
 /// The shell (desktop search field, Ctrl+K, Android search button) calls
-/// [launchCommandPalette]; P1-T22 replaces [commandPaletteLauncherProvider]
-/// with the real palette. Like capture it is an overlay, not a route: a
-/// centred dialog on desktop and a full-screen sheet on Android (03 section 3).
+/// [launchCommandPalette] and never knows what opens. On desktop the real
+/// launcher shows the palette as a centred overlay; on Android it pushes the
+/// full screen search route, because a floating palette does not suit a phone
+/// (spec S-83, 03 section 3). Tests replace [commandPaletteLauncherProvider]
+/// with a fake to see what was asked.
 library;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tf_ui/tf_ui.dart';
 
-import '../../l10n/l10n.dart';
+import '../../router/app_routes.dart';
+import 'command_palette.dart';
 
 /// What the caller knows when it opens the palette.
 @immutable
 final class PaletteRequest {
   const PaletteRequest({this.asSheet = false, this.initialQuery = ''});
 
-  /// Full-height sheet (Android) instead of a centred dialog (desktop).
+  /// The full-screen search route (Android) instead of a centred overlay
+  /// (desktop).
   final bool asSheet;
 
   /// Text to start with, for "search for this tag" style entry points.
@@ -30,61 +33,29 @@ abstract interface class CommandPaletteLauncher {
   Future<void> open(BuildContext context, PaletteRequest request);
 }
 
-/// Says the palette is not built yet. The search control is never dead.
-final class PlaceholderCommandPaletteLauncher
-    implements CommandPaletteLauncher {
-  const PlaceholderCommandPaletteLauncher();
+/// The real palette: an overlay on desktop, the search route on Android.
+final class RealCommandPaletteLauncher implements CommandPaletteLauncher {
+  const RealCommandPaletteLauncher();
 
   @override
-  Future<void> open(BuildContext context, PaletteRequest request) {
-    final l10n = context.l10n;
+  Future<void> open(BuildContext context, PaletteRequest request) async {
     if (request.asSheet) {
-      return showTfSheet<void>(
-        context,
-        title: l10n.searchPaletteTitle,
-        dismissLabel: l10n.commonClose,
-        builder: (context) => Padding(
-          padding: const EdgeInsets.all(TfSpacing.s6),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.searchPaletteBody,
-                  style: DefaultTextStyle.of(context).style),
-              const SizedBox(height: TfSpacing.s5),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TfButton.secondary(
-                  label: l10n.commonClose,
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+      await SearchRoute(request.initialQuery).push<void>(context);
+      return;
     }
-    return showTfDialog<void>(
+    final choice = await showCommandPalette(
       context,
-      barrierDismissible: true,
-      barrierLabel: l10n.commonClose,
-      builder: (context) => TfDialog(
-        title: l10n.searchPaletteTitle,
-        message: l10n.searchPaletteBody,
-        actions: [
-          TfButton.secondary(
-            label: l10n.commonClose,
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-        ],
-      ),
+      initialQuery: request.initialQuery,
     );
+    if (choice != null && context.mounted) {
+      await runPaletteChoice(context, choice);
+    }
   }
 }
 
-/// The active launcher. Override to replace the placeholder.
+/// The active launcher. Override to replace it.
 final commandPaletteLauncherProvider = Provider<CommandPaletteLauncher>(
-  (ref) => const PlaceholderCommandPaletteLauncher(),
+  (ref) => const RealCommandPaletteLauncher(),
 );
 
 /// What the shells and shortcuts call.

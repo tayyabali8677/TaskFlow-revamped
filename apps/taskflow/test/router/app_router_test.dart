@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/core/routes/unavailable_route_state.dart';
 import 'package:taskflow/src/features/areas/areas_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
+import 'package:taskflow/src/features/search/search_screen.dart';
 import 'package:taskflow/src/features/tags/tags_screen.dart';
 import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:taskflow/src/di/platform.dart';
@@ -166,7 +167,7 @@ void main() {
       expect(_location(ctx.router), '/today');
     });
 
-    for (final path in ['/capture', '/search', '/palette']) {
+    for (final path in ['/capture', '/palette']) {
       _test(
           '$path is not a route: capture and the command palette are '
           'overlays', (tester) async {
@@ -174,6 +175,18 @@ void main() {
         expect(find.byType(RouteNotFoundScreen), findsOneWidget);
       });
     }
+
+    _test('/search?q= opens the full results screen with that query',
+        (tester) async {
+      final ctx = await _open(tester, at: '/search?q=tulips');
+      expect(find.byType(SearchScreen), findsOneWidget);
+      expect(find.byType(RouteNotFoundScreen), findsNothing);
+      expect(
+        tester.widget<SearchScreen>(find.byType(SearchScreen)).initialQuery,
+        'tulips',
+      );
+      expect(_location(ctx.router), '/search?q=tulips');
+    });
 
     _test('an unknown path shows the not-found page', (tester) async {
       await _open(tester, at: '/tasks/a/b/c');

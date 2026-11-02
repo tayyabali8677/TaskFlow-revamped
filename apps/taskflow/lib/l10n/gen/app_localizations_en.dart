@@ -373,13 +373,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersChannelDescription => 'Task and habit reminders';
 
   @override
-  String get searchPaletteTitle => 'Search and commands';
-
-  @override
-  String get searchPaletteBody =>
-      'Search and commands arrive in a later phase.';
-
-  @override
   String get settingsAppearanceTitle => 'Appearance';
 
   @override
@@ -3795,4 +3788,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rstopOpenTask => 'Open task';
+
+  @override
+  String get paletteTitle => 'Search and commands';
+
+  @override
+  String get paletteScreenTitle => 'Search';
+
+  @override
+  String get paletteBack => 'Back';
+
+  @override
+  String get paletteInputHint => 'Search or type a command';
+
+  @override
+  String get paletteInputLabel => 'Search tasks, projects and commands';
+
+  @override
+  String get paletteClear => 'Clear search';
+
+  @override
+  String get paletteFilterLabel => 'Filter results by type';
+
+  @override
+  String get paletteFilterAll => 'All';
+
+  @override
+  String get paletteKindTask => 'Tasks';
+
+  @override
+  String get paletteKindProject => 'Projects';
+
+  @override
+  String get paletteKindArea => 'Areas';
+
+  @override
+  String get paletteKindTag => 'Tags';
+
+  @override
+  String get paletteKindSetting => 'Settings';
+
+  @override
+  String get paletteKindCommand => 'Commands';
+
+  @override
+  String get paletteSuggested => 'Suggested commands';
+
+  @override
+  String get paletteRecentSearches => 'Recent searches';
+
+  @override
+  String get paletteRecentItems => 'Recent items';
+
+  @override
+  String get paletteClearRecents => 'Clear all';
+
+  @override
+  String get paletteSearching => 'Searching';
+
+  @override
+  String paletteGroupFailed(String group) {
+    return '$group could not be searched. The other results are still here.';
+  }
+
+  @override
+  String paletteNoResults(String query) {
+    return 'Nothing matches \"$query\".';
+  }
+
+  @override
+  String get paletteNoResultsHint =>
+      'Try fewer or shorter words, or set the filter to All.';
+
+  @override
+  String paletteCreateTask(String query) {
+    return 'Create task \"$query\"';
+  }
+
+  @override
+  String get paletteShowAll => 'Show more results';
+
+  @override
+  String get paletteTip =>
+      'Use the up and down arrow keys to move, Enter to select, Tab to filter, Esc to close.';
+
+  @override
+  String get paletteActionOpen => 'Open';
+
+  @override
+  String get paletteActionComplete => 'Complete';
+
+  @override
+  String paletteCompleted(String title) {
+    return '$title completed.';
+  }
+
+  @override
+  String get paletteCompleteFailed => 'The task could not be completed.';
+
+  @override
+  String paletteTaskAdded(String title) {
+    return 'Added \"$title\" to your Inbox.';
+  }
+
+  @override
+  String get paletteTitleTooLong =>
+      'That title is too long for a task. Shorten it and try again.';
+
+  @override
+  String get paletteTaskDone => 'Done';
+
+  @override
+  String paletteDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get paletteCmdCreateTask => 'Create task';
+
+  @override
+  String get paletteCmdCreateTaskHint => 'Add a task to your Inbox';
+
+  @override
+  String get paletteCmdGoToday => 'Go to Today';
+
+  @override
+  String get paletteCmdGoInbox => 'Go to Inbox';
+
+  @override
+  String get paletteCmdGoTasks => 'Go to Tasks';
+
+  @override
+  String get paletteCmdGoCalendar => 'Go to Calendar';
+
+  @override
+  String get paletteCmdGoProjects => 'Go to Projects';
+
+  @override
+  String get paletteCmdGoSettings => 'Go to Settings';
+
+  @override
+  String get paletteCmdNavigation => 'Navigation';
+
+  @override
+  String get paletteCmdToggleTheme => 'Switch theme';
+
+  @override
+  String get paletteCmdToggleThemeHint => 'Between light and dark';
+
+  @override
+  String get paletteCmdExport => 'Export data';
+
+  @override
+  String get paletteCmdExportHint => 'Back up or export your data';
+
+  @override
+  String get paletteSettingBackupHint => 'Back up, restore and import';
 }
