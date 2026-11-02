@@ -30,6 +30,8 @@ export 'src/repository/device_provisioning.dart';
 export 'src/repository/energy_zone_repository.dart';
 export 'src/repository/focus_session_repository.dart';
 export 'src/repository/focus_timer_state_store.dart';
+export 'src/repository/habit_repository.dart';
+export 'src/repository/life_ids.dart';
 export 'src/repository/project_repository.dart';
 export 'src/repository/scheduling_repository.dart';
 export 'src/repository/subtask_repository.dart';
