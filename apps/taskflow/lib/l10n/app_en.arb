@@ -1613,5 +1613,299 @@
   "syncOffButton": "Turn off sync on this device",
   "syncOffConfirmTitle": "Turn off sync?",
   "syncOffConfirmBody": "This device stops syncing and forgets the pairing code. To sync again you will enter the code again.",
-  "syncOffConfirm": "Turn off"
+  "syncOffConfirm": "Turn off",
+  "calToday": "Today",
+  "calAddTask": "Add task",
+  "calPreviousWeek": "Previous week",
+  "calNextWeek": "Next week",
+  "calPreviousDays": "Previous three days",
+  "calNextDays": "Next three days",
+  "calPreviousDay": "Previous day",
+  "calNextDay": "Next day",
+  "calRangeTitle": "{start} to {end}",
+  "@calRangeTitle": {
+    "description": "Title of the week or three-day view, for example Nov 2 to Nov 8, 2026.",
+    "placeholders": {
+      "start": {"type": "DateTime", "format": "MMMd"},
+      "end": {"type": "DateTime", "format": "yMMMd"}
+    }
+  },
+  "calDayTitle": "{date}",
+  "@calDayTitle": {
+    "description": "Title of the single-day view, for example Monday, November 2, 2026.",
+    "placeholders": {"date": {"type": "DateTime", "format": "yMMMMEEEEd"}}
+  },
+  "calWeekNumber": "Week {week}",
+  "@calWeekNumber": {"placeholders": {"week": {"type": "int"}}},
+  "calFilterTasks": "Tasks",
+  "calFilterRepeating": "Repeating",
+  "calFilterFocus": "Focus sessions",
+  "calAllDay": "All day",
+  "calAllDayMore": "+{count} more",
+  "@calAllDayMore": {"placeholders": {"count": {"type": "int"}}},
+  "calFocusUntitled": "Focus session",
+  "calTime": "{time}",
+  "@calTime": {
+    "description": "A time of day, for example 9:30 AM.",
+    "placeholders": {"time": {"type": "DateTime", "format": "jm"}}
+  },
+  "calHour": "{time}",
+  "@calHour": {
+    "description": "A whole hour on the time axis, for example 9 AM.",
+    "placeholders": {"time": {"type": "DateTime", "format": "j"}}
+  },
+  "calTimeRange": "{start} to {end}",
+  "@calTimeRange": {
+    "description": "The time span of a block, for example 9:00 AM to 10:30 AM.",
+    "placeholders": {
+      "start": {"type": "DateTime", "format": "jm"},
+      "end": {"type": "DateTime", "format": "jm"}
+    }
+  },
+  "calDayLabel": "{date}",
+  "@calDayLabel": {
+    "description": "Column heading of a day, for example Mon 2.",
+    "placeholders": {"date": {"type": "DateTime", "format": "E d", "isCustomDateFormat": "true"}}
+  },
+  "calDaySemantics": "{date}{isToday, select, yes{, today} other{}}, {count, plural, =0{nothing planned} one{1 task} other{{count} tasks}}",
+  "@calDaySemantics": {
+    "description": "Spoken name of a day column or day cell.",
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "MMMMEEEEd"},
+      "isToday": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "calDayTotals": "{count, plural, one{1 task} other{{count} tasks}}, {time}",
+  "@calDayTotals": {
+    "description": "Quiet second line of a day heading: how many tasks and how much scheduled time, for example 3 tasks, 4h.",
+    "placeholders": {"count": {"type": "int"}, "time": {"type": "String"}}
+  },
+  "calBlockLabel": "{kind, select, focus{Focus session, {title}, {range}} repeat{{title}, repeating, {range}} done{{title}, done, {range}} other{{title}, {range}}}",
+  "@calBlockLabel": {
+    "description": "Spoken name of a block on the time grid.",
+    "placeholders": {
+      "kind": {"type": "String"},
+      "title": {"type": "String"},
+      "range": {"type": "String"}
+    }
+  },
+  "calGridLabel": "Time grid from {date}",
+  "@calGridLabel": {
+    "description": "Spoken name of the whole time grid.",
+    "placeholders": {"date": {"type": "DateTime", "format": "MMMMEEEEd"}}
+  },
+  "calSlotLabel": "Place on {day} at {time}",
+  "@calSlotLabel": {
+    "description": "Name of an empty time slot in place mode, for example Place on Monday at 10:30 AM.",
+    "placeholders": {
+      "day": {"type": "DateTime", "format": "EEEE"},
+      "time": {"type": "DateTime", "format": "jm"}
+    }
+  },
+  "calMoveEarlier": "Move 15 minutes earlier",
+  "calMoveLater": "Move 15 minutes later",
+  "calMovePreviousDay": "Move to the previous day",
+  "calMoveNextDay": "Move to the next day",
+  "calLonger": "Make 15 minutes longer",
+  "calShorter": "Make 15 minutes shorter",
+  "calStripLabel": "Days of this week",
+  "calStripWeekday": "{date}",
+  "@calStripWeekday": {
+    "description": "Short weekday name above a day number, for example Mon.",
+    "placeholders": {"date": {"type": "DateTime", "format": "E"}}
+  },
+  "calStripDay": "{date}",
+  "@calStripDay": {
+    "description": "A day number in the week strip, for example 2.",
+    "placeholders": {"date": {"type": "DateTime", "format": "d"}}
+  },
+  "calEmptyPointer": "Nothing is planned in this view. Drag across a day to add a block.",
+  "calEmptyTouch": "Nothing is planned in this view. Tap a time to add a block.",
+  "calLoadErrorTitle": "The calendar could not be loaded",
+  "calLoadError": "Your tasks are safe. Try again in a moment.",
+  "calRetry": "Try again",
+  "calCreateTitle": "New task",
+  "calCreateWhen": "{date}, {range}",
+  "@calCreateWhen": {
+    "description": "When the new task will be placed, for example Mon, Nov 2, 9:00 AM to 10:00 AM.",
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "MMMEd"},
+      "range": {"type": "String"}
+    }
+  },
+  "calCreateLabel": "Task title",
+  "calCreateHint": "What is it?",
+  "calCreateAdd": "Add",
+  "calCreateCancel": "Cancel",
+  "calCreateNeedsTitle": "Type a title first.",
+  "calEditorStart": "Starts at",
+  "calEditorLength": "Length",
+  "calEditorLengthInvalid": "Enter a length such as 45m or 1h 30m.",
+  "calEditorInvalid": "Set a start time and a length that end before midnight.",
+  "calEditorSave": "Save",
+  "calEditorOpen": "Open task",
+  "calEditorComplete": "Mark done",
+  "calEditorReopen": "Mark not done",
+  "calEditorUnschedule": "Take off calendar",
+  "calToastScheduled": "Scheduled {title}.",
+  "@calToastScheduled": {"placeholders": {"title": {"type": "String"}}},
+  "calToastMoved": "Moved {title}.",
+  "@calToastMoved": {"placeholders": {"title": {"type": "String"}}},
+  "calToastResized": "Changed the length of {title}.",
+  "@calToastResized": {"placeholders": {"title": {"type": "String"}}},
+  "calToastUpdated": "Updated {title}.",
+  "@calToastUpdated": {"placeholders": {"title": {"type": "String"}}},
+  "calToastUnscheduled": "Took {title} off the calendar.",
+  "@calToastUnscheduled": {"placeholders": {"title": {"type": "String"}}},
+  "calToastMovedToDay": "Moved {title} to another day.",
+  "@calToastMovedToDay": {"placeholders": {"title": {"type": "String"}}},
+  "calToastAdded": "Added {title}.",
+  "@calToastAdded": {"placeholders": {"title": {"type": "String"}}},
+  "calToastDone": "Marked {title} done.",
+  "@calToastDone": {"placeholders": {"title": {"type": "String"}}},
+  "calToastReopened": "Marked {title} not done.",
+  "@calToastReopened": {"placeholders": {"title": {"type": "String"}}},
+  "calModeLabel": "Calendar view",
+  "calModeWeek": "Week",
+  "calModeMonth": "Month",
+  "calMonthTitle": "{date}",
+  "@calMonthTitle": {
+    "description": "Title of the month view, for example November 2026.",
+    "placeholders": {"date": {"type": "DateTime", "format": "yMMMM"}}
+  },
+  "calPreviousMonth": "Previous month",
+  "calNextMonth": "Next month",
+  "calMonthGridLabel": "Month of {date}",
+  "@calMonthGridLabel": {
+    "description": "Spoken name of the month grid, for example Month of November 2026.",
+    "placeholders": {"date": {"type": "DateTime", "format": "yMMMM"}}
+  },
+  "calOverdue": "Overdue",
+  "calMonthMore": "+{count} more",
+  "@calMonthMore": {"placeholders": {"count": {"type": "int"}}},
+  "calMonthCellLabel": "{date}{isToday, select, yes{, today} other{}}, {count, plural, =0{nothing planned} one{1 task} other{{count} tasks}}{density, select, none{} light{, light load} moderate{, moderate load} heavy{, heavy load} other{, very heavy load}}{overdue, select, yes{, overdue} other{}}",
+  "@calMonthCellLabel": {
+    "description": "Spoken name of a day in the month grid: the date, how many tasks, how heavy the day is, and whether work is overdue.",
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "MMMMEEEEd"},
+      "isToday": {"type": "String"},
+      "count": {"type": "int"},
+      "density": {"type": "String"},
+      "overdue": {"type": "String"}
+    }
+  },
+  "calMonthEmpty": "Nothing is planned this month. Select a day to add a task.",
+  "calMonthSummary": "This month: {summary}",
+  "@calMonthSummary": {"placeholders": {"summary": {"type": "String"}}},
+  "calDetailTitle": "{date}",
+  "@calDetailTitle": {
+    "description": "Heading of the selected day, for example Tuesday, November 3.",
+    "placeholders": {"date": {"type": "DateTime", "format": "MMMMEEEEd"}}
+  },
+  "calDetailEmptyTitle": "Nothing planned",
+  "calDetailEmpty": "Nothing on this day.",
+  "calDetailAdd": "Add task",
+  "calDetailRepeats": "Repeats",
+  "calDetailMove": "Move to another day",
+  "calDetailMoveTo": "Move {title} to another day",
+  "@calDetailMoveTo": {"placeholders": {"title": {"type": "String"}}},
+  "energyTitle": "Energy zones",
+  "energyBack": "Back",
+  "energyIntro": "Mark the stretches of your day where your energy is high, good or low. The daily plan shows them behind your schedule.",
+  "energyLevelPeak": "Peak energy",
+  "energyLevelGood": "Good energy",
+  "energyLevelLow": "Low energy",
+  "energyShortPeak": "Peak",
+  "energyShortGood": "Good",
+  "energyShortLow": "Low",
+  "energyZoneSemantics": "{level}, {range}",
+  "@energyZoneSemantics": {
+    "description": "Spoken name of an energy zone, for example Peak energy, 6:00 AM to 12:00 PM.",
+    "placeholders": {"level": {"type": "String"}, "range": {"type": "String"}}
+  },
+  "energyNow": "Now: {level}, {range}",
+  "@energyNow": {"placeholders": {"level": {"type": "String"}, "range": {"type": "String"}}},
+  "energyNowNone": "No zone covers this time of day.",
+  "energyTimelineLabel": "Energy zones across 24 hours",
+  "energyLevelField": "Energy level, {range}",
+  "@energyLevelField": {"placeholders": {"range": {"type": "String"}}},
+  "energyStart": "Starts",
+  "energyEnd": "Ends",
+  "energyFieldLabel": "{field}, {range}",
+  "@energyFieldLabel": {"placeholders": {"field": {"type": "String"}, "range": {"type": "String"}}},
+  "energyRemove": "Remove zone {range}",
+  "@energyRemove": {"placeholders": {"range": {"type": "String"}}},
+  "energyAdd": "Add zone",
+  "energyAddFull": "The whole day is covered. Shorten a zone to make room.",
+  "energyUseDefault": "Use the default profile",
+  "energyEmptyTitle": "No energy zones yet",
+  "energyEmptyBody": "Add the stretches of the day where you do your best work, or start from a sensible default: high in the morning, low in the afternoon, good in the evening.",
+  "energyProblemTitle": "That change was not made",
+  "energyOverlap": "Zones cannot overlap: {levelA}, {rangeA} and {levelB}, {rangeB}. Nothing was changed.",
+  "@energyOverlap": {
+    "placeholders": {
+      "levelA": {"type": "String"},
+      "rangeA": {"type": "String"},
+      "levelB": {"type": "String"},
+      "rangeB": {"type": "String"}
+    }
+  },
+  "energyInvalidRange": "The end must come after the start.",
+  "energyToastRemoved": "Removed {level}, {range}.",
+  "@energyToastRemoved": {"placeholders": {"level": {"type": "String"}, "range": {"type": "String"}}},
+  "energyToastReset": "Reset to the default profile.",
+  "energyLoadErrorTitle": "Energy zones could not be loaded",
+  "energyLoadError": "Your zones are safe. Try again in a moment.",
+  "energyRowTitle": "Energy zones",
+  "energyRowBody": "When your energy is high or low, for planning the day",
+  "energySectionTitle": "Planning",
+  "planTitle": "Daily plan",
+  "planPickDay": "Pick a day",
+  "planNow": "Now",
+  "planEnergyLink": "Energy zones",
+  "planFromCalendar": "Plan this day",
+  "planCapacityTitle": "Capacity",
+  "planCapacityLine": "Planned {planned} of {available}",
+  "@planCapacityLine": {"placeholders": {"planned": {"type": "String"}, "available": {"type": "String"}}},
+  "planCapacityWindow": "{window}",
+  "@planCapacityWindow": {
+    "description": "The working window the capacity is measured against, for example 9:00 AM to 5:00 PM.",
+    "placeholders": {"window": {"type": "String"}}
+  },
+  "planCapacityBar": "{planned} planned of {available}",
+  "@planCapacityBar": {"placeholders": {"planned": {"type": "String"}, "available": {"type": "String"}}},
+  "planCapacityFree": "{time} free",
+  "@planCapacityFree": {"placeholders": {"time": {"type": "String"}}},
+  "planCapacityOver": "{time} over",
+  "@planCapacityOver": {"placeholders": {"time": {"type": "String"}}},
+  "planOverCommittedTitle": "You have planned more than the day holds",
+  "planOverCommitted": "{planned} is planned and the working day has {available}. Move something to another day or shorten a block.",
+  "@planOverCommitted": {"placeholders": {"planned": {"type": "String"}, "available": {"type": "String"}}},
+  "planDoubleBooked": "{time} is double-booked: blocks overlap.",
+  "@planDoubleBooked": {"placeholders": {"time": {"type": "String"}}},
+  "planPeakOver": "{asked} is planned in peak-energy hours, and only {exists} of them exist.",
+  "@planPeakOver": {"placeholders": {"asked": {"type": "String"}, "exists": {"type": "String"}}},
+  "planUnscheduledTitle": "Unscheduled tasks",
+  "planSheetHandle": "Resize the list of unscheduled tasks",
+  "planUnscheduledTabs": "Filter by priority",
+  "planTabAll": "All",
+  "planTabHigh": "High",
+  "planTabMedium": "Medium",
+  "planTabLow": "Low",
+  "planUnscheduledEmpty": "Nothing left to schedule for this day.",
+  "planTabEmpty": "Nothing in this priority.",
+  "planPlaceLabel": "Place {title} on the day",
+  "@planPlaceLabel": {"placeholders": {"title": {"type": "String"}}},
+  "planNoEstimate": "No estimate",
+  "planOpenCandidates": "Unscheduled ({count})",
+  "@planOpenCandidates": {"placeholders": {"count": {"type": "int"}}},
+  "planPlacing": "Choose a time for {title}.",
+  "@planPlacing": {"placeholders": {"title": {"type": "String"}}},
+  "planPlacingCancel": "Cancel",
+  "planEmptyPointer": "Nothing is scheduled yet. Drag a task from the list onto the grid, or select it and pick a time.",
+  "planEmptyTouch": "Nothing is scheduled yet. Open the list, choose a task, then tap a time.",
+  "planBackToList": "Back to the list",
+  "planLoadErrorTitle": "The plan could not be loaded",
+  "planLoadError": "Your tasks are safe. Try again in a moment."
 }

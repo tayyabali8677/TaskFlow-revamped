@@ -7,6 +7,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../di/sync_providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
+import '../../router/app_routes.dart' show EnergyZonesRoute;
 import 'data_backup/backup_controller.dart';
 
 /// Settings: Appearance (placeholder), Data and backup (a row that opens the
@@ -63,6 +64,14 @@ class SettingsScreen extends ConsumerWidget {
           onTap: () => context.go(
             '${destinationPath(TfDestination.settings)}/$remindersPath',
           ),
+        ),
+        const SizedBox(height: TfSpacing.s6),
+        Text(l10n.energySectionTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: TfSpacing.s2),
+        _NavRow(
+          title: l10n.energyRowTitle,
+          body: l10n.energyRowBody,
+          onTap: () => const EnergyZonesRoute().go(context),
         ),
         const SizedBox(height: TfSpacing.s6),
         Text(l10n.syncSectionTitle, style: theme.textTheme.titleMedium),

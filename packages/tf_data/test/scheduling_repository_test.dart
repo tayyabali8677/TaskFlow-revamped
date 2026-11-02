@@ -318,6 +318,30 @@ void main() {
       expect(seen.last, isEmpty);
     });
 
+    test('watchOnCalendarBetween: scheduled day, else due day, live only',
+        () async {
+      final timed = await tasks.create(title: 'timed', dueDate: wed);
+      await schedule.scheduleBlock(timed.id, date: mon, startMinute: 540);
+      await tasks.create(title: 'due only', dueDate: tue);
+      await tasks.create(title: 'flagged', scheduledDate: wed);
+      await tasks.create(title: 'outside', dueDate: LocalDate(2026, 11, 9));
+      await tasks.create(title: 'no date');
+      // Scheduled outside the window wins over a due date inside it.
+      final moved = await tasks.create(title: 'moved', dueDate: tue);
+      await schedule.scheduleBlock(moved.id,
+          date: LocalDate(2026, 11, 20), startMinute: 600);
+      final gone = await tasks.create(title: 'gone', dueDate: tue);
+      await tasks.delete(gone.id);
+      final done = await tasks.create(title: 'done', dueDate: tue);
+      await tasks.setStatus(done.id, TaskStatus.completed);
+
+      final rows = await schedule.watchOnCalendarBetween(mon, wed).first;
+      expect(
+        rows.map((r) => r.title).toSet(),
+        {'timed', 'due only', 'flagged', 'done'},
+      );
+    });
+
     test('watchUnscheduledFor: due or flagged that day, no start, open',
         () async {
       final dueToday = await tasks.create(title: 'due', dueDate: mon);

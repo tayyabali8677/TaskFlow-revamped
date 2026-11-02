@@ -5132,4 +5132,689 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncOffConfirm => 'Turn off';
+
+  @override
+  String get calToday => 'Today';
+
+  @override
+  String get calAddTask => 'Add task';
+
+  @override
+  String get calPreviousWeek => 'Previous week';
+
+  @override
+  String get calNextWeek => 'Next week';
+
+  @override
+  String get calPreviousDays => 'Previous three days';
+
+  @override
+  String get calNextDays => 'Next three days';
+
+  @override
+  String get calPreviousDay => 'Previous day';
+
+  @override
+  String get calNextDay => 'Next day';
+
+  @override
+  String calRangeTitle(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String calDayTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.yMMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calWeekNumber(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String get calFilterTasks => 'Tasks';
+
+  @override
+  String get calFilterRepeating => 'Repeating';
+
+  @override
+  String get calFilterFocus => 'Focus sessions';
+
+  @override
+  String get calAllDay => 'All day';
+
+  @override
+  String calAllDayMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get calFocusUntitled => 'Focus session';
+
+  @override
+  String calTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String calHour(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.j(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String calTimeRange(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.jm(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.jm(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String calDayLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat('E d', localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calDaySemantics(DateTime date, String isToday, int count) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.selectLogic(
+      isToday,
+      {
+        'yes': ', today',
+        'other': '',
+      },
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'nothing planned',
+    );
+    return '$dateString$_temp0, $_temp1';
+  }
+
+  @override
+  String calDayTotals(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0, $time';
+  }
+
+  @override
+  String calBlockLabel(String kind, String title, String range) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'focus': 'Focus session, $title, $range',
+        'repeat': '$title, repeating, $range',
+        'done': '$title, done, $range',
+        'other': '$title, $range',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calGridLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Time grid from $dateString';
+  }
+
+  @override
+  String calSlotLabel(DateTime day, DateTime time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Place on $dayString at $timeString';
+  }
+
+  @override
+  String get calMoveEarlier => 'Move 15 minutes earlier';
+
+  @override
+  String get calMoveLater => 'Move 15 minutes later';
+
+  @override
+  String get calMovePreviousDay => 'Move to the previous day';
+
+  @override
+  String get calMoveNextDay => 'Move to the next day';
+
+  @override
+  String get calLonger => 'Make 15 minutes longer';
+
+  @override
+  String get calShorter => 'Make 15 minutes shorter';
+
+  @override
+  String get calStripLabel => 'Days of this week';
+
+  @override
+  String calStripWeekday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.E(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calStripDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.d(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get calEmptyPointer =>
+      'Nothing is planned in this view. Drag across a day to add a block.';
+
+  @override
+  String get calEmptyTouch =>
+      'Nothing is planned in this view. Tap a time to add a block.';
+
+  @override
+  String get calLoadErrorTitle => 'The calendar could not be loaded';
+
+  @override
+  String get calLoadError => 'Your tasks are safe. Try again in a moment.';
+
+  @override
+  String get calRetry => 'Try again';
+
+  @override
+  String get calCreateTitle => 'New task';
+
+  @override
+  String calCreateWhen(DateTime date, String range) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString, $range';
+  }
+
+  @override
+  String get calCreateLabel => 'Task title';
+
+  @override
+  String get calCreateHint => 'What is it?';
+
+  @override
+  String get calCreateAdd => 'Add';
+
+  @override
+  String get calCreateCancel => 'Cancel';
+
+  @override
+  String get calCreateNeedsTitle => 'Type a title first.';
+
+  @override
+  String get calEditorStart => 'Starts at';
+
+  @override
+  String get calEditorLength => 'Length';
+
+  @override
+  String get calEditorLengthInvalid => 'Enter a length such as 45m or 1h 30m.';
+
+  @override
+  String get calEditorInvalid =>
+      'Set a start time and a length that end before midnight.';
+
+  @override
+  String get calEditorSave => 'Save';
+
+  @override
+  String get calEditorOpen => 'Open task';
+
+  @override
+  String get calEditorComplete => 'Mark done';
+
+  @override
+  String get calEditorReopen => 'Mark not done';
+
+  @override
+  String get calEditorUnschedule => 'Take off calendar';
+
+  @override
+  String calToastScheduled(String title) {
+    return 'Scheduled $title.';
+  }
+
+  @override
+  String calToastMoved(String title) {
+    return 'Moved $title.';
+  }
+
+  @override
+  String calToastResized(String title) {
+    return 'Changed the length of $title.';
+  }
+
+  @override
+  String calToastUpdated(String title) {
+    return 'Updated $title.';
+  }
+
+  @override
+  String calToastUnscheduled(String title) {
+    return 'Took $title off the calendar.';
+  }
+
+  @override
+  String calToastMovedToDay(String title) {
+    return 'Moved $title to another day.';
+  }
+
+  @override
+  String calToastAdded(String title) {
+    return 'Added $title.';
+  }
+
+  @override
+  String calToastDone(String title) {
+    return 'Marked $title done.';
+  }
+
+  @override
+  String calToastReopened(String title) {
+    return 'Marked $title not done.';
+  }
+
+  @override
+  String get calModeLabel => 'Calendar view';
+
+  @override
+  String get calModeWeek => 'Week';
+
+  @override
+  String get calModeMonth => 'Month';
+
+  @override
+  String calMonthTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get calPreviousMonth => 'Previous month';
+
+  @override
+  String get calNextMonth => 'Next month';
+
+  @override
+  String calMonthGridLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Month of $dateString';
+  }
+
+  @override
+  String get calOverdue => 'Overdue';
+
+  @override
+  String calMonthMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String calMonthCellLabel(DateTime date, String isToday, int count,
+      String density, String overdue) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.selectLogic(
+      isToday,
+      {
+        'yes': ', today',
+        'other': '',
+      },
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'nothing planned',
+    );
+    String _temp2 = intl.Intl.selectLogic(
+      density,
+      {
+        'none': '',
+        'light': ', light load',
+        'moderate': ', moderate load',
+        'heavy': ', heavy load',
+        'other': ', very heavy load',
+      },
+    );
+    String _temp3 = intl.Intl.selectLogic(
+      overdue,
+      {
+        'yes': ', overdue',
+        'other': '',
+      },
+    );
+    return '$dateString$_temp0, $_temp1$_temp2$_temp3';
+  }
+
+  @override
+  String get calMonthEmpty =>
+      'Nothing is planned this month. Select a day to add a task.';
+
+  @override
+  String calMonthSummary(String summary) {
+    return 'This month: $summary';
+  }
+
+  @override
+  String calDetailTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get calDetailEmptyTitle => 'Nothing planned';
+
+  @override
+  String get calDetailEmpty => 'Nothing on this day.';
+
+  @override
+  String get calDetailAdd => 'Add task';
+
+  @override
+  String get calDetailRepeats => 'Repeats';
+
+  @override
+  String get calDetailMove => 'Move to another day';
+
+  @override
+  String calDetailMoveTo(String title) {
+    return 'Move $title to another day';
+  }
+
+  @override
+  String get energyTitle => 'Energy zones';
+
+  @override
+  String get energyBack => 'Back';
+
+  @override
+  String get energyIntro =>
+      'Mark the stretches of your day where your energy is high, good or low. The daily plan shows them behind your schedule.';
+
+  @override
+  String get energyLevelPeak => 'Peak energy';
+
+  @override
+  String get energyLevelGood => 'Good energy';
+
+  @override
+  String get energyLevelLow => 'Low energy';
+
+  @override
+  String get energyShortPeak => 'Peak';
+
+  @override
+  String get energyShortGood => 'Good';
+
+  @override
+  String get energyShortLow => 'Low';
+
+  @override
+  String energyZoneSemantics(String level, String range) {
+    return '$level, $range';
+  }
+
+  @override
+  String energyNow(String level, String range) {
+    return 'Now: $level, $range';
+  }
+
+  @override
+  String get energyNowNone => 'No zone covers this time of day.';
+
+  @override
+  String get energyTimelineLabel => 'Energy zones across 24 hours';
+
+  @override
+  String energyLevelField(String range) {
+    return 'Energy level, $range';
+  }
+
+  @override
+  String get energyStart => 'Starts';
+
+  @override
+  String get energyEnd => 'Ends';
+
+  @override
+  String energyFieldLabel(String field, String range) {
+    return '$field, $range';
+  }
+
+  @override
+  String energyRemove(String range) {
+    return 'Remove zone $range';
+  }
+
+  @override
+  String get energyAdd => 'Add zone';
+
+  @override
+  String get energyAddFull =>
+      'The whole day is covered. Shorten a zone to make room.';
+
+  @override
+  String get energyUseDefault => 'Use the default profile';
+
+  @override
+  String get energyEmptyTitle => 'No energy zones yet';
+
+  @override
+  String get energyEmptyBody =>
+      'Add the stretches of the day where you do your best work, or start from a sensible default: high in the morning, low in the afternoon, good in the evening.';
+
+  @override
+  String get energyProblemTitle => 'That change was not made';
+
+  @override
+  String energyOverlap(
+      String levelA, String rangeA, String levelB, String rangeB) {
+    return 'Zones cannot overlap: $levelA, $rangeA and $levelB, $rangeB. Nothing was changed.';
+  }
+
+  @override
+  String get energyInvalidRange => 'The end must come after the start.';
+
+  @override
+  String energyToastRemoved(String level, String range) {
+    return 'Removed $level, $range.';
+  }
+
+  @override
+  String get energyToastReset => 'Reset to the default profile.';
+
+  @override
+  String get energyLoadErrorTitle => 'Energy zones could not be loaded';
+
+  @override
+  String get energyLoadError => 'Your zones are safe. Try again in a moment.';
+
+  @override
+  String get energyRowTitle => 'Energy zones';
+
+  @override
+  String get energyRowBody =>
+      'When your energy is high or low, for planning the day';
+
+  @override
+  String get energySectionTitle => 'Planning';
+
+  @override
+  String get planTitle => 'Daily plan';
+
+  @override
+  String get planPickDay => 'Pick a day';
+
+  @override
+  String get planNow => 'Now';
+
+  @override
+  String get planEnergyLink => 'Energy zones';
+
+  @override
+  String get planFromCalendar => 'Plan this day';
+
+  @override
+  String get planCapacityTitle => 'Capacity';
+
+  @override
+  String planCapacityLine(String planned, String available) {
+    return 'Planned $planned of $available';
+  }
+
+  @override
+  String planCapacityWindow(String window) {
+    return '$window';
+  }
+
+  @override
+  String planCapacityBar(String planned, String available) {
+    return '$planned planned of $available';
+  }
+
+  @override
+  String planCapacityFree(String time) {
+    return '$time free';
+  }
+
+  @override
+  String planCapacityOver(String time) {
+    return '$time over';
+  }
+
+  @override
+  String get planOverCommittedTitle =>
+      'You have planned more than the day holds';
+
+  @override
+  String planOverCommitted(String planned, String available) {
+    return '$planned is planned and the working day has $available. Move something to another day or shorten a block.';
+  }
+
+  @override
+  String planDoubleBooked(String time) {
+    return '$time is double-booked: blocks overlap.';
+  }
+
+  @override
+  String planPeakOver(String asked, String exists) {
+    return '$asked is planned in peak-energy hours, and only $exists of them exist.';
+  }
+
+  @override
+  String get planUnscheduledTitle => 'Unscheduled tasks';
+
+  @override
+  String get planSheetHandle => 'Resize the list of unscheduled tasks';
+
+  @override
+  String get planUnscheduledTabs => 'Filter by priority';
+
+  @override
+  String get planTabAll => 'All';
+
+  @override
+  String get planTabHigh => 'High';
+
+  @override
+  String get planTabMedium => 'Medium';
+
+  @override
+  String get planTabLow => 'Low';
+
+  @override
+  String get planUnscheduledEmpty => 'Nothing left to schedule for this day.';
+
+  @override
+  String get planTabEmpty => 'Nothing in this priority.';
+
+  @override
+  String planPlaceLabel(String title) {
+    return 'Place $title on the day';
+  }
+
+  @override
+  String get planNoEstimate => 'No estimate';
+
+  @override
+  String planOpenCandidates(int count) {
+    return 'Unscheduled ($count)';
+  }
+
+  @override
+  String planPlacing(String title) {
+    return 'Choose a time for $title.';
+  }
+
+  @override
+  String get planPlacingCancel => 'Cancel';
+
+  @override
+  String get planEmptyPointer =>
+      'Nothing is scheduled yet. Drag a task from the list onto the grid, or select it and pick a time.';
+
+  @override
+  String get planEmptyTouch =>
+      'Nothing is scheduled yet. Open the list, choose a task, then tap a time.';
+
+  @override
+  String get planBackToList => 'Back to the list';
+
+  @override
+  String get planLoadErrorTitle => 'The plan could not be loaded';
+
+  @override
+  String get planLoadError => 'Your tasks are safe. Try again in a moment.';
 }

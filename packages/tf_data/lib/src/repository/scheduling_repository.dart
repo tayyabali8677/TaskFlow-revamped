@@ -339,6 +339,27 @@ final class SchedulingRepository {
     return query.watch();
   }
 
+  /// Everything the calendar shows between [from] and [to] (inclusive): tasks
+  /// on their scheduled date, and tasks with no scheduled date on their due
+  /// date (the all-day row and the month grid). Live, visible tasks of any
+  /// status. The order is by id; callers group and sort for their view.
+  Stream<List<TaskRow>> watchOnCalendarBetween(LocalDate from, LocalDate to) {
+    final f = Variable<String>(from.toString());
+    final t = Variable<String>(to.toString());
+    final query = _db.select(_db.tasks)
+      ..where(
+        (r) =>
+            _visible(r) &
+            ((r.scheduledDate.isBiggerOrEqual(f) &
+                    r.scheduledDate.isSmallerOrEqual(t)) |
+                (r.scheduledDate.isNull() &
+                    r.dueDate.isBiggerOrEqual(f) &
+                    r.dueDate.isSmallerOrEqual(t))),
+      )
+      ..orderBy([(r) => OrderingTerm.asc(r.id)]);
+    return query.watch();
+  }
+
   /// The tray of the daily plan: open tasks due on [date] or flagged for it
   /// that have no start time yet.
   Stream<List<TaskRow>> watchUnscheduledFor(LocalDate date) {

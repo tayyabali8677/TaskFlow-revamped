@@ -12,6 +12,9 @@
 /// | `/tasks?view&project&tag` | [TasksRoute]   | Tasks        |
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
+/// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
+/// | `/plan?date`        | [PlanRoute]          | Calendar     |
+/// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
@@ -38,6 +41,9 @@ const String projectsPath = '/projects';
 const String areasPath = '/areas';
 const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
+const String calendarPath = '/calendar';
+const String planPath = '/plan';
+const String energyZonesPath = '/plan/energy';
 const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
@@ -176,6 +182,75 @@ final class RecurrenceRoute extends AppRoute {
 
   @override
   String get location => recurrencePath;
+}
+
+/// Which calendar view is open.
+enum CalendarView { week, month }
+
+/// The Calendar, optionally opened on a view and a day. Both parts are
+/// optional: a bare `/calendar` keeps whatever the person last looked at, so a
+/// tab switch never resets the week.
+final class CalendarRoute extends AppRoute {
+  const CalendarRoute({this.view, this.date});
+
+  /// Reads the query of [state]. An unknown `view` or a malformed `date` is
+  /// ignored, never an error: a stale bookmark opens the current view.
+  factory CalendarRoute.fromState(GoRouterState state) {
+    final query = state.uri.queryParameters;
+    CalendarView? view;
+    for (final candidate in CalendarView.values) {
+      if (candidate.name == query['view']) view = candidate;
+    }
+    final raw = query['date'];
+    return CalendarRoute(
+      view: view,
+      date: raw == null ? null : LocalDate.tryParse(raw),
+    );
+  }
+
+  final CalendarView? view;
+  final LocalDate? date;
+
+  @override
+  String get location {
+    final query = <String, String>{
+      if (view != null) 'view': view!.name,
+      if (date != null) 'date': date.toString(),
+    };
+    return Uri(
+      path: calendarPath,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+}
+
+/// The daily plan (S-06), optionally opened on a day. A bare `/plan` keeps the
+/// day last planned.
+final class PlanRoute extends AppRoute {
+  const PlanRoute({this.date});
+
+  /// Reads the query of [state]. A malformed `date` is ignored, never an
+  /// error.
+  factory PlanRoute.fromState(GoRouterState state) {
+    final raw = state.uri.queryParameters['date'];
+    return PlanRoute(date: raw == null ? null : LocalDate.tryParse(raw));
+  }
+
+  final LocalDate? date;
+
+  @override
+  String get location => Uri(
+        path: planPath,
+        queryParameters: date == null ? null : {'date': date.toString()},
+      ).toString();
+}
+
+/// The energy zones editor (S-88), reached from the daily plan and Settings.
+final class EnergyZonesRoute extends AppRoute {
+  const EnergyZonesRoute();
+
+  @override
+  String get location => energyZonesPath;
 }
 
 /// The full results screen of the command palette (S-83): the Android search

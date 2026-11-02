@@ -13,6 +13,8 @@ import '../features/focus/focus_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
+import '../features/plan/energy_zones_screen.dart';
+import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
@@ -137,6 +139,19 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             builder: (context, state) => const RecurrenceScreen(),
           ),
         ],
+      TfDestination.calendar => [
+          GoRoute(
+            path: planPath,
+            name: 'plan',
+            builder: (context, state) =>
+                PlanScreen(link: PlanRoute.fromState(state)),
+          ),
+          GoRoute(
+            path: energyZonesPath,
+            name: 'energy-zones',
+            builder: (context, state) => const EnergyZonesScreen(),
+          ),
+        ],
       TfDestination.projects => [
           // go_router has no optional segment: `/areas` and `/areas/:id` are
           // two routes for one screen.
@@ -202,7 +217,10 @@ GoRouter buildAppRouter({
                 GoRoute(
                   path: destinationPath(destination),
                   name: destination.name,
-                  builder: (context, state) => _screenFor(destination),
+                  builder: (context, state) =>
+                      destination == TfDestination.calendar
+                          ? CalendarScreen(link: CalendarRoute.fromState(state))
+                          : _screenFor(destination),
                   routes: _childrenOf(destination),
                 ),
                 ..._siblingsOf(destination),
