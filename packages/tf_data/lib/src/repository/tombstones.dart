@@ -16,6 +16,7 @@ library;
 
 import 'package:drift/drift.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
+import 'package:tf_sync/tf_sync.dart' show FieldValue, GcPlan, RowState;
 
 import '../database.dart';
 import '../registry/table_registry.dart';
@@ -551,6 +552,58 @@ final class TombstoneService {
   }
 }
 
+/// One tombstone, as the garbage collector sees it.
+final class TombstoneInfo {
+  const TombstoneInfo({
+    required this.table,
+    required this.id,
+    required this.deletedAt,
+    required this.deletedAtHlc,
+  });
+
+  final String table;
+  final String id;
+
+  /// The `deleted_at` value: wall-clock millis, or `0` for a duplicate that
+  /// lost a merge (older than any retention window).
+  final int deletedAt;
+
+  /// Clock of the write that set `deleted_at` (the field clock; the row's
+  /// own clock if the field has none).
+  final String deletedAtHlc;
+}
+
+/// What the peers of a sync group have acknowledged, as a gate for
+/// [TombstoneCollector.purge].
+///
+/// A tombstone may be purged only when every active peer has seen it, else a
+/// peer that still holds the live row could send it back (P2 design 3.4). With
+/// no floor (the argument omitted) the collector keeps today's behaviour:
+/// retention only, which is right for a database that is not in a group.
+final class AckFloor {
+  const AckFloor(this._allows);
+
+  final bool Function(TombstoneInfo) _allows;
+
+  /// Whether [tombstone] has been acknowledged by everyone who counts.
+  bool allows(TombstoneInfo tombstone) => _allows(tombstone);
+
+  /// The floor of a garbage-collection plan: the retention window and the
+  /// per-writer acknowledgements of the active peers (`SyncEngine.gcPlan`).
+  factory AckFloor.fromPlan(GcPlan plan) => AckFloor(
+        (t) => plan.canPurge(
+          RowState(
+            table: t.table,
+            id: t.id,
+            fields: const {},
+            deletedAt: FieldValue(t.deletedAt, t.deletedAtHlc),
+            updatedAt: 0,
+            lastDeviceId: 'gc',
+          ),
+        ),
+      );
+}
+
 /// Physical deletion of expired tombstones. The only place rows are really
 /// removed.
 final class TombstoneCollector {
@@ -564,23 +617,30 @@ final class TombstoneCollector {
   /// interaction, and is surfaced on the database health screen as a statistic
   /// rather than as a delete the user performs.
   ///
-  /// Two rules govern eligibility:
+  /// Three rules govern eligibility:
   ///
   /// * The tombstone must be older than the retention window. By then the
   ///   deletion has replicated, so purging cannot cause a resurrection.
-  /// * Nothing live may still reference the row. A parent whose child is
-  ///   somehow still alive stays, because removing it would orphan the child.
+  /// * With a [floor], a tombstone of a table that syncs must also have been
+  ///   acknowledged by every active peer. Tables that do not sync are not
+  ///   affected. Without a floor, retention alone decides (the database is
+  ///   not in a sync group).
+  /// * Nothing may still reference the row. A parent whose child is somehow
+  ///   still there stays, because removing it would orphan the child.
   ///
   /// Tables are purged children-first so no foreign key is violated on the way.
   Future<Map<String, int>> purge({
     Duration retention = TombstoneService.retention,
     DateTime? now,
+    AckFloor? floor,
   }) async {
     final cutoff = (now ?? DateTime.now()).millisecondsSinceEpoch -
         retention.inMilliseconds;
     final removed = <String, int>{};
 
-    await _db.transaction(() async {
+    // Lifts the database-level hard-delete guard for this transaction only
+    // (the flag is cleared before commit, and a rollback undoes it too).
+    await _db.withPhysicalDeleteAllowed(() async {
       // Foreign keys are enforced at commit rather than per statement for the
       // duration of this transaction. The money tables reference themselves
       // through their correction chains, so an intermediate state during the
@@ -589,35 +649,26 @@ final class TombstoneCollector {
       // and still refuses to commit an inconsistent database.
       await _db.customStatement('PRAGMA defer_foreign_keys = ON');
 
-      // Lifts the database-level hard-delete guard for this transaction only
-      // (the flag is cleared before commit, and a rollback undoes it too).
-      await _db.customStatement(
-        'INSERT INTO sync_state (key, value) '
-        "VALUES ('$gcRunningKey', '1') "
-        'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
-      );
-
       for (final table in purgeOrder()) {
         final spec = specFor(table);
         if (!spec.replicates) continue;
 
-        final guards = <String>[];
-        for (final edge in dependencyGraph) {
-          if (edge.parent != table) continue;
-          // A row is only purgeable once nothing at all still points at it,
-          // tombstoned or not. Descendants are purged earlier in this same
-          // transaction, so by the time we reach a parent its subtree is gone.
-          guards.add(
-            'NOT EXISTS (SELECT 1 FROM ${edge.child} c '
-            'WHERE c.${edge.childColumn} = $table.id)',
-          );
-        }
-
         final where = [
           'deleted_at IS NOT NULL',
           'deleted_at < ?',
-          ...guards,
+          ..._childGuards(table),
         ].join(' AND ');
+
+        if (floor != null && spec.syncEnabled) {
+          final n = await _removeWhere(
+            table,
+            where,
+            [Variable<int>(cutoff)],
+            (t) async => floor.allows(t),
+          );
+          if (n > 0) removed[table] = n;
+          continue;
+        }
 
         final count = await _db.customUpdate(
           'DELETE FROM $table WHERE $where',
@@ -635,14 +686,80 @@ final class TombstoneCollector {
               'AND row_id NOT IN (SELECT id FROM $table)',
               [table],
             );
+            await _db.customStatement(
+              'DELETE FROM sync_outbox WHERE entity_table = ? '
+              'AND row_id NOT IN (SELECT id FROM $table)',
+              [table],
+            );
           }
         }
       }
-      await _db.customStatement(
-        "DELETE FROM sync_state WHERE key = '$gcRunningKey'",
-      );
     });
 
+    return Map.unmodifiable(removed);
+  }
+
+  /// A row is only purgeable once nothing at all still points at it,
+  /// tombstoned or not. Descendants are purged earlier in the same
+  /// transaction, so by the time a parent is reached its subtree is gone.
+  List<String> _childGuards(String table) => [
+        for (final edge in dependencyGraph)
+          if (edge.parent == table)
+            'NOT EXISTS (SELECT 1 FROM ${edge.child} c '
+                'WHERE c.${edge.childColumn} = $table.id)',
+      ];
+
+  Future<int> _removeWhere(
+    String table,
+    String where,
+    List<Variable<Object>> variables,
+    Future<bool> Function(TombstoneInfo) approve,
+  ) async {
+    final rows = await _db
+        .customSelect(
+          'SELECT id, deleted_at, COALESCE((SELECT hlc FROM sync_field_clock '
+          "WHERE entity_table = '$table' AND row_id = $table.id "
+          "AND column_name = 'deleted_at'), hlc) AS dhlc "
+          'FROM $table WHERE $where ORDER BY id',
+          variables: variables,
+        )
+        .get();
+    var n = 0;
+    for (final r in rows) {
+      final info = TombstoneInfo(
+        table: table,
+        id: r.read<String>('id'),
+        deletedAt: r.read<int>('deleted_at'),
+        deletedAtHlc: r.read<String>('dhlc'),
+      );
+      if (!await approve(info)) continue;
+      await removeRow(table, info.id);
+      n++;
+    }
+    return n;
+  }
+
+  /// Purges the tombstones of the tables that sync for which [approve] says
+  /// yes, children first, never a row something still points at. The sync
+  /// store's `purgeTombstones` is this with the engine's rule as [approve];
+  /// age is the caller's business. Returns rows removed per table.
+  Future<Map<String, int>> purgeApproved(
+    Future<bool> Function(String table, String id) approve,
+  ) async {
+    final removed = <String, int>{};
+    await _db.withPhysicalDeleteAllowed(() async {
+      await _db.customStatement('PRAGMA defer_foreign_keys = ON');
+      for (final table in purgeOrder()) {
+        if (!specFor(table).syncEnabled) continue;
+        final n = await _removeWhere(
+          table,
+          ['deleted_at IS NOT NULL', ..._childGuards(table)].join(' AND '),
+          const [],
+          (t) => approve(t.table, t.id),
+        );
+        if (n > 0) removed[table] = n;
+      }
+    });
     return Map.unmodifiable(removed);
   }
 

@@ -856,6 +856,30 @@ final class SyncEngine {
 
   // ------------------------------------------------------------------ gc
 
+  /// The garbage-collection plan from the newest meta this device has seen of
+  /// every peer: who counts, who is stale, and the rule a tombstone must
+  /// satisfy. Reads no mailbox, so it works offline. Forgotten devices are
+  /// left out.
+  Future<GcPlan> gcPlan() async => planGc(
+        ownId: config.deviceId,
+        peers: (await _known()).values,
+        forgotten: await _forgotten(),
+        nowMs: _wallMs(),
+        policy: config.gc,
+      );
+
+  /// The newest meta this device has seen of every peer it has not forgotten.
+  Future<List<PeerMeta>> knownPeers() async {
+    final forgotten = await _forgotten();
+    return [
+      for (final m in (await _known()).values)
+        if (!forgotten.contains(m.deviceId)) m,
+    ];
+  }
+
+  /// This device's garbage-collection epoch.
+  Future<int> gcEpoch() => _epoch();
+
   /// Purges tombstones that are old enough and acknowledged by every active
   /// peer. When a stale peer was left out, the group epoch advances and a
   /// snapshot is published, so that peer cannot resurrect what was purged.

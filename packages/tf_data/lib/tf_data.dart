@@ -36,6 +36,7 @@ export 'src/repository/task_tag_repository.dart';
 export 'src/repository/tombstones.dart';
 export 'src/sync/drift_replica_store.dart';
 export 'src/sync/sync_capture.dart';
+export 'src/sync/sync_maintenance.dart';
 export 'src/sync/sync_resolvers.dart';
 export 'src/sync/sync_schema_adapter.dart';
 export 'src/sync/sync_service.dart';

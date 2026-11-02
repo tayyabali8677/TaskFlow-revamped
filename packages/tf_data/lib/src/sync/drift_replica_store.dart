@@ -827,45 +827,21 @@ final class DriftReplicaStore implements ReplicaStore {
 
   // ------------------------------------------------------------ gc / drop
 
-  Future<bool> _hasChild(RowState parent) async {
-    for (final child in schema.enabledTables) {
-      for (final e in child.cascadeFrom.entries) {
-        if (e.value != parent.table) continue;
-        final rows = await _select(
-          'SELECT 1 FROM ${_q(child.name)} WHERE ${_q(e.key)} = ? LIMIT 1',
-          [parent.id],
-        );
-        if (rows.isNotEmpty) return true;
-      }
-    }
-    return false;
-  }
-
   Future<void> _remove(String table, String id) =>
       TombstoneCollector(db).removeRow(table, id);
 
   @override
   Future<int> purgeTombstones(
       bool Function(RowState tombstone) canPurge) async {
-    final touched = <String>{};
-    final n = await db.withPhysicalDeleteAllowed(() async {
-      await _run('PRAGMA defer_foreign_keys = ON');
-      var removed = 0;
-      for (final table in schema.topologicalOrder.reversed) {
-        for (final row in await _readTable(
-          table,
-          where: 'deleted_at IS NOT NULL',
-        )) {
-          if (!canPurge(row) || await _hasChild(row)) continue;
-          await _remove(table, row.id);
-          touched.add(table);
-          removed++;
-        }
-      }
-      return removed;
+    final removed = await TombstoneCollector(db).purgeApproved((
+      table,
+      id,
+    ) async {
+      final row = await read(table, id);
+      return row != null && canPurge(row);
     });
-    _notify(touched);
-    return n;
+    _notify(removed.keys.toSet());
+    return removed.values.fold<int>(0, (a, b) => a + b);
   }
 
   @override
