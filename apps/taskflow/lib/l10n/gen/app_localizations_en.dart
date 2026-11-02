@@ -364,9 +364,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksDetailTitle => 'Task';
 
   @override
-  String get projectsDetailTitle => 'Project';
-
-  @override
   String get recurrenceTitle => 'Recurring tasks';
 
   @override

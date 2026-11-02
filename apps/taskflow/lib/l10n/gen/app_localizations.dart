@@ -694,12 +694,6 @@ abstract class AppLocalizations {
   /// **'Task'**
   String get tasksDetailTitle;
 
-  /// No description provided for @projectsDetailTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Project'**
-  String get projectsDetailTitle;
-
   /// No description provided for @recurrenceTitle.
   ///
   /// In en, this message translates to:
