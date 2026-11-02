@@ -117,8 +117,8 @@ void main() {
     test('update on a deleted rule throws and writes nothing', () async {
       final entry = await newRule();
       await rules.delete(entry.id);
-      await expectLater(rules.update(entry.id, daily(), paused: true),
-          throwsStateError);
+      await expectLater(
+          rules.update(entry.id, daily(), paused: true), throwsStateError);
     });
   });
 
