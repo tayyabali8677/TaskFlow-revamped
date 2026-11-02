@@ -1,7 +1,9 @@
 @TestOn('vm')
 library;
 
+import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:test/test.dart';
@@ -55,6 +57,68 @@ void main() {
       a: FolderMailbox(root: dir, deviceId: devA),
       b: FolderMailbox(root: dir, deviceId: devB),
     );
+  });
+
+  group('FolderMailbox encrypted', () {
+    AesGcmCipher key(int fill) => AesGcmCipher(
+          Uint8List.fromList(List.filled(32, fill)),
+          random: Random(fill),
+        );
+
+    test('segments and meta are unreadable on disk and open with the key',
+        () async {
+      final codec = SegmentCodec(cipher: key(1));
+      final a = FolderMailbox(root: root, deviceId: devA, metaCipher: key(1));
+      final b = FolderMailbox(root: root, deviceId: devB, metaCipher: key(1));
+      final enc = codec.encode(_seg(devA, 1));
+      await a.putOwnSegment(enc.ref, enc.bytes);
+      await a.putOwnMeta(_meta(devA, head: 1));
+
+      final metaRaw =
+          latin1.decode(File('${root.path}/$devA/meta.json').readAsBytesSync());
+      expect(metaRaw, isNot(contains('deviceId')));
+      expect((await b.listPeers()).single.headSeq, 1);
+      final got = await b.getSegment((await b.listSegments(devA)).single);
+      expect(codec.decode(got, expect: enc.ref), _seg(devA, 1));
+    });
+
+    test('a device with another key sees no peers and cannot open segments',
+        () async {
+      final a = FolderMailbox(root: root, deviceId: devA, metaCipher: key(1));
+      final stranger =
+          FolderMailbox(root: root, deviceId: devB, metaCipher: key(2));
+      final enc = SegmentCodec(cipher: key(1)).encode(_seg(devA, 1));
+      await a.putOwnSegment(enc.ref, enc.bytes);
+      await a.putOwnMeta(_meta(devA));
+      expect(await stranger.listPeers(), isEmpty);
+      final got = await stranger.getSegment(enc.ref);
+      expect(
+        () => SegmentCodec(cipher: key(2)).decode(got, expect: enc.ref),
+        throwsA(isA<SegmentFormatException>()
+            .having((e) => e.reason, 'reason', SegmentFailure.cipher)),
+      );
+    });
+
+    test('a tampered meta is skipped', () async {
+      final a = FolderMailbox(root: root, deviceId: devA, metaCipher: key(1));
+      final b = FolderMailbox(root: root, deviceId: devB, metaCipher: key(1));
+      await a.putOwnMeta(_meta(devA));
+      final f = File('${root.path}/$devA/meta.json');
+      final bytes = f.readAsBytesSync();
+      bytes[bytes.length - 1] ^= 1;
+      f.writeAsBytesSync(bytes);
+      expect(await b.listPeers(), isEmpty);
+    });
+
+    test('a meta copied into another device folder does not open', () async {
+      final a = FolderMailbox(root: root, deviceId: devA, metaCipher: key(1));
+      final b = FolderMailbox(root: root, deviceId: devB, metaCipher: key(1));
+      await a.putOwnMeta(_meta(devA));
+      Directory('${root.path}/$devC').createSync();
+      File('${root.path}/$devA/meta.json')
+          .copySync('${root.path}/$devC/meta.json');
+      expect((await b.listPeers()).map((m) => m.deviceId), [devA]);
+    });
   });
 
   group('FolderMailbox layout and safety', () {

@@ -6,6 +6,7 @@ library;
 
 // Part of the descriptor API, so callers need not import tf_domain for it.
 export 'package:tf_domain/tf_domain.dart' show SyncClass;
+export 'src/codec/aead_cipher.dart';
 export 'src/codec/cipher.dart';
 export 'src/codec/segment.dart';
 export 'src/codec/segment_codec.dart';
@@ -24,3 +25,4 @@ export 'src/core/schema_descriptor.dart';
 export 'src/core/skew_guard.dart';
 export 'src/core/unique_resolver.dart';
 export 'src/transport/mailbox.dart';
+export 'src/transport/pairing.dart';

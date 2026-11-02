@@ -13,6 +13,9 @@ environment:
 dependencies:
   # SHA-256 for content-addressed segment names.
   crypto: 3.0.8
+  # AES-256-GCM (pure Dart, synchronous) for the segment cipher. Pinned: a
+  # change of implementation must be a deliberate, test-vector-checked bump.
+  pointycastle: 3.9.1
   # Hlc and SyncClass only.
   tf_domain:
     path: ../tf_domain

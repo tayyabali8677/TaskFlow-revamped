@@ -25,6 +25,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' as crypto;
 
+import '../codec/cipher.dart';
 import '../codec/segment.dart';
 import '../core/peer_meta.dart';
 import 'mailbox.dart';
@@ -32,11 +33,18 @@ import 'mailbox.dart';
 final class FolderMailbox implements Mailbox {
   /// [onBeforeRead] is a test hook called with a path just before this
   /// mailbox opens it, to inject a file vanishing mid-listing.
+  ///
+  /// [metaCipher] seals `meta.json` (context `<deviceId>/meta`) when given;
+  /// segments are sealed by the `SegmentCodec`, not here. A meta that does not
+  /// open (wrong key, plaintext from an unpaired copy) is skipped like any
+  /// other half-synced file.
   FolderMailbox({
     required this.root,
     required String deviceId,
+    SegmentCipher? metaCipher,
     void Function(String path)? onBeforeRead,
   })  : ownDeviceId = deviceId,
+        _metaCipher = metaCipher,
         _onBeforeRead = onBeforeRead {
     if (!isSafeDeviceId(deviceId)) {
       throw ArgumentError.value(deviceId, 'deviceId', 'is not a safe id');
@@ -48,6 +56,7 @@ final class FolderMailbox implements Mailbox {
   @override
   final String ownDeviceId;
 
+  final SegmentCipher? _metaCipher;
   final void Function(String path)? _onBeforeRead;
 
   static final Random _random = Random.secure();
@@ -77,9 +86,10 @@ final class FolderMailbox implements Mailbox {
     if (meta.deviceId != ownDeviceId) {
       throw ArgumentError.value(meta.deviceId, 'meta', 'is not this device');
     }
+    final plain = Uint8List.fromList(utf8.encode(meta.toCanonicalJson()));
     await _atomicWrite(
       '${_devDir(ownDeviceId)}${_sep}meta.json',
-      utf8.encode(meta.toCanonicalJson()),
+      _metaCipher?.seal(plain, context: '$ownDeviceId/meta') ?? plain,
     );
   }
 
@@ -179,7 +189,10 @@ final class FolderMailbox implements Mailbox {
     final path = '${_devDir(id)}${_sep}meta.json';
     try {
       _onBeforeRead?.call(path);
-      final text = utf8.decode(await File(path).readAsBytes());
+      var bytes = await File(path).readAsBytes();
+      final cipher = _metaCipher;
+      if (cipher != null) bytes = cipher.open(bytes, context: '$id/meta');
+      final text = utf8.decode(bytes);
       final meta = PeerMeta.fromJson(jsonDecode(text));
       return meta.deviceId == id ? meta : null;
     } on FileSystemException {
