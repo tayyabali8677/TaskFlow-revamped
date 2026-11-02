@@ -8584,6 +8584,121 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marked {title} not done.'**
   String calToastReopened(String title);
+
+  /// No description provided for @calModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar view'**
+  String get calModeLabel;
+
+  /// No description provided for @calModeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get calModeWeek;
+
+  /// No description provided for @calModeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get calModeMonth;
+
+  /// Title of the month view, for example November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calMonthTitle(DateTime date);
+
+  /// No description provided for @calPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calPreviousMonth;
+
+  /// No description provided for @calNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calNextMonth;
+
+  /// Spoken name of the month grid, for example Month of November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Month of {date}'**
+  String calMonthGridLabel(DateTime date);
+
+  /// No description provided for @calOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get calOverdue;
+
+  /// No description provided for @calMonthMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String calMonthMore(int count);
+
+  /// Spoken name of a day in the month grid: the date, how many tasks, how heavy the day is, and whether work is overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}{isToday, select, yes{, today} other{}}, {count, plural, =0{nothing planned} one{1 task} other{{count} tasks}}{density, select, none{} light{, light load} moderate{, moderate load} heavy{, heavy load} other{, very heavy load}}{overdue, select, yes{, overdue} other{}}'**
+  String calMonthCellLabel(
+      DateTime date, String isToday, int count, String density, String overdue);
+
+  /// No description provided for @calMonthEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned this month. Select a day to add a task.'**
+  String get calMonthEmpty;
+
+  /// No description provided for @calMonthSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: {summary}'**
+  String calMonthSummary(String summary);
+
+  /// Heading of the selected day, for example Tuesday, November 3.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calDetailTitle(DateTime date);
+
+  /// No description provided for @calDetailEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get calDetailEmptyTitle;
+
+  /// No description provided for @calDetailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this day.'**
+  String get calDetailEmpty;
+
+  /// No description provided for @calDetailAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get calDetailAdd;
+
+  /// No description provided for @calDetailRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get calDetailRepeats;
+
+  /// No description provided for @calDetailMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another day'**
+  String get calDetailMove;
+
+  /// No description provided for @calDetailMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {title} to another day'**
+  String calDetailMoveTo(String title);
 }
 
 class _AppLocalizationsDelegate

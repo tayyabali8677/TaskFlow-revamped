@@ -12,6 +12,7 @@
 /// | `/tasks?view&project&tag` | [TasksRoute]   | Tasks        |
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
+/// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
@@ -38,6 +39,7 @@ const String projectsPath = '/projects';
 const String areasPath = '/areas';
 const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
+const String calendarPath = '/calendar';
 const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
@@ -176,6 +178,46 @@ final class RecurrenceRoute extends AppRoute {
 
   @override
   String get location => recurrencePath;
+}
+
+/// Which calendar view is open.
+enum CalendarView { week, month }
+
+/// The Calendar, optionally opened on a view and a day. Both parts are
+/// optional: a bare `/calendar` keeps whatever the person last looked at, so a
+/// tab switch never resets the week.
+final class CalendarRoute extends AppRoute {
+  const CalendarRoute({this.view, this.date});
+
+  /// Reads the query of [state]. An unknown `view` or a malformed `date` is
+  /// ignored, never an error: a stale bookmark opens the current view.
+  factory CalendarRoute.fromState(GoRouterState state) {
+    final query = state.uri.queryParameters;
+    CalendarView? view;
+    for (final candidate in CalendarView.values) {
+      if (candidate.name == query['view']) view = candidate;
+    }
+    final raw = query['date'];
+    return CalendarRoute(
+      view: view,
+      date: raw == null ? null : LocalDate.tryParse(raw),
+    );
+  }
+
+  final CalendarView? view;
+  final LocalDate? date;
+
+  @override
+  String get location {
+    final query = <String, String>{
+      if (view != null) 'view': view!.name,
+      if (date != null) 'date': date.toString(),
+    };
+    return Uri(
+      path: calendarPath,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
 }
 
 /// The full results screen of the command palette (S-83): the Android search

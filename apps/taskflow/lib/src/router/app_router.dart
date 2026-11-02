@@ -202,7 +202,10 @@ GoRouter buildAppRouter({
                 GoRoute(
                   path: destinationPath(destination),
                   name: destination.name,
-                  builder: (context, state) => _screenFor(destination),
+                  builder: (context, state) =>
+                      destination == TfDestination.calendar
+                          ? CalendarScreen(link: CalendarRoute.fromState(state))
+                          : _screenFor(destination),
                   routes: _childrenOf(destination),
                 ),
                 ..._siblingsOf(destination),

@@ -1765,5 +1765,49 @@
   "calToastDone": "Marked {title} done.",
   "@calToastDone": {"placeholders": {"title": {"type": "String"}}},
   "calToastReopened": "Marked {title} not done.",
-  "@calToastReopened": {"placeholders": {"title": {"type": "String"}}}
+  "@calToastReopened": {"placeholders": {"title": {"type": "String"}}},
+  "calModeLabel": "Calendar view",
+  "calModeWeek": "Week",
+  "calModeMonth": "Month",
+  "calMonthTitle": "{date}",
+  "@calMonthTitle": {
+    "description": "Title of the month view, for example November 2026.",
+    "placeholders": {"date": {"type": "DateTime", "format": "yMMMM"}}
+  },
+  "calPreviousMonth": "Previous month",
+  "calNextMonth": "Next month",
+  "calMonthGridLabel": "Month of {date}",
+  "@calMonthGridLabel": {
+    "description": "Spoken name of the month grid, for example Month of November 2026.",
+    "placeholders": {"date": {"type": "DateTime", "format": "yMMMM"}}
+  },
+  "calOverdue": "Overdue",
+  "calMonthMore": "+{count} more",
+  "@calMonthMore": {"placeholders": {"count": {"type": "int"}}},
+  "calMonthCellLabel": "{date}{isToday, select, yes{, today} other{}}, {count, plural, =0{nothing planned} one{1 task} other{{count} tasks}}{density, select, none{} light{, light load} moderate{, moderate load} heavy{, heavy load} other{, very heavy load}}{overdue, select, yes{, overdue} other{}}",
+  "@calMonthCellLabel": {
+    "description": "Spoken name of a day in the month grid: the date, how many tasks, how heavy the day is, and whether work is overdue.",
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "MMMMEEEEd"},
+      "isToday": {"type": "String"},
+      "count": {"type": "int"},
+      "density": {"type": "String"},
+      "overdue": {"type": "String"}
+    }
+  },
+  "calMonthEmpty": "Nothing is planned this month. Select a day to add a task.",
+  "calMonthSummary": "This month: {summary}",
+  "@calMonthSummary": {"placeholders": {"summary": {"type": "String"}}},
+  "calDetailTitle": "{date}",
+  "@calDetailTitle": {
+    "description": "Heading of the selected day, for example Tuesday, November 3.",
+    "placeholders": {"date": {"type": "DateTime", "format": "MMMMEEEEd"}}
+  },
+  "calDetailEmptyTitle": "Nothing planned",
+  "calDetailEmpty": "Nothing on this day.",
+  "calDetailAdd": "Add task",
+  "calDetailRepeats": "Repeats",
+  "calDetailMove": "Move to another day",
+  "calDetailMoveTo": "Move {title} to another day",
+  "@calDetailMoveTo": {"placeholders": {"title": {"type": "String"}}}
 }

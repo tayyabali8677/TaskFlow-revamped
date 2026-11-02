@@ -13,10 +13,9 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../../di/providers.dart';
 import '../../di/time_providers.dart';
+import '../../router/app_routes.dart' show CalendarView;
 import '../recurrence/occurrence_providers.dart';
 import 'calendar_model.dart';
-
-enum CalendarMode { week, month }
 
 /// What the calendar is looking at.
 final class CalendarViewState {
@@ -26,7 +25,7 @@ final class CalendarViewState {
     this.filters = const CalendarFilters(),
   });
 
-  final CalendarMode mode;
+  final CalendarView mode;
 
   /// A day inside the window: the first day of a 1 or 3 day window, any day
   /// of the week or month otherwise.
@@ -34,7 +33,7 @@ final class CalendarViewState {
   final CalendarFilters filters;
 
   CalendarViewState copyWith({
-    CalendarMode? mode,
+    CalendarView? mode,
     LocalDate? anchor,
     CalendarFilters? filters,
   }) =>
@@ -48,17 +47,17 @@ final class CalendarViewState {
 class CalendarViewNotifier extends Notifier<CalendarViewState> {
   @override
   CalendarViewState build() => CalendarViewState(
-        mode: CalendarMode.week,
+        mode: CalendarView.week,
         anchor: ref.read(todayProvider),
       );
 
-  void setMode(CalendarMode mode) => state = state.copyWith(mode: mode);
+  void setMode(CalendarView mode) => state = state.copyWith(mode: mode);
   void goTo(LocalDate date) => state = state.copyWith(anchor: date);
   void setFilters(CalendarFilters filters) =>
       state = state.copyWith(filters: filters);
 
   /// Opens [mode] on [date] in one step (a deep link).
-  void open({CalendarMode? mode, LocalDate? date}) =>
+  void open({CalendarView? mode, LocalDate? date}) =>
       state = state.copyWith(mode: mode, anchor: date);
 }
 

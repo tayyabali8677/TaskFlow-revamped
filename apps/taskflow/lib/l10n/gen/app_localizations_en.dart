@@ -5454,4 +5454,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String calToastReopened(String title) {
     return 'Marked $title not done.';
   }
+
+  @override
+  String get calModeLabel => 'Calendar view';
+
+  @override
+  String get calModeWeek => 'Week';
+
+  @override
+  String get calModeMonth => 'Month';
+
+  @override
+  String calMonthTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get calPreviousMonth => 'Previous month';
+
+  @override
+  String get calNextMonth => 'Next month';
+
+  @override
+  String calMonthGridLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Month of $dateString';
+  }
+
+  @override
+  String get calOverdue => 'Overdue';
+
+  @override
+  String calMonthMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String calMonthCellLabel(DateTime date, String isToday, int count,
+      String density, String overdue) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.selectLogic(
+      isToday,
+      {
+        'yes': ', today',
+        'other': '',
+      },
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'nothing planned',
+    );
+    String _temp2 = intl.Intl.selectLogic(
+      density,
+      {
+        'none': '',
+        'light': ', light load',
+        'moderate': ', moderate load',
+        'heavy': ', heavy load',
+        'other': ', very heavy load',
+      },
+    );
+    String _temp3 = intl.Intl.selectLogic(
+      overdue,
+      {
+        'yes': ', overdue',
+        'other': '',
+      },
+    );
+    return '$dateString$_temp0, $_temp1$_temp2$_temp3';
+  }
+
+  @override
+  String get calMonthEmpty =>
+      'Nothing is planned this month. Select a day to add a task.';
+
+  @override
+  String calMonthSummary(String summary) {
+    return 'This month: $summary';
+  }
+
+  @override
+  String calDetailTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get calDetailEmptyTitle => 'Nothing planned';
+
+  @override
+  String get calDetailEmpty => 'Nothing on this day.';
+
+  @override
+  String get calDetailAdd => 'Add task';
+
+  @override
+  String get calDetailRepeats => 'Repeats';
+
+  @override
+  String get calDetailMove => 'Move to another day';
+
+  @override
+  String calDetailMoveTo(String title) {
+    return 'Move $title to another day';
+  }
 }

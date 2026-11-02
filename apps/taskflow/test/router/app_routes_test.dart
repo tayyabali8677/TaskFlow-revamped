@@ -29,6 +29,13 @@ Future<GoRouterState> _stateFor(WidgetTester tester, String location) async {
         ],
       ),
       GoRoute(
+        path: '/calendar',
+        builder: (context, state) {
+          captured = state;
+          return const SizedBox();
+        },
+      ),
+      GoRoute(
         path: '/areas',
         builder: (context, state) {
           captured = state;
@@ -62,6 +69,19 @@ void main() {
       expect(const TagsRoute().location, '/tags');
       expect(const RecurrenceRoute().location, '/recurrence');
       expect(const AreasRoute().location, '/areas');
+    });
+
+    test('calendar carries an optional view and day', () {
+      expect(const CalendarRoute().location, '/calendar');
+      expect(
+        const CalendarRoute(view: CalendarView.month).location,
+        '/calendar?view=month',
+      );
+      expect(
+        CalendarRoute(view: CalendarView.week, date: LocalDate(2027, 1, 15))
+            .location,
+        '/calendar?view=week&date=2027-01-15',
+      );
     });
 
     test('search carries the query, encoded, and omits a blank one', () {
@@ -133,6 +153,23 @@ void main() {
       expect(parsed.view, SmartView.upcoming);
       expect(parsed.projectId, 'p 1');
       expect(parsed.tagId, 'tag&x');
+    });
+
+    testWidgets('calendar view and day round-trip; bad values are ignored',
+        (tester) async {
+      var state = await _stateFor(
+        tester,
+        CalendarRoute(view: CalendarView.month, date: LocalDate(2027, 1, 15))
+            .location,
+      );
+      var parsed = CalendarRoute.fromState(state);
+      expect(parsed.view, CalendarView.month);
+      expect(parsed.date, LocalDate(2027, 1, 15));
+
+      state = await _stateFor(tester, '/calendar?view=year&date=soon');
+      parsed = CalendarRoute.fromState(state);
+      expect(parsed.view, isNull);
+      expect(parsed.date, isNull);
     });
 
     testWidgets('an unknown view or blank filter is ignored, not an error',

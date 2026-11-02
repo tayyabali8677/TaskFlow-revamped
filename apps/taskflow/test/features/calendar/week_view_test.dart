@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/calendar/calendar_providers.dart';
+import 'package:taskflow/src/router/app_routes.dart' show CalendarView;
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
@@ -90,7 +91,7 @@ void main() {
       });
       expect(find.text('All day'), findsOneWidget);
       expect(find.text('Pay rent'), findsOneWidget);
-      expect(h.container.read(calendarViewProvider).mode, CalendarMode.week);
+      expect(h.container.read(calendarViewProvider).mode, CalendarView.week);
       await _unmount(tester);
     });
 
@@ -258,7 +259,7 @@ void main() {
       final grid = tester.getRect(find.byType(TfTimeGrid));
       final x = tester.getTopLeft(find.text('Wed 4')).dx + 12;
       await tester.dragFrom(
-        Offset(x, grid.top + 220),
+        Offset(x, grid.center.dy - 60),
         const Offset(0, 60 * _ppm),
       );
       await tester.pumpAndSettle();
@@ -294,7 +295,7 @@ void main() {
       final grid = tester.getRect(find.byType(TfTimeGrid));
       final x = tester.getTopLeft(find.text('Wed 4')).dx + 12;
       await tester.dragFrom(
-        Offset(x, grid.top + 220),
+        Offset(x, grid.center.dy - 60),
         const Offset(0, 60 * _ppm),
       );
       await tester.pumpAndSettle();
@@ -418,7 +419,7 @@ void main() {
       );
       expect(find.textContaining('Tap a time'), findsOneWidget);
       final grid = tester.getRect(find.byType(TfTimeGrid));
-      await tester.tapAt(Offset(grid.left + 200, grid.top + 220));
+      await tester.tapAt(Offset(grid.left + 200, grid.center.dy));
       await tester.pumpAndSettle();
       expect(find.text('New task'), findsOneWidget);
       await tester.enterText(find.byType(EditableText).last, 'Call mum');

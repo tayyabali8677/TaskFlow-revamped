@@ -1,9 +1,9 @@
 /// The Calendar destination (S-21 week, S-22 month).
 ///
 /// A wide page (no reading-column cap: a seven-day grid needs the room) with a
-/// header of title, navigation and filters over the current view. The header
-/// scrolls when text is large and the window short, so the grid always keeps
-/// the rest of the height.
+/// header of title, navigation, the week/month switch and the filters over the
+/// current view. The header scrolls when text is large and the window short,
+/// so the grid always keeps the rest of the height.
 library;
 
 import 'package:flutter/material.dart';
@@ -14,23 +14,61 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../di/platform.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../../router/app_routes.dart';
 import '../tasks/form/task_form.dart';
 import '../tasks/form/task_form_values.dart';
 import 'calendar_labels.dart';
 import 'calendar_model.dart';
 import 'calendar_providers.dart';
+import 'month_view.dart';
 import 'week_view.dart';
 
-class CalendarScreen extends ConsumerWidget {
-  const CalendarScreen({super.key});
+class CalendarScreen extends ConsumerStatefulWidget {
+  const CalendarScreen({super.key, this.link});
+
+  /// A deep link's view and day; null (or empty) keeps what was last shown.
+  final CalendarRoute? link;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CalendarScreen> createState() => _CalendarScreenState();
+}
+
+class _CalendarScreenState extends ConsumerState<CalendarScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _applyLink();
+  }
+
+  @override
+  void didUpdateWidget(CalendarScreen old) {
+    super.didUpdateWidget(old);
+    if (old.link != widget.link) _applyLink();
+  }
+
+  /// Moves the view state to the link, after the frame: a provider may not
+  /// change while the tree builds.
+  void _applyLink() {
+    final link = widget.link;
+    if (link == null || (link.view == null && link.date == null)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(calendarViewProvider.notifier).open(
+            mode: link.view,
+            date: link.date,
+          );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
+    final mode = ref.watch(calendarViewProvider.select((v) => v.mode));
     return LayoutBuilder(
       builder: (context, box) {
-        final columns = TfTimeGrid.columnsForWidth(box.maxWidth - 2 * gutter);
+        final inner = box.maxWidth - 2 * gutter;
+        final columns = TfTimeGrid.columnsForWidth(inner);
         return Padding(
           key: const ValueKey(TfDestination.calendar),
           padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, 0),
@@ -44,7 +82,11 @@ class CalendarScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: TfSpacing.s4),
-              Expanded(child: WeekView(columns: columns)),
+              Expanded(
+                child: mode == CalendarView.month
+                    ? MonthView(width: inner)
+                    : WeekView(columns: columns),
+              ),
             ],
           ),
         );
@@ -53,7 +95,8 @@ class CalendarScreen extends ConsumerWidget {
   }
 }
 
-/// Title, previous / today / next, the filters and the add button.
+/// Title, previous / today / next, the week/month switch, the filters and the
+/// add button.
 class CalendarHeader extends ConsumerWidget {
   const CalendarHeader({super.key, required this.columns});
 
@@ -69,24 +112,40 @@ class CalendarHeader extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final android = ref.watch(platformKindProvider) == TfPlatformKind.android;
     final notifier = ref.read(calendarViewProvider.notifier);
+    final month = view.mode == CalendarView.month;
 
     final days = weekViewDays(view.anchor, columns, weekStart);
-    final title = switch (columns) {
-      1 => l10n.calDayTitle(dateTimeOf(days.first)),
-      _ => l10n.calRangeTitle(dateTimeOf(days.first), dateTimeOf(days.last)),
-    };
+    final title = month
+        ? l10n.calMonthTitle(dateTimeOf(view.anchor))
+        : switch (columns) {
+            1 => l10n.calDayTitle(dateTimeOf(days.first)),
+            _ => l10n.calRangeTitle(
+                dateTimeOf(days.first),
+                dateTimeOf(days.last),
+              ),
+          };
     final week = weekNumber(days.first, weekStart: weekStart).week;
     final step = days.length;
-    final previousLabel = switch (columns) {
-      1 => l10n.calPreviousDay,
-      3 => l10n.calPreviousDays,
-      _ => l10n.calPreviousWeek,
-    };
-    final nextLabel = switch (columns) {
-      1 => l10n.calNextDay,
-      3 => l10n.calNextDays,
-      _ => l10n.calNextWeek,
-    };
+    final previousLabel = month
+        ? l10n.calPreviousMonth
+        : switch (columns) {
+            1 => l10n.calPreviousDay,
+            3 => l10n.calPreviousDays,
+            _ => l10n.calPreviousWeek,
+          };
+    final nextLabel = month
+        ? l10n.calNextMonth
+        : switch (columns) {
+            1 => l10n.calNextDay,
+            3 => l10n.calNextDays,
+            _ => l10n.calNextWeek,
+          };
+    void previous() => notifier.goTo(
+          month ? view.anchor.addMonths(-1) : view.anchor.addDays(-step),
+        );
+    void next() => notifier.goTo(
+          month ? view.anchor.addMonths(1) : view.anchor.addDays(step),
+        );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +165,7 @@ class CalendarHeader extends ConsumerWidget {
                 TfIconButton(
                   icon: TfIcons.previous,
                   semanticLabel: previousLabel,
-                  onPressed: () => notifier.goTo(view.anchor.addDays(-step)),
+                  onPressed: previous,
                 ),
                 const SizedBox(width: TfSpacing.s2),
                 TfButton.secondary(
@@ -117,8 +176,17 @@ class CalendarHeader extends ConsumerWidget {
                 TfIconButton(
                   icon: TfIcons.next,
                   semanticLabel: nextLabel,
-                  onPressed: () => notifier.goTo(view.anchor.addDays(step)),
+                  onPressed: next,
                 ),
+              ],
+            ),
+            TfSegmentedControl<CalendarView>(
+              semanticLabel: l10n.calModeLabel,
+              value: view.mode,
+              onChanged: notifier.setMode,
+              segments: [
+                TfSegment(value: CalendarView.week, label: l10n.calModeWeek),
+                TfSegment(value: CalendarView.month, label: l10n.calModeMonth),
               ],
             ),
             if (!android)
@@ -131,11 +199,13 @@ class CalendarHeader extends ConsumerWidget {
               ),
           ],
         ),
-        const SizedBox(height: TfSpacing.s2),
-        Text(
-          l10n.calWeekNumber(week),
-          style: theme.textTheme.bodySmall?.copyWith(color: c.textSecondary),
-        ),
+        if (!month) ...[
+          const SizedBox(height: TfSpacing.s2),
+          Text(
+            l10n.calWeekNumber(week),
+            style: theme.textTheme.bodySmall?.copyWith(color: c.textSecondary),
+          ),
+        ],
         const SizedBox(height: TfSpacing.s3),
         _Filters(filters: view.filters),
       ],
@@ -143,7 +213,7 @@ class CalendarHeader extends ConsumerWidget {
   }
 }
 
-/// What the grid shows: tasks, repeating tasks, focus phases (habits arrive
+/// What the views show: tasks, repeating tasks, focus phases (habits arrive
 /// with the habits area).
 class _Filters extends ConsumerWidget {
   const _Filters({required this.filters});

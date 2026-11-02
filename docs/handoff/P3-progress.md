@@ -69,3 +69,13 @@ Files in `features/calendar/`: `calendar_model.dart` (pure: items, day packing t
 - **Deviation:** first day of week is a provider that returns Monday; the setting ("switch first day of week") is not built (D20 storage decision).
 - **Deviation:** desktop tap on a block opens the task detail (as the spec says); the block editor sheet is Android only. Desktop resizes by dragging the bottom edge or Shift+Arrow.
 - **Test note:** under `flutter_test`, two database operations in one `tester.runAsync` can deadlock when live streams are mounted (the second waits for the connection while a stream refresh waits for a pumped frame). Fixtures do one operation per `h.write` (see `test/features/calendar/calendar_harness.dart`).
+
+## P3-T06 calendar month (done)
+
+`month_view.dart`, `day_detail_panel.dart`, the week/month switch in `calendar_screen.dart`, and the typed route `CalendarRoute` (`/calendar?view=month&date=2027-01-15`; both parts optional, a bare `/calendar` keeps what was last shown). ARB prefix `cal` (same block).
+
+- Cells degrade titles (from 112 px) to a count (from 56 px) to dots. Density tints a cell and is spoken in its label ("light load" to "very heavy load"); the overdue marker is a past day with open work. While loading the grid still draws and the summary says nothing (no false zero).
+- Selecting a day moves the anchor only. The day panel lists the day's tasks with their times, offers Add task (the full task form, due that day) and, per task, "Move to another day" (date picker). Dragging a task from the panel onto a cell is the pointer version. D19 holds: a timed block keeps its time and changes its scheduled date, a scheduled all-day task changes its scheduled date, a due-only task changes its due date. Undo is guarded by the task's clock.
+- Desktop at 900 px and up: the day panel beside the grid; narrower: under it, in one scroll.
+- **Deviation:** the month's "completion indicator" and "habit dots" of the spec are not built (no completion data in the month query; habits are P4). Density, count and overdue are.
+- **Deviation:** dragging a task straight out of a month cell is not built (cells show titles, not draggable chips); the source of a drag is the day panel. Every move also has the "Move to another day" button.
