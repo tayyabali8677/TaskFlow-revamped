@@ -44,7 +44,9 @@ GoRouter _router(String path) => GoRouter(
         ),
         GoRoute(
           path: '/tasks/:id',
-          builder: (_, s) => TaskDetailScreen(taskId: s.pathParameters['id']!),
+          builder: (_, s) => Scaffold(
+            body: TaskDetailScreen(taskId: s.pathParameters['id']!),
+          ),
         ),
         GoRoute(
           path: '/recurrence',
