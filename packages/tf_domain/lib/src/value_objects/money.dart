@@ -199,8 +199,11 @@ final class Money implements Comparable<Money> {
     if (weights.any((w) => w < 0)) {
       throw ArgumentError.value(weights, 'weights', 'must not be negative');
     }
-    final total = weights.fold<int>(0, (a, b) => a + b);
-    if (total == 0) {
+    // BigInt: the weights themselves may be amounts, and their sum can pass
+    // 2^63 (or 2^53 on the web), where an int total wraps or loses bits.
+    final total =
+        weights.fold<BigInt>(BigInt.zero, (a, b) => a + BigInt.from(b));
+    if (total == BigInt.zero) {
       throw ArgumentError.value(weights, 'weights', 'must not sum to zero');
     }
 
@@ -209,8 +212,7 @@ final class Money implements Comparable<Money> {
     for (final weight in weights) {
       // BigInt: minorUnits * weight can exceed 64 bits for large amounts.
       final share =
-          (BigInt.from(minorUnits) * BigInt.from(weight) ~/ BigInt.from(total))
-              .toInt();
+          (BigInt.from(minorUnits) * BigInt.from(weight) ~/ total).toInt();
       parts.add(share);
       allocated += share;
     }
@@ -658,9 +660,12 @@ Money _parseMoney(String input, Currency currency) {
   }
 
   takeSign();
+  final beforeLeading = s;
   stripMarker(leading: true);
+  final leadingMarker = s != beforeLeading;
   takeSign();
-  stripMarker(leading: false);
+  // One marker per amount: `PKR 5 PKR` is not a single amount.
+  if (!leadingMarker) stripMarker(leading: false);
 
   // A different currency's marker is a specific, useful error.
   final upper = s.toUpperCase();
@@ -708,7 +713,11 @@ Money _parseMoney(String input, Currency currency) {
     final groups = integerText.split(separators.first);
     final last = groups.last;
     final middle = groups.sublist(1, groups.length - 1);
-    final firstOk = groups.first.isNotEmpty && groups.first.length <= 3;
+    // A leading zero is not a thousands group: `0,500` is how a
+    // comma-decimal user writes half a unit, not five hundred.
+    final firstOk = groups.first.isNotEmpty &&
+        groups.first.length <= 3 &&
+        !groups.first.startsWith('0');
     final western = groups.skip(1).every((g) => g.length == 3);
     final indian = last.length == 3 && middle.every((g) => g.length == 2);
     if (!firstOk || !(western || indian)) {

@@ -139,6 +139,10 @@ final class SavingsContribution with LedgerLifecycle {
     if (isVoided) {
       throw StateError('Cannot reverse a voided contribution ($id).');
     }
+    if (isSuperseded) {
+      throw StateError('Contribution $id was corrected by $supersededById, '
+          'so it no longer counts. Reverse that one instead.');
+    }
     return SavingsContribution(
       id: newId,
       goalId: goalId,

@@ -63,7 +63,10 @@ final class LocalMonth implements Comparable<LocalMonth> {
   /// This month shifted by [months], which may be negative.
   LocalMonth plusMonths(int months) {
     final total = year * 12 + (month - 1) + months;
-    return LocalMonth(total ~/ 12, total % 12 + 1);
+    // Dart's `%` is never negative, so floor the year with it; `~/` truncates
+    // toward zero and would turn month -1 into year 0, month 12.
+    final m0 = total % 12;
+    return LocalMonth((total - m0) ~/ 12, m0 + 1);
   }
 
   LocalMonth get next => plusMonths(1);
