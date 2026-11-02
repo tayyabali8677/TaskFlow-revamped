@@ -84,3 +84,20 @@ Deviations from the plan, all deliberate:
 - The heatmap grid is one labelled region for assistive technology; the "Choose a day" field beside it is the keyboard and screen-reader route to any day.
 - On the Habits list only today's strip cell is a keyboard tab stop; other days are reached with the row menu "Log or skip a day".
 - In widget tests, two repository writes in one `tester.runAsync` while a habit stream is mounted can hang; the tests do one write per `h.write`. Not seen outside tests.
+
+## UI lane: wellness, goals, milestones (2026-11-02)
+
+Built in `apps/taskflow` on top of the habits and routine lane: P4-T09 Wellness hub S-40, Mood S-41, Sleep S-42 (`/wellness`, `/wellness/mood`, `/wellness/sleep`); P4-T10 Gratitude S-43, Water and steps S-44, Weekly wellbeing report S-45 with the burnout card (`/wellness/{gratitude,water,report}`); P4-T12 Goals S-29 (`/goals`); P4-T13 Milestones S-28 (a `MilestonesSection` in the project detail and `/milestones`). All in the Habits and Projects shell branches, no new sidebar item (D-6). ARB prefixes `well`, `mood`, `sleep`, `grat`, `hydr`, `wbr`, `goals`, `miles`. Repositories reach widgets through `di/life_providers.dart`, which also holds `goalChangesProvider` and `milestoneChangesProvider` (drift `tableUpdates`, so a key result or a task changed by sync refreshes an open screen).
+
+Deviations and decisions:
+
+- Charts and rings: `tf_ui` has no chart (C-30). `features/wellness/wellness_widgets.dart` draws a line chart and a bar chart; the rings reuse `ProgressRing` from the habits feature; the milestone timeline strip is drawn in `milestone_widgets.dart`. Moving them into `tf_ui` is a later task. Every chart has one spoken summary and the same numbers as text.
+- Wellness goals (water glasses, steps, sleep hours) have no home in the database (`app_settings` was not built, P4-D3). They are kept on the device in `device_preferences` and are not synced. The goals sheet says so.
+- The weekly check-in banner of Goals keeps its last-done week in `device_preferences` too (a local reminder, as the plan said).
+- Burnout indicator (`wellbeing_model.dart`): same four inputs and thresholds as the old `BurnoutIndicator.tsx` (golden numbers in the test). Differences: an input with no data is left out of the total instead of defaulted (the old app scored a missing mood as 3 and missing sleep as 7 hours), focus is "not tracked" when no session was logged in 14 days, and with fewer than two inputs it says it cannot tell. It is "as of today" whichever week the report shows, because overdue tasks have no history.
+- Weekly report: nothing stored; a part with no logs says what is missing, and a previous week with no logs says "nothing logged last week" instead of comparing with zero. A day row with 0 water or 0 steps is not a day of water or steps.
+- Mood and sleep correlation with task completion (S-41 "feeds S-58") is not built; S-58 does not exist yet. Export hooks of S-41 and S-45 are not built (no unified export flow).
+- Goals: the row has no target date, so cards show no date line. A stepper (and a typed value sheet) replaces the slider. Goals have no link to a milestone.
+- Milestones: "in progress" is user-set only through reopen (the repository's rule); the cross-project view groups missed, coming up and completed. Reorder is by menu (Move up and Move down), not drag.
+- Sheets: tf_ui's bottom-sheet form gives its child unbounded height, so forms with a footer use the full-route form on a phone and the small sheets use a shrink-wrapped list.
+- The command palette and Today have no entry for wellness, goals or milestones yet.
