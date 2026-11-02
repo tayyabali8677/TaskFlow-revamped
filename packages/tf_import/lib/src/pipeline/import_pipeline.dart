@@ -11,7 +11,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:tf_data/tf_data.dart';
-import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_domain/tf_domain.dart' hide AccountReconciliation;
 
 import '../legacy/collections.dart';
 import '../legacy/v2/legacy_dataset.dart';

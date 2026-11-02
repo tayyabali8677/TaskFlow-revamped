@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:test/test.dart';
-import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_domain/tf_domain.dart' hide AccountReconciliation;
 import 'package:tf_import/tf_import.dart';
 
 import '../support/fixtures.dart';
