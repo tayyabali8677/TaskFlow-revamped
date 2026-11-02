@@ -1,4 +1,4 @@
-/// The schema (currently v3; see `TaskFlowDatabase.schemaVersion`).
+/// The schema (currently v4; see `TaskFlowDatabase.schemaVersion`).
 ///
 /// Every table here is assigned a [SyncClass] in `table_registry.dart`, and a
 /// test fails the build if one is not. Every parent-child edge is declared

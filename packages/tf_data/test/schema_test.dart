@@ -97,7 +97,14 @@ void main() {
       for (final spec in schemaTables) {
         if (spec.replicates) continue;
         final columns = await _columnNames(db, spec.name);
-        expect(columns, isNot(contains('hlc')), reason: spec.name);
+        // `sync_field_clock.hlc` is the clock OF a replicated field of another
+        // table, not a tracking column of its own row: it has no `updated_at`,
+        // no `last_device_id` and no tombstone.
+        if (spec.name != 'sync_field_clock') {
+          expect(columns, isNot(contains('hlc')), reason: spec.name);
+        }
+        expect(columns, isNot(contains('updated_at')), reason: spec.name);
+        expect(columns, isNot(contains('last_device_id')), reason: spec.name);
         expect(columns, isNot(contains('deleted_at')), reason: spec.name);
       }
     });
@@ -221,6 +228,31 @@ void main() {
               RegExp('\\b$column\\b[^,]*COLLATE BINARY').hasMatch(sql),
               isTrue,
               reason: 'import_records.$column must state COLLATE BINARY',
+            );
+          }
+          continue;
+        }
+        if (spec.name.startsWith('sync_') && spec.name != 'sync_conflict') {
+          // Bookkeeping tables are keyed by (table, row, ...) or a key, not
+          // an `id`: every text column compared as an identifier says BINARY.
+          final identifiers = {
+            'sync_field_clock': [
+              'entity_table',
+              'row_id',
+              'column_name',
+              'hlc'
+            ],
+            'sync_outbox': ['entity_table', 'row_id'],
+            'sync_apply_state': <String>[],
+            'sync_state': ['key'],
+            'sync_peer': ['peer_id'],
+            'sync_parked': ['entity_table', 'row_id'],
+          }[spec.name]!;
+          for (final column in identifiers) {
+            expect(
+              RegExp('\\b$column\\b[^,]*COLLATE BINARY').hasMatch(sql),
+              isTrue,
+              reason: '${spec.name}.$column must state COLLATE BINARY',
             );
           }
           continue;
@@ -411,6 +443,116 @@ void main() {
     });
   });
 
+  group('schema v4 (P2 sync bookkeeping)', () {
+    test('schemaVersion is 4', () {
+      expect(db.schemaVersion, 4);
+    });
+
+    test('the seven sync tables are local-only, unreferenced and uncascaded',
+        () async {
+      expect(syncBookkeepingTables, hasLength(7));
+      for (final t in syncBookkeepingTables) {
+        expect(specFor(t).syncClass, SyncClass.localOnly, reason: t);
+        expect(await _foreignKeys(db, t), isEmpty,
+            reason: '$t must not be able to block a tombstone or a purge');
+      }
+      for (final table in await _tableNames(db)) {
+        for (final fk in await _foreignKeys(db, table)) {
+          expect(syncBookkeepingTables, isNot(contains(fk['table'])),
+              reason: '$table references a bookkeeping table');
+        }
+      }
+    });
+
+    test('the registry flags make sense', () async {
+      for (final spec in schemaTables) {
+        if (spec.syncEnabled) {
+          expect(spec.replicates, isTrue, reason: '${spec.name} enabled');
+        }
+        final columns = await _columnNames(db, spec.name);
+        for (final c in [
+          ...spec.immutableColumns,
+          ...spec.longTextColumns,
+          ...spec.localColumns,
+        ]) {
+          expect(columns, contains(c), reason: '${spec.name}.$c');
+        }
+        if (!spec.replicates) {
+          expect(spec.longTextColumns, isEmpty);
+          expect(spec.immutableColumns, isEmpty);
+        }
+      }
+    });
+
+    test('sync_field_clock is keyed by (table, row, column)', () async {
+      await db.customStatement(
+        "INSERT INTO sync_field_clock (entity_table, row_id, column_name, hlc) "
+        "VALUES ('tasks', 'r', 'title', 'h')",
+      );
+      await expectLater(
+        db.customStatement(
+          "INSERT INTO sync_field_clock (entity_table, row_id, column_name, "
+          "hlc) VALUES ('tasks', 'r', 'title', 'h2')",
+        ),
+        throwsA(isA<SqliteException>()),
+      );
+      // Case matters: identifiers collate BINARY.
+      await db.customStatement(
+        "INSERT INTO sync_field_clock (entity_table, row_id, column_name, hlc) "
+        "VALUES ('tasks', 'R', 'title', 'h')",
+      );
+    });
+
+    test('sync_outbox numbers its entries and keeps duplicates', () async {
+      for (var i = 0; i < 3; i++) {
+        await db.customStatement(
+          "INSERT INTO sync_outbox (entity_table, row_id) VALUES ('tasks', 'r')",
+        );
+      }
+      final seqs = [
+        for (final r in await db
+            .customSelect('SELECT seq FROM sync_outbox ORDER BY seq')
+            .get())
+          r.read<int>('seq'),
+      ];
+      expect(seqs, [1, 2, 3]);
+    });
+
+    test('sync_apply_state is a single row', () async {
+      expect(
+        (await db
+                .customSelect('SELECT id, applying FROM sync_apply_state')
+                .get())
+            .map((r) => r.data),
+        [
+          {'id': 1, 'applying': 0},
+        ],
+        reason: 'seeded by onCreate',
+      );
+      await expectLater(
+        db.customStatement(
+            'INSERT INTO sync_apply_state (id, applying) VALUES (2, 0)'),
+        throwsA(isA<SqliteException>()),
+      );
+    });
+
+    test('hlc-bearing sync columns state COLLATE BINARY', () async {
+      for (final (table, column) in [
+        ('sync_field_clock', 'hlc'),
+        ('sync_field_clock', 'prev_hlc'),
+        ('sync_conflict', 'lost_hlc'),
+        ('sync_conflict', 'kept_hlc'),
+      ]) {
+        expect(
+          RegExp('\\b$column\\b[^,]*COLLATE BINARY')
+              .hasMatch(await _createSql(db, table)),
+          isTrue,
+          reason: '$table.$column',
+        );
+      }
+    });
+  });
+
   group('schema v3 (P1)', () {
     test('schemaVersion is at least 3', () {
       expect(db.schemaVersion, greaterThanOrEqualTo(3));
@@ -519,12 +661,20 @@ void main() {
         'task_id': tree.taskId,
         'mode': 'at_due',
       });
-      await db.customStatement('DELETE FROM subtasks');
-      await db.customStatement('DELETE FROM task_tags');
-      await expectLater(
-        db.customStatement('DELETE FROM tasks WHERE id = ?', [tree.taskId]),
-        throwsA(isA<SqliteException>()),
-      );
+      // Raw physical deletes are refused by the sync guard outside garbage
+      // collection (T11), so lift it: this test is about the FOREIGN KEY.
+      await db.withPhysicalDeleteAllowed(() async {
+        await db.customStatement('DELETE FROM subtasks');
+        await db.customStatement('DELETE FROM task_tags');
+        await expectLater(
+          db.customStatement('DELETE FROM tasks WHERE id = ?', [tree.taskId]),
+          throwsA(isA<SqliteException>().having(
+            (e) => e.message,
+            'message',
+            contains('FOREIGN KEY'),
+          )),
+        );
+      });
     });
 
     test('registrations do not block anything and OS ids are unique when live',

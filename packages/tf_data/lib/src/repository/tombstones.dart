@@ -19,6 +19,7 @@ import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import '../database.dart';
 import '../registry/table_registry.dart';
+import '../sync/sync_capture.dart';
 import 'tag_name_folding.dart';
 import 'sync_context.dart';
 
@@ -250,17 +251,19 @@ final class TombstoneService {
 
       final counts = <String, int>{};
       final skipped = <String, int>{};
-      await _revive(table, {id}, hlc, counts, skipped, stamp, root: true);
-      for (final column in unlink) {
-        await _db.customUpdate(
-          'UPDATE $table SET $column = NULL WHERE id = ?',
-          variables: [Variable<String>(id)],
-          updates: {
-            _db.allTables.firstWhere((t) => t.actualTableName == table),
-          },
-          updateKind: UpdateKind.update,
-        );
-      }
+      // The unlink rides in the revive's own UPDATE, so it carries the same
+      // stamp: a separate unstamped write to a replicated column is exactly
+      // what the database-level guard refuses.
+      await _revive(
+        table,
+        {id},
+        hlc,
+        counts,
+        skipped,
+        stamp,
+        root: true,
+        unlink: unlink,
+      );
       await inTransaction?.call();
       return SubtreeCounts(
         Map.unmodifiable(counts),
@@ -285,6 +288,7 @@ final class TombstoneService {
     Map<String, int> skipped,
     Stamp stamp, {
     required bool root,
+    List<String> unlink = const [],
   }) async {
     if (ids.isEmpty) return;
     if (!specFor(table).replicates) return;
@@ -304,9 +308,12 @@ final class TombstoneService {
       if (ids.isEmpty) return;
     }
     await _assertNoClash(table, ids);
+    final unlinkSql =
+        root ? [for (final c in unlink) ', $c = NULL'].join() : '';
     final n = await _db.customUpdate(
       'UPDATE $table SET deleted_at = NULL, hlc = ?, updated_at = ?, '
-      'last_device_id = ? WHERE id IN ${_placeholders(ids.length)} '
+      'last_device_id = ?$unlinkSql '
+      'WHERE id IN ${_placeholders(ids.length)} '
       'AND deleted_at IS NOT NULL AND hlc = ?',
       variables: [
         Variable<String>(stamp.hlcSql),
@@ -582,6 +589,14 @@ final class TombstoneCollector {
       // and still refuses to commit an inconsistent database.
       await _db.customStatement('PRAGMA defer_foreign_keys = ON');
 
+      // Lifts the database-level hard-delete guard for this transaction only
+      // (the flag is cleared before commit, and a rollback undoes it too).
+      await _db.customStatement(
+        'INSERT INTO sync_state (key, value) '
+        "VALUES ('$gcRunningKey', '1') "
+        'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
+      );
+
       for (final table in purgeOrder()) {
         final spec = specFor(table);
         if (!spec.replicates) continue;
@@ -611,6 +626,9 @@ final class TombstoneCollector {
         );
         if (count > 0) removed[table] = count;
       }
+      await _db.customStatement(
+        "DELETE FROM sync_state WHERE key = '$gcRunningKey'",
+      );
     });
 
     return Map.unmodifiable(removed);

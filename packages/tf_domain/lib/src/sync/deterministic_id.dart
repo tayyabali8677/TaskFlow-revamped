@@ -31,6 +31,7 @@ enum NaturallyKeyedTable {
   habitSkips('habit_skips', 2),
   routineLogs('routine_logs', 2),
   recurrenceOverrides('recurrence_overrides', 2),
+  taskTags('task_tags', 2),
   budgets('budgets', 2),
   moodLogs('mood_logs', 1),
   sleepLogs('sleep_logs', 1),
@@ -125,6 +126,16 @@ Uuid recurrenceOverrideId(String ruleId, LocalDate occurrenceDate) =>
     deterministicId(
       NaturallyKeyedTable.recurrenceOverrides,
       [ruleId, occurrenceDate.toString()],
+    );
+
+/// The id of the membership of [tagId] on [taskId] (P2 D5).
+///
+/// Two devices tagging the same task with the same tag offline compute one id,
+/// so they merge as one row (add on one device, remove on the other becomes an
+/// ordinary last-writer-wins on `deleted_at`).
+Uuid taskTagId(String taskId, String tagId) => deterministicId(
+      NaturallyKeyedTable.taskTags,
+      [taskId, tagId],
     );
 
 /// The id of the budget for [categoryId] in [periodMonth], as `YYYY-MM`.

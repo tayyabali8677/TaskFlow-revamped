@@ -98,11 +98,11 @@ Primary keys are client-generated UUIDs stored as TEXT, never autoincrementing i
 
 ## Testing
 
-130 tests. The schema assertions run against **real SQLite**, reading what the database actually built rather than the Dart that describes it. A comment claiming a column collates BINARY and a column that does are different things, and only one of them survives someone editing the table.
+Run `dart test` for the current count (about 580).  The schema assertions run against **real SQLite**, reading what the database actually built rather than the Dart that describes it. A comment claiming a column collates BINARY and a column that does are different things, and only one of them survives someone editing the table.
 
 `hlc_ordering_test.dart` exists because section 5.1.4 of the sync spec insists the ordering test run against SQLite rather than Dart comparison. `Hlc.compareTo` and `ORDER BY hlc` are two different comparison implementations over the same values, and only the second decides what a merge sees.
 
-`migration_test.dart` upgrades a database built from a committed schema dump (`drift_schemas/`, one per version) and asserts no row was lost or changed, new columns are defaulted, the foreign key check is clean, and the new tables work. One such test per schema step (v1 -> v2, v2 -> v3), forever; add the next dump with `dart run drift_dev schema dump lib/src/database.dart drift_schemas/` and regenerate the helpers with `dart run drift_dev schema generate drift_schemas/ test/generated_migrations/`.
+`migration_test.dart` upgrades a database built from a committed schema dump (`drift_schemas/`, one per version) and asserts no row was lost or changed, new columns are defaulted, the foreign key check is clean, and the new tables work. One such test per schema step (v1 -> v2, v2 -> v3, v3 -> v4), forever, plus an atomic-rollback test per step on both the in-process and the `createInBackground` connection; add the next dump with `dart run drift_dev schema dump lib/src/database.dart drift_schemas/` and regenerate the helpers with `dart run drift_dev schema generate drift_schemas/ test/generated_migrations/`.
 
 The suite runs under the same five-timezone matrix as `tf_domain`: a calendar date that shifts with the timezone is just as wrong after it has been through SQLite as before.
 
@@ -114,14 +114,26 @@ The suite runs under the same five-timezone matrix as `tf_domain`: a calendar da
 
 ---
 
+## Sync capture (schema v4, P2-T10/T11)
+
+`lib/src/sync/` holds the local half of sync. The registry marks the task domain `syncEnabled` (`areas`, `projects`, `tasks`, `subtasks`, `tags`, `task_tags`, `recurrence_rules`, `recurrence_overrides`, `reminders`). For each of those, `SyncTriggerInstaller` generates four SQLite triggers in `beforeOpen` (hash-gated, idempotent):
+
+- after insert / after update: a per-field clock in `sync_field_clock` (the stamp the repository already put on the row, so no repository changed) and a row in `sync_outbox`;
+- before update: a write that changes a replicated column without raising `hlc` aborts ("unstamped write");
+- before delete: a physical delete aborts unless `sync_state.gc_running` is set (garbage collection and replace-all restore set it for their own transaction).
+
+`withCaptureSuspended` (applying remote changes, bulk loads) and `withPhysicalDeleteAllowed` are the two switches. A later migration that adds a column to a sync-enabled table, or edits its rows, runs with the triggers installed and must back-fill that column's clocks and wrap row edits in `withCaptureSuspended`. `rebuildSyncCapture` re-derives all clocks and the outbox from the rows (the v3 -> v4 back-fill and after a restore).
+
+---
+
 ## Not here yet
 
 - **Most per-entity repositories.** `TaskRepository` is the first (`lib/src/repository/task_repository.dart`) and the pattern the rest follow: every write stamps `hlc`/`updated_at`/`last_device_id` from `SyncContext`, every read filters `deleted_at`, deletion goes through `TombstoneService`, never a raw `DELETE`. Areas, Projects, Habits, Accounts and the rest are not built yet. Until they exist, "no feature code stamps a clock" is enforced by there being no feature code for those tables, not by a boundary a `custom_lint` rule can police.
-- **The remaining tables.** Twenty-one of roughly forty (v2 added the two local-only import ledger tables, `import_runs` and `import_records`; v3 added `reminders` (Class 1) and the local-only `reminder_registrations`, plus the P1 task/project/rule columns and `legacy_json`). The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.
+- **The remaining tables.** Twenty-eight of roughly forty (v4 added the seven local-only sync bookkeeping tables; v2 added the two local-only import ledger tables, `import_runs` and `import_records`; v3 added `reminders` (Class 1) and the local-only `reminder_registrations`, plus the P1 task/project/rule columns and `legacy_json`). The registry's coverage test means each new one must declare its class and its edges to compile, which is the point of building the mechanism first.
 
-## Tables (schema v3)
+## Tables (schema v4)
 
-Local-only: `device`, `device_preferences`, `import_runs`, `import_records`, `reminder_registrations`.
+Local-only: `device`, `device_preferences`, `import_runs`, `import_records`, `reminder_registrations`, and the seven sync bookkeeping tables `sync_field_clock`, `sync_outbox`, `sync_apply_state`, `sync_state`, `sync_peer`, `sync_conflict`, `sync_parked` (v4; never backed up, rebuilt from the rows after a restore).
 Class 1 (field-level LWW): `areas`, `projects`, `tasks`, `subtasks`, `tags`, `habits`, `recurrence_rules`, `recurrence_overrides`, `reminders`, `accounts`, `finance_categories`.
 Class 5: `task_tags`. Class 2 (append-only): `habit_completions`, `habit_skips`, `transactions`, `transfers`.
 

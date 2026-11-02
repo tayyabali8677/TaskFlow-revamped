@@ -967,6 +967,8 @@ final class ImportWriter {
   Future<Map<String, int>> liveCounts() async {
     final counts = <String, int>{};
     for (final spec in schemaTables) {
+      // Sync bookkeeping is not something the importer stores.
+      if (syncBookkeepingTables.contains(spec.name)) continue;
       final where = spec.replicates ? ' WHERE deleted_at IS NULL' : '';
       final row = await _db
           .customSelect('SELECT COUNT(*) AS n FROM ${spec.name}$where')
@@ -983,7 +985,13 @@ final class ImportWriter {
   /// Tables in registry order, rows sorted by their own serialised form, keys
   /// sorted. Optionally restricted to [tables].
   Future<String> canonicalDump({Iterable<String>? tables}) async {
-    final names = (tables ?? schemaTables.map((s) => s.name)).toList()..sort();
+    final names = [
+      ...tables ??
+          [
+            for (final s in schemaTables)
+              if (!syncBookkeepingTables.contains(s.name)) s.name,
+          ],
+    ]..sort();
     final out = <String, Object?>{};
     for (final name in names) {
       specFor(name); // rejects anything that is not a registered table

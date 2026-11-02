@@ -14,6 +14,8 @@ import 'package:crypto/crypto.dart' as crypto;
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import '../sync/membership_ids.dart';
+import '../sync/sync_capture.dart';
 import 'backup_format.dart';
 import '../repository/sync_context.dart';
 import 'canonical_dump.dart';
@@ -108,6 +110,33 @@ final Map<int, BackupTableMigration> backupMigrations = {
     );
 
     tables.putIfAbsent('reminders', () => []);
+  },
+  // v3 -> v4: the sync tables are local and never in a backup. The one data
+  // change is the deterministic `task_tags` id, computed by the same function
+  // the SQL migration uses (`TaskFlowDatabase._migrateV3ToV4`).
+  3: (tables) {
+    final memberships = tables['task_tags'] ?? const <Map<String, Object?>>[];
+    final rewrites = membershipIdRewrites([
+      for (final r in memberships)
+        MembershipRow(
+          id: r['id']! as String,
+          taskId: r['task_id']! as String,
+          tagId: r['tag_id']! as String,
+          isLive: r['deleted_at'] == null,
+          hlc: r['hlc']! as String,
+        ),
+    ]);
+    if (rewrites.isEmpty) return;
+    for (final r in memberships) {
+      final to = rewrites[r['id']];
+      if (to != null) r['id'] = to;
+    }
+    for (final r
+        in tables['import_records'] ?? const <Map<String, Object?>>[]) {
+      if (r['target_table'] != 'task_tags') continue;
+      final to = rewrites[r['target_id']];
+      if (to != null) r['target_id'] = to;
+    }
   },
 };
 
@@ -394,6 +423,18 @@ final class BackupService {
         // by primary key, not by dependency inside a table); check at commit.
         await db.customStatement('PRAGMA defer_foreign_keys = ON');
 
+        // The content is replaced wholesale: lift the hard-delete guard and
+        // keep the capture triggers quiet, then rebuild the field clocks and
+        // the outbox from what was restored. All inside this transaction, so
+        // a failure restores the flags with everything else.
+        await db.seedSyncApplyState();
+        await db.customStatement('UPDATE sync_apply_state SET applying = 1');
+        await db.customStatement(
+          'INSERT INTO sync_state (key, value) '
+          "VALUES ('$gcRunningKey', '1') "
+          'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
+        );
+
         for (final t in order.reversed) {
           // ON DELETE RESTRICT fires per row, even when deferred, so a table
           // pointing at itself is detached before it is emptied.
@@ -424,6 +465,12 @@ final class BackupService {
           restored[t] = rows.length;
           onTableRestored?.call(t);
         }
+
+        await db.customStatement('UPDATE sync_apply_state SET applying = 0');
+        await db.customStatement(
+          "DELETE FROM sync_state WHERE key = '$gcRunningKey'",
+        );
+        await db.rebuildSyncCapture();
 
         // Parses every table's newest HLC; a malformed one rolls the restore
         // back rather than seeding the clock from garbage.
