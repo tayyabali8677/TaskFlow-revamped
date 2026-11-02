@@ -1090,6 +1090,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'The export could not be saved. Your data is unchanged.';
 
   @override
+  String get legacyExportConfirmTitle => 'Export for the old app?';
+
+  @override
+  String get legacyExportConfirmBody =>
+      'In the old app choose Merge, never Replace. Replace deletes everything the old app has that this file does not contain (habits, finance, notes and more).';
+
+  @override
+  String get legacyExportConfirmFileName =>
+      'The file name contains MERGE-ONLY as a reminder.';
+
+  @override
+  String legacyExportConfirmLast(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Last export for the old app: $dateString.';
+  }
+
+  @override
+  String get legacyExportConfirmNever =>
+      'You have not exported for the old app on this device yet.';
+
+  @override
+  String get legacyExportConfirmButton => 'Export, I will choose Merge';
+
+  @override
+  String get legacyExportCancel => 'Cancel export';
+
+  @override
+  String legacyExportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count rows were skipped, because they would overwrite fields in the old app.',
+      one:
+          '1 row was skipped, because it would overwrite fields in the old app.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get reminderNotificationBody => 'Reminder';
 
   @override

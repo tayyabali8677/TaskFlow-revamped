@@ -40,6 +40,7 @@ final class LegacyExportReport {
     required this.scheduledTimesInvented,
     required this.templateTasksFolded,
     required this.omittedTables,
+    this.rowsSkipped = 0,
   });
 
   /// Rows per exported table.
@@ -60,6 +61,13 @@ final class LegacyExportReport {
   /// Old-app tables not written, which Replace mode would wipe.
   final List<String> omittedTables;
 
+  /// Rows that came from the old app but carry no `legacy_json` (an import
+  /// that predates the carried fields, then edited here). Exporting them would
+  /// make the old app's Merge overwrite fields it has and we do not know, so
+  /// they are left out: "n rows skipped, they would overwrite fields in the
+  /// old app".
+  final int rowsSkipped;
+
   int get totalRows => counts.values.fold(0, (a, b) => a + b);
 
   Map<String, Object?> toJson() => {
@@ -68,6 +76,7 @@ final class LegacyExportReport {
         'scheduledTimesInvented': scheduledTimesInvented,
         'templateTasksFolded': templateTasksFolded,
         'omittedTables': omittedTables,
+        'rowsSkipped': rowsSkipped,
       };
 }
 
@@ -80,9 +89,11 @@ final class LegacyExport {
 
   String get exportedAt => data['exportedAt']! as String;
 
-  /// `taskflow-from-flutter-<yyyy-mm-dd>.taskflow`. The name says where it
-  /// came from; it is not the old app's own `taskflow-backup-` name.
-  String get fileName => 'taskflow-from-flutter-${exportedAt.substring(0, 10)}'
+  /// `taskflow-from-flutter-MERGE-ONLY-<yyyy-mm-dd>.taskflow`. The name says
+  /// where it came from and how it may be imported; it is not the old app's
+  /// own `taskflow-backup-` name.
+  String get fileName =>
+      'taskflow-from-flutter-MERGE-ONLY-${exportedAt.substring(0, 10)}'
       '.taskflow';
   String get gzipFileName => '$fileName.gz';
 
@@ -120,6 +131,7 @@ final class LegacyExporter {
 
     // ── ledger: legacy ids for rows that came from the old app ───────────
     final legacyIds = <String, String>{};
+    final ledgerKeys = <String>{}; // 'table/id' of every imported row
     for (final r in await _q('SELECT legacy_collection AS c, legacy_id AS l, '
         'target_table AS t, target_id AS i FROM import_records')) {
       final c = r.read<String>('c');
@@ -133,9 +145,21 @@ final class LegacyExporter {
       }.contains(c)) {
         legacyIds['${r.read<String>('t')}/${r.read<String>('i')}'] =
             r.read<String>('l');
+        ledgerKeys.add('${r.read<String>('t')}/${r.read<String>('i')}');
       }
     }
     String idOf(String table, String id) => legacyIds['$table/$id'] ?? id;
+
+    // An imported row with no legacy_json would, in the old app's Merge,
+    // replace the whole row and lose fields only the old app knows.
+    var skipped = 0;
+    bool unsafe(String table, _RowLike r) {
+      if (!ledgerKeys.contains('$table/${r.read<String>('id')}')) return false;
+      final text = r.read<String?>('legacy_json');
+      if (text != null && text.isNotEmpty) return false;
+      skipped++;
+      return true;
+    }
 
     // ── areas, projects ───────────────────────────────────────────────────
     final liveAreas = <String>{};
@@ -143,6 +167,7 @@ final class LegacyExporter {
     for (final r in await _rows('areas')) {
       final id = r.read<String>('id');
       liveAreas.add(id);
+      if (unsafe('areas', r)) continue;
       final legacy = _legacy(r);
       areas.add({
         ...legacy,
@@ -160,6 +185,7 @@ final class LegacyExporter {
     for (final r in await _rows('projects')) {
       final id = r.read<String>('id');
       liveProjects.add(id);
+      if (unsafe('projects', r)) continue;
       final legacy = _legacy(r);
       final areaId = r.read<String?>('area_id');
       projects.add({
@@ -218,6 +244,7 @@ final class LegacyExporter {
             '(SELECT task_id FROM recurrence_rules WHERE deleted_at IS NULL)')) {
       final id = r.read<String>('id');
       final legacyId = idOf('tasks', id);
+      if (unsafe('tasks', r)) continue;
       taskLegacyId[id] = legacyId;
       final legacy = _legacy(r);
 
@@ -298,7 +325,13 @@ final class LegacyExporter {
       row.remove('linkedProjectId');
       if (projectId != null && liveProjects.contains(projectId)) {
         row['linkedProjectId'] = idOf('projects', projectId);
-      } else if (projectId == null && legacy['linkedProjectId'] is String) {
+      } else if (projectId == null &&
+          legacy['linkedProjectId'] is String &&
+          _untouchedSinceImport(r, legacy)) {
+        // A pointer to a project that was not in the import (it has no column
+        // to live in) is carried while the task is as imported. Once the task
+        // is edited here a missing link means the link was cleared, and the
+        // export must say so rather than revive the old pointer.
         row['linkedProjectId'] = legacy['linkedProjectId'];
       }
       // An imported task without a number in the old app stays without one;
@@ -325,6 +358,7 @@ final class LegacyExporter {
       final taskId = r.read<String>('task_id');
       final legacyTask = taskLegacyId[taskId];
       if (legacyTask == null) continue; // parent not exported (a template)
+      if (unsafe('subtasks', r)) continue;
       final legacy = _legacy(r);
       final row = <String, Object?>{
         ...legacy,
@@ -375,6 +409,7 @@ final class LegacyExporter {
             'WHERE r.deleted_at IS NULL AND h.deleted_at IS NULL '
             'ORDER BY r.id')) {
       final id = r.read<String>('id');
+      if (unsafe('recurrence_rules', r)) continue;
       final legacy = _legacy(r);
       final legacyId = idOf('recurrence_rules', id);
       ruleLegacy[id] = legacyId;
@@ -426,14 +461,19 @@ final class LegacyExporter {
         'overrideAssignee': null,
         'overrideDate': r.read<String?>('rescheduled_to'),
         'notes': r.read<String?>('notes') ?? '',
-        'createdAt': _iso(ms),
+        'createdAt': _iso(createdAtFrom(
+          id: id,
+          legacyJson: null,
+          updatedAtMillis: ms,
+        ).millisecondsSinceEpoch),
         'updatedAt': _iso(ms),
       });
     }
 
     final data = <String, Object?>{
       'version': 2,
-      'exportedAt': now.toIso8601String(),
+      // Millisecond precision like `new Date().toISOString()`.
+      'exportedAt': _iso(now.millisecondsSinceEpoch),
       'tasks': tasks,
       'recurringTasks': recurring,
       'taskSchedule': schedule,
@@ -463,6 +503,7 @@ final class LegacyExporter {
         scheduledTimesInvented: scheduledInvented,
         templateTasksFolded: folded,
         omittedTables: omittedLegacyTables,
+        rowsSkipped: skipped,
       ),
     );
   }
@@ -508,7 +549,14 @@ final class LegacyExporter {
       legacyJson: null,
       updatedAtMillis: r.read<int>('updated_at'),
     );
-    return created.toUtc().toIso8601String();
+    return _iso(created.millisecondsSinceEpoch);
+  }
+
+  /// The row still has the `updated_at` it was imported with.
+  static bool _untouchedSinceImport(_RowLike r, Map<String, Object?> legacy) {
+    final orig = legacy['updatedAt'];
+    return orig is String &&
+        parseLegacyInstantMillis(orig) == r.read<int>('updated_at');
   }
 
   static String _projectStatus(String s) =>

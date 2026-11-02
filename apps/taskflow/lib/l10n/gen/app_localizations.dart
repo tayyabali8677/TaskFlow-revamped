@@ -1703,6 +1703,54 @@ abstract class AppLocalizations {
   /// **'The export could not be saved. Your data is unchanged.'**
   String get legacyExportFailed;
 
+  /// No description provided for @legacyExportConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export for the old app?'**
+  String get legacyExportConfirmTitle;
+
+  /// No description provided for @legacyExportConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In the old app choose Merge, never Replace. Replace deletes everything the old app has that this file does not contain (habits, finance, notes and more).'**
+  String get legacyExportConfirmBody;
+
+  /// No description provided for @legacyExportConfirmFileName.
+  ///
+  /// In en, this message translates to:
+  /// **'The file name contains MERGE-ONLY as a reminder.'**
+  String get legacyExportConfirmFileName;
+
+  /// Dates are short, for example Oct 28, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Last export for the old app: {date}.'**
+  String legacyExportConfirmLast(DateTime date);
+
+  /// No description provided for @legacyExportConfirmNever.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not exported for the old app on this device yet.'**
+  String get legacyExportConfirmNever;
+
+  /// No description provided for @legacyExportConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export, I will choose Merge'**
+  String get legacyExportConfirmButton;
+
+  /// No description provided for @legacyExportCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel export'**
+  String get legacyExportCancel;
+
+  /// No description provided for @legacyExportSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 row was skipped, because it would overwrite fields in the old app.} other{{count} rows were skipped, because they would overwrite fields in the old app.}}'**
+  String legacyExportSkipped(int count);
+
   /// Body of a task reminder notification; the title is the task name.
   ///
   /// In en, this message translates to:

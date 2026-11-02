@@ -906,6 +906,57 @@ final class ImportWriter {
     );
   }
 
+  /// Fills in `legacy_json` (and, for tasks, `category`) on a row that was
+  /// edited here before the mapping that produces them was applied, and
+  /// touches nothing else: no user-edited field, no `updated_at`. A value
+  /// already present is never overwritten. `legacy_json` is a normal
+  /// replicated field, so a row that changes gets a fresh `hlc`/device stamp.
+  ///
+  /// Returns true when the row changed.
+  Future<bool> backfillLegacyJson({
+    required String table,
+    required String id,
+    required String legacyJson,
+    String? category,
+  }) async {
+    const allowed = {
+      'tasks',
+      'projects',
+      'areas',
+      'subtasks',
+      'recurrence_rules',
+    };
+    if (!allowed.contains(table)) {
+      throw ArgumentError.value(table, 'table', 'has no legacy_json');
+    }
+    await _refuseTombstoned(table, id);
+    final withCategory = table == 'tasks' && category != null;
+    final rows = await _db.customSelect(
+      'SELECT legacy_json AS lj'
+      '${withCategory ? ', category AS cat' : ''} FROM $table WHERE id = ?',
+      variables: [Variable<String>(id)],
+    ).get();
+    if (rows.isEmpty) return false;
+    final needJson = rows.single.read<String?>('lj') == null;
+    final needCategory =
+        withCategory && rows.single.read<String?>('cat') == null;
+    if (!needJson && !needCategory) return false;
+    final stamp = _sync.stamp();
+    await _db.customStatement(
+      'UPDATE $table SET hlc = ?, last_device_id = ?'
+      '${needJson ? ', legacy_json = ?' : ''}'
+      '${needCategory ? ', category = ?' : ''} WHERE id = ?',
+      [
+        stamp.hlcSql,
+        stamp.deviceSql,
+        if (needJson) legacyJson,
+        if (needCategory) category,
+        id,
+      ],
+    );
+    return true;
+  }
+
   // ─── Reporting ──────────────────────────────────────────────────────────
 
   /// Live row count of every table in the schema, keyed by table name.

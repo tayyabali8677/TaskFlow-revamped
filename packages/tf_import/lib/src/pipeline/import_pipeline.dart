@@ -385,6 +385,20 @@ final class ImportPipeline {
         case PlanAction.skip:
           count((c) => c.skippedDeleted++);
         case PlanAction.conflict:
+          // An edit made before the mapping that fills `legacy_json` was
+          // applied: the edit stays, but the export needs the carried fields,
+          // so only those (and a missing category) are filled in.
+          final lj = row.values['legacyJson'] as String?;
+          if (a.reason == PlanReason.editedSinceMappingChange &&
+              lj != null &&
+              _hasLegacyJson(row.table)) {
+            await writer.backfillLegacyJson(
+              table: row.table,
+              id: a.targetId,
+              legacyJson: lj,
+              category: row.values['category'] as String?,
+            );
+          }
           count((c) => c.conflictSkipped++);
         case PlanAction.create ||
               PlanAction.update ||
@@ -1071,3 +1085,11 @@ final class _BlockedByReconciliation implements Exception {
   final FinanceReport finance;
   final List<HabitStreakLine> habits;
 }
+
+bool _hasLegacyJson(String table) => const {
+      'tasks',
+      'projects',
+      'areas',
+      'subtasks',
+      'recurrence_rules',
+    }.contains(table);

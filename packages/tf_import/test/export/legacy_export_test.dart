@@ -73,8 +73,9 @@ void main() {
       expect(x.data['badges'], isEmpty);
       expect(x.data['version'], 2);
       expect(x.data.containsKey('settings'), isFalse);
-      expect(x.fileName, 'taskflow-from-flutter-2026-11-02.taskflow');
-      expect(x.gzipFileName, endsWith('.taskflow.gz'));
+      expect(
+          x.fileName, 'taskflow-from-flutter-MERGE-ONLY-2026-11-02.taskflow');
+      expect(x.gzipFileName, endsWith('MERGE-ONLY-2026-11-02.taskflow.gz'));
     });
 
     test('the rich fixture exports valid, with only owned tables', () async {
@@ -350,6 +351,96 @@ void main() {
           .singleWhere((t) => t['id'] == id);
       // 04:30Z is 09:30 in Asia/Karachi; the day moved, the time stayed.
       expect(row['scheduledFor'], '2026-10-12T04:30:00.000Z');
+    });
+  });
+
+  group('safety nets', () {
+    const t1 = '00000000-0000-4000-8000-000000000101';
+
+    Map<String, Object?> task(LegacyExport x, String id) =>
+        (x.data['tasks']! as List)
+            .cast<Map<String, Object?>>()
+            .singleWhere((t) => t['id'] == id, orElse: () => {});
+
+    test('exportedAt has millisecond precision like toISOString()', () async {
+      final x = await LegacyExporter(
+        env.db,
+        clock: () => DateTime.utc(2026, 11, 2, 0, 38, 48, 853, 727),
+      ).build();
+      expect(x.exportedAt, '2026-11-02T00:38:48.853Z');
+      expect(validateLegacyExport(x.data), isEmpty);
+    });
+
+    test('an imported row with NULL legacy_json that was edited is left out',
+        () async {
+      // The reproduction: NULL legacy_json, ledger at mapping 1, edit, import.
+      await _import(env, await rich());
+      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL');
+      await env.db
+          .customStatement('UPDATE import_records SET mapping_version = 1');
+      env.clock.millis = 1800000000000;
+      await _tasks(env).update(t1, title: const Value('Edited before v2'));
+      // Re-import with the backfill disabled would leave it NULL; export the
+      // database as it stands to prove the belt-and-braces rule on its own.
+      final x = await _exporter(env).build();
+      expect(task(x, t1), isEmpty, reason: 'must not overwrite old fields');
+      expect(x.report.rowsSkipped, greaterThan(0));
+      expect(x.report.toJson()['rowsSkipped'], x.report.rowsSkipped);
+      expect(validateLegacyExport(x.data), isEmpty);
+    });
+
+    test('re-import backfills legacy_json, so the edited row exports whole',
+        () async {
+      final source = await rich();
+      await _import(env, source);
+      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL');
+      await env.db
+          .customStatement('UPDATE import_records SET mapping_version = 1');
+      env.clock.millis = 1800000000000;
+      await _tasks(env).update(t1, title: const Value('Edited before v2'));
+      await _import(env, source);
+      final x = await _exporter(env).build();
+      final row = task(x, t1);
+      final orig = (source['tasks']! as List)
+          .cast<Map<String, Object?>>()
+          .singleWhere((t) => t['id'] == t1);
+      expect(row['name'], 'Edited before v2');
+      expect(row['sectionId'], orig['sectionId']);
+      expect(row['blockedBy'], orig['blockedBy']);
+      expect(row['assignee'], orig['assignee']);
+      expect(row['createdAt'], orig['createdAt']);
+      expect(x.report.rowsSkipped, 0);
+    });
+
+    test('a cleared project link exports as cleared', () async {
+      final source = await rich();
+      await _import(env, source);
+      final before = await _exporter(env).build();
+      expect(task(before, t1)['linkedProjectId'], isNotNull);
+      env.clock.millis = 1800000000000;
+      await _tasks(env).update(t1, projectId: const Value(null));
+      final after = await _exporter(env).build();
+      expect(task(after, t1).containsKey('linkedProjectId'), isFalse);
+      // An orphan pointer on an untouched task is still carried.
+      expect(task(after, 'task-old-1')['linkedProjectId'],
+          '00000000-0000-4000-8000-000000000999');
+    });
+
+    test('taskSchedule createdAt is the real created time when known',
+        () async {
+      await _import(env, await rich());
+      // A UUIDv7 id carries its creation time (2023-11-14T22:13:20.000Z).
+      const id = '018bcfe5-6800-7000-8000-000000000001';
+      await env.db.customStatement(
+          'UPDATE recurrence_overrides SET id = ? WHERE id = (SELECT id FROM '
+          'recurrence_overrides ORDER BY id LIMIT 1)',
+          [id]);
+      final x = await _exporter(env).build();
+      final row = (x.data['taskSchedule']! as List)
+          .cast<Map<String, Object?>>()
+          .singleWhere((r) => r['id'] == id);
+      expect(row['createdAt'], '2023-11-14T22:13:20.000Z');
+      expect(row['updatedAt'], isNot(row['createdAt']));
     });
   });
 

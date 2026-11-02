@@ -255,12 +255,49 @@ void main() {
       final report = await run();
       expect(await env.value<String>('tasks', _t1, 'title'),
           'Pay rent (edited here)');
-      expect(await env.value<String>('tasks', _t1, 'category'), isNull,
+      expect(await env.value<String>('tasks', _t1, 'estimate_minutes'), isNull,
           reason: 'edited row is held back');
       expect(await env.value<String>('tasks', _t2, 'legacy_json'), isNotNull);
       final tasks = report.tables.singleWhere((t) => t.table == 'tasks');
       expect(tasks.counts.conflictSkipped, 1);
       expect(report.notes.join(), contains('NOT applied'));
+    });
+
+    test('an edited row only gets legacy_json and category backfilled',
+        () async {
+      await run();
+      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL, '
+          'category = NULL, estimate_minutes = NULL');
+      await env.db
+          .customStatement('UPDATE import_records SET mapping_version = 1');
+      final repo =
+          TaskRepository(env.db, env.sync, TombstoneService(env.db, env.sync));
+      env.clock.millis += 300000;
+      await repo.update(_t1, title: const Value('Pay rent (edited here)'));
+      final hlcEdited = await env.value<String>('tasks', _t1, 'hlc');
+      final updatedEdited = await env.value<int>('tasks', _t1, 'updated_at');
+
+      await run();
+      final lj = await legacyJson('tasks', _t1);
+      expect(lj['sectionId'], 's1');
+      expect(lj['blockedBy'], isEmpty);
+      expect(await env.value<String>('tasks', _t1, 'category'), 'home');
+      // Nothing the user owns moved.
+      expect(await env.value<String>('tasks', _t1, 'title'),
+          'Pay rent (edited here)');
+      expect(await env.value<int>('tasks', _t1, 'estimate_minutes'), isNull);
+      expect(await env.value<int>('tasks', _t1, 'updated_at'), updatedEdited);
+      expect(await env.value<String>('tasks', _t1, 'hlc'), isNot(hlcEdited),
+          reason: 'legacy_json is replicated, so it is stamped');
+
+      // A value that is there is never overwritten.
+      await env.db.customStatement(
+          "UPDATE tasks SET legacy_json = '{\"keep\":1}', category = 'mine' "
+          'WHERE id = ?',
+          [_t1]);
+      await run();
+      expect(await legacyJson('tasks', _t1), {'keep': 1});
+      expect(await env.value<String>('tasks', _t1, 'category'), 'mine');
     });
 
     test('a deleted row is not revived', () async {
