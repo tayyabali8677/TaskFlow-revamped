@@ -34,6 +34,10 @@ final class SyncService {
   /// [mailbox] must write as this device: its `ownDeviceId` is the clock
   /// discriminator of [context.deviceId] (16 lowercase hex characters), the
   /// one value the engine uses both as sync id and as clock tail.
+  ///
+  /// [codec] seals segments; pass `SegmentCodec(cipher: AesGcmCipher...)` for
+  /// every real transport (P2 design D3). The default writes plain segments
+  /// and is for tests.
   static Future<SyncService> create({
     required TaskFlowDatabase db,
     required SyncContext context,
@@ -45,6 +49,7 @@ final class SyncService {
     SkewGuard skewGuard = const SkewGuard(),
     Map<int, SchemaShim> shims = const {},
     int? schemaVersion,
+    SegmentCodec codec = const SegmentCodec(),
   }) async {
     final adapter = await SyncSchemaAdapter.build(db);
     final resolvers = taskDomainResolvers();
@@ -68,6 +73,7 @@ final class SyncService {
       store: store,
       mailbox: mailbox,
       wallMs: wallMs,
+      codec: codec,
     );
     return SyncService._(
       db: db,

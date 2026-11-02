@@ -20,6 +20,8 @@ dependencies:
     path: ../../packages/tf_data
   tf_ui:
     path: ../../packages/tf_ui
+  tf_sync:
+    path: ../../packages/tf_sync
   # drift and sqlite3 are used only by lib/src/di/database_connection.dart,
   # the single place a native connection is opened (architecture_test.dart).
   # sqlite3 3.x ships its native library through build hooks, so the separate
@@ -69,8 +71,11 @@ msix_config:
   logo_path: assets/msix/logo.png
   languages: en-us
   architecture: x64
-  # No `capabilities:` key on purpose. The package adds runFullTrust itself;
-  # toasts need no capability and the app is local-first, so no internetClient.
+  # runFullTrust is added by the package itself and toasts need no capability.
+  # Sync over the local network (P2-T16) serves and calls paired devices on
+  # private networks only, so the one capability is privateNetworkClientServer.
+  # There is deliberately no internetClient: nothing here talks to the internet.
+  capabilities: privateNetworkClientServer
   install_certificate: false
   # Same CLSID as WindowsNotificationScheduler.activatorGuid. Registers the COM
   # activator so a toast click can start the app while it is closed.

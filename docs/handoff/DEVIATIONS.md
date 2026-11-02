@@ -392,3 +392,10 @@ the list afterwards. The restore itself uses bytes already read into memory.
 - Detail inline edits do not offer Undo (every edit is one tap to change back; Undo for several rapid edits would be noisy). Delete and duplicate keep theirs.
 - Drawer is a transparent route page plus a resizable panel, not `showTfPanel`, so the route stays deep-linkable.
 - Inbox "convert to project" and process-one mode not built.
+
+## P2-T16 / P2-T18 deviations
+
+- **Screen inventory.** `01-SCREEN-INVENTORY.md` has no Sync screen (04-SYNC-READINESS listed it as out of scope until now) and there is no design image for it. The screen follows the Settings rows and Data and backup page (S-84, S-90) and uses existing tf_ui components only. It needs an S-number and a design pass from the owner.
+- **Pairing code.** The plan says a 6-word code. `PairingSecret` (tf_sync) is a 26-character code (128 bits), so the screen shows, copies and accepts that. There is no QR code (no camera plugin).
+- **Folder transport on Android.** Disabled with an explanation, as the P2 design says (scoped storage).
+- **tf_sync pubspec.** `test` was a regular dependency, which made `flutter pub get` fail in apps/taskflow; fixed upstream on the integration branch (test_api and matcher instead), merged here.

@@ -61,6 +61,7 @@ const _prefixes = <String>{
   'rstop', // stop repeating, keep the task; host notice and Open task
   'notifs', // reminders list and notification settings (P1-T21)
   'palette', // command palette and search (P1-T22)
+  'sync', // Settings > Sync, pairing and diagnostics (P2-T16)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

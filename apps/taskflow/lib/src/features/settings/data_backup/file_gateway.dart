@@ -98,3 +98,23 @@ final class FilePickerGateway implements FileGateway {
 final fileGatewayProvider = Provider<FileGateway>(
   (ref) => const FilePickerGateway(),
 );
+
+/// The folder dialog of the Sync screen, apart from [FileGateway] so the
+/// backup fakes need not change.
+abstract interface class FolderGateway {
+  /// Asks the user for a folder. Null when they cancel.
+  Future<String?> pickFolder({required String dialogTitle});
+}
+
+final class FilePickerFolderGateway implements FolderGateway {
+  const FilePickerFolderGateway();
+
+  @override
+  Future<String?> pickFolder({required String dialogTitle}) =>
+      FilePicker.getDirectoryPath(dialogTitle: dialogTitle);
+}
+
+/// Override in tests with a fake.
+final folderGatewayProvider = Provider<FolderGateway>(
+  (ref) => const FilePickerFolderGateway(),
+);
