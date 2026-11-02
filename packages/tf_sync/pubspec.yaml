@@ -1,0 +1,21 @@
+name: tf_sync
+description: >-
+  TaskFlow sync engine. Pure Dart: wire model, segment codec and the field-level
+  merge that makes devices converge. No Drift, no Flutter, no network in
+  lib/src/core.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+# Exact versions: pubspec.lock is not committed (ROADMAP section 5).
+dependencies:
+  # SHA-256 for content-addressed segment names.
+  crypto: 3.0.8
+  # Hlc and SyncClass only.
+  tf_domain:
+    path: ../tf_domain
+
+dev_dependencies:
+  test: 1.31.1

@@ -1,0 +1,23 @@
+# Same strictness as tf_domain: the merge is the part of the app where a wrong
+# answer loses a user's edit silently.
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    todo: warning
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - cancel_subscriptions
+    - close_sinks
+    - prefer_final_locals
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - unnecessary_parenthesis
+    - use_super_parameters
+    - throw_in_finally
+    - avoid_slow_async_io

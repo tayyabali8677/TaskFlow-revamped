@@ -15,7 +15,7 @@ step() { printf '\n== %s\n' "$*"; }
 step "design tokens"
 python3 "$root/tool/verify_tokens.py" >/dev/null
 
-for pkg in tf_domain tf_data tf_import; do
+for pkg in tf_domain tf_sync tf_data tf_import; do
   step "$pkg"
   cd "$root/packages/$pkg"
   # pub get first: the formatter's style depends on the package language version.
