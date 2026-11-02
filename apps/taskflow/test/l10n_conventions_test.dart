@@ -76,6 +76,9 @@ const _prefixes = <String>{
   'well', // Wellness hub S-40 and shared wellness chrome (P4-T09)
   'mood', // Mood tracker S-41 (P4-T09)
   'sleep', // Sleep tracker S-42 (P4-T09)
+  'grat', // Gratitude journal S-43 (P4-T10)
+  'hydr', // Water and steps S-44 (P4-T10)
+  'wbr', // Weekly wellbeing report S-45 and burnout card (P4-T10)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

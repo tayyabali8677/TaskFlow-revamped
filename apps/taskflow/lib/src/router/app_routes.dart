@@ -14,7 +14,7 @@
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
-/// | `/wellness`, `/wellness/mood`, `/wellness/sleep` | [WellnessRoute], [MoodRoute], [SleepRoute] | Habits |
+/// | `/wellness`, `/wellness/{mood,sleep,gratitude,water,report}` | [WellnessRoute], [MoodRoute], [SleepRoute], [GratitudeRoute], [WaterStepsRoute], [WellbeingReportRoute] | Habits |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
@@ -55,6 +55,9 @@ const String searchPath = '/search';
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
 const String moodSegment = 'mood';
 const String sleepSegment = 'sleep';
+const String gratitudeSegment = 'gratitude';
+const String waterSegment = 'water';
+const String reportSegment = 'report';
 
 /// Name of the `:id` parameter of every detail route.
 const String idParam = 'id';
@@ -177,6 +180,30 @@ final class SleepRoute extends AppRoute {
 
   @override
   String get location => '$wellnessPath/$sleepSegment';
+}
+
+/// The gratitude journal (S-43).
+final class GratitudeRoute extends AppRoute {
+  const GratitudeRoute();
+
+  @override
+  String get location => '$wellnessPath/$gratitudeSegment';
+}
+
+/// Water and steps (S-44).
+final class WaterStepsRoute extends AppRoute {
+  const WaterStepsRoute();
+
+  @override
+  String get location => '$wellnessPath/$waterSegment';
+}
+
+/// The weekly wellbeing report (S-45).
+final class WellbeingReportRoute extends AppRoute {
+  const WellbeingReportRoute();
+
+  @override
+  String get location => '$wellnessPath/$reportSegment';
 }
 
 /// One habit's history and statistics (S-37), with its challenges (S-38).

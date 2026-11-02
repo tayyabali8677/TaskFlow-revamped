@@ -141,6 +141,21 @@ void main() {
     });
   });
 
+  test('a day with no water is not a day of water, and the same for steps', () {
+    WellnessDayRow row(int back, int water, int steps) => WellnessDayRow(
+          id: 'w$back',
+          hlc: 'h',
+          updatedAt: 0,
+          lastDeviceId: 'd',
+          date: today.addDays(-back),
+          waterCount: water,
+          steps: steps,
+        );
+    final rows = [row(0, 8, 0), row(1, 0, 5000)];
+    expect(waterByDay(rows), {today: 8});
+    expect(stepsByDay(rows), {today.addDays(-1): 5000});
+  });
+
   test('gratitude counts lines per day', () {
     GratitudeEntryRow row(int back, int pos) => GratitudeEntryRow(
           id: 'g$back$pos',

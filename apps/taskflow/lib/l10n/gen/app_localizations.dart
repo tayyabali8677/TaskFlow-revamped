@@ -11839,6 +11839,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{bed} to {wake}'**
   String sleepHistoryTimes(String bed, String wake);
+
+  /// No description provided for @gratTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude'**
+  String get gratTitle;
+
+  /// No description provided for @gratOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude journal'**
+  String get gratOpen;
+
+  /// No description provided for @gratDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get gratDateField;
+
+  /// No description provided for @gratTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get gratTodayTitle;
+
+  /// Card title for a past day of the journal, for example Sat, Oct 31, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String gratDayTitle(DateTime date);
+
+  /// No description provided for @gratEmptyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written today yet. Note up to three things you are glad of.'**
+  String get gratEmptyToday;
+
+  /// No description provided for @gratEmptyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was written on this day. You can add lines now.'**
+  String get gratEmptyDay;
+
+  /// No description provided for @gratDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {slots} lines written.'**
+  String gratDayCount(int count, int slots);
+
+  /// No description provided for @gratFiguresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The last {days} days'**
+  String gratFiguresTitle(int days);
+
+  /// No description provided for @gratFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an entry'**
+  String get gratFindTitle;
+
+  /// No description provided for @gratSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the journal'**
+  String get gratSearchLabel;
+
+  /// No description provided for @gratSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your lines'**
+  String get gratSearchHint;
+
+  /// No description provided for @gratSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get gratSearchClear;
+
+  /// No description provided for @gratSearchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 line found} other{{count} lines found}}'**
+  String gratSearchCount(int count);
+
+  /// No description provided for @gratSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No line contains \"{query}\".'**
+  String gratSearchNone(String query);
+
+  /// No description provided for @gratSearchErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The search could not run'**
+  String get gratSearchErrorTitle;
+
+  /// No description provided for @gratRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a random past entry'**
+  String get gratRandom;
+
+  /// No description provided for @gratRandomNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no earlier entries yet.'**
+  String get gratRandomNone;
+
+  /// The day of a journal line, for example Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String gratEntryDate(DateTime date);
+
+  /// No description provided for @gratEntryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {text}. Open that day.'**
+  String gratEntryLabel(String date, String text);
+
+  /// No description provided for @hydrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and steps'**
+  String get hydrTitle;
+
+  /// No description provided for @hydrOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and steps'**
+  String get hydrOpen;
+
+  /// No description provided for @hydrOpenWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water history'**
+  String get hydrOpenWater;
+
+  /// No description provided for @hydrOpenSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps history'**
+  String get hydrOpenSteps;
+
+  /// No description provided for @hydrDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get hydrDateField;
+
+  /// No description provided for @hydrGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goals'**
+  String get hydrGoals;
+
+  /// No description provided for @wbrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly wellbeing report'**
+  String get wbrTitle;
+
+  /// No description provided for @wbrOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly report'**
+  String get wbrOpen;
+
+  /// No description provided for @wbrPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get wbrPrevWeek;
+
+  /// No description provided for @wbrNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get wbrNextWeek;
+
+  /// No description provided for @wbrThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get wbrThisWeek;
+
+  /// No description provided for @wbrWeekField.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get wbrWeekField;
+
+  /// A week as Monday to Sunday, for example Oct 26 to Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String wbrWeekLabel(DateTime start, DateTime end);
+
+  /// No description provided for @wbrLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The report could not be loaded'**
+  String get wbrLoadErrorTitle;
+
+  /// No description provided for @wbrLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your logs are safe. Try again in a moment.'**
+  String get wbrLoadError;
+
+  /// No description provided for @wbrEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged this week'**
+  String get wbrEmptyTitle;
+
+  /// No description provided for @wbrEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A report needs at least one log. Nothing is shown as zero, because an unlogged week is not a bad one.'**
+  String get wbrEmptyBody;
+
+  /// No description provided for @wbrEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open wellness'**
+  String get wbrEmptyAction;
+
+  /// No description provided for @wbrMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is missing'**
+  String get wbrMissingTitle;
+
+  /// No description provided for @wbrMissingMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood: no entries this week.'**
+  String get wbrMissingMood;
+
+  /// No description provided for @wbrMissingSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep: no nights logged this week.'**
+  String get wbrMissingSleep;
+
+  /// No description provided for @wbrMissingWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water: no glasses logged this week.'**
+  String get wbrMissingWater;
+
+  /// No description provided for @wbrMissingSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps: no step counts logged this week.'**
+  String get wbrMissingSteps;
+
+  /// No description provided for @wbrMissingGratitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude: no lines written this week.'**
+  String get wbrMissingGratitude;
+
+  /// No description provided for @wbrMoodAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average mood'**
+  String get wbrMoodAverage;
+
+  /// No description provided for @wbrSleepAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average night'**
+  String get wbrSleepAverage;
+
+  /// No description provided for @wbrSleepTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total slept'**
+  String get wbrSleepTotal;
+
+  /// No description provided for @wbrCountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and steps'**
+  String get wbrCountsTitle;
+
+  /// No description provided for @wbrWaterAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Water per logged day'**
+  String get wbrWaterAverage;
+
+  /// No description provided for @wbrStepsAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps per logged day'**
+  String get wbrStepsAverage;
+
+  /// No description provided for @wbrGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} glasses'**
+  String wbrGlasses(String value);
+
+  /// No description provided for @wbrGratitudeLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines written'**
+  String get wbrGratitudeLines;
+
+  /// No description provided for @wbrLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get wbrLastWeek;
+
+  /// No description provided for @wbrLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 line} other{{count} lines}}'**
+  String wbrLines(int count);
+
+  /// No description provided for @wbrDaysLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  String wbrDaysLogged(int count);
+
+  /// No description provided for @wbrDaysLoggedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days logged'**
+  String get wbrDaysLoggedLabel;
+
+  /// No description provided for @wbrUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {value} on last week'**
+  String wbrUp(String value);
+
+  /// No description provided for @wbrDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {value} on last week'**
+  String wbrDown(String value);
+
+  /// No description provided for @wbrSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as last week'**
+  String get wbrSame;
+
+  /// No description provided for @wbrNoPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged last week to compare with'**
+  String get wbrNoPrevious;
+
+  /// No description provided for @wbrFigureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. {comparison}.'**
+  String wbrFigureLabel(String label, String value, String comparison);
+
+  /// No description provided for @wbrBurnoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Burnout risk, as of today'**
+  String get wbrBurnoutTitle;
+
+  /// No description provided for @wbrBurnoutName.
+  ///
+  /// In en, this message translates to:
+  /// **'Burnout risk'**
+  String get wbrBurnoutName;
+
+  /// No description provided for @wbrLevelLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low risk'**
+  String get wbrLevelLow;
+
+  /// No description provided for @wbrLevelModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate risk'**
+  String get wbrLevelModerate;
+
+  /// No description provided for @wbrLevelHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk'**
+  String get wbrLevelHigh;
+
+  /// No description provided for @wbrLevelCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical risk'**
+  String get wbrLevelCritical;
+
+  /// No description provided for @wbrAdviceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in a balanced state. Keep it up.'**
+  String get wbrAdviceLow;
+
+  /// No description provided for @wbrAdviceModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Some strain. Take short breaks and look at the overdue tasks.'**
+  String get wbrAdviceModerate;
+
+  /// No description provided for @wbrAdviceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High strain. Reduce your load, rest more and log your mood each day.'**
+  String get wbrAdviceHigh;
+
+  /// No description provided for @wbrAdviceCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high strain. Rest, talk to someone you trust and cut back on commitments.'**
+  String get wbrAdviceCritical;
+
+  /// No description provided for @wbrRiskValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% risk'**
+  String wbrRiskValue(int percent);
+
+  /// No description provided for @wbrBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Work-life balance: {score} of 10'**
+  String wbrBalance(int score);
+
+  /// No description provided for @wbrNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data to tell yet.'**
+  String get wbrNotEnough;
+
+  /// No description provided for @wbrNeedsMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood entries from the last 7 days.'**
+  String get wbrNeedsMood;
+
+  /// No description provided for @wbrNeedsSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep logs from the last 7 days.'**
+  String get wbrNeedsSleep;
+
+  /// No description provided for @wbrNeedsFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions from the last 14 days.'**
+  String get wbrNeedsFocus;
+
+  /// No description provided for @wbrFactorOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue tasks'**
+  String get wbrFactorOverdue;
+
+  /// No description provided for @wbrFactorMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get wbrFactorMood;
+
+  /// No description provided for @wbrFactorSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get wbrFactorSleep;
+
+  /// No description provided for @wbrFactorFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus days'**
+  String get wbrFactorFocus;
+
+  /// No description provided for @wbrNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get wbrNoData;
+
+  /// No description provided for @wbrDetailOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tasks past due} one{1 task past due} other{{count} tasks past due}}'**
+  String wbrDetailOverdue(int count);
+
+  /// No description provided for @wbrDetailMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {average} of 5'**
+  String wbrDetailMood(String average);
+
+  /// No description provided for @wbrDetailSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {average} hours a night'**
+  String wbrDetailSleep(String average);
+
+  /// No description provided for @wbrDetailFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of the last 7 days'**
+  String wbrDetailFocus(int count);
+
+  /// No description provided for @wbrScoreFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine'**
+  String get wbrScoreFine;
+
+  /// No description provided for @wbrScoreMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get wbrScoreMild;
+
+  /// No description provided for @wbrScoreStrained.
+  ///
+  /// In en, this message translates to:
+  /// **'Strained'**
+  String get wbrScoreStrained;
+
+  /// No description provided for @wbrScorePoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get wbrScorePoor;
+
+  /// No description provided for @wbrFactorRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {detail}. {state}.'**
+  String wbrFactorRow(String name, String detail, String state);
+
+  /// No description provided for @wbrFactorNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: no data yet, left out of the total.'**
+  String wbrFactorNoData(String name);
 }
 
 class _AppLocalizationsDelegate

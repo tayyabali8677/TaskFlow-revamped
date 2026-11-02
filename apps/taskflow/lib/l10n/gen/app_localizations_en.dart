@@ -7621,4 +7621,366 @@ class AppLocalizationsEn extends AppLocalizations {
   String sleepHistoryTimes(String bed, String wake) {
     return '$bed to $wake';
   }
+
+  @override
+  String get gratTitle => 'Gratitude';
+
+  @override
+  String get gratOpen => 'Gratitude journal';
+
+  @override
+  String get gratDateField => 'Day';
+
+  @override
+  String get gratTodayTitle => 'Today';
+
+  @override
+  String gratDayTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get gratEmptyToday =>
+      'Nothing written today yet. Note up to three things you are glad of.';
+
+  @override
+  String get gratEmptyDay =>
+      'Nothing was written on this day. You can add lines now.';
+
+  @override
+  String gratDayCount(int count, int slots) {
+    return '$count of $slots lines written.';
+  }
+
+  @override
+  String gratFiguresTitle(int days) {
+    return 'The last $days days';
+  }
+
+  @override
+  String get gratFindTitle => 'Find an entry';
+
+  @override
+  String get gratSearchLabel => 'Search the journal';
+
+  @override
+  String get gratSearchHint => 'Search your lines';
+
+  @override
+  String get gratSearchClear => 'Clear the search';
+
+  @override
+  String gratSearchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines found',
+      one: '1 line found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gratSearchNone(String query) {
+    return 'No line contains \"$query\".';
+  }
+
+  @override
+  String get gratSearchErrorTitle => 'The search could not run';
+
+  @override
+  String get gratRandom => 'Show a random past entry';
+
+  @override
+  String get gratRandomNone => 'There are no earlier entries yet.';
+
+  @override
+  String gratEntryDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String gratEntryLabel(String date, String text) {
+    return '$date: $text. Open that day.';
+  }
+
+  @override
+  String get hydrTitle => 'Water and steps';
+
+  @override
+  String get hydrOpen => 'Water and steps';
+
+  @override
+  String get hydrOpenWater => 'Water history';
+
+  @override
+  String get hydrOpenSteps => 'Steps history';
+
+  @override
+  String get hydrDateField => 'Day';
+
+  @override
+  String get hydrGoals => 'Set goals';
+
+  @override
+  String get wbrTitle => 'Weekly wellbeing report';
+
+  @override
+  String get wbrOpen => 'Weekly report';
+
+  @override
+  String get wbrPrevWeek => 'Previous week';
+
+  @override
+  String get wbrNextWeek => 'Next week';
+
+  @override
+  String get wbrThisWeek => 'This week';
+
+  @override
+  String get wbrWeekField => 'Week';
+
+  @override
+  String wbrWeekLabel(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String get wbrLoadErrorTitle => 'The report could not be loaded';
+
+  @override
+  String get wbrLoadError => 'Your logs are safe. Try again in a moment.';
+
+  @override
+  String get wbrEmptyTitle => 'Nothing logged this week';
+
+  @override
+  String get wbrEmptyBody =>
+      'A report needs at least one log. Nothing is shown as zero, because an unlogged week is not a bad one.';
+
+  @override
+  String get wbrEmptyAction => 'Open wellness';
+
+  @override
+  String get wbrMissingTitle => 'What is missing';
+
+  @override
+  String get wbrMissingMood => 'Mood: no entries this week.';
+
+  @override
+  String get wbrMissingSleep => 'Sleep: no nights logged this week.';
+
+  @override
+  String get wbrMissingWater => 'Water: no glasses logged this week.';
+
+  @override
+  String get wbrMissingSteps => 'Steps: no step counts logged this week.';
+
+  @override
+  String get wbrMissingGratitude => 'Gratitude: no lines written this week.';
+
+  @override
+  String get wbrMoodAverage => 'Average mood';
+
+  @override
+  String get wbrSleepAverage => 'Average night';
+
+  @override
+  String get wbrSleepTotal => 'Total slept';
+
+  @override
+  String get wbrCountsTitle => 'Water and steps';
+
+  @override
+  String get wbrWaterAverage => 'Water per logged day';
+
+  @override
+  String get wbrStepsAverage => 'Steps per logged day';
+
+  @override
+  String wbrGlasses(String value) {
+    return '$value glasses';
+  }
+
+  @override
+  String get wbrGratitudeLines => 'Lines written';
+
+  @override
+  String get wbrLastWeek => 'Last week';
+
+  @override
+  String wbrLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wbrDaysLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wbrDaysLoggedLabel => 'Days logged';
+
+  @override
+  String wbrUp(String value) {
+    return 'Up $value on last week';
+  }
+
+  @override
+  String wbrDown(String value) {
+    return 'Down $value on last week';
+  }
+
+  @override
+  String get wbrSame => 'The same as last week';
+
+  @override
+  String get wbrNoPrevious => 'Nothing logged last week to compare with';
+
+  @override
+  String wbrFigureLabel(String label, String value, String comparison) {
+    return '$label: $value. $comparison.';
+  }
+
+  @override
+  String get wbrBurnoutTitle => 'Burnout risk, as of today';
+
+  @override
+  String get wbrBurnoutName => 'Burnout risk';
+
+  @override
+  String get wbrLevelLow => 'Low risk';
+
+  @override
+  String get wbrLevelModerate => 'Moderate risk';
+
+  @override
+  String get wbrLevelHigh => 'High risk';
+
+  @override
+  String get wbrLevelCritical => 'Critical risk';
+
+  @override
+  String get wbrAdviceLow => 'You are in a balanced state. Keep it up.';
+
+  @override
+  String get wbrAdviceModerate =>
+      'Some strain. Take short breaks and look at the overdue tasks.';
+
+  @override
+  String get wbrAdviceHigh =>
+      'High strain. Reduce your load, rest more and log your mood each day.';
+
+  @override
+  String get wbrAdviceCritical =>
+      'Very high strain. Rest, talk to someone you trust and cut back on commitments.';
+
+  @override
+  String wbrRiskValue(int percent) {
+    return '$percent% risk';
+  }
+
+  @override
+  String wbrBalance(int score) {
+    return 'Work-life balance: $score of 10';
+  }
+
+  @override
+  String get wbrNotEnough => 'Not enough data to tell yet.';
+
+  @override
+  String get wbrNeedsMood => 'Mood entries from the last 7 days.';
+
+  @override
+  String get wbrNeedsSleep => 'Sleep logs from the last 7 days.';
+
+  @override
+  String get wbrNeedsFocus => 'Focus sessions from the last 14 days.';
+
+  @override
+  String get wbrFactorOverdue => 'Overdue tasks';
+
+  @override
+  String get wbrFactorMood => 'Mood';
+
+  @override
+  String get wbrFactorSleep => 'Sleep';
+
+  @override
+  String get wbrFactorFocus => 'Focus days';
+
+  @override
+  String get wbrNoData => 'No data yet';
+
+  @override
+  String wbrDetailOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks past due',
+      one: '1 task past due',
+      zero: 'No tasks past due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wbrDetailMood(String average) {
+    return 'Average $average of 5';
+  }
+
+  @override
+  String wbrDetailSleep(String average) {
+    return 'Average $average hours a night';
+  }
+
+  @override
+  String wbrDetailFocus(int count) {
+    return '$count of the last 7 days';
+  }
+
+  @override
+  String get wbrScoreFine => 'Fine';
+
+  @override
+  String get wbrScoreMild => 'Mild';
+
+  @override
+  String get wbrScoreStrained => 'Strained';
+
+  @override
+  String get wbrScorePoor => 'Poor';
+
+  @override
+  String wbrFactorRow(String name, String detail, String state) {
+    return '$name: $detail. $state.';
+  }
+
+  @override
+  String wbrFactorNoData(String name) {
+    return '$name: no data yet, left out of the total.';
+  }
 }

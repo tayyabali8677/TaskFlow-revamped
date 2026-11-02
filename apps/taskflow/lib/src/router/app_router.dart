@@ -21,8 +21,11 @@ import '../features/routine/routine_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
 import '../features/search/search_screen.dart';
+import '../features/wellness/gratitude_screen.dart';
 import '../features/wellness/mood_screen.dart';
 import '../features/wellness/sleep_screen.dart';
+import '../features/wellness/water_steps_screen.dart';
+import '../features/wellness/wellbeing_report_screen.dart';
 import '../features/wellness/wellness_hub_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
@@ -186,6 +189,21 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
                 path: sleepSegment,
                 name: 'sleep',
                 builder: (context, state) => const SleepScreen(),
+              ),
+              GoRoute(
+                path: gratitudeSegment,
+                name: 'gratitude',
+                builder: (context, state) => const GratitudeScreen(),
+              ),
+              GoRoute(
+                path: waterSegment,
+                name: 'water-steps',
+                builder: (context, state) => const WaterStepsScreen(),
+              ),
+              GoRoute(
+                path: reportSegment,
+                name: 'wellbeing-report',
+                builder: (context, state) => const WellbeingReportScreen(),
               ),
             ],
           ),

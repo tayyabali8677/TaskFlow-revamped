@@ -241,14 +241,18 @@ final class CountStats {
   final int goalStreak;
 }
 
-/// Water glasses by date for days with a row. A day with a row but a zero
-/// count is logged as 0.
+/// Water glasses by date. A day with a row but no glasses (steps were logged,
+/// or the count went back to 0) is not a day of water, so it is left out and
+/// never drags an average down.
 Map<LocalDate, int> waterByDay(List<WellnessDayRow> rows) => {
-      for (final r in rows) r.date: r.waterCount,
+      for (final r in rows)
+        if (r.waterCount > 0) r.date: r.waterCount,
     };
 
+/// Steps by date; a day with no steps is left out, as for water.
 Map<LocalDate, int> stepsByDay(List<WellnessDayRow> rows) => {
-      for (final r in rows) r.date: r.steps,
+      for (final r in rows)
+        if (r.steps > 0) r.date: r.steps,
     };
 
 /// Progress toward [goal], 0..1 (a goal of 0 or less reads as 0).

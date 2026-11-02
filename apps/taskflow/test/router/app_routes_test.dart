@@ -82,6 +82,9 @@ void main() {
       expect(const WellnessRoute().location, '/wellness');
       expect(const MoodRoute().location, '/wellness/mood');
       expect(const SleepRoute().location, '/wellness/sleep');
+      expect(const GratitudeRoute().location, '/wellness/gratitude');
+      expect(const WaterStepsRoute().location, '/wellness/water');
+      expect(const WellbeingReportRoute().location, '/wellness/report');
       expect(const HabitDetailRoute('abc').location, '/habits/abc');
     });
 

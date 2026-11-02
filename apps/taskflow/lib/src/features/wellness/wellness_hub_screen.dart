@@ -17,6 +17,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
+import 'burnout_card.dart';
 import 'gratitude_lines.dart';
 import 'goals_sheet.dart';
 import 'mood_entry.dart';
@@ -89,6 +90,10 @@ class _WellnessHubScreenState extends ConsumerState<WellnessHubScreen> {
                       onPressed: () => const HabitsRoute().go(context),
                     ),
                     TfButton.secondary(
+                      label: l10n.wbrOpen,
+                      onPressed: () => const WellbeingReportRoute().go(context),
+                    ),
+                    TfButton.secondary(
                       label: l10n.wellGoalsButton,
                       onPressed: () => openGoalsSheet(context),
                     ),
@@ -108,6 +113,7 @@ class _WellnessHubScreenState extends ConsumerState<WellnessHubScreen> {
                   WaterCard(today: today, actions: _actions),
                   StepsCard(today: today, actions: _actions),
                   GratitudeCard(today: today),
+                  const BurnoutCard(),
                 ];
                 return Wrap(
                   spacing: gap,
@@ -236,6 +242,10 @@ class WaterCard extends ConsumerWidget {
     final goal = ref.watch(goalsOrDefaultProvider).waterGlasses;
     return WellnessCard(
       title: l10n.wellCardWater,
+      action: TfButton.tertiary(
+        label: l10n.hydrOpenWater,
+        onPressed: () => const WaterStepsRoute().go(context),
+      ),
       child: CardBody<List<WellnessDayRow>>(
         value: window,
         name: l10n.wellCardWater,
@@ -282,6 +292,10 @@ class StepsCard extends ConsumerWidget {
     final goal = ref.watch(goalsOrDefaultProvider).steps;
     return WellnessCard(
       title: l10n.wellCardSteps,
+      action: TfButton.tertiary(
+        label: l10n.hydrOpenSteps,
+        onPressed: () => const WaterStepsRoute().go(context),
+      ),
       child: CardBody<List<WellnessDayRow>>(
         value: window,
         name: l10n.wellCardSteps,
@@ -328,6 +342,10 @@ class GratitudeCard extends ConsumerWidget {
     final window = ref.watch(gratitudeWindowProvider);
     return WellnessCard(
       title: l10n.wellCardGratitude,
+      action: TfButton.tertiary(
+        label: l10n.gratOpen,
+        onPressed: () => const GratitudeRoute().go(context),
+      ),
       child: CardBody<List<GratitudeEntryRow>>(
         value: window,
         name: l10n.wellCardGratitude,

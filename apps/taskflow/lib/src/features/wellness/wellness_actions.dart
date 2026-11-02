@@ -18,6 +18,7 @@ import '../../core/undo/undo_service.dart';
 import '../../di/life_providers.dart';
 import '../../l10n/l10n.dart';
 import '../projects/undo_toaster.dart';
+import 'wellbeing_providers.dart' show gratitudeRandomProvider;
 import 'wellness_model.dart';
 import 'wellness_providers.dart';
 
@@ -255,6 +256,17 @@ class WellnessActions {
           }
         },
       );
+
+  /// One line picked at random from the days before [today], or null when
+  /// there are none yet.
+  Future<GratitudeEntryRow?> randomPastEntry(LocalDate today) async {
+    final rows = await _gratitude.between(
+      LocalDate(2000, 1, 1),
+      today.addDays(-1),
+    );
+    if (rows.isEmpty) return null;
+    return rows[ref.read(gratitudeRandomProvider).nextInt(rows.length)];
+  }
 
   // ── goals ─────────────────────────────────────────────────────────────
 
