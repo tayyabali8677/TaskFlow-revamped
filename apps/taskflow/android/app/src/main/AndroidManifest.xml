@@ -10,6 +10,12 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <!-- Alarms are cleared by a reboot; the boot receiver below restores them. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Focus timer (P3-T14): a running session is kept alive and visible by a
+         foreground service with an ongoing notification (01 S-46). Android 14
+         (API 34) requires a specific type; no standard type describes a focus
+         timer, so it is specialUse (see the service below). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <!-- Sync over the local network (P2-T16): this app serves and calls paired
          devices on the same Wi-Fi. No internet service is contacted. The
          multicast permission is for the discovery beacons. -->
@@ -55,6 +61,21 @@
         </receiver>
         <receiver android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver"/>
+        <!-- The focus timer's foreground service: the service class that
+             flutter_local_notifications ships, started from Dart by
+             AndroidFocusPresence. The type must equal the one the Dart call
+             passes (specialUse). stopWithTask is false so the timer survives
+             the app being swiped away; the person ends it with the End
+             button. The property is the Play Console "special use" subtype. -->
+        <service
+            android:name="com.dexterous.flutterlocalnotifications.ForegroundService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="focus_timer"/>
+        </service>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

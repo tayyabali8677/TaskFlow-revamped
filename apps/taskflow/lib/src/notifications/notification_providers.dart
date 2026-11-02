@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'android_focus_presence.dart';
 import 'android_notification_scheduler.dart';
 import 'fake_notification_scheduler.dart';
+import 'focus_presence.dart';
 import 'notification_link.dart';
 import 'notification_scheduler.dart';
 import 'windows_notification_scheduler.dart';
@@ -17,6 +19,16 @@ final notificationSchedulerProvider = Provider<NotificationScheduler>((ref) {
     TargetPlatform.android => AndroidNotificationScheduler(),
     TargetPlatform.windows => WindowsNotificationScheduler(),
     _ => FakeNotificationScheduler(),
+  };
+});
+
+/// The focus timer's presence outside the window: the Android foreground
+/// service (P3-T14). Everywhere else nothing is shown. Override in tests with
+/// a `FakeFocusPresence`.
+final focusPresenceProvider = Provider<FocusPresence>((ref) {
+  return switch (defaultTargetPlatform) {
+    TargetPlatform.android => AndroidFocusPresence(),
+    _ => const NoFocusPresence(),
   };
 });
 

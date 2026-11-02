@@ -270,6 +270,10 @@ final class _TfToastHostState extends State<TfToastHost> {
 
   void _focusToasts() {
     if (widget.controller.entries.isEmpty) return;
+    // The rebuild that makes the scope focusable may not have run yet.
+    _scope
+      ..skipTraversal = false
+      ..canRequestFocus = true;
     final current = FocusManager.instance.primaryFocus;
     if (current != null && !_scope.hasFocus) _before = current;
     _scope.requestFocus();
@@ -397,8 +401,14 @@ final class _TfToastHostState extends State<TfToastHost> {
         ),
         child: Material(
           type: MaterialType.transparency,
+          // With no toast the scope has nothing to focus. If Tab could still
+          // land on it, the last stop of every page would be an empty scope
+          // that Tab cannot leave (a keyboard trap), so it is skipped until a
+          // toast exists (P3-T18).
           child: FocusScope(
             node: _scope,
+            skipTraversal: entries.isEmpty,
+            canRequestFocus: entries.isNotEmpty,
             child: CallbackShortcuts(
               bindings: {
                 const SingleActivator(LogicalKeyboardKey.escape):

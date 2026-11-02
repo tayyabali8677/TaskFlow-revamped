@@ -15337,6 +15337,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weekly review done'**
   String get ritualTodayWeeklyDone;
+
+  /// No description provided for @fgsChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get fgsChannelName;
+
+  /// No description provided for @fgsChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the running focus timer while TaskFlow is in the background.'**
+  String get fgsChannelDescription;
+
+  /// No description provided for @fgsBodyFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free session'**
+  String get fgsBodyFree;
+
+  /// No description provided for @fgsTitlePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase}, paused'**
+  String fgsTitlePaused(String phase);
+
+  /// No description provided for @fgsBodyPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left'**
+  String fgsBodyPaused(String time);
+
+  /// No description provided for @fgsEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get fgsEnd;
 }
 
 class _AppLocalizationsDelegate

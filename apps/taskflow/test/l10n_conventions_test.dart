@@ -87,6 +87,7 @@ const _prefixes = <String>{
   'miles', // Milestones S-28 (P4-T13)
   'review', // Weekly review S-31 (P4-T16)
   'ritual', // Daily ritual wizard S-05 (P4-T15)
+  'fgs', // Focus foreground-service notification, Android (P3-T14)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

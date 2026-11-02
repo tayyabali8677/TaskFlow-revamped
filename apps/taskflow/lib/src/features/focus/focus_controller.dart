@@ -24,6 +24,9 @@
 ///    while a widget watches it.
 ///  * **Phase-end notifications** are scheduled while running and cancelled
 ///    otherwise ([FocusNotifications]).
+///  * **The Android foreground service** shows the running session in the
+///    background and is started, updated and stopped by the same transitions
+///    ([FocusPresenceSync]).
 library;
 
 import 'dart:async';
@@ -39,6 +42,7 @@ import '../../l10n/l10n.dart';
 import '../../notifications/notification_providers.dart';
 import 'focus_model.dart';
 import 'focus_notifications.dart';
+import 'focus_presence_sync.dart';
 
 /// What the screens read: the timer, plus the two notices that follow a
 /// recovery.
@@ -107,12 +111,33 @@ final focusNotificationsProvider = Provider<FocusNotifications>(
   ),
 );
 
+/// The Android foreground service that keeps a running session visible and
+/// alive in the background (P3-T14). Does nothing on other platforms.
+final focusPresenceSyncProvider = Provider<FocusPresenceSync>((ref) {
+  final clock = ref.watch(clockProvider);
+  return FocusPresenceSync(
+    presence: ref.watch(focusPresenceProvider),
+    now: () => clock().millisecondsSinceEpoch,
+    l10n: _l10n,
+  );
+});
+
 final class FocusController extends AsyncNotifier<FocusState> {
   Timer? _phaseTimer;
   Future<void> _tail = Future<void>.value();
   bool _disposed = false;
 
   FocusNotifications get _notifications => ref.read(focusNotificationsProvider);
+  FocusPresenceSync get _presence => ref.read(focusPresenceSyncProvider);
+
+  /// Brings everything outside the window in line with [timer]: the
+  /// phase-end alert (both platforms) and the Android foreground service.
+  /// Each is best effort and independent; neither can stop the timer.
+  Future<void> _syncOutside(FocusTimer timer, {bool force = false}) async {
+    await _notifications.sync(timer, force: force);
+    await _presence.sync(timer, force: force);
+  }
+
   int _now() => ref.read(clockProvider)().millisecondsSinceEpoch;
 
   @override
@@ -207,13 +232,13 @@ final class FocusController extends AsyncNotifier<FocusState> {
             ),
           );
           _arm(restored.timer);
-          await _notifications.sync(restored.timer, force: true);
+          await _syncOutside(restored.timer, force: true);
         } else {
           final idle = FocusTimer.idle(settings: current.timer.settings);
           await store.commit(FocusStep(idle, const []));
           state = AsyncData(FocusState(timer: idle));
           _arm(idle);
-          await _notifications.sync(idle, force: true);
+          await _syncOutside(idle, force: true);
         }
       });
 
@@ -280,7 +305,7 @@ final class FocusController extends AsyncNotifier<FocusState> {
       ),
     );
     _arm(timer);
-    await _notifications.sync(timer);
+    await _syncOutside(timer);
   }
 
   /// Reads the stored timer, fast-forwards it through the absence and
@@ -300,7 +325,7 @@ final class FocusController extends AsyncNotifier<FocusState> {
       // session the person has not looked at yet.
       final waiting = FocusTimer.idle(settings: stored.settings);
       _arm(waiting);
-      await _notifications.sync(waiting, force: true);
+      await _syncOutside(waiting, force: true);
       return FocusState(
         timer: stored,
         replayPrompt: FocusReplayPrompt(
@@ -315,7 +340,7 @@ final class FocusController extends AsyncNotifier<FocusState> {
     var timer = restored.timer;
     if (timer.isIdle) timer = timer.withSettings(saved);
     _arm(timer);
-    await _notifications.sync(timer, force: true);
+    await _syncOutside(timer, force: true);
     return FocusState(
       timer: timer,
       // Only when something was completed meanwhile. A session that was just

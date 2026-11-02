@@ -312,19 +312,25 @@ class _Cell extends ConsumerWidget {
       case TableColumn.tags:
         final tags = ref.watch(taskTagsByTaskProvider).value?[task.id] ??
             const <TagRow>[];
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final t in tags.take(2)) ...[
-              TfBadge.label(label: t.name),
-              const SizedBox(width: TfSpacing.s2),
+        // A fixed-width cell: at large text the badges are wider than the
+        // column, so they shrink to fit instead of overflowing (P3-T18).
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final t in tags.take(2)) ...[
+                TfBadge.label(label: t.name),
+                const SizedBox(width: TfSpacing.s2),
+              ],
+              if (tags.length > 2)
+                TfBadge.label(
+                  label: '+${tags.length - 2}',
+                  semanticLabel: l10n.tasklistMoreTags(tags.length - 2),
+                ),
             ],
-            if (tags.length > 2)
-              TfBadge.label(
-                label: '+${tags.length - 2}',
-                semanticLabel: l10n.tasklistMoreTags(tags.length - 2),
-              ),
-          ],
+          ),
         );
       case TableColumn.priority:
         return TfPriorityIndicator(

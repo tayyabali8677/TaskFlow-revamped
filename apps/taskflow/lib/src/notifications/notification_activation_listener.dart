@@ -4,11 +4,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/focus/focus_controller.dart';
 import '../features/reminders/reminder_reconciler.dart'
     show reminderActionDone, reminderActionSnooze;
 import '../di/providers.dart' show databaseProvider, syncContextProvider;
 import '../features/reminders/reminder_service_providers.dart';
 import '../l10n/l10n.dart';
+import 'focus_presence.dart';
 import 'notification_link.dart';
 import 'notification_providers.dart';
 import 'notification_scheduler.dart';
@@ -90,6 +92,12 @@ class _NotificationActivationListenerState
   }
 
   void _handle(NotificationActivation activation) {
+    // A button on the ongoing focus notification (Android): Pause, Resume or
+    // End go to the timer; they never navigate.
+    if (isFocusPresenceAction(activation.actionId)) {
+      unawaited(_runFocusAction(activation.actionId!));
+      return;
+    }
     // A button (Mark done, Snooze) is an action, not a navigation.
     final link = NotificationLink.tryParse(activation.payload);
     final action = activation.actionId ?? link?.action;
@@ -120,6 +128,36 @@ class _NotificationActivationListenerState
           stack: stack,
           library: 'notifications',
           context: ErrorDescription('while handling a reminder button'),
+        ),
+      );
+    }
+  }
+
+  /// Pause, Resume or End from the ongoing notification. Waits for the
+  /// controller to load (a button tapped on a cold start arrives before it
+  /// has restored the stored timer). A timer that already is in the state the
+  /// button asks for is left alone (the controller's commands are idempotent).
+  Future<void> _runFocusAction(String actionId) async {
+    try {
+      final controller = ref.read(focusControllerProvider.notifier);
+      await ref.read(focusControllerProvider.future);
+      if (!mounted) return;
+      switch (actionId) {
+        case focusActionPause:
+          await controller.pause();
+        case focusActionResume:
+          await controller.resume();
+        case focusActionEnd:
+          await controller.stop();
+      }
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'notifications',
+          context:
+              ErrorDescription('while handling a focus notification button'),
         ),
       );
     }

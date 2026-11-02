@@ -164,60 +164,70 @@ class _EnergyZonesScreenState extends ConsumerState<EnergyZonesScreen> {
     final now = ref.watch(clockProvider)();
     final nowMinute = now.hour * 60 + now.minute;
 
+    // Tab follows the page top to bottom: back, the zone rows, then Add and
+    // the default profile. The rows are built after layout (a LayoutBuilder
+    // each), so tree order visited the two buttons first; the order is named
+    // instead (P3-T18).
     return PageColumn(
-      child: ListView(
-        key: const ValueKey('energy-zones'),
-        padding: EdgeInsets.all(gutter),
-        children: [
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: TfSpacing.s3,
-            children: [
-              TfIconButton(
-                icon: TfIcons.back,
-                semanticLabel: l10n.energyBack,
-                onPressed: () => goBackOr(context, const PlanRoute()),
+      child: FocusTraversalGroup(
+        policy: OrderedTraversalPolicy(),
+        child: ListView(
+          key: const ValueKey('energy-zones'),
+          padding: EdgeInsets.all(gutter),
+          children: [
+            FocusTraversalOrder(
+              order: const NumericFocusOrder(0),
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: TfSpacing.s3,
+                children: [
+                  TfIconButton(
+                    icon: TfIcons.back,
+                    semanticLabel: l10n.energyBack,
+                    onPressed: () => goBackOr(context, const PlanRoute()),
+                  ),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.energyTitle,
+                      style: theme.textTheme.headlineLarge,
+                    ),
+                  ),
+                ],
               ),
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.energyTitle,
-                  style: theme.textTheme.headlineLarge,
-                ),
+            ),
+            const SizedBox(height: TfSpacing.s3),
+            Text(
+              l10n.energyIntro,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: TfColorSet.of(context).textSecondary,
               ),
-            ],
-          ),
-          const SizedBox(height: TfSpacing.s3),
-          Text(
-            l10n.energyIntro,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: TfColorSet.of(context).textSecondary,
             ),
-          ),
-          const SizedBox(height: TfSpacing.s5),
-          profile.when(
-            skipLoadingOnReload: true,
-            loading: () => TfSkeletonList(
-              semanticLabel: l10n.commonLoading,
-              rows: 3,
+            const SizedBox(height: TfSpacing.s5),
+            profile.when(
+              skipLoadingOnReload: true,
+              loading: () => TfSkeletonList(
+                semanticLabel: l10n.commonLoading,
+                rows: 3,
+              ),
+              error: (error, _) => TfErrorState.component(
+                title: l10n.energyLoadErrorTitle,
+                message: l10n.energyLoadError,
+                retryLabel: l10n.calRetry,
+                onRetry: () => ref.invalidate(energyProfileProvider),
+              ),
+              data: (zones) => _Body(
+                zones: zones,
+                nowMinute: nowMinute,
+                problem: _problem,
+                onChange: _change,
+                onRemove: _remove,
+                onAdd: _add,
+                onDefault: _useDefault,
+              ),
             ),
-            error: (error, _) => TfErrorState.component(
-              title: l10n.energyLoadErrorTitle,
-              message: l10n.energyLoadError,
-              retryLabel: l10n.calRetry,
-              onRetry: () => ref.invalidate(energyProfileProvider),
-            ),
-            data: (zones) => _Body(
-              zones: zones,
-              nowMinute: nowMinute,
-              problem: _problem,
-              onChange: _change,
-              onRemove: _remove,
-              onAdd: _add,
-              onDefault: _useDefault,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -329,27 +339,35 @@ class _Body extends StatelessWidget {
           const SizedBox(height: TfSpacing.s4),
         ],
         for (var i = 0; i < zones.length; i++)
-          _ZoneRow(
-            key: ValueKey('zone-${zones[i].id ?? i}'),
-            zone: zones[i],
-            onChange: (z) => onChange(i, z),
-            onRemove: () => onRemove(zones[i]),
+          FocusTraversalOrder(
+            order: NumericFocusOrder(1.0 + i),
+            child: FocusTraversalGroup(
+              child: _ZoneRow(
+                key: ValueKey('zone-${zones[i].id ?? i}'),
+                zone: zones[i],
+                onChange: (z) => onChange(i, z),
+                onRemove: () => onRemove(zones[i]),
+              ),
+            ),
           ),
         const SizedBox(height: TfSpacing.s4),
-        Wrap(
-          spacing: TfSpacing.s3,
-          runSpacing: TfSpacing.s3,
-          children: [
-            TfButton.primary(
-              label: l10n.energyAdd,
-              onPressed: full ? null : onAdd,
-              disabledReason: full ? l10n.energyAddFull : null,
-            ),
-            TfButton.secondary(
-              label: l10n.energyUseDefault,
-              onPressed: onDefault,
-            ),
-          ],
+        FocusTraversalOrder(
+          order: NumericFocusOrder(1.0 + zones.length),
+          child: Wrap(
+            spacing: TfSpacing.s3,
+            runSpacing: TfSpacing.s3,
+            children: [
+              TfButton.primary(
+                label: l10n.energyAdd,
+                onPressed: full ? null : onAdd,
+                disabledReason: full ? l10n.energyAddFull : null,
+              ),
+              TfButton.secondary(
+                label: l10n.energyUseDefault,
+                onPressed: onDefault,
+              ),
+            ],
+          ),
         ),
       ],
     );

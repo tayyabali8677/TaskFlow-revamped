@@ -3212,5 +3212,13 @@
   "ritualTodayEveningDone": "Evening ritual done",
   "ritualTodayWeekly": "Weekly review",
   "ritualTodayWeeklyResume": "Resume the weekly review",
-  "ritualTodayWeeklyDone": "Weekly review done"
+  "ritualTodayWeeklyDone": "Weekly review done",
+  "fgsChannelName": "Focus session",
+  "fgsChannelDescription": "Shows the running focus timer while TaskFlow is in the background.",
+  "fgsBodyFree": "Free session",
+  "fgsTitlePaused": "{phase}, paused",
+  "@fgsTitlePaused": {"placeholders": {"phase": {"type": "String"}}},
+  "fgsBodyPaused": "{time} left",
+  "@fgsBodyPaused": {"placeholders": {"time": {"type": "String"}}},
+  "fgsEnd": "End session"
 }

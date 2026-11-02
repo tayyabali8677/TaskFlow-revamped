@@ -192,8 +192,25 @@ void main() {
         _grid(_Calls(), start: 0, end: 1440, scrollTo: 600, height: 400),
       );
       await tester.pump();
-      final scroll = tester.state<ScrollableState>(find.byType(Scrollable));
+      // The hours scroll; the day header above them can too (it scrolls only
+      // when large text leaves it too little room), and comes first.
+      final scroll =
+          tester.state<ScrollableState>(find.byType(Scrollable).last);
       expect(scroll.position.pixels, closeTo(600 * _ppm, 1));
+    });
+
+    testWidgets('a short space at large text scrolls the header, no overflow',
+        (tester) async {
+      // 40 px tall at 2x text: the day header alone is taller than 60% of it.
+      await _pump(
+        tester,
+        _grid(_Calls(), height: 40),
+        size: const Size(360, 700),
+        textScale: 2,
+      );
+      expect(tester.takeException(), isNull);
+      // The hours still have room, and the header is reachable by scrolling.
+      expect(find.byType(Scrollable), findsNWidgets(2));
     });
 
     test('columns by width', () {

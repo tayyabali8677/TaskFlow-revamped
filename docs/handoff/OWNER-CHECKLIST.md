@@ -434,3 +434,92 @@ Nothing here can run headless. The screens and the editor are not built yet, so 
 - [ ] **Upgrade from v6 keeps everything.** Install the previous build with real data, start the new build once: tasks, habits and goals are all still there and nothing was re-synced from scratch. Result: `______`
 - [ ] **A big notes database stays fast.** After the notes screen exists: with about 5,000 notes search answers in under half a second on the phone. (The headless test measures it on a desktop CPU.) Result: `______`
 - [ ] **Two devices, one note.** Edit the same note on two paired devices while offline, sync both: one text stays, the other is in the conflict list and can be kept as a version. Result: `______`
+## P3 time on devices (P3-T14, P3-T18)
+
+Nothing here could run in the headless container: no Android SDK or device, no Windows. Use the APK and MSIX of the same commit. Write the device and version next to each result: Windows `______`, Android phone and version `______`.
+
+Set-up: Settings, **Notifications**: allow notifications (Android 13 and later asks once). Android: Settings, Apps, TaskFlow, Battery: choose **Unrestricted** (or "Not optimised") for the checks marked (battery). Create a few tasks first: three with a due date today and an estimate of 30 or 60 minutes, one repeating.
+
+### J. Focus timer as a foreground service (Android, P3-T14)
+
+The service is the one that `flutter_local_notifications` ships, declared as type `specialUse` (manifest permissions `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`). First build it: `cd apps/taskflow && flutter build apk --debug`. A failure to build or start the app is the first result to report (nothing of this was compiled for Android here; a missing `<service>` or a wrong type crashes at the first session start).
+
+1. Open **Focus**, pick a task, press **Start**. Pull down the notification shade.
+   - [ ] An ongoing notification "Focus" with the task name, a clock counting down from 25:00 by itself, and two buttons: **Pause** and **End session**. It makes no sound and cannot be swiped away. Result: `______`
+2. Press the Home button (app in the background), wait 2 minutes, pull the shade down.
+   - [ ] The clock kept counting (about 23:00 left). Result: `______`
+3. Lock the phone for 3 minutes (screen off), unlock, pull the shade down.
+   - [ ] Still counting, still the same notification. Open the app: the digits match the notification to the second. Result: `______`
+4. Tap **Pause** on the notification.
+   - [ ] TaskFlow comes to the front; the timer is paused; the notification now says "Focus, paused" with the time left (for example "22:41 left") and the buttons **Resume** and **End session**; no clock ticks. Result: `______`
+5. Leave it paused for 2 minutes, press **Resume** on the notification.
+   - [ ] The time left is where it was paused (not 2 minutes lower) and counting again. Result: `______`
+6. Swipe TaskFlow away from the recent apps while a session runs (battery).
+   - [ ] The notification stays and keeps counting. Tap **Pause** on it: the app opens and shows the paused timer with the right time. Result: `______`
+7. Tap the notification body.
+   - [ ] The Focus hub opens. Result: `______`
+8. Tap **End session** (or press **Stop** in the app).
+   - [ ] The notification disappears at once. The Focus history lists the partial session. Result: `______`
+9. Let a 1-minute session run out (Timer settings on the Focus hub: focus length 1, short break 1, auto-advance on). Leave the app in the background and the screen off.
+   - [ ] A phase-end alert sounds at the end of the focus phase ("Time for a short break"). The ongoing notification then reads "Short break" and counts the break. After a longer absence (about 10 minutes) with the app swiped away, the chain of phases is not continued by itself: you get one alert for the phase that was running, and opening the app shows the "recovered" notice. Result: `______`
+10. Force-stop the app (Settings, Apps, TaskFlow, Force stop) while a session runs, then open it.
+    - [ ] No stray notification remains; the timer shows the correct remaining time or the "recovered" notice; the notification is shown again if the session is still running. Result: `______`
+11. Notifications switched off for TaskFlow (system setting), start a session.
+    - [ ] The timer works; there is simply no notification (Android still lists TaskFlow under "Active apps"). Result: `______`
+12. Start a session with Do Not Disturb on (and, if you have one, on an Android 14 or later phone).
+    - [ ] The notification is shown (silently). Result: `______`
+
+Report as a bug: the app crashing at **Start** (a `MissingForegroundServiceTypeException` or a `SecurityException` in `adb logcat`), buttons that do nothing, a clock that stops after a few minutes, or a notification left behind after End.
+
+Known limits: the countdown is the system's clock, so after the phase ends while the app is dead it shows a count-up past zero until you open the app; a vendor "app killer" (Xiaomi, Huawei, Samsung "sleeping apps") can still stop the service. The Pause and End buttons open the app (they need the timer), so a Pause from the shade always brings TaskFlow to the front. Google Play requires a "special use" declaration for this service type in the Play Console before a store release (subtype `focus_timer`).
+
+### K. Focus timer on Windows (P3-T13, T16)
+
+1. Start a 1-minute session (Timer settings on the Focus hub: focus length 1). Minimise the window and wait.
+   - [ ] A toast "Time for a short break" appears at the end. Click it: the Focus hub opens. Result: `______`
+2. Start a 25-minute session, close the window with the X, wait 3 minutes, start TaskFlow again.
+   - [ ] The timer shows about 22 minutes left (not 25, not 0); no "recovered" notice because nothing finished. Result: `______`
+3. Start a 2-minute session, close the app, wait until it is over (5 minutes), start TaskFlow.
+   - [ ] The finished phase is credited in Today's sessions and the "recovered" notice says what happened; one toast was shown at the end. Result: `______`
+4. Real session: run a full 25-minute session with the window minimised, and one with the window closed.
+   - [ ] Both give the end-of-phase toast and a session in the history. Result: `______`
+5. With a session running, move through Today, Tasks and Calendar.
+   - [ ] The mini bar along the bottom shows phase, task and time on every page except the hub, covers no button, and pause and stop work from it. Result: `______`
+
+### L. Calendar and daily plan
+
+Windows (mouse):
+1. **Calendar**, week view: drag across an empty stretch of a day to make a block; drag the block to another day and time; drag its lower edge to resize it; Shift+Down moves a focused block by 15 minutes. Each shows an Undo toast.
+   - [ ] Blocks land on 15-minute steps and stay where dropped after restarting the app. Result: `______`
+2. **Plan this day**: drag a task from the list onto the grid; press the Energy zones link and change a zone; come back.
+   - [ ] The block takes the task's estimate as length; the capacity line (planned against 09:00 to 17:00) updates; zones show behind the grid. Result: `______`
+3. Month view: select a day, press **Add task**, then drag a task from the day panel to another day.
+   - [ ] The task moves; Undo restores it. Result: `______`
+
+Android (touch):
+4. Calendar: tap an empty slot to add a block, long-press a block and drag it, tap a block for the editor sheet.
+   - [ ] All three work; scrolling the grid with one finger does not move a block by accident. Result: `______`
+5. The calendar on a 360-dp wide phone at the largest font (Settings, Display, Font size): the page scrolls instead of squeezing the grid; nothing is cut off.
+   - [ ] Result: `______`
+6. Plan this day: tap **Unscheduled**, pick a task, then tap a half-hour slot (place mode).
+   - [ ] The block appears at that time. Result: `______`
+
+### M. Board, table and capture
+
+1. Tasks, **Board**: drag a card to another column (Windows); on Android use the card menu, **Move to column**.
+   - [ ] The status changes and Undo works. Result: `______`
+2. Tasks, **Table** (Windows window at least 1024 dp wide): sort by clicking a header, resize a column, press Enter on a cell to edit it.
+   - [ ] Sort and widths survive a restart. Result: `______`
+3. Quick capture parse (Ctrl+N or the **+** button): type 20 of your real capture phrases (for example `Call Sam tomorrow at 5pm p1 #Work @urgent for 30m every week`). For each, check the chips: reject a chip with its x, confirm an ambiguous one.
+   - [ ] Write down every phrase where a chip is wrong or missing: `______`
+4. Tab through the capture dialog with the keyboard.
+   - [ ] Focus stays inside the dialog and Esc asks before discarding typed text. Result: `______`
+
+### N. The 14-day clock
+
+Start it after J to M pass. Use the app for planning, focus and capture only, and log what you miss. P3 is done when two weeks pass without opening the old web app for any of it.
+
+### O. Known gaps found while hardening P3 (not device checks)
+
+- Tab order: in the desktop window the **New** button in the top bar is the last Tab stop of every page (Ctrl+N is the quick route). The framework also does not scroll a page back to the top when Tab wraps round from the last control to the first.
+- On Android the focus notification is shown only with notifications allowed; the timer itself does not depend on it.

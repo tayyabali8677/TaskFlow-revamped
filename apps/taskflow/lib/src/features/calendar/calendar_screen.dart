@@ -65,18 +65,26 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
     final mode = ref.watch(calendarViewProvider.select((v) => v.mode));
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0);
     return LayoutBuilder(
       builder: (context, box) {
         final inner = box.maxWidth - 2 * gutter;
         final columns = TfTimeGrid.columnsForWidth(inner);
-        return Padding(
+        // The grid needs room for its own day header and all-day row plus a
+        // few hours; the header above it takes up to 45% of the page. On a
+        // phone with large text the screen is shorter than that, so the page
+        // scrolls instead of squeezing the grid until it overflows.
+        final minPage = minPageHeight(scale);
+        final scrolls = box.maxHeight < minPage;
+        final height = scrolls ? minPage : box.maxHeight;
+        final page = Padding(
           key: const ValueKey(TfDestination.calendar),
           padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ConstrainedBox(
-                constraints: BoxConstraints(maxHeight: box.maxHeight * 0.45),
+                constraints: BoxConstraints(maxHeight: height * 0.45),
                 child: SingleChildScrollView(
                   child: CalendarHeader(columns: columns),
                 ),
@@ -90,9 +98,22 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             ],
           ),
         );
+        if (!scrolls) return page;
+        return SingleChildScrollView(
+          child: SizedBox(height: height, child: page),
+        );
       },
     );
   }
+
+  /// The least page height at which the grid still fits its own header: the
+  /// grid's share (55% of the page) must hold [_minGridHeight] at normal text,
+  /// growing with the text scale because the day header and the all-day row
+  /// do.
+  static double minPageHeight(double textScale) =>
+      (_minGridHeight + 160 * (textScale - 1)) / 0.55;
+
+  static const double _minGridHeight = 380;
 }
 
 /// Title, previous / today / next, the week/month switch, the filters and the
