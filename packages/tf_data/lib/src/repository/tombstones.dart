@@ -15,14 +15,36 @@
 library;
 
 import 'package:drift/drift.dart';
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import '../database.dart';
 import '../registry/table_registry.dart';
+import 'tag_name_folding.dart';
 import 'sync_context.dart';
+
+/// Whether [error] is a SQLite constraint violation (a unique index a restore
+/// or write tripped over). The transaction it came from has rolled back.
+bool isConstraintViolation(Object error) =>
+    error is SqliteException && error.resultCode == 19;
 
 /// What a delete would affect, or did.
 final class SubtreeCounts {
-  const SubtreeCounts(this.byTable);
+  const SubtreeCounts(
+    this.byTable, {
+    this.deleteHlc,
+    this.skippedByTable = const {},
+  });
+
+  /// Rows a `restore` left tombstoned because another parent of theirs (a
+  /// tag of a task's membership, say) is still deleted. Empty otherwise.
+  final Map<String, int> skippedByTable;
+
+  int get skippedTotal => skippedByTable.values.fold(0, (a, b) => a + b);
+
+  /// The clock reading every row of a delete carries (set by `softDelete`;
+  /// null for a count made before deleting). Pass it to `restore` as
+  /// `expectedHlc` so an undo only reverses the delete it belongs to.
+  final String? deleteHlc;
 
   /// Live rows per table, keyed by table name. Tables with none are omitted.
   final Map<String, int> byTable;
@@ -34,6 +56,45 @@ final class SubtreeCounts {
   @override
   String toString() =>
       byTable.entries.map((e) => '${e.value} ${e.key}').join(', ');
+}
+
+/// Thrown by `restore` when the row was edited (or deleted again) since the
+/// delete being undone.
+final class RestoreRefused extends StateError {
+  RestoreRefused(
+    this.table,
+    this.id, {
+    this.reason = RestoreRefusalReason.changed,
+  }) : super('$table/$id not restored: ${reason.name}.');
+
+  final String table;
+  final String id;
+  final RestoreRefusalReason reason;
+}
+
+/// Why a `restore` was refused.
+enum RestoreRefusalReason {
+  /// The row was edited or deleted again since the delete being undone.
+  changed,
+
+  /// A live tag with the same (folded) name exists now.
+  tagNameTaken,
+
+  /// A live task already uses the task number.
+  taskNumberTaken,
+
+  /// The task already carries the tag through a live membership.
+  duplicateMembership,
+}
+
+/// Thrown by `restore` when a parent of the row is still deleted.
+final class RestoreBlocked extends StateError {
+  RestoreBlocked(this.table, this.id, this.parentTable)
+      : super('$table/$id cannot be restored: its $parentTable is deleted.');
+
+  final String table;
+  final String id;
+  final String parentTable;
 }
 
 /// Raised when a delete is refused because rows still reference the target.
@@ -121,75 +182,249 @@ final class TombstoneService {
 
       final counts = <String, int>{};
       await _collect(table, {id}, counts, stamp);
-      return SubtreeCounts(Map.unmodifiable(counts));
+      return SubtreeCounts(Map.unmodifiable(counts), deleteHlc: stamp.hlcSql);
     });
   }
 
-  /// Undoes a [softDelete] of [table]/[id]: revives the row and every
-  /// descendant that carries the same tombstone time, in one transaction, with
-  /// one new causal stamp (newer than the tombstone, so it wins a merge).
+  /// Undoes [softDelete] of [table]/[id]: revives the row and every cascading
+  /// descendant tombstoned by that same delete (they all carry the delete's
+  /// one `hlc`; a child deleted earlier or later stays deleted). One
+  /// transaction and one fresh clock reading, so the revival wins the merge
+  /// against the tombstone it undoes.
   ///
-  /// Only rows deleted together with the target come back; a subtask deleted on
-  /// its own earlier carries a different tombstone time and stays deleted.
-  /// Returns what was revived (empty when [id] is not deleted).
-  Future<SubtreeCounts> restore(String table, String id) async {
+  /// Safety, all checked before anything is written:
+  ///  * [expectedHlc] must equal the root's current hlc (what the delete
+  ///    stamped, `SubtreeCounts.deleteHlc`); if the row changed since, the
+  ///    undo is refused with [RestoreRefused].
+  ///  * every parent the row points at must be live, else [RestoreBlocked]
+  ///    (a live row under a dead parent is a sync orphan). With
+  ///    [unlinkDeadParents] a nullable reference to a dead parent (a project's
+  ///    area) is cleared instead, so the row comes back unassigned.
+  ///
+  /// Revived children whose *other* parents are still deleted (a membership
+  /// whose tag was deleted since) stay tombstoned and are reported in
+  /// `SubtreeCounts.skippedByTable`. Revival that would break a uniqueness
+  /// rule (live tag name, task number, task/tag pair) is refused with
+  /// [RestoreRefused]. [inTransaction] runs after the revive, inside the same
+  /// transaction, so follow-up writes are atomic with it.
+  ///
+  /// Throws [StateError] when the row is missing or live.
+  Future<SubtreeCounts> restore(
+    String table,
+    String id, {
+    required String expectedHlc,
+    bool unlinkDeadParents = false,
+    Future<void> Function()? inTransaction,
+  }) async {
     final spec = specFor(table);
     if (!spec.replicates) {
       throw ArgumentError.value(table, 'table', 'is local-only');
     }
-    final row = await _db.customSelect(
-      'SELECT deleted_at FROM $table WHERE id = ?',
-      variables: [Variable<String>(id)],
-    ).getSingleOrNull();
-    final at = row?.read<int?>('deleted_at');
-    if (at == null) return const SubtreeCounts({});
     final stamp = _sync.stamp();
     return _db.transaction(() async {
+      final row = await _db.customSelect(
+        'SELECT * FROM $table WHERE id = ?',
+        variables: [Variable<String>(id)],
+      ).getSingleOrNull();
+      if (row == null || row.read<int?>('deleted_at') == null) {
+        throw StateError('$table/$id is not a deleted row.');
+      }
+      final hlc = row.read<String>('hlc');
+      if (hlc != expectedHlc) throw RestoreRefused(table, id);
+
+      final unlink = <String>[];
+      for (final edge in dependencyGraph.where((e) => e.child == table)) {
+        final parentId = row.data[edge.childColumn] as String?;
+        if (parentId == null) continue;
+        final parent = await _db.customSelect(
+          'SELECT deleted_at FROM ${edge.parent} WHERE id = ?',
+          variables: [Variable<String>(parentId)],
+        ).getSingleOrNull();
+        final live = parent != null && parent.read<int?>('deleted_at') == null;
+        if (live) continue;
+        if (!unlinkDeadParents || !await _nullable(table, edge.childColumn)) {
+          throw RestoreBlocked(table, id, edge.parent);
+        }
+        unlink.add(edge.childColumn);
+      }
+
       final counts = <String, int>{};
-      await _revive(table, {id}, at, counts, stamp);
-      return SubtreeCounts(Map.unmodifiable(counts));
+      final skipped = <String, int>{};
+      await _revive(table, {id}, hlc, counts, skipped, stamp, root: true);
+      for (final column in unlink) {
+        await _db.customUpdate(
+          'UPDATE $table SET $column = NULL WHERE id = ?',
+          variables: [Variable<String>(id)],
+          updates: {
+            _db.allTables.firstWhere((t) => t.actualTableName == table),
+          },
+          updateKind: UpdateKind.update,
+        );
+      }
+      await inTransaction?.call();
+      return SubtreeCounts(
+        Map.unmodifiable(counts),
+        deleteHlc: stamp.hlcSql,
+        skippedByTable: Map.unmodifiable(skipped),
+      );
     });
+  }
+
+  Future<bool> _nullable(String table, String column) async {
+    final info = await _db.customSelect('PRAGMA table_info($table)').get();
+    return info.any(
+      (r) => r.read<String>('name') == column && r.read<int>('notnull') == 0,
+    );
   }
 
   Future<void> _revive(
     String table,
     Set<String> ids,
-    int at,
+    String deleteHlc,
     Map<String, int> counts,
-    Stamp stamp,
-  ) async {
-    if (ids.isEmpty || !specFor(table).replicates) return;
-    final marks = _placeholders(ids.length);
-    final idVars = [for (final id in ids) Variable<String>(id)];
-    final revived = await _db.customUpdate(
+    Map<String, int> skipped,
+    Stamp stamp, {
+    required bool root,
+  }) async {
+    if (ids.isEmpty) return;
+    if (!specFor(table).replicates) return;
+    if (!root) {
+      // Every FK edge of a revived child must point at a live parent, not only
+      // the one the walk came down. Parents are revived before their children,
+      // so "live" already includes this restore's own revivals.
+      final keep = <String>{};
+      for (final id in ids) {
+        if (await _allParentsLive(table, id)) {
+          keep.add(id);
+        } else {
+          skipped[table] = (skipped[table] ?? 0) + 1;
+        }
+      }
+      ids = keep;
+      if (ids.isEmpty) return;
+    }
+    await _assertNoClash(table, ids);
+    final n = await _db.customUpdate(
       'UPDATE $table SET deleted_at = NULL, hlc = ?, updated_at = ?, '
-      'last_device_id = ? WHERE id IN $marks AND deleted_at = ?',
+      'last_device_id = ? WHERE id IN ${_placeholders(ids.length)} '
+      'AND deleted_at IS NOT NULL AND hlc = ?',
       variables: [
         Variable<String>(stamp.hlcSql),
         Variable<int>(stamp.updatedAt),
         Variable<String>(stamp.deviceSql),
-        ...idVars,
-        Variable<int>(at),
+        for (final id in ids) Variable<String>(id),
+        Variable<String>(deleteHlc),
       ],
       updates: {
         _db.allTables.firstWhere((t) => t.actualTableName == table),
       },
       updateKind: UpdateKind.update,
     );
-    if (revived > 0) counts[table] = (counts[table] ?? 0) + revived;
+    if (n > 0) counts[table] = (counts[table] ?? 0) + n;
     for (final edge in cascadingChildrenOf(table)) {
-      final children = await _db.customSelect(
-        'SELECT id FROM ${edge.child} '
-        'WHERE ${edge.childColumn} IN $marks AND deleted_at = ?',
-        variables: [...idVars, Variable<int>(at)],
+      final rows = await _db.customSelect(
+        'SELECT id FROM ${edge.child} WHERE ${edge.childColumn} IN '
+        '${_placeholders(ids.length)} AND deleted_at IS NOT NULL AND hlc = ?',
+        variables: [
+          for (final id in ids) Variable<String>(id),
+          Variable<String>(deleteHlc),
+        ],
       ).get();
       await _revive(
         edge.child,
-        {for (final r in children) r.read<String>('id')},
-        at,
+        {for (final r in rows) r.read<String>('id')},
+        deleteHlc,
         counts,
+        skipped,
         stamp,
+        root: false,
       );
+    }
+  }
+
+  Future<bool> _allParentsLive(String table, String id) async {
+    final row = await _db.customSelect(
+      'SELECT * FROM $table WHERE id = ?',
+      variables: [Variable<String>(id)],
+    ).getSingleOrNull();
+    if (row == null) return false;
+    for (final edge in dependencyGraph.where((e) => e.child == table)) {
+      final parentId = row.data[edge.childColumn] as String?;
+      if (parentId == null) continue;
+      final parent = await _db.customSelect(
+        'SELECT deleted_at FROM ${edge.parent} WHERE id = ?',
+        variables: [Variable<String>(parentId)],
+      ).getSingleOrNull();
+      if (parent == null || parent.read<int?>('deleted_at') != null) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// Throws [RestoreRefused] when reviving [ids] would collide with a live row
+  /// under a uniqueness rule (the partial unique indexes, plus the folded tag
+  /// name the repository enforces).
+  Future<void> _assertNoClash(String table, Set<String> ids) async {
+    final marks = _placeholders(ids.length);
+    final vars = [for (final id in ids) Variable<String>(id)];
+    switch (table) {
+      case 'tags':
+        final mine = await _db
+            .customSelect(
+              'SELECT id, name FROM tags WHERE id IN $marks',
+              variables: vars,
+            )
+            .get();
+        final live = await _db
+            .customSelect('SELECT id, name FROM tags WHERE deleted_at IS NULL')
+            .get();
+        for (final m in mine) {
+          final wanted = foldTagName(m.read<String>('name'));
+          for (final l in live) {
+            if (!ids.contains(l.read<String>('id')) &&
+                foldTagName(l.read<String>('name')) == wanted) {
+              throw RestoreRefused(
+                table,
+                m.read<String>('id'),
+                reason: RestoreRefusalReason.tagNameTaken,
+              );
+            }
+          }
+        }
+      case 'tasks':
+        final clash = await _db
+            .customSelect(
+              'SELECT t.id AS id FROM tasks t JOIN tasks o '
+              'ON o.task_number = t.task_number AND o.deleted_at IS NULL '
+              'AND o.id <> t.id WHERE t.id IN $marks LIMIT 1',
+              variables: vars,
+            )
+            .getSingleOrNull();
+        if (clash != null) {
+          throw RestoreRefused(
+            table,
+            clash.read<String>('id'),
+            reason: RestoreRefusalReason.taskNumberTaken,
+          );
+        }
+      case 'task_tags':
+        final clash = await _db
+            .customSelect(
+              'SELECT t.id AS id FROM task_tags t JOIN task_tags o '
+              'ON o.task_id = t.task_id AND o.tag_id = t.tag_id '
+              'AND o.deleted_at IS NULL AND o.id <> t.id '
+              'WHERE t.id IN $marks LIMIT 1',
+              variables: vars,
+            )
+            .getSingleOrNull();
+        if (clash != null) {
+          throw RestoreRefused(
+            table,
+            clash.read<String>('id'),
+            reason: RestoreRefusalReason.duplicateMembership,
+          );
+        }
     }
   }
 

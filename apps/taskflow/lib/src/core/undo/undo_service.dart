@@ -38,7 +38,21 @@ typedef UndoAction = Future<void> Function();
 /// Not an error: the service reports [UndoResult.refused] and nothing is
 /// written to the error log.
 class UndoRefused implements Exception {
-  const UndoRefused();
+  const UndoRefused([this.kind = UndoRefusal.changed]);
+
+  final UndoRefusal kind;
+}
+
+/// Why an undo declined, so the toast can say it precisely.
+enum UndoRefusal {
+  /// The data changed since (the generic message).
+  changed,
+
+  /// A tag with the same name exists now.
+  tagNameTaken,
+
+  /// The thing is already back (a second undo): nothing to say.
+  gone,
 }
 
 /// Guards for undo closures.
@@ -107,6 +121,9 @@ enum UndoResult {
 
   /// Nothing to undo: already undone, evicted by the bound, or cleared.
   gone,
+
+  /// Refused because a tag with that name exists now.
+  refusedTagNameTaken,
 }
 
 /// A bounded stack of undo closures.
@@ -187,8 +204,12 @@ class UndoService extends ChangeNotifier {
     try {
       await taken._action();
       return UndoResult.done;
-    } on UndoRefused {
-      return UndoResult.refused;
+    } on UndoRefused catch (r) {
+      return switch (r.kind) {
+        UndoRefusal.changed => UndoResult.refused,
+        UndoRefusal.tagNameTaken => UndoResult.refusedTagNameTaken,
+        UndoRefusal.gone => UndoResult.gone,
+      };
     } catch (error, stack) {
       _onError?.call(error, stack);
       return UndoResult.failed;
@@ -286,6 +307,7 @@ void showUndoResult(
   final message = switch (result) {
     UndoResult.failed => l10n.undoFailed,
     UndoResult.refused => l10n.undoChanged,
+    UndoResult.refusedTagNameTaken => l10n.undoTagNameTaken,
     UndoResult.expired => l10n.undoExpired,
     UndoResult.done => confirmDone ? l10n.undoDone : null,
     UndoResult.gone => null,

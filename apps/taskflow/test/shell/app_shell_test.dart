@@ -7,6 +7,7 @@ import 'package:taskflow/src/app.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
+import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
 import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
 import 'package:taskflow/src/notifications/notification_providers.dart';
@@ -82,8 +83,13 @@ void main() {
       router.go(destinationPath(destination));
       await tester.pumpAndSettle();
 
+      // Projects is a real screen now; the rest are still placeholders keyed
+      // by their destination.
+      final screen = destination == TfDestination.projects
+          ? find.byType(ProjectsScreen)
+          : find.byKey(ValueKey(destination));
       expect(
-        find.byKey(ValueKey(destination)),
+        screen,
         findsOneWidget,
         reason: '${destination.name} should render its screen',
       );

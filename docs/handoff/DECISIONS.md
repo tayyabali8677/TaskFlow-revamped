@@ -380,3 +380,19 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - Failure report: all-or-nothing writes show one reason; partial results (ids that vanished) show "N of M updated" plus a per-task list.
 - Delete Undo revives rows sharing the tombstone time, so earlier separate deletes stay deleted.
 - Selection mode disables the completion checkbox and shows a selection checkbox column.
+
+## P1-T15..T17 (projects, areas, tags)
+
+- **T15-1 Undo of a delete** uses `TombstoneService.restore(table, id)` (new, additive): revives the row and the cascading rows tombstoned by that same delete, matched by the delete's single HLC. A project undo re-checks that its area still exists. Tag delete undo restores its memberships the same way.
+- **T15-2 `UndoToaster`** (`features/projects/undo_toaster.dart`) captures overlay, localisations and undo stack up front, because the menu that started an archive/move/delete is unmounted by the time the write returns.
+- **T15-3** `tf_data` re-exports `Value` (the repositories' update parameter type) because the app may not import drift. `TagRepository.mergePreview` mirrors `merge` without writing. `ViewStateStore.readField/writeField` hold screen-specific strings (collapsed groups). `TfIcons` gained arrowUp/arrowDown/back/expandMore/pause/restore/merge/folderMove/filter.
+- **T15-4** Colour is stored as the palette key; `#rrggbb` imported values are shown but not offered by the picker.
+- **T16-1** Area delete confirm shows "projects moved to No area" and "open tasks kept"; with no projects it says only the area goes.
+- **T17-1** A tag clash is classified as "same name" (case/space only) or "too close to <existing>" for folded variants.
+
+## 2026-11-01 P1 organisation lane: undo of deletes (T15-T17 audit fixes)
+
+- `TombstoneService.restore` takes `expectedHlc` (surfaced as `SubtreeCounts.deleteHlc` from `softDelete`), refuses with `RestoreRefused` when the root changed since, and with `RestoreBlocked` when any parent edge is still deleted (an optional nullable parent, a project's area, is cleared instead with `unlinkDeadParents`).
+- The three screens' undo closures go through `guardedRestore` (undo_toaster.dart): `UndoGuard.ifUnchanged` plus mapping both errors to `UndoRefused`, so the user sees "That item was changed since, so the undo was skipped." and nothing is written.
+- Area-delete Undo re-assigns a moved project only if its hlc still equals the one read just after the delete; a project the user touched meanwhile stays where they put it.
+- Provider disposal is tested with an `onDispose` counter and by replacing the screen under the same `UncontrolledProviderScope`: `ProviderContainer.exists` is not a reliable signal in Riverpod 3, and replacing the scope itself disposes nothing.

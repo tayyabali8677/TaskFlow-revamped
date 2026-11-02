@@ -333,3 +333,19 @@ the list afterwards. The restore itself uses bytes already read into memory.
 | T14 | Set status, shift due by N days, archive; progress dialog above 200 | Not built; the write is one transaction | Brief listed complete, due, priority, project, tags, someday, delete. |
 | T14 | Android contextual app bar replaces the top bar | Contextual bar replaces the page header inside the screen | The shell owns the real top bar. Back exits the mode (`PopScope`). |
 | T09/T14 | Features never touch Drift | `tf_data` additive: `PatchValue` typedef, `bulkDelete`, `bulkDeleteCounts`, `restoreDeleted`, `bulkRestore`, `TombstoneService.restore`, `TaskTagRepository.watchTagsByTask/bulkChangeTag/restoreTags`; `tf_ui` `TfIcons` gained 8 icons | Needed for undoable bulk edits and delete Undo (no restore existed). Tested in `bulk_task_ops_test.dart`. |
+
+## P1-T15..T17
+
+| Task | Plan said | Done instead | Why |
+|---|---|---|---|
+| T15 | Detail tabs (Tasks/About), embeds T09 list | One page: header, quick add, own small task list | T09 is a concurrent lane; milestones/notes/stats have no data |
+| T15 | Drag projects between areas, duplicate, start/due dates in the form | "Move to area" menu only; no duplicate; no dates | Tap alternative first; scope |
+| T15 | Progress percentage | Quiet text counts only | docs/design/README.md "Do not copy from the images" |
+| T16 | `features/projects/areas_screen.dart` | `features/areas/` | Matches the existing folder layout |
+| T17 | "last used" column | Omitted | No data model |
+| all | ARB keys appended at the end | `projectsDetailTitle`, `areasTitle`, `tagsTitle` were moved from the middle of the file into the new blocks | The block-per-prefix convention test fails otherwise |
+
+## 2026-11-01 P1-T15..T17 audit fixes
+
+- TOKENS.md 18.5 gained an additive "Organisation screens" table for the nine new `TfIcons` entries (arrowUp, arrowDown, back, expandMore, pause, restore, merge, folderMove, filter). No name collisions; `pause` shares `pause_circle` with the On hold status deliberately.
+- Reorder has no drag gesture; the keyboard and tap alternative is the Move up/down buttons (menu items on phones), covered by a Tab+Enter test.

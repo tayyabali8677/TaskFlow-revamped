@@ -174,6 +174,29 @@ final class TagRepository {
     });
   }
 
+  /// What [merge] of [sourceId] into [targetId] would do right now, without
+  /// writing: the same numbers [merge] returns. For the merge dialog's preview.
+  Future<TagMergeResult> mergePreview(String sourceId, String targetId) async {
+    final sourceLinks = await (_db.select(_db.taskTags)
+          ..where((m) => m.tagId.equals(sourceId) & m.deletedAt.isNull()))
+        .get();
+    final targetTaskIds = {
+      for (final m in await (_db.select(_db.taskTags)
+            ..where((m) => m.tagId.equals(targetId) & m.deletedAt.isNull()))
+          .get())
+        m.taskId,
+    };
+    final added = {
+      for (final l in sourceLinks)
+        if (!targetTaskIds.contains(l.taskId)) l.taskId,
+    }.length;
+    return TagMergeResult(
+      membershipsAdded: added,
+      membershipsAlreadyPresent: sourceLinks.length - added,
+      membershipsTombstoned: sourceLinks.length,
+    );
+  }
+
   /// Live usage per tag id, for every live tag (tags in use by nothing report
   /// zero). Counts live memberships on live tasks that are neither templates
   /// nor archived (consistent with `ProjectRepository.taskCounts`). Tasks are the

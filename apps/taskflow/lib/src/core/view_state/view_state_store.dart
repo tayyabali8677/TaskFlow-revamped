@@ -97,6 +97,15 @@ class ViewStateStore {
     _write(screen, 'scroll', value?.toStringAsFixed(1));
   }
 
+  /// A screen-specific string field (for example which groups are collapsed).
+  Future<String?> readField(String screen, String field) =>
+      _read(screen, field);
+
+  /// Saves [value] (null clears it) as [field] of [screen]. Same debounce and
+  /// failure behaviour as the typed setters.
+  void writeField(String screen, String field, String? value) =>
+      _write(screen, field, value);
+
   /// Forgets everything saved for [screen].
   void clear(String screen) {
     for (final field in const [

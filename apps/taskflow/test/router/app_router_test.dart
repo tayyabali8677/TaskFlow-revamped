@@ -5,6 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/core/routes/unavailable_route_state.dart';
+import 'package:taskflow/src/features/areas/areas_screen.dart';
+import 'package:taskflow/src/features/projects/projects_screen.dart';
+import 'package:taskflow/src/features/tags/tags_screen.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/router/app_routes.dart';
@@ -12,6 +15,16 @@ import 'package:taskflow/src/shell/app_shell.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../support/pump_app.dart';
+
+/// A widget test that unmounts the app at the end, so Drift's stream-cleanup
+/// timers (the real screens watch the database) are not left pending.
+void _test(String description, Future<void> Function(WidgetTester) body) {
+  testWidgets(description, (tester) async {
+    await body(tester);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 50));
+  });
+}
 
 /// A well-formed id no row has.
 const _ghost = '018f3c1e-0000-7000-8000-000000000001';
@@ -87,36 +100,43 @@ final _unavailable = find.byType(UnavailableRouteState);
 
 void main() {
   group('every P1 route resolves inside the shell', () {
-    final table = <String, (String, TfDestination)>{
-      '/tasks': ('Tasks', TfDestination.tasks),
-      '/inbox': ('Inbox', TfDestination.inbox),
-      '/projects': ('Projects', TfDestination.projects),
-      '/areas': ('areas:', TfDestination.projects),
-      '/areas/a-1': ('areas:a-1', TfDestination.projects),
-      '/tags': ('tags', TfDestination.projects),
-      '/recurrence': ('recurrence', TfDestination.tasks),
+    final table = <String, (Finder Function(), TfDestination)>{
+      '/tasks': (
+        () => find.byKey(const ValueKey(TfDestination.tasks)),
+        TfDestination.tasks
+      ),
+      '/inbox': (
+        () => find.byKey(const ValueKey(TfDestination.inbox)),
+        TfDestination.inbox
+      ),
+      '/projects': (() => find.byType(ProjectsScreen), TfDestination.projects),
+      '/areas': (() => find.byType(AreasScreen), TfDestination.projects),
+      // 'a-1' is not a well-formed id, so the real screen says it is gone.
+      '/areas/a-1': (
+        () => find.byType(UnavailableRouteState),
+        TfDestination.projects
+      ),
+      '/tags': (() => find.byType(TagsScreen), TfDestination.projects),
+      '/recurrence': (
+        () => find.byKey(const ValueKey('recurrence')),
+        TfDestination.tasks
+      ),
     };
 
     for (final entry in table.entries) {
-      testWidgets(entry.key, (tester) async {
+      _test(entry.key, (tester) async {
         final ctx = await _open(tester, at: entry.key);
-        final (marker, destination) = entry.value;
+        final (screen, destination) = entry.value;
 
         expect(_location(ctx.router), entry.key);
         expect(_destination(tester), destination);
         // The sidebar is still there: a deep link does not lose the chrome.
         expect(find.byType(TfNavItem), findsWidgets);
-        if (marker.contains(':') ||
-            marker == 'tags' ||
-            marker == 'recurrence') {
-          expect(find.byKey(ValueKey(marker)), findsOneWidget);
-        } else {
-          expect(find.byKey(ValueKey(destination)), findsOneWidget);
-        }
+        expect(screen(), findsOneWidget);
       });
     }
 
-    testWidgets('/tasks/:id for a real task', (tester) async {
+    _test('/tasks/:id for a real task', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, TaskDetailRoute(ctx.taskId).location);
       expect(_destination(tester), TfDestination.tasks);
@@ -124,20 +144,20 @@ void main() {
       expect(find.byType(TfNavItem), findsWidgets);
     });
 
-    testWidgets('/projects/:id for a real project', (tester) async {
+    _test('/projects/:id for a real project', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, ProjectDetailRoute(ctx.projectId).location);
       expect(_destination(tester), TfDestination.projects);
       expect(_projectDetail(ctx.projectId), findsOneWidget);
     });
 
-    testWidgets('/ redirects to Today', (tester) async {
+    _test('/ redirects to Today', (tester) async {
       final ctx = await _open(tester, at: '/');
       expect(_location(ctx.router), '/today');
     });
 
     for (final path in ['/capture', '/search', '/palette']) {
-      testWidgets(
+      _test(
           '$path is not a route: capture and the command palette are '
           'overlays', (tester) async {
         await _open(tester, at: path);
@@ -145,7 +165,7 @@ void main() {
       });
     }
 
-    testWidgets('an unknown path shows the not-found page', (tester) async {
+    _test('an unknown path shows the not-found page', (tester) async {
       await _open(tester, at: '/tasks/a/b/c');
       expect(find.byType(RouteNotFoundScreen), findsOneWidget);
     });
@@ -159,7 +179,7 @@ void main() {
       '018f3c1e-0000-7000-8000-00000000000g',
       '..%2Fetc',
     ]) {
-      testWidgets('task: malformed "$bad"', (tester) async {
+      _test('task: malformed "$bad"', (tester) async {
         final ctx = await _open(tester);
         await ctx.link(tester, TaskDetailRoute(bad).location);
         expect(_unavailable, findsOneWidget);
@@ -168,14 +188,14 @@ void main() {
       });
     }
 
-    testWidgets('task: well-formed but no such row', (tester) async {
+    _test('task: well-formed but no such row', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, const TaskDetailRoute(_ghost).location);
       expect(_unavailable, findsOneWidget);
       expect(_taskDetail(_ghost), findsNothing);
     });
 
-    testWidgets('task: deleted (tombstoned) after it was open', (tester) async {
+    _test('task: deleted (tombstoned) after it was open', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, TaskDetailRoute(ctx.taskId).location);
       expect(_taskDetail(ctx.taskId), findsOneWidget);
@@ -186,7 +206,7 @@ void main() {
       expect(_taskDetail(ctx.taskId), findsNothing);
     });
 
-    testWidgets('task: an upper-case id still finds its row', (tester) async {
+    _test('task: an upper-case id still finds its row', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(
         tester,
@@ -195,7 +215,7 @@ void main() {
       expect(_taskDetail(ctx.taskId), findsOneWidget);
     });
 
-    testWidgets('task: the button goes to the Tasks list', (tester) async {
+    _test('task: the button goes to the Tasks list', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, const TaskDetailRoute('abc').location);
       await tester.tap(find.text('Go to Tasks'));
@@ -203,7 +223,7 @@ void main() {
       expect(_location(ctx.router), '/tasks');
     });
 
-    testWidgets('project: malformed, unknown and deleted', (tester) async {
+    _test('project: malformed, unknown and deleted', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, const ProjectDetailRoute('abc').location);
       expect(_unavailable, findsOneWidget);
@@ -217,8 +237,7 @@ void main() {
       expect(_unavailable, findsOneWidget);
     });
 
-    testWidgets('project: the button goes to the Projects list',
-        (tester) async {
+    _test('project: the button goes to the Projects list', (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, const ProjectDetailRoute('abc').location);
       await tester.tap(find.text('Go to Projects'));
@@ -228,7 +247,7 @@ void main() {
   });
 
   group('deep links', () {
-    testWidgets(
+    _test(
         '/tasks/:id opens the detail while the shell is on another '
         'tab', (tester) async {
       final ctx = await _open(tester, at: '/inbox');
@@ -241,7 +260,7 @@ void main() {
       expect(_taskDetail(ctx.taskId), findsOneWidget);
     });
 
-    testWidgets('a task detail link opens on Android with the bottom bar',
+    _test('a task detail link opens on Android with the bottom bar',
         (tester) async {
       final ctx = await _open(tester, platform: TfPlatformKind.android);
       await ctx.link(tester, TaskDetailRoute(ctx.taskId).location);
@@ -249,7 +268,7 @@ void main() {
       expect(find.byKey(const ValueKey('bottom-tasks')), findsOneWidget);
     });
 
-    testWidgets('the query of /tasks survives into the state', (tester) async {
+    _test('the query of /tasks survives into the state', (tester) async {
       final ctx = await _open(tester, at: '/tasks?view=someday&tag=t1');
       final state = ctx.router.routerDelegate.currentConfiguration;
       expect(state.uri.queryParameters, {'view': 'someday', 'tag': 't1'});
@@ -257,7 +276,7 @@ void main() {
   });
 
   group('branch state', () {
-    testWidgets('a detail page is kept when the user switches tabs and back',
+    _test('a detail page is kept when the user switches tabs and back',
         (tester) async {
       final ctx = await _open(tester);
       await ctx.link(tester, ProjectDetailRoute(ctx.projectId).location);
@@ -272,7 +291,7 @@ void main() {
       expect(_location(ctx.router), '/projects/${ctx.projectId}');
     });
 
-    testWidgets('Areas and Tags share the Projects branch', (tester) async {
+    _test('Areas and Tags share the Projects branch', (tester) async {
       await _open(tester, at: '/projects');
       await _go(tester, const TagsRoute());
       expect(_destination(tester), TfDestination.projects);
@@ -282,7 +301,7 @@ void main() {
   });
 
   group('back', () {
-    testWidgets('Android: back from a detail returns to its list, then Today',
+    _test('Android: back from a detail returns to its list, then Today',
         (tester) async {
       final ctx = await _open(
         tester,
@@ -301,7 +320,7 @@ void main() {
       expect(_location(ctx.router), '/today');
     });
 
-    testWidgets(
+    _test(
         'Android: back from a deep-linked detail goes to Today, not '
         'out of the app', (tester) async {
       final ctx = await _open(tester, platform: TfPlatformKind.android);
@@ -313,7 +332,7 @@ void main() {
       expect(_location(ctx.router), '/today');
     });
 
-    testWidgets('Android: back from Tags returns to the screen that opened it',
+    _test('Android: back from Tags returns to the screen that opened it',
         (tester) async {
       final ctx = await _open(
         tester,
@@ -321,14 +340,14 @@ void main() {
         platform: TfPlatformKind.android,
       );
       await _push(tester, const TagsRoute());
-      expect(find.byKey(const ValueKey('tags')), findsOneWidget);
+      expect(find.byType(TagsScreen), findsOneWidget);
 
       await _back(tester);
-      expect(find.byKey(const ValueKey('tags')), findsNothing);
+      expect(find.byType(TagsScreen), findsNothing);
       expect(_location(ctx.router), '/projects');
     });
 
-    testWidgets('goBackOr pops what was pushed', (tester) async {
+    _test('goBackOr pops what was pushed', (tester) async {
       final ctx = await _open(tester, at: '/tasks');
       await _push(tester, TaskDetailRoute(ctx.taskId));
       goBackOr(tester.element(find.byType(AppShell)), const InboxRoute());
@@ -337,7 +356,7 @@ void main() {
       expect(_destination(tester), TfDestination.tasks);
     });
 
-    testWidgets(
+    _test(
         'goBackOr falls back when there is nothing to pop (a deep '
         'link to a top-level route)', (tester) async {
       final ctx = await _open(tester, at: '/tags');

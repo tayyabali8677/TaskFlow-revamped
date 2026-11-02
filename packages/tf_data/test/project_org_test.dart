@@ -1,7 +1,6 @@
 /// Tests for project status, counts, grouping, move, and area unassign/reorder.
 library;
 
-import 'package:drift/drift.dart' show Value;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
