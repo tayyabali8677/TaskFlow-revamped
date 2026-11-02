@@ -5817,4 +5817,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planLoadError => 'Your tasks are safe. Try again in a moment.';
+
+  @override
+  String get viewmodeLabel => 'View';
+
+  @override
+  String get viewmodeList => 'List';
+
+  @override
+  String get viewmodeBoard => 'Board';
+
+  @override
+  String get kanbanBoardLabel => 'Task board by status';
+
+  @override
+  String get kanbanMovePrevious => 'Move to previous column';
+
+  @override
+  String get kanbanMoveNext => 'Move to next column';
+
+  @override
+  String get kanbanMoveUp => 'Move up in column';
+
+  @override
+  String get kanbanMoveDown => 'Move down in column';
+
+  @override
+  String get kanbanDropHere => 'Drop here';
+
+  @override
+  String get kanbanEmptyOpen => 'Nothing here yet.';
+
+  @override
+  String get kanbanEmptyClosed => 'Nothing closed lately.';
+
+  @override
+  String kanbanClosedNote(int days) {
+    return 'Done and Cancelled show the last $days days.';
+  }
+
+  @override
+  String kanbanMovedTo(String title, String column) {
+    return '$title moved to $column.';
+  }
+
+  @override
+  String get kanbanMoveStale =>
+      'That task changed somewhere else, so it was not moved. The board shows how it is now.';
+
+  @override
+  String get kanbanMoveFailed =>
+      'The task could not be moved. It stays where it was.';
+
+  @override
+  String kanbanCardLabel(String title, String column) {
+    return '$title, $column';
+  }
+
+  @override
+  String kanbanCardMenu(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get kanbanMoveToColumn => 'Move to column';
+
+  @override
+  String get kanbanAddTask => 'Add task';
+
+  @override
+  String kanbanAddLabel(String column) {
+    return 'New task in $column';
+  }
+
+  @override
+  String get kanbanAddHint => 'Task title';
+
+  @override
+  String get kanbanAddCancel => 'Cancel adding a task';
 }

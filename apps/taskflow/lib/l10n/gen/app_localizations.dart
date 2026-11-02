@@ -9102,6 +9102,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your tasks are safe. Try again in a moment.'**
   String get planLoadError;
+
+  /// Name of the switch that chooses how the Tasks workspace shows its tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewmodeLabel;
+
+  /// No description provided for @viewmodeList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get viewmodeList;
+
+  /// No description provided for @viewmodeBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get viewmodeBoard;
+
+  /// No description provided for @kanbanBoardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task board by status'**
+  String get kanbanBoardLabel;
+
+  /// No description provided for @kanbanMovePrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to previous column'**
+  String get kanbanMovePrevious;
+
+  /// No description provided for @kanbanMoveNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to next column'**
+  String get kanbanMoveNext;
+
+  /// No description provided for @kanbanMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up in column'**
+  String get kanbanMoveUp;
+
+  /// No description provided for @kanbanMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down in column'**
+  String get kanbanMoveDown;
+
+  /// No description provided for @kanbanDropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop here'**
+  String get kanbanDropHere;
+
+  /// No description provided for @kanbanEmptyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get kanbanEmptyOpen;
+
+  /// No description provided for @kanbanEmptyClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing closed lately.'**
+  String get kanbanEmptyClosed;
+
+  /// No description provided for @kanbanClosedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Done and Cancelled show the last {days} days.'**
+  String kanbanClosedNote(int days);
+
+  /// No description provided for @kanbanMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} moved to {column}.'**
+  String kanbanMovedTo(String title, String column);
+
+  /// No description provided for @kanbanMoveStale.
+  ///
+  /// In en, this message translates to:
+  /// **'That task changed somewhere else, so it was not moved. The board shows how it is now.'**
+  String get kanbanMoveStale;
+
+  /// No description provided for @kanbanMoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be moved. It stays where it was.'**
+  String get kanbanMoveFailed;
+
+  /// No description provided for @kanbanCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {column}'**
+  String kanbanCardLabel(String title, String column);
+
+  /// No description provided for @kanbanCardMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String kanbanCardMenu(String title);
+
+  /// No description provided for @kanbanMoveToColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to column'**
+  String get kanbanMoveToColumn;
+
+  /// No description provided for @kanbanAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get kanbanAddTask;
+
+  /// No description provided for @kanbanAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New task in {column}'**
+  String kanbanAddLabel(String column);
+
+  /// No description provided for @kanbanAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get kanbanAddHint;
+
+  /// No description provided for @kanbanAddCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel adding a task'**
+  String get kanbanAddCancel;
 }
 
 class _AppLocalizationsDelegate
