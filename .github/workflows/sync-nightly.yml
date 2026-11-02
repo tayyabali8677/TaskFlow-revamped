@@ -1,0 +1,33 @@
+name: Sync nightly
+
+# The tf_sync convergence suites at scale. The default `dart test` (job `sync`
+# in ci.yml) runs a few hundred seeds in about 25 s; this runs thousands.
+# A failure prints the seed and a shrunk script: replay it locally with
+#   SIM_SEED=<seed> dart test test/sim
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'Seeds per suite (SIM_RUNS)'
+        default: '5000'
+
+jobs:
+  sync-nightly:
+    name: tf_sync convergence at scale
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Resolve dependencies
+        working-directory: packages/tf_sync
+        run: dart pub get
+      - name: Convergence suites
+        working-directory: packages/tf_sync
+        env:
+          SIM_RUNS: ${{ inputs.runs || '5000' }}
+        run: dart test test/sim test/sim_smoke_test.dart
