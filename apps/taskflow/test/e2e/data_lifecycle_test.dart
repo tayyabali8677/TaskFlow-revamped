@@ -436,8 +436,13 @@ void main() {
       await app.start();
       // After a restart the clock is seeded from the stored max (future row
       // included), so remove it physically to get a clock that is behind.
-      await (await app.db)
-          .customStatement('DELETE FROM tasks WHERE id = ?', [row.id]);
+      final rawDb = await app.db;
+      await rawDb.withPhysicalDeleteAllowed(
+        () => rawDb.withCaptureSuspended(
+          () =>
+              rawDb.customStatement('DELETE FROM tasks WHERE id = ?', [row.id]),
+        ),
+      );
       await app.stop();
       await app.start();
       final behind = await app.sync;
