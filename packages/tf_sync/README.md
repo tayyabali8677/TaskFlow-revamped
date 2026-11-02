@@ -38,5 +38,15 @@ linearly with `SIM_RUNS`; leave it unset on a laptop.
 ## Transports
 
 - `InMemoryMailbox`: simulator and engine tests.
-- `FolderMailbox`: a directory (Syncthing, OneDrive, USB, SMB) as the mailbox.
+- `FolderMailbox` (`package:tf_sync/folder_mailbox.dart`): a directory
+  (Syncthing, OneDrive, USB, SMB) as the mailbox.
+- `HttpMailboxServer` / `HttpMailbox` (`package:tf_sync/http_mailbox.dart`): LAN
+  hub. One device serves its store; others connect as clients. Requests carry
+  an HMAC under the pairing key, bodies are AES-GCM sealed, replays refused.
+- `LanDiscovery` (`package:tf_sync/lan_discovery.dart`): UDP beacons on 47600,
+  recognised only from devices holding the same pairing code; manual
+  `ip:port` via `ManualPeer`.
+- Pairing (`PairingSecret`): 128-bit secret, typed as 26 base32 characters;
+  HKDF-SHA256 gives the AES key and the auth key. Cipher: `AesGcmCipher`
+  (pointycastle 3.9.1, pinned).
 - Every mailbox must pass `test/transport/mailbox_contract.dart`.
