@@ -73,3 +73,14 @@ export 'src/repository/reminder_registration_store.dart';
 export 'src/repository/reminder_repository.dart';
 export 'src/util/coalesce.dart';
 export 'src/repository/task_save_coordinator.dart';
+
+// Finance (schema v8, P6).
+export 'src/repository/finance/account_repository.dart';
+export 'src/repository/finance/finance_category_repository.dart';
+export 'src/repository/finance/finance_ids.dart';
+export 'src/repository/finance/ledger_read_model.dart';
+export 'src/repository/finance/ledger_rows.dart'
+    show deadRows, effectiveSuperseders;
+export 'src/repository/finance/ledger_rule.dart';
+export 'src/repository/finance/transaction_repository.dart';
+export 'src/repository/finance/transfer_repository.dart';
