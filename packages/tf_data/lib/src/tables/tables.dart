@@ -1,4 +1,4 @@
-/// The schema (currently v4; see `TaskFlowDatabase.schemaVersion`).
+/// The schema (currently v5; see `TaskFlowDatabase.schemaVersion`).
 ///
 /// Every table here is assigned a [SyncClass] in `table_registry.dart`, and a
 /// test fails the build if one is not. Every parent-child edge is declared
@@ -279,6 +279,21 @@ class Tasks extends Table with SyncColumns {
 
   /// See [Areas.legacyJson].
   TextColumn get legacyJson => text().nullable()();
+
+  // ── Schema v5 (P3) ──────────────────────────────────────────────────────
+
+  /// When the task's time block starts, as minutes after local midnight on
+  /// [scheduledDate]. Floating local time (like [dueTimeMinute]): "09:00
+  /// wherever the device is", never an instant. 0..1439.
+  ///
+  /// A time block is `scheduled_date` + this + [estimateMinutes] (the length;
+  /// the layout defaults a missing one). A task with a date but no start is
+  /// all-day / unscheduled for the day. There is no separate blocks table: a
+  /// block is a view of the task, so moving it is one Class 1 field edit that
+  /// merges against a concurrent title edit.
+  IntColumn get scheduledStartMinute => integer().nullable().customConstraint(
+      'NULL CHECK (scheduled_start_minute IS NULL OR '
+      '(scheduled_start_minute >= 0 AND scheduled_start_minute <= 1439))')();
 }
 
 @DataClassName('SubtaskRow')
@@ -499,6 +514,121 @@ class ReminderRegistrations extends Table {
   TextColumn get error => text().nullable()();
 
   IntColumn get registeredAt => integer()();
+}
+
+// ─── Time (schema v5) ─────────────────────────────────────────────────────
+
+/// One finished focus phase (work, short break or long break). Class 2
+/// append-only: a fact, merged by union.
+///
+/// **`task_id` has no foreign key and no dependency edge, on purpose.** A
+/// completed or deleted task must neither block its history nor erase it
+/// (03 section 4.3: the placeholder rule); [taskTitleSnapshot] is what the
+/// history shows once the task is gone.
+///
+/// Identity: `uuidv5(focus_sessions namespace, deviceId|<FocusRecord.id>)`.
+/// The record id is `startedAt|taskId|kind`, so replaying a restart's restore
+/// any number of times yields the same row, and two devices never share an id
+/// for different sessions. Not a registry `naturalKey`: the key includes the
+/// device, which is not a column of the table's own data.
+@DataClassName('FocusSessionRow')
+class FocusSessions extends Table with SyncColumns {
+  /// The task worked on, if any. Not a reference the database checks.
+  TextColumn get taskId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
+
+  /// The task's title when the phase ended.
+  TextColumn get taskTitleSnapshot => text().nullable()();
+
+  /// `work`, `short_break` or `long_break`. Validated by the repository.
+  TextColumn get kind => text()();
+
+  /// Wall-clock millis the phase started and ended. Display and ordering of
+  /// the history only; never a sync ordering key.
+  IntColumn get startedAt => integer()();
+  IntColumn get endedAt => integer()();
+
+  IntColumn get plannedSeconds => integer()();
+  IntColumn get actualSeconds => integer()();
+
+  /// True only when the phase ran to its end.
+  BoolColumn get completed => boolean()();
+
+  /// The date the phase STARTED on (D11): a session spanning midnight counts
+  /// for the day it began.
+  TextColumn get localDate => text().map(const LocalDateConverter())();
+
+  /// Which ambient sound was playing, if any (P7).
+  TextColumn get soundUsed => text().nullable()();
+
+  @override
+  List<String> get customConstraints => [
+        'CHECK (planned_seconds >= 0 AND actual_seconds >= 0 '
+            'AND ended_at >= started_at)',
+      ];
+}
+
+/// One band of the daily energy profile. Class 1: edited per field.
+///
+/// Overlap is the repository's rule (`replaceProfile` refuses it); after a
+/// merge of two devices' edits it can still appear, and readers repair it
+/// with `EnergyProfile.normalise`.
+@DataClassName('EnergyZoneRow')
+class EnergyZones extends Table with SyncColumns {
+  /// Minutes after local midnight; `start_minute < end_minute <= 1440`.
+  IntColumn get startMinute => integer()();
+  IntColumn get endMinute => integer()();
+
+  /// `peak`, `good` or `low`.
+  TextColumn get level => text()();
+
+  IntColumn get position => integer().withDefault(const Constant(0))();
+
+  @override
+  List<String> get customConstraints => [
+        'CHECK (start_minute >= 0 AND end_minute <= 1440 '
+            'AND start_minute < end_minute)',
+      ];
+}
+
+/// The focus timer as this install left it (03 section 7.2: a timer must
+/// survive process death). LOCAL-ONLY singleton: another device's running
+/// timer means nothing here, and a restore must not resurrect one.
+///
+/// Mirrors `FocusTimer.toJson`. No foreign keys: `task_id` is a hint.
+@DataClassName('FocusTimerStateRow')
+class FocusTimerStates extends Table {
+  @override
+  String get tableName => 'focus_timer_state';
+
+  TextColumn get id => text()
+      .customConstraint("NOT NULL COLLATE BINARY CHECK (id = 'singleton')")();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  /// `idle`, `running`, `paused` or `overrun`.
+  TextColumn get status => text()();
+
+  /// `work`, `short_break` or `long_break`.
+  TextColumn get phase => text()();
+
+  TextColumn get taskId => text().nullable()();
+  TextColumn get taskTitle => text().nullable()();
+
+  IntColumn get phaseStartedAt => integer()();
+
+  /// Absolute end of the running phase; remaining time is always derived from
+  /// this, never from accumulated ticks.
+  IntColumn get phaseEndsAt => integer()();
+  IntColumn get phasePlannedMs => integer()();
+  IntColumn get pausedRemainingMs => integer()();
+  IntColumn get cycleIndex => integer()();
+  IntColumn get lastSeenAt => integer()();
+
+  /// `FocusSettings.toJson`, so a settings change cannot rewrite a session in
+  /// flight.
+  TextColumn get settingsJson => text()();
 }
 
 // ─── Finance ──────────────────────────────────────────────────────────────

@@ -61,11 +61,28 @@ final class SyncTriggerInstaller {
   /// column lists.
   Future<List<String>> buildStatements() async {
     final out = <String>[];
-    for (final spec in syncEnabledTables) {
-      final cols = await _db.trackedColumns(spec.name);
-      out.addAll(_forTable(spec.name, cols));
+    for (final name in await _presentTables()) {
+      final cols = await _db.trackedColumns(name);
+      out.addAll(_forTable(name, cols));
     }
     return out;
+  }
+
+  /// The enabled tables that exist in the database right now.
+  ///
+  /// A table enabled by a later schema version does not exist while an
+  /// earlier step is being validated (`migrateAndValidate(db, 4)`) or while
+  /// the upgrade is still running; it gets its triggers on the open after it
+  /// is created.
+  Future<List<String>> _presentTables() async {
+    final rows = await _db
+        .customSelect("SELECT name FROM sqlite_master WHERE type = 'table'")
+        .get();
+    final present = {for (final r in rows) r.read<String>('name')};
+    return [
+      for (final spec in syncEnabledTables)
+        if (present.contains(spec.name)) spec.name,
+    ];
   }
 
   List<String> _forTable(String t, List<String> cols) {
@@ -158,9 +175,10 @@ final class SyncTriggerInstaller {
         )
         .getSingleOrNull();
     final installed = await installedNames();
+    final expected = expectedNames(await _presentTables());
     if (stored?.read<String>('value') == hash &&
-        installed.length == expectedNames().length &&
-        installed.containsAll(expectedNames())) {
+        installed.length == expected.length &&
+        installed.containsAll(expected)) {
       return false;
     }
     await _db.transaction(() async {

@@ -65,8 +65,17 @@ extension SyncCaptureOps on TaskFlowDatabase {
   Future<void> rebuildSyncCapture() async {
     await customStatement('DELETE FROM sync_field_clock');
     await customStatement('DELETE FROM sync_outbox');
+    final present = {
+      for (final r in await customSelect(
+        "SELECT name FROM sqlite_master WHERE type = 'table'",
+      ).get())
+        r.read<String>('name'),
+    };
     for (final spec in syncEnabledTables) {
       final t = spec.name;
+      // A table enabled by a later schema version does not exist yet when the
+      // v3 -> v4 step runs on its way to a newer version.
+      if (!present.contains(t)) continue;
       for (final c in await trackedColumns(t)) {
         await customStatement(
           'INSERT INTO sync_field_clock '

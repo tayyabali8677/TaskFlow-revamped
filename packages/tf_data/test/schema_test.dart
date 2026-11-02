@@ -444,8 +444,8 @@ void main() {
   });
 
   group('schema v4 (P2 sync bookkeeping)', () {
-    test('schemaVersion is 4', () {
-      expect(db.schemaVersion, 4);
+    test('schemaVersion is at least 4', () {
+      expect(db.schemaVersion, greaterThanOrEqualTo(4));
     });
 
     test('the seven sync tables are local-only, unreferenced and uncascaded',
@@ -550,6 +550,165 @@ void main() {
           reason: '$table.$column',
         );
       }
+    });
+  });
+
+  group('schema v5 (P3 time)', () {
+    test('schemaVersion is 5', () {
+      expect(db.schemaVersion, 5);
+    });
+
+    test('registry: classes and sync flags of the three new tables', () {
+      final sessions = specFor('focus_sessions');
+      expect(sessions.syncClass, SyncClass.appendOnly);
+      expect(sessions.syncEnabled, isTrue);
+      expect(sessions.immutableColumns, isNotEmpty);
+      expect(sessions.immutableColumns, isNot(contains('deleted_at')));
+      expect(sessions.naturalKey, isNull, reason: 'id is a hash incl. device');
+
+      final zones = specFor('energy_zones');
+      expect(zones.syncClass, SyncClass.fieldLevelLww);
+      expect(zones.syncEnabled, isTrue);
+
+      final timer = specFor('focus_timer_state');
+      expect(timer.syncClass, SyncClass.localOnly);
+      expect(timer.syncEnabled, isFalse);
+    });
+
+    test('focus_sessions keeps history: no foreign key, no edge', () async {
+      expect(await _foreignKeys(db, 'focus_sessions'), isEmpty,
+          reason: 'a deleted task must neither block nor erase history');
+      expect(
+        dependencyGraph.where(
+            (e) => e.child == 'focus_sessions' || e.parent == 'focus_sessions'),
+        isEmpty,
+      );
+      expect(tombstoneOrderFrom('tasks'), isNot(contains('focus_sessions')));
+    });
+
+    test('energy_zones is standalone', () async {
+      expect(await _foreignKeys(db, 'energy_zones'), isEmpty);
+      expect(
+        dependencyGraph.where(
+            (e) => e.child == 'energy_zones' || e.parent == 'energy_zones'),
+        isEmpty,
+      );
+    });
+
+    test('focus_timer_state is local-only, unreferenced, a singleton',
+        () async {
+      expect(await _foreignKeys(db, 'focus_timer_state'), isEmpty);
+      final columns = await _columnNames(db, 'focus_timer_state');
+      expect(
+          columns,
+          containsAll(<String>[
+            'id',
+            'status',
+            'phase',
+            'task_id',
+            'phase_started_at',
+            'phase_ends_at',
+            'phase_planned_ms',
+            'paused_remaining_ms',
+            'cycle_index',
+            'last_seen_at',
+            'settings_json',
+          ]));
+      await db.customStatement(
+        "INSERT INTO focus_timer_state (id, status, phase, phase_started_at, "
+        "phase_ends_at, phase_planned_ms, paused_remaining_ms, cycle_index, "
+        "last_seen_at, settings_json) "
+        "VALUES ('singleton', 'idle', 'work', 0, 0, 0, 0, 0, 0, '{}')",
+      );
+      await expectLater(
+        db.customStatement(
+          "INSERT INTO focus_timer_state (id, status, phase, phase_started_at, "
+          "phase_ends_at, phase_planned_ms, paused_remaining_ms, cycle_index, "
+          "last_seen_at, settings_json) "
+          "VALUES ('second', 'idle', 'work', 0, 0, 0, 0, 0, 0, '{}')",
+        ),
+        throwsA(isA<SqliteException>()),
+      );
+    });
+
+    test('tasks.scheduled_start_minute is nullable and limited to 0..1439',
+        () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      Future<String> withMinute(int? m) => fixture.insert('tasks', {
+            'task_number': 'S-${m ?? 'null'}',
+            'title': 't',
+            'status': TaskStatus.values.first.dbValue,
+            'priority': Priority.values.first.dbValue,
+            'scheduled_start_minute': m,
+          });
+      await withMinute(0);
+      await withMinute(1439);
+      await withMinute(null);
+      for (final bad in [-1, 1440]) {
+        await expectLater(withMinute(bad), throwsA(isA<SqliteException>()));
+      }
+    });
+
+    test('energy_zones refuses an impossible range', () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      Future<String> zone(int s, int e) => fixture.insert('energy_zones', {
+            'start_minute': s,
+            'end_minute': e,
+            'level': 'peak',
+            'position': 0,
+          });
+      await zone(0, 1440);
+      for (final (s, e) in [(-1, 10), (10, 10), (20, 10), (0, 1441)]) {
+        await expectLater(zone(s, e), throwsA(isA<SqliteException>()),
+            reason: '$s-$e');
+      }
+    });
+
+    test(
+        'focus_sessions refuses negative durations and an end before the start',
+        () async {
+      final fixture = Fixture(db);
+      await fixture.installDevice();
+      Future<String> session(
+              {int planned = 60, int actual = 60, int end = 2}) =>
+          fixture.insert('focus_sessions', {
+            'kind': 'work',
+            'started_at': 1,
+            'ended_at': end,
+            'planned_seconds': planned,
+            'actual_seconds': actual,
+            'completed': 1,
+            'local_date': '2026-11-02',
+          });
+      await session();
+      await expectLater(session(planned: -1), throwsA(isA<SqliteException>()));
+      await expectLater(session(actual: -1), throwsA(isA<SqliteException>()));
+      await expectLater(session(end: 0), throwsA(isA<SqliteException>()));
+    });
+
+    test('list indexes exist on the new tables and are partial on live rows',
+        () async {
+      for (final name in [
+        'idx_focus_sessions_local_date',
+        'idx_focus_sessions_task_id',
+        'idx_tasks_scheduled_date',
+      ]) {
+        final row = await db.customSelect(
+          "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?",
+          variables: [Variable<String>(name)],
+        ).getSingleOrNull();
+        expect(row, isNotNull, reason: name);
+        expect(row!.read<String>('sql'), contains('deleted_at IS NULL'),
+            reason: name);
+      }
+    });
+
+    test('a focus session survives a hard task purge order (no edge)', () {
+      final order = purgeOrder();
+      expect(order, contains('focus_sessions'));
+      expect(order, contains('energy_zones'));
     });
   });
 

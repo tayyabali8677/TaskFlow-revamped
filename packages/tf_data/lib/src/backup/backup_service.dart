@@ -139,6 +139,17 @@ final Map<int, BackupTableMigration> backupMigrations = {
       if (to != null) r['target_id'] = to;
     }
   },
+  // v4 -> v5 (P3): `tasks.scheduled_start_minute` is null, as the SQL
+  // migration leaves it, and the focus session and energy zone tables are
+  // empty (`focus_timer_state` is local and never in a backup). Keep in step
+  // with `TaskFlowDatabase._migrateV4ToV5`.
+  4: (tables) {
+    for (final row in tables['tasks'] ?? const <Map<String, Object?>>[]) {
+      row.putIfAbsent('scheduled_start_minute', () => null);
+    }
+    tables.putIfAbsent('focus_sessions', () => []);
+    tables.putIfAbsent('energy_zones', () => []);
+  },
 };
 
 /// Upper bound on the decompressed size, so a hostile or damaged file cannot

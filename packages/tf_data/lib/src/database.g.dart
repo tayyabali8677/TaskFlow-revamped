@@ -2184,6 +2184,15 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
   late final GeneratedColumn<String> legacyJson = GeneratedColumn<String>(
       'legacy_json', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _scheduledStartMinuteMeta =
+      const VerificationMeta('scheduledStartMinute');
+  @override
+  late final GeneratedColumn<int> scheduledStartMinute = GeneratedColumn<int>(
+      'scheduled_start_minute', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints:
+          'NULL CHECK (scheduled_start_minute IS NULL OR (scheduled_start_minute >= 0 AND scheduled_start_minute <= 1439))');
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -2209,7 +2218,8 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
         isArchived,
         isTemplate,
         category,
-        legacyJson
+        legacyJson,
+        scheduledStartMinute
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2324,6 +2334,12 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
           legacyJson.isAcceptableOrUnknown(
               data['legacy_json']!, _legacyJsonMeta));
     }
+    if (data.containsKey('scheduled_start_minute')) {
+      context.handle(
+          _scheduledStartMinuteMeta,
+          scheduledStartMinute.isAcceptableOrUnknown(
+              data['scheduled_start_minute']!, _scheduledStartMinuteMeta));
+    }
     return context;
   }
 
@@ -2385,6 +2401,8 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
           .read(DriftSqlType.string, data['${effectivePrefix}category']),
       legacyJson: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}legacy_json']),
+      scheduledStartMinute: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}scheduled_start_minute']),
     );
   }
 
@@ -2503,6 +2521,17 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
 
   /// See [Areas.legacyJson].
   final String? legacyJson;
+
+  /// When the task's time block starts, as minutes after local midnight on
+  /// [scheduledDate]. Floating local time (like [dueTimeMinute]): "09:00
+  /// wherever the device is", never an instant. 0..1439.
+  ///
+  /// A time block is `scheduled_date` + this + [estimateMinutes] (the length;
+  /// the layout defaults a missing one). A task with a date but no start is
+  /// all-day / unscheduled for the day. There is no separate blocks table: a
+  /// block is a view of the task, so moving it is one Class 1 field edit that
+  /// merges against a concurrent title edit.
+  final int? scheduledStartMinute;
   const TaskRow(
       {required this.id,
       required this.hlc,
@@ -2527,7 +2556,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       required this.isArchived,
       required this.isTemplate,
       this.category,
-      this.legacyJson});
+      this.legacyJson,
+      this.scheduledStartMinute});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2586,6 +2616,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     if (!nullToAbsent || legacyJson != null) {
       map['legacy_json'] = Variable<String>(legacyJson);
     }
+    if (!nullToAbsent || scheduledStartMinute != null) {
+      map['scheduled_start_minute'] = Variable<int>(scheduledStartMinute);
+    }
     return map;
   }
 
@@ -2636,6 +2669,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       legacyJson: legacyJson == null && nullToAbsent
           ? const Value.absent()
           : Value(legacyJson),
+      scheduledStartMinute: scheduledStartMinute == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduledStartMinute),
     );
   }
 
@@ -2667,6 +2703,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       isTemplate: serializer.fromJson<bool>(json['isTemplate']),
       category: serializer.fromJson<String?>(json['category']),
       legacyJson: serializer.fromJson<String?>(json['legacyJson']),
+      scheduledStartMinute:
+          serializer.fromJson<int?>(json['scheduledStartMinute']),
     );
   }
   @override
@@ -2697,6 +2735,7 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       'isTemplate': serializer.toJson<bool>(isTemplate),
       'category': serializer.toJson<String?>(category),
       'legacyJson': serializer.toJson<String?>(legacyJson),
+      'scheduledStartMinute': serializer.toJson<int?>(scheduledStartMinute),
     };
   }
 
@@ -2724,7 +2763,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           bool? isArchived,
           bool? isTemplate,
           Value<String?> category = const Value.absent(),
-          Value<String?> legacyJson = const Value.absent()}) =>
+          Value<String?> legacyJson = const Value.absent(),
+          Value<int?> scheduledStartMinute = const Value.absent()}) =>
       TaskRow(
         id: id ?? this.id,
         hlc: hlc ?? this.hlc,
@@ -2754,6 +2794,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
         isTemplate: isTemplate ?? this.isTemplate,
         category: category.present ? category.value : this.category,
         legacyJson: legacyJson.present ? legacyJson.value : this.legacyJson,
+        scheduledStartMinute: scheduledStartMinute.present
+            ? scheduledStartMinute.value
+            : this.scheduledStartMinute,
       );
   TaskRow copyWithCompanion(TasksCompanion data) {
     return TaskRow(
@@ -2794,6 +2837,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       category: data.category.present ? data.category.value : this.category,
       legacyJson:
           data.legacyJson.present ? data.legacyJson.value : this.legacyJson,
+      scheduledStartMinute: data.scheduledStartMinute.present
+          ? data.scheduledStartMinute.value
+          : this.scheduledStartMinute,
     );
   }
 
@@ -2823,7 +2869,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ..write('isArchived: $isArchived, ')
           ..write('isTemplate: $isTemplate, ')
           ..write('category: $category, ')
-          ..write('legacyJson: $legacyJson')
+          ..write('legacyJson: $legacyJson, ')
+          ..write('scheduledStartMinute: $scheduledStartMinute')
           ..write(')'))
         .toString();
   }
@@ -2853,7 +2900,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
         isArchived,
         isTemplate,
         category,
-        legacyJson
+        legacyJson,
+        scheduledStartMinute
       ]);
   @override
   bool operator ==(Object other) =>
@@ -2882,7 +2930,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           other.isArchived == this.isArchived &&
           other.isTemplate == this.isTemplate &&
           other.category == this.category &&
-          other.legacyJson == this.legacyJson);
+          other.legacyJson == this.legacyJson &&
+          other.scheduledStartMinute == this.scheduledStartMinute);
 }
 
 class TasksCompanion extends UpdateCompanion<TaskRow> {
@@ -2910,6 +2959,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
   final Value<bool> isTemplate;
   final Value<String?> category;
   final Value<String?> legacyJson;
+  final Value<int?> scheduledStartMinute;
   final Value<int> rowid;
   const TasksCompanion({
     this.id = const Value.absent(),
@@ -2936,6 +2986,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     this.isTemplate = const Value.absent(),
     this.category = const Value.absent(),
     this.legacyJson = const Value.absent(),
+    this.scheduledStartMinute = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TasksCompanion.insert({
@@ -2963,6 +3014,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     this.isTemplate = const Value.absent(),
     this.category = const Value.absent(),
     this.legacyJson = const Value.absent(),
+    this.scheduledStartMinute = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         hlc = Value(hlc),
@@ -2997,6 +3049,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     Expression<bool>? isTemplate,
     Expression<String>? category,
     Expression<String>? legacyJson,
+    Expression<int>? scheduledStartMinute,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3024,6 +3077,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       if (isTemplate != null) 'is_template': isTemplate,
       if (category != null) 'category': category,
       if (legacyJson != null) 'legacy_json': legacyJson,
+      if (scheduledStartMinute != null)
+        'scheduled_start_minute': scheduledStartMinute,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3053,6 +3108,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       Value<bool>? isTemplate,
       Value<String?>? category,
       Value<String?>? legacyJson,
+      Value<int?>? scheduledStartMinute,
       Value<int>? rowid}) {
     return TasksCompanion(
       id: id ?? this.id,
@@ -3079,6 +3135,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
       isTemplate: isTemplate ?? this.isTemplate,
       category: category ?? this.category,
       legacyJson: legacyJson ?? this.legacyJson,
+      scheduledStartMinute: scheduledStartMinute ?? this.scheduledStartMinute,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3163,6 +3220,9 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     if (legacyJson.present) {
       map['legacy_json'] = Variable<String>(legacyJson.value);
     }
+    if (scheduledStartMinute.present) {
+      map['scheduled_start_minute'] = Variable<int>(scheduledStartMinute.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3196,6 +3256,7 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
           ..write('isTemplate: $isTemplate, ')
           ..write('category: $category, ')
           ..write('legacyJson: $legacyJson, ')
+          ..write('scheduledStartMinute: $scheduledStartMinute, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -14708,6 +14769,1938 @@ class SyncParkedRowsCompanion extends UpdateCompanion<SyncParkedRow> {
   }
 }
 
+class $FocusSessionsTable extends FocusSessions
+    with TableInfo<$FocusSessionsTable, FocusSessionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FocusSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+      'task_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      $customConstraints: 'NULL COLLATE BINARY');
+  static const VerificationMeta _taskTitleSnapshotMeta =
+      const VerificationMeta('taskTitleSnapshot');
+  @override
+  late final GeneratedColumn<String> taskTitleSnapshot =
+      GeneratedColumn<String>('task_title_snapshot', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+      'kind', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _startedAtMeta =
+      const VerificationMeta('startedAt');
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+      'started_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _endedAtMeta =
+      const VerificationMeta('endedAt');
+  @override
+  late final GeneratedColumn<int> endedAt = GeneratedColumn<int>(
+      'ended_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _plannedSecondsMeta =
+      const VerificationMeta('plannedSeconds');
+  @override
+  late final GeneratedColumn<int> plannedSeconds = GeneratedColumn<int>(
+      'planned_seconds', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _actualSecondsMeta =
+      const VerificationMeta('actualSeconds');
+  @override
+  late final GeneratedColumn<int> actualSeconds = GeneratedColumn<int>(
+      'actual_seconds', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _completedMeta =
+      const VerificationMeta('completed');
+  @override
+  late final GeneratedColumn<bool> completed = GeneratedColumn<bool>(
+      'completed', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("completed" IN (0, 1))'));
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> localDate =
+      GeneratedColumn<String>('local_date', aliasedName, false,
+              type: DriftSqlType.string, requiredDuringInsert: true)
+          .withConverter<LocalDate>($FocusSessionsTable.$converterlocalDate);
+  static const VerificationMeta _soundUsedMeta =
+      const VerificationMeta('soundUsed');
+  @override
+  late final GeneratedColumn<String> soundUsed = GeneratedColumn<String>(
+      'sound_used', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        taskId,
+        taskTitleSnapshot,
+        kind,
+        startedAt,
+        endedAt,
+        plannedSeconds,
+        actualSeconds,
+        completed,
+        localDate,
+        soundUsed
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'focus_sessions';
+  @override
+  VerificationContext validateIntegrity(Insertable<FocusSessionRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(_taskIdMeta,
+          taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta));
+    }
+    if (data.containsKey('task_title_snapshot')) {
+      context.handle(
+          _taskTitleSnapshotMeta,
+          taskTitleSnapshot.isAcceptableOrUnknown(
+              data['task_title_snapshot']!, _taskTitleSnapshotMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+          _kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(_startedAtMeta,
+          startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta));
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('ended_at')) {
+      context.handle(_endedAtMeta,
+          endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta));
+    } else if (isInserting) {
+      context.missing(_endedAtMeta);
+    }
+    if (data.containsKey('planned_seconds')) {
+      context.handle(
+          _plannedSecondsMeta,
+          plannedSeconds.isAcceptableOrUnknown(
+              data['planned_seconds']!, _plannedSecondsMeta));
+    } else if (isInserting) {
+      context.missing(_plannedSecondsMeta);
+    }
+    if (data.containsKey('actual_seconds')) {
+      context.handle(
+          _actualSecondsMeta,
+          actualSeconds.isAcceptableOrUnknown(
+              data['actual_seconds']!, _actualSecondsMeta));
+    } else if (isInserting) {
+      context.missing(_actualSecondsMeta);
+    }
+    if (data.containsKey('completed')) {
+      context.handle(_completedMeta,
+          completed.isAcceptableOrUnknown(data['completed']!, _completedMeta));
+    } else if (isInserting) {
+      context.missing(_completedMeta);
+    }
+    if (data.containsKey('sound_used')) {
+      context.handle(_soundUsedMeta,
+          soundUsed.isAcceptableOrUnknown(data['sound_used']!, _soundUsedMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FocusSessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FocusSessionRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      taskId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_id']),
+      taskTitleSnapshot: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}task_title_snapshot']),
+      kind: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      startedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}started_at'])!,
+      endedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}ended_at'])!,
+      plannedSeconds: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}planned_seconds'])!,
+      actualSeconds: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}actual_seconds'])!,
+      completed: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}completed'])!,
+      localDate: $FocusSessionsTable.$converterlocalDate.fromSql(
+          attachedDatabase.typeMapping.read(
+              DriftSqlType.string, data['${effectivePrefix}local_date'])!),
+      soundUsed: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}sound_used']),
+    );
+  }
+
+  @override
+  $FocusSessionsTable createAlias(String alias) {
+    return $FocusSessionsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterlocalDate =
+      const LocalDateConverter();
+}
+
+class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+
+  /// The task worked on, if any. Not a reference the database checks.
+  final String? taskId;
+
+  /// The task's title when the phase ended.
+  final String? taskTitleSnapshot;
+
+  /// `work`, `short_break` or `long_break`. Validated by the repository.
+  final String kind;
+
+  /// Wall-clock millis the phase started and ended. Display and ordering of
+  /// the history only; never a sync ordering key.
+  final int startedAt;
+  final int endedAt;
+  final int plannedSeconds;
+  final int actualSeconds;
+
+  /// True only when the phase ran to its end.
+  final bool completed;
+
+  /// The date the phase STARTED on (D11): a session spanning midnight counts
+  /// for the day it began.
+  final LocalDate localDate;
+
+  /// Which ambient sound was playing, if any (P7).
+  final String? soundUsed;
+  const FocusSessionRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      this.taskId,
+      this.taskTitleSnapshot,
+      required this.kind,
+      required this.startedAt,
+      required this.endedAt,
+      required this.plannedSeconds,
+      required this.actualSeconds,
+      required this.completed,
+      required this.localDate,
+      this.soundUsed});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    if (!nullToAbsent || taskId != null) {
+      map['task_id'] = Variable<String>(taskId);
+    }
+    if (!nullToAbsent || taskTitleSnapshot != null) {
+      map['task_title_snapshot'] = Variable<String>(taskTitleSnapshot);
+    }
+    map['kind'] = Variable<String>(kind);
+    map['started_at'] = Variable<int>(startedAt);
+    map['ended_at'] = Variable<int>(endedAt);
+    map['planned_seconds'] = Variable<int>(plannedSeconds);
+    map['actual_seconds'] = Variable<int>(actualSeconds);
+    map['completed'] = Variable<bool>(completed);
+    {
+      map['local_date'] = Variable<String>(
+          $FocusSessionsTable.$converterlocalDate.toSql(localDate));
+    }
+    if (!nullToAbsent || soundUsed != null) {
+      map['sound_used'] = Variable<String>(soundUsed);
+    }
+    return map;
+  }
+
+  FocusSessionsCompanion toCompanion(bool nullToAbsent) {
+    return FocusSessionsCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      taskId:
+          taskId == null && nullToAbsent ? const Value.absent() : Value(taskId),
+      taskTitleSnapshot: taskTitleSnapshot == null && nullToAbsent
+          ? const Value.absent()
+          : Value(taskTitleSnapshot),
+      kind: Value(kind),
+      startedAt: Value(startedAt),
+      endedAt: Value(endedAt),
+      plannedSeconds: Value(plannedSeconds),
+      actualSeconds: Value(actualSeconds),
+      completed: Value(completed),
+      localDate: Value(localDate),
+      soundUsed: soundUsed == null && nullToAbsent
+          ? const Value.absent()
+          : Value(soundUsed),
+    );
+  }
+
+  factory FocusSessionRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FocusSessionRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      taskId: serializer.fromJson<String?>(json['taskId']),
+      taskTitleSnapshot:
+          serializer.fromJson<String?>(json['taskTitleSnapshot']),
+      kind: serializer.fromJson<String>(json['kind']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      endedAt: serializer.fromJson<int>(json['endedAt']),
+      plannedSeconds: serializer.fromJson<int>(json['plannedSeconds']),
+      actualSeconds: serializer.fromJson<int>(json['actualSeconds']),
+      completed: serializer.fromJson<bool>(json['completed']),
+      localDate: serializer.fromJson<LocalDate>(json['localDate']),
+      soundUsed: serializer.fromJson<String?>(json['soundUsed']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'taskId': serializer.toJson<String?>(taskId),
+      'taskTitleSnapshot': serializer.toJson<String?>(taskTitleSnapshot),
+      'kind': serializer.toJson<String>(kind),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'endedAt': serializer.toJson<int>(endedAt),
+      'plannedSeconds': serializer.toJson<int>(plannedSeconds),
+      'actualSeconds': serializer.toJson<int>(actualSeconds),
+      'completed': serializer.toJson<bool>(completed),
+      'localDate': serializer.toJson<LocalDate>(localDate),
+      'soundUsed': serializer.toJson<String?>(soundUsed),
+    };
+  }
+
+  FocusSessionRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          Value<String?> taskId = const Value.absent(),
+          Value<String?> taskTitleSnapshot = const Value.absent(),
+          String? kind,
+          int? startedAt,
+          int? endedAt,
+          int? plannedSeconds,
+          int? actualSeconds,
+          bool? completed,
+          LocalDate? localDate,
+          Value<String?> soundUsed = const Value.absent()}) =>
+      FocusSessionRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        taskId: taskId.present ? taskId.value : this.taskId,
+        taskTitleSnapshot: taskTitleSnapshot.present
+            ? taskTitleSnapshot.value
+            : this.taskTitleSnapshot,
+        kind: kind ?? this.kind,
+        startedAt: startedAt ?? this.startedAt,
+        endedAt: endedAt ?? this.endedAt,
+        plannedSeconds: plannedSeconds ?? this.plannedSeconds,
+        actualSeconds: actualSeconds ?? this.actualSeconds,
+        completed: completed ?? this.completed,
+        localDate: localDate ?? this.localDate,
+        soundUsed: soundUsed.present ? soundUsed.value : this.soundUsed,
+      );
+  FocusSessionRow copyWithCompanion(FocusSessionsCompanion data) {
+    return FocusSessionRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      taskTitleSnapshot: data.taskTitleSnapshot.present
+          ? data.taskTitleSnapshot.value
+          : this.taskTitleSnapshot,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      plannedSeconds: data.plannedSeconds.present
+          ? data.plannedSeconds.value
+          : this.plannedSeconds,
+      actualSeconds: data.actualSeconds.present
+          ? data.actualSeconds.value
+          : this.actualSeconds,
+      completed: data.completed.present ? data.completed.value : this.completed,
+      localDate: data.localDate.present ? data.localDate.value : this.localDate,
+      soundUsed: data.soundUsed.present ? data.soundUsed.value : this.soundUsed,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FocusSessionRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('taskTitleSnapshot: $taskTitleSnapshot, ')
+          ..write('kind: $kind, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('plannedSeconds: $plannedSeconds, ')
+          ..write('actualSeconds: $actualSeconds, ')
+          ..write('completed: $completed, ')
+          ..write('localDate: $localDate, ')
+          ..write('soundUsed: $soundUsed')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      hlc,
+      updatedAt,
+      lastDeviceId,
+      deletedAt,
+      taskId,
+      taskTitleSnapshot,
+      kind,
+      startedAt,
+      endedAt,
+      plannedSeconds,
+      actualSeconds,
+      completed,
+      localDate,
+      soundUsed);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FocusSessionRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.taskId == this.taskId &&
+          other.taskTitleSnapshot == this.taskTitleSnapshot &&
+          other.kind == this.kind &&
+          other.startedAt == this.startedAt &&
+          other.endedAt == this.endedAt &&
+          other.plannedSeconds == this.plannedSeconds &&
+          other.actualSeconds == this.actualSeconds &&
+          other.completed == this.completed &&
+          other.localDate == this.localDate &&
+          other.soundUsed == this.soundUsed);
+}
+
+class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<String?> taskId;
+  final Value<String?> taskTitleSnapshot;
+  final Value<String> kind;
+  final Value<int> startedAt;
+  final Value<int> endedAt;
+  final Value<int> plannedSeconds;
+  final Value<int> actualSeconds;
+  final Value<bool> completed;
+  final Value<LocalDate> localDate;
+  final Value<String?> soundUsed;
+  final Value<int> rowid;
+  const FocusSessionsCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.taskTitleSnapshot = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.plannedSeconds = const Value.absent(),
+    this.actualSeconds = const Value.absent(),
+    this.completed = const Value.absent(),
+    this.localDate = const Value.absent(),
+    this.soundUsed = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FocusSessionsCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.taskTitleSnapshot = const Value.absent(),
+    required String kind,
+    required int startedAt,
+    required int endedAt,
+    required int plannedSeconds,
+    required int actualSeconds,
+    required bool completed,
+    required LocalDate localDate,
+    this.soundUsed = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        kind = Value(kind),
+        startedAt = Value(startedAt),
+        endedAt = Value(endedAt),
+        plannedSeconds = Value(plannedSeconds),
+        actualSeconds = Value(actualSeconds),
+        completed = Value(completed),
+        localDate = Value(localDate);
+  static Insertable<FocusSessionRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<String>? taskId,
+    Expression<String>? taskTitleSnapshot,
+    Expression<String>? kind,
+    Expression<int>? startedAt,
+    Expression<int>? endedAt,
+    Expression<int>? plannedSeconds,
+    Expression<int>? actualSeconds,
+    Expression<bool>? completed,
+    Expression<String>? localDate,
+    Expression<String>? soundUsed,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (taskId != null) 'task_id': taskId,
+      if (taskTitleSnapshot != null) 'task_title_snapshot': taskTitleSnapshot,
+      if (kind != null) 'kind': kind,
+      if (startedAt != null) 'started_at': startedAt,
+      if (endedAt != null) 'ended_at': endedAt,
+      if (plannedSeconds != null) 'planned_seconds': plannedSeconds,
+      if (actualSeconds != null) 'actual_seconds': actualSeconds,
+      if (completed != null) 'completed': completed,
+      if (localDate != null) 'local_date': localDate,
+      if (soundUsed != null) 'sound_used': soundUsed,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FocusSessionsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<String?>? taskId,
+      Value<String?>? taskTitleSnapshot,
+      Value<String>? kind,
+      Value<int>? startedAt,
+      Value<int>? endedAt,
+      Value<int>? plannedSeconds,
+      Value<int>? actualSeconds,
+      Value<bool>? completed,
+      Value<LocalDate>? localDate,
+      Value<String?>? soundUsed,
+      Value<int>? rowid}) {
+    return FocusSessionsCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      taskId: taskId ?? this.taskId,
+      taskTitleSnapshot: taskTitleSnapshot ?? this.taskTitleSnapshot,
+      kind: kind ?? this.kind,
+      startedAt: startedAt ?? this.startedAt,
+      endedAt: endedAt ?? this.endedAt,
+      plannedSeconds: plannedSeconds ?? this.plannedSeconds,
+      actualSeconds: actualSeconds ?? this.actualSeconds,
+      completed: completed ?? this.completed,
+      localDate: localDate ?? this.localDate,
+      soundUsed: soundUsed ?? this.soundUsed,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (taskTitleSnapshot.present) {
+      map['task_title_snapshot'] = Variable<String>(taskTitleSnapshot.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<int>(endedAt.value);
+    }
+    if (plannedSeconds.present) {
+      map['planned_seconds'] = Variable<int>(plannedSeconds.value);
+    }
+    if (actualSeconds.present) {
+      map['actual_seconds'] = Variable<int>(actualSeconds.value);
+    }
+    if (completed.present) {
+      map['completed'] = Variable<bool>(completed.value);
+    }
+    if (localDate.present) {
+      map['local_date'] = Variable<String>(
+          $FocusSessionsTable.$converterlocalDate.toSql(localDate.value));
+    }
+    if (soundUsed.present) {
+      map['sound_used'] = Variable<String>(soundUsed.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FocusSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('taskId: $taskId, ')
+          ..write('taskTitleSnapshot: $taskTitleSnapshot, ')
+          ..write('kind: $kind, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('plannedSeconds: $plannedSeconds, ')
+          ..write('actualSeconds: $actualSeconds, ')
+          ..write('completed: $completed, ')
+          ..write('localDate: $localDate, ')
+          ..write('soundUsed: $soundUsed, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnergyZonesTable extends EnergyZones
+    with TableInfo<$EnergyZonesTable, EnergyZoneRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnergyZonesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<String> hlc = GeneratedColumn<String>(
+      'hlc', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastDeviceIdMeta =
+      const VerificationMeta('lastDeviceId');
+  @override
+  late final GeneratedColumn<String> lastDeviceId = GeneratedColumn<String>(
+      'last_device_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY');
+  static const VerificationMeta _deletedAtMeta =
+      const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+      'deleted_at', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _startMinuteMeta =
+      const VerificationMeta('startMinute');
+  @override
+  late final GeneratedColumn<int> startMinute = GeneratedColumn<int>(
+      'start_minute', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _endMinuteMeta =
+      const VerificationMeta('endMinute');
+  @override
+  late final GeneratedColumn<int> endMinute = GeneratedColumn<int>(
+      'end_minute', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<String> level = GeneratedColumn<String>(
+      'level', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _positionMeta =
+      const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+      'position', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        hlc,
+        updatedAt,
+        lastDeviceId,
+        deletedAt,
+        startMinute,
+        endMinute,
+        level,
+        position
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'energy_zones';
+  @override
+  VerificationContext validateIntegrity(Insertable<EnergyZoneRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+          _hlcMeta, hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta));
+    } else if (isInserting) {
+      context.missing(_hlcMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('last_device_id')) {
+      context.handle(
+          _lastDeviceIdMeta,
+          lastDeviceId.isAcceptableOrUnknown(
+              data['last_device_id']!, _lastDeviceIdMeta));
+    } else if (isInserting) {
+      context.missing(_lastDeviceIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta,
+          deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    if (data.containsKey('start_minute')) {
+      context.handle(
+          _startMinuteMeta,
+          startMinute.isAcceptableOrUnknown(
+              data['start_minute']!, _startMinuteMeta));
+    } else if (isInserting) {
+      context.missing(_startMinuteMeta);
+    }
+    if (data.containsKey('end_minute')) {
+      context.handle(_endMinuteMeta,
+          endMinute.isAcceptableOrUnknown(data['end_minute']!, _endMinuteMeta));
+    } else if (isInserting) {
+      context.missing(_endMinuteMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+          _levelMeta, level.isAcceptableOrUnknown(data['level']!, _levelMeta));
+    } else if (isInserting) {
+      context.missing(_levelMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(_positionMeta,
+          position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EnergyZoneRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnergyZoneRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      hlc: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}hlc'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}updated_at'])!,
+      lastDeviceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}last_device_id'])!,
+      deletedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}deleted_at']),
+      startMinute: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}start_minute'])!,
+      endMinute: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}end_minute'])!,
+      level: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}level'])!,
+      position: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+    );
+  }
+
+  @override
+  $EnergyZonesTable createAlias(String alias) {
+    return $EnergyZonesTable(attachedDatabase, alias);
+  }
+}
+
+class EnergyZoneRow extends DataClass implements Insertable<EnergyZoneRow> {
+  /// Client-generated UUID, v7 for ordinary rows and v5 for the naturally-keyed
+  /// ones. Never an autoincrementing integer: two offline devices both allocate
+  /// 42 and neither knows.
+  ///
+  /// `COLLATE BINARY` is explicit here for the same reason it is on [hlc].
+  final String id;
+
+  /// Hybrid logical clock of the last write. **The ordering key.**
+  ///
+  /// `COLLATE BINARY` is required and stated explicitly per section 5.1.2.
+  /// SQLite's default for TEXT is already BINARY, so this line changes nothing
+  /// today; it exists so that an inherited or accidentally applied `NOCASE`
+  /// cannot silently make ordering case-insensitive and break the tie-break
+  /// component. Indexes inherit the column collation, so this covers them too.
+  final String hlc;
+
+  /// Wall-clock milliseconds UTC. **Display only. Never used for ordering.**
+  ///
+  /// Device clocks disagree, so ordering by this lets an older edit win. The
+  /// rule is: `hlc` orders, `updatedAt` displays, and they are never swapped.
+  final int updatedAt;
+
+  /// Which install made the last write. Answers "where did this come from".
+  ///
+  /// **Deliberately not a foreign key to `device`.** That table is local-only
+  /// and holds exactly one row, this install. A row arriving from another
+  /// device carries a device id this install has never seen, so a foreign key
+  /// here would reject precisely the merge the column exists to support. The
+  /// constraint would also have to be dropped by migration the moment sync
+  /// landed, which is the sort of thing section 7 says to get right in v1.
+  final String lastDeviceId;
+
+  /// Tombstone marker. Null means live.
+  ///
+  /// A delete sets this and advances [hlc]; the row stays. Without it a delete
+  /// on one device cannot beat a concurrent edit on another, and the row
+  /// resurrects — the most common and most confusing sync bug there is.
+  final int? deletedAt;
+
+  /// Minutes after local midnight; `start_minute < end_minute <= 1440`.
+  final int startMinute;
+  final int endMinute;
+
+  /// `peak`, `good` or `low`.
+  final String level;
+  final int position;
+  const EnergyZoneRow(
+      {required this.id,
+      required this.hlc,
+      required this.updatedAt,
+      required this.lastDeviceId,
+      this.deletedAt,
+      required this.startMinute,
+      required this.endMinute,
+      required this.level,
+      required this.position});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['hlc'] = Variable<String>(hlc);
+    map['updated_at'] = Variable<int>(updatedAt);
+    map['last_device_id'] = Variable<String>(lastDeviceId);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['start_minute'] = Variable<int>(startMinute);
+    map['end_minute'] = Variable<int>(endMinute);
+    map['level'] = Variable<String>(level);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  EnergyZonesCompanion toCompanion(bool nullToAbsent) {
+    return EnergyZonesCompanion(
+      id: Value(id),
+      hlc: Value(hlc),
+      updatedAt: Value(updatedAt),
+      lastDeviceId: Value(lastDeviceId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      startMinute: Value(startMinute),
+      endMinute: Value(endMinute),
+      level: Value(level),
+      position: Value(position),
+    );
+  }
+
+  factory EnergyZoneRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnergyZoneRow(
+      id: serializer.fromJson<String>(json['id']),
+      hlc: serializer.fromJson<String>(json['hlc']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      lastDeviceId: serializer.fromJson<String>(json['lastDeviceId']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      startMinute: serializer.fromJson<int>(json['startMinute']),
+      endMinute: serializer.fromJson<int>(json['endMinute']),
+      level: serializer.fromJson<String>(json['level']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'hlc': serializer.toJson<String>(hlc),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'lastDeviceId': serializer.toJson<String>(lastDeviceId),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'startMinute': serializer.toJson<int>(startMinute),
+      'endMinute': serializer.toJson<int>(endMinute),
+      'level': serializer.toJson<String>(level),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  EnergyZoneRow copyWith(
+          {String? id,
+          String? hlc,
+          int? updatedAt,
+          String? lastDeviceId,
+          Value<int?> deletedAt = const Value.absent(),
+          int? startMinute,
+          int? endMinute,
+          String? level,
+          int? position}) =>
+      EnergyZoneRow(
+        id: id ?? this.id,
+        hlc: hlc ?? this.hlc,
+        updatedAt: updatedAt ?? this.updatedAt,
+        lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+        deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+        startMinute: startMinute ?? this.startMinute,
+        endMinute: endMinute ?? this.endMinute,
+        level: level ?? this.level,
+        position: position ?? this.position,
+      );
+  EnergyZoneRow copyWithCompanion(EnergyZonesCompanion data) {
+    return EnergyZoneRow(
+      id: data.id.present ? data.id.value : this.id,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      lastDeviceId: data.lastDeviceId.present
+          ? data.lastDeviceId.value
+          : this.lastDeviceId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      startMinute:
+          data.startMinute.present ? data.startMinute.value : this.startMinute,
+      endMinute: data.endMinute.present ? data.endMinute.value : this.endMinute,
+      level: data.level.present ? data.level.value : this.level,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyZoneRow(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('endMinute: $endMinute, ')
+          ..write('level: $level, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, hlc, updatedAt, lastDeviceId, deletedAt,
+      startMinute, endMinute, level, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnergyZoneRow &&
+          other.id == this.id &&
+          other.hlc == this.hlc &&
+          other.updatedAt == this.updatedAt &&
+          other.lastDeviceId == this.lastDeviceId &&
+          other.deletedAt == this.deletedAt &&
+          other.startMinute == this.startMinute &&
+          other.endMinute == this.endMinute &&
+          other.level == this.level &&
+          other.position == this.position);
+}
+
+class EnergyZonesCompanion extends UpdateCompanion<EnergyZoneRow> {
+  final Value<String> id;
+  final Value<String> hlc;
+  final Value<int> updatedAt;
+  final Value<String> lastDeviceId;
+  final Value<int?> deletedAt;
+  final Value<int> startMinute;
+  final Value<int> endMinute;
+  final Value<String> level;
+  final Value<int> position;
+  final Value<int> rowid;
+  const EnergyZonesCompanion({
+    this.id = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.lastDeviceId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.startMinute = const Value.absent(),
+    this.endMinute = const Value.absent(),
+    this.level = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EnergyZonesCompanion.insert({
+    required String id,
+    required String hlc,
+    required int updatedAt,
+    required String lastDeviceId,
+    this.deletedAt = const Value.absent(),
+    required int startMinute,
+    required int endMinute,
+    required String level,
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        hlc = Value(hlc),
+        updatedAt = Value(updatedAt),
+        lastDeviceId = Value(lastDeviceId),
+        startMinute = Value(startMinute),
+        endMinute = Value(endMinute),
+        level = Value(level);
+  static Insertable<EnergyZoneRow> custom({
+    Expression<String>? id,
+    Expression<String>? hlc,
+    Expression<int>? updatedAt,
+    Expression<String>? lastDeviceId,
+    Expression<int>? deletedAt,
+    Expression<int>? startMinute,
+    Expression<int>? endMinute,
+    Expression<String>? level,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (hlc != null) 'hlc': hlc,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (lastDeviceId != null) 'last_device_id': lastDeviceId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (startMinute != null) 'start_minute': startMinute,
+      if (endMinute != null) 'end_minute': endMinute,
+      if (level != null) 'level': level,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EnergyZonesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? hlc,
+      Value<int>? updatedAt,
+      Value<String>? lastDeviceId,
+      Value<int?>? deletedAt,
+      Value<int>? startMinute,
+      Value<int>? endMinute,
+      Value<String>? level,
+      Value<int>? position,
+      Value<int>? rowid}) {
+    return EnergyZonesCompanion(
+      id: id ?? this.id,
+      hlc: hlc ?? this.hlc,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastDeviceId: lastDeviceId ?? this.lastDeviceId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      startMinute: startMinute ?? this.startMinute,
+      endMinute: endMinute ?? this.endMinute,
+      level: level ?? this.level,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<String>(hlc.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (lastDeviceId.present) {
+      map['last_device_id'] = Variable<String>(lastDeviceId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (startMinute.present) {
+      map['start_minute'] = Variable<int>(startMinute.value);
+    }
+    if (endMinute.present) {
+      map['end_minute'] = Variable<int>(endMinute.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<String>(level.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyZonesCompanion(')
+          ..write('id: $id, ')
+          ..write('hlc: $hlc, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('lastDeviceId: $lastDeviceId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('endMinute: $endMinute, ')
+          ..write('level: $level, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FocusTimerStatesTable extends FocusTimerStates
+    with TableInfo<$FocusTimerStatesTable, FocusTimerStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FocusTimerStatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      $customConstraints: 'NOT NULL COLLATE BINARY CHECK (id = \'singleton\')');
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _phaseMeta = const VerificationMeta('phase');
+  @override
+  late final GeneratedColumn<String> phase = GeneratedColumn<String>(
+      'phase', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+      'task_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _taskTitleMeta =
+      const VerificationMeta('taskTitle');
+  @override
+  late final GeneratedColumn<String> taskTitle = GeneratedColumn<String>(
+      'task_title', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _phaseStartedAtMeta =
+      const VerificationMeta('phaseStartedAt');
+  @override
+  late final GeneratedColumn<int> phaseStartedAt = GeneratedColumn<int>(
+      'phase_started_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _phaseEndsAtMeta =
+      const VerificationMeta('phaseEndsAt');
+  @override
+  late final GeneratedColumn<int> phaseEndsAt = GeneratedColumn<int>(
+      'phase_ends_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _phasePlannedMsMeta =
+      const VerificationMeta('phasePlannedMs');
+  @override
+  late final GeneratedColumn<int> phasePlannedMs = GeneratedColumn<int>(
+      'phase_planned_ms', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _pausedRemainingMsMeta =
+      const VerificationMeta('pausedRemainingMs');
+  @override
+  late final GeneratedColumn<int> pausedRemainingMs = GeneratedColumn<int>(
+      'paused_remaining_ms', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _cycleIndexMeta =
+      const VerificationMeta('cycleIndex');
+  @override
+  late final GeneratedColumn<int> cycleIndex = GeneratedColumn<int>(
+      'cycle_index', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastSeenAtMeta =
+      const VerificationMeta('lastSeenAt');
+  @override
+  late final GeneratedColumn<int> lastSeenAt = GeneratedColumn<int>(
+      'last_seen_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _settingsJsonMeta =
+      const VerificationMeta('settingsJson');
+  @override
+  late final GeneratedColumn<String> settingsJson = GeneratedColumn<String>(
+      'settings_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        status,
+        phase,
+        taskId,
+        taskTitle,
+        phaseStartedAt,
+        phaseEndsAt,
+        phasePlannedMs,
+        pausedRemainingMs,
+        cycleIndex,
+        lastSeenAt,
+        settingsJson
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'focus_timer_state';
+  @override
+  VerificationContext validateIntegrity(Insertable<FocusTimerStateRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('phase')) {
+      context.handle(
+          _phaseMeta, phase.isAcceptableOrUnknown(data['phase']!, _phaseMeta));
+    } else if (isInserting) {
+      context.missing(_phaseMeta);
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(_taskIdMeta,
+          taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta));
+    }
+    if (data.containsKey('task_title')) {
+      context.handle(_taskTitleMeta,
+          taskTitle.isAcceptableOrUnknown(data['task_title']!, _taskTitleMeta));
+    }
+    if (data.containsKey('phase_started_at')) {
+      context.handle(
+          _phaseStartedAtMeta,
+          phaseStartedAt.isAcceptableOrUnknown(
+              data['phase_started_at']!, _phaseStartedAtMeta));
+    } else if (isInserting) {
+      context.missing(_phaseStartedAtMeta);
+    }
+    if (data.containsKey('phase_ends_at')) {
+      context.handle(
+          _phaseEndsAtMeta,
+          phaseEndsAt.isAcceptableOrUnknown(
+              data['phase_ends_at']!, _phaseEndsAtMeta));
+    } else if (isInserting) {
+      context.missing(_phaseEndsAtMeta);
+    }
+    if (data.containsKey('phase_planned_ms')) {
+      context.handle(
+          _phasePlannedMsMeta,
+          phasePlannedMs.isAcceptableOrUnknown(
+              data['phase_planned_ms']!, _phasePlannedMsMeta));
+    } else if (isInserting) {
+      context.missing(_phasePlannedMsMeta);
+    }
+    if (data.containsKey('paused_remaining_ms')) {
+      context.handle(
+          _pausedRemainingMsMeta,
+          pausedRemainingMs.isAcceptableOrUnknown(
+              data['paused_remaining_ms']!, _pausedRemainingMsMeta));
+    } else if (isInserting) {
+      context.missing(_pausedRemainingMsMeta);
+    }
+    if (data.containsKey('cycle_index')) {
+      context.handle(
+          _cycleIndexMeta,
+          cycleIndex.isAcceptableOrUnknown(
+              data['cycle_index']!, _cycleIndexMeta));
+    } else if (isInserting) {
+      context.missing(_cycleIndexMeta);
+    }
+    if (data.containsKey('last_seen_at')) {
+      context.handle(
+          _lastSeenAtMeta,
+          lastSeenAt.isAcceptableOrUnknown(
+              data['last_seen_at']!, _lastSeenAtMeta));
+    } else if (isInserting) {
+      context.missing(_lastSeenAtMeta);
+    }
+    if (data.containsKey('settings_json')) {
+      context.handle(
+          _settingsJsonMeta,
+          settingsJson.isAcceptableOrUnknown(
+              data['settings_json']!, _settingsJsonMeta));
+    } else if (isInserting) {
+      context.missing(_settingsJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FocusTimerStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FocusTimerStateRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      phase: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}phase'])!,
+      taskId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_id']),
+      taskTitle: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}task_title']),
+      phaseStartedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}phase_started_at'])!,
+      phaseEndsAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}phase_ends_at'])!,
+      phasePlannedMs: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}phase_planned_ms'])!,
+      pausedRemainingMs: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}paused_remaining_ms'])!,
+      cycleIndex: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}cycle_index'])!,
+      lastSeenAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}last_seen_at'])!,
+      settingsJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}settings_json'])!,
+    );
+  }
+
+  @override
+  $FocusTimerStatesTable createAlias(String alias) {
+    return $FocusTimerStatesTable(attachedDatabase, alias);
+  }
+}
+
+class FocusTimerStateRow extends DataClass
+    implements Insertable<FocusTimerStateRow> {
+  final String id;
+
+  /// `idle`, `running`, `paused` or `overrun`.
+  final String status;
+
+  /// `work`, `short_break` or `long_break`.
+  final String phase;
+  final String? taskId;
+  final String? taskTitle;
+  final int phaseStartedAt;
+
+  /// Absolute end of the running phase; remaining time is always derived from
+  /// this, never from accumulated ticks.
+  final int phaseEndsAt;
+  final int phasePlannedMs;
+  final int pausedRemainingMs;
+  final int cycleIndex;
+  final int lastSeenAt;
+
+  /// `FocusSettings.toJson`, so a settings change cannot rewrite a session in
+  /// flight.
+  final String settingsJson;
+  const FocusTimerStateRow(
+      {required this.id,
+      required this.status,
+      required this.phase,
+      this.taskId,
+      this.taskTitle,
+      required this.phaseStartedAt,
+      required this.phaseEndsAt,
+      required this.phasePlannedMs,
+      required this.pausedRemainingMs,
+      required this.cycleIndex,
+      required this.lastSeenAt,
+      required this.settingsJson});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['status'] = Variable<String>(status);
+    map['phase'] = Variable<String>(phase);
+    if (!nullToAbsent || taskId != null) {
+      map['task_id'] = Variable<String>(taskId);
+    }
+    if (!nullToAbsent || taskTitle != null) {
+      map['task_title'] = Variable<String>(taskTitle);
+    }
+    map['phase_started_at'] = Variable<int>(phaseStartedAt);
+    map['phase_ends_at'] = Variable<int>(phaseEndsAt);
+    map['phase_planned_ms'] = Variable<int>(phasePlannedMs);
+    map['paused_remaining_ms'] = Variable<int>(pausedRemainingMs);
+    map['cycle_index'] = Variable<int>(cycleIndex);
+    map['last_seen_at'] = Variable<int>(lastSeenAt);
+    map['settings_json'] = Variable<String>(settingsJson);
+    return map;
+  }
+
+  FocusTimerStatesCompanion toCompanion(bool nullToAbsent) {
+    return FocusTimerStatesCompanion(
+      id: Value(id),
+      status: Value(status),
+      phase: Value(phase),
+      taskId:
+          taskId == null && nullToAbsent ? const Value.absent() : Value(taskId),
+      taskTitle: taskTitle == null && nullToAbsent
+          ? const Value.absent()
+          : Value(taskTitle),
+      phaseStartedAt: Value(phaseStartedAt),
+      phaseEndsAt: Value(phaseEndsAt),
+      phasePlannedMs: Value(phasePlannedMs),
+      pausedRemainingMs: Value(pausedRemainingMs),
+      cycleIndex: Value(cycleIndex),
+      lastSeenAt: Value(lastSeenAt),
+      settingsJson: Value(settingsJson),
+    );
+  }
+
+  factory FocusTimerStateRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FocusTimerStateRow(
+      id: serializer.fromJson<String>(json['id']),
+      status: serializer.fromJson<String>(json['status']),
+      phase: serializer.fromJson<String>(json['phase']),
+      taskId: serializer.fromJson<String?>(json['taskId']),
+      taskTitle: serializer.fromJson<String?>(json['taskTitle']),
+      phaseStartedAt: serializer.fromJson<int>(json['phaseStartedAt']),
+      phaseEndsAt: serializer.fromJson<int>(json['phaseEndsAt']),
+      phasePlannedMs: serializer.fromJson<int>(json['phasePlannedMs']),
+      pausedRemainingMs: serializer.fromJson<int>(json['pausedRemainingMs']),
+      cycleIndex: serializer.fromJson<int>(json['cycleIndex']),
+      lastSeenAt: serializer.fromJson<int>(json['lastSeenAt']),
+      settingsJson: serializer.fromJson<String>(json['settingsJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'status': serializer.toJson<String>(status),
+      'phase': serializer.toJson<String>(phase),
+      'taskId': serializer.toJson<String?>(taskId),
+      'taskTitle': serializer.toJson<String?>(taskTitle),
+      'phaseStartedAt': serializer.toJson<int>(phaseStartedAt),
+      'phaseEndsAt': serializer.toJson<int>(phaseEndsAt),
+      'phasePlannedMs': serializer.toJson<int>(phasePlannedMs),
+      'pausedRemainingMs': serializer.toJson<int>(pausedRemainingMs),
+      'cycleIndex': serializer.toJson<int>(cycleIndex),
+      'lastSeenAt': serializer.toJson<int>(lastSeenAt),
+      'settingsJson': serializer.toJson<String>(settingsJson),
+    };
+  }
+
+  FocusTimerStateRow copyWith(
+          {String? id,
+          String? status,
+          String? phase,
+          Value<String?> taskId = const Value.absent(),
+          Value<String?> taskTitle = const Value.absent(),
+          int? phaseStartedAt,
+          int? phaseEndsAt,
+          int? phasePlannedMs,
+          int? pausedRemainingMs,
+          int? cycleIndex,
+          int? lastSeenAt,
+          String? settingsJson}) =>
+      FocusTimerStateRow(
+        id: id ?? this.id,
+        status: status ?? this.status,
+        phase: phase ?? this.phase,
+        taskId: taskId.present ? taskId.value : this.taskId,
+        taskTitle: taskTitle.present ? taskTitle.value : this.taskTitle,
+        phaseStartedAt: phaseStartedAt ?? this.phaseStartedAt,
+        phaseEndsAt: phaseEndsAt ?? this.phaseEndsAt,
+        phasePlannedMs: phasePlannedMs ?? this.phasePlannedMs,
+        pausedRemainingMs: pausedRemainingMs ?? this.pausedRemainingMs,
+        cycleIndex: cycleIndex ?? this.cycleIndex,
+        lastSeenAt: lastSeenAt ?? this.lastSeenAt,
+        settingsJson: settingsJson ?? this.settingsJson,
+      );
+  FocusTimerStateRow copyWithCompanion(FocusTimerStatesCompanion data) {
+    return FocusTimerStateRow(
+      id: data.id.present ? data.id.value : this.id,
+      status: data.status.present ? data.status.value : this.status,
+      phase: data.phase.present ? data.phase.value : this.phase,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      taskTitle: data.taskTitle.present ? data.taskTitle.value : this.taskTitle,
+      phaseStartedAt: data.phaseStartedAt.present
+          ? data.phaseStartedAt.value
+          : this.phaseStartedAt,
+      phaseEndsAt:
+          data.phaseEndsAt.present ? data.phaseEndsAt.value : this.phaseEndsAt,
+      phasePlannedMs: data.phasePlannedMs.present
+          ? data.phasePlannedMs.value
+          : this.phasePlannedMs,
+      pausedRemainingMs: data.pausedRemainingMs.present
+          ? data.pausedRemainingMs.value
+          : this.pausedRemainingMs,
+      cycleIndex:
+          data.cycleIndex.present ? data.cycleIndex.value : this.cycleIndex,
+      lastSeenAt:
+          data.lastSeenAt.present ? data.lastSeenAt.value : this.lastSeenAt,
+      settingsJson: data.settingsJson.present
+          ? data.settingsJson.value
+          : this.settingsJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FocusTimerStateRow(')
+          ..write('id: $id, ')
+          ..write('status: $status, ')
+          ..write('phase: $phase, ')
+          ..write('taskId: $taskId, ')
+          ..write('taskTitle: $taskTitle, ')
+          ..write('phaseStartedAt: $phaseStartedAt, ')
+          ..write('phaseEndsAt: $phaseEndsAt, ')
+          ..write('phasePlannedMs: $phasePlannedMs, ')
+          ..write('pausedRemainingMs: $pausedRemainingMs, ')
+          ..write('cycleIndex: $cycleIndex, ')
+          ..write('lastSeenAt: $lastSeenAt, ')
+          ..write('settingsJson: $settingsJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      status,
+      phase,
+      taskId,
+      taskTitle,
+      phaseStartedAt,
+      phaseEndsAt,
+      phasePlannedMs,
+      pausedRemainingMs,
+      cycleIndex,
+      lastSeenAt,
+      settingsJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FocusTimerStateRow &&
+          other.id == this.id &&
+          other.status == this.status &&
+          other.phase == this.phase &&
+          other.taskId == this.taskId &&
+          other.taskTitle == this.taskTitle &&
+          other.phaseStartedAt == this.phaseStartedAt &&
+          other.phaseEndsAt == this.phaseEndsAt &&
+          other.phasePlannedMs == this.phasePlannedMs &&
+          other.pausedRemainingMs == this.pausedRemainingMs &&
+          other.cycleIndex == this.cycleIndex &&
+          other.lastSeenAt == this.lastSeenAt &&
+          other.settingsJson == this.settingsJson);
+}
+
+class FocusTimerStatesCompanion extends UpdateCompanion<FocusTimerStateRow> {
+  final Value<String> id;
+  final Value<String> status;
+  final Value<String> phase;
+  final Value<String?> taskId;
+  final Value<String?> taskTitle;
+  final Value<int> phaseStartedAt;
+  final Value<int> phaseEndsAt;
+  final Value<int> phasePlannedMs;
+  final Value<int> pausedRemainingMs;
+  final Value<int> cycleIndex;
+  final Value<int> lastSeenAt;
+  final Value<String> settingsJson;
+  final Value<int> rowid;
+  const FocusTimerStatesCompanion({
+    this.id = const Value.absent(),
+    this.status = const Value.absent(),
+    this.phase = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.taskTitle = const Value.absent(),
+    this.phaseStartedAt = const Value.absent(),
+    this.phaseEndsAt = const Value.absent(),
+    this.phasePlannedMs = const Value.absent(),
+    this.pausedRemainingMs = const Value.absent(),
+    this.cycleIndex = const Value.absent(),
+    this.lastSeenAt = const Value.absent(),
+    this.settingsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FocusTimerStatesCompanion.insert({
+    required String id,
+    required String status,
+    required String phase,
+    this.taskId = const Value.absent(),
+    this.taskTitle = const Value.absent(),
+    required int phaseStartedAt,
+    required int phaseEndsAt,
+    required int phasePlannedMs,
+    required int pausedRemainingMs,
+    required int cycleIndex,
+    required int lastSeenAt,
+    required String settingsJson,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        status = Value(status),
+        phase = Value(phase),
+        phaseStartedAt = Value(phaseStartedAt),
+        phaseEndsAt = Value(phaseEndsAt),
+        phasePlannedMs = Value(phasePlannedMs),
+        pausedRemainingMs = Value(pausedRemainingMs),
+        cycleIndex = Value(cycleIndex),
+        lastSeenAt = Value(lastSeenAt),
+        settingsJson = Value(settingsJson);
+  static Insertable<FocusTimerStateRow> custom({
+    Expression<String>? id,
+    Expression<String>? status,
+    Expression<String>? phase,
+    Expression<String>? taskId,
+    Expression<String>? taskTitle,
+    Expression<int>? phaseStartedAt,
+    Expression<int>? phaseEndsAt,
+    Expression<int>? phasePlannedMs,
+    Expression<int>? pausedRemainingMs,
+    Expression<int>? cycleIndex,
+    Expression<int>? lastSeenAt,
+    Expression<String>? settingsJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (status != null) 'status': status,
+      if (phase != null) 'phase': phase,
+      if (taskId != null) 'task_id': taskId,
+      if (taskTitle != null) 'task_title': taskTitle,
+      if (phaseStartedAt != null) 'phase_started_at': phaseStartedAt,
+      if (phaseEndsAt != null) 'phase_ends_at': phaseEndsAt,
+      if (phasePlannedMs != null) 'phase_planned_ms': phasePlannedMs,
+      if (pausedRemainingMs != null) 'paused_remaining_ms': pausedRemainingMs,
+      if (cycleIndex != null) 'cycle_index': cycleIndex,
+      if (lastSeenAt != null) 'last_seen_at': lastSeenAt,
+      if (settingsJson != null) 'settings_json': settingsJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FocusTimerStatesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? status,
+      Value<String>? phase,
+      Value<String?>? taskId,
+      Value<String?>? taskTitle,
+      Value<int>? phaseStartedAt,
+      Value<int>? phaseEndsAt,
+      Value<int>? phasePlannedMs,
+      Value<int>? pausedRemainingMs,
+      Value<int>? cycleIndex,
+      Value<int>? lastSeenAt,
+      Value<String>? settingsJson,
+      Value<int>? rowid}) {
+    return FocusTimerStatesCompanion(
+      id: id ?? this.id,
+      status: status ?? this.status,
+      phase: phase ?? this.phase,
+      taskId: taskId ?? this.taskId,
+      taskTitle: taskTitle ?? this.taskTitle,
+      phaseStartedAt: phaseStartedAt ?? this.phaseStartedAt,
+      phaseEndsAt: phaseEndsAt ?? this.phaseEndsAt,
+      phasePlannedMs: phasePlannedMs ?? this.phasePlannedMs,
+      pausedRemainingMs: pausedRemainingMs ?? this.pausedRemainingMs,
+      cycleIndex: cycleIndex ?? this.cycleIndex,
+      lastSeenAt: lastSeenAt ?? this.lastSeenAt,
+      settingsJson: settingsJson ?? this.settingsJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (phase.present) {
+      map['phase'] = Variable<String>(phase.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (taskTitle.present) {
+      map['task_title'] = Variable<String>(taskTitle.value);
+    }
+    if (phaseStartedAt.present) {
+      map['phase_started_at'] = Variable<int>(phaseStartedAt.value);
+    }
+    if (phaseEndsAt.present) {
+      map['phase_ends_at'] = Variable<int>(phaseEndsAt.value);
+    }
+    if (phasePlannedMs.present) {
+      map['phase_planned_ms'] = Variable<int>(phasePlannedMs.value);
+    }
+    if (pausedRemainingMs.present) {
+      map['paused_remaining_ms'] = Variable<int>(pausedRemainingMs.value);
+    }
+    if (cycleIndex.present) {
+      map['cycle_index'] = Variable<int>(cycleIndex.value);
+    }
+    if (lastSeenAt.present) {
+      map['last_seen_at'] = Variable<int>(lastSeenAt.value);
+    }
+    if (settingsJson.present) {
+      map['settings_json'] = Variable<String>(settingsJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FocusTimerStatesCompanion(')
+          ..write('id: $id, ')
+          ..write('status: $status, ')
+          ..write('phase: $phase, ')
+          ..write('taskId: $taskId, ')
+          ..write('taskTitle: $taskTitle, ')
+          ..write('phaseStartedAt: $phaseStartedAt, ')
+          ..write('phaseEndsAt: $phaseEndsAt, ')
+          ..write('phasePlannedMs: $phasePlannedMs, ')
+          ..write('pausedRemainingMs: $pausedRemainingMs, ')
+          ..write('cycleIndex: $cycleIndex, ')
+          ..write('lastSeenAt: $lastSeenAt, ')
+          ..write('settingsJson: $settingsJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$TaskFlowDatabase extends GeneratedDatabase {
   _$TaskFlowDatabase(QueryExecutor e) : super(e);
   late final $DeviceTable device = $DeviceTable(this);
@@ -14748,6 +16741,10 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
   late final $SyncPeersTable syncPeers = $SyncPeersTable(this);
   late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
   late final $SyncParkedRowsTable syncParkedRows = $SyncParkedRowsTable(this);
+  late final $FocusSessionsTable focusSessions = $FocusSessionsTable(this);
+  late final $EnergyZonesTable energyZones = $EnergyZonesTable(this);
+  late final $FocusTimerStatesTable focusTimerStates =
+      $FocusTimerStatesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -14780,7 +16777,10 @@ abstract class _$TaskFlowDatabase extends GeneratedDatabase {
         syncStateEntries,
         syncPeers,
         syncConflicts,
-        syncParkedRows
+        syncParkedRows,
+        focusSessions,
+        energyZones,
+        focusTimerStates
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(

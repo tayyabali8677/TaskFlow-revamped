@@ -16,3 +16,13 @@ Branch base: P2 sync work merged from `ccr-29c55dca-bt1mvo`; P3-T02 (time logic)
 8. Images listed in the plan exist under `docs/design/` (S-06, S-21, S-22, S-46, S-47, CV-03, BD-04, F-03). Not used by this lane.
 9. Lane order: T00 (this file), T01 (schema v5), T03 (repositories), T17 (sync extension). Each its own commit.
 10. Gate used in this lane (CPU limited): `dart analyze --fatal-infos`, format check, and only the tests added or touched plus `migration_test`, `trigger_test`, `schema_test`, `drift_replica_store_test`, one process at a time.
+
+## P3-T01 schema v5 (done)
+
+- `schemaVersion` 5, step `_migrateV4ToV5` (inside the one upgrade transaction). Dump `drift_schemas/drift_schema_v5.json`, generated `test/generated_migrations/schema_v5.dart`, regenerated `database.g.dart`.
+- `tasks.scheduled_start_minute` (nullable, CHECK 0..1439). **There is no separate blocks table**: a time block is `scheduled_date` + `scheduled_start_minute` + `estimate_minutes` (plan T01). Moving a block is one Class 1 field edit.
+- `focus_sessions` (Class 2 appendOnly, sync-enabled, every measured column in `immutableColumns`, NO foreign key and NO dependency edge: history outlives its task). `energy_zones` (Class 1, sync-enabled, standalone). `focus_timer_state` (LOCAL-ONLY singleton `id = 'singleton'`, not backed up).
+- Migration back-fills a field clock (= row hlc) for the new `tasks` column on every existing task and queues nothing. The trigger installer and `rebuildSyncCapture` now skip enabled tables that do not exist yet, so an upgrade passing through v4 on its way to v5 works.
+- Backup: both synced tables travel automatically (registry-derived); `focus_timer_state` is in `backupExcludedTables`; `backupMigrations[4]` upgrades v4 backups.
+- Handshake: the sync schema version is `db.schemaVersion`, so the bump to 5 is the handshake bump (there is no separate `syncSchemaEpoch` constant in the code). A v4 build in a v5 group is `blocked` until it updates.
+- Existing tests updated: schema (version), trigger (enabled set), migration (fresh vs upgraded now compare at v5; trigger count 44), audit_migration, sync_service (skew test), backup_v2_restore, `random_db` (constraint-aware values for the new columns).
