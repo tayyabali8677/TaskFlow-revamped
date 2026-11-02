@@ -11,6 +11,7 @@ TableDescriptor t(
   List<String> immutable = const [],
   List<String> parents = const [],
   List<String>? naturalKey,
+  Map<String, String> cascadeFrom = const {},
   bool enabled = true,
 }) =>
     TableDescriptor(
@@ -21,6 +22,7 @@ TableDescriptor t(
       immutableColumns: immutable,
       parents: parents,
       naturalKey: naturalKey,
+      cascadeFrom: cascadeFrom,
       enabled: enabled,
     );
 
@@ -134,6 +136,20 @@ void main() {
         throwsA(isA<DescriptorException>()),
       );
       expect(t('x', naturalKey: ['a']).naturalKey, ['a']);
+    });
+
+    test('cascade columns must be columns and parents must be listed', () {
+      expect(
+        () => t('x', parents: ['p'], cascadeFrom: {'nope': 'p'}),
+        throwsA(isA<DescriptorException>()),
+      );
+      expect(
+        () => t('x', cascadeFrom: {'a': 'p'}),
+        throwsA(isA<DescriptorException>()),
+      );
+      expect(t('x', parents: ['p'], cascadeFrom: {'a': 'p'}).cascadeFrom, {
+        'a': 'p',
+      });
     });
 
     test('lists are copied and unmodifiable', () {
