@@ -150,6 +150,10 @@ void main() {
       'search palette': (c, r) => launchCommandPalette(c, r, asSheet: sheet),
     };
     for (final entry in overlays.entries) {
+      // On Android the palette is the /search route, not an overlay; it needs
+      // a router and is covered with the real router in command_palette_test
+      // and in the search route case above.
+      if (sheet && entry.key == 'search palette') continue;
       testWidgets('${entry.key} at 360 px, 2x text (${platform.name})',
           (tester) async {
         final app = await pumpApp(
