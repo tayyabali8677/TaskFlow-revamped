@@ -8,6 +8,7 @@ import '../features/capture/capture_launcher.dart';
 import '../features/inbox/inbox_providers.dart';
 import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
+import 'focus_overlay.dart';
 
 /// Window width at and above which the sidebar may show its labels. Below it
 /// the sidebar is always the icon rail (`03-OVERLAYS-RESPONSIVE-PLATFORM.md`
@@ -106,6 +107,14 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
                   children: [
                     _TopBar(onNew: _openCapture, onSearch: _openPalette),
                     Expanded(child: widget.navigationShell),
+                    // The focus timer, along the bottom of the content: in
+                    // the flow of the column, so it covers nothing.
+                    FocusMiniBar(
+                      hidden: isFocusHubPath(
+                        widget.navigationShell.shellRouteContext.routerState.uri
+                            .path,
+                      ),
+                    ),
                   ],
                 ),
               ),

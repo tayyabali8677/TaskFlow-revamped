@@ -76,6 +76,9 @@ void main() {
       expect(const TagsRoute().location, '/tags');
       expect(const RecurrenceRoute().location, '/recurrence');
       expect(const EnergyZonesRoute().location, '/plan/energy');
+      expect(const FocusRoute().location, '/focus');
+      expect(const FocusRoute(taskId: 'a b').location, '/focus?task=a+b');
+      expect(const FocusHistoryRoute().location, '/focus/history');
       expect(const AreasRoute().location, '/areas');
       expect(const HabitsRoute().location, '/habits');
       expect(const RoutineRoute().location, '/routine');

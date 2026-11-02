@@ -7089,4 +7089,410 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineMiniOpen => 'Open routine';
+
+  @override
+  String get fnotifyTitleShortBreak => 'Time for a short break';
+
+  @override
+  String get fnotifyTitleLongBreak => 'Time for a long break';
+
+  @override
+  String get fnotifyTitleBreakOver => 'Break is over';
+
+  @override
+  String get fnotifyBodyWork => 'Your focus session is done.';
+
+  @override
+  String fnotifyBodyWorkTask(String task) {
+    return 'You finished a focus session on $task.';
+  }
+
+  @override
+  String get fnotifyBodyBreakOver => 'Ready for the next focus session?';
+
+  @override
+  String get focusTitle => 'Focus';
+
+  @override
+  String get focusHistory => 'History';
+
+  @override
+  String get focusSettings => 'Timer settings';
+
+  @override
+  String get focusPhaseWork => 'Focus';
+
+  @override
+  String get focusPhaseShortBreak => 'Short break';
+
+  @override
+  String get focusPhaseLongBreak => 'Long break';
+
+  @override
+  String get focusPhasePaused => 'Paused';
+
+  @override
+  String get focusPhaseFocusOver => 'Focus time is up';
+
+  @override
+  String get focusPhaseBreakOver => 'Break is over';
+
+  @override
+  String get focusPhaseReady => 'Ready to focus';
+
+  @override
+  String focusSemantics(String phase) {
+    return '$phase';
+  }
+
+  @override
+  String focusSemanticsTask(String phase, String task) {
+    return '$phase, on $task';
+  }
+
+  @override
+  String get focusStart => 'Start focus';
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusResume => 'Resume';
+
+  @override
+  String get focusSkipToBreak => 'Skip to break';
+
+  @override
+  String get focusSkipBreak => 'Skip break';
+
+  @override
+  String get focusStartBreak => 'Start the break';
+
+  @override
+  String get focusStartNextFocus => 'Start focus';
+
+  @override
+  String get focusStop => 'Stop';
+
+  @override
+  String focusCycle(int n, int total) {
+    return 'Focus session $n of $total in this set';
+  }
+
+  @override
+  String get focusTaskLabel => 'Task to work on';
+
+  @override
+  String get focusTaskHint => 'No task (free session)';
+
+  @override
+  String get focusPickerSearch => 'Search tasks';
+
+  @override
+  String get focusPickerSearchLabel => 'Search tasks';
+
+  @override
+  String get focusPickerNoResults => 'No task matches.';
+
+  @override
+  String get focusPickerEmpty => 'You have no open tasks.';
+
+  @override
+  String get focusPickerDone => 'Done';
+
+  @override
+  String get focusPickerClear => 'No task (free session)';
+
+  @override
+  String get focusRecoveredTitle => 'Your timer was restored';
+
+  @override
+  String focusRecoveredBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'While the app was closed, $count phases finished and were recorded.',
+      one: 'While the app was closed, 1 phase finished and was recorded.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get focusReviewTitle => 'A long time passed while the app was closed';
+
+  @override
+  String focusReviewBody(int sessions, String away) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: 'About $away passed, enough for $sessions focus sessions.',
+      one: 'About $away passed, enough for 1 focus session.',
+    );
+    return '$_temp0 Count them as focus time?';
+  }
+
+  @override
+  String focusReviewCredit(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: 'Count $sessions sessions',
+      one: 'Count 1 session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get focusReviewDiscard => 'End without counting';
+
+  @override
+  String focusSwitchBanner(String task) {
+    return 'A session is running. Switch to $task?';
+  }
+
+  @override
+  String get focusSwitchAction => 'Switch';
+
+  @override
+  String get focusReplaceTitle => 'Replace the current session?';
+
+  @override
+  String focusReplaceMessage(String task) {
+    return 'The time already worked is saved. A new session starts on $task.';
+  }
+
+  @override
+  String get focusReplaceMessageFree =>
+      'The time already worked is saved. A new free session starts.';
+
+  @override
+  String get focusReplaceConfirm => 'Replace';
+
+  @override
+  String get focusReplaceCancel => 'Keep the current session';
+
+  @override
+  String get focusTodayTitle => 'Today';
+
+  @override
+  String get focusGoalLabel => 'Daily goal';
+
+  @override
+  String focusGoalFigure(String done, String goal) {
+    return '$done of $goal';
+  }
+
+  @override
+  String get focusGoalMet => 'Goal reached';
+
+  @override
+  String focusStreak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days day streak',
+      one: '1 day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String focusSessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '1 session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get focusTodaySessions => 'Today\'s sessions';
+
+  @override
+  String get focusTodayEmptyTitle => 'No sessions yet today';
+
+  @override
+  String get focusTodayEmptyBody => 'Start the timer to log your first one.';
+
+  @override
+  String get focusSessionFree => 'Free session';
+
+  @override
+  String get focusSessionStopped => 'stopped early';
+
+  @override
+  String focusSessionLine(String range, String length) {
+    return '$range, $length';
+  }
+
+  @override
+  String focusSessionDelete(String title) {
+    return 'Delete session $title';
+  }
+
+  @override
+  String focusToastDeleted(String title) {
+    return 'Deleted the session $title';
+  }
+
+  @override
+  String get focusSettingsTitle => 'Timer settings';
+
+  @override
+  String get focusSettingsPresets => 'Presets';
+
+  @override
+  String get focusPresetClassic => 'Classic 25 / 5 / 15';
+
+  @override
+  String get focusPresetShort => 'Short 15 / 3 / 10';
+
+  @override
+  String get focusPresetDeep => 'Deep 45 / 10 / 20';
+
+  @override
+  String get focusPresetLong => 'Long 90 / 20 / 30';
+
+  @override
+  String get focusSettingsWork => 'Focus length';
+
+  @override
+  String get focusSettingsShort => 'Short break';
+
+  @override
+  String get focusSettingsLong => 'Long break';
+
+  @override
+  String get focusSettingsEvery => 'Long break after how many sessions';
+
+  @override
+  String get focusSettingsAuto => 'Start the next phase automatically';
+
+  @override
+  String get focusSettingsAutoHelp =>
+      'When off, the timer waits at zero until you continue.';
+
+  @override
+  String get focusSettingsGoal => 'Daily goal';
+
+  @override
+  String get focusSettingsInvalid =>
+      'Enter a length between 1 minute and 4 hours.';
+
+  @override
+  String get focusSettingsNote => 'Changes apply to the next phase.';
+
+  @override
+  String get focusSettingsSave => 'Save';
+
+  @override
+  String get focusLoadErrorTitle => 'The timer could not be loaded';
+
+  @override
+  String get focusLoadError => 'Your session is safe. Try again in a moment.';
+
+  @override
+  String get focusRetry => 'Try again';
+
+  @override
+  String get fhistTitle => 'Focus history';
+
+  @override
+  String get fhistBack => 'Back to Focus';
+
+  @override
+  String get fhistRangeLabel => 'Range';
+
+  @override
+  String get fhistRange7 => '7 days';
+
+  @override
+  String get fhistRange30 => '30 days';
+
+  @override
+  String get fhistRange90 => '90 days';
+
+  @override
+  String get fhistTotal => 'Total focus time';
+
+  @override
+  String get fhistBestDay => 'Best day';
+
+  @override
+  String fhistBestDayValue(String time, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$time on $dateString';
+  }
+
+  @override
+  String get fhistStreak => 'Current streak';
+
+  @override
+  String get fhistByTask => 'By task';
+
+  @override
+  String get fhistFreeSessions => 'Free sessions';
+
+  @override
+  String fhistDayHeading(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String fhistDayTotal(String time, String sessions) {
+    return '$time in $sessions';
+  }
+
+  @override
+  String get fhistEmptyTitle => 'No focus sessions yet';
+
+  @override
+  String get fhistEmptyBody => 'Sessions you finish appear here, newest first.';
+
+  @override
+  String get fhistEmptyRangeTitle => 'Nothing in this range';
+
+  @override
+  String get fhistEmptyRangeBody => 'Try a longer range.';
+
+  @override
+  String get fhistLoadErrorTitle => 'The history could not be loaded';
+
+  @override
+  String get fhistLoadError => 'Your sessions are safe. Try again in a moment.';
+
+  @override
+  String get fhistRetry => 'Try again';
+
+  @override
+  String get fminiRegion => 'Focus timer';
+
+  @override
+  String get fminiOpen => 'Open Focus';
+
+  @override
+  String get fminiPause => 'Pause focus';
+
+  @override
+  String get fminiResume => 'Resume focus';
+
+  @override
+  String get fminiStop => 'Stop focus';
+
+  @override
+  String get fminiNext => 'Start the next phase';
+
+  @override
+  String get fminiRestored => 'Session restored';
+
+  @override
+  String get fminiReview => 'Review your focus time';
 }

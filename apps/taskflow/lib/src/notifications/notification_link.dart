@@ -87,6 +87,8 @@ class NotificationLink {
           taskId: uri.pathSegments.first,
           occurrence: uri.queryParameters['occ'],
         );
+      case 'focus':
+        return NotificationLink(location: const FocusRoute().location);
       case 'today':
         return NotificationLink(
           location: destinationPath(TfDestination.today),
