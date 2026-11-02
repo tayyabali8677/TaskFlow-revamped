@@ -235,9 +235,17 @@ final class BulkFailure {
 /// [BulkFailureReason.rolledBack]. There is no state where some of a failed
 /// batch stuck.
 final class BulkResult {
-  const BulkResult({required this.updated, required this.failed});
+  const BulkResult({
+    required this.updated,
+    required this.failed,
+    this.deleteHlcs = const {},
+  });
 
   final List<String> updated;
+
+  /// For [TaskRepository.bulkDelete]: what each delete stamped, by task id.
+  /// Pass it to [TaskRepository.restoreDeleted] to undo safely.
+  final Map<String, String> deleteHlcs;
   final List<BulkFailure> failed;
 
   bool get isComplete => failed.isEmpty;

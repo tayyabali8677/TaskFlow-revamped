@@ -161,3 +161,10 @@ Screens under `apps/taskflow/lib/src/features/{projects,areas,tags}/`; router un
 - Not built: "last used" date on tags (no data), project drag between areas (menu "Move to area" is the way), project duplicate, start/due dates in the form.
 - Test note: a membership write (`TaskTagRepository.add/setTagsForTask`) made inside `app.write` while a usage stream is watched stalls in the widget harness (same family as the restore artifact in DEVIATIONS); tag tests write memberships only through the UI paths or the seed.
 - Screens render check: `SHOT_DIR=<dir> flutter test --tags screenshot --update-goldens test/screenshots/org_screenshot_test.dart` (the Arabic tag shows tofu there: the test font has no Arabic glyphs).
+
+### P1-T09 / T14 finish (after merging main)
+
+- Delete Undo now uses the hardened `TombstoneService.restore` with `expectedHlc`: `BulkResult.deleteHlcs` (new) carries each delete's stamp, `TaskRepository.restoreDeleted(Map<id, hlc>)` revives all in one transaction, the app wraps it in `UndoGuard.ifUnchanged` + `mapRestoreErrors`. A task changed or deleted again since makes the undo decline ("changed since"); tested in `bulk_test.dart` and `bulk_task_ops_test.dart`.
+- `TombstoneService.restore` from this branch was dropped in favour of main's.
+- Router and shell tests expect the real `TasksScreen`. The Tasks list shows an endlessly animating skeleton until Drift delivers, so tests that pump the real app use a settle helper (real-async delay then pump) instead of a bare `pumpAndSettle`.
+- Still deviations: "created" sort is "recently edited"; filters are session-only.

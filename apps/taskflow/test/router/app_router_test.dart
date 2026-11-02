@@ -8,6 +8,7 @@ import 'package:taskflow/src/core/routes/unavailable_route_state.dart';
 import 'package:taskflow/src/features/areas/areas_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:taskflow/src/features/tags/tags_screen.dart';
+import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/router/app_routes.dart';
@@ -26,6 +27,17 @@ void _test(String description, Future<void> Function(WidgetTester) body) {
   });
 }
 
+/// The harness of the test being run, so navigation helpers can let Drift's
+/// streams deliver: the Tasks list shows an endlessly animating skeleton
+/// until its first rows arrive, which would make `pumpAndSettle` time out.
+AppHarness? _harness;
+
+Future<void> _settle(WidgetTester tester) async {
+  await tester.pump();
+  await _harness?.settle();
+  await tester.pumpAndSettle();
+}
+
 /// A well-formed id no row has.
 const _ghost = '018f3c1e-0000-7000-8000-000000000001';
 
@@ -41,7 +53,7 @@ class _Ctx {
   /// Enters [location] the way a platform deep link does.
   Future<void> link(WidgetTester tester, String location) async {
     router.go(location);
-    await tester.pumpAndSettle();
+    await _settle(tester);
   }
 }
 
@@ -67,6 +79,7 @@ Future<_Ctx> _open(
       taskId = (await s.task('Ship it', project: project)).id;
     },
   );
+  _harness = app;
   return _Ctx(router, app, taskId, projectId);
 }
 
@@ -80,18 +93,18 @@ TfDestination _destination(WidgetTester tester) {
 
 Future<void> _push(WidgetTester tester, AppRoute route) async {
   route.push<void>(tester.element(find.byType(AppShell)));
-  await tester.pumpAndSettle();
+  await _settle(tester);
 }
 
 /// The system back button (Android hardware back or gesture).
 Future<void> _back(WidgetTester tester) async {
   await tester.binding.handlePopRoute();
-  await tester.pumpAndSettle();
+  await _settle(tester);
 }
 
 Future<void> _go(WidgetTester tester, AppRoute route) async {
   route.go(tester.element(find.byType(AppShell)));
-  await tester.pumpAndSettle();
+  await _settle(tester);
 }
 
 Finder _taskDetail(String id) => find.byKey(ValueKey('task-detail:$id'));
@@ -101,10 +114,7 @@ final _unavailable = find.byType(UnavailableRouteState);
 void main() {
   group('every P1 route resolves inside the shell', () {
     final table = <String, (Finder Function(), TfDestination)>{
-      '/tasks': (
-        () => find.byKey(const ValueKey(TfDestination.tasks)),
-        TfDestination.tasks
-      ),
+      '/tasks': (() => find.byType(TasksScreen), TfDestination.tasks),
       '/inbox': (
         () => find.byKey(const ValueKey(TfDestination.inbox)),
         TfDestination.inbox
@@ -219,7 +229,7 @@ void main() {
       final ctx = await _open(tester);
       await ctx.link(tester, const TaskDetailRoute('abc').location);
       await tester.tap(find.text('Go to Tasks'));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(_location(ctx.router), '/tasks');
     });
 

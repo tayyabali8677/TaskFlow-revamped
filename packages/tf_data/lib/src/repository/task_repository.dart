@@ -925,16 +925,19 @@ final class TaskRepository {
       return await _db.transaction(() async {
         final updated = <String>[];
         final failed = <BulkFailure>[];
+        final hlcs = <String, String>{};
         for (final id in order) {
           if (await find(id) == null) {
             failed.add(BulkFailure(id, BulkFailureReason.notFound));
             continue;
           }
           onBeforeWrite?.call(id);
-          await _tombstones.softDelete('tasks', id);
+          final counts = await _tombstones.softDelete('tasks', id);
           updated.add(id);
+          final hlc = counts.deleteHlc;
+          if (hlc != null) hlcs[id] = hlc;
         }
-        return BulkResult(updated: updated, failed: failed);
+        return BulkResult(updated: updated, failed: failed, deleteHlcs: hlcs);
       });
     } on Object catch (e) {
       return BulkResult(
@@ -958,11 +961,14 @@ final class TaskRepository {
     return SubtreeCounts(Map.unmodifiable(total));
   }
 
-  /// Undoes a delete: revives each task in [ids] with what was deleted along
-  /// with it, in one transaction.
-  Future<void> restoreDeleted(Set<String> ids) => _db.transaction(() async {
-        for (final id in ids) {
-          await _tombstones.restore('tasks', id);
+  /// Undoes a delete: revives each task with what was deleted along with it,
+  /// in one transaction. [deleteHlcs] is `BulkResult.deleteHlcs` from the
+  /// delete; a task edited or deleted again since refuses the whole undo with
+  /// `RestoreRefused` (nothing is revived).
+  Future<void> restoreDeleted(Map<String, String> deleteHlcs) =>
+      _db.transaction(() async {
+        for (final e in deleteHlcs.entries) {
+          await _tombstones.restore('tasks', e.key, expectedHlc: e.value);
         }
       });
 

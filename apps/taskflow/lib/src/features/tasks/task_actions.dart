@@ -26,6 +26,7 @@ import '../../core/feedback/write_failed.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../projects/undo_toaster.dart';
 import 'task_list_model.dart';
 
 class TaskActions {
@@ -238,7 +239,14 @@ class TaskActions {
           ? l10n.tasklistDeleted(gone.length)
           : l10n.tasklistBulkPartial(gone.length, ids.length, r.failed.length),
       debugLabel: 'tasks.delete',
-      undo: () => _repo.restoreDeleted(gone),
+      // Pinned to what each delete stamped: a task changed or deleted again
+      // since makes the whole undo decline (UndoRefused), nothing revived.
+      undo: UndoGuard.ifUnchanged(
+        stillMatches: () async => r.deleteHlcs.length == gone.length,
+        undo: () => mapRestoreErrors(
+          () => _repo.restoreDeleted(r.deleteHlcs),
+        ),
+      ),
     );
     if (!r.isComplete) await _showFailures(r, titles);
     return r.isComplete;

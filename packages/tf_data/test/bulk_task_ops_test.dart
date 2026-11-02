@@ -2,7 +2,6 @@
 /// field values, bulk tag change, the all-tags stream, and tombstone restore.
 library;
 
-import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -50,7 +49,7 @@ void main() {
       expect(await tasks.find(a.id), isNull);
       expect(await subtasks.watchForTask(a.id).first, isEmpty);
 
-      await tasks.restoreDeleted({a.id, b.id});
+      await tasks.restoreDeleted(result.deleteHlcs);
       expect(await tasks.find(a.id), isNotNull);
       expect(await tasks.find(b.id), isNotNull);
       expect(await subtasks.watchForTask(a.id).first, hasLength(1));
@@ -63,11 +62,28 @@ void main() {
       final gone = await subtasks.create(taskId: a.id, title: 'gone');
       await TombstoneService(db, fixture.sync).softDelete('subtasks', gone.id);
       fixture.clock.advance(const Duration(seconds: 5));
-      await tasks.bulkDelete({a.id});
+      final del = await tasks.bulkDelete({a.id});
       fixture.clock.advance(const Duration(seconds: 5));
-      await tasks.restoreDeleted({a.id});
+      await tasks.restoreDeleted(del.deleteHlcs);
       final live = await subtasks.watchForTask(a.id).first;
       expect([for (final s in live) s.id], [keep.id]);
+    });
+
+    test('restore is refused, all or nothing, when a task changed since',
+        () async {
+      final a = await tasks.create(title: 'A');
+      final b = await tasks.create(title: 'B');
+      final del = await tasks.bulkDelete({a.id, b.id});
+      expect(del.deleteHlcs.keys.toSet(), {a.id, b.id});
+      await expectLater(
+        tasks.restoreDeleted({
+          a.id: del.deleteHlcs[a.id]!,
+          b.id: 'not-the-delete-stamp',
+        }),
+        throwsA(isA<RestoreRefused>()),
+      );
+      expect(await tasks.find(a.id), isNull);
+      expect(await tasks.find(b.id), isNull);
     });
 
     test('an unknown id is reported and the rest still deleted', () async {

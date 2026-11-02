@@ -213,6 +213,32 @@ void main() {
       expect(find.text('Task B'), findsOneWidget);
     });
 
+    tw('delete Undo is refused when the task was changed since', (t) async {
+      final app = await open(t, seed: (s) async {
+        await s.task('Task A', dueInDays: 0);
+        await s.task('Task B', dueInDays: 0);
+      });
+      final rows = await app.write(() => app.tasks.listForProject(null));
+      final a = rows.firstWhere((r) => r.title == 'Task A');
+      await withKey(
+          t, LogicalKeyboardKey.controlLeft, () => tapTitle(t, 'Task A'));
+      await t.tap(find.widgetWithText(TfButton, 'Delete'));
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(TfButton, 'Delete').last);
+      await app.settle();
+      expect(find.text('Task A'), findsNothing);
+      // Another device edits the tombstone: its stamp no longer matches.
+      await app.write(() => app.db.customStatement(
+          "UPDATE tasks SET hlc = 'zzzz-edited' WHERE id = '${a.id}'"));
+      await tapToastAction(t, 'Undo');
+      await app.settle();
+      expect(find.text('Task A'), findsNothing);
+      expect(
+        find.text('That item was changed since, so the undo was skipped.'),
+        findsOneWidget,
+      );
+    });
+
     tw('a failure on one task rolls back all and says why', (t) async {
       final app = await open(t, seed: five);
       final rows = await app.write(() => app.tasks.listForProject(null));
