@@ -62,6 +62,7 @@ const _prefixes = <String>{
   'notifs', // reminders list and notification settings (P1-T21)
   'palette', // command palette and search (P1-T22)
   'sync', // Settings > Sync, pairing and diagnostics (P2-T16)
+  'cal', // Calendar week and month (P3-T05, T06)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

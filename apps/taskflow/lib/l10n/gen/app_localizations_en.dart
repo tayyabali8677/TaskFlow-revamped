@@ -5132,4 +5132,326 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncOffConfirm => 'Turn off';
+
+  @override
+  String get calToday => 'Today';
+
+  @override
+  String get calAddTask => 'Add task';
+
+  @override
+  String get calPreviousWeek => 'Previous week';
+
+  @override
+  String get calNextWeek => 'Next week';
+
+  @override
+  String get calPreviousDays => 'Previous three days';
+
+  @override
+  String get calNextDays => 'Next three days';
+
+  @override
+  String get calPreviousDay => 'Previous day';
+
+  @override
+  String get calNextDay => 'Next day';
+
+  @override
+  String calRangeTitle(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String calDayTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.yMMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calWeekNumber(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String get calFilterTasks => 'Tasks';
+
+  @override
+  String get calFilterRepeating => 'Repeating';
+
+  @override
+  String get calFilterFocus => 'Focus sessions';
+
+  @override
+  String get calAllDay => 'All day';
+
+  @override
+  String calAllDayMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get calFocusUntitled => 'Focus session';
+
+  @override
+  String calTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String calHour(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.j(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String calTimeRange(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.jm(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.jm(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String calDayLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat('E d', localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calDaySemantics(DateTime date, String isToday, int count) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.selectLogic(
+      isToday,
+      {
+        'yes': ', today',
+        'other': '',
+      },
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'nothing planned',
+    );
+    return '$dateString$_temp0, $_temp1';
+  }
+
+  @override
+  String calDayTotals(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0, $time';
+  }
+
+  @override
+  String calBlockLabel(String kind, String title, String range) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'focus': 'Focus session, $title, $range',
+        'repeat': '$title, repeating, $range',
+        'done': '$title, done, $range',
+        'other': '$title, $range',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calGridLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.MMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Time grid from $dateString';
+  }
+
+  @override
+  String calSlotLabel(DateTime day, DateTime time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Place on $dayString at $timeString';
+  }
+
+  @override
+  String get calMoveEarlier => 'Move 15 minutes earlier';
+
+  @override
+  String get calMoveLater => 'Move 15 minutes later';
+
+  @override
+  String get calMovePreviousDay => 'Move to the previous day';
+
+  @override
+  String get calMoveNextDay => 'Move to the next day';
+
+  @override
+  String get calLonger => 'Make 15 minutes longer';
+
+  @override
+  String get calShorter => 'Make 15 minutes shorter';
+
+  @override
+  String get calStripLabel => 'Days of this week';
+
+  @override
+  String calStripWeekday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.E(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calStripDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.d(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get calEmptyPointer =>
+      'Nothing is planned in this view. Drag across a day to add a block.';
+
+  @override
+  String get calEmptyTouch =>
+      'Nothing is planned in this view. Tap a time to add a block.';
+
+  @override
+  String get calLoadErrorTitle => 'The calendar could not be loaded';
+
+  @override
+  String get calLoadError => 'Your tasks are safe. Try again in a moment.';
+
+  @override
+  String get calRetry => 'Try again';
+
+  @override
+  String get calCreateTitle => 'New task';
+
+  @override
+  String calCreateWhen(DateTime date, String range) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString, $range';
+  }
+
+  @override
+  String get calCreateLabel => 'Task title';
+
+  @override
+  String get calCreateHint => 'What is it?';
+
+  @override
+  String get calCreateAdd => 'Add';
+
+  @override
+  String get calCreateCancel => 'Cancel';
+
+  @override
+  String get calCreateNeedsTitle => 'Type a title first.';
+
+  @override
+  String get calEditorStart => 'Starts at';
+
+  @override
+  String get calEditorLength => 'Length';
+
+  @override
+  String get calEditorLengthInvalid => 'Enter a length such as 45m or 1h 30m.';
+
+  @override
+  String get calEditorInvalid =>
+      'Set a start time and a length that end before midnight.';
+
+  @override
+  String get calEditorSave => 'Save';
+
+  @override
+  String get calEditorOpen => 'Open task';
+
+  @override
+  String get calEditorComplete => 'Mark done';
+
+  @override
+  String get calEditorReopen => 'Mark not done';
+
+  @override
+  String get calEditorUnschedule => 'Take off calendar';
+
+  @override
+  String calToastScheduled(String title) {
+    return 'Scheduled $title.';
+  }
+
+  @override
+  String calToastMoved(String title) {
+    return 'Moved $title.';
+  }
+
+  @override
+  String calToastResized(String title) {
+    return 'Changed the length of $title.';
+  }
+
+  @override
+  String calToastUpdated(String title) {
+    return 'Updated $title.';
+  }
+
+  @override
+  String calToastUnscheduled(String title) {
+    return 'Took $title off the calendar.';
+  }
+
+  @override
+  String calToastMovedToDay(String title) {
+    return 'Moved $title to another day.';
+  }
+
+  @override
+  String calToastAdded(String title) {
+    return 'Added $title.';
+  }
+
+  @override
+  String calToastDone(String title) {
+    return 'Marked $title done.';
+  }
+
+  @override
+  String calToastReopened(String title) {
+    return 'Marked $title not done.';
+  }
 }

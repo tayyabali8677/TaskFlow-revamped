@@ -1613,5 +1613,157 @@
   "syncOffButton": "Turn off sync on this device",
   "syncOffConfirmTitle": "Turn off sync?",
   "syncOffConfirmBody": "This device stops syncing and forgets the pairing code. To sync again you will enter the code again.",
-  "syncOffConfirm": "Turn off"
+  "syncOffConfirm": "Turn off",
+  "calToday": "Today",
+  "calAddTask": "Add task",
+  "calPreviousWeek": "Previous week",
+  "calNextWeek": "Next week",
+  "calPreviousDays": "Previous three days",
+  "calNextDays": "Next three days",
+  "calPreviousDay": "Previous day",
+  "calNextDay": "Next day",
+  "calRangeTitle": "{start} to {end}",
+  "@calRangeTitle": {
+    "description": "Title of the week or three-day view, for example Nov 2 to Nov 8, 2026.",
+    "placeholders": {
+      "start": {"type": "DateTime", "format": "MMMd"},
+      "end": {"type": "DateTime", "format": "yMMMd"}
+    }
+  },
+  "calDayTitle": "{date}",
+  "@calDayTitle": {
+    "description": "Title of the single-day view, for example Monday, November 2, 2026.",
+    "placeholders": {"date": {"type": "DateTime", "format": "yMMMMEEEEd"}}
+  },
+  "calWeekNumber": "Week {week}",
+  "@calWeekNumber": {"placeholders": {"week": {"type": "int"}}},
+  "calFilterTasks": "Tasks",
+  "calFilterRepeating": "Repeating",
+  "calFilterFocus": "Focus sessions",
+  "calAllDay": "All day",
+  "calAllDayMore": "+{count} more",
+  "@calAllDayMore": {"placeholders": {"count": {"type": "int"}}},
+  "calFocusUntitled": "Focus session",
+  "calTime": "{time}",
+  "@calTime": {
+    "description": "A time of day, for example 9:30 AM.",
+    "placeholders": {"time": {"type": "DateTime", "format": "jm"}}
+  },
+  "calHour": "{time}",
+  "@calHour": {
+    "description": "A whole hour on the time axis, for example 9 AM.",
+    "placeholders": {"time": {"type": "DateTime", "format": "j"}}
+  },
+  "calTimeRange": "{start} to {end}",
+  "@calTimeRange": {
+    "description": "The time span of a block, for example 9:00 AM to 10:30 AM.",
+    "placeholders": {
+      "start": {"type": "DateTime", "format": "jm"},
+      "end": {"type": "DateTime", "format": "jm"}
+    }
+  },
+  "calDayLabel": "{date}",
+  "@calDayLabel": {
+    "description": "Column heading of a day, for example Mon 2.",
+    "placeholders": {"date": {"type": "DateTime", "format": "E d", "isCustomDateFormat": "true"}}
+  },
+  "calDaySemantics": "{date}{isToday, select, yes{, today} other{}}, {count, plural, =0{nothing planned} one{1 task} other{{count} tasks}}",
+  "@calDaySemantics": {
+    "description": "Spoken name of a day column or day cell.",
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "MMMMEEEEd"},
+      "isToday": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "calDayTotals": "{count, plural, one{1 task} other{{count} tasks}}, {time}",
+  "@calDayTotals": {
+    "description": "Quiet second line of a day heading: how many tasks and how much scheduled time, for example 3 tasks, 4h.",
+    "placeholders": {"count": {"type": "int"}, "time": {"type": "String"}}
+  },
+  "calBlockLabel": "{kind, select, focus{Focus session, {title}, {range}} repeat{{title}, repeating, {range}} done{{title}, done, {range}} other{{title}, {range}}}",
+  "@calBlockLabel": {
+    "description": "Spoken name of a block on the time grid.",
+    "placeholders": {
+      "kind": {"type": "String"},
+      "title": {"type": "String"},
+      "range": {"type": "String"}
+    }
+  },
+  "calGridLabel": "Time grid from {date}",
+  "@calGridLabel": {
+    "description": "Spoken name of the whole time grid.",
+    "placeholders": {"date": {"type": "DateTime", "format": "MMMMEEEEd"}}
+  },
+  "calSlotLabel": "Place on {day} at {time}",
+  "@calSlotLabel": {
+    "description": "Name of an empty time slot in place mode, for example Place on Monday at 10:30 AM.",
+    "placeholders": {
+      "day": {"type": "DateTime", "format": "EEEE"},
+      "time": {"type": "DateTime", "format": "jm"}
+    }
+  },
+  "calMoveEarlier": "Move 15 minutes earlier",
+  "calMoveLater": "Move 15 minutes later",
+  "calMovePreviousDay": "Move to the previous day",
+  "calMoveNextDay": "Move to the next day",
+  "calLonger": "Make 15 minutes longer",
+  "calShorter": "Make 15 minutes shorter",
+  "calStripLabel": "Days of this week",
+  "calStripWeekday": "{date}",
+  "@calStripWeekday": {
+    "description": "Short weekday name above a day number, for example Mon.",
+    "placeholders": {"date": {"type": "DateTime", "format": "E"}}
+  },
+  "calStripDay": "{date}",
+  "@calStripDay": {
+    "description": "A day number in the week strip, for example 2.",
+    "placeholders": {"date": {"type": "DateTime", "format": "d"}}
+  },
+  "calEmptyPointer": "Nothing is planned in this view. Drag across a day to add a block.",
+  "calEmptyTouch": "Nothing is planned in this view. Tap a time to add a block.",
+  "calLoadErrorTitle": "The calendar could not be loaded",
+  "calLoadError": "Your tasks are safe. Try again in a moment.",
+  "calRetry": "Try again",
+  "calCreateTitle": "New task",
+  "calCreateWhen": "{date}, {range}",
+  "@calCreateWhen": {
+    "description": "When the new task will be placed, for example Mon, Nov 2, 9:00 AM to 10:00 AM.",
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "MMMEd"},
+      "range": {"type": "String"}
+    }
+  },
+  "calCreateLabel": "Task title",
+  "calCreateHint": "What is it?",
+  "calCreateAdd": "Add",
+  "calCreateCancel": "Cancel",
+  "calCreateNeedsTitle": "Type a title first.",
+  "calEditorStart": "Starts at",
+  "calEditorLength": "Length",
+  "calEditorLengthInvalid": "Enter a length such as 45m or 1h 30m.",
+  "calEditorInvalid": "Set a start time and a length that end before midnight.",
+  "calEditorSave": "Save",
+  "calEditorOpen": "Open task",
+  "calEditorComplete": "Mark done",
+  "calEditorReopen": "Mark not done",
+  "calEditorUnschedule": "Take off calendar",
+  "calToastScheduled": "Scheduled {title}.",
+  "@calToastScheduled": {"placeholders": {"title": {"type": "String"}}},
+  "calToastMoved": "Moved {title}.",
+  "@calToastMoved": {"placeholders": {"title": {"type": "String"}}},
+  "calToastResized": "Changed the length of {title}.",
+  "@calToastResized": {"placeholders": {"title": {"type": "String"}}},
+  "calToastUpdated": "Updated {title}.",
+  "@calToastUpdated": {"placeholders": {"title": {"type": "String"}}},
+  "calToastUnscheduled": "Took {title} off the calendar.",
+  "@calToastUnscheduled": {"placeholders": {"title": {"type": "String"}}},
+  "calToastMovedToDay": "Moved {title} to another day.",
+  "@calToastMovedToDay": {"placeholders": {"title": {"type": "String"}}},
+  "calToastAdded": "Added {title}.",
+  "@calToastAdded": {"placeholders": {"title": {"type": "String"}}},
+  "calToastDone": "Marked {title} done.",
+  "@calToastDone": {"placeholders": {"title": {"type": "String"}}},
+  "calToastReopened": "Marked {title} not done.",
+  "@calToastReopened": {"placeholders": {"title": {"type": "String"}}}
 }

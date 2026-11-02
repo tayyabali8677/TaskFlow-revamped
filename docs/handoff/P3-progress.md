@@ -57,3 +57,15 @@ The P2 recipe (plan section 7) for the three tables:
 14. Docs: this file and `packages/tf_data/README.md`.
 
 Open risks: a v4 build in a v5 group is blocked until it updates; two devices that cut the energy profile differently converge on rows that overlap and are only repaired on read (the next save writes the repaired shape); a profile cleared on one device while a never-synced device seeds the defaults can bring the default zones back.
+
+## P3-T05 calendar week (done; app lane, `apps/taskflow`)
+
+Files in `features/calendar/`: `calendar_model.dart` (pure: items, day packing through `layoutDay`, totals, density), `calendar_providers.dart` (view state kept in a provider so the week survives a tab switch; live task, focus and series streams folded into one `AsyncValue`), `schedule_actions.dart` (every write of a task's place in time), `week_view.dart`, `block_dialogs.dart` (create dialog, block editor sheet), `calendar_grid.dart`, `calendar_labels.dart`, `calendar_screen.dart` (replaces the placeholder). DI for the time repositories is `di/time_providers.dart` (a new file so the lane does not edit `providers.dart`). ARB prefix `cal`.
+
+- Writes: `SchedulingRepository` only, under `runWrite`; the grid never moves a block itself, so a failed write leaves it where it was and the standard "put back" toast shows. A write that changed something shows an Undo toast; the Undo is `repo.undo(change)`, guarded by the task's clock, and declines with the standard "changed since" message otherwise. Drag-to-create makes the task and its block, and removes the task again if the block write fails.
+- Shows: tasks (timed block, or all-day when only dated), open occurrences of repeating tasks (timed when the series has a due time; never draggable), work phases of focus sessions as neutral read-only blocks. Filters: tasks, repeating, focus (habits arrive with P4).
+- Columns by the width the screen has: 7 from 900, 3 from 560, else 1 under a week strip. Android: tap an empty slot to add, long-press a block to move it, tap a block for the editor sheet (time, length, done, take off calendar).
+- **Deviation:** added `SchedulingRepository.watchOnCalendarBetween` in `tf_data` (tasks by scheduled day, else due day). The existing queries cover only scheduled dates; the all-day row and the month grid need due dates too. Tested in `scheduling_repository_test.dart`.
+- **Deviation:** first day of week is a provider that returns Monday; the setting ("switch first day of week") is not built (D20 storage decision).
+- **Deviation:** desktop tap on a block opens the task detail (as the spec says); the block editor sheet is Android only. Desktop resizes by dragging the bottom edge or Shift+Arrow.
+- **Test note:** under `flutter_test`, two database operations in one `tester.runAsync` can deadlock when live streams are mounted (the second waits for the connection while a stream refresh waits for a pumped frame). Fixtures do one operation per `h.write` (see `test/features/calendar/calendar_harness.dart`).

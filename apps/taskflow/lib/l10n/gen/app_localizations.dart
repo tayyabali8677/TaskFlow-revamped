@@ -8194,6 +8194,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn off'**
   String get syncOffConfirm;
+
+  /// No description provided for @calToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calToday;
+
+  /// No description provided for @calAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get calAddTask;
+
+  /// No description provided for @calPreviousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get calPreviousWeek;
+
+  /// No description provided for @calNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get calNextWeek;
+
+  /// No description provided for @calPreviousDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous three days'**
+  String get calPreviousDays;
+
+  /// No description provided for @calNextDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Next three days'**
+  String get calNextDays;
+
+  /// No description provided for @calPreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get calPreviousDay;
+
+  /// No description provided for @calNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get calNextDay;
+
+  /// Title of the week or three-day view, for example Nov 2 to Nov 8, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String calRangeTitle(DateTime start, DateTime end);
+
+  /// Title of the single-day view, for example Monday, November 2, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calDayTitle(DateTime date);
+
+  /// No description provided for @calWeekNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String calWeekNumber(int week);
+
+  /// No description provided for @calFilterTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get calFilterTasks;
+
+  /// No description provided for @calFilterRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating'**
+  String get calFilterRepeating;
+
+  /// No description provided for @calFilterFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions'**
+  String get calFilterFocus;
+
+  /// No description provided for @calAllDay.
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get calAllDay;
+
+  /// No description provided for @calAllDayMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String calAllDayMore(int count);
+
+  /// No description provided for @calFocusUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get calFocusUntitled;
+
+  /// A time of day, for example 9:30 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String calTime(DateTime time);
+
+  /// A whole hour on the time axis, for example 9 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String calHour(DateTime time);
+
+  /// The time span of a block, for example 9:00 AM to 10:30 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String calTimeRange(DateTime start, DateTime end);
+
+  /// Column heading of a day, for example Mon 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calDayLabel(DateTime date);
+
+  /// Spoken name of a day column or day cell.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}{isToday, select, yes{, today} other{}}, {count, plural, =0{nothing planned} one{1 task} other{{count} tasks}}'**
+  String calDaySemantics(DateTime date, String isToday, int count);
+
+  /// Quiet second line of a day heading: how many tasks and how much scheduled time, for example 3 tasks, 4h.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task} other{{count} tasks}}, {time}'**
+  String calDayTotals(int count, String time);
+
+  /// Spoken name of a block on the time grid.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, focus{Focus session, {title}, {range}} repeat{{title}, repeating, {range}} done{{title}, done, {range}} other{{title}, {range}}}'**
+  String calBlockLabel(String kind, String title, String range);
+
+  /// Spoken name of the whole time grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Time grid from {date}'**
+  String calGridLabel(DateTime date);
+
+  /// Name of an empty time slot in place mode, for example Place on Monday at 10:30 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Place on {day} at {time}'**
+  String calSlotLabel(DateTime day, DateTime time);
+
+  /// No description provided for @calMoveEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move 15 minutes earlier'**
+  String get calMoveEarlier;
+
+  /// No description provided for @calMoveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move 15 minutes later'**
+  String get calMoveLater;
+
+  /// No description provided for @calMovePreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the previous day'**
+  String get calMovePreviousDay;
+
+  /// No description provided for @calMoveNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the next day'**
+  String get calMoveNextDay;
+
+  /// No description provided for @calLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'Make 15 minutes longer'**
+  String get calLonger;
+
+  /// No description provided for @calShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'Make 15 minutes shorter'**
+  String get calShorter;
+
+  /// No description provided for @calStripLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of this week'**
+  String get calStripLabel;
+
+  /// Short weekday name above a day number, for example Mon.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calStripWeekday(DateTime date);
+
+  /// A day number in the week strip, for example 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calStripDay(DateTime date);
+
+  /// No description provided for @calEmptyPointer.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned in this view. Drag across a day to add a block.'**
+  String get calEmptyPointer;
+
+  /// No description provided for @calEmptyTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned in this view. Tap a time to add a block.'**
+  String get calEmptyTouch;
+
+  /// No description provided for @calLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar could not be loaded'**
+  String get calLoadErrorTitle;
+
+  /// No description provided for @calLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks are safe. Try again in a moment.'**
+  String get calLoadError;
+
+  /// No description provided for @calRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get calRetry;
+
+  /// No description provided for @calCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get calCreateTitle;
+
+  /// When the new task will be placed, for example Mon, Nov 2, 9:00 AM to 10:00 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {range}'**
+  String calCreateWhen(DateTime date, String range);
+
+  /// No description provided for @calCreateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get calCreateLabel;
+
+  /// No description provided for @calCreateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get calCreateHint;
+
+  /// No description provided for @calCreateAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get calCreateAdd;
+
+  /// No description provided for @calCreateCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get calCreateCancel;
+
+  /// No description provided for @calCreateNeedsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a title first.'**
+  String get calCreateNeedsTitle;
+
+  /// No description provided for @calEditorStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at'**
+  String get calEditorStart;
+
+  /// No description provided for @calEditorLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get calEditorLength;
+
+  /// No description provided for @calEditorLengthInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a length such as 45m or 1h 30m.'**
+  String get calEditorLengthInvalid;
+
+  /// No description provided for @calEditorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a start time and a length that end before midnight.'**
+  String get calEditorInvalid;
+
+  /// No description provided for @calEditorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get calEditorSave;
+
+  /// No description provided for @calEditorOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get calEditorOpen;
+
+  /// No description provided for @calEditorComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get calEditorComplete;
+
+  /// No description provided for @calEditorReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark not done'**
+  String get calEditorReopen;
+
+  /// No description provided for @calEditorUnschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Take off calendar'**
+  String get calEditorUnschedule;
+
+  /// No description provided for @calToastScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled {title}.'**
+  String calToastScheduled(String title);
+
+  /// No description provided for @calToastMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {title}.'**
+  String calToastMoved(String title);
+
+  /// No description provided for @calToastResized.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed the length of {title}.'**
+  String calToastResized(String title);
+
+  /// No description provided for @calToastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {title}.'**
+  String calToastUpdated(String title);
+
+  /// No description provided for @calToastUnscheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Took {title} off the calendar.'**
+  String calToastUnscheduled(String title);
+
+  /// No description provided for @calToastMovedToDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {title} to another day.'**
+  String calToastMovedToDay(String title);
+
+  /// No description provided for @calToastAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {title}.'**
+  String calToastAdded(String title);
+
+  /// No description provided for @calToastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {title} done.'**
+  String calToastDone(String title);
+
+  /// No description provided for @calToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {title} not done.'**
+  String calToastReopened(String title);
 }
 
 class _AppLocalizationsDelegate
