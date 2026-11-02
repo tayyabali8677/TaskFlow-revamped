@@ -389,6 +389,18 @@ void main() {
       expect(validateLegacyExport(x.data), isEmpty);
     });
 
+    test('a row imported under the current mapping with no legacy_json exports',
+        () async {
+      // Nothing left over to keep is legitimate: it must not be skipped.
+      await _import(env, await rich());
+      await env.db.customStatement('UPDATE tasks SET legacy_json = NULL');
+      env.clock.millis = 1800000000000;
+      await _tasks(env).update(t1, title: const Value('Edited under v2'));
+      final x = await _exporter(env).build();
+      expect(task(x, t1)['name'], 'Edited under v2');
+      expect(x.report.rowsSkipped, 0);
+    });
+
     test('re-import backfills legacy_json, so the edited row exports whole',
         () async {
       final source = await rich();

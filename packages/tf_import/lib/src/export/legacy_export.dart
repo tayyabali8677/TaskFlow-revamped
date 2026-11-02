@@ -28,6 +28,8 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../mapping/mapping_core.dart' show mappingVersion;
+
 import '../mapping/org_tasks/legacy_time.dart';
 import '../mapping/org_tasks/tasks_mapper.dart' show combineNotes;
 import 'legacy_schema.dart';
@@ -131,9 +133,12 @@ final class LegacyExporter {
 
     // ── ledger: legacy ids for rows that came from the old app ───────────
     final legacyIds = <String, String>{};
-    final ledgerKeys = <String>{}; // 'table/id' of every imported row
+    // 'table/id' of every imported row, with the mapping version it was
+    // imported (or last re-applied) under.
+    final ledgerKeys = <String, int>{};
     for (final r in await _q('SELECT legacy_collection AS c, legacy_id AS l, '
-        'target_table AS t, target_id AS i FROM import_records')) {
+        'target_table AS t, target_id AS i, mapping_version AS v '
+        'FROM import_records')) {
       final c = r.read<String>('c');
       if (const {
         'tasks',
@@ -145,16 +150,21 @@ final class LegacyExporter {
       }.contains(c)) {
         legacyIds['${r.read<String>('t')}/${r.read<String>('i')}'] =
             r.read<String>('l');
-        ledgerKeys.add('${r.read<String>('t')}/${r.read<String>('i')}');
+        ledgerKeys['${r.read<String>('t')}/${r.read<String>('i')}'] =
+            r.read<int?>('v') ?? 0;
       }
     }
     String idOf(String table, String id) => legacyIds['$table/$id'] ?? id;
 
-    // An imported row with no legacy_json would, in the old app's Merge,
-    // replace the whole row and lose fields only the old app knows.
+    // A row imported BEFORE the current mapping saved its leftover old fields
+    // has no legacy_json, and in the old app's Merge it would replace the whole
+    // row and lose fields only the old app knows. A row imported under the
+    // current mapping with no legacy_json simply had nothing left to keep
+    // (a plain subtask, say) and exports normally.
     var skipped = 0;
     bool unsafe(String table, _RowLike r) {
-      if (!ledgerKeys.contains('$table/${r.read<String>('id')}')) return false;
+      final version = ledgerKeys['$table/${r.read<String>('id')}'];
+      if (version == null || version >= mappingVersion) return false;
       final text = r.read<String?>('legacy_json');
       if (text != null && text.isNotEmpty) return false;
       skipped++;
