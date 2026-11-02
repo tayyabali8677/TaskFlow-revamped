@@ -164,18 +164,23 @@ final class SyncTriggerInstaller {
       return false;
     }
     await _db.transaction(() async {
-      for (final name in installed) {
-        await _db.customStatement('DROP TRIGGER IF EXISTS "$name"');
-      }
-      for (final s in statements) {
-        await _db.customStatement(s);
-      }
+      // Take the write lock BEFORE looking at the installed set. Another
+      // connection (a background isolate opening the same file) can have
+      // installed the triggers since the read above; dropping only the stale
+      // list would then fail with "trigger already exists" and the open with
+      // it. The first write of a transaction also reads the newest snapshot.
       await _db.customStatement(
         'INSERT INTO sync_state (key, value) '
         "VALUES ('$triggerHashKey', ?) "
         'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
         [hash],
       );
+      for (final name in await installedNames()) {
+        await _db.customStatement('DROP TRIGGER IF EXISTS "$name"');
+      }
+      for (final s in statements) {
+        await _db.customStatement(s);
+      }
     });
     return true;
   }

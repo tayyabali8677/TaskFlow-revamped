@@ -624,7 +624,19 @@ final class TombstoneCollector {
           variables: [Variable<int>(cutoff)],
           updates: {},
         );
-        if (count > 0) removed[table] = count;
+        if (count > 0) {
+          removed[table] = count;
+          if (spec.syncEnabled) {
+            // The field clocks of a row that no longer exists are garbage
+            // (25 per task, forever). A re-created row, e.g. a deterministic
+            // membership id, would also inherit a bogus `prev_hlc` from them.
+            await _db.customStatement(
+              'DELETE FROM sync_field_clock WHERE entity_table = ? '
+              'AND row_id NOT IN (SELECT id FROM $table)',
+              [table],
+            );
+          }
+        }
       }
       await _db.customStatement(
         "DELETE FROM sync_state WHERE key = '$gcRunningKey'",

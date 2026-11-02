@@ -75,35 +75,59 @@ extension SyncCaptureOps on TaskFlowDatabase {
   }
 
   /// Runs [body] with the capture triggers inert (`applying = 1`), restoring
-  /// the flag afterwards. For applying remote changes, bulk loads and
-  /// migrations that must not be captured.
+  /// the previous value afterwards. For applying remote changes, bulk loads
+  /// and migrations that must not be captured.
   ///
-  /// Call it inside the transaction that does the work: then a failure rolls
-  /// the flag back with everything else.
-  Future<T> withCaptureSuspended<T>(Future<T> Function() body) async {
-    await seedSyncApplyState();
-    await customStatement('UPDATE sync_apply_state SET applying = 1');
-    try {
-      return await body();
-    } finally {
-      await customStatement('UPDATE sync_apply_state SET applying = 0');
-    }
+  /// Runs in its own transaction (a savepoint when already inside one), for
+  /// two reasons. The switch is a persistent row, so outside a transaction a
+  /// kill mid-body would leave capture off for good, and any other write
+  /// that interleaves on the connection meanwhile would be silently
+  /// uncaptured; a transaction rolls the flag back with the work and makes
+  /// other writers wait. And it nests: the inner call hands the switch back
+  /// as it found it (still on), not off.
+  Future<T> withCaptureSuspended<T>(Future<T> Function() body) {
+    return transaction(() async {
+      await seedSyncApplyState();
+      final before = (await customSelect(
+        'SELECT applying FROM sync_apply_state WHERE id = 1',
+      ).getSingle())
+          .read<int>('applying');
+      await customStatement('UPDATE sync_apply_state SET applying = 1');
+      try {
+        return await body();
+      } finally {
+        await customStatement(
+          'UPDATE sync_apply_state SET applying = ?',
+          [before],
+        );
+      }
+    });
   }
 
   /// Runs [body] with the hard-delete guard lifted. Garbage collection and
   /// restore-replace-all are the only legitimate physical deleters of
-  /// replicating rows. Same transaction advice as [withCaptureSuspended].
-  Future<T> withPhysicalDeleteAllowed<T>(Future<T> Function() body) async {
-    await customStatement(
-      'INSERT INTO sync_state (key, value) VALUES (\'$gcRunningKey\', \'1\') '
-      'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
-    );
-    try {
-      return await body();
-    } finally {
+  /// replicating rows. Transactional and re-entrant, like
+  /// [withCaptureSuspended].
+  Future<T> withPhysicalDeleteAllowed<T>(Future<T> Function() body) {
+    return transaction(() async {
+      final held = (await customSelect(
+            "SELECT COUNT(*) AS n FROM sync_state WHERE key = '$gcRunningKey'",
+          ).getSingle())
+              .read<int>('n') >
+          0;
       await customStatement(
-        "DELETE FROM sync_state WHERE key = '$gcRunningKey'",
+        'INSERT INTO sync_state (key, value) VALUES (\'$gcRunningKey\', \'1\') '
+        'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
       );
-    }
+      try {
+        return await body();
+      } finally {
+        if (!held) {
+          await customStatement(
+            "DELETE FROM sync_state WHERE key = '$gcRunningKey'",
+          );
+        }
+      }
+    });
   }
 }

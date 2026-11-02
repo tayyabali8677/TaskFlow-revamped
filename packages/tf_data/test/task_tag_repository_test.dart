@@ -65,13 +65,15 @@ void main() {
     expect(await repo.tagIdsForTask(taskId), isEmpty);
   });
 
-  test('after remove, adding the same pair again creates a fresh row',
+  test('after remove, adding the same pair again revives the one pair row',
       () async {
     final first = await repo.add(taskId: taskId, tagId: tagId);
     await repo.remove(taskId: taskId, tagId: tagId);
     final second = await repo.add(taskId: taskId, tagId: tagId);
 
-    expect(second.id, isNot(first.id));
+    // P2 D5: the id is per pair, so the tombstone is revived, not duplicated.
+    expect(second.id, first.id);
+    expect(second.deletedAt, isNull);
     expect(await repo.tagIdsForTask(taskId), [tagId]);
   });
 
