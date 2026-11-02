@@ -5,9 +5,13 @@
 /// store supplies a [ReplicaStoreHarness]; the suite only uses tables and
 /// columns every task-domain schema has: `areas.name`, `projects.area_id`,
 /// `tasks.title/notes/project_id` and `subtasks.title/task_id`.
+// package:test would pin the app's build_runner out of resolution, and the
+// app's flutter_test already pins test_api, so this one file uses test_api.
+// ignore_for_file: deprecated_member_use
 library;
 
-import 'package:test/test.dart';
+import 'package:matcher/expect.dart';
+import 'package:test_api/test_api.dart';
 import 'package:tf_domain/tf_domain.dart' show Hlc;
 
 import '../core/derive.dart';

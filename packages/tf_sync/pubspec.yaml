@@ -19,6 +19,11 @@ dependencies:
   # Hlc and SyncClass only.
   tf_domain:
     path: ../tf_domain
-  # Only `lib/testing.dart` imports it (the shared ReplicaStore contract
-  # suite), so a store in another package reuses the same tests.
+  # Only `lib/testing.dart` imports these (the shared ReplicaStore contract
+  # suite), so a store in another package reuses the same tests. test_api and
+  # matcher, not `test`, so flutter_test's own pins in the app still resolve.
+  test_api: ">=0.7.0 <1.0.0"
+  matcher: ">=0.12.0 <1.0.0"
+
+dev_dependencies:
   test: 1.31.1
