@@ -53,8 +53,8 @@ final class LegacyExportReport {
   /// default time (09:00 owner wall clock) was written.
   final int scheduledTimesInvented;
 
-  /// Template hosts (recurring task stand-ins) written as `recurringTasks`
-  /// rather than `tasks`.
+  /// Recurring-series hosts (imported template stand-ins, or tasks made here
+  /// with a repeat rule) written as `recurringTasks` rather than `tasks`.
   final int templateTasksFolded;
 
   /// Old-app tables not written, which Replace mode would wipe.
@@ -210,7 +210,12 @@ final class LegacyExporter {
     var scheduledInvented = 0;
     final tasks = <Map<String, Object?>>[];
     final taskLegacyId = <String, String>{};
-    for (final r in await _rows('tasks', where: 'is_template = 0')) {
+    // A task that carries a recurrence rule is the series' stand-in (the
+    // old app has no task row for a series): it goes out as a recurringTasks
+    // row only, never also as a plain task (that would show twice there).
+    for (final r in await _rows('tasks',
+        where: 'is_template = 0 AND id NOT IN '
+            '(SELECT task_id FROM recurrence_rules WHERE deleted_at IS NULL)')) {
       final id = r.read<String>('id');
       final legacyId = idOf('tasks', id);
       taskLegacyId[id] = legacyId;
@@ -374,7 +379,7 @@ final class LegacyExporter {
       final legacyId = idOf('recurrence_rules', id);
       ruleLegacy[id] = legacyId;
       if (r.read<String>('end_kind') != 'never') endConditions++;
-      if (r.read<int>('h_template') == 1) folded++;
+      folded++;
       final frequency = Frequency.values
           .where((f) =>
               f.dbValue == r.read<String>('frequency') ||

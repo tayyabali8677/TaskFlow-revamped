@@ -416,3 +416,5 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - Capture rapid entry clears the field at submit and puts the title back (in front of anything typed since) if the write fails.
 - "More options" marks the form as carrying unsaved input, so closing it asks first.
 - Android new-task save bar: "Save and add another" on its own line above a Cancel/Save row; two-button rows stay on one line whenever they fit at the current text scale.
+
+- **T23-4 A repeating task made in TaskFlow exports only as `recurringTasks`.** The old app has no task row for a series; exporting the host also as a task would show it twice. Hosts with a live rule are excluded from `tasks`.

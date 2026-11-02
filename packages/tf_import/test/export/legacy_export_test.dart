@@ -6,7 +6,8 @@ import 'dart:io' show File, Platform, gzip;
 
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
-import 'package:tf_domain/tf_domain.dart' show LocalDate;
+import 'package:tf_domain/tf_domain.dart'
+    show Frequency, LocalDate, RecurrenceRule;
 import 'package:tf_import/tf_import.dart';
 
 import '../support/db_support.dart';
@@ -276,6 +277,32 @@ void main() {
       expect(find(a)['dueDate'], '');
       expect(find(a)['createdAt'], isA<String>());
       expect(validateLegacyExport(a.data), isEmpty);
+    });
+
+    test('a repeating task made here is a recurringTasks row, not also a task',
+        () async {
+      await _import(env, await rich());
+      final host = await _tasks(env).create(title: 'Water plants');
+      await RecurrenceRuleRepository(
+        env.db,
+        env.sync,
+        TombstoneService(env.db, env.sync),
+      ).create(
+        taskId: host.id,
+        rule: RecurrenceRule(
+          frequency: Frequency.weekly,
+          startDate: LocalDate(2026, 11, 3),
+        ),
+      );
+      final x = await _exporter(env).build();
+      final tasks = (x.data['tasks']! as List).cast<Map<String, Object?>>();
+      final series =
+          (x.data['recurringTasks']! as List).cast<Map<String, Object?>>();
+      expect(tasks.where((t) => t['name'] == 'Water plants'), isEmpty);
+      final mine = series.singleWhere((r) => r['name'] == 'Water plants');
+      expect(mine['frequency'], 'weekly');
+      expect(mine['firstDate'], '2026-11-03');
+      expect(validateLegacyExport(x.data), isEmpty);
     });
 
     test('a tag change bumps the task updatedAt; deletion is not exported',

@@ -181,3 +181,10 @@ Screens under `apps/taskflow/lib/src/features/{projects,areas,tags}/`; router un
 ## P1-T11/T12 audit (2026-11-01)
 
 Audited and fixed on the lane branch. Tests: `packages/tf_data/test/task_save_coordinator_test.dart` (atomicity at each step with injected failures, pending entities, lost updates, rules), `apps/taskflow/test/features/tasks/task_form_audit_test.dart`, `apps/taskflow/test/features/capture/quick_capture_audit_test.dart`, `packages/tf_ui/test/foundation/text_direction_test.dart`. Seam for the coordinator (lane 1): Undo of delete is still not wired; it needs the hardened `TombstoneService.restore`.
+
+## Audit of P1-T20/T23/T24 (second pass, after merging main 2b0478c)
+
+- Fixed: the reminder service started before the database provider had opened (`NotificationActivationListener` now awaits the database and sync context before starting triggers or running a button), which crashed `app_shell_test` on the merged tree.
+- Fixed: a task made in TaskFlow with a repeat rule exported both as a task and as a `recurringTasks` row (it would show twice in the old app). A rule host now goes out only as a `recurringTasks` row. New test in `legacy_export_test.dart`.
+- `tool/legacy_export_check/check.sh` now also compiles and runs a scratch copy of the old app's REAL `src/lib/sync/import.ts` (Dexie stubbed with Map tables, nothing in the old repo edited): merge leaves every table TaskFlow does not own untouched, keeps a newer old-app edit, applies a TaskFlow edit, adds a TaskFlow task, is idempotent; Replace wipes habits (hence the merge-only warning).
+- Known limit: `taskSchedule.overrideAssignee` of an imported occurrence override is not kept (no column, no `legacy_json` on overrides); it is only lost if that occurrence is edited in TaskFlow and the edited row is merged into the old app.
