@@ -361,9 +361,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undoFailed => 'That change could not be undone.';
 
   @override
-  String get tasksDetailTitle => 'Task';
-
-  @override
   String get recurrenceTitle => 'Recurring tasks';
 
   @override
@@ -3240,4 +3237,311 @@ class AppLocalizationsEn extends AppLocalizations {
   String tagsToastDeleted(String name) {
     return 'Deleted $name.';
   }
+
+  @override
+  String get inboxTitle => 'Inbox';
+
+  @override
+  String inboxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '$count item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxSearchHint => 'Search inbox';
+
+  @override
+  String get inboxSearchLabel => 'Search the inbox';
+
+  @override
+  String get inboxSearchClear => 'Clear search';
+
+  @override
+  String get inboxSortLabel => 'Order by capture time';
+
+  @override
+  String get inboxSortNewest => 'Newest first';
+
+  @override
+  String get inboxSortOldest => 'Oldest first';
+
+  @override
+  String get inboxAddHint => 'Add to the inbox';
+
+  @override
+  String get inboxZeroTitle => 'Inbox zero';
+
+  @override
+  String get inboxZero =>
+      'Everything you captured has a home. Nothing is waiting to be sorted.';
+
+  @override
+  String get inboxFirstTitle => 'Nothing captured yet';
+
+  @override
+  String get inboxFirst =>
+      'Anything you add without a date or a project lands here, so you can sort it out later.';
+
+  @override
+  String get inboxFirstAction => 'Capture a task';
+
+  @override
+  String get inboxNoResultsTitle => 'No matches';
+
+  @override
+  String get inboxNoResults => 'No task in the inbox matches that search.';
+
+  @override
+  String inboxNoResultsTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are hidden by the search.',
+      one: '$count task is hidden by the search.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxTriageTitle => 'Sort this task';
+
+  @override
+  String get inboxTriageIdle => 'Choose a task to sort it.';
+
+  @override
+  String inboxCapturedToday(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Captured today at $timeString';
+  }
+
+  @override
+  String inboxCapturedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Captured $dateString';
+  }
+
+  @override
+  String get inboxFieldProject => 'Project';
+
+  @override
+  String get inboxFieldDue => 'Due';
+
+  @override
+  String get inboxFieldPriority => 'Priority';
+
+  @override
+  String get inboxFieldTags => 'Tags';
+
+  @override
+  String get inboxAssignProject => 'Assign project';
+
+  @override
+  String get inboxDueToday => 'Today';
+
+  @override
+  String get inboxDueTomorrow => 'Tomorrow';
+
+  @override
+  String get inboxDuePick => 'Pick date';
+
+  @override
+  String get inboxDueClear => 'Clear date';
+
+  @override
+  String get inboxTag => 'Add tag';
+
+  @override
+  String get inboxSomeday => 'Move to Someday';
+
+  @override
+  String get inboxComplete => 'Complete';
+
+  @override
+  String get inboxOpen => 'Open details';
+
+  @override
+  String get inboxDelete => 'Delete';
+
+  @override
+  String get inboxKeysHint =>
+      'Keys: T today, M tomorrow, D pick a date, P project, 1 to 5 priority, S Someday, C complete, J and K move.';
+
+  @override
+  String get taskdetailBreadcrumb => 'Tasks';
+
+  @override
+  String taskdetailBreadcrumbIn(String project) {
+    return 'Tasks / $project';
+  }
+
+  @override
+  String get taskdetailBack => 'Back to tasks';
+
+  @override
+  String get taskdetailClose => 'Close task';
+
+  @override
+  String get taskdetailEdit => 'Edit';
+
+  @override
+  String get taskdetailMore => 'More actions';
+
+  @override
+  String get taskdetailDuplicate => 'Duplicate task';
+
+  @override
+  String get taskdetailDelete => 'Delete task';
+
+  @override
+  String get taskdetailTitleHint => 'Task title';
+
+  @override
+  String get taskdetailFlags => 'Options';
+
+  @override
+  String taskdetailDueAt(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String get taskdetailNoReminders => 'No reminders. Use Edit to add one.';
+
+  @override
+  String taskdetailReminderAt(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String taskdetailTagRemove(String name) {
+    return 'Remove tag $name';
+  }
+
+  @override
+  String get taskdetailSaveFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String get taskdetailNotesSaved => 'Saved';
+
+  @override
+  String get taskdetailNotesUnsaved => 'Unsaved changes';
+
+  @override
+  String get taskdetailNotesSaving => 'Saving';
+
+  @override
+  String get taskdetailNotesFailed => 'Could not save the notes';
+
+  @override
+  String get taskdetailChangedElsewhere =>
+      'This task was changed elsewhere. You are seeing the latest version.';
+
+  @override
+  String get taskdetailConflictTitle =>
+      'This task changed while you were editing';
+
+  @override
+  String get taskdetailConflictMessage =>
+      'Your unsaved text has not been saved over the new version. Keep your edits to save them on top of it, or load the latest version and drop them.';
+
+  @override
+  String get taskdetailConflictKeep => 'Keep my edits';
+
+  @override
+  String get taskdetailConflictLatest => 'Load latest';
+
+  @override
+  String get taskdetailUnsavedTitle => 'Your notes could not be saved';
+
+  @override
+  String get taskdetailUnsavedMessage =>
+      'Discard the unsaved text, or keep editing and try again.';
+
+  @override
+  String get taskdetailActivity => 'Activity';
+
+  @override
+  String taskdetailCreated(String when) {
+    return 'Created $when';
+  }
+
+  @override
+  String taskdetailEdited(String when) {
+    return 'Edited $when';
+  }
+
+  @override
+  String taskdetailCompleted(String when) {
+    return 'Completed $when';
+  }
+
+  @override
+  String get taskdetailSubtasks => 'Subtasks';
+
+  @override
+  String taskdetailSubtaskProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get taskdetailSubtasksError => 'Subtasks could not be loaded.';
+
+  @override
+  String get taskdetailSubtaskHint => 'Add a subtask';
+
+  @override
+  String get taskdetailSubtaskAddLabel => 'New subtask title';
+
+  @override
+  String get taskdetailSubtaskAdd => 'Add';
+
+  @override
+  String get taskdetailSubtaskTitleLabel => 'Subtask title';
+
+  @override
+  String taskdetailSubtaskComplete(String title) {
+    return 'Complete $title';
+  }
+
+  @override
+  String taskdetailSubtaskReopen(String title) {
+    return 'Reopen $title';
+  }
+
+  @override
+  String taskdetailSubtaskMore(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get taskdetailSubtaskMenu => 'Subtask actions';
+
+  @override
+  String get taskdetailSubtaskUp => 'Move up';
+
+  @override
+  String get taskdetailSubtaskDown => 'Move down';
+
+  @override
+  String get taskdetailSubtaskMoveEdge =>
+      'It is already at the end of the list.';
+
+  @override
+  String get taskdetailSubtaskDelete => 'Delete subtask';
+
+  @override
+  String get taskdetailSubtaskFailed =>
+      'The subtask change could not be saved.';
+
+  @override
+  String get taskdetailResize => 'Resize task panel';
 }

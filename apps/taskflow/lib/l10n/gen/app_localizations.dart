@@ -688,12 +688,6 @@ abstract class AppLocalizations {
   /// **'That change could not be undone.'**
   String get undoFailed;
 
-  /// No description provided for @tasksDetailTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Task'**
-  String get tasksDetailTitle;
-
   /// No description provided for @recurrenceTitle.
   ///
   /// In en, this message translates to:
@@ -5140,6 +5134,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleted {name}.'**
   String tagsToastDeleted(String name);
+
+  /// No description provided for @inboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get inboxTitle;
+
+  /// No description provided for @inboxCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} item} other{{count} items}}'**
+  String inboxCount(int count);
+
+  /// No description provided for @inboxSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search inbox'**
+  String get inboxSearchHint;
+
+  /// No description provided for @inboxSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the inbox'**
+  String get inboxSearchLabel;
+
+  /// No description provided for @inboxSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get inboxSearchClear;
+
+  /// No description provided for @inboxSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Order by capture time'**
+  String get inboxSortLabel;
+
+  /// No description provided for @inboxSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get inboxSortNewest;
+
+  /// No description provided for @inboxSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get inboxSortOldest;
+
+  /// No description provided for @inboxAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the inbox'**
+  String get inboxAddHint;
+
+  /// No description provided for @inboxZeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox zero'**
+  String get inboxZeroTitle;
+
+  /// No description provided for @inboxZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you captured has a home. Nothing is waiting to be sorted.'**
+  String get inboxZero;
+
+  /// No description provided for @inboxFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing captured yet'**
+  String get inboxFirstTitle;
+
+  /// No description provided for @inboxFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you add without a date or a project lands here, so you can sort it out later.'**
+  String get inboxFirst;
+
+  /// No description provided for @inboxFirstAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture a task'**
+  String get inboxFirstAction;
+
+  /// No description provided for @inboxNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get inboxNoResultsTitle;
+
+  /// No description provided for @inboxNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No task in the inbox matches that search.'**
+  String get inboxNoResults;
+
+  /// No description provided for @inboxNoResultsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task is hidden by the search.} other{{count} tasks are hidden by the search.}}'**
+  String inboxNoResultsTotal(int count);
+
+  /// No description provided for @inboxTriageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort this task'**
+  String get inboxTriageTitle;
+
+  /// No description provided for @inboxTriageIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a task to sort it.'**
+  String get inboxTriageIdle;
+
+  /// Time of day the task was captured, for example 10:24 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured today at {time}'**
+  String inboxCapturedToday(DateTime time);
+
+  /// Date the task was captured, for example Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured {date}'**
+  String inboxCapturedOn(DateTime date);
+
+  /// No description provided for @inboxFieldProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get inboxFieldProject;
+
+  /// No description provided for @inboxFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get inboxFieldDue;
+
+  /// No description provided for @inboxFieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get inboxFieldPriority;
+
+  /// No description provided for @inboxFieldTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get inboxFieldTags;
+
+  /// No description provided for @inboxAssignProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign project'**
+  String get inboxAssignProject;
+
+  /// No description provided for @inboxDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get inboxDueToday;
+
+  /// No description provided for @inboxDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get inboxDueTomorrow;
+
+  /// No description provided for @inboxDuePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick date'**
+  String get inboxDuePick;
+
+  /// No description provided for @inboxDueClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get inboxDueClear;
+
+  /// No description provided for @inboxTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get inboxTag;
+
+  /// No description provided for @inboxSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to Someday'**
+  String get inboxSomeday;
+
+  /// No description provided for @inboxComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get inboxComplete;
+
+  /// No description provided for @inboxOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open details'**
+  String get inboxOpen;
+
+  /// No description provided for @inboxDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get inboxDelete;
+
+  /// No description provided for @inboxKeysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys: T today, M tomorrow, D pick a date, P project, 1 to 5 priority, S Someday, C complete, J and K move.'**
+  String get inboxKeysHint;
+
+  /// No description provided for @taskdetailBreadcrumb.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get taskdetailBreadcrumb;
+
+  /// No description provided for @taskdetailBreadcrumbIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks / {project}'**
+  String taskdetailBreadcrumbIn(String project);
+
+  /// No description provided for @taskdetailBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to tasks'**
+  String get taskdetailBack;
+
+  /// No description provided for @taskdetailClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close task'**
+  String get taskdetailClose;
+
+  /// No description provided for @taskdetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get taskdetailEdit;
+
+  /// No description provided for @taskdetailMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get taskdetailMore;
+
+  /// No description provided for @taskdetailDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate task'**
+  String get taskdetailDuplicate;
+
+  /// No description provided for @taskdetailDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get taskdetailDelete;
+
+  /// No description provided for @taskdetailTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get taskdetailTitleHint;
+
+  /// No description provided for @taskdetailFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get taskdetailFlags;
+
+  /// No description provided for @taskdetailDueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String taskdetailDueAt(String date, String time);
+
+  /// No description provided for @taskdetailNoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders. Use Edit to add one.'**
+  String get taskdetailNoReminders;
+
+  /// No description provided for @taskdetailReminderAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String taskdetailReminderAt(String date, String time);
+
+  /// No description provided for @taskdetailTagRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {name}'**
+  String taskdetailTagRemove(String name);
+
+  /// No description provided for @taskdetailSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get taskdetailSaveFailed;
+
+  /// No description provided for @taskdetailNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get taskdetailNotesSaved;
+
+  /// No description provided for @taskdetailNotesUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get taskdetailNotesUnsaved;
+
+  /// No description provided for @taskdetailNotesSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get taskdetailNotesSaving;
+
+  /// No description provided for @taskdetailNotesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the notes'**
+  String get taskdetailNotesFailed;
+
+  /// No description provided for @taskdetailChangedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was changed elsewhere. You are seeing the latest version.'**
+  String get taskdetailChangedElsewhere;
+
+  /// No description provided for @taskdetailConflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This task changed while you were editing'**
+  String get taskdetailConflictTitle;
+
+  /// No description provided for @taskdetailConflictMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsaved text has not been saved over the new version. Keep your edits to save them on top of it, or load the latest version and drop them.'**
+  String get taskdetailConflictMessage;
+
+  /// No description provided for @taskdetailConflictKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my edits'**
+  String get taskdetailConflictKeep;
+
+  /// No description provided for @taskdetailConflictLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Load latest'**
+  String get taskdetailConflictLatest;
+
+  /// No description provided for @taskdetailUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notes could not be saved'**
+  String get taskdetailUnsavedTitle;
+
+  /// No description provided for @taskdetailUnsavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the unsaved text, or keep editing and try again.'**
+  String get taskdetailUnsavedMessage;
+
+  /// No description provided for @taskdetailActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get taskdetailActivity;
+
+  /// No description provided for @taskdetailCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {when}'**
+  String taskdetailCreated(String when);
+
+  /// No description provided for @taskdetailEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited {when}'**
+  String taskdetailEdited(String when);
+
+  /// No description provided for @taskdetailCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {when}'**
+  String taskdetailCompleted(String when);
+
+  /// No description provided for @taskdetailSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get taskdetailSubtasks;
+
+  /// No description provided for @taskdetailSubtaskProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String taskdetailSubtaskProgress(int done, int total);
+
+  /// No description provided for @taskdetailSubtasksError.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks could not be loaded.'**
+  String get taskdetailSubtasksError;
+
+  /// No description provided for @taskdetailSubtaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subtask'**
+  String get taskdetailSubtaskHint;
+
+  /// No description provided for @taskdetailSubtaskAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New subtask title'**
+  String get taskdetailSubtaskAddLabel;
+
+  /// No description provided for @taskdetailSubtaskAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get taskdetailSubtaskAdd;
+
+  /// No description provided for @taskdetailSubtaskTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask title'**
+  String get taskdetailSubtaskTitleLabel;
+
+  /// No description provided for @taskdetailSubtaskComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {title}'**
+  String taskdetailSubtaskComplete(String title);
+
+  /// No description provided for @taskdetailSubtaskReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen {title}'**
+  String taskdetailSubtaskReopen(String title);
+
+  /// No description provided for @taskdetailSubtaskMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String taskdetailSubtaskMore(String title);
+
+  /// No description provided for @taskdetailSubtaskMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask actions'**
+  String get taskdetailSubtaskMenu;
+
+  /// No description provided for @taskdetailSubtaskUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get taskdetailSubtaskUp;
+
+  /// No description provided for @taskdetailSubtaskDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get taskdetailSubtaskDown;
+
+  /// No description provided for @taskdetailSubtaskMoveEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'It is already at the end of the list.'**
+  String get taskdetailSubtaskMoveEdge;
+
+  /// No description provided for @taskdetailSubtaskDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete subtask'**
+  String get taskdetailSubtaskDelete;
+
+  /// No description provided for @taskdetailSubtaskFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The subtask change could not be saved.'**
+  String get taskdetailSubtaskFailed;
+
+  /// No description provided for @taskdetailResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize task panel'**
+  String get taskdetailResize;
 }
 
 class _AppLocalizationsDelegate

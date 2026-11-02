@@ -29,13 +29,18 @@ import '../../l10n/l10n.dart';
 import 'task_list_model.dart';
 
 class TaskActions {
-  TaskActions(this._context, this._ref);
+  TaskActions(this._context, this._ref)
+      : _repo = _ref.read(taskRepositoryProvider),
+        _tagRepo = _ref.read(taskTagRepositoryProvider);
 
   final BuildContext Function() _context;
   final WidgetRef _ref;
 
-  TaskRepository get _repo => _ref.read(taskRepositoryProvider);
-  TaskTagRepository get _tagRepo => _ref.read(taskTagRepositoryProvider);
+  /// Read once, up front: an Undo toast outlives the widget that made it (the
+  /// task detail closes after a delete), and a widget's ref is unusable once
+  /// it is gone.
+  final TaskRepository _repo;
+  final TaskTagRepository _tagRepo;
 
   /// Applies [patch] to [ids]. [message] words the success toast. Returns true
   /// when every task was written.

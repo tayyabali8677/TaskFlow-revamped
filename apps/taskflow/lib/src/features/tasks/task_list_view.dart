@@ -47,7 +47,35 @@ class TaskListView extends ConsumerStatefulWidget {
     this.header,
     this.empty,
     this.visibleIds,
+    this.onOpenRow,
+    this.onRowKey,
+    this.activeId,
+    this.startSwipeFor,
+    this.endSwipeFor,
+    this.rowMenuExtras,
   });
+
+  /// Replaces "open the task detail" when a row is clicked or tapped (the
+  /// Inbox selects the row for triage instead). Selection gestures still win.
+  final void Function(TaskRow row)? onOpenRow;
+
+  /// Offered every key the list does not use itself while a row has focus
+  /// (the Inbox's triage keys). Return [KeyEventResult.handled] to consume it.
+  final KeyEventResult Function(
+    TaskRow row,
+    KeyEvent event,
+    BuildContext rowContext,
+  )? onRowKey;
+
+  /// Set to the id of the row that has keyboard focus (or was opened).
+  final ValueNotifier<String?>? activeId;
+
+  /// Swipe actions of touch rows, replacing complete / more.
+  final TfSwipeAction? Function(TaskRow row)? startSwipeFor;
+  final TfSwipeAction? Function(TaskRow row)? endSwipeFor;
+
+  /// Extra entries at the top of the row menu.
+  final List<TfMenuEntry> Function(TaskRow row)? rowMenuExtras;
 
   /// Told, after each frame, which task ids are on screen (collapsed groups
   /// excluded): the one set Ctrl+A and the toolbar's Select all share.
@@ -95,10 +123,18 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
     super.dispose();
   }
 
-  FocusNode _node(String key) =>
-      _nodes.putIfAbsent(key, () => FocusNode(debugLabel: 'row $key'));
+  FocusNode _node(String key) => _nodes.putIfAbsent(key, () {
+        final node = FocusNode(debugLabel: 'row $key');
+        node.addListener(() {
+          if (node.hasPrimaryFocus) {
+            widget.activeId?.value = key.substring(key.indexOf('/') + 1);
+          }
+        });
+        return node;
+      });
 
   void _rebuildOrder() {
+    final previous = _order;
     _order = [];
     _rowOf = {};
     for (final s in widget.sections) {
@@ -111,8 +147,22 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
     }
     _visibleIds = {for (final r in _rowOf.values) r.id}.toList();
     final live = _order.toSet();
+    int? refocus;
     for (final k in _nodes.keys.toList()) {
-      if (!live.contains(k)) _nodes.remove(k)?.dispose();
+      if (live.contains(k)) continue;
+      final node = _nodes.remove(k);
+      // The row that had keyboard focus left the list (completed, filed,
+      // deleted): keyboard flow continues on the row that took its place.
+      if (node != null && node.hasPrimaryFocus) {
+        refocus = previous.indexOf(k);
+      }
+      node?.dispose();
+    }
+    if (refocus != null && _order.isNotEmpty) {
+      final at = refocus;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _order.isNotEmpty) _focusIndex(at);
+      });
     }
   }
 
@@ -222,7 +272,10 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
       });
       return KeyEventResult.handled;
     }
-    return KeyEventResult.ignored;
+    final rowContext = _node(key).context;
+    if (rowContext == null) return KeyEventResult.ignored;
+    return widget.onRowKey?.call(row, event, rowContext) ??
+        KeyEventResult.ignored;
   }
 
   void _publishVisible() {
@@ -488,6 +541,12 @@ class _Row extends ConsumerWidget {
         void open() {
           final gesture = selectionGestureFromKeyboard();
           if (selection.handleGesture(task.id, gesture, visibleIds)) return;
+          view.activeId?.value = task.id;
+          final custom = view.onOpenRow;
+          if (custom != null) {
+            custom(task);
+            return;
+          }
           TaskDetailRoute(task.id).go(context);
         }
 
@@ -553,23 +612,27 @@ class _Row extends ConsumerWidget {
           moreLabel: l10n.tasklistMore,
           onMore: () => _menu(context, ref),
           onLongPress: touch ? () => selection.toggle(task.id) : null,
-          startSwipe: touch && !selecting
-              ? TfSwipeAction(
-                  label: completed
-                      ? l10n.tasklistActionReopen
-                      : l10n.tasklistActionComplete,
-                  icon: TfIcons.check,
-                  onTriggered: () => _toggle(context, ref, !completed),
-                )
-              : null,
-          endSwipe: touch && !selecting
-              ? TfSwipeAction(
-                  label: l10n.tasklistMore,
-                  icon: TfIcons.more,
-                  tone: TfSwipeTone.info,
-                  onTriggered: () => _menu(context, ref),
-                )
-              : null,
+          startSwipe: touch && !selecting && view.startSwipeFor != null
+              ? view.startSwipeFor!(task)
+              : touch && !selecting
+                  ? TfSwipeAction(
+                      label: completed
+                          ? l10n.tasklistActionReopen
+                          : l10n.tasklistActionComplete,
+                      icon: TfIcons.check,
+                      onTriggered: () => _toggle(context, ref, !completed),
+                    )
+                  : null,
+          endSwipe: touch && !selecting && view.endSwipeFor != null
+              ? view.endSwipeFor!(task)
+              : touch && !selecting
+                  ? TfSwipeAction(
+                      label: l10n.tasklistMore,
+                      icon: TfIcons.more,
+                      tone: TfSwipeTone.info,
+                      onTriggered: () => _menu(context, ref),
+                    )
+                  : null,
         );
 
         if (selecting) {
@@ -667,6 +730,7 @@ class _Row extends ConsumerWidget {
     final up = canReorder ? stepTarget(sectionTasks, at, -1) : null;
     final down = canReorder ? stepTarget(sectionTasks, at, 1) : null;
     return [
+      ...?view.rowMenuExtras?.call(task),
       TfMenuItem(
         label: l10n.tasklistActionOpen,
         onSelected: () => TaskDetailRoute(task.id).go(context),
