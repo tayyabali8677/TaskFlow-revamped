@@ -9138,6 +9138,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready for the next focus session?'**
   String get fnotifyBodyBreakOver;
+
+  /// No description provided for @focusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get focusTitle;
+
+  /// No description provided for @focusHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get focusHistory;
+
+  /// No description provided for @focusSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer settings'**
+  String get focusSettings;
+
+  /// No description provided for @focusPhaseWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get focusPhaseWork;
+
+  /// No description provided for @focusPhaseShortBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get focusPhaseShortBreak;
+
+  /// No description provided for @focusPhaseLongBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get focusPhaseLongBreak;
+
+  /// No description provided for @focusPhasePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get focusPhasePaused;
+
+  /// No description provided for @focusPhaseFocusOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time is up'**
+  String get focusPhaseFocusOver;
+
+  /// No description provided for @focusPhaseBreakOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Break is over'**
+  String get focusPhaseBreakOver;
+
+  /// No description provided for @focusPhaseReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to focus'**
+  String get focusPhaseReady;
+
+  /// Screen reader name of the timer when no task is chosen; {phase} is the phase or state, for example Focus.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase}'**
+  String focusSemantics(String phase);
+
+  /// Screen reader name of the timer with a task; for example Focus, on Write the report.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase}, on {task}'**
+  String focusSemanticsTask(String phase, String task);
+
+  /// No description provided for @focusStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get focusStart;
+
+  /// No description provided for @focusPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get focusPause;
+
+  /// No description provided for @focusResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get focusResume;
+
+  /// No description provided for @focusSkipToBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to break'**
+  String get focusSkipToBreak;
+
+  /// No description provided for @focusSkipBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip break'**
+  String get focusSkipBreak;
+
+  /// No description provided for @focusStartBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the break'**
+  String get focusStartBreak;
+
+  /// No description provided for @focusStartNextFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get focusStartNextFocus;
+
+  /// No description provided for @focusStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get focusStop;
+
+  /// No description provided for @focusCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session {n} of {total} in this set'**
+  String focusCycle(int n, int total);
+
+  /// No description provided for @focusTaskLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task to work on'**
+  String get focusTaskLabel;
+
+  /// No description provided for @focusTaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No task (free session)'**
+  String get focusTaskHint;
+
+  /// No description provided for @focusPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get focusPickerSearch;
+
+  /// No description provided for @focusPickerSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get focusPickerSearchLabel;
+
+  /// No description provided for @focusPickerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get focusPickerNoResults;
+
+  /// No description provided for @focusPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no open tasks.'**
+  String get focusPickerEmpty;
+
+  /// No description provided for @focusPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get focusPickerDone;
+
+  /// No description provided for @focusPickerClear.
+  ///
+  /// In en, this message translates to:
+  /// **'No task (free session)'**
+  String get focusPickerClear;
+
+  /// No description provided for @focusRecoveredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your timer was restored'**
+  String get focusRecoveredTitle;
+
+  /// No description provided for @focusRecoveredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{While the app was closed, 1 phase finished and was recorded.} other{While the app was closed, {count} phases finished and were recorded.}}'**
+  String focusRecoveredBody(int count);
+
+  /// No description provided for @focusReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A long time passed while the app was closed'**
+  String get focusReviewTitle;
+
+  /// No description provided for @focusReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions, plural, one{About {away} passed, enough for 1 focus session.} other{About {away} passed, enough for {sessions} focus sessions.}} Count them as focus time?'**
+  String focusReviewBody(int sessions, String away);
+
+  /// No description provided for @focusReviewCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions, plural, one{Count 1 session} other{Count {sessions} sessions}}'**
+  String focusReviewCredit(int sessions);
+
+  /// No description provided for @focusReviewDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'End without counting'**
+  String get focusReviewDiscard;
+
+  /// No description provided for @focusSwitchBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'A session is running. Switch to {task}?'**
+  String focusSwitchBanner(String task);
+
+  /// No description provided for @focusSwitchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get focusSwitchAction;
+
+  /// No description provided for @focusReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the current session?'**
+  String get focusReplaceTitle;
+
+  /// No description provided for @focusReplaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The time already worked is saved. A new session starts on {task}.'**
+  String focusReplaceMessage(String task);
+
+  /// No description provided for @focusReplaceMessageFree.
+  ///
+  /// In en, this message translates to:
+  /// **'The time already worked is saved. A new free session starts.'**
+  String get focusReplaceMessageFree;
+
+  /// No description provided for @focusReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get focusReplaceConfirm;
+
+  /// No description provided for @focusReplaceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the current session'**
+  String get focusReplaceCancel;
+
+  /// No description provided for @focusTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get focusTodayTitle;
+
+  /// No description provided for @focusGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get focusGoalLabel;
+
+  /// Focus time today against the daily goal, for example 45m of 2h.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {goal}'**
+  String focusGoalFigure(String done, String goal);
+
+  /// No description provided for @focusGoalMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get focusGoalMet;
+
+  /// No description provided for @focusStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day streak} other{{days} day streak}}'**
+  String focusStreak(int days);
+
+  /// No description provided for @focusSessionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session} other{{count} sessions}}'**
+  String focusSessionsCount(int count);
+
+  /// No description provided for @focusTodaySessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s sessions'**
+  String get focusTodaySessions;
+
+  /// No description provided for @focusTodayEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet today'**
+  String get focusTodayEmptyTitle;
+
+  /// No description provided for @focusTodayEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the timer to log your first one.'**
+  String get focusTodayEmptyBody;
+
+  /// No description provided for @focusSessionFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free session'**
+  String get focusSessionFree;
+
+  /// No description provided for @focusSessionStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'stopped early'**
+  String get focusSessionStopped;
+
+  /// Under a session: when it ran and for how long, for example 9:00 AM to 9:25 AM, 25m.
+  ///
+  /// In en, this message translates to:
+  /// **'{range}, {length}'**
+  String focusSessionLine(String range, String length);
+
+  /// No description provided for @focusSessionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete session {title}'**
+  String focusSessionDelete(String title);
+
+  /// No description provided for @focusToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted the session {title}'**
+  String focusToastDeleted(String title);
+
+  /// No description provided for @focusSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer settings'**
+  String get focusSettingsTitle;
+
+  /// No description provided for @focusSettingsPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets'**
+  String get focusSettingsPresets;
+
+  /// No description provided for @focusPresetClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic 25 / 5 / 15'**
+  String get focusPresetClassic;
+
+  /// No description provided for @focusPresetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short 15 / 3 / 10'**
+  String get focusPresetShort;
+
+  /// No description provided for @focusPresetDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep 45 / 10 / 20'**
+  String get focusPresetDeep;
+
+  /// No description provided for @focusPresetLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long 90 / 20 / 30'**
+  String get focusPresetLong;
+
+  /// No description provided for @focusSettingsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus length'**
+  String get focusSettingsWork;
+
+  /// No description provided for @focusSettingsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get focusSettingsShort;
+
+  /// No description provided for @focusSettingsLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get focusSettingsLong;
+
+  /// No description provided for @focusSettingsEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break after how many sessions'**
+  String get focusSettingsEvery;
+
+  /// No description provided for @focusSettingsAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the next phase automatically'**
+  String get focusSettingsAuto;
+
+  /// No description provided for @focusSettingsAutoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, the timer waits at zero until you continue.'**
+  String get focusSettingsAutoHelp;
+
+  /// No description provided for @focusSettingsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get focusSettingsGoal;
+
+  /// No description provided for @focusSettingsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a length between 1 minute and 4 hours.'**
+  String get focusSettingsInvalid;
+
+  /// No description provided for @focusSettingsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to the next phase.'**
+  String get focusSettingsNote;
+
+  /// No description provided for @focusSettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get focusSettingsSave;
+
+  /// No description provided for @focusLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The timer could not be loaded'**
+  String get focusLoadErrorTitle;
+
+  /// No description provided for @focusLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session is safe. Try again in a moment.'**
+  String get focusLoadError;
+
+  /// No description provided for @focusRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get focusRetry;
+
+  /// No description provided for @fhistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus history'**
+  String get fhistTitle;
+
+  /// No description provided for @fhistBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Focus'**
+  String get fhistBack;
+
+  /// No description provided for @fhistRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get fhistRangeLabel;
+
+  /// No description provided for @fhistRange7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get fhistRange7;
+
+  /// No description provided for @fhistRange30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get fhistRange30;
+
+  /// No description provided for @fhistRange90.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get fhistRange90;
+
+  /// No description provided for @fhistTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total focus time'**
+  String get fhistTotal;
+
+  /// No description provided for @fhistBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get fhistBestDay;
+
+  /// The day with the most focus time, for example 3h on Mon, Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} on {date}'**
+  String fhistBestDayValue(String time, DateTime date);
+
+  /// No description provided for @fhistStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get fhistStreak;
+
+  /// No description provided for @fhistByTask.
+  ///
+  /// In en, this message translates to:
+  /// **'By task'**
+  String get fhistByTask;
+
+  /// No description provided for @fhistFreeSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Free sessions'**
+  String get fhistFreeSessions;
+
+  /// Heading of one day in the history, for example Mon, Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String fhistDayHeading(DateTime date);
+
+  /// A day's total, for example 1h 15m in 3 sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} in {sessions}'**
+  String fhistDayTotal(String time, String sessions);
+
+  /// No description provided for @fhistEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus sessions yet'**
+  String get fhistEmptyTitle;
+
+  /// No description provided for @fhistEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions you finish appear here, newest first.'**
+  String get fhistEmptyBody;
+
+  /// No description provided for @fhistEmptyRangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this range'**
+  String get fhistEmptyRangeTitle;
+
+  /// No description provided for @fhistEmptyRangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a longer range.'**
+  String get fhistEmptyRangeBody;
+
+  /// No description provided for @fhistLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The history could not be loaded'**
+  String get fhistLoadErrorTitle;
+
+  /// No description provided for @fhistLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sessions are safe. Try again in a moment.'**
+  String get fhistLoadError;
+
+  /// No description provided for @fhistRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get fhistRetry;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,7 @@ import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/finance/finance_screen.dart';
+import '../features/focus/focus_history_screen.dart';
 import '../features/focus/focus_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
@@ -98,6 +99,13 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: notificationSpikePath,
             builder: (context, state) => const NotificationSpikeScreen(),
+          ),
+        ],
+      TfDestination.focus => [
+          GoRoute(
+            path: 'history',
+            name: 'focus-history',
+            builder: (context, state) => const FocusHistoryScreen(),
           ),
         ],
       TfDestination.tasks => [
@@ -217,10 +225,13 @@ GoRouter buildAppRouter({
                 GoRoute(
                   path: destinationPath(destination),
                   name: destination.name,
-                  builder: (context, state) =>
-                      destination == TfDestination.calendar
-                          ? CalendarScreen(link: CalendarRoute.fromState(state))
-                          : _screenFor(destination),
+                  builder: (context, state) => switch (destination) {
+                    TfDestination.calendar =>
+                      CalendarScreen(link: CalendarRoute.fromState(state)),
+                    TfDestination.focus =>
+                      FocusScreen(link: FocusRoute.fromState(state)),
+                    _ => _screenFor(destination),
+                  },
                   routes: _childrenOf(destination),
                 ),
                 ..._siblingsOf(destination),

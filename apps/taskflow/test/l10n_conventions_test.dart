@@ -66,6 +66,8 @@ const _prefixes = <String>{
   'energy', // Energy zones editor (P3-T08)
   'plan', // Daily plan (P3-T07)
   'fnotify', // Focus phase-end notification text (P3-T13)
+  'focus', // Focus hub, settings and recovery notices (P3-T15)
+  'fhist', // Focus history (P3-T15)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
