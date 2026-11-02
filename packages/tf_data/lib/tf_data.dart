@@ -41,6 +41,7 @@ export 'src/repository/note_repository.dart';
 export 'src/repository/note_version_repository.dart';
 export 'src/repository/notes_ids.dart';
 export 'src/repository/project_repository.dart';
+export 'src/repository/reading_repository.dart';
 export 'src/repository/reflection_repository.dart';
 export 'src/repository/routine_repository.dart';
 export 'src/repository/scheduling_repository.dart';
