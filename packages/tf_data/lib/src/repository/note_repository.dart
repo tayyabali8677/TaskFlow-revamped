@@ -326,7 +326,12 @@ final class NoteRepository {
         ),
       );
       final note = (await find(id))!;
-      if (title.present) await indexer.indexNote(note);
+      if (title.present) {
+        await indexer.indexNote(note);
+      } else {
+        // The text is unchanged; only the clock moved on.
+        await indexer.refreshClocks([id]);
+      }
       return note;
     });
   }
@@ -356,6 +361,7 @@ final class NoteRepository {
           folderId: Value(folderId),
         ),
       );
+      await indexer.refreshClocks([id]);
       return (await find(id))!;
     });
   }

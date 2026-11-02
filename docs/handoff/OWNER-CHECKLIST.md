@@ -425,3 +425,12 @@ Devices: **A** and **B** are the two Windows PCs, **C** is the phone. Same build
 - The phone cannot use the shared-folder transport.
 - Discovery uses a network broadcast; on Android it may not receive beacons. The typed address always works.
 - The pairing code is stored on each device in the app's private database (not in backups, not synced). Anyone who can read that database or the code can read the synced data.
+
+## P5 notes data layer on devices (schema v7)
+
+Nothing here can run headless. The screens and the editor are not built yet, so these are the checks the data layer needs on real builds; the editor checks are in `docs/handoff/P5-T01-editor-decision.md`.
+
+- [ ] **Search index exists.** On the Windows build and on the Android build, after the first start on schema v7, the notes search index must have been created (FTS5 with the trigram tokenizer). Both builds use `sqlite3_flutter_libs`, which compiles FTS5 in. Check: Settings, data health (or a debug query) shows `notes_fts`. If it is missing the app still works (search scans note bodies, slower) but tell the developer. Result: `______`
+- [ ] **Upgrade from v6 keeps everything.** Install the previous build with real data, start the new build once: tasks, habits and goals are all still there and nothing was re-synced from scratch. Result: `______`
+- [ ] **A big notes database stays fast.** After the notes screen exists: with about 5,000 notes search answers in under half a second on the phone. (The headless test measures it on a desktop CPU.) Result: `______`
+- [ ] **Two devices, one note.** Edit the same note on two paired devices while offline, sync both: one text stays, the other is in the conflict list and can be kept as a version. Result: `______`

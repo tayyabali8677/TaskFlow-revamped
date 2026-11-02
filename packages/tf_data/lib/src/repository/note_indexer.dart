@@ -98,6 +98,26 @@ final class NoteIndexer {
     });
   }
 
+  /// Brings the stored clock of the entries of [ids] up to their notes' current
+  /// clock WITHOUT rewriting the text. For a write that changed a note's
+  /// metadata (its folder, its pin) and provably not its title or body: the
+  /// entry's text is still right, only its clock moved on. Anything that may
+  /// have changed the title or body must call [reindexRows] instead.
+  Future<void> refreshClocks(Iterable<String> ids) async {
+    if (!await ftsAvailable) return;
+    final list = ids.toList();
+    for (var i = 0; i < list.length; i += 400) {
+      final chunk =
+          list.sublist(i, i + 400 > list.length ? list.length : i + 400);
+      final marks = List.filled(chunk.length, '?').join(', ');
+      await _db.customStatement(
+        'UPDATE notes_fts SET hlc = (SELECT n.hlc FROM notes n '
+        'WHERE n.id = notes_fts.note_id) WHERE note_id IN ($marks)',
+        chunk,
+      );
+    }
+  }
+
   /// Removes the entries of the notes [ids].
   Future<void> removeNote(String id) => removeNotes([id]);
 

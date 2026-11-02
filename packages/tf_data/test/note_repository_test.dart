@@ -735,6 +735,30 @@ void main() {
       expect(title.read<String>('title'), 'Renamed');
     });
 
+    test(
+        'metadata writes (pin, move, folder delete and its undo) keep the '
+        'entries current without rewriting them', () async {
+      final indexer = NoteIndexer(db);
+      final folder = await folders.create(name: 'F');
+      final a = await notes.create(
+          title: 'Alpha', body: doc('findme text'), folderId: folder.id);
+      await notes.pin(a.id);
+      expect(await indexer.isConsistent(), isTrue, reason: 'after a pin');
+      await notes.move(a.id, null);
+      await notes.move(a.id, folder.id);
+      expect(await indexer.isConsistent(), isTrue, reason: 'after moves');
+      final r = await folders.delete(folder.id);
+      expect(await indexer.isConsistent(), isTrue,
+          reason: 'after a folder delete');
+      await folders.restoreDeleted(r);
+      expect(await indexer.isConsistent(), isTrue, reason: 'after the undo');
+      expect(await indexer.repairStale(), 0);
+      expect(
+          await n("SELECT COUNT(*) AS n FROM notes_fts "
+              "WHERE notes_fts MATCH '\"findme\"'"),
+          1);
+    });
+
     test('a change the repository did not make is caught and repaired',
         () async {
       final indexer = NoteIndexer(db);

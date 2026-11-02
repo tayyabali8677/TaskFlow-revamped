@@ -18,6 +18,7 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'note_indexer.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
@@ -264,6 +265,8 @@ final class NoteFolderRepository {
         );
       }
 
+      await NoteIndexer(_db).refreshClocks(noteIds);
+
       // Every live row that names the folder as its parent, whether or not the
       // tree drew it there (a cycle repair can differ from the raw column).
       final childRows = await _db.customSelect(
@@ -326,6 +329,7 @@ final class NoteFolderRepository {
           updateKind: UpdateKind.update,
         );
       }
+      await NoteIndexer(_db).refreshClocks(result.movedNoteIds);
       for (final childId in result.movedFolderIds) {
         await _db.customUpdate(
           'UPDATE note_folders SET parent_id = ?, hlc = ?, updated_at = ?, '

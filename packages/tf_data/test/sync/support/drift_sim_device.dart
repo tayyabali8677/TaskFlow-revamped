@@ -10,6 +10,7 @@
 library;
 
 import 'package:drift/drift.dart' show Value, Variable;
+import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_sync/testing.dart' hide canonicalJson;
 
@@ -734,6 +735,279 @@ final class DriftSimDevice implements SimNode {
         final week = _simWeek(p['week']! as int);
         if (await peer.reviews.find(week) == null) return false;
         await peer.reviews.complete(week);
+        return true;
+      default:
+        return _notes(op);
+    }
+  }
+
+  /// The live tag called [name] on this device, made if there is none and
+  /// [create] is set (what choosing a tag in the picker does).
+  Future<String?> _tagByName(String name, {required bool create}) async {
+    final rows = await peer.db.customSelect(
+      'SELECT id FROM tags WHERE name = ? AND deleted_at IS NULL',
+      variables: [Variable<String>(name)],
+    ).get();
+    if (rows.isNotEmpty) return rows.first.read<String>('id');
+    return create ? (await peer.tags.create(name: name)).id : null;
+  }
+
+  /// A document of [text] that also links to the note and task the symbolic
+  /// ids [noteSym] and [taskSym] name, when this device holds them.
+  Future<String> _bodyWithLinks(
+    String text,
+    Object? noteSym,
+    Object? taskSym,
+  ) async {
+    final linked = StringBuffer(text);
+    final note = noteSym == null ? null : await _liveId('notes', noteSym);
+    if (note != null) linked.write(' taskflow://note/$note');
+    final task = taskSym == null ? null : await _liveId('tasks', taskSym);
+    if (task != null) linked.write(' taskflow://task/$task');
+    return deltaFromPlainText(linked.toString());
+  }
+
+  /// The P5 ops: note folders, notes with versions, tags and links, the
+  /// reading list and templates. Symbolic ids: `nf` folders, `nt` notes, `rd`
+  /// reading items, `tp` templates (tags are the base script's `g`, tasks its
+  /// `t`).
+  Future<bool> _notes(ExtOp op) async {
+    final p = op.params;
+    switch (op.kind) {
+      // ── folders ─────────────────────────────────────────────────────────
+      case 'nfolder-new':
+        final parent = p['parent'] == null
+            ? null
+            : await _liveId('note_folders', p['parent']);
+        final f = await peer.noteFolders.create(
+          name: p['name']! as String,
+          parentId: parent,
+        );
+        shared.real[p['id']! as String] = f.id;
+        return true;
+      case 'nfolder-move':
+        final id = await _liveId('note_folders', p['folder']);
+        if (id == null) return false;
+        final parent = p['parent'] == null
+            ? null
+            : await _liveId('note_folders', p['parent']);
+        if (p['parent'] != null && parent == null) return false;
+        return _guard(() => peer.noteFolders.move(id, parent));
+      case 'nfolder-rename':
+        final id = await _liveId('note_folders', p['folder']);
+        if (id == null) return false;
+        await peer.noteFolders.update(id, name: Value(p['name']! as String));
+        return true;
+      case 'nfolder-del':
+        final id = await _liveId('note_folders', p['folder']);
+        if (id == null) return false;
+        await peer.noteFolders.delete(id);
+        return true;
+
+      // ── notes ───────────────────────────────────────────────────────────
+      case 'note-new':
+        final folder = p['folder'] == null
+            ? null
+            : await _liveId('note_folders', p['folder']);
+        final n = await peer.notes.create(
+          title: p['title']! as String,
+          body: await _bodyWithLinks(
+              p['text']! as String, p['link'], p['linkTask']),
+          folderId: folder,
+        );
+        shared.real[p['id']! as String] = n.id;
+        return true;
+      case 'note-save':
+        final id = await _liveId('notes', p['note']);
+        if (id == null) return false;
+        final r = await peer.notes.saveBody(
+          id,
+          await _bodyWithLinks(p['text']! as String, p['link'], p['linkTask']),
+          reason: p['manual'] == true
+              ? VersionReason.manual
+              : VersionReason.autosave,
+        );
+        return r.changed;
+      case 'note-title':
+        final id = await _liveId('notes', p['note']);
+        if (id == null) return false;
+        await peer.notes.setMeta(id, title: Value(p['title']! as String));
+        return true;
+      case 'note-pin':
+        final id = await _liveId('notes', p['note']);
+        if (id == null) return false;
+        await peer.notes.pin(id, pinned: p['pinned']! as bool);
+        return true;
+      case 'note-move':
+        final id = await _liveId('notes', p['note']);
+        if (id == null) return false;
+        final folder = p['folder'] == null
+            ? null
+            : await _liveId('note_folders', p['folder']);
+        if (p['folder'] != null && folder == null) return false;
+        return _guard(() => peer.notes.move(id, folder));
+      case 'note-tag':
+      case 'note-untag':
+        final note = await _liveId('notes', p['note']);
+        if (note == null) return false;
+        final tag = await _tagByName(p['tagName']! as String,
+            create: op.kind == 'note-tag');
+        if (tag == null) return false;
+        final has = (await peer.notes.tagIdsOf(note)).contains(tag);
+        if (op.kind == 'note-tag') {
+          if (has) return false;
+          await peer.notes.addTag(note, tag);
+        } else {
+          if (!has) return false;
+          await peer.notes.removeTag(note, tag);
+        }
+        return true;
+      case 'note-link':
+        final note = await _liveId('notes', p['note']);
+        if (note == null) return false;
+        // The person links a task they have; if this device has none of that
+        // name yet they make one.
+        final task = await _liveId('tasks', p['task']) ??
+            (await peer.tasks.create(title: 'linked ${p['task']}')).id;
+        final had =
+            (await peer.noteLinks.tasksOf(note)).any((t) => t.id == task);
+        if (had) return false;
+        await peer.noteLinks.link(note, task);
+        return true;
+      case 'note-unlink':
+        final note = await _liveId('notes', p['note']);
+        final task = await _liveId('tasks', p['task']);
+        if (note == null || task == null) return false;
+        return peer.noteLinks.unlink(note, task);
+      case 'note-snap':
+        final id = await _liveId('notes', p['note']);
+        if (id == null) return false;
+        return await peer.noteVersions.snapshot(id) != null;
+      case 'note-restore-version':
+        final id = await _liveId('notes', p['note']);
+        if (id == null) return false;
+        final all = await peer.noteVersions.list(id);
+        if (all.isEmpty) return false;
+        final r = await peer.noteVersions
+            .restore(all[(p['n']! as int) % all.length].id);
+        return r.changed;
+      case 'note-del':
+        final id = await _liveId('notes', p['note']);
+        if (id == null) return false;
+        await peer.notes.delete(id);
+        return true;
+
+      // ── reading list ────────────────────────────────────────────────────
+      case 'read-new':
+        final item = await peer.reading.create(
+          title: p['title']! as String,
+          url: p['url'] as String?,
+          estMinutes: p['est'] as int?,
+        );
+        shared.real[p['id']! as String] = item.id;
+        return true;
+      case 'read-edit':
+        final id = await _liveId('reading_items', p['item']);
+        if (id == null) return false;
+        await peer.reading.update(
+          id,
+          title: p.containsKey('title')
+              ? Value(p['title']! as String)
+              : const Value.absent(),
+          notes: p.containsKey('notes')
+              ? Value(p['notes'] as String?)
+              : const Value.absent(),
+        );
+        return true;
+      case 'read-status':
+        final id = await _liveId('reading_items', p['item']);
+        if (id == null) return false;
+        final status = ReadingStatus.values.byName(p['status']! as String);
+        await peer.reading.setStatus(id, status,
+            rating: status == ReadingStatus.read ? p['rating'] as int? : null);
+        return true;
+      case 'read-tag':
+      case 'read-untag':
+        final item = await _liveId('reading_items', p['item']);
+        if (item == null) return false;
+        final tag = await _tagByName(p['tagName']! as String,
+            create: op.kind == 'read-tag');
+        if (tag == null) return false;
+        final has = (await peer.reading.tagIdsOf(item)).contains(tag);
+        if (op.kind == 'read-tag') {
+          if (has) return false;
+          await peer.reading.addTag(item, tag);
+        } else {
+          if (!has) return false;
+          await peer.reading.removeTag(item, tag);
+        }
+        return true;
+      case 'read-convert':
+        final id = await _liveId('reading_items', p['item']);
+        if (id == null) return false;
+        return (await peer.reading.convertToTask(id)).created;
+      case 'read-del':
+        final id = await _liveId('reading_items', p['item']);
+        if (id == null) return false;
+        await peer.reading.delete(id);
+        return true;
+
+      // ── templates ───────────────────────────────────────────────────────
+      case 'tmpl-new':
+        final count = p['items']! as int;
+        final t = await peer.templates.create(
+          kind: 'task',
+          name: p['name']! as String,
+          items: [
+            for (var i = 0; i < count; i++)
+              TemplateItemSpec(title: 'step ${i + 1}', dayOffset: i),
+          ],
+        );
+        shared.real[p['id']! as String] = t.template.id;
+        return true;
+      case 'tmpl-items':
+        final id = await _liveId('templates', p['tpl']);
+        if (id == null) return false;
+        final count = p['items']! as int;
+        await peer.templates.setItems(id, [
+          for (var i = 0; i < count; i++)
+            TemplateItemSpec(
+                title: 'item ${p['tag'] ?? ''}${i + 1}', dayOffset: i * 2),
+        ]);
+        return true;
+      case 'tmpl-edit':
+        final id = await _liveId('templates', p['tpl']);
+        if (id == null) return false;
+        await peer.templates.update(
+          id,
+          name: p.containsKey('name')
+              ? Value(p['name']! as String)
+              : const Value.absent(),
+          description: p.containsKey('desc')
+              ? Value(p['desc'] as String?)
+              : const Value.absent(),
+        );
+        return true;
+      case 'tmpl-dup':
+        final id = await _liveId('templates', p['tpl']);
+        if (id == null) return false;
+        final t =
+            await peer.templates.duplicate(id, name: p['name']! as String);
+        shared.real[p['id']! as String] = t.template.id;
+        return true;
+      case 'tmpl-del':
+        final id = await _liveId('templates', p['tpl']);
+        if (id == null) return false;
+        await peer.templates.delete(id);
+        return true;
+      case 'tmpl-seed':
+        return await peer.templates.ensureBuiltIns() > 0;
+      case 'tmpl-apply':
+        await peer.templates.ensureBuiltIns();
+        await peer.templateApplier.apply(
+          builtinTemplateId('weekly-review'),
+          startDate: _simDay(p['day']! as int),
+        );
         return true;
       default:
         throw ArgumentError('Unknown extension op ${op.kind}');
