@@ -322,21 +322,17 @@ void main() {
       expect(find.text('Search and commands'), findsNothing);
     });
 
-    testWidgets('New opens the capture placeholder and Close dismisses it', (
+    testWidgets('New opens quick capture and Close dismisses it', (
       tester,
     ) async {
       await _pump(tester);
       await tester.tap(find.text('New'));
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsOneWidget);
-      expect(
-        find.text('Quick capture arrives in a later phase.'),
-        findsOneWidget,
-      );
+      expect(find.text('Quick capture'), findsOneWidget);
 
       await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsNothing);
+      expect(find.text('Quick capture'), findsNothing);
     });
   });
 

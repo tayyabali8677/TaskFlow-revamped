@@ -676,6 +676,12 @@ abstract class AppLocalizations {
   /// **'It is too late to undo that.'**
   String get undoExpired;
 
+  /// Warning toast when undoing a tag delete is refused because a live tag has the same name.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag with that name exists now, so the undo was skipped.'**
+  String get undoTagNameTaken;
+
   /// Error toast when the closure behind an Undo button throws.
   ///
   /// In en, this message translates to:
@@ -687,24 +693,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Task'**
   String get tasksDetailTitle;
-
-  /// No description provided for @projectsDetailTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Project'**
-  String get projectsDetailTitle;
-
-  /// No description provided for @areasTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Areas'**
-  String get areasTitle;
-
-  /// No description provided for @tagsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tags'**
-  String get tagsTitle;
 
   /// No description provided for @recurrenceTitle.
   ///
@@ -1732,6 +1720,2268 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Snooze 10 min'**
   String get reminderActionSnooze;
+
+  /// No description provided for @taskFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get taskFormTitleNew;
+
+  /// No description provided for @taskFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get taskFormTitleEdit;
+
+  /// No description provided for @taskFormGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is no longer here'**
+  String get taskFormGoneTitle;
+
+  /// No description provided for @taskFormGoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted. Nothing was changed.'**
+  String get taskFormGoneBody;
+
+  /// No description provided for @taskFormFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get taskFormFieldTitle;
+
+  /// No description provided for @taskFormFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get taskFormFieldNotes;
+
+  /// No description provided for @taskFormFieldProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get taskFormFieldProject;
+
+  /// No description provided for @taskFormFieldTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get taskFormFieldTags;
+
+  /// No description provided for @taskFormFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get taskFormFieldStatus;
+
+  /// No description provided for @taskFormFieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get taskFormFieldPriority;
+
+  /// No description provided for @taskFormFieldDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get taskFormFieldDueDate;
+
+  /// No description provided for @taskFormFieldDueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Due time'**
+  String get taskFormFieldDueTime;
+
+  /// No description provided for @taskFormFieldStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get taskFormFieldStartDate;
+
+  /// No description provided for @taskFormFieldEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get taskFormFieldEstimate;
+
+  /// No description provided for @taskFormFieldReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get taskFormFieldReminders;
+
+  /// No description provided for @taskFormFieldRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get taskFormFieldRepeat;
+
+  /// No description provided for @taskFormFieldSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get taskFormFieldSubtasks;
+
+  /// No description provided for @taskFormRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get taskFormRequired;
+
+  /// No description provided for @taskFormTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get taskFormTitleHint;
+
+  /// No description provided for @taskFormNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes'**
+  String get taskFormNotesHint;
+
+  /// No description provided for @taskFormProjectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get taskFormProjectHint;
+
+  /// No description provided for @taskFormTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tags'**
+  String get taskFormTagsHint;
+
+  /// No description provided for @taskFormDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get taskFormDateHint;
+
+  /// No description provided for @taskFormTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No time'**
+  String get taskFormTimeHint;
+
+  /// No description provided for @taskFormEstimateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 1h 30m'**
+  String get taskFormEstimateHint;
+
+  /// No description provided for @taskFormStatusNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get taskFormStatusNotStarted;
+
+  /// No description provided for @taskFormStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get taskFormStatusInProgress;
+
+  /// No description provided for @taskFormStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get taskFormStatusPending;
+
+  /// No description provided for @taskFormStatusOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get taskFormStatusOnHold;
+
+  /// No description provided for @taskFormStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get taskFormStatusCompleted;
+
+  /// No description provided for @taskFormStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get taskFormStatusCancelled;
+
+  /// No description provided for @taskFormErrTitleBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the task a title.'**
+  String get taskFormErrTitleBlank;
+
+  /// No description provided for @taskFormErrTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles can be up to {max} characters.'**
+  String taskFormErrTitleTooLong(int max);
+
+  /// No description provided for @taskFormErrDueBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The due date is before the start date.'**
+  String get taskFormErrDueBeforeStart;
+
+  /// No description provided for @taskFormErrEstimateTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate can be up to 7 days.'**
+  String get taskFormErrEstimateTooLong;
+
+  /// No description provided for @taskFormErrEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a time such as 45m or 1h 30m.'**
+  String get taskFormErrEstimateInvalid;
+
+  /// No description provided for @taskFormErrSubtaskTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask titles can be up to {max} characters.'**
+  String taskFormErrSubtaskTooLong(int max);
+
+  /// No description provided for @taskFormErrReminderNeedsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a due date for this reminder.'**
+  String get taskFormErrReminderNeedsDue;
+
+  /// No description provided for @taskFormErrReminderIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and a time.'**
+  String get taskFormErrReminderIncomplete;
+
+  /// No description provided for @taskFormDueTimeNeedsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a due date first.'**
+  String get taskFormDueTimeNeedsDate;
+
+  /// No description provided for @taskFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get taskFormSave;
+
+  /// No description provided for @taskFormSaveAndAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and add another'**
+  String get taskFormSaveAndAdd;
+
+  /// No description provided for @taskFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get taskFormCancel;
+
+  /// No description provided for @taskFormSaveDisabledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a title to save.'**
+  String get taskFormSaveDisabledTitle;
+
+  /// No description provided for @taskFormSaveDisabledFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the highlighted fields to save.'**
+  String get taskFormSaveDisabledFix;
+
+  /// No description provided for @taskFormSaveDisabledNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no changes to save.'**
+  String get taskFormSaveDisabledNoChange;
+
+  /// No description provided for @taskFormToastCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task added.'**
+  String get taskFormToastCreated;
+
+  /// No description provided for @taskFormToastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task updated.'**
+  String get taskFormToastUpdated;
+
+  /// No description provided for @taskFormToastDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task duplicated.'**
+  String get taskFormToastDuplicated;
+
+  /// No description provided for @taskFormToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted.'**
+  String get taskFormToastDeleted;
+
+  /// No description provided for @taskFormSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be saved. Your edits are still here.'**
+  String get taskFormSaveFailed;
+
+  /// No description provided for @taskFormProjectGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That project no longer exists. Choose another; your edits are still here.'**
+  String get taskFormProjectGone;
+
+  /// No description provided for @taskFormTagGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag you picked no longer exists. Choose again; your edits are still here.'**
+  String get taskFormTagGone;
+
+  /// No description provided for @taskFormTaskDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was deleted elsewhere, so it could not be saved.'**
+  String get taskFormTaskDeleted;
+
+  /// No description provided for @taskFormDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get taskFormDelete;
+
+  /// No description provided for @taskFormDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this task?'**
+  String get taskFormDeleteTitle;
+
+  /// No description provided for @taskFormDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes “{title}” and what belongs to it.'**
+  String taskFormDeleteMessage(String title);
+
+  /// No description provided for @taskFormDeleteTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get taskFormDeleteTask;
+
+  /// No description provided for @taskFormDeleteSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get taskFormDeleteSubtasks;
+
+  /// No description provided for @taskFormDeleteTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag links'**
+  String get taskFormDeleteTags;
+
+  /// No description provided for @taskFormDeleteReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get taskFormDeleteReminders;
+
+  /// No description provided for @taskFormDeleteRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat rules'**
+  String get taskFormDeleteRules;
+
+  /// No description provided for @taskFormDeleteOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other items'**
+  String get taskFormDeleteOther;
+
+  /// No description provided for @taskFormDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get taskFormDeleteConfirm;
+
+  /// No description provided for @taskFormDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be deleted.'**
+  String get taskFormDeleteFailed;
+
+  /// No description provided for @taskFormDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get taskFormDuplicate;
+
+  /// No description provided for @taskFormDuplicateDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your changes first.'**
+  String get taskFormDuplicateDisabled;
+
+  /// No description provided for @taskFormDuplicateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be duplicated.'**
+  String get taskFormDuplicateFailed;
+
+  /// No description provided for @taskFormSubtaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subtask'**
+  String get taskFormSubtaskHint;
+
+  /// No description provided for @taskFormSubtaskAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get taskFormSubtaskAdd;
+
+  /// No description provided for @taskFormSubtaskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask title'**
+  String get taskFormSubtaskTitle;
+
+  /// No description provided for @taskFormSubtaskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskFormSubtaskDone;
+
+  /// No description provided for @taskFormSubtaskRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove subtask'**
+  String get taskFormSubtaskRemove;
+
+  /// No description provided for @taskFormSubtaskUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move subtask up'**
+  String get taskFormSubtaskUp;
+
+  /// No description provided for @taskFormSubtaskDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move subtask down'**
+  String get taskFormSubtaskDown;
+
+  /// No description provided for @taskFormReminderAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get taskFormReminderAdd;
+
+  /// No description provided for @taskFormReminderRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reminder'**
+  String get taskFormReminderRemove;
+
+  /// No description provided for @taskFormReminderAtDue.
+  ///
+  /// In en, this message translates to:
+  /// **'At due time'**
+  String get taskFormReminderAtDue;
+
+  /// No description provided for @taskFormReminderBeforeDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Before due'**
+  String get taskFormReminderBeforeDue;
+
+  /// No description provided for @taskFormReminderAbsolute.
+  ///
+  /// In en, this message translates to:
+  /// **'At a set time'**
+  String get taskFormReminderAbsolute;
+
+  /// No description provided for @taskFormReminderMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder type'**
+  String get taskFormReminderMode;
+
+  /// No description provided for @taskFormReminderOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'How long before'**
+  String get taskFormReminderOffset;
+
+  /// No description provided for @taskFormReminderDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder date'**
+  String get taskFormReminderDate;
+
+  /// No description provided for @taskFormReminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get taskFormReminderTime;
+
+  /// No description provided for @taskFormOffsetMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute before} other{{count} minutes before}}'**
+  String taskFormOffsetMinutes(int count);
+
+  /// No description provided for @taskFormOffsetHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour before} other{{count} hours before}}'**
+  String taskFormOffsetHours(int count);
+
+  /// No description provided for @taskFormOffsetDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day before} other{{count} days before}}'**
+  String taskFormOffsetDays(int count);
+
+  /// No description provided for @taskFormRepeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get taskFormRepeatNone;
+
+  /// No description provided for @taskFormRepeatPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get taskFormRepeatPaused;
+
+  /// No description provided for @taskFormRepeatEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repeat'**
+  String get taskFormRepeatEdit;
+
+  /// No description provided for @taskFormRepeatDisabledNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the task first, then set how it repeats.'**
+  String get taskFormRepeatDisabledNew;
+
+  /// No description provided for @taskFormRepeatDisabledLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing repeats from here arrives with the recurring tasks update.'**
+  String get taskFormRepeatDisabledLater;
+
+  /// No description provided for @taskFormSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday'**
+  String get taskFormSomeday;
+
+  /// No description provided for @taskFormPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get taskFormPinned;
+
+  /// No description provided for @taskFormMoreShow.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get taskFormMoreShow;
+
+  /// No description provided for @taskFormMoreHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer options'**
+  String get taskFormMoreHide;
+
+  /// No description provided for @taskFormProjectSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search projects'**
+  String get taskFormProjectSearch;
+
+  /// No description provided for @taskFormProjectNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects match.'**
+  String get taskFormProjectNoResults;
+
+  /// No description provided for @taskFormProjectEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet. Type a name to create one.'**
+  String get taskFormProjectEmpty;
+
+  /// No description provided for @taskFormProjectPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get taskFormProjectPicker;
+
+  /// No description provided for @taskFormProjectLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading projects'**
+  String get taskFormProjectLoading;
+
+  /// No description provided for @taskFormProjectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get taskFormProjectNone;
+
+  /// No description provided for @taskFormProjectCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project “{name}”'**
+  String taskFormProjectCreate(String name);
+
+  /// No description provided for @taskFormProjectCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The project could not be created.'**
+  String get taskFormProjectCreateFailed;
+
+  /// No description provided for @taskFormProjectExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A project called “{name}” already exists.'**
+  String taskFormProjectExists(String name);
+
+  /// No description provided for @taskFormTagSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags'**
+  String get taskFormTagSearch;
+
+  /// No description provided for @taskFormTagNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags match.'**
+  String get taskFormTagNoResults;
+
+  /// No description provided for @taskFormTagEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet. Type a name to create one.'**
+  String get taskFormTagEmpty;
+
+  /// No description provided for @taskFormTagPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tags'**
+  String get taskFormTagPicker;
+
+  /// No description provided for @taskFormTagLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading tags'**
+  String get taskFormTagLoading;
+
+  /// No description provided for @taskFormTagCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create tag “{name}”'**
+  String taskFormTagCreate(String name);
+
+  /// No description provided for @taskFormTagCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The tag could not be created.'**
+  String get taskFormTagCreateFailed;
+
+  /// No description provided for @taskFormTagExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag called “{name}” already exists.'**
+  String taskFormTagExists(String name);
+
+  /// No description provided for @taskFormPickerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get taskFormPickerClose;
+
+  /// No description provided for @taskFormPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskFormPickerDone;
+
+  /// Calendar heading, for example November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String taskFormMonthTitle(DateTime date);
+
+  /// Full date read aloud, for example Sunday, November 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String taskFormDayName(DateTime date);
+
+  /// Date shown in a field, for example Sun, Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String taskFormDateValue(DateTime date);
+
+  /// No description provided for @taskFormDatePrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get taskFormDatePrev;
+
+  /// No description provided for @taskFormDateNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get taskFormDateNext;
+
+  /// No description provided for @taskFormDateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get taskFormDateToday;
+
+  /// No description provided for @taskFormDateTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get taskFormDateTomorrow;
+
+  /// No description provided for @taskFormDateNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get taskFormDateNextWeek;
+
+  /// No description provided for @taskFormDateWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get taskFormDateWeekend;
+
+  /// No description provided for @taskFormDateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get taskFormDateClear;
+
+  /// No description provided for @taskFormDateHasTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'has tasks'**
+  String get taskFormDateHasTasks;
+
+  /// No description provided for @taskFormDateTodayMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get taskFormDateTodayMarker;
+
+  /// No description provided for @taskFormDatePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get taskFormDatePicker;
+
+  /// No description provided for @taskFormTimeEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get taskFormTimeEntry;
+
+  /// No description provided for @taskFormTimeEntryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a time, for example 9:30'**
+  String get taskFormTimeEntryHint;
+
+  /// No description provided for @taskFormTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a time.'**
+  String get taskFormTimeInvalid;
+
+  /// No description provided for @taskFormTimeClear.
+  ///
+  /// In en, this message translates to:
+  /// **'No time'**
+  String get taskFormTimeClear;
+
+  /// No description provided for @taskFormTimePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get taskFormTimePicker;
+
+  /// No description provided for @taskFormConflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was changed elsewhere'**
+  String get taskFormConflictTitle;
+
+  /// No description provided for @taskFormConflictBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It changed after you opened it. Reload to see the latest version and drop your edits, or save yours over it.'**
+  String get taskFormConflictBody;
+
+  /// No description provided for @taskFormConflictReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get taskFormConflictReload;
+
+  /// No description provided for @taskFormConflictOverwrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Save mine anyway'**
+  String get taskFormConflictOverwrite;
+
+  /// No description provided for @taskFormSomedayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday tasks stay out of Today and Upcoming, even with a date.'**
+  String get taskFormSomedayNote;
+
+  /// No description provided for @captureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick capture'**
+  String get captureTitle;
+
+  /// No description provided for @captureInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get captureInputLabel;
+
+  /// No description provided for @captureInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get captureInputHint;
+
+  /// No description provided for @captureAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get captureAdd;
+
+  /// No description provided for @captureClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get captureClose;
+
+  /// No description provided for @captureMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get captureMore;
+
+  /// No description provided for @captureKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter adds and keeps this open. Ctrl+Enter adds and closes. Esc closes.'**
+  String get captureKeys;
+
+  /// No description provided for @captureDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get captureDueToday;
+
+  /// No description provided for @captureDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get captureDueTomorrow;
+
+  /// No description provided for @captureDuePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get captureDuePick;
+
+  /// No description provided for @captureProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get captureProject;
+
+  /// No description provided for @capturePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get capturePriority;
+
+  /// No description provided for @captureTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get captureTags;
+
+  /// No description provided for @captureDestinationInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to your Inbox'**
+  String get captureDestinationInbox;
+
+  /// No description provided for @captureDestinationProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to {name}'**
+  String captureDestinationProject(String name);
+
+  /// No description provided for @captureBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a title to add the task.'**
+  String get captureBlank;
+
+  /// No description provided for @captureAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added “{title}”.'**
+  String captureAdded(String title);
+
+  /// No description provided for @captureFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be added. What you typed is still here.'**
+  String get captureFailed;
+
+  /// No description provided for @captureSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember project and priority'**
+  String get captureSticky;
+
+  /// No description provided for @projectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsTitle;
+
+  /// No description provided for @projectsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add project'**
+  String get projectsAdd;
+
+  /// No description provided for @projectsAreasLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas'**
+  String get projectsAreasLink;
+
+  /// No description provided for @projectsTagsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get projectsTagsLink;
+
+  /// No description provided for @projectsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get projectsCancel;
+
+  /// No description provided for @projectsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search projects'**
+  String get projectsSearchHint;
+
+  /// No description provided for @projectsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search projects'**
+  String get projectsSearchLabel;
+
+  /// No description provided for @projectsClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get projectsClearSearch;
+
+  /// No description provided for @projectsFilterStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by status'**
+  String get projectsFilterStatusLabel;
+
+  /// No description provided for @projectsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get projectsFilterAll;
+
+  /// No description provided for @projectsFilterAreaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by area'**
+  String get projectsFilterAreaLabel;
+
+  /// No description provided for @projectsFilterAllAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'All areas'**
+  String get projectsFilterAllAreas;
+
+  /// No description provided for @projectsAreaNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get projectsAreaNone;
+
+  /// No description provided for @projectsLayoutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get projectsLayoutLabel;
+
+  /// No description provided for @projectsLayoutCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get projectsLayoutCards;
+
+  /// No description provided for @projectsLayoutList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get projectsLayoutList;
+
+  /// No description provided for @projectsStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get projectsStatusActive;
+
+  /// No description provided for @projectsStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get projectsStatusPaused;
+
+  /// No description provided for @projectsStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get projectsStatusCompleted;
+
+  /// No description provided for @projectsStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get projectsStatusArchived;
+
+  /// No description provided for @projectsGroupToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide {name}'**
+  String projectsGroupToggle(String name);
+
+  /// No description provided for @projectsGroupCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} project} other{{count} projects}}'**
+  String projectsGroupCount(int count);
+
+  /// No description provided for @projectsGroupAddProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a project to {name}'**
+  String projectsGroupAddProject(String name);
+
+  /// No description provided for @projectsGroupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects in this area yet.'**
+  String get projectsGroupEmpty;
+
+  /// No description provided for @projectsGroupEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects here match the filter.'**
+  String get projectsGroupEmptyFiltered;
+
+  /// No description provided for @projectsCountOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String projectsCountOpen(int count);
+
+  /// No description provided for @projectsCountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} done'**
+  String projectsCountDone(int count);
+
+  /// No description provided for @projectsCountOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String projectsCountOverdue(int count);
+
+  /// No description provided for @projectsCountsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet'**
+  String get projectsCountsNone;
+
+  /// No description provided for @projectsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet'**
+  String get projectsEmptyTitle;
+
+  /// No description provided for @projectsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A project is a goal with tasks. Areas group projects by part of your life, such as Work or Home. A project can also have no area.'**
+  String get projectsEmptyBody;
+
+  /// No description provided for @projectsEmptySetUpAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up areas'**
+  String get projectsEmptySetUpAreas;
+
+  /// No description provided for @projectsNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects match'**
+  String get projectsNoResultsTitle;
+
+  /// No description provided for @projectsNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another status, area or search.'**
+  String get projectsNoResultsBody;
+
+  /// No description provided for @projectsNoResultsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get projectsNoResultsClear;
+
+  /// No description provided for @projectsMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String projectsMenuLabel(String name);
+
+  /// No description provided for @projectsMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get projectsMenuEdit;
+
+  /// No description provided for @projectsMenuPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get projectsMenuPause;
+
+  /// No description provided for @projectsMenuResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get projectsMenuResume;
+
+  /// No description provided for @projectsMenuComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed'**
+  String get projectsMenuComplete;
+
+  /// No description provided for @projectsMenuReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get projectsMenuReopen;
+
+  /// No description provided for @projectsMenuArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get projectsMenuArchive;
+
+  /// No description provided for @projectsMenuRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get projectsMenuRestore;
+
+  /// No description provided for @projectsMenuMoveToArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to area'**
+  String get projectsMenuMoveToArea;
+
+  /// No description provided for @projectsMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete project'**
+  String get projectsMenuDelete;
+
+  /// No description provided for @projectsToastPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused {name}.'**
+  String projectsToastPaused(String name);
+
+  /// No description provided for @projectsToastResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumed {name}.'**
+  String projectsToastResumed(String name);
+
+  /// No description provided for @projectsToastCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {name} completed.'**
+  String projectsToastCompleted(String name);
+
+  /// No description provided for @projectsToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened {name}.'**
+  String projectsToastReopened(String name);
+
+  /// No description provided for @projectsToastArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived {name}.'**
+  String projectsToastArchived(String name);
+
+  /// No description provided for @projectsToastRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {name}.'**
+  String projectsToastRestored(String name);
+
+  /// No description provided for @projectsToastMovedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {name} out of its area.'**
+  String projectsToastMovedNone(String name);
+
+  /// No description provided for @projectsToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}.'**
+  String projectsToastDeleted(String name);
+
+  /// No description provided for @projectsToastMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {name} to {area}.'**
+  String projectsToastMoved(String name, String area);
+
+  /// No description provided for @projectsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String projectsDeleteTitle(String name);
+
+  /// No description provided for @projectsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the project and everything in it. You can undo it for a few minutes.'**
+  String get projectsDeleteMessage;
+
+  /// No description provided for @projectsDeleteMessageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This project has no tasks. You can undo the delete for a few minutes.'**
+  String get projectsDeleteMessageEmpty;
+
+  /// No description provided for @projectsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete project'**
+  String get projectsDeleteConfirm;
+
+  /// No description provided for @projectsDeleteTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks deleted'**
+  String get projectsDeleteTasks;
+
+  /// No description provided for @projectsDeleteSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks deleted'**
+  String get projectsDeleteSubtasks;
+
+  /// No description provided for @projectsDeleteOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other items deleted (reminders, repeat rules, tag links)'**
+  String get projectsDeleteOther;
+
+  /// No description provided for @projectsFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get projectsFormTitleNew;
+
+  /// No description provided for @projectsFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit project'**
+  String get projectsFormTitleEdit;
+
+  /// No description provided for @projectsFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize panel'**
+  String get projectsFormResize;
+
+  /// No description provided for @projectsFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get projectsFormSave;
+
+  /// No description provided for @projectsFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project'**
+  String get projectsFormCreate;
+
+  /// No description provided for @projectsFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get projectsFieldName;
+
+  /// No description provided for @projectsFieldArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get projectsFieldArea;
+
+  /// No description provided for @projectsFieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get projectsFieldColour;
+
+  /// No description provided for @projectsFieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get projectsFieldIcon;
+
+  /// No description provided for @projectsFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get projectsFieldDescription;
+
+  /// No description provided for @projectsFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get projectsFieldStatus;
+
+  /// No description provided for @projectsFieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get projectsFieldOptional;
+
+  /// No description provided for @projectsErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the project a name.'**
+  String get projectsErrorNameRequired;
+
+  /// No description provided for @projectsErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String projectsErrorNameTooLong(int max);
+
+  /// No description provided for @projectsErrorAreaGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That area was deleted. Choose another, or no area.'**
+  String get projectsErrorAreaGone;
+
+  /// No description provided for @projectsColourNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get projectsColourNone;
+
+  /// No description provided for @projectsColourCopper.
+  ///
+  /// In en, this message translates to:
+  /// **'Copper'**
+  String get projectsColourCopper;
+
+  /// No description provided for @projectsColourBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get projectsColourBlue;
+
+  /// No description provided for @projectsColourGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get projectsColourGreen;
+
+  /// No description provided for @projectsColourAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get projectsColourAmber;
+
+  /// No description provided for @projectsColourPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get projectsColourPurple;
+
+  /// No description provided for @projectsColourRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get projectsColourRed;
+
+  /// No description provided for @projectsColourSlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Slate'**
+  String get projectsColourSlate;
+
+  /// No description provided for @projectsColourOlive.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive'**
+  String get projectsColourOlive;
+
+  /// No description provided for @projectsColourGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey'**
+  String get projectsColourGrey;
+
+  /// No description provided for @projectsColourNavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Navy'**
+  String get projectsColourNavy;
+
+  /// No description provided for @projectsIconNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get projectsIconNone;
+
+  /// No description provided for @projectsIconFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get projectsIconFolder;
+
+  /// No description provided for @projectsIconTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get projectsIconTasks;
+
+  /// No description provided for @projectsIconCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get projectsIconCalendar;
+
+  /// No description provided for @projectsIconFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag'**
+  String get projectsIconFlag;
+
+  /// No description provided for @projectsIconStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get projectsIconStar;
+
+  /// No description provided for @projectsIconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get projectsIconLabel;
+
+  /// No description provided for @projectsIconCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get projectsIconCategory;
+
+  /// No description provided for @projectsIconList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get projectsIconList;
+
+  /// No description provided for @projectsIconChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get projectsIconChecklist;
+
+  /// No description provided for @projectsIconNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get projectsIconNote;
+
+  /// No description provided for @projectsIconBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get projectsIconBook;
+
+  /// No description provided for @projectsIconBolt.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning'**
+  String get projectsIconBolt;
+
+  /// No description provided for @projectsIconInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get projectsIconInsights;
+
+  /// No description provided for @projectsIconRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get projectsIconRun;
+
+  /// No description provided for @projectsIconWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get projectsIconWalk;
+
+  /// No description provided for @projectsIconFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Flame'**
+  String get projectsIconFire;
+
+  /// No description provided for @projectsIconSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get projectsIconSavings;
+
+  /// No description provided for @projectsIconWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get projectsIconWallet;
+
+  /// No description provided for @projectsDetailBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Projects'**
+  String get projectsDetailBack;
+
+  /// No description provided for @projectsDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit project'**
+  String get projectsDetailEdit;
+
+  /// No description provided for @projectsDetailTasksHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get projectsDetailTasksHeading;
+
+  /// No description provided for @projectsDetailShowCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Show completed'**
+  String get projectsDetailShowCompleted;
+
+  /// No description provided for @projectsDetailAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task to this project'**
+  String get projectsDetailAddHint;
+
+  /// No description provided for @projectsDetailAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task to this project'**
+  String get projectsDetailAddLabel;
+
+  /// No description provided for @projectsDetailAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get projectsDetailAddButton;
+
+  /// No description provided for @projectsDetailAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be added.'**
+  String get projectsDetailAddFailed;
+
+  /// No description provided for @projectsDetailEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks in this project'**
+  String get projectsDetailEmptyTitle;
+
+  /// No description provided for @projectsDetailEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first task above. It goes into {name}.'**
+  String projectsDetailEmptyBody(String name);
+
+  /// No description provided for @projectsDetailEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get projectsDetailEmptyAction;
+
+  /// No description provided for @projectsDetailAllDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything here is done'**
+  String get projectsDetailAllDoneTitle;
+
+  /// No description provided for @projectsDetailAllDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show completed tasks to see them again.'**
+  String get projectsDetailAllDoneBody;
+
+  /// No description provided for @projectsDetailCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {title}'**
+  String projectsDetailCheckbox(String title);
+
+  /// No description provided for @projectsDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get projectsDueToday;
+
+  /// No description provided for @projectsDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get projectsDueTomorrow;
+
+  /// No description provided for @areasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas'**
+  String get areasTitle;
+
+  /// No description provided for @areasBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get areasBack;
+
+  /// No description provided for @areasCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get areasCancel;
+
+  /// No description provided for @areasAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add area'**
+  String get areasAdd;
+
+  /// No description provided for @areasIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas are the parts of your life that projects belong to, such as Work or Home. A project can also have no area.'**
+  String get areasIntro;
+
+  /// No description provided for @areasEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No areas yet'**
+  String get areasEmptyTitle;
+
+  /// No description provided for @areasEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An area groups related projects, for example Work, Home or Health. You can also keep projects without any area.'**
+  String get areasEmptyBody;
+
+  /// No description provided for @areasGoToAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Areas'**
+  String get areasGoToAreas;
+
+  /// No description provided for @areasCountProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} project} other{{count} projects}}'**
+  String areasCountProjects(int count);
+
+  /// No description provided for @areasCountOpenTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} open task} other{{count} open tasks}}'**
+  String areasCountOpenTasks(int count);
+
+  /// No description provided for @areasMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String areasMenuLabel(String name);
+
+  /// No description provided for @areasMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get areasMenuEdit;
+
+  /// No description provided for @areasMenuShowProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in Projects'**
+  String get areasMenuShowProjects;
+
+  /// No description provided for @areasMenuMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get areasMenuMoveUp;
+
+  /// No description provided for @areasMenuMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get areasMenuMoveDown;
+
+  /// No description provided for @areasMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete area'**
+  String get areasMenuDelete;
+
+  /// No description provided for @areasMoveUpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String areasMoveUpLabel(String name);
+
+  /// No description provided for @areasMoveDownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String areasMoveDownLabel(String name);
+
+  /// No description provided for @areasMoveFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'It is already first.'**
+  String get areasMoveFirst;
+
+  /// No description provided for @areasMoveLast.
+  ///
+  /// In en, this message translates to:
+  /// **'It is already last.'**
+  String get areasMoveLast;
+
+  /// No description provided for @areasDragHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder {name}'**
+  String areasDragHandle(String name);
+
+  /// No description provided for @areasFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New area'**
+  String get areasFormTitleNew;
+
+  /// No description provided for @areasFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit area'**
+  String get areasFormTitleEdit;
+
+  /// No description provided for @areasFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create area'**
+  String get areasFormCreate;
+
+  /// No description provided for @areasFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get areasFormSave;
+
+  /// No description provided for @areasFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get areasFieldName;
+
+  /// No description provided for @areasFieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get areasFieldColour;
+
+  /// No description provided for @areasFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get areasFieldDescription;
+
+  /// No description provided for @areasFieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get areasFieldOptional;
+
+  /// No description provided for @areasErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the area a name.'**
+  String get areasErrorNameRequired;
+
+  /// No description provided for @areasErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String areasErrorNameTooLong(int max);
+
+  /// No description provided for @areasDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String areasDeleteTitle(String name);
+
+  /// No description provided for @areasDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Its projects are moved out first, into No area. Only the area is deleted: its projects and their tasks are kept.'**
+  String get areasDeleteMessage;
+
+  /// No description provided for @areasDeleteMessageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This area has no projects. Only the area is deleted.'**
+  String get areasDeleteMessageEmpty;
+
+  /// No description provided for @areasDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Move projects out and delete area'**
+  String get areasDeleteConfirm;
+
+  /// No description provided for @areasDeleteConfirmEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete area'**
+  String get areasDeleteConfirmEmpty;
+
+  /// No description provided for @areasDeleteProjectsKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects moved to No area'**
+  String get areasDeleteProjectsKept;
+
+  /// No description provided for @areasDeleteTasksKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks kept'**
+  String get areasDeleteTasksKept;
+
+  /// No description provided for @areasToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}. {count, plural, one{Its project is now in No area.} other{Its {count} projects are now in No area.}}'**
+  String areasToastDeleted(String name, int count);
+
+  /// No description provided for @areasToastDeletedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}.'**
+  String areasToastDeletedEmpty(String name);
+
+  /// No description provided for @areasDetailAddProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add project'**
+  String get areasDetailAddProject;
+
+  /// No description provided for @areasDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit area'**
+  String get areasDetailEdit;
+
+  /// No description provided for @areasDetailEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects in this area'**
+  String get areasDetailEmptyTitle;
+
+  /// No description provided for @areasDetailEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a project here, or move an existing one with its menu.'**
+  String get areasDetailEmptyBody;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsTitle;
+
+  /// No description provided for @tagsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tagsBack;
+
+  /// No description provided for @tagsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get tagsCancel;
+
+  /// No description provided for @tagsAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag name'**
+  String get tagsAddHint;
+
+  /// No description provided for @tagsAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag name'**
+  String get tagsAddLabel;
+
+  /// No description provided for @tagsAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get tagsAddButton;
+
+  /// No description provided for @tagsUseExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep \"{name}\" instead'**
+  String tagsUseExisting(String name);
+
+  /// No description provided for @tagsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags'**
+  String get tagsSearchHint;
+
+  /// No description provided for @tagsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags'**
+  String get tagsSearchLabel;
+
+  /// No description provided for @tagsClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get tagsClearSearch;
+
+  /// No description provided for @tagsSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort tags'**
+  String get tagsSortLabel;
+
+  /// No description provided for @tagsSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tagsSortName;
+
+  /// No description provided for @tagsSortUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Most used'**
+  String get tagsSortUsage;
+
+  /// No description provided for @tagsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get tagsEmptyTitle;
+
+  /// No description provided for @tagsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags mark tasks across projects, such as errand or waiting. Add one above, then put it on any task.'**
+  String get tagsEmptyBody;
+
+  /// No description provided for @tagsEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get tagsEmptyAction;
+
+  /// No description provided for @tagsNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags match'**
+  String get tagsNoResultsTitle;
+
+  /// No description provided for @tagsNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search.'**
+  String get tagsNoResultsBody;
+
+  /// No description provided for @tagsNoResultsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get tagsNoResultsClear;
+
+  /// No description provided for @tagsUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
+  String tagsUsage(int count);
+
+  /// No description provided for @tagsErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the tag a name.'**
+  String get tagsErrorNameRequired;
+
+  /// No description provided for @tagsErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String tagsErrorNameTooLong(int max);
+
+  /// No description provided for @tagsErrorTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A tag called \"{name}\" already exists.'**
+  String tagsErrorTaken(String name);
+
+  /// No description provided for @tagsErrorSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'That is too close to the existing tag \"{name}\".'**
+  String tagsErrorSimilar(String name);
+
+  /// No description provided for @tagsMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String tagsMenuLabel(String name);
+
+  /// No description provided for @tagsMenuRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get tagsMenuRename;
+
+  /// No description provided for @tagsMenuColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Change colour'**
+  String get tagsMenuColour;
+
+  /// No description provided for @tagsMenuShowTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tasks'**
+  String get tagsMenuShowTasks;
+
+  /// No description provided for @tagsMenuMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge into another tag'**
+  String get tagsMenuMerge;
+
+  /// No description provided for @tagsMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get tagsMenuDelete;
+
+  /// No description provided for @tagsColourLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag colour'**
+  String get tagsColourLabel;
+
+  /// No description provided for @tagsRenameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename {name}'**
+  String tagsRenameLabel(String name);
+
+  /// No description provided for @tagsRenameSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get tagsRenameSave;
+
+  /// No description provided for @tagsMergeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge \"{name}\" into \"{existing}\" instead'**
+  String tagsMergeInstead(String name, String existing);
+
+  /// No description provided for @tagsMergeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge {name}'**
+  String tagsMergeTitle(String name);
+
+  /// No description provided for @tagsMergeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every task tagged {name} gets the tag you choose, then {name} is removed.'**
+  String tagsMergeMessage(String name);
+
+  /// No description provided for @tagsMergeTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this tag'**
+  String get tagsMergeTargetLabel;
+
+  /// No description provided for @tagsMergeTargetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a tag'**
+  String get tagsMergeTargetHint;
+
+  /// No description provided for @tagsMergeOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({count, plural, one{{count} task} other{{count} tasks}})'**
+  String tagsMergeOption(String name, int count);
+
+  /// No description provided for @tagsMergeNoOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no other tag to merge into.'**
+  String get tagsMergeNoOthers;
+
+  /// No description provided for @tagsMergeGain.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks that gain {name}'**
+  String tagsMergeGain(String name);
+
+  /// No description provided for @tagsMergeAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks that already have {name}'**
+  String tagsMergeAlready(String name);
+
+  /// No description provided for @tagsMergeRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag {name} removed'**
+  String tagsMergeRemoved(String name);
+
+  /// No description provided for @tagsMergeIrreversible.
+  ///
+  /// In en, this message translates to:
+  /// **'A merge cannot be undone.'**
+  String get tagsMergeIrreversible;
+
+  /// No description provided for @tagsMergeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge tags'**
+  String get tagsMergeConfirm;
+
+  /// No description provided for @tagsMergeNeedTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which tag to keep first.'**
+  String get tagsMergeNeedTarget;
+
+  /// No description provided for @tagsMergeBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging'**
+  String get tagsMergeBusy;
+
+  /// No description provided for @tagsMergeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The merge failed and nothing was changed.'**
+  String get tagsMergeFailed;
+
+  /// No description provided for @tagsToastMerged.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged {source} into {target}. {count, plural, one{{count} task gained} other{{count} tasks gained}} {target}.'**
+  String tagsToastMerged(String source, String target, int count);
+
+  /// No description provided for @tagsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String tagsDeleteTitle(String name);
+
+  /// No description provided for @tagsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The tag is removed from every task. The tasks themselves are kept.'**
+  String get tagsDeleteMessage;
+
+  /// No description provided for @tagsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get tagsDeleteConfirm;
+
+  /// No description provided for @tagsDeleteTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks losing this tag'**
+  String get tagsDeleteTasks;
+
+  /// No description provided for @tagsToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}.'**
+  String tagsToastDeleted(String name);
 }
 
 class _AppLocalizationsDelegate

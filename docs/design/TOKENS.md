@@ -511,6 +511,8 @@ Arrows are used deliberately: direction survives greyscale, low vision and colou
 | Attach | `attach_file` |
 | Comment | `chat_bubble` |
 | Reorder handle | `drag_indicator` |
+| Move up | `arrow_upward` (`TfIcons.moveUp`) |
+| Move down | `arrow_downward` (`TfIcons.moveDown`) |
 | Close | `close` |
 | Back | `arrow_back` |
 | Expand | `expand_more` |
@@ -573,6 +575,20 @@ completed green, pending amber, on-hold purple, danger red (16.1), priority low
 slate and medium olive (16.2), not-started grey (16.1), primary navy (1). A
 swatch is drawn with a 1px interactive border so navy stays visible on the dark
 surface; the selected swatch carries a white check (3:1 or better on each).
+
+**Organisation screens** (added 2026-11-01, P1-T15..T17; additive). `TfIcons` name, then symbol. Checked against the rest of this section and `icons.dart`: no name or concept is registered twice. Back (`arrow_back`), Expand (`expand_more`) and Filter (`filter_list`) were already above and now have `TfIcons.back`, `expandMore` and `filter`; `pause` shares the symbol of the On hold status on purpose (a paused project is on hold).
+
+| Concept | `TfIcons` | Symbol |
+|---|---|---|
+| Move up (reorder) | `arrowUp` | `arrow_upward` |
+| Move down (reorder) | `arrowDown` | `arrow_downward` |
+| Back | `back` | `arrow_back` |
+| Expand / collapse a group | `expandMore` | `expand_more` |
+| Pause a project | `pause` | `pause_circle` |
+| Restore (from archive) | `restore` | `restore` |
+| Merge tags | `merge` | `merge` |
+| Move to an area | `folderMove` | `drive_file_move` |
+| Filter | `filter` | `filter_list` |
 
 ### 18.6 Rules
 

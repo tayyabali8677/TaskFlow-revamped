@@ -386,3 +386,33 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - **T23-3 Scheduled time.** `scheduledFor` keeps its original text while its day is unchanged. A day changed here keeps the original time of day, else 09:00 on the owner's wall clock (Asia/Karachi by default), written as the UTC instant the old planner stores; the report counts invented times.
 - **T24-1 Mapping v2** carries category, start date, estimate, pinned, `legacy_json` (with `createdAt`, so dated unfiled imports are not new in the Inbox), icon/description/status columns, `is_template` on hosts, `paused_at` from `isActive`, and `reminderAt` as an absolute reminder.
 - **T24-2 Reapply rule.** Same source hash + a newer mapping for the row's collection + ledger `target_hlc` equals the row's current `hlc` -> rewrite. Different `hlc` -> `conflict` (`editedSinceMappingChange`), reported every run, never written. Tags and tag links are never reapplied.
+## P1-T15..T17 (projects, areas, tags)
+
+- **T15-1 Undo of a delete** uses `TombstoneService.restore(table, id)` (new, additive): revives the row and the cascading rows tombstoned by that same delete, matched by the delete's single HLC. A project undo re-checks that its area still exists. Tag delete undo restores its memberships the same way.
+- **T15-2 `UndoToaster`** (`features/projects/undo_toaster.dart`) captures overlay, localisations and undo stack up front, because the menu that started an archive/move/delete is unmounted by the time the write returns.
+- **T15-3** `tf_data` re-exports `Value` (the repositories' update parameter type) because the app may not import drift. `TagRepository.mergePreview` mirrors `merge` without writing. `ViewStateStore.readField/writeField` hold screen-specific strings (collapsed groups). `TfIcons` gained arrowUp/arrowDown/back/expandMore/pause/restore/merge/folderMove/filter.
+- **T15-4** Colour is stored as the palette key; `#rrggbb` imported values are shown but not offered by the picker.
+- **T16-1** Area delete confirm shows "projects moved to No area" and "open tasks kept"; with no projects it says only the area goes.
+- **T17-1** A tag clash is classified as "same name" (case/space only) or "too close to <existing>" for folded variants.
+
+## 2026-11-01 P1 organisation lane: undo of deletes (T15-T17 audit fixes)
+
+- `TombstoneService.restore` takes `expectedHlc` (surfaced as `SubtreeCounts.deleteHlc` from `softDelete`), refuses with `RestoreRefused` when the root changed since, and with `RestoreBlocked` when any parent edge is still deleted (an optional nullable parent, a project's area, is cleared instead with `unlinkDeadParents`).
+- The three screens' undo closures go through `guardedRestore` (undo_toaster.dart): `UndoGuard.ifUnchanged` plus mapping both errors to `UndoRefused`, so the user sees "That item was changed since, so the undo was skipped." and nothing is written.
+- Area-delete Undo re-assigns a moved project only if its hlc still equals the one read just after the delete; a project the user touched meanwhile stays where they put it.
+- Provider disposal is tested with an `onDispose` counter and by replacing the screen under the same `UncontrolledProviderScope`: `ProviderContainer.exists` is not a reliable signal in Riverpod 3, and replacing the scope itself disposes nothing.
+## P1-T11/T12 decisions
+
+- A failed save keeps the form open with all edits (revert = re-enable), toast via `runWrite`; success closes with an Undo toast (edit: restores the previous draft through the coordinator, guarded by the task's HLC; create: deletes the new task).
+- Picker option providers (`formProjectsProvider`, `formTagsProvider`) are not auto-disposed, so opening and closing overlays never tears down a Drift stream.
+
+## P1-T11/T12 audit decisions (2026-11-01)
+
+- Inline-created projects and tags are pending: the form and capture hold them under temporary ids and `TaskSaveCoordinator` creates them inside the save transaction, only if the task still refers to them. A tag whose name was taken meanwhile is reused. This replaces the deviation "written at once".
+- Lost updates: `TaskBundle.version` (task hlc, every subtask hlc, tag ids, reminders) is captured when the form opens and passed to `update(expectedVersion:)`. A mismatch throws `TaskConflict`; the form offers Keep editing, Reload (drops edits) or Save mine anyway (undo then returns to the version it overwrote). A task deleted meanwhile is reported as a failed save, never recreated.
+- Someday with a due date is allowed (it is the parked-with-a-date case in the smart-view decisions); the form says the task stays out of Today and Upcoming.
+- The coordinator enforces the form's rules too (title 1..200 after trimming, line breaks in a title become one space, time of day needs a date and 0..1439, estimate 1 minute..7 days, start not after due, subtask title length), so no other caller can write what the form refuses.
+- Only one editor at a time: `launchCapture` does nothing while capture or the task form is open (`openEditorsProvider`). Ctrl+K still opens the palette over capture.
+- Capture rapid entry clears the field at submit and puts the title back (in front of anything typed since) if the write fails.
+- "More options" marks the form as carrying unsaved input, so closing it asks first.
+- Android new-task save bar: "Save and add another" on its own line above a Cancel/Save row; two-button rows stay on one line whenever they fit at the current text scale.

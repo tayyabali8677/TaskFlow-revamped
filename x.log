@@ -1,0 +1,22 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/user/TaskFlow-revamped/.claude/worktrees/agent-ae489fea007d37758/apps/taskflow/test/features/areas/areas_screen_test.dart
+00:00 +0: lists areas in order with project and open task counts
+00:01 +1: empty state explains areas and that projects may have none
+00:02 +2: reorder Move down persists and the list follows
+00:02 +3: reorder the ends cannot move further, via the menu too
+00:03 +4: reorder Tab to Move down and press Enter reorders (no dragging)
+00:03 +5: reorder on a phone the menu offers Move up and Move down
+00:04 +6: create and rename inline create validates the name, then adds last
+00:05 +7: create and rename rename inline saves
+00:05 +8: delete keeps the projects explains the consequence, unassigns, deletes, Undo restores
+00:06 +9: delete keeps the projects Undo leaves a project that changed since where the user put it
+01:48 +9 -1: loading /home/user/TaskFlow-revamped/.claude/worktrees/agent-ae489fea007d37758/apps/taskflow/test/features/areas/areas_screen_test.dart [E]
+  Bad state: Cannot close sink while adding stream.
+  package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+  package:flutter_tools/src/test/flutter_platform.dart 765:43  FlutterPlatform._startTest
+  
+One or more uncaught errors occurred shutting down:
+  Bad state: Cannot add event while adding stream.

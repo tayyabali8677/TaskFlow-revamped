@@ -50,6 +50,7 @@ const _prefixes = <String>{
   'reminders',
   'search',
   'tags',
+  'task', // task form (taskForm...)
   'tasks',
   'legacy', // Export for the old app (P1-T23)
   'reminder', // reminder notification text (P1-T20)

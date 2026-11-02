@@ -59,15 +59,15 @@ void main() {
       expect(fake.requests.single.asSheet, isTrue);
     });
 
-    testWidgets('the placeholder opens and Android back closes it',
+    testWidgets('quick capture opens and Android back closes it',
         (tester) async {
       await pumpShell(tester, platform: TfPlatformKind.android);
       await tester.tap(find.byKey(const ValueKey('shell-fab')));
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsOneWidget);
+      expect(find.text('Quick capture'), findsOneWidget);
 
       await pressBack(tester);
-      expect(find.text('Quick add'), findsNothing);
+      expect(find.text('Quick capture'), findsNothing);
     });
 
     testWidgets('context defaults travel with the request', (tester) async {
