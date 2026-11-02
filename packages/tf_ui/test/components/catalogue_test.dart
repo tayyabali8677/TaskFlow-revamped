@@ -310,6 +310,10 @@ const _expectedComponentFiles = {
   'adaptive_picker', 'colour_picker', 'date_picker', 'due_label',
   'duration_field', 'entity_picker', 'icon_picker', 'recurrence_summary',
   'task_row', 'time_picker', //
+  // P3-T04, wave C: time components.
+  'now_line', 'energy_band', 'block_chip', 'time_grid', 'month_grid',
+  'week_strip', 'timer_display', 'parsed_token_chip', 'kanban_board',
+  'data_table', //
 };
 
 void main() {
