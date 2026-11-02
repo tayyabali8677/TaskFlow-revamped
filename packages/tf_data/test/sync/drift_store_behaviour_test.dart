@@ -160,8 +160,14 @@ void main() {
           "'tasks' AND row_id = 't1'",
         )
         .getSingle();
-    // One per replicated column plus deleted_at.
-    expect(all.read<int>('n'), s.adapter.dataColumns('tasks').length + 1);
+    // One per replicated column plus deleted_at. The contract's task row is the
+    // base task shape, so columns added by later phases (milestone_id, P4) are
+    // not in it and get no clock until a row carries them.
+    final carried = s.adapter
+        .dataColumns('tasks')
+        .where((col) => col != 'milestone_id')
+        .length;
+    expect(all.read<int>('n'), carried + 1);
   });
 
   group('merge-away marker (deleted_at = 0)', () {
