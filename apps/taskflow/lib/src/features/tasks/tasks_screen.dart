@@ -48,6 +48,9 @@ class TasksScreen extends ConsumerStatefulWidget {
 class _TasksScreenState extends ConsumerState<TasksScreen> {
   late final TaskActions _actions = TaskActions(() => context, ref);
   final ValueNotifier<Map<String, bool>> _pending = ValueNotifier({});
+
+  /// Ids on screen now (collapsed groups excluded), reported by the list.
+  final ValueNotifier<List<String>> _visible = ValueNotifier(const []);
   ScrollController? _scroll;
   String? _appliedLocation;
   List<TaskRow> _rows = const [];
@@ -56,6 +59,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
   void dispose() {
     _scroll?.dispose();
     _pending.dispose();
+    _visible.dispose();
     super.dispose();
   }
 
@@ -179,20 +183,29 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
             );
           }
         }
-        final visibleIds = [for (final r in _rows) r.id];
         final ops = BulkOps(
           ref: ref,
           actions: _actions,
-          selected: () => selection.selected.toSet(),
+          // Only rows that are still in the list: a selection made before a
+          // filter change never reaches a bulk action.
+          selected: () {
+            final listed = {for (final r in _rows) r.id};
+            return selection.selected.where(listed.contains).toSet();
+          },
           clear: selection.clear,
         );
-        final bar = BulkBar(
-          count: selection.count,
-          buttons: ops.buttons(context),
-          onClear: selection.clear,
-          onSelectAll: () => selection.selectAll(visibleIds),
-          onInvert: () => selection.invert(visibleIds),
-          compact: narrow || touch,
+        // The list's own Ctrl+A uses the same set (collapsed groups excluded).
+        final bar = ValueListenableBuilder<List<String>>(
+          valueListenable: _visible,
+          builder: (context, visibleIds, _) => BulkBar(
+            count: selection.count,
+            visibleCount: visibleIds.length,
+            buttons: ops.buttons(context),
+            onClear: selection.clear,
+            onSelectAll: () => selection.selectAll(_visible.value),
+            onInvert: () => selection.invert(_visible.value),
+            compact: narrow || touch,
+          ),
         );
         final contextualTop = selecting && (narrow || touch);
 
@@ -233,6 +246,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
               empty: empty,
               actions: _actions,
               selection: selection,
+              visibleIds: _visible,
               scroll: scroll,
               sort: prefs.sort,
               density: prefs.density,

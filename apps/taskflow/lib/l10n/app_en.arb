@@ -577,6 +577,12 @@
   "tasklistDateHasTasks": "has tasks",
   "tasklistDateTodayMarker": "today",
   "tasklistDatePickerLabel": "Choose a date",
+  "tasklistSelectedOfVisible": "{count} selected of {visible} shown",
+  "@tasklistSelectedOfVisible": {"description": "Selection toolbar title: how many are selected and how many rows are visible (collapsed groups excluded).", "placeholders": {"count": {"type": "int"}, "visible": {"type": "int"}}},
+  "tasklistUndoPartial": "{reverted} reverted, {skipped} skipped: {titles}",
+  "@tasklistUndoPartial": {"description": "Toast after an Undo that left some tasks alone because they were changed since; titles names the skipped ones.", "placeholders": {"reverted": {"type": "int"}, "skipped": {"type": "int"}, "titles": {"type": "String"}}},
+  "tasklistUndoSkippedTitles": "{titles} and {count} more",
+  "@tasklistUndoSkippedTitles": {"placeholders": {"titles": {"type": "String"}, "count": {"type": "int"}}},
 
   "projectsTitle": "Projects",
   "projectsAdd": "Add project",

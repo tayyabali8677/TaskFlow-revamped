@@ -15,6 +15,7 @@ class BulkBar extends StatelessWidget {
   const BulkBar({
     super.key,
     required this.count,
+    this.visibleCount,
     required this.buttons,
     required this.onClear,
     required this.onSelectAll,
@@ -23,6 +24,10 @@ class BulkBar extends StatelessWidget {
   });
 
   final int count;
+
+  /// Rows on screen (collapsed groups excluded), when known: the title then
+  /// says how many of them are selected.
+  final int? visibleCount;
   final List<BulkButton> buttons;
   final VoidCallback onClear;
   final VoidCallback onSelectAll;
@@ -47,7 +52,12 @@ class BulkBar extends StatelessWidget {
 
     final title = Semantics(
       liveRegion: true,
-      child: Text(l10n.tasklistSelectedCount(count), style: text.labelLarge),
+      child: Text(
+        visibleCount == null
+            ? l10n.tasklistSelectedCount(count)
+            : l10n.tasklistSelectedOfVisible(count, visibleCount!),
+        style: text.labelLarge,
+      ),
     );
 
     final overflowButton = Builder(

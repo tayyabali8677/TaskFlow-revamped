@@ -94,11 +94,11 @@ void main() {
       final app = await open(t, seed: five);
       await withKey(
           t, LogicalKeyboardKey.controlLeft, () => tapTitle(t, 'Task A'));
-      expect(find.text('1 selected'), findsOneWidget);
+      expect(find.textContaining('1 selected'), findsOneWidget);
       await tapTitle(t, 'Task B');
-      expect(find.text('2 selected'), findsOneWidget);
+      expect(find.textContaining('2 selected'), findsOneWidget);
       await tapTitle(t, 'Task B');
-      expect(find.text('1 selected'), findsOneWidget);
+      expect(find.textContaining('1 selected'), findsOneWidget);
       await app.settle();
     });
 
@@ -108,7 +108,7 @@ void main() {
           t, LogicalKeyboardKey.controlLeft, () => tapTitle(t, 'Task B'));
       await withKey(
           t, LogicalKeyboardKey.shiftLeft, () => tapTitle(t, 'Task D'));
-      expect(find.text('3 selected'), findsOneWidget);
+      expect(find.textContaining('3 selected'), findsOneWidget);
     });
 
     tw('checkbox column appears in selection mode', (t) async {
@@ -127,7 +127,7 @@ void main() {
           t, LogicalKeyboardKey.controlLeft, () => tapTitle(t, 'Task A'));
       expect(app.container.read(selectionRegistryProvider).clearAny(), isTrue);
       await t.pump();
-      expect(find.text('1 selected'), findsNothing);
+      expect(find.textContaining('1 selected'), findsNothing);
     });
 
     tw('select all, invert and none from the bar', (t) async {
@@ -138,12 +138,12 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('Invert selection'));
       await t.pumpAndSettle();
-      expect(find.text('4 selected'), findsOneWidget);
+      expect(find.textContaining('4 selected'), findsOneWidget);
       await t.tap(find.text('Select'));
       await t.pumpAndSettle();
       await t.tap(find.text('Select all shown'));
       await t.pumpAndSettle();
-      expect(find.text('5 selected'), findsOneWidget);
+      expect(find.textContaining('5 selected'), findsOneWidget);
     });
 
     tw('selection clears when the view changes', (t) async {
@@ -155,7 +155,7 @@ void main() {
         matching: find.textContaining('Inbox'),
       ));
       await t.pump();
-      expect(find.text('1 selected'), findsNothing);
+      expect(find.textContaining('1 selected'), findsNothing);
     });
   });
 
@@ -263,7 +263,7 @@ void main() {
       await t.pumpAndSettle();
       // Nothing changed, and the selection is kept for a retry.
       expect(find.text('Task A'), findsOneWidget);
-      expect(find.text('2 selected'), findsOneWidget);
+      expect(find.textContaining('2 selected'), findsOneWidget);
       final after = await app.write(() => app.tasks.listForProject(null));
       expect(after.every((r) => r.status == TaskStatus.notStarted), isTrue);
     });
@@ -316,11 +316,11 @@ void main() {
       );
       await t.longPress(find.text('Task A'));
       await app.settle();
-      expect(find.text('1 selected'), findsOneWidget);
+      expect(find.textContaining('1 selected'), findsOneWidget);
       expect(find.bySemanticsLabel('Clear selection'), findsOneWidget);
       // Back exits the mode first.
       await pressBack(t);
-      expect(find.text('1 selected'), findsNothing);
+      expect(find.textContaining('1 selected'), findsNothing);
     });
 
     tw('the row overflow offers every swipe action without a gesture',

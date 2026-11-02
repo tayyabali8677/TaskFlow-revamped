@@ -8,6 +8,7 @@
 /// dragging; the row menu has the same two actions for touch and mouse).
 library;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,7 +46,12 @@ class TaskListView extends ConsumerStatefulWidget {
     this.padding = EdgeInsets.zero,
     this.header,
     this.empty,
+    this.visibleIds,
   });
+
+  /// Told, after each frame, which task ids are on screen (collapsed groups
+  /// excluded): the one set Ctrl+A and the toolbar's Select all share.
+  final ValueNotifier<List<String>>? visibleIds;
 
   final List<TaskSection> sections;
   final TaskActions actions;
@@ -76,6 +82,9 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
   List<String> _order = [];
   Map<String, TaskRow> _rowOf = {};
 
+  /// Ids of the visible rows, computed once per build (not per row).
+  List<String> _visibleIds = const [];
+
   bool get _canReorder => widget.sort.field == TaskSortField.manual;
 
   @override
@@ -100,14 +109,12 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
         _rowOf[k] = t;
       }
     }
+    _visibleIds = {for (final r in _rowOf.values) r.id}.toList();
     final live = _order.toSet();
     for (final k in _nodes.keys.toList()) {
       if (!live.contains(k)) _nodes.remove(k)?.dispose();
     }
   }
-
-  List<String> get _visibleIds =>
-      {for (final r in _rowOf.values) r.id}.toList();
 
   String? get _focusedKey {
     for (final e in _nodes.entries) {
@@ -201,8 +208,14 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
     }
     if (k == LogicalKeyboardKey.delete) {
       final sel = widget.selection;
+      // Only rows still in the list: a stale selection never reaches the
+      // delete (the screen prunes it a frame later).
+      final listed = {
+        for (final s in widget.sections)
+          for (final t in s.tasks) t.id,
+      };
       final ids = sel.isActive && sel.contains(row.id)
-          ? sel.selected.toSet()
+          ? sel.selected.where(listed.contains).toSet()
           : {row.id};
       widget.actions.delete(ids).then((done) {
         if (done && sel.isActive) sel.clear();
@@ -210,6 +223,15 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
+  }
+
+  void _publishVisible() {
+    final notifier = widget.visibleIds;
+    if (notifier == null) return;
+    final ids = _visibleIds;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !listEquals(notifier.value, ids)) notifier.value = ids;
+    });
   }
 
   void _step(TaskRow row, int delta) {
@@ -226,6 +248,7 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
   @override
   Widget build(BuildContext context) {
     _rebuildOrder();
+    _publishVisible();
     final slivers = <Widget>[
       if (widget.header != null) SliverToBoxAdapter(child: widget.header),
       if (widget.empty != null) SliverToBoxAdapter(child: widget.empty),

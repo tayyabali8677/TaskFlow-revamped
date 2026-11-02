@@ -193,6 +193,32 @@ final class TaskTagRepository {
         }
       });
 
+  /// The undo of [bulkChangeTag], per task, in ONE transaction: a task's tags
+  /// are put back to [before] only if they still equal [expectedNow] (what the
+  /// change left). A task whose tags differ was edited elsewhere and is listed
+  /// in [BulkResult.skipped], untouched.
+  Future<BulkResult> restoreTagsGuarded(
+    Map<String, Set<String>> before,
+    Map<String, Set<String>> expectedNow,
+  ) =>
+      _db.transaction(() async {
+        final updated = <String>[];
+        final skipped = <String>[];
+        for (final id in before.keys.toList()..sort()) {
+          final now = (await tagIdsForTask(id)).toSet();
+          final expected = expectedNow[id];
+          if (expected == null ||
+              now.length != expected.length ||
+              !now.containsAll(expected)) {
+            skipped.add(id);
+            continue;
+          }
+          await setTagsForTask(id, before[id]!);
+          updated.add(id);
+        }
+        return BulkResult(updated: updated, failed: const [], skipped: skipped);
+      });
+
   /// Removes [tagId] from [taskId]. A no-op if the pair is not currently
   /// tagged, rather than an error — removing a tag that is already gone is
   /// not a failure from the caller's point of view.

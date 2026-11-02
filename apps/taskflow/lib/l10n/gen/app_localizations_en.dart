@@ -1774,6 +1774,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasklistDatePickerLabel => 'Choose a date';
 
   @override
+  String tasklistSelectedOfVisible(int count, int visible) {
+    return '$count selected of $visible shown';
+  }
+
+  @override
+  String tasklistUndoPartial(int reverted, int skipped, String titles) {
+    return '$reverted reverted, $skipped skipped: $titles';
+  }
+
+  @override
+  String tasklistUndoSkippedTitles(String titles, int count) {
+    return '$titles and $count more';
+  }
+
+  @override
   String get projectsTitle => 'Projects';
 
   @override

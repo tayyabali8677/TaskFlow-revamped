@@ -2728,6 +2728,24 @@ abstract class AppLocalizations {
   /// **'Choose a date'**
   String get tasklistDatePickerLabel;
 
+  /// Selection toolbar title: how many are selected and how many rows are visible (collapsed groups excluded).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected of {visible} shown'**
+  String tasklistSelectedOfVisible(int count, int visible);
+
+  /// Toast after an Undo that left some tasks alone because they were changed since; titles names the skipped ones.
+  ///
+  /// In en, this message translates to:
+  /// **'{reverted} reverted, {skipped} skipped: {titles}'**
+  String tasklistUndoPartial(int reverted, int skipped, String titles);
+
+  /// No description provided for @tasklistUndoSkippedTitles.
+  ///
+  /// In en, this message translates to:
+  /// **'{titles} and {count} more'**
+  String tasklistUndoSkippedTitles(String titles, int count);
+
   /// No description provided for @projectsTitle.
   ///
   /// In en, this message translates to:

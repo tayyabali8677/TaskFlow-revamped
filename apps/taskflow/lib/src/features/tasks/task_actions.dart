@@ -7,9 +7,9 @@
 /// Rules:
 ///  * a write that touches fields goes through `bulkUpdate` (one transaction,
 ///    all or nothing) even for one task, so single and bulk share one path;
-///  * before writing, the previous values are captured; after a success an
-///    Undo toast restores exactly those fields, guarded so that it refuses if
-///    any of the tasks changed since (`UndoGuard`);
+///  * `bulkUpdate` captures the previous values inside its own transaction;
+///    after a success an Undo toast restores exactly those fields, per task:
+///    a task whose hlc moved since is skipped and named, the rest revert;
 ///  * a failure is reported precisely (which tasks, why) and never silently
 ///    partial; a thrown error reverts through `runWrite`.
 library;
@@ -26,7 +26,6 @@ import '../../core/feedback/write_failed.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
-import '../projects/undo_toaster.dart';
 import 'task_list_model.dart';
 
 class TaskActions {
@@ -40,6 +39,10 @@ class TaskActions {
 
   /// Applies [patch] to [ids]. [message] words the success toast. Returns true
   /// when every task was written.
+  ///
+  /// The values an Undo puts back are the ones `bulkUpdate` read INSIDE its
+  /// transaction (`BulkResult.previous`), so an edit racing the write can never
+  /// be overwritten with a stale value.
   Future<bool> applyPatch(
     Set<String> ids,
     TaskPatch patch, {
@@ -50,38 +53,30 @@ class TaskActions {
     final context = _context();
     final l10n = context.l10n;
     BulkResult? result;
-    final previous = <String, TaskRow>{};
     final ok = await runWrite(
       context,
       _ref,
       where: 'tasks.bulkUpdate',
       revert: revert,
-      write: () async {
-        for (final id in ids) {
-          final row = await _repo.find(id);
-          if (row != null) previous[id] = row;
-        }
-        result = await _repo.bulkUpdate(ids, patch);
-      },
+      write: () async => result = await _repo.bulkUpdate(ids, patch),
     );
     if (!ok || !context.mounted) return false;
     final r = result!;
     if (r.updated.isEmpty) {
       revert?.call();
-      await _showFailures(r, previous);
+      await _showFailures(r, await _titles(r.failed.map((f) => f.id)));
       return false;
     }
     final restore = {
-      for (final id in r.updated) id: restorePatch(previous[id]!, patch),
+      for (final id in r.updated) id: restorePatch(r.previous[id]!, patch),
     };
-    final stamps = <String, String?>{};
-    for (final id in r.updated) {
-      stamps[id] = (await _repo.find(id))?.hlc;
-    }
-    if (!context.mounted) return false;
+    final scope = TfOverlayScope.maybeOf(context);
     Future<void> undo() async {
-      final result = await _repo.bulkRestore(restore);
-      if (!result.isComplete) throw StateError('undo failed');
+      final res = await _repo.bulkRestore(restore, expectedHlcs: r.hlcs);
+      if (res.failed.isNotEmpty) throw StateError('undo failed');
+      _reportSkipped(scope, l10n, res, {
+        for (final e in r.previous.entries) e.key: e.value.title,
+      });
     }
 
     final text = r.isComplete
@@ -94,23 +89,16 @@ class TaskActions {
         _ref,
         message: text,
         debugLabel: 'tasks.patch',
-        undo: UndoGuard.ifUnchanged(
-          stillMatches: UndoGuard.all([
-            for (final e in stamps.entries)
-              UndoGuard.sameHlc(
-                expected: e.value ?? '',
-                current: () async => (await _repo.find(e.key))?.hlc,
-              ),
-          ]),
-          undo: undo,
-        ),
+        undo: undo,
       );
     } else {
-      TfOverlayScope.maybeOf(context)?.showToast(
+      scope?.showToast(
         TfToastData(message: text, dismissLabel: l10n.commonDismiss),
       );
     }
-    if (!r.isComplete) await _showFailures(r, previous);
+    if (!r.isComplete) {
+      await _showFailures(r, await _titles(r.failed.map((f) => f.id)));
+    }
     return r.isComplete;
   }
 
@@ -121,7 +109,7 @@ class TaskActions {
     final l10n = context.l10n;
     BulkResult? result;
     final before = <String, Set<String>>{};
-    final titles = <String, TaskRow>{};
+    final titles = <String, String>{};
     final ok = await runWrite(
       context,
       _ref,
@@ -130,7 +118,7 @@ class TaskActions {
         for (final id in ids) {
           final row = await _repo.find(id);
           if (row == null) continue;
-          titles[id] = row;
+          titles[id] = row.title;
           before[id] = (await _tagRepo.tagIdsForTask(id)).toSet();
         }
         result = await _tagRepo.bulkChangeTag(ids, tagId, add: add);
@@ -147,6 +135,7 @@ class TaskActions {
       after[id] = (await _tagRepo.tagIdsForTask(id)).toSet();
     }
     if (!context.mounted) return false;
+    final scope = TfOverlayScope.maybeOf(context);
     showUndoToast(
       context,
       _ref,
@@ -157,20 +146,15 @@ class TaskActions {
           : l10n.tasklistBulkPartial(
               r.updated.length, ids.length, r.failed.length),
       debugLabel: 'tasks.tag',
-      undo: UndoGuard.ifUnchanged(
-        stillMatches: () async {
-          for (final e in after.entries) {
-            final now = (await _tagRepo.tagIdsForTask(e.key)).toSet();
-            if (now.length != e.value.length || !now.containsAll(e.value)) {
-              return false;
-            }
-          }
-          return true;
-        },
-        undo: () => _tagRepo.restoreTags({
-          for (final id in r.updated) id: before[id]!,
-        }),
-      ),
+      // Per task: a task whose tags changed since is skipped and named, the
+      // others are reverted, all in one transaction.
+      undo: () async {
+        final res = await _tagRepo.restoreTagsGuarded(
+          {for (final id in r.updated) id: before[id]!},
+          after,
+        );
+        _reportSkipped(scope, l10n, res, titles);
+      },
     );
     if (!r.isComplete) await _showFailures(r, titles);
     return r.isComplete;
@@ -212,26 +196,21 @@ class TaskActions {
     );
     if (!confirmed || !context.mounted) return false;
     BulkResult? result;
-    final titles = <String, TaskRow>{};
     final ok = await runWrite(
       context,
       _ref,
       where: 'tasks.delete',
-      write: () async {
-        for (final id in ids) {
-          final row = await _repo.find(id);
-          if (row != null) titles[id] = row;
-        }
-        result = await _repo.bulkDelete(ids);
-      },
+      write: () async => result = await _repo.bulkDelete(ids),
     );
     if (!ok || !context.mounted) return false;
     final r = result!;
     if (r.updated.isEmpty) {
-      await _showFailures(r, titles);
+      await _showFailures(r, await _titles(r.failed.map((f) => f.id)));
       return false;
     }
     final gone = r.updated.toSet();
+    final scope = TfOverlayScope.maybeOf(context);
+    final titles = {for (final e in r.previous.entries) e.key: e.value.title};
     showUndoToast(
       context,
       _ref,
@@ -239,17 +218,57 @@ class TaskActions {
           ? l10n.tasklistDeleted(gone.length)
           : l10n.tasklistBulkPartial(gone.length, ids.length, r.failed.length),
       debugLabel: 'tasks.delete',
-      // Pinned to what each delete stamped: a task changed or deleted again
-      // since makes the whole undo decline (UndoRefused), nothing revived.
-      undo: UndoGuard.ifUnchanged(
-        stillMatches: () async => r.deleteHlcs.length == gone.length,
-        undo: () => mapRestoreErrors(
-          () => _repo.restoreDeleted(r.deleteHlcs),
+      // Each task is revived only if its root still carries the stamp its
+      // delete wrote (children follow the hardened restore rules); a task
+      // changed, deleted again or already back is skipped and named.
+      undo: () async {
+        final res = await _repo.restoreDeletedEach(r.deleteHlcs);
+        _reportSkipped(scope, l10n, res, titles);
+      },
+    );
+    if (!r.isComplete) {
+      await _showFailures(r, await _titles(r.failed.map((f) => f.id)));
+    }
+    return r.isComplete;
+  }
+
+  /// Titles of the (at most 50 shown) tasks in [ids], read now.
+  Future<Map<String, String>> _titles(Iterable<String> ids) async {
+    final out = <String, String>{};
+    for (final id in ids.take(50)) {
+      final row = await _repo.find(id);
+      if (row != null) out[id] = row.title;
+    }
+    return out;
+  }
+
+  /// After a guarded undo: names the tasks it left alone. Silent when nothing
+  /// was skipped (the change is its own feedback).
+  void _reportSkipped(
+    TfOverlayController? scope,
+    AppLocalizations l10n,
+    BulkResult res,
+    Map<String, String> titles,
+  ) {
+    if (res.skipped.isEmpty) return;
+    final names = [
+      for (final id in res.skipped) titles[id] ?? l10n.tasklistFailUnknownTask,
+    ];
+    final shown = names.take(3).join(', ');
+    final list = names.length > 3
+        ? l10n.tasklistUndoSkippedTitles(shown, names.length - 3)
+        : shown;
+    scope?.showToast(
+      TfToastData(
+        message: l10n.tasklistUndoPartial(
+          res.updated.length,
+          res.skipped.length,
+          list,
         ),
+        dismissLabel: l10n.commonDismiss,
+        kind: TfToastKind.warning,
       ),
     );
-    if (!r.isComplete) await _showFailures(r, titles);
-    return r.isComplete;
   }
 
   Future<void> duplicate(String id) async {
@@ -290,7 +309,7 @@ class TaskActions {
   /// have one reason for everything; a partial result lists each task.
   Future<void> _showFailures(
     BulkResult result,
-    Map<String, TaskRow> rows,
+    Map<String, String> titles,
   ) async {
     final context = _context();
     if (!context.mounted) return;
@@ -324,7 +343,7 @@ class TaskActions {
                 padding: const EdgeInsets.symmetric(vertical: TfSpacing.s2),
                 child: Text(
                   l10n.tasklistFailRow(
-                    rows[f.id]?.title ?? l10n.tasklistFailUnknownTask,
+                    titles[f.id] ?? l10n.tasklistFailUnknownTask,
                     why(f),
                   ),
                 ),
