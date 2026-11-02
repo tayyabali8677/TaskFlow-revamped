@@ -39,12 +39,16 @@ SyncHealth healthOf({
       gcEpoch: 0,
     );
 
+/// The schema version of the database the screen tests run on. Peers default
+/// to it, so they read as up to date. Bump with the schema.
+const currentTestSchema = 5;
+
 PeerHealth peerOf(
   String id,
   String label, {
   String platform = 'windows',
   bool stale = false,
-  int schema = 4,
+  int schema = currentTestSchema,
 }) =>
     PeerHealth(
       deviceId: id,

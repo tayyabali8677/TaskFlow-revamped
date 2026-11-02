@@ -472,7 +472,8 @@ void main() {
       Duration time(int n) {
         final ids = [for (var i = 0; i < n; i++) 'id-$i'];
         var best = const Duration(days: 1);
-        for (var k = 0; k < 3; k++) {
+        // Best of many, so a busy machine cannot fail it on one slow sample.
+        for (var k = 0; k < 9; k++) {
           final c = SelectionController();
           final sw = Stopwatch()..start();
           c.selectAll(ids);
