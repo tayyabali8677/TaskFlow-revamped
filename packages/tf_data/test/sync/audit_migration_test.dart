@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
-import 'package:sqlite3/sqlite3.dart' show sqlite3;
+import 'package:sqlite3/sqlite3.dart' show Database, sqlite3;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -176,8 +176,16 @@ void main() {
     }
     r.dispose();
 
-    final c1 = TaskFlowDatabase(NativeDatabase.createInBackground(file));
-    final c2 = TaskFlowDatabase(NativeDatabase.createInBackground(file));
+    // A busy timeout, as any real second connection would set: without it the
+    // race between the two opens can fail on a plain "database is locked" while
+    // SQLite reads the schema version, before the installer even runs.
+    void wait(Database db) => db.execute('PRAGMA busy_timeout = 10000');
+    final c1 = TaskFlowDatabase(
+      NativeDatabase.createInBackground(file, setup: wait),
+    );
+    final c2 = TaskFlowDatabase(
+      NativeDatabase.createInBackground(file, setup: wait),
+    );
     addTearDown(c1.close);
     addTearDown(c2.close);
     await Future.wait([
