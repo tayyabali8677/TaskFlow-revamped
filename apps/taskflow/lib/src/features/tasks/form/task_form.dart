@@ -25,6 +25,7 @@ import '../../../core/forms/unsaved_guard.dart';
 import '../../../core/undo/undo_service.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
+import '../../projects/undo_toaster.dart';
 import 'action_row.dart';
 import 'form_labels.dart';
 import 'form_providers.dart';
@@ -391,20 +392,33 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
         ],
       );
       if (!confirmed || !mounted) return;
+      // Captured before the form closes: the toast outlives this widget.
+      final toaster = UndoToaster(context, ref);
+      final tombstones = ref.read(tombstoneServiceProvider);
+      final id = widget.taskId!;
+      SubtreeCounts? deleted;
       final ok = await runWrite(
         context,
         ref,
         where: 'taskForm.delete',
         message: l10n.taskFormDeleteFailed,
         write: () async {
-          await tasks.delete(widget.taskId!);
+          deleted = await tasks.delete(id);
         },
       );
       if (!ok || !mounted) return;
-      TfOverlayScope.maybeOf(context)?.showToast(TfToastData(
+      // Revives the task and its subtree only if the root still carries the
+      // stamp this delete wrote; anything else is the localised "changed".
+      toaster.show(
         message: l10n.taskFormToastDeleted,
-        dismissLabel: l10n.commonDismiss,
-      ));
+        debugLabel: 'task form delete',
+        undo: guardedRestore(
+          tombstones,
+          'tasks',
+          id,
+          deleteHlc: deleted?.deleteHlc,
+        ),
+      );
       Navigator.of(context).pop();
     } finally {
       _busy = false;
