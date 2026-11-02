@@ -339,7 +339,12 @@ void main() {
       expect(find.text('Recent searches'), findsOneWidget);
       expect(find.text('tulips'), findsOneWidget);
       expect(find.text('Recent items'), findsOneWidget);
-      expect(find.text('Plant tulips'), findsOneWidget);
+      // The task detail behind the palette also shows the title in a field, so
+      // count plain Text widgets only.
+      expect(
+        find.byWidgetPredicate((w) => w is Text && w.data == 'Plant tulips'),
+        findsOneWidget,
+      );
 
       // Enter on a recent search runs it again.
       await tester.tap(find.text('tulips'));
