@@ -33,6 +33,7 @@ export 'src/repository/focus_timer_state_store.dart';
 export 'src/repository/habit_repository.dart';
 export 'src/repository/life_ids.dart';
 export 'src/repository/project_repository.dart';
+export 'src/repository/routine_repository.dart';
 export 'src/repository/scheduling_repository.dart';
 export 'src/repository/subtask_repository.dart';
 export 'src/repository/sync_context.dart';
