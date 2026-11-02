@@ -11,9 +11,11 @@ import '../features/calendar/calendar_screen.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
 import '../features/focus/focus_screen.dart';
+import '../features/goals/goals_screen.dart';
 import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
+import '../features/milestones/milestones_overview_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
@@ -22,6 +24,12 @@ import '../features/routine/routine_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
 import '../features/search/search_screen.dart';
+import '../features/wellness/gratitude_screen.dart';
+import '../features/wellness/mood_screen.dart';
+import '../features/wellness/sleep_screen.dart';
+import '../features/wellness/water_steps_screen.dart';
+import '../features/wellness/wellbeing_report_screen.dart';
+import '../features/wellness/wellness_hub_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
 import '../features/settings/notifications/reminders_screen.dart';
@@ -177,6 +185,43 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             name: 'routine',
             builder: (context, state) => const RoutineScreen(),
           ),
+          GoRoute(
+            path: goalsPath,
+            name: 'goals',
+            builder: (context, state) => const GoalsScreen(),
+          ),
+          GoRoute(
+            path: wellnessPath,
+            name: 'wellness',
+            builder: (context, state) => const WellnessHubScreen(),
+            routes: [
+              GoRoute(
+                path: moodSegment,
+                name: 'mood',
+                builder: (context, state) => const MoodScreen(),
+              ),
+              GoRoute(
+                path: sleepSegment,
+                name: 'sleep',
+                builder: (context, state) => const SleepScreen(),
+              ),
+              GoRoute(
+                path: gratitudeSegment,
+                name: 'gratitude',
+                builder: (context, state) => const GratitudeScreen(),
+              ),
+              GoRoute(
+                path: waterSegment,
+                name: 'water-steps',
+                builder: (context, state) => const WaterStepsScreen(),
+              ),
+              GoRoute(
+                path: reportSegment,
+                name: 'wellbeing-report',
+                builder: (context, state) => const WellbeingReportScreen(),
+              ),
+            ],
+          ),
         ],
       TfDestination.projects => [
           // go_router has no optional segment: `/areas` and `/areas/:id` are
@@ -198,6 +243,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: tagsPath,
             name: 'tags',
             builder: (context, state) => const TagsScreen(),
+          ),
+          GoRoute(
+            path: milestonesPath,
+            name: 'milestones',
+            builder: (context, state) => const MilestonesOverviewScreen(),
           ),
         ],
       _ => const [],

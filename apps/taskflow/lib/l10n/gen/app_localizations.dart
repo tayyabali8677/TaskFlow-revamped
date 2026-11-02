@@ -11683,6 +11683,2454 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review your focus time'**
   String get fminiReview;
+
+  /// No description provided for @wellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellness'**
+  String get wellTitle;
+
+  /// No description provided for @wellHabitsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get wellHabitsLink;
+
+  /// No description provided for @wellGoalsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals'**
+  String get wellGoalsButton;
+
+  /// No description provided for @wellRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get wellRetry;
+
+  /// No description provided for @wellCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get wellCancel;
+
+  /// No description provided for @wellOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get wellOptional;
+
+  /// No description provided for @wellNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get wellNone;
+
+  /// No description provided for @wellNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed.'**
+  String get wellNothingChanged;
+
+  /// No description provided for @wellCardMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get wellCardMood;
+
+  /// No description provided for @wellCardSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get wellCardSleep;
+
+  /// No description provided for @wellCardWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get wellCardWater;
+
+  /// No description provided for @wellCardSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get wellCardSteps;
+
+  /// No description provided for @wellCardGratitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude'**
+  String get wellCardGratitude;
+
+  /// No description provided for @wellCardErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{card} could not be loaded'**
+  String wellCardErrorTitle(String card);
+
+  /// No description provided for @wellCardError.
+  ///
+  /// In en, this message translates to:
+  /// **'The other cards still work. Try again in a moment.'**
+  String get wellCardError;
+
+  /// No description provided for @wellTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} days'**
+  String wellTrendTitle(int days);
+
+  /// A date under the end of a chart, for example Nov 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String wellChartDate(DateTime date);
+
+  /// A whole number grouped for the locale, for example 7,842.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String wellNumber(int value);
+
+  /// No description provided for @wellCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/{max}'**
+  String wellCount(int count, int max);
+
+  /// No description provided for @wellDurationHm.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String wellDurationHm(int hours, int minutes);
+
+  /// No description provided for @wellDurationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h'**
+  String wellDurationHours(int hours);
+
+  /// No description provided for @wellDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m'**
+  String wellDurationMinutes(int minutes);
+
+  /// No description provided for @wellStatAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get wellStatAverage;
+
+  /// No description provided for @wellStatDailyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average'**
+  String get wellStatDailyAverage;
+
+  /// No description provided for @wellStatStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get wellStatStreak;
+
+  /// No description provided for @wellStatGoalStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a row at goal'**
+  String get wellStatGoalStreak;
+
+  /// No description provided for @wellStreakValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None yet} one{1 day} other{{count} days}}'**
+  String wellStreakValue(int count);
+
+  /// No description provided for @wellPrevDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get wellPrevDay;
+
+  /// No description provided for @wellNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get wellNextDay;
+
+  /// No description provided for @wellToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get wellToday;
+
+  /// No description provided for @wellGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get wellGoalReached;
+
+  /// No description provided for @wellGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals'**
+  String get wellGoalsTitle;
+
+  /// No description provided for @wellGoalsResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the daily goals sheet'**
+  String get wellGoalsResize;
+
+  /// No description provided for @wellGoalsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals are kept on this device and are not shared with your other devices.'**
+  String get wellGoalsNote;
+
+  /// No description provided for @wellGoalWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water, glasses a day'**
+  String get wellGoalWater;
+
+  /// No description provided for @wellGoalSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps a day'**
+  String get wellGoalSteps;
+
+  /// No description provided for @wellGoalSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, hours a night'**
+  String get wellGoalSleep;
+
+  /// No description provided for @wellGoalsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save goals'**
+  String get wellGoalsSave;
+
+  /// No description provided for @wellGoalsErrorNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to {max}.'**
+  String wellGoalsErrorNumber(int max);
+
+  /// No description provided for @wellGoalsErrorSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter hours from 1 minute to 16 hours, for example 7.5.'**
+  String get wellGoalsErrorSleep;
+
+  /// No description provided for @wellWaterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {goal} glasses'**
+  String wellWaterLabel(int count, int goal);
+
+  /// No description provided for @wellWaterMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One more glass'**
+  String get wellWaterMore;
+
+  /// No description provided for @wellWaterLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One less glass'**
+  String get wellWaterLess;
+
+  /// No description provided for @wellWaterChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Water over the last {days} days: {average} glasses a day on {logged} logged days.'**
+  String wellWaterChartLabel(int days, String average, int logged);
+
+  /// No description provided for @wellWaterChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No water logged in the last {days} days.'**
+  String wellWaterChartEmpty(int days);
+
+  /// No description provided for @wellStepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {goal} steps'**
+  String wellStepsLabel(String count, String goal);
+
+  /// No description provided for @wellStepsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps today'**
+  String get wellStepsField;
+
+  /// No description provided for @wellStepsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your step count'**
+  String get wellStepsHint;
+
+  /// No description provided for @wellStepsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save steps'**
+  String get wellStepsSave;
+
+  /// No description provided for @wellStepsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of steps, 0 or more.'**
+  String get wellStepsError;
+
+  /// No description provided for @wellStepsChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps over the last {days} days: {average} a day on {logged} logged days.'**
+  String wellStepsChartLabel(int days, String average, int logged);
+
+  /// No description provided for @wellStepsChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps logged in the last {days} days.'**
+  String wellStepsChartEmpty(int days);
+
+  /// No description provided for @wellGratEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written today. Note up to three things you are glad of.'**
+  String get wellGratEmpty;
+
+  /// No description provided for @wellGratCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {slots} written today'**
+  String wellGratCount(int count, int slots);
+
+  /// No description provided for @wellGratWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today\'s gratitude'**
+  String get wellGratWrite;
+
+  /// No description provided for @wellGratEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit today\'s lines'**
+  String get wellGratEdit;
+
+  /// Title of the gratitude sheet, for example Gratitude for Sun, Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude for {date}'**
+  String wellGratSheetTitle(DateTime date);
+
+  /// No description provided for @wellGratResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the gratitude sheet'**
+  String get wellGratResize;
+
+  /// No description provided for @wellGratErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude could not be loaded'**
+  String get wellGratErrorTitle;
+
+  /// No description provided for @wellGratLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {number}'**
+  String wellGratLine(int number);
+
+  /// No description provided for @wellGratHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Something you are glad of'**
+  String get wellGratHint;
+
+  /// No description provided for @wellGratSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save lines'**
+  String get wellGratSave;
+
+  /// No description provided for @wellGratChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude over the last {days} days: {total} lines on {daysLogged} days.'**
+  String wellGratChartLabel(int days, int total, int daysLogged);
+
+  /// No description provided for @wellGratDaysValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{logged} of {days}'**
+  String wellGratDaysValue(int logged, int days);
+
+  /// No description provided for @wellGratStatDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days written'**
+  String get wellGratStatDays;
+
+  /// No description provided for @moodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get moodTitle;
+
+  /// No description provided for @moodOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood history'**
+  String get moodOpen;
+
+  /// No description provided for @moodLevelAwful.
+  ///
+  /// In en, this message translates to:
+  /// **'Awful'**
+  String get moodLevelAwful;
+
+  /// No description provided for @moodLevelBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get moodLevelBad;
+
+  /// No description provided for @moodLevelOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get moodLevelOkay;
+
+  /// No description provided for @moodLevelGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moodLevelGood;
+
+  /// No description provided for @moodLevelGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get moodLevelGreat;
+
+  /// No description provided for @moodSelectorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How you feel'**
+  String get moodSelectorLabel;
+
+  /// No description provided for @moodPromptToday.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel today?'**
+  String get moodPromptToday;
+
+  /// Card title for a past day, for example How did you feel on Sat, Oct 31?
+  ///
+  /// In en, this message translates to:
+  /// **'How did you feel on {date}?'**
+  String moodPromptDate(DateTime date);
+
+  /// No description provided for @moodNotLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not logged yet. Choose how you feel.'**
+  String get moodNotLogged;
+
+  /// No description provided for @moodLoggedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged as {name}. Choose another level to change it.'**
+  String moodLoggedAs(String name);
+
+  /// No description provided for @moodNoteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get moodNoteField;
+
+  /// No description provided for @moodNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get moodNoteHint;
+
+  /// No description provided for @moodChooseLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you feel first.'**
+  String get moodChooseLevel;
+
+  /// No description provided for @moodNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed.'**
+  String get moodNothingChanged;
+
+  /// No description provided for @moodLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log mood'**
+  String get moodLog;
+
+  /// No description provided for @moodUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update mood'**
+  String get moodUpdate;
+
+  /// No description provided for @moodRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove entry'**
+  String get moodRemove;
+
+  /// No description provided for @moodToastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood updated'**
+  String get moodToastUpdated;
+
+  /// No description provided for @moodToastRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood removed'**
+  String get moodToastRemoved;
+
+  /// No description provided for @moodDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get moodDateField;
+
+  /// No description provided for @moodChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood, last {days} days'**
+  String moodChartTitle(int days);
+
+  /// No description provided for @moodChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood over the last {days} days: average {average} of 5 on {logged} logged days.'**
+  String moodChartLabel(int days, String average, int logged);
+
+  /// No description provided for @moodChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mood logged in the last {days} days.'**
+  String moodChartEmpty(int days);
+
+  /// No description provided for @moodAverageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of 5'**
+  String moodAverageValue(String value);
+
+  /// No description provided for @moodHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get moodHistoryTitle;
+
+  /// No description provided for @moodHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mood logged in the last 30 days. Log today\'s above to start.'**
+  String get moodHistoryEmpty;
+
+  /// A day in the mood list, for example Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String moodHistoryDate(DateTime date);
+
+  /// No description provided for @moodHistoryRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {name}'**
+  String moodHistoryRow(String date, String name);
+
+  /// No description provided for @moodHistoryRowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {name}. {note}'**
+  String moodHistoryRowNote(String date, String name, String note);
+
+  /// No description provided for @sleepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get sleepTitle;
+
+  /// No description provided for @sleepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep history'**
+  String get sleepOpen;
+
+  /// No description provided for @sleepPromptToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night'**
+  String get sleepPromptToday;
+
+  /// Card title for a past night, for example The night ending on Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'The night ending on {date}'**
+  String sleepPromptDate(DateTime date);
+
+  /// No description provided for @sleepNotLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night is not logged yet.'**
+  String get sleepNotLogged;
+
+  /// No description provided for @sleepLoggedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged: {duration}. Change the times to edit it.'**
+  String sleepLoggedAs(String duration);
+
+  /// No description provided for @sleepBedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime'**
+  String get sleepBedtime;
+
+  /// No description provided for @sleepWake.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake time'**
+  String get sleepWake;
+
+  /// No description provided for @sleepTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get sleepTimeHint;
+
+  /// No description provided for @sleepDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept {duration}'**
+  String sleepDuration(String duration);
+
+  /// No description provided for @sleepDurationUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose both times to see how long you slept.'**
+  String get sleepDurationUnknown;
+
+  /// No description provided for @sleepCrossesMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'The night crossed midnight: you woke the next day.'**
+  String get sleepCrossesMidnight;
+
+  /// No description provided for @sleepSameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Same time twice counts as a full 24 hours.'**
+  String get sleepSameTime;
+
+  /// No description provided for @sleepGoalMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal of {goal} met.'**
+  String sleepGoalMet(String goal);
+
+  /// No description provided for @sleepGoalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{short} under the {goal} goal.'**
+  String sleepGoalShort(String short, String goal);
+
+  /// No description provided for @sleepQualityField.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get sleepQualityField;
+
+  /// No description provided for @sleepQualityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'1 is poor, 5 is excellent. Choose it again to clear it.'**
+  String get sleepQualityHelp;
+
+  /// No description provided for @sleepNotesField.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get sleepNotesField;
+
+  /// No description provided for @sleepNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep?'**
+  String get sleepNotesHint;
+
+  /// No description provided for @sleepChooseTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a bedtime and a wake time first.'**
+  String get sleepChooseTimes;
+
+  /// No description provided for @sleepNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed.'**
+  String get sleepNothingChanged;
+
+  /// No description provided for @sleepLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log sleep'**
+  String get sleepLog;
+
+  /// No description provided for @sleepUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update sleep'**
+  String get sleepUpdate;
+
+  /// No description provided for @sleepRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove night'**
+  String get sleepRemove;
+
+  /// No description provided for @sleepToastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep updated'**
+  String get sleepToastUpdated;
+
+  /// No description provided for @sleepToastRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep removed'**
+  String get sleepToastRemoved;
+
+  /// No description provided for @sleepDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Night ending on'**
+  String get sleepDateField;
+
+  /// No description provided for @sleepGoalButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {duration}'**
+  String sleepGoalButton(String duration);
+
+  /// No description provided for @sleepChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, last {days} days'**
+  String sleepChartTitle(int days);
+
+  /// No description provided for @sleepChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep over the last {days} days: {average} a night on {logged} logged nights.'**
+  String sleepChartLabel(int days, String average, int logged);
+
+  /// No description provided for @sleepChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep logged in the last {days} days.'**
+  String sleepChartEmpty(int days);
+
+  /// No description provided for @sleepStatAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average night'**
+  String get sleepStatAverage;
+
+  /// No description provided for @sleepStatConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime varies by'**
+  String get sleepStatConsistency;
+
+  /// No description provided for @sleepConsistencyNeedsTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 2 nights'**
+  String get sleepConsistencyNeedsTwo;
+
+  /// No description provided for @sleepHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nights'**
+  String get sleepHistoryTitle;
+
+  /// No description provided for @sleepHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep logged in the last 30 days. Log last night above to start.'**
+  String get sleepHistoryEmpty;
+
+  /// The day a night ended in the sleep list, for example Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String sleepHistoryDate(DateTime date);
+
+  /// No description provided for @sleepHistoryRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {duration}'**
+  String sleepHistoryRow(String date, String duration);
+
+  /// No description provided for @sleepHistoryRowQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {duration}, quality {quality} of 5'**
+  String sleepHistoryRowQuality(String date, String duration, int quality);
+
+  /// No description provided for @sleepHistoryTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{bed} to {wake}'**
+  String sleepHistoryTimes(String bed, String wake);
+
+  /// No description provided for @gratTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude'**
+  String get gratTitle;
+
+  /// No description provided for @gratOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude journal'**
+  String get gratOpen;
+
+  /// No description provided for @gratDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get gratDateField;
+
+  /// No description provided for @gratTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get gratTodayTitle;
+
+  /// Card title for a past day of the journal, for example Sat, Oct 31, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String gratDayTitle(DateTime date);
+
+  /// No description provided for @gratEmptyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written today yet. Note up to three things you are glad of.'**
+  String get gratEmptyToday;
+
+  /// No description provided for @gratEmptyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was written on this day. You can add lines now.'**
+  String get gratEmptyDay;
+
+  /// No description provided for @gratDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {slots} lines written.'**
+  String gratDayCount(int count, int slots);
+
+  /// No description provided for @gratFiguresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The last {days} days'**
+  String gratFiguresTitle(int days);
+
+  /// No description provided for @gratFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an entry'**
+  String get gratFindTitle;
+
+  /// No description provided for @gratSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the journal'**
+  String get gratSearchLabel;
+
+  /// No description provided for @gratSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your lines'**
+  String get gratSearchHint;
+
+  /// No description provided for @gratSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get gratSearchClear;
+
+  /// No description provided for @gratSearchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 line found} other{{count} lines found}}'**
+  String gratSearchCount(int count);
+
+  /// No description provided for @gratSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No line contains \"{query}\".'**
+  String gratSearchNone(String query);
+
+  /// No description provided for @gratSearchErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The search could not run'**
+  String get gratSearchErrorTitle;
+
+  /// No description provided for @gratRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a random past entry'**
+  String get gratRandom;
+
+  /// No description provided for @gratRandomNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no earlier entries yet.'**
+  String get gratRandomNone;
+
+  /// The day of a journal line, for example Sat, Oct 31.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String gratEntryDate(DateTime date);
+
+  /// No description provided for @gratEntryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {text}. Open that day.'**
+  String gratEntryLabel(String date, String text);
+
+  /// No description provided for @hydrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and steps'**
+  String get hydrTitle;
+
+  /// No description provided for @hydrOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and steps'**
+  String get hydrOpen;
+
+  /// No description provided for @hydrOpenWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water history'**
+  String get hydrOpenWater;
+
+  /// No description provided for @hydrOpenSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps history'**
+  String get hydrOpenSteps;
+
+  /// No description provided for @hydrDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get hydrDateField;
+
+  /// No description provided for @hydrGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goals'**
+  String get hydrGoals;
+
+  /// No description provided for @wbrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly wellbeing report'**
+  String get wbrTitle;
+
+  /// No description provided for @wbrOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly report'**
+  String get wbrOpen;
+
+  /// No description provided for @wbrPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get wbrPrevWeek;
+
+  /// No description provided for @wbrNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get wbrNextWeek;
+
+  /// No description provided for @wbrThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get wbrThisWeek;
+
+  /// No description provided for @wbrWeekField.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get wbrWeekField;
+
+  /// A week as Monday to Sunday, for example Oct 26 to Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String wbrWeekLabel(DateTime start, DateTime end);
+
+  /// No description provided for @wbrLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The report could not be loaded'**
+  String get wbrLoadErrorTitle;
+
+  /// No description provided for @wbrLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your logs are safe. Try again in a moment.'**
+  String get wbrLoadError;
+
+  /// No description provided for @wbrEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged this week'**
+  String get wbrEmptyTitle;
+
+  /// No description provided for @wbrEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A report needs at least one log. Nothing is shown as zero, because an unlogged week is not a bad one.'**
+  String get wbrEmptyBody;
+
+  /// No description provided for @wbrEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open wellness'**
+  String get wbrEmptyAction;
+
+  /// No description provided for @wbrMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is missing'**
+  String get wbrMissingTitle;
+
+  /// No description provided for @wbrMissingMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood: no entries this week.'**
+  String get wbrMissingMood;
+
+  /// No description provided for @wbrMissingSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep: no nights logged this week.'**
+  String get wbrMissingSleep;
+
+  /// No description provided for @wbrMissingWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water: no glasses logged this week.'**
+  String get wbrMissingWater;
+
+  /// No description provided for @wbrMissingSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps: no step counts logged this week.'**
+  String get wbrMissingSteps;
+
+  /// No description provided for @wbrMissingGratitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude: no lines written this week.'**
+  String get wbrMissingGratitude;
+
+  /// No description provided for @wbrMoodAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average mood'**
+  String get wbrMoodAverage;
+
+  /// No description provided for @wbrSleepAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average night'**
+  String get wbrSleepAverage;
+
+  /// No description provided for @wbrSleepTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total slept'**
+  String get wbrSleepTotal;
+
+  /// No description provided for @wbrCountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and steps'**
+  String get wbrCountsTitle;
+
+  /// No description provided for @wbrWaterAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Water per logged day'**
+  String get wbrWaterAverage;
+
+  /// No description provided for @wbrStepsAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps per logged day'**
+  String get wbrStepsAverage;
+
+  /// No description provided for @wbrGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} glasses'**
+  String wbrGlasses(String value);
+
+  /// No description provided for @wbrGratitudeLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines written'**
+  String get wbrGratitudeLines;
+
+  /// No description provided for @wbrLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get wbrLastWeek;
+
+  /// No description provided for @wbrLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 line} other{{count} lines}}'**
+  String wbrLines(int count);
+
+  /// No description provided for @wbrDaysLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  String wbrDaysLogged(int count);
+
+  /// No description provided for @wbrDaysLoggedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days logged'**
+  String get wbrDaysLoggedLabel;
+
+  /// No description provided for @wbrUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {value} on last week'**
+  String wbrUp(String value);
+
+  /// No description provided for @wbrDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {value} on last week'**
+  String wbrDown(String value);
+
+  /// No description provided for @wbrSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as last week'**
+  String get wbrSame;
+
+  /// No description provided for @wbrNoPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged last week to compare with'**
+  String get wbrNoPrevious;
+
+  /// No description provided for @wbrFigureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. {comparison}.'**
+  String wbrFigureLabel(String label, String value, String comparison);
+
+  /// No description provided for @wbrBurnoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Burnout risk, as of today'**
+  String get wbrBurnoutTitle;
+
+  /// No description provided for @wbrBurnoutName.
+  ///
+  /// In en, this message translates to:
+  /// **'Burnout risk'**
+  String get wbrBurnoutName;
+
+  /// No description provided for @wbrLevelLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low risk'**
+  String get wbrLevelLow;
+
+  /// No description provided for @wbrLevelModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate risk'**
+  String get wbrLevelModerate;
+
+  /// No description provided for @wbrLevelHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk'**
+  String get wbrLevelHigh;
+
+  /// No description provided for @wbrLevelCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical risk'**
+  String get wbrLevelCritical;
+
+  /// No description provided for @wbrAdviceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in a balanced state. Keep it up.'**
+  String get wbrAdviceLow;
+
+  /// No description provided for @wbrAdviceModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Some strain. Take short breaks and look at the overdue tasks.'**
+  String get wbrAdviceModerate;
+
+  /// No description provided for @wbrAdviceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High strain. Reduce your load, rest more and log your mood each day.'**
+  String get wbrAdviceHigh;
+
+  /// No description provided for @wbrAdviceCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high strain. Rest, talk to someone you trust and cut back on commitments.'**
+  String get wbrAdviceCritical;
+
+  /// No description provided for @wbrRiskValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% risk'**
+  String wbrRiskValue(int percent);
+
+  /// No description provided for @wbrBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Work-life balance: {score} of 10'**
+  String wbrBalance(int score);
+
+  /// No description provided for @wbrNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data to tell yet.'**
+  String get wbrNotEnough;
+
+  /// No description provided for @wbrNeedsMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood entries from the last 7 days.'**
+  String get wbrNeedsMood;
+
+  /// No description provided for @wbrNeedsSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep logs from the last 7 days.'**
+  String get wbrNeedsSleep;
+
+  /// No description provided for @wbrNeedsFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions from the last 14 days.'**
+  String get wbrNeedsFocus;
+
+  /// No description provided for @wbrFactorOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue tasks'**
+  String get wbrFactorOverdue;
+
+  /// No description provided for @wbrFactorMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get wbrFactorMood;
+
+  /// No description provided for @wbrFactorSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get wbrFactorSleep;
+
+  /// No description provided for @wbrFactorFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus days'**
+  String get wbrFactorFocus;
+
+  /// No description provided for @wbrNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get wbrNoData;
+
+  /// No description provided for @wbrDetailOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tasks past due} one{1 task past due} other{{count} tasks past due}}'**
+  String wbrDetailOverdue(int count);
+
+  /// No description provided for @wbrDetailMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {average} of 5'**
+  String wbrDetailMood(String average);
+
+  /// No description provided for @wbrDetailSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {average} hours a night'**
+  String wbrDetailSleep(String average);
+
+  /// No description provided for @wbrDetailFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of the last 7 days'**
+  String wbrDetailFocus(int count);
+
+  /// No description provided for @wbrScoreFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine'**
+  String get wbrScoreFine;
+
+  /// No description provided for @wbrScoreMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get wbrScoreMild;
+
+  /// No description provided for @wbrScoreStrained.
+  ///
+  /// In en, this message translates to:
+  /// **'Strained'**
+  String get wbrScoreStrained;
+
+  /// No description provided for @wbrScorePoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get wbrScorePoor;
+
+  /// No description provided for @wbrFactorRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {detail}. {state}.'**
+  String wbrFactorRow(String name, String detail, String state);
+
+  /// No description provided for @wbrFactorNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: no data yet, left out of the total.'**
+  String wbrFactorNoData(String name);
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get goalsAdd;
+
+  /// No description provided for @goalsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get goalsCancel;
+
+  /// No description provided for @goalsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get goalsRetry;
+
+  /// No description provided for @goalsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get goalsOptional;
+
+  /// No description provided for @goalsQuarterFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q1'**
+  String goalsQuarterFirst(int year);
+
+  /// No description provided for @goalsQuarterSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q2'**
+  String goalsQuarterSecond(int year);
+
+  /// No description provided for @goalsQuarterThird.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q3'**
+  String goalsQuarterThird(int year);
+
+  /// No description provided for @goalsQuarterFourth.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} Q4'**
+  String goalsQuarterFourth(int year);
+
+  /// No description provided for @goalsQuarterField.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get goalsQuarterField;
+
+  /// No description provided for @goalsPrevQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous quarter'**
+  String get goalsPrevQuarter;
+
+  /// No description provided for @goalsNextQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next quarter'**
+  String get goalsNextQuarter;
+
+  /// No description provided for @goalsThisQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'This quarter'**
+  String get goalsThisQuarter;
+
+  /// No description provided for @goalsLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals could not be loaded'**
+  String get goalsLoadErrorTitle;
+
+  /// No description provided for @goalsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goals are safe. Try again in a moment.'**
+  String get goalsLoadError;
+
+  /// No description provided for @goalsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals for {quarter} yet'**
+  String goalsEmptyTitle(String quarter);
+
+  /// No description provided for @goalsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal is something you want to reach this quarter. Give it two or three key results, which are numbers you can measure, such as books read or kilometres run. Its progress is the average of its key results, and you can link the tasks, habits and projects that serve it.'**
+  String get goalsEmptyBody;
+
+  /// No description provided for @goalsEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a goal'**
+  String get goalsEmptyAction;
+
+  /// No description provided for @goalsEmptyOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Other quarters have goals:'**
+  String get goalsEmptyOthers;
+
+  /// No description provided for @goalsGoToQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'{quarter} ({count})'**
+  String goalsGoToQuarter(String quarter, int count);
+
+  /// No description provided for @goalsCheckInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly check-in'**
+  String get goalsCheckInTitle;
+
+  /// No description provided for @goalsCheckInMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your key results so this quarter\'s progress stays honest.'**
+  String get goalsCheckInMessage;
+
+  /// No description provided for @goalsCheckInDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for this week'**
+  String get goalsCheckInDone;
+
+  /// No description provided for @goalsStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get goalsStatusActive;
+
+  /// No description provided for @goalsStatusAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get goalsStatusAchieved;
+
+  /// No description provided for @goalsStatusAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned'**
+  String get goalsStatusAbandoned;
+
+  /// No description provided for @goalsNoKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No key results yet, so there is no progress to show.'**
+  String get goalsNoKeyResults;
+
+  /// No description provided for @goalsNoKeyResultsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key result to measure this goal.'**
+  String get goalsNoKeyResultsHelp;
+
+  /// No description provided for @goalsProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress of {goal}'**
+  String goalsProgressLabel(String goal);
+
+  /// No description provided for @goalsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String goalsPercent(int percent);
+
+  /// No description provided for @goalsNothingLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing linked yet'**
+  String get goalsNothingLinked;
+
+  /// No description provided for @goalsNothingLinkedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task, habit or project that serves this goal.'**
+  String get goalsNothingLinkedHelp;
+
+  /// No description provided for @goalsListSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get goalsListSeparator;
+
+  /// No description provided for @goalsCountTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task} other{{count} tasks}}'**
+  String goalsCountTasks(int count);
+
+  /// No description provided for @goalsCountHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 habit} other{{count} habits}}'**
+  String goalsCountHabits(int count);
+
+  /// No description provided for @goalsCountProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 project} other{{count} projects}}'**
+  String goalsCountProjects(int count);
+
+  /// No description provided for @goalsShowKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1 key result} other{Show {count} key results}}'**
+  String goalsShowKeyResults(int count);
+
+  /// No description provided for @goalsHideKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide key results'**
+  String get goalsHideKeyResults;
+
+  /// No description provided for @goalsAddKeyResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key result'**
+  String get goalsAddKeyResult;
+
+  /// No description provided for @goalsKeyResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key results'**
+  String get goalsKeyResultsTitle;
+
+  /// No description provided for @goalsLinkedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked work'**
+  String get goalsLinkedTitle;
+
+  /// No description provided for @goalsOpenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {goal}'**
+  String goalsOpenLabel(String goal);
+
+  /// No description provided for @goalsMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {goal}'**
+  String goalsMenuLabel(String goal);
+
+  /// No description provided for @goalsMenuOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open details'**
+  String get goalsMenuOpen;
+
+  /// No description provided for @goalsMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get goalsMenuEdit;
+
+  /// No description provided for @goalsMenuAddKeyResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key result'**
+  String get goalsMenuAddKeyResult;
+
+  /// No description provided for @goalsMenuLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task, habit or project'**
+  String get goalsMenuLink;
+
+  /// No description provided for @goalsMenuAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark achieved'**
+  String get goalsMenuAchieved;
+
+  /// No description provided for @goalsMenuAbandon.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon'**
+  String get goalsMenuAbandon;
+
+  /// No description provided for @goalsMenuReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get goalsMenuReopen;
+
+  /// No description provided for @goalsMenuDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to the next quarter'**
+  String get goalsMenuDuplicate;
+
+  /// No description provided for @goalsMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get goalsMenuDelete;
+
+  /// No description provided for @goalsKrValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {target}'**
+  String goalsKrValue(num current, num target);
+
+  /// No description provided for @goalsKrValueUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {target} {unit}'**
+  String goalsKrValueUnit(num current, num target, String unit);
+
+  /// No description provided for @goalsKrEditValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {value}. Change the value.'**
+  String goalsKrEditValue(String title, String value);
+
+  /// No description provided for @goalsKrLessFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower {title}'**
+  String goalsKrLessFor(String title);
+
+  /// No description provided for @goalsKrMoreFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise {title}'**
+  String goalsKrMoreFor(String title);
+
+  /// No description provided for @goalsKrProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress of {title}'**
+  String goalsKrProgressLabel(String title);
+
+  /// No description provided for @goalsKrMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String goalsKrMenuLabel(String title);
+
+  /// No description provided for @goalsKrLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the value'**
+  String get goalsKrLess;
+
+  /// No description provided for @goalsKrMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the value'**
+  String get goalsKrMore;
+
+  /// No description provided for @goalsKrUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get goalsKrUpdate;
+
+  /// No description provided for @goalsKrTargetLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {target} {unit}'**
+  String goalsKrTargetLine(num target, String unit);
+
+  /// No description provided for @goalsFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get goalsFormTitleNew;
+
+  /// No description provided for @goalsFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get goalsFormTitleEdit;
+
+  /// No description provided for @goalsFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the goal form'**
+  String get goalsFormResize;
+
+  /// No description provided for @goalsFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create goal'**
+  String get goalsFormCreate;
+
+  /// No description provided for @goalsFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get goalsFormSave;
+
+  /// No description provided for @goalsFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get goalsFieldTitle;
+
+  /// No description provided for @goalsFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get goalsFieldDescription;
+
+  /// No description provided for @goalsDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this goal matters'**
+  String get goalsDescriptionHint;
+
+  /// No description provided for @goalsFieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get goalsFieldIcon;
+
+  /// No description provided for @goalsFieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get goalsFieldColour;
+
+  /// No description provided for @goalsErrorTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the goal a title.'**
+  String get goalsErrorTitleRequired;
+
+  /// No description provided for @goalsErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String goalsErrorTooLong(int max);
+
+  /// No description provided for @goalsErrorNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, 0 or more.'**
+  String get goalsErrorNumber;
+
+  /// No description provided for @goalsErrorTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a target above 0.'**
+  String get goalsErrorTarget;
+
+  /// No description provided for @goalsKrFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New key result'**
+  String get goalsKrFormTitleNew;
+
+  /// No description provided for @goalsKrFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit key result'**
+  String get goalsKrFormTitleEdit;
+
+  /// No description provided for @goalsKrFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the key result sheet'**
+  String get goalsKrFormResize;
+
+  /// No description provided for @goalsKrAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add key result'**
+  String get goalsKrAdd;
+
+  /// No description provided for @goalsKrFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key result'**
+  String get goalsKrFieldTitle;
+
+  /// No description provided for @goalsKrTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, books finished'**
+  String get goalsKrTitleHint;
+
+  /// No description provided for @goalsKrFieldCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get goalsKrFieldCurrent;
+
+  /// No description provided for @goalsKrFieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target value'**
+  String get goalsKrFieldTarget;
+
+  /// No description provided for @goalsKrFieldUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get goalsKrFieldUnit;
+
+  /// No description provided for @goalsKrUnitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, books'**
+  String get goalsKrUnitHint;
+
+  /// No description provided for @goalsLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to this goal'**
+  String get goalsLinkTitle;
+
+  /// No description provided for @goalsLinkResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the link sheet'**
+  String get goalsLinkResize;
+
+  /// No description provided for @goalsLinkType.
+  ///
+  /// In en, this message translates to:
+  /// **'What to link'**
+  String get goalsLinkType;
+
+  /// No description provided for @goalsLinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get goalsLinkTask;
+
+  /// No description provided for @goalsLinkHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit'**
+  String get goalsLinkHabit;
+
+  /// No description provided for @goalsLinkProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get goalsLinkProject;
+
+  /// No description provided for @goalsLinkSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get goalsLinkSearch;
+
+  /// No description provided for @goalsLinkSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get goalsLinkSearchClear;
+
+  /// No description provided for @goalsLinkTypeToSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Type part of a task\'s title to find it.'**
+  String get goalsLinkTypeToSearch;
+
+  /// No description provided for @goalsLinkNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to link here. Everything that matches is already linked.'**
+  String get goalsLinkNone;
+
+  /// No description provided for @goalsLinkErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be loaded'**
+  String get goalsLinkErrorTitle;
+
+  /// No description provided for @goalsLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get goalsLinkError;
+
+  /// No description provided for @goalsLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {name}'**
+  String goalsLinkAction(String name);
+
+  /// No description provided for @goalsUnlinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {name}'**
+  String goalsUnlinkAction(String name);
+
+  /// No description provided for @goalsLinkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (done)'**
+  String goalsLinkDone(String name);
+
+  /// No description provided for @goalsDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get goalsDetailTitle;
+
+  /// No description provided for @goalsDetailResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the goal panel'**
+  String get goalsDetailResize;
+
+  /// No description provided for @goalsDetailErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal could not be loaded'**
+  String get goalsDetailErrorTitle;
+
+  /// No description provided for @goalsDetailGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal no longer exists.'**
+  String get goalsDetailGone;
+
+  /// No description provided for @goalsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {goal}?'**
+  String goalsDeleteTitle(String goal);
+
+  /// No description provided for @goalsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal and what belongs to it are removed. You can undo this right after.'**
+  String get goalsDeleteMessage;
+
+  /// No description provided for @goalsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get goalsDeleteConfirm;
+
+  /// No description provided for @goalsDeleteKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Key results'**
+  String get goalsDeleteKeyResults;
+
+  /// No description provided for @goalsDeleteLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get goalsDeleteLinks;
+
+  /// No description provided for @goalsToastAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} marked achieved'**
+  String goalsToastAchieved(String goal);
+
+  /// No description provided for @goalsToastAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} abandoned'**
+  String goalsToastAbandoned(String goal);
+
+  /// No description provided for @goalsToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} reopened'**
+  String goalsToastReopened(String goal);
+
+  /// No description provided for @goalsToastDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} copied to {quarter}'**
+  String goalsToastDuplicated(String goal, String quarter);
+
+  /// No description provided for @goalsToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} deleted'**
+  String goalsToastDeleted(String goal);
+
+  /// No description provided for @goalsToastKeyResultDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} deleted'**
+  String goalsToastKeyResultDeleted(String title);
+
+  /// No description provided for @goalsToastUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlinked'**
+  String goalsToastUnlinked(String name);
+
+  /// No description provided for @milesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milesTitle;
+
+  /// No description provided for @milesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get milesAdd;
+
+  /// No description provided for @milesAllLink.
+  ///
+  /// In en, this message translates to:
+  /// **'All milestones'**
+  String get milesAllLink;
+
+  /// No description provided for @milesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get milesCancel;
+
+  /// No description provided for @milesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get milesRetry;
+
+  /// No description provided for @milesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get milesOptional;
+
+  /// No description provided for @milesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones in this project'**
+  String get milesEmpty;
+
+  /// No description provided for @milesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones could not be loaded'**
+  String get milesLoadErrorTitle;
+
+  /// No description provided for @milesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your milestones are safe. Try again in a moment.'**
+  String get milesLoadError;
+
+  /// No description provided for @milesStateUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get milesStateUpcoming;
+
+  /// No description provided for @milesStateInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get milesStateInProgress;
+
+  /// No description provided for @milesStateCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get milesStateCompleted;
+
+  /// No description provided for @milesStateMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get milesStateMissed;
+
+  /// No description provided for @milesDueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get milesDueNone;
+
+  /// Due date of a milestone due today, for example Due today, Nov 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today, {date}'**
+  String milesDueToday(DateTime date);
+
+  /// Due date of a future milestone, for example Due Nov 8, in 7 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}, {days, plural, one{in 1 day} other{in {days} days}}'**
+  String milesDueFuture(DateTime date, int days);
+
+  /// Due date of a missed milestone, for example Was due Oct 25, 7 days overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {date}, {days, plural, one{1 day overdue} other{{days} days overdue}}'**
+  String milesDueOverdue(DateTime date, int days);
+
+  /// A date over a mark of the milestone timeline, for example Nov 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String milesTimelineDate(DateTime date);
+
+  /// No description provided for @milesTasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tasks done'**
+  String milesTasksDone(int done, int total);
+
+  /// No description provided for @milesNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks linked yet'**
+  String get milesNoTasks;
+
+  /// No description provided for @milesProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task progress of {name}'**
+  String milesProgressLabel(String name);
+
+  /// No description provided for @milesCompleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {name}'**
+  String milesCompleteLabel(String name);
+
+  /// No description provided for @milesReopenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen {name}'**
+  String milesReopenLabel(String name);
+
+  /// No description provided for @milesMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String milesMenuLabel(String name);
+
+  /// No description provided for @milesMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get milesMenuEdit;
+
+  /// No description provided for @milesMenuTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Link tasks'**
+  String get milesMenuTasks;
+
+  /// No description provided for @milesMenuMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get milesMenuMoveUp;
+
+  /// No description provided for @milesMenuMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get milesMenuMoveDown;
+
+  /// No description provided for @milesMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get milesMenuDelete;
+
+  /// No description provided for @milesFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New milestone'**
+  String get milesFormTitleNew;
+
+  /// No description provided for @milesFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit milestone'**
+  String get milesFormTitleEdit;
+
+  /// No description provided for @milesFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the milestone form'**
+  String get milesFormResize;
+
+  /// No description provided for @milesFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create milestone'**
+  String get milesFormCreate;
+
+  /// No description provided for @milesFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get milesFormSave;
+
+  /// No description provided for @milesFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get milesFieldName;
+
+  /// No description provided for @milesFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get milesFieldDescription;
+
+  /// No description provided for @milesFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get milesFieldDue;
+
+  /// No description provided for @milesDueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get milesDueHint;
+
+  /// No description provided for @milesErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the milestone a name.'**
+  String get milesErrorNameRequired;
+
+  /// No description provided for @milesErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String milesErrorTooLong(int max);
+
+  /// No description provided for @milesTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks for {name}'**
+  String milesTasksTitle(String name);
+
+  /// No description provided for @milesTasksResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the task panel'**
+  String get milesTasksResize;
+
+  /// No description provided for @milesTasksHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the tasks that finish this milestone. Its progress is how many of them are done.'**
+  String get milesTasksHelp;
+
+  /// No description provided for @milesTasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This project has no tasks to link yet.'**
+  String get milesTasksEmpty;
+
+  /// No description provided for @milesTasksErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks could not be loaded'**
+  String get milesTasksErrorTitle;
+
+  /// No description provided for @milesTaskElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to {name}'**
+  String milesTaskElsewhere(String name);
+
+  /// No description provided for @milesLinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {title}'**
+  String milesLinkTask(String title);
+
+  /// No description provided for @milesUnlinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {title}'**
+  String milesUnlinkTask(String title);
+
+  /// No description provided for @milesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String milesDeleteTitle(String name);
+
+  /// No description provided for @milesDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The milestone is removed. Its tasks are kept and unlinked from it. You can undo this right after.'**
+  String get milesDeleteMessage;
+
+  /// No description provided for @milesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete milestone'**
+  String get milesDeleteConfirm;
+
+  /// No description provided for @milesDeleteTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked tasks, kept and unlinked'**
+  String get milesDeleteTasks;
+
+  /// No description provided for @milesToastCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} completed'**
+  String milesToastCompleted(String name);
+
+  /// No description provided for @milesToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reopened'**
+  String milesToastReopened(String name);
+
+  /// No description provided for @milesToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} deleted'**
+  String milesToastDeleted(String name);
+
+  /// No description provided for @milesOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milesOverviewTitle;
+
+  /// No description provided for @milesProjectsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get milesProjectsLink;
+
+  /// No description provided for @milesOverviewEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet'**
+  String get milesOverviewEmptyTitle;
+
+  /// No description provided for @milesOverviewEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A milestone is a dated checkpoint inside a project. Add one from a project\'s page and it appears here with the others.'**
+  String get milesOverviewEmptyBody;
+
+  /// No description provided for @milesGroupMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get milesGroupMissed;
+
+  /// No description provided for @milesGroupOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get milesGroupOpen;
+
+  /// No description provided for @milesGroupCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get milesGroupCompleted;
 }
 
 class _AppLocalizationsDelegate

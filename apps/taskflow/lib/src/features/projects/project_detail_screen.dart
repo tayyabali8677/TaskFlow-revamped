@@ -24,6 +24,7 @@ import '../../router/app_routes.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../../shell/page_column.dart';
 import '../areas/areas_providers.dart';
+import '../milestones/milestones_section.dart';
 import 'entity_style.dart';
 import 'project_form.dart';
 import 'project_tile.dart';
@@ -115,6 +116,8 @@ class _DetailState extends ConsumerState<_Detail> {
           ),
           const SizedBox(height: TfSpacing.s3),
           _Header(project: p),
+          const SizedBox(height: TfSpacing.s6),
+          MilestonesSection(projectId: p.id),
           const SizedBox(height: TfSpacing.s6),
           _QuickAdd(project: p, focusNode: _quickAddFocus),
           const SizedBox(height: TfSpacing.s4),

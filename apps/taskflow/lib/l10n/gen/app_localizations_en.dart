@@ -7495,4 +7495,1619 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fminiReview => 'Review your focus time';
+
+  @override
+  String get wellTitle => 'Wellness';
+
+  @override
+  String get wellHabitsLink => 'Habits';
+
+  @override
+  String get wellGoalsButton => 'Daily goals';
+
+  @override
+  String get wellRetry => 'Try again';
+
+  @override
+  String get wellCancel => 'Cancel';
+
+  @override
+  String get wellOptional => 'Optional';
+
+  @override
+  String get wellNone => 'None yet';
+
+  @override
+  String get wellNothingChanged => 'Nothing has changed.';
+
+  @override
+  String get wellCardMood => 'Mood';
+
+  @override
+  String get wellCardSleep => 'Sleep';
+
+  @override
+  String get wellCardWater => 'Water';
+
+  @override
+  String get wellCardSteps => 'Steps';
+
+  @override
+  String get wellCardGratitude => 'Gratitude';
+
+  @override
+  String wellCardErrorTitle(String card) {
+    return '$card could not be loaded';
+  }
+
+  @override
+  String get wellCardError =>
+      'The other cards still work. Try again in a moment.';
+
+  @override
+  String wellTrendTitle(int days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String wellChartDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String wellNumber(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
+
+  @override
+  String wellCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String wellDurationHm(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String wellDurationHours(int hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String wellDurationMinutes(int minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String get wellStatAverage => 'Average';
+
+  @override
+  String get wellStatDailyAverage => 'Daily average';
+
+  @override
+  String get wellStatStreak => 'Current streak';
+
+  @override
+  String get wellStatGoalStreak => 'Days in a row at goal';
+
+  @override
+  String wellStreakValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+      zero: 'None yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wellPrevDay => 'Previous day';
+
+  @override
+  String get wellNextDay => 'Next day';
+
+  @override
+  String get wellToday => 'Today';
+
+  @override
+  String get wellGoalReached => 'Goal reached';
+
+  @override
+  String get wellGoalsTitle => 'Daily goals';
+
+  @override
+  String get wellGoalsResize => 'Resize the daily goals sheet';
+
+  @override
+  String get wellGoalsNote =>
+      'Goals are kept on this device and are not shared with your other devices.';
+
+  @override
+  String get wellGoalWater => 'Water, glasses a day';
+
+  @override
+  String get wellGoalSteps => 'Steps a day';
+
+  @override
+  String get wellGoalSleep => 'Sleep, hours a night';
+
+  @override
+  String get wellGoalsSave => 'Save goals';
+
+  @override
+  String wellGoalsErrorNumber(int max) {
+    return 'Enter a whole number from 1 to $max.';
+  }
+
+  @override
+  String get wellGoalsErrorSleep =>
+      'Enter hours from 1 minute to 16 hours, for example 7.5.';
+
+  @override
+  String wellWaterLabel(int count, int goal) {
+    return '$count of $goal glasses';
+  }
+
+  @override
+  String get wellWaterMore => 'One more glass';
+
+  @override
+  String get wellWaterLess => 'One less glass';
+
+  @override
+  String wellWaterChartLabel(int days, String average, int logged) {
+    return 'Water over the last $days days: $average glasses a day on $logged logged days.';
+  }
+
+  @override
+  String wellWaterChartEmpty(int days) {
+    return 'No water logged in the last $days days.';
+  }
+
+  @override
+  String wellStepsLabel(String count, String goal) {
+    return '$count of $goal steps';
+  }
+
+  @override
+  String get wellStepsField => 'Steps today';
+
+  @override
+  String get wellStepsHint => 'Type your step count';
+
+  @override
+  String get wellStepsSave => 'Save steps';
+
+  @override
+  String get wellStepsError => 'Enter a whole number of steps, 0 or more.';
+
+  @override
+  String wellStepsChartLabel(int days, String average, int logged) {
+    return 'Steps over the last $days days: $average a day on $logged logged days.';
+  }
+
+  @override
+  String wellStepsChartEmpty(int days) {
+    return 'No steps logged in the last $days days.';
+  }
+
+  @override
+  String get wellGratEmpty =>
+      'Nothing written today. Note up to three things you are glad of.';
+
+  @override
+  String wellGratCount(int count, int slots) {
+    return '$count of $slots written today';
+  }
+
+  @override
+  String get wellGratWrite => 'Write today\'s gratitude';
+
+  @override
+  String get wellGratEdit => 'Edit today\'s lines';
+
+  @override
+  String wellGratSheetTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Gratitude for $dateString';
+  }
+
+  @override
+  String get wellGratResize => 'Resize the gratitude sheet';
+
+  @override
+  String get wellGratErrorTitle => 'Gratitude could not be loaded';
+
+  @override
+  String wellGratLine(int number) {
+    return 'Line $number';
+  }
+
+  @override
+  String get wellGratHint => 'Something you are glad of';
+
+  @override
+  String get wellGratSave => 'Save lines';
+
+  @override
+  String wellGratChartLabel(int days, int total, int daysLogged) {
+    return 'Gratitude over the last $days days: $total lines on $daysLogged days.';
+  }
+
+  @override
+  String wellGratDaysValue(int logged, int days) {
+    return '$logged of $days';
+  }
+
+  @override
+  String get wellGratStatDays => 'Days written';
+
+  @override
+  String get moodTitle => 'Mood';
+
+  @override
+  String get moodOpen => 'Mood history';
+
+  @override
+  String get moodLevelAwful => 'Awful';
+
+  @override
+  String get moodLevelBad => 'Bad';
+
+  @override
+  String get moodLevelOkay => 'Okay';
+
+  @override
+  String get moodLevelGood => 'Good';
+
+  @override
+  String get moodLevelGreat => 'Great';
+
+  @override
+  String get moodSelectorLabel => 'How you feel';
+
+  @override
+  String get moodPromptToday => 'How do you feel today?';
+
+  @override
+  String moodPromptDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'How did you feel on $dateString?';
+  }
+
+  @override
+  String get moodNotLogged => 'Not logged yet. Choose how you feel.';
+
+  @override
+  String moodLoggedAs(String name) {
+    return 'Logged as $name. Choose another level to change it.';
+  }
+
+  @override
+  String get moodNoteField => 'Note';
+
+  @override
+  String get moodNoteHint => 'Add a note';
+
+  @override
+  String get moodChooseLevel => 'Choose how you feel first.';
+
+  @override
+  String get moodNothingChanged => 'Nothing has changed.';
+
+  @override
+  String get moodLog => 'Log mood';
+
+  @override
+  String get moodUpdate => 'Update mood';
+
+  @override
+  String get moodRemove => 'Remove entry';
+
+  @override
+  String get moodToastUpdated => 'Mood updated';
+
+  @override
+  String get moodToastRemoved => 'Mood removed';
+
+  @override
+  String get moodDateField => 'Day';
+
+  @override
+  String moodChartTitle(int days) {
+    return 'Mood, last $days days';
+  }
+
+  @override
+  String moodChartLabel(int days, String average, int logged) {
+    return 'Mood over the last $days days: average $average of 5 on $logged logged days.';
+  }
+
+  @override
+  String moodChartEmpty(int days) {
+    return 'No mood logged in the last $days days.';
+  }
+
+  @override
+  String moodAverageValue(String value) {
+    return '$value of 5';
+  }
+
+  @override
+  String get moodHistoryTitle => 'Entries';
+
+  @override
+  String get moodHistoryEmpty =>
+      'No mood logged in the last 30 days. Log today\'s above to start.';
+
+  @override
+  String moodHistoryDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String moodHistoryRow(String date, String name) {
+    return '$date, $name';
+  }
+
+  @override
+  String moodHistoryRowNote(String date, String name, String note) {
+    return '$date, $name. $note';
+  }
+
+  @override
+  String get sleepTitle => 'Sleep';
+
+  @override
+  String get sleepOpen => 'Sleep history';
+
+  @override
+  String get sleepPromptToday => 'Last night';
+
+  @override
+  String sleepPromptDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'The night ending on $dateString';
+  }
+
+  @override
+  String get sleepNotLogged => 'Last night is not logged yet.';
+
+  @override
+  String sleepLoggedAs(String duration) {
+    return 'Logged: $duration. Change the times to edit it.';
+  }
+
+  @override
+  String get sleepBedtime => 'Bedtime';
+
+  @override
+  String get sleepWake => 'Wake time';
+
+  @override
+  String get sleepTimeHint => 'Choose a time';
+
+  @override
+  String sleepDuration(String duration) {
+    return 'Slept $duration';
+  }
+
+  @override
+  String get sleepDurationUnknown =>
+      'Choose both times to see how long you slept.';
+
+  @override
+  String get sleepCrossesMidnight =>
+      'The night crossed midnight: you woke the next day.';
+
+  @override
+  String get sleepSameTime => 'Same time twice counts as a full 24 hours.';
+
+  @override
+  String sleepGoalMet(String goal) {
+    return 'Goal of $goal met.';
+  }
+
+  @override
+  String sleepGoalShort(String short, String goal) {
+    return '$short under the $goal goal.';
+  }
+
+  @override
+  String get sleepQualityField => 'Quality';
+
+  @override
+  String get sleepQualityHelp =>
+      '1 is poor, 5 is excellent. Choose it again to clear it.';
+
+  @override
+  String get sleepNotesField => 'Notes';
+
+  @override
+  String get sleepNotesHint => 'How did you sleep?';
+
+  @override
+  String get sleepChooseTimes => 'Choose a bedtime and a wake time first.';
+
+  @override
+  String get sleepNothingChanged => 'Nothing has changed.';
+
+  @override
+  String get sleepLog => 'Log sleep';
+
+  @override
+  String get sleepUpdate => 'Update sleep';
+
+  @override
+  String get sleepRemove => 'Remove night';
+
+  @override
+  String get sleepToastUpdated => 'Sleep updated';
+
+  @override
+  String get sleepToastRemoved => 'Sleep removed';
+
+  @override
+  String get sleepDateField => 'Night ending on';
+
+  @override
+  String sleepGoalButton(String duration) {
+    return 'Goal: $duration';
+  }
+
+  @override
+  String sleepChartTitle(int days) {
+    return 'Sleep, last $days days';
+  }
+
+  @override
+  String sleepChartLabel(int days, String average, int logged) {
+    return 'Sleep over the last $days days: $average a night on $logged logged nights.';
+  }
+
+  @override
+  String sleepChartEmpty(int days) {
+    return 'No sleep logged in the last $days days.';
+  }
+
+  @override
+  String get sleepStatAverage => 'Average night';
+
+  @override
+  String get sleepStatConsistency => 'Bedtime varies by';
+
+  @override
+  String get sleepConsistencyNeedsTwo => 'Needs 2 nights';
+
+  @override
+  String get sleepHistoryTitle => 'Nights';
+
+  @override
+  String get sleepHistoryEmpty =>
+      'No sleep logged in the last 30 days. Log last night above to start.';
+
+  @override
+  String sleepHistoryDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String sleepHistoryRow(String date, String duration) {
+    return '$date, $duration';
+  }
+
+  @override
+  String sleepHistoryRowQuality(String date, String duration, int quality) {
+    return '$date, $duration, quality $quality of 5';
+  }
+
+  @override
+  String sleepHistoryTimes(String bed, String wake) {
+    return '$bed to $wake';
+  }
+
+  @override
+  String get gratTitle => 'Gratitude';
+
+  @override
+  String get gratOpen => 'Gratitude journal';
+
+  @override
+  String get gratDateField => 'Day';
+
+  @override
+  String get gratTodayTitle => 'Today';
+
+  @override
+  String gratDayTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get gratEmptyToday =>
+      'Nothing written today yet. Note up to three things you are glad of.';
+
+  @override
+  String get gratEmptyDay =>
+      'Nothing was written on this day. You can add lines now.';
+
+  @override
+  String gratDayCount(int count, int slots) {
+    return '$count of $slots lines written.';
+  }
+
+  @override
+  String gratFiguresTitle(int days) {
+    return 'The last $days days';
+  }
+
+  @override
+  String get gratFindTitle => 'Find an entry';
+
+  @override
+  String get gratSearchLabel => 'Search the journal';
+
+  @override
+  String get gratSearchHint => 'Search your lines';
+
+  @override
+  String get gratSearchClear => 'Clear the search';
+
+  @override
+  String gratSearchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines found',
+      one: '1 line found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gratSearchNone(String query) {
+    return 'No line contains \"$query\".';
+  }
+
+  @override
+  String get gratSearchErrorTitle => 'The search could not run';
+
+  @override
+  String get gratRandom => 'Show a random past entry';
+
+  @override
+  String get gratRandomNone => 'There are no earlier entries yet.';
+
+  @override
+  String gratEntryDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String gratEntryLabel(String date, String text) {
+    return '$date: $text. Open that day.';
+  }
+
+  @override
+  String get hydrTitle => 'Water and steps';
+
+  @override
+  String get hydrOpen => 'Water and steps';
+
+  @override
+  String get hydrOpenWater => 'Water history';
+
+  @override
+  String get hydrOpenSteps => 'Steps history';
+
+  @override
+  String get hydrDateField => 'Day';
+
+  @override
+  String get hydrGoals => 'Set goals';
+
+  @override
+  String get wbrTitle => 'Weekly wellbeing report';
+
+  @override
+  String get wbrOpen => 'Weekly report';
+
+  @override
+  String get wbrPrevWeek => 'Previous week';
+
+  @override
+  String get wbrNextWeek => 'Next week';
+
+  @override
+  String get wbrThisWeek => 'This week';
+
+  @override
+  String get wbrWeekField => 'Week';
+
+  @override
+  String wbrWeekLabel(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String get wbrLoadErrorTitle => 'The report could not be loaded';
+
+  @override
+  String get wbrLoadError => 'Your logs are safe. Try again in a moment.';
+
+  @override
+  String get wbrEmptyTitle => 'Nothing logged this week';
+
+  @override
+  String get wbrEmptyBody =>
+      'A report needs at least one log. Nothing is shown as zero, because an unlogged week is not a bad one.';
+
+  @override
+  String get wbrEmptyAction => 'Open wellness';
+
+  @override
+  String get wbrMissingTitle => 'What is missing';
+
+  @override
+  String get wbrMissingMood => 'Mood: no entries this week.';
+
+  @override
+  String get wbrMissingSleep => 'Sleep: no nights logged this week.';
+
+  @override
+  String get wbrMissingWater => 'Water: no glasses logged this week.';
+
+  @override
+  String get wbrMissingSteps => 'Steps: no step counts logged this week.';
+
+  @override
+  String get wbrMissingGratitude => 'Gratitude: no lines written this week.';
+
+  @override
+  String get wbrMoodAverage => 'Average mood';
+
+  @override
+  String get wbrSleepAverage => 'Average night';
+
+  @override
+  String get wbrSleepTotal => 'Total slept';
+
+  @override
+  String get wbrCountsTitle => 'Water and steps';
+
+  @override
+  String get wbrWaterAverage => 'Water per logged day';
+
+  @override
+  String get wbrStepsAverage => 'Steps per logged day';
+
+  @override
+  String wbrGlasses(String value) {
+    return '$value glasses';
+  }
+
+  @override
+  String get wbrGratitudeLines => 'Lines written';
+
+  @override
+  String get wbrLastWeek => 'Last week';
+
+  @override
+  String wbrLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wbrDaysLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wbrDaysLoggedLabel => 'Days logged';
+
+  @override
+  String wbrUp(String value) {
+    return 'Up $value on last week';
+  }
+
+  @override
+  String wbrDown(String value) {
+    return 'Down $value on last week';
+  }
+
+  @override
+  String get wbrSame => 'The same as last week';
+
+  @override
+  String get wbrNoPrevious => 'Nothing logged last week to compare with';
+
+  @override
+  String wbrFigureLabel(String label, String value, String comparison) {
+    return '$label: $value. $comparison.';
+  }
+
+  @override
+  String get wbrBurnoutTitle => 'Burnout risk, as of today';
+
+  @override
+  String get wbrBurnoutName => 'Burnout risk';
+
+  @override
+  String get wbrLevelLow => 'Low risk';
+
+  @override
+  String get wbrLevelModerate => 'Moderate risk';
+
+  @override
+  String get wbrLevelHigh => 'High risk';
+
+  @override
+  String get wbrLevelCritical => 'Critical risk';
+
+  @override
+  String get wbrAdviceLow => 'You are in a balanced state. Keep it up.';
+
+  @override
+  String get wbrAdviceModerate =>
+      'Some strain. Take short breaks and look at the overdue tasks.';
+
+  @override
+  String get wbrAdviceHigh =>
+      'High strain. Reduce your load, rest more and log your mood each day.';
+
+  @override
+  String get wbrAdviceCritical =>
+      'Very high strain. Rest, talk to someone you trust and cut back on commitments.';
+
+  @override
+  String wbrRiskValue(int percent) {
+    return '$percent% risk';
+  }
+
+  @override
+  String wbrBalance(int score) {
+    return 'Work-life balance: $score of 10';
+  }
+
+  @override
+  String get wbrNotEnough => 'Not enough data to tell yet.';
+
+  @override
+  String get wbrNeedsMood => 'Mood entries from the last 7 days.';
+
+  @override
+  String get wbrNeedsSleep => 'Sleep logs from the last 7 days.';
+
+  @override
+  String get wbrNeedsFocus => 'Focus sessions from the last 14 days.';
+
+  @override
+  String get wbrFactorOverdue => 'Overdue tasks';
+
+  @override
+  String get wbrFactorMood => 'Mood';
+
+  @override
+  String get wbrFactorSleep => 'Sleep';
+
+  @override
+  String get wbrFactorFocus => 'Focus days';
+
+  @override
+  String get wbrNoData => 'No data yet';
+
+  @override
+  String wbrDetailOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks past due',
+      one: '1 task past due',
+      zero: 'No tasks past due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wbrDetailMood(String average) {
+    return 'Average $average of 5';
+  }
+
+  @override
+  String wbrDetailSleep(String average) {
+    return 'Average $average hours a night';
+  }
+
+  @override
+  String wbrDetailFocus(int count) {
+    return '$count of the last 7 days';
+  }
+
+  @override
+  String get wbrScoreFine => 'Fine';
+
+  @override
+  String get wbrScoreMild => 'Mild';
+
+  @override
+  String get wbrScoreStrained => 'Strained';
+
+  @override
+  String get wbrScorePoor => 'Poor';
+
+  @override
+  String wbrFactorRow(String name, String detail, String state) {
+    return '$name: $detail. $state.';
+  }
+
+  @override
+  String wbrFactorNoData(String name) {
+    return '$name: no data yet, left out of the total.';
+  }
+
+  @override
+  String get goalsTitle => 'Goals';
+
+  @override
+  String get goalsAdd => 'Add goal';
+
+  @override
+  String get goalsCancel => 'Cancel';
+
+  @override
+  String get goalsRetry => 'Try again';
+
+  @override
+  String get goalsOptional => 'Optional';
+
+  @override
+  String goalsQuarterFirst(int year) {
+    return '$year Q1';
+  }
+
+  @override
+  String goalsQuarterSecond(int year) {
+    return '$year Q2';
+  }
+
+  @override
+  String goalsQuarterThird(int year) {
+    return '$year Q3';
+  }
+
+  @override
+  String goalsQuarterFourth(int year) {
+    return '$year Q4';
+  }
+
+  @override
+  String get goalsQuarterField => 'Quarter';
+
+  @override
+  String get goalsPrevQuarter => 'Previous quarter';
+
+  @override
+  String get goalsNextQuarter => 'Next quarter';
+
+  @override
+  String get goalsThisQuarter => 'This quarter';
+
+  @override
+  String get goalsLoadErrorTitle => 'Goals could not be loaded';
+
+  @override
+  String get goalsLoadError => 'Your goals are safe. Try again in a moment.';
+
+  @override
+  String goalsEmptyTitle(String quarter) {
+    return 'No goals for $quarter yet';
+  }
+
+  @override
+  String get goalsEmptyBody =>
+      'A goal is something you want to reach this quarter. Give it two or three key results, which are numbers you can measure, such as books read or kilometres run. Its progress is the average of its key results, and you can link the tasks, habits and projects that serve it.';
+
+  @override
+  String get goalsEmptyAction => 'Add a goal';
+
+  @override
+  String get goalsEmptyOthers => 'Other quarters have goals:';
+
+  @override
+  String goalsGoToQuarter(String quarter, int count) {
+    return '$quarter ($count)';
+  }
+
+  @override
+  String get goalsCheckInTitle => 'Weekly check-in';
+
+  @override
+  String get goalsCheckInMessage =>
+      'Update your key results so this quarter\'s progress stays honest.';
+
+  @override
+  String get goalsCheckInDone => 'Done for this week';
+
+  @override
+  String get goalsStatusActive => 'Active';
+
+  @override
+  String get goalsStatusAchieved => 'Achieved';
+
+  @override
+  String get goalsStatusAbandoned => 'Abandoned';
+
+  @override
+  String get goalsNoKeyResults =>
+      'No key results yet, so there is no progress to show.';
+
+  @override
+  String get goalsNoKeyResultsHelp => 'Add a key result to measure this goal.';
+
+  @override
+  String goalsProgressLabel(String goal) {
+    return 'Progress of $goal';
+  }
+
+  @override
+  String goalsPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get goalsNothingLinked => 'Nothing linked yet';
+
+  @override
+  String get goalsNothingLinkedHelp =>
+      'Link a task, habit or project that serves this goal.';
+
+  @override
+  String get goalsListSeparator => ', ';
+
+  @override
+  String goalsCountTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalsCountHabits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habits',
+      one: '1 habit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalsCountProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '1 project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalsShowKeyResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count key results',
+      one: 'Show 1 key result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalsHideKeyResults => 'Hide key results';
+
+  @override
+  String get goalsAddKeyResult => 'Add a key result';
+
+  @override
+  String get goalsKeyResultsTitle => 'Key results';
+
+  @override
+  String get goalsLinkedTitle => 'Linked work';
+
+  @override
+  String goalsOpenLabel(String goal) {
+    return 'Open $goal';
+  }
+
+  @override
+  String goalsMenuLabel(String goal) {
+    return 'Actions for $goal';
+  }
+
+  @override
+  String get goalsMenuOpen => 'Open details';
+
+  @override
+  String get goalsMenuEdit => 'Edit';
+
+  @override
+  String get goalsMenuAddKeyResult => 'Add a key result';
+
+  @override
+  String get goalsMenuLink => 'Link a task, habit or project';
+
+  @override
+  String get goalsMenuAchieved => 'Mark achieved';
+
+  @override
+  String get goalsMenuAbandon => 'Abandon';
+
+  @override
+  String get goalsMenuReopen => 'Reopen';
+
+  @override
+  String get goalsMenuDuplicate => 'Copy to the next quarter';
+
+  @override
+  String get goalsMenuDelete => 'Delete';
+
+  @override
+  String goalsKrValue(num current, num target) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$currentString of $targetString';
+  }
+
+  @override
+  String goalsKrValueUnit(num current, num target, String unit) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$currentString of $targetString $unit';
+  }
+
+  @override
+  String goalsKrEditValue(String title, String value) {
+    return '$title: $value. Change the value.';
+  }
+
+  @override
+  String goalsKrLessFor(String title) {
+    return 'Lower $title';
+  }
+
+  @override
+  String goalsKrMoreFor(String title) {
+    return 'Raise $title';
+  }
+
+  @override
+  String goalsKrProgressLabel(String title) {
+    return 'Progress of $title';
+  }
+
+  @override
+  String goalsKrMenuLabel(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get goalsKrLess => 'Lower the value';
+
+  @override
+  String get goalsKrMore => 'Raise the value';
+
+  @override
+  String get goalsKrUpdate => 'Update value';
+
+  @override
+  String goalsKrTargetLine(num target, String unit) {
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return 'Target: $targetString $unit';
+  }
+
+  @override
+  String get goalsFormTitleNew => 'New goal';
+
+  @override
+  String get goalsFormTitleEdit => 'Edit goal';
+
+  @override
+  String get goalsFormResize => 'Resize the goal form';
+
+  @override
+  String get goalsFormCreate => 'Create goal';
+
+  @override
+  String get goalsFormSave => 'Save';
+
+  @override
+  String get goalsFieldTitle => 'Goal';
+
+  @override
+  String get goalsFieldDescription => 'Description';
+
+  @override
+  String get goalsDescriptionHint => 'Why this goal matters';
+
+  @override
+  String get goalsFieldIcon => 'Icon';
+
+  @override
+  String get goalsFieldColour => 'Colour';
+
+  @override
+  String get goalsErrorTitleRequired => 'Give the goal a title.';
+
+  @override
+  String goalsErrorTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get goalsErrorNumber => 'Enter a number, 0 or more.';
+
+  @override
+  String get goalsErrorTarget => 'Enter a target above 0.';
+
+  @override
+  String get goalsKrFormTitleNew => 'New key result';
+
+  @override
+  String get goalsKrFormTitleEdit => 'Edit key result';
+
+  @override
+  String get goalsKrFormResize => 'Resize the key result sheet';
+
+  @override
+  String get goalsKrAdd => 'Add key result';
+
+  @override
+  String get goalsKrFieldTitle => 'Key result';
+
+  @override
+  String get goalsKrTitleHint => 'For example, books finished';
+
+  @override
+  String get goalsKrFieldCurrent => 'Current value';
+
+  @override
+  String get goalsKrFieldTarget => 'Target value';
+
+  @override
+  String get goalsKrFieldUnit => 'Unit';
+
+  @override
+  String get goalsKrUnitHint => 'For example, books';
+
+  @override
+  String get goalsLinkTitle => 'Link to this goal';
+
+  @override
+  String get goalsLinkResize => 'Resize the link sheet';
+
+  @override
+  String get goalsLinkType => 'What to link';
+
+  @override
+  String get goalsLinkTask => 'Task';
+
+  @override
+  String get goalsLinkHabit => 'Habit';
+
+  @override
+  String get goalsLinkProject => 'Project';
+
+  @override
+  String get goalsLinkSearch => 'Search by name';
+
+  @override
+  String get goalsLinkSearchClear => 'Clear the search';
+
+  @override
+  String get goalsLinkTypeToSearch =>
+      'Type part of a task\'s title to find it.';
+
+  @override
+  String get goalsLinkNone =>
+      'Nothing to link here. Everything that matches is already linked.';
+
+  @override
+  String get goalsLinkErrorTitle => 'The list could not be loaded';
+
+  @override
+  String get goalsLinkError => 'Try again in a moment.';
+
+  @override
+  String goalsLinkAction(String name) {
+    return 'Link $name';
+  }
+
+  @override
+  String goalsUnlinkAction(String name) {
+    return 'Unlink $name';
+  }
+
+  @override
+  String goalsLinkDone(String name) {
+    return '$name (done)';
+  }
+
+  @override
+  String get goalsDetailTitle => 'Goal';
+
+  @override
+  String get goalsDetailResize => 'Resize the goal panel';
+
+  @override
+  String get goalsDetailErrorTitle => 'The goal could not be loaded';
+
+  @override
+  String get goalsDetailGone => 'This goal no longer exists.';
+
+  @override
+  String goalsDeleteTitle(String goal) {
+    return 'Delete $goal?';
+  }
+
+  @override
+  String get goalsDeleteMessage =>
+      'The goal and what belongs to it are removed. You can undo this right after.';
+
+  @override
+  String get goalsDeleteConfirm => 'Delete goal';
+
+  @override
+  String get goalsDeleteKeyResults => 'Key results';
+
+  @override
+  String get goalsDeleteLinks => 'Links';
+
+  @override
+  String goalsToastAchieved(String goal) {
+    return '$goal marked achieved';
+  }
+
+  @override
+  String goalsToastAbandoned(String goal) {
+    return '$goal abandoned';
+  }
+
+  @override
+  String goalsToastReopened(String goal) {
+    return '$goal reopened';
+  }
+
+  @override
+  String goalsToastDuplicated(String goal, String quarter) {
+    return '$goal copied to $quarter';
+  }
+
+  @override
+  String goalsToastDeleted(String goal) {
+    return '$goal deleted';
+  }
+
+  @override
+  String goalsToastKeyResultDeleted(String title) {
+    return '$title deleted';
+  }
+
+  @override
+  String goalsToastUnlinked(String name) {
+    return '$name unlinked';
+  }
+
+  @override
+  String get milesTitle => 'Milestones';
+
+  @override
+  String get milesAdd => 'Add milestone';
+
+  @override
+  String get milesAllLink => 'All milestones';
+
+  @override
+  String get milesCancel => 'Cancel';
+
+  @override
+  String get milesRetry => 'Try again';
+
+  @override
+  String get milesOptional => 'Optional';
+
+  @override
+  String get milesEmpty => 'No milestones in this project';
+
+  @override
+  String get milesLoadErrorTitle => 'Milestones could not be loaded';
+
+  @override
+  String get milesLoadError =>
+      'Your milestones are safe. Try again in a moment.';
+
+  @override
+  String get milesStateUpcoming => 'Upcoming';
+
+  @override
+  String get milesStateInProgress => 'In progress';
+
+  @override
+  String get milesStateCompleted => 'Completed';
+
+  @override
+  String get milesStateMissed => 'Missed';
+
+  @override
+  String get milesDueNone => 'No due date';
+
+  @override
+  String milesDueToday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Due today, $dateString';
+  }
+
+  @override
+  String milesDueFuture(DateTime date, int days) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+    );
+    return 'Due $dateString, $_temp0';
+  }
+
+  @override
+  String milesDueOverdue(DateTime date, int days) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: '1 day overdue',
+    );
+    return 'Was due $dateString, $_temp0';
+  }
+
+  @override
+  String milesTimelineDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String milesTasksDone(int done, int total) {
+    return '$done of $total tasks done';
+  }
+
+  @override
+  String get milesNoTasks => 'No tasks linked yet';
+
+  @override
+  String milesProgressLabel(String name) {
+    return 'Task progress of $name';
+  }
+
+  @override
+  String milesCompleteLabel(String name) {
+    return 'Complete $name';
+  }
+
+  @override
+  String milesReopenLabel(String name) {
+    return 'Reopen $name';
+  }
+
+  @override
+  String milesMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get milesMenuEdit => 'Edit';
+
+  @override
+  String get milesMenuTasks => 'Link tasks';
+
+  @override
+  String get milesMenuMoveUp => 'Move up';
+
+  @override
+  String get milesMenuMoveDown => 'Move down';
+
+  @override
+  String get milesMenuDelete => 'Delete';
+
+  @override
+  String get milesFormTitleNew => 'New milestone';
+
+  @override
+  String get milesFormTitleEdit => 'Edit milestone';
+
+  @override
+  String get milesFormResize => 'Resize the milestone form';
+
+  @override
+  String get milesFormCreate => 'Create milestone';
+
+  @override
+  String get milesFormSave => 'Save';
+
+  @override
+  String get milesFieldName => 'Name';
+
+  @override
+  String get milesFieldDescription => 'Description';
+
+  @override
+  String get milesFieldDue => 'Due date';
+
+  @override
+  String get milesDueHint => 'No date';
+
+  @override
+  String get milesErrorNameRequired => 'Give the milestone a name.';
+
+  @override
+  String milesErrorTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String milesTasksTitle(String name) {
+    return 'Tasks for $name';
+  }
+
+  @override
+  String get milesTasksResize => 'Resize the task panel';
+
+  @override
+  String get milesTasksHelp =>
+      'Link the tasks that finish this milestone. Its progress is how many of them are done.';
+
+  @override
+  String get milesTasksEmpty => 'This project has no tasks to link yet.';
+
+  @override
+  String get milesTasksErrorTitle => 'The tasks could not be loaded';
+
+  @override
+  String milesTaskElsewhere(String name) {
+    return 'Linked to $name';
+  }
+
+  @override
+  String milesLinkTask(String title) {
+    return 'Link $title';
+  }
+
+  @override
+  String milesUnlinkTask(String title) {
+    return 'Unlink $title';
+  }
+
+  @override
+  String milesDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get milesDeleteMessage =>
+      'The milestone is removed. Its tasks are kept and unlinked from it. You can undo this right after.';
+
+  @override
+  String get milesDeleteConfirm => 'Delete milestone';
+
+  @override
+  String get milesDeleteTasks => 'Linked tasks, kept and unlinked';
+
+  @override
+  String milesToastCompleted(String name) {
+    return '$name completed';
+  }
+
+  @override
+  String milesToastReopened(String name) {
+    return '$name reopened';
+  }
+
+  @override
+  String milesToastDeleted(String name) {
+    return '$name deleted';
+  }
+
+  @override
+  String get milesOverviewTitle => 'Milestones';
+
+  @override
+  String get milesProjectsLink => 'Projects';
+
+  @override
+  String get milesOverviewEmptyTitle => 'No milestones yet';
+
+  @override
+  String get milesOverviewEmptyBody =>
+      'A milestone is a dated checkpoint inside a project. Add one from a project\'s page and it appears here with the others.';
+
+  @override
+  String get milesGroupMissed => 'Missed';
+
+  @override
+  String get milesGroupOpen => 'Coming up';
+
+  @override
+  String get milesGroupCompleted => 'Completed';
 }

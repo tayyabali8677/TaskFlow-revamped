@@ -6,10 +6,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/core/routes/unavailable_route_state.dart';
 import 'package:taskflow/src/features/areas/areas_screen.dart';
+import 'package:taskflow/src/features/goals/goals_screen.dart';
 import 'package:taskflow/src/features/inbox/inbox_screen.dart';
+import 'package:taskflow/src/features/milestones/milestones_overview_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:taskflow/src/features/search/search_screen.dart';
 import 'package:taskflow/src/features/tags/tags_screen.dart';
+import 'package:taskflow/src/features/wellness/gratitude_screen.dart';
+import 'package:taskflow/src/features/wellness/mood_screen.dart';
+import 'package:taskflow/src/features/wellness/sleep_screen.dart';
+import 'package:taskflow/src/features/wellness/water_steps_screen.dart';
+import 'package:taskflow/src/features/wellness/wellbeing_report_screen.dart';
+import 'package:taskflow/src/features/wellness/wellness_hub_screen.dart';
 import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/router/app_router.dart';
@@ -129,6 +137,26 @@ void main() {
       '/recurrence': (
         () => find.byKey(const ValueKey('recurrence')),
         TfDestination.tasks
+      ),
+      '/milestones': (
+        () => find.byType(MilestonesOverviewScreen),
+        TfDestination.projects
+      ),
+      '/goals': (() => find.byType(GoalsScreen), TfDestination.habits),
+      '/wellness': (() => find.byType(WellnessHubScreen), TfDestination.habits),
+      '/wellness/mood': (() => find.byType(MoodScreen), TfDestination.habits),
+      '/wellness/sleep': (() => find.byType(SleepScreen), TfDestination.habits),
+      '/wellness/gratitude': (
+        () => find.byType(GratitudeScreen),
+        TfDestination.habits
+      ),
+      '/wellness/water': (
+        () => find.byType(WaterStepsScreen),
+        TfDestination.habits
+      ),
+      '/wellness/report': (
+        () => find.byType(WellbeingReportScreen),
+        TfDestination.habits
       ),
     };
 
