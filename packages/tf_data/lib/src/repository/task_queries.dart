@@ -216,6 +216,20 @@ enum BulkFailureReason {
   rolledBack,
 }
 
+/// Thrown by `TaskRepository.bulkUpdate` (with `expectedHlcs`) when a task's
+/// row moved since the caller last saw it. Nothing was written.
+final class TaskChangedElsewhere implements Exception {
+  const TaskChangedElsewhere(this.id, this.expectedHlc, this.actualHlc);
+
+  final String id;
+  final String expectedHlc;
+  final String actualHlc;
+
+  @override
+  String toString() => 'TaskChangedElsewhere($id: expected $expectedHlc, '
+      'found $actualHlc)';
+}
+
 final class BulkFailure {
   const BulkFailure(this.id, this.reason, [this.detail]);
 

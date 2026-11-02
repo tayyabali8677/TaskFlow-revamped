@@ -12,6 +12,7 @@ import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
 import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
 import 'package:taskflow/src/notifications/notification_providers.dart';
+import 'package:taskflow/src/features/inbox/inbox_screen.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/shell/android_shell.dart';
 import 'package:taskflow/src/shell/desktop_shell.dart';
@@ -103,6 +104,7 @@ void main() {
       final screen = switch (destination) {
         TfDestination.projects => find.byType(ProjectsScreen),
         TfDestination.tasks => find.byType(TasksScreen),
+        TfDestination.inbox => find.byType(InboxScreen),
         _ => find.byKey(ValueKey(destination)),
       };
       expect(

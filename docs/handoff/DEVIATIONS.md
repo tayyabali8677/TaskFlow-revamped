@@ -385,3 +385,10 @@ the list afterwards. The restore itself uses bytes already read into memory.
 - tf_ui text fields gained optional `inputFormatters`, `contentDirection` (layout follows the first strong character, for Urdu and Arabic) and `foldPastedLineBreaks`.
 - Known limit: a paste from the soft keyboard or the context menu goes through Flutter's single-line filter, which drops line breaks before any formatter sees them ("milk" + "eggs" becomes "milkeggs"). Ctrl/Cmd+V is handled (breaks become one space), and the coordinator folds breaks in saved titles. A full fix needs a custom editable in tf_ui.
 - Reminder edits elsewhere count towards the conflict check; the reminder rows carry no hlc, so the check compares their content.
+
+## P1-T10 / P1-T13 deviations
+
+- Inbox keeps a task that was given a due date while it is less than 24 hours old (rule D1, the old app's rule); only a project, category, Someday or completion removes it at once. The triage panel shows the due date so the action is visible.
+- Detail inline edits do not offer Undo (every edit is one tap to change back; Undo for several rapid edits would be noisy). Delete and duplicate keep theirs.
+- Drawer is a transparent route page plus a resizable panel, not `showTfPanel`, so the route stays deep-linkable.
+- Inbox "convert to project" and process-one mode not built.

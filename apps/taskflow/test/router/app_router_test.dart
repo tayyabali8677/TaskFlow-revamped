@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/core/routes/unavailable_route_state.dart';
 import 'package:taskflow/src/features/areas/areas_screen.dart';
+import 'package:taskflow/src/features/inbox/inbox_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:taskflow/src/features/tags/tags_screen.dart';
 import 'package:taskflow/src/features/tasks/tasks_screen.dart';
@@ -115,10 +116,7 @@ void main() {
   group('every P1 route resolves inside the shell', () {
     final table = <String, (Finder Function(), TfDestination)>{
       '/tasks': (() => find.byType(TasksScreen), TfDestination.tasks),
-      '/inbox': (
-        () => find.byKey(const ValueKey(TfDestination.inbox)),
-        TfDestination.inbox
-      ),
+      '/inbox': (() => find.byType(InboxScreen), TfDestination.inbox),
       '/projects': (() => find.byType(ProjectsScreen), TfDestination.projects),
       '/areas': (() => find.byType(AreasScreen), TfDestination.projects),
       // 'a-1' is not a well-formed id, so the real screen says it is gone.

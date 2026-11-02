@@ -78,8 +78,16 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: ':$idParam',
             name: 'task-detail',
-            builder: (context, state) => TaskDetailScreen(
-              taskId: TaskDetailRoute.fromState(state).id,
+            // At drawer width the page is transparent so the list stays
+            // visible beside the drawer; below it the page is a full route.
+            pageBuilder: (context, state) => CustomTransitionPage<void>(
+              key: state.pageKey,
+              opaque: !taskDetailIsDrawer(MediaQuery.sizeOf(context).width),
+              transitionsBuilder: (context, animation, _, child) =>
+                  FadeTransition(opacity: animation, child: child),
+              child: TaskDetailScreen(
+                taskId: TaskDetailRoute.fromState(state).id,
+              ),
             ),
           ),
         ],
