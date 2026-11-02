@@ -15,6 +15,7 @@
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
 /// | `/goals`           | [GoalsRoute]         | Habits       |
+/// | `/milestones`      | [MilestonesRoute]    | Projects     |
 /// | `/wellness`, `/wellness/{mood,sleep,gratitude,water,report}` | [WellnessRoute], [MoodRoute], [SleepRoute], [GratitudeRoute], [WaterStepsRoute], [WellbeingReportRoute] | Habits |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
@@ -52,6 +53,7 @@ const String habitsPath = '/habits';
 const String routinePath = '/routine';
 const String wellnessPath = '/wellness';
 const String goalsPath = '/goals';
+const String milestonesPath = '/milestones';
 const String searchPath = '/search';
 
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
@@ -158,6 +160,15 @@ final class RoutineRoute extends AppRoute {
 
   @override
   String get location => routinePath;
+}
+
+/// Milestones of every project (S-28 cross-project view), reached from the
+/// milestones section of a project.
+final class MilestonesRoute extends AppRoute {
+  const MilestonesRoute();
+
+  @override
+  String get location => milestonesPath;
 }
 
 /// Goals (S-29), reached from the Habits header (decision D-6: no sidebar

@@ -14,6 +14,7 @@ import '../features/goals/goals_screen.dart';
 import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
+import '../features/milestones/milestones_overview_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
@@ -234,6 +235,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: tagsPath,
             name: 'tags',
             builder: (context, state) => const TagsScreen(),
+          ),
+          GoRoute(
+            path: milestonesPath,
+            name: 'milestones',
+            builder: (context, state) => const MilestonesOverviewScreen(),
           ),
         ],
       _ => const [],

@@ -13099,6 +13099,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} unlinked'**
   String goalsToastUnlinked(String name);
+
+  /// No description provided for @milesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milesTitle;
+
+  /// No description provided for @milesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get milesAdd;
+
+  /// No description provided for @milesAllLink.
+  ///
+  /// In en, this message translates to:
+  /// **'All milestones'**
+  String get milesAllLink;
+
+  /// No description provided for @milesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get milesCancel;
+
+  /// No description provided for @milesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get milesRetry;
+
+  /// No description provided for @milesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get milesOptional;
+
+  /// No description provided for @milesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones in this project'**
+  String get milesEmpty;
+
+  /// No description provided for @milesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones could not be loaded'**
+  String get milesLoadErrorTitle;
+
+  /// No description provided for @milesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your milestones are safe. Try again in a moment.'**
+  String get milesLoadError;
+
+  /// No description provided for @milesStateUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get milesStateUpcoming;
+
+  /// No description provided for @milesStateInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get milesStateInProgress;
+
+  /// No description provided for @milesStateCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get milesStateCompleted;
+
+  /// No description provided for @milesStateMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get milesStateMissed;
+
+  /// No description provided for @milesDueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get milesDueNone;
+
+  /// Due date of a milestone due today, for example Due today, Nov 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today, {date}'**
+  String milesDueToday(DateTime date);
+
+  /// Due date of a future milestone, for example Due Nov 8, in 7 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}, {days, plural, one{in 1 day} other{in {days} days}}'**
+  String milesDueFuture(DateTime date, int days);
+
+  /// Due date of a missed milestone, for example Was due Oct 25, 7 days overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {date}, {days, plural, one{1 day overdue} other{{days} days overdue}}'**
+  String milesDueOverdue(DateTime date, int days);
+
+  /// A date over a mark of the milestone timeline, for example Nov 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String milesTimelineDate(DateTime date);
+
+  /// No description provided for @milesTasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tasks done'**
+  String milesTasksDone(int done, int total);
+
+  /// No description provided for @milesNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks linked yet'**
+  String get milesNoTasks;
+
+  /// No description provided for @milesProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task progress of {name}'**
+  String milesProgressLabel(String name);
+
+  /// No description provided for @milesCompleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {name}'**
+  String milesCompleteLabel(String name);
+
+  /// No description provided for @milesReopenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen {name}'**
+  String milesReopenLabel(String name);
+
+  /// No description provided for @milesMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String milesMenuLabel(String name);
+
+  /// No description provided for @milesMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get milesMenuEdit;
+
+  /// No description provided for @milesMenuTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Link tasks'**
+  String get milesMenuTasks;
+
+  /// No description provided for @milesMenuMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get milesMenuMoveUp;
+
+  /// No description provided for @milesMenuMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get milesMenuMoveDown;
+
+  /// No description provided for @milesMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get milesMenuDelete;
+
+  /// No description provided for @milesFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New milestone'**
+  String get milesFormTitleNew;
+
+  /// No description provided for @milesFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit milestone'**
+  String get milesFormTitleEdit;
+
+  /// No description provided for @milesFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the milestone form'**
+  String get milesFormResize;
+
+  /// No description provided for @milesFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create milestone'**
+  String get milesFormCreate;
+
+  /// No description provided for @milesFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get milesFormSave;
+
+  /// No description provided for @milesFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get milesFieldName;
+
+  /// No description provided for @milesFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get milesFieldDescription;
+
+  /// No description provided for @milesFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get milesFieldDue;
+
+  /// No description provided for @milesDueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get milesDueHint;
+
+  /// No description provided for @milesErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the milestone a name.'**
+  String get milesErrorNameRequired;
+
+  /// No description provided for @milesErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String milesErrorTooLong(int max);
+
+  /// No description provided for @milesTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks for {name}'**
+  String milesTasksTitle(String name);
+
+  /// No description provided for @milesTasksResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the task panel'**
+  String get milesTasksResize;
+
+  /// No description provided for @milesTasksHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the tasks that finish this milestone. Its progress is how many of them are done.'**
+  String get milesTasksHelp;
+
+  /// No description provided for @milesTasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This project has no tasks to link yet.'**
+  String get milesTasksEmpty;
+
+  /// No description provided for @milesTasksErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks could not be loaded'**
+  String get milesTasksErrorTitle;
+
+  /// No description provided for @milesTaskElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to {name}'**
+  String milesTaskElsewhere(String name);
+
+  /// No description provided for @milesLinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {title}'**
+  String milesLinkTask(String title);
+
+  /// No description provided for @milesUnlinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {title}'**
+  String milesUnlinkTask(String title);
+
+  /// No description provided for @milesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String milesDeleteTitle(String name);
+
+  /// No description provided for @milesDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The milestone is removed. Its tasks are kept and unlinked from it. You can undo this right after.'**
+  String get milesDeleteMessage;
+
+  /// No description provided for @milesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete milestone'**
+  String get milesDeleteConfirm;
+
+  /// No description provided for @milesDeleteTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked tasks, kept and unlinked'**
+  String get milesDeleteTasks;
+
+  /// No description provided for @milesToastCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} completed'**
+  String milesToastCompleted(String name);
+
+  /// No description provided for @milesToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reopened'**
+  String milesToastReopened(String name);
+
+  /// No description provided for @milesToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} deleted'**
+  String milesToastDeleted(String name);
+
+  /// No description provided for @milesOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milesOverviewTitle;
+
+  /// No description provided for @milesProjectsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get milesProjectsLink;
+
+  /// No description provided for @milesOverviewEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet'**
+  String get milesOverviewEmptyTitle;
+
+  /// No description provided for @milesOverviewEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A milestone is a dated checkpoint inside a project. Add one from a project\'s page and it appears here with the others.'**
+  String get milesOverviewEmptyBody;
+
+  /// No description provided for @milesGroupMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get milesGroupMissed;
+
+  /// No description provided for @milesGroupOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get milesGroupOpen;
+
+  /// No description provided for @milesGroupCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get milesGroupCompleted;
 }
 
 class _AppLocalizationsDelegate

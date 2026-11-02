@@ -80,6 +80,7 @@ const _prefixes = <String>{
   'hydr', // Water and steps S-44 (P4-T10)
   'wbr', // Weekly wellbeing report S-45 and burnout card (P4-T10)
   'goals', // Goals S-29 (P4-T12)
+  'miles', // Milestones S-28 (P4-T13)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

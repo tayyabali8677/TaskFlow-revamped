@@ -11,14 +11,14 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 /// How a due date reads: [days] is negative when overdue.
-enum DueKind { none, today, future, overdue }
+enum MilestoneDue { none, today, future, overdue }
 
 /// The due state of [view] for display.
-DueKind dueKind(MilestoneView view) {
+MilestoneDue milestoneDue(MilestoneView view) {
   final d = view.daysRemaining;
-  if (d == null) return DueKind.none;
-  if (d == 0) return DueKind.today;
-  return d > 0 ? DueKind.future : DueKind.overdue;
+  if (d == null) return MilestoneDue.none;
+  if (d == 0) return MilestoneDue.today;
+  return d > 0 ? MilestoneDue.future : MilestoneDue.overdue;
 }
 
 /// Milestones of one project (or all), split for display. A completed

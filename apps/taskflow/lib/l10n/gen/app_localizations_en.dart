@@ -8454,4 +8454,254 @@ class AppLocalizationsEn extends AppLocalizations {
   String goalsToastUnlinked(String name) {
     return '$name unlinked';
   }
+
+  @override
+  String get milesTitle => 'Milestones';
+
+  @override
+  String get milesAdd => 'Add milestone';
+
+  @override
+  String get milesAllLink => 'All milestones';
+
+  @override
+  String get milesCancel => 'Cancel';
+
+  @override
+  String get milesRetry => 'Try again';
+
+  @override
+  String get milesOptional => 'Optional';
+
+  @override
+  String get milesEmpty => 'No milestones in this project';
+
+  @override
+  String get milesLoadErrorTitle => 'Milestones could not be loaded';
+
+  @override
+  String get milesLoadError =>
+      'Your milestones are safe. Try again in a moment.';
+
+  @override
+  String get milesStateUpcoming => 'Upcoming';
+
+  @override
+  String get milesStateInProgress => 'In progress';
+
+  @override
+  String get milesStateCompleted => 'Completed';
+
+  @override
+  String get milesStateMissed => 'Missed';
+
+  @override
+  String get milesDueNone => 'No due date';
+
+  @override
+  String milesDueToday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Due today, $dateString';
+  }
+
+  @override
+  String milesDueFuture(DateTime date, int days) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+    );
+    return 'Due $dateString, $_temp0';
+  }
+
+  @override
+  String milesDueOverdue(DateTime date, int days) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: '1 day overdue',
+    );
+    return 'Was due $dateString, $_temp0';
+  }
+
+  @override
+  String milesTimelineDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String milesTasksDone(int done, int total) {
+    return '$done of $total tasks done';
+  }
+
+  @override
+  String get milesNoTasks => 'No tasks linked yet';
+
+  @override
+  String milesProgressLabel(String name) {
+    return 'Task progress of $name';
+  }
+
+  @override
+  String milesCompleteLabel(String name) {
+    return 'Complete $name';
+  }
+
+  @override
+  String milesReopenLabel(String name) {
+    return 'Reopen $name';
+  }
+
+  @override
+  String milesMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get milesMenuEdit => 'Edit';
+
+  @override
+  String get milesMenuTasks => 'Link tasks';
+
+  @override
+  String get milesMenuMoveUp => 'Move up';
+
+  @override
+  String get milesMenuMoveDown => 'Move down';
+
+  @override
+  String get milesMenuDelete => 'Delete';
+
+  @override
+  String get milesFormTitleNew => 'New milestone';
+
+  @override
+  String get milesFormTitleEdit => 'Edit milestone';
+
+  @override
+  String get milesFormResize => 'Resize the milestone form';
+
+  @override
+  String get milesFormCreate => 'Create milestone';
+
+  @override
+  String get milesFormSave => 'Save';
+
+  @override
+  String get milesFieldName => 'Name';
+
+  @override
+  String get milesFieldDescription => 'Description';
+
+  @override
+  String get milesFieldDue => 'Due date';
+
+  @override
+  String get milesDueHint => 'No date';
+
+  @override
+  String get milesErrorNameRequired => 'Give the milestone a name.';
+
+  @override
+  String milesErrorTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String milesTasksTitle(String name) {
+    return 'Tasks for $name';
+  }
+
+  @override
+  String get milesTasksResize => 'Resize the task panel';
+
+  @override
+  String get milesTasksHelp =>
+      'Link the tasks that finish this milestone. Its progress is how many of them are done.';
+
+  @override
+  String get milesTasksEmpty => 'This project has no tasks to link yet.';
+
+  @override
+  String get milesTasksErrorTitle => 'The tasks could not be loaded';
+
+  @override
+  String milesTaskElsewhere(String name) {
+    return 'Linked to $name';
+  }
+
+  @override
+  String milesLinkTask(String title) {
+    return 'Link $title';
+  }
+
+  @override
+  String milesUnlinkTask(String title) {
+    return 'Unlink $title';
+  }
+
+  @override
+  String milesDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get milesDeleteMessage =>
+      'The milestone is removed. Its tasks are kept and unlinked from it. You can undo this right after.';
+
+  @override
+  String get milesDeleteConfirm => 'Delete milestone';
+
+  @override
+  String get milesDeleteTasks => 'Linked tasks, kept and unlinked';
+
+  @override
+  String milesToastCompleted(String name) {
+    return '$name completed';
+  }
+
+  @override
+  String milesToastReopened(String name) {
+    return '$name reopened';
+  }
+
+  @override
+  String milesToastDeleted(String name) {
+    return '$name deleted';
+  }
+
+  @override
+  String get milesOverviewTitle => 'Milestones';
+
+  @override
+  String get milesProjectsLink => 'Projects';
+
+  @override
+  String get milesOverviewEmptyTitle => 'No milestones yet';
+
+  @override
+  String get milesOverviewEmptyBody =>
+      'A milestone is a dated checkpoint inside a project. Add one from a project\'s page and it appears here with the others.';
+
+  @override
+  String get milesGroupMissed => 'Missed';
+
+  @override
+  String get milesGroupOpen => 'Coming up';
+
+  @override
+  String get milesGroupCompleted => 'Completed';
 }

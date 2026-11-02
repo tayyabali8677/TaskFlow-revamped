@@ -80,6 +80,7 @@ void main() {
       expect(const HabitsRoute().location, '/habits');
       expect(const RoutineRoute().location, '/routine');
       expect(const GoalsRoute().location, '/goals');
+      expect(const MilestonesRoute().location, '/milestones');
       expect(const WellnessRoute().location, '/wellness');
       expect(const MoodRoute().location, '/wellness/mood');
       expect(const SleepRoute().location, '/wellness/sleep');
