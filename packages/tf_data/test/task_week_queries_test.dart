@@ -83,6 +83,29 @@ void main() {
       expect(rows.map((t) => t.title), ['due', 'scheduled']);
     });
 
+    test('a task scheduled after the window has moved on', () async {
+      await tasks.create(
+        title: 'moved on',
+        dueDate: LocalDate(2026, 11, 4),
+        scheduledDate: LocalDate(2026, 11, 9),
+      );
+      await tasks.create(
+        title: 'still here',
+        dueDate: LocalDate(2026, 11, 4),
+        scheduledDate: LocalDate(2026, 11, 5),
+      );
+      await tasks.create(
+        title: 'planned this week, due later',
+        dueDate: LocalDate(2026, 12, 1),
+        scheduledDate: LocalDate(2026, 11, 3),
+      );
+      expect(
+        (await tasks.listOpenWithDateIn(from: mon, to: sun))
+            .map((t) => t.title),
+        ['planned this week, due later', 'still here'],
+      );
+    });
+
     test('without a start it also returns what is overdue', () async {
       await tasks.create(title: 'old', dueDate: LocalDate(2026, 10, 1));
       await tasks.create(title: 'this week', dueDate: LocalDate(2026, 11, 3));

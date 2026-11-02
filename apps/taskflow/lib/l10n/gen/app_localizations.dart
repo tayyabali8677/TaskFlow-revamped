@@ -11023,6 +11023,522 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open routine'**
   String get routineMiniOpen;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause. Take stock. Plan the week ahead.'**
+  String get reviewSubtitle;
+
+  /// No description provided for @reviewOpenRituals.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily rituals'**
+  String get reviewOpenRituals;
+
+  /// No description provided for @reviewPastShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Past reviews'**
+  String get reviewPastShow;
+
+  /// No description provided for @reviewPastHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide past reviews'**
+  String get reviewPastHide;
+
+  /// No description provided for @reviewPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get reviewPrevWeek;
+
+  /// No description provided for @reviewNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get reviewNextWeek;
+
+  /// No description provided for @reviewThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get reviewThisWeek;
+
+  /// The week a review covers, for example Nov 2 to Nov 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String reviewWeekLabel(DateTime start, DateTime end);
+
+  /// No description provided for @reviewStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get reviewStatusDraft;
+
+  /// Shown beside the week once the review is completed, for example Completed Nov 9, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {date}'**
+  String reviewStatusDone(DateTime date);
+
+  /// No description provided for @reviewComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete review'**
+  String get reviewComplete;
+
+  /// No description provided for @reviewCompletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Review saved.'**
+  String get reviewCompletedToast;
+
+  /// No description provided for @reviewDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard draft'**
+  String get reviewDiscard;
+
+  /// No description provided for @reviewDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this draft?'**
+  String get reviewDiscardTitle;
+
+  /// No description provided for @reviewDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes what you wrote for this week\'s review. The summary above stays.'**
+  String get reviewDiscardBody;
+
+  /// No description provided for @reviewDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard draft'**
+  String get reviewDiscardConfirm;
+
+  /// No description provided for @reviewDiscardKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep draft'**
+  String get reviewDiscardKeep;
+
+  /// No description provided for @reviewDraftPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving shortly'**
+  String get reviewDraftPending;
+
+  /// No description provided for @reviewDraftSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get reviewDraftSaving;
+
+  /// No description provided for @reviewDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get reviewDraftSaved;
+
+  /// No description provided for @reviewDraftFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet. Your text is still here.'**
+  String get reviewDraftFailed;
+
+  /// No description provided for @reviewDraftRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try saving again'**
+  String get reviewDraftRetry;
+
+  /// No description provided for @reviewSectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'This section could not be loaded'**
+  String get reviewSectionError;
+
+  /// No description provided for @reviewSectionErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest of the review is unaffected. Try again in a moment.'**
+  String get reviewSectionErrorBody;
+
+  /// No description provided for @reviewSectionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get reviewSectionRetry;
+
+  /// No description provided for @reviewRowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notes for this week could not be loaded'**
+  String get reviewRowError;
+
+  /// No description provided for @reviewNotTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tracked'**
+  String get reviewNotTracked;
+
+  /// No description provided for @reviewPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String reviewPercent(int percent);
+
+  /// How a figure compares with the week before. direction is up, down or same.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, up{Up {value}% on last week} down{Down {value}% on last week} other{Same as last week}}'**
+  String reviewChange(String direction, int value);
+
+  /// How habit consistency compares with the week before, in percentage points. direction is up, down or same.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, up{Up {value, plural, one{1 point} other{{value} points}} on last week} down{Down {value, plural, one{1 point} other{{value} points}} on last week} other{Same as last week}}'**
+  String reviewChangePoints(String direction, int value);
+
+  /// No description provided for @reviewGlanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Week at a glance'**
+  String get reviewGlanceTitle;
+
+  /// No description provided for @reviewGlanceCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed'**
+  String get reviewGlanceCompleted;
+
+  /// No description provided for @reviewGlanceSlipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Still open from this week'**
+  String get reviewGlanceSlipped;
+
+  /// No description provided for @reviewGlanceQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet week: nothing was completed and nothing dated this week is still open.'**
+  String get reviewGlanceQuiet;
+
+  /// No description provided for @reviewHabitsFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits and focus'**
+  String get reviewHabitsFocusTitle;
+
+  /// No description provided for @reviewHabitRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit consistency'**
+  String get reviewHabitRate;
+
+  /// No description provided for @reviewHabitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {eligible} days'**
+  String reviewHabitDays(int done, int eligible);
+
+  /// No description provided for @reviewHabitNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'No habit day has counted yet.'**
+  String get reviewHabitNotStarted;
+
+  /// No description provided for @reviewNoHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits yet.'**
+  String get reviewNoHabits;
+
+  /// No description provided for @reviewFocusTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get reviewFocusTime;
+
+  /// No description provided for @reviewWellnessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and sleep'**
+  String get reviewWellnessTitle;
+
+  /// No description provided for @reviewWellnessEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mood or sleep was logged this week.'**
+  String get reviewWellnessEmpty;
+
+  /// No description provided for @reviewMoodAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average mood'**
+  String get reviewMoodAverage;
+
+  /// No description provided for @reviewMoodValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of 5'**
+  String reviewMoodValue(double value);
+
+  /// How the mean mood compares with the week before. direction is up, down or same.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, up{Up {value} on last week} down{Down {value} on last week} other{Same as last week}}'**
+  String reviewMoodChange(String direction, double value);
+
+  /// No description provided for @reviewDaysLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day logged} other{{count} days logged}}'**
+  String reviewDaysLogged(int count);
+
+  /// No description provided for @reviewSleepAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average sleep'**
+  String get reviewSleepAverage;
+
+  /// No description provided for @reviewNightsLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 night logged} other{{count} nights logged}}'**
+  String reviewNightsLogged(int count);
+
+  /// No description provided for @reviewGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals this quarter'**
+  String get reviewGoalsTitle;
+
+  /// No description provided for @reviewGoalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals are set for this quarter.'**
+  String get reviewGoalsEmpty;
+
+  /// No description provided for @reviewGoalAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get reviewGoalAchieved;
+
+  /// No description provided for @reviewGoalNoKeyResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No key results yet'**
+  String get reviewGoalNoKeyResults;
+
+  /// No description provided for @reviewWinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What got done'**
+  String get reviewWinsTitle;
+
+  /// No description provided for @reviewWinsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed this week.'**
+  String get reviewWinsSubtitle;
+
+  /// No description provided for @reviewWinsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was completed this week.'**
+  String get reviewWinsEmpty;
+
+  /// No description provided for @reviewMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String reviewMore(int count);
+
+  /// No description provided for @reviewGapsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What slipped'**
+  String get reviewGapsTitle;
+
+  /// No description provided for @reviewGapsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks dated this week or earlier.'**
+  String get reviewGapsSubtitle;
+
+  /// No description provided for @reviewGapsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing slipped. Every task dated this week or earlier is done.'**
+  String get reviewGapsEmpty;
+
+  /// The date a task was due or scheduled, for example Nov 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String reviewTaskDate(DateTime date);
+
+  /// Where carried tasks go, for example Mon, Nov 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen tasks move to {date}.'**
+  String reviewCarryHint(DateTime date);
+
+  /// No description provided for @reviewCarrySelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get reviewCarrySelectAll;
+
+  /// No description provided for @reviewCarryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Carry forward} one{Carry 1 task forward} other{Carry {count} tasks forward}}'**
+  String reviewCarryAction(int count);
+
+  /// No description provided for @reviewCarryDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one task first.'**
+  String get reviewCarryDisabled;
+
+  /// Toast after tasks were carried into next week, for example Moved 2 tasks to Mon, Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Moved 1 task to {date}.} other{Moved {count} tasks to {date}.}}'**
+  String reviewCarryToast(int count, DateTime date);
+
+  /// Toast when some chosen tasks were already closed, for example Moved 1 task to Mon, Nov 2. 1 was already closed.
+  ///
+  /// In en, this message translates to:
+  /// **'{moved, plural, one{Moved 1 task to {date}.} other{Moved {moved} tasks to {date}.}} {skipped, plural, one{1 was already closed.} other{{skipped} were already closed.}}'**
+  String reviewCarryToastSkipped(int moved, DateTime date, int skipped);
+
+  /// No description provided for @reviewCarryNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Those tasks were already closed, so nothing moved.'**
+  String get reviewCarryNothing;
+
+  /// No description provided for @reviewReflectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get reviewReflectionTitle;
+
+  /// No description provided for @reviewReflectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What went well, what did not, what you learned.'**
+  String get reviewReflectionSubtitle;
+
+  /// No description provided for @reviewReflectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection on the week'**
+  String get reviewReflectionLabel;
+
+  /// No description provided for @reviewReflectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write as much or as little as you like.'**
+  String get reviewReflectionHint;
+
+  /// No description provided for @reviewPrioritiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week\'s priorities'**
+  String get reviewPrioritiesTitle;
+
+  /// No description provided for @reviewPrioritiesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to three things that matter most.'**
+  String get reviewPrioritiesSubtitle;
+
+  /// No description provided for @reviewPrioritiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No priorities yet.'**
+  String get reviewPrioritiesEmpty;
+
+  /// No description provided for @reviewPrioritiesFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Three priorities is the limit. Remove one to add another.'**
+  String get reviewPrioritiesFull;
+
+  /// No description provided for @reviewPriorityField.
+  ///
+  /// In en, this message translates to:
+  /// **'New priority'**
+  String get reviewPriorityField;
+
+  /// No description provided for @reviewPriorityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What matters most next week?'**
+  String get reviewPriorityHint;
+
+  /// No description provided for @reviewPriorityAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add priority'**
+  String get reviewPriorityAdd;
+
+  /// No description provided for @reviewPriorityPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from tasks'**
+  String get reviewPriorityPick;
+
+  /// No description provided for @reviewPriorityRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove priority: {text}'**
+  String reviewPriorityRemove(String text);
+
+  /// No description provided for @reviewPickTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick tasks'**
+  String get reviewPickTasksTitle;
+
+  /// No description provided for @reviewPickTasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no open tasks dated up to next week.'**
+  String get reviewPickTasksEmpty;
+
+  /// No description provided for @reviewPastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past reviews'**
+  String get reviewPastTitle;
+
+  /// No description provided for @reviewPastEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed reviews yet.'**
+  String get reviewPastEmpty;
+
+  /// No description provided for @reviewPastOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get reviewPastOpen;
 }
 
 class _AppLocalizationsDelegate

@@ -7089,4 +7089,407 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineMiniOpen => 'Open routine';
+
+  @override
+  String get reviewTitle => 'Weekly review';
+
+  @override
+  String get reviewSubtitle => 'Pause. Take stock. Plan the week ahead.';
+
+  @override
+  String get reviewOpenRituals => 'Daily rituals';
+
+  @override
+  String get reviewPastShow => 'Past reviews';
+
+  @override
+  String get reviewPastHide => 'Hide past reviews';
+
+  @override
+  String get reviewPrevWeek => 'Previous week';
+
+  @override
+  String get reviewNextWeek => 'Next week';
+
+  @override
+  String get reviewThisWeek => 'This week';
+
+  @override
+  String reviewWeekLabel(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String get reviewStatusDraft => 'Draft';
+
+  @override
+  String reviewStatusDone(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Completed $dateString';
+  }
+
+  @override
+  String get reviewComplete => 'Complete review';
+
+  @override
+  String get reviewCompletedToast => 'Review saved.';
+
+  @override
+  String get reviewDiscard => 'Discard draft';
+
+  @override
+  String get reviewDiscardTitle => 'Discard this draft?';
+
+  @override
+  String get reviewDiscardBody =>
+      'This deletes what you wrote for this week\'s review. The summary above stays.';
+
+  @override
+  String get reviewDiscardConfirm => 'Discard draft';
+
+  @override
+  String get reviewDiscardKeep => 'Keep draft';
+
+  @override
+  String get reviewDraftPending => 'Saving shortly';
+
+  @override
+  String get reviewDraftSaving => 'Saving';
+
+  @override
+  String get reviewDraftSaved => 'Saved';
+
+  @override
+  String get reviewDraftFailed => 'Not saved yet. Your text is still here.';
+
+  @override
+  String get reviewDraftRetry => 'Try saving again';
+
+  @override
+  String get reviewSectionError => 'This section could not be loaded';
+
+  @override
+  String get reviewSectionErrorBody =>
+      'The rest of the review is unaffected. Try again in a moment.';
+
+  @override
+  String get reviewSectionRetry => 'Try again';
+
+  @override
+  String get reviewRowError => 'Your notes for this week could not be loaded';
+
+  @override
+  String get reviewNotTracked => 'Not tracked';
+
+  @override
+  String reviewPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String reviewChange(String direction, int value) {
+    String _temp0 = intl.Intl.selectLogic(
+      direction,
+      {
+        'up': 'Up $value% on last week',
+        'down': 'Down $value% on last week',
+        'other': 'Same as last week',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewChangePoints(String direction, int value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      value,
+      locale: localeName,
+      other: '$value points',
+      one: '1 point',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      value,
+      locale: localeName,
+      other: '$value points',
+      one: '1 point',
+    );
+    String _temp2 = intl.Intl.selectLogic(
+      direction,
+      {
+        'up': 'Up $_temp0 on last week',
+        'down': 'Down $_temp1 on last week',
+        'other': 'Same as last week',
+      },
+    );
+    return '$_temp2';
+  }
+
+  @override
+  String get reviewGlanceTitle => 'Week at a glance';
+
+  @override
+  String get reviewGlanceCompleted => 'Tasks completed';
+
+  @override
+  String get reviewGlanceSlipped => 'Still open from this week';
+
+  @override
+  String get reviewGlanceQuiet =>
+      'A quiet week: nothing was completed and nothing dated this week is still open.';
+
+  @override
+  String get reviewHabitsFocusTitle => 'Habits and focus';
+
+  @override
+  String get reviewHabitRate => 'Habit consistency';
+
+  @override
+  String reviewHabitDays(int done, int eligible) {
+    return '$done of $eligible days';
+  }
+
+  @override
+  String get reviewHabitNotStarted => 'No habit day has counted yet.';
+
+  @override
+  String get reviewNoHabits => 'No habits yet.';
+
+  @override
+  String get reviewFocusTime => 'Focus time';
+
+  @override
+  String get reviewWellnessTitle => 'Mood and sleep';
+
+  @override
+  String get reviewWellnessEmpty => 'No mood or sleep was logged this week.';
+
+  @override
+  String get reviewMoodAverage => 'Average mood';
+
+  @override
+  String reviewMoodValue(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+            locale: localeName, decimalDigits: 1);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString of 5';
+  }
+
+  @override
+  String reviewMoodChange(String direction, double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+            locale: localeName, decimalDigits: 1);
+    final String valueString = valueNumberFormat.format(value);
+
+    String _temp0 = intl.Intl.selectLogic(
+      direction,
+      {
+        'up': 'Up $valueString on last week',
+        'down': 'Down $valueString on last week',
+        'other': 'Same as last week',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewDaysLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days logged',
+      one: '1 day logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewSleepAverage => 'Average sleep';
+
+  @override
+  String reviewNightsLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights logged',
+      one: '1 night logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewGoalsTitle => 'Goals this quarter';
+
+  @override
+  String get reviewGoalsEmpty => 'No goals are set for this quarter.';
+
+  @override
+  String get reviewGoalAchieved => 'Achieved';
+
+  @override
+  String get reviewGoalNoKeyResults => 'No key results yet';
+
+  @override
+  String get reviewWinsTitle => 'What got done';
+
+  @override
+  String get reviewWinsSubtitle => 'Tasks completed this week.';
+
+  @override
+  String get reviewWinsEmpty => 'Nothing was completed this week.';
+
+  @override
+  String reviewMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String get reviewGapsTitle => 'What slipped';
+
+  @override
+  String get reviewGapsSubtitle => 'Open tasks dated this week or earlier.';
+
+  @override
+  String get reviewGapsEmpty =>
+      'Nothing slipped. Every task dated this week or earlier is done.';
+
+  @override
+  String reviewTaskDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String reviewCarryHint(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Chosen tasks move to $dateString.';
+  }
+
+  @override
+  String get reviewCarrySelectAll => 'Select all';
+
+  @override
+  String reviewCarryAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Carry $count tasks forward',
+      one: 'Carry 1 task forward',
+      zero: 'Carry forward',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewCarryDisabled => 'Choose at least one task first.';
+
+  @override
+  String reviewCarryToast(int count, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Moved $count tasks to $dateString.',
+      one: 'Moved 1 task to $dateString.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewCarryToastSkipped(int moved, DateTime date, int skipped) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      moved,
+      locale: localeName,
+      other: 'Moved $moved tasks to $dateString.',
+      one: 'Moved 1 task to $dateString.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped were already closed.',
+      one: '1 was already closed.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get reviewCarryNothing =>
+      'Those tasks were already closed, so nothing moved.';
+
+  @override
+  String get reviewReflectionTitle => 'Reflection';
+
+  @override
+  String get reviewReflectionSubtitle =>
+      'What went well, what did not, what you learned.';
+
+  @override
+  String get reviewReflectionLabel => 'Reflection on the week';
+
+  @override
+  String get reviewReflectionHint => 'Write as much or as little as you like.';
+
+  @override
+  String get reviewPrioritiesTitle => 'Next week\'s priorities';
+
+  @override
+  String get reviewPrioritiesSubtitle => 'Up to three things that matter most.';
+
+  @override
+  String get reviewPrioritiesEmpty => 'No priorities yet.';
+
+  @override
+  String get reviewPrioritiesFull =>
+      'Three priorities is the limit. Remove one to add another.';
+
+  @override
+  String get reviewPriorityField => 'New priority';
+
+  @override
+  String get reviewPriorityHint => 'What matters most next week?';
+
+  @override
+  String get reviewPriorityAdd => 'Add priority';
+
+  @override
+  String get reviewPriorityPick => 'Pick from tasks';
+
+  @override
+  String reviewPriorityRemove(String text) {
+    return 'Remove priority: $text';
+  }
+
+  @override
+  String get reviewPickTasksTitle => 'Pick tasks';
+
+  @override
+  String get reviewPickTasksEmpty =>
+      'There are no open tasks dated up to next week.';
+
+  @override
+  String get reviewPastTitle => 'Past reviews';
+
+  @override
+  String get reviewPastEmpty => 'No completed reviews yet.';
+
+  @override
+  String get reviewPastOpen => 'Open';
 }

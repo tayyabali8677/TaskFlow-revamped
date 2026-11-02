@@ -187,7 +187,9 @@ final class TaskRepository {
 
   /// Live, unfinished tasks whose due date or scheduled date falls on or
   /// before [to] and, when [from] is given, on or after it. A task qualifies
-  /// by either date. The weekly review's "what slipped" (with [from] the
+  /// by its scheduled date, or by its due date unless it has been scheduled
+  /// after [to] (moved on to a later day, so it no longer slipped). The weekly
+  /// review's "what slipped" (with [from] the
   /// week's Monday) and its carry-over candidates (without it, so overdue
   /// tasks from earlier weeks are offered too). Most urgent date first.
   Future<List<TaskRow>> listOpenWithDateIn({
@@ -206,7 +208,11 @@ final class TaskRepository {
                     : c.isBiggerOrEqual(Variable<String>(lo)));
             return _visible(t) &
                 _open(t) &
-                (within(t.dueDate) | within(t.scheduledDate));
+                (within(t.scheduledDate) |
+                    (within(t.dueDate) &
+                        (t.scheduledDate.isNull() |
+                            t.scheduledDate
+                                .isSmallerOrEqual(Variable<String>(hi)))));
           })
           ..orderBy([
             // The earlier of the two dates (a missing one sorts last).

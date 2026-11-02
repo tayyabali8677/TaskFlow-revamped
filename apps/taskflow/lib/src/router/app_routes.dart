@@ -14,6 +14,8 @@
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
+/// | `/ritual?kind`      | [RitualRoute]        | Today        |
+/// | `/weekly-review?week` | [WeeklyReviewRoute] | Today       |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
@@ -48,6 +50,8 @@ const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
 const String habitsPath = '/habits';
 const String routinePath = '/routine';
+const String ritualPath = '/ritual';
+const String weeklyReviewPath = '/weekly-review';
 const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
@@ -147,6 +151,62 @@ final class RoutineRoute extends AppRoute {
 
   @override
   String get location => routinePath;
+}
+
+/// Which of the three flows a ritual screen shows.
+enum RitualKind {
+  morning,
+  evening,
+  weekly;
+
+  static RitualKind? tryParse(String name) {
+    for (final k in values) {
+      if (k.name == name) return k;
+    }
+    return null;
+  }
+}
+
+/// The daily rituals (S-05): a hub for the morning, evening and weekly flows.
+final class RitualRoute extends AppRoute {
+  const RitualRoute({this.kind});
+
+  /// Reads the query of [state]. An unknown `kind` is ignored, never an error.
+  factory RitualRoute.fromState(GoRouterState state) {
+    final raw = state.uri.queryParameters['kind'];
+    return RitualRoute(kind: raw == null ? null : RitualKind.tryParse(raw));
+  }
+
+  /// The flow to open on; null keeps the one last used.
+  final RitualKind? kind;
+
+  @override
+  String get location => Uri(
+        path: ritualPath,
+        queryParameters: kind == null ? null : {'kind': kind!.name},
+      ).toString();
+}
+
+/// The weekly review (S-31), optionally on a week (any day of it; the screen
+/// uses that week's Monday). A bare route opens the current week.
+final class WeeklyReviewRoute extends AppRoute {
+  const WeeklyReviewRoute({this.week});
+
+  /// Reads the query of [state]. A malformed `week` is ignored.
+  factory WeeklyReviewRoute.fromState(GoRouterState state) {
+    final raw = state.uri.queryParameters['week'];
+    return WeeklyReviewRoute(
+      week: raw == null ? null : LocalDate.tryParse(raw),
+    );
+  }
+
+  final LocalDate? week;
+
+  @override
+  String get location => Uri(
+        path: weeklyReviewPath,
+        queryParameters: week == null ? null : {'week': week.toString()},
+      ).toString();
 }
 
 /// One habit's history and statistics (S-37), with its challenges (S-38).

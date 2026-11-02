@@ -1,4 +1,5 @@
-/// Repositories of the habits and routine features (P4).
+/// Repositories of the habits, routine, wellness, goals and ritual features
+/// (P4).
 ///
 /// Kept apart from `providers.dart` so parallel lanes do not both edit that
 /// file. Like it, this is a place that may read the database provider: widgets
@@ -28,5 +29,51 @@ final routineRepositoryProvider = Provider<RoutineRepository>(
     _db(ref),
     _sync(ref),
     ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Mood, one reading a day (the weekly review's mood average).
+final moodRepositoryProvider = Provider<MoodRepository>(
+  (ref) => MoodRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Sleep, one night a day (the weekly review's sleep average).
+final sleepRepositoryProvider = Provider<SleepRepository>(
+  (ref) => SleepRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Goals with their key results (the weekly review's goals section).
+final goalRepositoryProvider = Provider<GoalRepository>(
+  (ref) => GoalRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// The morning and evening rituals.
+final ritualRepositoryProvider = Provider<RitualRepository>(
+  (ref) => RitualRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// The weekly reviews (also the weekly ritual: one flow, decision D-9).
+final weeklyReviewRepositoryProvider = Provider<WeeklyReviewRepository>(
+  (ref) => WeeklyReviewRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+    ref.watch(taskRepositoryProvider),
   ),
 );

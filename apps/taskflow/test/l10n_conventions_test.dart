@@ -73,6 +73,8 @@ const _prefixes = <String>{
   'habitd', // Habit detail S-37 (P4-T05)
   'chal', // Habit challenges S-38 (P4-T05)
   'routine', // Daily routine S-39 and the Today widget (P4-T07)
+  'review', // Weekly review S-31 (P4-T16)
+  'ritual', // Daily ritual wizard S-05 (P4-T15)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
