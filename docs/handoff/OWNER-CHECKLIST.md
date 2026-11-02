@@ -426,6 +426,12 @@ Devices: **A** and **B** are the two Windows PCs, **C** is the phone. Same build
 - Discovery uses a network broadcast; on Android it may not receive beacons. The typed address always works.
 - The pairing code is stored on each device in the app's private database (not in backups, not synced). Anyone who can read that database or the code can read the synced data.
 
+## Scope today: P0 to P4 only
+
+Everything up to and including P4 (habits, wellness, goals, rituals) is built. Check P0 to P4 with sections A to O. P4 has no device-only steps beyond a normal pass through each screen on Windows and Android: log a habit, a mood, a sleep night, water and steps, set a goal with key results, add a milestone to a project, run the morning ritual and a weekly review, and confirm each survives closing and reopening the app.
+
+P5 (notes) and later are **not started**. The section below about the notes data layer is for when P5 starts; skip it today.
+
 ## P5 notes data layer on devices (schema v7)
 
 Nothing here can run headless. The screens and the editor are not built yet, so these are the checks the data layer needs on real builds; the editor checks are in `docs/handoff/P5-T01-editor-decision.md`.

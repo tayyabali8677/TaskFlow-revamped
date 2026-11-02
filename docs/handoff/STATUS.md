@@ -1,27 +1,29 @@
 # Status
 
-Updated 2026-11-02 (the owner was away; work ran unattended). P1 and P2 built, P3 about half built, P4 to P6 started (domain logic done). Update it at the end of every working session.
+Updated 2026-11-02. The owner was away and asked for everything up to P4 to be finished today. P0 to P4 are built, audited and gated on `main`. P5 and later start when the owner says so. Update this file at the end of every working session.
 
 ## Where we are
 
-- **P0 (scaffold and import): built and tested.** Needs the owner's checks on real devices and a real export (below).
-- **P1 (daily driver): built.** On main and gated: schema v3, all repositories, smart views, the reminder planner and reconciler, the whole design system, the app plumbing, and these screens and services:
-  - Tasks list with smart views, filters, grouping, sorting and bulk actions, with undo that skips rows that changed
-  - Task form and quick capture, saved in one transaction
-  - Task detail (drawer on wide windows, page on narrow) and Inbox triage with keyboard and swipe
-  - Projects, project detail, areas, tags, tag merge, with safe delete-undo
-  - Recurrence: rule form, rule list (reached from a link beside the Tasks title), occurrences in Today and Tasks with skip, move and put back
-  - Reminder scheduling and reconciling behind a notification abstraction (Windows toast, Android alarms; the fake scheduler in tests)
-  - P1-T25 hardening: every P1 screen is tested at 360 px wide and 2x text scale on both platform kinds (plus dark theme and empty data), has no unnamed interactive control in its semantics tree, tabs in reading order, and shows a retry (never the exception text) when a load fails.
-- **Reminders and search:** a Reminders screen (Settings, Reminders: list, change, cancel, test notification) and Notification settings (permission, quiet hours, default time, per-platform advice) are built. The command palette (Ctrl+K, Android search route) searches tasks, projects, areas, tags and commands. Not verified on a real device: opening Android system pages, notifications with the app closed.
-- **P2 (sync): built, gated, not proven on real devices.** On main: the merge engine (field-level, property-tested), a simulator that checks convergence and zero loss over thousands of seeded runs (also on real SQLite databases), schema v4 capture triggers (audited, 4 bugs fixed), transports (shared folder, same Wi-Fi over HTTP, LAN discovery), AES-GCM encryption with a pairing code, garbage collection of deleted rows, and a Sync settings screen (`/settings/sync`: set up, pair, status, diagnostics). The real-device proof (3 devices, 7 days) is the owner's: `docs/runbooks/p2-sync-proof.md` and the checklist, sections G to I. Needs the owner's OK: task-number prefix change, deterministic task-tag ids, wider sync scope (see DECISIONS.md).
-- **P3 (time): about half.** On main: time logic and natural-language parser (tf_domain), time components (tf_ui), schema v5 (focus sessions, energy zones, scheduling) with repositories and sync, Calendar week and month, Daily plan, Energy zones. Left: board and table views, capture with parse chips (in progress), focus timer and hub, Android foreground service, floating widget, hardening.
-- **P4 to P6:** domain logic on main (habit statistics, notes logic, money and ledger extension, finance calculators; the money code was audited, seven bugs fixed). Data layers for P4 (schema v6) and P5 notes, reading list and templates (schema v7: `docs/handoff/P5-progress.md`, editor decision `docs/handoff/P5-T01-editor-decision.md`) are built and synced in the real-SQLite simulation. P5 screens and the editor widget are not started.
-- **P3 (time): built, hardened, not proven on devices.** Time logic and parser (tf_domain), time components (tf_ui), schema v5 with repositories and sync, Calendar week and month, Daily plan, Energy zones, Tasks board and table, quick capture with parse chips, the focus timer (controller, hub, history, floating bar, phase-end alert) and, new, the Android foreground service for a running session (`flutter_local_notifications`' service, type `specialUse`, Pause/Resume/End buttons; only the Dart side and the manifest are tested, the native side never ran). P3-T18 added 129 hardening tests under `apps/taskflow/test/hardening/p3_*` (360 px, 2x text, both platforms, light and dark, unnamed controls, Tab order, retry states) and fixed six bugs they found (calendar week overflow on phones, table tags cell overflow, a Tab trap on the empty toast region, board, week-grid and energy-zones Tab order); see `P3-progress.md`. Left for the owner: `OWNER-CHECKLIST.md` sections J to O, then the 14-day use criterion. Known: the desktop top bar's New button is the last Tab stop of each page.
-- **P4 to P6:** domain logic on main (habit statistics, notes logic, money and ledger extension, finance calculators; the money code was audited, seven bugs fixed). Data layer for P4 in progress. Screens not started.
-- **P7, P9:** planned, not started. P8 is dropped (old app has no data).
+| Phase | State |
+|---|---|
+| P0 Scaffold | Done. Needs owner checks on real devices. |
+| P1 Daily driver | Done, hardened (360 px, 2x text, semantics, retry states). |
+| P2 Sync | Built and gated. **Not proven on real devices.** Needs the owner's 3-device run and OK on 3 decisions (below). |
+| P3 Time | Done, hardened. Android foreground service has **never run on a device**. |
+| P4 Habits, wellness, goals, rituals | Done and audited (5 bugs fixed). |
+| P5 Notes | **Not started, owner will start later.** The data layer (schema v7) is already on main from an earlier lane. Screens and editor are not built. A half-finished P5 screens branch exists unmerged (`worktree-agent-a1ea78dfdfbe7de77`). |
+| P6 Money | **Not started, owner will start later.** Money logic in tf_domain is built and was audited (7 bugs fixed). Data layer and screens are not built. A half-finished data branch exists unmerged (`worktree-agent-a95e47d4137aed4c7`). |
+| P7 Extended, P9 Ship-ready | Not started. |
+| P8 Old app retirement | Dropped. The old app has no real data. |
 
-Automated test counts at the last full gate (before wave two and T25; rerun `tool/gate.sh` for current numbers): tf_domain 382, tf_data 490, tf_import 319, tf_ui 821, apps/taskflow 727. T25 added 73 widget tests under `apps/taskflow/test/hardening/`, run singly, not yet through the full gate.
+### What each finished phase contains
+
+- **P1:** Tasks list (smart views, filters, grouping, sorting, bulk actions, guarded undo), task form and quick capture, task detail, Inbox triage, Projects, Areas, Tags, recurrence (rule form, rule list, occurrences in lists), reminders (list, notification settings, quiet hours, test notification), command palette and search (Ctrl+K, Android search route).
+- **P2:** field-level merge engine with a simulator that checks convergence and zero loss (also on real SQLite), capture triggers, transports (shared folder, same Wi-Fi over HTTP, LAN discovery), AES-GCM with a pairing code, garbage collection, Sync settings screen (`/settings/sync`).
+- **P3:** time logic and natural-language parser, Calendar week and month, Daily plan, Energy zones, Tasks board and table, quick capture with parse chips, focus timer (hub, history, floating bar, phase-end alert), Android foreground service for a running session.
+- **P4:** Habits (list, detail, challenges, skip, backfill), Routine (and a Today card), Wellness hub (mood, sleep, gratitude, water, steps, weekly report), Goals with key results, Milestones, Daily ritual wizard, Weekly review.
+
+Automated tests at the last full gate (Karachi time zone): tf_domain 2101, tf_sync 377, tf_data 1185, tf_import 319, tf_ui 996, apps/taskflow 2085. Run `tool/gate.sh` for current numbers.
 
 ## What works today (headless-verified)
 
