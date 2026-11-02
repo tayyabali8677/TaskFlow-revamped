@@ -135,6 +135,19 @@ ReminderRepository reminderRepository(Ref ref) => ReminderRepository(
       ref.watch(tombstoneServiceProvider),
     );
 
+/// The task form's atomic save (task, subtasks, tags, reminders in one
+/// transaction).
+@Riverpod(keepAlive: true)
+TaskSaveCoordinator taskSaveCoordinator(Ref ref) => TaskSaveCoordinator(
+      _db(ref),
+      ref.watch(taskRepositoryProvider),
+      ref.watch(subtaskRepositoryProvider),
+      ref.watch(taskTagRepositoryProvider),
+      ref.watch(reminderRepositoryProvider),
+      tags: ref.watch(tagRepositoryProvider),
+      projects: ref.watch(projectRepositoryProvider),
+    );
+
 /// OS registrations of reminders. Local-only: no stamping, no tombstones, and
 /// excluded from backups (the reconciler rebuilds it from `reminders`).
 @Riverpod(keepAlive: true)

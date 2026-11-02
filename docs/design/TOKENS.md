@@ -511,6 +511,8 @@ Arrows are used deliberately: direction survives greyscale, low vision and colou
 | Attach | `attach_file` |
 | Comment | `chat_bubble` |
 | Reorder handle | `drag_indicator` |
+| Move up | `arrow_upward` (`TfIcons.moveUp`) |
+| Move down | `arrow_downward` (`TfIcons.moveDown`) |
 | Close | `close` |
 | Back | `arrow_back` |
 | Expand | `expand_more` |

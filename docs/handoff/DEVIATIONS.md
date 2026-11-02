@@ -340,3 +340,20 @@ the list afterwards. The restore itself uses bytes already read into memory.
 
 - TOKENS.md 18.5 gained an additive "Organisation screens" table for the nine new `TfIcons` entries (arrowUp, arrowDown, back, expandMore, pause, restore, merge, folderMove, filter). No name collisions; `pause` shares `pause_circle` with the On hold status deliberately.
 - Reorder has no drag gesture; the keyboard and tap alternative is the Move up/down buttons (menu items on phones), covered by a Tab+Enter test.
+## P1-T11/T12 deviations
+
+- Inline-created projects and tags (picker "Create") are written at once, outside the form's save transaction, so they remain if the form is cancelled. The picker API needs the entity immediately.
+- Advanced fields are expanded by default from 600px up (the plan said collapsed below 600), and auto-expand when they hold values or errors.
+- Subtask reorder is up/down buttons (the tap alternative), no drag handle yet.
+- An unparseable estimate text shows the field's own message but does not block Save (the duration field reports no value for it).
+- Duplicate acts on the saved task (disabled while the form is dirty). Delete has the destructive confirm with counts but no Undo (no restore API exists in tf_data).
+- Quick capture opens via `tfPushOverlay` (non-modal queue) so its unsaved-changes guard can open on top of it. Sticky project/priority is in memory for the session, not persisted.
+- Added `material_symbols_icons` to the app's pubspec (same version as tf_ui) for icon buttons.
+
+## P1-T11/T12 audit changes (2026-11-01)
+
+- Resolved: inline-created projects and tags are no longer written outside the save (see DECISIONS). The earlier deviation above no longer holds.
+- `material_symbols_icons` removed from the app (it was pinned exactly, same as tf_ui, but TfIcons now covers the form's needs: `TfIcons.close`, `moveUp`, `moveDown` added to tf_ui).
+- tf_ui text fields gained optional `inputFormatters`, `contentDirection` (layout follows the first strong character, for Urdu and Arabic) and `foldPastedLineBreaks`.
+- Known limit: a paste from the soft keyboard or the context menu goes through Flutter's single-line filter, which drops line breaks before any formatter sees them ("milk" + "eggs" becomes "milkeggs"). Ctrl/Cmd+V is handled (breaks become one space), and the coordinator folds breaks in saved titles. A full fix needs a custom editable in tf_ui.
+- Reminder edits elsewhere count towards the conflict check; the reminder rows carry no hlc, so the check compares their content.

@@ -364,6 +364,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksDetailTitle => 'Task';
 
   @override
+  String get projectsDetailTitle => 'Project';
+
+  @override
   String get recurrenceTitle => 'Recurring tasks';
 
   @override
@@ -1038,6 +1041,549 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tableTransfers => 'Transfers';
+
+  @override
+  String get taskFormTitleNew => 'New task';
+
+  @override
+  String get taskFormTitleEdit => 'Edit task';
+
+  @override
+  String get taskFormGoneTitle => 'This task is no longer here';
+
+  @override
+  String get taskFormGoneBody =>
+      'It may have been deleted. Nothing was changed.';
+
+  @override
+  String get taskFormFieldTitle => 'Title';
+
+  @override
+  String get taskFormFieldNotes => 'Notes';
+
+  @override
+  String get taskFormFieldProject => 'Project';
+
+  @override
+  String get taskFormFieldTags => 'Tags';
+
+  @override
+  String get taskFormFieldStatus => 'Status';
+
+  @override
+  String get taskFormFieldPriority => 'Priority';
+
+  @override
+  String get taskFormFieldDueDate => 'Due date';
+
+  @override
+  String get taskFormFieldDueTime => 'Due time';
+
+  @override
+  String get taskFormFieldStartDate => 'Start date';
+
+  @override
+  String get taskFormFieldEstimate => 'Estimate';
+
+  @override
+  String get taskFormFieldReminders => 'Reminders';
+
+  @override
+  String get taskFormFieldRepeat => 'Repeat';
+
+  @override
+  String get taskFormFieldSubtasks => 'Subtasks';
+
+  @override
+  String get taskFormRequired => 'Required';
+
+  @override
+  String get taskFormTitleHint => 'What needs doing?';
+
+  @override
+  String get taskFormNotesHint => 'Add notes';
+
+  @override
+  String get taskFormProjectHint => 'No project';
+
+  @override
+  String get taskFormTagsHint => 'Add tags';
+
+  @override
+  String get taskFormDateHint => 'No date';
+
+  @override
+  String get taskFormTimeHint => 'No time';
+
+  @override
+  String get taskFormEstimateHint => 'For example 1h 30m';
+
+  @override
+  String get taskFormStatusNotStarted => 'Not started';
+
+  @override
+  String get taskFormStatusInProgress => 'In progress';
+
+  @override
+  String get taskFormStatusPending => 'Pending';
+
+  @override
+  String get taskFormStatusOnHold => 'On hold';
+
+  @override
+  String get taskFormStatusCompleted => 'Completed';
+
+  @override
+  String get taskFormStatusCancelled => 'Cancelled';
+
+  @override
+  String get taskFormErrTitleBlank => 'Give the task a title.';
+
+  @override
+  String taskFormErrTitleTooLong(int max) {
+    return 'Titles can be up to $max characters.';
+  }
+
+  @override
+  String get taskFormErrDueBeforeStart =>
+      'The due date is before the start date.';
+
+  @override
+  String get taskFormErrEstimateTooLong => 'An estimate can be up to 7 days.';
+
+  @override
+  String get taskFormErrEstimateInvalid =>
+      'Enter a time such as 45m or 1h 30m.';
+
+  @override
+  String taskFormErrSubtaskTooLong(int max) {
+    return 'Subtask titles can be up to $max characters.';
+  }
+
+  @override
+  String get taskFormErrReminderNeedsDue => 'Set a due date for this reminder.';
+
+  @override
+  String get taskFormErrReminderIncomplete => 'Choose a date and a time.';
+
+  @override
+  String get taskFormDueTimeNeedsDate => 'Set a due date first.';
+
+  @override
+  String get taskFormSave => 'Save';
+
+  @override
+  String get taskFormSaveAndAdd => 'Save and add another';
+
+  @override
+  String get taskFormCancel => 'Cancel';
+
+  @override
+  String get taskFormSaveDisabledTitle => 'Add a title to save.';
+
+  @override
+  String get taskFormSaveDisabledFix => 'Fix the highlighted fields to save.';
+
+  @override
+  String get taskFormSaveDisabledNoChange => 'There are no changes to save.';
+
+  @override
+  String get taskFormToastCreated => 'Task added.';
+
+  @override
+  String get taskFormToastUpdated => 'Task updated.';
+
+  @override
+  String get taskFormToastDuplicated => 'Task duplicated.';
+
+  @override
+  String get taskFormToastDeleted => 'Task deleted.';
+
+  @override
+  String get taskFormSaveFailed =>
+      'The task could not be saved. Your edits are still here.';
+
+  @override
+  String get taskFormProjectGone =>
+      'That project no longer exists. Choose another; your edits are still here.';
+
+  @override
+  String get taskFormTagGone =>
+      'A tag you picked no longer exists. Choose again; your edits are still here.';
+
+  @override
+  String get taskFormTaskDeleted =>
+      'This task was deleted elsewhere, so it could not be saved.';
+
+  @override
+  String get taskFormDelete => 'Delete task';
+
+  @override
+  String get taskFormDeleteTitle => 'Delete this task?';
+
+  @override
+  String taskFormDeleteMessage(String title) {
+    return 'This deletes “$title” and what belongs to it.';
+  }
+
+  @override
+  String get taskFormDeleteTask => 'Task';
+
+  @override
+  String get taskFormDeleteSubtasks => 'Subtasks';
+
+  @override
+  String get taskFormDeleteTags => 'Tag links';
+
+  @override
+  String get taskFormDeleteReminders => 'Reminders';
+
+  @override
+  String get taskFormDeleteRules => 'Repeat rules';
+
+  @override
+  String get taskFormDeleteOther => 'Other items';
+
+  @override
+  String get taskFormDeleteConfirm => 'Delete';
+
+  @override
+  String get taskFormDeleteFailed => 'The task could not be deleted.';
+
+  @override
+  String get taskFormDuplicate => 'Duplicate';
+
+  @override
+  String get taskFormDuplicateDisabled => 'Save your changes first.';
+
+  @override
+  String get taskFormDuplicateFailed => 'The task could not be duplicated.';
+
+  @override
+  String get taskFormSubtaskHint => 'Add a subtask';
+
+  @override
+  String get taskFormSubtaskAdd => 'Add';
+
+  @override
+  String get taskFormSubtaskTitle => 'Subtask title';
+
+  @override
+  String get taskFormSubtaskDone => 'Done';
+
+  @override
+  String get taskFormSubtaskRemove => 'Remove subtask';
+
+  @override
+  String get taskFormSubtaskUp => 'Move subtask up';
+
+  @override
+  String get taskFormSubtaskDown => 'Move subtask down';
+
+  @override
+  String get taskFormReminderAdd => 'Add reminder';
+
+  @override
+  String get taskFormReminderRemove => 'Remove reminder';
+
+  @override
+  String get taskFormReminderAtDue => 'At due time';
+
+  @override
+  String get taskFormReminderBeforeDue => 'Before due';
+
+  @override
+  String get taskFormReminderAbsolute => 'At a set time';
+
+  @override
+  String get taskFormReminderMode => 'Reminder type';
+
+  @override
+  String get taskFormReminderOffset => 'How long before';
+
+  @override
+  String get taskFormReminderDate => 'Reminder date';
+
+  @override
+  String get taskFormReminderTime => 'Reminder time';
+
+  @override
+  String taskFormOffsetMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes before',
+      one: '$count minute before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskFormOffsetHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours before',
+      one: '$count hour before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskFormOffsetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days before',
+      one: '$count day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskFormRepeatNone => 'Does not repeat';
+
+  @override
+  String get taskFormRepeatPaused => 'Paused';
+
+  @override
+  String get taskFormRepeatEdit => 'Edit repeat';
+
+  @override
+  String get taskFormRepeatDisabledNew =>
+      'Save the task first, then set how it repeats.';
+
+  @override
+  String get taskFormRepeatDisabledLater =>
+      'Editing repeats from here arrives with the recurring tasks update.';
+
+  @override
+  String get taskFormSomeday => 'Someday';
+
+  @override
+  String get taskFormPinned => 'Pinned';
+
+  @override
+  String get taskFormMoreShow => 'More options';
+
+  @override
+  String get taskFormMoreHide => 'Fewer options';
+
+  @override
+  String get taskFormProjectSearch => 'Search projects';
+
+  @override
+  String get taskFormProjectNoResults => 'No projects match.';
+
+  @override
+  String get taskFormProjectEmpty =>
+      'No projects yet. Type a name to create one.';
+
+  @override
+  String get taskFormProjectPicker => 'Choose a project';
+
+  @override
+  String get taskFormProjectLoading => 'Loading projects';
+
+  @override
+  String get taskFormProjectNone => 'No project';
+
+  @override
+  String taskFormProjectCreate(String name) {
+    return 'Create project “$name”';
+  }
+
+  @override
+  String get taskFormProjectCreateFailed => 'The project could not be created.';
+
+  @override
+  String taskFormProjectExists(String name) {
+    return 'A project called “$name” already exists.';
+  }
+
+  @override
+  String get taskFormTagSearch => 'Search tags';
+
+  @override
+  String get taskFormTagNoResults => 'No tags match.';
+
+  @override
+  String get taskFormTagEmpty => 'No tags yet. Type a name to create one.';
+
+  @override
+  String get taskFormTagPicker => 'Choose tags';
+
+  @override
+  String get taskFormTagLoading => 'Loading tags';
+
+  @override
+  String taskFormTagCreate(String name) {
+    return 'Create tag “$name”';
+  }
+
+  @override
+  String get taskFormTagCreateFailed => 'The tag could not be created.';
+
+  @override
+  String taskFormTagExists(String name) {
+    return 'A tag called “$name” already exists.';
+  }
+
+  @override
+  String get taskFormPickerClose => 'Close';
+
+  @override
+  String get taskFormPickerDone => 'Done';
+
+  @override
+  String taskFormMonthTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String taskFormDayName(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat.yMMMMEEEEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String taskFormDateValue(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get taskFormDatePrev => 'Previous month';
+
+  @override
+  String get taskFormDateNext => 'Next month';
+
+  @override
+  String get taskFormDateToday => 'Today';
+
+  @override
+  String get taskFormDateTomorrow => 'Tomorrow';
+
+  @override
+  String get taskFormDateNextWeek => 'Next week';
+
+  @override
+  String get taskFormDateWeekend => 'This weekend';
+
+  @override
+  String get taskFormDateClear => 'No date';
+
+  @override
+  String get taskFormDateHasTasks => 'has tasks';
+
+  @override
+  String get taskFormDateTodayMarker => 'today';
+
+  @override
+  String get taskFormDatePicker => 'Choose a date';
+
+  @override
+  String get taskFormTimeEntry => 'Time';
+
+  @override
+  String get taskFormTimeEntryHint => 'Type a time, for example 9:30';
+
+  @override
+  String get taskFormTimeInvalid => 'That is not a time.';
+
+  @override
+  String get taskFormTimeClear => 'No time';
+
+  @override
+  String get taskFormTimePicker => 'Choose a time';
+
+  @override
+  String get taskFormConflictTitle => 'This task was changed elsewhere';
+
+  @override
+  String get taskFormConflictBody =>
+      'It changed after you opened it. Reload to see the latest version and drop your edits, or save yours over it.';
+
+  @override
+  String get taskFormConflictReload => 'Reload';
+
+  @override
+  String get taskFormConflictOverwrite => 'Save mine anyway';
+
+  @override
+  String get taskFormSomedayNote =>
+      'Someday tasks stay out of Today and Upcoming, even with a date.';
+
+  @override
+  String get captureTitle => 'Quick capture';
+
+  @override
+  String get captureInputLabel => 'Task title';
+
+  @override
+  String get captureInputHint => 'What needs doing?';
+
+  @override
+  String get captureAdd => 'Add task';
+
+  @override
+  String get captureClose => 'Close';
+
+  @override
+  String get captureMore => 'More options';
+
+  @override
+  String get captureKeys =>
+      'Enter adds and keeps this open. Ctrl+Enter adds and closes. Esc closes.';
+
+  @override
+  String get captureDueToday => 'Today';
+
+  @override
+  String get captureDueTomorrow => 'Tomorrow';
+
+  @override
+  String get captureDuePick => 'Pick a date';
+
+  @override
+  String get captureProject => 'Project';
+
+  @override
+  String get capturePriority => 'Priority';
+
+  @override
+  String get captureTags => 'Tags';
+
+  @override
+  String get captureDestinationInbox => 'Goes to your Inbox';
+
+  @override
+  String captureDestinationProject(String name) {
+    return 'Goes to $name';
+  }
+
+  @override
+  String get captureBlank => 'Type a title to add the task.';
+
+  @override
+  String captureAdded(String title) {
+    return 'Added “$title”.';
+  }
+
+  @override
+  String get captureFailed =>
+      'The task could not be added. What you typed is still here.';
+
+  @override
+  String get captureSticky => 'Remember project and priority';
 
   @override
   String get projectsTitle => 'Projects';

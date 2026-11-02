@@ -213,20 +213,16 @@ void main() {
       expect(rect.center.dx, greaterThan(411 / 2));
     });
 
-    testWidgets('opens the capture placeholder and Close dismisses it', (
+    testWidgets('opens quick capture and Close dismisses it', (
       tester,
     ) async {
       await _pump(tester);
       await tester.tap(find.byKey(const ValueKey('shell-fab')));
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsOneWidget);
-      expect(
-        find.text('Quick capture arrives in a later phase.'),
-        findsOneWidget,
-      );
+      expect(find.text('Quick capture'), findsOneWidget);
       await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsNothing);
+      expect(find.text('Quick capture'), findsNothing);
     });
 
     testWidgets('has an accessible name', (tester) async {
@@ -294,7 +290,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsNothing);
+      expect(find.text('Quick capture'), findsNothing);
       expect(router.state.uri.path, '/tasks');
     });
   });
@@ -324,7 +320,7 @@ void main() {
               await tester.tap(find.byKey(const ValueKey('shell-fab')));
               await tester.pumpAndSettle();
               expect(tester.takeException(), isNull);
-              expect(find.text('Quick add'), findsOneWidget);
+              expect(find.text('Quick capture'), findsOneWidget);
             },
           );
         }

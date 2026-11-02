@@ -77,7 +77,7 @@ void main() {
         (tester) async {
       await _app(tester, platform: TfPlatformKind.android);
       await _chord(tester, LogicalKeyboardKey.keyN);
-      expect(find.text('Quick add'), findsOneWidget);
+      expect(find.text('Quick capture'), findsOneWidget);
     });
 
     testWidgets('Cmd+K works too', (tester) async {
@@ -95,7 +95,7 @@ void main() {
       await _app(tester);
       await _chord(tester, LogicalKeyboardKey.keyK);
       await _chord(tester, LogicalKeyboardKey.keyN);
-      expect(find.text('Quick add'), findsNothing);
+      expect(find.text('Quick capture'), findsNothing);
       expect(find.text('Search and commands'), findsOneWidget);
     });
 

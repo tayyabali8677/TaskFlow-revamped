@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../foundation/text_input.dart';
 
@@ -26,6 +27,9 @@ final class TfTextField extends StatelessWidget {
     this.textInputAction,
     this.obscureText = false,
     this.autofocus = false,
+    this.inputFormatters,
+    this.contentDirection = false,
+    this.foldPastedLineBreaks = false,
     super.key,
   });
 
@@ -58,6 +62,15 @@ final class TfTextField extends StatelessWidget {
   final bool obscureText;
   final bool autofocus;
 
+  /// Run before the field's own single-line filter.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Lay the text out in the direction of its first strong character.
+  final bool contentDirection;
+
+  /// Keyboard paste folds line breaks into spaces; see `TfTextInput`.
+  final bool foldPastedLineBreaks;
+
   @override
   Widget build(BuildContext context) => TfTextInput(
         controller: controller,
@@ -76,5 +89,8 @@ final class TfTextField extends StatelessWidget {
         textInputAction: textInputAction,
         obscureText: obscureText,
         autofocus: autofocus,
+        inputFormatters: inputFormatters,
+        contentDirection: contentDirection,
+        foldPastedLineBreaks: foldPastedLineBreaks,
       );
 }
