@@ -341,8 +341,8 @@ void main() {
       skip: skip != null,
       (t) => shot(t, 'android-occurrence-menu', '/tasks', android: true,
               after: (t) async {
-            await t.tap(
-                find.bySemanticsLabel('Actions for Team standup').first);
+            await t
+                .tap(find.bySemanticsLabel('Actions for Team standup').first);
             await _settle(t);
           }));
   testWidgets(
