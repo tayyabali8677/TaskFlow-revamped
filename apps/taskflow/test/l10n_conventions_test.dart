@@ -63,6 +63,7 @@ const _prefixes = <String>{
   'palette', // command palette and search (P1-T22)
   'sync', // Settings > Sync, pairing and diagnostics (P2-T16)
   'cal', // Calendar week and month (P3-T05, T06)
+  'energy', // Energy zones editor (P3-T08)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

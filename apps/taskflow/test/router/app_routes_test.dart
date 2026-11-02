@@ -68,6 +68,7 @@ void main() {
       expect(const ProjectsRoute().location, '/projects');
       expect(const TagsRoute().location, '/tags');
       expect(const RecurrenceRoute().location, '/recurrence');
+      expect(const EnergyZonesRoute().location, '/plan/energy');
       expect(const AreasRoute().location, '/areas');
     });
 

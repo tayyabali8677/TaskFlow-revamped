@@ -5572,4 +5572,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String calDetailMoveTo(String title) {
     return 'Move $title to another day';
   }
+
+  @override
+  String get energyTitle => 'Energy zones';
+
+  @override
+  String get energyBack => 'Back';
+
+  @override
+  String get energyIntro =>
+      'Mark the stretches of your day where your energy is high, good or low. The daily plan shows them behind your schedule.';
+
+  @override
+  String get energyLevelPeak => 'Peak energy';
+
+  @override
+  String get energyLevelGood => 'Good energy';
+
+  @override
+  String get energyLevelLow => 'Low energy';
+
+  @override
+  String get energyShortPeak => 'Peak';
+
+  @override
+  String get energyShortGood => 'Good';
+
+  @override
+  String get energyShortLow => 'Low';
+
+  @override
+  String energyZoneSemantics(String level, String range) {
+    return '$level, $range';
+  }
+
+  @override
+  String energyNow(String level, String range) {
+    return 'Now: $level, $range';
+  }
+
+  @override
+  String get energyNowNone => 'No zone covers this time of day.';
+
+  @override
+  String get energyTimelineLabel => 'Energy zones across 24 hours';
+
+  @override
+  String energyLevelField(String range) {
+    return 'Energy level, $range';
+  }
+
+  @override
+  String get energyStart => 'Starts';
+
+  @override
+  String get energyEnd => 'Ends';
+
+  @override
+  String energyFieldLabel(String field, String range) {
+    return '$field, $range';
+  }
+
+  @override
+  String energyRemove(String range) {
+    return 'Remove zone $range';
+  }
+
+  @override
+  String get energyAdd => 'Add zone';
+
+  @override
+  String get energyAddFull =>
+      'The whole day is covered. Shorten a zone to make room.';
+
+  @override
+  String get energyUseDefault => 'Use the default profile';
+
+  @override
+  String get energyEmptyTitle => 'No energy zones yet';
+
+  @override
+  String get energyEmptyBody =>
+      'Add the stretches of the day where you do your best work, or start from a sensible default: high in the morning, low in the afternoon, good in the evening.';
+
+  @override
+  String get energyProblemTitle => 'That change was not made';
+
+  @override
+  String energyOverlap(
+      String levelA, String rangeA, String levelB, String rangeB) {
+    return 'Zones cannot overlap: $levelA, $rangeA and $levelB, $rangeB. Nothing was changed.';
+  }
+
+  @override
+  String get energyInvalidRange => 'The end must come after the start.';
+
+  @override
+  String energyToastRemoved(String level, String range) {
+    return 'Removed $level, $range.';
+  }
+
+  @override
+  String get energyToastReset => 'Reset to the default profile.';
+
+  @override
+  String get energyLoadErrorTitle => 'Energy zones could not be loaded';
+
+  @override
+  String get energyLoadError => 'Your zones are safe. Try again in a moment.';
+
+  @override
+  String get energyRowTitle => 'Energy zones';
+
+  @override
+  String get energyRowBody =>
+      'When your energy is high or low, for planning the day';
+
+  @override
+  String get energySectionTitle => 'Planning';
 }

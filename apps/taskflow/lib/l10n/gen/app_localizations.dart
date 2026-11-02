@@ -8699,6 +8699,205 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move {title} to another day'**
   String calDetailMoveTo(String title);
+
+  /// No description provided for @energyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy zones'**
+  String get energyTitle;
+
+  /// No description provided for @energyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get energyBack;
+
+  /// No description provided for @energyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the stretches of your day where your energy is high, good or low. The daily plan shows them behind your schedule.'**
+  String get energyIntro;
+
+  /// No description provided for @energyLevelPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak energy'**
+  String get energyLevelPeak;
+
+  /// No description provided for @energyLevelGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good energy'**
+  String get energyLevelGood;
+
+  /// No description provided for @energyLevelLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low energy'**
+  String get energyLevelLow;
+
+  /// No description provided for @energyShortPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get energyShortPeak;
+
+  /// No description provided for @energyShortGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get energyShortGood;
+
+  /// No description provided for @energyShortLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get energyShortLow;
+
+  /// Spoken name of an energy zone, for example Peak energy, 6:00 AM to 12:00 PM.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}, {range}'**
+  String energyZoneSemantics(String level, String range);
+
+  /// No description provided for @energyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {level}, {range}'**
+  String energyNow(String level, String range);
+
+  /// No description provided for @energyNowNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No zone covers this time of day.'**
+  String get energyNowNone;
+
+  /// No description provided for @energyTimelineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy zones across 24 hours'**
+  String get energyTimelineLabel;
+
+  /// No description provided for @energyLevelField.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy level, {range}'**
+  String energyLevelField(String range);
+
+  /// No description provided for @energyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get energyStart;
+
+  /// No description provided for @energyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get energyEnd;
+
+  /// No description provided for @energyFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{field}, {range}'**
+  String energyFieldLabel(String field, String range);
+
+  /// No description provided for @energyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove zone {range}'**
+  String energyRemove(String range);
+
+  /// No description provided for @energyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add zone'**
+  String get energyAdd;
+
+  /// No description provided for @energyAddFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole day is covered. Shorten a zone to make room.'**
+  String get energyAddFull;
+
+  /// No description provided for @energyUseDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the default profile'**
+  String get energyUseDefault;
+
+  /// No description provided for @energyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No energy zones yet'**
+  String get energyEmptyTitle;
+
+  /// No description provided for @energyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the stretches of the day where you do your best work, or start from a sensible default: high in the morning, low in the afternoon, good in the evening.'**
+  String get energyEmptyBody;
+
+  /// No description provided for @energyProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That change was not made'**
+  String get energyProblemTitle;
+
+  /// No description provided for @energyOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Zones cannot overlap: {levelA}, {rangeA} and {levelB}, {rangeB}. Nothing was changed.'**
+  String energyOverlap(
+      String levelA, String rangeA, String levelB, String rangeB);
+
+  /// No description provided for @energyInvalidRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The end must come after the start.'**
+  String get energyInvalidRange;
+
+  /// No description provided for @energyToastRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {level}, {range}.'**
+  String energyToastRemoved(String level, String range);
+
+  /// No description provided for @energyToastReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to the default profile.'**
+  String get energyToastReset;
+
+  /// No description provided for @energyLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy zones could not be loaded'**
+  String get energyLoadErrorTitle;
+
+  /// No description provided for @energyLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your zones are safe. Try again in a moment.'**
+  String get energyLoadError;
+
+  /// No description provided for @energyRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy zones'**
+  String get energyRowTitle;
+
+  /// No description provided for @energyRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When your energy is high or low, for planning the day'**
+  String get energyRowBody;
+
+  /// No description provided for @energySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get energySectionTitle;
 }
 
 class _AppLocalizationsDelegate

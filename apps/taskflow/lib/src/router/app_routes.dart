@@ -13,6 +13,7 @@
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
+/// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
@@ -40,6 +41,7 @@ const String areasPath = '/areas';
 const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
 const String calendarPath = '/calendar';
+const String energyZonesPath = '/plan/energy';
 const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
@@ -218,6 +220,14 @@ final class CalendarRoute extends AppRoute {
       queryParameters: query.isEmpty ? null : query,
     ).toString();
   }
+}
+
+/// The energy zones editor (S-88), reached from the daily plan and Settings.
+final class EnergyZonesRoute extends AppRoute {
+  const EnergyZonesRoute();
+
+  @override
+  String get location => energyZonesPath;
 }
 
 /// The full results screen of the command palette (S-83): the Android search

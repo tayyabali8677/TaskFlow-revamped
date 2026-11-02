@@ -13,6 +13,7 @@ import '../features/focus/focus_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
+import '../features/plan/energy_zones_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
@@ -135,6 +136,13 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: recurrencePath,
             name: 'recurrence',
             builder: (context, state) => const RecurrenceScreen(),
+          ),
+        ],
+      TfDestination.calendar => [
+          GoRoute(
+            path: energyZonesPath,
+            name: 'energy-zones',
+            builder: (context, state) => const EnergyZonesScreen(),
           ),
         ],
       TfDestination.projects => [

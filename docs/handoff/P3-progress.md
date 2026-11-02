@@ -79,3 +79,12 @@ Files in `features/calendar/`: `calendar_model.dart` (pure: items, day packing t
 - Desktop at 900 px and up: the day panel beside the grid; narrower: under it, in one scroll.
 - **Deviation:** the month's "completion indicator" and "habit dots" of the spec are not built (no completion data in the month query; habits are P4). Density, count and overdue are.
 - **Deviation:** dragging a task straight out of a month cell is not built (cells show titles, not draggable chips); the source of a drag is the day panel. Every move also has the "Move to another day" button.
+
+## P3-T08 energy zones, minimal S-88 (done)
+
+`features/plan/energy_zones_screen.dart`, `energy_providers.dart` (seeds the default profile on first read, then streams), `energy_labels.dart` (level names, the grid's zone bands). Route `EnergyZonesRoute` (`/plan/energy`, inside the Calendar branch) and a Settings row under a "Planning" heading. ARB prefix `energy`.
+
+- A 24-hour bar (read-only) and a list of ranges: level (segmented), start and end (time fields), remove. Add zone puts a one-hour zone in the first free stretch (disabled with a reason when the day is full); "Use the default profile" writes the defaults. The current zone is named from the clock.
+- Overlap is prevented: an edit that would overlap, or end before it starts, writes nothing and shows a banner naming both zones. Remove has a guarded Undo (`restoreZone` with the delete's clock; declines when the hours were taken meanwhile); reset has a guarded Undo (declines when the profile changed since).
+- **Deviation:** no drag editing of the bar (the plan asks for it on desktop); the list is the editor on both platforms. The bar is a display. An end at 24:00 is shown as 12:00 AM and kept until another time is picked.
+- The back button goes to the Calendar until the daily plan lands (T07 switches it to the plan).
