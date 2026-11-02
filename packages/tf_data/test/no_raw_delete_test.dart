@@ -14,6 +14,9 @@ const _localOnlyStores = {
   'reminder_registration_store.dart',
   // The persisted focus timer (`focus_timer_state`, a local singleton).
   'focus_timer_state_store.dart',
+  // The derived search and backlink indexes over notes (`notes_fts`,
+  // `note_link_index`): rebuilt from the notes, never replicated.
+  'note_indexer.dart',
 };
 
 void main() {
