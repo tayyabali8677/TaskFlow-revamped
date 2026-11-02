@@ -63,7 +63,7 @@ void main() {
       expect(await f.isLive('tasks', task), isTrue);
     });
 
-    test('re-adding after removal makes a fresh live row, no duplicates',
+    test('re-adding after removal revives the pair row, no duplicates',
         () async {
       final a = (await tags.create(name: 'a')).id;
       await links.setTagsForTask(task, {a});
