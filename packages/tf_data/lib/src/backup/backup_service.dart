@@ -15,6 +15,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_sync/tf_sync.dart' show SyncEngine;
 
 import '../database.dart';
+import '../repository/note_indexer.dart';
 import '../sync/membership_ids.dart';
 import '../sync/sync_capture.dart';
 import 'backup_format.dart';
@@ -178,6 +179,25 @@ final Map<int, BackupTableMigration> backupMigrations = {
       'milestones',
       'ritual_logs',
       'weekly_reviews',
+    ]) {
+      tables.putIfAbsent(t, () => []);
+    }
+  },
+  // v6 -> v7 (P5): the nine synced P5 tables are empty; the two derived
+  // indexes (`note_link_index`, `notes_fts`) are never in a backup. No
+  // existing table gained a column. Keep in step with
+  // `TaskFlowDatabase._migrateV6ToV7`.
+  6: (tables) {
+    for (final t in const [
+      'note_folders',
+      'notes',
+      'note_versions',
+      'note_tags',
+      'note_task_links',
+      'reading_items',
+      'reading_item_tags',
+      'templates',
+      'template_items',
     ]) {
       tables.putIfAbsent(t, () => []);
     }
@@ -515,6 +535,10 @@ final class BackupService {
           "DELETE FROM sync_state WHERE key = '$gcRunningKey'",
         );
         await db.rebuildSyncCapture();
+
+        // The search and backlink indexes are derived and never in a backup:
+        // rebuild them from the notes just restored.
+        await NoteIndexer(db).rebuildAll();
 
         // Parses every table's newest HLC; a malformed one rolls the restore
         // back rather than seeding the clock from garbage.

@@ -12,9 +12,15 @@ import 'tables/converters.dart';
 import 'tables/sync_tables.dart';
 import 'tables/tables.dart';
 import 'tables/tables_p4.dart';
+import 'tables/tables_p5.dart';
 
 part 'database.g.dart';
 
+/// Schema v7: v6 plus the P5 tables (notes, note folders, note versions, note
+/// tags, note-task links, the reading list, templates and their items), all
+/// sync-enabled, plus the local-only `note_link_index` and the FTS5 search
+/// index `notes_fts` (derived from the note bodies; never synced or backed up).
+///
 /// Schema v6: v5 plus the P4 tables (habit challenges, routine, wellness,
 /// goals with key results and links, milestones, rituals, weekly reviews), four
 /// new `habits` columns, `tasks.milestone_id`, and sync enabled for `habits`,
@@ -76,13 +82,23 @@ part 'database.g.dart';
     Milestones,
     RitualLogs,
     WeeklyReviews,
+    NoteFolders,
+    Notes,
+    NoteVersions,
+    NoteTags,
+    NoteTaskLinks,
+    NoteLinkIndex,
+    ReadingItems,
+    ReadingItemTags,
+    Templates,
+    TemplateItems,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -91,6 +107,7 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           for (final statement in _indexStatements) {
             await customStatement(statement);
           }
+          await createNoteSearchIndex();
           await seedSyncApplyState();
         },
         onUpgrade: (m, from, to) async {
@@ -126,6 +143,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
             }
             if (from < 6 && to >= 6) {
               await _migrateV5ToV6(m);
+            }
+            if (from < 7 && to >= 7) {
+              await _migrateV6ToV7(m);
             }
           });
         },
@@ -380,6 +400,64 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     );
   }
 
+  /// v7. Append-only: never edit once released.
+  ///
+  /// 1. The ten P5 tables, all new, so `createTable` (today's definition) is
+  ///    correct here; a later change to one needs its own step with frozen DDL.
+  ///    Their generic and partial-unique indexes follow.
+  /// 2. The FTS5 search index `notes_fts` (raw SQL: Drift cannot declare a
+  ///    virtual table). It starts empty because no notes exist yet. If this
+  ///    SQLite build has no FTS5 the step goes on without it and search falls
+  ///    back to scanning (`NoteIndexer.ftsAvailable`).
+  ///
+  /// Nothing is backfilled: every table is new, so there are no rows to give a
+  /// field clock or an outbox entry, and no existing table gained a column.
+  /// The triggers for the new sync-enabled tables are installed by
+  /// `beforeOpen` after this returns, so none of the statements above is
+  /// captured. The whole step runs inside the one upgrade transaction.
+  Future<void> _migrateV6ToV7(Migrator m) async {
+    for (final table in <TableInfo<Table, dynamic>>[
+      noteFolders,
+      notes,
+      noteVersions,
+      noteTags,
+      noteTaskLinks,
+      noteLinkIndex,
+      readingItems,
+      readingItemTags,
+      templates,
+      templateItems,
+    ]) {
+      await m.createTable(table);
+    }
+    for (final statement in [
+      for (final t in _v7NewTables) ..._indexStatementsFor(t),
+      ..._v7IndexStatements,
+    ]) {
+      await customStatement(statement);
+    }
+    await createNoteSearchIndex();
+  }
+
+  /// Creates `notes_fts`, the derived FTS5 index over note titles and body
+  /// text, if this SQLite build has FTS5. Returns whether the index exists.
+  ///
+  /// Trigram tokenizer: a query matches any substring of three or more
+  /// characters, which serves prefix search for Latin text and, unlike the
+  /// word tokenizers, Chinese and Japanese text that has no spaces. Shorter
+  /// queries are answered by `LIKE` on the same table (`NoteSearchRepository`).
+  Future<bool> createNoteSearchIndex() async {
+    try {
+      await customStatement(_notesFtsDdl);
+      return true;
+    } on Object catch (e) {
+      // "no such module: fts5" and nothing else is tolerated: every other
+      // failure must abort the (atomic) migration.
+      if ('$e'.contains('no such module')) return false;
+      rethrow;
+    }
+  }
+
   Future<void> _rewriteMembershipIds() async {
     final rows = await customSelect(
       'SELECT id, task_id, tag_id, deleted_at, hlc FROM task_tags',
@@ -441,6 +519,7 @@ final List<String> _indexStatements = [
   ..._v3IndexStatements,
   ..._v5IndexStatements,
   ..._v6IndexStatements,
+  ..._v7IndexStatements,
   for (final edge in dependencyGraph)
     'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
         'ON ${edge.child} (${edge.childColumn})',
@@ -634,6 +713,62 @@ const List<String> _v6IndexStatements = [
   'CREATE INDEX IF NOT EXISTS idx_tasks_milestone_id '
       'ON tasks (milestone_id) WHERE deleted_at IS NULL '
       'AND milestone_id IS NOT NULL',
+];
+
+/// The tables v7 creates and that replicate or carry foreign keys (their
+/// generic indexes come from the registry). `note_link_index` is local-only and
+/// has no registry-derived index.
+const List<String> _v7NewTables = [
+  'note_folders',
+  'notes',
+  'note_versions',
+  'note_tags',
+  'note_task_links',
+  'reading_items',
+  'reading_item_tags',
+  'templates',
+  'template_items',
+];
+
+/// The derived search index over notes: one row per live note with its title
+/// and plain body text. `note_id` and `hlc` are stored but not searchable; the
+/// `hlc` is the note's clock when it was indexed, which lets a repair job tell
+/// a stale entry from a current one.
+const String _notesFtsDdl = 'CREATE VIRTUAL TABLE IF NOT EXISTS notes_fts '
+    "USING fts5(title, body, note_id UNINDEXED, hlc UNINDEXED, "
+    "tokenize = 'trigram')";
+
+/// Schema v7 indexes that are not derived from the registry. Shared by
+/// `onCreate` and the v6 -> v7 upgrade. Unique ones are among LIVE rows only
+/// (partial), and the ids of the membership tables are derived from the same
+/// pairs, so two devices that write the same fact write the same row and
+/// these never collide across devices.
+const List<String> _v7IndexStatements = [
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_note_tags_pair '
+      'ON note_tags (note_id, tag_id) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_note_task_links_pair '
+      'ON note_task_links (note_id, task_id) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_reading_item_tags_pair '
+      'ON reading_item_tags (reading_item_id, tag_id) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_templates_builtin_key '
+      'ON templates (builtin_key) '
+      'WHERE deleted_at IS NULL AND builtin_key IS NOT NULL',
+  // Soft references are not foreign keys, so the generic edge indexes do not
+  // cover them: the folder tree and the folder's note list read them.
+  'CREATE INDEX IF NOT EXISTS idx_note_folders_parent_id '
+      'ON note_folders (parent_id) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_notes_folder_id '
+      'ON notes (folder_id) WHERE deleted_at IS NULL',
+  // The history of one note, newest first.
+  'CREATE INDEX IF NOT EXISTS idx_note_versions_note_saved '
+      'ON note_versions (note_id, saved_at) WHERE deleted_at IS NULL',
+  // Backlinks: who points at this note or task.
+  'CREATE INDEX IF NOT EXISTS idx_note_link_index_target '
+      'ON note_link_index (target_kind, target_id)',
+  'CREATE INDEX IF NOT EXISTS idx_reading_items_status '
+      'ON reading_items (status) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_templates_kind '
+      'ON templates (kind) WHERE deleted_at IS NULL',
 ];
 
 /// `import_records` exactly as schema v2 defined it. Never edit.

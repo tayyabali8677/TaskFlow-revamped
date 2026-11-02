@@ -26,11 +26,18 @@ import '../registry/table_registry.dart';
 /// `focus_timer_state` (schema v5) is where THIS install's focus timer stood.
 /// Restoring it would bring back a timer that is not running here; the finished
 /// sessions it produced are in `focus_sessions` and do travel.
+///
+/// `note_link_index` and `notes_fts` (schema v7) are DERIVED from the note
+/// bodies: the backlink index and the search index. They are rebuilt after a
+/// restore (`NoteIndexer.rebuildAll`) instead of travelling, so a backup can
+/// never carry an index that disagrees with the notes it holds.
 const Set<String> backupExcludedTables = {
   'device',
   'device_preferences',
   'reminder_registrations',
   'focus_timer_state',
+  'note_link_index',
+  'notes_fts',
   ...syncBookkeepingTables,
 };
 

@@ -24,6 +24,8 @@ import 'generated_migrations/schema_v2.dart' as v2;
 import 'generated_migrations/schema_v3.dart' as v3;
 import 'generated_migrations/schema_v4.dart' as v4;
 import 'generated_migrations/schema_v5.dart' as v5;
+import 'generated_migrations/schema_v6.dart' as v6;
+import 'support/fixture.dart';
 
 void main() {
   late SchemaVerifier verifier;
@@ -407,7 +409,7 @@ void main() {
       final schema = await verifier.schemaAt(2);
       final upgraded = TaskFlowDatabase(schema.newConnection());
       addTearDown(upgraded.close);
-      await verifier.migrateAndValidate(upgraded, 6);
+      await verifier.migrateAndValidate(upgraded, 7);
 
       final fresh = TaskFlowDatabase(NativeDatabase.memory());
       addTearDown(fresh.close);
@@ -457,7 +459,7 @@ void main() {
       final schema = await verifier.schemaAt(2);
       final upgraded = TaskFlowDatabase(schema.newConnection());
       addTearDown(upgraded.close);
-      await verifier.migrateAndValidate(upgraded, 6);
+      await verifier.migrateAndValidate(upgraded, 7);
       final fresh = TaskFlowDatabase(NativeDatabase.memory());
       addTearDown(fresh.close);
       await fresh.customSelect('SELECT 1').get();
@@ -906,7 +908,7 @@ void main() {
       addTearDown(db.close);
       // To the current version: `maxHlc` reads every replicating table of the
       // registry, including the ones v5 adds.
-      await verifier.migrateAndValidate(db, 6);
+      await verifier.migrateAndValidate(db, 7);
 
       final sync = SyncContext(
         deviceId: DeviceId.generate(),
@@ -936,7 +938,7 @@ void main() {
       final schema = await verifier.schemaAt(3);
       final upgraded = TaskFlowDatabase(schema.newConnection());
       addTearDown(upgraded.close);
-      await verifier.migrateAndValidate(upgraded, 6);
+      await verifier.migrateAndValidate(upgraded, 7);
       final fresh = TaskFlowDatabase(NativeDatabase.memory());
       addTearDown(fresh.close);
       await fresh.customSelect('SELECT 1').get();
@@ -1069,12 +1071,12 @@ void main() {
         addTearDown(retry.close);
         await retry.customSelect('SELECT 1').get();
         final after = state();
-        // The retry walks v3 -> v4 -> v5 -> v6 in one open.
-        expect(after.first, 'v=6');
+        // The retry walks v3 -> v4 -> v5 -> v6 -> v7 in one open.
+        expect(after.first, 'v=7');
         expect(after, contains('table:sync_field_clock'));
         expect(after, contains('tt:${taskTagId('t1', 'g1')}'));
         expect(after, isNot(contains('tt:tt1')));
-        expect(after.where((s) => s.startsWith('trigger:')), hasLength(108));
+        expect(after.where((s) => s.startsWith('trigger:')), hasLength(144));
         expect(await retry.foreignKeyViolations(), isEmpty);
       });
     }
@@ -1285,7 +1287,7 @@ void main() {
 
     test('writes to the new column and the new tables are captured', () async {
       // To the current version: `maxHlc` reads every replicating table.
-      final db = await upgraded(to: 6);
+      final db = await upgraded(to: 7);
       final sync = SyncContext(
         deviceId: DeviceId.generate(),
         wallClock: () => 1800000000000,
@@ -1365,7 +1367,7 @@ void main() {
 
     test('a fresh install and an install upgraded from v4 are identical',
         () async {
-      final db = await upgraded(to: 6);
+      final db = await upgraded(to: 7);
       final fresh = TaskFlowDatabase(NativeDatabase.memory());
       addTearDown(fresh.close);
       await fresh.customSelect('SELECT 1').get();
@@ -1469,7 +1471,7 @@ void main() {
         addTearDown(retry.close);
         await retry.customSelect('SELECT 1').get();
         final after = state();
-        expect(after.first, 'v=6');
+        expect(after.first, 'v=7');
         expect(after, contains('tasks.scheduled_start_minute'));
         expect(
           after,
@@ -1482,7 +1484,7 @@ void main() {
         // Only the new columns' clocks for the one task (scheduled start and,
         // from v6, milestone): the raw v4 insert above carried none of its own.
         expect(after, contains('clocks:2'));
-        expect(after.where((s) => s.startsWith('trigger:')), hasLength(108));
+        expect(after.where((s) => s.startsWith('trigger:')), hasLength(144));
         expect(await retry.foreignKeyViolations(), isEmpty);
       });
     }
@@ -1635,7 +1637,7 @@ void main() {
       await oldDb.close();
       final db = TaskFlowDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 6);
+      await verifier.migrateAndValidate(db, 7);
       return db;
     }
 
@@ -1758,13 +1760,13 @@ void main() {
     });
 
     test(
-        'all twenty-seven synced tables have all four triggers; the new '
+        'all thirty-six synced tables have all four triggers; the new '
         'tables are indexed', () async {
       final db = await upgraded();
       final installer = SyncTriggerInstaller(db);
       expect(
           await installer.installedNames(), installer.expectedNames().toSet());
-      expect(installer.expectedNames(), hasLength(108));
+      expect(installer.expectedNames(), hasLength(144));
       for (final t in [...newTables, 'habits', 'habit_completions']) {
         for (final k in ['ai', 'au', 'bu', 'bd']) {
           expect(await installer.installedNames(), contains('tf_sync_${t}_$k'));
@@ -1885,11 +1887,11 @@ void main() {
       expect(await indexes(db), isNotEmpty);
     });
 
-    test('a v1 database walks all five steps', () async {
+    test('a v1 database walks every step', () async {
       final schema = await verifier.schemaAt(1);
       final db = TaskFlowDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 6);
+      await verifier.migrateAndValidate(db, 7);
       expect(await db.foreignKeyViolations(), isEmpty);
       final installer = SyncTriggerInstaller(db);
       expect(
@@ -1912,7 +1914,7 @@ void main() {
       await oldDb.close();
       final db = TaskFlowDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 6);
+      await verifier.migrateAndValidate(db, 7);
       for (final (t, id) in [('habits', 'h1'), ('habit_completions', 'c1')]) {
         expect(
           (await db.customSelect(
@@ -2034,7 +2036,7 @@ void main() {
         addTearDown(retry.close);
         await retry.customSelect('SELECT 1').get();
         final after = state();
-        expect(after.first, 'v=6');
+        expect(after.first, 'v=7');
         expect(after, contains('tasks.milestone_id'));
         expect(
           after,
@@ -2061,9 +2063,415 @@ void main() {
         ];
         expect(after, contains('clocks:${1 + tracked[0] + tracked[1]}'));
         expect(after, contains('outbox:2'));
-        expect(after.where((s) => s.startsWith('trigger:')), hasLength(108));
+        expect(after.where((s) => s.startsWith('trigger:')), hasLength(144));
         expect(await retry.foreignKeyViolations(), isEmpty);
       });
+    }
+  });
+
+  group('v6 -> v7 (P5: notes, reading list, templates, search index)', () {
+    const newTables = [
+      'note_folders',
+      'notes',
+      'note_versions',
+      'note_tags',
+      'note_task_links',
+      'note_link_index',
+      'reading_items',
+      'reading_item_tags',
+      'templates',
+      'template_items',
+    ];
+    const syncedNew = [
+      'note_folders',
+      'notes',
+      'note_versions',
+      'note_tags',
+      'note_task_links',
+      'reading_items',
+      'reading_item_tags',
+      'templates',
+      'template_items',
+    ];
+
+    Future<List<Map<String, Object?>>> rows(
+      DatabaseConnectionUser db,
+      String table,
+    ) async =>
+        [
+          for (final r
+              in await db.customSelect('SELECT * FROM $table ORDER BY 1').get())
+            Map<String, Object?>.of(r.data),
+        ];
+
+    // A populated v6 database: a device, two tasks, a tag and a membership,
+    // a habit, and the sync bookkeeping v6 would hold (clocks, queue).
+    Future<void> seedV6(DatabaseConnectionUser oldDb) async {
+      final sync = SyncContext(
+        deviceId: DeviceId.generate(),
+        wallClock: () => 1700000000000,
+      );
+      Future<void> put(String table, Map<String, Object?> values) async {
+        final stamp = sync.stamp();
+        final all = <String, Object?>{
+          ...values,
+          'hlc': stamp.hlcSql,
+          'updated_at': stamp.updatedAt,
+          'last_device_id': stamp.deviceSql,
+        };
+        await oldDb.customInsert(
+          'INSERT INTO $table (${all.keys.join(', ')}) '
+          'VALUES (${List.filled(all.length, '?').join(', ')})',
+          variables: [for (final v in all.values) Variable(v)],
+        );
+        await oldDb.customInsert(
+          'INSERT INTO sync_field_clock (entity_table, row_id, column_name, '
+          'hlc, prev_hlc) VALUES (?, ?, ?, ?, NULL)',
+          variables: [
+            Variable<String>(table),
+            Variable<String>(values['id']! as String),
+            const Variable<String>('name'),
+            Variable<String>(stamp.hlcSql),
+          ],
+        );
+        await oldDb.customInsert(
+          'INSERT INTO sync_outbox (entity_table, row_id) VALUES (?, ?)',
+          variables: [
+            Variable<String>(table),
+            Variable<String>(values['id']! as String),
+          ],
+        );
+      }
+
+      await oldDb.customInsert(
+        'INSERT INTO device (id, label, platform, created_at) '
+        'VALUES (?, ?, ?, ?)',
+        variables: [
+          Variable<String>(sync.deviceId.toString()),
+          const Variable<String>('Old install'),
+          const Variable<String>('windows'),
+          const Variable<int>(1700000000000),
+        ],
+      );
+      for (final n in [1, 2]) {
+        await put('tasks', {
+          'id': 't$n',
+          'task_number': 'A-$n',
+          'title': 'Task $n',
+          'status': TaskStatus.values.first.dbValue,
+          'priority': Priority.values.first.dbValue,
+          if (n == 2) 'deleted_at': 1700000000001,
+        });
+      }
+      await put('tags', {'id': 'g1', 'name': 'idea'});
+      await put('task_tags', {'id': 'tt1', 'task_id': 't1', 'tag_id': 'g1'});
+      await put('habits', {
+        'id': 'h1',
+        'name': 'Read',
+        'schedule_days': '1234567',
+        'start_date': '2026-01-01',
+      });
+    }
+
+    Future<TaskFlowDatabase> upgraded() async {
+      final schema = await verifier.schemaAt(6);
+      final oldDb = v6.DatabaseAtV6(schema.newConnection());
+      await seedV6(oldDb);
+      await oldDb.close();
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 7);
+      return db;
+    }
+
+    test('keeps every row and every clock, adds nothing to the queue, FK clean',
+        () async {
+      final schema = await verifier.schemaAt(6);
+      final oldDb = v6.DatabaseAtV6(schema.newConnection());
+      await seedV6(oldDb);
+      final tables = [
+        'device',
+        'tasks',
+        'tags',
+        'task_tags',
+        'habits',
+        'sync_field_clock',
+        'sync_outbox',
+      ];
+      final before = {for (final t in tables) t: await rows(oldDb, t)};
+      await oldDb.close();
+
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 7);
+
+      for (final t in tables) {
+        expect(await rows(db, t), before[t], reason: '$t is untouched');
+      }
+      for (final t in newTables) {
+        expect(await rows(db, t), isEmpty, reason: t);
+      }
+      expect(await db.foreignKeyViolations(), isEmpty);
+      expect(await db.foreignKeysEnabled(), isTrue);
+    });
+
+    test('creates the FTS5 search index, empty, and it works', () async {
+      final db = await upgraded();
+      final fts = await db
+          .customSelect(
+            "SELECT sql FROM sqlite_master WHERE name = 'notes_fts'",
+          )
+          .getSingle();
+      expect(fts.read<String>('sql').toLowerCase(), contains('fts5'));
+      expect(await rows(db, 'notes_fts'), isEmpty);
+      await db.customStatement(
+        "INSERT INTO notes_fts (title, body, note_id, hlc) "
+        "VALUES ('Alpha', 'hello world', 'n1', 'h')",
+      );
+      final hit = await db
+          .customSelect("SELECT note_id FROM notes_fts WHERE notes_fts MATCH "
+              "'\"ello wor\"'")
+          .get();
+      expect(hit.map((r) => r.read<String>('note_id')), ['n1']);
+    });
+
+    test('every synced new table has all four triggers and the new indexes',
+        () async {
+      final db = await upgraded();
+      final installer = SyncTriggerInstaller(db);
+      expect(
+          await installer.installedNames(), installer.expectedNames().toSet());
+      for (final t in syncedNew) {
+        for (final k in ['ai', 'au', 'bu', 'bd']) {
+          expect(await installer.installedNames(), contains('tf_sync_${t}_$k'));
+        }
+      }
+      for (final t in ['note_link_index', 'notes_fts']) {
+        expect(
+          (await installer.installedNames()).where((n) => n.contains(t)),
+          isEmpty,
+          reason: '$t is local-only: no capture triggers',
+        );
+      }
+      for (final name in [
+        'uq_note_tags_pair',
+        'uq_note_task_links_pair',
+        'uq_reading_item_tags_pair',
+        'uq_templates_builtin_key',
+        'idx_notes_folder_id',
+        'idx_note_folders_parent_id',
+        'idx_note_versions_note_saved',
+        'idx_note_link_index_target',
+        'idx_reading_items_status',
+        'idx_templates_kind',
+        'idx_notes_deleted_at',
+        'idx_notes_hlc',
+        'idx_note_tags_note_id',
+        'idx_note_task_links_task_id',
+      ]) {
+        final row = await db.customSelect(
+          "SELECT 1 FROM sqlite_master WHERE type = 'index' AND name = ?",
+          variables: [Variable<String>(name)],
+        ).get();
+        expect(row, isNotEmpty, reason: name);
+      }
+    });
+
+    test('writes to the new tables are captured; derived tables are not',
+        () async {
+      final db = await upgraded();
+      final f = Fixture(db);
+      final note = await f.insert('notes', {'created_at': 1, 'title': 'n'});
+      final clocks = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM sync_field_clock WHERE entity_table = ? '
+        'AND row_id = ?',
+        variables: [const Variable<String>('notes'), Variable<String>(note)],
+      ).getSingle();
+      expect(clocks.read<int>('n'), (await db.trackedColumns('notes')).length);
+      final queued = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM sync_outbox WHERE entity_table = ? '
+        'AND row_id = ?',
+        variables: [const Variable<String>('notes'), Variable<String>(note)],
+      ).getSingle();
+      expect(queued.read<int>('n'), 1);
+      await db.customStatement(
+        "INSERT INTO note_link_index VALUES ('a', 'task', 'b')",
+      );
+      expect(
+        (await db
+                .customSelect(
+                  "SELECT COUNT(*) AS n FROM sync_outbox WHERE entity_table IN "
+                  "('note_link_index', 'notes_fts')",
+                )
+                .getSingle())
+            .read<int>('n'),
+        0,
+      );
+      // The unstamped-write guard covers the new tables too.
+      await expectLater(
+        db.customStatement("UPDATE notes SET title = 'sneaky' WHERE id = ?", [
+          note,
+        ]),
+        throwsA(anything),
+      );
+    });
+
+    test('a fresh install and an install upgraded from v6 are identical',
+        () async {
+      final db = await upgraded();
+      final fresh = TaskFlowDatabase(NativeDatabase.memory());
+      addTearDown(fresh.close);
+      await fresh.customSelect('SELECT 1').get();
+      expect(await _shape(db), await _shape(fresh));
+
+      Future<Map<String, String?>> indexes(TaskFlowDatabase d) async => {
+            for (final r in await d
+                .customSelect(
+                  "SELECT name, sql FROM sqlite_master WHERE type = 'index' "
+                  "AND (tbl_name IN (${[
+                    for (final t in newTables) "'$t'",
+                  ].join(', ')}))",
+                )
+                .get())
+              r.read<String>('name'): r.read<String?>('sql'),
+          };
+      expect(await indexes(db), await indexes(fresh));
+      expect(await indexes(db), isNotEmpty);
+    });
+
+    test('a v1 database walks every step to v7', () async {
+      final schema = await verifier.schemaAt(1);
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 7);
+      expect(await db.foreignKeyViolations(), isEmpty);
+      final installer = SyncTriggerInstaller(db);
+      expect(
+          await installer.installedNames(), installer.expectedNames().toSet());
+    });
+  });
+
+  group('v7 upgrade is atomic', () {
+    // Two sabotages: one that fails the table creation half-way, and one that
+    // fails only after every table and index exist, at the FTS5 statement.
+    final sabotages = <String, String>{
+      'a table clash after the first new tables':
+          'CREATE TABLE templates (sabotage INTEGER)',
+      'a clash with an FTS5 shadow table (after the tables and indexes)':
+          'CREATE TABLE notes_fts_data (sabotage INTEGER)',
+    };
+    for (final sabotage in sabotages.entries) {
+      for (final entry in openers.entries) {
+        final open = entry.value;
+        test(
+            '${sabotage.key} rolls everything back and a retry succeeds '
+            '(${entry.key})', () async {
+          final dir = Directory.systemTemp.createTempSync('tf_migration_v7_');
+          addTearDown(() => dir.deleteSync(recursive: true));
+          final file = File('${dir.path}/db.sqlite');
+
+          final old = v6.DatabaseAtV6(NativeDatabase(file));
+          await old.customSelect('SELECT 1').get();
+          for (final stmt in [
+            "INSERT INTO tasks (id, task_number, title, status, priority, "
+                "hlc, updated_at, last_device_id) VALUES ('t1', 'A-1', 'T', "
+                "'${TaskStatus.values.first.dbValue}', "
+                "'${Priority.values.first.dbValue}', 'h1', 1, 'd')",
+            sabotage.value,
+          ]) {
+            await old.customStatement(stmt);
+          }
+          await old.close();
+
+          List<String> state() {
+            final raw = sqlite3.open(file.path);
+            try {
+              return [
+                'v=${raw.select('PRAGMA user_version').first.values.first}',
+                for (final r in raw.select(
+                  "SELECT name FROM sqlite_master WHERE type = 'table' "
+                  "AND name IN ('note_folders', 'notes', 'note_versions', "
+                  "'note_tags', 'note_task_links', 'note_link_index', "
+                  "'reading_items', 'reading_item_tags', 'templates', "
+                  "'template_items', 'notes_fts', 'notes_fts_data') "
+                  'ORDER BY name',
+                ))
+                  'table:${r['name']}',
+                for (final r in raw.select(
+                  "SELECT name FROM sqlite_master WHERE type = 'index' "
+                  "AND (name LIKE 'idx\\_notes\\_%' ESCAPE '\\' "
+                  "OR name LIKE 'uq\\_note\\_%' ESCAPE '\\' "
+                  "OR name LIKE 'idx\\_templates\\_%' ESCAPE '\\') "
+                  'ORDER BY name',
+                ))
+                  'index:${r['name']}',
+                for (final r in raw.select(
+                  'SELECT COUNT(*) AS n FROM sync_field_clock',
+                ))
+                  'clocks:${r['n']}',
+                for (final r in raw.select(
+                  'SELECT COUNT(*) AS n FROM sync_outbox',
+                ))
+                  'outbox:${r['n']}',
+                for (final r in raw.select(
+                  "SELECT name FROM sqlite_master WHERE type = 'trigger' "
+                  "AND name LIKE 'tf\\_sync\\_%' ESCAPE '\\'",
+                ))
+                  'trigger:${r['name']}',
+              ];
+            } finally {
+              raw.dispose();
+            }
+          }
+
+          final before = state();
+          expect(before.first, 'v=6');
+          expect(before, isNot(contains('table:notes')));
+          expect(before.where((s) => s.startsWith('index:')), isEmpty);
+
+          final failing = TaskFlowDatabase(open(file));
+          await expectLater(
+            failing.customSelect('SELECT 1').get(),
+            throwsA(anything),
+          );
+          await failing.close();
+          expect(state(), before,
+              reason: 'tables, indexes, FTS index, version and triggers all '
+                  'rolled back');
+
+          final fix = sqlite3.open(file.path);
+          fix.execute(sabotage.value.contains('templates')
+              ? 'DROP TABLE templates'
+              : 'DROP TABLE notes_fts_data');
+          fix.dispose();
+
+          final retry = TaskFlowDatabase(open(file));
+          addTearDown(retry.close);
+          await retry.customSelect('SELECT 1').get();
+          final after = state();
+          expect(after.first, 'v=7');
+          expect(
+            after,
+            containsAll(<String>[
+              'table:note_folders',
+              'table:notes',
+              'table:note_versions',
+              'table:note_tags',
+              'table:note_task_links',
+              'table:note_link_index',
+              'table:reading_items',
+              'table:reading_item_tags',
+              'table:templates',
+              'table:template_items',
+              'table:notes_fts',
+              'index:uq_note_tags_pair',
+              'index:idx_notes_folder_id',
+            ]),
+          );
+          expect(after.where((s) => s.startsWith('trigger:')), hasLength(144));
+          expect(await retry.foreignKeyViolations(), isEmpty);
+        });
+      }
     }
   });
 }

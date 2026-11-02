@@ -34,6 +34,8 @@ export 'src/repository/goal_repository.dart';
 export 'src/repository/habit_repository.dart';
 export 'src/repository/life_ids.dart';
 export 'src/repository/milestone_repository.dart';
+export 'src/repository/note_indexer.dart';
+export 'src/repository/notes_ids.dart';
 export 'src/repository/project_repository.dart';
 export 'src/repository/reflection_repository.dart';
 export 'src/repository/routine_repository.dart';

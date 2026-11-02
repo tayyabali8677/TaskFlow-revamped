@@ -172,4 +172,28 @@ final Map<String, Object? Function(Random, int)> _constrained = {
   'ritual_logs.kind': (r, _) => r.nextBool() ? 'morning' : 'evening',
   'ritual_logs.step': (r, _) => r.nextInt(5),
   'weekly_reviews.step': (r, _) => r.nextInt(5),
+  // Schema v7.
+  'note_folders.position': (r, _) => r.nextInt(8),
+  'note_folders.parent_id': (r, _) => null,
+  'notes.body_format': (r, _) => 'delta_v1',
+  'notes.body': (r, c) => '[{"insert":"note $c with text\\n"}]',
+  'note_versions.reason': (r, _) => const [
+        'autosave',
+        'manual',
+        'pre_restore',
+        'conflict_loser'
+      ][r.nextInt(4)],
+  'note_versions.saved_at': (r, _) => r.nextInt(1 << 30),
+  'reading_items.status': (r, _) =>
+      const ['to_read', 'reading', 'read', 'abandoned'][r.nextInt(4)],
+  'reading_items.est_minutes': (r, _) => r.nextBool() ? null : r.nextInt(300),
+  'reading_items.rating': (r, _) => r.nextBool() ? null : 1 + r.nextInt(5),
+  'templates.kind': (r, _) => const ['task', 'project', 'note'][r.nextInt(3)],
+  'templates.estimated_days': (r, _) => r.nextBool() ? null : r.nextInt(60),
+  'templates.is_builtin': (r, _) => 0,
+  'template_items.item_kind': (r, _) => r.nextBool() ? 'task' : 'milestone',
+  'template_items.day_offset': (r, _) => r.nextInt(30),
+  'template_items.estimate_minutes': (r, _) =>
+      r.nextBool() ? null : r.nextInt(240),
+  'template_items.position': (r, _) => r.nextInt(10),
 };
