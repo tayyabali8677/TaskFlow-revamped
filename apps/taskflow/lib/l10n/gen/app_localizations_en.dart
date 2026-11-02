@@ -5817,4 +5817,297 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planLoadError => 'Your tasks are safe. Try again in a moment.';
+
+  @override
+  String get viewmodeLabel => 'View';
+
+  @override
+  String get viewmodeList => 'List';
+
+  @override
+  String get viewmodeBoard => 'Board';
+
+  @override
+  String get kanbanBoardLabel => 'Task board by status';
+
+  @override
+  String get kanbanMovePrevious => 'Move to previous column';
+
+  @override
+  String get kanbanMoveNext => 'Move to next column';
+
+  @override
+  String get kanbanMoveUp => 'Move up in column';
+
+  @override
+  String get kanbanMoveDown => 'Move down in column';
+
+  @override
+  String get kanbanDropHere => 'Drop here';
+
+  @override
+  String get kanbanEmptyOpen => 'Nothing here yet.';
+
+  @override
+  String get kanbanEmptyClosed => 'Nothing closed lately.';
+
+  @override
+  String kanbanClosedNote(int days) {
+    return 'Done and Cancelled show the last $days days.';
+  }
+
+  @override
+  String kanbanMovedTo(String title, String column) {
+    return '$title moved to $column.';
+  }
+
+  @override
+  String get kanbanMoveStale =>
+      'That task changed somewhere else, so it was not moved. The board shows how it is now.';
+
+  @override
+  String get kanbanMoveFailed =>
+      'The task could not be moved. It stays where it was.';
+
+  @override
+  String kanbanCardLabel(String title, String column) {
+    return '$title, $column';
+  }
+
+  @override
+  String kanbanCardMenu(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get kanbanMoveToColumn => 'Move to column';
+
+  @override
+  String get kanbanAddTask => 'Add task';
+
+  @override
+  String kanbanAddLabel(String column) {
+    return 'New task in $column';
+  }
+
+  @override
+  String get kanbanAddHint => 'Task title';
+
+  @override
+  String get kanbanAddCancel => 'Cancel adding a task';
+
+  @override
+  String get tasktableViewName => 'Table';
+
+  @override
+  String get tasktableLabel => 'Task table';
+
+  @override
+  String get tasktableColTask => 'Task';
+
+  @override
+  String get tasktableColProject => 'Project';
+
+  @override
+  String get tasktableColTags => 'Tags';
+
+  @override
+  String get tasktableColPriority => 'Priority';
+
+  @override
+  String get tasktableColDue => 'Due';
+
+  @override
+  String get tasktableColEstimate => 'Estimate';
+
+  @override
+  String get tasktableColStatus => 'Status';
+
+  @override
+  String get tasktableColSubtasks => 'Subtasks';
+
+  @override
+  String get tasktableSelectAll => 'Select all tasks';
+
+  @override
+  String tasktableHeaderAsc(String column) {
+    return '$column, sorted ascending';
+  }
+
+  @override
+  String tasktableHeaderDesc(String column) {
+    return '$column, sorted descending';
+  }
+
+  @override
+  String get tasktableWiden => 'Make the column wider';
+
+  @override
+  String get tasktableNarrow => 'Make the column narrower';
+
+  @override
+  String tasktableEditStatus(String title) {
+    return 'Status of $title';
+  }
+
+  @override
+  String tasktableEditPriority(String title) {
+    return 'Priority of $title';
+  }
+
+  @override
+  String tasktableEditEstimate(String title) {
+    return 'Estimate of $title';
+  }
+
+  @override
+  String get tasktableEstimateHint => 'For example 45m or 1h 30m';
+
+  @override
+  String get tasktableEstimateInvalid =>
+      'Enter a length such as 45m or 1h 30m.';
+
+  @override
+  String tasktableStatusSet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Status updated for $count tasks.',
+      one: 'Status updated for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasktableEstimateSet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Estimate updated for $count tasks.',
+      one: 'Estimate updated for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasktableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasktableTooNarrow =>
+      'The table needs a wider window, so your tasks are shown as a list.';
+
+  @override
+  String get capparseHeading => 'Found in your text';
+
+  @override
+  String get capparseTeach =>
+      'Type naturally: tomorrow at 4pm, p1 to p5, +project, @tag, #category, ~30m, every weekday.';
+
+  @override
+  String get capparseTypeDate => 'Date';
+
+  @override
+  String get capparseTypeTime => 'Time';
+
+  @override
+  String get capparseTypeEstimate => 'Estimate';
+
+  @override
+  String get capparseTypePriority => 'Priority';
+
+  @override
+  String get capparseTypeProject => 'Project';
+
+  @override
+  String get capparseTypeTag => 'Tag';
+
+  @override
+  String get capparseTypeCategory => 'Category';
+
+  @override
+  String get capparseTypeRepeat => 'Repeat';
+
+  @override
+  String get capparseStateDetected => 'found';
+
+  @override
+  String get capparseStateConfirmed => 'confirmed';
+
+  @override
+  String get capparseStateRejected => 'left as text';
+
+  @override
+  String get capparseStateChoose => 'needs your choice';
+
+  @override
+  String get capparseHintDetected =>
+      'Press Enter to confirm, Delete to leave it as text.';
+
+  @override
+  String get capparseHintConfirmed => 'Press Delete to leave it as text.';
+
+  @override
+  String get capparseHintRejected => 'Press Enter to use it again.';
+
+  @override
+  String get capparseHintChoose => 'Press Enter to choose.';
+
+  @override
+  String capparseChipSemantic(
+      String type, String value, String state, String hint) {
+    return '$type, $value, $state. $hint';
+  }
+
+  @override
+  String capparseRemove(String type) {
+    return 'Leave $type as text';
+  }
+
+  @override
+  String capparseNewProject(String name) {
+    return 'New project $name';
+  }
+
+  @override
+  String capparseCreateProject(String name) {
+    return 'Create project $name';
+  }
+
+  @override
+  String capparseUseReading(String value) {
+    return 'Use $value';
+  }
+
+  @override
+  String get capparseKeepText => 'Keep as text';
+
+  @override
+  String capparseChoiceMenu(String type) {
+    return 'Choose for $type';
+  }
+
+  @override
+  String capparseDestinationNew(String name) {
+    return 'Goes to a new project, $name';
+  }
+
+  @override
+  String get capparseNeedsTitle =>
+      'Add what the task is, besides the details found above.';
+
+  @override
+  String capparseRepeatOffer(String frequency) {
+    return 'Make it repeat? Found: $frequency.';
+  }
+
+  @override
+  String get capparseRepeatAction => 'Set up repeat';
 }

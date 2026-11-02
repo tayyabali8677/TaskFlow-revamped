@@ -1139,6 +1139,96 @@ final class TaskRepository {
     }
   }
 
+  /// Moves [id] to [status] and/or to a place beside [afterId] or [beforeId],
+  /// in ONE transaction (the board's drop). `completed_at` follows the status
+  /// exactly as [setStatus] does.
+  ///
+  /// With [expectedHlc] (the hlc of the row the caller drew) a task edited
+  /// since throws [TaskChangedElsewhere] and nothing is written. A deleted
+  /// task is a [StateError]; it is never revived. A move that changes nothing
+  /// writes nothing and reports `changed == false`.
+  ///
+  /// The place is among the live tasks of the task's own project (see
+  /// [reorder]); a neighbour of another project throws [ArgumentError].
+  Future<TaskMoveResult> moveTo(
+    String id, {
+    TaskStatus? status,
+    String? afterId,
+    String? beforeId,
+    String? expectedHlc,
+  }) {
+    return _db.transaction(() async {
+      final existing = await find(id);
+      if (existing == null) {
+        throw StateError('Task $id does not exist or is deleted.');
+      }
+      if (expectedHlc != null && existing.hlc != expectedHlc) {
+        throw TaskChangedElsewhere(id, expectedHlc, existing.hlc);
+      }
+      if (status != null && status != existing.status) {
+        await _write(existing, TaskPatch(status: Value(status)));
+      }
+      if (afterId != null || beforeId != null) {
+        await _place(
+          (await find(id))!,
+          afterId: afterId,
+          beforeId: beforeId,
+        );
+      }
+      return TaskMoveResult(previous: existing, current: (await find(id))!);
+    });
+  }
+
+  /// Reverses [move] if the task is still exactly as the move left it (same
+  /// hlc): status, completion time and position go back to [move.previous].
+  /// Returns false, writing nothing, when the task changed or is gone.
+  Future<bool> undoMove(TaskMoveResult move) {
+    return _db.transaction(() async {
+      final now = await find(move.current.id);
+      if (now == null || now.hlc != move.current.hlc) return false;
+      if (!move.changed) return true;
+      final before = move.previous;
+      await _write(
+        now,
+        TaskPatch(status: Value(before.status)),
+        completedAt: Value(before.completedAt),
+        position: Value(before.position),
+      );
+      return true;
+    });
+  }
+
+  /// Live closed (completed or cancelled) tasks that were closed at or after
+  /// [sinceMillis], newest first, at most [limit]. The board's Done and
+  /// Cancelled columns. [filter] narrows like the other listings; its status
+  /// set applies too. A completed task is dated by `completed_at`, a
+  /// cancelled one by its last edit.
+  Stream<List<TaskRow>> watchRecentlyClosed({
+    required int sinceMillis,
+    TaskFilter filter = TaskFilter.none,
+    int limit = 200,
+  }) {
+    final dartText = _dartTextOf(filter);
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) =>
+            _visible(t) &
+            _open(t).not() &
+            (t.completedAt.isBiggerOrEqualValue(sinceMillis) |
+                (t.completedAt.isNull() &
+                    t.updatedAt.isBiggerOrEqualValue(sinceMillis))) &
+            _filterExpr(t, filter, sqlText: dartText == null),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.desc(t.completedAt),
+        (t) => OrderingTerm.desc(t.updatedAt),
+        (t) => OrderingTerm.asc(t.id),
+      ])
+      ..limit(limit);
+    return _watchQuery(query, Duration.zero, [_db.tasks, _db.taskTags])
+        .map((rows) => _postProcess(rows, dartText, null));
+  }
+
   /// Copies [id] with its live subtasks and tag memberships, in one
   /// transaction. The copy is open (not started, no completion time), not
   /// archived, and sits directly after the original. Recurrence rules and

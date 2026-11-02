@@ -9102,6 +9102,457 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your tasks are safe. Try again in a moment.'**
   String get planLoadError;
+
+  /// Name of the switch that chooses how the Tasks workspace shows its tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewmodeLabel;
+
+  /// No description provided for @viewmodeList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get viewmodeList;
+
+  /// No description provided for @viewmodeBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get viewmodeBoard;
+
+  /// No description provided for @kanbanBoardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task board by status'**
+  String get kanbanBoardLabel;
+
+  /// No description provided for @kanbanMovePrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to previous column'**
+  String get kanbanMovePrevious;
+
+  /// No description provided for @kanbanMoveNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to next column'**
+  String get kanbanMoveNext;
+
+  /// No description provided for @kanbanMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up in column'**
+  String get kanbanMoveUp;
+
+  /// No description provided for @kanbanMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down in column'**
+  String get kanbanMoveDown;
+
+  /// No description provided for @kanbanDropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop here'**
+  String get kanbanDropHere;
+
+  /// No description provided for @kanbanEmptyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get kanbanEmptyOpen;
+
+  /// No description provided for @kanbanEmptyClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing closed lately.'**
+  String get kanbanEmptyClosed;
+
+  /// No description provided for @kanbanClosedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Done and Cancelled show the last {days} days.'**
+  String kanbanClosedNote(int days);
+
+  /// No description provided for @kanbanMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} moved to {column}.'**
+  String kanbanMovedTo(String title, String column);
+
+  /// No description provided for @kanbanMoveStale.
+  ///
+  /// In en, this message translates to:
+  /// **'That task changed somewhere else, so it was not moved. The board shows how it is now.'**
+  String get kanbanMoveStale;
+
+  /// No description provided for @kanbanMoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be moved. It stays where it was.'**
+  String get kanbanMoveFailed;
+
+  /// No description provided for @kanbanCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {column}'**
+  String kanbanCardLabel(String title, String column);
+
+  /// No description provided for @kanbanCardMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String kanbanCardMenu(String title);
+
+  /// No description provided for @kanbanMoveToColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to column'**
+  String get kanbanMoveToColumn;
+
+  /// No description provided for @kanbanAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get kanbanAddTask;
+
+  /// No description provided for @kanbanAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New task in {column}'**
+  String kanbanAddLabel(String column);
+
+  /// No description provided for @kanbanAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get kanbanAddHint;
+
+  /// No description provided for @kanbanAddCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel adding a task'**
+  String get kanbanAddCancel;
+
+  /// No description provided for @tasktableViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get tasktableViewName;
+
+  /// No description provided for @tasktableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task table'**
+  String get tasktableLabel;
+
+  /// No description provided for @tasktableColTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get tasktableColTask;
+
+  /// No description provided for @tasktableColProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tasktableColProject;
+
+  /// No description provided for @tasktableColTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tasktableColTags;
+
+  /// No description provided for @tasktableColPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasktableColPriority;
+
+  /// No description provided for @tasktableColDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get tasktableColDue;
+
+  /// No description provided for @tasktableColEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get tasktableColEstimate;
+
+  /// No description provided for @tasktableColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get tasktableColStatus;
+
+  /// No description provided for @tasktableColSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get tasktableColSubtasks;
+
+  /// No description provided for @tasktableSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all tasks'**
+  String get tasktableSelectAll;
+
+  /// No description provided for @tasktableHeaderAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted ascending'**
+  String tasktableHeaderAsc(String column);
+
+  /// No description provided for @tasktableHeaderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted descending'**
+  String tasktableHeaderDesc(String column);
+
+  /// No description provided for @tasktableWiden.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the column wider'**
+  String get tasktableWiden;
+
+  /// No description provided for @tasktableNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the column narrower'**
+  String get tasktableNarrow;
+
+  /// No description provided for @tasktableEditStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status of {title}'**
+  String tasktableEditStatus(String title);
+
+  /// No description provided for @tasktableEditPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority of {title}'**
+  String tasktableEditPriority(String title);
+
+  /// No description provided for @tasktableEditEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate of {title}'**
+  String tasktableEditEstimate(String title);
+
+  /// No description provided for @tasktableEstimateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 45m or 1h 30m'**
+  String get tasktableEstimateHint;
+
+  /// No description provided for @tasktableEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a length such as 45m or 1h 30m.'**
+  String get tasktableEstimateInvalid;
+
+  /// No description provided for @tasktableStatusSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Status updated for {count} task.} other{Status updated for {count} tasks.}}'**
+  String tasktableStatusSet(int count);
+
+  /// No description provided for @tasktableEstimateSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Estimate updated for {count} task.} other{Estimate updated for {count} tasks.}}'**
+  String tasktableEstimateSet(int count);
+
+  /// No description provided for @tasktableCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
+  String tasktableCount(int count);
+
+  /// No description provided for @tasktableTooNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'The table needs a wider window, so your tasks are shown as a list.'**
+  String get tasktableTooNarrow;
+
+  /// No description provided for @capparseHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Found in your text'**
+  String get capparseHeading;
+
+  /// No description provided for @capparseTeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Type naturally: tomorrow at 4pm, p1 to p5, +project, @tag, #category, ~30m, every weekday.'**
+  String get capparseTeach;
+
+  /// No description provided for @capparseTypeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get capparseTypeDate;
+
+  /// No description provided for @capparseTypeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get capparseTypeTime;
+
+  /// No description provided for @capparseTypeEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get capparseTypeEstimate;
+
+  /// No description provided for @capparseTypePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get capparseTypePriority;
+
+  /// No description provided for @capparseTypeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get capparseTypeProject;
+
+  /// No description provided for @capparseTypeTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get capparseTypeTag;
+
+  /// No description provided for @capparseTypeCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get capparseTypeCategory;
+
+  /// No description provided for @capparseTypeRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get capparseTypeRepeat;
+
+  /// No description provided for @capparseStateDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'found'**
+  String get capparseStateDetected;
+
+  /// No description provided for @capparseStateConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'confirmed'**
+  String get capparseStateConfirmed;
+
+  /// No description provided for @capparseStateRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'left as text'**
+  String get capparseStateRejected;
+
+  /// No description provided for @capparseStateChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'needs your choice'**
+  String get capparseStateChoose;
+
+  /// No description provided for @capparseHintDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Enter to confirm, Delete to leave it as text.'**
+  String get capparseHintDetected;
+
+  /// No description provided for @capparseHintConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Delete to leave it as text.'**
+  String get capparseHintConfirmed;
+
+  /// No description provided for @capparseHintRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Enter to use it again.'**
+  String get capparseHintRejected;
+
+  /// No description provided for @capparseHintChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Enter to choose.'**
+  String get capparseHintChoose;
+
+  /// Spoken name of a parse chip, for example: Date, Tomorrow, found. Press Enter to confirm, Delete to leave it as text.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, {value}, {state}. {hint}'**
+  String capparseChipSemantic(
+      String type, String value, String state, String hint);
+
+  /// No description provided for @capparseRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {type} as text'**
+  String capparseRemove(String type);
+
+  /// No description provided for @capparseNewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New project {name}'**
+  String capparseNewProject(String name);
+
+  /// No description provided for @capparseCreateProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project {name}'**
+  String capparseCreateProject(String name);
+
+  /// No description provided for @capparseUseReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {value}'**
+  String capparseUseReading(String value);
+
+  /// No description provided for @capparseKeepText.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as text'**
+  String get capparseKeepText;
+
+  /// No description provided for @capparseChoiceMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose for {type}'**
+  String capparseChoiceMenu(String type);
+
+  /// No description provided for @capparseDestinationNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to a new project, {name}'**
+  String capparseDestinationNew(String name);
+
+  /// No description provided for @capparseNeedsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what the task is, besides the details found above.'**
+  String get capparseNeedsTitle;
+
+  /// No description provided for @capparseRepeatOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it repeat? Found: {frequency}.'**
+  String capparseRepeatOffer(String frequency);
+
+  /// No description provided for @capparseRepeatAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up repeat'**
+  String get capparseRepeatAction;
 }
 
 class _AppLocalizationsDelegate

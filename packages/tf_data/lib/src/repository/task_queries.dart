@@ -230,6 +230,18 @@ final class TaskChangedElsewhere implements Exception {
       'found $actualHlc)';
 }
 
+/// Outcome of `TaskRepository.moveTo`: the task as it was and as the move left
+/// it. Pass it to `undoMove` to put the move back safely.
+final class TaskMoveResult {
+  const TaskMoveResult({required this.previous, required this.current});
+
+  final TaskRow previous;
+  final TaskRow current;
+
+  /// False when the move changed nothing (same status, no new place).
+  bool get changed => previous.hlc != current.hlc;
+}
+
 final class BulkFailure {
   const BulkFailure(this.id, this.reason, [this.detail]);
 

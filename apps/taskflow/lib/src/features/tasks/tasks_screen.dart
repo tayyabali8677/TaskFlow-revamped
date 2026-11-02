@@ -1,11 +1,14 @@
-/// The Tasks workspace in list mode (S-07) with selection and bulk actions
-/// (S-10).
+/// The Tasks workspace (S-07): list, board and table modes over the same
+/// filtered data, with selection and bulk actions (S-10).
 ///
-/// Table, Board and Calendar modes arrive in P3; only List is shown. Every
-/// write goes through [TaskActions]; the list itself is a live query, so a
-/// change made anywhere (another screen, an import) appears here without a
-/// refresh.
+/// The header (smart views, view switch, filters, inline add), the selection
+/// and the bulk bar belong to the screen and are shared by every mode; a mode
+/// only decides how the rows are drawn. Every write goes through
+/// [TaskActions]; the data is a live query, so a change made anywhere
+/// (another screen, an import) appears here without a refresh.
 library;
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,13 +24,18 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../capture/capture_launcher.dart';
+import '../capture/capture_interpret.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
 import '../recurrence/occurrence_section.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../today/today_providers.dart';
+import 'board/board_model.dart';
+import 'board/board_providers.dart';
+import 'board/board_view.dart';
 import 'bulk/bulk_actions.dart';
 import 'bulk/bulk_bar.dart';
+import 'form/form_providers.dart';
 import 'inline_add.dart';
 import 'smart_view_tabs.dart';
 import 'task_actions.dart';
@@ -35,9 +43,16 @@ import 'task_filters_bar.dart';
 import 'task_list_model.dart';
 import 'task_list_providers.dart';
 import 'task_list_state.dart';
+import 'table/table_prefs.dart';
+import 'table/table_view.dart';
 import 'task_list_view.dart';
+import 'view_mode.dart';
 
 const double _maxWidth = 1040;
+
+/// Below this window width the table gives way to the list (03 section 6.2:
+/// a separate card-list design, not a squeezed table).
+const double _tableMinWidth = 1024;
 const String _selectionScope = 'tasks';
 
 class TasksScreen extends ConsumerStatefulWidget {
@@ -109,7 +124,11 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     return c;
   }
 
-  Future<bool> _add(String title, TaskListPrefs prefs) async {
+  Future<bool> _add(
+    String title,
+    TaskListPrefs prefs, {
+    TaskStatus status = TaskStatus.notStarted,
+  }) async {
     final repo = ref.read(taskRepositoryProvider);
     final filters = ref.read(taskListFiltersProvider);
     final ctx = newTaskContext(prefs.view, ref.read(todayProvider));
@@ -121,6 +140,71 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
             Position.step;
       }
     }
+    // The same parser as quick capture. With no chips to confirm here, only
+    // what is certain applies (a date, a priority, a project or tag that
+    // exists, an estimate); a guess, a project that does not exist and a
+    // repeat phrase stay in the title as typed. Nothing found, or nothing
+    // left of the title: the text is the title, as before.
+    // Names are read now, not from a value that may not have arrived yet.
+    final List<ProjectRow> projects;
+    final List<TagRow> tags;
+    final loadedProjects = ref.read(formProjectsProvider).value;
+    final loadedTags = ref.read(formTagsProvider).value;
+    if (loadedProjects != null && loadedTags != null) {
+      projects = loadedProjects;
+      tags = loadedTags;
+    } else {
+      projects = await ref.read(formProjectsProvider.future);
+      tags = await ref.read(formTagsProvider.future);
+      if (!mounted) return false;
+    }
+    final result = TaskParser(clock: ref.read(clockProvider)).parse(
+      title,
+      projectNames: [
+        for (final p in projects)
+          if (p.status != ProjectStatus.archived.dbValue) p.name,
+      ],
+      knownTags: [for (final t in tags) t.name],
+    );
+    final interp = interpret(
+      result,
+      ChipDecisions.none.reject(result.tokensOf(TokenType.recurrence)),
+    );
+    if (interp.applied.isNotEmpty && interp.hasTitle) {
+      final names = resolveNames(
+        interp,
+        projects: projects,
+        tags: tags,
+        fallbackProjectId: filters.projectId,
+        baseTagIds: {if (filters.tagId != null) filters.tagId!},
+      );
+      final draft = TaskDraft(
+        title: interp.title,
+        status: status,
+        projectId: names.projectId,
+        priority: interp.priority ?? Priority.medium,
+        dueDate: interp.due ?? ctx.dueDate,
+        dueTimeMinute: interp.timeMinute,
+        estimateMinutes: interp.estimateMinutes,
+        category: interp.category,
+        isSomeday: ctx.isSomeday && interp.due == null,
+        tagIds: names.tagIds,
+        pendingTags: names.pendingTags,
+      );
+      final coordinator = ref.read(taskSaveCoordinatorProvider);
+      return runWrite(
+        context,
+        ref,
+        where: 'tasks.create',
+        message: context.l10n.tasklistAddFailed,
+        write: () async {
+          final saved = await coordinator.create(draft);
+          if (position != 0) {
+            await repo.update(saved.task.id, position: Value(position));
+          }
+        },
+      );
+    }
     return runWrite(
       context,
       ref,
@@ -129,6 +213,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       write: () async {
         final row = await repo.create(
           title: title,
+          status: status,
           projectId: filters.projectId,
           dueDate: ctx.dueDate,
           isSomeday: ctx.isSomeday,
@@ -158,6 +243,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final l10n = context.l10n;
     final width = MediaQuery.sizeOf(context).width;
     final narrow = width < 600;
+    final mode = prefs.mode == TasksViewMode.table && width < _tableMinWidth
+        ? TasksViewMode.list
+        : prefs.mode;
     final touch = tfIsTouchPlatform(context);
     final gutter = narrow ? TfSpacing.s5 : TfSpacing.s6;
     final selection = ref.watch(selectionControllerProvider(_selectionScope));
@@ -169,6 +257,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final today = ref.watch(todayProvider);
     final projects = ref.watch(taskListProjectsProvider);
     final tagsByTask = ref.watch(taskTagsByTaskProvider).value ?? const {};
+    // Kept loaded so the inline add can read the names the parser matches.
+    ref
+      ..watch(formProjectsProvider)
+      ..watch(formTagsProvider);
     final scroll = _scrollFor(prefs);
     final bottomInset =
         narrow && touch ? androidFabSize + TfSpacing.s7 : TfSpacing.s7;
@@ -177,7 +269,12 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       listenable: selection,
       builder: (context, _) {
         final selecting = selection.isActive;
-        final rows = tasks.value;
+        // The board also shows closed tasks; they can be selected too.
+        final closedRows = mode == TasksViewMode.board
+            ? ref.watch(boardClosedTasksProvider).value
+            : null;
+        final rows =
+            tasks.value == null ? null : [...tasks.value!, ...?closedRows];
         if (rows != null) {
           _rows = rows;
           final ids = {for (final r in rows) r.id};
@@ -249,6 +346,43 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                 if (scroll.hasClients) scroll.jumpTo(0);
               },
             ),
+            const SizedBox(height: TfSpacing.s3),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: TfSegmentedControl<TasksViewMode>(
+                  semanticLabel: l10n.viewmodeLabel,
+                  value: prefs.mode,
+                  onChanged: (m) {
+                    ref.read(taskListPrefsProvider.notifier).setMode(m);
+                    selection.clear();
+                  },
+                  segments: [
+                    TfSegment(
+                      value: TasksViewMode.list,
+                      label: l10n.viewmodeList,
+                    ),
+                    TfSegment(
+                      value: TasksViewMode.board,
+                      label: l10n.viewmodeBoard,
+                    ),
+                    TfSegment(
+                      value: TasksViewMode.table,
+                      label: l10n.tasktableViewName,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (prefs.mode == TasksViewMode.table &&
+                mode != TasksViewMode.table) ...[
+              const SizedBox(height: TfSpacing.s3),
+              Text(
+                l10n.tasktableTooNarrow,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
             const SizedBox(height: TfSpacing.s4),
             TaskFiltersBar(prefs: prefs),
             const SizedBox(height: TfSpacing.s3),
@@ -283,6 +417,134 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
               ),
             );
 
+        Widget skeletonBoard() => LayoutBuilder(
+              builder: (context, box) => SingleChildScrollView(
+                padding:
+                    EdgeInsets.fromLTRB(gutter, gutter, gutter, bottomInset),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    header,
+                    TfSkeletonList(
+                      semanticLabel: l10n.commonLoading,
+                      rows: 5,
+                    ),
+                  ],
+                ),
+              ),
+            );
+
+        Widget board(List<TaskRow> open, List<TaskRow> closed) => LayoutBuilder(
+              builder: (context, box) {
+                final empty = open.isEmpty && closed.isEmpty;
+                final boardHeight = math.max(440.0, box.maxHeight - 120);
+                return SingleChildScrollView(
+                  key: const ValueKey('task-board-page'),
+                  padding: EdgeInsets.fromLTRB(
+                    gutter,
+                    contextualTop ? TfSpacing.s4 : gutter,
+                    gutter,
+                    bottomInset,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      header,
+                      if (empty)
+                        _empty(context, prefs, filters, counts)
+                      else ...[
+                        SizedBox(
+                          height: boardHeight,
+                          child: TaskBoardView(
+                            key: const ValueKey('task-board'),
+                            open: open,
+                            closed: closed,
+                            actions: _actions,
+                            selection: selection,
+                            visibleIds: _visible,
+                            onAdd: (status, title) =>
+                                _add(title, prefs, status: status),
+                          ),
+                        ),
+                        const SizedBox(height: TfSpacing.s3),
+                        Text(
+                          l10n.kanbanClosedNote(boardClosedDays),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            );
+
+        final closedAsync = ref.watch(boardClosedTasksProvider);
+        final Widget boardBody = ErrorBoundary<List<TaskRow>>(
+          value: tasks,
+          reportAs: 'TasksBoard',
+          onRetry: () => ref.invalidate(taskListTasksProvider),
+          loading: (_) => skeletonBoard(),
+          data: (context, open) => ErrorBoundary<List<TaskRow>>(
+            value: closedAsync,
+            reportAs: 'TasksBoardClosed',
+            onRetry: () => ref.invalidate(boardClosedTasksProvider),
+            loading: (_) => skeletonBoard(),
+            data: (context, closed) => board(open, closed),
+          ),
+        );
+
+        final tablePrefs =
+            mode == TasksViewMode.table ? ref.watch(tablePrefsProvider) : null;
+        Widget table(List<TaskRow> rows) => LayoutBuilder(
+              builder: (context, box) {
+                final prefsNow = tablePrefs?.value;
+                if (prefsNow == null) return skeletonBoard();
+                final tableHeight = math.max(360.0, box.maxHeight - 120);
+                return SingleChildScrollView(
+                  key: const ValueKey('task-table-page'),
+                  padding: EdgeInsets.fromLTRB(
+                    gutter,
+                    contextualTop ? TfSpacing.s4 : gutter,
+                    gutter,
+                    bottomInset,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      header,
+                      if (rows.isEmpty)
+                        _empty(context, prefs, filters, counts)
+                      else ...[
+                        SizedBox(
+                          height: tableHeight,
+                          child: TaskTableView(
+                            rows: rows,
+                            prefs: prefsNow,
+                            actions: _actions,
+                            selection: selection,
+                            visibleIds: _visible,
+                          ),
+                        ),
+                        const SizedBox(height: TfSpacing.s3),
+                        Text(
+                          l10n.tasktableCount(rows.length),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            );
+
+        final Widget tableBody = ErrorBoundary<List<TaskRow>>(
+          value: tasks,
+          reportAs: 'TasksTable',
+          onRetry: () => ref.invalidate(taskListTasksProvider),
+          loading: (_) => skeletonBoard(),
+          data: (context, rows) => table(rows),
+        );
+
         return PopScope(
           canPop: !selecting,
           onPopInvokedWithResult: (didPop, _) {
@@ -291,49 +553,61 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _maxWidth),
+              constraints: BoxConstraints(
+                maxWidth:
+                    mode == TasksViewMode.list ? _maxWidth : double.infinity,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (contextualTop) bar,
                   Expanded(
-                    child: ErrorBoundary<List<TaskRow>>(
-                      value: tasks,
-                      reportAs: 'TasksList',
-                      onRetry: () => ref.invalidate(taskListTasksProvider),
-                      loading: (context) => list(
-                          const [],
-                          TfSkeletonList(
-                            semanticLabel: l10n.commonLoading,
-                          )),
-                      data: (context, rows) => rows.isEmpty
-                          ? !occurrences.hasValue && !occurrences.hasError
-                              // Repeating tasks may still fill the list: never
-                              // a false empty state while they load.
-                              ? list(
-                                  const [],
-                                  TfSkeletonList(
-                                    semanticLabel: l10n.commonLoading,
-                                    rows: 4,
-                                  ),
-                                )
-                              : (occurrences.value?.isEmpty ?? true)
-                                  ? list(const [],
-                                      _empty(context, prefs, filters, counts))
-                                  : list(const [], null)
-                          : list(
-                              groupTasks(
-                                rows,
-                                prefs.groupBy,
-                                today: today,
-                                projectNames: {
-                                  for (final p in projects.values) p.id: p.name,
-                                },
-                                tagsByTask: tagsByTask,
+                    child: mode == TasksViewMode.board
+                        ? boardBody
+                        : mode == TasksViewMode.table
+                            ? tableBody
+                            : ErrorBoundary<List<TaskRow>>(
+                                value: tasks,
+                                reportAs: 'TasksList',
+                                onRetry: () =>
+                                    ref.invalidate(taskListTasksProvider),
+                                loading: (context) => list(
+                                    const [],
+                                    TfSkeletonList(
+                                      semanticLabel: l10n.commonLoading,
+                                    )),
+                                data: (context, rows) => rows.isEmpty
+                                    ? !occurrences.hasValue &&
+                                            !occurrences.hasError
+                                        // Repeating tasks may still fill the list: never
+                                        // a false empty state while they load.
+                                        ? list(
+                                            const [],
+                                            TfSkeletonList(
+                                              semanticLabel: l10n.commonLoading,
+                                              rows: 4,
+                                            ),
+                                          )
+                                        : (occurrences.value?.isEmpty ?? true)
+                                            ? list(
+                                                const [],
+                                                _empty(context, prefs, filters,
+                                                    counts))
+                                            : list(const [], null)
+                                    : list(
+                                        groupTasks(
+                                          rows,
+                                          prefs.groupBy,
+                                          today: today,
+                                          projectNames: {
+                                            for (final p in projects.values)
+                                              p.id: p.name,
+                                          },
+                                          tagsByTask: tagsByTask,
+                                        ),
+                                        null,
+                                      ),
                               ),
-                              null,
-                            ),
-                    ),
                   ),
                   if (selecting && !contextualTop) bar,
                 ],

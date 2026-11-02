@@ -19,6 +19,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/errors/error_reporter.dart';
@@ -315,6 +316,70 @@ class TaskActions {
           beforeId: target.beforeId,
         ),
       );
+
+  /// The board's drop: one task to [status], optionally to a place beside
+  /// [afterId] or [beforeId], in one transaction guarded by the hlc of the
+  /// card that was dragged (a task edited elsewhere since is refused, not
+  /// overwritten). A status change offers a guarded Undo; a change of place
+  /// alone is its own feedback. Returns true when the task was written.
+  Future<bool> moveOnBoard(
+    TaskRow row, {
+    required TaskStatus status,
+    required String columnName,
+    String? afterId,
+    String? beforeId,
+  }) async {
+    final repo = _repo;
+    final context = _context();
+    final l10n = context.l10n;
+    final scope = TfOverlayScope.maybeOf(context);
+    TaskMoveResult? move;
+    var stale = false;
+    final ok = await runWrite(
+      context,
+      _ref,
+      where: 'tasks.boardMove',
+      message: l10n.kanbanMoveFailed,
+      write: () async {
+        try {
+          move = await repo.moveTo(
+            row.id,
+            status: status,
+            afterId: afterId,
+            beforeId: beforeId,
+            expectedHlc: row.hlc,
+          );
+        } on TaskChangedElsewhere {
+          stale = true;
+        }
+      },
+    );
+    if (!ok) return false;
+    if (stale) {
+      scope?.showToast(
+        TfToastData(
+          message: l10n.kanbanMoveStale,
+          dismissLabel: l10n.commonDismiss,
+          kind: TfToastKind.warning,
+        ),
+      );
+      return false;
+    }
+    final result = move!;
+    if (!context.mounted || !result.changed) return true;
+    if (result.previous.status != result.current.status) {
+      showUndoToast(
+        context,
+        _ref,
+        message: l10n.kanbanMovedTo(row.title, columnName),
+        debugLabel: 'tasks.boardMove',
+        undo: () async {
+          if (!await repo.undoMove(result)) throw const UndoRefused();
+        },
+      );
+    }
+    return true;
+  }
 
   /// A precise report: what was not changed and why. All-or-nothing writes
   /// have one reason for everything; a partial result lists each task.

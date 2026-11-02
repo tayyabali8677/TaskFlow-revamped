@@ -41,7 +41,14 @@ const double _twoColumnWidth = 680;
 
 /// Opens the rule form for [taskId], or for a brand-new series when null.
 /// Resolves with true after a save or a delete, null otherwise.
-Future<bool?> openRecurrenceForm(BuildContext context, {String? taskId}) {
+///
+/// [prefill] starts the form from a phrase typed in quick capture ("every
+/// weekday"); it is only used when the task has no rule yet.
+Future<bool?> openRecurrenceForm(
+  BuildContext context, {
+  String? taskId,
+  RuleDraft? prefill,
+}) {
   final l10n = context.l10n;
   return showTfPanel<bool>(
     context,
@@ -52,14 +59,17 @@ Future<bool?> openRecurrenceForm(BuildContext context, {String? taskId}) {
     minWidth: 360,
     maxWidth: 1000,
     compact: TfPanelCompact.fullRoute,
-    builder: (ctx) => RecurrenceForm(taskId: taskId),
+    builder: (ctx) => RecurrenceForm(taskId: taskId, prefill: prefill),
   );
 }
 
 class RecurrenceForm extends ConsumerStatefulWidget {
-  const RecurrenceForm({super.key, this.taskId});
+  const RecurrenceForm({super.key, this.taskId, this.prefill});
 
   final String? taskId;
+
+  /// A starting point for a task without a rule (null: the usual defaults).
+  final RuleDraft? prefill;
 
   @override
   ConsumerState<RecurrenceForm> createState() => _RecurrenceFormState();
@@ -131,8 +141,11 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
           _initialPaused = _paused = entry.isPaused;
           draft = RuleDraft.of(entry.rule);
         } else {
-          draft = draft.copyWith(startDate: task.dueDate ?? today);
+          draft = widget.prefill ??
+              draft.copyWith(startDate: task.dueDate ?? today);
         }
+      } else if (widget.prefill != null) {
+        draft = widget.prefill!;
       }
       if (!mounted) return;
       setState(() {

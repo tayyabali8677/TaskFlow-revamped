@@ -132,6 +132,7 @@ final class TaskDraft {
     this.reminders = const [],
     this.pendingProjects = const [],
     this.pendingTags = const [],
+    this.category,
   });
 
   /// Longest title or subtask title, after trimming.
@@ -160,6 +161,10 @@ final class TaskDraft {
   final List<PendingProject> pendingProjects;
   final List<PendingTag> pendingTags;
 
+  /// The `#category` quick capture parsed. Written when the task is created;
+  /// an update leaves the stored category alone (the form does not edit it).
+  final String? category;
+
   /// A copy with the given fields replaced. Nullable fields take `null` to
   /// clear them and are left alone when omitted.
   TaskDraft copyWith({
@@ -179,6 +184,7 @@ final class TaskDraft {
     List<ReminderDraft>? reminders,
     List<PendingProject>? pendingProjects,
     List<PendingTag>? pendingTags,
+    Object? category = _keep,
   }) =>
       TaskDraft(
         title: title ?? this.title,
@@ -205,6 +211,8 @@ final class TaskDraft {
         reminders: reminders ?? this.reminders,
         pendingProjects: pendingProjects ?? this.pendingProjects,
         pendingTags: pendingTags ?? this.pendingTags,
+        category:
+            identical(category, _keep) ? this.category : category as String?,
       );
 }
 
@@ -316,6 +324,7 @@ final class TaskSaveCoordinator {
           estimateMinutes: draft.estimateMinutes,
           isSomeday: draft.isSomeday,
           isPinned: draft.isPinned,
+          category: _category(draft),
         );
         await _writeChildren(row.id, resolved);
         return (await load(row.id))!;
@@ -448,6 +457,11 @@ final class TaskSaveCoordinator {
       }
     }
     return draft.copyWith(projectId: projectId, tagIds: tagIds);
+  }
+
+  static String? _category(TaskDraft draft) {
+    final category = draft.category?.trim();
+    return category == null || category.isEmpty ? null : category;
   }
 
   static String? _notes(TaskDraft draft) {
