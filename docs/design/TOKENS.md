@@ -597,6 +597,16 @@ surface; the selected swatch carries a white check (3:1 or better on each).
 | Skip one occurrence | `skip` | `skip_next` |
 | Resume a paused rule | `resume` | `play_circle` |
 
+**Time components** (added 2026-11-02, P3-T04; additive). `timerStart`, `timerPause`, `timerStop` and `energy` are the "Timer running" and "Energy zone" rows above, now named in `TfIcons`. `timeOfDay` (`schedule`) is new, for a time of day in a parsed token chip; `schedule` is also the Pending status glyph, and the two never share a surface (a chip is not a status).
+
+| Concept | `TfIcons` | Symbol |
+|---|---|---|
+| Start / resume timer | `timerStart` | `play_arrow` |
+| Pause timer | `timerPause` | `pause` |
+| Stop timer | `timerStop` | `stop` |
+| Energy zone | `energy` | `battery_charging_full` |
+| Time of day | `timeOfDay` | `schedule` |
+
 ### 18.6 Rules
 
 - **Never invent a second icon for a concept already in §18.5.** If a screen needs a concept that is missing, add the row here before using it.

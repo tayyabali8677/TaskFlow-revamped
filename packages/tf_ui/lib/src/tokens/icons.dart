@@ -109,6 +109,14 @@ abstract final class TfIcons {
   static const IconData skip = Symbols.skip_next;
   static const IconData resume = Symbols.play_circle;
 
+  /// §18.5, time components (P3-T04): timer controls, the energy zone and a
+  /// time of day. The first four are rows already in the canonical table.
+  static const IconData timerStart = Symbols.play_arrow;
+  static const IconData timerPause = Symbols.pause;
+  static const IconData timerStop = Symbols.stop;
+  static const IconData energy = Symbols.battery_charging_full;
+  static const IconData timeOfDay = Symbols.schedule;
+
   /// §18.5, small-control glyphs used by list editors (added with the task
   /// form, P1-T11): remove a row, move a row up or down.
   static const IconData moveUp = Symbols.arrow_upward;
