@@ -8898,6 +8898,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Planning'**
   String get energySectionTitle;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily plan'**
+  String get planTitle;
+
+  /// No description provided for @planPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get planPickDay;
+
+  /// No description provided for @planNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get planNow;
+
+  /// No description provided for @planEnergyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy zones'**
+  String get planEnergyLink;
+
+  /// No description provided for @planFromCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan this day'**
+  String get planFromCalendar;
+
+  /// No description provided for @planCapacityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get planCapacityTitle;
+
+  /// No description provided for @planCapacityLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned {planned} of {available}'**
+  String planCapacityLine(String planned, String available);
+
+  /// The working window the capacity is measured against, for example 9:00 AM to 5:00 PM.
+  ///
+  /// In en, this message translates to:
+  /// **'{window}'**
+  String planCapacityWindow(String window);
+
+  /// No description provided for @planCapacityBar.
+  ///
+  /// In en, this message translates to:
+  /// **'{planned} planned of {available}'**
+  String planCapacityBar(String planned, String available);
+
+  /// No description provided for @planCapacityFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} free'**
+  String planCapacityFree(String time);
+
+  /// No description provided for @planCapacityOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} over'**
+  String planCapacityOver(String time);
+
+  /// No description provided for @planOverCommittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have planned more than the day holds'**
+  String get planOverCommittedTitle;
+
+  /// No description provided for @planOverCommitted.
+  ///
+  /// In en, this message translates to:
+  /// **'{planned} is planned and the working day has {available}. Move something to another day or shorten a block.'**
+  String planOverCommitted(String planned, String available);
+
+  /// No description provided for @planDoubleBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} is double-booked: blocks overlap.'**
+  String planDoubleBooked(String time);
+
+  /// No description provided for @planPeakOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{asked} is planned in peak-energy hours, and only {exists} of them exist.'**
+  String planPeakOver(String asked, String exists);
+
+  /// No description provided for @planUnscheduledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unscheduled tasks'**
+  String get planUnscheduledTitle;
+
+  /// No description provided for @planSheetHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the list of unscheduled tasks'**
+  String get planSheetHandle;
+
+  /// No description provided for @planUnscheduledTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by priority'**
+  String get planUnscheduledTabs;
+
+  /// No description provided for @planTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get planTabAll;
+
+  /// No description provided for @planTabHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get planTabHigh;
+
+  /// No description provided for @planTabMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get planTabMedium;
+
+  /// No description provided for @planTabLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get planTabLow;
+
+  /// No description provided for @planUnscheduledEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to schedule for this day.'**
+  String get planUnscheduledEmpty;
+
+  /// No description provided for @planTabEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this priority.'**
+  String get planTabEmpty;
+
+  /// No description provided for @planPlaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Place {title} on the day'**
+  String planPlaceLabel(String title);
+
+  /// No description provided for @planNoEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'No estimate'**
+  String get planNoEstimate;
+
+  /// No description provided for @planOpenCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'Unscheduled ({count})'**
+  String planOpenCandidates(int count);
+
+  /// No description provided for @planPlacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time for {title}.'**
+  String planPlacing(String title);
+
+  /// No description provided for @planPlacingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get planPlacingCancel;
+
+  /// No description provided for @planEmptyPointer.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is scheduled yet. Drag a task from the list onto the grid, or select it and pick a time.'**
+  String get planEmptyPointer;
+
+  /// No description provided for @planEmptyTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is scheduled yet. Open the list, choose a task, then tap a time.'**
+  String get planEmptyTouch;
+
+  /// No description provided for @planBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get planBackToList;
+
+  /// No description provided for @planLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan could not be loaded'**
+  String get planLoadErrorTitle;
+
+  /// No description provided for @planLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks are safe. Try again in a moment.'**
+  String get planLoadError;
 }
 
 class _AppLocalizationsDelegate

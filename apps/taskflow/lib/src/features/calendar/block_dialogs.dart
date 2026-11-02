@@ -135,20 +135,28 @@ final class BlockEditUnschedule extends BlockEdit {
 }
 
 /// Opens the editor for [item] (a task block) in a bottom sheet.
-Future<BlockEdit?> showBlockEditor(BuildContext context, CalendarItem item) {
+/// [unscheduleLabel] words the button that takes the block off the grid ("Take
+/// off calendar" on the calendar, "Back to the list" on the daily plan).
+Future<BlockEdit?> showBlockEditor(
+  BuildContext context,
+  CalendarItem item, {
+  String? unscheduleLabel,
+}) {
   final l10n = context.l10n;
   return showTfSheet<BlockEdit>(
     context,
     title: item.title,
     dismissLabel: l10n.commonClose,
-    builder: (ctx) => _BlockEditor(item: item),
+    builder: (ctx) =>
+        _BlockEditor(item: item, unscheduleLabel: unscheduleLabel),
   );
 }
 
 class _BlockEditor extends StatefulWidget {
-  const _BlockEditor({required this.item});
+  const _BlockEditor({required this.item, this.unscheduleLabel});
 
   final CalendarItem item;
+  final String? unscheduleLabel;
 
   @override
   State<_BlockEditor> createState() => _BlockEditorState();
@@ -235,7 +243,7 @@ class _BlockEditorState extends State<_BlockEditor> {
                     .pop(BlockEditComplete(completed: !item.completed)),
               ),
               TfButton.tertiary(
-                label: l10n.calEditorUnschedule,
+                label: widget.unscheduleLabel ?? l10n.calEditorUnschedule,
                 onPressed: () =>
                     Navigator.of(context).pop(const BlockEditUnschedule()),
               ),

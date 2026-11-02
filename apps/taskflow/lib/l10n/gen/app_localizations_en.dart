@@ -5690,4 +5690,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get energySectionTitle => 'Planning';
+
+  @override
+  String get planTitle => 'Daily plan';
+
+  @override
+  String get planPickDay => 'Pick a day';
+
+  @override
+  String get planNow => 'Now';
+
+  @override
+  String get planEnergyLink => 'Energy zones';
+
+  @override
+  String get planFromCalendar => 'Plan this day';
+
+  @override
+  String get planCapacityTitle => 'Capacity';
+
+  @override
+  String planCapacityLine(String planned, String available) {
+    return 'Planned $planned of $available';
+  }
+
+  @override
+  String planCapacityWindow(String window) {
+    return '$window';
+  }
+
+  @override
+  String planCapacityBar(String planned, String available) {
+    return '$planned planned of $available';
+  }
+
+  @override
+  String planCapacityFree(String time) {
+    return '$time free';
+  }
+
+  @override
+  String planCapacityOver(String time) {
+    return '$time over';
+  }
+
+  @override
+  String get planOverCommittedTitle =>
+      'You have planned more than the day holds';
+
+  @override
+  String planOverCommitted(String planned, String available) {
+    return '$planned is planned and the working day has $available. Move something to another day or shorten a block.';
+  }
+
+  @override
+  String planDoubleBooked(String time) {
+    return '$time is double-booked: blocks overlap.';
+  }
+
+  @override
+  String planPeakOver(String asked, String exists) {
+    return '$asked is planned in peak-energy hours, and only $exists of them exist.';
+  }
+
+  @override
+  String get planUnscheduledTitle => 'Unscheduled tasks';
+
+  @override
+  String get planSheetHandle => 'Resize the list of unscheduled tasks';
+
+  @override
+  String get planUnscheduledTabs => 'Filter by priority';
+
+  @override
+  String get planTabAll => 'All';
+
+  @override
+  String get planTabHigh => 'High';
+
+  @override
+  String get planTabMedium => 'Medium';
+
+  @override
+  String get planTabLow => 'Low';
+
+  @override
+  String get planUnscheduledEmpty => 'Nothing left to schedule for this day.';
+
+  @override
+  String get planTabEmpty => 'Nothing in this priority.';
+
+  @override
+  String planPlaceLabel(String title) {
+    return 'Place $title on the day';
+  }
+
+  @override
+  String get planNoEstimate => 'No estimate';
+
+  @override
+  String planOpenCandidates(int count) {
+    return 'Unscheduled ($count)';
+  }
+
+  @override
+  String planPlacing(String title) {
+    return 'Choose a time for $title.';
+  }
+
+  @override
+  String get planPlacingCancel => 'Cancel';
+
+  @override
+  String get planEmptyPointer =>
+      'Nothing is scheduled yet. Drag a task from the list onto the grid, or select it and pick a time.';
+
+  @override
+  String get planEmptyTouch =>
+      'Nothing is scheduled yet. Open the list, choose a task, then tap a time.';
+
+  @override
+  String get planBackToList => 'Back to the list';
+
+  @override
+  String get planLoadErrorTitle => 'The plan could not be loaded';
+
+  @override
+  String get planLoadError => 'Your tasks are safe. Try again in a moment.';
 }

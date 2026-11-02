@@ -14,6 +14,7 @@ import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/plan/energy_zones_screen.dart';
+import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
@@ -139,6 +140,12 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
           ),
         ],
       TfDestination.calendar => [
+          GoRoute(
+            path: planPath,
+            name: 'plan',
+            builder: (context, state) =>
+                PlanScreen(link: PlanRoute.fromState(state)),
+          ),
           GoRoute(
             path: energyZonesPath,
             name: 'energy-zones',

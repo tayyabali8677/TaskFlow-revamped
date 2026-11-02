@@ -189,6 +189,10 @@ class CalendarHeader extends ConsumerWidget {
                 TfSegment(value: CalendarView.month, label: l10n.calModeMonth),
               ],
             ),
+            TfButton.secondary(
+              label: l10n.planFromCalendar,
+              onPressed: () => PlanRoute(date: view.anchor).go(context),
+            ),
             if (!android)
               TfButton.primary(
                 label: l10n.calAddTask,

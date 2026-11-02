@@ -13,6 +13,7 @@
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
+/// | `/plan?date`        | [PlanRoute]          | Calendar     |
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
@@ -41,6 +42,7 @@ const String areasPath = '/areas';
 const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
 const String calendarPath = '/calendar';
+const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
 const String searchPath = '/search';
 
@@ -220,6 +222,27 @@ final class CalendarRoute extends AppRoute {
       queryParameters: query.isEmpty ? null : query,
     ).toString();
   }
+}
+
+/// The daily plan (S-06), optionally opened on a day. A bare `/plan` keeps the
+/// day last planned.
+final class PlanRoute extends AppRoute {
+  const PlanRoute({this.date});
+
+  /// Reads the query of [state]. A malformed `date` is ignored, never an
+  /// error.
+  factory PlanRoute.fromState(GoRouterState state) {
+    final raw = state.uri.queryParameters['date'];
+    return PlanRoute(date: raw == null ? null : LocalDate.tryParse(raw));
+  }
+
+  final LocalDate? date;
+
+  @override
+  String get location => Uri(
+        path: planPath,
+        queryParameters: date == null ? null : {'date': date.toString()},
+      ).toString();
 }
 
 /// The energy zones editor (S-88), reached from the daily plan and Settings.

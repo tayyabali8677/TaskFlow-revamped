@@ -29,6 +29,13 @@ Future<GoRouterState> _stateFor(WidgetTester tester, String location) async {
         ],
       ),
       GoRoute(
+        path: '/plan',
+        builder: (context, state) {
+          captured = state;
+          return const SizedBox();
+        },
+      ),
+      GoRoute(
         path: '/calendar',
         builder: (context, state) {
           captured = state;
@@ -83,6 +90,12 @@ void main() {
             .location,
         '/calendar?view=week&date=2027-01-15',
       );
+    });
+
+    test('plan carries an optional day', () {
+      expect(const PlanRoute().location, '/plan');
+      expect(PlanRoute(date: LocalDate(2026, 11, 4)).location,
+          '/plan?date=2026-11-04');
     });
 
     test('search carries the query, encoded, and omits a blank one', () {
@@ -171,6 +184,16 @@ void main() {
       parsed = CalendarRoute.fromState(state);
       expect(parsed.view, isNull);
       expect(parsed.date, isNull);
+    });
+
+    testWidgets('plan day round-trips; a bad date is ignored', (tester) async {
+      var state = await _stateFor(
+        tester,
+        PlanRoute(date: LocalDate(2026, 11, 4)).location,
+      );
+      expect(PlanRoute.fromState(state).date, LocalDate(2026, 11, 4));
+      state = await _stateFor(tester, '/plan?date=tomorrow');
+      expect(PlanRoute.fromState(state).date, isNull);
     });
 
     testWidgets('an unknown view or blank filter is ignored, not an error',

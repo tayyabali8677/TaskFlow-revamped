@@ -176,7 +176,7 @@ class _EnergyZonesScreenState extends ConsumerState<EnergyZonesScreen> {
               TfIconButton(
                 icon: TfIcons.back,
                 semanticLabel: l10n.energyBack,
-                onPressed: () => goBackOr(context, const CalendarRoute()),
+                onPressed: () => goBackOr(context, const PlanRoute()),
               ),
               Semantics(
                 header: true,
