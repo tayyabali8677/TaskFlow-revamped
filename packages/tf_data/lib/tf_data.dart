@@ -39,6 +39,7 @@ export 'src/repository/note_folder_repository.dart';
 export 'src/repository/note_indexer.dart';
 export 'src/repository/note_link_repository.dart';
 export 'src/repository/note_repository.dart';
+export 'src/repository/note_search_repository.dart';
 export 'src/repository/note_version_repository.dart';
 export 'src/repository/notes_ids.dart';
 export 'src/repository/project_repository.dart';
