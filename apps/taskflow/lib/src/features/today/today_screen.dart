@@ -192,9 +192,13 @@ class _Loading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.all(TfSpacing.s7),
-      child: Center(child: CircularProgressIndicator()),
+    return Padding(
+      padding: const EdgeInsets.all(TfSpacing.s7),
+      child: Center(
+        child: CircularProgressIndicator(
+          semanticsLabel: context.l10n.commonLoading,
+        ),
+      ),
     );
   }
 }

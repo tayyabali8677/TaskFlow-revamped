@@ -216,12 +216,28 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
         final header = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.tasklistTitle,
-                style: Theme.of(context).textTheme.headlineLarge,
-              ),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: TfSpacing.s4,
+              runSpacing: TfSpacing.s2,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.tasklistTitle,
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                ),
+                // The only in-app way to the list of repeating tasks.
+                IntrinsicWidth(
+                  child: TfButton.tertiary(
+                    key: const ValueKey('tasks-repeating-link'),
+                    label: l10n.recurrenceTitle,
+                    onPressed: () => const RecurrenceRoute().go(context),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: TfSpacing.s4),
             SmartViewTabs(
