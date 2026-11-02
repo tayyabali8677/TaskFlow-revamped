@@ -210,4 +210,82 @@ void main() {
       }
     }
   });
+
+  group('bounded scan window', () {
+    final daily = RecurrenceRule(
+        frequency: Frequency.daily, startDate: LocalDate(2026, 1, 1));
+
+    test('a far reschedule into the window is still found', () {
+      final out = project(
+        binding(daily),
+        LocalDate(2026, 11, 1),
+        LocalDate(2026, 11, 3),
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: LocalDate(2026, 3, 1),
+            rescheduledTo: LocalDate(2026, 11, 2),
+          ),
+        ],
+      );
+      expect(
+        out.where((o) => o.scheduledDate == LocalDate(2026, 3, 1)),
+        hasLength(1),
+      );
+      // And the day it left is no longer listed on its own date.
+      final early = project(
+        binding(daily),
+        LocalDate(2026, 3, 1),
+        LocalDate(2026, 3, 1),
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: LocalDate(2026, 3, 1),
+            rescheduledTo: LocalDate(2026, 11, 2),
+          ),
+        ],
+      );
+      expect(early, isEmpty);
+    });
+
+    test('matches the wide scan on random reschedules', () {
+      final rng = Random(5);
+      for (var i = 0; i < 60; i++) {
+        final overrides = <OccurrenceOverride>[
+          for (var k = 0; k < 6; k++)
+            () {
+              final d = LocalDate(2026, 1, 1).addDays(rng.nextInt(400));
+              return OccurrenceOverride(
+                scheduledDate: d,
+                rescheduledTo: d.addDays(rng.nextInt(200) - 100),
+              );
+            }(),
+        ];
+        final from = LocalDate(2026, 1, 1).addDays(rng.nextInt(400));
+        final to = from.addDays(rng.nextInt(30));
+        final narrow = project(binding(daily), from, to, overrides: overrides);
+        final wide = RecurrenceSchedule(
+          rule: daily,
+          defaultPriority: Priority.medium,
+          overrides: overrides,
+        ).occurrencesLandingBetween(from, to);
+        expect(narrow.map((o) => o.occurrence).toSet(), wide.toSet());
+      }
+    });
+
+    test('100 daily rules over a 14-day window project quickly', () {
+      final sw = Stopwatch()..start();
+      var n = 0;
+      for (var i = 0; i < 100; i++) {
+        n += project(
+          binding(daily),
+          LocalDate(2026, 11, 2),
+          LocalDate(2026, 11, 16),
+          today: LocalDate(2026, 11, 2),
+        ).length;
+      }
+      expect(n, 1500);
+      // About 20 ms measured; the bound only catches a return to the
+      // year-wide scan (about 80 ms), with room for a slow box.
+      expect(sw.elapsedMilliseconds, lessThan(70));
+    });
+  });
 }
