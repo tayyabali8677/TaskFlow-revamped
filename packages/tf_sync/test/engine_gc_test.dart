@@ -17,7 +17,7 @@ SimWorld world({int devices = 3}) => SimWorld(
       seed: 1,
     );
 
-SimDevice dev(SimWorld w, int i) => w.devices[i];
+SimDevice dev(SimWorld w, int i) => w.device(i);
 SyncEngine engine(SimWorld w, int i) =>
     (dev(w, i).driver as EngineDriver).engine;
 
@@ -259,4 +259,4 @@ PeerMeta _metaAtShape(String id, int shape) => PeerMeta(
       publishedWallMs: 1,
     );
 
-EngineDriver drv(SimWorld w, int i) => w.devices[i].driver as EngineDriver;
+EngineDriver drv(SimWorld w, int i) => w.device(i).driver as EngineDriver;

@@ -106,6 +106,19 @@ final class LedgerAppendOp extends SimOp {
       "LedgerAppendOp($device, '$id', $amountMinor, '$accountId', '$category')";
 }
 
+/// An op only some nodes understand (a test package's own: recurrence,
+/// reminders, a backup restore). The in-memory device refuses it. [params] must
+/// be plain values so the op prints as Dart.
+final class ExtOp extends SimOp {
+  const ExtOp(this.device, this.kind, [this.params = const {}]);
+  final int device;
+  final String kind;
+  final Map<String, Object?> params;
+
+  @override
+  String toDart() => "ExtOp($device, '$kind', ${_map(params)})";
+}
+
 /// A device runs one sync.
 final class SyncOp extends SimOp {
   const SyncOp(this.device);

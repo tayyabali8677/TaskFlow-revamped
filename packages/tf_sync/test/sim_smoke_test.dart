@@ -178,7 +178,7 @@ void main() {
       ];
       final o = await runScenario(ops, config, seed: 5);
       expect(o.violations, isEmpty);
-      expect(o.world.devices[0].stamps.length, 5);
+      expect(o.world.device(0).stamps.length, 5);
     });
   });
 

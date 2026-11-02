@@ -13,6 +13,7 @@ export 'src/sim/engine_driver.dart';
 export 'src/sim/invariants.dart';
 export 'src/sim/op_generator.dart';
 export 'src/sim/reference_model.dart';
+export 'src/sim/replica_store_contract.dart';
 export 'src/sim/sim_clock.dart';
 export 'src/sim/sim_device.dart';
 export 'src/sim/sim_network.dart';

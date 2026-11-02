@@ -226,13 +226,18 @@ final class SyncEngine {
   final int Function() _wallMs;
   final Map<String, UniqueResolver> _resolvers;
 
+  /// Prefix of the store keys that hold how far each peer's log has been read.
+  /// A store that is replaced wholesale (a backup restore) clears them so
+  /// every log is read again.
+  static const String peerLogKeyPrefix = 'sync.peer.';
+
   static const String _kSeq = 'sync.seq';
   static const String _kEpoch = 'sync.epoch';
   static const String _kForgotten = 'sync.forgotten';
   static const String _kKnown = 'sync.knownPeers';
   static const String _kOwnMax = 'sync.ownMax';
   static const String _kPubSchema = 'sync.pubSchema';
-  static String _kPeer(String id) => 'sync.peer.$id';
+  static String _kPeer(String id) => '$peerLogKeyPrefix$id';
 
   Future<int> _epoch() async =>
       int.tryParse(await store.getState(_kEpoch) ?? '') ?? 0;
@@ -358,6 +363,50 @@ final class SyncEngine {
       res.errors.add('meta: ${e.message}');
     }
     if (behind) res.status = rs;
+    return res;
+  }
+
+  /// Applies this device's own published log again. After a backup restore the
+  /// restored rows can be older than edits this device made and published
+  /// since the backup; peers never send those back (each device forwards only
+  /// its own writes), so without this the device would stay behind the group
+  /// for good. Merging is idempotent: rows that are already current change
+  /// nothing.
+  Future<SyncResult> reingestOwnLog() async {
+    final res = SyncResult._(SyncStatus.ok);
+    try {
+      final refs = await mailbox.listSegments(config.deviceId);
+      for (final ref in refs) {
+        final Segment seg;
+        try {
+          seg = codec.decode(await mailbox.getSegment(ref), expect: ref);
+        } on MailboxException catch (e) {
+          res.errors.add('${ref.path}: ${e.message}');
+          continue;
+        } on SegmentFormatException {
+          continue;
+        }
+        final action = classifySegment(
+          seg,
+          ownSchema: config.schemaVersion,
+          ownProtocol: config.protocolVersion,
+          shims: config.shims,
+        );
+        if (action == SegmentAction.hold) continue;
+        final rows = action == SegmentAction.ingestWithShim
+            ? config.shims[seg.schemaVersion]!(seg.rows)
+            : seg.rows;
+        try {
+          await _applyRemote(rows, behindEpoch: false, res: res);
+          res.pulledSegments++;
+        } on DescriptorException catch (e) {
+          res.errors.add('${ref.path}: ${e.message}');
+        }
+      }
+    } on MailboxException catch (e) {
+      res.status = SyncStatus.unreachable;
+      res.errors.add(e.message);
+    }
     return res;
   }
 

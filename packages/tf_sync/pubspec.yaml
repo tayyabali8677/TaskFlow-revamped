@@ -19,6 +19,6 @@ dependencies:
   # Hlc and SyncClass only.
   tf_domain:
     path: ../tf_domain
-
-dev_dependencies:
+  # Only `lib/testing.dart` imports it (the shared ReplicaStore contract
+  # suite), so a store in another package reuses the same tests.
   test: 1.31.1

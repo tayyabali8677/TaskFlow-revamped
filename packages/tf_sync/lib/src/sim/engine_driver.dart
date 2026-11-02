@@ -30,18 +30,23 @@ final class EngineDriver implements SimSyncDriver {
     this.device, {
     this.shims = const {},
     this.gc = const GcPolicy(),
+    this.resolvers,
   });
 
   /// A factory for `SimConfig.driver`.
   static SimDriverFactory factory({
     Map<int, SchemaShim> shims = const {},
     GcPolicy gc = const GcPolicy(),
+    List<UniqueResolver> Function()? resolvers,
   }) =>
-      (d) => EngineDriver(d, shims: shims, gc: gc);
+      (d) => EngineDriver(d, shims: shims, gc: gc, resolvers: resolvers);
 
-  final SimDevice device;
+  final SimNode device;
   final Map<int, SchemaShim> shims;
   final GcPolicy gc;
+
+  /// The resolvers for the schema under test; the toy schema's by default.
+  final List<UniqueResolver> Function()? resolvers;
   SyncEngine? _engine;
   int _shape = -1;
 
@@ -57,7 +62,7 @@ final class EngineDriver implements SimSyncDriver {
           schemaVersion: device.schemaVersion,
           shims: shims,
           gc: gc,
-          resolvers: simResolvers(),
+          resolvers: resolvers?.call() ?? simResolvers(),
         ),
         store: device.store,
         mailbox: device.mailbox,
