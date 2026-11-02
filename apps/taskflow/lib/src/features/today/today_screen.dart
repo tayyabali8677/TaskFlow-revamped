@@ -20,6 +20,7 @@ import '../../shell/page_column.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
 import '../recurrence/occurrence_section.dart';
+import '../ritual/ritual_today_card.dart';
 import '../routine/routine_mini_widget.dart';
 import 'today_providers.dart';
 
@@ -71,6 +72,10 @@ class TodayScreen extends ConsumerWidget {
                     hasSeries: hasSeries,
                   ),
           ),
+          // Last, so it never pushes the day's tasks down (see the layout
+          // tests at 360 px and 2x text).
+          const SizedBox(height: TfSpacing.s6),
+          const RitualTodayCard(),
         ],
       ),
     );

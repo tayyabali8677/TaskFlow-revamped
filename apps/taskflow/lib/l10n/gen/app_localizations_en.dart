@@ -7492,4 +7492,440 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewPastOpen => 'Open';
+
+  @override
+  String get ritualTitle => 'Daily ritual';
+
+  @override
+  String get ritualTagline => 'A calmer start. A more intentional day.';
+
+  @override
+  String get ritualSelectorLabel => 'Choose a ritual';
+
+  @override
+  String get ritualSegmentMorning => 'Morning';
+
+  @override
+  String get ritualSegmentEvening => 'Evening';
+
+  @override
+  String get ritualSegmentWeekly => 'Weekly';
+
+  @override
+  String ritualSegmentDone(String name) {
+    return '$name, done';
+  }
+
+  @override
+  String get ritualOpenReview => 'Open the weekly review';
+
+  @override
+  String get ritualBack => 'Back';
+
+  @override
+  String get ritualContinue => 'Continue';
+
+  @override
+  String get ritualSkip => 'Skip for now';
+
+  @override
+  String get ritualClose => 'Save and close';
+
+  @override
+  String get ritualDiscard => 'Discard draft';
+
+  @override
+  String get ritualDiscardTitle => 'Discard this draft?';
+
+  @override
+  String get ritualDiscardBody =>
+      'This deletes what you wrote in this ritual. Tasks you already moved stay where they are.';
+
+  @override
+  String get ritualDiscardConfirm => 'Discard draft';
+
+  @override
+  String get ritualDiscardKeep => 'Keep draft';
+
+  @override
+  String ritualStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String ritualRailStep(int number, String title) {
+    return 'Step $number: $title';
+  }
+
+  @override
+  String get ritualStepDegraded =>
+      'This step could not load its tasks. You can still write it by hand.';
+
+  @override
+  String get ritualLoadErrorTitle => 'This ritual could not be loaded';
+
+  @override
+  String get ritualLoadErrorBody =>
+      'Nothing you wrote is lost. Try again in a moment.';
+
+  @override
+  String get ritualRetry => 'Try again';
+
+  @override
+  String get ritualExplainerStart => 'Start';
+
+  @override
+  String get ritualDoneBody => 'Done. This is what you wrote.';
+
+  @override
+  String get ritualEdit => 'Edit answers';
+
+  @override
+  String get ritualNothingYet => 'Nothing written yet.';
+
+  @override
+  String ritualMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String ritualTasksGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks no longer exist',
+      one: '1 task no longer exists',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ritualSelectAll => 'Select all';
+
+  @override
+  String get ritualMorningTitle => 'Morning ritual';
+
+  @override
+  String get ritualMorningSubtitle => 'Set your intention. Create momentum.';
+
+  @override
+  String get ritualMorningExplainer =>
+      'A short plan for the day in four steps: look back at yesterday, choose the three things that matter most, set an intention, and begin. Your answers are kept as you go, so you can leave and come back.';
+
+  @override
+  String get ritualMorningFinish => 'Begin my day';
+
+  @override
+  String get ritualMorningStep1 => 'Yesterday';
+
+  @override
+  String get ritualMorningStep1Hint => 'What got done, and what was left.';
+
+  @override
+  String get ritualMorningStep2 => 'Top 3';
+
+  @override
+  String get ritualMorningStep2Hint => 'What matters most today?';
+
+  @override
+  String get ritualMorningStep3 => 'Intention';
+
+  @override
+  String get ritualMorningStep3Hint => 'How do you want to show up today?';
+
+  @override
+  String get ritualMorningStep4 => 'Begin';
+
+  @override
+  String get ritualMorningStep4Hint => 'Look it over and start the day.';
+
+  @override
+  String get ritualYesterdayEmpty =>
+      'Nothing was completed or left open yesterday.';
+
+  @override
+  String ritualYesterdayDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks completed',
+      one: '1 task completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ritualYesterdayOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks left open',
+      one: '1 task left open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ritualYesterdayNoteLabel => 'A line about yesterday';
+
+  @override
+  String get ritualYesterdayNoteHint =>
+      'Optional. Anything worth carrying into today.';
+
+  @override
+  String get ritualTopEmpty => 'No tasks chosen yet.';
+
+  @override
+  String get ritualTopPick => 'Choose tasks';
+
+  @override
+  String get ritualTopNoCandidates =>
+      'No open tasks are due today or earlier. Write what matters most instead.';
+
+  @override
+  String ritualTopRemove(String title) {
+    return 'Remove from Top 3: $title';
+  }
+
+  @override
+  String get ritualTypedTopLabel => 'What matters most today';
+
+  @override
+  String get ritualTypedTopHint => 'Write up to three things.';
+
+  @override
+  String get ritualIntentionLabel => 'Intention for the day';
+
+  @override
+  String get ritualIntentionHint => 'Today I will...';
+
+  @override
+  String get ritualMorningSummaryTasks => 'Top 3 for today';
+
+  @override
+  String get ritualMorningSummaryTyped => 'Also on the list';
+
+  @override
+  String get ritualMorningSummaryIntention => 'Intention';
+
+  @override
+  String get ritualMorningSummaryYesterday => 'About yesterday';
+
+  @override
+  String get ritualEveningTitle => 'Evening ritual';
+
+  @override
+  String get ritualEveningSubtitle => 'Close the day with clarity.';
+
+  @override
+  String get ritualEveningExplainer =>
+      'A short look back in four steps: name what went well, decide what to do with what is unfinished, reflect, and finish. Your answers are kept as you go, so you can leave and come back.';
+
+  @override
+  String get ritualEveningFinish => 'Finish the day';
+
+  @override
+  String get ritualEveningStep1 => 'Wins';
+
+  @override
+  String get ritualEveningStep1Hint => 'What went well today?';
+
+  @override
+  String get ritualEveningStep2 => 'Unfinished';
+
+  @override
+  String get ritualEveningStep2Hint =>
+      'Be honest and decide what happens next.';
+
+  @override
+  String get ritualEveningStep3 => 'Reflection';
+
+  @override
+  String get ritualEveningStep3Hint => 'What did you learn today?';
+
+  @override
+  String get ritualEveningStep4 => 'Done';
+
+  @override
+  String get ritualEveningStep4Hint => 'Look it over and close the day.';
+
+  @override
+  String get ritualWinsEmpty => 'No task was completed today.';
+
+  @override
+  String ritualWinsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks completed today',
+      one: '1 task completed today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ritualWinsLabel => 'Your own wins';
+
+  @override
+  String get ritualWinsHint =>
+      'Optional. Anything that went well, done or not.';
+
+  @override
+  String get ritualUnfinishedEmpty => 'Nothing is left open for today.';
+
+  @override
+  String ritualMoveAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Move $count tasks to tomorrow',
+      one: 'Move 1 task to tomorrow',
+      zero: 'Move to tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ritualMoveDisabled => 'Choose at least one task first.';
+
+  @override
+  String ritualMovedToast(int count, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Moved $count tasks to $dateString.',
+      one: 'Moved 1 task to $dateString.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ritualMovedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks moved to tomorrow',
+      one: '1 task moved to tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ritualLeftOverLabel => 'Anything else left over';
+
+  @override
+  String get ritualLeftOverHint => 'Optional. A note for tomorrow.';
+
+  @override
+  String get ritualReflectionLabel => 'Reflection on the day';
+
+  @override
+  String get ritualReflectionHint => 'Write as much or as little as you like.';
+
+  @override
+  String get ritualEveningSummaryMoved => 'Moved to tomorrow';
+
+  @override
+  String get ritualEveningSummaryWins => 'Wins';
+
+  @override
+  String get ritualEveningSummaryLeftOver => 'Left over';
+
+  @override
+  String get ritualEveningSummaryReflection => 'Reflection';
+
+  @override
+  String get ritualWeeklyTitle => 'Weekly ritual';
+
+  @override
+  String get ritualWeeklySubtitle => 'Zoom out. Realign.';
+
+  @override
+  String get ritualWeeklyExplainer =>
+      'The weekly review in five steps: see how the week went, deal with what slipped, reflect, choose next week\'s priorities, and finish. It is the same review as the Weekly review screen, so you can continue it there.';
+
+  @override
+  String get ritualWeeklyFinish => 'Finish the review';
+
+  @override
+  String get ritualWeeklyStep1 => 'Summary';
+
+  @override
+  String get ritualWeeklyStep1Hint => 'How the week went.';
+
+  @override
+  String get ritualWeeklyStep2 => 'Backlog';
+
+  @override
+  String get ritualWeeklyStep2Hint =>
+      'What slipped, and what to carry forward.';
+
+  @override
+  String get ritualWeeklyStep3 => 'Reflect';
+
+  @override
+  String get ritualWeeklyStep3Hint => 'What you did and what you learned.';
+
+  @override
+  String get ritualWeeklyStep4 => 'Priorities';
+
+  @override
+  String get ritualWeeklyStep4Hint =>
+      'What matters most next week, and your goals.';
+
+  @override
+  String get ritualWeeklyStep5 => 'Done';
+
+  @override
+  String get ritualWeeklyStep5Hint => 'Look it over and complete the review.';
+
+  @override
+  String get ritualWeeklyDoneBody => 'This week\'s review is complete.';
+
+  @override
+  String get ritualWeeklyCarried => 'Carried forward';
+
+  @override
+  String ritualWeeklyCarriedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks carried to next week',
+      one: '1 task carried to next week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ritualTodayTitle => 'Rituals';
+
+  @override
+  String get ritualTodayMorning => 'Start the morning ritual';
+
+  @override
+  String get ritualTodayMorningResume => 'Resume the morning ritual';
+
+  @override
+  String get ritualTodayMorningDone => 'Morning ritual done';
+
+  @override
+  String get ritualTodayEvening => 'Start the evening ritual';
+
+  @override
+  String get ritualTodayEveningResume => 'Resume the evening ritual';
+
+  @override
+  String get ritualTodayEveningDone => 'Evening ritual done';
+
+  @override
+  String get ritualTodayWeekly => 'Weekly review';
+
+  @override
+  String get ritualTodayWeeklyResume => 'Resume the weekly review';
+
+  @override
+  String get ritualTodayWeeklyDone => 'Weekly review done';
 }

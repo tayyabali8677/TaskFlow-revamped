@@ -11539,6 +11539,696 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get reviewPastOpen;
+
+  /// No description provided for @ritualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily ritual'**
+  String get ritualTitle;
+
+  /// No description provided for @ritualTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A calmer start. A more intentional day.'**
+  String get ritualTagline;
+
+  /// No description provided for @ritualSelectorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a ritual'**
+  String get ritualSelectorLabel;
+
+  /// No description provided for @ritualSegmentMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get ritualSegmentMorning;
+
+  /// No description provided for @ritualSegmentEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get ritualSegmentEvening;
+
+  /// No description provided for @ritualSegmentWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get ritualSegmentWeekly;
+
+  /// A ritual in the selector once it is complete, for example Morning, done.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, done'**
+  String ritualSegmentDone(String name);
+
+  /// No description provided for @ritualOpenReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the weekly review'**
+  String get ritualOpenReview;
+
+  /// No description provided for @ritualBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get ritualBack;
+
+  /// No description provided for @ritualContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get ritualContinue;
+
+  /// No description provided for @ritualSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get ritualSkip;
+
+  /// No description provided for @ritualClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and close'**
+  String get ritualClose;
+
+  /// No description provided for @ritualDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard draft'**
+  String get ritualDiscard;
+
+  /// No description provided for @ritualDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this draft?'**
+  String get ritualDiscardTitle;
+
+  /// No description provided for @ritualDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes what you wrote in this ritual. Tasks you already moved stay where they are.'**
+  String get ritualDiscardBody;
+
+  /// No description provided for @ritualDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard draft'**
+  String get ritualDiscardConfirm;
+
+  /// No description provided for @ritualDiscardKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep draft'**
+  String get ritualDiscardKeep;
+
+  /// No description provided for @ritualStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String ritualStepOf(int current, int total);
+
+  /// No description provided for @ritualRailStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}: {title}'**
+  String ritualRailStep(int number, String title);
+
+  /// No description provided for @ritualStepDegraded.
+  ///
+  /// In en, this message translates to:
+  /// **'This step could not load its tasks. You can still write it by hand.'**
+  String get ritualStepDegraded;
+
+  /// No description provided for @ritualLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This ritual could not be loaded'**
+  String get ritualLoadErrorTitle;
+
+  /// No description provided for @ritualLoadErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing you wrote is lost. Try again in a moment.'**
+  String get ritualLoadErrorBody;
+
+  /// No description provided for @ritualRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get ritualRetry;
+
+  /// No description provided for @ritualExplainerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get ritualExplainerStart;
+
+  /// No description provided for @ritualDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. This is what you wrote.'**
+  String get ritualDoneBody;
+
+  /// No description provided for @ritualEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit answers'**
+  String get ritualEdit;
+
+  /// No description provided for @ritualNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written yet.'**
+  String get ritualNothingYet;
+
+  /// No description provided for @ritualMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String ritualMore(int count);
+
+  /// No description provided for @ritualTasksGone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task no longer exists} other{{count} tasks no longer exist}}'**
+  String ritualTasksGone(int count);
+
+  /// No description provided for @ritualSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get ritualSelectAll;
+
+  /// No description provided for @ritualMorningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning ritual'**
+  String get ritualMorningTitle;
+
+  /// No description provided for @ritualMorningSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your intention. Create momentum.'**
+  String get ritualMorningSubtitle;
+
+  /// No description provided for @ritualMorningExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'A short plan for the day in four steps: look back at yesterday, choose the three things that matter most, set an intention, and begin. Your answers are kept as you go, so you can leave and come back.'**
+  String get ritualMorningExplainer;
+
+  /// No description provided for @ritualMorningFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin my day'**
+  String get ritualMorningFinish;
+
+  /// No description provided for @ritualMorningStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get ritualMorningStep1;
+
+  /// No description provided for @ritualMorningStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What got done, and what was left.'**
+  String get ritualMorningStep1Hint;
+
+  /// No description provided for @ritualMorningStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3'**
+  String get ritualMorningStep2;
+
+  /// No description provided for @ritualMorningStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What matters most today?'**
+  String get ritualMorningStep2Hint;
+
+  /// No description provided for @ritualMorningStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Intention'**
+  String get ritualMorningStep3;
+
+  /// No description provided for @ritualMorningStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to show up today?'**
+  String get ritualMorningStep3Hint;
+
+  /// No description provided for @ritualMorningStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get ritualMorningStep4;
+
+  /// No description provided for @ritualMorningStep4Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Look it over and start the day.'**
+  String get ritualMorningStep4Hint;
+
+  /// No description provided for @ritualYesterdayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was completed or left open yesterday.'**
+  String get ritualYesterdayEmpty;
+
+  /// No description provided for @ritualYesterdayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task completed} other{{count} tasks completed}}'**
+  String ritualYesterdayDone(int count);
+
+  /// No description provided for @ritualYesterdayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task left open} other{{count} tasks left open}}'**
+  String ritualYesterdayOpen(int count);
+
+  /// No description provided for @ritualYesterdayNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A line about yesterday'**
+  String get ritualYesterdayNoteLabel;
+
+  /// No description provided for @ritualYesterdayNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Anything worth carrying into today.'**
+  String get ritualYesterdayNoteHint;
+
+  /// No description provided for @ritualTopEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks chosen yet.'**
+  String get ritualTopEmpty;
+
+  /// No description provided for @ritualTopPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tasks'**
+  String get ritualTopPick;
+
+  /// No description provided for @ritualTopNoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'No open tasks are due today or earlier. Write what matters most instead.'**
+  String get ritualTopNoCandidates;
+
+  /// No description provided for @ritualTopRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Top 3: {title}'**
+  String ritualTopRemove(String title);
+
+  /// No description provided for @ritualTypedTopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What matters most today'**
+  String get ritualTypedTopLabel;
+
+  /// No description provided for @ritualTypedTopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write up to three things.'**
+  String get ritualTypedTopHint;
+
+  /// No description provided for @ritualIntentionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Intention for the day'**
+  String get ritualIntentionLabel;
+
+  /// No description provided for @ritualIntentionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Today I will...'**
+  String get ritualIntentionHint;
+
+  /// No description provided for @ritualMorningSummaryTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3 for today'**
+  String get ritualMorningSummaryTasks;
+
+  /// No description provided for @ritualMorningSummaryTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on the list'**
+  String get ritualMorningSummaryTyped;
+
+  /// No description provided for @ritualMorningSummaryIntention.
+  ///
+  /// In en, this message translates to:
+  /// **'Intention'**
+  String get ritualMorningSummaryIntention;
+
+  /// No description provided for @ritualMorningSummaryYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'About yesterday'**
+  String get ritualMorningSummaryYesterday;
+
+  /// No description provided for @ritualEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening ritual'**
+  String get ritualEveningTitle;
+
+  /// No description provided for @ritualEveningSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the day with clarity.'**
+  String get ritualEveningSubtitle;
+
+  /// No description provided for @ritualEveningExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'A short look back in four steps: name what went well, decide what to do with what is unfinished, reflect, and finish. Your answers are kept as you go, so you can leave and come back.'**
+  String get ritualEveningExplainer;
+
+  /// No description provided for @ritualEveningFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the day'**
+  String get ritualEveningFinish;
+
+  /// No description provided for @ritualEveningStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins'**
+  String get ritualEveningStep1;
+
+  /// No description provided for @ritualEveningStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What went well today?'**
+  String get ritualEveningStep1Hint;
+
+  /// No description provided for @ritualEveningStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished'**
+  String get ritualEveningStep2;
+
+  /// No description provided for @ritualEveningStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Be honest and decide what happens next.'**
+  String get ritualEveningStep2Hint;
+
+  /// No description provided for @ritualEveningStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get ritualEveningStep3;
+
+  /// No description provided for @ritualEveningStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you learn today?'**
+  String get ritualEveningStep3Hint;
+
+  /// No description provided for @ritualEveningStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ritualEveningStep4;
+
+  /// No description provided for @ritualEveningStep4Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Look it over and close the day.'**
+  String get ritualEveningStep4Hint;
+
+  /// No description provided for @ritualWinsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No task was completed today.'**
+  String get ritualWinsEmpty;
+
+  /// No description provided for @ritualWinsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task completed today} other{{count} tasks completed today}}'**
+  String ritualWinsDone(int count);
+
+  /// No description provided for @ritualWinsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own wins'**
+  String get ritualWinsLabel;
+
+  /// No description provided for @ritualWinsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Anything that went well, done or not.'**
+  String get ritualWinsHint;
+
+  /// No description provided for @ritualUnfinishedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left open for today.'**
+  String get ritualUnfinishedEmpty;
+
+  /// No description provided for @ritualMoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Move to tomorrow} one{Move 1 task to tomorrow} other{Move {count} tasks to tomorrow}}'**
+  String ritualMoveAction(int count);
+
+  /// No description provided for @ritualMoveDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one task first.'**
+  String get ritualMoveDisabled;
+
+  /// Toast after unfinished tasks were moved to tomorrow, for example Moved 2 tasks to Mon, Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Moved 1 task to {date}.} other{Moved {count} tasks to {date}.}}'**
+  String ritualMovedToast(int count, DateTime date);
+
+  /// No description provided for @ritualMovedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task moved to tomorrow} other{{count} tasks moved to tomorrow}}'**
+  String ritualMovedCount(int count);
+
+  /// No description provided for @ritualLeftOverLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else left over'**
+  String get ritualLeftOverLabel;
+
+  /// No description provided for @ritualLeftOverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. A note for tomorrow.'**
+  String get ritualLeftOverHint;
+
+  /// No description provided for @ritualReflectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection on the day'**
+  String get ritualReflectionLabel;
+
+  /// No description provided for @ritualReflectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write as much or as little as you like.'**
+  String get ritualReflectionHint;
+
+  /// No description provided for @ritualEveningSummaryMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to tomorrow'**
+  String get ritualEveningSummaryMoved;
+
+  /// No description provided for @ritualEveningSummaryWins.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins'**
+  String get ritualEveningSummaryWins;
+
+  /// No description provided for @ritualEveningSummaryLeftOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Left over'**
+  String get ritualEveningSummaryLeftOver;
+
+  /// No description provided for @ritualEveningSummaryReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get ritualEveningSummaryReflection;
+
+  /// No description provided for @ritualWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly ritual'**
+  String get ritualWeeklyTitle;
+
+  /// No description provided for @ritualWeeklySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out. Realign.'**
+  String get ritualWeeklySubtitle;
+
+  /// No description provided for @ritualWeeklyExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'The weekly review in five steps: see how the week went, deal with what slipped, reflect, choose next week\'s priorities, and finish. It is the same review as the Weekly review screen, so you can continue it there.'**
+  String get ritualWeeklyExplainer;
+
+  /// No description provided for @ritualWeeklyFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the review'**
+  String get ritualWeeklyFinish;
+
+  /// No description provided for @ritualWeeklyStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get ritualWeeklyStep1;
+
+  /// No description provided for @ritualWeeklyStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'How the week went.'**
+  String get ritualWeeklyStep1Hint;
+
+  /// No description provided for @ritualWeeklyStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Backlog'**
+  String get ritualWeeklyStep2;
+
+  /// No description provided for @ritualWeeklyStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What slipped, and what to carry forward.'**
+  String get ritualWeeklyStep2Hint;
+
+  /// No description provided for @ritualWeeklyStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect'**
+  String get ritualWeeklyStep3;
+
+  /// No description provided for @ritualWeeklyStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What you did and what you learned.'**
+  String get ritualWeeklyStep3Hint;
+
+  /// No description provided for @ritualWeeklyStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities'**
+  String get ritualWeeklyStep4;
+
+  /// No description provided for @ritualWeeklyStep4Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What matters most next week, and your goals.'**
+  String get ritualWeeklyStep4Hint;
+
+  /// No description provided for @ritualWeeklyStep5.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ritualWeeklyStep5;
+
+  /// No description provided for @ritualWeeklyStep5Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Look it over and complete the review.'**
+  String get ritualWeeklyStep5Hint;
+
+  /// No description provided for @ritualWeeklyDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s review is complete.'**
+  String get ritualWeeklyDoneBody;
+
+  /// No description provided for @ritualWeeklyCarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Carried forward'**
+  String get ritualWeeklyCarried;
+
+  /// No description provided for @ritualWeeklyCarriedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task carried to next week} other{{count} tasks carried to next week}}'**
+  String ritualWeeklyCarriedCount(int count);
+
+  /// No description provided for @ritualTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rituals'**
+  String get ritualTodayTitle;
+
+  /// No description provided for @ritualTodayMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the morning ritual'**
+  String get ritualTodayMorning;
+
+  /// No description provided for @ritualTodayMorningResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the morning ritual'**
+  String get ritualTodayMorningResume;
+
+  /// No description provided for @ritualTodayMorningDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning ritual done'**
+  String get ritualTodayMorningDone;
+
+  /// No description provided for @ritualTodayEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the evening ritual'**
+  String get ritualTodayEvening;
+
+  /// No description provided for @ritualTodayEveningResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the evening ritual'**
+  String get ritualTodayEveningResume;
+
+  /// No description provided for @ritualTodayEveningDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening ritual done'**
+  String get ritualTodayEveningDone;
+
+  /// No description provided for @ritualTodayWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly review'**
+  String get ritualTodayWeekly;
+
+  /// No description provided for @ritualTodayWeeklyResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the weekly review'**
+  String get ritualTodayWeeklyResume;
+
+  /// No description provided for @ritualTodayWeeklyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly review done'**
+  String get ritualTodayWeeklyDone;
 }
 
 class _AppLocalizationsDelegate

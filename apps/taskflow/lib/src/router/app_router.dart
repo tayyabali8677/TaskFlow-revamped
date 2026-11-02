@@ -18,6 +18,7 @@ import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/review/weekly_review_screen.dart';
+import '../features/ritual/ritual_hub_screen.dart';
 import '../features/routine/routine_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
@@ -165,6 +166,12 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
           ),
         ],
       TfDestination.today => [
+          GoRoute(
+            path: ritualPath,
+            name: 'ritual',
+            builder: (context, state) =>
+                RitualHubScreen(link: RitualRoute.fromState(state)),
+          ),
           GoRoute(
             path: weeklyReviewPath,
             name: 'weekly-review',
