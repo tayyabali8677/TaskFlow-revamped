@@ -60,6 +60,10 @@ All stamp inside the repository, filter tombstones on read, never hard delete (`
 11. Files: none. 12. UI: none. 13. Phase exit needs the owner's devices: not run here.
 14. Docs: this file, `DECISIONS.md` (P5-D1..D10) and `packages/tf_data/README.md`.
 
+## Tests (run here, one process at a time)
+
+New: `schema_test` v7 group 14, `migration_test` 10 (6 step tests, 4 rollback runs: two sabotages on each connection kind), `note_repository_test` 38, `reading_repository_test` 34, `template_repository_test` 16, `note_search_test` 21 (including the 5,000-note bound), `drift_store_p5_test` 30, `backup_p5_test` 8, `sim_drift_test` +17 (reach test, 12 named scenarios, 4 oracle-can-fail). That is 188 new tests. Whole `tf_data` after the bump: 931 tests in `test/*_test.dart` plus the `test/sync` files, all green (`sim_drift_test`: 60 tests, 200 seeds x 3 devices and 12 seeds x 5 devices with all P5 tables enabled). `dart analyze --fatal-infos` and the format check are clean. `tf_domain`, `tf_sync`, `tf_ui` and `apps/taskflow` were not run (the app's `currentTestSchema` is bumped to 7 and untested).
+
 ## Not done (out of scope or deferred)
 
 - The editor widget and every screen (S-51..S-54, S-57, S-16, S-34), providers, the palette source for notes (`SearchKind` has no `note` yet), the `[[` picker UI, Markdown export.
