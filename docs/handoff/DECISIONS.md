@@ -443,3 +443,38 @@ The owner says nobody uses the old web app, not even them: it was written in a h
 - T19-2 Occurrences show in a "Repeating" block after the task sections (not interleaved), in Tasks and Today. Search, project, tag and priority filters apply; the collapsed row is hidden while a filter is active.
 - T19-3 "Complete and advance": completing writes status completed on that occurrence only; the next one simply appears. Auto-advance (smart skip) is not exposed (no column).
 - T19-4 Undo of every occurrence change is guarded by the override row's hlc; saving the sheet with the template's own priority means no override.
+
+## P2-T01 (sync design defaults, 2026-11-02)
+
+Full text, with the list of frozen 04-SYNC-READINESS sentences it amends: `docs/superpowers/specs/2026-11-02-p2-sync-design.md`. The frozen spec is untouched. Defaults taken from the P2 plan; the four marked **owner OK** change a frozen contract and are not final until confirmed.
+
+| Id | Decision | Default taken | Note |
+|---|---|---|---|
+| D1 | Delete vs concurrent edit | Delete wins. `deleted_at` has its own clock; only a write to it changes it. Explicit revive with a higher clock undeletes. | A fast-clock edit can never resurrect a deleted task. |
+| D2 | Primary transport | LAN HTTP mailbox (also the Android path) plus folder mailbox. Relay and WebDAV optional, need owner infrastructure. | Works offline in China. |
+| D3 | Segment encryption | On, AEAD keyed from the pairing code, every transport. `<deviceId>/<seq>` bound as associated data. | Interface in the codec (T02), implementation in T14. |
+| D4 | P2 table set (**owner OK**) | areas, projects, tasks, subtasks, tags, task_tags, recurrence_rules, recurrence_overrides | Widens the ROADMAP wording "tasks and projects". Cascade graph couples them. |
+| D5 | `task_tags` id (**owner OK**) | `uuidv5(task_id|tag_id)`, amends 04 section 7 | Also resolves DECISIONS T03-2 / T03-9: change only `newMembershipId` and add revive-on-collision. |
+| D6 | Duplicate tag names across devices | Lowest id wins, loser tombstoned, memberships re-pointed | Same result on every replica. |
+| D7 | Retention and stale peers | 90 days; a peer unseen for 83 days is stale and leaves the ack floor; GC with a stale peer bumps `gc_epoch` | A lost phone cannot block GC or resurrect rows. |
+| D8 | Future-skew guard | A remote clock more than 24 hours ahead is parked (`clock_skew`) | One wrong clock cannot drag the group's HLC forward. |
+| D9 | Class 6 loser until P5 | `sync_conflict` (local, visible in diagnostics), moved to `note_versions` in P5 | |
+| D10 | Older-shape segments | Hold, do not translate, unless a shim is registered | Held segments stay in the mailbox, never acked. |
+| D11 | Sync cadence | Foreground only: 3 s after a local write, on resume, every 5 minutes, manual | No Android background service in P2. |
+| D12 | Attachments | Not synced in P2 | |
+| D13 | Restore-subtree | Not in P2 | The revive rule supports it later. |
+| D14 | Task number prefix (**owner OK**) | Hash of the full device id, at least 4 base32 characters, plus deterministic renumber of a residual collision (lowest device id keeps its number) | Amends 04 section 4.3. Must land before sync ships; un-skip the test named in "Task number prefix collisions" above. |
+| T01-1 | Recurrence rule duplicates across devices | One live rule per task: lowest row `hlc` (then lowest id) wins, loser tombstoned | Closes the P2 note in T04-6. |
+
+## P2-T02 / P2-T03 (tf_sync core)
+
+Code: `packages/tf_sync`. Added to `tool/gate.sh` and to CI as job `sync`.
+
+- **Clocks are compared as strings** (canonical 34 character form); `Hlc.tryParse` validates at every boundary.
+- **No `schemaVersion` on `RowState`** (plan listed one): it lives in the segment header and device meta.
+- **Immutable (money-bearing) columns keep the earliest write.** Reconciles the plan's two statements ("keep higher-hlc row" and "never overwritten") in the only way that is both commutative and protective. Differing values raise an `immutableChanged` anomaly; the same value re-stated later does not.
+- **Row metadata** (`updated_at`, `last_device_id`) comes from the copy with the newest mutable write; immutable columns are excluded because a merge can reject them.
+- **Two writes on one clock with different values:** smaller canonical JSON wins on every replica, `clockCollision` anomaly. Equal clock and value with different `prev`: later `prev` kept.
+- **Class 6 conflict test is `winner.prev != loser.hlc`.** False positives (a delta that skipped a version) add a recoverable entry, never lose text. A store should ignore a conflict it already holds (identity: table, row, column, lost clock).
+- **Segment format:** gzip of canonical JSON lines, optional cipher, named `<seq>-<sha256 of stored bytes>.seg`. Decoded size capped at 64 MiB. The gzip ISIZE trailer is checked explicitly (the platform decoder accepts a cut-off trailer). Device ids must match `^[a-z0-9][a-z0-9-]{0,63}$` so they are safe directory names.
+- **`tf_sync` re-exports `SyncClass`** from tf_domain so descriptor callers need no second import.

@@ -57,6 +57,35 @@ jobs:
         run: dart test
 
 
+  # ── Sync ─────────────────────────────────────────────────────────────────
+  # tf_sync is pure Dart (wire model, codec, merge). Its property tests are
+  # seeded, so a failure here replays exactly.
+  sync:
+    name: tf_sync
+    runs-on: ubuntu-latest
+    needs: domain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Resolve dependencies
+        working-directory: packages/tf_sync
+        run: dart pub get
+
+      - name: Check formatting
+        working-directory: packages/tf_sync
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        working-directory: packages/tf_sync
+        run: dart analyze --fatal-infos
+
+      - name: Test
+        working-directory: packages/tf_sync
+        run: dart test
+
   # ── Data ─────────────────────────────────────────────────────────────────
   # tf_data is where the sync invariants stop being a document and start being
   # enforced: PRAGMA foreign_keys actually on, no ON DELETE CASCADE reaching a
