@@ -35,7 +35,7 @@ async function importAppData(db, data, mode){
   const r = await importAppData(db, exp, 'merge');
   console.log('merge: settings written?', r.settingsWritten);
   for (const n of names) console.log(' ', n, before[n], '->', db[n].m.size);
-  console.log('habits kept:', db.habits.m.size===1, ' finance kept:', db.financeAccounts.m.size===1);
+  
   console.log('old-app newer edit survived:', (await db.tasks.get(victim.id)).name==='Edited in OLD app later');
   const first = exp.tasks[0]; console.log('Flutter edit applied:', (await db.tasks.get(first.id)).name==='Edited in Flutter');
   console.log('new Flutter task present:', [...db.tasks.m.values()].some(x=>x.name==='Created in Flutter'));

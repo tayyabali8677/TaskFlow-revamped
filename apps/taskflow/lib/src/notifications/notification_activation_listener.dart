@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/reminders/reminder_reconciler.dart'
     show reminderActionDone, reminderActionSnooze;
+import '../di/providers.dart' show databaseProvider, syncContextProvider;
 import '../features/reminders/reminder_service_providers.dart';
 import '../l10n/l10n.dart';
 import 'notification_link.dart';
@@ -69,6 +70,8 @@ class _NotificationActivationListenerState
       // Re-plan and register reminders at every launch (P1-T20). The service
       // is quiet on failure; it never blocks the app.
       if (ref.read(reminderServiceEnabledProvider)) {
+        await _databaseReady();
+        if (!mounted) return;
         ref.read(reminderTriggersProvider).start();
       }
       final launch = await scheduler.launchActivation();
@@ -92,10 +95,34 @@ class _NotificationActivationListenerState
     final action = activation.actionId ?? link?.action;
     if (ref.read(reminderServiceEnabledProvider) &&
         (action == reminderActionDone || action == reminderActionSnooze)) {
-      unawaited(ref.read(reminderActionHandlerProvider).handle(activation));
+      unawaited(_runAction(activation));
       return;
     }
     _navigate(activation);
+  }
+
+  /// The repositories need the opened database; a button tapped on a cold
+  /// start arrives before it is ready.
+  Future<void> _databaseReady() async {
+    await ref.read(databaseProvider.future);
+    await ref.read(syncContextProvider.future);
+  }
+
+  Future<void> _runAction(NotificationActivation activation) async {
+    try {
+      await _databaseReady();
+      if (!mounted) return;
+      await ref.read(reminderActionHandlerProvider).handle(activation);
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'notifications',
+          context: ErrorDescription('while handling a reminder button'),
+        ),
+      );
+    }
   }
 
   void _navigate(NotificationActivation activation) {
