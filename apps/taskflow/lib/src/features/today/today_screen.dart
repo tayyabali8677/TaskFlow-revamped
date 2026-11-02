@@ -17,6 +17,9 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../../shell/page_column.dart';
+import '../recurrence/occurrence_model.dart';
+import '../recurrence/occurrence_providers.dart';
+import '../recurrence/occurrence_section.dart';
 import 'today_providers.dart';
 
 /// Space kept below the last row on a phone so it scrolls clear of the add
@@ -35,6 +38,11 @@ class TodayScreen extends ConsumerWidget {
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
     final data = ref.watch(todayDataProvider);
+    // Occurrences of repeating tasks share the page; the page is loading until
+    // both are known, so it never flashes a false "nothing due".
+    final occurrences = ref.watch(occurrenceListProvider(SmartView.today));
+    final hasSeries =
+        ref.watch(recurrenceSeriesProvider).value?.isNotEmpty ?? false;
 
     final bottom = width < 600
         ? _fabClearance + MediaQuery.paddingOf(context).bottom
@@ -53,7 +61,13 @@ class TodayScreen extends ConsumerWidget {
             skipLoadingOnReload: true,
             loading: () => const _Loading(),
             error: (error, _) => const _LoadError(),
-            data: (today) => _Body(data: today),
+            data: (today) => !occurrences.hasValue && !occurrences.hasError
+                ? const _Loading()
+                : _Body(
+                    data: today,
+                    occurrences: occurrences.value ?? OccurrenceList.none,
+                    hasSeries: hasSeries,
+                  ),
           ),
         ],
       ),
@@ -245,16 +259,30 @@ class _Message extends StatelessWidget {
 }
 
 class _Body extends StatelessWidget {
-  const _Body({required this.data});
+  const _Body({
+    required this.data,
+    this.occurrences = OccurrenceList.none,
+    this.hasSeries = false,
+  });
 
   final TodayData data;
+
+  /// Open occurrences of repeating tasks due today or earlier.
+  final OccurrenceList occurrences;
+
+  /// Any repeating task exists (so the page is not a first-use page).
+  final bool hasSeries;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final empty = data.empty;
-    if (empty != null) {
+    if (empty != null && occurrences.isEmpty) {
       return switch (empty) {
+        TodayEmpty.firstUse when hasSeries => _Message(
+            title: l10n.todayEmptyNothingDueTitle,
+            body: l10n.todayEmptyNothingDue,
+          ),
         TodayEmpty.firstUse => _Message(
             title: l10n.todayEmptyNewTitle,
             body: l10n.todayEmptyNew,
@@ -282,6 +310,15 @@ class _Body extends StatelessWidget {
           const SizedBox(height: TfSpacing.s6),
         if (data.dueToday.isNotEmpty)
           _Section(title: l10n.todayDueToday, tasks: data.dueToday),
+        if (!occurrences.isEmpty) ...[
+          if (data.overdue.isNotEmpty || data.dueToday.isNotEmpty)
+            const SizedBox(height: TfSpacing.s6),
+          OccurrenceColumn(
+            title: l10n.occSectionTitle,
+            items: occurrences.items,
+            older: occurrences.older,
+          ),
+        ],
       ],
     );
   }

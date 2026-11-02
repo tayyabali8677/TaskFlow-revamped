@@ -55,6 +55,9 @@ const _prefixes = <String>{
   'legacy', // Export for the old app (P1-T23)
   'reminder', // reminder notification text (P1-T20)
   'tasklist', // Tasks workspace list mode and bulk bar (P1-T09, T14)
+  'rrule', // recurrence rule form and rule list (P1-T18)
+  'occ', // occurrences of repeating tasks in lists (P1-T19)
+  'rstop', // stop repeating, keep the task; host notice and Open task
 };
 
 /// Keys read only through generated code that this scan cannot see, or

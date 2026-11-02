@@ -67,6 +67,62 @@ final class OverrideState {
   int get hashCode => Object.hash(status, rescheduledTo, priority, notes);
 }
 
+/// Thrown when an occurrence action targets a rule that was deleted (on this
+/// or another device) while the action was being made.
+final class RecurrenceRuleGone extends StateError {
+  RecurrenceRuleGone(this.ruleId)
+      : super('Recurrence rule $ruleId does not exist or is deleted.');
+
+  final String ruleId;
+}
+
+/// Thrown by `RecurrenceOverrideRepository.apply` when the rule is paused: a
+/// paused rule shows no occurrences, so there is nothing to change.
+final class RecurrenceRulePaused extends StateError {
+  RecurrenceRulePaused(this.ruleId)
+      : super('Recurrence rule $ruleId is paused.');
+
+  final String ruleId;
+}
+
+/// Thrown by `undo` when the override is no longer as the action left it, so
+/// reversing the action could clobber a newer edit.
+final class OverrideChangedSince extends StateError {
+  OverrideChangedSince(this.ruleId, this.occurrenceDate)
+      : super('Override of $ruleId on $occurrenceDate changed since.');
+
+  final String ruleId;
+  final LocalDate occurrenceDate;
+}
+
+/// What one [RecurrenceOverrideRepository.apply] did, and what an undo needs.
+final class OverrideChange {
+  const OverrideChange({
+    required this.ruleId,
+    required this.occurrenceDate,
+    required this.before,
+    required this.after,
+    required this.hlc,
+    required this.changed,
+  });
+
+  final String ruleId;
+
+  /// The scheduled date (the identity of the occurrence).
+  final LocalDate occurrenceDate;
+
+  /// The state read inside the write's transaction.
+  final OverrideState before;
+  final OverrideState after;
+
+  /// The `hlc` the write left on the row (the tombstone's when it cleared the
+  /// override). An undo only runs while the row still carries it.
+  final String hlc;
+
+  /// False when the edit changed nothing, so there was no write.
+  final bool changed;
+}
+
 /// Reads and writes for the `recurrence_overrides` table.
 final class RecurrenceOverrideRepository {
   RecurrenceOverrideRepository(this._db, this._sync, this._tombstones);
@@ -108,11 +164,7 @@ final class RecurrenceOverrideRepository {
       final rule = await (_db.select(_db.recurrenceRules)
             ..where((r) => r.id.equals(ruleId) & r.deletedAt.isNull()))
           .getSingleOrNull();
-      if (rule == null) {
-        throw StateError(
-          'Recurrence rule $ruleId does not exist or is deleted.',
-        );
-      }
+      if (rule == null) throw RecurrenceRuleGone(ruleId);
 
       final id = idFor(ruleId, occurrenceDate);
       final stamp = _sync.stamp();
@@ -171,21 +223,74 @@ final class RecurrenceOverrideRepository {
     OverrideState Function(OverrideState current) edit,
   ) {
     return _db.transaction(() async {
-      final row = await find(ruleId, occurrenceDate);
-      final current = row == null
-          ? const OverrideState()
-          : OverrideState(
-              status: row.status,
-              rescheduledTo: row.rescheduledTo,
-              priority: row.priority,
-              notes: row.notes,
-            );
-      final next = edit(current);
-      if (next.isEmpty) {
-        await clear(ruleId, occurrenceDate);
-        return null;
-      }
-      return upsert(
+      await apply(ruleId, occurrenceDate, edit);
+      return find(ruleId, occurrenceDate);
+    });
+  }
+
+  static OverrideState _stateOf(RecurrenceOverrideRow? row) => row == null
+      ? const OverrideState()
+      : OverrideState(
+          status: row.status,
+          rescheduledTo: row.rescheduledTo,
+          priority: row.priority,
+          notes: row.notes,
+        );
+
+  Future<RecurrenceOverrideRow?> _findAny(
+    String ruleId,
+    LocalDate date,
+  ) =>
+      (_db.select(_db.recurrenceOverrides)
+            ..where((o) => o.id.equals(idFor(ruleId, date))))
+          .getSingleOrNull();
+
+  Future<void> _requireLiveRule(String ruleId) async {
+    final rule = await (_db.select(_db.recurrenceRules)
+          ..where((r) => r.id.equals(ruleId) & r.deletedAt.isNull()))
+        .getSingleOrNull();
+    if (rule == null) throw RecurrenceRuleGone(ruleId);
+    if (rule.pausedAt != null) throw RecurrenceRulePaused(ruleId);
+  }
+
+  /// [modify] that reports what it did: the state before (read inside the
+  /// transaction), the state after and the `hlc` left on the row, which is
+  /// what [undo] checks. An edit that changes nothing writes nothing
+  /// (`changed` false). Throws [RecurrenceRuleGone] when the rule was deleted
+  /// and [RecurrenceRulePaused] when it is paused.
+  Future<OverrideChange> apply(
+    String ruleId,
+    LocalDate occurrenceDate,
+    OverrideState Function(OverrideState current) edit,
+  ) {
+    return _db.transaction(() async {
+      await _requireLiveRule(ruleId);
+      return _apply(ruleId, occurrenceDate, edit);
+    });
+  }
+
+  Future<OverrideChange> _apply(
+    String ruleId,
+    LocalDate occurrenceDate,
+    OverrideState Function(OverrideState current) edit,
+  ) async {
+    final live = await find(ruleId, occurrenceDate);
+    final before = _stateOf(live);
+    final next = edit(before);
+    if (next == before) {
+      return OverrideChange(
+        ruleId: ruleId,
+        occurrenceDate: occurrenceDate,
+        before: before,
+        after: next,
+        hlc: live?.hlc ?? '',
+        changed: false,
+      );
+    }
+    if (next.isEmpty) {
+      await clear(ruleId, occurrenceDate);
+    } else {
+      await upsert(
         ruleId,
         occurrenceDate,
         status: next.status,
@@ -193,6 +298,70 @@ final class RecurrenceOverrideRepository {
         priority: next.priority,
         notes: next.notes,
       );
+    }
+    final written = (await _findAny(ruleId, occurrenceDate))!;
+    return OverrideChange(
+      ruleId: ruleId,
+      occurrenceDate: occurrenceDate,
+      before: before,
+      after: next,
+      hlc: written.hlc,
+      changed: true,
+    );
+  }
+
+  /// [apply] to several occurrences of one rule in a single transaction: all
+  /// or nothing.
+  Future<List<OverrideChange>> applyAll(
+    String ruleId,
+    Iterable<LocalDate> dates,
+    OverrideState Function(LocalDate date, OverrideState current) edit,
+  ) {
+    return _db.transaction(() async {
+      await _requireLiveRule(ruleId);
+      return [
+        for (final d in dates) await _apply(ruleId, d, (c) => edit(d, c)),
+      ];
+    });
+  }
+
+  /// Reverses [change], but only while the row still carries the `hlc` the
+  /// change left (nothing edited, cleared or re-set it since). Otherwise
+  /// throws [OverrideChangedSince] and writes nothing.
+  Future<void> undo(OverrideChange change) => undoAll([change]);
+
+  /// [undo] for several changes: every one must still be as left, else none is
+  /// reversed.
+  Future<void> undoAll(List<OverrideChange> changes) {
+    return _db.transaction(() async {
+      for (final c in changes.where((c) => c.changed)) {
+        final row = await _findAny(c.ruleId, c.occurrenceDate);
+        if (row == null || row.hlc != c.hlc) {
+          throw OverrideChangedSince(c.ruleId, c.occurrenceDate);
+        }
+        // A rule deleted since: its overrides are tombstoned with it, and
+        // reviving one under a dead rule would orphan it.
+        final rule = await (_db.select(_db.recurrenceRules)
+              ..where((r) => r.id.equals(c.ruleId) & r.deletedAt.isNull()))
+            .getSingleOrNull();
+        if (rule == null)
+          throw OverrideChangedSince(c.ruleId, c.occurrenceDate);
+      }
+      for (final c in changes.reversed.where((c) => c.changed)) {
+        final b = c.before;
+        if (b.isEmpty) {
+          await clear(c.ruleId, c.occurrenceDate);
+        } else {
+          await upsert(
+            c.ruleId,
+            c.occurrenceDate,
+            status: b.status,
+            rescheduledTo: b.rescheduledTo,
+            priority: b.priority,
+            notes: b.notes,
+          );
+        }
+      }
     });
   }
 

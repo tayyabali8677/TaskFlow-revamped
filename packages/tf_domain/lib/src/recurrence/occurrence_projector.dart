@@ -109,8 +109,19 @@ abstract final class OccurrenceProjector {
       overrides: valid,
     );
 
+    // The scan only has to reach as far as an override can move an
+    // occurrence: with no reschedules, an occurrence lands on its own date.
+    // (Smart skip carries old occurrences to today, so it keeps the wide scan.)
+    final slack = binding.autoAdvance
+        ? 370
+        : valid.fold<int>(0, (m, o) {
+            final moved = o.rescheduledTo;
+            if (moved == null) return m;
+            final d = o.scheduledDate.daysUntil(moved).abs();
+            return d > m ? d : m;
+          });
     final result = schedule
-        .occurrencesLandingBetween(from, to, today: today)
+        .occurrencesLandingBetween(from, to, today: today, slackDays: slack)
         .where((o) => !openOnly || o.isOpen)
         .map(
           (o) => ProjectedOccurrence(
