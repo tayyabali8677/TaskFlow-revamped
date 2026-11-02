@@ -38,3 +38,22 @@ Files in `packages/tf_data/lib/src/repository/`, all exported from `tf_data.dart
 - `time_ids.dart`: the frozen namespace and the two id functions.
 
 For the app lane (P3-T13): call `FocusTimerStateStore.recover(nowMs)` at launch; `FocusRestore.recovered` drives the "recovered" banner; route every timer action through `transition`; schedule the phase-end notification from `FocusPhaseStarted` events.
+
+## P3-T17 sync extension (done)
+
+The P2 recipe (plan section 7) for the three tables:
+
+1. Classify: `focus_sessions` Class 2 appendOnly, `energy_zones` Class 1, `focus_timer_state` local-only (registry; `schema_test`).
+2. Schema: SyncColumns, indexes on `deleted_at` and `hlc`, partial list indexes; no foreign keys (sessions keep history, zones are standalone).
+3. Identity: sessions `uuidv5(device|startedAt|task|kind)` (device-scoped on purpose, so no registry `naturalKey`); default zones `uuidv5(start)` so two installs that seed merge as one; everything else `Uuid.v7()`.
+4. Edges: none for the new tables (asserted both ways in `schema_test`); `tasks.scheduled_start_minute` rides the existing task row.
+5. Repositories stamp and tombstone like the rest (`scheduling_repository_test`, `focus_session_repository_test`, `energy_zone_repository_test`; `no_raw_delete_test` holds).
+6. Descriptor: `SyncSchemaAdapter` needed no change (it reads the registry); `focus_sessions` lists every measured column in `immutableColumns`. Store tests in `test/sync/drift_store_time_test.dart`: title edit vs reschedule from two devices, immutability anomaly, impossible rows parked, no echo into the outbox, GC purge.
+7. Migration: the v5 step back-fills the new task column's clocks; triggers regenerate; the handshake uses `db.schemaVersion` (5).
+8. Simulation: `DriftSimDevice` gained `sched`, `move`, `resize`, `unsched`, `focus`, `focus-del`, `zones-seed`, `zones-cut`. `driftScenario` appends time ops from an independent random stream (`seed * 104729 + 31`), so every older op of every seed is unchanged. 200 seeds x 3 devices and 12 seeds x 5 devices pass with the time tables enabled, with extra per-device checks (no overlap in the visible profile, no session in conflict, no block outside the day, no duplicate session). Eight named scenarios, two oracle-can-fail tests and a test that the random scripts reach all three tables. Replay with `SIM_SEED=n`.
+9. Class-specific: Class 1 (different fields of a block or a zone survive), Class 2 (union per device, a changed measured value is refused, delete reaches everyone).
+10. GC: the registry-driven tests cover the new tables; a session tombstone is purged in `drift_store_time_test`.
+11. Files: none. 12. UI: none. 13. Phase exit needs the owner's devices (runbook conflict script for the task time fields, `focus_sessions`, `energy_zones`): not run here.
+14. Docs: this file and `packages/tf_data/README.md`.
+
+Open risks: a v4 build in a v5 group is blocked until it updates; two devices that cut the energy profile differently converge on rows that overlap and are only repaired on read (the next save writes the repaired shape); a profile cleared on one device while a never-synced device seeds the defaults can bring the default zones back.

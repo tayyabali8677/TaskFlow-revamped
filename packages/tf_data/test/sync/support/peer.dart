@@ -51,7 +51,18 @@ final class Peer {
           TombstoneService(db, context),
         ),
         reminders =
-            ReminderRepository(db, context, TombstoneService(db, context));
+            ReminderRepository(db, context, TombstoneService(db, context)),
+        scheduling = SchedulingRepository(db, context),
+        focusSessions = FocusSessionRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+        ),
+        energyZones = EnergyZoneRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+        );
 
   static Future<Peer> open({
     required String discriminator,
@@ -118,6 +129,9 @@ final class Peer {
   final TaskTagRepository taskTags;
   final RecurrenceRuleRepository rules;
   final ReminderRepository reminders;
+  final SchedulingRepository scheduling;
+  final FocusSessionRepository focusSessions;
+  final EnergyZoneRepository energyZones;
 
   String get id => service.deviceId;
 

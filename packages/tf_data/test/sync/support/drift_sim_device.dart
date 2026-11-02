@@ -301,7 +301,8 @@ final class DriftSimDevice implements SimNode {
     return true;
   }
 
-  /// The ops of this package: recurrence rules, reminders and backups.
+  /// The ops of this package: recurrence rules, reminders, time blocks, focus
+  /// sessions and energy zones.
   Future<bool> _ext(ExtOp op) async {
     switch (op.kind) {
       case 'rule-set':
@@ -341,10 +342,94 @@ final class DriftSimDevice implements SimNode {
         if (!await _live('tasks', task)) return false;
         await peer.reminders.setForTask(task!, const []);
         return true;
+      case 'sched':
+      case 'move':
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        final day = _simDay(op.params['day']! as int);
+        final start = op.params['start']! as int;
+        if (op.kind == 'sched') {
+          await peer.scheduling.scheduleBlock(
+            task!,
+            date: day,
+            startMinute: start,
+            estimateMinutes: op.params['est'] as int?,
+          );
+        } else {
+          await peer.scheduling.moveBlock(task!, date: day, startMinute: start);
+        }
+        return true;
+      case 'resize':
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        await peer.scheduling.resizeBlock(
+          task!,
+          estimateMinutes: op.params['est']! as int,
+        );
+        return true;
+      case 'unsched':
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        await peer.scheduling.unschedule(task!);
+        return true;
+      case 'focus':
+        // History outlives its task: the task id is kept even when the task
+        // is gone, so there is no liveness check here.
+        final at = op.params['at']! as int;
+        final kind = FocusPhase.values.byName(op.params['kind']! as String);
+        final taskId = _real(op.params['task']);
+        final secs = op.params['secs']! as int;
+        await peer.focusSessions.append(
+          FocusRecord(
+            id: FocusRecord.idFor(at, taskId, kind),
+            kind: kind,
+            taskId: taskId,
+            taskTitle: taskId == null ? null : 'snapshot',
+            startedAtMs: at,
+            endedAtMs: at + secs * 1000,
+            plannedSeconds: secs,
+            actualSeconds: secs,
+            completed: true,
+            localDate: _simDay(at ~/ 86400000),
+          ),
+        );
+        return true;
+      case 'focus-del':
+        final live = await peer.db
+            .customSelect(
+              'SELECT id FROM focus_sessions WHERE deleted_at IS NULL '
+              'ORDER BY id',
+            )
+            .get();
+        if (live.isEmpty) return false;
+        final pick = live[(op.params['n']! as int) % live.length];
+        await peer.focusSessions.delete(pick.read<String>('id'));
+        return true;
+      case 'zones-seed':
+        return peer.energyZones.seedDefaultIfEmpty();
+      case 'zones-cut':
+        // Two zones that split the day at `cut`; devices that cut it
+        // differently edit the same rows' fields.
+        final cut = op.params['cut']! as int;
+        await peer.energyZones.replaceProfile([
+          EnergyZone(
+            startMinute: 0,
+            endMinute: cut,
+            level: EnergyLevel.values.byName(op.params['a']! as String),
+          ),
+          EnergyZone(
+            startMinute: cut,
+            endMinute: 1440,
+            level: EnergyLevel.values.byName(op.params['b']! as String),
+          ),
+        ]);
+        return true;
       default:
         throw ArgumentError('Unknown extension op ${op.kind}');
     }
   }
+
+  LocalDate _simDay(int offset) => LocalDate(2026, 1, 1).addDays(offset);
 
   // --------------------------------------------------------------- record
 

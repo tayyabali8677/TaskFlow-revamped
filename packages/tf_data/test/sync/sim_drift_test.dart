@@ -11,6 +11,7 @@ import 'dart:math';
 
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_sync/testing.dart' hide canonicalJson;
 
 import '../support/fixture.dart';
@@ -35,13 +36,63 @@ CreateOp _subtask(int d, String id, String task) =>
       'task_id': task,
     });
 
+/// One random P3 time op: a block on the calendar, a focus session, an energy
+/// zone edit. Task ids are the generator's symbolic `t1`..`t12`; an op on a
+/// task that does not exist (yet, or any more) is skipped by the device.
+ExtOp _timeOp(Random t, int devices, int n) {
+  final device = t.nextInt(devices);
+  String task() => 't${1 + t.nextInt(12)}';
+  const levels = ['peak', 'good', 'low'];
+  final roll = t.nextInt(100);
+  if (roll < 28) {
+    return ExtOp(device, 'sched', {
+      'task': task(),
+      'day': t.nextInt(14),
+      'start': t.nextInt(1440),
+      'est': const [null, 15, 30, 60, 90][t.nextInt(5)],
+    });
+  }
+  if (roll < 40) {
+    return ExtOp(device, 'move', {
+      'task': task(),
+      'day': t.nextInt(14),
+      'start': t.nextInt(1440),
+    });
+  }
+  if (roll < 48) {
+    return ExtOp(
+        device, 'resize', {'task': task(), 'est': 15 + t.nextInt(100)});
+  }
+  if (roll < 54) return ExtOp(device, 'unsched', {'task': task()});
+  if (roll < 76) {
+    return ExtOp(device, 'focus', {
+      // Unique per op: two ops never describe the same phase.
+      'at': 1767225600000 + n * 1700000,
+      'task': t.nextBool() ? task() : null,
+      'kind': t.nextInt(100) < 85 ? 'work' : 'shortBreak',
+      'secs': 300 + t.nextInt(1500),
+    });
+  }
+  if (roll < 82) return ExtOp(device, 'focus-del', {'n': t.nextInt(1000)});
+  if (roll < 88) return ExtOp(device, 'zones-seed', {});
+  return ExtOp(device, 'zones-cut', {
+    'cut': 240 + 30 * t.nextInt(33),
+    'a': levels[t.nextInt(3)],
+    'b': levels[t.nextInt(3)],
+  });
+}
+
 /// The random scenario of [seed]: the simulator's tree, tag and membership
-/// script plus recurrence rules and reminders on the tasks it makes.
+/// script plus recurrence rules and reminders on the tasks it makes, and
+/// (from an independent stream, so the older ops of a seed never change) the
+/// P3 time ops.
 List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
   final base = generateScenario(seed, devices: devices, length: length);
   final r = Random(seed * 7919 + 13);
+  final time = Random(seed * 104729 + 31);
   final out = <SimOp>[];
   var reminder = 0;
+  var timeOps = 0;
   for (final op in base) {
     out.add(op);
     if (op is CreateOp && op.table == 'tasks' && r.nextInt(100) < 35) {
@@ -62,6 +113,9 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
       out.add(ExtOp(r.nextInt(devices), 'reminder-clear', {
         'task': 't${1 + r.nextInt(12)}',
       }));
+    }
+    if (time.nextInt(100) < 14) {
+      out.add(_timeOp(time, devices, ++timeOps));
     }
   }
   return out;
@@ -102,6 +156,29 @@ Future<List<String>> driftChecks(SimWorld w) async {
     final applying =
         await p.count('SELECT applying AS n FROM sync_apply_state');
     if (applying != 0) out.add('${p.id}: capture left switched off');
+
+    // P3 time tables. The profile a person sees never overlaps, whatever two
+    // devices' field edits merged into; a session is never in conflict (it is
+    // written once); a block is a real time of day.
+    if (EnergyProfile.hasOverlap(await p.energyZones.profile())) {
+      out.add('${p.id}: the energy profile overlaps');
+    }
+    for (final c in await p.service.store.readConflicts()) {
+      if (c.table == 'focus_sessions') {
+        out.add('${p.id}: focus session ${c.rowId}.${c.column} in conflict');
+      }
+    }
+    final badBlock = await p.count(
+      'SELECT COUNT(*) AS n FROM tasks WHERE scheduled_start_minute IS NOT NULL '
+      'AND (scheduled_start_minute < 0 OR scheduled_start_minute > 1439)',
+    );
+    if (badBlock != 0) out.add('${p.id}: a block starts outside the day');
+    final dupSession = await p.count(
+      'SELECT COUNT(*) AS n FROM (SELECT started_at, kind, task_id, '
+      'last_device_id FROM focus_sessions GROUP BY 1, 2, 3, 4 HAVING '
+      'COUNT(*) > 1)',
+    );
+    if (dupSession != 0) out.add('${p.id}: a session exists twice');
   }
   // A rule that was set on a task that is still alive exists exactly once.
   final model = ReferenceModel(w.schema, w.writes);
@@ -149,7 +226,7 @@ void main() {
     final adapter = await SyncSchemaAdapter.build(db);
     await db.close();
     _config = SimConfig(
-      schemaVersion: 4,
+      schemaVersion: 5,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators.take(3).toList(),
       nodeFactory: driftSimNode,
@@ -172,7 +249,7 @@ void main() {
   test('random scenarios, 5 devices, longer scripts', () async {
     final config = SimConfig(
       deviceCount: 5,
-      schemaVersion: 4,
+      schemaVersion: 5,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators,
       nodeFactory: driftSimNode,
@@ -189,6 +266,30 @@ void main() {
       );
       expect(o.violations, isEmpty, reason: 'seed $seed');
     }
+  });
+
+  test('the random scenarios reach the time tables', () async {
+    var blocks = 0;
+    var sessions = 0;
+    var zones = 0;
+    for (final seed in [1, 2, 3, 4, 5, 6]) {
+      final o = await runScenario(
+        driftScenario(seed),
+        _config,
+        seed: seed,
+        extra: driftChecks,
+      );
+      addTearDown(o.world.stop);
+      expect(o.violations, isEmpty, reason: 'seed $seed');
+      final p = (o.world.devices.first as DriftSimDevice).peer;
+      blocks += await p.count('SELECT COUNT(*) AS n FROM tasks WHERE '
+          'scheduled_start_minute IS NOT NULL');
+      sessions += await p.count('SELECT COUNT(*) AS n FROM focus_sessions');
+      zones += await p.count('SELECT COUNT(*) AS n FROM energy_zones');
+    }
+    expect(blocks, greaterThan(0));
+    expect(sessions, greaterThan(0));
+    expect(zones, greaterThan(0));
   });
 
   group('named scenarios', () {
@@ -404,6 +505,236 @@ void main() {
         ['edited by fast clock'],
       );
     });
+
+    // ── P3 time tables ────────────────────────────────────────────────────
+
+    test('a title edit on one device and a reschedule on another both survive',
+        () async {
+      final w = await named([
+        _task(0, 't1'),
+        const ExtOp(0, 'sched', {'task': 't1', 'day': 3, 'start': 540}),
+        ...settleAll,
+        ...settleAll,
+        const EditOp(0, 'tasks', 't1', {'title': 'renamed'}),
+        const ExtOp(1, 'move', {'task': 't1', 'day': 4, 'start': 600}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final row = (await at(w, i)
+                .db
+                .customSelect('SELECT title, scheduled_date, '
+                    'scheduled_start_minute FROM tasks')
+                .getSingle())
+            .data;
+        expect(row['title'], 'renamed', reason: 'device $i');
+        expect(row['scheduled_date'], '2026-01-05', reason: 'device $i');
+        expect(row['scheduled_start_minute'], 600, reason: 'device $i');
+      }
+    });
+
+    test('a day moved on one device and a time on another: both survive',
+        () async {
+      final w = await named([
+        _task(0, 't1'),
+        const ExtOp(0, 'sched', {
+          'task': 't1',
+          'day': 3,
+          'start': 540,
+          'est': 30,
+        }),
+        ...settleAll,
+        ...settleAll,
+        // Each device changes only one of the block's fields.
+        const ExtOp(0, 'move', {'task': 't1', 'day': 6, 'start': 540}),
+        const ExtOp(1, 'move', {'task': 't1', 'day': 3, 'start': 840}),
+        const ExtOp(2, 'resize', {'task': 't1', 'est': 90}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final row = (await at(w, i)
+                .db
+                .customSelect('SELECT scheduled_date, scheduled_start_minute, '
+                    'estimate_minutes FROM tasks')
+                .getSingle())
+            .data;
+        expect(row['scheduled_date'], '2026-01-07', reason: 'device $i');
+        expect(row['scheduled_start_minute'], 840, reason: 'device $i');
+        expect(row['estimate_minutes'], 90, reason: 'device $i');
+      }
+    });
+
+    test('sessions from two devices union without duplicates', () async {
+      final w = await named([
+        // The same phase text on both devices, and a replay on one.
+        const ExtOp(0, 'focus', {
+          'at': 1767225600000,
+          'kind': 'work',
+          'secs': 1500,
+          'task': null,
+        }),
+        const ExtOp(1, 'focus', {
+          'at': 1767225600000,
+          'kind': 'work',
+          'secs': 1500,
+          'task': null,
+        }),
+        const ExtOp(1, 'focus', {
+          'at': 1767225600000,
+          'kind': 'work',
+          'secs': 1500,
+          'task': null,
+        }),
+        const ExtOp(2, 'focus', {
+          'at': 1767229200000,
+          'kind': 'shortBreak',
+          'secs': 300,
+          'task': null,
+        }),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final shapes = <String>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM focus_sessions '
+                'WHERE deleted_at IS NULL'),
+            3,
+            reason: 'one per device that recorded it, each exactly once');
+        shapes.add(
+            (await column(p, 'SELECT id FROM focus_sessions ORDER BY id', 'id'))
+                .join(','));
+      }
+      expect(shapes, hasLength(1), reason: 'same rows everywhere');
+    });
+
+    test('deleting a task does not delete its sessions', () async {
+      final w = await named([
+        _task(0, 't1'),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'focus', {
+          'at': 1767225600000,
+          'kind': 'work',
+          'secs': 1500,
+          'task': 't1',
+        }),
+        ...settleAll,
+        const DeleteOp(1, 'tasks', 't1'),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM tasks WHERE deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM focus_sessions '
+                'WHERE deleted_at IS NULL AND task_id IS NOT NULL '
+                "AND task_title_snapshot = 'snapshot'"),
+            1,
+            reason: 'device $i keeps the session and the title it showed');
+      }
+    });
+
+    test('a session deleted on one device is deleted everywhere', () async {
+      final w = await named([
+        const ExtOp(0, 'focus', {
+          'at': 1767225600000,
+          'kind': 'work',
+          'secs': 1500,
+          'task': null,
+        }),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(2, 'focus-del', {'n': 0}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM focus_sessions '
+                'WHERE deleted_at IS NULL'),
+            0);
+        expect(await p.count('SELECT COUNT(*) AS n FROM focus_sessions'), 1,
+            reason: 'the tombstone stays until garbage collection');
+      }
+    });
+
+    test('default energy zones seeded on two devices are one profile',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'zones-seed', {}),
+        const ExtOp(1, 'zones-seed', {}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM energy_zones '
+                'WHERE deleted_at IS NULL'),
+            3,
+            reason: 'device $i');
+        expect(await p.energyZones.profile(), hasLength(3));
+      }
+    });
+
+    test(
+        'two devices cut the day differently: rows agree, the profile does not '
+        'overlap', () async {
+      final w = await named([
+        const ExtOp(0, 'zones-cut', {'cut': 600, 'a': 'peak', 'b': 'low'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(1, 'zones-cut', {'cut': 900, 'a': 'peak', 'b': 'good'}),
+        const ExtOp(2, 'zones-cut', {'cut': 420, 'a': 'low', 'b': 'low'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final dumps = <String>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        final profile = await p.energyZones.profile();
+        expect(EnergyProfile.hasOverlap(profile), isFalse);
+        dumps.add((await p.dump(envelope: false))
+            .where((l) => l.startsWith('energy_zones'))
+            .join('\n'));
+      }
+      expect(dumps, hasLength(1));
+    });
+
+    test('an unscheduled task and a deleted task leave other blocks alone',
+        () async {
+      final w = await named([
+        _task(0, 't1'),
+        _task(0, 't2'),
+        const ExtOp(0, 'sched', {'task': 't1', 'day': 1, 'start': 60}),
+        const ExtOp(0, 'sched', {'task': 't2', 'day': 1, 'start': 60}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(1, 'unsched', {'task': 't1'}),
+        const DeleteOp(2, 'tasks', 't2'),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM tasks WHERE '
+                'scheduled_start_minute IS NOT NULL AND deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM tasks WHERE '
+                'deleted_at IS NULL'),
+            1);
+      }
+    });
   });
 
   group('the oracles can fail', () {
@@ -473,6 +804,51 @@ void main() {
         '(SELECT task_id FROM subtasks WHERE deleted_at IS NULL LIMIT 1)',
       );
       expect(await checkNoOrphans(w), isNotEmpty);
+    });
+
+    test('a lost block time is caught by the reference (I4)', () async {
+      final w = SimWorld(_config, seed: 1);
+      await w.run([
+        _task(0, 't1'),
+        const ExtOp(0, 'sched', {'task': 't1', 'day': 2, 'start': 600}),
+        const SyncOp(0),
+        const SyncOp(1),
+        const SyncOp(2),
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      addTearDown(w.stop);
+      expect(await checkAllInvariants(w), isEmpty);
+      for (final n in w.devices) {
+        await corrupt(
+          n as DriftSimDevice,
+          'UPDATE tasks SET scheduled_start_minute = NULL',
+        );
+      }
+      expect(await checkConvergence(w), isEmpty);
+      expect((await checkZeroLoss(w)).join(), contains('scheduled_start'));
+    });
+
+    test('a session changed on one device is a divergence (I1)', () async {
+      final w = SimWorld(_config, seed: 1);
+      await w.run([
+        const ExtOp(0, 'focus', {
+          'at': 1767225600000,
+          'kind': 'work',
+          'secs': 1500,
+          'task': null,
+        }),
+        const SyncOp(0),
+        const SyncOp(1),
+        const SyncOp(2),
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      addTearDown(w.stop);
+      expect(await checkAllInvariants(w), isEmpty);
+      await corrupt(
+        w.devices.first as DriftSimDevice,
+        'UPDATE focus_sessions SET actual_seconds = 1',
+      );
+      expect((await checkConvergence(w)).join(), isNot(isEmpty));
     });
   });
 }
