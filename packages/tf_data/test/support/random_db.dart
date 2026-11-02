@@ -83,6 +83,13 @@ Future<void> fillRandomly(
           values[name] = rnd.nextInt(700);
         } else if (table == 'energy_zones' && name == 'end_minute') {
           values[name] = 720 + rnd.nextInt(720);
+        } else if (table == 'files' && name == 'sha256') {
+          values[name] = [
+            for (var k = 0; k < 64; k++) rnd.nextInt(16).toRadixString(16),
+          ].join();
+        } else if (table == 'files' && name == 'storage_key') {
+          final sha = values['sha256']! as String;
+          values[name] = '${sha.substring(0, 2)}/$sha';
         } else if (table == 'focus_sessions' &&
             (name == 'planned_seconds' || name == 'actual_seconds')) {
           values[name] = rnd.nextInt(6000);
@@ -196,4 +203,57 @@ final Map<String, Object? Function(Random, int)> _constrained = {
   'template_items.estimate_minutes': (r, _) =>
       r.nextBool() ? null : r.nextInt(240),
   'template_items.position': (r, _) => r.nextInt(10),
+  // Schema v8: the finance tables. Money is a positive magnitude, links are
+  // left unset (a link to itself would break a CHECK), dates are well formed.
+  'accounts.kind': (r, _) =>
+      const ['cash', 'bank', 'card', 'wallet'][r.nextInt(4)],
+  'accounts.currency': (r, _) => 'PKR',
+  'accounts.position': (r, _) => r.nextInt(8),
+  'finance_categories.kind': (r, _) => r.nextBool() ? 'income' : 'expense',
+  'finance_categories.position': (r, _) => r.nextInt(8),
+  ..._ledger('transactions'),
+  'transactions.entry_type': (r, _) => r.nextBool() ? 'income' : 'expense',
+  ..._ledger('transfers'),
+  'transfers.fee_minor': (r, _) => r.nextInt(100),
+  ..._ledger('savings_contributions'),
+  'savings_contributions.kind': (r, _) =>
+      r.nextBool() ? 'contribution' : 'withdrawal',
+  ..._ledger('debt_repayments'),
+  'debt_repayments.kind': (r, _) => r.nextBool() ? 'payment' : 'reversal',
+  'savings_goals.target_minor': (r, _) => 1 + r.nextInt(1 << 30),
+  'savings_goals.currency': (r, _) => 'PKR',
+  'savings_goals.position': (r, _) => r.nextInt(8),
+  'savings_goals.target_date': (r, _) => r.nextBool() ? null : _date(r),
+  'savings_goals.achieved_at': (r, _) =>
+      r.nextBool() ? null : r.nextInt(1 << 30),
+  'debts.direction': (r, _) => r.nextBool() ? 'lent' : 'borrowed',
+  'debts.original_minor': (r, _) => 1 + r.nextInt(1 << 30),
+  'debts.currency': (r, _) => 'PKR',
+  'debts.date': (r, _) => _date(r),
+  'debts.settled_at': (r, _) => r.nextBool() ? null : r.nextInt(1 << 30),
+  'budgets.period_month': (r, _) =>
+      '2026-${(1 + r.nextInt(12)).toString().padLeft(2, '0')}',
+  'budgets.limit_minor': (r, _) => 1 + r.nextInt(1 << 30),
+  'budgets.currency': (r, _) => 'PKR',
+  'budgets.alert_threshold_pct': (r, _) => 1 + r.nextInt(100),
+  'files.size_bytes': (r, _) => r.nextInt(1 << 20),
+  'files.mime_type': (r, _) => 'image/jpeg',
+  'files.width': (r, _) => r.nextBool() ? null : 1 + r.nextInt(4000),
+  'files.height': (r, _) => r.nextBool() ? null : 1 + r.nextInt(4000),
 };
+
+String _date(Random r) =>
+    '2026-${(1 + r.nextInt(12)).toString().padLeft(2, '0')}-'
+    '${(1 + r.nextInt(28)).toString().padLeft(2, '0')}';
+
+/// The columns every ledger table shares (amount, currency, date, an unset
+/// chain, a void marker that is either absent or well formed).
+Map<String, Object? Function(Random, int)> _ledger(String t) => {
+      '$t.amount_minor': (r, _) => 1 + r.nextInt(1 << 30),
+      '$t.currency': (r, _) => 'PKR',
+      '$t.date': (r, _) => _date(r),
+      '$t.supersedes_id': (r, _) => null,
+      '$t.superseded_by_id': (r, _) => null,
+      '$t.reverses_id': (r, _) => null,
+      '$t.voided_at': (r, _) => r.nextInt(4) == 0 ? r.nextInt(1 << 30) : null,
+    };

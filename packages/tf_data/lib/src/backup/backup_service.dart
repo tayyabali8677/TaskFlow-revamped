@@ -202,6 +202,33 @@ final Map<int, BackupTableMigration> backupMigrations = {
       tables.putIfAbsent(t, () => []);
     }
   },
+  // v7 -> v8 (P6): the seven new finance tables are empty; `accounts` gained
+  // `icon` and `colour` (null) and `finance_categories` gained `position`
+  // (0), the values the SQL migration gives existing rows. The money rows of
+  // an older backup are kept as they are: they must satisfy the new CHECKs
+  // (a positive amount, a known type), and a restore that finds one that does
+  // not is refused whole. Keep in step with `TaskFlowDatabase._migrateV7ToV8`.
+  7: (tables) {
+    for (final row in tables['accounts'] ?? const <Map<String, Object?>>[]) {
+      row.putIfAbsent('icon', () => null);
+      row.putIfAbsent('colour', () => null);
+    }
+    for (final row
+        in tables['finance_categories'] ?? const <Map<String, Object?>>[]) {
+      row.putIfAbsent('position', () => 0);
+    }
+    for (final t in const [
+      'savings_goals',
+      'savings_contributions',
+      'debts',
+      'debt_repayments',
+      'budgets',
+      'files',
+      'transaction_receipts',
+    ]) {
+      tables.putIfAbsent(t, () => []);
+    }
+  },
 };
 
 /// Upper bound on the decompressed size, so a hostile or damaged file cannot

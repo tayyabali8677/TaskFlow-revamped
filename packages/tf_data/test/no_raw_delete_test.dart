@@ -23,7 +23,7 @@ void main() {
   test('no repository issues a physical DELETE', () {
     final dir = Directory('lib/src/repository');
     final files = dir
-        .listSync()
+        .listSync(recursive: true)
         .whereType<File>()
         .where((f) => f.path.endsWith('.dart'))
         .where((f) => !f.path.endsWith('tombstones.dart'))

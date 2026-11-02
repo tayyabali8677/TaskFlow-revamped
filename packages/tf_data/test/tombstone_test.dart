@@ -175,7 +175,11 @@ void main() {
       final accountId = await _seedAccount(fixture);
       final txId = await _seedTransaction(fixture, accountId);
 
-      await tombstones.softDelete('transactions', txId);
+      // A ledger row is voided, never deleted (the database refuses it), so
+      // "gone" is a tombstone that arrived from a peer: written with capture
+      // suspended, the way the sync store applies one.
+      await db.withCaptureSuspended(() => db.customStatement(
+          'UPDATE transactions SET deleted_at = 1 WHERE id = ?', [txId]));
       final counts = await tombstones.softDelete('accounts', accountId);
 
       expect(counts.byTable, {'accounts': 1});
