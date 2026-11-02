@@ -1,1 +1,350 @@
+/// Typed locations for every P1 route.
+///
+/// Screens and tests never build a path by string concatenation: they make an
+/// [AppRoute] and call `go` / `push` on it. The same classes parse a
+/// `GoRouterState` back into typed values, so a path parameter is decoded in
+/// exactly one place.
+///
+/// Route table (all inside the one shell, see `app_router.dart`):
+///
+/// | Location            | Route class          | Shell branch |
+/// |---------------------|----------------------|--------------|
+/// | `/tasks?view&project&tag` | [TasksRoute]   | Tasks        |
+/// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
+/// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
+/// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
+/// | `/routine`          | [RoutineRoute]       | Habits       |
+/// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
+/// | `/plan?date`        | [PlanRoute]          | Calendar     |
+/// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
+/// | `/focus?task`       | [FocusRoute]         | Focus        |
+/// | `/focus/history`   | [FocusHistoryRoute]  | Focus        |
+/// | `/inbox`            | [InboxRoute]         | Inbox        |
+/// | `/projects`         | [ProjectsRoute]      | Projects     |
+/// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
+/// | `/areas`, `/areas/:id` | [AreasRoute]      | Projects     |
+/// | `/tags`             | [TagsRoute]          | Projects     |
+/// | `/search?q=`        | [SearchRoute]        | none (full screen) |
+///
+/// Areas and tags organise projects and tasks but are not among the twelve
+/// destinations (app scaffold spec section 3), so they live in the branch of
+/// the destination they organise; the sidebar highlights that destination.
+///
+/// The command palette and quick capture are overlays, not routes: see
+/// `features/capture` and `features/search`.
+library;
 
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tf_domain/tf_domain.dart';
+
+/// Path of the Tasks list, also the base of the detail route.
+const String tasksPath = '/tasks';
+const String inboxPath = '/inbox';
+const String projectsPath = '/projects';
+const String areasPath = '/areas';
+const String tagsPath = '/tags';
+const String recurrencePath = '/recurrence';
+const String calendarPath = '/calendar';
+const String planPath = '/plan';
+const String energyZonesPath = '/plan/energy';
+const String habitsPath = '/habits';
+const String routinePath = '/routine';
+const String focusPath = '/focus';
+const String focusHistoryPath = '/focus/history';
+const String searchPath = '/search';
+
+/// Name of the `:id` parameter of every detail route.
+const String idParam = 'id';
+
+/// A typed location. [location] is a complete, encoded router location.
+sealed class AppRoute {
+  const AppRoute();
+
+  String get location;
+
+  void go(BuildContext context) => context.go(location);
+
+  Future<T?> push<T extends Object?>(BuildContext context) =>
+      context.push<T>(location);
+
+  @override
+  bool operator ==(Object other) =>
+      other is AppRoute &&
+      other.runtimeType == runtimeType &&
+      other.location == location;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, location);
+
+  @override
+  String toString() => '$runtimeType($location)';
+}
+
+String _withId(String base, String id) => '$base/${Uri.encodeComponent(id)}';
+
+/// The Tasks list. [view] picks a smart view, [projectId] and [tagId] filter
+/// it (the "filter to items with this tag" links of the Tags screen).
+final class TasksRoute extends AppRoute {
+  const TasksRoute({this.view, this.projectId, this.tagId});
+
+  final SmartView? view;
+  final String? projectId;
+  final String? tagId;
+
+  /// Reads the query of [state]. An unknown `view` is ignored, never an error:
+  /// a stale bookmark opens the default view.
+  factory TasksRoute.fromState(GoRouterState state) {
+    final query = state.uri.queryParameters;
+    SmartView? view;
+    final raw = query['view'];
+    if (raw != null) {
+      for (final candidate in SmartView.values) {
+        if (candidate.dbValue == raw) view = candidate;
+      }
+    }
+    return TasksRoute(
+      view: view,
+      projectId: _nonBlank(query['project']),
+      tagId: _nonBlank(query['tag']),
+    );
+  }
+
+  @override
+  String get location {
+    final query = <String, String>{
+      if (view != null) 'view': view!.dbValue,
+      if (projectId != null) 'project': projectId!,
+      if (tagId != null) 'tag': tagId!,
+    };
+    return Uri(
+      path: tasksPath,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+}
+
+/// One task. The target of notification links (`taskflow://task/<id>`).
+final class TaskDetailRoute extends AppRoute {
+  const TaskDetailRoute(this.id);
+
+  factory TaskDetailRoute.fromState(GoRouterState state) =>
+      TaskDetailRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId(tasksPath, id);
+}
+
+/// The Habits list (S-36).
+final class HabitsRoute extends AppRoute {
+  const HabitsRoute();
+
+  @override
+  String get location => habitsPath;
+}
+
+/// The daily routine (S-39).
+final class RoutineRoute extends AppRoute {
+  const RoutineRoute();
+
+  @override
+  String get location => routinePath;
+}
+
+/// One habit's history and statistics (S-37), with its challenges (S-38).
+final class HabitDetailRoute extends AppRoute {
+  const HabitDetailRoute(this.id);
+
+  factory HabitDetailRoute.fromState(GoRouterState state) =>
+      HabitDetailRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId(habitsPath, id);
+}
+
+final class InboxRoute extends AppRoute {
+  const InboxRoute();
+
+  @override
+  String get location => inboxPath;
+}
+
+final class ProjectsRoute extends AppRoute {
+  const ProjectsRoute();
+
+  @override
+  String get location => projectsPath;
+}
+
+final class ProjectDetailRoute extends AppRoute {
+  const ProjectDetailRoute(this.id);
+
+  factory ProjectDetailRoute.fromState(GoRouterState state) =>
+      ProjectDetailRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId(projectsPath, id);
+}
+
+/// The Areas screen, optionally scrolled to or editing one area. go_router has
+/// no optional path segment, so `/areas` and `/areas/:id` are two routes that
+/// build the same screen.
+final class AreasRoute extends AppRoute {
+  const AreasRoute([this.id]);
+
+  factory AreasRoute.fromState(GoRouterState state) =>
+      AreasRoute(state.pathParameters[idParam]);
+
+  final String? id;
+
+  @override
+  String get location => id == null ? areasPath : _withId(areasPath, id!);
+}
+
+final class TagsRoute extends AppRoute {
+  const TagsRoute();
+
+  @override
+  String get location => tagsPath;
+}
+
+final class RecurrenceRoute extends AppRoute {
+  const RecurrenceRoute();
+
+  @override
+  String get location => recurrencePath;
+}
+
+/// Which calendar view is open.
+enum CalendarView { week, month }
+
+/// The Calendar, optionally opened on a view and a day. Both parts are
+/// optional: a bare `/calendar` keeps whatever the person last looked at, so a
+/// tab switch never resets the week.
+final class CalendarRoute extends AppRoute {
+  const CalendarRoute({this.view, this.date});
+
+  /// Reads the query of [state]. An unknown `view` or a malformed `date` is
+  /// ignored, never an error: a stale bookmark opens the current view.
+  factory CalendarRoute.fromState(GoRouterState state) {
+    final query = state.uri.queryParameters;
+    CalendarView? view;
+    for (final candidate in CalendarView.values) {
+      if (candidate.name == query['view']) view = candidate;
+    }
+    final raw = query['date'];
+    return CalendarRoute(
+      view: view,
+      date: raw == null ? null : LocalDate.tryParse(raw),
+    );
+  }
+
+  final CalendarView? view;
+  final LocalDate? date;
+
+  @override
+  String get location {
+    final query = <String, String>{
+      if (view != null) 'view': view!.name,
+      if (date != null) 'date': date.toString(),
+    };
+    return Uri(
+      path: calendarPath,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+}
+
+/// The daily plan (S-06), optionally opened on a day. A bare `/plan` keeps the
+/// day last planned.
+final class PlanRoute extends AppRoute {
+  const PlanRoute({this.date});
+
+  /// Reads the query of [state]. A malformed `date` is ignored, never an
+  /// error.
+  factory PlanRoute.fromState(GoRouterState state) {
+    final raw = state.uri.queryParameters['date'];
+    return PlanRoute(date: raw == null ? null : LocalDate.tryParse(raw));
+  }
+
+  final LocalDate? date;
+
+  @override
+  String get location => Uri(
+        path: planPath,
+        queryParameters: date == null ? null : {'date': date.toString()},
+      ).toString();
+}
+
+/// The energy zones editor (S-88), reached from the daily plan and Settings.
+final class EnergyZonesRoute extends AppRoute {
+  const EnergyZonesRoute();
+
+  @override
+  String get location => energyZonesPath;
+}
+
+/// The Focus hub (S-46), optionally with a task chosen to work on
+/// (`/focus?task=<id>`): the link behind every "Start focus" entry point and
+/// the phase-end notification (a bare `/focus`).
+final class FocusRoute extends AppRoute {
+  const FocusRoute({this.taskId});
+
+  /// Reads the query of [state]. A blank `task` is ignored.
+  factory FocusRoute.fromState(GoRouterState state) =>
+      FocusRoute(taskId: _nonBlank(state.uri.queryParameters['task']));
+
+  final String? taskId;
+
+  @override
+  String get location => Uri(
+        path: focusPath,
+        queryParameters: taskId == null ? null : {'task': taskId!},
+      ).toString();
+}
+
+/// Focus history and totals (S-48), under the Focus hub.
+final class FocusHistoryRoute extends AppRoute {
+  const FocusHistoryRoute();
+
+  @override
+  String get location => focusHistoryPath;
+}
+
+/// The full results screen of the command palette (S-83): the Android search
+/// route and the desktop "Show more results" page. Outside the shell, so it is
+/// full screen on both platforms.
+final class SearchRoute extends AppRoute {
+  const SearchRoute([this.query = '']);
+
+  factory SearchRoute.fromState(GoRouterState state) =>
+      SearchRoute(state.uri.queryParameters['q'] ?? '');
+
+  final String query;
+
+  @override
+  String get location => Uri(
+        path: searchPath,
+        queryParameters: query.trim().isEmpty ? null : {'q': query},
+      ).toString();
+}
+
+String? _nonBlank(String? value) =>
+    value == null || value.trim().isEmpty ? null : value;
+
+/// Back for drill-down screens on desktop, where there is no system back
+/// (03 section 7): pops when this screen was pushed, else goes to [fallback]
+/// so a deep link still has a way out.
+void goBackOr(BuildContext context, AppRoute fallback) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    fallback.go(context);
+  }
+}
