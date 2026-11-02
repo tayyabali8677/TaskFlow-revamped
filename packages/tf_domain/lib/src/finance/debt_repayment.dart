@@ -169,6 +169,7 @@ final class DebtRepayment with LedgerLifecycle {
       accountId: clearAccount ? null : accountId ?? this.accountId,
       note: note ?? this.note,
       supersedesId: id,
+      reversesId: reversesId,
     );
     return (_copyWith(supersededById: newId), replacement);
   }

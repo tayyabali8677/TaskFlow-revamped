@@ -1,0 +1,431 @@
+/// Finance analytics (S-69). Every figure is derived from live transactions
+/// and nothing is stored.
+///
+/// ### Rules shared by every function
+///
+/// - Only live entries count (not voided, not superseded) and only those in
+///   the requested currency, since there is no conversion between currencies.
+/// - Spending and income net refunds, through [CategoryFlow]: a refund lowers
+///   the month it is dated in.
+/// - Money is integer minor units. Where a figure is a ratio it is an integer:
+///   basis points (hundredths of a percent) for shares and rates, a whole
+///   percent for changes, and rounding is stated at each function.
+/// - Ties in any ranking break by name or id ascending, so the order is the
+///   same on every device.
+library;
+
+import '../value_objects/local_date.dart';
+import '../value_objects/local_month.dart';
+import '../value_objects/money.dart';
+import 'category_flow.dart';
+import 'ledger_record.dart';
+
+final class MonthFlow {
+  const MonthFlow({
+    required this.month,
+    required this.income,
+    required this.expense,
+  });
+
+  final LocalMonth month;
+  final Money income;
+  final Money expense;
+
+  Money get net => income - expense;
+}
+
+final class CategoryTotal {
+  const CategoryTotal({
+    required this.categoryId,
+    required this.total,
+    required this.shareBasisPoints,
+  });
+
+  /// The category id, or the empty string for uncategorised.
+  final String categoryId;
+  final Money total;
+
+  /// This category's share of all positive category spending, in basis
+  /// points, rounded down.
+  final int shareBasisPoints;
+}
+
+final class DescriptionTotal {
+  const DescriptionTotal({
+    required this.description,
+    required this.total,
+    required this.count,
+  });
+
+  final String description;
+  final Money total;
+  final int count;
+}
+
+final class WeekdaySpend {
+  const WeekdaySpend({
+    required this.weekday,
+    required this.total,
+    required this.days,
+    required this.average,
+  });
+
+  /// ISO weekday, Monday 1 to Sunday 7.
+  final int weekday;
+  final Money total;
+
+  /// How many such weekdays fall in the window.
+  final int days;
+
+  /// `total / days`, rounded half away from zero; zero if there are no days.
+  final Money average;
+}
+
+final class CategoryChange {
+  const CategoryChange({
+    required this.categoryId,
+    required this.before,
+    required this.after,
+  });
+
+  final String categoryId;
+  final Money before;
+  final Money after;
+
+  Money get delta => after - before;
+}
+
+final class MonthComparison {
+  const MonthComparison({
+    required this.before,
+    required this.after,
+    required this.spendBefore,
+    required this.spendAfter,
+    required this.categories,
+  });
+
+  final LocalMonth before;
+  final LocalMonth after;
+  final Money spendBefore;
+  final Money spendAfter;
+
+  /// Every category with spending in either month, largest absolute change
+  /// first.
+  final List<CategoryChange> categories;
+
+  Money get delta => spendAfter - spendBefore;
+
+  /// Whole percent change in total spending, rounded toward zero; null when
+  /// the earlier month had no net spending to compare against.
+  int? get percentChange => spendBefore.isPositive
+      ? delta
+          .multiplyRatio(100, spendBefore.minorUnits,
+              mode: RoundingMode.towardZero)
+          .minorUnits
+      : null;
+}
+
+/// How much there is to say, so a screen can show "not enough data" instead
+/// of empty charts.
+final class AnalyticsReadiness {
+  const AnalyticsReadiness({
+    required this.entryCount,
+    required this.distinctDays,
+    required this.distinctMonths,
+    required this.canSummarise,
+    required this.canShowTrend,
+    required this.canProject,
+  });
+
+  final int entryCount;
+  final int distinctDays;
+  final int distinctMonths;
+
+  /// At least [FinanceAnalytics.minEntriesToSummarise] entries over at least
+  /// [FinanceAnalytics.minDaysToSummarise] days.
+  final bool canSummarise;
+
+  /// Entries in at least two different months.
+  final bool canShowTrend;
+
+  /// Spending this month and at least
+  /// [FinanceAnalytics.minDaysElapsedToProject] days of it gone.
+  final bool canProject;
+}
+
+abstract final class FinanceAnalytics {
+  static const int minEntriesToSummarise = 3;
+  static const int minDaysToSummarise = 2;
+  static const int minDaysElapsedToProject = 2;
+
+  /// Income, expense and net for each of [months], in the order given.
+  static List<MonthFlow> incomeVsExpense(
+    Iterable<LedgerEntry> entries, {
+    required Currency currency,
+    required Iterable<LocalMonth> months,
+  }) {
+    final list = _scoped(entries, currency).toList();
+    return [
+      for (final month in months)
+        () {
+          var income = Money.zero(currency);
+          var expense = Money.zero(currency);
+          for (final e in list) {
+            if (!month.contains(e.date)) continue;
+            income += CategoryFlow.income(e);
+            expense += CategoryFlow.spending(e);
+          }
+          return MonthFlow(month: month, income: income, expense: expense);
+        }(),
+    ];
+  }
+
+  /// Spending per category for each of [months]: a map from category id (empty
+  /// string for uncategorised) to a list aligned with [months]. Categories
+  /// with no activity in any of the months are absent.
+  static Map<String, List<Money>> spendByCategoryOverTime(
+    Iterable<LedgerEntry> entries, {
+    required Currency currency,
+    required List<LocalMonth> months,
+  }) {
+    final out = <String, List<Money>>{};
+    final index = {for (var i = 0; i < months.length; i++) months[i]: i};
+    for (final e in _scoped(entries, currency)) {
+      final i = index[LocalMonth.of(e.date)];
+      if (i == null) continue;
+      final spend = CategoryFlow.spending(e);
+      if (spend.isZero) continue;
+      final list = out.putIfAbsent(
+        e.categoryId ?? '',
+        () => List.filled(months.length, Money.zero(currency)),
+      );
+      list[i] += spend;
+    }
+    return {
+      for (final key in out.keys.toList()..sort())
+        key: List.unmodifiable(out[key]!),
+    };
+  }
+
+  /// The [limit] categories with the most spending in [from]..[to], largest
+  /// first. Categories whose net spending is not positive are left out.
+  static List<CategoryTotal> topCategories(
+    Iterable<LedgerEntry> entries, {
+    required Currency currency,
+    required LocalDate from,
+    required LocalDate to,
+    int limit = 5,
+  }) {
+    final totals = <String, Money>{};
+    for (final e in _scoped(entries, currency)) {
+      if (e.date < from || e.date > to) continue;
+      final spend = CategoryFlow.spending(e);
+      if (spend.isZero) continue;
+      final key = e.categoryId ?? '';
+      totals[key] = (totals[key] ?? Money.zero(currency)) + spend;
+    }
+    final positive = totals.entries.where((t) => t.value.isPositive).toList()
+      ..sort((a, b) {
+        final byAmount = b.value.compareTo(a.value);
+        return byAmount != 0 ? byAmount : a.key.compareTo(b.key);
+      });
+    var all = Money.zero(currency);
+    for (final t in positive) {
+      all += t.value;
+    }
+    return [
+      for (final t in positive.take(limit))
+        CategoryTotal(
+          categoryId: t.key,
+          total: t.value,
+          shareBasisPoints: t.value
+              .multiplyRatio(10000, all.minorUnits,
+                  mode: RoundingMode.towardZero)
+              .minorUnits,
+        ),
+    ];
+  }
+
+  /// The [limit] descriptions with the most spending in [from]..[to].
+  ///
+  /// Descriptions are compared ignoring case and surrounding or repeated
+  /// whitespace; the spelling shown is the alphabetically first one seen.
+  /// Entries with no description, and refunds, are left out.
+  static List<DescriptionTotal> topDescriptions(
+    Iterable<LedgerEntry> entries, {
+    required Currency currency,
+    required LocalDate from,
+    required LocalDate to,
+    int limit = 5,
+  }) {
+    final totals = <String, Money>{};
+    final counts = <String, int>{};
+    final display = <String, String>{};
+    for (final e in _scoped(entries, currency)) {
+      if (e.date < from || e.date > to) continue;
+      final spend = CategoryFlow.spending(e);
+      if (!spend.isPositive) continue;
+      final text = (e.description ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
+      if (text.isEmpty) continue;
+      final key = text.toLowerCase();
+      totals[key] = (totals[key] ?? Money.zero(currency)) + spend;
+      counts[key] = (counts[key] ?? 0) + 1;
+      final shown = display[key];
+      if (shown == null || text.compareTo(shown) < 0) display[key] = text;
+    }
+    final keys = totals.keys.toList()
+      ..sort((a, b) {
+        final byAmount = totals[b]!.compareTo(totals[a]!);
+        if (byAmount != 0) return byAmount;
+        final byCount = counts[b]!.compareTo(counts[a]!);
+        return byCount != 0 ? byCount : a.compareTo(b);
+      });
+    return [
+      for (final k in keys.take(limit))
+        DescriptionTotal(
+            description: display[k]!, total: totals[k]!, count: counts[k]!),
+    ];
+  }
+
+  /// Spending by weekday over [from]..[to]: seven entries, Monday first.
+  static List<WeekdaySpend> dailyPattern(
+    Iterable<LedgerEntry> entries, {
+    required Currency currency,
+    required LocalDate from,
+    required LocalDate to,
+  }) {
+    final totals = List.filled(8, Money.zero(currency));
+    for (final e in _scoped(entries, currency)) {
+      if (e.date < from || e.date > to) continue;
+      totals[e.date.weekday] += CategoryFlow.spending(e);
+    }
+    final days = List.filled(8, 0);
+    for (var d = from; d <= to; d = d.addDays(1)) {
+      days[d.weekday]++;
+    }
+    return [
+      for (var w = 1; w <= 7; w++)
+        WeekdaySpend(
+          weekday: w,
+          total: totals[w],
+          days: days[w],
+          average: days[w] == 0
+              ? Money.zero(currency)
+              : totals[w].multiplyRatio(1, days[w]),
+        ),
+    ];
+  }
+
+  /// Compares spending in [before] and [after].
+  static MonthComparison compareMonths(
+    Iterable<LedgerEntry> entries, {
+    required Currency currency,
+    required LocalMonth before,
+    required LocalMonth after,
+  }) {
+    final a = _spendByCategory(entries, currency, before);
+    final b = _spendByCategory(entries, currency, after);
+    final ids = {...a.keys, ...b.keys}.toList();
+    final changes = [
+      for (final id in ids)
+        CategoryChange(
+          categoryId: id,
+          before: a[id] ?? Money.zero(currency),
+          after: b[id] ?? Money.zero(currency),
+        ),
+    ]..sort((x, y) {
+        final byDelta = y.delta.abs.compareTo(x.delta.abs);
+        return byDelta != 0 ? byDelta : x.categoryId.compareTo(y.categoryId);
+      });
+    return MonthComparison(
+      before: before,
+      after: after,
+      spendBefore: a.values.sum(currency),
+      spendAfter: b.values.sum(currency),
+      categories: List.unmodifiable(changes),
+    );
+  }
+
+  /// `(income - expense) / income` in basis points, rounded toward zero, or
+  /// null when [income] is not positive (a rate against no income is
+  /// meaningless, not zero). Negative when spending exceeds income.
+  static int? savingsRateBasisPoints(Money income, Money expense) {
+    if (!income.isPositive) return null;
+    return (income - expense)
+        .multiplyRatio(10000, income.minorUnits, mode: RoundingMode.towardZero)
+        .minorUnits;
+  }
+
+  /// A linear projection of [month]'s total spending from [spentSoFar].
+  ///
+  /// - The current month: `spentSoFar * daysInMonth / dayOfMonth(today)`,
+  ///   rounded half away from zero, counting today as a full day (so early in
+  ///   the day it reads slightly low). Null before
+  ///   [minDaysElapsedToProject] days have passed, since one day says
+  ///   nothing, and null when spending is negative.
+  /// - A past month: the spending itself, the month being complete.
+  /// - A future month: null.
+  static Money? projectedMonthEndSpend({
+    required Money spentSoFar,
+    required LocalMonth month,
+    required LocalDate today,
+    int minDaysElapsed = minDaysElapsedToProject,
+  }) {
+    final current = LocalMonth.of(today);
+    if (month < current) return spentSoFar;
+    if (month > current) return null;
+    if (spentSoFar.isNegative) return null;
+    final elapsed = today.day;
+    if (elapsed < minDaysElapsed) return null;
+    return spentSoFar.multiplyRatio(month.daysInMonth, elapsed);
+  }
+
+  /// Whether there is enough history for each kind of chart.
+  static AnalyticsReadiness readiness(
+    Iterable<LedgerEntry> entries, {
+    required Currency currency,
+    required LocalDate today,
+  }) {
+    final live = _scoped(entries, currency).toList();
+    final days = {for (final e in live) e.date};
+    final months = {for (final e in live) LocalMonth.of(e.date)};
+    var spentThisMonth = Money.zero(currency);
+    final current = LocalMonth.of(today);
+    for (final e in live) {
+      if (current.contains(e.date)) spentThisMonth += CategoryFlow.spending(e);
+    }
+    return AnalyticsReadiness(
+      entryCount: live.length,
+      distinctDays: days.length,
+      distinctMonths: months.length,
+      canSummarise: live.length >= minEntriesToSummarise &&
+          days.length >= minDaysToSummarise,
+      canShowTrend: months.length >= 2,
+      canProject:
+          spentThisMonth.isPositive && today.day >= minDaysElapsedToProject,
+    );
+  }
+
+  static Iterable<LedgerEntry> _scoped(
+    Iterable<LedgerEntry> entries,
+    Currency currency,
+  ) =>
+      entries
+          .where((e) => e.countsTowardBalance && e.amount.currency == currency);
+
+  static Map<String, Money> _spendByCategory(
+    Iterable<LedgerEntry> entries,
+    Currency currency,
+    LocalMonth month,
+  ) {
+    final out = <String, Money>{};
+    for (final e in _scoped(entries, currency)) {
+      if (!month.contains(e.date)) continue;
+      final spend = CategoryFlow.spending(e);
+      if (spend.isZero) continue;
+      final key = e.categoryId ?? '';
+      out[key] = (out[key] ?? Money.zero(currency)) + spend;
+    }
+    return out;
+  }
+}

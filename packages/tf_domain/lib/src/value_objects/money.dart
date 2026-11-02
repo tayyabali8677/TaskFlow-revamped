@@ -257,6 +257,22 @@ final class Money implements Comparable<Money> {
     );
   }
 
+  /// The exact fraction [numerator] / [denominator] of minor units, rounded
+  /// with [mode]. For calculators whose intermediate values outgrow 64 bits,
+  /// such as a compound-interest payment, which must round only once, at the
+  /// end.
+  static Money roundedRatio(
+    BigInt numerator,
+    BigInt denominator,
+    Currency currency, {
+    RoundingMode mode = RoundingMode.halfAwayFromZero,
+  }) {
+    if (denominator == BigInt.zero) {
+      throw ArgumentError.value(denominator, 'denominator', 'must not be 0');
+    }
+    return Money(_roundedQuotient(numerator, denominator, mode), currency);
+  }
+
   /// [basisPoints] hundredths of a percent of this amount (10000 = 100%).
   Money basisPoints(
     int basisPoints, {

@@ -176,6 +176,7 @@ final class LedgerEntry with LedgerLifecycle {
       categoryId: categoryId ?? this.categoryId,
       description: description ?? this.description,
       supersedesId: id,
+      reversesId: reversesId,
     );
 
     return (_copyWith(supersededById: newId), replacement);
@@ -412,6 +413,7 @@ final class Transfer with LedgerLifecycle {
       chargesAccountId: chargesAccountId ?? this.chargesAccountId,
       description: description ?? this.description,
       supersedesId: id,
+      reversesId: reversesId,
     );
 
     return (_copyWith(supersededById: newId), replacement);

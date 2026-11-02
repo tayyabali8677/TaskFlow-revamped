@@ -57,8 +57,38 @@ final class LedgerLine {
       'LedgerLine($date ${change.format()} -> ${balance.format()})';
 }
 
-/// One live movement on one account, whatever record produced it.
-typedef _Movement = ({LocalDate date, Money change, String id, String? note});
+/// Which kind of record produced a movement.
+enum LedgerRecordKind { entry, transfer, contribution, repayment }
+
+/// One movement on one account, whatever record produced it.
+final class AccountMovement {
+  const AccountMovement({
+    required this.date,
+    required this.change,
+    required this.recordId,
+    required this.kind,
+    required this.record,
+    this.note,
+    this.categoryId,
+  });
+
+  final LocalDate date;
+
+  /// The effect on the account: positive adds to the balance.
+  final Money change;
+  final String recordId;
+  final LedgerRecordKind kind;
+  final String? note;
+
+  /// Only for [LedgerRecordKind.entry].
+  final String? categoryId;
+
+  /// The underlying record, for its lifecycle.
+  final LedgerLifecycle record;
+
+  /// Whether the record counts toward balances.
+  bool get isLive => record.countsTowardBalance;
+}
 
 /// Everything that has happened to a set of accounts.
 ///
@@ -130,46 +160,88 @@ final class Ledger {
       .where((r) => r.debtId == debtId && r.countsTowardBalance)
       .toList(growable: false);
 
-  /// Every live effect on [accountId], in no particular order.
-  List<_Movement> _movements(String accountId, Currency currency) {
-    final out = <_Movement>[];
+  /// Every effect on [accountId], in no particular order.
+  ///
+  /// Live records only unless [includeExcluded], which also returns the
+  /// superseded and voided ones (see [AccountMovement.isLive]) for the
+  /// statement audit view. An excluded record's [AccountMovement.change] is
+  /// what it would have contributed had it counted.
+  List<AccountMovement> movementsOf(
+    String accountId, {
+    bool includeExcluded = false,
+  }) {
+    final opening = _openings[accountId];
+    if (opening == null) {
+      throw ArgumentError.value(accountId, 'accountId', 'unknown account');
+    }
+    final currency = opening.currency;
+    final out = <AccountMovement>[];
+    bool keep(LedgerLifecycle r) => includeExcluded || r.countsTowardBalance;
+
     for (final e in _entries) {
-      if (!e.countsTowardBalance || e.accountId != accountId) continue;
-      out.add((
+      if (!keep(e) || e.accountId != accountId) continue;
+      out.add(AccountMovement(
         date: e.date,
         change: e.signedAmount,
-        id: e.id,
-        note: e.description
+        recordId: e.id,
+        kind: LedgerRecordKind.entry,
+        note: e.description,
+        categoryId: e.categoryId,
+        record: e,
       ));
     }
     for (final t in _transfers) {
-      if (!t.countsTowardBalance) continue;
+      if (!keep(t)) continue;
       final effect = t.effectOn(accountId, currency);
       if (effect.isZero) continue;
-      out.add((date: t.date, change: effect, id: t.id, note: t.description));
+      out.add(AccountMovement(
+        date: t.date,
+        change: effect,
+        recordId: t.id,
+        kind: LedgerRecordKind.transfer,
+        note: t.description,
+        record: t,
+      ));
     }
     for (final c in _contributions) {
-      if (!c.countsTowardBalance || c.accountId != accountId) continue;
-      out.add((date: c.date, change: c.accountEffect, id: c.id, note: c.note));
+      if (!keep(c) || c.accountId != accountId) continue;
+      out.add(AccountMovement(
+        date: c.date,
+        change: c.accountEffect,
+        recordId: c.id,
+        kind: LedgerRecordKind.contribution,
+        note: c.note,
+        record: c,
+      ));
     }
     for (final r in _repayments) {
-      if (!r.countsTowardBalance || r.accountId != accountId) continue;
-      final direction = _debts[r.debtId]!.direction;
-      out.add((
+      if (!keep(r) || r.accountId != accountId) continue;
+      out.add(AccountMovement(
         date: r.date,
-        change: r.accountEffect(direction),
-        id: r.id,
+        change: r.accountEffect(_debts[r.debtId]!.direction),
+        recordId: r.id,
+        kind: LedgerRecordKind.repayment,
         note: r.note,
+        record: r,
       ));
     }
     return out;
   }
+
+  List<AccountMovement> _movements(String accountId, Currency currency) =>
+      movementsOf(accountId);
 
   /// Every entry, including voided and superseded ones. The audit view.
   List<LedgerEntry> get allEntries => _entries;
 
   /// Every transfer, including voided and superseded ones.
   List<Transfer> get allTransfers => _transfers;
+
+  /// The ids of the accounts this ledger knows, in the order given.
+  List<String> get accountIds => List.unmodifiable(_openings.keys);
+
+  /// The opening position of [accountId], or null if unknown.
+  AccountOpening? openingOf(String accountId) => _openings[accountId];
 
   /// Entries that count toward balances: not voided, not superseded.
   List<LedgerEntry> get liveEntries =>
@@ -266,7 +338,7 @@ final class Ledger {
 
     movements.sort((a, b) {
       final byDate = a.date.compareTo(b.date);
-      return byDate != 0 ? byDate : a.id.compareTo(b.id);
+      return byDate != 0 ? byDate : a.recordId.compareTo(b.recordId);
     });
 
     var running = opening;
@@ -277,7 +349,7 @@ final class Ledger {
         date: movement.date,
         change: movement.change,
         balance: running,
-        recordId: movement.id,
+        recordId: movement.recordId,
         description: movement.note,
       ));
     }
@@ -381,12 +453,26 @@ final class Ledger {
     return List.unmodifiable(chain);
   }
 
-  /// The entry reversing [id], if one exists.
+  /// The live entry reversing [id], if one exists. A reversal that was itself
+  /// voided, or replaced by a correction, does not count: the replacement
+  /// (which keeps the link) is returned instead.
   LedgerEntry? reversalOf(String id) {
     for (final entry in _entries) {
-      if (entry.reversesId == id) return entry;
+      if (entry.reversesId == id && entry.countsTowardBalance) return entry;
     }
     return null;
+  }
+
+  /// Net worth per currency. There is no conversion between currencies, so
+  /// the dashboard groups by currency first (decision D-17).
+  Map<Currency, Money> netWorthByCurrency() {
+    final totals = <Currency, Money>{};
+    for (final accountId in _openings.keys) {
+      final balance = balanceOf(accountId);
+      final currency = balance.currency;
+      totals[currency] = (totals[currency] ?? Money.zero(currency)) + balance;
+    }
+    return Map.unmodifiable(totals);
   }
 
   /// Whether [id] has been reversed.
