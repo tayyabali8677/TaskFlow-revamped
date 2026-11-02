@@ -5,7 +5,7 @@ Updated 2026-11-02 (the owner was away; work ran unattended). P1-T25 hardening p
 ## Where we are
 
 - **P0 (scaffold and import): built and tested.** Needs the owner's checks on real devices and a real export (below).
-- **P1 (daily driver): built except two pieces.** On main and gated: schema v3, all repositories, smart views, the reminder planner and reconciler, the whole design system, the app plumbing, and these screens and services:
+- **P1 (daily driver): built.** On main and gated: schema v3, all repositories, smart views, the reminder planner and reconciler, the whole design system, the app plumbing, and these screens and services:
   - Tasks list with smart views, filters, grouping, sorting and bulk actions, with undo that skips rows that changed
   - Task form and quick capture, saved in one transaction
   - Task detail (drawer on wide windows, page on narrow) and Inbox triage with keyboard and swipe
@@ -13,7 +13,7 @@ Updated 2026-11-02 (the owner was away; work ran unattended). P1-T25 hardening p
   - Recurrence: rule form, rule list (reached from a link beside the Tasks title), occurrences in Today and Tasks with skip, move and put back
   - Reminder scheduling and reconciling behind a notification abstraction (Windows toast, Android alarms; the fake scheduler in tests)
   - P1-T25 hardening: every P1 screen is tested at 360 px wide and 2x text scale on both platform kinds (plus dark theme and empty data), has no unnamed interactive control in its semantics tree, tabs in reading order, and shows a retry (never the exception text) when a load fails.
-- **Not built in P1:** the Settings reminders screen (P1-T21: permission request and status, quiet hours, exact alarms) and the real search palette (P1-T22; Ctrl+K and the Search control open a placeholder). Until T21 lands the app never asks for the Android 13+ notification permission, so reminders are silent on a fresh install (only the hidden Notification check page asks).
+- **Reminders and search:** a Reminders screen (Settings, Reminders: list, change, cancel, test notification) and Notification settings (permission, quiet hours, default time, per-platform advice) are built. The command palette (Ctrl+K, Android search route) searches tasks, projects, areas, tags and commands. Not verified on a real device: opening Android system pages, notifications with the app closed.
 - **P2 to P9: planned in detail** in `docs/superpowers/plans/`, not started.
 
 Automated test counts at the last full gate (before wave two and T25; rerun `tool/gate.sh` for current numbers): tf_domain 382, tf_data 490, tf_import 319, tf_ui 821, apps/taskflow 727. T25 added 73 widget tests under `apps/taskflow/test/hardening/`, run singly, not yet through the full gate.

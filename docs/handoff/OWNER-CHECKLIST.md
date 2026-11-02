@@ -305,7 +305,7 @@ Only after that, repeat on your real profile, with the old app's own backup take
 
 Scope note (2026-11-02): the old web app has no real data, so the sections above about importing from it and "Export for the old app" are no longer needed. Skip them. Everything below is about using TaskFlow itself.
 
-Not built yet, so do not look for it: the reminders screen in Settings (P1-T21) and the real search palette (P1-T22). Reminders are made in the task form; Search opens a placeholder. See "Known gaps" at the end of this section.
+The Reminders and Notification settings screens (Settings) and the real search palette now exist. Check them as part of A and C below. See "Known gaps" at the end of this section.
 
 Write the device and version next to each result: Windows version `______`, Android phone and version `______`.
 
@@ -355,13 +355,12 @@ Android first-time permission (known gap: the real app does not ask yet): open S
 13. Change the system time zone, then open the app.
     - [ ] A reminder set for 15:00 still fires at 15:00 in the new zone. Result: `______`
 
-### C. Search palette (placeholder today)
+### C. Search palette
 
-1. Windows: press **Ctrl+K**, or click the Search field in the top bar. A dialog titled "Search and commands" opens saying it arrives in a later phase, with a **Close** button. **Esc** closes it. Result: `______`
-2. Android: tap the search button in the top bar. A full-height sheet opens with the same message and **Close**. The back gesture closes it. Result: `______`
-3. At the largest font size the message and the Close button are fully visible. Result: `______`
-
-When the real palette lands, extend this section: type three letters of a task title and see it listed; Enter opens it; Esc closes.
+1. Windows: press **Ctrl+K**, or click the Search field in the top bar. The palette opens. Type three letters of a task title: it is listed. **Enter** opens it, **Ctrl+Enter** completes it, **Esc** closes. Result: `______`
+2. Android: tap the search button in the top bar. A full-screen search opens. Type, tap a result, it opens. The back gesture closes. Result: `______`
+3. At the largest font size nothing is cut off. Result: `______`
+4. Settings, Reminders and Notifications: grant the permission when asked, send the test notification, and see it arrive. Result: `______`
 
 ### D. Recurrence
 
@@ -382,8 +381,6 @@ When the real palette lands, extend this section: type three letters of a task t
 
 ### F. Known gaps found while hardening
 
-- The real app never asks for the notification permission (Android 13 and newer); only the hidden Notification check page does. Reminders stay silent until it is granted.
-- There is no Settings screen for reminders (quiet hours, permission status, "Allow exact alarms").
-- Search and commands is a placeholder (P1-T22).
+- Android notification and battery system pages cannot be opened by the app; it shows manual steps instead.
 - The hidden entry to the Notification check (long-press on Version) has no keyboard route.
 - Start the 14-day clock only after A to D pass, and list what you miss in the Tasks area.

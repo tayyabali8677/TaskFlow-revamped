@@ -238,8 +238,7 @@ No colours changed, so `tool/verify_tokens.py` was not needed. No new strings (t
 Checked and fine: every icon-only button is a `TfIconButton` (the label is a required argument), so no unlabelled icon buttons; each list screen has loading, empty and error states; Settings has a single focusable row, so its Tab order is trivially fine.
 
 Not done (big):
-- P1-T21 Settings reminders screen: permission request and status, quiet hours, exact-alarm button. Consequence: the real app never requests the Android 13+ notification permission; only the hidden Notification check page does.
-- P1-T22 real search palette (placeholder only).
+- (T21 reminders screen and T22 palette landed after this hardening pass; see their sections.)
 - ST-11 scale run (10,000 tasks, 50 projects, `EXPLAIN QUERY PLAN` index assertions) and a coverage report were not run: the box is limited to single targeted test runs.
 - The long-press on Version (hidden entry to the Notification check) has no keyboard route.
 - Today's quick add reports failure through a SnackBar rather than the app toast host.
