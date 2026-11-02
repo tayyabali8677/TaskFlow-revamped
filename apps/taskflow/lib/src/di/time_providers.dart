@@ -8,6 +8,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 
+import 'data_providers.dart' show preferenceStoreProvider;
 import 'providers.dart';
 
 TaskFlowDatabase _db(Ref ref) => ref.watch(databaseProvider).requireValue;
@@ -34,4 +35,19 @@ final focusSessionRepositoryProvider = Provider<FocusSessionRepository>(
     _sync(ref),
     ref.watch(tombstoneServiceProvider),
   ),
+);
+
+/// The persisted focus timer and the recording of its finished phases (one
+/// transaction per transition).
+final focusTimerStateStoreProvider = Provider<FocusTimerStateStore>(
+  (ref) => FocusTimerStateStore(
+    _db(ref),
+    ref.watch(focusSessionRepositoryProvider),
+  ),
+);
+
+/// Focus presets and the daily goal (per-install preferences).
+final focusSettingsStoreProvider = FutureProvider<FocusSettingsStore>(
+  (ref) async =>
+      FocusSettingsStore(await ref.watch(preferenceStoreProvider.future)),
 );

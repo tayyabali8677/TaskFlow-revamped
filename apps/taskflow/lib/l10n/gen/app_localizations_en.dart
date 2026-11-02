@@ -5817,4 +5817,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planLoadError => 'Your tasks are safe. Try again in a moment.';
+
+  @override
+  String get fnotifyTitleShortBreak => 'Time for a short break';
+
+  @override
+  String get fnotifyTitleLongBreak => 'Time for a long break';
+
+  @override
+  String get fnotifyTitleBreakOver => 'Break is over';
+
+  @override
+  String get fnotifyBodyWork => 'Your focus session is done.';
+
+  @override
+  String fnotifyBodyWorkTask(String task) {
+    return 'You finished a focus session on $task.';
+  }
+
+  @override
+  String get fnotifyBodyBreakOver => 'Ready for the next focus session?';
 }

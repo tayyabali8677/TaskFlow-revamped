@@ -1907,5 +1907,13 @@
   "planEmptyTouch": "Nothing is scheduled yet. Open the list, choose a task, then tap a time.",
   "planBackToList": "Back to the list",
   "planLoadErrorTitle": "The plan could not be loaded",
-  "planLoadError": "Your tasks are safe. Try again in a moment."
+  "planLoadError": "Your tasks are safe. Try again in a moment.",
+
+  "fnotifyTitleShortBreak": "Time for a short break",
+  "fnotifyTitleLongBreak": "Time for a long break",
+  "fnotifyTitleBreakOver": "Break is over",
+  "fnotifyBodyWork": "Your focus session is done.",
+  "fnotifyBodyWorkTask": "You finished a focus session on {task}.",
+  "@fnotifyBodyWorkTask": {"description": "Notification text when a focus session ends; {task} is the task title.", "placeholders": {"task": {"type": "String"}}},
+  "fnotifyBodyBreakOver": "Ready for the next focus session?"
 }

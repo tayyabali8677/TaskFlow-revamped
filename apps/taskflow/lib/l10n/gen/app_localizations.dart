@@ -9102,6 +9102,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your tasks are safe. Try again in a moment.'**
   String get planLoadError;
+
+  /// No description provided for @fnotifyTitleShortBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a short break'**
+  String get fnotifyTitleShortBreak;
+
+  /// No description provided for @fnotifyTitleLongBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a long break'**
+  String get fnotifyTitleLongBreak;
+
+  /// No description provided for @fnotifyTitleBreakOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Break is over'**
+  String get fnotifyTitleBreakOver;
+
+  /// No description provided for @fnotifyBodyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus session is done.'**
+  String get fnotifyBodyWork;
+
+  /// Notification text when a focus session ends; {task} is the task title.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished a focus session on {task}.'**
+  String fnotifyBodyWorkTask(String task);
+
+  /// No description provided for @fnotifyBodyBreakOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for the next focus session?'**
+  String get fnotifyBodyBreakOver;
 }
 
 class _AppLocalizationsDelegate

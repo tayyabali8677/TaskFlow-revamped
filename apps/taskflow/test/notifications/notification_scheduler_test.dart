@@ -198,6 +198,10 @@ void main() {
       expect(NotificationLink.tryParse('taskflow://today')?.location, '/today');
     });
 
+    test('focus link opens the Focus hub (the phase-end notification)', () {
+      expect(NotificationLink.tryParse('taskflow://focus')?.location, '/focus');
+    });
+
     test('rejects other schemes, unknown hosts, empty ids and blanks', () {
       for (final raw in [
         null,

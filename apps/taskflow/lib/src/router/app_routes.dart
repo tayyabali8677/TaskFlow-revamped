@@ -15,6 +15,8 @@
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
+/// | `/focus?task`       | [FocusRoute]         | Focus        |
+/// | `/focus/history`   | [FocusHistoryRoute]  | Focus        |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
@@ -44,6 +46,8 @@ const String recurrencePath = '/recurrence';
 const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
+const String focusPath = '/focus';
+const String focusHistoryPath = '/focus/history';
 const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
@@ -251,6 +255,33 @@ final class EnergyZonesRoute extends AppRoute {
 
   @override
   String get location => energyZonesPath;
+}
+
+/// The Focus hub (S-46), optionally with a task chosen to work on
+/// (`/focus?task=<id>`): the link behind every "Start focus" entry point and
+/// the phase-end notification (a bare `/focus`).
+final class FocusRoute extends AppRoute {
+  const FocusRoute({this.taskId});
+
+  /// Reads the query of [state]. A blank `task` is ignored.
+  factory FocusRoute.fromState(GoRouterState state) =>
+      FocusRoute(taskId: _nonBlank(state.uri.queryParameters['task']));
+
+  final String? taskId;
+
+  @override
+  String get location => Uri(
+        path: focusPath,
+        queryParameters: taskId == null ? null : {'task': taskId!},
+      ).toString();
+}
+
+/// Focus history and totals (S-48), under the Focus hub.
+final class FocusHistoryRoute extends AppRoute {
+  const FocusHistoryRoute();
+
+  @override
+  String get location => focusHistoryPath;
 }
 
 /// The full results screen of the command palette (S-83): the Android search

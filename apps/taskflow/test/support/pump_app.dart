@@ -104,6 +104,8 @@ class AppHarness {
 /// * [now] is the fixed wall clock. With [realToday] false (default) the
 ///   `todayProvider` is pinned to its date (or to [today]); with true the real
 ///   provider runs off the clock and the test must advance time itself.
+/// * [scheduler] replaces the fake notification scheduler (to share one across
+///   a simulated restart, or to initialise it).
 /// * [clock] replaces the fixed clock with a function the test can move, and
 ///   implies [realToday]; writes are still stamped at [now].
 /// * [useApp] mounts the real `TaskFlowApp` (router, overlay scope, app-wide
@@ -120,6 +122,7 @@ Future<AppHarness> pumpApp(
   TaskFlowDatabase? db,
   DateTime? now,
   DateTime Function()? clock,
+  FakeNotificationScheduler? scheduler,
   LocalDate? today,
   bool realToday = false,
   TfPlatformKind platform = TfPlatformKind.desktop,
@@ -153,7 +156,7 @@ Future<AppHarness> pumpApp(
       platformKindProvider.overrideWithValue(platform),
       // The real plugin needs a device; reminders are exercised with the fake.
       notificationSchedulerProvider.overrideWithValue(
-        FakeNotificationScheduler(now: wallClock),
+        scheduler ?? FakeNotificationScheduler(now: wallClock),
       ),
       // No background reminder timers in widget tests of other features.
       reminderServiceEnabledProvider.overrideWithValue(false),
