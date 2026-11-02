@@ -26,3 +26,15 @@ Branch base: P2 sync work merged from `ccr-29c55dca-bt1mvo`; P3-T02 (time logic)
 - Backup: both synced tables travel automatically (registry-derived); `focus_timer_state` is in `backupExcludedTables`; `backupMigrations[4]` upgrades v4 backups.
 - Handshake: the sync schema version is `db.schemaVersion`, so the bump to 5 is the handshake bump (there is no separate `syncSchemaEpoch` constant in the code). A v4 build in a v5 group is `blocked` until it updates.
 - Existing tests updated: schema (version), trigger (enabled set), migration (fresh vs upgraded now compare at v5; trigger count 44), audit_migration, sync_service (skew test), backup_v2_restore, `random_db` (constraint-aware values for the new columns).
+
+## P3-T03 repositories (done)
+
+Files in `packages/tf_data/lib/src/repository/`, all exported from `tf_data.dart`:
+
+- `scheduling_repository.dart` `SchedulingRepository`: `scheduleBlock`, `moveBlock`, `resizeBlock`, `unschedule({keepDate})`, `undo(ScheduleChange)`, `watchScheduledBetween`, `watchUnscheduledFor`, `dayDensity` / `watchDayDensity` (tasks by scheduled date, else due date, plus open recurring occurrences via `OccurrenceProjector`; weights 5..1). **Deviation:** a separate repository instead of additions to `task_repository.dart` (hot file, parallel lanes). Overlapping blocks are allowed. A write that changes nothing is not stamped. Undo is guarded by the hlc the change left on the task (`ScheduleUndoRefused` when the task changed or was deleted since).
+- `focus_session_repository.dart` `FocusSessionRepository`: `append` / `appendAll` (idempotent by deterministic id `uuidv5(device|FocusRecord.id)`, never revives a deleted session), `watchRange`, `totalsByDay`, `timeLoggedSeconds`, `streak(today:)`, `delete` / `restore(expectedHlc)` through `TombstoneService`.
+- `focus_timer_state_store.dart` `FocusTimerStateStore`: `read`, `commit(step)`, `transition(op)`, `recover(now)` (state and finished-phase rows in one transaction; replays are no-ops), `clear`. `FocusSettingsStore` over `device_preferences` (`focus.settings`, `focus.daily_goal_minutes`, default 120). The store is on the `no_raw_delete_test` local-only allowlist.
+- `energy_zone_repository.dart` `EnergyZoneRepository`: `profile` / `watchProfile` (normalised, so a merged overlap is repaired on read), `seedDefaultIfEmpty` (deterministic ids so two installs merge as one; an emptied profile stays empty), `replaceProfile` (validates, refuses overlap with `EnergyZoneOverlap`, updates in place, one transaction), `removeZone` / `restoreZone` (overlap-checked inside the restore transaction).
+- `time_ids.dart`: the frozen namespace and the two id functions.
+
+For the app lane (P3-T13): call `FocusTimerStateStore.recover(nowMs)` at launch; `FocusRestore.recovered` drives the "recovered" banner; route every timer action through `transition`; schedule the phase-end notification from `FocusPhaseStarted` events.

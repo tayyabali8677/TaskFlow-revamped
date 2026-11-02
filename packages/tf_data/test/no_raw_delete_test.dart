@@ -10,7 +10,11 @@ import 'package:test/test.dart';
 /// Stores of `SyncClass.localOnly` tables. Nothing in them replicates, so
 /// there are no tombstones and physical deletes are correct. Keep this list to
 /// files that touch only local-only tables.
-const _localOnlyStores = {'reminder_registration_store.dart'};
+const _localOnlyStores = {
+  'reminder_registration_store.dart',
+  // The persisted focus timer (`focus_timer_state`, a local singleton).
+  'focus_timer_state_store.dart',
+};
 
 void main() {
   test('no repository issues a physical DELETE', () {
