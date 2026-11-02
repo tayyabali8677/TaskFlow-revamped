@@ -77,6 +77,8 @@ void main() {
       expect(const RecurrenceRoute().location, '/recurrence');
       expect(const EnergyZonesRoute().location, '/plan/energy');
       expect(const AreasRoute().location, '/areas');
+      expect(const HabitsRoute().location, '/habits');
+      expect(const HabitDetailRoute('abc').location, '/habits/abc');
     });
 
     test('calendar carries an optional view and day', () {

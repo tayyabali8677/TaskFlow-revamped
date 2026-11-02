@@ -77,12 +77,7 @@ String pendingCheckKey(String habitId, LocalDate date) => '$habitId|$date';
 /// data arrives, so the row never flickers back for a frame.
 class PendingChecks extends Notifier<Map<String, PendingCheck>> {
   @override
-  Map<String, PendingCheck> build() {
-    ref.listen(habitBoardProvider, (_, next) {
-      if (next.hasValue) _settle();
-    });
-    return const {};
-  }
+  Map<String, PendingCheck> build() => const {};
 
   /// Starts a toggle. Returns false when one is already running for the day
   /// (a double tap must not write twice).
@@ -115,8 +110,9 @@ class PendingChecks extends Notifier<Map<String, PendingCheck>> {
     state = {...state}..remove(key);
   }
 
-  /// Live data arrived: every finished entry has done its job.
-  void _settle() {
+  /// Live data arrived: every finished entry has done its job. The screens
+  /// that show habits call this when their data changes.
+  void settle() {
     final keep = {
       for (final e in state.entries)
         if (e.value.inFlight) e.key: e.value,
@@ -126,9 +122,16 @@ class PendingChecks extends Notifier<Map<String, PendingCheck>> {
 }
 
 final pendingChecksProvider =
-    NotifierProvider.autoDispose<PendingChecks, Map<String, PendingCheck>>(
+    NotifierProvider<PendingChecks, Map<String, PendingCheck>>(
   PendingChecks.new,
 );
+
+/// Re-reads everything that shows [habitId]. Challenges have no stream of
+/// their own, so the code that writes one calls this.
+void refreshHabitViews(ProviderContainer container, String habitId) {
+  container.invalidate(habitBoardProvider);
+  container.invalidate(habitDetailProvider(habitId));
+}
 
 /// Whether the archived list is open (kept across a visit to a habit).
 class ShowArchivedNotifier extends Notifier<bool> {

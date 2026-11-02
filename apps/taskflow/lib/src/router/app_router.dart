@@ -10,6 +10,7 @@ import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_screen.dart';
+import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
@@ -123,6 +124,15 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             name: 'project-detail',
             builder: (context, state) => ProjectDetailScreen(
               projectId: ProjectDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
+      TfDestination.habits => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'habit-detail',
+            builder: (context, state) => HabitDetailScreen(
+              habitId: HabitDetailRoute.fromState(state).id,
             ),
           ),
         ],

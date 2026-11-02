@@ -6206,4 +6206,282 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitsErrorDaysRequired => 'Choose at least one day.';
+
+  @override
+  String get habitsMenuDetail => 'Open details';
+
+  @override
+  String get habitsMenuChallenge => 'Start a challenge';
+
+  @override
+  String get habitdBack => 'All habits';
+
+  @override
+  String get habitdEdit => 'Edit';
+
+  @override
+  String get habitdUnavailableAction => 'Go to Habits';
+
+  @override
+  String get habitdRetry => 'Try again';
+
+  @override
+  String get habitdChartError =>
+      'This section could not be drawn. Your data is safe.';
+
+  @override
+  String get habitdFactStreak => 'Current streak';
+
+  @override
+  String get habitdFactLongest => 'Longest streak';
+
+  @override
+  String get habitdFactTotal => 'Total completions';
+
+  @override
+  String get habitdFactRate => 'Last 30 days';
+
+  @override
+  String get habitdFactBestDay => 'Best weekday';
+
+  @override
+  String get habitdFactShields => 'Shields used';
+
+  @override
+  String get habitdFactNone => 'Not yet';
+
+  @override
+  String habitdBestDayValue(String day, int done, int eligible) {
+    return '$day, $done of $eligible';
+  }
+
+  @override
+  String habitdShieldsValue(int used, int total) {
+    return '$used of $total';
+  }
+
+  @override
+  String get habitdCalendarTitle => 'Calendar';
+
+  @override
+  String get habitdYearPrev => 'Previous year';
+
+  @override
+  String get habitdYearNext => 'Next year';
+
+  @override
+  String get habitdPickDay => 'Choose a day';
+
+  @override
+  String habitdHeatmapLabel(int year, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days done',
+      one: '1 day done',
+    );
+    return '$year: $_temp0';
+  }
+
+  @override
+  String get habitdCalendarEmpty =>
+      'Nothing is logged for this habit yet. Check it off on the list, or choose a day above to fill in the calendar.';
+
+  @override
+  String get habitdLegendDone => 'Done';
+
+  @override
+  String get habitdLegendSkipped => 'Skipped';
+
+  @override
+  String get habitdLegendMissed => 'Missed';
+
+  @override
+  String get habitdLegendNotScheduled => 'Not scheduled';
+
+  @override
+  String get habitdWeeklyTitle => 'By week';
+
+  @override
+  String get habitdMonthlyTitle => 'By month';
+
+  @override
+  String habitdWeekShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String habitdMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String habitdBarWeek(DateTime date, int done, int eligible) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Week of $dateString: $done of $eligible days';
+  }
+
+  @override
+  String habitdBarWeekNone(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Week of $dateString: no days to count';
+  }
+
+  @override
+  String habitdBarMonth(DateTime date, int done, int eligible) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString: $done of $eligible days';
+  }
+
+  @override
+  String habitdBarMonthNone(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString: no days to count';
+  }
+
+  @override
+  String get habitdSkipsTitle => 'Skipped days';
+
+  @override
+  String get habitdSkipsEmpty => 'No days skipped.';
+
+  @override
+  String get habitdSkipNoReason => 'No reason given';
+
+  @override
+  String get chalTitle => 'Challenges';
+
+  @override
+  String get chalStart => 'Start a challenge';
+
+  @override
+  String get chalEmpty =>
+      'No active challenge. Pick a number of days to commit to and follow your progress here.';
+
+  @override
+  String chalProgress(int done, int target) {
+    return '$done of $target days';
+  }
+
+  @override
+  String chalDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chalDates(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String get chalDayGridLabel => 'Days of the challenge';
+
+  @override
+  String chalDayLabel(DateTime date, String state) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString, $state';
+  }
+
+  @override
+  String get chalAbandon => 'Abandon challenge';
+
+  @override
+  String chalAbandonTitle(String title) {
+    return 'Abandon $title?';
+  }
+
+  @override
+  String get chalAbandonMessage =>
+      'It moves to your past challenges as abandoned. The days you completed stay.';
+
+  @override
+  String get chalAbandonConfirm => 'Abandon';
+
+  @override
+  String chalToastAbandoned(String title) {
+    return 'Abandoned $title';
+  }
+
+  @override
+  String get chalHistoryTitle => 'Past challenges';
+
+  @override
+  String get chalStatusActive => 'Active';
+
+  @override
+  String get chalStatusCompleted => 'Completed';
+
+  @override
+  String get chalStatusFailed => 'Failed';
+
+  @override
+  String get chalStatusAbandoned => 'Abandoned';
+
+  @override
+  String chalFormTitle(String habit) {
+    return 'Start a challenge for $habit';
+  }
+
+  @override
+  String get chalFormResize => 'Resize the challenge form';
+
+  @override
+  String get chalFormCreate => 'Start challenge';
+
+  @override
+  String get chalFieldTitle => 'Name';
+
+  @override
+  String get chalFieldTarget => 'Days to complete';
+
+  @override
+  String get chalFieldStart => 'Starts';
+
+  @override
+  String get chalFieldEnd => 'Ends';
+
+  @override
+  String chalDefaultTitle(int count) {
+    return '$count-day challenge';
+  }
+
+  @override
+  String get chalErrorTitle => 'Give the challenge a name.';
+
+  @override
+  String get chalErrorTarget => 'Enter a number of days from 1 to 366.';
+
+  @override
+  String get chalErrorEnd => 'The end cannot be before the start.';
+
+  @override
+  String get chalErrorWindow =>
+      'The window is shorter than the number of days to complete.';
 }

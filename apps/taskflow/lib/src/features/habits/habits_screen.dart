@@ -19,6 +19,8 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../projects/entity_menu.dart';
+import '../../router/app_routes.dart';
+import 'challenge_form.dart';
 import 'day_dialog.dart';
 import 'habit_actions.dart';
 import 'habit_form.dart';
@@ -44,20 +46,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
   Future<void> _dayDialog(HabitRowModel model, LocalDate initial) async {
     final choice = await showDayDialog(context, model: model, initial: initial);
     if (choice == null || !mounted) return;
-    switch (choice.action) {
-      case DayAction.markDone:
-        if (!model.history.completions.contains(choice.date)) {
-          await _actions.toggleDay(model, choice.date);
-        }
-      case DayAction.removeDone:
-        if (model.history.completions.contains(choice.date)) {
-          await _actions.toggleDay(model, choice.date);
-        }
-      case DayAction.skip:
-        await _actions.skipDay(model.habit, choice.date, choice.reason);
-      case DayAction.removeSkip:
-        await _actions.unskipDay(model.habit, choice.date);
-    }
+    await _actions.applyChoice(model, choice);
   }
 
   List<TfMenuEntry> _menu(
@@ -70,9 +59,19 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     final ids = [for (final m in all) m.habit.id];
     return [
       TfMenuItem(
+        label: l10n.habitsMenuDetail,
+        icon: TfIcons.chevronRight,
+        onSelected: () => HabitDetailRoute(model.habit.id).push(this.context),
+      ),
+      TfMenuItem(
         label: l10n.habitsMenuDay,
         icon: TfIcons.skip,
         onSelected: () => _dayDialog(model, model.today),
+      ),
+      TfMenuItem(
+        label: l10n.habitsMenuChallenge,
+        icon: TfIcons.timerStart,
+        onSelected: () => openChallengeForm(this.context, habit: model.habit),
       ),
       TfMenuItem(
         label: l10n.habitsMenuEdit,
@@ -110,6 +109,9 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final board = ref.watch(habitBoardProvider);
+    ref.listen(habitBoardProvider, (_, next) {
+      if (next.hasValue) ref.read(pendingChecksProvider.notifier).settle();
+    });
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
 
@@ -245,7 +247,8 @@ class _Body extends ConsumerWidget {
                         pending: pending,
                         width: box.maxWidth,
                         onToggle: (d) => onToggle(board.active[i], d),
-                        onOpen: null,
+                        onOpen: () => HabitDetailRoute(board.active[i].habit.id)
+                            .push(context),
                         menu: EntityMenuButton(
                           label: l10n.habitsMenuLabel(
                             board.active[i].habit.name,

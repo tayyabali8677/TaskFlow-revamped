@@ -12,6 +12,7 @@
 /// | `/tasks?view&project&tag` | [TasksRoute]   | Tasks        |
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
+/// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/calendar?view&date` | [CalendarRoute]    | Calendar     |
 /// | `/plan?date`        | [PlanRoute]          | Calendar     |
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
@@ -44,6 +45,7 @@ const String recurrencePath = '/recurrence';
 const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
+const String habitsPath = '/habits';
 const String searchPath = '/search';
 
 /// Name of the `:id` parameter of every detail route.
@@ -127,6 +129,27 @@ final class TaskDetailRoute extends AppRoute {
 
   @override
   String get location => _withId(tasksPath, id);
+}
+
+/// The Habits list (S-36).
+final class HabitsRoute extends AppRoute {
+  const HabitsRoute();
+
+  @override
+  String get location => habitsPath;
+}
+
+/// One habit's history and statistics (S-37), with its challenges (S-38).
+final class HabitDetailRoute extends AppRoute {
+  const HabitDetailRoute(this.id);
+
+  factory HabitDetailRoute.fromState(GoRouterState state) =>
+      HabitDetailRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId(habitsPath, id);
 }
 
 final class InboxRoute extends AppRoute {

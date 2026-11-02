@@ -26,6 +26,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../calendar/calendar_labels.dart' show dateTimeOf;
 import '../projects/undo_toaster.dart';
+import 'day_dialog.dart';
 import 'habit_model.dart';
 import 'habits_providers.dart';
 
@@ -47,6 +48,24 @@ class HabitActions {
   final WidgetRef ref;
 
   HabitRepository get _repo => ref.read(habitRepositoryProvider);
+
+  /// Performs what the day dialog chose.
+  Future<void> applyChoice(HabitRowModel model, DayChoice choice) async {
+    switch (choice.action) {
+      case DayAction.markDone:
+        if (!model.history.completions.contains(choice.date)) {
+          await toggleDay(model, choice.date);
+        }
+      case DayAction.removeDone:
+        if (model.history.completions.contains(choice.date)) {
+          await toggleDay(model, choice.date);
+        }
+      case DayAction.skip:
+        await skipDay(model.habit, choice.date, choice.reason);
+      case DayAction.removeSkip:
+        await unskipDay(model.habit, choice.date);
+    }
+  }
 
   // ── completing ──────────────────────────────────────────────────────────
 
@@ -330,5 +349,49 @@ class HabitActions {
       where: 'habit.starter',
       write: () => _repo.create(name: name, startDate: today, icon: icon),
     );
+  }
+
+  // ── challenges ──────────────────────────────────────────────────────────
+
+  /// Asks, then records the decision to stop [challenge]. Undo puts it back to
+  /// active, but only if the challenge is as the abandon left it.
+  Future<bool> abandonChallenge(HabitChallengeRow challenge) async {
+    final l10n = context.l10n;
+    final toaster = UndoToaster(context, ref);
+    final container = ProviderScope.containerOf(context);
+    final confirmed = await showTfDestructiveDialog(
+      context,
+      title: l10n.chalAbandonTitle(challenge.title),
+      message: l10n.chalAbandonMessage,
+      confirmLabel: l10n.chalAbandonConfirm,
+      cancelLabel: l10n.habitsCancel,
+    );
+    if (!confirmed || !context.mounted) return false;
+    HabitChallengeRow? row;
+    final ok = await runWrite(
+      context,
+      ref,
+      where: 'challenge.abandon',
+      write: () async => row = await _repo.abandonChallenge(challenge.id),
+    );
+    if (!ok) return false;
+    refreshHabitViews(container, challenge.habitId);
+    final hlc = row?.hlc;
+    toaster.show(
+      message: l10n.chalToastAbandoned(challenge.title),
+      debugLabel: 'challenge.abandon',
+      undo: UndoGuard.ifUnchanged(
+        stillMatches: () async =>
+            (await _repo.findChallenge(challenge.id))?.hlc == hlc,
+        undo: () => _undoable(() async {
+          await _repo.updateChallenge(
+            challenge.id,
+            status: const Value('active'),
+          );
+          refreshHabitViews(container, challenge.habitId);
+        }),
+      ),
+    );
+    return true;
   }
 }

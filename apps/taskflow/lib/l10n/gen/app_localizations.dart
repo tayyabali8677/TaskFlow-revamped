@@ -9684,6 +9684,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose at least one day.'**
   String get habitsErrorDaysRequired;
+
+  /// No description provided for @habitsMenuDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Open details'**
+  String get habitsMenuDetail;
+
+  /// No description provided for @habitsMenuChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a challenge'**
+  String get habitsMenuChallenge;
+
+  /// No description provided for @habitdBack.
+  ///
+  /// In en, this message translates to:
+  /// **'All habits'**
+  String get habitdBack;
+
+  /// No description provided for @habitdEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get habitdEdit;
+
+  /// No description provided for @habitdUnavailableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Habits'**
+  String get habitdUnavailableAction;
+
+  /// No description provided for @habitdRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get habitdRetry;
+
+  /// No description provided for @habitdChartError.
+  ///
+  /// In en, this message translates to:
+  /// **'This section could not be drawn. Your data is safe.'**
+  String get habitdChartError;
+
+  /// No description provided for @habitdFactStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get habitdFactStreak;
+
+  /// No description provided for @habitdFactLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get habitdFactLongest;
+
+  /// No description provided for @habitdFactTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total completions'**
+  String get habitdFactTotal;
+
+  /// No description provided for @habitdFactRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get habitdFactRate;
+
+  /// No description provided for @habitdFactBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best weekday'**
+  String get habitdFactBestDay;
+
+  /// No description provided for @habitdFactShields.
+  ///
+  /// In en, this message translates to:
+  /// **'Shields used'**
+  String get habitdFactShields;
+
+  /// No description provided for @habitdFactNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get habitdFactNone;
+
+  /// No description provided for @habitdBestDayValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {done} of {eligible}'**
+  String habitdBestDayValue(String day, int done, int eligible);
+
+  /// No description provided for @habitdShieldsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {total}'**
+  String habitdShieldsValue(int used, int total);
+
+  /// No description provided for @habitdCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get habitdCalendarTitle;
+
+  /// No description provided for @habitdYearPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get habitdYearPrev;
+
+  /// No description provided for @habitdYearNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next year'**
+  String get habitdYearNext;
+
+  /// No description provided for @habitdPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day'**
+  String get habitdPickDay;
+
+  /// No description provided for @habitdHeatmapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{year}: {count, plural, one{1 day done} other{{count} days done}}'**
+  String habitdHeatmapLabel(int year, int count);
+
+  /// No description provided for @habitdCalendarEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is logged for this habit yet. Check it off on the list, or choose a day above to fill in the calendar.'**
+  String get habitdCalendarEmpty;
+
+  /// No description provided for @habitdLegendDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get habitdLegendDone;
+
+  /// No description provided for @habitdLegendSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get habitdLegendSkipped;
+
+  /// No description provided for @habitdLegendMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get habitdLegendMissed;
+
+  /// No description provided for @habitdLegendNotScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled'**
+  String get habitdLegendNotScheduled;
+
+  /// No description provided for @habitdWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By week'**
+  String get habitdWeeklyTitle;
+
+  /// No description provided for @habitdMonthlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get habitdMonthlyTitle;
+
+  /// Label under a weekly bar: the first day of the week, for example Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String habitdWeekShort(DateTime date);
+
+  /// Label under a monthly bar, for example Nov.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String habitdMonthShort(DateTime date);
+
+  /// A weekly bar as read aloud. The date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}: {done} of {eligible} days'**
+  String habitdBarWeek(DateTime date, int done, int eligible);
+
+  /// An empty weekly bar as read aloud. The date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}: no days to count'**
+  String habitdBarWeekNone(DateTime date);
+
+  /// A monthly bar as read aloud. The date reads like November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {done} of {eligible} days'**
+  String habitdBarMonth(DateTime date, int done, int eligible);
+
+  /// An empty monthly bar as read aloud. The date reads like November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: no days to count'**
+  String habitdBarMonthNone(DateTime date);
+
+  /// No description provided for @habitdSkipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped days'**
+  String get habitdSkipsTitle;
+
+  /// No description provided for @habitdSkipsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No days skipped.'**
+  String get habitdSkipsEmpty;
+
+  /// No description provided for @habitdSkipNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'No reason given'**
+  String get habitdSkipNoReason;
+
+  /// No description provided for @chalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get chalTitle;
+
+  /// No description provided for @chalStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a challenge'**
+  String get chalStart;
+
+  /// No description provided for @chalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No active challenge. Pick a number of days to commit to and follow your progress here.'**
+  String get chalEmpty;
+
+  /// No description provided for @chalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target} days'**
+  String chalProgress(int done, int target);
+
+  /// No description provided for @chalDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day left} other{{count} days left}}'**
+  String chalDaysLeft(int count);
+
+  /// The window of a challenge. Each date reads like Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String chalDates(DateTime start, DateTime end);
+
+  /// No description provided for @chalDayGridLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of the challenge'**
+  String get chalDayGridLabel;
+
+  /// One day of a challenge as read aloud, for example Mon, Nov 2, done.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {state}'**
+  String chalDayLabel(DateTime date, String state);
+
+  /// No description provided for @chalAbandon.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon challenge'**
+  String get chalAbandon;
+
+  /// No description provided for @chalAbandonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon {title}?'**
+  String chalAbandonTitle(String title);
+
+  /// No description provided for @chalAbandonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It moves to your past challenges as abandoned. The days you completed stay.'**
+  String get chalAbandonMessage;
+
+  /// No description provided for @chalAbandonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon'**
+  String get chalAbandonConfirm;
+
+  /// No description provided for @chalToastAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned {title}'**
+  String chalToastAbandoned(String title);
+
+  /// No description provided for @chalHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past challenges'**
+  String get chalHistoryTitle;
+
+  /// No description provided for @chalStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get chalStatusActive;
+
+  /// No description provided for @chalStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get chalStatusCompleted;
+
+  /// No description provided for @chalStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get chalStatusFailed;
+
+  /// No description provided for @chalStatusAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned'**
+  String get chalStatusAbandoned;
+
+  /// No description provided for @chalFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a challenge for {habit}'**
+  String chalFormTitle(String habit);
+
+  /// No description provided for @chalFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the challenge form'**
+  String get chalFormResize;
+
+  /// No description provided for @chalFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start challenge'**
+  String get chalFormCreate;
+
+  /// No description provided for @chalFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get chalFieldTitle;
+
+  /// No description provided for @chalFieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Days to complete'**
+  String get chalFieldTarget;
+
+  /// No description provided for @chalFieldStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get chalFieldStart;
+
+  /// No description provided for @chalFieldEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get chalFieldEnd;
+
+  /// No description provided for @chalDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-day challenge'**
+  String chalDefaultTitle(int count);
+
+  /// No description provided for @chalErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the challenge a name.'**
+  String get chalErrorTitle;
+
+  /// No description provided for @chalErrorTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number of days from 1 to 366.'**
+  String get chalErrorTarget;
+
+  /// No description provided for @chalErrorEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'The end cannot be before the start.'**
+  String get chalErrorEnd;
+
+  /// No description provided for @chalErrorWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'The window is shorter than the number of days to complete.'**
+  String get chalErrorWindow;
 }
 
 class _AppLocalizationsDelegate

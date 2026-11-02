@@ -66,6 +66,8 @@ const _prefixes = <String>{
   'energy', // Energy zones editor (P3-T08)
   'plan', // Daily plan (P3-T07)
   'habits', // Habits list S-36 (P4-T04)
+  'habitd', // Habit detail S-37 (P4-T05)
+  'chal', // Habit challenges S-38 (P4-T05)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
