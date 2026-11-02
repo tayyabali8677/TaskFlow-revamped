@@ -94,7 +94,11 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
   // Captured while the context is alive: the dispose-time toast outlives it.
   TfOverlayController? _toasts;
   GoRouter? _router;
-  late AppLocalizations _l10n;
+  late AppLocalizations _strings;
+
+  /// The strings captured while the context was alive (for dispose-time
+  /// toasts).
+  AppLocalizations get l10n => _strings;
   late final TaskActions _actions = TaskActions(() => context, ref);
 
   final _title = TextEditingController();
@@ -197,7 +201,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
     super.didChangeDependencies();
     _toasts = TfOverlayScope.maybeOf(context);
     _router = GoRouter.maybeOf(context);
-    _l10n = context.l10n;
+    _strings = context.l10n;
   }
 
   void _onDrafts() {
@@ -266,7 +270,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
     }
     if (_conflict != null) {
       _park(title, notes, DraftReason.conflict);
-      _restoreToast(_l10n.taskdetailDraftConflictToast);
+      _restoreToast(l10n.taskdetailDraftConflictToast);
       return;
     }
     final before = _drafts.of(_id);
@@ -321,17 +325,17 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
           StackTrace.current,
           where: 'detail.flush',
         );
-        _restoreToast(_l10n.taskdetailDraftToast);
+        _restoreToast(l10n.taskdetailDraftToast);
       }
     } on TaskChangedElsewhere {
       _drafts.keep(
         _id,
         ParkedText(title: title, notes: notes, reason: DraftReason.conflict),
       );
-      _restoreToast(_l10n.taskdetailDraftConflictToast);
+      _restoreToast(l10n.taskdetailDraftConflictToast);
     } catch (error, stack) {
       _reporter.report(error, stack, where: 'detail.flush');
-      _restoreToast(_l10n.taskdetailDraftToast);
+      _restoreToast(l10n.taskdetailDraftToast);
     }
   }
 
@@ -343,10 +347,10 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
     _toast(
       TfToastData(
         message: message,
-        dismissLabel: _l10n.commonDismiss,
+        dismissLabel: _strings.commonDismiss,
         kind: TfToastKind.warning,
         duration: const Duration(seconds: 12),
-        actionLabel: router == null ? null : _l10n.taskdetailDraftRestore,
+        actionLabel: router == null ? null : _strings.taskdetailDraftRestore,
         onAction: router == null
             ? null
             : () => router.go(TaskDetailRoute(id).location),
@@ -359,11 +363,11 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
         [if (title != null) title, if (notes != null) notes].join('\n\n');
     _toast(
       TfToastData(
-        message: _l10n.taskdetailDraftDeletedToast,
-        dismissLabel: _l10n.commonDismiss,
+        message: l10n.taskdetailDraftDeletedToast,
+        dismissLabel: _strings.commonDismiss,
         kind: TfToastKind.warning,
         duration: const Duration(seconds: 12),
-        actionLabel: _l10n.taskdetailDraftCopy,
+        actionLabel: _strings.taskdetailDraftCopy,
         onAction: () => unawaited(Clipboard.setData(ClipboardData(text: text))),
       ),
     );

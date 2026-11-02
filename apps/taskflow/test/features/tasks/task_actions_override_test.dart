@@ -11,7 +11,6 @@ import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/tasks/task_actions.dart';
 import 'package:tf_data/tf_data.dart';
-import 'package:tf_domain/tf_domain.dart';
 
 import '../../support/pump_app.dart';
 
@@ -99,8 +98,8 @@ void main() {
     expect((await t.runAsync(() => secondRepo.find(inSecond.id)))!.isPinned,
         isTrue);
     // And the old one was not touched again.
-    final stillFirst = (await t.runAsync(
-        () => app.container.read(taskRepositoryProvider).find(inFirst.id)));
+    final stillFirst = await t.runAsync(
+        () => app.container.read(taskRepositoryProvider).find(inFirst.id));
     expect(stillFirst, isNull, reason: 'reads now go to the second database');
     await t.pump(const Duration(seconds: 15));
   });
