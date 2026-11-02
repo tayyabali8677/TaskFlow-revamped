@@ -32,6 +32,10 @@ Concurrency rule: the build box has 4 cores. When several lanes run at once, eac
 
 Nothing is marked done that was not run. What cannot run in a headless Linux container (Windows, Android devices, notifications with the app closed, real 3-device sync, the 14-day use criteria) goes to `docs/handoff/OWNER-CHECKLIST.md` with exact steps.
 
+## Scope change, 2026-11-02: the old app has no real data
+
+The owner confirmed nobody uses the old web app, including them. See `docs/handoff/DECISIONS.md`. In every phase plan, **skip** these tasks and parts: importer/exporter mappers for new tables, reconciliation against the old app's math, P8 (old-app retirement; keep a plain full-backup check), the localStorage dump script (P7-T44), and anything whose rationale is "so the old app keeps working". **Keep** everything else: the product scope (the specs and design references are the contract), sync, time, habits, notes, money, extended features, translations, accessibility, release. Old-app behaviour is no longer binding; follow the specs and the images.
+
 ## Owner decisions taken by default
 
 Each phase plan has its own decision list with defaults. Agents take the default and log it in `docs/handoff/DECISIONS.md`. The ones that change frozen specs and need an explicit owner OK before they ship as final:
@@ -43,6 +47,7 @@ Each phase plan has its own decision list with defaults. Agents take the default
 
 ## Owner-only gates
 
-- Run the importer on a real export (P0 exit, P6 to the paisa).
-- Each phase's "area unopened for 14 days" criterion.
+- Device checks (Windows install, notifications with the app closed, native file pickers, the Android build).
+- Fix GitHub Actions billing so CI can run.
+- Each phase's exit: the owner uses the new app for that area daily and finds nothing missing.
 - Signing keys for MSIX and APK releases (P9).

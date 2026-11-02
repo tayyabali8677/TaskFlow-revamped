@@ -425,3 +425,14 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - Android new-task save bar: "Save and add another" on its own line above a Cancel/Save row; two-button rows stay on one line whenever they fit at the current text scale.
 
 - **T23-4 A repeating task made in TaskFlow exports only as `recurringTasks`.** The old app has no task row for a series; exporting the host also as a task would show it twice. Hosts with a live rule are excluded from `tasks`.
+
+## The old app has no real data (owner, 2026-11-02)
+
+The owner says nobody uses the old web app, not even them: it was written in a hurry and never used, so there is no real data in it and nothing to migrate or keep in sync. Consequences:
+
+- **The old app is a feature checklist, not a behaviour contract.** Where an earlier decision said "match the old app" (smart-view rules, the Inbox 24-hour rule, finance balance math and its quirks, focus presets, NLP sigils, recurrence overflow), the specs, the reference images and good UX now decide. No work is needed to undo past choices; they stay unless they get in the way.
+- **Stop building anything whose only purpose is the old app or old data:** importer or exporter mappers for new tables (P3 time, P4 to P6), reconciliation to the paisa against the old app's math (P6), the old-app retirement phase (P8) beyond a plain full-backup verification, the localStorage dump script (P7-T44), "area unopened for N days" exit criteria.
+- **Keep what already exists and works:** the importer, the export for the old app, backup and restore. They are tested; leave them in place and unextended. Backup and restore stay as the user's own data safety.
+- **Owner-only checks that are gone:** running the importer on a real export (there is none), importing the exported file into the old app. **Still needed:** the GitHub Actions billing fix, device checks (installs, notifications, file pickers), the decisions listed in STATUS.md.
+- **Phase exit criteria change** from "the old web app's area unopened for 14 days" to "the owner uses the new app for that area daily and finds nothing missing".
+
