@@ -370,11 +370,18 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
   }
 
   void _toast(TfToastData data) {
-    try {
-      _toasts?.showToast(data);
-    } on Object {
-      // The whole app is going away with the panel: nothing left to tell.
-    }
+    // Not now: dispose runs while the tree is locked, and showing a toast
+    // rebuilds the toast host. The next frame is safe.
+    final scope = _toasts;
+    if (scope == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      try {
+        scope.showToast(data);
+      } on Object {
+        // The whole app is going away with the panel: nothing left to tell.
+      }
+    });
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   // ─── Live row, changed elsewhere ───────────────────────────────────────
