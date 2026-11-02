@@ -176,6 +176,7 @@ final class LedgerEntry with LedgerLifecycle {
       categoryId: categoryId ?? this.categoryId,
       description: description ?? this.description,
       supersedesId: id,
+      reversesId: reversesId,
     );
 
     return (_copyWith(supersededById: newId), replacement);
@@ -367,6 +368,21 @@ final class Transfer with LedgerLifecycle {
     return _copyWith(voidedAt: at, voidReason: reason);
   }
 
+  /// Un-voids a transfer voided by mistake.
+  Transfer unvoid() => Transfer(
+        id: id,
+        amount: amount,
+        fromAccountId: fromAccountId,
+        toAccountId: toAccountId,
+        date: date,
+        charges: charges,
+        chargesAccountId: chargesAccountId,
+        description: description,
+        supersedesId: supersedesId,
+        supersededById: supersededById,
+        reversesId: reversesId,
+      );
+
   /// Corrects this transfer, returning the original marked superseded plus
   /// the replacement.
   (Transfer original, Transfer replacement) correct({
@@ -397,6 +413,7 @@ final class Transfer with LedgerLifecycle {
       chargesAccountId: chargesAccountId ?? this.chargesAccountId,
       description: description ?? this.description,
       supersedesId: id,
+      reversesId: reversesId,
     );
 
     return (_copyWith(supersededById: newId), replacement);
