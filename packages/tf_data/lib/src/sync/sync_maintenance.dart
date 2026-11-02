@@ -10,6 +10,7 @@ import 'package:tf_sync/tf_sync.dart';
 
 import '../database.dart';
 import '../registry/table_registry.dart';
+import '../repository/note_indexer.dart';
 import '../repository/tombstones.dart';
 import 'sync_service.dart';
 
@@ -92,6 +93,7 @@ final class MaintenanceReport {
     required this.clocksRemoved,
     required this.queueRemoved,
     required this.health,
+    this.indexesRepaired = 0,
   });
 
   final int atMs;
@@ -107,6 +109,10 @@ final class MaintenanceReport {
   final int clocksRemoved;
   final int queueRemoved;
 
+  /// Notes whose search and backlink entries were out of step with the note
+  /// and were rewritten (the derived indexes' safety net; normally 0).
+  final int indexesRepaired;
+
   /// The state after the run.
   final SyncHealth health;
 
@@ -118,6 +124,7 @@ final class MaintenanceReport {
         'purgedTotal': purgedTotal,
         'clocksRemoved': clocksRemoved,
         'queueRemoved': queueRemoved,
+        'indexesRepaired': indexesRepaired,
         'skipped': gc?.skippedReason,
         'staleExcluded': gc?.excludedStale ?? const <String>[],
         'epoch': health.gcEpoch,
@@ -184,6 +191,7 @@ final class SyncMaintenance {
     }
 
     final orphans = await _removeOrphans();
+    final repaired = await NoteIndexer(db).repairStale();
 
     final at = nowMs();
     final report = MaintenanceReport(
@@ -193,6 +201,7 @@ final class SyncMaintenance {
       clocksRemoved: orphans.clocks,
       queueRemoved: orphans.queue,
       health: await health(),
+      indexesRepaired: repaired,
     );
     await _setState(lastRunKey, '$at');
     await _setState(lastReportKey, jsonEncode(report.toJson()));
