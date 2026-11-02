@@ -32,12 +32,14 @@ final class TableDescriptor {
     List<String> immutableColumns = const [],
     List<String> parents = const [],
     List<String>? naturalKey,
+    Map<String, String> cascadeFrom = const {},
     this.enabled = true,
   })  : columns = List.unmodifiable(columns),
         longTextColumns = List.unmodifiable(longTextColumns),
         immutableColumns = List.unmodifiable(immutableColumns),
         parents = List.unmodifiable(parents),
-        naturalKey = naturalKey == null ? null : List.unmodifiable(naturalKey) {
+        naturalKey = naturalKey == null ? null : List.unmodifiable(naturalKey),
+        cascadeFrom = Map.unmodifiable(cascadeFrom) {
     _validate();
   }
 
@@ -63,6 +65,12 @@ final class TableDescriptor {
   /// Columns whose combination makes a row unique among live rows, when the
   /// table has such a key. Informational for the engine's collision hooks.
   final List<String>? naturalKey;
+
+  /// Foreign key columns whose parent's tombstone cascades to this table:
+  /// column name to parent table name. A row whose parent is deleted is
+  /// tombstoned too (the orphan guard), and a row whose parent is unknown is
+  /// held until the parent arrives. The column holds the parent's id.
+  final Map<String, String> cascadeFrom;
 
   /// Whether the table syncs at all.
   final bool enabled;
@@ -117,6 +125,14 @@ final class TableDescriptor {
       }
     }
     if (parents.contains(name)) fail('a table cannot be its own parent');
+    for (final e in cascadeFrom.entries) {
+      if (!seen.contains(e.key)) {
+        fail('cascade column "${e.key}" is not a column');
+      }
+      if (!parents.contains(e.value)) {
+        fail('cascade parent "${e.value}" is not in parents');
+      }
+    }
   }
 }
 

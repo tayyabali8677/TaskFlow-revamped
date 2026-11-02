@@ -1,6 +1,9 @@
 /// A batch of row states one device publishes, and its content-addressed name.
 library;
 
+import 'package:tf_domain/tf_domain.dart' show Hlc;
+
+import '../core/canonical_json.dart';
 import '../core/peer_meta.dart';
 import '../core/row_state.dart';
 
@@ -80,7 +83,9 @@ final class Segment {
     required this.kind,
     required this.createdWallMs,
     required List<RowState> rows,
-  }) : rows = List.unmodifiable(rows) {
+    Map<String, String> acked = const {},
+  })  : rows = List.unmodifiable(rows),
+        acked = Map.unmodifiable(Map.of(acked)) {
     if (!isSafeDeviceId(deviceId)) {
       throw ArgumentError.value(deviceId, 'deviceId', 'is not a safe id');
     }
@@ -90,6 +95,14 @@ final class Segment {
     }
     if (createdWallMs < 0) {
       throw ArgumentError.value(createdWallMs, 'createdWallMs', 'is negative');
+    }
+    for (final e in this.acked.entries) {
+      if (!isSafeDeviceId(e.key)) {
+        throw ArgumentError.value(e.key, 'acked', 'key is not a safe id');
+      }
+      if (Hlc.tryParse(e.value) == null) {
+        throw ArgumentError.value(e.value, 'acked', 'is not a canonical HLC');
+      }
     }
   }
 
@@ -110,6 +123,13 @@ final class Segment {
   /// Wall clock at creation. Diagnostics only.
   final int createdWallMs;
 
+  /// What the writer knew about every device's log when it wrote a snapshot:
+  /// for each device, the newest clock that device authored which the writer
+  /// holds (its own included). A reader that is catching up after a garbage
+  /// collection uses it to tell a row the group purged from one the writer
+  /// simply had not seen yet. Empty for deltas.
+  final Map<String, String> acked;
+
   /// Row states, in the order the writer produced them. Parents before
   /// children is the writer's job; the receiver sorts again regardless.
   final List<RowState> rows;
@@ -123,7 +143,8 @@ final class Segment {
         other.seq != seq ||
         other.kind != kind ||
         other.createdWallMs != createdWallMs ||
-        other.rows.length != rows.length) {
+        other.rows.length != rows.length ||
+        canonicalJson(other.acked) != canonicalJson(acked)) {
       return false;
     }
     for (var i = 0; i < rows.length; i++) {
@@ -140,6 +161,7 @@ final class Segment {
         seq,
         kind,
         createdWallMs,
+        canonicalJson(acked),
         Object.hashAll(rows),
       );
 
