@@ -149,7 +149,7 @@ void main() {
     );
     await tester.tap(find.bySemanticsLabel('Actions for Water plants'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete'));
+    await tester.tap(find.text('Delete task and series'));
     await tester.pumpAndSettle();
     expect(find.text('Delete Water plants?'), findsOneWidget);
     expect(find.textContaining('nothing is kept as history'), findsOneWidget);

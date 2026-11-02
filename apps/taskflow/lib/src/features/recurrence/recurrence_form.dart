@@ -87,6 +87,10 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
   bool _previewOpen = false;
 
   bool get _hasRule => _ruleId != null;
+
+  /// An existing task that is about to start repeating: it will leave every
+  /// list and come back as occurrences, so say so before saving.
+  bool get _willHostTask => !_newSeries && !_hasRule;
   bool get _newSeries => widget.taskId == null;
 
   @override
@@ -212,6 +216,23 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
     if (!ok) return false;
     navigator.pop(true);
     return true;
+  }
+
+  Future<void> _stop() async {
+    final ruleId = _ruleId;
+    if (ruleId == null || _saving) return;
+    final navigator = Navigator.of(context);
+    final stopped = await stopRepeatingFlow(
+      context,
+      ref,
+      ruleId: ruleId,
+      title: _taskTitle,
+    );
+    if (stopped && mounted) {
+      setState(() => _initial = _draft);
+      _initialPaused = _paused;
+      navigator.pop(true);
+    }
   }
 
   Future<void> _delete() async {
@@ -425,6 +446,14 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
         ),
         const SizedBox(height: TfSpacing.s4),
       ],
+      if (_willHostTask && _banner != _Banner.taskGone) ...[
+        TfBanner(
+          key: const ValueKey('rule-host-notice'),
+          kind: TfBannerKind.info,
+          message: l10n.rstopNotice,
+        ),
+        const SizedBox(height: TfSpacing.s4),
+      ],
       if (_newSeries)
         TfFormField(
           label: l10n.rruleFieldTitle,
@@ -627,6 +656,24 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
           ),
         ),
         const SizedBox(height: TfSpacing.s6),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: IntrinsicWidth(
+            child: TfButton.secondary(
+              key: const ValueKey('rule-stop'),
+              label: l10n.rstopMenu,
+              onPressed: _saving ? null : _stop,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: TfSpacing.s2),
+          child: Text(
+            l10n.rstopHelp,
+            style: text.bodySmall?.copyWith(color: c.textSecondary),
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s5),
         Align(
           alignment: Alignment.centerLeft,
           child: IntrinsicWidth(

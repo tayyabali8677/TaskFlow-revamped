@@ -15,6 +15,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../core/errors/error_boundary.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../../router/app_routes.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../../shell/page_column.dart';
 import '../projects/entity_menu.dart';
@@ -164,6 +165,13 @@ class _RuleRow extends ConsumerWidget {
           title: title,
           paused: !entry.isPaused,
         );
+    void openTask() => TaskDetailRoute(entry.taskId).go(context);
+    void stop() => stopRepeatingFlow(
+          context,
+          ref,
+          ruleId: entry.id,
+          title: title,
+        );
     void delete() => deleteSeriesFlow(
           context,
           ref,
@@ -178,9 +186,18 @@ class _RuleRow extends ConsumerWidget {
             onSelected: edit,
           ),
           TfMenuItem(
+            label: l10n.rstopOpenTask,
+            onSelected: openTask,
+          ),
+          TfMenuItem(
             label: entry.isPaused ? l10n.rruleMenuResume : l10n.rruleMenuPause,
             icon: entry.isPaused ? TfIcons.resume : TfIcons.pause,
             onSelected: togglePause,
+          ),
+          TfMenuItem(
+            label: l10n.rstopMenu,
+            icon: TfIcons.recurring,
+            onSelected: stop,
           ),
           const TfMenuDivider(),
           TfMenuItem(

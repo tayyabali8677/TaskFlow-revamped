@@ -211,21 +211,30 @@ void main() {
       );
     }
     final series = await w.series();
-    final sw = Stopwatch()..start();
-    final today1 = occurrencesFor(
-      series: series,
-      view: SmartView.today,
-      today: today,
-    );
-    final all = occurrencesFor(
-      series: series,
-      view: SmartView.all,
-      today: today,
-    );
-    sw.stop();
+    // Best of five, like the other timing tests: a loaded machine slows one
+    // run, not all five. Two full builds including the collapsed-overdue count.
+    var best = 1 << 30;
+    late OccurrenceList today1;
+    late OccurrenceList all;
+    for (var run = 0; run < 5; run++) {
+      final sw = Stopwatch()..start();
+      today1 = occurrencesFor(
+        series: series,
+        view: SmartView.today,
+        today: today,
+      );
+      all = occurrencesFor(
+        series: series,
+        view: SmartView.all,
+        today: today,
+      );
+      sw.stop();
+      if (sw.elapsedMilliseconds < best) best = sw.elapsedMilliseconds;
+    }
     expect(today1.openCount, greaterThan(100));
     expect(all.openCount, greaterThan(today1.openCount));
-    // Two full builds including the collapsed-overdue count.
-    expect(sw.elapsedMilliseconds, lessThan(100));
+    // Typical best is about 24 ms; the regression this guards (an unoptimised
+    // scan) was 78 ms. 60 ms leaves room for a slow machine.
+    expect(best, lessThan(60), reason: 'best of five builds: $best ms');
   });
 }

@@ -129,6 +129,7 @@ class OccurrenceActions {
     final locale = Localizations.localeOf(context).toString();
     OverrideChange? change;
     var ruleGone = false;
+    var rulePaused = false;
     final ok = await runWrite(
       context,
       _ref,
@@ -139,9 +140,22 @@ class OccurrenceActions {
           change = await repo.apply(item.ruleId, item.scheduledDate, edit);
         } on RecurrenceRuleGone {
           ruleGone = true;
+        } on RecurrenceRulePaused {
+          rulePaused = true;
         }
       },
     );
+    if (rulePaused) {
+      revert?.call();
+      scope?.showToast(
+        TfToastData(
+          message: l10n.occRulePaused,
+          dismissLabel: l10n.commonDismiss,
+          kind: TfToastKind.warning,
+        ),
+      );
+      return false;
+    }
     if (ruleGone) {
       revert?.call();
       scope?.showToast(

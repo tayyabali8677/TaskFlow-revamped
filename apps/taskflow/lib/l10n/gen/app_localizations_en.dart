@@ -3343,7 +3343,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rruleSave => 'Save';
 
   @override
-  String get rruleDeleteButton => 'Delete this repeating task';
+  String get rruleDeleteButton => 'Delete task and series';
 
   @override
   String get rruleErrTitle => 'Give the task a name.';
@@ -3601,7 +3601,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rruleMenuResume => 'Resume';
 
   @override
-  String get rruleMenuDelete => 'Delete';
+  String get rruleMenuDelete => 'Delete task and series';
 
   @override
   String get occSectionTitle => 'Repeating';
@@ -3746,4 +3746,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get occSheetSave => 'Save';
+
+  @override
+  String get occOlderShowAll => 'Show each one';
+
+  @override
+  String get occOlderHide => 'Hide them';
+
+  @override
+  String get occRulePaused =>
+      'This repeating task is paused, so nothing changed.';
+
+  @override
+  String get rstopMenu => 'Stop repeating, keep the task';
+
+  @override
+  String get rstopHelp =>
+      'The task stays, with its notes, subtasks and tags. Only the repeat and the changes to single days are removed.';
+
+  @override
+  String rstopTitle(String title) {
+    return 'Stop repeating $title?';
+  }
+
+  @override
+  String rstopMessage(String title) {
+    return '$title becomes an ordinary task again and shows up in your task lists. Its notes, subtasks and tags are kept. You can undo this for a few minutes.';
+  }
+
+  @override
+  String get rstopConfirm => 'Stop repeating';
+
+  @override
+  String get rstopRule => 'Repeat rule';
+
+  @override
+  String get rstopChanged =>
+      'Completed, skipped or changed days that will be removed';
+
+  @override
+  String rstopToast(String title) {
+    return '$title no longer repeats.';
+  }
+
+  @override
+  String get rstopNotice =>
+      'This task will repeat. It moves to the Repeating list and shows up as occurrences. Its notes, subtasks and tags stay on the task.';
+
+  @override
+  String get rstopOpenTask => 'Open task';
 }

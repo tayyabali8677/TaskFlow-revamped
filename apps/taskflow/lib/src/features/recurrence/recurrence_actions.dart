@@ -1,4 +1,8 @@
-/// Whole-series actions: pause, resume and delete.
+/// Whole-series actions: pause, resume, stop repeating and delete.
+///
+/// Two clearly separate ways out of a repeat: [stopRepeatingFlow] keeps the
+/// task (with its notes, subtasks and tags) and removes only the rule and its
+/// stored day changes; [deleteSeriesFlow] deletes the task and everything.
 ///
 /// Deleting a series tombstones its template task, its rule, every stored
 /// occurrence change, and the reminders, subtasks and tags that hang off the
@@ -12,6 +16,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/feedback/write_failed.dart';
+import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../projects/undo_toaster.dart';
@@ -127,4 +132,71 @@ Future<bool> setSeriesPaused(
     );
   }
   return ok;
+}
+
+/// "Stop repeating, keep the task": confirms with the real counts, tombstones
+/// the rule and its stored day changes and makes the task an ordinary task
+/// again, all in one transaction, and offers Undo. Returns whether it stopped.
+///
+/// Undo revives the rule and its changes and hides the task again, only while
+/// the rule still carries the stamp the delete left.
+Future<bool> stopRepeatingFlow(
+  BuildContext context,
+  WidgetRef ref, {
+  required String ruleId,
+  required String title,
+}) async {
+  final rules = ref.read(recurrenceRuleRepositoryProvider);
+  final toaster = UndoToaster(context, ref);
+  final scope = TfOverlayScope.maybeOf(context);
+  final l10n = context.l10n;
+  SubtreeCounts counts;
+  try {
+    counts = await rules.deleteCounts(ruleId);
+  } on Object {
+    scope?.showToast(
+      TfToastData(
+        message: l10n.errorWriteFailed,
+        dismissLabel: l10n.commonDismiss,
+        kind: TfToastKind.error,
+      ),
+    );
+    return false;
+  }
+  if (!context.mounted) return false;
+  final changed = counts.byTable['recurrence_overrides'] ?? 0;
+  final confirmed = await showTfDestructiveDialog(
+    context,
+    title: l10n.rstopTitle(title),
+    message: l10n.rstopMessage(title),
+    confirmLabel: l10n.rstopConfirm,
+    cancelLabel: l10n.rruleCancel,
+    consequences: [
+      TfConsequence(
+        label: l10n.rstopRule,
+        count: '${counts.byTable['recurrence_rules'] ?? 1}',
+      ),
+      if (changed > 0)
+        TfConsequence(label: l10n.rstopChanged, count: '$changed'),
+    ],
+  );
+  if (!confirmed || !context.mounted) return false;
+  RuleRemoval? removal;
+  final ok = await runWrite(
+    context,
+    ref,
+    where: 'recurrence.stop',
+    write: () async => removal = await rules.delete(ruleId),
+  );
+  final done = removal;
+  if (!ok || done == null) return false;
+  toaster.show(
+    message: l10n.rstopToast(title),
+    debugLabel: 'recurrence.stop',
+    undo: UndoGuard.ifUnchanged(
+      stillMatches: () async => done.deleteHlc != null,
+      undo: () => mapRestoreErrors(() => rules.restore(done)),
+    ),
+  );
+  return true;
 }

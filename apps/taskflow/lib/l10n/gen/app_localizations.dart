@@ -5342,7 +5342,7 @@ abstract class AppLocalizations {
   /// No description provided for @rruleDeleteButton.
   ///
   /// In en, this message translates to:
-  /// **'Delete this repeating task'**
+  /// **'Delete task and series'**
   String get rruleDeleteButton;
 
   /// No description provided for @rruleErrTitle.
@@ -5714,7 +5714,7 @@ abstract class AppLocalizations {
   /// No description provided for @rruleMenuDelete.
   ///
   /// In en, this message translates to:
-  /// **'Delete'**
+  /// **'Delete task and series'**
   String get rruleMenuDelete;
 
   /// No description provided for @occSectionTitle.
@@ -5920,6 +5920,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get occSheetSave;
+
+  /// No description provided for @occOlderShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show each one'**
+  String get occOlderShowAll;
+
+  /// No description provided for @occOlderHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide them'**
+  String get occOlderHide;
+
+  /// No description provided for @occRulePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeating task is paused, so nothing changed.'**
+  String get occRulePaused;
+
+  /// No description provided for @rstopMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop repeating, keep the task'**
+  String get rstopMenu;
+
+  /// No description provided for @rstopHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The task stays, with its notes, subtasks and tags. Only the repeat and the changes to single days are removed.'**
+  String get rstopHelp;
+
+  /// No description provided for @rstopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop repeating {title}?'**
+  String rstopTitle(String title);
+
+  /// No description provided for @rstopMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} becomes an ordinary task again and shows up in your task lists. Its notes, subtasks and tags are kept. You can undo this for a few minutes.'**
+  String rstopMessage(String title);
+
+  /// No description provided for @rstopConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop repeating'**
+  String get rstopConfirm;
+
+  /// No description provided for @rstopRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat rule'**
+  String get rstopRule;
+
+  /// No description provided for @rstopChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed, skipped or changed days that will be removed'**
+  String get rstopChanged;
+
+  /// No description provided for @rstopToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} no longer repeats.'**
+  String rstopToast(String title);
+
+  /// No description provided for @rstopNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This task will repeat. It moves to the Repeating list and shows up as occurrences. Its notes, subtasks and tags stay on the task.'**
+  String get rstopNotice;
+
+  /// No description provided for @rstopOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get rstopOpenTask;
 }
 
 class _AppLocalizationsDelegate

@@ -35,6 +35,12 @@ final class OccurrenceSheetClear extends OccurrenceSheetResult {
   const OccurrenceSheetClear();
 }
 
+/// "Open task": the sheet closes without saving and the caller opens the
+/// repeating task's own page.
+final class OccurrenceSheetOpenTask extends OccurrenceSheetResult {
+  const OccurrenceSheetOpenTask();
+}
+
 Future<OccurrenceSheetResult?> showOccurrenceSheet(
   BuildContext context, {
   required OccurrenceItem item,
@@ -144,6 +150,12 @@ class _OccurrenceSheetState extends State<_OccurrenceSheet> {
           ],
         ),
         actions: [
+          TfButton.tertiary(
+            key: const ValueKey('occ-open-task'),
+            label: l10n.rstopOpenTask,
+            onPressed: () =>
+                Navigator.of(context).pop(const OccurrenceSheetOpenTask()),
+          ),
           if (item.hasOverride)
             TfButton.tertiary(
               key: const ValueKey('occ-clear'),

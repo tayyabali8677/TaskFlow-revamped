@@ -199,25 +199,7 @@ OccurrenceList occurrencesFor({
       today: today,
       openOnly: true,
     )) {
-      final stored = s.overrides.any((o) => o.scheduledDate == p.scheduledDate);
-      items.add(
-        OccurrenceItem(
-          ruleId: s.entry.id,
-          taskId: s.entry.taskId,
-          title: p.title,
-          scheduledDate: p.scheduledDate,
-          effectiveDate: p.effectiveDate,
-          status: p.status,
-          priority: p.occurrence.priority,
-          notes: p.occurrence.notes,
-          hasOverride: stored,
-          rule: s.entry.rule,
-          templatePriority: s.template.priority,
-          projectId: s.template.projectId,
-          dueTimeMinute: p.dueTimeMinute,
-          estimateMinutes: p.estimateMinutes,
-        ),
-      );
+      items.add(_itemOf(s, p));
     }
     if (countsOlder) {
       final dates = olderOpenDates(s, today);
@@ -294,23 +276,56 @@ OccurrenceItem? nextOccurrence(RecurrenceSeries s, LocalDate today) {
       today: today,
       openOnly: true,
     )) {
-      return OccurrenceItem(
-        ruleId: s.entry.id,
-        taskId: s.entry.taskId,
-        title: p.title,
-        scheduledDate: p.scheduledDate,
-        effectiveDate: p.effectiveDate,
-        status: p.status,
-        priority: p.occurrence.priority,
-        notes: p.occurrence.notes,
-        hasOverride: s.overrides.any((o) => o.scheduledDate == p.scheduledDate),
-        rule: s.entry.rule,
-        templatePriority: s.template.priority,
-        projectId: s.template.projectId,
-        dueTimeMinute: p.dueTimeMinute,
-        estimateMinutes: p.estimateMinutes,
-      );
+      return _itemOf(s, p);
     }
   }
   return null;
+}
+
+OccurrenceItem _itemOf(RecurrenceSeries s, ProjectedOccurrence p) =>
+    OccurrenceItem(
+      ruleId: s.entry.id,
+      taskId: s.entry.taskId,
+      title: p.title,
+      scheduledDate: p.scheduledDate,
+      effectiveDate: p.effectiveDate,
+      status: p.status,
+      priority: p.occurrence.priority,
+      notes: p.occurrence.notes,
+      hasOverride: s.overrides.any((o) => o.scheduledDate == p.scheduledDate),
+      rule: s.entry.rule,
+      templatePriority: s.template.priority,
+      projectId: s.template.projectId,
+      dueTimeMinute: p.dueTimeMinute,
+      estimateMinutes: p.estimateMinutes,
+    );
+
+/// The occurrences inside the collapsed overdue row, one by one, so each can
+/// be completed or skipped on its own ("Show each one"). Bounded by the same
+/// [occurrenceCountFloorDays] window the count uses; oldest first.
+List<OccurrenceItem> olderOccurrenceItems({
+  required List<RecurrenceSeries> series,
+  required OlderOverdue older,
+  required LocalDate today,
+}) {
+  final items = <OccurrenceItem>[];
+  final floor = today.addDays(-occurrenceCountFloorDays);
+  final ceil = today.addDays(-occurrenceLookBackDays - 1);
+  for (final s in series) {
+    final wanted = older.datesByRule[s.entry.id]?.toSet();
+    if (wanted == null || wanted.isEmpty) continue;
+    for (final p in OccurrenceProjector.project(
+      binding: s.binding,
+      template: s.snapshot,
+      from: floor,
+      to: ceil,
+      overrides: s.overrides,
+      today: today,
+      openOnly: true,
+    )) {
+      if (wanted.contains(p.scheduledDate)) items.add(_itemOf(s, p));
+    }
+  }
+  items.sort((a, b) => a.effectiveDate.compareTo(b.effectiveDate));
+  return items;
 }

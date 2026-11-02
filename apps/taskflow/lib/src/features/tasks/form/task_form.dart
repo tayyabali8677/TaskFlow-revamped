@@ -26,6 +26,7 @@ import '../../../core/undo/undo_service.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
 import '../../projects/undo_toaster.dart';
+import '../../recurrence/recurrence_actions.dart';
 import 'action_row.dart';
 import 'form_labels.dart';
 import 'form_providers.dart';
@@ -785,7 +786,7 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
         child: RemindersEditor(controller: c, today: today),
       ),
       gap,
-      _RecurrenceSection(taskId: widget.taskId),
+      _RecurrenceSection(taskId: widget.taskId, title: c.initial.title),
     ];
 
     final content = Column(
@@ -915,9 +916,12 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
 }
 
 class _RecurrenceSection extends ConsumerWidget {
-  const _RecurrenceSection({required this.taskId});
+  const _RecurrenceSection({required this.taskId, required this.title});
 
   final String? taskId;
+
+  /// The saved title, for the stop-repeating confirm.
+  final String title;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -956,6 +960,20 @@ class _RecurrenceSection extends ConsumerWidget {
                 ? null
                 : () => launcher!.open(context, taskId: id),
           ),
+          if (rule != null)
+            Padding(
+              padding: const EdgeInsets.only(top: TfSpacing.s2),
+              child: TfButton.tertiary(
+                key: const ValueKey('task-repeat-stop'),
+                label: l10n.rstopMenu,
+                onPressed: () => stopRepeatingFlow(
+                  context,
+                  ref,
+                  ruleId: rule.id,
+                  title: title,
+                ),
+              ),
+            ),
           if (reason != null)
             Padding(
               padding: const EdgeInsets.only(top: TfSpacing.s2),

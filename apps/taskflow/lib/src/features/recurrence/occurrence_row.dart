@@ -13,10 +13,12 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../../router/app_routes.dart';
 import '../projects/projects_providers.dart';
 import '../tasks/task_pickers.dart';
 import 'occurrence_actions.dart';
 import 'occurrence_model.dart';
+import 'occurrence_providers.dart';
 import 'occurrence_sheet.dart';
 import 'recurrence_form.dart';
 import 'rule_text.dart';
@@ -61,6 +63,8 @@ class _OccurrenceRowState extends ConsumerState<OccurrenceRow> {
     await _actions.reschedule(context, _item, date);
   }
 
+  void _openTask() => TaskDetailRoute(_item.taskId).go(context);
+
   Future<void> _openSheet() async {
     final result = await showOccurrenceSheet(
       context,
@@ -79,6 +83,8 @@ class _OccurrenceRowState extends ConsumerState<OccurrenceRow> {
         );
       case OccurrenceSheetClear():
         await _actions.clearChanges(context, _item);
+      case OccurrenceSheetOpenTask():
+        _openTask();
     }
   }
 
@@ -128,6 +134,10 @@ class _OccurrenceRowState extends ConsumerState<OccurrenceRow> {
           onSelected: () => _actions.clearChanges(context, item),
         ),
       const TfMenuDivider(),
+      TfMenuItem(
+        label: l10n.rstopOpenTask,
+        onSelected: _openTask,
+      ),
       TfMenuItem(
         label: l10n.occActionEditRepeat,
         icon: TfIcons.recurring,
@@ -263,56 +273,94 @@ class _OccurrenceRowState extends ConsumerState<OccurrenceRow> {
 }
 
 /// "70 older repeating tasks are overdue": the collapsed row that keeps a long
-/// gap (a paused week, a holiday) from flooding the list.
-class OlderOverdueRow extends ConsumerWidget {
+/// gap (a paused week, a holiday) from flooding the list. "Skip them all" is
+/// one tap; "Show each one" expands the row into the individual occurrences
+/// (at most [occurrenceCountFloorDays] back) so each can be completed or
+/// skipped on its own.
+class OlderOverdueRow extends ConsumerStatefulWidget {
   const OlderOverdueRow({super.key, required this.older});
 
   final OlderOverdue older;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OlderOverdueRow> createState() => _OlderOverdueRowState();
+}
+
+class _OlderOverdueRowState extends ConsumerState<OlderOverdueRow> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final c = TfColorSet.of(context);
     final text = Theme.of(context).textTheme;
-    return DecoratedBox(
-      key: const ValueKey('occ-older'),
-      decoration: BoxDecoration(
-        color: c.surfaceSubtle,
-        border: Border(bottom: BorderSide(color: c.borderDivider)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: TfSpacing.s4,
-          vertical: TfSpacing.s3,
-        ),
-        child: Row(
-          children: [
-            Icon(TfIcons.overdue, size: TfIcons.inline, color: c.textSecondary),
-            const SizedBox(width: TfSpacing.s3),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.occOlderTitle(older.count),
-                    style: text.labelLarge,
-                  ),
-                  Text(
-                    l10n.occOlderBody(occurrenceLookBackDays),
-                    style: text.bodySmall?.copyWith(color: c.textSecondary),
-                  ),
-                ],
-              ),
+    final older = widget.older;
+    final items = _expanded
+        ? olderOccurrenceItems(
+            series: ref.watch(recurrenceSeriesProvider).value ?? const [],
+            older: older,
+            today: ref.watch(todayProvider),
+          )
+        : const <OccurrenceItem>[];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DecoratedBox(
+          key: const ValueKey('occ-older'),
+          decoration: BoxDecoration(
+            color: c.surfaceSubtle,
+            border: Border(bottom: BorderSide(color: c.borderDivider)),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: TfSpacing.s4,
+              vertical: TfSpacing.s3,
             ),
-            const SizedBox(width: TfSpacing.s3),
-            TfButton.secondary(
-              key: const ValueKey('occ-older-skip'),
-              label: l10n.occOlderSkip,
-              onPressed: () => OccurrenceActions(ref).skipOlder(context, older),
+            child: Row(
+              children: [
+                Icon(TfIcons.overdue,
+                    size: TfIcons.inline, color: c.textSecondary),
+                const SizedBox(width: TfSpacing.s3),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.occOlderTitle(older.count),
+                        style: text.labelLarge,
+                      ),
+                      Text(
+                        l10n.occOlderBody(occurrenceLookBackDays),
+                        style: text.bodySmall?.copyWith(color: c.textSecondary),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: TfSpacing.s3),
+                Wrap(
+                  spacing: TfSpacing.s2,
+                  children: [
+                    TfButton.tertiary(
+                      key: const ValueKey('occ-older-toggle'),
+                      label:
+                          _expanded ? l10n.occOlderHide : l10n.occOlderShowAll,
+                      onPressed: () => setState(() => _expanded = !_expanded),
+                    ),
+                    TfButton.secondary(
+                      key: const ValueKey('occ-older-skip'),
+                      label: l10n.occOlderSkip,
+                      onPressed: () =>
+                          OccurrenceActions(ref).skipOlder(context, older),
+                    ),
+                  ],
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
+        for (final item in items)
+          OccurrenceRow(key: ValueKey('occ-${item.key}'), item: item),
+      ],
     );
   }
 }
