@@ -2,6 +2,8 @@
 library;
 
 import 'dart:io';
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'dart:ui' as ui;
 
 import 'package:drift/native.dart';
@@ -18,6 +20,7 @@ import 'package:taskflow/src/notifications/notification_providers.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:tf_data/tf_data.dart' hide Tags;
 import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_ui/tf_ui.dart';
 
 /// Screenshot harness for visual review. Not a check: it rewrites the PNGs in
 /// docs/screenshots/p0. Run from apps/taskflow:
@@ -285,7 +288,10 @@ void main() {
     String location = '/today',
     bool seed = true,
     bool collapse = false,
+    Future<void> Function(WidgetTester tester)? act,
   }) async {
+    // The test binding themes as Android; a desktop shot must look desktop.
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     await _pump(
       tester,
       platform: TfPlatformKind.desktop,
@@ -299,7 +305,9 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('sidebar-toggle')));
       await _settle(tester);
     }
+    if (act != null) await act(tester);
     await _capture(tester, name);
+    debugDefaultTargetPlatformOverride = null;
   }
 
   Future<void> phoneShot(
@@ -308,6 +316,8 @@ void main() {
     Brightness brightness = Brightness.light,
     bool openMore = false,
     bool seed = true,
+    String location = '/today',
+    Future<void> Function(WidgetTester tester)? act,
   }) async {
     await _pump(
       tester,
@@ -316,7 +326,9 @@ void main() {
       ratio: phoneRatio,
       brightness: brightness,
       seed: seed,
+      location: location,
     );
+    if (act != null) await act(tester);
     if (openMore) {
       await tester.tap(find.byKey(const ValueKey('bottom-more')));
       await _settle(tester);
@@ -366,5 +378,105 @@ void main() {
     'android today empty',
     skip: skip != null,
     (t) => phoneShot(t, 'android-today-empty', seed: false),
+  );
+
+  // ── Tasks workspace (P1-T09, T14) ──
+  const p1 = '../p1/';
+  Future<void> ctrlClick(WidgetTester t, String title) async {
+    await t.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await t.tap(find.text(title));
+    await t.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await _settle(t);
+  }
+
+  Future<void> allTab(WidgetTester t) async {
+    await t.tap(find.descendant(
+      of: find.byType(TfTabs),
+      matching: find.textContaining('All'),
+    ));
+    await _settle(t);
+  }
+
+  testWidgets(
+    'desktop tasks light',
+    skip: skip != null,
+    (t) => desktopShot(t, '${p1}tasks-desktop-light', location: '/tasks'),
+  );
+  testWidgets(
+    'desktop tasks dark',
+    skip: skip != null,
+    (t) => desktopShot(
+      t,
+      '${p1}tasks-desktop-dark',
+      location: '/tasks',
+      brightness: Brightness.dark,
+    ),
+  );
+  testWidgets(
+    'desktop tasks all grouped',
+    skip: skip != null,
+    (t) => desktopShot(
+      t,
+      '${p1}tasks-desktop-grouped',
+      location: '/tasks',
+      act: (t) async {
+        await allTab(t);
+        await t.tap(find.text('Group: None'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Project').last);
+        await _settle(t);
+      },
+    ),
+  );
+  testWidgets(
+    'desktop tasks selection',
+    skip: skip != null,
+    (t) => desktopShot(
+      t,
+      '${p1}tasks-desktop-selection',
+      location: '/tasks',
+      act: (t) async {
+        await ctrlClick(t, 'Draft Q4 budget review');
+        await ctrlClick(t, 'Pay electricity bill');
+      },
+    ),
+  );
+  testWidgets(
+    'desktop tasks empty',
+    skip: skip != null,
+    (t) => desktopShot(
+      t,
+      '${p1}tasks-desktop-empty',
+      location: '/tasks',
+      seed: false,
+    ),
+  );
+  testWidgets(
+    'android tasks light',
+    skip: skip != null,
+    (t) => phoneShot(t, '${p1}tasks-android-light', location: '/tasks'),
+  );
+  testWidgets(
+    'android tasks selection',
+    skip: skip != null,
+    (t) => phoneShot(
+      t,
+      '${p1}tasks-android-selection',
+      location: '/tasks',
+      act: (t) async {
+        await t.longPress(find.text('Draft Q4 budget review'));
+        await _settle(t);
+      },
+    ),
+  );
+  testWidgets(
+    'android tasks dark',
+    skip: skip != null,
+    (t) => phoneShot(
+      t,
+      '${p1}tasks-android-dark',
+      location: '/tasks',
+      brightness: Brightness.dark,
+    ),
   );
 }

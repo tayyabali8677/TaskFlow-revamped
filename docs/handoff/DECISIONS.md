@@ -373,6 +373,13 @@ The test `two devices whose prefixes collide still get different numbers` in `pa
 - Quick picks: "next week" is the next week-start day after today; "weekend" is the coming Saturday (today if Saturday; on Sunday the following Saturday).
 - Duration parser: bare number is minutes; hours may be fractional, minutes not; comma accepted as decimal; max 30 days; zero allowed (caller decides meaning).
 - Palette of 10 swatches reuses existing token colours; stored by stable `key`.
+## P1-T09 / T14
+
+- Inline add by view: Today due today, Upcoming due tomorrow, Anytime due in 31 days (first day Anytime covers), Someday parked, Inbox/All undated. With a project or tag filter active, the task joins it.
+- Every field edit (single or bulk) goes through `bulkUpdate` with previous values captured; Undo is guarded by each row's HLC and refuses if a task changed.
+- Failure report: all-or-nothing writes show one reason; partial results (ids that vanished) show "N of M updated" plus a per-task list.
+- Delete Undo revives rows sharing the tombstone time, so earlier separate deletes stay deleted.
+- Selection mode disables the completion checkbox and shows a selection checkbox column.
 
 ## P1-T20 / P1-T23 / P1-T24
 

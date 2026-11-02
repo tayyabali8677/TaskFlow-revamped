@@ -158,6 +158,13 @@ Not exported (no owner here): habits, finance, notes, focus and every other old 
 
 `features/reminders/`: `reminder_reconciler.dart` (diff, statuses, caps, permission and exact-alarm paths, dismiss, snooze), `reminder_triggers.dart` (start, resume, debounced writes, midnight, clock/zone tick), `reminder_actions.dart` (Mark done, Snooze), `reminder_service_providers.dart` (`reminderStatusProvider` is what S-24 reads: permission, exactAlarms, registered, failed, overflow, lastRun, lastFailureCode). tf_data additions: `ReminderRepository.changes()`, `RecurrenceOverrideRepository.setStatus`. `NotificationScheduler` gained `permissionStatus`, `canScheduleExact`, `supportsActions`. Tests: 28 reconciler, 5 trigger, 1 wiring (apps/taskflow).
 For T21: show `reminderStatusProvider`; localise `ReminderErrorCode`; pass quiet hours into `ReminderReconciler.quietHours`; call `reminderReconcilerProvider.reconcile()` after changing settings; the "Allow exact alarms" button is `AndroidNotificationScheduler.requestExactAlarmPermission`.
+## P1-T09 Tasks workspace (list) and P1-T14 selection and bulk: done
+
+`apps/taskflow/lib/src/features/tasks/`: `tasks_screen.dart` (one scrolling page: title, smart view tabs with live counts, filter bar, inline add, list), `task_list_view.dart` (sliver list, groups, keyboard, drag + menu reorder, row menu, Android swipe/long-press), `task_list_state.dart` (prefs via `ViewStateStore`, session filters), `task_list_model.dart` (pure grouping/reorder/restore patch), `task_actions.dart` (all writes, Undo, failure dialog), `task_filters_bar.dart`, `task_pickers.dart`, `inline_add.dart`, `smart_view_tabs.dart`, `bulk/bulk_bar.dart`, `bulk/bulk_actions.dart`.
+Keys: arrows/j/k, Home/End, Space, Enter, x, Delete, Ctrl+A, Shift+arrows (range), Alt+Up/Down (move). Escape and route change clear selection (existing registry).
+Tests: `test/features/tasks/*` (tasks_screen, bulk, task_list_model) and `tf_data/test/bulk_task_ops_test.dart`. Screenshots in `docs/screenshots/p1/` (desktop light/dark/grouped/selection/empty, Android light/dark/selection).
+Not done: Table/Board/Calendar (P3), saved views, row recurrence/reminder icons, status/shift-due/archive bulk actions, progress dialog. The first-use "Capture a task" button uses the capture launcher placeholder until T12.
+Visual notes: the disabled completion checkbox stays faintly visible beside the selection checkbox; Sort/Group are tertiary buttons (text-like).
 ## P1-T15 / T16 / T17 Projects, Areas, Tags: done
 
 Screens under `apps/taskflow/lib/src/features/{projects,areas,tags}/`; router untouched (it already builds `ProjectsScreen`, `ProjectDetailScreen`, `AreasScreen`, `TagsScreen`).
@@ -188,3 +195,10 @@ Audited and fixed on the lane branch. Tests: `packages/tf_data/test/task_save_co
 - Fixed: a task made in TaskFlow with a repeat rule exported both as a task and as a `recurringTasks` row (it would show twice in the old app). A rule host now goes out only as a `recurringTasks` row. New test in `legacy_export_test.dart`.
 - `tool/legacy_export_check/check.sh` now also compiles and runs a scratch copy of the old app's REAL `src/lib/sync/import.ts` (Dexie stubbed with Map tables, nothing in the old repo edited): merge leaves every table TaskFlow does not own untouched, keeps a newer old-app edit, applies a TaskFlow edit, adds a TaskFlow task, is idempotent; Replace wipes habits (hence the merge-only warning).
 - Known limit: `taskSchedule.overrideAssignee` of an imported occurrence override is not kept (no column, no `legacy_json` on overrides); it is only lost if that occurrence is edited in TaskFlow and the edited row is merged into the old app.
+
+### P1-T09 / T14 finish (after merging main)
+
+- Delete Undo now uses the hardened `TombstoneService.restore` with `expectedHlc`: `BulkResult.deleteHlcs` (new) carries each delete's stamp, `TaskRepository.restoreDeleted(Map<id, hlc>)` revives all in one transaction, the app wraps it in `UndoGuard.ifUnchanged` + `mapRestoreErrors`. A task changed or deleted again since makes the undo decline ("changed since"); tested in `bulk_test.dart` and `bulk_task_ops_test.dart`.
+- `TombstoneService.restore` from this branch was dropped in favour of main's.
+- Router and shell tests expect the real `TasksScreen`. The Tasks list shows an endlessly animating skeleton until Drift delivers, so tests that pump the real app use a settle helper (real-async delay then pump) instead of a bare `pumpAndSettle`.
+- Still deviations: "created" sort is "recently edited"; filters are session-only.

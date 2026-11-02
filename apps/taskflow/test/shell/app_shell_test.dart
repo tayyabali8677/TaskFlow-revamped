@@ -8,6 +8,7 @@ import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
+import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
 import 'package:taskflow/src/notifications/fake_notification_scheduler.dart';
 import 'package:taskflow/src/notifications/notification_providers.dart';
@@ -17,6 +18,20 @@ import 'package:taskflow/src/shell/desktop_shell.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
+
+/// Lets Drift's timer-driven streams deliver, then settles. The Tasks list
+/// shows an endlessly animating skeleton until its first rows arrive, which
+/// would make a bare `pumpAndSettle` time out.
+Future<void> _settle(WidgetTester tester) async {
+  await tester.pump();
+  for (var i = 0; i < 3; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  await tester.pumpAndSettle();
+}
 
 Future<GoRouter> pumpApp(
   WidgetTester tester, {
@@ -42,7 +57,7 @@ Future<GoRouter> pumpApp(
       child: const TaskFlowApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  await _settle(tester);
   return router;
 }
 
@@ -66,7 +81,7 @@ void main() {
     final router = await pumpApp(tester);
 
     router.go('/finance');
-    await tester.pumpAndSettle();
+    await _settle(tester);
 
     expect(find.byType(FinanceScreen), findsOneWidget);
     expect(find.text('Finance'), findsOneWidget);
@@ -81,13 +96,15 @@ void main() {
 
     for (final destination in TfDestination.values) {
       router.go(destinationPath(destination));
-      await tester.pumpAndSettle();
+      await _settle(tester);
 
-      // Projects is a real screen now; the rest are still placeholders keyed
+      // Projects and Tasks are real screens now; the rest are still placeholders keyed
       // by their destination.
-      final screen = destination == TfDestination.projects
-          ? find.byType(ProjectsScreen)
-          : find.byKey(ValueKey(destination));
+      final screen = switch (destination) {
+        TfDestination.projects => find.byType(ProjectsScreen),
+        TfDestination.tasks => find.byType(TasksScreen),
+        _ => find.byKey(ValueKey(destination)),
+      };
       expect(
         screen,
         findsOneWidget,
@@ -104,7 +121,7 @@ void main() {
     final router = await pumpApp(tester);
     for (final (index, destination) in TfDestination.values.indexed) {
       router.go(destinationPath(destination));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       final shell = tester.widget<StatefulNavigationShell>(
         find.byType(StatefulNavigationShell),
       );
@@ -116,43 +133,49 @@ void main() {
     final router = await pumpApp(tester);
 
     router.go('/nowhere');
-    await tester.pumpAndSettle();
+    await _settle(tester);
 
     expect(find.byType(RouteNotFoundScreen), findsOneWidget);
     expect(find.text('Page not found'), findsOneWidget);
     expect(find.textContaining('/nowhere'), findsOneWidget);
 
     await tester.tap(find.text('Today'));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byType(TodayScreen), findsOneWidget);
   });
 
   _test('switching branch preserves the other branch state', (
     tester,
   ) async {
-    // Short window so the placeholder list is taller than the viewport.
-    tester.view.physicalSize = const Size(400, 120);
+    // Start on Today so the bootstrapped providers exist before Tasks reads
+    // them (the real app waits on its bootstrap gate).
+    final router = await pumpApp(tester);
+    router.go('/tasks');
+    await _settle(tester);
+    // Shrink the window now (Today never lays out small), so the Tasks page is taller than the viewport.
+    tester.view.physicalSize = const Size(400, 300);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final router = await pumpApp(tester, initialLocation: '/tasks');
 
     final scrollable = tester.state<ScrollableState>(
-      find.descendant(
-        of: find.byKey(const ValueKey(TfDestination.tasks)),
-        matching: find.byType(Scrollable),
-      ),
+      find
+          .descendant(
+            of: find.byType(TasksScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     scrollable.position.jumpTo(20);
     await tester.pump();
     expect(scrollable.position.pixels, 20);
 
     router.go('/habits');
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(const ValueKey(TfDestination.habits)), findsOneWidget);
 
     router.go('/tasks');
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey(TfDestination.tasks)), findsOneWidget);
+    await _settle(tester);
+    expect(find.byType(TasksScreen), findsOneWidget);
     expect(scrollable.mounted, isTrue);
     expect(scrollable.position.pixels, 20);
   });

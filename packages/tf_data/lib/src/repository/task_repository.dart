@@ -293,7 +293,7 @@ final class TaskRepository {
   /// Keeps `completed_at` in step with `status` unless the caller supplied
   /// [completedAt] itself: completing stamps now (keeping an earlier time if
   /// the task was already completed); any other status clears it.
-  Future<void> _write(
+  Future<String> _write(
     TaskRow existing,
     TaskPatch patch, {
     Value<int?> completedAt = const Value.absent(),
@@ -330,6 +330,7 @@ final class TaskRepository {
         position: position,
       ),
     );
+    return stamp.hlcSql;
   }
 
   /// Soft-deletes [id] and everything the dependency graph says a task owns —
@@ -821,6 +822,15 @@ final class TaskRepository {
   /// write. If a write throws, the transaction rolls back (zero rows changed)
   /// and every id comes back as [BulkFailureReason.rolledBack].
   ///
+  /// Test seam: awaited at the start of every [bulkUpdate], before its
+  /// transaction opens. A test uses it to land an edit in the window between
+  /// a caller's decision to write and the write itself.
+  Future<void> Function()? debugBeforeBulkUpdate;
+
+  /// The result carries each updated row as it was inside the transaction
+  /// ([BulkResult.previous]) and the hlc its write stamped ([BulkResult.hlcs]),
+  /// so an undo never relies on values read before the write.
+  ///
   /// [onBeforeWrite] is a test seam called before each row's write.
   Future<BulkResult> bulkUpdate(
     Set<String> ids,
@@ -831,6 +841,7 @@ final class TaskRepository {
     if (ids.isEmpty || patch.isEmpty) {
       return const BulkResult(updated: [], failed: []);
     }
+    await debugBeforeBulkUpdate?.call();
     final order = ids.toList()..sort();
     try {
       return await _db.transaction(() async {
@@ -853,6 +864,8 @@ final class TaskRepository {
         }
         final updated = <String>[];
         final failed = <BulkFailure>[];
+        final previous = <String, TaskRow>{};
+        final hlcs = <String, String>{};
         for (final id in order) {
           final existing = await find(id);
           if (existing == null) {
@@ -860,10 +873,16 @@ final class TaskRepository {
             continue;
           }
           onBeforeWrite?.call(id);
-          await _write(existing, patch);
+          hlcs[id] = await _write(existing, patch);
+          previous[id] = existing;
           updated.add(id);
         }
-        return BulkResult(updated: updated, failed: failed);
+        return BulkResult(
+          updated: updated,
+          failed: failed,
+          previous: previous,
+          hlcs: hlcs,
+        );
       });
     } on Object catch (e) {
       return BulkResult(
@@ -875,6 +894,147 @@ final class TaskRepository {
       );
     }
   }
+
+  /// Puts every task in [patches] back to the given values in ONE
+  /// transaction (the undo of a bulk edit: each task had its own previous
+  /// values). Unknown ids are reported like in [bulkUpdate]; a failing write
+  /// rolls everything back.
+  ///
+  /// With [expectedHlcs] (from [BulkResult.hlcs]) each row is restored only if
+  /// its current hlc still equals the stamp of the write being undone; a row
+  /// edited, deleted or missing since is left alone and listed in
+  /// [BulkResult.skipped]. The check and the writes share the transaction.
+  Future<BulkResult> bulkRestore(
+    Map<String, TaskPatch> patches, {
+    Map<String, String>? expectedHlcs,
+  }) async {
+    for (final p in patches.values) {
+      p.validate();
+    }
+    final order = patches.keys.toList()..sort();
+    try {
+      return await _db.transaction(() async {
+        final updated = <String>[];
+        final failed = <BulkFailure>[];
+        final skipped = <String>[];
+        for (final id in order) {
+          final existing = await find(id);
+          if (expectedHlcs != null &&
+              (existing == null || existing.hlc != expectedHlcs[id])) {
+            skipped.add(id);
+            continue;
+          }
+          if (existing == null) {
+            failed.add(BulkFailure(id, BulkFailureReason.notFound));
+            continue;
+          }
+          await _write(existing, patches[id]!);
+          updated.add(id);
+        }
+        return BulkResult(updated: updated, failed: failed, skipped: skipped);
+      });
+    } on Object catch (e) {
+      return BulkResult(
+        updated: const [],
+        failed: [
+          for (final id in order)
+            BulkFailure(id, BulkFailureReason.rolledBack, '$e'),
+        ],
+      );
+    }
+  }
+
+  /// Soft-deletes every task in [ids] (and what each owns) in ONE transaction.
+  /// Ids with no live task are [BulkFailureReason.notFound]; a write that
+  /// throws rolls the whole batch back.
+  ///
+  /// [onBeforeWrite] is a test seam called before each delete.
+  Future<BulkResult> bulkDelete(
+    Set<String> ids, {
+    void Function(String id)? onBeforeWrite,
+  }) async {
+    final order = ids.toList()..sort();
+    try {
+      return await _db.transaction(() async {
+        final updated = <String>[];
+        final failed = <BulkFailure>[];
+        final hlcs = <String, String>{};
+        final previous = <String, TaskRow>{};
+        for (final id in order) {
+          final existing = await find(id);
+          if (existing == null) {
+            failed.add(BulkFailure(id, BulkFailureReason.notFound));
+            continue;
+          }
+          onBeforeWrite?.call(id);
+          final counts = await _tombstones.softDelete('tasks', id);
+          updated.add(id);
+          previous[id] = existing;
+          final hlc = counts.deleteHlc;
+          if (hlc != null) hlcs[id] = hlc;
+        }
+        return BulkResult(
+          updated: updated,
+          failed: failed,
+          deleteHlcs: hlcs,
+          previous: previous,
+        );
+      });
+    } on Object catch (e) {
+      return BulkResult(
+        updated: const [],
+        failed: [
+          for (final id in order)
+            BulkFailure(id, BulkFailureReason.rolledBack, '$e'),
+        ],
+      );
+    }
+  }
+
+  /// What deleting all of [ids] would tombstone, summed (same walk as the
+  /// delete, for the destructive-confirm dialog).
+  Future<SubtreeCounts> bulkDeleteCounts(Set<String> ids) async {
+    final total = <String, int>{};
+    for (final id in ids) {
+      final c = await _tombstones.subtreeCounts('tasks', id);
+      c.byTable.forEach((k, v) => total[k] = (total[k] ?? 0) + v);
+    }
+    return SubtreeCounts(Map.unmodifiable(total));
+  }
+
+  /// Undoes a delete: revives each task with what was deleted along with it,
+  /// in one transaction. [deleteHlcs] is `BulkResult.deleteHlcs` from the
+  /// delete; a task edited or deleted again since refuses the whole undo with
+  /// `RestoreRefused` (nothing is revived).
+  Future<void> restoreDeleted(Map<String, String> deleteHlcs) =>
+      _db.transaction(() async {
+        for (final e in deleteHlcs.entries) {
+          await _tombstones.restore('tasks', e.key, expectedHlc: e.value);
+        }
+      });
+
+  /// Undoes a delete row by row in ONE transaction: each id is revived (with
+  /// what was deleted along with it) only if its root still carries the stamp
+  /// from [deleteHlcs]. A row edited or deleted again since, already back, or
+  /// blocked by a dead parent is left alone and listed in
+  /// [BulkResult.skipped]; the others are revived ([BulkResult.updated]).
+  Future<BulkResult> restoreDeletedEach(Map<String, String> deleteHlcs) =>
+      _db.transaction(() async {
+        final updated = <String>[];
+        final skipped = <String>[];
+        for (final id in deleteHlcs.keys.toList()..sort()) {
+          try {
+            await _tombstones.restore('tasks', id,
+                expectedHlc: deleteHlcs[id]!);
+            updated.add(id);
+          } on StateError {
+            // RestoreRefused, RestoreBlocked and "not a deleted row" are all
+            // StateErrors thrown before anything is written.
+            skipped.add(id);
+          }
+        }
+        return BulkResult(updated: updated, failed: const [], skipped: skipped);
+      });
 
   /// Moves [id] between two siblings: after [afterId] and/or before
   /// [beforeId]. With neither, it goes to the end of its list.

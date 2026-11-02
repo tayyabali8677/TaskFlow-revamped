@@ -125,6 +125,10 @@ final class TaskSort {
 /// not group, but the type lives here so the sort/group state is one concept.
 enum TaskGroupBy { none, dueBucket, project, priority, tag }
 
+/// Drift's "leave unchanged" marker under a name features may use without
+/// importing Drift: `PatchValue(x)` sets, `PatchValue.absent()` leaves alone.
+typedef PatchValue<T> = Value<T>;
+
 /// A partial edit applied to many tasks by `bulkUpdate`.
 ///
 /// Same convention as `TaskRepository.update`: [Value.absent] leaves a field
@@ -231,9 +235,32 @@ final class BulkFailure {
 /// [BulkFailureReason.rolledBack]. There is no state where some of a failed
 /// batch stuck.
 final class BulkResult {
-  const BulkResult({required this.updated, required this.failed});
+  const BulkResult({
+    required this.updated,
+    required this.failed,
+    this.deleteHlcs = const {},
+    this.previous = const {},
+    this.hlcs = const {},
+    this.skipped = const [],
+  });
 
   final List<String> updated;
+
+  /// For [TaskRepository.bulkDelete]: what each delete stamped, by task id.
+  /// Pass it to [TaskRepository.restoreDeleted] to undo safely.
+  final Map<String, String> deleteHlcs;
+
+  /// For [TaskRepository.bulkUpdate]: each updated task as it was INSIDE the
+  /// write's transaction (what an undo must put back), by task id.
+  final Map<String, TaskRow> previous;
+
+  /// For [TaskRepository.bulkUpdate]: the hlc each write stamped, by task id.
+  /// Pass it as `expectedHlcs` to [TaskRepository.bulkRestore].
+  final Map<String, String> hlcs;
+
+  /// For the guarded restores: ids deliberately left alone because the row
+  /// changed since (not failures; the rest was still restored).
+  final List<String> skipped;
   final List<BulkFailure> failed;
 
   bool get isComplete => failed.isEmpty;
