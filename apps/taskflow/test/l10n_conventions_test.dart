@@ -69,6 +69,10 @@ const _prefixes = <String>{
   'kanban', // Tasks board (P3-T09)
   'tasktable', // Tasks table (P3-T10)
   'capparse', // Quick capture parse chips (P3-T12)
+  'habits', // Habits list S-36 (P4-T04)
+  'habitd', // Habit detail S-37 (P4-T05)
+  'chal', // Habit challenges S-38 (P4-T05)
+  'routine', // Daily routine S-39 and the Today widget (P4-T07)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

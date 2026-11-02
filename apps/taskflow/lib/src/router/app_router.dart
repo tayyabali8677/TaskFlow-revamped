@@ -10,12 +10,14 @@ import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_screen.dart';
+import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
+import '../features/routine/routine_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
 import '../features/search/search_screen.dart';
@@ -126,6 +128,15 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             ),
           ),
         ],
+      TfDestination.habits => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'habit-detail',
+            builder: (context, state) => HabitDetailScreen(
+              habitId: HabitDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
       _ => const [],
     };
 
@@ -150,6 +161,13 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: energyZonesPath,
             name: 'energy-zones',
             builder: (context, state) => const EnergyZonesScreen(),
+          ),
+        ],
+      TfDestination.habits => [
+          GoRoute(
+            path: routinePath,
+            name: 'routine',
+            builder: (context, state) => const RoutineScreen(),
           ),
         ],
       TfDestination.projects => [
