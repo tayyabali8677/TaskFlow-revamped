@@ -706,18 +706,6 @@ abstract class AppLocalizations {
   /// **'Task and habit reminders'**
   String get remindersChannelDescription;
 
-  /// No description provided for @searchPaletteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Search and commands'**
-  String get searchPaletteTitle;
-
-  /// No description provided for @searchPaletteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Search and commands arrive in a later phase.'**
-  String get searchPaletteBody;
-
   /// No description provided for @settingsAppearanceTitle.
   ///
   /// In en, this message translates to:
@@ -7144,6 +7132,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to Tasks'**
   String get notifsEmptyAction;
+
+  /// No description provided for @paletteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and commands'**
+  String get paletteTitle;
+
+  /// No description provided for @paletteScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get paletteScreenTitle;
+
+  /// No description provided for @paletteBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get paletteBack;
+
+  /// No description provided for @paletteInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or type a command'**
+  String get paletteInputHint;
+
+  /// No description provided for @paletteInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks, projects and commands'**
+  String get paletteInputLabel;
+
+  /// No description provided for @paletteClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get paletteClear;
+
+  /// No description provided for @paletteFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter results by type'**
+  String get paletteFilterLabel;
+
+  /// No description provided for @paletteFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get paletteFilterAll;
+
+  /// No description provided for @paletteKindTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get paletteKindTask;
+
+  /// No description provided for @paletteKindProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get paletteKindProject;
+
+  /// No description provided for @paletteKindArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas'**
+  String get paletteKindArea;
+
+  /// No description provided for @paletteKindTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get paletteKindTag;
+
+  /// No description provided for @paletteKindSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get paletteKindSetting;
+
+  /// No description provided for @paletteKindCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Commands'**
+  String get paletteKindCommand;
+
+  /// No description provided for @paletteSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested commands'**
+  String get paletteSuggested;
+
+  /// No description provided for @paletteRecentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get paletteRecentSearches;
+
+  /// No description provided for @paletteRecentItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent items'**
+  String get paletteRecentItems;
+
+  /// No description provided for @paletteClearRecents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get paletteClearRecents;
+
+  /// No description provided for @paletteSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get paletteSearching;
+
+  /// No description provided for @paletteGroupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} could not be searched. The other results are still here.'**
+  String paletteGroupFailed(String group);
+
+  /// No description provided for @paletteNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches \"{query}\".'**
+  String paletteNoResults(String query);
+
+  /// No description provided for @paletteNoResultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer or shorter words, or set the filter to All.'**
+  String get paletteNoResultsHint;
+
+  /// No description provided for @paletteCreateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task \"{query}\"'**
+  String paletteCreateTask(String query);
+
+  /// No description provided for @paletteShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more results'**
+  String get paletteShowAll;
+
+  /// No description provided for @paletteTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the up and down arrow keys to move, Enter to select, Tab to filter, Esc to close.'**
+  String get paletteTip;
+
+  /// No description provided for @paletteActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get paletteActionOpen;
+
+  /// No description provided for @paletteActionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get paletteActionComplete;
+
+  /// No description provided for @paletteCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} completed.'**
+  String paletteCompleted(String title);
+
+  /// No description provided for @paletteCompleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task could not be completed.'**
+  String get paletteCompleteFailed;
+
+  /// No description provided for @paletteTaskAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added \"{title}\" to your Inbox.'**
+  String paletteTaskAdded(String title);
+
+  /// No description provided for @paletteTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'That title is too long for a task. Shorten it and try again.'**
+  String get paletteTitleTooLong;
+
+  /// No description provided for @paletteTaskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get paletteTaskDone;
+
+  /// No description provided for @paletteDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String paletteDueOn(String date);
+
+  /// No description provided for @paletteCmdCreateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task'**
+  String get paletteCmdCreateTask;
+
+  /// No description provided for @paletteCmdCreateTaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task to your Inbox'**
+  String get paletteCmdCreateTaskHint;
+
+  /// No description provided for @paletteCmdGoToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get paletteCmdGoToday;
+
+  /// No description provided for @paletteCmdGoInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Inbox'**
+  String get paletteCmdGoInbox;
+
+  /// No description provided for @paletteCmdGoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get paletteCmdGoTasks;
+
+  /// No description provided for @paletteCmdGoCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Calendar'**
+  String get paletteCmdGoCalendar;
+
+  /// No description provided for @paletteCmdGoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Projects'**
+  String get paletteCmdGoProjects;
+
+  /// No description provided for @paletteCmdGoSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings'**
+  String get paletteCmdGoSettings;
+
+  /// No description provided for @paletteCmdNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get paletteCmdNavigation;
+
+  /// No description provided for @paletteCmdToggleTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch theme'**
+  String get paletteCmdToggleTheme;
+
+  /// No description provided for @paletteCmdToggleThemeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Between light and dark'**
+  String get paletteCmdToggleThemeHint;
+
+  /// No description provided for @paletteCmdExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export data'**
+  String get paletteCmdExport;
+
+  /// No description provided for @paletteCmdExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up or export your data'**
+  String get paletteCmdExportHint;
+
+  /// No description provided for @paletteSettingBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up, restore and import'**
+  String get paletteSettingBackupHint;
 }
 
 class _AppLocalizationsDelegate

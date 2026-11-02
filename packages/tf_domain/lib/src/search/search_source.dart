@@ -6,7 +6,7 @@
 /// its tests need no database.
 library;
 
-enum SearchKind { task, project, area, tag, command }
+enum SearchKind { task, project, area, tag, setting, command }
 
 final class SearchResult {
   const SearchResult({
@@ -15,6 +15,7 @@ final class SearchResult {
     required this.title,
     this.subtitle,
     this.score = 0,
+    this.completed = false,
   });
 
   final SearchKind kind;
@@ -25,6 +26,9 @@ final class SearchResult {
   /// Higher ranks first when results from several sources are merged.
   final double score;
 
+  /// A task that is already done: the palette does not offer Complete on it.
+  final bool completed;
+
   @override
   bool operator ==(Object other) =>
       other is SearchResult &&
@@ -32,10 +36,11 @@ final class SearchResult {
       other.id == id &&
       other.title == title &&
       other.subtitle == subtitle &&
-      other.score == score;
+      other.score == score &&
+      other.completed == completed;
 
   @override
-  int get hashCode => Object.hash(kind, id, title, subtitle, score);
+  int get hashCode => Object.hash(kind, id, title, subtitle, score, completed);
 }
 
 abstract interface class SearchSource {

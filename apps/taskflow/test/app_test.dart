@@ -70,7 +70,7 @@ void main() {
     testWidgets('Ctrl+K opens the command palette', (tester) async {
       await _app(tester);
       await _chord(tester, LogicalKeyboardKey.keyK);
-      expect(find.text('Search and commands'), findsOneWidget);
+      expect(find.byKey(const ValueKey('palette-input')), findsOneWidget);
     });
 
     testWidgets('Ctrl+N opens quick capture, as a sheet on Android',
@@ -87,7 +87,7 @@ void main() {
         LogicalKeyboardKey.keyK,
         modifier: LogicalKeyboardKey.meta,
       );
-      expect(find.text('Search and commands'), findsOneWidget);
+      expect(find.byKey(const ValueKey('palette-input')), findsOneWidget);
     });
 
     testWidgets('a second shortcut does nothing while a modal is open',
@@ -96,14 +96,14 @@ void main() {
       await _chord(tester, LogicalKeyboardKey.keyK);
       await _chord(tester, LogicalKeyboardKey.keyN);
       expect(find.text('Quick capture'), findsNothing);
-      expect(find.text('Search and commands'), findsOneWidget);
+      expect(find.byKey(const ValueKey('palette-input')), findsOneWidget);
     });
 
     testWidgets('Escape closes an overlay', (tester) async {
       await _app(tester);
       await _chord(tester, LogicalKeyboardKey.keyK);
       await pressEscape(tester);
-      expect(find.text('Search and commands'), findsNothing);
+      expect(find.byKey(const ValueKey('palette-input')), findsNothing);
     });
 
     testWidgets('Escape clears a list selection', (tester) async {

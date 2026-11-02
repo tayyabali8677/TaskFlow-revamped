@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/di/platform.dart';
+import 'package:taskflow/src/features/search/command_palette_launcher.dart';
 import 'package:taskflow/src/shell/android_shell.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../support/shell_support.dart';
+
+class _FakePalette implements CommandPaletteLauncher {
+  final List<PaletteRequest> requests = [];
+
+  @override
+  Future<void> open(BuildContext context, PaletteRequest request) async {
+    requests.add(request);
+  }
+}
 
 Finder _bottom(String name) => find.byKey(ValueKey('bottom-$name'));
 Finder _more(TfDestination d) => find.byKey(ValueKey('more-${d.name}'));
@@ -16,9 +27,11 @@ Future<GoRouter> _pump(
   double textScale = 1,
   Brightness brightness = Brightness.light,
   String initialLocation = '/today',
+  List<Override> overrides = const [],
 }) =>
     pumpShell(
       tester,
+      overrides: overrides,
       platform: TfPlatformKind.android,
       size: size,
       textScale: textScale,
@@ -91,8 +104,12 @@ void main() {
 
     testWidgets(
         'no notification bell and a search button that opens the '
-        'command palette overlay', (tester) async {
-      await _pump(tester);
+        'full-screen search', (tester) async {
+      final palette = _FakePalette();
+      await _pump(
+        tester,
+        overrides: [commandPaletteLauncherProvider.overrideWithValue(palette)],
+      );
       expect(find.byIcon(Icons.notifications), findsNothing);
       final buttons = tester.widgetList<TfIconButton>(
         find.byType(TfIconButton),
@@ -103,11 +120,7 @@ void main() {
 
       await tester.tap(find.byType(TfIconButton));
       await tester.pumpAndSettle();
-      expect(find.text('Search and commands'), findsOneWidget);
-
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(find.text('Search and commands'), findsNothing);
+      expect(palette.requests.single.asSheet, isTrue);
     });
   });
 

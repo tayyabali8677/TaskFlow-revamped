@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import 'core/shortcuts/app_shortcuts.dart';
+import 'core/theme/theme_mode_controller.dart';
 import 'di/platform.dart';
 import 'l10n/l10n.dart';
 import 'features/settings/data_backup/auto_backup_lifecycle.dart';
@@ -23,7 +24,7 @@ class TaskFlowApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: TfTheme.light(),
       darkTheme: TfTheme.dark(),
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeModeProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
