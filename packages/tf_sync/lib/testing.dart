@@ -9,6 +9,7 @@ library;
 export 'tf_sync.dart';
 export 'src/core/in_memory_replica_store.dart';
 export 'src/sim/direct_sync_driver.dart';
+export 'src/sim/engine_driver.dart';
 export 'src/sim/invariants.dart';
 export 'src/sim/op_generator.dart';
 export 'src/sim/reference_model.dart';

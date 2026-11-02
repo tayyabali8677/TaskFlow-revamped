@@ -86,6 +86,7 @@ final class SegmentCodec {
           'kind': segment.kind.name,
           'created': segment.createdWallMs,
           'rows': segment.rows.length,
+          if (segment.acked.isNotEmpty) 'ack': segment.acked,
         }),
       )
       ..write('\n');
@@ -202,6 +203,7 @@ final class SegmentCodec {
         kind: kind.single,
         createdWallMs: _need<int>(headerJson, 'created'),
         rows: const [],
+        acked: _acked(headerJson['ack']),
       );
     } on FormatException catch (e) {
       throw SegmentFormatException(SegmentFailure.malformed, e.message);
@@ -243,7 +245,21 @@ final class SegmentCodec {
       kind: head.kind,
       createdWallMs: head.createdWallMs,
       rows: rows,
+      acked: head.acked,
     );
+  }
+
+  static Map<String, String> _acked(Object? json) {
+    if (json == null) return const {};
+    if (json is! Map<String, Object?>) {
+      throw const FormatException('"ack" must be an object');
+    }
+    return {
+      for (final e in json.entries)
+        e.key: e.value is String
+            ? e.value! as String
+            : throw const FormatException('"ack" values are clocks'),
+    };
   }
 
   Uint8List _gunzipCapped(Uint8List packed) {

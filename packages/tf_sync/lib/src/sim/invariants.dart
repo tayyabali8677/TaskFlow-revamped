@@ -162,18 +162,13 @@ List<String> checkMonotonicStamps(SimWorld w) => [
 List<String> checkOlderSchemaNeverPushed(SimWorld w) {
   final out = <String>[];
   var groupMax = 0;
-  final versionAt = <String, int>{};
-  for (final e in w.hub.events) {
+  for (var i = 0; i < w.hub.events.length; i++) {
+    final e = w.hub.events[i];
     if (e.kind == 'meta') {
-      final m = e.meta!;
-      versionAt[m.deviceId] = m.schemaVersion;
-      if (m.schemaVersion > groupMax) groupMax = m.schemaVersion;
+      if (e.meta!.schemaVersion > groupMax) groupMax = e.meta!.schemaVersion;
     } else {
-      // A segment is published after the meta that announces its shape, and
-      // carries the shape in its header; the check is on the writer's last
-      // announced version.
-      final v = versionAt[e.deviceId];
-      if (v != null && v < groupMax) {
+      final v = w.schemaAt(e.deviceId, i);
+      if (v < groupMax) {
         out.add('I8 ${e.deviceId} pushed seq ${e.seq} at shape $v while the '
             'group is at $groupMax');
       }
@@ -307,11 +302,27 @@ Future<List<String>> _tagChecks(SimWorld w, ReferenceModel model) async {
     }
     pairs.add('${r.fields['task_id']!.value}|${tag.fields['name']!.value}');
   }
-  for (final m in (model.rows['task_tags'] ?? const {}).values) {
-    if (m.dead) continue;
-    final tag = model.row('tags', m.values['tag_id']! as String);
-    final pair = '${m.values['task_id']}|${tag!.values['name']}';
-    if (!pairs.contains(pair)) out.add('I4 lost tagging $pair');
+  // A tagging is a (task, tag name) pair. Its fate is decided by the newest
+  // add or removal anyone made to any membership row of that pair, whichever
+  // duplicate tag the row pointed at: a person who removes a tag from a task
+  // removes it, even if the row they saw was one the merge had created.
+  final latest = <String, ({String hlc, bool live})>{};
+  for (final wr in model.writes) {
+    if (wr.table != 'task_tags' || wr.column != 'deleted_at') continue;
+    final parts = wr.id.split('|');
+    final tag = model.row('tags', parts[1]);
+    if (tag == null) continue;
+    final pair = '${parts[0]}|${tag.values['name']}';
+    final held = latest[pair];
+    if (held == null || wr.hlc.compareTo(held.hlc) > 0) {
+      latest[pair] = (hlc: wr.hlc, live: wr.value == null);
+    }
+  }
+  for (final e in latest.entries) {
+    if (!e.value.live) continue;
+    final task = model.row('tasks', e.key.split('|').first);
+    if (task == null || task.dead) continue;
+    if (!pairs.contains(e.key)) out.add('I4 lost tagging ${e.key}');
   }
   return out;
 }

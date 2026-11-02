@@ -92,6 +92,7 @@ final class InMemoryReplicaStore implements ReplicaStore {
         schema.topologicalOrder[i]: i,
     };
     final changed = <RowRef>{};
+    final applied = <RowState>[];
     final conflicts = <ConflictRecord>[];
     final anomalies = <MergeAnomaly>[];
     final parkedNow = <ParkedRow>[];
@@ -133,6 +134,7 @@ final class InMemoryReplicaStore implements ReplicaStore {
           continue;
         }
         progress = true;
+        applied.add(r);
         if (r.hlc.compareTo(newest) > 0) newest = r.hlc;
         if (outcome != null) {
           for (final c in outcome.conflicts) {
@@ -166,6 +168,7 @@ final class InMemoryReplicaStore implements ReplicaStore {
     if (newest.isNotEmpty) clock.observe(Hlc.parse(newest));
 
     return ApplyReport(
+      applied: applied,
       changed: [for (final ref in changed) _rows[ref.table]![ref.id]!],
       conflicts: conflicts,
       anomalies: anomalies,
@@ -264,6 +267,17 @@ final class InMemoryReplicaStore implements ReplicaStore {
         if (!r.isDeleted && r.fields[column]?.value == want) r,
     ]..sort((a, b) => a.id.compareTo(b.id));
   }
+
+  @override
+  Future<List<RowState>> findRows(
+    String table,
+    String column,
+    Object? value,
+  ) async =>
+      [
+        for (final r in _rows[table]!.values)
+          if (r.fields[column]?.value == value) r,
+      ]..sort((a, b) => a.id.compareTo(b.id));
 
   @override
   Future<void> park(List<ParkedRow> rows) async {

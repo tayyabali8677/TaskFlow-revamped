@@ -103,9 +103,30 @@ final class SimWorld {
   int applied = 0;
   int skipped = 0;
 
+  /// Each change of a device's shape version, with the number of hub events
+  /// that had happened by then (so a check can tell what shape a device ran
+  /// when it published).
+  final List<({int atEvent, String device, int version})> schemaLog = [];
+
   /// Raises or lowers a device's shape version, as an app update would.
   void setSchemaVersion(int device, int version) {
     devices[device].schemaVersion = version;
+    schemaLog.add(
+      (
+        atEvent: hub.events.length,
+        device: devices[device].id,
+        version: version
+      ),
+    );
+  }
+
+  /// The shape [device] ran when hub event number [event] happened.
+  int schemaAt(String device, int event) {
+    var v = config.schemaVersion;
+    for (final e in schemaLog) {
+      if (e.device == device && e.atEvent <= event) v = e.version;
+    }
+    return v;
   }
 
   /// Runs one op.
@@ -169,8 +190,11 @@ final class SimWorld {
   /// of rounds it took, or -1 if it never settled within [maxRounds].
   Future<int> settle({int maxRounds = 40}) async {
     network.heal();
+    // A device whose clock is days off parks everything newer than a day
+    // (the skew guard), so convergence needs the clocks fixed, which is what
+    // the guard's diagnostics tell the user to do.
     for (final d in devices) {
-      d.wall.unfreeze();
+      d.wall.setRight();
     }
     var quiet = 0;
     for (var round = 1; round <= maxRounds; round++) {

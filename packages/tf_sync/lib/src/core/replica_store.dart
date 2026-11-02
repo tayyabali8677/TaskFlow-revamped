@@ -31,6 +31,10 @@ enum ParkReason {
   /// A parent the row points at is not here yet. Retried after every apply.
   missingParent,
 
+  /// A tombstone that records a duplicate merge, held until the surviving row
+  /// has arrived so the loser's dependants can be moved to it first.
+  awaitingSurvivor,
+
   /// The row came from a device behind the group's garbage-collection epoch
   /// and is unknown here, so it might be a resurrection of a purged row.
   quarantine,
@@ -75,14 +79,21 @@ final class ApplyOptions {
 /// What an apply did.
 final class ApplyReport {
   ApplyReport({
+    required List<RowState> applied,
     required List<RowState> changed,
     required List<ConflictRecord> conflicts,
     required List<MergeAnomaly> anomalies,
     required List<ParkedRow> parked,
-  })  : changed = List.unmodifiable(changed),
+  })  : applied = List.unmodifiable(applied),
+        changed = List.unmodifiable(changed),
         conflicts = List.unmodifiable(conflicts),
         anomalies = List.unmodifiable(anomalies),
         parked = List.unmodifiable(parked);
+
+  /// The given rows that were merged in this call, as given, plus rows parked
+  /// earlier for a missing parent that were merged now. Before the orphan
+  /// guard touched them: this is what the other device sent.
+  final List<RowState> applied;
 
   /// Rows whose stored state differs from before, as stored now (orphan guard
   /// writes included).
@@ -134,6 +145,9 @@ abstract interface class ReplicaStore {
 
   /// Live rows of [table] whose [column] equals [value].
   Future<List<RowState>> findLive(String table, String column, Object? value);
+
+  /// Rows of [table] whose [column] equals [value], deleted ones included.
+  Future<List<RowState>> findRows(String table, String column, Object? value);
 
   Future<void> park(List<ParkedRow> rows);
   Future<List<ParkedRow>> readParked({ParkReason? reason});

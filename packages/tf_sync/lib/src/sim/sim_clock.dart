@@ -23,7 +23,7 @@ final class SimClock {
       : _origin = time.nowMs;
 
   final SimTime time;
-  final int _origin;
+  int _origin;
 
   /// Constant error against true time.
   int offsetMs;
@@ -52,6 +52,15 @@ final class SimClock {
     offsetMs =
         f - time.nowMs - (((time.nowMs - _origin) * driftPpm) ~/ 1000000);
     _frozenAt = null;
+  }
+
+  /// Sets the clock right again: true time, no drift, running. What a user
+  /// does when the phone's date was wrong.
+  void setRight() {
+    _frozenAt = null;
+    offsetMs = 0;
+    driftPpm = 0;
+    _origin = time.nowMs;
   }
 
   /// Steps the reading by [deltaMs]; negative is a clock set backwards.
