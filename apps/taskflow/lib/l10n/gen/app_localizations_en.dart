@@ -5895,4 +5895,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kanbanAddCancel => 'Cancel adding a task';
+
+  @override
+  String get tasktableViewName => 'Table';
+
+  @override
+  String get tasktableLabel => 'Task table';
+
+  @override
+  String get tasktableColTask => 'Task';
+
+  @override
+  String get tasktableColProject => 'Project';
+
+  @override
+  String get tasktableColTags => 'Tags';
+
+  @override
+  String get tasktableColPriority => 'Priority';
+
+  @override
+  String get tasktableColDue => 'Due';
+
+  @override
+  String get tasktableColEstimate => 'Estimate';
+
+  @override
+  String get tasktableColStatus => 'Status';
+
+  @override
+  String get tasktableColSubtasks => 'Subtasks';
+
+  @override
+  String get tasktableSelectAll => 'Select all tasks';
+
+  @override
+  String tasktableHeaderAsc(String column) {
+    return '$column, sorted ascending';
+  }
+
+  @override
+  String tasktableHeaderDesc(String column) {
+    return '$column, sorted descending';
+  }
+
+  @override
+  String get tasktableWiden => 'Make the column wider';
+
+  @override
+  String get tasktableNarrow => 'Make the column narrower';
+
+  @override
+  String tasktableEditStatus(String title) {
+    return 'Status of $title';
+  }
+
+  @override
+  String tasktableEditPriority(String title) {
+    return 'Priority of $title';
+  }
+
+  @override
+  String tasktableEditEstimate(String title) {
+    return 'Estimate of $title';
+  }
+
+  @override
+  String get tasktableEstimateHint => 'For example 45m or 1h 30m';
+
+  @override
+  String get tasktableEstimateInvalid =>
+      'Enter a length such as 45m or 1h 30m.';
+
+  @override
+  String tasktableStatusSet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Status updated for $count tasks.',
+      one: 'Status updated for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasktableEstimateSet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Estimate updated for $count tasks.',
+      one: 'Estimate updated for $count task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasktableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasktableTooNarrow =>
+      'The table needs a wider window, so your tasks are shown as a list.';
 }

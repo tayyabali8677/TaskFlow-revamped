@@ -18,7 +18,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
@@ -29,6 +28,7 @@ import '../../../l10n/l10n.dart';
 import '../../../router/app_routes.dart';
 import '../task_actions.dart';
 import '../task_list_providers.dart';
+import '../task_display.dart';
 import '../task_pickers.dart';
 import '../tasks_providers.dart';
 import 'board_model.dart';
@@ -316,7 +316,6 @@ class _BoardCard extends ConsumerWidget {
     final projects = ref.watch(taskListProjectsProvider);
     final tags = ref.watch(taskTagsByTaskProvider).value ?? const {};
     final progress = ref.watch(subtaskProgressProvider(task.id)).value;
-    final locale = Localizations.localeOf(context).toString();
     final project = task.projectId == null ? null : projects[task.projectId];
     final closed = task.status.isClosed;
     final selection = view.selection;
@@ -325,37 +324,7 @@ class _BoardCard extends ConsumerWidget {
         for (final t in c.tasks) t.id,
     ];
 
-    final due = DueLabel.of(
-      due: task.dueDate,
-      today: today,
-      completedOn: closed ? today : null,
-    );
-    final dueText = switch (due.kind) {
-      DueKind.none => null,
-      DueKind.today => l10n.tasklistDueToday,
-      DueKind.tomorrow => l10n.tasklistDueTomorrow,
-      DueKind.inDays => l10n.tasklistDueInDays(due.days),
-      DueKind.overdue => l10n.tasklistDueOverdue(due.days),
-      _ => null,
-    };
-    final dueKind = switch (due.kind) {
-      DueKind.none => TfDueKind.none,
-      DueKind.inDays => TfDueKind.future,
-      DueKind.tomorrow => TfDueKind.tomorrow,
-      DueKind.today => TfDueKind.today,
-      DueKind.overdue => TfDueKind.overdue,
-      DueKind.completedOnTime => TfDueKind.completedOnTime,
-      DueKind.completedLate => TfDueKind.completedLate,
-    };
-    final absolute = task.dueDate == null
-        ? null
-        : DateFormat.yMMMEd(locale).format(
-            DateTime(
-              task.dueDate!.year,
-              task.dueDate!.month,
-              task.dueDate!.day,
-            ),
-          );
+    final due = dueDisplayOf(context, task, today);
     final taskTags = tags[task.id] ?? const <TagRow>[];
 
     final meta = <Widget>[
@@ -366,8 +335,8 @@ class _BoardCard extends ConsumerWidget {
           overflow: TextOverflow.ellipsis,
           style: text.bodySmall,
         ),
-      if (dueText != null)
-        TfDueLabel(kind: dueKind, text: dueText, absoluteText: absolute),
+      if (due.text != null)
+        TfDueLabel(kind: due.kind, text: due.text, absoluteText: due.absolute),
       if (task.priority != Priority.medium)
         TfPriorityIndicator(
           level: priorityLevel(task.priority),

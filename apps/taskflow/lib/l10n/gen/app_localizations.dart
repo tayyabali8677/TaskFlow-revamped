@@ -9234,6 +9234,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel adding a task'**
   String get kanbanAddCancel;
+
+  /// No description provided for @tasktableViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get tasktableViewName;
+
+  /// No description provided for @tasktableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task table'**
+  String get tasktableLabel;
+
+  /// No description provided for @tasktableColTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get tasktableColTask;
+
+  /// No description provided for @tasktableColProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tasktableColProject;
+
+  /// No description provided for @tasktableColTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tasktableColTags;
+
+  /// No description provided for @tasktableColPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasktableColPriority;
+
+  /// No description provided for @tasktableColDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get tasktableColDue;
+
+  /// No description provided for @tasktableColEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get tasktableColEstimate;
+
+  /// No description provided for @tasktableColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get tasktableColStatus;
+
+  /// No description provided for @tasktableColSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get tasktableColSubtasks;
+
+  /// No description provided for @tasktableSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all tasks'**
+  String get tasktableSelectAll;
+
+  /// No description provided for @tasktableHeaderAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted ascending'**
+  String tasktableHeaderAsc(String column);
+
+  /// No description provided for @tasktableHeaderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted descending'**
+  String tasktableHeaderDesc(String column);
+
+  /// No description provided for @tasktableWiden.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the column wider'**
+  String get tasktableWiden;
+
+  /// No description provided for @tasktableNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the column narrower'**
+  String get tasktableNarrow;
+
+  /// No description provided for @tasktableEditStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status of {title}'**
+  String tasktableEditStatus(String title);
+
+  /// No description provided for @tasktableEditPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority of {title}'**
+  String tasktableEditPriority(String title);
+
+  /// No description provided for @tasktableEditEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate of {title}'**
+  String tasktableEditEstimate(String title);
+
+  /// No description provided for @tasktableEstimateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 45m or 1h 30m'**
+  String get tasktableEstimateHint;
+
+  /// No description provided for @tasktableEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a length such as 45m or 1h 30m.'**
+  String get tasktableEstimateInvalid;
+
+  /// No description provided for @tasktableStatusSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Status updated for {count} task.} other{Status updated for {count} tasks.}}'**
+  String tasktableStatusSet(int count);
+
+  /// No description provided for @tasktableEstimateSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Estimate updated for {count} task.} other{Estimate updated for {count} tasks.}}'**
+  String tasktableEstimateSet(int count);
+
+  /// No description provided for @tasktableCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
+  String tasktableCount(int count);
+
+  /// No description provided for @tasktableTooNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'The table needs a wider window, so your tasks are shown as a list.'**
+  String get tasktableTooNarrow;
 }
 
 class _AppLocalizationsDelegate
