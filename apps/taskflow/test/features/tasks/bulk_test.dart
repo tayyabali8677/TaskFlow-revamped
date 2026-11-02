@@ -213,7 +213,7 @@ void main() {
       expect(find.text('Task B'), findsOneWidget);
     });
 
-    tw('delete Undo is refused when the task was changed since', (t) async {
+    tw('delete Undo skips and names a task changed since', (t) async {
       final app = await open(t, seed: (s) async {
         await s.task('Task A', dueInDays: 0);
         await s.task('Task B', dueInDays: 0);
@@ -233,10 +233,8 @@ void main() {
       await tapToastAction(t, 'Undo');
       await app.settle();
       expect(find.text('Task A'), findsNothing);
-      expect(
-        find.text('That item was changed since, so the undo was skipped.'),
-        findsOneWidget,
-      );
+      // The change is named, not hidden behind a generic refusal.
+      expect(find.text('0 reverted, 1 skipped: Task A'), findsOneWidget);
     });
 
     tw('a failure on one task rolls back all and says why', (t) async {

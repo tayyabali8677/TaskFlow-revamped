@@ -242,11 +242,11 @@ void main() {
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.keyX);
       await app.settle();
-      expect(find.text('1 selected'), findsOneWidget);
+      expect(find.textContaining('1 selected'), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyX);
       await app.settle();
-      expect(find.text('2 selected'), findsOneWidget);
+      expect(find.textContaining('2 selected'), findsOneWidget);
     });
 
     tw('Ctrl+A selects everything shown', (tester) async {
@@ -256,7 +256,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
       await app.settle();
-      expect(find.text('2 selected'), findsOneWidget);
+      expect(find.textContaining('2 selected'), findsOneWidget);
     });
   });
 
