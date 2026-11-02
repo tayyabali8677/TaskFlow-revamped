@@ -41,7 +41,7 @@ SyncHealth healthOf({
 
 /// The schema version of the database the screen tests run on. Peers default
 /// to it, so they read as up to date. Bump with the schema.
-const currentTestSchema = 5;
+const currentTestSchema = 6;
 
 PeerHealth peerOf(
   String id,
