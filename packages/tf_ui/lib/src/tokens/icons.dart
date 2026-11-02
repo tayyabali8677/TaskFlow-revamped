@@ -104,6 +104,11 @@ abstract final class TfIcons {
   static const IconData folderMove = Symbols.drive_file_move;
   static const IconData filter = Symbols.filter_list;
 
+  /// §18.5, repeating tasks (P1-T18, T19): skip one occurrence, resume a
+  /// paused rule.
+  static const IconData skip = Symbols.skip_next;
+  static const IconData resume = Symbols.play_circle;
+
   /// §18.5, small-control glyphs used by list editors (added with the task
   /// form, P1-T11): remove a row, move a row up or down.
   static const IconData moveUp = Symbols.arrow_upward;

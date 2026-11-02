@@ -229,12 +229,24 @@ final class RecurrenceRuleRepository {
     );
   }
 
-  /// Replaces the formula of rule [id]. Pause state is untouched.
-  Future<RecurrenceRuleEntry> update(String id, RecurrenceRule rule) {
+  /// Replaces the formula of rule [id]. The pause state is left alone unless
+  /// [paused] is given: true pauses (keeping the original pause time when
+  /// already paused), false resumes. One write, so a form that edits both never
+  /// half-saves.
+  Future<RecurrenceRuleEntry> update(
+    String id,
+    RecurrenceRule rule, {
+    bool? paused,
+  }) {
     return _db.transaction(() async {
-      await _requireLive(id);
+      final current = await _requireLive(id);
       final stamp = _sync.stamp();
       final c = columnsFor(rule);
+      final pausedAt = paused == null
+          ? const Value<int?>.absent()
+          : Value<int?>(
+              paused ? (current.pausedAt ?? _sync.nowMillis) : null,
+            );
       await (_db.update(_db.recurrenceRules)..where((r) => r.id.equals(id)))
           .write(
         RecurrenceRulesCompanion(
@@ -247,6 +259,7 @@ final class RecurrenceRuleRepository {
           endKind: Value(c.endKind),
           endDate: Value(c.endDate),
           endAfterOccurrences: Value(c.endAfter),
+          pausedAt: pausedAt,
         ),
       );
       return (await find(id))!;

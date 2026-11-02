@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 
 import '../../../di/providers.dart';
+import '../../recurrence/recurrence_form.dart';
 
 /// Live projects, for the project pickers. Kept alive (two small tables)
 /// so opening and closing the form or capture never tears a query down.
@@ -27,13 +28,23 @@ final formRuleProvider =
 
 /// Opens the recurrence rule editor for a task.
 ///
-/// SEAM for P1-T18 (recurrence UI): override [recurrenceEditLauncherProvider]
-/// with an implementation and the form's "Edit repeat" button becomes
-/// enabled. Until then it is disabled with a reason.
+/// The default is [RecurrenceFormLauncher] (P1-T18). A test or another
+/// surface may override [recurrenceEditLauncherProvider]; null disables the
+/// form's "Edit repeat" button with a reason.
 abstract interface class RecurrenceEditLauncher {
   Future<void> open(BuildContext context, {required String taskId});
 }
 
 final recurrenceEditLauncherProvider = Provider<RecurrenceEditLauncher?>(
-  (ref) => null,
+  (ref) => const RecurrenceFormLauncher(),
 );
+
+/// Opens the rule form (P1-T18) for the task.
+final class RecurrenceFormLauncher implements RecurrenceEditLauncher {
+  const RecurrenceFormLauncher();
+
+  @override
+  Future<void> open(BuildContext context, {required String taskId}) async {
+    await openRecurrenceForm(context, taskId: taskId);
+  }
+}

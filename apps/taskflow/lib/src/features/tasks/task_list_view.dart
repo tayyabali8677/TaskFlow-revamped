@@ -47,7 +47,12 @@ class TaskListView extends ConsumerStatefulWidget {
     this.header,
     this.empty,
     this.visibleIds,
+    this.trailingSlivers = const [],
   });
+
+  /// Slivers after the last section: the occurrences of repeating tasks. They
+  /// are not task rows, so they take no part in selection or reordering.
+  final List<Widget> trailingSlivers;
 
   /// Told, after each frame, which task ids are on screen (collapsed groups
   /// excluded): the one set Ctrl+A and the toolbar's Select all share.
@@ -307,6 +312,7 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
         );
       }
     }
+    slivers.addAll(widget.trailingSlivers);
     return TfDensityScope(
       density: widget.density,
       child: Focus(

@@ -590,6 +590,13 @@ surface; the selected swatch carries a white check (3:1 or better on each).
 | Move to an area | `folderMove` | `drive_file_move` |
 | Filter | `filter` | `filter_list` |
 
+**Repeating tasks** (added 2026-11-02, P1-T18/T19; additive). Checked against the rest of this section and `icons.dart`: neither concept existed. The repeat glyph (`recurring`), reschedule (`dueDate`), clear changes (`restore`) and pause (`pause`) are reused.
+
+| Concept | `TfIcons` | Symbol |
+|---|---|---|
+| Skip one occurrence | `skip` | `skip_next` |
+| Resume a paused rule | `resume` | `play_circle` |
+
 ### 18.6 Rules
 
 - **Never invent a second icon for a concept already in §18.5.** If a screen needs a concept that is missing, add the row here before using it.

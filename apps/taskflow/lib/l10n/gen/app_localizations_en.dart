@@ -3240,4 +3240,510 @@ class AppLocalizationsEn extends AppLocalizations {
   String tagsToastDeleted(String name) {
     return 'Deleted $name.';
   }
+
+  @override
+  String get rruleFormTitle => 'Repeat';
+
+  @override
+  String get rruleFormTitleNew => 'New repeating task';
+
+  @override
+  String get rruleFormResize => 'Resize the panel';
+
+  @override
+  String get rruleLoadFailed => 'The repeat could not be loaded.';
+
+  @override
+  String get rruleFieldTitle => 'Task';
+
+  @override
+  String get rruleTitleHint => 'What repeats, for example Water the plants';
+
+  @override
+  String get rruleFieldFrequency => 'Repeats';
+
+  @override
+  String get rruleFreqDaily => 'Every day';
+
+  @override
+  String get rruleFreqWeekdays => 'Every weekday';
+
+  @override
+  String get rruleFreqWeekly => 'Every week';
+
+  @override
+  String get rruleFreqBiweekly => 'Every 2 weeks';
+
+  @override
+  String get rruleFreqMonthly => 'Every month';
+
+  @override
+  String get rruleFreqLastDay => 'Last day of the month';
+
+  @override
+  String get rruleFreqCustom => 'Every N days';
+
+  @override
+  String get rruleFieldInterval => 'Repeat every';
+
+  @override
+  String get rruleIntervalUnit => 'days';
+
+  @override
+  String get rruleIntervalHelp =>
+      'Whole days between one occurrence and the next.';
+
+  @override
+  String get rruleFieldStart => 'First date';
+
+  @override
+  String get rruleDateHint => 'Choose a date';
+
+  @override
+  String get rruleFieldEnd => 'Ends';
+
+  @override
+  String get rruleEndNever => 'Never';
+
+  @override
+  String get rruleEndOnDate => 'On a date';
+
+  @override
+  String get rruleEndAfter => 'After a number';
+
+  @override
+  String get rruleFieldEndDate => 'Last date';
+
+  @override
+  String get rruleFieldCount => 'Number of occurrences';
+
+  @override
+  String get rruleCountUnit => 'times';
+
+  @override
+  String get rruleFieldPriority => 'Priority';
+
+  @override
+  String get rruleActiveLabel => 'Active';
+
+  @override
+  String get rruleActiveOn => 'New occurrences appear in your lists.';
+
+  @override
+  String get rruleActiveOff =>
+      'Paused: no occurrences appear until you turn it back on.';
+
+  @override
+  String get rruleCancel => 'Cancel';
+
+  @override
+  String get rruleCreate => 'Create';
+
+  @override
+  String get rruleSave => 'Save';
+
+  @override
+  String get rruleDeleteButton => 'Delete this repeating task';
+
+  @override
+  String get rruleErrTitle => 'Give the task a name.';
+
+  @override
+  String get rruleErrInterval => 'Enter a whole number of days, 1 or more.';
+
+  @override
+  String rruleErrIntervalLarge(int max) {
+    return 'Use $max days or fewer.';
+  }
+
+  @override
+  String get rruleErrEndDateMissing => 'Choose the last date.';
+
+  @override
+  String get rruleErrEndBeforeStart =>
+      'The last date cannot be before the first date.';
+
+  @override
+  String get rruleErrCount => 'Enter a whole number of times, 1 or more.';
+
+  @override
+  String rruleErrCountLarge(int max) {
+    return 'Use $max times or fewer.';
+  }
+
+  @override
+  String get rruleBannerExists =>
+      'This task already repeats. Close this and open it again to edit the existing repeat.';
+
+  @override
+  String get rruleBannerGone =>
+      'This repeat was deleted elsewhere, so nothing was saved.';
+
+  @override
+  String get rruleBannerTaskGone => 'This task no longer exists.';
+
+  @override
+  String get rrulePreviewTitle => 'Preview';
+
+  @override
+  String get rrulePreviewToggle => 'Show or hide the preview';
+
+  @override
+  String get rrulePreviewInvalid =>
+      'Fix the marked fields to see when it repeats.';
+
+  @override
+  String rruleSentence(String description) {
+    return 'This will repeat: $description.';
+  }
+
+  @override
+  String get rruleNextDates => 'Next dates';
+
+  @override
+  String get rruleNoDates =>
+      'No dates from today: the repeat has already ended.';
+
+  @override
+  String get rruleInToday => 'Today';
+
+  @override
+  String get rruleInTomorrow => 'Tomorrow';
+
+  @override
+  String rruleInDays(int count) {
+    return 'In $count days';
+  }
+
+  @override
+  String rruleDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '$count day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rruleDateClamped(String date) {
+    return '$date, last day of a short month';
+  }
+
+  @override
+  String rruleNoteShortMonth(int day) {
+    return 'Months with fewer than $day days use their last day instead.';
+  }
+
+  @override
+  String rruleNoteShortMonthExample(int day, String date) {
+    return 'Months with fewer than $day days use their last day instead, for example $date.';
+  }
+
+  @override
+  String get rruleNoteLastDay =>
+      'Each occurrence falls on the last day of its month, whatever its length.';
+
+  @override
+  String rruleNoteWeekdayLater(String date) {
+    return 'The first date is a weekend, so the first occurrence is $date.';
+  }
+
+  @override
+  String get rruleNoteAlreadyEnded =>
+      'This repeat ends before today, so it will not show up in your lists.';
+
+  @override
+  String get rruleNoteNeverEnds =>
+      'It has no end, so it goes on until you pause or delete it.';
+
+  @override
+  String get rruleEveryDay => 'Every day';
+
+  @override
+  String get rruleEveryWeekday => 'Every weekday';
+
+  @override
+  String get rruleEveryWeek => 'Every week';
+
+  @override
+  String get rruleEveryTwoWeeks => 'Every 2 weeks';
+
+  @override
+  String rruleMonthlyOnDay(int day) {
+    return 'Every month on day $day';
+  }
+
+  @override
+  String get rruleLastDay => 'Last day of each month';
+
+  @override
+  String rruleEveryNDays(int count) {
+    return 'Every $count days';
+  }
+
+  @override
+  String rruleDescribeUntil(String summary, String date) {
+    return '$summary, until $date';
+  }
+
+  @override
+  String rruleDescribeCount(String summary, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return '$summary, $_temp0';
+  }
+
+  @override
+  String rruleDeleteTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get rruleDeleteMessage =>
+      'The repeating task and its repeat are deleted, and every occurrence you completed, skipped or changed is deleted with them. Occurrences are not tasks of their own, so nothing is kept as history. You can undo this for a few minutes.';
+
+  @override
+  String get rruleDeleteConfirm => 'Delete';
+
+  @override
+  String get rruleDeleteSeries => 'Repeating task';
+
+  @override
+  String get rruleDeleteRules => 'Repeat rules';
+
+  @override
+  String get rruleDeleteChanged => 'Completed, skipped or changed occurrences';
+
+  @override
+  String get rruleDeleteReminders => 'Reminders';
+
+  @override
+  String get rruleDeleteSubtasks => 'Subtasks';
+
+  @override
+  String rruleToastDeleted(String title) {
+    return 'Deleted $title.';
+  }
+
+  @override
+  String rruleToastPaused(String title) {
+    return 'Paused $title.';
+  }
+
+  @override
+  String rruleToastResumed(String title) {
+    return 'Resumed $title.';
+  }
+
+  @override
+  String get rruleListNew => 'New repeating task';
+
+  @override
+  String get rruleListEmptyTitle => 'Nothing repeats yet';
+
+  @override
+  String get rruleListEmpty =>
+      'A repeating task comes back on its own: Pay rent every month on the 1st, or Water the plants every Monday. Each time it appears you can complete it, skip it or move it without changing the rest.';
+
+  @override
+  String rruleListNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get rruleListNoNext => 'No upcoming date';
+
+  @override
+  String rruleListMovedFrom(String date) {
+    return 'Moved from $date';
+  }
+
+  @override
+  String get rruleListPaused => 'Paused';
+
+  @override
+  String get rruleListEnded => 'Ended';
+
+  @override
+  String rruleListChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count occurrences changed',
+      one: '$count occurrence changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rruleListEditLabel(String title) {
+    return 'Edit the repeat of $title';
+  }
+
+  @override
+  String rruleListActionsLabel(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get rruleMenuEdit => 'Edit repeat';
+
+  @override
+  String get rruleMenuPause => 'Pause';
+
+  @override
+  String get rruleMenuResume => 'Resume';
+
+  @override
+  String get rruleMenuDelete => 'Delete';
+
+  @override
+  String get occSectionTitle => 'Repeating';
+
+  @override
+  String occCompleteLabel(String title) {
+    return 'Complete $title for this day';
+  }
+
+  @override
+  String occMenuLabel(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String occTagMoved(String date) {
+    return 'Moved from $date';
+  }
+
+  @override
+  String get occTagChanged => 'Changed';
+
+  @override
+  String get occActionComplete => 'Complete this one';
+
+  @override
+  String get occActionSkip => 'Skip this one';
+
+  @override
+  String get occActionMove => 'Move to another day';
+
+  @override
+  String get occActionPriority => 'Priority for this one';
+
+  @override
+  String get occActionEdit => 'Edit this one';
+
+  @override
+  String get occActionClear => 'Put back to the repeat';
+
+  @override
+  String get occActionEditRepeat => 'Edit repeat';
+
+  @override
+  String get occActionMore => 'More';
+
+  @override
+  String occToastCompleted(String title) {
+    return 'Completed $title for this day.';
+  }
+
+  @override
+  String occToastSkipped(String title) {
+    return 'Skipped $title for this day.';
+  }
+
+  @override
+  String occToastMoved(String title, String date) {
+    return 'Moved $title to $date.';
+  }
+
+  @override
+  String occToastPriority(String title) {
+    return 'Changed the priority of $title for this day.';
+  }
+
+  @override
+  String occToastEdited(String title) {
+    return 'Changed $title for this day.';
+  }
+
+  @override
+  String occToastCleared(String title) {
+    return 'Put $title back to the repeat.';
+  }
+
+  @override
+  String occToastSkippedOlder(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Skipped $count older occurrences.',
+      one: 'Skipped $count older occurrence.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occRuleGone =>
+      'This repeating task was deleted, so nothing changed.';
+
+  @override
+  String occOlderTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count older occurrences are overdue',
+      one: '$count older occurrence is overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occOlderBody(int days) {
+    return 'Older than $days days, so they are kept out of the list.';
+  }
+
+  @override
+  String get occOlderSkip => 'Skip them all';
+
+  @override
+  String occSheetTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String occSheetScheduled(String date) {
+    return 'Scheduled for $date';
+  }
+
+  @override
+  String get occSheetDate => 'Day';
+
+  @override
+  String get occSheetPriority => 'Priority';
+
+  @override
+  String get occSheetNotes => 'Note';
+
+  @override
+  String get occSheetOptional => 'Optional';
+
+  @override
+  String get occSheetHelp =>
+      'These changes apply to this day only. The repeating task and its other days stay as they are.';
+
+  @override
+  String get occSheetClear => 'Put back';
+
+  @override
+  String get occSheetCancel => 'Cancel';
+
+  @override
+  String get occSheetSave => 'Save';
 }

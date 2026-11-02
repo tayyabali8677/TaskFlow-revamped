@@ -115,6 +115,27 @@ class Seeder {
           .read(subtaskRepositoryProvider)
           .create(taskId: task.id, title: title, position: position);
 
+  /// A repeating task: a template host plus its rule. [startInDays] is
+  /// relative to [today]; the default is "from today".
+  Future<RecurrenceRuleEntry> series(
+    String title, {
+    Frequency frequency = Frequency.daily,
+    int startInDays = 0,
+    int interval = 1,
+    RecurrenceEnd end = const RecurrenceEnd.never(),
+    Priority priority = Priority.medium,
+  }) =>
+      container.read(recurrenceRuleRepositoryProvider).createWithTemplate(
+            title: title,
+            priority: priority,
+            rule: RecurrenceRule(
+              frequency: frequency,
+              startDate: day(startInDays),
+              interval: interval,
+              end: end,
+            ),
+          );
+
   /// `count` bare tasks named `Task 1`..`Task n`, in one go (list size tests).
   Future<void> manyTasks(int count, {int? dueInDays}) async {
     for (var i = 1; i <= count; i++) {

@@ -21,6 +21,9 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../capture/capture_launcher.dart';
+import '../recurrence/occurrence_model.dart';
+import '../recurrence/occurrence_providers.dart';
+import '../recurrence/occurrence_section.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../today/today_providers.dart';
 import 'bulk/bulk_actions.dart';
@@ -33,7 +36,6 @@ import 'task_list_model.dart';
 import 'task_list_providers.dart';
 import 'task_list_state.dart';
 import 'task_list_view.dart';
-import 'tasks_providers.dart';
 
 const double _maxWidth = 1040;
 const String _selectionScope = 'tasks';
@@ -160,7 +162,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final gutter = narrow ? TfSpacing.s5 : TfSpacing.s6;
     final selection = ref.watch(selectionControllerProvider(_selectionScope));
     final tasks = ref.watch(taskListTasksProvider);
-    final counts = ref.watch(smartViewCountsProvider).value;
+    // Tasks plus the occurrences each view shows (same function as the list).
+    final counts = ref.watch(combinedCountsProvider);
+    final occurrences = ref.watch(taskListOccurrencesProvider);
     final filters = ref.watch(taskListFiltersProvider);
     final today = ref.watch(todayProvider);
     final projects = ref.watch(taskListProjectsProvider);
@@ -242,6 +246,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
         Widget list(List<TaskSection> sections, Widget? empty) => TaskListView(
               key: const ValueKey('task-list'),
               sections: sections,
+              trailingSlivers: occurrenceSlivers(
+                context,
+                occurrences.value ?? OccurrenceList.none,
+              ),
               header: header,
               empty: empty,
               actions: _actions,
@@ -283,8 +291,20 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                             semanticLabel: l10n.commonLoading,
                           )),
                       data: (context, rows) => rows.isEmpty
-                          ? list(
-                              const [], _empty(context, prefs, filters, counts))
+                          ? !occurrences.hasValue && !occurrences.hasError
+                              // Repeating tasks may still fill the list: never
+                              // a false empty state while they load.
+                              ? list(
+                                  const [],
+                                  TfSkeletonList(
+                                    semanticLabel: l10n.commonLoading,
+                                    rows: 4,
+                                  ),
+                                )
+                              : (occurrences.value?.isEmpty ?? true)
+                                  ? list(const [],
+                                      _empty(context, prefs, filters, counts))
+                                  : list(const [], null)
                           : list(
                               groupTasks(
                                 rows,
@@ -348,7 +368,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     if (!hasAny.hasValue) {
       return TfSkeletonList(semanticLabel: l10n.commonLoading, rows: 4);
     }
-    if (!hasAny.requireValue) {
+    final hasSeries =
+        ref.watch(recurrenceSeriesProvider).value?.isNotEmpty ?? false;
+    if (!hasAny.requireValue && !hasSeries) {
       return wrap(
         TfEmptyState.firstUse(
           title: l10n.tasklistEmptyFirstTitle,

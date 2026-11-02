@@ -5140,6 +5140,786 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleted {name}.'**
   String tagsToastDeleted(String name);
+
+  /// No description provided for @rruleFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get rruleFormTitle;
+
+  /// No description provided for @rruleFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New repeating task'**
+  String get rruleFormTitleNew;
+
+  /// No description provided for @rruleFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the panel'**
+  String get rruleFormResize;
+
+  /// No description provided for @rruleLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeat could not be loaded.'**
+  String get rruleLoadFailed;
+
+  /// No description provided for @rruleFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get rruleFieldTitle;
+
+  /// No description provided for @rruleTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What repeats, for example Water the plants'**
+  String get rruleTitleHint;
+
+  /// No description provided for @rruleFieldFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get rruleFieldFrequency;
+
+  /// No description provided for @rruleFreqDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get rruleFreqDaily;
+
+  /// No description provided for @rruleFreqWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every weekday'**
+  String get rruleFreqWeekdays;
+
+  /// No description provided for @rruleFreqWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get rruleFreqWeekly;
+
+  /// No description provided for @rruleFreqBiweekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get rruleFreqBiweekly;
+
+  /// No description provided for @rruleFreqMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get rruleFreqMonthly;
+
+  /// No description provided for @rruleFreqLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of the month'**
+  String get rruleFreqLastDay;
+
+  /// No description provided for @rruleFreqCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N days'**
+  String get rruleFreqCustom;
+
+  /// No description provided for @rruleFieldInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every'**
+  String get rruleFieldInterval;
+
+  /// No description provided for @rruleIntervalUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get rruleIntervalUnit;
+
+  /// No description provided for @rruleIntervalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole days between one occurrence and the next.'**
+  String get rruleIntervalHelp;
+
+  /// No description provided for @rruleFieldStart.
+  ///
+  /// In en, this message translates to:
+  /// **'First date'**
+  String get rruleFieldStart;
+
+  /// No description provided for @rruleDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get rruleDateHint;
+
+  /// No description provided for @rruleFieldEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get rruleFieldEnd;
+
+  /// No description provided for @rruleEndNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get rruleEndNever;
+
+  /// No description provided for @rruleEndOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'On a date'**
+  String get rruleEndOnDate;
+
+  /// No description provided for @rruleEndAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After a number'**
+  String get rruleEndAfter;
+
+  /// No description provided for @rruleFieldEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last date'**
+  String get rruleFieldEndDate;
+
+  /// No description provided for @rruleFieldCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of occurrences'**
+  String get rruleFieldCount;
+
+  /// No description provided for @rruleCountUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'times'**
+  String get rruleCountUnit;
+
+  /// No description provided for @rruleFieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get rruleFieldPriority;
+
+  /// No description provided for @rruleActiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get rruleActiveLabel;
+
+  /// No description provided for @rruleActiveOn.
+  ///
+  /// In en, this message translates to:
+  /// **'New occurrences appear in your lists.'**
+  String get rruleActiveOn;
+
+  /// No description provided for @rruleActiveOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: no occurrences appear until you turn it back on.'**
+  String get rruleActiveOff;
+
+  /// No description provided for @rruleCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get rruleCancel;
+
+  /// No description provided for @rruleCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get rruleCreate;
+
+  /// No description provided for @rruleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get rruleSave;
+
+  /// No description provided for @rruleDeleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this repeating task'**
+  String get rruleDeleteButton;
+
+  /// No description provided for @rruleErrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the task a name.'**
+  String get rruleErrTitle;
+
+  /// No description provided for @rruleErrInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of days, 1 or more.'**
+  String get rruleErrInterval;
+
+  /// No description provided for @rruleErrIntervalLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} days or fewer.'**
+  String rruleErrIntervalLarge(int max);
+
+  /// No description provided for @rruleErrEndDateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the last date.'**
+  String get rruleErrEndDateMissing;
+
+  /// No description provided for @rruleErrEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The last date cannot be before the first date.'**
+  String get rruleErrEndBeforeStart;
+
+  /// No description provided for @rruleErrCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of times, 1 or more.'**
+  String get rruleErrCount;
+
+  /// No description provided for @rruleErrCountLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} times or fewer.'**
+  String rruleErrCountLarge(int max);
+
+  /// No description provided for @rruleBannerExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This task already repeats. Close this and open it again to edit the existing repeat.'**
+  String get rruleBannerExists;
+
+  /// No description provided for @rruleBannerGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeat was deleted elsewhere, so nothing was saved.'**
+  String get rruleBannerGone;
+
+  /// No description provided for @rruleBannerTaskGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This task no longer exists.'**
+  String get rruleBannerTaskGone;
+
+  /// No description provided for @rrulePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get rrulePreviewTitle;
+
+  /// No description provided for @rrulePreviewToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide the preview'**
+  String get rrulePreviewToggle;
+
+  /// No description provided for @rrulePreviewInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the marked fields to see when it repeats.'**
+  String get rrulePreviewInvalid;
+
+  /// No description provided for @rruleSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'This will repeat: {description}.'**
+  String rruleSentence(String description);
+
+  /// No description provided for @rruleNextDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Next dates'**
+  String get rruleNextDates;
+
+  /// No description provided for @rruleNoDates.
+  ///
+  /// In en, this message translates to:
+  /// **'No dates from today: the repeat has already ended.'**
+  String get rruleNoDates;
+
+  /// No description provided for @rruleInToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rruleInToday;
+
+  /// No description provided for @rruleInTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get rruleInTomorrow;
+
+  /// No description provided for @rruleInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In {count} days'**
+  String rruleInDays(int count);
+
+  /// No description provided for @rruleDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day ago} other{{count} days ago}}'**
+  String rruleDaysAgo(int count);
+
+  /// No description provided for @rruleDateClamped.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, last day of a short month'**
+  String rruleDateClamped(String date);
+
+  /// No description provided for @rruleNoteShortMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Months with fewer than {day} days use their last day instead.'**
+  String rruleNoteShortMonth(int day);
+
+  /// No description provided for @rruleNoteShortMonthExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Months with fewer than {day} days use their last day instead, for example {date}.'**
+  String rruleNoteShortMonthExample(int day, String date);
+
+  /// No description provided for @rruleNoteLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Each occurrence falls on the last day of its month, whatever its length.'**
+  String get rruleNoteLastDay;
+
+  /// No description provided for @rruleNoteWeekdayLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The first date is a weekend, so the first occurrence is {date}.'**
+  String rruleNoteWeekdayLater(String date);
+
+  /// No description provided for @rruleNoteAlreadyEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeat ends before today, so it will not show up in your lists.'**
+  String get rruleNoteAlreadyEnded;
+
+  /// No description provided for @rruleNoteNeverEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'It has no end, so it goes on until you pause or delete it.'**
+  String get rruleNoteNeverEnds;
+
+  /// No description provided for @rruleEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get rruleEveryDay;
+
+  /// No description provided for @rruleEveryWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Every weekday'**
+  String get rruleEveryWeekday;
+
+  /// No description provided for @rruleEveryWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get rruleEveryWeek;
+
+  /// No description provided for @rruleEveryTwoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get rruleEveryTwoWeeks;
+
+  /// No description provided for @rruleMonthlyOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month on day {day}'**
+  String rruleMonthlyOnDay(int day);
+
+  /// No description provided for @rruleLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of each month'**
+  String get rruleLastDay;
+
+  /// No description provided for @rruleEveryNDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count} days'**
+  String rruleEveryNDays(int count);
+
+  /// No description provided for @rruleDescribeUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}, until {date}'**
+  String rruleDescribeUntil(String summary, String date);
+
+  /// No description provided for @rruleDescribeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}, {count, plural, one{once} other{{count} times}}'**
+  String rruleDescribeCount(String summary, int count);
+
+  /// No description provided for @rruleDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String rruleDeleteTitle(String title);
+
+  /// No description provided for @rruleDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeating task and its repeat are deleted, and every occurrence you completed, skipped or changed is deleted with them. Occurrences are not tasks of their own, so nothing is kept as history. You can undo this for a few minutes.'**
+  String get rruleDeleteMessage;
+
+  /// No description provided for @rruleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get rruleDeleteConfirm;
+
+  /// No description provided for @rruleDeleteSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating task'**
+  String get rruleDeleteSeries;
+
+  /// No description provided for @rruleDeleteRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat rules'**
+  String get rruleDeleteRules;
+
+  /// No description provided for @rruleDeleteChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed, skipped or changed occurrences'**
+  String get rruleDeleteChanged;
+
+  /// No description provided for @rruleDeleteReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get rruleDeleteReminders;
+
+  /// No description provided for @rruleDeleteSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get rruleDeleteSubtasks;
+
+  /// No description provided for @rruleToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {title}.'**
+  String rruleToastDeleted(String title);
+
+  /// No description provided for @rruleToastPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused {title}.'**
+  String rruleToastPaused(String title);
+
+  /// No description provided for @rruleToastResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumed {title}.'**
+  String rruleToastResumed(String title);
+
+  /// No description provided for @rruleListNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New repeating task'**
+  String get rruleListNew;
+
+  /// No description provided for @rruleListEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing repeats yet'**
+  String get rruleListEmptyTitle;
+
+  /// No description provided for @rruleListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'A repeating task comes back on its own: Pay rent every month on the 1st, or Water the plants every Monday. Each time it appears you can complete it, skip it or move it without changing the rest.'**
+  String get rruleListEmpty;
+
+  /// No description provided for @rruleListNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String rruleListNext(String date);
+
+  /// No description provided for @rruleListNoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming date'**
+  String get rruleListNoNext;
+
+  /// No description provided for @rruleListMovedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved from {date}'**
+  String rruleListMovedFrom(String date);
+
+  /// No description provided for @rruleListPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get rruleListPaused;
+
+  /// No description provided for @rruleListEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get rruleListEnded;
+
+  /// No description provided for @rruleListChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} occurrence changed} other{{count} occurrences changed}}'**
+  String rruleListChanged(int count);
+
+  /// No description provided for @rruleListEditLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the repeat of {title}'**
+  String rruleListEditLabel(String title);
+
+  /// No description provided for @rruleListActionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String rruleListActionsLabel(String title);
+
+  /// No description provided for @rruleMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repeat'**
+  String get rruleMenuEdit;
+
+  /// No description provided for @rruleMenuPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get rruleMenuPause;
+
+  /// No description provided for @rruleMenuResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get rruleMenuResume;
+
+  /// No description provided for @rruleMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get rruleMenuDelete;
+
+  /// No description provided for @occSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating'**
+  String get occSectionTitle;
+
+  /// No description provided for @occCompleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {title} for this day'**
+  String occCompleteLabel(String title);
+
+  /// No description provided for @occMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String occMenuLabel(String title);
+
+  /// No description provided for @occTagMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved from {date}'**
+  String occTagMoved(String date);
+
+  /// No description provided for @occTagChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get occTagChanged;
+
+  /// No description provided for @occActionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete this one'**
+  String get occActionComplete;
+
+  /// No description provided for @occActionSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this one'**
+  String get occActionSkip;
+
+  /// No description provided for @occActionMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another day'**
+  String get occActionMove;
+
+  /// No description provided for @occActionPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority for this one'**
+  String get occActionPriority;
+
+  /// No description provided for @occActionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this one'**
+  String get occActionEdit;
+
+  /// No description provided for @occActionClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back to the repeat'**
+  String get occActionClear;
+
+  /// No description provided for @occActionEditRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repeat'**
+  String get occActionEditRepeat;
+
+  /// No description provided for @occActionMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get occActionMore;
+
+  /// No description provided for @occToastCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {title} for this day.'**
+  String occToastCompleted(String title);
+
+  /// No description provided for @occToastSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped {title} for this day.'**
+  String occToastSkipped(String title);
+
+  /// No description provided for @occToastMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {title} to {date}.'**
+  String occToastMoved(String title, String date);
+
+  /// No description provided for @occToastPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed the priority of {title} for this day.'**
+  String occToastPriority(String title);
+
+  /// No description provided for @occToastEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed {title} for this day.'**
+  String occToastEdited(String title);
+
+  /// No description provided for @occToastCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Put {title} back to the repeat.'**
+  String occToastCleared(String title);
+
+  /// No description provided for @occToastSkippedOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Skipped {count} older occurrence.} other{Skipped {count} older occurrences.}}'**
+  String occToastSkippedOlder(int count);
+
+  /// No description provided for @occRuleGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This repeating task was deleted, so nothing changed.'**
+  String get occRuleGone;
+
+  /// No description provided for @occOlderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} older occurrence is overdue} other{{count} older occurrences are overdue}}'**
+  String occOlderTitle(int count);
+
+  /// No description provided for @occOlderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Older than {days} days, so they are kept out of the list.'**
+  String occOlderBody(int days);
+
+  /// No description provided for @occOlderSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip them all'**
+  String get occOlderSkip;
+
+  /// No description provided for @occSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String occSheetTitle(String title);
+
+  /// No description provided for @occSheetScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled for {date}'**
+  String occSheetScheduled(String date);
+
+  /// No description provided for @occSheetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get occSheetDate;
+
+  /// No description provided for @occSheetPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get occSheetPriority;
+
+  /// No description provided for @occSheetNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get occSheetNotes;
+
+  /// No description provided for @occSheetOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get occSheetOptional;
+
+  /// No description provided for @occSheetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'These changes apply to this day only. The repeating task and its other days stay as they are.'**
+  String get occSheetHelp;
+
+  /// No description provided for @occSheetClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back'**
+  String get occSheetClear;
+
+  /// No description provided for @occSheetCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get occSheetCancel;
+
+  /// No description provided for @occSheetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get occSheetSave;
 }
 
 class _AppLocalizationsDelegate

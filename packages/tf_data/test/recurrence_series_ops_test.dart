@@ -97,6 +97,31 @@ void main() {
     });
   });
 
+  group('update with a pause state', () {
+    test('update can pause and resume in the same write', () async {
+      final entry = await newRule();
+      final paused = await rules.update(entry.id, daily(), paused: true);
+      expect(paused.isPaused, isTrue);
+      final pausedAt = paused.pausedAt;
+      fixture.clock.advance(const Duration(hours: 1));
+      // Pausing a paused rule keeps the original pause time.
+      expect((await rules.update(entry.id, daily(), paused: true)).pausedAt,
+          pausedAt);
+      final resumed = await rules.update(entry.id, daily(), paused: false);
+      expect(resumed.isPaused, isFalse);
+      // Null leaves the state alone.
+      await rules.pause(entry.id);
+      expect((await rules.update(entry.id, daily())).isPaused, isTrue);
+    });
+
+    test('update on a deleted rule throws and writes nothing', () async {
+      final entry = await newRule();
+      await rules.delete(entry.id);
+      await expectLater(rules.update(entry.id, daily(), paused: true),
+          throwsStateError);
+    });
+  });
+
   group('override changes and guarded undo', () {
     final d = LocalDate(2026, 1, 12);
 
