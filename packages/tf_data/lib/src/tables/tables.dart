@@ -1,4 +1,4 @@
-/// The schema (currently v5; see `TaskFlowDatabase.schemaVersion`).
+/// The schema (currently v6; see `TaskFlowDatabase.schemaVersion`).
 ///
 /// Every table here is assigned a [SyncClass] in `table_registry.dart`, and a
 /// test fails the build if one is not. Every parent-child edge is declared
@@ -294,6 +294,20 @@ class Tasks extends Table with SyncColumns {
   IntColumn get scheduledStartMinute => integer().nullable().customConstraint(
       'NULL CHECK (scheduled_start_minute IS NULL OR '
       '(scheduled_start_minute >= 0 AND scheduled_start_minute <= 1439))')();
+
+  // ── Schema v6 (P4) ──────────────────────────────────────────────────────
+
+  /// The milestone this task counts toward, if any (`milestones`, declared in
+  /// `tables_p4.dart`). A Class 1 field of the task.
+  ///
+  /// `RESTRICT`, with a restrict-by-policy edge `milestones -> tasks` and no
+  /// tombstone cascade: deleting a milestone keeps its tasks. The milestone
+  /// repository clears this column on the tasks in the same transaction as the
+  /// delete, so the restrict never fires for a delete made through it, and a
+  /// remote tombstone of the milestone leaves a link to a deleted row, which
+  /// readers treat as no link.
+  TextColumn get milestoneId => text().nullable().customConstraint(
+      'NULL COLLATE BINARY REFERENCES milestones(id) ON DELETE RESTRICT')();
 }
 
 @DataClassName('SubtaskRow')
@@ -358,6 +372,27 @@ class Habits extends Table with SyncColumns {
   IntColumn get shieldsAvailable => integer().withDefault(const Constant(0))();
 
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
+
+  // ── Schema v6 (P4) ──────────────────────────────────────────────────────
+
+  /// Class 6 long text (a concurrent edit keeps the loser in `sync_conflict`).
+  TextColumn get description => text().nullable()();
+
+  /// Local wall-clock time of day the habit is reminded at, `HH:mm`. Floating
+  /// local time, like a task's due time. Scheduling is the reminder service's.
+  TextColumn get reminderTime => text().nullable()();
+
+  IntColumn get position => integer().withDefault(const Constant(0))();
+
+  /// Habit stacking ("after habit A"). A self reference, so it is deliberately
+  /// not a dependency edge (a habit cannot be its own parent in the sync
+  /// descriptor). `RESTRICT` and never cleared by a delete: a stack that points
+  /// at a deleted habit is read as no stack, so a delete and its undo write
+  /// nothing here. Cycles are refused by the repository; two devices can still
+  /// close one by concurrent edits, which readers must tolerate
+  /// (`findStackCycle`).
+  TextColumn get stackAfterHabitId => text().nullable().customConstraint(
+      'NULL COLLATE BINARY REFERENCES habits(id) ON DELETE RESTRICT')();
 
   // Note there is no `streak` or `longest_streak` column. Both are Class 3,
   // derived on demand from the completions below. The old app stored them and

@@ -116,6 +116,13 @@ void main() {
       const forbidden = {
         'accounts': ['balance', 'current_balance'],
         'habits': ['streak', 'longest_streak', 'current_streak'],
+        // Schema v6: all derived from the history or the key results.
+        'habit_challenges': ['days_completed', 'days_remaining', 'progress'],
+        'goals': ['progress', 'progress_pct'],
+        'milestones': ['days_remaining', 'is_missed', 'progress'],
+        'sleep_logs': ['duration_minutes', 'duration'],
+        'gratitude_entries': ['word_count'],
+        'weekly_reviews': ['completion_rate', 'summary'],
       };
       for (final entry in forbidden.entries) {
         final columns = await _columnNames(db, entry.key);
@@ -554,8 +561,8 @@ void main() {
   });
 
   group('schema v5 (P3 time)', () {
-    test('schemaVersion is 5', () {
-      expect(db.schemaVersion, 5);
+    test('schemaVersion is at least 5', () {
+      expect(db.schemaVersion, greaterThanOrEqualTo(5));
     });
 
     test('registry: classes and sync flags of the three new tables', () {
@@ -709,6 +716,268 @@ void main() {
       final order = purgeOrder();
       expect(order, contains('focus_sessions'));
       expect(order, contains('energy_zones'));
+    });
+  });
+
+  group('schema v6 (P4 habits, routine, wellness, goals, reflection)', () {
+    const classes = <String, SyncClass>{
+      'habits': SyncClass.fieldLevelLww,
+      'habit_challenges': SyncClass.fieldLevelLww,
+      'habit_completions': SyncClass.appendOnly,
+      'habit_skips': SyncClass.appendOnly,
+      'routine_items': SyncClass.fieldLevelLww,
+      'routine_logs': SyncClass.fieldLevelLww,
+      'mood_logs': SyncClass.fieldLevelLww,
+      'sleep_logs': SyncClass.fieldLevelLww,
+      'wellness_days': SyncClass.fieldLevelLww,
+      'gratitude_entries': SyncClass.longText,
+      'goals': SyncClass.fieldLevelLww,
+      'key_results': SyncClass.fieldLevelLww,
+      'goal_links': SyncClass.setMembership,
+      'milestones': SyncClass.fieldLevelLww,
+      'ritual_logs': SyncClass.longText,
+      'weekly_reviews': SyncClass.longText,
+    };
+
+    test('schemaVersion is at least 6', () {
+      expect(db.schemaVersion, greaterThanOrEqualTo(6));
+    });
+
+    test('every P4 table has its class and takes part in sync', () {
+      for (final e in classes.entries) {
+        final spec = specFor(e.key);
+        expect(spec.syncClass, e.value, reason: e.key);
+        expect(spec.syncEnabled, isTrue, reason: e.key);
+      }
+    });
+
+    test('the natural keys are registered where the id is derived', () {
+      expect(specFor('habit_completions').naturalKey, ['habit_id', 'date']);
+      expect(specFor('habit_skips').naturalKey, ['habit_id', 'date']);
+      expect(specFor('routine_logs').naturalKey, ['item_id', 'date']);
+      expect(specFor('mood_logs').naturalKey, ['date']);
+      expect(specFor('sleep_logs').naturalKey, ['date']);
+      expect(specFor('wellness_days').naturalKey, ['date']);
+      expect(specFor('gratitude_entries').naturalKey, ['date', 'position']);
+      expect(specFor('ritual_logs').naturalKey, ['kind', 'date']);
+      expect(specFor('weekly_reviews').naturalKey, ['week_start']);
+      expect(specFor('goal_links').naturalKey,
+          ['goal_id', 'target_type', 'target_id']);
+      expect(specFor('habits').naturalKey, isNull);
+      expect(specFor('goals').naturalKey, isNull);
+    });
+
+    test('completions and skips fix their key columns, nothing else', () {
+      for (final t in ['habit_completions', 'habit_skips']) {
+        expect(specFor(t).immutableColumns, ['habit_id', 'date'], reason: t);
+      }
+    });
+
+    test('Class 6 prose is named in the registry', () {
+      expect(specFor('habits').longTextColumns, ['description']);
+      expect(specFor('goals').longTextColumns, ['description']);
+      expect(specFor('milestones').longTextColumns, ['description']);
+      expect(specFor('mood_logs').longTextColumns, ['note']);
+      expect(specFor('sleep_logs').longTextColumns, ['notes']);
+      expect(specFor('gratitude_entries').longTextColumns, ['body']);
+      expect(specFor('ritual_logs').longTextColumns,
+          ['intention', 'reflection', 'wins']);
+      expect(specFor('weekly_reviews').longTextColumns, ['reflection']);
+    });
+
+    test('the new edges are declared; milestones -> tasks is restrict', () {
+      bool has(String p, String c, String col, bool cascades) =>
+          dependencyGraph.any((e) =>
+              e.parent == p &&
+              e.child == c &&
+              e.childColumn == col &&
+              e.cascadesTombstone == cascades);
+      expect(has('habits', 'habit_challenges', 'habit_id', true), isTrue);
+      expect(has('routine_items', 'routine_logs', 'item_id', true), isTrue);
+      expect(has('goals', 'key_results', 'goal_id', true), isTrue);
+      expect(has('goals', 'goal_links', 'goal_id', true), isTrue);
+      expect(has('projects', 'milestones', 'project_id', true), isTrue);
+      expect(has('milestones', 'tasks', 'milestone_id', false), isTrue);
+      // The self reference and the polymorphic link target have no edge.
+      expect(dependencyGraph.where((e) => e.child == e.parent), isEmpty);
+      expect(
+          dependencyGraph.where((e) => e.child == 'goal_links'), hasLength(1));
+    });
+
+    test(
+        'restoring a project revives milestones before the tasks that '
+        'point at them', () {
+      final order = [
+        for (final e in cascadingChildrenOf('projects')) e.child,
+      ];
+      expect(order.indexOf('milestones'), lessThan(order.indexOf('tasks')));
+    });
+
+    test('purge order puts milestones after the tasks that reference them', () {
+      final order = purgeOrder();
+      expect(order.indexOf('tasks'), lessThan(order.indexOf('milestones')));
+      expect(order.indexOf('milestones'), lessThan(order.indexOf('projects')));
+      expect(
+          order.indexOf('habit_challenges'), lessThan(order.indexOf('habits')));
+      expect(order.indexOf('key_results'), lessThan(order.indexOf('goals')));
+    });
+
+    test('habits gained their columns; the stack reference is RESTRICT',
+        () async {
+      final columns = await _columnNames(db, 'habits');
+      expect(
+        columns,
+        containsAll([
+          'description',
+          'reminder_time',
+          'position',
+          'stack_after_habit_id',
+        ]),
+      );
+      final fk = (await _foreignKeys(db, 'habits')).single;
+      expect(fk['table'], 'habits');
+      expect(fk['from'], 'stack_after_habit_id');
+      expect(fk['on_delete'], 'RESTRICT');
+      expect(await _columnNames(db, 'tasks'), contains('milestone_id'));
+      final tasksFks = await _foreignKeys(db, 'tasks');
+      expect(
+        tasksFks.where((f) => f['from'] == 'milestone_id').single['on_delete'],
+        'RESTRICT',
+      );
+    });
+
+    test(
+        'the new children are RESTRICT and the natural-key indexes are '
+        'partial on live rows', () async {
+      for (final t in [
+        'habit_challenges',
+        'routine_logs',
+        'key_results',
+        'goal_links',
+        'milestones',
+      ]) {
+        for (final fk in await _foreignKeys(db, t)) {
+          expect(fk['on_delete'], 'RESTRICT', reason: '$t.${fk['from']}');
+        }
+      }
+      for (final name in [
+        'uq_routine_logs_item_date',
+        'uq_mood_logs_date',
+        'uq_sleep_logs_date',
+        'uq_wellness_days_date',
+        'uq_gratitude_entries_slot',
+        'uq_ritual_logs_kind_date',
+        'uq_weekly_reviews_week',
+        'uq_goal_links_target',
+      ]) {
+        final row = await db.customSelect(
+          "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?",
+          variables: [Variable<String>(name)],
+        ).getSingleOrNull();
+        expect(row, isNotNull, reason: name);
+        expect(row!.read<String>('sql'), contains('UNIQUE'), reason: name);
+        expect(row.read<String>('sql'), contains('deleted_at IS NULL'),
+            reason: name);
+      }
+    });
+
+    group('constraints refuse impossible rows', () {
+      late Fixture f;
+      setUp(() async {
+        f = Fixture(db);
+        await f.installDevice();
+      });
+
+      Future<void> refuses(String table, Map<String, Object?> v) async {
+        await expectLater(
+          f.insert(table, v),
+          throwsA(isA<SqliteException>()),
+          reason: '$table $v',
+        );
+      }
+
+      test('mood, sleep, routine, wellness', () async {
+        for (final bad in [0, 6]) {
+          await refuses('mood_logs', {'date': '2026-11-02', 'level': bad});
+        }
+        await f.insert('mood_logs', {'date': '2026-11-02', 'level': 3});
+        for (final (b, w) in [
+          ('7:30', '08:00'),
+          ('23:30', '7am'),
+        ]) {
+          await refuses('sleep_logs',
+              {'date': '2026-11-02', 'bedtime': b, 'wake_time': w});
+        }
+        await refuses('sleep_logs', {
+          'date': '2026-11-03',
+          'bedtime': '23:30',
+          'wake_time': '07:00',
+          'quality': 6,
+        });
+        final item = await f.insert('routine_items', {'name': 'Stretch'});
+        await refuses('routine_items', {'name': 'x', 'target': 0});
+        await refuses('routine_items', {'name': 'x', 'kind': 'timer'});
+        await refuses('routine_logs',
+            {'item_id': item, 'date': '2026-11-02', 'value': -1});
+        await refuses(
+            'wellness_days', {'date': '2026-11-02', 'water_count': -1});
+        await refuses('gratitude_entries',
+            {'date': '2026-11-02', 'position': -1, 'body': 'x'});
+      });
+
+      test('goals, links, milestones, challenges, rituals', () async {
+        for (final q in ['2026Q4', '2026-Q5', '26-Q1']) {
+          await refuses('goals', {'title': 'g', 'quarter': q});
+        }
+        await refuses(
+            'goals', {'title': 'g', 'quarter': '2026-Q4', 'status': 'done'});
+        final goal =
+            await f.insert('goals', {'title': 'g', 'quarter': '2026-Q4'});
+        await refuses(
+            'key_results', {'goal_id': goal, 'title': 'k', 'target_value': -1});
+        await refuses('goal_links',
+            {'goal_id': goal, 'target_type': 'note', 'target_id': 'x'});
+        final project = await f
+            .insert('projects', {'name': 'P', 'position': 0, 'archived': 0});
+        await refuses('milestones',
+            {'project_id': project, 'name': 'm', 'status': 'late'});
+        final habit = await f.insert('habits', {
+          'name': 'Read',
+          'schedule_days': '1234567',
+          'start_date': '2026-01-01',
+        });
+        await refuses('habit_challenges', {
+          'habit_id': habit,
+          'title': 'c',
+          'target_days': 0,
+          'start_date': '2026-11-01',
+          'end_date': '2026-11-30',
+        });
+        await refuses('habit_challenges', {
+          'habit_id': habit,
+          'title': 'c',
+          'target_days': 5,
+          'start_date': '2026-11-30',
+          'end_date': '2026-11-01',
+        });
+        await refuses('ritual_logs', {'kind': 'noon', 'date': '2026-11-02'});
+        await refuses(
+            'weekly_reviews', {'week_start': '2026-11-02', 'step': -1});
+      });
+
+      test('a live twin of a natural key is refused, a tombstoned one is not',
+          () async {
+        final mood = await f
+            .insert('mood_logs', {'date': '2026-11-02', 'level': 3}, id: 'm1');
+        await expectLater(
+          f.insert('mood_logs', {'date': '2026-11-02', 'level': 4}, id: 'm2'),
+          throwsA(isA<SqliteException>()),
+        );
+        await db.withCaptureSuspended(() => db.customStatement(
+            'UPDATE mood_logs SET deleted_at = 1 WHERE id = ?', [mood]));
+        await f.insert('mood_logs', {'date': '2026-11-02', 'level': 4},
+            id: 'm3');
+      });
     });
   });
 

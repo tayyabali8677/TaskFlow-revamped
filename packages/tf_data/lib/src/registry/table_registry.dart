@@ -145,7 +145,12 @@ const List<TableSpec> schemaTables = [
   ),
   TableSpec('subtasks', SyncClass.fieldLevelLww, syncEnabled: true),
   TableSpec('tags', SyncClass.fieldLevelLww, syncEnabled: true),
-  TableSpec('habits', SyncClass.fieldLevelLww),
+  TableSpec(
+    'habits',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['description'],
+  ),
   TableSpec('recurrence_rules', SyncClass.fieldLevelLww, syncEnabled: true),
   // Schema v3.
   TableSpec('reminders', SyncClass.fieldLevelLww, syncEnabled: true),
@@ -161,19 +166,106 @@ const List<TableSpec> schemaTables = [
   // Schema v5 (P3).
   TableSpec('energy_zones', SyncClass.fieldLevelLww, syncEnabled: true),
 
+  // Schema v6 (P4).
+  TableSpec('habit_challenges', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec('routine_items', SyncClass.fieldLevelLww, syncEnabled: true),
+  // Plan D-7: a counter must be editable, so a routine log is Class 1, not an
+  // append-only fact. Two devices counting one day keep the later value.
+  TableSpec(
+    'routine_logs',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['item_id', 'date'],
+    syncEnabled: true,
+  ),
+  // Editable once-a-day records: logging again edits (SI S-41).
+  TableSpec(
+    'mood_logs',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['date'],
+    syncEnabled: true,
+    longTextColumns: ['note'],
+  ),
+  TableSpec(
+    'sleep_logs',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['date'],
+    syncEnabled: true,
+    longTextColumns: ['notes'],
+  ),
+  TableSpec(
+    'wellness_days',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['date'],
+    syncEnabled: true,
+  ),
+  TableSpec(
+    'goals',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['description'],
+  ),
+  TableSpec('key_results', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'milestones',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['description'],
+  ),
+
+  // Class 6: prose a person wrote in a sitting. The loser of a concurrent
+  // edit is kept in `sync_conflict`, not discarded.
+  TableSpec(
+    'gratitude_entries',
+    SyncClass.longText,
+    naturalKey: ['date', 'position'],
+    syncEnabled: true,
+    longTextColumns: ['body'],
+  ),
+  TableSpec(
+    'ritual_logs',
+    SyncClass.longText,
+    naturalKey: ['kind', 'date'],
+    syncEnabled: true,
+    longTextColumns: ['intention', 'reflection', 'wins'],
+  ),
+  TableSpec(
+    'weekly_reviews',
+    SyncClass.longText,
+    naturalKey: ['week_start'],
+    syncEnabled: true,
+    longTextColumns: ['reflection'],
+  ),
+
   // Class 5: membership rows, each with its own id, clock and tombstone.
   TableSpec('task_tags', SyncClass.setMembership, syncEnabled: true),
+  // Schema v6 (P4).
+  TableSpec(
+    'goal_links',
+    SyncClass.setMembership,
+    naturalKey: ['goal_id', 'target_type', 'target_id'],
+    syncEnabled: true,
+  ),
 
   // Class 2: append-only facts, merged by union.
+  // Schema v6 (P4). Un-completing tombstones the row and completing again
+  // revives the same deterministic id, so the only fields that ever change are
+  // the tombstone and the display `recorded_at` (two devices that complete the
+  // same day offline write different `recorded_at` values for one row, which
+  // must merge rather than be quarantined). The key columns are what the id is
+  // derived from and cannot differ. A skip's `reason` is editable.
   TableSpec(
     'habit_completions',
     SyncClass.appendOnly,
     naturalKey: ['habit_id', 'date'],
+    syncEnabled: true,
+    immutableColumns: ['habit_id', 'date'],
   ),
   TableSpec(
     'habit_skips',
     SyncClass.appendOnly,
     naturalKey: ['habit_id', 'date'],
+    syncEnabled: true,
+    immutableColumns: ['habit_id', 'date'],
   ),
   TableSpec('transactions', SyncClass.appendOnly),
   TableSpec('transfers', SyncClass.appendOnly),
@@ -214,6 +306,15 @@ const List<DependencyEdge> dependencyGraph = [
     parent: 'areas',
     child: 'projects',
     childColumn: 'area_id',
+    cascadesTombstone: true,
+  ),
+  // Listed BEFORE projects -> tasks on purpose: restoring a project revives
+  // its children in edge order, and a task is only revived once every parent it
+  // points at is live, including the milestone it counts toward.
+  DependencyEdge(
+    parent: 'projects',
+    child: 'milestones',
+    childColumn: 'project_id',
     cascadesTombstone: true,
   ),
   DependencyEdge(
@@ -259,6 +360,41 @@ const List<DependencyEdge> dependencyGraph = [
     child: 'task_tags',
     childColumn: 'tag_id',
     cascadesTombstone: true,
+  ),
+
+  // Schema v6 (P4).
+  DependencyEdge(
+    parent: 'habits',
+    child: 'habit_challenges',
+    childColumn: 'habit_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'routine_items',
+    child: 'routine_logs',
+    childColumn: 'item_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'goals',
+    child: 'key_results',
+    childColumn: 'goal_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'goals',
+    child: 'goal_links',
+    childColumn: 'goal_id',
+    cascadesTombstone: true,
+  ),
+  // Restrict-by-policy: deleting a milestone keeps its tasks. The milestone
+  // repository unlinks them in the same transaction (a documented exception to
+  // "restrict means refuse": the user never has to unlink by hand).
+  DependencyEdge(
+    parent: 'milestones',
+    child: 'tasks',
+    childColumn: 'milestone_id',
+    cascadesTombstone: false,
   ),
 
   // Deleting a habit takes its history with it. The completions are meaningless
@@ -335,7 +471,8 @@ const Set<String> syncBookkeepingTables = {
 /// The tables that take part in sync now, in registry order.
 ///
 /// P2 scope (plan 1.3, D4): the task domain. P3 adds `focus_sessions` and
-/// `energy_zones` (schema v5); the running timer stays local. `reminders` is included although
+/// `energy_zones` (schema v5); the running timer stays local. P4 adds the
+/// habits, routine, wellness, goals and reflection tables (schema v6). `reminders` is included although
 /// the plan's list predates it: it is a tombstoning child of `tasks`, and the
 /// plan's own rationale (a parent's tombstone cascades into its children, so
 /// syncing the parent alone diverges the cascade) applies to it unchanged.

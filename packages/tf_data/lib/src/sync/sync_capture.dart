@@ -62,7 +62,11 @@ extension SyncCaptureOps on TaskFlowDatabase {
   /// clocks and queue of the enabled tables first, so it is idempotent. Call
   /// it inside a transaction; the triggers do not fire for this (they only
   /// watch the entity tables).
-  Future<void> rebuildSyncCapture() async {
+  ///
+  /// [only] narrows it to those tables, for a migration step that must stay
+  /// frozen at the set of tables that synced in ITS version (a table enabled
+  /// by a later version is backfilled by that version's own step).
+  Future<void> rebuildSyncCapture({Set<String>? only}) async {
     await customStatement('DELETE FROM sync_field_clock');
     await customStatement('DELETE FROM sync_outbox');
     final present = {
@@ -73,6 +77,7 @@ extension SyncCaptureOps on TaskFlowDatabase {
     };
     for (final spec in syncEnabledTables) {
       final t = spec.name;
+      if (only != null && !only.contains(t)) continue;
       // A table enabled by a later schema version does not exist yet when the
       // v3 -> v4 step runs on its way to a newer version.
       if (!present.contains(t)) continue;
