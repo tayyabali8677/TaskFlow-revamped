@@ -16,12 +16,18 @@ class TaskFormController extends ChangeNotifier {
     TaskFormValues initial, {
     Map<String, String> pendingTags = const {},
     bool carried = false,
+    this.defaultReminderOffset = 0,
   })  : _carried = carried,
         _initial = initial,
         _values = initial,
         _nextKey = _maxKey(initial) + 1 {
     _pendingTags.addAll(pendingTags);
   }
+
+  /// Minutes before the due time that a reminder added with "Add reminder"
+  /// starts at, when the task has a due date; 0 means at the due time. Comes
+  /// from Settings > Notifications.
+  final int defaultReminderOffset;
 
   TaskFormValues _initial;
   bool _carried;
@@ -172,7 +178,12 @@ class TaskFormController extends ChangeNotifier {
           key: _nextKey++,
           mode: _values.dueDate == null
               ? ReminderMode.absolute
-              : ReminderMode.atDue,
+              : defaultReminderOffset > 0
+                  ? ReminderMode.beforeDue
+                  : ReminderMode.atDue,
+          offsetMinutes: _values.dueDate != null && defaultReminderOffset > 0
+              ? defaultReminderOffset
+              : null,
         ),
       ]));
 

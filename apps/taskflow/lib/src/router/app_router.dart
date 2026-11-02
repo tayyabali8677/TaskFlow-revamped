@@ -17,6 +17,8 @@ import '../features/projects/project_detail_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
+import '../features/settings/notifications/notification_settings_screen.dart';
+import '../features/settings/notifications/reminders_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/settings/spikes/notification_spike_screen.dart';
 import '../features/tags/tags_screen.dart';
@@ -37,6 +39,11 @@ const String notificationSpikePath = 'notification-check';
 
 /// Relative path (under `/settings`) of Data and backup (S-90).
 const String dataBackupPath = 'data-backup';
+
+/// Relative paths (under `/settings`) of Notification settings (S-87) and
+/// Reminders (S-24).
+const String notificationSettingsPath = 'notifications';
+const String remindersPath = 'reminders';
 
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
@@ -68,6 +75,14 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: dataBackupPath,
             builder: (context, state) => const DataBackupScreen(),
+          ),
+          GoRoute(
+            path: notificationSettingsPath,
+            builder: (context, state) => const NotificationSettingsScreen(),
+          ),
+          GoRoute(
+            path: remindersPath,
+            builder: (context, state) => const RemindersScreen(),
           ),
           GoRoute(
             path: notificationSpikePath,

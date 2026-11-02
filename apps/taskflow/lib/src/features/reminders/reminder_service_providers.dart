@@ -10,6 +10,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../notifications/notification_providers.dart';
 import '../../notifications/notification_scheduler.dart';
+import '../settings/notifications/notification_settings.dart';
 import 'reminder_actions.dart';
 import 'reminder_reconciler.dart';
 import 'reminder_triggers.dart';
@@ -47,6 +48,9 @@ final reminderReconcilerProvider = Provider<ReminderReconciler>((ref) {
     scheduler: ref.watch(notificationSchedulerProvider),
     now: ref.watch(clockProvider),
     text: buildReminderText,
+    // Read lazily, on every pass: the settings change while the app runs.
+    quietHours: () => ref.read(notificationSettingsProvider).quietHours,
+    enabled: () => ref.read(notificationSettingsProvider).taskReminders,
   );
 });
 
@@ -68,8 +72,14 @@ final reminderStatusProvider =
 );
 
 final reminderTriggersProvider = Provider<ReminderTriggers>((ref) {
+  final reconciler = ref.watch(reminderReconcilerProvider);
   final triggers = ReminderTriggers(
-    reconcile: ref.watch(reminderReconcilerProvider).reconcile,
+    // The first pass waits for the stored settings (quiet hours, switch), so
+    // it never registers what the user already turned off.
+    reconcile: () async {
+      await ref.read(notificationSettingsProvider.notifier).ready;
+      await reconciler.reconcile();
+    },
     changes: ref.watch(reminderRepositoryProvider).changes(),
     now: ref.watch(clockProvider),
   );

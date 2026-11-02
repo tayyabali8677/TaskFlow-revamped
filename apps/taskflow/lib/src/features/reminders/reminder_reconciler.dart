@@ -160,6 +160,7 @@ final class ReminderReconciler {
     required this.now,
     required this.text,
     this.quietHours,
+    this.enabled,
     this.zone = platformZone,
     this.horizon = const Duration(days: 14),
     this.plannerCap = 100,
@@ -173,6 +174,11 @@ final class ReminderReconciler {
   final DateTime Function() now;
   final ReminderTextBuilder text;
   final QuietHours? Function()? quietHours;
+
+  /// Whether task reminders are switched on (Settings > Notifications). Off
+  /// plans nothing, so everything registered is cancelled on the next pass.
+  /// Null means always on.
+  final bool Function()? enabled;
   final ZoneResolver zone;
   final Duration horizon;
   final int plannerCap;
@@ -234,17 +240,18 @@ final class ReminderReconciler {
 
     final input = await reminders.loadPlanInput();
     final planned = [
-      ...ReminderPlanner.plan(
-        reminders: input.reminders,
-        tasks: input.tasks,
-        rules: input.rules,
-        overrides: input.overrides,
-        now: clock,
-        horizon: horizon,
-        cap: plannerCap,
-        quietHours: quietHours?.call(),
-        zone: zone,
-      ),
+      if (enabled?.call() ?? true)
+        ...ReminderPlanner.plan(
+          reminders: input.reminders,
+          tasks: input.tasks,
+          rules: input.rules,
+          overrides: input.overrides,
+          now: clock,
+          horizon: horizon,
+          cap: plannerCap,
+          quietHours: quietHours?.call(),
+          zone: zone,
+        ),
     ]..sort((a, b) {
         final byTime = a.fireAtUtc.compareTo(b.fireAtUtc);
         return byTime != 0 ? byTime : a.id.compareTo(b.id);
@@ -364,7 +371,9 @@ final class ReminderReconciler {
     }
 
     // ── what should no longer exist ──────────────────────────────────────
-    final plannedTaskIds = {for (final t in input.tasks) t.id};
+    final plannedTaskIds = (enabled?.call() ?? true)
+        ? {for (final t in input.tasks) t.id}
+        : <String>{};
     for (final r in List.of(existing.values)) {
       if (desiredIds.contains(r.id)) continue;
       final isSnooze = r.id.startsWith(snoozeIdPrefix);

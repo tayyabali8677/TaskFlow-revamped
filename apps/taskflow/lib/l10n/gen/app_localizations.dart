@@ -5998,6 +5998,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open task'**
   String get rstopOpenTask;
+
+  /// No description provided for @notifsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get notifsBack;
+
+  /// No description provided for @notifsRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifsRemindersTitle;
+
+  /// No description provided for @notifsRemindersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything scheduled to notify you, in your local time.'**
+  String get notifsRemindersIntro;
+
+  /// No description provided for @notifsSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notifsSettingsTitle;
+
+  /// No description provided for @notifsSettingsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are scheduled on this device. They arrive even when TaskFlow is closed.'**
+  String get notifsSettingsIntro;
+
+  /// No description provided for @notifsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifsSectionTitle;
+
+  /// No description provided for @notifsRowSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notifsRowSettingsTitle;
+
+  /// No description provided for @notifsRowSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission, quiet hours and the default reminder time'**
+  String get notifsRowSettingsBody;
+
+  /// No description provided for @notifsRowRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifsRowRemindersTitle;
+
+  /// No description provided for @notifsRowRemindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything scheduled to notify you'**
+  String get notifsRowRemindersBody;
+
+  /// No description provided for @notifsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading reminders'**
+  String get notifsLoading;
+
+  /// No description provided for @notifsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders could not be loaded.'**
+  String get notifsLoadError;
+
+  /// No description provided for @notifsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders scheduled'**
+  String get notifsEmptyTitle;
+
+  /// No description provided for @notifsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reminder to a task and it shows up here.'**
+  String get notifsEmptyBody;
+
+  /// No description provided for @notifsSourceTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get notifsSourceTask;
+
+  /// No description provided for @notifsRepeatOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get notifsRepeatOnce;
+
+  /// No description provided for @notifsRepeatRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating task'**
+  String get notifsRepeatRepeating;
+
+  /// No description provided for @notifsRepeatSnoozed.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed'**
+  String get notifsRepeatSnoozed;
+
+  /// When a reminder fires: date such as Sun, Nov 1, 2026, then the time such as 09:30.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String notifsFireAt(DateTime date, String time);
+
+  /// No description provided for @notifsStatusScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get notifsStatusScheduled;
+
+  /// No description provided for @notifsStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not registered'**
+  String get notifsStatusFailed;
+
+  /// No description provided for @notifsErrPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are not allowed, so the system was not given this reminder.'**
+  String get notifsErrPermissionDenied;
+
+  /// No description provided for @notifsErrPastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'The time had already passed.'**
+  String get notifsErrPastTime;
+
+  /// No description provided for @notifsErrInvalidId.
+  ///
+  /// In en, this message translates to:
+  /// **'The system refused this reminder\'s id.'**
+  String get notifsErrInvalidId;
+
+  /// No description provided for @notifsErrIdCollision.
+  ///
+  /// In en, this message translates to:
+  /// **'Another reminder uses the same system id.'**
+  String get notifsErrIdCollision;
+
+  /// No description provided for @notifsErrPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'The system did not accept this reminder.'**
+  String get notifsErrPlatform;
+
+  /// No description provided for @notifsErrCancelFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The system could not cancel this reminder.'**
+  String get notifsErrCancelFailed;
+
+  /// No description provided for @notifsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get notifsRetry;
+
+  /// No description provided for @notifsChangeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Change time'**
+  String get notifsChangeTime;
+
+  /// No description provided for @notifsCancelReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reminder'**
+  String get notifsCancelReminder;
+
+  /// No description provided for @notifsCancelAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel all'**
+  String get notifsCancelAll;
+
+  /// No description provided for @notifsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test notification'**
+  String get notifsTest;
+
+  /// No description provided for @notifsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow test'**
+  String get notifsTestTitle;
+
+  /// No description provided for @notifsTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can read this, reminders reach you.'**
+  String get notifsTestBody;
+
+  /// No description provided for @notifsTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A test notification arrives in a few seconds.'**
+  String get notifsTestSent;
+
+  /// No description provided for @notifsTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The test notification could not be scheduled. See the problems above.'**
+  String get notifsTestFailed;
+
+  /// No description provided for @notifsCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this reminder?'**
+  String get notifsCancelTitle;
+
+  /// No description provided for @notifsCancelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} will not remind you at this time. The task stays.'**
+  String notifsCancelMessage(String title);
+
+  /// No description provided for @notifsCancelMessageRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this day\'s reminder is cancelled. Other days of {title} still remind you.'**
+  String notifsCancelMessageRepeating(String title);
+
+  /// No description provided for @notifsCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reminder'**
+  String get notifsCancelConfirm;
+
+  /// No description provided for @notifsKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get notifsKeep;
+
+  /// No description provided for @notifsCancelAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel all reminders?'**
+  String get notifsCancelAllTitle;
+
+  /// No description provided for @notifsCancelAllMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{This cancels the 1 reminder listed here.} other{This cancels the {count} reminders listed here.}} Your tasks stay.'**
+  String notifsCancelAllMessage(int count);
+
+  /// No description provided for @notifsCancelAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel all'**
+  String get notifsCancelAllConfirm;
+
+  /// No description provided for @notifsCancelledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder cancelled.'**
+  String get notifsCancelledToast;
+
+  /// No description provided for @notifsCancelledAllToast.
+  ///
+  /// In en, this message translates to:
+  /// **'All reminders cancelled.'**
+  String get notifsCancelledAllToast;
+
+  /// No description provided for @notifsPermDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off'**
+  String get notifsPermDeniedTitle;
+
+  /// No description provided for @notifsPermDeniedAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android is blocking TaskFlow\'s notifications, so reminders cannot appear. Allow them to get reminders again.'**
+  String get notifsPermDeniedAndroid;
+
+  /// No description provided for @notifsPermDeniedWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows notifications are turned off for TaskFlow, so reminders cannot appear. Turn them on in Windows settings.'**
+  String get notifsPermDeniedWindows;
+
+  /// No description provided for @notifsAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get notifsAllow;
+
+  /// No description provided for @notifsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system settings'**
+  String get notifsOpenSettings;
+
+  /// No description provided for @notifsRationaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow reminders to notify you?'**
+  String get notifsRationaleTitle;
+
+  /// No description provided for @notifsRationaleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow asks your system for permission so a reminder can appear when its time comes, even when the app is closed. Nothing leaves your device.'**
+  String get notifsRationaleBody;
+
+  /// No description provided for @notifsRationaleContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get notifsRationaleContinue;
+
+  /// No description provided for @notifsRationaleCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notifsRationaleCancel;
+
+  /// No description provided for @notifsExactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders may arrive a few minutes late'**
+  String get notifsExactTitle;
+
+  /// No description provided for @notifsExactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android has not allowed exact alarms for TaskFlow. Reminders still fire, but not on the exact minute.'**
+  String get notifsExactBody;
+
+  /// No description provided for @notifsExactAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow exact alarms'**
+  String get notifsExactAction;
+
+  /// No description provided for @notifsFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 reminder could not be set} other{{count} reminders could not be set}}'**
+  String notifsFailedTitle(int count);
+
+  /// No description provided for @notifsFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The system did not accept them. Each one below says why.'**
+  String get notifsFailedBody;
+
+  /// No description provided for @notifsBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones stop reminders to save battery'**
+  String get notifsBatteryTitle;
+
+  /// No description provided for @notifsBatteryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If reminders arrive late or not at all, exclude TaskFlow from battery optimisation.'**
+  String get notifsBatteryBody;
+
+  /// No description provided for @notifsBatteryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open battery settings'**
+  String get notifsBatteryAction;
+
+  /// No description provided for @notifsFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus assist can hold reminders back'**
+  String get notifsFocusTitle;
+
+  /// No description provided for @notifsFocusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'While Focus or Do Not Disturb is on, Windows may keep notifications out of sight. They wait in the notification centre.'**
+  String get notifsFocusBody;
+
+  /// No description provided for @notifsFocusAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open notification settings'**
+  String get notifsFocusAction;
+
+  /// No description provided for @notifsManualAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Android Settings, then Apps, TaskFlow, Notifications.'**
+  String get notifsManualAndroid;
+
+  /// No description provided for @notifsManualAndroidBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Android Settings, then Battery, and set TaskFlow to Unrestricted.'**
+  String get notifsManualAndroidBattery;
+
+  /// No description provided for @notifsManualWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Windows Settings, then System, Notifications, and turn on TaskFlow.'**
+  String get notifsManualWindows;
+
+  /// No description provided for @notifsPermissionHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission'**
+  String get notifsPermissionHeading;
+
+  /// No description provided for @notifsPermAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are allowed.'**
+  String get notifsPermAllowed;
+
+  /// No description provided for @notifsPermBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked.'**
+  String get notifsPermBlocked;
+
+  /// No description provided for @notifsTypesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What to notify about'**
+  String get notifsTypesHeading;
+
+  /// No description provided for @notifsTypeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reminders'**
+  String get notifsTypeTask;
+
+  /// No description provided for @notifsTypeHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit reminders'**
+  String get notifsTypeHabit;
+
+  /// No description provided for @notifsTypeStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak at risk'**
+  String get notifsTypeStreak;
+
+  /// No description provided for @notifsTypeTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled triggers'**
+  String get notifsTypeTrigger;
+
+  /// No description provided for @notifsTypeCelebration.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebration sounds'**
+  String get notifsTypeCelebration;
+
+  /// No description provided for @notifsArrivesHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives with Habits.'**
+  String get notifsArrivesHabits;
+
+  /// No description provided for @notifsArrivesAutomations.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives with Automations.'**
+  String get notifsArrivesAutomations;
+
+  /// No description provided for @notifsArrivesProgression.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives with Progression.'**
+  String get notifsArrivesProgression;
+
+  /// No description provided for @notifsQuietHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get notifsQuietHeading;
+
+  /// No description provided for @notifsQuietToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold reminders during quiet hours'**
+  String get notifsQuietToggle;
+
+  /// No description provided for @notifsQuietHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder that falls inside quiet hours arrives when they end.'**
+  String get notifsQuietHelp;
+
+  /// No description provided for @notifsQuietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours start'**
+  String get notifsQuietFrom;
+
+  /// No description provided for @notifsQuietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours end'**
+  String get notifsQuietTo;
+
+  /// No description provided for @notifsQuietSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and end must be different times.'**
+  String get notifsQuietSame;
+
+  /// No description provided for @notifsDefaultHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Default reminder'**
+  String get notifsDefaultHeading;
+
+  /// No description provided for @notifsDefaultHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used when you add a reminder to a task that has a due date.'**
+  String get notifsDefaultHelp;
+
+  /// No description provided for @notifsDefaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default reminder time'**
+  String get notifsDefaultLabel;
+
+  /// No description provided for @notifsDefaultAtDue.
+  ///
+  /// In en, this message translates to:
+  /// **'At due time'**
+  String get notifsDefaultAtDue;
+
+  /// No description provided for @notifsSeeReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'See scheduled reminders'**
+  String get notifsSeeReminders;
+
+  /// No description provided for @notifsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change reminder time'**
+  String get notifsEditTitle;
+
+  /// No description provided for @notifsEditSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get notifsEditSave;
+
+  /// No description provided for @notifsEditCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get notifsEditCancel;
+
+  /// No description provided for @notifsEditRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reminder'**
+  String get notifsEditRemove;
+
+  /// No description provided for @notifsEditIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date and a time.'**
+  String get notifsEditIncomplete;
+
+  /// No description provided for @notifsEditSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time changed.'**
+  String get notifsEditSavedToast;
+
+  /// No description provided for @notifsEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get notifsEmptyAction;
 }
 
 class _AppLocalizationsDelegate

@@ -45,6 +45,24 @@ class SettingsScreen extends ConsumerWidget {
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: TfSpacing.s6),
+        Text(l10n.notifsSectionTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: TfSpacing.s2),
+        _NavRow(
+          title: l10n.notifsRowSettingsTitle,
+          body: l10n.notifsRowSettingsBody,
+          onTap: () => context.go(
+            '${destinationPath(TfDestination.settings)}/'
+            '$notificationSettingsPath',
+          ),
+        ),
+        _NavRow(
+          title: l10n.notifsRowRemindersTitle,
+          body: l10n.notifsRowRemindersBody,
+          onTap: () => context.go(
+            '${destinationPath(TfDestination.settings)}/$remindersPath',
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s6),
         Text(l10n.settingsDataTitle, style: theme.textTheme.titleMedium),
         const SizedBox(height: TfSpacing.s2),
         _NavRow(
