@@ -76,6 +76,15 @@ final class RecurrenceRuleGone extends StateError {
   final String ruleId;
 }
 
+/// Thrown by `RecurrenceOverrideRepository.apply` when the rule is paused: a
+/// paused rule shows no occurrences, so there is nothing to change.
+final class RecurrenceRulePaused extends StateError {
+  RecurrenceRulePaused(this.ruleId)
+      : super('Recurrence rule $ruleId is paused.');
+
+  final String ruleId;
+}
+
 /// Thrown by `undo` when the override is no longer as the action left it, so
 /// reversing the action could clobber a newer edit.
 final class OverrideChangedSince extends StateError {
@@ -241,12 +250,14 @@ final class RecurrenceOverrideRepository {
           ..where((r) => r.id.equals(ruleId) & r.deletedAt.isNull()))
         .getSingleOrNull();
     if (rule == null) throw RecurrenceRuleGone(ruleId);
+    if (rule.pausedAt != null) throw RecurrenceRulePaused(ruleId);
   }
 
   /// [modify] that reports what it did: the state before (read inside the
   /// transaction), the state after and the `hlc` left on the row, which is
   /// what [undo] checks. An edit that changes nothing writes nothing
-  /// (`changed` false). Throws [RecurrenceRuleGone] when the rule was deleted.
+  /// (`changed` false). Throws [RecurrenceRuleGone] when the rule was deleted
+  /// and [RecurrenceRulePaused] when it is paused.
   Future<OverrideChange> apply(
     String ruleId,
     LocalDate occurrenceDate,

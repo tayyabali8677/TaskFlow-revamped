@@ -28,6 +28,32 @@ final class RuleAlreadyExists extends StateError {
   final String taskId;
 }
 
+/// What deleting a rule did, and what undoing it needs. Returned by
+/// [RecurrenceRuleRepository.delete] and taken by its `restore`.
+final class RuleRemoval {
+  const RuleRemoval({
+    required this.ruleId,
+    required this.taskId,
+    required this.counts,
+    required this.hostCleared,
+  });
+
+  final String ruleId;
+
+  /// The task that hosted the rule.
+  final String taskId;
+
+  /// The rule and its overrides that were tombstoned (with `deleteHlc`).
+  final SubtreeCounts counts;
+
+  /// Whether the host was a hidden template and was made a normal task again.
+  /// An undo hides it again only in that case.
+  final bool hostCleared;
+
+  /// The stamp the delete left on the rule (what `restore` is pinned to).
+  String? get deleteHlc => counts.deleteHlc;
+}
+
 /// A rule with its template host task and its live overrides: everything the
 /// lists need to project occurrences, read in one go.
 final class RecurrenceSeries {
@@ -287,9 +313,78 @@ final class RecurrenceRuleRepository {
     });
   }
 
-  /// Soft-deletes the rule and, per the dependency graph, its overrides.
-  Future<SubtreeCounts> delete(String id) =>
-      _tombstones.softDelete('recurrence_rules', id);
+  /// What [delete] of rule [id] would remove (the rule and its live overrides).
+  Future<SubtreeCounts> deleteCounts(String id) =>
+      _tombstones.subtreeCounts('recurrence_rules', id);
+
+  /// Soft-deletes the rule and, per the dependency graph, its overrides. The
+  /// host task, if it was a hidden template, becomes a normal task again in the
+  /// same transaction (a stamped write), so it is never left hidden with its
+  /// notes, subtasks and tags orphaned. This is the "stop repeating, keep the
+  /// task" operation; deleting the task itself is `TaskRepository.delete`.
+  ///
+  /// Pausing is different: [pause] leaves the host untouched.
+  Future<RuleRemoval> delete(String id) {
+    return _db.transaction(() async {
+      final row = await _requireLive(id);
+      final counts = await _tombstones.softDelete('recurrence_rules', id);
+      final cleared = await _clearTemplate(row.taskId);
+      return RuleRemoval(
+        ruleId: id,
+        taskId: row.taskId,
+        counts: counts,
+        hostCleared: cleared,
+      );
+    });
+  }
+
+  /// Undoes [delete]: revives the rule and the overrides that went with it
+  /// (only while the rule still carries the delete's stamp), and hides the host
+  /// again if the delete had un-hidden it. One transaction. Throws
+  /// [RestoreRefused] when the rule changed since or the task has a new rule,
+  /// and [RestoreBlocked] when the task is deleted.
+  Future<SubtreeCounts> restore(RuleRemoval removal) {
+    final hlc = removal.deleteHlc;
+    if (hlc == null) throw RestoreRefused('recurrence_rules', removal.ruleId);
+    return _tombstones.restore(
+      'recurrence_rules',
+      removal.ruleId,
+      expectedHlc: hlc,
+      inTransaction: () async {
+        final live = await (_db.select(_db.recurrenceRules)
+              ..where(
+                (r) => r.taskId.equals(removal.taskId) & r.deletedAt.isNull(),
+              ))
+            .get();
+        if (live.length > 1) {
+          throw RestoreRefused('recurrence_rules', removal.ruleId);
+        }
+        if (removal.hostCleared) await _flagTemplate(removal.taskId);
+      },
+    );
+  }
+
+  /// Clears `is_template` on a live host with a stamped write. Returns whether
+  /// anything changed.
+  Future<bool> _clearTemplate(String taskId) async {
+    final stamp = _sync.stamp();
+    final n = await (_db.update(_db.tasks)
+          ..where(
+            (t) =>
+                t.id.equals(taskId) &
+                t.deletedAt.isNull() &
+                t.isTemplate.equals(true),
+          ))
+        .write(
+      TasksCompanion(
+        hlc: Value(stamp.hlcSql),
+        updatedAt: Value(stamp.updatedAt),
+        lastDeviceId: Value(stamp.deviceSql),
+        isTemplate: const Value(false),
+      ),
+    );
+    return n > 0;
+  }
 
   Future<void> _setPausedAt(String id, int? pausedAt) async {
     final stamp = _sync.stamp();
