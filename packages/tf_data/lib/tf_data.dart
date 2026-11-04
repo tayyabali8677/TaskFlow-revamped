@@ -76,11 +76,14 @@ export 'src/repository/task_save_coordinator.dart';
 
 // Finance (schema v8, P6).
 export 'src/repository/finance/account_repository.dart';
+export 'src/repository/finance/budget_repository.dart';
+export 'src/repository/finance/debt_repository.dart';
 export 'src/repository/finance/finance_category_repository.dart';
 export 'src/repository/finance/finance_ids.dart';
 export 'src/repository/finance/ledger_read_model.dart';
 export 'src/repository/finance/ledger_rows.dart'
     show deadRows, effectiveSuperseders;
 export 'src/repository/finance/ledger_rule.dart';
+export 'src/repository/finance/savings_repository.dart';
 export 'src/repository/finance/transaction_repository.dart';
 export 'src/repository/finance/transfer_repository.dart';
