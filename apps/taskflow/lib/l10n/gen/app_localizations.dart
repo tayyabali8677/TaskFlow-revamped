@@ -15337,6 +15337,606 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weekly review done'**
   String get ritualTodayWeeklyDone;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesTitle;
+
+  /// No description provided for @notesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New note'**
+  String get notesNew;
+
+  /// No description provided for @notesReadingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading list'**
+  String get notesReadingLink;
+
+  /// No description provided for @notesCountTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note} other{{count} notes}}'**
+  String notesCountTotal(int count);
+
+  /// No description provided for @notesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get notesRetry;
+
+  /// No description provided for @notesUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled note'**
+  String get notesUntitled;
+
+  /// No description provided for @notesNoExcerpt.
+  ///
+  /// In en, this message translates to:
+  /// **'No text yet'**
+  String get notesNoExcerpt;
+
+  /// No description provided for @notesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes'**
+  String get notesSearchHint;
+
+  /// No description provided for @notesSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes by title and text'**
+  String get notesSearchLabel;
+
+  /// No description provided for @notesSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get notesSearchClear;
+
+  /// No description provided for @notesTagFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by tag'**
+  String get notesTagFilterLabel;
+
+  /// No description provided for @notesTagAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All tags'**
+  String get notesTagAll;
+
+  /// No description provided for @notesSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort notes'**
+  String get notesSortLabel;
+
+  /// No description provided for @notesSortUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last edited'**
+  String get notesSortUpdated;
+
+  /// No description provided for @notesSortCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Date created'**
+  String get notesSortCreated;
+
+  /// No description provided for @notesSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get notesSortTitle;
+
+  /// No description provided for @notesLayoutGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as cards'**
+  String get notesLayoutGrid;
+
+  /// No description provided for @notesLayoutList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as a list'**
+  String get notesLayoutList;
+
+  /// No description provided for @notesPlaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All notes'**
+  String get notesPlaceAll;
+
+  /// No description provided for @notesPlacePinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get notesPlacePinned;
+
+  /// No description provided for @notesPlaceUnfiled.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder'**
+  String get notesPlaceUnfiled;
+
+  /// No description provided for @notesFoldersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Folders'**
+  String get notesFoldersTitle;
+
+  /// No description provided for @notesFoldersResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the folders panel'**
+  String get notesFoldersResize;
+
+  /// No description provided for @notesFoldersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No folders yet. Notes live at the top level until you make one.'**
+  String get notesFoldersEmpty;
+
+  /// No description provided for @notesFoldersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The folders could not be loaded.'**
+  String get notesFoldersLoadError;
+
+  /// No description provided for @notesFolderNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder'**
+  String get notesFolderNew;
+
+  /// No description provided for @notesFolderNewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'New subfolder'**
+  String get notesFolderNewSub;
+
+  /// No description provided for @notesFolderRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename or recolour'**
+  String get notesFolderRename;
+
+  /// No description provided for @notesFolderMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move folder'**
+  String get notesFolderMove;
+
+  /// No description provided for @notesFolderMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get notesFolderMoveUp;
+
+  /// No description provided for @notesFolderMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get notesFolderMoveDown;
+
+  /// No description provided for @notesFolderDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete folder'**
+  String get notesFolderDelete;
+
+  /// No description provided for @notesFolderTopLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top level'**
+  String get notesFolderTopLevel;
+
+  /// No description provided for @notesFolderCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse all folders'**
+  String get notesFolderCollapseAll;
+
+  /// No description provided for @notesFolderExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand all folders'**
+  String get notesFolderExpandAll;
+
+  /// No description provided for @notesFolderExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand {name}'**
+  String notesFolderExpand(String name);
+
+  /// No description provided for @notesFolderCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse {name}'**
+  String notesFolderCollapse(String name);
+
+  /// No description provided for @notesFolderMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for folder {name}'**
+  String notesFolderMenuLabel(String name);
+
+  /// No description provided for @notesFolderCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note} other{{count} notes}}'**
+  String notesFolderCount(int count);
+
+  /// No description provided for @notesFolderCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder cannot go inside itself or one of its own subfolders.'**
+  String get notesFolderCycle;
+
+  /// No description provided for @notesFolderFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder'**
+  String get notesFolderFormTitleNew;
+
+  /// No description provided for @notesFolderFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit folder'**
+  String get notesFolderFormTitleEdit;
+
+  /// No description provided for @notesFolderFormInside.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside {name}'**
+  String notesFolderFormInside(String name);
+
+  /// No description provided for @notesFolderNameField.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name'**
+  String get notesFolderNameField;
+
+  /// No description provided for @notesFolderNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the folder a name.'**
+  String get notesFolderNameRequired;
+
+  /// No description provided for @notesFolderNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the name to {max} characters or fewer.'**
+  String notesFolderNameTooLong(int max);
+
+  /// No description provided for @notesFolderColourField.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get notesFolderColourField;
+
+  /// No description provided for @notesFolderCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create folder'**
+  String get notesFolderCreate;
+
+  /// No description provided for @notesFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get notesFormCancel;
+
+  /// No description provided for @notesFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get notesFormSave;
+
+  /// No description provided for @notesFolderDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the folder {name}?'**
+  String notesFolderDeleteTitle(String name);
+
+  /// No description provided for @notesFolderDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the folder is deleted. Its notes move to the top level and its subfolders move up one level. No note is deleted.'**
+  String get notesFolderDeleteBody;
+
+  /// No description provided for @notesFolderDeleteNotesMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes moved to the top level'**
+  String get notesFolderDeleteNotesMoved;
+
+  /// No description provided for @notesFolderDeleteFoldersMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Subfolders moved up one level'**
+  String get notesFolderDeleteFoldersMoved;
+
+  /// No description provided for @notesFolderDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete folder'**
+  String get notesFolderDeleteConfirm;
+
+  /// No description provided for @notesFolderDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep folder'**
+  String get notesFolderDeleteKeep;
+
+  /// No description provided for @notesFolderDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder {name} deleted. Its notes are at the top level.'**
+  String notesFolderDeletedToast(String name);
+
+  /// No description provided for @notesPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search folders'**
+  String get notesPickerSearch;
+
+  /// No description provided for @notesPickerSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search folders by name'**
+  String get notesPickerSearchLabel;
+
+  /// No description provided for @notesPickerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder has that name.'**
+  String get notesPickerNoResults;
+
+  /// No description provided for @notesPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no folders yet.'**
+  String get notesPickerEmpty;
+
+  /// No description provided for @notesPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get notesPickerDone;
+
+  /// No description provided for @notesRowEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited {date}'**
+  String notesRowEdited(DateTime date);
+
+  /// No description provided for @notesRowWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 word} other{{count} words}}'**
+  String notesRowWords(int count);
+
+  /// No description provided for @notesRowLinkedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 linked task} other{{count} linked tasks}}'**
+  String notesRowLinkedTasks(int count);
+
+  /// No description provided for @notesRowMoreTags.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String notesRowMoreTags(int count);
+
+  /// No description provided for @notesPinnedMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get notesPinnedMark;
+
+  /// No description provided for @notesMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String notesMenuLabel(String name);
+
+  /// No description provided for @notesActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notesActionOpen;
+
+  /// No description provided for @notesActionPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get notesActionPin;
+
+  /// No description provided for @notesActionUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get notesActionUnpin;
+
+  /// No description provided for @notesActionDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get notesActionDuplicate;
+
+  /// No description provided for @notesActionMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to folder'**
+  String get notesActionMove;
+
+  /// No description provided for @notesActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get notesActionDelete;
+
+  /// No description provided for @notesDuplicateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} (copy)'**
+  String notesDuplicateTitle(String title);
+
+  /// No description provided for @notesMovedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {folder}.'**
+  String notesMovedToast(String folder);
+
+  /// No description provided for @notesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String notesDeleteTitle(String title);
+
+  /// No description provided for @notesDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The note leaves your notes together with its saved versions, tags and task links. You can undo this right afterwards.'**
+  String get notesDeleteBody;
+
+  /// No description provided for @notesDeleteVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved versions'**
+  String get notesDeleteVersions;
+
+  /// No description provided for @notesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get notesDeleteConfirm;
+
+  /// No description provided for @notesDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep note'**
+  String get notesDeleteKeep;
+
+  /// No description provided for @notesDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Note deleted.'**
+  String get notesDeletedToast;
+
+  /// No description provided for @notesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes yet'**
+  String get notesEmptyTitle;
+
+  /// No description provided for @notesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes hold longer writing: meeting notes, plans, things worth remembering. Each note keeps its own saved history.'**
+  String get notesEmptyBody;
+
+  /// No description provided for @notesEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your first note'**
+  String get notesEmptyAction;
+
+  /// No description provided for @notesEmptyPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get notesEmptyPlaceTitle;
+
+  /// No description provided for @notesEmptyPlaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have notes, but none in this place. Move a note here from its menu, or start a new one.'**
+  String get notesEmptyPlaceBody;
+
+  /// No description provided for @notesEmptyPlaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New note here'**
+  String get notesEmptyPlaceAction;
+
+  /// No description provided for @notesEmptyPinnedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pinned notes'**
+  String get notesEmptyPinnedTitle;
+
+  /// No description provided for @notesEmptyPinnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin a note from its menu to keep it at the top of the list.'**
+  String get notesEmptyPinnedBody;
+
+  /// No description provided for @notesNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes match'**
+  String get notesNoResultsTitle;
+
+  /// No description provided for @notesNoResultsQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches {query} here.'**
+  String notesNoResultsQuery(String query);
+
+  /// No description provided for @notesNoResultsTag.
+  ///
+  /// In en, this message translates to:
+  /// **'No note here has that tag.'**
+  String get notesNoResultsTag;
+
+  /// No description provided for @notesNoResultsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note is hidden by the filters} other{{count} notes are hidden by the filters}}'**
+  String notesNoResultsTotal(int count);
+
+  /// No description provided for @notesClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search and tag'**
+  String get notesClearFilters;
+
+  /// No description provided for @notesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes could not be loaded'**
+  String get notesLoadErrorTitle;
+
+  /// No description provided for @notesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading your notes. Nothing was lost.'**
+  String get notesLoadError;
+
+  /// No description provided for @notesPaneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a note to read it here.'**
+  String get notesPaneEmpty;
+
+  /// No description provided for @notesPaneGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This note no longer exists.'**
+  String get notesPaneGone;
+
+  /// No description provided for @notesPreviewOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open note'**
+  String get notesPreviewOpen;
 }
 
 class _AppLocalizationsDelegate
