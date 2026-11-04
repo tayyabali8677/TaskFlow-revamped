@@ -1,1 +1,3 @@
 docs/handoff/*.md merge=union
+packages/*/test/golden/** text eol=lf
+docs/runbooks/*.md text eol=lf

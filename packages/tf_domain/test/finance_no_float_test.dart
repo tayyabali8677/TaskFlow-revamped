@@ -79,7 +79,8 @@ List<File> financeFiles() {
 
 void main() {
   test('the scan itself sees the finance files', () {
-    final names = financeFiles().map((f) => f.path).toList();
+    final names =
+        financeFiles().map((f) => f.path.replaceAll('\\', '/')).toList();
     expect(names, contains('lib/src/value_objects/money.dart'));
     expect(names, contains('lib/src/finance/ledger.dart'));
     expect(names.length, greaterThanOrEqualTo(7));

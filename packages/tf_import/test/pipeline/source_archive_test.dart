@@ -43,7 +43,7 @@ void main() {
       await archive.save(bytes, sha(bytes));
       final again = await archive.save(bytes, sha(bytes));
       expect(again.originalBytes, bytes.length);
-      expect(dir.listSync().map((e) => e.path.split('/').last).toList(),
+      expect(dir.listSync().map((e) => e.uri.pathSegments.last).toList(),
           ['${sha(bytes)}.taskflow.gz']);
     });
 

@@ -308,10 +308,19 @@ void main() {
     test('an oversized body is refused with 413', () async {
       final (server, _) = await startServer(maxBodyBytes: 1000);
       final enc = const SegmentCodec().encode(_seg(devA, 1));
-      final r = await raw(
-          server, 'PUT', '/v1/segment/$devA/1/${enc.ref.sha256}',
-          body: Uint8List(5000));
-      expect(r.status, 413);
+      // On Windows the server may reset the connection before the client has
+      // read the 413 (it refuses without draining the body); a reset is also
+      // a refusal.
+      try {
+        final r = await raw(
+            server, 'PUT', '/v1/segment/$devA/1/${enc.ref.sha256}',
+            body: Uint8List(5000));
+        expect(r.status, 413);
+      } on HttpException {
+        // refused by closing the connection
+      } on SocketException {
+        // same
+      }
     });
 
     test('unknown routes and malformed parameters are 404 / 400', () async {
