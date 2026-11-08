@@ -85,13 +85,13 @@ void main() {
     test('a two character accented or Cyrillic term ignores case', () async {
       await notes.create(title: 'École', body: doc('texte'));
       await notes.create(title: 'Привет', body: doc('мир'));
-      expect([for (final h in await search.search('é')) h.note.title],
-          ['École'],
+      expect(
+          [for (final h in await search.search('é')) h.note.title], ['École'],
           reason: 'one character term, upper case in the title');
       expect([for (final h in await search.search('пр')) h.note.title],
           ['Привет']);
-      expect([for (final h in await scan.search('пр')) h.note.title],
-          ['Привет']);
+      expect(
+          [for (final h in await scan.search('пр')) h.note.title], ['Привет']);
     });
 
     test('Urdu, Arabic, CJK and emoji are found with sound highlights',
@@ -101,7 +101,8 @@ void main() {
       await notes.create(
           title: 'عربي', body: doc('هذا اختبار للبحث في النص العربي'));
       await notes.create(title: 'cjk', body: doc('今日は晴れです。買い物に行きます'));
-      await notes.create(title: 'emoji', body: doc('plan 😀🎉 party time 🎉 end'));
+      await notes.create(
+          title: 'emoji', body: doc('plan 😀🎉 party time 🎉 end'));
       for (final (q, expected) in [
         ('نوٹ', 'اردو'),
         ('اختبار', 'عربي'),
@@ -111,8 +112,7 @@ void main() {
       ]) {
         for (final repo in [search, scan]) {
           final hits = await repo.search(q);
-          expect(hits.map((h) => h.note.title), contains(expected),
-              reason: q);
+          expect(hits.map((h) => h.note.title), contains(expected), reason: q);
           final h = hits.firstWhere((h) => h.note.title == expected);
           for (final (s, e) in h.highlights) {
             expect(s >= 0 && e <= h.snippet.length && s < e, isTrue);

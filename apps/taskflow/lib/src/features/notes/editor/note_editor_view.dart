@@ -120,8 +120,9 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
     super.didUpdateWidget(old);
     if (old.noteId != widget.noteId) {
       // The host swapped notes under this state: write what is typed for the
-      // old one first, then open the new one.
-      _flushNow();
+      // old one first (once more even after a failure: nobody is left to
+      // ask), then open the new one.
+      _flushNow(lastChance: true);
       _detach();
       _phase = _Phase.loading;
       _load();
@@ -133,7 +134,7 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
     _disposed = true;
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
-    _flushNow();
+    _flushNow(lastChance: true);
     _detach();
     _titleFocus
       ..removeListener(_onFocusChange)
@@ -268,11 +269,14 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
   }
 
   /// Starts a save of whatever is unsaved; errors are the machine's to show.
-  void _flushNow() {
+  /// After a failed save nothing is retried by itself (the person decides),
+  /// except when the editor is about to go away with the text still in it:
+  /// [lastChance] tries once more, because there is nobody left to ask.
+  void _flushNow({bool lastChance = false}) {
     if (_leaving) return;
     final machine = _machine;
     if (machine == null || !machine.hasUnsavedChanges) return;
-    if (machine.status == NoteSaveStatus.failed) return;
+    if (machine.status == NoteSaveStatus.failed && !lastChance) return;
     unawaited(machine.flush().catchError((Object _) => false));
   }
 
@@ -472,6 +476,9 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
             label: l10n.notesActionDelete,
             destructive: true,
             onSelected: () async {
+              // What was typed a moment ago is part of the note Undo brings
+              // back, so it is written before the note is deleted.
+              await _machine?.flush();
               final fresh = await _store.load(widget.noteId) ?? note;
               if (await actions.deleteNote(fresh)) {
                 _discard();

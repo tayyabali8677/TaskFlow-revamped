@@ -8,7 +8,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart' as q;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/di/notes_providers.dart';
@@ -100,10 +99,8 @@ void main() {
       // Another device's edit is applied by the sync store: the row changes,
       // no version is written, the clock moves on.
       await h.write(() async {
-        final stamp = h.container
-            .read(syncContextProvider)
-            .requireValue
-            .stamp();
+        final stamp =
+            h.container.read(syncContextProvider).requireValue.stamp();
         await h.db.withCaptureSuspended(
           () => h.db.customStatement(
             'UPDATE notes SET body = ?, hlc = ?, updated_at = ?, '
@@ -133,6 +130,97 @@ void main() {
         contains('written on the phone'),
         reason: 'the other device\'s text must stay restorable',
       );
+      await _unmount(tester);
+    });
+  });
+
+  group('text left in the editor after a failed save', () {
+    testWidgets(
+        'the editor closing makes one more attempt instead of '
+        'dropping it', (tester) async {
+      PlainTestEditorController? made;
+      FlakyStore? flaky;
+      final id = ValueNotifier<String?>(null);
+      final h = await pumpApp(
+        tester,
+        home: _Host(id),
+        overrides: [
+          noteEditorStoreProvider.overrideWith(
+            (ref) => flaky = FlakyStore(
+              RepositoryNoteEditorStore(ref.watch(noteRepositoryProvider)),
+            ),
+          ),
+          noteEditorControllerFactoryProvider.overrideWithValue(
+            () => made = PlainTestEditorController(),
+          ),
+        ],
+        seed: (s) async {
+          await s.container
+              .read(noteRepositoryProvider)
+              .create(title: 'Plan', body: deltaFromPlainText('start'));
+        },
+      );
+      final noteId = (await h.write(() => _notes(h).list())).single.id;
+      id.value = noteId;
+      await h.settle();
+      await tester.pump();
+
+      flaky!.failOn.add(1); // a busy database, once
+      made!.type('start and what I typed');
+      await tester.pump(noteAutosaveDelay + const Duration(milliseconds: 100));
+      await h.settle();
+      expect(find.byKey(const ValueKey('editor-save-failed')), findsOneWidget);
+
+      // The person clicks another note: this editor goes away.
+      id.value = null;
+      await tester.pump();
+      await h.settle();
+
+      final stored = (await h.write(() => _notes(h).find(noteId)))!;
+      expect(
+          NoteDocument.parse(stored.body).plainText, 'start and what I typed');
+      await _unmount(tester);
+    });
+  });
+
+  group('deleting from the editor', () {
+    testWidgets('text typed a moment ago comes back with Undo', (tester) async {
+      PlainTestEditorController? made;
+      final id = ValueNotifier<String?>(null);
+      final h = await pumpApp(
+        tester,
+        home: _Host(id),
+        overrides: [
+          noteEditorControllerFactoryProvider.overrideWithValue(
+            () => made = PlainTestEditorController(),
+          ),
+        ],
+        seed: (s) async {
+          await s.container
+              .read(noteRepositoryProvider)
+              .create(title: 'Plan', body: deltaFromPlainText('start'));
+        },
+      );
+      final noteId = (await h.write(() => _notes(h).list())).single.id;
+      id.value = noteId;
+      await h.settle();
+      await tester.pump();
+
+      made!.type('start and a paragraph I just wrote');
+      await tester.pump(const Duration(milliseconds: 10));
+      await tester.tap(find.bySemanticsLabel('Note actions').first);
+      await tester.pump(const Duration(milliseconds: 10));
+      await tester.tap(find.text('Delete'));
+      await h.settle();
+      await tester.tap(find.text('Delete note'));
+      await h.settle();
+      expect(await h.write(() => _notes(h).find(noteId)), isNull);
+      await tester.tap(find.text('Undo'));
+      await h.settle();
+
+      final back = (await h.write(() => _notes(h).find(noteId)))!;
+      expect(NoteDocument.parse(back.body).plainText,
+          'start and a paragraph I just wrote');
       await _unmount(tester);
     });
   });

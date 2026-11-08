@@ -116,6 +116,14 @@ final class NoteRepository {
     }
   }
 
+  /// One live note, re-emitted when it changes; null once it is deleted.
+  /// Reads that single row, not the whole table: every link card and the
+  /// editor itself watch a note, and a save must not make each of them read
+  /// every body in the library.
+  Stream<NoteRow?> watchOne(String id) => (_db.select(_db.notes)
+        ..where((n) => n.id.equals(id) & n.deletedAt.isNull()))
+      .watchSingleOrNull();
+
   Future<Selectable<NoteRow>> _listQuery(
     NoteFilter filter,
     NoteSort sort,

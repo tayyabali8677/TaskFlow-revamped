@@ -365,7 +365,8 @@ void main() {
       await _type(tester, o, 'one');
       await _afterDebounce(tester, o);
       var rows = await o.h.write(() => versions.list(o.id));
-      expect(rows.map((r) => r.reason), ['autosave']);
+      // The text the note had before the first edit, then the edit.
+      expect(rows.map((r) => r.reason), ['autosave', 'autosave']);
       // Still inside the five minutes and far below 400 changed characters:
       // the next autosave would not make a version, a manual save does.
       await _type(tester, o, 'one two');
@@ -389,7 +390,7 @@ void main() {
       await _afterDebounce(tester, o);
       await _type(tester, o, 'one two');
       await _afterDebounce(tester, o);
-      expect(await o.h.write(() => versions.list(o.id)), hasLength(1));
+      expect(await o.h.write(() => versions.list(o.id)), hasLength(2));
       await _unmount(tester);
     });
   });
@@ -627,8 +628,10 @@ class _GatedStore implements NoteEditorStore {
     required String title,
     required String body,
     VersionReason reason = VersionReason.autosave,
+    String? baseBody,
   }) =>
-      inner.save(id, title: title, body: body, reason: reason);
+      inner.save(id,
+          title: title, body: body, reason: reason, baseBody: baseBody);
 }
 
 class _ThrowingStore implements NoteEditorStore {
@@ -648,6 +651,8 @@ class _ThrowingStore implements NoteEditorStore {
     required String title,
     required String body,
     VersionReason reason = VersionReason.autosave,
+    String? baseBody,
   }) =>
-      inner.save(id, title: title, body: body, reason: reason);
+      inner.save(id,
+          title: title, body: body, reason: reason, baseBody: baseBody);
 }

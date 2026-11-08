@@ -174,7 +174,7 @@ List<NoteBlock> _parseOps(List<Object?> ops) {
 
   for (final op in ops) {
     if (op is! Map<String, Object?> || !op.containsKey('insert')) {
-      throw FormatException('not a Delta op: $op');
+      throw FormatException('not a Delta op (${op.runtimeType})');
     }
     final insert = op['insert'];
     final rawAttrs = op['attributes'];
@@ -203,7 +203,7 @@ List<NoteBlock> _parseOps(List<Object?> ops) {
       }
       // Any other embed contributes no text.
     } else {
-      throw FormatException('unsupported insert: $insert');
+      throw FormatException('unsupported insert (${insert.runtimeType})');
     }
   }
 

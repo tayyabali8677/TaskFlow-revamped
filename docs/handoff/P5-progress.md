@@ -100,3 +100,10 @@ Autosave 800 ms after the last key; also on pause, on losing focus, on route pop
 - Creating a template from existing tasks or a project is in the repository (`createFromTasks`, `createFromProject`) but has no button yet.
 - The whiteboard and the knowledge graph are P7.
 - Everything on devices: see `OWNER-CHECKLIST.md`, section P.
+
+## Audit fixes (adversarial pass on P5)
+
+- `NoteRepository.saveBody` keeps the replaced text: a note with no history gets its current text as a first version before an edit overwrites it, and a save built on a stored body that has since changed (`baseBody`, passed by the editor) keeps the other text as a `conflict_loser` version. The sync clock cannot see this case (the local write follows the synced one), so no `sync_conflict` row exists for it.
+- Search: at most 16 terms of 256 characters, control characters read as spaces (a NUL threw), short terms and the `[[` title picker fold case in Dart or by case variants (SQLite `lower()`/`LIKE` know only ASCII).
+- Editor: unknown embeds draw a placeholder instead of throwing, a Delta without a final newline or `[]` opens as text, links open only through `UrlCheck` rules, a note switch during a load ends on the last note, closing with a failed save tries once more, Delete from the menu writes pending text first, `noteProvider` reads one row.
+- Tests: `packages/tf_data/test/audit_p5_*_test.dart`, `apps/taskflow/test/audit_p5/`.
