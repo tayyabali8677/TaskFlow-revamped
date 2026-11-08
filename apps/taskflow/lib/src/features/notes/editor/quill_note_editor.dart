@@ -18,7 +18,7 @@ import 'note_editor_controller.dart';
 const String _dividerType = 'divider';
 
 class QuillNoteEditorController extends NoteEditorController {
-  QuillNoteEditorController({String? deltaJson})
+  QuillNoteEditorController({String? deltaJson, this.onOpenLink})
       : _quill = q.QuillController(
           document: _documentOf(deltaJson),
           selection: const TextSelection.collapsed(offset: 0),
@@ -27,6 +27,11 @@ class QuillNoteEditorController extends NoteEditorController {
     _watch();
     _quill.addListener(notifyListeners);
   }
+
+  /// Called with the address of a link the person opened in the text. The
+  /// host decides what may be opened (see `openableNoteLink`); without it a
+  /// link does nothing.
+  final void Function(String url)? onOpenLink;
 
   final q.QuillController _quill;
   final FocusNode _focus;
@@ -38,8 +43,17 @@ class QuillNoteEditorController extends NoteEditorController {
     if (deltaJson == null || deltaJson.trim().isEmpty) return q.Document();
     try {
       final decoded = jsonDecode(deltaJson);
-      if (decoded is List && decoded.isNotEmpty) {
-        return q.Document.fromJson(decoded);
+      if (decoded is List) {
+        // A Delta is valid for the reader without its final newline (or as an
+        // empty list); the editor's document model needs one.
+        if (decoded.isEmpty) return q.Document();
+        final last = decoded.last;
+        final lastText = last is Map ? last['insert'] : null;
+        final ops = List<Object?>.of(decoded);
+        if (lastText is! String || !lastText.endsWith('\n')) {
+          ops.add(<String, Object?>{'insert': '\n'});
+        }
+        return q.Document.fromJson(ops);
       }
     } catch (_) {
       // A body that is not Delta is shown as text, never dropped.
@@ -206,6 +220,10 @@ class QuillNoteEditorController extends NoteEditorController {
             placeholder: placeholder,
             autoFocus: autofocus,
             padding: const EdgeInsets.symmetric(vertical: 8),
+            onLaunchUrl: (url) => onOpenLink?.call(url),
+            // Content this build cannot draw (an image from a newer version,
+            // say) stays in the document and in what is saved.
+            unknownEmbedBuilder: _UnknownEmbed(),
             embedBuilders: [
               _DividerEmbed(),
               _CardEmbed(NoteCardKind.note, cardBuilder),
@@ -227,6 +245,18 @@ class QuillNoteEditorController extends NoteEditorController {
     _focus.dispose();
     super.dispose();
   }
+}
+
+class _UnknownEmbed extends q.EmbedBuilder {
+  @override
+  String get key => 'unknown';
+
+  @override
+  Widget build(BuildContext context, q.EmbedContext embedContext) =>
+      const Padding(
+        padding: EdgeInsets.symmetric(vertical: 4),
+        child: Icon(Icons.extension_off_outlined, size: 18),
+      );
 }
 
 class _DividerEmbed extends q.EmbedBuilder {

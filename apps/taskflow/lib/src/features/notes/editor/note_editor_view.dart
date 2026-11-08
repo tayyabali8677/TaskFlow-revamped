@@ -103,6 +103,9 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
   bool _disposed = false;
   bool _loadingNow = false;
 
+  /// The host asked for another note while one was still loading.
+  bool _loadAgain = false;
+
   @override
   void initState() {
     super.initState();
@@ -153,26 +156,39 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
   // ── loading ─────────────────────────────────────────────────────────────
 
   Future<void> _load() async {
-    if (_loadingNow) return;
+    if (_loadingNow) {
+      // A read is under way for the note shown before; when it returns it is
+      // read again for the one asked for now, never applied to this widget.
+      _loadAgain = true;
+      return;
+    }
     _loadingNow = true;
-    _id = widget.noteId;
-    setState(() => _phase = _Phase.loading);
-    final NoteRow? note;
     try {
-      note = await _store.load(widget.noteId);
-    } catch (_) {
+      do {
+        _loadAgain = false;
+        final wanted = widget.noteId;
+        _id = wanted;
+        setState(() => _phase = _Phase.loading);
+        final NoteRow? note;
+        try {
+          note = await _store.load(wanted);
+        } catch (_) {
+          if (_loadAgain && mounted) continue;
+          if (mounted) setState(() => _phase = _Phase.failed);
+          return;
+        }
+        if (!mounted) return;
+        if (_loadAgain) continue;
+        if (note == null) {
+          setState(() => _phase = _Phase.missing);
+          return;
+        }
+        _apply(note);
+        setState(() => _phase = _Phase.ready);
+      } while (_loadAgain);
+    } finally {
       _loadingNow = false;
-      if (mounted) setState(() => _phase = _Phase.failed);
-      return;
     }
-    _loadingNow = false;
-    if (!mounted) return;
-    if (note == null) {
-      setState(() => _phase = _Phase.missing);
-      return;
-    }
-    _apply(note);
-    setState(() => _phase = _Phase.ready);
   }
 
   /// Puts [note] into the editor and starts a clean save machine.
@@ -188,8 +204,21 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
         NoteDocument.tryParse(note.body, format: note.bodyFormat)?.wordCount ??
             0;
     _savedAtOrEdited = note.updatedAt;
+    // The stored body this editor's text was built on. A save over a stored
+    // body that is something else keeps the other text as a version.
+    var base = note.body;
     final machine = NoteSaveMachine(
-      save: (payload) => _saveTo(note.id, payload),
+      save: (payload) async {
+        final p = _unpack(payload);
+        await _store.save(
+          note.id,
+          title: p.title,
+          body: p.body,
+          baseBody: base,
+        );
+        base = p.body;
+        if (note.id == _id) _lastStoredBody = p.body;
+      },
       clock: ref.read(clockProvider),
       initialContent: _payload(_title.text, _controller.deltaJson),
       debounce: noteAutosaveDelay,
@@ -202,14 +231,9 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
 
   // ── saving ──────────────────────────────────────────────────────────────
 
-  /// Writes [payload] to note [id]. The id is bound when the machine is
-  /// made, so a save that outlives this widget (or a switch to another note)
-  /// still goes to the note it was typed in; `widget` is not read here.
-  Future<void> _saveTo(String id, String payload) async {
-    final p = _unpack(payload);
-    await _store.save(id, title: p.title, body: p.body);
-    if (id == _id) _lastStoredBody = p.body;
-  }
+  // A save goes to the note id bound when the machine is made (see `_apply`),
+  // so one that outlives this widget, or a switch to another note, still
+  // lands in the note it was typed in; `widget` is not read there.
 
   void _onEdit() {
     final machine = _machine;
@@ -355,6 +379,7 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
         title: _title.text,
         body: _unpack(machine.lastSavedContent).body,
         reason: VersionReason.manual,
+        baseBody: _unpack(machine.lastSavedContent).body,
       ),
     );
     if (saved) {

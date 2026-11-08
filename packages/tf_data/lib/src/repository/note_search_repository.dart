@@ -73,11 +73,48 @@ final class NoteSearchRepository {
   /// The shortest term the trigram index can serve.
   static const int minIndexedTermLength = 3;
 
-  /// The terms of [query]: split on whitespace, lower-cased, de-duplicated.
-  static List<String> termsOf(String query) => {
-        for (final t in query.trim().toLowerCase().split(RegExp(r'\s+')))
-          if (t.isNotEmpty) t,
-      }.toList();
+  /// The most terms one query is searched for. A pasted paragraph would
+  /// otherwise build an SQL expression SQLite refuses (depth 1000).
+  static const int maxTerms = 16;
+
+  /// The longest term kept, in code points.
+  static const int maxTermLength = 256;
+
+  static final RegExp _controls =
+      RegExp(r'[\u0000-\u0008\u000B\u000C\u000E-\u001F]');
+
+  /// The terms of [query]: control characters (a NUL ends an SQLite string)
+  /// read as spaces, split on whitespace, lower-cased, de-duplicated, at most
+  /// [maxTerms] of at most [maxTermLength] code points.
+  static List<String> termsOf(String query) {
+    final clean = query.replaceAll(_controls, ' ');
+    final out = <String>{};
+    for (final t in clean.trim().toLowerCase().split(RegExp(r'\s+'))) {
+      if (t.isEmpty) continue;
+      final runes = t.runes.toList(growable: false);
+      out.add(runes.length > maxTermLength
+          ? String.fromCharCodes(runes.sublist(0, maxTermLength))
+          : t);
+      if (out.length == maxTerms) break;
+    }
+    return out.toList();
+  }
+
+  /// Every spelling of [term] (at most two code points) with each character
+  /// in lower or upper case. SQLite's `LIKE` folds only ASCII, so a short term
+  /// in another script (`é`, `пр`) is matched against these.
+  static List<String> caseVariants(String term) {
+    var out = <String>[''];
+    for (final r in term.runes) {
+      final c = String.fromCharCode(r);
+      final forms = {c, c.toLowerCase(), c.toUpperCase()};
+      out = [
+        for (final prefix in out)
+          for (final form in forms) '$prefix$form',
+      ];
+    }
+    return out;
+  }
 
   /// Notes matching every term of [query], best first, at most [limit]. A
   /// blank query returns nothing (it is not "everything"). [folderId] and
@@ -112,25 +149,36 @@ final class NoteSearchRepository {
     int limit = 10,
     String? excludeId,
   }) async {
-    final q = query.trim();
-    final escaped = _escapeLike(q.toLowerCase());
-    final rows = await _db.customSelect(
-      'SELECT * FROM notes WHERE deleted_at IS NULL '
-      "AND (? = '' OR lower(title) LIKE ? ESCAPE '\\') "
-      'AND (? IS NULL OR id <> ?) '
-      "ORDER BY (lower(title) LIKE ? ESCAPE '\\') DESC, "
-      'updated_at DESC, id LIMIT ?',
-      variables: [
-        Variable<String>(q),
-        Variable<String>('%$escaped%'),
-        Variable<String>(excludeId),
-        Variable<String>(excludeId),
-        Variable<String>('$escaped%'),
-        Variable<int>(limit),
-      ],
+    // Folded in Dart: SQLite's lower() and LIKE know only ASCII, so a title
+    // such as "École" or "Привет" would never match what was typed.
+    final q = query.trim().toLowerCase();
+    final candidates = await _db.customSelect(
+      'SELECT id, title FROM notes WHERE deleted_at IS NULL '
+      'AND (? IS NULL OR id <> ?) ORDER BY updated_at DESC, id',
+      variables: [Variable<String>(excludeId), Variable<String>(excludeId)],
       readsFrom: {_db.notes},
     ).get();
-    return [for (final r in rows) _db.notes.map(r.data)];
+    final starts = <String>[];
+    final contains = <String>[];
+    for (final r in candidates) {
+      final title = r.read<String>('title').toLowerCase();
+      if (q.isEmpty || title.startsWith(q)) {
+        starts.add(r.read<String>('id'));
+      } else if (title.contains(q)) {
+        contains.add(r.read<String>('id'));
+      }
+    }
+    final ids = [...starts, ...contains].take(limit).toList();
+    if (ids.isEmpty) return const [];
+    final rows = await _db.customSelect(
+      'SELECT * FROM notes WHERE id IN (${List.filled(ids.length, '?').join(', ')})',
+      variables: [for (final id in ids) Variable<String>(id)],
+      readsFrom: {_db.notes},
+    ).get();
+    final byId = {
+      for (final r in rows) r.read<String>('id'): _db.notes.map(r.data),
+    };
+    return [for (final id in ids) byId[id]!];
   }
 
   // ── the indexed path ────────────────────────────────────────────────────
@@ -158,12 +206,19 @@ final class NoteSearchRepository {
       ));
     }
     for (final t in short) {
-      where.add("(lower(notes_fts.title) LIKE ? ESCAPE '\\' "
-          "OR lower(notes_fts.body) LIKE ? ESCAPE '\\')");
-      final like = '%${_escapeLike(t)}%';
-      vars
-        ..add(Variable<String>(like))
-        ..add(Variable<String>(like));
+      final likes = [
+        for (final v in caseVariants(t)) '%${_escapeLike(v)}%',
+      ];
+      where.add('(${[
+        for (final _ in likes)
+          "(notes_fts.title LIKE ? ESCAPE '\\' "
+              "OR notes_fts.body LIKE ? ESCAPE '\\')",
+      ].join(' OR ')})');
+      for (final like in likes) {
+        vars
+          ..add(Variable<String>(like))
+          ..add(Variable<String>(like));
+      }
     }
     _scope(where, vars, tagId, allowed);
     final rank = long.isEmpty ? '0.0' : 'bm25(notes_fts, 8.0, 1.0)';

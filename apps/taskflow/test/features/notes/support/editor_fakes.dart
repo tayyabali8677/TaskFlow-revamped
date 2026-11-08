@@ -128,13 +128,20 @@ class FlakyStore implements NoteEditorStore {
     required String title,
     required String body,
     VersionReason reason = VersionReason.autosave,
+    String? baseBody,
   }) async {
     attempts++;
     if (failAll || failOn.contains(attempts)) {
       if (rejected) throw const NoteSaveRejected('gone');
       throw StateError('disk is full');
     }
-    await inner.save(id, title: title, body: body, reason: reason);
+    await inner.save(
+      id,
+      title: title,
+      body: body,
+      reason: reason,
+      baseBody: baseBody,
+    );
     written.add((title: title, body: body, reason: reason));
   }
 }

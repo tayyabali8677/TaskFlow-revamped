@@ -277,6 +277,24 @@ final class NoteVersionRepository {
         throw StateError('Conflict $conflictId is not a note body conflict.');
       }
       final note = await _liveNote(row.read<String>('row_id'));
+      final lostBody = jsonDecode(row.read<String>('lost_value')) as String;
+      // A second tap, or the same conflict from a second pane: the version
+      // already exists, make no twin.
+      final twin = await (_db.select(_db.noteVersions)
+            ..where((v) =>
+                v.noteId.equals(note.id) &
+                v.body.equals(lostBody) &
+                v.reason.equals(VersionReason.conflictLoser.dbValue) &
+                v.deletedAt.isNull())
+            ..limit(1))
+          .getSingleOrNull();
+      if (twin != null) {
+        await _db.customStatement(
+          'UPDATE sync_conflict SET resolved = 1 WHERE id = ?',
+          [conflictId],
+        );
+        return twin;
+      }
       final lostHlc = row.read<String>('lost_hlc');
       final stamp = _sync.stamp();
       final id = Uuid.v7().toString();
@@ -288,7 +306,7 @@ final class NoteVersionRepository {
               lastDeviceId: stamp.deviceSql,
               noteId: note.id,
               title: Value(note.title),
-              body: jsonDecode(row.read<String>('lost_value')) as String,
+              body: lostBody,
               bodyFormat: Value(note.bodyFormat),
               savedAt: Hlc.tryParse(lostHlc)?.millis ?? _sync.nowMillis,
               reason: VersionReason.conflictLoser.dbValue,
