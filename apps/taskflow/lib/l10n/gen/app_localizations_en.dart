@@ -12747,4 +12747,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fxferWiden => 'Widen column';
+
+  @override
+  String fcomMonthName(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String get fcomMonthNext => 'Next month';
+
+  @override
+  String get fcomMonthPrevious => 'Previous month';
 }

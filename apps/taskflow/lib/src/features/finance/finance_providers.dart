@@ -41,7 +41,7 @@ final ledgerSnapshotProvider =
 /// The ledger's value while it recomputes: the last good snapshot stays on
 /// screen (no skeleton flash after every write), but a rebuild that failed is
 /// an error, never the stale value.
-AsyncValue<R> _fromSnapshot<R>(
+AsyncValue<R> fromLedgerSnapshot<R>(
   AsyncValue<LedgerSnapshot> snapshot,
   R Function(LedgerSnapshot s) read,
 ) {
@@ -61,8 +61,8 @@ AsyncValue<R> _fromSnapshot<R>(
 /// The balance of every account, by account id.
 final accountBalancesProvider =
     Provider.autoDispose<AsyncValue<Map<String, Money>>>(
-  (ref) =>
-      _fromSnapshot(ref.watch(ledgerSnapshotProvider), (s) => s.balances()),
+  (ref) => fromLedgerSnapshot(
+      ref.watch(ledgerSnapshotProvider), (s) => s.balances()),
 );
 
 /// One account's balance. An account the ledger does not hold yet (created a
@@ -84,7 +84,7 @@ final accountBalanceProvider =
 /// a mix, so the totals are grouped first (D-17).
 final netWorthByCurrencyProvider =
     Provider.autoDispose<AsyncValue<Map<Currency, Money>>>(
-  (ref) => _fromSnapshot(
+  (ref) => fromLedgerSnapshot(
     ref.watch(ledgerSnapshotProvider),
     (s) => s.ledger.netWorthByCurrency(),
   ),

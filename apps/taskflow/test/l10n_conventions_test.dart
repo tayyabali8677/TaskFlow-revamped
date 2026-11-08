@@ -98,6 +98,12 @@ const _prefixes = <String>{
   'fform', // Transaction form S-60 and keypad (P6-T10)
   'ftx', // Transactions S-59, history and audit (P6-T11)
   'fxfer', // Transfers S-62 (P6-T12)
+  'fcom', // Finance part 2 shared widgets: month bar (P6-T13 to T17)
+  'fbud', // Budgets S-63 (P6-T14)
+  'fsav', // Savings goals S-64 (P6-T15)
+  'fdebt', // Debts S-65 and debt detail S-66 (P6-T16)
+  'frcpt', // Receipt vault S-67 (P6-T17)
+  'fdash', // Finance dashboard S-58 (P6-T13)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

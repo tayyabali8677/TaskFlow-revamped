@@ -47,6 +47,33 @@ final transferRepositoryProvider = Provider<TransferRepository>(
   (ref) => TransferRepository(_db(ref), _sync(ref)),
 );
 
+/// Monthly spending limits per category (S-63).
+final budgetRepositoryProvider = Provider<BudgetRepository>(
+  (ref) => BudgetRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Savings goals and their contributions (S-64).
+final savingsRepositoryProvider = Provider<SavingsRepository>(
+  (ref) => SavingsRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
+/// Debts and their repayments (S-65, S-66).
+final debtRepositoryProvider = Provider<DebtRepository>(
+  (ref) => DebtRepository(
+    _db(ref),
+    _sync(ref),
+    ref.watch(tombstoneServiceProvider),
+  ),
+);
+
 /// The one builder of the domain `Ledger`: every balance derives from it.
 final ledgerReadModelProvider = Provider<LedgerReadModel>(
   (ref) => LedgerReadModel(_db(ref)),
@@ -57,6 +84,17 @@ final ledgerReadModelProvider = Provider<LedgerReadModel>(
 final fileStoreProvider = FutureProvider<FileStore>((ref) async {
   final dir = await ref.watch(appSupportDirectoryProvider)();
   return DirectoryFileStore(Directory(p.join(dir.path, 'files')));
+});
+
+/// The stored files behind the receipts: status, bytes, repair, totals.
+final fileRepositoryProvider = FutureProvider<FileRepository>((ref) async {
+  final store = await ref.watch(fileStoreProvider.future);
+  return FileRepository(
+    _db(ref),
+    _sync(ref),
+    store,
+    ref.watch(tombstoneServiceProvider),
+  );
 });
 
 /// Receipts attached to transactions.
@@ -91,6 +129,9 @@ final financeChangesProvider = StreamProvider.autoDispose<int>((ref) async* {
       db.debtRepayments,
       db.debts,
       db.transactionReceipts,
+      db.budgets,
+      db.savingsGoals,
+      db.files,
     ]),
   )) {
     yield ++n;

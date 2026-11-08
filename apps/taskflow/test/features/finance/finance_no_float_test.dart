@@ -72,6 +72,10 @@ const moneyLogicFiles = <String>[
   'transactions/transactions_model.dart',
   'transfers/transfers_model.dart',
   'transfers/transfer_save.dart',
+  'planning_providers.dart',
+  'dashboard/dashboard_model.dart',
+  'savings/savings_model.dart',
+  'debts/debts_model.dart',
 ];
 
 void main() {

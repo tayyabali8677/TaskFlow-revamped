@@ -19813,6 +19813,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Widen column'**
   String get fxferWiden;
+
+  /// The name of the month on screen, for example "November 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'{month}'**
+  String fcomMonthName(DateTime month);
+
+  /// No description provided for @fcomMonthNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get fcomMonthNext;
+
+  /// No description provided for @fcomMonthPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get fcomMonthPrevious;
 }
 
 class _AppLocalizationsDelegate

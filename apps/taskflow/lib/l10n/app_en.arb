@@ -4094,5 +4094,9 @@
   "fxferVoidTitle": "Delete this transfer?",
   "fxferVoidedOn": "Voided on {date} at {time}",
   "@fxferVoidedOn": {"description": "When a transfer was voided, for example \"Voided on Nov 1, 2026 at 9:00 AM\".", "placeholders": {"date": {"type": "DateTime", "format": "yMMMd"}, "time": {"type": "DateTime", "format": "jm"}}},
-  "fxferWiden": "Widen column"
+  "fxferWiden": "Widen column",
+  "fcomMonthName": "{month}",
+  "@fcomMonthName": {"description": "The name of the month on screen, for example \"November 2026\".", "placeholders": {"month": {"type": "DateTime", "format": "yMMMM"}}},
+  "fcomMonthNext": "Next month",
+  "fcomMonthPrevious": "Previous month"
 }
