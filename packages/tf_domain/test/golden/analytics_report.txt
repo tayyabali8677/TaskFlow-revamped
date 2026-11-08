@@ -1,0 +1,106 @@
+
+== period
+30D 2026-05-17..2026-06-15; previous 2026-04-17..2026-05-16
+
+== completion rate 30D / previous
+38/55 = 69%
+33/54 = 61%
+
+== completion trend 90D weekly
+2026-03-18..2026-03-22* created 8 done 7 rate 75%
+2026-03-23..2026-03-29 created 14 done 6 rate 57%
+2026-03-30..2026-04-05 created 11 done 10 rate 82%
+2026-04-06..2026-04-12 created 13 done 6 rate 54%
+2026-04-13..2026-04-19 created 14 done 9 rate 57%
+2026-04-20..2026-04-26 created 12 done 6 rate 67%
+2026-04-27..2026-05-03 created 13 done 11 rate 69%
+2026-05-04..2026-05-10 created 13 done 7 rate 69%
+2026-05-11..2026-05-17 created 12 done 9 rate 50%
+2026-05-18..2026-05-24 created 13 done 7 rate 69%
+2026-05-25..2026-05-31 created 14 done 8 rate 71%
+2026-06-01..2026-06-07 created 11 done 9 rate 64%
+2026-06-08..2026-06-14 created 13 done 9 rate 62%
+2026-06-15..2026-06-15* created 3 done 1 rate 100%
+
+== weekly velocity (12 weeks)
+10 6 9 6 11 7 9 7 8 9 9 1
+average 7.67
+
+== status and priority 90D
+completed 111 60%
+in_progress 11 6%
+pending 47 25%
+cancelled 17 9%
+very_high 37 20%
+high 37 20%
+medium 37 20%
+low 38 20%
+very_low 37 20%
+
+== time per priority 90D
+very_high avg 20 n 18 total 360
+high avg 62 n 18 total 1116
+medium avg 34 n 18 total 612
+low avg 76 n 20 total 1520
+very_low avg 48 n 18 total 864
+
+== estimate accuracy 90D
+n 46 over 23 on 4 under 19 score 29 variance 136
+
+== late completion 90D
+20/105 = 19%
+
+== hourly heatmap 90D
+total 105 max 11 peak hour 7 peak weekday 7
+0,0,0,0,0,0,0,9,0,0,0,0,4,0,0,0,0,2,0,0,0,0,0,0
+0,0,0,0,0,0,0,5,0,0,0,0,5,0,0,0,0,3,0,0,0,0,0,0
+0,0,0,0,0,0,0,10,0,0,0,0,5,0,0,0,0,3,0,0,0,0,0,0
+0,0,0,0,0,0,0,7,0,0,0,0,6,0,0,0,0,1,0,0,0,0,0,0
+0,0,0,0,0,0,0,3,0,0,0,0,2,0,0,0,0,3,0,0,0,0,0,0
+0,0,0,0,0,0,0,8,0,0,0,0,7,0,0,0,0,2,0,0,0,0,0,0
+0,0,0,0,0,0,0,11,0,0,0,0,5,0,0,0,0,4,0,0,0,0,0,0
+
+== burndown 7D
+2026-06-09 remaining 75 ideal 63
+2026-06-10 remaining 74 ideal 53
+2026-06-11 remaining 76 ideal 42
+2026-06-12 remaining 79 ideal 32
+2026-06-13 remaining 79 ideal 21
+2026-06-14 remaining 78 ideal 11
+2026-06-15 remaining 80 ideal 0
+
+== time per project / area 30D
+project beta 730 51%
+project alpha 485 34%
+project gamma 225 16%
+area work 1215 84%
+area null 225 16%
+
+== focus totals 30D
+total 1440 sessions 30 active 20 best 115 on 2026-06-05 avg session 48
+by weekday 203 136 167 219 162 205 348
+vs previous 3.6%
+
+== habit rates 30D
+overall 47/64 = 73%
+h2 16/21 76%
+h1 16/22 73%
+h3 15/21 71%
+
+== mood vs productivity 90D
+points 42 r 0.0080 weak
+
+== goal pace
+progress 33% time 84% velocity 0.390 projected 39% onTrack false left 15
+
+== streaks
+current 3 longest 5 last 2026-06-15 in30 24
+
+== daily heatmap 7D
+1:2 2:3 0:0 0:0 1:2 3:4 1:2
+
+== productivity score 30D
+score 70 completion 69 onTime 79 focusDays 67
+
+== monthly report May 2026
+created 58 completed 36 focus 1390/30 mood 3.00 (16) habit 75% top health:13,growth:12,home:11
