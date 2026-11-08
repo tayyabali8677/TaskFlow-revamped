@@ -4625,6 +4625,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paletteSettingBackupHint => 'Back up, restore and import';
 
   @override
+  String get paletteKindNote => 'Notes';
+
+  @override
+  String get paletteCmdGoNotes => 'Go to Notes';
+
+  @override
+  String get paletteCmdGoReading => 'Open the reading list';
+
+  @override
+  String get paletteCmdGoTemplates => 'Open templates';
+
+  @override
   String get syncSectionTitle => 'Sync';
 
   @override

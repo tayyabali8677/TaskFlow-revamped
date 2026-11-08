@@ -310,6 +310,7 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
         SearchKind.tag => l10n.paletteKindTag,
         SearchKind.setting => l10n.paletteKindSetting,
         SearchKind.command => l10n.paletteKindCommand,
+        SearchKind.note => l10n.paletteKindNote,
       };
 
   IconData _iconFor(SearchResult r) {
@@ -328,6 +329,7 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
       SearchKind.tag => TfIcons.tag,
       SearchKind.setting => TfIcons.destination[TfDestination.settings]!,
       SearchKind.command => TfIcons.search,
+      SearchKind.note => TfIcons.destination[TfDestination.notes]!,
     };
   }
 

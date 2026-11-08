@@ -7415,6 +7415,30 @@ abstract class AppLocalizations {
   /// **'Back up, restore and import'**
   String get paletteSettingBackupHint;
 
+  /// No description provided for @paletteKindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get paletteKindNote;
+
+  /// No description provided for @paletteCmdGoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Notes'**
+  String get paletteCmdGoNotes;
+
+  /// No description provided for @paletteCmdGoReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the reading list'**
+  String get paletteCmdGoReading;
+
+  /// No description provided for @paletteCmdGoTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Open templates'**
+  String get paletteCmdGoTemplates;
+
   /// No description provided for @syncSectionTitle.
   ///
   /// In en, this message translates to:

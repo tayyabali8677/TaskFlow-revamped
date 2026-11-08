@@ -114,6 +114,8 @@ Future<void> runPaletteChoice(
           AreasRoute(result.id).go(context);
         case SearchKind.tag:
           TasksRoute(tagId: result.id).go(context);
+        case SearchKind.note:
+          NoteDetailRoute(result.id).go(context);
         case SearchKind.setting:
           // A settings entry's id is the location it opens.
           context.go(result.id);
