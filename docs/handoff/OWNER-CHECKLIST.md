@@ -584,3 +584,36 @@ Nothing here could run in the headless container. The automated tests drive the 
 - The note title is one line. Markdown export of a note is not built. Template-from-tasks and template-from-project have no button yet.
 - `flutter_quill` is 11.5.1 (the decision note said 11.5.0, which does not compile on the current Flutter); the app now needs Flutter 3.44 or newer.
 
+## Q. Money screens on devices (P6 screens, part 2)
+
+Nothing here could run in the headless container. The widget tests use a fake file picker and a memory file store; they do not prove the real dialogs, a real photo, or how the screens feel on a phone. Use a few accounts in PKR, one in another currency, and some history.
+
+### Q1. Receipt vault (Windows and Android)
+
+1. Finance, Receipts, Add receipt. Choose a JPEG photo, then the transaction it belongs to.
+   - [ ] The system file dialog opens (Windows) or the document picker (Android); the receipt appears as a tile with the transaction's amount, date and category; no file path is shown anywhere. Result: `______`
+2. Add a PDF, a HEIC photo (if you have one) and a file larger than 10 MB.
+   - [ ] The PDF and HEIC show a stand-in and open the "cannot be shown here" screen with Save a copy. The big file is refused with "larger than 10 MB" before anything is stored. Result: `______`
+3. Tap a photo: pinch to zoom on the phone, use the mouse wheel to zoom on Windows; Left and Right arrows step to the next receipt; Esc closes.
+   - [ ] Zoom is smooth on a 5 to 10 MB photo; the arrows work. Result: `______`
+4. Save a copy of a receipt from the viewer.
+   - [ ] The save dialog opens, the file name is `<date> <description>.jpg`, the saved file opens in another app. Result: `______`
+5. Export all receipts.
+   - [ ] One `receipts-<date>.zip` is saved; it opens in the system's zip tool with the files named by date and description (repeats numbered). Result: `______`
+6. After a restore from backup (files are not in the backup), open the vault.
+   - [ ] Every receipt reads "File missing" with Repair and Remove; Repair with the original photo brings it back, Repair with a different photo says it is not the same file. Result: `______`
+7. Open the vault with about 100 receipts on the phone.
+   - [ ] Scrolling stays smooth and the app does not run out of memory (decision: the grid builds every tile; see `P6-progress.md`, Risks). Result: `______`
+
+### Q2. Layout and keyboard (both platforms)
+
+1. Open Dashboard, Budgets, Savings goals, Debts and Receipts on the phone in portrait and landscape, with the system font size at its largest.
+   - [ ] No text is cut off, no button is out of reach, no page scrolls sideways. Result: `______`
+2. On Windows, with only the keyboard: Tab to Add on each screen, fill the form, press Enter in the last field, press Esc to leave a form.
+   - [ ] Every form can be filled and saved without the mouse; the focus ring is visible. Result: `______`
+3. Make a contribution to a goal from an account, then open that account in Transactions.
+   - [ ] The account balance and the goal progress changed by the same amount, and the toast named both sides. Result: `______`
+4. Record a payment against a debt for more than what is left.
+   - [ ] It is blocked with the message and the "record it anyway" checkbox; nothing is written until you tick it. Result: `______`
+5. On the dashboard, switch the month back and forth and the currency (needs a second currency).
+   - [ ] Every card follows; a month with no records says so; no card shows a bare zero where it could not compute. Result: `______`

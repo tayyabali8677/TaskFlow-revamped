@@ -95,7 +95,9 @@ class ReceiptActions {
         message: l10n.frcptToastAdded,
         debugLabel: 'receipt.add',
         undo: UndoGuard.ifUnchanged(
-          stillMatches: () async => true,
+          // Only while the link is the one this action wrote.
+          stillMatches: () async => (await repo.receiptsOf(link.transactionId))
+              .any((e) => e.link.id == link.id && e.link.hlc == link.hlc),
           undo: () async {
             try {
               await repo.detach(link.transactionId, link.fileId);
@@ -174,7 +176,9 @@ class ReceiptActions {
         message: l10n.frcptToastRemoved,
         debugLabel: 'receipt.remove',
         undo: UndoGuard.ifUnchanged(
-          stillMatches: () async => true,
+          // Only while the receipt is still detached.
+          stillMatches: () async => !(await repo.receiptsOf(txId))
+              .any((e) => e.link.fileId == fileId),
           undo: () async {
             try {
               await repo.attachExisting(txId, fileId);
