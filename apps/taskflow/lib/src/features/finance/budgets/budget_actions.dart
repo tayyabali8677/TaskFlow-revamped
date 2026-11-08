@@ -213,7 +213,7 @@ class BudgetActions {
       rows: rows,
       from: from,
       to: to,
-      currency: currency,
+      currency: null,
     );
     final ok = await confirmCopyForward(
       context,

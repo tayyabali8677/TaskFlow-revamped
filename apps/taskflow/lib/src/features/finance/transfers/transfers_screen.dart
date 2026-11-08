@@ -102,74 +102,79 @@ class _TransfersScreenState extends ConsumerState<TransfersScreen> {
           onPressed: () => showTransferAudit(context),
         ),
       ],
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Filters(
-            filter: filter,
-            accounts: accounts,
-            today: ref.read(todayProvider),
-            onChanged: _setFilter,
-          ),
-          const SizedBox(height: TfSpacing.s4),
-          Expanded(
-            child: list.when(
-              skipLoadingOnReload: true,
-              loading: () => const FinanceLoading(rows: 5),
-              error: (error, _) => TfErrorState.component(
-                title: l10n.fxferLoadErrorTitle,
-                message: l10n.fxferLoadError,
-                retryLabel: l10n.fxferRetry,
-                onRetry: () => ref.invalidate(liveTransfersProvider),
-              ),
-              data: (data) {
-                if (data.total == 0) {
-                  return Center(
-                    child: usable.length < 2
-                        ? TfEmptyState.firstUse(
-                            title: l10n.fxferEmptyNeedTitle,
-                            message: l10n.fxferEmptyNeedBody,
-                            actionLabel: l10n.fxferEmptyNeedAction,
-                            onAction: () =>
-                                const FinanceAccountsRoute().go(context),
-                          )
-                        : TfEmptyState.firstUse(
-                            title: l10n.fxferEmptyTitle,
-                            message: l10n.fxferEmptyBody,
-                            actionLabel: l10n.fxferAdd,
-                            onAction: _actions.add,
-                          ),
-                  );
-                }
-                if (data.items.isEmpty) {
-                  return Center(
-                    child: TfEmptyState.noResults(
-                      title: l10n.fxferNoMatchTitle,
-                      message: l10n.fxferNoMatchBody,
-                      totalLabel: l10n.fxferNoMatchTotal(data.total),
-                      clearLabel: l10n.fxferFilterClear,
-                      onClear: () => _setFilter(const TransferFilter()),
+      body: LayoutBuilder(
+          builder: (context, box) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ConstrainedBox(
+                      constraints:
+                          BoxConstraints(maxHeight: box.maxHeight * 0.4),
+                      child: SingleChildScrollView(
+                          child: Filters(
+                        filter: filter,
+                        accounts: accounts,
+                        today: ref.read(todayProvider),
+                        onChanged: _setFilter,
+                      ))),
+                  const SizedBox(height: TfSpacing.s4),
+                  Expanded(
+                    child: list.when(
+                      skipLoadingOnReload: true,
+                      loading: () => const FinanceLoading(rows: 5),
+                      error: (error, _) => TfErrorState.component(
+                        title: l10n.fxferLoadErrorTitle,
+                        message: l10n.fxferLoadError,
+                        retryLabel: l10n.fxferRetry,
+                        onRetry: () => ref.invalidate(liveTransfersProvider),
+                      ),
+                      data: (data) {
+                        if (data.total == 0) {
+                          return Center(
+                            child: usable.length < 2
+                                ? TfEmptyState.firstUse(
+                                    title: l10n.fxferEmptyNeedTitle,
+                                    message: l10n.fxferEmptyNeedBody,
+                                    actionLabel: l10n.fxferEmptyNeedAction,
+                                    onAction: () => const FinanceAccountsRoute()
+                                        .go(context),
+                                  )
+                                : TfEmptyState.firstUse(
+                                    title: l10n.fxferEmptyTitle,
+                                    message: l10n.fxferEmptyBody,
+                                    actionLabel: l10n.fxferAdd,
+                                    onAction: _actions.add,
+                                  ),
+                          );
+                        }
+                        if (data.items.isEmpty) {
+                          return Center(
+                            child: TfEmptyState.noResults(
+                              title: l10n.fxferNoMatchTitle,
+                              message: l10n.fxferNoMatchBody,
+                              totalLabel: l10n.fxferNoMatchTotal(data.total),
+                              clearLabel: l10n.fxferFilterClear,
+                              onClear: () => _setFilter(const TransferFilter()),
+                            ),
+                          );
+                        }
+                        return wide
+                            ? TransfersTable(
+                                items: data.items,
+                                menuFor: _menu,
+                                onOpen: (i) => _actions.edit(i.row),
+                                onAudit: () => showTransferAudit(context),
+                              )
+                            : TransfersCardList(
+                                items: data.items,
+                                menuFor: _menu,
+                                onOpen: (i) => _actions.edit(i.row),
+                                onAudit: () => showTransferAudit(context),
+                              );
+                      },
                     ),
-                  );
-                }
-                return wide
-                    ? TransfersTable(
-                        items: data.items,
-                        menuFor: _menu,
-                        onOpen: (i) => _actions.edit(i.row),
-                        onAudit: () => showTransferAudit(context),
-                      )
-                    : TransfersCardList(
-                        items: data.items,
-                        menuFor: _menu,
-                        onOpen: (i) => _actions.edit(i.row),
-                        onAudit: () => showTransferAudit(context),
-                      );
-              },
-            ),
-          ),
-        ],
-      ),
+                  ),
+                ],
+              )),
     );
   }
 }

@@ -122,137 +122,160 @@ class _ReceiptVaultScreenState extends ConsumerState<ReceiptVaultScreen> {
           ),
         ),
       ],
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Storage used: the files, not money.
-          totals.when(
-            skipLoadingOnReload: true,
-            loading: () => const SizedBox(height: 20),
-            error: (_, __) => Text(
-              l10n.frcptStorageError,
-              style: theme.textTheme.bodySmall?.copyWith(color: c.dangerText),
-            ),
-            data: (t) => Text(
-              l10n.frcptStorage(t.count, receiptSizeText(l10n, t.bytes)),
-              key: const ValueKey('receipt-storage'),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: c.textSecondary,
-              ),
-            ),
-          ),
-          const SizedBox(height: TfSpacing.s3),
-          Wrap(
-            spacing: TfSpacing.s4,
-            runSpacing: TfSpacing.s3,
-            crossAxisAlignment: WrapCrossAlignment.end,
-            children: [
-              SizedBox(
-                width: 260,
-                child: TfSearchField(
-                  controller: _search,
-                  semanticLabel: l10n.frcptSearch,
-                  hintText: l10n.frcptSearch,
-                  clearLabel: l10n.frcptSearchClear,
-                  onChanged: (v) => setFilter(filter.withText(v)),
-                  onCleared: () => setFilter(filter.withText('')),
-                ),
-              ),
-              SizedBox(
-                width: 200,
-                child: TfSelect<String>(
-                  options: [
-                    TfSelectOption(value: '', label: l10n.frcptAllCategories),
-                    for (final cat in categories)
-                      TfSelectOption(value: cat.id, label: cat.name),
-                  ],
-                  value: filter.categoryId ?? '',
-                  semanticLabel: l10n.frcptFilterCategory,
-                  sheetTitle: l10n.frcptFilterCategory,
-                  emptyMessage: l10n.frcptAllCategories,
-                  reserveErrorSpace: false,
-                  onChanged: (id) =>
-                      setFilter(filter.withCategory(id.isEmpty ? null : id)),
-                ),
-              ),
-              SizedBox(
-                width: 180,
-                child: TfDateField(
-                  value: toTfDate(filter.from),
-                  displayText: filter.from == null
-                      ? null
-                      : dateText(context, filter.from!),
-                  hintText: l10n.frcptFilterFrom,
-                  semanticLabel: l10n.frcptFilterFrom,
-                  labels: datePickerLabels(context),
-                  today: tfToday(today),
-                  reserveErrorSpace: false,
-                  onChanged: (d) => setFilter(filter.withFrom(fromTfDate(d))),
-                ),
-              ),
-              SizedBox(
-                width: 180,
-                child: TfDateField(
-                  value: toTfDate(filter.to),
-                  displayText:
-                      filter.to == null ? null : dateText(context, filter.to!),
-                  hintText: l10n.frcptFilterTo,
-                  semanticLabel: l10n.frcptFilterTo,
-                  labels: datePickerLabels(context),
-                  today: tfToday(today),
-                  reserveErrorSpace: false,
-                  onChanged: (d) => setFilter(filter.withTo(fromTfDate(d))),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: TfSpacing.s4),
-          Expanded(
-            child: entries.when(
-              skipLoadingOnReload: true,
-              loading: () => const _GridSkeleton(),
-              error: (error, _) => TfErrorState.component(
-                title: l10n.frcptLoadErrorTitle,
-                message: l10n.frcptLoadError,
-                retryLabel: l10n.finRetry,
-                onRetry: () => ref.invalidate(receiptEntriesProvider),
-              ),
-              data: (all) {
-                if (all.isEmpty) {
-                  return Center(
-                    child: filter.isActive
-                        ? TfEmptyState.noResults(
-                            title: l10n.frcptNoMatchTitle,
-                            message: l10n.frcptNoMatchBody,
-                            clearLabel: l10n.frcptFilterClear,
-                            onClear: () {
-                              _search.clear();
-                              setFilter(const ReceiptFilter());
-                            },
-                          )
-                        : TfEmptyState.firstUse(
-                            title: l10n.frcptEmptyTitle,
-                            message: l10n.frcptEmptyBody,
-                            actionLabel: l10n.frcptAdd,
-                            onAction: _actions.add,
+      body: LayoutBuilder(
+          builder: (context, box) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // The storage line and the filters scroll together when
+                  // large text leaves the receipts little room.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: box.maxHeight * 0.5),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Storage used: the files, not money.
+                          totals.when(
+                            skipLoadingOnReload: true,
+                            loading: () => const SizedBox(height: 20),
+                            error: (_, __) => Text(
+                              l10n.frcptStorageError,
+                              style: theme.textTheme.bodySmall
+                                  ?.copyWith(color: c.dangerText),
+                            ),
+                            data: (t) => Text(
+                              l10n.frcptStorage(
+                                  t.count, receiptSizeText(l10n, t.bytes)),
+                              key: const ValueKey('receipt-storage'),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: c.textSecondary,
+                              ),
+                            ),
                           ),
-                  );
-                }
-                return _Grid(
-                  entries: all,
-                  names: names,
-                  onOpen: (e) => _open(all, e),
-                  onRepair: _actions.repair,
-                  onRemove: (e, title) => _actions.remove(e, title),
-                  menuFor: (e, title) => _menu(context, all, e, title),
-                  titleFor: (e) =>
-                      receiptTransactionTitle(context.l10n, e, names),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
+                          const SizedBox(height: TfSpacing.s3),
+                          Wrap(
+                            spacing: TfSpacing.s4,
+                            runSpacing: TfSpacing.s3,
+                            crossAxisAlignment: WrapCrossAlignment.end,
+                            children: [
+                              SizedBox(
+                                width: 260,
+                                child: TfSearchField(
+                                  controller: _search,
+                                  semanticLabel: l10n.frcptSearch,
+                                  hintText: l10n.frcptSearch,
+                                  clearLabel: l10n.frcptSearchClear,
+                                  onChanged: (v) =>
+                                      setFilter(filter.withText(v)),
+                                  onCleared: () =>
+                                      setFilter(filter.withText('')),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 200,
+                                child: TfSelect<String>(
+                                  options: [
+                                    TfSelectOption(
+                                        value: '',
+                                        label: l10n.frcptAllCategories),
+                                    for (final cat in categories)
+                                      TfSelectOption(
+                                          value: cat.id, label: cat.name),
+                                  ],
+                                  value: filter.categoryId ?? '',
+                                  semanticLabel: l10n.frcptFilterCategory,
+                                  sheetTitle: l10n.frcptFilterCategory,
+                                  emptyMessage: l10n.frcptAllCategories,
+                                  reserveErrorSpace: false,
+                                  onChanged: (id) => setFilter(filter
+                                      .withCategory(id.isEmpty ? null : id)),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 180,
+                                child: TfDateField(
+                                  value: toTfDate(filter.from),
+                                  displayText: filter.from == null
+                                      ? null
+                                      : dateText(context, filter.from!),
+                                  hintText: l10n.frcptFilterFrom,
+                                  semanticLabel: l10n.frcptFilterFrom,
+                                  labels: datePickerLabels(context),
+                                  today: tfToday(today),
+                                  reserveErrorSpace: false,
+                                  onChanged: (d) =>
+                                      setFilter(filter.withFrom(fromTfDate(d))),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 180,
+                                child: TfDateField(
+                                  value: toTfDate(filter.to),
+                                  displayText: filter.to == null
+                                      ? null
+                                      : dateText(context, filter.to!),
+                                  hintText: l10n.frcptFilterTo,
+                                  semanticLabel: l10n.frcptFilterTo,
+                                  labels: datePickerLabels(context),
+                                  today: tfToday(today),
+                                  reserveErrorSpace: false,
+                                  onChanged: (d) =>
+                                      setFilter(filter.withTo(fromTfDate(d))),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: TfSpacing.s4),
+                  Expanded(
+                    child: entries.when(
+                      skipLoadingOnReload: true,
+                      loading: () => const _GridSkeleton(),
+                      error: (error, _) => TfErrorState.component(
+                        title: l10n.frcptLoadErrorTitle,
+                        message: l10n.frcptLoadError,
+                        retryLabel: l10n.finRetry,
+                        onRetry: () => ref.invalidate(receiptEntriesProvider),
+                      ),
+                      data: (all) {
+                        if (all.isEmpty) {
+                          return Center(
+                            child: filter.isActive
+                                ? TfEmptyState.noResults(
+                                    title: l10n.frcptNoMatchTitle,
+                                    message: l10n.frcptNoMatchBody,
+                                    clearLabel: l10n.frcptFilterClear,
+                                    onClear: () {
+                                      _search.clear();
+                                      setFilter(const ReceiptFilter());
+                                    },
+                                  )
+                                : TfEmptyState.firstUse(
+                                    title: l10n.frcptEmptyTitle,
+                                    message: l10n.frcptEmptyBody,
+                                    actionLabel: l10n.frcptAdd,
+                                    onAction: _actions.add,
+                                  ),
+                          );
+                        }
+                        return _Grid(
+                          entries: all,
+                          names: names,
+                          onOpen: (e) => _open(all, e),
+                          onRepair: _actions.repair,
+                          onRemove: (e, title) => _actions.remove(e, title),
+                          menuFor: (e, title) => _menu(context, all, e, title),
+                          titleFor: (e) =>
+                              receiptTransactionTitle(context.l10n, e, names),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              )),
     );
   }
 }

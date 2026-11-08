@@ -272,7 +272,7 @@ class DebtActions {
                   now.voidedAt == null;
             },
             undo: () => _undoable(() async {
-              await _repo.correct(
+              final back = await _repo.correct(
                 row.id,
                 amount: Money(original.amountMinor, original.currency),
                 accountId: original.accountId,
@@ -281,6 +281,13 @@ class DebtActions {
                 note: original.note,
                 allowOverpayment: true,
               );
+              // `correct` keeps a note it is given as null: a note the
+              // correction added is removed again as a note edit.
+              if (original.note == null &&
+                  row.note != null &&
+                  back.row.note == row.note) {
+                await _repo.updateNote(back.row.id, null);
+              }
             }),
           ),
         );

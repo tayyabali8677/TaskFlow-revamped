@@ -180,7 +180,7 @@ class _ContributionFormState extends ConsumerState<ContributionForm> {
                 account != edit.accountId ||
                 date != edit.date;
         if (moneyChanged) {
-          final w = await repo.correct(
+          var w = await repo.correct(
             edit.id,
             amount: amount.money,
             accountId: account,
@@ -188,6 +188,11 @@ class _ContributionFormState extends ConsumerState<ContributionForm> {
             date: date,
             note: note,
           );
+          // `correct` keeps a note it is given as null, so a note the person
+          // cleared is cleared on the replacement as a note edit.
+          if (note == null && edit.note != null && w.row.note == edit.note) {
+            w = Written(await repo.updateNote(w.row.id, null), w.warnings);
+          }
           return ContributionSaved(
             path: ContributionPath.corrected,
             written: w,

@@ -246,6 +246,14 @@ class ReceiptActions {
         _toast(l10n.frcptExportNone, kind: TfToastKind.error);
         return;
       }
+      var wanted = 0;
+      for (final e in entries) {
+        wanted += e.file.sizeBytes;
+      }
+      if (!exportFits(count: entries.length, totalBytes: wanted)) {
+        _toast(l10n.frcptExportTooBig, kind: TfToastKind.error);
+        return;
+      }
       final stems = <String>[];
       final bodies = <Uint8List>[];
       final extensions = <String>[];

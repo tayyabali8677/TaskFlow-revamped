@@ -66,6 +66,7 @@ class _ReconcileDialogState extends ConsumerState<_ReconcileDialog> {
   }
 
   Future<void> _record(Money difference) async {
+    if (_busy) return;
     final l10n = context.l10n;
     final reason = _reason.text.trim();
     if (reason.isEmpty) {
