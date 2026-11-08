@@ -145,7 +145,7 @@ void main() {
     await a.customSelect('SELECT 1').get();
     await a.close();
     final first = raw();
-    expect(first['v'], 8);
+    expect(first['v'], 9);
     expect(first['fk'], 0);
     expect(first['integrity'], 'ok');
     expect(first['tt'], 100 * 4 * 2 + 100 * 2);
@@ -192,6 +192,7 @@ void main() {
       c1.customSelect('SELECT 1').get(),
       c2.customSelect('SELECT 1').get(),
     ]);
-    expect(raw()['triggers'], 200);
+    expect(raw()['triggers'], 311,
+        reason: '284 capture + 12 ledger guards + 15 append-only guards');
   });
 }

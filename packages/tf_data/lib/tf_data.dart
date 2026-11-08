@@ -26,6 +26,13 @@ export 'src/import/import_writer.dart';
 export 'src/import/task_number_allocator.dart';
 export 'src/registry/table_registry.dart';
 export 'src/repository/area_repository.dart';
+export 'src/repository/p7_ids.dart';
+export 'src/tables/tables_p7.dart'
+    show
+        assignmentTypes,
+        customFieldTypes,
+        taskRelationKinds,
+        whiteboardElementKinds;
 export 'src/repository/builtin_templates.dart';
 export 'src/repository/device_provisioning.dart';
 export 'src/repository/energy_zone_repository.dart';
