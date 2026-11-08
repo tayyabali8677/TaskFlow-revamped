@@ -10664,4 +10664,279 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nverRemoved => 'Removed';
+
+  @override
+  String get readingTitle => 'Reading list';
+
+  @override
+  String get readingNew => 'Add an item';
+
+  @override
+  String get readingQueueUnavailable => 'The totals could not be read.';
+
+  @override
+  String readingQueueOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items to read',
+      one: '1 item to read',
+      zero: 'Nothing left to read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readingQueueTime(String time) {
+    return 'about $time';
+  }
+
+  @override
+  String readingQueueUnestimated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count have no estimate',
+      one: '1 has no estimate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readingMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String readingHours(int count) {
+    return '$count h';
+  }
+
+  @override
+  String readingHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get readingStatusToRead => 'To read';
+
+  @override
+  String get readingStatusReading => 'Reading';
+
+  @override
+  String get readingStatusRead => 'Read';
+
+  @override
+  String get readingStatusAbandoned => 'Dropped';
+
+  @override
+  String get readingFilterAll => 'All items';
+
+  @override
+  String readingFilterStatus(String status, int count) {
+    return '$status $count';
+  }
+
+  @override
+  String get readingFilterPriority => 'Filter by priority';
+
+  @override
+  String get readingPriorityAny => 'Any priority';
+
+  @override
+  String get readingFilterTag => 'Filter by tag';
+
+  @override
+  String get readingSortLabel => 'Sort items';
+
+  @override
+  String get readingSortAdded => 'Date added';
+
+  @override
+  String get readingSortTitle => 'Title';
+
+  @override
+  String get readingSortPriority => 'Priority';
+
+  @override
+  String get readingSortEstimate => 'Time to read';
+
+  @override
+  String readingRated(int stars) {
+    return 'Rated $stars of 5';
+  }
+
+  @override
+  String readingOpenLink(String title) {
+    return 'Open the link for $title';
+  }
+
+  @override
+  String readingMenuLabel(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get readingSwipeRead => 'Mark as read';
+
+  @override
+  String get readingSwipeDrop => 'Drop';
+
+  @override
+  String get readingActionEdit => 'Edit';
+
+  @override
+  String get readingActionRead => 'Mark as read';
+
+  @override
+  String readingActionMoveTo(String status) {
+    return 'Move to $status';
+  }
+
+  @override
+  String get readingActionConvert => 'Make a task';
+
+  @override
+  String get readingActionOpenTask => 'Open the task';
+
+  @override
+  String get readingActionDelete => 'Delete';
+
+  @override
+  String readingMovedToast(String status) {
+    return 'Moved to $status.';
+  }
+
+  @override
+  String readingConvertedToast(String title) {
+    return 'Task created from $title.';
+  }
+
+  @override
+  String get readingConvertedAlready => 'This item already has a task.';
+
+  @override
+  String get readingOpenTask => 'Open task';
+
+  @override
+  String get readingDeletedToast => 'Item deleted.';
+
+  @override
+  String get readingLinkFailed => 'The link could not be opened.';
+
+  @override
+  String readingRateTitle(String title) {
+    return 'Finished $title';
+  }
+
+  @override
+  String get readingRateBody => 'Add a rating if you like. You can skip it.';
+
+  @override
+  String get readingRateLabel => 'Rating';
+
+  @override
+  String get readingRateNone => 'No rating';
+
+  @override
+  String readingRateStars(int stars) {
+    return '$stars';
+  }
+
+  @override
+  String get readingRateSave => 'Mark as read';
+
+  @override
+  String get readingFormTitleNew => 'Add an item';
+
+  @override
+  String get readingFormTitleEdit => 'Edit item';
+
+  @override
+  String get readingFormTitle => 'Title';
+
+  @override
+  String get readingFormTitleRequired => 'Give the item a title.';
+
+  @override
+  String readingFormTitleTooLong(int max) {
+    return 'Keep the title to $max characters or fewer.';
+  }
+
+  @override
+  String get readingFormUrl => 'Link';
+
+  @override
+  String get readingFormOptional => 'Optional';
+
+  @override
+  String get readingFormEstimate => 'Minutes to read';
+
+  @override
+  String get readingFormEstimateInvalid =>
+      'Enter a whole number of minutes, or leave it empty.';
+
+  @override
+  String get readingFormPriority => 'Priority';
+
+  @override
+  String get readingFormPriorityNone => 'No priority';
+
+  @override
+  String get readingFormNotes => 'Notes';
+
+  @override
+  String get readingFormAdd => 'Add item';
+
+  @override
+  String get readingUrlMissingScheme =>
+      'This link has no https:// in front. It is saved as typed.';
+
+  @override
+  String get readingUrlUnsupported =>
+      'This kind of link cannot be opened from here. It is saved as typed.';
+
+  @override
+  String get readingUrlInvalid =>
+      'This does not look like a web address. It is saved as typed.';
+
+  @override
+  String get readingUrlFix => 'Add https://';
+
+  @override
+  String get readingEmptyTitle => 'Nothing to read yet';
+
+  @override
+  String get readingEmptyBody =>
+      'Keep articles, links and books here, then pick what to read next.';
+
+  @override
+  String get readingEmptyAction => 'Add your first item';
+
+  @override
+  String get readingNoResultsTitle => 'No items match';
+
+  @override
+  String get readingNoResultsBody => 'No item fits the filters you chose.';
+
+  @override
+  String readingNoResultsTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are hidden by the filters',
+      one: '1 item is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingClearFilters => 'Clear filters';
+
+  @override
+  String get readingLoadErrorTitle => 'The reading list could not be loaded';
+
+  @override
+  String get readingLoadError =>
+      'Something went wrong while reading your list. Nothing was lost.';
 }

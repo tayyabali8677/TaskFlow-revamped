@@ -16537,6 +16537,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Removed'**
   String get nverRemoved;
+
+  /// No description provided for @readingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading list'**
+  String get readingTitle;
+
+  /// No description provided for @readingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get readingNew;
+
+  /// No description provided for @readingQueueUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The totals could not be read.'**
+  String get readingQueueUnavailable;
+
+  /// No description provided for @readingQueueOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing left to read} one{1 item to read} other{{count} items to read}}'**
+  String readingQueueOpen(int count);
+
+  /// No description provided for @readingQueueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'about {time}'**
+  String readingQueueTime(String time);
+
+  /// No description provided for @readingQueueUnestimated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 has no estimate} other{{count} have no estimate}}'**
+  String readingQueueUnestimated(int count);
+
+  /// No description provided for @readingMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String readingMinutes(int count);
+
+  /// No description provided for @readingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h'**
+  String readingHours(int count);
+
+  /// No description provided for @readingHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String readingHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @readingStatusToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'To read'**
+  String get readingStatusToRead;
+
+  /// No description provided for @readingStatusReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get readingStatusReading;
+
+  /// No description provided for @readingStatusRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get readingStatusRead;
+
+  /// No description provided for @readingStatusAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped'**
+  String get readingStatusAbandoned;
+
+  /// No description provided for @readingFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All items'**
+  String get readingFilterAll;
+
+  /// No description provided for @readingFilterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} {count}'**
+  String readingFilterStatus(String status, int count);
+
+  /// No description provided for @readingFilterPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by priority'**
+  String get readingFilterPriority;
+
+  /// No description provided for @readingPriorityAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any priority'**
+  String get readingPriorityAny;
+
+  /// No description provided for @readingFilterTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by tag'**
+  String get readingFilterTag;
+
+  /// No description provided for @readingSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort items'**
+  String get readingSortLabel;
+
+  /// No description provided for @readingSortAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Date added'**
+  String get readingSortAdded;
+
+  /// No description provided for @readingSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get readingSortTitle;
+
+  /// No description provided for @readingSortPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get readingSortPriority;
+
+  /// No description provided for @readingSortEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read'**
+  String get readingSortEstimate;
+
+  /// No description provided for @readingRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {stars} of 5'**
+  String readingRated(int stars);
+
+  /// No description provided for @readingOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link for {title}'**
+  String readingOpenLink(String title);
+
+  /// No description provided for @readingMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String readingMenuLabel(String title);
+
+  /// No description provided for @readingSwipeRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get readingSwipeRead;
+
+  /// No description provided for @readingSwipeDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop'**
+  String get readingSwipeDrop;
+
+  /// No description provided for @readingActionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get readingActionEdit;
+
+  /// No description provided for @readingActionRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get readingActionRead;
+
+  /// No description provided for @readingActionMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {status}'**
+  String readingActionMoveTo(String status);
+
+  /// No description provided for @readingActionConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a task'**
+  String get readingActionConvert;
+
+  /// No description provided for @readingActionOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the task'**
+  String get readingActionOpenTask;
+
+  /// No description provided for @readingActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get readingActionDelete;
+
+  /// No description provided for @readingMovedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {status}.'**
+  String readingMovedToast(String status);
+
+  /// No description provided for @readingConvertedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Task created from {title}.'**
+  String readingConvertedToast(String title);
+
+  /// No description provided for @readingConvertedAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has a task.'**
+  String get readingConvertedAlready;
+
+  /// No description provided for @readingOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get readingOpenTask;
+
+  /// No description provided for @readingDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted.'**
+  String get readingDeletedToast;
+
+  /// No description provided for @readingLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get readingLinkFailed;
+
+  /// No description provided for @readingRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished {title}'**
+  String readingRateTitle(String title);
+
+  /// No description provided for @readingRateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a rating if you like. You can skip it.'**
+  String get readingRateBody;
+
+  /// No description provided for @readingRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get readingRateLabel;
+
+  /// No description provided for @readingRateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No rating'**
+  String get readingRateNone;
+
+  /// No description provided for @readingRateStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars}'**
+  String readingRateStars(int stars);
+
+  /// No description provided for @readingRateSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get readingRateSave;
+
+  /// No description provided for @readingFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get readingFormTitleNew;
+
+  /// No description provided for @readingFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get readingFormTitleEdit;
+
+  /// No description provided for @readingFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get readingFormTitle;
+
+  /// No description provided for @readingFormTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the item a title.'**
+  String get readingFormTitleRequired;
+
+  /// No description provided for @readingFormTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the title to {max} characters or fewer.'**
+  String readingFormTitleTooLong(int max);
+
+  /// No description provided for @readingFormUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get readingFormUrl;
+
+  /// No description provided for @readingFormOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get readingFormOptional;
+
+  /// No description provided for @readingFormEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes to read'**
+  String get readingFormEstimate;
+
+  /// No description provided for @readingFormEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of minutes, or leave it empty.'**
+  String get readingFormEstimateInvalid;
+
+  /// No description provided for @readingFormPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get readingFormPriority;
+
+  /// No description provided for @readingFormPriorityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No priority'**
+  String get readingFormPriorityNone;
+
+  /// No description provided for @readingFormNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get readingFormNotes;
+
+  /// No description provided for @readingFormAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get readingFormAdd;
+
+  /// No description provided for @readingUrlMissingScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has no https:// in front. It is saved as typed.'**
+  String get readingUrlMissingScheme;
+
+  /// No description provided for @readingUrlUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of link cannot be opened from here. It is saved as typed.'**
+  String get readingUrlUnsupported;
+
+  /// No description provided for @readingUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like a web address. It is saved as typed.'**
+  String get readingUrlInvalid;
+
+  /// No description provided for @readingUrlFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Add https://'**
+  String get readingUrlFix;
+
+  /// No description provided for @readingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to read yet'**
+  String get readingEmptyTitle;
+
+  /// No description provided for @readingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep articles, links and books here, then pick what to read next.'**
+  String get readingEmptyBody;
+
+  /// No description provided for @readingEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first item'**
+  String get readingEmptyAction;
+
+  /// No description provided for @readingNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match'**
+  String get readingNoResultsTitle;
+
+  /// No description provided for @readingNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No item fits the filters you chose.'**
+  String get readingNoResultsBody;
+
+  /// No description provided for @readingNoResultsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item is hidden by the filters} other{{count} items are hidden by the filters}}'**
+  String readingNoResultsTotal(int count);
+
+  /// No description provided for @readingClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get readingClearFilters;
+
+  /// No description provided for @readingLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading list could not be loaded'**
+  String get readingLoadErrorTitle;
+
+  /// No description provided for @readingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading your list. Nothing was lost.'**
+  String get readingLoadError;
 }
 
 class _AppLocalizationsDelegate

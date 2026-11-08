@@ -91,6 +91,7 @@ const _prefixes = <String>{
   'notes', // Notes list and folders S-51, S-53 (P5-T05)
   'nedit', // Note editor S-52 (P5-T06)
   'nver', // Note version history S-54 (P5-T07)
+  'reading', // Reading list S-57 (P5-T09)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
