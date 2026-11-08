@@ -17461,6 +17461,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a milestone'**
   String get templatesEditorAddMilestone;
+
+  /// No description provided for @finSectionOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get finSectionOverview;
+
+  /// No description provided for @finSectionTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get finSectionTransactions;
+
+  /// No description provided for @finSectionAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get finSectionAccounts;
+
+  /// No description provided for @finSectionTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get finSectionTransfers;
+
+  /// No description provided for @finSectionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance sections'**
+  String get finSectionsLabel;
+
+  /// No description provided for @finBackToOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Finance'**
+  String get finBackToOverview;
+
+  /// No description provided for @finLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your accounts could not be loaded'**
+  String get finLoadErrorTitle;
+
+  /// No description provided for @finLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get finLoadError;
+
+  /// No description provided for @finRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get finRetry;
+
+  /// No description provided for @finBalanceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance unavailable'**
+  String get finBalanceUnavailable;
+
+  /// No description provided for @finOverviewEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first account'**
+  String get finOverviewEmptyTitle;
+
+  /// No description provided for @finOverviewEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every transaction belongs to an account, such as cash or a bank account. Add one to start recording money.'**
+  String get finOverviewEmptyBody;
+
+  /// No description provided for @finOverviewEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get finOverviewEmptyAction;
+
+  /// No description provided for @finNetWorthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get finNetWorthTitle;
+
+  /// Label beside a net worth figure; currency is an ISO code such as PKR.
+  ///
+  /// In en, this message translates to:
+  /// **'In {currency}'**
+  String finNetWorthIn(String currency);
 }
 
 class _AppLocalizationsDelegate

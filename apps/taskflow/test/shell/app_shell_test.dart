@@ -80,15 +80,15 @@ void main() {
     expect(find.byType(TodayScreen), findsOneWidget);
   });
 
-  _test('go(/finance) shows the finance placeholder', (tester) async {
+  _test('go(/finance) shows the finance overview', (tester) async {
     final router = await pumpApp(tester);
 
     router.go('/finance');
     await _settle(tester);
 
     expect(find.byType(FinanceScreen), findsOneWidget);
-    expect(find.text('Finance'), findsOneWidget);
-    expect(find.text('This area arrives in a later phase.'), findsOneWidget);
+    // No accounts yet: the overview leads to creating one.
+    expect(find.text('Add your first account'), findsOneWidget);
   });
 
   _test('all 12 destinations resolve to their own screen', (
@@ -109,6 +109,7 @@ void main() {
         TfDestination.inbox => find.byType(InboxScreen),
         TfDestination.focus => find.byType(FocusScreen),
         TfDestination.notes => find.byType(NotesScreen),
+        TfDestination.finance => find.byType(FinanceScreen),
         _ => find.byKey(ValueKey(destination)),
       };
       expect(

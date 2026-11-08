@@ -11291,4 +11291,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templatesEditorAddMilestone => 'Add a milestone';
+
+  @override
+  String get finSectionOverview => 'Finance';
+
+  @override
+  String get finSectionTransactions => 'Transactions';
+
+  @override
+  String get finSectionAccounts => 'Accounts';
+
+  @override
+  String get finSectionTransfers => 'Transfers';
+
+  @override
+  String get finSectionsLabel => 'Finance sections';
+
+  @override
+  String get finBackToOverview => 'Back to Finance';
+
+  @override
+  String get finLoadErrorTitle => 'Your accounts could not be loaded';
+
+  @override
+  String get finLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get finRetry => 'Try again';
+
+  @override
+  String get finBalanceUnavailable => 'Balance unavailable';
+
+  @override
+  String get finOverviewEmptyTitle => 'Add your first account';
+
+  @override
+  String get finOverviewEmptyBody =>
+      'Every transaction belongs to an account, such as cash or a bank account. Add one to start recording money.';
+
+  @override
+  String get finOverviewEmptyAction => 'Add an account';
+
+  @override
+  String get finNetWorthTitle => 'Net worth';
+
+  @override
+  String finNetWorthIn(String currency) {
+    return 'In $currency';
+  }
 }

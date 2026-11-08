@@ -3630,5 +3630,22 @@
   "templatesEditorRemove": "Remove item {n}",
   "@templatesEditorRemove": {"placeholders": {"n": {"type": "int"}}},
   "templatesEditorAddTask": "Add a task",
-  "templatesEditorAddMilestone": "Add a milestone"
+  "templatesEditorAddMilestone": "Add a milestone",
+
+  "finSectionOverview": "Finance",
+  "finSectionTransactions": "Transactions",
+  "finSectionAccounts": "Accounts",
+  "finSectionTransfers": "Transfers",
+  "finSectionsLabel": "Finance sections",
+  "finBackToOverview": "Back to Finance",
+  "finLoadErrorTitle": "Your accounts could not be loaded",
+  "finLoadError": "Nothing was changed. Try again.",
+  "finRetry": "Try again",
+  "finBalanceUnavailable": "Balance unavailable",
+  "finOverviewEmptyTitle": "Add your first account",
+  "finOverviewEmptyBody": "Every transaction belongs to an account, such as cash or a bank account. Add one to start recording money.",
+  "finOverviewEmptyAction": "Add an account",
+  "finNetWorthTitle": "Net worth",
+  "finNetWorthIn": "In {currency}",
+  "@finNetWorthIn": {"description": "Label beside a net worth figure; currency is an ISO code such as PKR.", "placeholders": {"currency": {"type": "String"}}}
 }

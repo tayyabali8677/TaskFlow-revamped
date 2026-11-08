@@ -8,6 +8,7 @@ import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
+import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
 import '../features/focus/focus_screen.dart';
@@ -125,6 +126,7 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             ),
           ),
         ],
+      TfDestination.finance => financeChildren(),
       TfDestination.focus => [
           GoRoute(
             path: 'history',
