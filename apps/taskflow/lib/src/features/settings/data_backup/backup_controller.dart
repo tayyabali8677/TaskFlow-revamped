@@ -11,7 +11,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tf_data/tf_data.dart';
+import 'package:tf_data/tf_data.dart' hide FileTooLargeException;
 import 'package:tf_domain/tf_domain.dart';
 
 import '../../../di/data_providers.dart';

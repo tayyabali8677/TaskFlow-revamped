@@ -16,7 +16,7 @@ import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/settings/data_backup/data_backup_screen.dart';
 import 'package:taskflow/src/features/settings/data_backup/file_gateway.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
-import 'package:tf_data/tf_data.dart';
+import 'package:tf_data/tf_data.dart' hide FileTooLargeException;
 import 'package:tf_import/tf_import.dart';
 import 'package:tf_ui/tf_ui.dart';
 
