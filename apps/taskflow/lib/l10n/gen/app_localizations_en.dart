@@ -10939,4 +10939,344 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readingLoadError =>
       'Something went wrong while reading your list. Nothing was lost.';
+
+  @override
+  String get templatesTitle => 'Templates';
+
+  @override
+  String get templatesNewTask => 'New task template';
+
+  @override
+  String get templatesNewProject => 'New project template';
+
+  @override
+  String get templatesKindLabel => 'Kind of template';
+
+  @override
+  String get templatesKindTask => 'Task templates';
+
+  @override
+  String get templatesKindProject => 'Project templates';
+
+  @override
+  String get templatesBuiltIn => 'Built in';
+
+  @override
+  String get templatesCustom => 'Your templates';
+
+  @override
+  String get templatesBuiltInErrorTitle =>
+      'The built-in templates could not be set up';
+
+  @override
+  String get templatesBuiltInError =>
+      'Something went wrong while preparing them. Your own templates are not affected.';
+
+  @override
+  String get templatesLoadErrorTitle => 'Templates could not be loaded';
+
+  @override
+  String get templatesLoadError =>
+      'Something went wrong while reading your templates. Nothing was lost.';
+
+  @override
+  String get templatesCustomEmptyTask =>
+      'You have not made a task template yet. Copy a built-in one, or start a new one.';
+
+  @override
+  String get templatesCustomEmptyProject =>
+      'You have not made a project template yet. Copy a built-in one, or start a new one.';
+
+  @override
+  String templatesCountTask(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesCountProject(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count milestones and tasks',
+      one: '1 milestone or task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get templatesUse => 'Use template';
+
+  @override
+  String get templatesDuplicate => 'Make a copy';
+
+  @override
+  String get templatesEdit => 'Edit';
+
+  @override
+  String get templatesDelete => 'Delete';
+
+  @override
+  String get templatesShowItems => 'Show what it creates';
+
+  @override
+  String get templatesHideItems => 'Hide the list';
+
+  @override
+  String get templatesItemsError => 'The items could not be read.';
+
+  @override
+  String get templatesMilestoneMark => 'Milestone';
+
+  @override
+  String templatesDayOffset(int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: '$day days after',
+      one: '1 day after',
+      zero: 'On the start date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get templatesOptional => 'Optional';
+
+  @override
+  String templatesCopyName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String templatesDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get templatesDeleteBody =>
+      'The template is removed. Tasks and projects already made from it stay as they are. You can undo this right afterwards.';
+
+  @override
+  String get templatesDeleteConfirm => 'Delete template';
+
+  @override
+  String get templatesDeleteKeep => 'Keep template';
+
+  @override
+  String get templatesDeletedToast => 'Template deleted.';
+
+  @override
+  String templatesAppliedTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks created.',
+      one: '1 task created.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesAppliedProject(int milestones, int tasks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      milestones,
+      locale: localeName,
+      other: '$milestones milestones',
+      one: '1 milestone',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    return 'Project created with $_temp0 and $_temp1.';
+  }
+
+  @override
+  String get templatesOpenProject => 'Open project';
+
+  @override
+  String templatesApplyTitle(String name) {
+    return 'Use $name';
+  }
+
+  @override
+  String get templatesApplyBusy => 'Creating';
+
+  @override
+  String get templatesApplyFailed =>
+      'Nothing was created. Something went wrong, and no task, milestone or project was added. Try again.';
+
+  @override
+  String get templatesApplyProjectName => 'Project name';
+
+  @override
+  String get templatesApplyNameRequired => 'Give the project a name.';
+
+  @override
+  String get templatesApplyStart => 'Start date';
+
+  @override
+  String get templatesApplyProject => 'Add the tasks to a project';
+
+  @override
+  String get templatesApplyNoProject => 'No project';
+
+  @override
+  String get templatesApplyArea => 'Area';
+
+  @override
+  String get templatesApplyNoArea => 'No area';
+
+  @override
+  String templatesApplyPreviewTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks will be created.',
+      one: '1 task will be created.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesApplyPreviewProject(int milestones, int tasks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      milestones,
+      locale: localeName,
+      other: '$milestones milestones',
+      one: '1 milestone',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    return 'A project with $_temp0 and $_temp1 will be created.';
+  }
+
+  @override
+  String templatesApplyRange(String from, String to) {
+    return 'Dates run from $from to $to.';
+  }
+
+  @override
+  String get templatesApplyConfirm => 'Create';
+
+  @override
+  String get templatesEditorTitleNewTask => 'New task template';
+
+  @override
+  String get templatesEditorTitleNewProject => 'New project template';
+
+  @override
+  String get templatesEditorTitleEdit => 'Edit template';
+
+  @override
+  String get templatesEditorName => 'Name';
+
+  @override
+  String get templatesEditorNameRequired => 'Give the template a name.';
+
+  @override
+  String templatesEditorNameTooLong(int max) {
+    return 'Keep the name to $max characters or fewer.';
+  }
+
+  @override
+  String get templatesEditorEmoji => 'Emoji';
+
+  @override
+  String get templatesEditorDescription => 'Description';
+
+  @override
+  String get templatesEditorItems => 'What it creates';
+
+  @override
+  String get templatesEditorNeedItem => 'Add at least one task.';
+
+  @override
+  String get templatesEditorItemTitleRequired => 'Give this one a title.';
+
+  @override
+  String get templatesEditorDayInvalid =>
+      'The day must be a whole number, 0 or more.';
+
+  @override
+  String get templatesEditorEstimateInvalid =>
+      'The estimate must be a whole number of minutes.';
+
+  @override
+  String templatesEditorItemTitle(int n) {
+    return 'Title of task $n';
+  }
+
+  @override
+  String templatesEditorMilestoneTitle(int n) {
+    return 'Name of milestone $n';
+  }
+
+  @override
+  String get templatesEditorItemHint => 'Task title';
+
+  @override
+  String get templatesEditorMilestoneHint => 'Milestone name';
+
+  @override
+  String templatesEditorDay(int n) {
+    return 'Days after the start date, item $n';
+  }
+
+  @override
+  String get templatesEditorDayHint => 'Day';
+
+  @override
+  String templatesEditorPriority(int n) {
+    return 'Priority of task $n';
+  }
+
+  @override
+  String get templatesEditorPriorityNone => 'No priority';
+
+  @override
+  String templatesEditorEstimate(int n) {
+    return 'Minutes for task $n';
+  }
+
+  @override
+  String get templatesEditorEstimateHint => 'Minutes';
+
+  @override
+  String templatesEditorMoveUp(int n) {
+    return 'Move item $n up';
+  }
+
+  @override
+  String templatesEditorMoveDown(int n) {
+    return 'Move item $n down';
+  }
+
+  @override
+  String templatesEditorRemove(int n) {
+    return 'Remove item $n';
+  }
+
+  @override
+  String get templatesEditorAddTask => 'Add a task';
+
+  @override
+  String get templatesEditorAddMilestone => 'Add a milestone';
 }

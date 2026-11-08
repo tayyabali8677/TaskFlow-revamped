@@ -16969,6 +16969,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong while reading your list. Nothing was lost.'**
   String get readingLoadError;
+
+  /// No description provided for @templatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get templatesTitle;
+
+  /// No description provided for @templatesNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task template'**
+  String get templatesNewTask;
+
+  /// No description provided for @templatesNewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New project template'**
+  String get templatesNewProject;
+
+  /// No description provided for @templatesKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of template'**
+  String get templatesKindLabel;
+
+  /// No description provided for @templatesKindTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task templates'**
+  String get templatesKindTask;
+
+  /// No description provided for @templatesKindProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project templates'**
+  String get templatesKindProject;
+
+  /// No description provided for @templatesBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built in'**
+  String get templatesBuiltIn;
+
+  /// No description provided for @templatesCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your templates'**
+  String get templatesCustom;
+
+  /// No description provided for @templatesBuiltInErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The built-in templates could not be set up'**
+  String get templatesBuiltInErrorTitle;
+
+  /// No description provided for @templatesBuiltInError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while preparing them. Your own templates are not affected.'**
+  String get templatesBuiltInError;
+
+  /// No description provided for @templatesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates could not be loaded'**
+  String get templatesLoadErrorTitle;
+
+  /// No description provided for @templatesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading your templates. Nothing was lost.'**
+  String get templatesLoadError;
+
+  /// No description provided for @templatesCustomEmptyTask.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not made a task template yet. Copy a built-in one, or start a new one.'**
+  String get templatesCustomEmptyTask;
+
+  /// No description provided for @templatesCustomEmptyProject.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not made a project template yet. Copy a built-in one, or start a new one.'**
+  String get templatesCustomEmptyProject;
+
+  /// No description provided for @templatesCountTask.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task} other{{count} tasks}}'**
+  String templatesCountTask(int count);
+
+  /// No description provided for @templatesCountProject.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 milestone or task} other{{count} milestones and tasks}}'**
+  String templatesCountProject(int count);
+
+  /// No description provided for @templatesMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String templatesMenuLabel(String name);
+
+  /// No description provided for @templatesUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use template'**
+  String get templatesUse;
+
+  /// No description provided for @templatesDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a copy'**
+  String get templatesDuplicate;
+
+  /// No description provided for @templatesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get templatesEdit;
+
+  /// No description provided for @templatesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get templatesDelete;
+
+  /// No description provided for @templatesShowItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what it creates'**
+  String get templatesShowItems;
+
+  /// No description provided for @templatesHideItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the list'**
+  String get templatesHideItems;
+
+  /// No description provided for @templatesItemsError.
+  ///
+  /// In en, this message translates to:
+  /// **'The items could not be read.'**
+  String get templatesItemsError;
+
+  /// No description provided for @templatesMilestoneMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get templatesMilestoneMark;
+
+  /// No description provided for @templatesDayOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'{day, plural, =0{On the start date} one{1 day after} other{{day} days after}}'**
+  String templatesDayOffset(int day);
+
+  /// No description provided for @templatesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get templatesOptional;
+
+  /// No description provided for @templatesCopyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String templatesCopyName(String name);
+
+  /// No description provided for @templatesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String templatesDeleteTitle(String name);
+
+  /// No description provided for @templatesDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The template is removed. Tasks and projects already made from it stay as they are. You can undo this right afterwards.'**
+  String get templatesDeleteBody;
+
+  /// No description provided for @templatesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template'**
+  String get templatesDeleteConfirm;
+
+  /// No description provided for @templatesDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep template'**
+  String get templatesDeleteKeep;
+
+  /// No description provided for @templatesDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Template deleted.'**
+  String get templatesDeletedToast;
+
+  /// No description provided for @templatesAppliedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task created.} other{{count} tasks created.}}'**
+  String templatesAppliedTasks(int count);
+
+  /// No description provided for @templatesAppliedProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project created with {milestones, plural, one{1 milestone} other{{milestones} milestones}} and {tasks, plural, one{1 task} other{{tasks} tasks}}.'**
+  String templatesAppliedProject(int milestones, int tasks);
+
+  /// No description provided for @templatesOpenProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Open project'**
+  String get templatesOpenProject;
+
+  /// No description provided for @templatesApplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {name}'**
+  String templatesApplyTitle(String name);
+
+  /// No description provided for @templatesApplyBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating'**
+  String get templatesApplyBusy;
+
+  /// No description provided for @templatesApplyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was created. Something went wrong, and no task, milestone or project was added. Try again.'**
+  String get templatesApplyFailed;
+
+  /// No description provided for @templatesApplyProjectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get templatesApplyProjectName;
+
+  /// No description provided for @templatesApplyNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the project a name.'**
+  String get templatesApplyNameRequired;
+
+  /// No description provided for @templatesApplyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get templatesApplyStart;
+
+  /// No description provided for @templatesApplyProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the tasks to a project'**
+  String get templatesApplyProject;
+
+  /// No description provided for @templatesApplyNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get templatesApplyNoProject;
+
+  /// No description provided for @templatesApplyArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get templatesApplyArea;
+
+  /// No description provided for @templatesApplyNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get templatesApplyNoArea;
+
+  /// No description provided for @templatesApplyPreviewTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task will be created.} other{{count} tasks will be created.}}'**
+  String templatesApplyPreviewTasks(int count);
+
+  /// No description provided for @templatesApplyPreviewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'A project with {milestones, plural, one{1 milestone} other{{milestones} milestones}} and {tasks, plural, one{1 task} other{{tasks} tasks}} will be created.'**
+  String templatesApplyPreviewProject(int milestones, int tasks);
+
+  /// No description provided for @templatesApplyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates run from {from} to {to}.'**
+  String templatesApplyRange(String from, String to);
+
+  /// No description provided for @templatesApplyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get templatesApplyConfirm;
+
+  /// No description provided for @templatesEditorTitleNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task template'**
+  String get templatesEditorTitleNewTask;
+
+  /// No description provided for @templatesEditorTitleNewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New project template'**
+  String get templatesEditorTitleNewProject;
+
+  /// No description provided for @templatesEditorTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get templatesEditorTitleEdit;
+
+  /// No description provided for @templatesEditorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get templatesEditorName;
+
+  /// No description provided for @templatesEditorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the template a name.'**
+  String get templatesEditorNameRequired;
+
+  /// No description provided for @templatesEditorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the name to {max} characters or fewer.'**
+  String templatesEditorNameTooLong(int max);
+
+  /// No description provided for @templatesEditorEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji'**
+  String get templatesEditorEmoji;
+
+  /// No description provided for @templatesEditorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get templatesEditorDescription;
+
+  /// No description provided for @templatesEditorItems.
+  ///
+  /// In en, this message translates to:
+  /// **'What it creates'**
+  String get templatesEditorItems;
+
+  /// No description provided for @templatesEditorNeedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one task.'**
+  String get templatesEditorNeedItem;
+
+  /// No description provided for @templatesEditorItemTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this one a title.'**
+  String get templatesEditorItemTitleRequired;
+
+  /// No description provided for @templatesEditorDayInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The day must be a whole number, 0 or more.'**
+  String get templatesEditorDayInvalid;
+
+  /// No description provided for @templatesEditorEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The estimate must be a whole number of minutes.'**
+  String get templatesEditorEstimateInvalid;
+
+  /// No description provided for @templatesEditorItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title of task {n}'**
+  String templatesEditorItemTitle(int n);
+
+  /// No description provided for @templatesEditorMilestoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of milestone {n}'**
+  String templatesEditorMilestoneTitle(int n);
+
+  /// No description provided for @templatesEditorItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get templatesEditorItemHint;
+
+  /// No description provided for @templatesEditorMilestoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone name'**
+  String get templatesEditorMilestoneHint;
+
+  /// No description provided for @templatesEditorDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Days after the start date, item {n}'**
+  String templatesEditorDay(int n);
+
+  /// No description provided for @templatesEditorDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get templatesEditorDayHint;
+
+  /// No description provided for @templatesEditorPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority of task {n}'**
+  String templatesEditorPriority(int n);
+
+  /// No description provided for @templatesEditorPriorityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No priority'**
+  String get templatesEditorPriorityNone;
+
+  /// No description provided for @templatesEditorEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes for task {n}'**
+  String templatesEditorEstimate(int n);
+
+  /// No description provided for @templatesEditorEstimateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get templatesEditorEstimateHint;
+
+  /// No description provided for @templatesEditorMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move item {n} up'**
+  String templatesEditorMoveUp(int n);
+
+  /// No description provided for @templatesEditorMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move item {n} down'**
+  String templatesEditorMoveDown(int n);
+
+  /// No description provided for @templatesEditorRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item {n}'**
+  String templatesEditorRemove(int n);
+
+  /// No description provided for @templatesEditorAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get templatesEditorAddTask;
+
+  /// No description provided for @templatesEditorAddMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a milestone'**
+  String get templatesEditorAddMilestone;
 }
 
 class _AppLocalizationsDelegate

@@ -19,6 +19,7 @@ import '../features/milestones/milestones_overview_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/reading/reading_screen.dart';
+import '../features/templates/templates_screen.dart';
 import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
@@ -184,6 +185,12 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: recurrencePath,
             name: 'recurrence',
             builder: (context, state) => const RecurrenceScreen(),
+          ),
+          GoRoute(
+            path: templatesPath,
+            name: 'templates',
+            builder: (context, state) =>
+                TemplatesScreen(link: TemplatesRoute.fromState(state)),
           ),
         ],
       TfDestination.calendar => [
