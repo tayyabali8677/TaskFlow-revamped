@@ -300,7 +300,7 @@ final class AutomationRunner implements TaskWriteListener {
     final skipped = [...plan.skipped];
     final notes = <String>[];
     var carried = await _history(now);
-    final pending = <PlannedAction>[...plan.actions];
+    final pending = <PlannedAutomationAction>[...plan.actions];
     var steps = 0;
     while (pending.isNotEmpty) {
       final a = pending.removeAt(0);
@@ -332,7 +332,7 @@ final class AutomationRunner implements TaskWriteListener {
 
   /// Performs one planned action, never throwing: the outcome is the entry.
   Future<AutomationLogEntry> _perform(
-    PlannedAction a,
+    PlannedAutomationAction a,
     AppliedStep applied,
     DateTime now,
     List<String> notes,
@@ -362,7 +362,7 @@ final class AutomationRunner implements TaskWriteListener {
   }
 
   Future<String> _write(
-    PlannedAction a,
+    PlannedAutomationAction a,
     AppliedStep applied,
     List<String> notes,
   ) async {
