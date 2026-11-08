@@ -667,21 +667,27 @@ final class ImportWriter {
     }
 
     final stamp = _stamp(legacyUpdatedAtMillis);
-    await _db.into(_db.transactions).insertOnConflictUpdate(
-          TransactionsCompanion(
-            id: Value(id),
-            hlc: Value(stamp.hlcSql),
-            updatedAt: Value(stamp.updatedAt),
-            lastDeviceId: Value(stamp.deviceSql),
-            accountId: Value(accountId),
-            categoryId: Value(categoryId),
-            entryType: Value(entryType),
-            amountMinor: Value(amountMinor),
-            currency: Value(currency),
-            date: Value(date),
-            description: Value(description),
-          ),
-        );
+    final companion = TransactionsCompanion(
+      id: Value(id),
+      hlc: Value(stamp.hlcSql),
+      updatedAt: Value(stamp.updatedAt),
+      lastDeviceId: Value(stamp.deviceSql),
+      accountId: Value(accountId),
+      categoryId: Value(categoryId),
+      entryType: Value(entryType),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+      date: Value(date),
+      description: Value(description),
+    );
+    if (existing.isEmpty) {
+      await _db.into(_db.transactions).insert(companion);
+    } else {
+      // A plain update: the ledger refuses an insert over an existing id (an
+      // upsert would look like a replace), and the money columns are equal.
+      await (_db.update(_db.transactions)..where((t) => t.id.equals(id)))
+          .write(companion.copyWith(id: const Value.absent()));
+    }
     return stamp.hlcSql;
   }
 
@@ -721,22 +727,26 @@ final class ImportWriter {
     }
 
     final stamp = _stamp(legacyUpdatedAtMillis);
-    await _db.into(_db.transfers).insertOnConflictUpdate(
-          TransfersCompanion(
-            id: Value(id),
-            hlc: Value(stamp.hlcSql),
-            updatedAt: Value(stamp.updatedAt),
-            lastDeviceId: Value(stamp.deviceSql),
-            fromAccountId: Value(fromAccountId),
-            toAccountId: Value(toAccountId),
-            amountMinor: Value(amountMinor),
-            currency: Value(currency),
-            feeMinor: Value(feeMinor),
-            feeAccountId: Value(feeAccountId),
-            date: Value(date),
-            description: Value(description),
-          ),
-        );
+    final companion = TransfersCompanion(
+      id: Value(id),
+      hlc: Value(stamp.hlcSql),
+      updatedAt: Value(stamp.updatedAt),
+      lastDeviceId: Value(stamp.deviceSql),
+      fromAccountId: Value(fromAccountId),
+      toAccountId: Value(toAccountId),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+      feeMinor: Value(feeMinor),
+      feeAccountId: Value(feeAccountId),
+      date: Value(date),
+      description: Value(description),
+    );
+    if (existing.isEmpty) {
+      await _db.into(_db.transfers).insert(companion);
+    } else {
+      await (_db.update(_db.transfers)..where((t) => t.id.equals(id)))
+          .write(companion.copyWith(id: const Value.absent()));
+    }
     return stamp.hlcSql;
   }
 

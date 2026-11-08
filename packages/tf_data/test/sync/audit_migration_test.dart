@@ -192,6 +192,6 @@ void main() {
       c1.customSelect('SELECT 1').get(),
       c2.customSelect('SELECT 1').get(),
     ]);
-    expect(raw()['triggers'], 196);
+    expect(raw()['triggers'], 200);
   });
 }
