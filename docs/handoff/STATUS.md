@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-02. The owner was away and asked for everything up to P4 to be finished today. P0 to P4 are built, audited and gated on `main`. P5 and later start when the owner says so. Update this file at the end of every working session.
+Updated 2026-11-08. P0 to P5 are built, audited and gated on `main`. P6 data layer is done and audited; P6 screens are in progress. P7 and P9 not started. Update this file at the end of every working session.
 
 ## Where we are
 
@@ -11,8 +11,8 @@ Updated 2026-11-02. The owner was away and asked for everything up to P4 to be f
 | P2 Sync | Built and gated. **Not proven on real devices.** Needs the owner's 3-device run and OK on 3 decisions (below). |
 | P3 Time | Done, hardened. Android foreground service has **never run on a device**. |
 | P4 Habits, wellness, goals, rituals | Done and audited (5 bugs fixed). |
-| P5 Notes | **Screens built, gated headless, not proven on devices.** Notes list and folders, the rich text note editor (flutter_quill behind `NoteEditorController`, autosave that cannot lose typed text), version history, reading list, task and project templates, notes in the command palette and `taskflow://note/<id>` links sit on top of the schema v7 data layer. Android typing, selection handles and the Windows shortcut feel are owner checks (`OWNER-CHECKLIST.md`, section P). See `P5-progress.md`, section App lane. |
-| P6 Money | **Not started, owner will start later.** Money logic in tf_domain is built and was audited (7 bugs fixed). Data layer and screens are not built. A half-finished data branch exists unmerged (`worktree-agent-a95e47d4137aed4c7`). |
+| P5 Notes, reading list, templates | Done and audited (13 bugs fixed). Editor uses flutter_quill 11.5.1. Not run on a device: Android IME, Windows shortcuts, FTS5 trigram search on both platforms (see OWNER-CHECKLIST section P). |
+| P6 Money | Money logic and data layer (schema v8: accounts, ledger, transfers, savings, debts, budgets, receipts) done and audited (11 bugs fixed in total). Screens in progress: accounts, transaction form, transactions, transfers first; then dashboard, budgets, savings, debts, receipts. |
 | P7 Extended, P9 Ship-ready | Not started. |
 | P8 Old app retirement | Dropped. The old app has no real data. |
 
