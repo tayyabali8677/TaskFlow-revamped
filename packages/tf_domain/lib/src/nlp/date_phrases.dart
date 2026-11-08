@@ -122,10 +122,19 @@ final class DatePhrases {
       _Rule(_in, (m) {
         final count = int.parse(m.namedGroup('n')!);
         final unit = m.namedGroup('u')!.toLowerCase();
-        if (v.weekUnits.contains(unit)) return plain(today.addDays(count * 7));
-        if (v.dayUnits.contains(unit)) return plain(today.addDays(count));
-        if (v.monthUnits.contains(unit)) return plain(today.addMonths(count));
-        return plain(today.addYears(count));
+        final LocalDate date;
+        if (v.weekUnits.contains(unit)) {
+          date = today.addDays(count * 7);
+        } else if (v.dayUnits.contains(unit)) {
+          date = today.addDays(count);
+        } else if (v.monthUnits.contains(unit)) {
+          date = today.addMonths(count);
+        } else {
+          date = today.addYears(count);
+        }
+        // A year past 9999 prints as five digits, which the storage format
+        // (and `LocalDate.parse`) refuses: not a date, so it stays text.
+        return date.year > 9999 ? null : plain(date);
       }),
       _Rule(_nextYear, (m) => plain(today.addYears(1))),
       _Rule(_nextMonth, (m) => plain(today.addMonths(1))),
