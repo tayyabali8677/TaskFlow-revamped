@@ -17,7 +17,6 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../core/feedback/write_failed.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/notes_providers.dart';
-import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../projects/undo_toaster.dart';
 
@@ -105,9 +104,8 @@ class NotesActions {
         undo: () async {
           // The old folder may be gone meanwhile: the note then goes to the
           // top level rather than the undo failing.
-          final back = from != null && await _folders.find(from) != null
-              ? from
-              : null;
+          final back =
+              from != null && await _folders.find(from) != null ? from : null;
           await notes.move(note.id, back);
         },
       ),

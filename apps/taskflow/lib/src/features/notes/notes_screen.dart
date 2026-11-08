@@ -160,11 +160,18 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
         final listPane = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Toolbar(
-              search: _search,
-              view: view,
-              showFoldersButton: !two,
-              onFolders: _showFolders,
+            // At large text the controls can be taller than the window: they
+            // scroll within a share of the height so the list keeps room.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: box.maxHeight * 0.35),
+              child: SingleChildScrollView(
+                child: _Toolbar(
+                  search: _search,
+                  view: view,
+                  showFoldersButton: !two,
+                  onFolders: _showFolders,
+                ),
+              ),
             ),
             const SizedBox(height: TfSpacing.s3),
             Expanded(
@@ -212,7 +219,10 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              header,
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: box.maxHeight * 0.3),
+                child: SingleChildScrollView(child: header),
+              ),
               const SizedBox(height: TfSpacing.s4),
               Expanded(child: body),
             ],

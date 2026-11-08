@@ -40,8 +40,7 @@ final class SelectedNoteController extends Notifier<String?> {
   void select(String? id) => state = id;
 }
 
-final selectedNoteProvider =
-    NotifierProvider<SelectedNoteController, String?>(
+final selectedNoteProvider = NotifierProvider<SelectedNoteController, String?>(
   SelectedNoteController.new,
 );
 
@@ -75,9 +74,7 @@ final noteFoldersProvider = StreamProvider.autoDispose<List<NoteFolderData>>(
 /// The folder tree built from [noteFoldersProvider]: orphans and cycles are
 /// repaired the same way on every device.
 final noteFolderTreeProvider = Provider.autoDispose<AsyncValue<FolderTree>>(
-  (ref) => ref
-      .watch(noteFoldersProvider)
-      .whenData(NoteFolderRepository.treeOf),
+  (ref) => ref.watch(noteFoldersProvider).whenData(NoteFolderRepository.treeOf),
 );
 
 /// Every live note, newest first (the source of the counts).
@@ -131,10 +128,10 @@ final notesListProvider =
   final scope = view.scope;
   return repo
       .watchList(
-        filter: view.filter,
-        sort: view.sort,
-        descending: view.descending,
-      )
+    filter: view.filter,
+    sort: view.sort,
+    descending: view.descending,
+  )
       .asyncMap((allowed) async {
     final ids = {for (final n in allowed) n.id};
     final hits = await search.search(

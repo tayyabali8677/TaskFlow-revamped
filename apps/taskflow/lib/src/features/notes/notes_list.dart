@@ -44,13 +44,16 @@ class NotesList extends ConsumerWidget {
     final counts = ref.watch(noteCountsProvider).value ?? NoteCounts.empty;
     return list.when(
       skipLoadingOnReload: true,
-      loading: () => Padding(
-        padding: const EdgeInsets.all(TfSpacing.s3),
-        child: TfSkeletonList(
-          key: const ValueKey('notes-loading'),
-          semanticLabel: l10n.commonLoading,
-          rows: 5,
-          twoLines: true,
+      loading: () => SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Padding(
+          padding: const EdgeInsets.all(TfSpacing.s3),
+          child: TfSkeletonList(
+            key: const ValueKey('notes-loading'),
+            semanticLabel: l10n.commonLoading,
+            rows: 5,
+            twoLines: true,
+          ),
         ),
       ),
       error: (e, _) => TfErrorState.component(
@@ -62,10 +65,9 @@ class NotesList extends ConsumerWidget {
       ),
       data: (notes) {
         if (notes.isEmpty) {
-          return _Empty(
-            view: view,
-            total: counts.total,
-            onCreate: onCreate,
+          // Scrolls when large text leaves less height than the message.
+          return SingleChildScrollView(
+            child: _Empty(view: view, total: counts.total, onCreate: onCreate),
           );
         }
         final grid = view.layout == NotesLayout.grid;
@@ -381,9 +383,8 @@ class NoteTile extends ConsumerWidget {
     await actions.moveNote(
       note,
       choice.id,
-      folderName: choice.id == null
-          ? topLevel
-          : tree.row(choice.id!)?.name ?? '',
+      folderName:
+          choice.id == null ? topLevel : tree.row(choice.id!)?.name ?? '',
     );
   }
 }

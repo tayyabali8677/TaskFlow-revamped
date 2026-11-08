@@ -34,10 +34,13 @@ class NotePane extends ConsumerWidget {
     final note = ref.watch(noteProvider(id));
     return note.when(
       skipLoadingOnReload: true,
-      loading: () => TfSkeletonList(
-        semanticLabel: l10n.commonLoading,
-        rows: 4,
-        twoLines: true,
+      loading: () => SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: TfSkeletonList(
+          semanticLabel: l10n.commonLoading,
+          rows: 4,
+          twoLines: true,
+        ),
       ),
       error: (e, _) => TfErrorState.component(
         title: l10n.notesLoadErrorTitle,

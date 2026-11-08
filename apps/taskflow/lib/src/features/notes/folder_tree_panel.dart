@@ -65,6 +65,8 @@ class FolderTreePanel extends ConsumerWidget {
     return FocusTraversalGroup(
       child: ListView(
         key: const ValueKey('folder-tree'),
+        // The panel is also shown inside a sheet that has no fixed height.
+        shrinkWrap: true,
         padding: const EdgeInsets.symmetric(vertical: TfSpacing.s2),
         children: [
           _PlaceRow(
@@ -520,7 +522,8 @@ class _RowShell extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        Icon(icon, size: 20, color: iconColour ?? c.textSecondary),
+                        Icon(icon,
+                            size: 20, color: iconColour ?? c.textSecondary),
                         const SizedBox(width: TfSpacing.s2),
                         Expanded(
                           child: Text(

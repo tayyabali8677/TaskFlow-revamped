@@ -68,7 +68,9 @@ class _FolderFormState extends State<_FolderForm> {
     final l10n = context.l10n;
     final editing = widget.folder != null;
     return TfDialog(
-      title: editing ? l10n.notesFolderFormTitleEdit : l10n.notesFolderFormTitleNew,
+      title: editing
+          ? l10n.notesFolderFormTitleEdit
+          : l10n.notesFolderFormTitleNew,
       message: widget.parentName == null
           ? null
           : l10n.notesFolderFormInside(widget.parentName!),
