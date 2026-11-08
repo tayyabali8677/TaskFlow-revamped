@@ -116,6 +116,11 @@ final class SyncScheduler {
       await runMaintenance();
     } finally {
       _running = false;
+      // A sync asked for while maintenance held the scheduler is not dropped.
+      if (_again && _enabled) {
+        _again = false;
+        _later();
+      }
     }
   }
 

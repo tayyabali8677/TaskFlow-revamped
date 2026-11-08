@@ -104,9 +104,16 @@ final class SyncService {
 
   Future<SyncResult> _sync() async {
     final restoring = await store.getState(restoreReconcileKey) != null;
-    if (restoring) await engine.reingestOwnLog();
+    // The marker stays until the own log was read completely: a segment that
+    // could not be read this time (a half synced folder) still holds edits
+    // the restore discarded.
+    final reread = restoring ? await engine.reingestOwnLog() : null;
     final res = await engine.sync();
-    if (restoring && res.status == SyncStatus.ok && res.errors.isEmpty) {
+    if (restoring &&
+        reread!.status == SyncStatus.ok &&
+        reread.errors.isEmpty &&
+        res.status == SyncStatus.ok &&
+        res.errors.isEmpty) {
       await store.setState(restoreReconcileKey, null);
     }
     return lastResult = res;

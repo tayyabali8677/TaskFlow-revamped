@@ -354,7 +354,7 @@ final class LanSyncTransport implements SyncTransport {
     for (final m in remoteMetas) {
       if (m.deviceId == own) continue;
       final local = localMetas[m.deviceId];
-      if (local == null || m.publishedWallMs > local.publishedWallMs) {
+      if (local == null || _isNewerMeta(m, local)) {
         await _storeFor(m.deviceId).putOwnMeta(m);
       }
       final store = _storeFor(m.deviceId);
@@ -391,4 +391,14 @@ final class LanSyncTransport implements SyncTransport {
     await server.stop();
     await discovery?.stop();
   }
+}
+
+/// Whether [remote] supersedes [local]. Ordered by what only grows (the log
+/// head, then the GC epoch) and only then by the sender's wall clock: a device
+/// that once published with its clock set ahead would otherwise be frozen at
+/// that meta, and its later epoch and acknowledgements would never arrive.
+bool _isNewerMeta(PeerMeta remote, PeerMeta local) {
+  if (remote.headSeq != local.headSeq) return remote.headSeq > local.headSeq;
+  if (remote.gcEpoch != local.gcEpoch) return remote.gcEpoch > local.gcEpoch;
+  return remote.publishedWallMs > local.publishedWallMs;
 }

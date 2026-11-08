@@ -35,6 +35,7 @@ final class HttpMailboxServer {
     InternetAddress? address,
     this.port = 0,
     this.maxBodyBytes = 64 << 20,
+    this.readTimeout = const Duration(seconds: 30),
     int Function()? nowMs,
   })  : _wire = HttpWire(keys),
         _address = address ?? InternetAddress.anyIPv4,
@@ -46,6 +47,12 @@ final class HttpMailboxServer {
   /// 0 picks a free port; read [port] after [start].
   int port;
   final int maxBodyBytes;
+
+  /// How long a request body may go without a new chunk before the
+  /// connection is dropped. Without it a peer that stops sending holds the
+  /// socket and the buffered bytes for ever (the body is read before the
+  /// signature can be checked, so this runs before authentication).
+  final Duration readTimeout;
 
   final HttpWire _wire;
   final InternetAddress _address;
@@ -107,7 +114,14 @@ final class HttpMailboxServer {
     if (req.contentLength > maxBodyBytes) {
       return _plain(req, HttpStatus.requestEntityTooLarge);
     }
-    final body = await _readCapped(req);
+    final Uint8List? body;
+    try {
+      body = await _readCapped(req);
+    } on TimeoutException {
+      rejectedRequests++;
+      req.response.detachSocket().then((s) => s.destroy(), onError: (_) {});
+      return;
+    }
     if (body == null) return _plain(req, HttpStatus.requestEntityTooLarge);
 
     final pathAndQuery =
@@ -236,7 +250,7 @@ final class HttpMailboxServer {
 
   Future<Uint8List?> _readCapped(HttpRequest req) async {
     final out = BytesBuilder(copy: false);
-    await for (final chunk in req) {
+    await for (final chunk in req.timeout(readTimeout)) {
       out.add(chunk);
       if (out.length > maxBodyBytes) return null;
     }

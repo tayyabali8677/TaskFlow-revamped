@@ -616,3 +616,27 @@ Progress and file list: `docs/handoff/P5-progress.md`. Editor decision: `docs/ha
 - **P5-D8 Reading item rules.** A rating belongs to `read` and is cleared when the item leaves it; `status_changed_at` is the finish date; a broken URL is stored as typed and judged by `UrlCheck` (`none`, `valid`, `missingScheme`, `unsupportedScheme`, `invalid`). `convertToTask` is one transaction and idempotent (a live converted task is returned, nothing written; a deleted one allows a new conversion). Two devices converting one item still make two tasks; the item keeps the later link (no resolver, same class of gap as reminders).
 - **P5-D9 Task links follow the task.** `note_task_links` has a cascading edge from `tasks`, so deleting a task tombstones the links and undoing the delete revives them. Links written in the text (`taskflow://...`) are not rows; they are the derived `note_link_index`, and the "linked tasks" count is explicit links plus text links to live tasks, de-duplicated.
 - **P5-D10 Where the plan was not followed.** No `note_link_index` CASCADE (a cascade from `notes` would break the "no cascade from a synchronisable table" rule; the indexer removes rows instead). `SearchKind.note` is not added to `tf_domain` (an exhaustive switch in the app would break); the palette source belongs to the app lane. Importer, Markdown conversion and every screen are out of scope. The editor widget is not added (P5-T01 is a decision record).
+
+## P2 sync audit (adversarial pass, 2026-11-08)
+
+Tests: `packages/tf_sync/test/audit_*_test.dart`, `packages/tf_data/test/sync/audit_p2b_*_test.dart`, `apps/taskflow/test/audit_p2/`. No wire or on-disk format changed; the new `sync.snapshotOwed` key is a local `sync_state` row that older builds ignore.
+
+Fixed:
+
+- **A1 GC snapshot lost on a failed publish.** `runGc` saved the new epoch, then published the snapshot and meta in one try block. If that failed (folder busy, network gone), nothing ever republished the snapshot, so every device behind the epoch stayed quarantined with no snapshot to resync from. The epoch bump now sets `sync.snapshotOwed`; the next push publishes a snapshot and clears it.
+- **A2 Restore marker cleared too early.** `SyncService` dropped `restore.reconcile` when `engine.sync()` was clean, ignoring errors from `reingestOwnLog()`. A half-synced own log therefore lost the edits made between the backup and the restore for good. The marker now stays until both passes are clean.
+- **A3 Forgotten device blocked GC.** `runGc` ran the handshake over every meta, forgotten devices included, so an abandoned phone on a newer schema or a higher epoch returned `blocked` or `behind the gc epoch` for ever. `sync()` already left forgotten devices out; `runGc` now does too.
+- **A4 LAN hub meta frozen by a wrong clock.** The hub copied a neighbour's meta of a third device only if its `publishedWallMs` was larger. A device that once published with its clock ahead was frozen at that meta (later epoch, schema and acknowledgements never arrived; GC never saw it as stale). Order is now log head, then epoch, then wall time.
+- **A5 HTTP server held stalled bodies.** The body is read before the signature can be checked and nothing timed it, so one half-sent request pinned a socket and its buffer. `readTimeout` (default 30 s per chunk) now drops it.
+- **A6 Whole-log rehash on every request.** The LAN server and the hub exchange build a new `FolderMailbox` per request; its per-instance verified cache never hit, so every listing read and hashed every segment (logs are never compacted). The cache is now shared across instances (same key: path, size, mtime).
+- **A7 Sync request lost during maintenance.** A debounced run asked for while the hourly maintenance held the scheduler set a flag nobody read until the next five minute tick; the flag is now honoured when maintenance ends.
+
+Found, not changed (owner decision or too wide for a safe patch):
+
+- **N1 The pairing code is one shared symmetric key.** Any paired device can sign as any device id (write another device's log, meta, or `DELETE` its segments). Fixing it needs per-device keys or signatures, a protocol change. Stated threat model: devices of one person.
+- **N2 Pairing code stored in plain text** in `device_preferences` (already P2-T16-3). Secure store is the fix.
+- **N3 Discovery beacons carry no timestamp.** A captured beacon can be replayed from another host to make peers dial it. It gets only sealed, signed requests, so this is a nuisance, not a leak. Adding a timestamp changes the beacon format.
+- **N4 Segments that fail to open (cipher, corrupt, malformed) advance the cursor for good.** With the folder transport a third party who can write to the folder can plant a junk file at a future `seq` and make this device skip that sequence number; a real segment published later under it is ignored. Needs the segment name to commit to the writer (format change) or a retry rule.
+- **N5 Rows parked as `constraint` are never retried.** The ack has already moved past them.
+- **N6 With no known peers, tombstones older than 90 days are purged** (design 3.4). A device paired later that still holds the live row brings it back.
+- **N7 HTTP client has a flat 10 s timeout** for any call, so a very large snapshot over a slow link can never finish. The daily size of a task database makes this unlikely today.

@@ -237,6 +237,8 @@ final class SyncEngine {
   static const String _kKnown = 'sync.knownPeers';
   static const String _kOwnMax = 'sync.ownMax';
   static const String _kPubSchema = 'sync.pubSchema';
+  // Set when a GC epoch bump needs a snapshot that is not yet published.
+  static const String _kSnapOwed = 'sync.snapshotOwed';
   static String _kPeer(String id) => '$peerLogKeyPrefix$id';
 
   Future<int> _epoch() async =>
@@ -746,8 +748,9 @@ final class SyncEngine {
   Future<void> _push(SyncResult res) async {
     final batch = await store.readOutbox();
     final lastShape = await store.getState(_kPubSchema);
+    final owed = await store.getState(_kSnapOwed) != null;
     final reshaped =
-        lastShape != null && lastShape != '${config.schemaVersion}';
+        owed || (lastShape != null && lastShape != '${config.schemaVersion}');
     if (batch.isEmpty && !reshaped) {
       // Nothing to publish, but the queue may still name rows that no longer
       // exist (garbage collected, dropped, replaced by a restore). Trim it.
@@ -777,6 +780,7 @@ final class SyncEngine {
     await store.setState(_kSeq, '$seq');
     await store.setState(_kPubSchema, '${config.schemaVersion}');
     await store.clearOutbox(batch);
+    if (owed) await store.setState(_kSnapOwed, null);
     res.pushedSeq = seq;
   }
 
@@ -896,12 +900,18 @@ final class SyncEngine {
         skippedReason: 'unreachable: ${e.message}',
       );
     }
+    // A forgotten device takes no part in any decision (sync() leaves it out
+    // too): its old schema or epoch must not stop collection for good.
+    final forgotten = await _forgotten();
     final hs = evaluateHandshake(
       ownId: config.deviceId,
       ownSchema: config.schemaVersion,
       ownProtocol: config.protocolVersion,
       ownEpoch: epoch,
-      peers: metas,
+      peers: [
+        for (final m in metas)
+          if (!forgotten.contains(m.deviceId)) m,
+      ],
     );
     if (hs.blocked || epoch < hs.groupEpoch) {
       return GcResult(
@@ -925,8 +935,12 @@ final class SyncEngine {
     if (purged > 0 && plan.hasStalePeers) {
       newEpoch = hs.groupEpoch + 1;
       await store.setState(_kEpoch, '$newEpoch');
+      // A snapshot that fails to publish here is retried by the next push;
+      // without it every device behind the epoch stays quarantined.
+      await store.setState(_kSnapOwed, '$newEpoch');
       try {
         await publishSnapshot();
+        await store.setState(_kSnapOwed, null);
         await _publishMeta(newEpoch, metas);
       } on MailboxException {
         // The epoch is saved; the next sync publishes the meta.

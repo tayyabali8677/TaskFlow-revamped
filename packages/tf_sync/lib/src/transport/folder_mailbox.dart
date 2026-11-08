@@ -64,7 +64,15 @@ final class FolderMailbox implements Mailbox {
 
   /// Paths already hashed, keyed by `path|size|modifiedMs`, so a listing does
   /// not re-read segments that have not changed.
-  final Set<String> _verified = {};
+  /// Files already hashed and found intact, keyed by path, size and mtime.
+  /// Shared by every instance: the LAN server and the hub exchange open a new
+  /// mailbox per request, and a per-instance cache would re-read and re-hash
+  /// the whole log on every listing.
+  static final Set<String> _verified = {};
+
+  /// How many segment files were read and hashed to check them (diagnostics
+  /// and tests).
+  static int segmentsHashed = 0;
 
   String get _sep => Platform.pathSeparator;
   String _devDir(String id) => '${root.path}$_sep$id';
@@ -232,6 +240,7 @@ final class FolderMailbox implements Mailbox {
       final key =
           '${file.path}|${stat.size}|${stat.modified.millisecondsSinceEpoch}';
       if (_verified.contains(key)) return true;
+      segmentsHashed++;
       final ok = _hash(await file.readAsBytes()) == ref.sha256;
       if (ok) {
         if (_verified.length > 4096) _verified.clear();
