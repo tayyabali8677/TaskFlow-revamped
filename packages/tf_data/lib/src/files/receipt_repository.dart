@@ -68,7 +68,7 @@ final class ReceiptRepository {
   }) async {
     await _requireCurrent(transactionId);
     final stored = await _files.stage(bytes);
-    return _db.transaction(() async {
+    final link = await _db.transaction(() async {
       await _requireCurrent(transactionId);
       final file = await _files.register(
         stored,
@@ -79,6 +79,8 @@ final class ReceiptRepository {
       beforeLink?.call();
       return _link(transactionId, file.id);
     });
+    await _files.ensureStored(stored, bytes);
+    return link;
   }
 
   /// Attaches a file that is already stored (a receipt reused on another

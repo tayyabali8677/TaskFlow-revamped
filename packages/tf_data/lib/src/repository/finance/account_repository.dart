@@ -48,6 +48,7 @@ final class AccountRepository {
     if (!kinds.contains(kind)) {
       throw ArgumentError.value(kind, 'kind', 'one of $kinds');
     }
+    requireSafeAmount(openingBalance, 'the opening balance');
     final stamp = _sync.stamp();
     final id = Uuid.v7().toString();
     await _db.transaction(() async {
@@ -136,6 +137,7 @@ final class AccountRepository {
   /// no ledger rows; afterwards throws [LedgerRule.accountInUse] (record an
   /// adjustment instead).
   Future<AccountRow> setOpeningBalance(String id, Money opening) async {
+    requireSafeAmount(opening, 'the opening balance');
     return _db.transaction(() async {
       final account = await _requireLive(id);
       if (opening.currency != account.currency) {

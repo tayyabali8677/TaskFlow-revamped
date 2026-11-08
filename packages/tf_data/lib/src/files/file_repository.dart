@@ -91,9 +91,21 @@ final class FileRepository {
   }) async {
     _checkMeta(mimeType, width, height);
     final stored = await stage(bytes);
-    return _db.transaction(
+    final row = await _db.transaction(
       () => register(stored, mimeType: mimeType, width: width, height: height),
     );
+    await ensureStored(stored, bytes);
+    return row;
+  }
+
+  /// Puts [bytes] back if the blob [stored] is gone. Call after the row is
+  /// live (so no collection can take it again): a collection pass that ran
+  /// between [stage] and [register] may have removed the blob of a file whose
+  /// row was tombstoned long ago, and the row then revived points at nothing.
+  Future<void> ensureStored(StoredFile stored, Uint8List bytes) async {
+    if (await _store.sizeOf(stored.key) != stored.sizeBytes) {
+      await _store.putBytes(bytes);
+    }
   }
 
   /// Writes the bytes only (step one of an attach). Throws
@@ -246,19 +258,25 @@ final class FileRepository {
     var deleted = 0;
     for (final key in await _store.keys()) {
       final sha = sha256OfKey(key);
-      final rows = await (_db.select(_db.files)
-            ..where((f) => f.sha256.equals(sha)))
-          .get();
-      if (rows.any((r) => r.deletedAt == null)) continue;
-      final int? since;
-      if (rows.isEmpty) {
-        since = await _store.modifiedAtMillis(key);
-      } else {
-        since = rows.map((r) => r.deletedAt!).reduce((a, b) => a > b ? a : b);
-      }
-      if (since == null || since < cutoff) {
-        if (await _store.delete(key)) deleted++;
-      }
+      // Decide and delete in one database transaction: a row revived by an
+      // attach (which registers inside a transaction too) is either seen here
+      // as live or written after this blob is gone, and the attach then puts
+      // its bytes back (`ensureStored`).
+      final removed = await _db.transaction(() async {
+        final rows = await (_db.select(_db.files)
+              ..where((f) => f.sha256.equals(sha)))
+            .get();
+        if (rows.any((r) => r.deletedAt == null)) return false;
+        final int? since;
+        if (rows.isEmpty) {
+          since = await _store.modifiedAtMillis(key);
+        } else {
+          since = rows.map((r) => r.deletedAt!).reduce((a, b) => a > b ? a : b);
+        }
+        if (since == null || since < cutoff) return _store.delete(key);
+        return false;
+      });
+      if (removed) deleted++;
     }
     return GarbageReport(rowsTombstoned: tombstoned, blobsDeleted: deleted);
   }

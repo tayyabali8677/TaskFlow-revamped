@@ -46,6 +46,7 @@ final class DebtRepository {
     String? person,
     String? description,
   }) async {
+    requireSafeAmount(original, 'the original amount');
     if (!original.isPositive) {
       throw const LedgerRuleViolation(
           LedgerRule.invalid, 'the original amount must be positive');
@@ -104,6 +105,7 @@ final class DebtRepository {
     return _db.transaction(() async {
       final debt = await _require(id);
       if (original != null) {
+        requireSafeAmount(original, 'the original amount');
         if (!original.isPositive) {
           throw const LedgerRuleViolation(
               LedgerRule.invalid, 'the original amount must be positive');
@@ -175,6 +177,7 @@ final class DebtRepository {
     String? note,
     bool allowOverpayment = false,
   }) async {
+    requireSafeAmount(amount);
     if (!amount.isPositive) {
       throw const LedgerRuleViolation(
           LedgerRule.invalid, 'the amount must be positive');
@@ -226,6 +229,7 @@ final class DebtRepository {
     String? note,
     bool allowOverpayment = false,
   }) async {
+    if (amount != null) requireSafeAmount(amount);
     if (amount != null && !amount.isPositive) {
       throw const LedgerRuleViolation(
           LedgerRule.invalid, 'the amount must be positive');

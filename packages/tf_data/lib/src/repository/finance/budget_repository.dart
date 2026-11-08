@@ -204,6 +204,7 @@ final class BudgetRepository {
   }
 
   static void _check(Money limit, int? thresholdPercent) {
+    requireSafeAmount(limit, 'a budget limit');
     if (!limit.isPositive) {
       throw const LedgerRuleViolation(
           LedgerRule.invalid, 'a budget limit is a positive amount');

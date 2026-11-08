@@ -1630,7 +1630,8 @@ void main() {
       }, {
         for (final t in ledgerTables) ...[
           'tf_ledger_${t}_im',
-          'tf_ledger_${t}_nd'
+          'tf_ledger_${t}_nd',
+          'tf_ledger_${t}_ni'
         ],
       });
     });
@@ -1931,7 +1932,7 @@ void main() {
 
       test('the guards are installed once and kept on reopen', () async {
         final before = ledgerGuardStatements();
-        expect(before, hasLength(8));
+        expect(before, hasLength(12));
         await db.installLedgerGuards();
         await db.installLedgerGuards();
         final rows = await db
@@ -1939,7 +1940,7 @@ void main() {
                 "WHERE type = 'trigger' AND name LIKE 'tf\\_ledger\\_%' "
                 "ESCAPE '\\'")
             .get();
-        expect(rows, hasLength(8));
+        expect(rows, hasLength(12));
       });
     });
   });

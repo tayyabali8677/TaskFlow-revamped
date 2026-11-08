@@ -41,9 +41,12 @@ final class TransferRepository {
     String? description,
   }) async {
     _requirePositive(amount);
-    if (fee != null && fee.isNegative) {
-      throw const LedgerRuleViolation(
-          LedgerRule.invalid, 'a fee is zero or a positive magnitude');
+    if (fee != null) {
+      requireSafeAmount(fee, 'the fee');
+      if (fee.isNegative) {
+        throw const LedgerRuleViolation(
+            LedgerRule.invalid, 'a fee is zero or a positive magnitude');
+      }
     }
     if (fromAccountId == toAccountId) {
       throw const LedgerRuleViolation(
@@ -86,6 +89,13 @@ final class TransferRepository {
     String? description,
   }) async {
     if (amount != null) _requirePositive(amount);
+    if (fee != null) {
+      requireSafeAmount(fee, 'the fee');
+      if (fee.isNegative) {
+        throw const LedgerRuleViolation(
+            LedgerRule.invalid, 'a fee is zero or a positive magnitude');
+      }
+    }
     return _db.transaction(() async {
       final row = await _require(id);
       await requireNotForkLoser(_db, _table, id);
@@ -395,6 +405,7 @@ final class TransferRepository {
   }
 
   static void _requirePositive(Money amount) {
+    requireSafeAmount(amount);
     if (!amount.isPositive) {
       throw const LedgerRuleViolation(
           LedgerRule.invalid, 'the amount is a positive magnitude');

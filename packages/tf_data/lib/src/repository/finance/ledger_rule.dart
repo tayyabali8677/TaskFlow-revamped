@@ -115,6 +115,21 @@ final class OverdrawWarning {
       'OverdrawWarning($accountId -> ${balanceAfter.format()})';
 }
 
+/// Refuses an amount whose magnitude is beyond [Money.maxMinorUnits] (2^53-1).
+///
+/// A balance is a sum of many amounts. Money itself does not check its
+/// arithmetic, so a few amounts near the 64-bit limit wrap to a negative
+/// balance, and on the web every integer above 2^53 is already rounded.
+/// Typed input is capped at the same bound by `Money.parse`; this makes the
+/// repository API agree, so no stored amount can make a sum unsafe.
+void requireSafeAmount(Money amount, [String what = 'the amount']) {
+  if (amount.minorUnits > Money.maxMinorUnits ||
+      amount.minorUnits < -Money.maxMinorUnits) {
+    throw LedgerRuleViolation(LedgerRule.invalid,
+        '$what is beyond ${Money.maxMinorUnits} minor units');
+  }
+}
+
 /// A written row together with the warnings the write raised.
 final class Written<T> {
   const Written(this.row, [this.warnings = const []]);

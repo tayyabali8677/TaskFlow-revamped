@@ -53,8 +53,15 @@ final class DirectoryFileStore extends FileStore {
     final key = storageKeyFor(sha);
     final target = _file(key);
     if (await target.exists() && await target.length() == digest.size) {
-      // Already stored: same bytes, nothing to rewrite.
+      // Already stored: same bytes, nothing to rewrite. Refresh the time: the
+      // blob is wanted again, so the collector must not read it as an old
+      // orphan.
       await temp.delete();
+      try {
+        await target.setLastModified(DateTime.now());
+      } on FileSystemException {
+        // Gone or read-only meanwhile; the put below the caller reports it.
+      }
     } else {
       await target.parent.create(recursive: true);
       await temp.rename(target.path);

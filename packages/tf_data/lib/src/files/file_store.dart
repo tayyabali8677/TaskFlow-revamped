@@ -126,7 +126,7 @@ final class _DigestSink implements Sink<crypto.Digest> {
 abstract class FileStore {
   /// Stores the bytes of [bytes] (a stream, so a large file is never held
   /// twice), returning their hash, size and key. If the same bytes are already
-  /// stored, nothing is rewritten. If a blob of that key exists but is damaged
+  /// stored, nothing is rewritten (the blob's time is refreshed). If a blob of that key exists but is damaged
   /// (wrong size), it is replaced with these bytes.
   ///
   /// Throws [FileTooLargeException] past [maxStoredFileBytes]; nothing is left
@@ -180,10 +180,10 @@ final class MemoryFileStore extends FileStore {
     final sha = digest.close();
     final key = storageKeyFor(sha);
     final data = out.takeBytes();
-    if (_blobs[key]?.length != data.length) {
-      _blobs[key] = data;
-      _written[key] = _clock();
-    }
+    // A put of bytes already held also refreshes the time: the blob is wanted
+    // again right now, so the collector must not read it as an old orphan.
+    if (_blobs[key]?.length != data.length) _blobs[key] = data;
+    _written[key] = _clock();
     return StoredFile(sha256: sha, sizeBytes: data.length, key: key);
   }
 
