@@ -21,6 +21,7 @@ class _Entry {
     required this.body,
     required this.keywords,
     required this.onTap,
+    this.onLongPress,
     this.isWarning = false,
   });
 
@@ -28,6 +29,9 @@ class _Entry {
   final String body;
   final String keywords;
   final VoidCallback onTap;
+
+  /// A hidden shortcut on the row (About: the notification check).
+  final VoidCallback? onLongPress;
   final bool isWarning;
 
   bool matches(String query) {
@@ -67,7 +71,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   /// One future for the life of the page: a new one per build would be
   /// dropped unheard when it fails, and the error would escape.
-  late final Future<PackageInfo?> _info = _readInfo();
+  String? _version;
+
+  @override
+  void initState() {
+    super.initState();
+    _readInfo().then((info) {
+      if (mounted && info != null) setState(() => _version = info.version);
+    });
+  }
 
   /// The package info, or null when the platform cannot say (the row then
   /// simply is not shown).
@@ -173,6 +185,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           isWarning: failed != null,
           onTap: () => _open(context, dataBackupPath),
         ),
+        _Entry(
+          title: l10n.dbhRowTitle,
+          body: l10n.dbhRowBody,
+          keywords: l10n.dbhKeywords,
+          onTap: () => _open(context, databaseHealthPath),
+        ),
+      ]),
+      _Group(l10n.settingsAboutTitle, [
+        _Entry(
+          title: l10n.aboutRowTitle,
+          body: _version == null
+              ? l10n.aboutRowBody
+              : l10n.settingsVersionRow(_version!),
+          keywords: l10n.aboutKeywords,
+          onTap: () => _open(context, aboutPath),
+          // Decision D16: a long press on About opens the notification check.
+          onLongPress: () => _open(context, notificationSpikePath),
+        ),
       ]),
     ];
   }
@@ -181,7 +211,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final c = TfColorSet.of(context);
     final groups = _groups(context);
     final searching = _query.trim().isNotEmpty;
     final matches = [
@@ -195,6 +224,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           body: e.body,
           isWarning: e.isWarning,
           onTap: e.onTap,
+          onLongPress: e.onLongPress,
         );
 
     void clearSearch() {
@@ -239,29 +269,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const SizedBox(height: TfSpacing.s2),
             for (final e in g.entries) row(e),
           ],
-          const SizedBox(height: TfSpacing.s6),
-          Text(l10n.settingsAboutTitle, style: theme.textTheme.titleMedium),
-          const SizedBox(height: TfSpacing.s2),
-          FutureBuilder<PackageInfo?>(
-            future: _info,
-            builder: (context, snapshot) {
-              final info = snapshot.data;
-              if (info == null) return const SizedBox.shrink();
-              return GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onLongPress: () => context.go(
-                  '${destinationPath(TfDestination.settings)}/'
-                  '$notificationSpikePath',
-                ),
-                child: Text(
-                  l10n.settingsVersionRow(info.version),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: c.textSecondary,
-                  ),
-                ),
-              );
-            },
-          ),
         ],
       ],
     );
@@ -275,12 +282,14 @@ class _NavRow extends StatelessWidget {
     required this.title,
     required this.body,
     required this.onTap,
+    this.onLongPress,
     this.isWarning = false,
   });
 
   final String title;
   final String body;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
   final bool isWarning;
 
   @override
@@ -291,6 +300,7 @@ class _NavRow extends StatelessWidget {
       button: true,
       child: InkWell(
         onTap: onTap,
+        onLongPress: onLongPress,
         borderRadius: BorderRadius.circular(TfRadius.md),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: TfSize.xl),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import 'core/errors/storage_full_notice.dart';
 import 'core/shortcuts/app_shortcuts.dart';
 import 'core/theme/appearance.dart';
 import 'core/theme/theme_mode_controller.dart';
@@ -55,7 +56,9 @@ class TaskFlowApp extends ConsumerWidget {
                 child: AppShortcuts(
                   child: TfOverlayScope(
                     toastBottomInset: android ? androidToastBottomInset : 0,
-                    child: child ?? const SizedBox.shrink(),
+                    child: StorageFullNotice(
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),

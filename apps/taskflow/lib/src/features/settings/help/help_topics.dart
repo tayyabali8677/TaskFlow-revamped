@@ -181,6 +181,16 @@ final List<HelpTopic> helpTopics = [
         '${destinationPath(TfDestination.settings)}/$appearancePath',
         (l10n) => l10n.appearTitle),
   ),
+  HelpTopic(
+    id: 'health',
+    group: HelpGroup.data,
+    title: (l10n) => l10n.dbhHelpTitle,
+    body: (l10n) => l10n.dbhHelpBody,
+    target: HelpTarget(
+      '${destinationPath(TfDestination.settings)}/$databaseHealthPath',
+      (l10n) => l10n.dbhTitle,
+    ),
+  ),
 ];
 
 HelpTopic? helpTopicById(String? id) {

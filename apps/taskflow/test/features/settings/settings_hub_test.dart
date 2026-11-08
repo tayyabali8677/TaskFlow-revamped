@@ -15,7 +15,9 @@ import 'package:taskflow/src/di/data_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/plan/energy_zones_screen.dart';
 import 'package:taskflow/src/features/settings/appearance/appearance_screen.dart';
+import 'package:taskflow/src/features/settings/about/about_screen.dart';
 import 'package:taskflow/src/features/settings/data_backup/data_backup_screen.dart';
+import 'package:taskflow/src/features/settings/health/health_screen.dart';
 import 'package:taskflow/src/features/settings/help/help_screen.dart';
 import 'package:taskflow/src/features/settings/shortcuts/shortcuts_reference.dart';
 import 'package:taskflow/src/features/settings/notifications/notification_settings_screen.dart';
@@ -100,7 +102,10 @@ void main() {
         'Backups and import',
         'Help topics',
         'Keyboard shortcuts',
+        'Database health',
         'About',
+        'About TaskFlow',
+        'Version 0.1.0',
       ]) {
         expect(find.text(text), findsWidgets, reason: text);
       }
@@ -141,6 +146,8 @@ void main() {
       ('Reminders', '/settings/$remindersPath', RemindersScreen),
       ('Backups and import', '/settings/$dataBackupPath', DataBackupScreen),
       ('Help topics', '/settings/$helpPath', HelpScreen),
+      ('Database health', '/settings/$databaseHealthPath', HealthScreen),
+      ('About TaskFlow', '/settings/$aboutPath', AboutScreen),
     ];
     for (final (title, path, type) in cases) {
       testWidgets(title, (tester) async {
@@ -182,6 +189,15 @@ void main() {
       await app.dispose();
     });
 
+    testWidgets('a long press on About opens the hidden notification check',
+        (tester) async {
+      final app = await _pumpHub(tester);
+      await tester.longPress(find.text('About TaskFlow'));
+      await app.settle();
+      expect(_location(app), '/settings/$notificationSpikePath');
+      await app.dispose();
+    });
+
     testWidgets('Sync opens the sync page', (tester) async {
       final app = await _pumpHub(tester);
       await _tapRow(app, 'Sync between devices');
@@ -210,6 +226,15 @@ void main() {
       await app.settle();
       expect(find.text('Notification settings'), findsOneWidget);
       expect(find.text('Reminders'), findsOneWidget);
+
+      await tester.enterText(_searchField, 'integrity');
+      await app.settle();
+      expect(find.text('Database health'), findsOneWidget);
+      expect(find.text('Reminders'), findsNothing);
+
+      await tester.enterText(_searchField, 'licences');
+      await app.settle();
+      expect(find.text('About TaskFlow'), findsOneWidget);
 
       await tester.enterText(_searchField, 'hotkeys');
       await app.settle();

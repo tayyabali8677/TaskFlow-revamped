@@ -269,7 +269,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bootstrapErrorBody =>
-      'The database could not be opened. Nothing was changed. The technical message is below.';
+      'The database could not be opened. Nothing was changed. Try again; if it keeps happening, restart your device.';
 
   @override
   String get routeNotFoundTitle => 'Page not found';
@@ -15213,4 +15213,448 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpTopicAppearanceBody =>
       'Choose light, dark or the device setting, comfortable or compact spacing, the text size and an accent colour. These choices apply to this device only.';
+
+  @override
+  String get dbhTitle => 'Database health';
+
+  @override
+  String get dbhBack => 'Back to Settings';
+
+  @override
+  String get dbhRowTitle => 'Database health';
+
+  @override
+  String get dbhRowBody => 'Size, contents and a check for damage';
+
+  @override
+  String get dbhKeywords =>
+      'database health integrity check damage vacuum compact size storage rows diagnostics';
+
+  @override
+  String get dbhIntro =>
+      'A look at the file that holds your data. Nothing on this page changes your tasks, notes or amounts.';
+
+  @override
+  String get dbhHelpTitle => 'Database health';
+
+  @override
+  String get dbhHelpBody =>
+      'Database health shows how much is stored, checks the file for damage and, when it is safe, compacts it. Back up first if the check reports a problem.';
+
+  @override
+  String get dbhRetry => 'Try again';
+
+  @override
+  String get dbhOverviewTitle => 'This database';
+
+  @override
+  String dbhSchemaLine(int version) {
+    return 'Database version $version';
+  }
+
+  @override
+  String dbhSizeLine(String size) {
+    return 'File size: $size';
+  }
+
+  @override
+  String get dbhSizeUnknown => 'File size: unknown';
+
+  @override
+  String get dbhOverviewFailedTitle => 'The database details could not be read';
+
+  @override
+  String get dbhOverviewFailedBody =>
+      'Try again. If this keeps happening, back up your data from Data and backup.';
+
+  @override
+  String get dbhContentsTitle => 'What is stored';
+
+  @override
+  String get dbhContentsLoading => 'Counting what is stored';
+
+  @override
+  String get dbhContentsEmpty => 'Nothing is stored yet.';
+
+  @override
+  String dbhContentsRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dbhContentsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deleted items kept for sync',
+      one: '1 deleted item kept for sync',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dbhContentsFailedTitle => 'What is stored could not be counted';
+
+  @override
+  String get dbhContentsFailedBody =>
+      'Try again. The rest of this page still works.';
+
+  @override
+  String get dbhGroupTasks => 'Tasks';
+
+  @override
+  String get dbhGroupOrganise => 'Projects, areas and goals';
+
+  @override
+  String get dbhGroupTime => 'Focus and planning';
+
+  @override
+  String get dbhGroupHabits => 'Habits and routine';
+
+  @override
+  String get dbhGroupWellness => 'Wellness';
+
+  @override
+  String get dbhGroupNotes => 'Notes and reading';
+
+  @override
+  String get dbhGroupMoney => 'Money and receipts';
+
+  @override
+  String get dbhGroupSystem => 'Settings and sync records';
+
+  @override
+  String get dbhGroupOther => 'Other';
+
+  @override
+  String get dbhBackupTitle => 'Backup';
+
+  @override
+  String get dbhBackupNow => 'Back up now';
+
+  @override
+  String get dbhBackupBusy => 'Backing up';
+
+  @override
+  String get dbhBackupDone => 'The backup was made.';
+
+  @override
+  String get dbhBackupFailed =>
+      'The backup could not be made. Check that there is free space, then try again.';
+
+  @override
+  String get dbhBackupStatusFailedTitle =>
+      'The last backup could not be looked up';
+
+  @override
+  String get dbhCheckTitle => 'Check for damage';
+
+  @override
+  String get dbhCheckBody =>
+      'Looks through the whole file for damage, and for items that point at something that no longer exists. It can take a while on a large database.';
+
+  @override
+  String get dbhCheckRun => 'Run the check';
+
+  @override
+  String get dbhCheckRunAgain => 'Run the check again';
+
+  @override
+  String dbhCheckRunning(int done, int total) {
+    return 'Checking, step $done of $total';
+  }
+
+  @override
+  String get dbhCheckBusyLabel => 'Checking the database';
+
+  @override
+  String get dbhCheckHealthy => 'No problems were found.';
+
+  @override
+  String dbhCheckStructure(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The file has $count problems.',
+      one: 'The file has 1 problem.',
+    );
+    return '$_temp0 Back up your data now, then restart TaskFlow. If the problem stays, restore from a backup.';
+  }
+
+  @override
+  String dbhCheckLinks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items point at something that no longer exists.',
+      one: '1 item points at something that no longer exists.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dbhCheckLinksIn(String groups) {
+    return 'Affected: $groups';
+  }
+
+  @override
+  String get dbhCheckLinksAdvice =>
+      'TaskFlow keeps working, but these items may not show up. Back up your data now.';
+
+  @override
+  String get dbhCheckFailedTitle => 'The check could not finish';
+
+  @override
+  String get dbhCheckFailedBody =>
+      'Try again. If it keeps failing the file may be damaged, so back up your data.';
+
+  @override
+  String get dbhCompactTitle => 'Compact the file';
+
+  @override
+  String get dbhCompactBody =>
+      'Gives back the space left by deleted items. Your data is not changed. It is offered only after a check that found no problems.';
+
+  @override
+  String get dbhCompactRun => 'Compact now';
+
+  @override
+  String get dbhCompactNeedsCheck => 'Run the check first.';
+
+  @override
+  String get dbhCompactProblems =>
+      'Not offered while the check reports problems.';
+
+  @override
+  String get dbhCompactBusy => 'A backup, import or restore is running.';
+
+  @override
+  String get dbhCompactConfirmTitle => 'Compact the database?';
+
+  @override
+  String get dbhCompactConfirmBody =>
+      'This rewrites the database file and needs about as much free space as the file itself. Keep TaskFlow open until it finishes.';
+
+  @override
+  String get dbhCompactConfirm => 'Compact';
+
+  @override
+  String get dbhCompactCancel => 'Cancel';
+
+  @override
+  String get dbhCompactRunning => 'Compacting the database';
+
+  @override
+  String get dbhCompactDone => 'The database was compacted.';
+
+  @override
+  String get dbhCompactFailed =>
+      'The database could not be compacted. Nothing was changed.';
+
+  @override
+  String get aboutTitle => 'About TaskFlow';
+
+  @override
+  String get aboutBack => 'Back to Settings';
+
+  @override
+  String get aboutRowTitle => 'About TaskFlow';
+
+  @override
+  String get aboutRowBody => 'Version, licences and diagnostics';
+
+  @override
+  String get aboutKeywords =>
+      'about version build licences licenses credits diagnostics updates platform';
+
+  @override
+  String get aboutVersion => 'Version';
+
+  @override
+  String get aboutBuild => 'Build';
+
+  @override
+  String get aboutPlatform => 'Platform';
+
+  @override
+  String get aboutSchema => 'Database version';
+
+  @override
+  String get aboutUnavailable => 'Not available';
+
+  @override
+  String get aboutOsWindows => 'Windows';
+
+  @override
+  String get aboutOsLinux => 'Linux';
+
+  @override
+  String get aboutOsMac => 'macOS';
+
+  @override
+  String get aboutOsAndroid => 'Android';
+
+  @override
+  String get aboutOsOther => 'Other';
+
+  @override
+  String get aboutLoadFailedTitle => 'The version details could not be read';
+
+  @override
+  String get aboutLoadFailedBody =>
+      'Try again. The rest of this page still works.';
+
+  @override
+  String get aboutRetry => 'Try again';
+
+  @override
+  String get aboutUpdatesTitle => 'Updates';
+
+  @override
+  String get aboutUpdatesDesktop =>
+      'TaskFlow for Windows is updated through its installer. Checking from inside the app is not available yet.';
+
+  @override
+  String get aboutUpdatesAndroid =>
+      'TaskFlow for Android is updated through the file or store you installed it from. Checking from inside the app is not available yet.';
+
+  @override
+  String get aboutUpdatesCheck => 'Check for updates';
+
+  @override
+  String get aboutUpdatesDisabled => 'Not available yet';
+
+  @override
+  String get aboutLicencesTitle => 'Licences';
+
+  @override
+  String get aboutLicencesBody =>
+      'The open-source software and fonts TaskFlow is built with.';
+
+  @override
+  String get aboutLicencesOpen => 'View licences';
+
+  @override
+  String get aboutCredits =>
+      'Fonts: Inter and Tinos, under the SIL Open Font License 1.1.';
+
+  @override
+  String get aboutDiagTitle => 'Diagnostics';
+
+  @override
+  String get aboutDiagBody =>
+      'Copies the version, platform and database details so you can share them when asking for help. It contains none of your tasks, notes or amounts.';
+
+  @override
+  String get aboutDiagCopy => 'Copy diagnostics';
+
+  @override
+  String get aboutDiagCopied => 'Diagnostics copied.';
+
+  @override
+  String get aboutDiagFailed => 'Diagnostics could not be copied.';
+
+  @override
+  String aboutDiagText(String version, String build, String platform,
+      String schema, String size) {
+    return 'TaskFlow $version (build $build)\nPlatform: $platform\nDatabase version: $schema\nDatabase size: $size';
+  }
+
+  @override
+  String get sysstMigratingTitle => 'Preparing your data';
+
+  @override
+  String get sysstMigratingBody =>
+      'TaskFlow is opening your database. After an update this can take a moment. Please keep the app open.';
+
+  @override
+  String get sysstMigratingLabel => 'Opening the database';
+
+  @override
+  String get sysstCorruptTitle => 'TaskFlow cannot read its database';
+
+  @override
+  String get sysstCorruptBody =>
+      'The database file looks damaged. Nothing has been deleted. You can restore your data from a backup, or start with an empty database and keep the damaged file aside.';
+
+  @override
+  String sysstBackupsFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count backups were found in the backup folder.',
+      one: '1 backup was found in the backup folder.',
+      zero: 'No backups were found in the backup folder.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sysstBackupsUnknown => 'The backup folder could not be read.';
+
+  @override
+  String get sysstRestoreAction => 'Restore from a backup';
+
+  @override
+  String get sysstRestoreHint =>
+      'Sets the damaged file aside, then opens Data and backup so you can choose a backup.';
+
+  @override
+  String get sysstFreshAction => 'Start with an empty database';
+
+  @override
+  String get sysstFreshConfirmTitle => 'Start with an empty database?';
+
+  @override
+  String get sysstFreshConfirmBody =>
+      'The damaged file is kept next to the new database, not deleted. Anything that is not in a backup stays in that file only.';
+
+  @override
+  String get sysstFreshConfirm => 'Start empty';
+
+  @override
+  String get sysstCancel => 'Cancel';
+
+  @override
+  String get sysstRetry => 'Try again';
+
+  @override
+  String get sysstRecovering => 'Setting the damaged file aside';
+
+  @override
+  String get sysstRecoverFailed =>
+      'The damaged file could not be moved. Close any other copy of TaskFlow and try again.';
+
+  @override
+  String get sysstFullTitle => 'This device is out of storage space';
+
+  @override
+  String get sysstFullBody =>
+      'TaskFlow cannot open or save data until some space is free. Free some space, then try again.';
+
+  @override
+  String get sysstFullBannerTitle => 'Changes cannot be saved';
+
+  @override
+  String get sysstFullBannerBody =>
+      'This device is out of storage space, so TaskFlow cannot save anything right now. Free some space, then check again.';
+
+  @override
+  String get sysstFullCheck => 'Check again';
+
+  @override
+  String get sysstFullStill =>
+      'There is still no space to save. Free some space and check again.';
+
+  @override
+  String get sysstFullOk => 'Saving works again.';
+
+  @override
+  String get sysstFullHealth => 'Database health';
 }

@@ -14,6 +14,8 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'storage_errors.dart';
+
 /// One reported failure, reduced to what is safe to keep.
 @immutable
 final class ReportedError {
@@ -61,6 +63,13 @@ class ErrorReporter {
 
   static void _consoleSink(String message) => debugPrint(message);
 
+  /// Raised when a reported failure was "the device is out of space" (ST-07).
+  /// The app-wide notice listens; [clearStorageFull] lowers it once a write
+  /// has worked again.
+  final ValueNotifier<bool> storageFull = ValueNotifier<bool>(false);
+
+  void clearStorageFull() => storageFull.value = false;
+
   /// Newest last. An unmodifiable copy. Not for export (see the library doc).
   List<ReportedError> get recent => List.unmodifiable(_recent);
 
@@ -68,6 +77,9 @@ class ErrorReporter {
   /// rebuilding with the same failed `AsyncValue`) is recorded once. The stack
   /// trace is accepted so callers do not have to drop it, but it is not kept.
   void report(Object error, StackTrace? stackTrace, {String where = 'app'}) {
+    // Read before the repeat check: after the flag is cleared, the same
+    // failure happening again must raise it again.
+    if (isStorageFullError(error)) storageFull.value = true;
     final identity = identityHashCode(error);
     if (_recent.isNotEmpty && _lastIdentity == identity) return;
     _lastIdentity = identity;

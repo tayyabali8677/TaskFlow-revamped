@@ -108,6 +108,9 @@ const _prefixes = <String>{
   'appear', // Appearance S-85 (P7-T35)
   'kbd', // Keyboard shortcuts reference S-94 (P7-T42)
   'help', // Help S-93 (P7-T42)
+  'dbh', // Database health S-95 (P7-T43)
+  'about', // About S-96 (P7-T43)
+  'sysst', // System states ST-04, ST-05, ST-07 (P7-T43)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

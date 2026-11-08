@@ -64,16 +64,13 @@ void main() {
     tester,
   ) async {
     final h = DataHarness(tester);
-    final router = await startSettings(h);
+    // Tall enough to build the whole list (it is lazy).
+    final router = await startSettings(h, size: const Size(1280, 1800));
 
     expect(find.text('Appearance'), findsOneWidget);
     expect(find.text('Data and backup'), findsOneWidget);
     expect(find.text('About'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Version 0.1.0'),
-      100,
-      scrollable: find.byType(Scrollable).first,
-    );
+    // The About row carries the version.
     expect(find.text('Version 0.1.0'), findsOneWidget);
 
     await tester.tap(find.text('Backups and import'));

@@ -523,7 +523,7 @@ abstract class AppLocalizations {
   /// No description provided for @bootstrapErrorBody.
   ///
   /// In en, this message translates to:
-  /// **'The database could not be opened. Nothing was changed. The technical message is below.'**
+  /// **'The database could not be opened. Nothing was changed. Try again; if it keeps happening, restart your device.'**
   String get bootstrapErrorBody;
 
   /// No description provided for @routeNotFoundTitle.
@@ -23787,6 +23787,733 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose light, dark or the device setting, comfortable or compact spacing, the text size and an accent colour. These choices apply to this device only.'**
   String get helpTopicAppearanceBody;
+
+  /// No description provided for @dbhTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Database health'**
+  String get dbhTitle;
+
+  /// No description provided for @dbhBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get dbhBack;
+
+  /// No description provided for @dbhRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Database health'**
+  String get dbhRowTitle;
+
+  /// No description provided for @dbhRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Size, contents and a check for damage'**
+  String get dbhRowBody;
+
+  /// No description provided for @dbhKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'database health integrity check damage vacuum compact size storage rows diagnostics'**
+  String get dbhKeywords;
+
+  /// No description provided for @dbhIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A look at the file that holds your data. Nothing on this page changes your tasks, notes or amounts.'**
+  String get dbhIntro;
+
+  /// No description provided for @dbhHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Database health'**
+  String get dbhHelpTitle;
+
+  /// No description provided for @dbhHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Database health shows how much is stored, checks the file for damage and, when it is safe, compacts it. Back up first if the check reports a problem.'**
+  String get dbhHelpBody;
+
+  /// No description provided for @dbhRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dbhRetry;
+
+  /// No description provided for @dbhOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This database'**
+  String get dbhOverviewTitle;
+
+  /// No description provided for @dbhSchemaLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Database version {version}'**
+  String dbhSchemaLine(int version);
+
+  /// No description provided for @dbhSizeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'File size: {size}'**
+  String dbhSizeLine(String size);
+
+  /// No description provided for @dbhSizeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'File size: unknown'**
+  String get dbhSizeUnknown;
+
+  /// No description provided for @dbhOverviewFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The database details could not be read'**
+  String get dbhOverviewFailedTitle;
+
+  /// No description provided for @dbhOverviewFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If this keeps happening, back up your data from Data and backup.'**
+  String get dbhOverviewFailedBody;
+
+  /// No description provided for @dbhContentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is stored'**
+  String get dbhContentsTitle;
+
+  /// No description provided for @dbhContentsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting what is stored'**
+  String get dbhContentsLoading;
+
+  /// No description provided for @dbhContentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is stored yet.'**
+  String get dbhContentsEmpty;
+
+  /// No description provided for @dbhContentsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item} other{{count} items}}'**
+  String dbhContentsRow(int count);
+
+  /// No description provided for @dbhContentsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 deleted item kept for sync} other{{count} deleted items kept for sync}}'**
+  String dbhContentsDeleted(int count);
+
+  /// No description provided for @dbhContentsFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is stored could not be counted'**
+  String get dbhContentsFailedTitle;
+
+  /// No description provided for @dbhContentsFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. The rest of this page still works.'**
+  String get dbhContentsFailedBody;
+
+  /// No description provided for @dbhGroupTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get dbhGroupTasks;
+
+  /// No description provided for @dbhGroupOrganise.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects, areas and goals'**
+  String get dbhGroupOrganise;
+
+  /// No description provided for @dbhGroupTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus and planning'**
+  String get dbhGroupTime;
+
+  /// No description provided for @dbhGroupHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits and routine'**
+  String get dbhGroupHabits;
+
+  /// No description provided for @dbhGroupWellness.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellness'**
+  String get dbhGroupWellness;
+
+  /// No description provided for @dbhGroupNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes and reading'**
+  String get dbhGroupNotes;
+
+  /// No description provided for @dbhGroupMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and receipts'**
+  String get dbhGroupMoney;
+
+  /// No description provided for @dbhGroupSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings and sync records'**
+  String get dbhGroupSystem;
+
+  /// No description provided for @dbhGroupOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get dbhGroupOther;
+
+  /// No description provided for @dbhBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get dbhBackupTitle;
+
+  /// No description provided for @dbhBackupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get dbhBackupNow;
+
+  /// No description provided for @dbhBackupBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up'**
+  String get dbhBackupBusy;
+
+  /// No description provided for @dbhBackupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was made.'**
+  String get dbhBackupDone;
+
+  /// No description provided for @dbhBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be made. Check that there is free space, then try again.'**
+  String get dbhBackupFailed;
+
+  /// No description provided for @dbhBackupStatusFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The last backup could not be looked up'**
+  String get dbhBackupStatusFailedTitle;
+
+  /// No description provided for @dbhCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for damage'**
+  String get dbhCheckTitle;
+
+  /// No description provided for @dbhCheckBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks through the whole file for damage, and for items that point at something that no longer exists. It can take a while on a large database.'**
+  String get dbhCheckBody;
+
+  /// No description provided for @dbhCheckRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the check'**
+  String get dbhCheckRun;
+
+  /// No description provided for @dbhCheckRunAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the check again'**
+  String get dbhCheckRunAgain;
+
+  /// No description provided for @dbhCheckRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking, step {done} of {total}'**
+  String dbhCheckRunning(int done, int total);
+
+  /// No description provided for @dbhCheckBusyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the database'**
+  String get dbhCheckBusyLabel;
+
+  /// No description provided for @dbhCheckHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'No problems were found.'**
+  String get dbhCheckHealthy;
+
+  /// No description provided for @dbhCheckStructure.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The file has 1 problem.} other{The file has {count} problems.}} Back up your data now, then restart TaskFlow. If the problem stays, restore from a backup.'**
+  String dbhCheckStructure(int count);
+
+  /// No description provided for @dbhCheckLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item points at something that no longer exists.} other{{count} items point at something that no longer exists.}}'**
+  String dbhCheckLinks(int count);
+
+  /// No description provided for @dbhCheckLinksIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Affected: {groups}'**
+  String dbhCheckLinksIn(String groups);
+
+  /// No description provided for @dbhCheckLinksAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow keeps working, but these items may not show up. Back up your data now.'**
+  String get dbhCheckLinksAdvice;
+
+  /// No description provided for @dbhCheckFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The check could not finish'**
+  String get dbhCheckFailedTitle;
+
+  /// No description provided for @dbhCheckFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it keeps failing the file may be damaged, so back up your data.'**
+  String get dbhCheckFailedBody;
+
+  /// No description provided for @dbhCompactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact the file'**
+  String get dbhCompactTitle;
+
+  /// No description provided for @dbhCompactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Gives back the space left by deleted items. Your data is not changed. It is offered only after a check that found no problems.'**
+  String get dbhCompactBody;
+
+  /// No description provided for @dbhCompactRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact now'**
+  String get dbhCompactRun;
+
+  /// No description provided for @dbhCompactNeedsCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the check first.'**
+  String get dbhCompactNeedsCheck;
+
+  /// No description provided for @dbhCompactProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Not offered while the check reports problems.'**
+  String get dbhCompactProblems;
+
+  /// No description provided for @dbhCompactBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A backup, import or restore is running.'**
+  String get dbhCompactBusy;
+
+  /// No description provided for @dbhCompactConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact the database?'**
+  String get dbhCompactConfirmTitle;
+
+  /// No description provided for @dbhCompactConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This rewrites the database file and needs about as much free space as the file itself. Keep TaskFlow open until it finishes.'**
+  String get dbhCompactConfirmBody;
+
+  /// No description provided for @dbhCompactConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get dbhCompactConfirm;
+
+  /// No description provided for @dbhCompactCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dbhCompactCancel;
+
+  /// No description provided for @dbhCompactRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Compacting the database'**
+  String get dbhCompactRunning;
+
+  /// No description provided for @dbhCompactDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The database was compacted.'**
+  String get dbhCompactDone;
+
+  /// No description provided for @dbhCompactFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The database could not be compacted. Nothing was changed.'**
+  String get dbhCompactFailed;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About TaskFlow'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get aboutBack;
+
+  /// No description provided for @aboutRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About TaskFlow'**
+  String get aboutRowTitle;
+
+  /// No description provided for @aboutRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, licences and diagnostics'**
+  String get aboutRowBody;
+
+  /// No description provided for @aboutKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'about version build licences licenses credits diagnostics updates platform'**
+  String get aboutKeywords;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get aboutVersion;
+
+  /// No description provided for @aboutBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get aboutBuild;
+
+  /// No description provided for @aboutPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get aboutPlatform;
+
+  /// No description provided for @aboutSchema.
+  ///
+  /// In en, this message translates to:
+  /// **'Database version'**
+  String get aboutSchema;
+
+  /// No description provided for @aboutUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get aboutUnavailable;
+
+  /// No description provided for @aboutOsWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows'**
+  String get aboutOsWindows;
+
+  /// No description provided for @aboutOsLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Linux'**
+  String get aboutOsLinux;
+
+  /// No description provided for @aboutOsMac.
+  ///
+  /// In en, this message translates to:
+  /// **'macOS'**
+  String get aboutOsMac;
+
+  /// No description provided for @aboutOsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get aboutOsAndroid;
+
+  /// No description provided for @aboutOsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get aboutOsOther;
+
+  /// No description provided for @aboutLoadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The version details could not be read'**
+  String get aboutLoadFailedTitle;
+
+  /// No description provided for @aboutLoadFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. The rest of this page still works.'**
+  String get aboutLoadFailedBody;
+
+  /// No description provided for @aboutRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get aboutRetry;
+
+  /// No description provided for @aboutUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates'**
+  String get aboutUpdatesTitle;
+
+  /// No description provided for @aboutUpdatesDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow for Windows is updated through its installer. Checking from inside the app is not available yet.'**
+  String get aboutUpdatesDesktop;
+
+  /// No description provided for @aboutUpdatesAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow for Android is updated through the file or store you installed it from. Checking from inside the app is not available yet.'**
+  String get aboutUpdatesAndroid;
+
+  /// No description provided for @aboutUpdatesCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get aboutUpdatesCheck;
+
+  /// No description provided for @aboutUpdatesDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available yet'**
+  String get aboutUpdatesDisabled;
+
+  /// No description provided for @aboutLicencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get aboutLicencesTitle;
+
+  /// No description provided for @aboutLicencesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The open-source software and fonts TaskFlow is built with.'**
+  String get aboutLicencesBody;
+
+  /// No description provided for @aboutLicencesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View licences'**
+  String get aboutLicencesOpen;
+
+  /// No description provided for @aboutCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts: Inter and Tinos, under the SIL Open Font License 1.1.'**
+  String get aboutCredits;
+
+  /// No description provided for @aboutDiagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get aboutDiagTitle;
+
+  /// No description provided for @aboutDiagBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies the version, platform and database details so you can share them when asking for help. It contains none of your tasks, notes or amounts.'**
+  String get aboutDiagBody;
+
+  /// No description provided for @aboutDiagCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy diagnostics'**
+  String get aboutDiagCopy;
+
+  /// No description provided for @aboutDiagCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics copied.'**
+  String get aboutDiagCopied;
+
+  /// No description provided for @aboutDiagFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics could not be copied.'**
+  String get aboutDiagFailed;
+
+  /// No description provided for @aboutDiagText.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow {version} (build {build})\nPlatform: {platform}\nDatabase version: {schema}\nDatabase size: {size}'**
+  String aboutDiagText(String version, String build, String platform,
+      String schema, String size);
+
+  /// No description provided for @sysstMigratingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your data'**
+  String get sysstMigratingTitle;
+
+  /// No description provided for @sysstMigratingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow is opening your database. After an update this can take a moment. Please keep the app open.'**
+  String get sysstMigratingBody;
+
+  /// No description provided for @sysstMigratingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the database'**
+  String get sysstMigratingLabel;
+
+  /// No description provided for @sysstCorruptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow cannot read its database'**
+  String get sysstCorruptTitle;
+
+  /// No description provided for @sysstCorruptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The database file looks damaged. Nothing has been deleted. You can restore your data from a backup, or start with an empty database and keep the damaged file aside.'**
+  String get sysstCorruptBody;
+
+  /// No description provided for @sysstBackupsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No backups were found in the backup folder.} one{1 backup was found in the backup folder.} other{{count} backups were found in the backup folder.}}'**
+  String sysstBackupsFound(int count);
+
+  /// No description provided for @sysstBackupsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup folder could not be read.'**
+  String get sysstBackupsUnknown;
+
+  /// No description provided for @sysstRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get sysstRestoreAction;
+
+  /// No description provided for @sysstRestoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets the damaged file aside, then opens Data and backup so you can choose a backup.'**
+  String get sysstRestoreHint;
+
+  /// No description provided for @sysstFreshAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with an empty database'**
+  String get sysstFreshAction;
+
+  /// No description provided for @sysstFreshConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with an empty database?'**
+  String get sysstFreshConfirmTitle;
+
+  /// No description provided for @sysstFreshConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The damaged file is kept next to the new database, not deleted. Anything that is not in a backup stays in that file only.'**
+  String get sysstFreshConfirmBody;
+
+  /// No description provided for @sysstFreshConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Start empty'**
+  String get sysstFreshConfirm;
+
+  /// No description provided for @sysstCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sysstCancel;
+
+  /// No description provided for @sysstRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get sysstRetry;
+
+  /// No description provided for @sysstRecovering.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting the damaged file aside'**
+  String get sysstRecovering;
+
+  /// No description provided for @sysstRecoverFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The damaged file could not be moved. Close any other copy of TaskFlow and try again.'**
+  String get sysstRecoverFailed;
+
+  /// No description provided for @sysstFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is out of storage space'**
+  String get sysstFullTitle;
+
+  /// No description provided for @sysstFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow cannot open or save data until some space is free. Free some space, then try again.'**
+  String get sysstFullBody;
+
+  /// No description provided for @sysstFullBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes cannot be saved'**
+  String get sysstFullBannerTitle;
+
+  /// No description provided for @sysstFullBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is out of storage space, so TaskFlow cannot save anything right now. Free some space, then check again.'**
+  String get sysstFullBannerBody;
+
+  /// No description provided for @sysstFullCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get sysstFullCheck;
+
+  /// No description provided for @sysstFullStill.
+  ///
+  /// In en, this message translates to:
+  /// **'There is still no space to save. Free some space and check again.'**
+  String get sysstFullStill;
+
+  /// No description provided for @sysstFullOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving works again.'**
+  String get sysstFullOk;
+
+  /// No description provided for @sysstFullHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Database health'**
+  String get sysstFullHealth;
 }
 
 class _AppLocalizationsDelegate
