@@ -229,6 +229,43 @@ final Map<int, BackupTableMigration> backupMigrations = {
       tables.putIfAbsent(t, () => []);
     }
   },
+  // v8 -> v9 (P7): `tasks` gained `assignee_id` and `story_points` (null, as
+  // the SQL migration leaves them) and the twenty-four P7 tables are empty.
+  // Keep in step with `TaskFlowDatabase._migrateV8ToV9`.
+  8: (tables) {
+    for (final row in tables['tasks'] ?? const <Map<String, Object?>>[]) {
+      row.putIfAbsent('assignee_id', () => null);
+      row.putIfAbsent('story_points', () => null);
+    }
+    for (final t in const [
+      'custom_field_defs',
+      'custom_field_values',
+      'assignees',
+      'task_votes',
+      'task_relations',
+      'sprints',
+      'sprint_tasks',
+      'whiteboards',
+      'whiteboard_elements',
+      'xp_events',
+      'badges',
+      'rpg_cards',
+      'rpg_profiles',
+      'rpg_programs',
+      'rpg_program_days',
+      'automation_rules',
+      'automation_logs',
+      'scheduled_triggers',
+      'activity_log',
+      'subjects',
+      'assignments',
+      'exams',
+      'study_logs',
+      'dashboard_widgets',
+    ]) {
+      tables.putIfAbsent(t, () => []);
+    }
+  },
 };
 
 /// Upper bound on the decompressed size, so a hostile or damaged file cannot

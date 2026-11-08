@@ -116,8 +116,59 @@ final class Peer {
         savings = SavingsRepository(db, context, TombstoneService(db, context)),
         debts = DebtRepository(db, context, TombstoneService(db, context)),
         budgets = BudgetRepository(db, context, TombstoneService(db, context)),
+        customFields =
+            CustomFieldRepository(db, context, TombstoneService(db, context)),
+        assignees =
+            AssigneeRepository(db, context, TombstoneService(db, context)),
+        votes = VoteRepository(db, context, TombstoneService(db, context)),
+        relations =
+            TaskRelationRepository(db, context, TombstoneService(db, context)),
+        awards = RpgAwardRepository(db, context),
+        whiteboards =
+            WhiteboardRepository(db, context, TombstoneService(db, context)),
+        autoRules = AutomationRuleRepository(
+            db, context, TombstoneService(db, context)),
+        autoLogs = AutomationLogRepository(db, context),
+        activity = ActivityRepository(db, context),
+        subjects =
+            SubjectRepository(db, context, TombstoneService(db, context)),
+        assignments =
+            AssignmentRepository(db, context, TombstoneService(db, context)),
+        exams = ExamRepository(db, context, TombstoneService(db, context)),
+        studyLogs =
+            StudyLogRepository(db, context, TombstoneService(db, context)),
+        widgets = DashboardWidgetRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+        ),
+        scheduledTriggers = ScheduledTriggerRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+          MemoryPreferenceStore(),
+        ),
         fileStore = MemoryFileStore(),
         ledger = LedgerReadModel(db) {
+    awarder = RpgAwarder(
+      db,
+      awards,
+      now: () => DateTime.fromMillisecondsSinceEpoch(context.nowMillis),
+    );
+    sprints = SprintRepository(
+      db,
+      context,
+      TombstoneService(db, context),
+      onCompleted: (sprint) async {
+        await awarder.sprintCompleted(sprint);
+      },
+    );
+    programs = RpgProgramRepository(
+      db,
+      context,
+      TombstoneService(db, context),
+      awarder: awarder,
+    );
     fileRepo = FileRepository(db, context, fileStore, tombstones);
     receipts = ReceiptRepository(db, context, fileRepo, tombstones);
   }
@@ -214,6 +265,24 @@ final class Peer {
   final SavingsRepository savings;
   final DebtRepository debts;
   final BudgetRepository budgets;
+  final CustomFieldRepository customFields;
+  final AssigneeRepository assignees;
+  final VoteRepository votes;
+  final TaskRelationRepository relations;
+  final RpgAwardRepository awards;
+  final WhiteboardRepository whiteboards;
+  final AutomationRuleRepository autoRules;
+  final AutomationLogRepository autoLogs;
+  final ActivityRepository activity;
+  final SubjectRepository subjects;
+  final AssignmentRepository assignments;
+  final ExamRepository exams;
+  final StudyLogRepository studyLogs;
+  final DashboardWidgetRepository widgets;
+  final ScheduledTriggerRepository scheduledTriggers;
+  late final RpgAwarder awarder;
+  late final SprintRepository sprints;
+  late final RpgProgramRepository programs;
   final MemoryFileStore fileStore;
   final LedgerReadModel ledger;
   late final FileRepository fileRepo;

@@ -310,6 +310,23 @@ class Tasks extends Table with SyncColumns {
   /// link to a deleted or missing milestone as no link.
   TextColumn get milestoneId =>
       text().nullable().customConstraint('NULL COLLATE BINARY')();
+
+  // ── Schema v9 (P7) ──────────────────────────────────────────────────────
+
+  /// Who the task is given to (`assignees`, declared in `tables_p7.dart`). A
+  /// Class 1 field of the task and a SOFT reference, like [milestoneId], for
+  /// the same reason: no foreign key and no edge. The assignee repository
+  /// clears this column on the tasks when it deletes an assignee, and readers
+  /// treat a link to a deleted or missing assignee as unassigned.
+  TextColumn get assigneeId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
+
+  /// Story points (the old app's 1, 2, 3, 5, 8, 13; any whole number up to
+  /// 1000 is accepted). Null is unestimated.
+  IntColumn get storyPoints => integer()
+      .nullable()
+      .customConstraint('NULL CHECK (story_points IS NULL OR '
+          '(story_points >= 0 AND story_points <= 1000))')();
 }
 
 @DataClassName('SubtaskRow')

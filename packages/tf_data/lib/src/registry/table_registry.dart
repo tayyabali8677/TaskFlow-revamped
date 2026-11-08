@@ -475,7 +475,212 @@ const List<TableSpec> schemaTables = [
       'sound_used',
     ],
   ),
+
+  // ═══ Schema v9 (P7). ═══════════════════════════════════════════════════
+  // A: custom fields, assignees, votes, relations, sprints.
+  TableSpec('custom_field_defs', SyncClass.fieldLevelLww, syncEnabled: true),
+  // Naturally keyed (task, field): one row per task and field, so two devices
+  // that set the same field offline merge per field.
+  TableSpec(
+    'custom_field_values',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['task_id', 'field_id'],
+    syncEnabled: true,
+  ),
+  TableSpec('assignees', SyncClass.fieldLevelLww, syncEnabled: true),
+  // The vote COUNT is Class 3 (derived from the live rows) and is never a
+  // column; the row is a Class 5 membership: remove = tombstone, so a stale
+  // add cannot revive a vote this device never saw removed.
+  TableSpec(
+    'task_votes',
+    SyncClass.setMembership,
+    naturalKey: ['task_id', 'voter_id'],
+    syncEnabled: true,
+  ),
+  TableSpec(
+    'task_relations',
+    SyncClass.setMembership,
+    naturalKey: ['from_task_id', 'to_task_id', 'kind'],
+    syncEnabled: true,
+  ),
+  TableSpec(
+    'sprints',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['goal'],
+  ),
+  TableSpec(
+    'sprint_tasks',
+    SyncClass.setMembership,
+    naturalKey: ['sprint_id', 'task_id'],
+    syncEnabled: true,
+  ),
+
+  // B: the whiteboard. One row per element, so edits to different elements,
+  // or to different fields of one, all merge.
+  TableSpec('whiteboards', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'whiteboard_elements',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['content'],
+  ),
+
+  // C: the RPG record. Awards, badges and cards are Class 2 facts with
+  // deterministic ids; only what DEFINES the fact is immutable, so the same
+  // event written on two devices at different instants merges instead of
+  // being quarantined (the later write wins every field; the fold is the
+  // same on every device). The database guards (`tf_append_*`) are stricter
+  // than the wire: a local write never changes any column.
+  TableSpec(
+    'xp_events',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: [
+      'kind',
+      'source_kind',
+      'source_id',
+      'direction',
+      'ordinal',
+    ],
+  ),
+  TableSpec(
+    'badges',
+    SyncClass.appendOnly,
+    naturalKey: ['badge_key'],
+    syncEnabled: true,
+    immutableColumns: ['badge_key'],
+  ),
+  TableSpec(
+    'rpg_cards',
+    SyncClass.appendOnly,
+    naturalKey: ['card_key'],
+    syncEnabled: true,
+    immutableColumns: ['card_key'],
+  ),
+  // Class 4: one row with a fixed id; per-field last writer wins.
+  TableSpec('rpg_profiles', SyncClass.singleton, syncEnabled: true),
+  TableSpec('rpg_programs', SyncClass.fieldLevelLww, syncEnabled: true),
+  // Class 1, not Class 2 (a deviation from 04 section 6): the note is
+  // editable (S-72).
+  TableSpec(
+    'rpg_program_days',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['program_id', 'day'],
+    syncEnabled: true,
+    longTextColumns: ['note'],
+  ),
+
+  // D: automation and the activity log.
+  TableSpec('automation_rules', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'automation_logs',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: ['rule_id', 'event_key', 'action_index'],
+  ),
+  TableSpec('scheduled_triggers', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'activity_log',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: [
+      'action_kind',
+      'entity_type',
+      'entity_id',
+      'entity_label',
+      'at_ms',
+      'occurred_on',
+      'meta_json',
+    ],
+  ),
+
+  // E: student mode and dashboard widgets.
+  TableSpec('subjects', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec('assignments', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec('exams', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'study_logs',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: ['subject_id', 'minutes', 'on_date', 'focus_session_id'],
+  ),
+  TableSpec('dashboard_widgets', SyncClass.fieldLevelLww, syncEnabled: true),
 ];
+
+/// The append-only tables of schema v9 that get database guard triggers
+/// (`tf_append_<table>_{im,ni,nd}`, see
+/// `TaskFlowDatabase.installAppendOnlyGuards`), with the columns a local write
+/// may never change and whether the row may be tombstoned.
+///
+/// Stricter than the registry's `immutableColumns`, which only lists what the
+/// sync merge quarantines: the repositories never UPDATE any of these columns,
+/// so the database refuses it. The guards are inert while sync applies or a
+/// backup restores (`sync_apply_state.applying`).
+const Map<String, AppendOnlyGuard> appendOnlyGuards = {
+  'xp_events': AppendOnlyGuard(
+    [
+      'kind',
+      'source_kind',
+      'source_id',
+      'direction',
+      'ordinal',
+      'xp',
+      'stat',
+      'stat_xp',
+      'occurred_on',
+      'occurred_at_ms',
+    ],
+    allowTombstone: false,
+  ),
+  'badges': AppendOnlyGuard(
+    ['badge_key', 'earned_on', 'earned_at_ms'],
+    allowTombstone: false,
+  ),
+  'rpg_cards': AppendOnlyGuard(
+    ['card_key', 'earned_on', 'earned_at_ms'],
+    allowTombstone: false,
+  ),
+  'automation_logs': AppendOnlyGuard([
+    'rule_id',
+    'rule_name',
+    'event_key',
+    'action_index',
+    'status',
+    'message',
+    'at_ms',
+    'occurred_on',
+    'task_id',
+    'depth',
+  ]),
+  'activity_log': AppendOnlyGuard([
+    'action_kind',
+    'entity_type',
+    'entity_id',
+    'entity_label',
+    'at_ms',
+    'occurred_on',
+    'meta_json',
+  ]),
+  'study_logs': AppendOnlyGuard([
+    'subject_id',
+    'minutes',
+    'on_date',
+    'focus_session_id',
+  ]),
+};
+
+/// See [appendOnlyGuards].
+final class AppendOnlyGuard {
+  const AppendOnlyGuard(this.columns, {this.allowTombstone = true});
+
+  /// The columns an UPDATE may not change.
+  final List<String> columns;
+
+  /// Whether `deleted_at` may be set (clearing old entries). False for a fact
+  /// that is only ever taken back by a new record.
+  final bool allowTombstone;
+}
 
 /// Every parent-child edge in the current schema.
 ///
@@ -732,6 +937,89 @@ const List<DependencyEdge> dependencyGraph = [
     child: 'template_items',
     childColumn: 'template_id',
     cascadesTombstone: true,
+  ),
+
+  // Schema v9 (P7). `tasks.assignee_id` is a soft reference with no edge (see
+  // its column). A custom field value, a vote, a relation and a sprint
+  // membership belong to their task (and a value to its field, a membership to
+  // its sprint): cascading, so real foreign keys (the sync store parks the
+  // child until the parent arrives). Deleting an assignee leaves the tasks.
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'custom_field_values',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'custom_field_defs',
+    child: 'custom_field_values',
+    childColumn: 'field_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'task_votes',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'task_relations',
+    childColumn: 'from_task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'task_relations',
+    childColumn: 'to_task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'sprints',
+    child: 'sprint_tasks',
+    childColumn: 'sprint_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'tasks',
+    child: 'sprint_tasks',
+    childColumn: 'task_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'whiteboards',
+    child: 'whiteboard_elements',
+    childColumn: 'whiteboard_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'rpg_programs',
+    child: 'rpg_program_days',
+    childColumn: 'program_id',
+    cascadesTombstone: true,
+  ),
+  // Restrict-by-policy: a subject with work is archived, not deleted. Soft
+  // references (a subject that arrives after its work must not fail a batch).
+  DependencyEdge(
+    parent: 'subjects',
+    child: 'assignments',
+    childColumn: 'subject_id',
+    cascadesTombstone: false,
+    softReference: true,
+  ),
+  DependencyEdge(
+    parent: 'subjects',
+    child: 'exams',
+    childColumn: 'subject_id',
+    cascadesTombstone: false,
+    softReference: true,
+  ),
+  DependencyEdge(
+    parent: 'subjects',
+    child: 'study_logs',
+    childColumn: 'subject_id',
+    cascadesTombstone: false,
+    softReference: true,
   ),
 
   // Local-only, so this is the one edge where a physical cascade is correct.

@@ -794,6 +794,395 @@ final class _FinanceGen {
   }
 }
 
+/// The P7 ops of one scenario (schema v9): custom fields, people, votes,
+/// relations, sprints and story points, the whiteboard, the RPG record
+/// (awards, hard mode, the profile, the 66-day program), automation and the
+/// activity log, student mode and dashboard widgets. Symbolic ids `cf`, `pp`,
+/// `sp`, `wb`, `el`, `pg`, `ar`, `tg`, `sj`, `as`, `ex`, `sl`, `dw`. Tasks are
+/// the base script's `t…`; an op on an id the device does not hold yet (or has
+/// deleted) is skipped by the device, so every device works from what it has.
+final class _P7Gen {
+  _P7Gen(this.r, this.devices, this.tasks, this.tasksBy);
+
+  final Random r;
+  final int devices;
+  final List<String> tasks;
+
+  /// The tasks each device made itself, so an op on a task usually runs where
+  /// the task is.
+  final Map<int, List<String>> tasksBy;
+  var cf = 0, pp = 0, sp = 0, wb = 0, el = 0, pg = 0, ar = 0, tg = 0;
+  var sj = 0, asn = 0, ex = 0, sl = 0, dw = 0, n = 0;
+  final Map<String, int> _maker = {};
+
+  String _pick(String prefix, int count) =>
+      '$prefix${1 + r.nextInt(count < 1 ? 1 : count)}';
+
+  String get _task => tasks.isEmpty ? 't1' : tasks[r.nextInt(tasks.length)];
+
+  /// An op on a task, on the device that made the task (mostly).
+  ExtOp _taskOp(
+    String kind,
+    Map<String, Object?> Function(String task) build,
+  ) {
+    final task = _task;
+    var device = r.nextInt(devices);
+    if (r.nextInt(100) < 80) {
+      for (final e in tasksBy.entries) {
+        if (e.value.contains(task)) device = e.key;
+      }
+    }
+    return ExtOp(device, kind, build(task));
+  }
+
+  int _dev(String sym) {
+    final maker = _maker[sym];
+    return maker != null && r.nextInt(100) < 75 ? maker : r.nextInt(devices);
+  }
+
+  ExtOp _make(String sym, String kind, Map<String, Object?> params) {
+    final d = r.nextInt(devices);
+    _maker[sym] = d;
+    return ExtOp(d, kind, {'id': sym, ...params});
+  }
+
+  ExtOp _on(String sym, String kind, Map<String, Object?> params) =>
+      ExtOp(_dev(sym), kind, params);
+
+  ExtOp _any(String kind, Map<String, Object?> params) =>
+      ExtOp(r.nextInt(devices), kind, params);
+
+  int get _day => r.nextInt(30);
+
+  static const _relationKinds = [
+    'related',
+    'duplicate',
+    'parent_of',
+    'blocked_by',
+  ];
+
+  ExtOp next() {
+    // Something to act on first, so most ops find their target.
+    if (cf < 2) {
+      return _make('cf${++cf}', 'p7-field-new', {
+        'name': 'field $cf',
+        'type': const ['text', 'number'][cf % 2],
+      });
+    }
+    if (pp < 2) {
+      return _make('pp${++pp}', 'p7-person-new', {'name': 'person $pp'});
+    }
+    if (sp < 2) {
+      return _make('sp${++sp}', 'p7-sprint-new', {
+        'name': 'sprint $sp',
+        'day': 14 * sp,
+      });
+    }
+    if (wb < 1) {
+      return _make('wb${++wb}', 'p7-wb-new', {'name': 'board $wb'});
+    }
+    if (el < 3) {
+      return _make('el${++el}', 'p7-el-new', {
+        'board': 'wb1',
+        'kindName': 'sticky',
+        'x': r.nextInt(500),
+        'y': r.nextInt(500),
+        'content': 'note ${++n}',
+      });
+    }
+    if (pg < 1) {
+      return _make('pg${++pg}', 'p7-prog-new', {'day': 0});
+    }
+    if (ar < 1) {
+      return _make('ar${++ar}', 'p7-rule-new', {'name': 'rule $ar'});
+    }
+    if (sj < 1) {
+      return _make('sj${++sj}', 'p7-subj-new', {'name': 'subject $sj'});
+    }
+    final table = <(int, ExtOp Function())>[
+      // custom fields
+      (
+        2,
+        () => _make('cf${++cf}', 'p7-field-new', {
+              'name': 'field $cf',
+              'type': const [
+                'text',
+                'number',
+                'select',
+                'rating'
+              ][r.nextInt(4)],
+            })
+      ),
+      (
+        1,
+        () => _on(_pick('cf', cf), 'p7-field-edit', {
+              'field': _pick('cf', cf),
+              'name': 'renamed ${++n}',
+            })
+      ),
+      (
+        8,
+        () => _taskOp(
+            'p7-field-set',
+            (task) => {
+                  'field': _pick('cf', cf),
+                  'task': task,
+                  'value': 'v${r.nextInt(4)}',
+                })
+      ),
+      (
+        4,
+        () => _taskOp('p7-field-clear',
+            (task) => {'field': _pick('cf', cf), 'task': task})
+      ),
+      (1, () => _any('p7-field-del', {'field': _pick('cf', cf)})),
+      // people
+      (2, () => _make('pp${++pp}', 'p7-person-new', {'name': 'person $pp'})),
+      (
+        6,
+        () => _taskOp(
+            'p7-assign',
+            (task) => {
+                  'task': task,
+                  'person': r.nextInt(100) < 85 ? _pick('pp', pp) : null,
+                })
+      ),
+      (1, () => _any('p7-person-del', {'person': _pick('pp', pp)})),
+      // votes (a small pool of voters so devices collide on the same row)
+      (
+        6,
+        () => _taskOp(
+            'p7-vote', (task) => {'task': task, 'voter': 'v${r.nextInt(3)}'})
+      ),
+      (
+        3,
+        () => _taskOp(
+            'p7-unvote', (task) => {'task': task, 'voter': 'v${r.nextInt(3)}'})
+      ),
+      // relations
+      (
+        6,
+        () => _taskOp(
+            'p7-rel',
+            (task) => {
+                  'a': task,
+                  'b': _task,
+                  'kind': _relationKinds[r.nextInt(4)],
+                })
+      ),
+      (
+        2,
+        () => _taskOp(
+            'p7-unrel',
+            (task) => {
+                  'a': task,
+                  'b': _task,
+                  'kind': _relationKinds[r.nextInt(4)],
+                })
+      ),
+      // sprints
+      (
+        2,
+        () => _make(
+            'sp${++sp}', 'p7-sprint-new', {'name': 'sprint $sp', 'day': _day})
+      ),
+      (
+        7,
+        () => _taskOp('p7-sprint-add',
+            (task) => {'sprint': _pick('sp', sp), 'task': task})
+      ),
+      (
+        2,
+        () => _taskOp(
+            'p7-sprint-rm', (task) => {'sprint': _pick('sp', sp), 'task': task})
+      ),
+      (1, () => _any('p7-sprint-start', {'sprint': _pick('sp', sp)})),
+      (1, () => _any('p7-sprint-done', {'sprint': _pick('sp', sp)})),
+      (1, () => _any('p7-sprint-del', {'sprint': _pick('sp', sp)})),
+      (
+        4,
+        () => _taskOp(
+            'p7-points',
+            (task) => {
+                  'task': task,
+                  'points': const [null, 1, 2, 3, 5, 8, 13][r.nextInt(7)],
+                })
+      ),
+      // whiteboard
+      (2, () => _make('wb${++wb}', 'p7-wb-new', {'name': 'board $wb'})),
+      (
+        6,
+        () => _make('el${++el}', 'p7-el-new', {
+              'board': _pick('wb', wb),
+              'kindName': const [
+                'sticky',
+                'rectangle',
+                'text',
+                'ellipse'
+              ][r.nextInt(4)],
+              'x': r.nextInt(500),
+              'y': r.nextInt(500),
+              'content': 'note ${++n}',
+            })
+      ),
+      (
+        5,
+        () => _on(_pick('el', el), 'p7-el-edit', {
+              'el': _pick('el', el),
+              if (r.nextBool()) 'x': r.nextInt(500),
+              if (r.nextBool()) 'y': r.nextInt(500),
+              if (r.nextInt(3) == 0) 'content': 'edit ${++n}',
+            })
+      ),
+      (2, () => _any('p7-el-front', {'el': _pick('el', el)})),
+      (1, () => _any('p7-el-back', {'el': _pick('el', el)})),
+      (1, () => _any('p7-el-del', {'el': _pick('el', el)})),
+      (1, () => _any('p7-wb-del', {'board': _pick('wb', wb)})),
+      // the RPG record: a small pool of habits and days, so devices award the
+      // same event and take it back
+      (
+        6,
+        () =>
+            _any('p7-award', {'habit': 'h${r.nextInt(4)}', 'day': r.nextInt(6)})
+      ),
+      (
+        3,
+        () => _any(
+            'p7-unaward', {'habit': 'h${r.nextInt(4)}', 'day': r.nextInt(6)})
+      ),
+      (2, () => _any('p7-login', const {})),
+      (1, () => _any('p7-hardmode', {'on': r.nextBool()})),
+      (
+        2,
+        () => _any('p7-profile', {
+              if (r.nextBool()) 'name': 'hero ${r.nextInt(3)}',
+              if (r.nextBool())
+                'avatar': r.nextBool() ? null : 'a${r.nextInt(3)}',
+            })
+      ),
+      (1, () => _make('pg${++pg}', 'p7-prog-new', {'day': 0})),
+      (
+        6,
+        () => _any('p7-prog-in', {
+              'prog': _pick('pg', pg),
+              'day': r.nextInt(6),
+              if (r.nextBool()) 'note': 'day note ${++n}',
+            })
+      ),
+      (
+        2,
+        () => _any('p7-prog-note', {
+              'prog': _pick('pg', pg),
+              'n': 1 + r.nextInt(6),
+              'note': r.nextBool() ? null : 'edited ${++n}',
+            })
+      ),
+      (1, () => _any('p7-prog-reset', {'prog': _pick('pg', pg)})),
+      // automation and the activity log
+      (2, () => _make('ar${++ar}', 'p7-rule-new', {'name': 'rule $ar'})),
+      (
+        2,
+        () => _any('p7-rule-edit', {
+              'rule': _pick('ar', ar),
+              if (r.nextBool()) 'name': 'rule ${++n}',
+              if (r.nextBool()) 'enabled': r.nextBool(),
+            })
+      ),
+      (1, () => _any('p7-rule-del', {'rule': _pick('ar', ar)})),
+      (
+        6,
+        () => _any('p7-log', {
+              'rule': _pick('ar', ar),
+              'event': r.nextInt(5),
+              'failed': r.nextInt(4) == 0,
+              'day': _day,
+            })
+      ),
+      (
+        1,
+        () => _make('tg${++tg}', 'p7-trigger-new',
+            {'name': 'trig $tg', 'minute': r.nextInt(1440)})
+      ),
+      (
+        1,
+        () => _any('p7-trigger-edit',
+            {'trigger': _pick('tg', tg), 'enabled': r.nextBool()})
+      ),
+      (3, () => _any('p7-activity', {'n': ++n})),
+      // student mode and the dashboard
+      (2, () => _make('sj${++sj}', 'p7-subj-new', {'name': 'subject $sj'})),
+      (
+        2,
+        () => _any('p7-subj-edit', {
+              'subj': _pick('sj', sj),
+              if (r.nextBool()) 'name': 'subject ${++n}',
+              if (r.nextBool())
+                'letter':
+                    r.nextBool() ? null : const ['A', 'B', 'C'][r.nextInt(3)],
+            })
+      ),
+      (1, () => _any('p7-subj-del', {'subj': _pick('sj', sj)})),
+      (
+        4,
+        () => _make('as${++asn}', 'p7-assn-new', {
+              'subj': _pick('sj', sj),
+              'name': 'hw $asn',
+              'day': _day,
+            })
+      ),
+      (
+        3,
+        () => _any('p7-assn-edit', {
+              'assn': _pick('as', asn),
+              if (r.nextBool()) 'done': r.nextBool(),
+              if (r.nextBool()) 'grade': r.nextBool() ? null : r.nextInt(10001),
+            })
+      ),
+      (
+        2,
+        () => _make(
+            'ex${++ex}', 'p7-exam-new', {'subj': _pick('sj', sj), 'day': _day})
+      ),
+      (
+        6,
+        () => _make('sl${++sl}', 'p7-study', {
+              'subj': _pick('sj', sj),
+              'minutes': 10 + r.nextInt(100),
+              'day': _day,
+            })
+      ),
+      (1, () => _any('p7-study-rm', {'log': _pick('sl', sl)})),
+      (
+        2,
+        () => _make('dw${++dw}', 'p7-widget-new', {
+              'kindName': const [
+                'today',
+                'focus',
+                'quick_add',
+                'note'
+              ][r.nextInt(4)],
+            })
+      ),
+      (
+        1,
+        () => _any('p7-widget-edit', {
+              'w': _pick('dw', dw),
+              'size': const ['small', 'medium', 'large'][r.nextInt(3)],
+            })
+      ),
+      (2, () => _any('p7-widget-front', {'w': _pick('dw', dw)})),
+      (1, () => _any('p7-widget-del', {'w': _pick('dw', dw)})),
+    ];
+    final total = table.fold<int>(0, (a, e) => a + e.$1);
+    var roll = r.nextInt(total);
+    for (final (weight, build) in table) {
+      if (roll < weight) return build();
+      roll -= weight;
+    }
+    throw StateError('unreachable');
+  }
+}
+
 /// The random scenario of [seed]: the simulator's tree, tag and membership
 /// script plus recurrence rules and reminders on the tasks it makes, and
 /// (from an independent stream, so the older ops of a seed never change) the
@@ -810,6 +1199,10 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
   // A fifth stream for the P6 finance ops.
   final finance = _FinanceGen(Random(seed * 170003 + 83), devices);
   final financeGate = Random(seed * 170021 + 89);
+  // A sixth stream for the P7 ops (schema v9).
+  final p7Tasks = <int, List<String>>{};
+  final p7 = _P7Gen(Random(seed * 190007 + 97), devices, life.tasks, p7Tasks);
+  final p7Gate = Random(seed * 190031 + 101);
   final out = <SimOp>[];
   var reminder = 0;
   var timeOps = 0;
@@ -818,6 +1211,7 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
     if (op is CreateOp && op.table == 'projects') life.projects.add(op.id);
     if (op is CreateOp && op.table == 'tasks') {
       life.tasks.add(op.id);
+      p7Tasks.putIfAbsent(op.device, () => []).add(op.id);
       final project = op.values['project_id'];
       if (project is String) {
         life.projectTasks.putIfAbsent(project, () => []).add(op.id);
@@ -850,6 +1244,7 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
     if (lifeGate.nextInt(100) < 40) out.add(life.next());
     if (notesGate.nextInt(100) < 35) out.add(notesGen.next());
     if (financeGate.nextInt(100) < 45) out.add(finance.next());
+    if (p7Gate.nextInt(100) < 80) out.add(p7.next());
   }
   return out;
 }
@@ -868,6 +1263,77 @@ const financeTables = [
   'files',
   'transaction_receipts',
 ];
+
+/// The P7 tables the simulation covers (schema v9).
+const p7Tables = [
+  'custom_field_defs',
+  'custom_field_values',
+  'assignees',
+  'task_votes',
+  'task_relations',
+  'sprints',
+  'sprint_tasks',
+  'whiteboards',
+  'whiteboard_elements',
+  'xp_events',
+  'badges',
+  'rpg_cards',
+  'rpg_profiles',
+  'rpg_programs',
+  'rpg_program_days',
+  'automation_rules',
+  'automation_logs',
+  'scheduled_triggers',
+  'activity_log',
+  'subjects',
+  'assignments',
+  'exams',
+  'study_logs',
+  'dashboard_widgets',
+];
+
+/// What the P7 read models say on one device: the award fold (total XP, level,
+/// per-stat XP, shields, awards in force), the badges and cards, the vote
+/// counts, hard mode, the 66-day programs' progress and the student summary.
+/// Compared across devices after a settle.
+Future<Map<String, Object?>> p7Fingerprint(Peer p) async {
+  final today = LocalDate(2026, 2, 1);
+  final state = await p.awards.characterState(today: today);
+  final out = <String, Object?>{
+    'xp': state.totalXp,
+    'level': state.level,
+    'shields': state.shields,
+    'combo': state.combo,
+    'effective': state.ledger.effective.length,
+    'stats': {
+      for (final e in state.ledger.statTotals.entries) e.key.dbValue: e.value
+    },
+    'badges': (state.badges.toList()..sort()),
+    'cards': (state.cards.toList()..sort()),
+    'hardMode': [
+      state.hardMode.enabled,
+      state.hardMode.lives,
+      state.hardMode.cleanDayStreak,
+    ],
+    'votes': (await p.votes.counts()),
+    'profile': [state.profile?.displayName, state.profile?.avatar],
+  };
+  final programs = <String, Object?>{};
+  for (final prog in await p.programs.history()) {
+    final v = (await p.programs.viewOf(prog.id))!;
+    final pr = v.progress(today);
+    programs[prog.id] = [pr.checkedDays, pr.currentStreak, pr.longestStreak];
+  }
+  out['programs'] = programs;
+  final s = await StudentReader(p.db).summary(today: today);
+  out['student'] = [
+    s.gpa,
+    s.projectedGpa,
+    s.creditsCompletedTenths,
+    s.study.totalMinutes
+  ];
+  return out;
+}
 
 /// Every balance, savings progress and debt position of a device, as integers
 /// keyed by what they describe. Compared across devices after a settle.
@@ -1184,6 +1650,99 @@ Future<List<String>> driftChecks(SimWorld w) async {
             'independent fold $folded');
       }
     }
+
+    // P7 (schema v9). No live child under a deleted parent along any
+    // cascading edge, no fact or membership table in conflict (only the long
+    // text of a sprint goal, a whiteboard element and a program day note
+    // may be), and every derived reader copes with whatever the merge made.
+    for (final (child, column, parent) in const [
+      ('custom_field_values', 'task_id', 'tasks'),
+      ('custom_field_values', 'field_id', 'custom_field_defs'),
+      ('task_votes', 'task_id', 'tasks'),
+      ('task_relations', 'from_task_id', 'tasks'),
+      ('task_relations', 'to_task_id', 'tasks'),
+      ('sprint_tasks', 'sprint_id', 'sprints'),
+      ('sprint_tasks', 'task_id', 'tasks'),
+      ('whiteboard_elements', 'whiteboard_id', 'whiteboards'),
+      ('rpg_program_days', 'program_id', 'rpg_programs'),
+    ]) {
+      final n = await p.count(
+        'SELECT COUNT(*) AS n FROM $child c JOIN $parent x '
+        'ON x.id = c.$column WHERE c.deleted_at IS NULL '
+        'AND x.deleted_at IS NOT NULL',
+      );
+      if (n != 0) out.add('${p.id}: $n live $child under a deleted $parent');
+    }
+    for (final c in await p.service.store.readConflicts()) {
+      if (const {
+        'custom_field_values',
+        'task_votes',
+        'task_relations',
+        'sprint_tasks',
+        'xp_events',
+        'badges',
+        'rpg_cards',
+        'rpg_programs',
+        'automation_logs',
+        'activity_log',
+        'study_logs',
+        'subjects',
+        'assignments',
+        'exams',
+        'dashboard_widgets',
+      }.contains(c.table)) {
+        out.add('${p.id}: ${c.table}.${c.column} of ${c.rowId} in conflict');
+      }
+    }
+    // An award, a badge and a card are never deleted (they are taken back by a
+    // new record), and an award is never tombstoned.
+    for (final table in const ['xp_events', 'badges', 'rpg_cards']) {
+      final deleted = await p.count(
+          'SELECT COUNT(*) AS n FROM $table WHERE deleted_at IS NOT NULL');
+      if (deleted != 0) out.add('${p.id}: $deleted $table rows were deleted');
+    }
+    try {
+      final ledger = await p.awards.ledger();
+      await p.awards.characterState(today: LocalDate(2026, 2, 1));
+      // The vote count of every task is the number of its live rows: the
+      // derived read against a separate SQL count.
+      final counts = await p.votes.counts();
+      for (final e in counts.entries) {
+        final raw = await p.count(
+          'SELECT COUNT(*) AS n FROM task_votes WHERE task_id = '
+          "'${e.key}' AND deleted_at IS NULL",
+        );
+        if (raw != e.value) {
+          out.add('${p.id}: vote count of ${e.key} is ${e.value}, rows say '
+              '$raw');
+        }
+      }
+      if (ledger.totalXp < 0) out.add('${p.id}: negative total XP');
+      await p.relations.dependencyEdges();
+      await p.autoRules.listRules();
+      await p.autoLogs.statsByRule();
+      await p.activity.grouped();
+      await StudentReader(p.db).summary(today: LocalDate(2026, 2, 1));
+      for (final prog in await p.programs.history()) {
+        (await p.programs.viewOf(prog.id))!.progress(LocalDate(2026, 2, 1));
+      }
+      for (final sprint in await p.sprints.list()) {
+        await p.sprints.statsOf(sprint.id);
+      }
+    } on Object catch (e) {
+      out.add('${p.id}: a P7 reader failed: $e');
+    }
+  }
+
+  // The same derived values on every device after the settle: the award
+  // fold, the vote counts, the character and the program progress.
+  final p7Prints = <String, String>{};
+  for (final n in w.devices) {
+    final p = (n as DriftSimDevice).peer;
+    p7Prints[p.id] = canonicalJson(await p7Fingerprint(p));
+  }
+  if (p7Prints.values.toSet().length > 1) {
+    out.add('the P7 derived values differ across devices: $p7Prints');
   }
 
   // The same ledger on every device: every balance, every goal's saved amount,
@@ -1204,6 +1763,33 @@ Future<List<String>> driftChecks(SimWorld w) async {
   final firstStore = w.devices.first.store;
   final stored = await firstStore.readAll();
   for (final table in financeTables) {
+    final actual = {
+      for (final r in stored)
+        if (r.table == table) r.id: r,
+    };
+    for (final e in (refModel.rows[table] ?? const {}).values) {
+      final a = actual[e.id];
+      if (a == null) {
+        out.add('I4 $table/${e.id} is missing');
+        continue;
+      }
+      for (final c in e.values.entries) {
+        final got = a.fields[c.key]?.value;
+        if (canonicalJson(got) != canonicalJson(c.value)) {
+          out.add('I4 $table/${e.id}.${c.key} should be ${c.value} but is '
+              '$got');
+        }
+      }
+    }
+    for (final id in actual.keys) {
+      if (!(refModel.rows[table] ?? const {}).containsKey(id)) {
+        out.add('I4 $table/$id was never written');
+      }
+    }
+  }
+  // The same zero-loss check for the P7 tables: every row ever written exists
+  // and holds the value the reference model says won.
+  for (final table in p7Tables) {
     final actual = {
       for (final r in stored)
         if (r.table == table) r.id: r,
@@ -1274,7 +1860,7 @@ void main() {
     final adapter = await SyncSchemaAdapter.build(db);
     await db.close();
     _config = SimConfig(
-      schemaVersion: 8,
+      schemaVersion: 9,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators.take(3).toList(),
       nodeFactory: driftSimNode,
@@ -1297,7 +1883,7 @@ void main() {
   test('random scenarios, 5 devices, longer scripts', () async {
     final config = SimConfig(
       deviceCount: 5,
-      schemaVersion: 8,
+      schemaVersion: 9,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators,
       nodeFactory: driftSimNode,
@@ -1473,6 +2059,515 @@ void main() {
     }, isEmpty,
         reason: 'every P6 table and ledger path is written by the random '
             'scripts: $seen');
+  });
+
+  // ── P7 (schema v9) ────────────────────────────────────────────────────────
+
+  test('the random scenarios reach the P7 tables', () async {
+    final seen = <String, int>{};
+    for (final seed in [for (var i = 1; i <= 24; i++) i]) {
+      final o = await runScenario(
+        driftScenario(seed),
+        _config,
+        seed: seed,
+        extra: driftChecks,
+      );
+      addTearDown(o.world.stop);
+      expect(o.violations, isEmpty, reason: 'seed $seed');
+      final p = (o.world.devices.first as DriftSimDevice).peer;
+      for (final t in p7Tables) {
+        seen[t] =
+            (seen[t] ?? 0) + await p.count('SELECT COUNT(*) AS n FROM $t');
+      }
+      for (final (name, sql) in const [
+        (
+          'removed votes',
+          'SELECT COUNT(*) AS n FROM task_votes WHERE deleted_at IS NOT NULL'
+        ),
+        (
+          'revoked awards',
+          "SELECT COUNT(*) AS n FROM xp_events WHERE direction = 'revoke'"
+        ),
+        (
+          'deleted elements',
+          'SELECT COUNT(*) AS n FROM whiteboard_elements '
+              'WHERE deleted_at IS NOT NULL'
+        ),
+        (
+          'cleared values',
+          'SELECT COUNT(*) AS n FROM custom_field_values '
+              'WHERE deleted_at IS NOT NULL'
+        ),
+        (
+          'assigned tasks',
+          'SELECT COUNT(*) AS n FROM tasks WHERE assignee_id IS NOT NULL'
+        ),
+        (
+          'estimated tasks',
+          'SELECT COUNT(*) AS n FROM tasks WHERE story_points IS NOT NULL'
+        ),
+      ]) {
+        seen[name] = (seen[name] ?? 0) + await p.count(sql);
+      }
+    }
+    expect({
+      for (final e in seen.entries)
+        if (e.value == 0) e.key
+    }, isEmpty,
+        reason: 'every P7 table and path is written by the random scripts: '
+            '$seen');
+  });
+
+  test('a P7 script is a pure function of its seed', () {
+    for (final seed in [1, 9, 40]) {
+      final a = driftScenario(seed);
+      final b = driftScenario(seed);
+      expect(
+          [for (final o in a) o.toString()], [for (final o in b) o.toString()]);
+      expect(a.whereType<ExtOp>().where((o) => o.kind.startsWith('p7-')),
+          isNotEmpty);
+    }
+  });
+
+  test('no derived value is a tracked column of a P7 table', () async {
+    final db = openTestDatabase();
+    addTearDown(db.close);
+    const derived = {
+      'count',
+      'vote_count',
+      'total_xp',
+      'xp_total',
+      'level',
+      'stat_level',
+      'streak',
+      'lives',
+      'hard_mode',
+      'rank',
+      'run_count',
+      'last_run_at',
+      'health',
+      'gpa',
+      'progress',
+      'story_points_total',
+      'days_completed',
+      'status_derived',
+      'viewport',
+    };
+    for (final t in p7Tables) {
+      final cols = await db.customSelect("PRAGMA table_info('$t')").get();
+      for (final c in cols) {
+        expect(derived, isNot(contains(c.read<String>('name'))),
+            reason: '$t.${c.read<String>('name')}');
+      }
+    }
+  });
+
+  group('P7 named scenarios', () {
+    Future<SimWorld> named(List<SimOp> ops, {int seed = 1}) async {
+      final o = await runScenario(ops, _config, seed: seed, extra: driftChecks);
+      addTearDown(o.world.stop);
+      expect(o.violations, isEmpty);
+      return o.world;
+    }
+
+    Peer at(SimWorld w, int i) => (w.devices[i] as DriftSimDevice).peer;
+    const settleAll = [SyncOp(0), SyncOp(1), SyncOp(2)];
+    final withTasks = <SimOp>[
+      _task(0, 't1'),
+      _task(0, 't2'),
+      _task(0, 't3'),
+      ...settleAll,
+      ...settleAll,
+    ];
+
+    Future<List<Object?>> all(SimWorld w, String sql, String c) async => [
+          for (var i = 0; i < 3; i++)
+            for (final r in await at(w, i).db.customSelect(sql).get())
+              r.data[c],
+        ];
+
+    test('a vote removed on one device and cast again on another converges',
+        () async {
+      final w = await named([
+        ...withTasks,
+        const ExtOp(0, 'p7-vote', {'task': 't1', 'voter': 'v1'}),
+        const ExtOp(0, 'p7-vote', {'task': 't1', 'voter': 'v2'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-unvote', {'task': 't1', 'voter': 'v1'}),
+        const ExtOp(1, 'p7-unvote', {'task': 't1', 'voter': 'v1'}),
+        const ExtOp(1, 'p7-vote', {'task': 't1', 'voter': 'v1'}),
+        const ExtOp(2, 'p7-unvote', {'task': 't1', 'voter': 'v2'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final counts = {
+        for (var i = 0; i < 3; i++) (await at(w, i).votes.counts()).toString(),
+      };
+      expect(counts, hasLength(1), reason: 'every device counts the same');
+      for (var i = 0; i < 3; i++) {
+        expect(await at(w, i).count('SELECT COUNT(*) AS n FROM task_votes'), 2,
+            reason: 'one row per voter, however often it was cast');
+      }
+    });
+
+    test('two devices award the same event offline: one award, no matter what',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'p7-award', {'habit': 'h1', 'day': 2}),
+        const ExtOp(1, 'p7-award', {'habit': 'h1', 'day': 2}),
+        const ExtOp(2, 'p7-award', {'habit': 'h1', 'day': 2}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count("SELECT COUNT(*) AS n FROM xp_events "
+                "WHERE kind = 'habit_complete'"),
+            1,
+            reason: 'the id is derived from the event, not the device');
+        expect(
+            (await p.awards.ledger()).countEffective(AwardKind.habitComplete),
+            1);
+      }
+    });
+
+    test('award, take back and award again across devices nets one award',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'p7-award', {'habit': 'h1', 'day': 2}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-unaward', {'habit': 'h1', 'day': 2}),
+        const ExtOp(1, 'p7-unaward', {'habit': 'h1', 'day': 2}),
+        const ExtOp(0, 'p7-award', {'habit': 'h1', 'day': 2}),
+        const ExtOp(1, 'p7-award', {'habit': 'h1', 'day': 2}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count("SELECT COUNT(*) AS n FROM xp_events "
+                "WHERE kind = 'habit_complete'"),
+            3,
+            reason: 'grant 0, revoke 0, grant 1: no duplicates');
+        expect(
+            (await p.awards.ledger()).countEffective(AwardKind.habitComplete),
+            1);
+      }
+    });
+
+    test('a move and a text edit of one whiteboard element both survive',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'p7-wb-new', {'id': 'wb1', 'name': 'plan'}),
+        const ExtOp(0, 'p7-el-new', {
+          'id': 'el1',
+          'board': 'wb1',
+          'kindName': 'sticky',
+          'x': 1,
+          'y': 1,
+          'content': 'first',
+        }),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-el-edit', {'el': 'el1', 'x': 90, 'y': 40}),
+        const ExtOp(1, 'p7-el-edit', {'el': 'el1', 'content': 'second'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final e = (await at(w, i)
+                .db
+                .customSelect('SELECT x, y, content FROM whiteboard_elements')
+                .getSingle())
+            .data;
+        expect([e['x'], e['y'], e['content']], [90.0, 40.0, 'second'],
+            reason: 'device $i');
+      }
+    });
+
+    test(
+        'an element deleted on one device while another edits it stays deleted',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'p7-wb-new', {'id': 'wb1', 'name': 'plan'}),
+        const ExtOp(0, 'p7-el-new', {
+          'id': 'el1',
+          'board': 'wb1',
+          'kindName': 'sticky',
+          'x': 1,
+          'y': 1,
+        }),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-el-del', {'el': 'el1'}),
+        const ExtOp(1, 'p7-el-edit', {'el': 'el1', 'content': 'edited'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM whiteboard_elements '
+                'WHERE deleted_at IS NULL'),
+            0,
+            reason: 'an edit never revives');
+      }
+      final contents =
+          await all(w, 'SELECT content FROM whiteboard_elements', 'content');
+      expect(contents.toSet(), hasLength(1));
+    });
+
+    test('two devices set one field of one task: one row, one value', () async {
+      final w = await named([
+        ...withTasks,
+        const ExtOp(
+            0, 'p7-field-new', {'id': 'cf1', 'name': 'Effort', 'type': 'text'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(
+            0, 'p7-field-set', {'field': 'cf1', 'task': 't1', 'value': 'a'}),
+        const ExtOp(
+            1, 'p7-field-set', {'field': 'cf1', 'task': 't1', 'value': 'b'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final values = await all(
+          w, 'SELECT value_json FROM custom_field_values', 'value_json');
+      expect(values, hasLength(3), reason: 'one row on each device');
+      expect(values.toSet(), hasLength(1), reason: 'the same value everywhere');
+    });
+
+    test('a field cleared on one device and set on another converges',
+        () async {
+      final w = await named([
+        ...withTasks,
+        const ExtOp(
+            0, 'p7-field-new', {'id': 'cf1', 'name': 'Effort', 'type': 'text'}),
+        const ExtOp(
+            0, 'p7-field-set', {'field': 'cf1', 'task': 't1', 'value': 'a'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-field-clear', {'field': 'cf1', 'task': 't1'}),
+        const ExtOp(
+            1, 'p7-field-set', {'field': 'cf1', 'task': 't1', 'value': 'b'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final live = await all(
+          w,
+          'SELECT COUNT(*) AS n FROM custom_field_values WHERE deleted_at IS NULL',
+          'n');
+      expect(live.toSet(), hasLength(1), reason: 'every device agrees');
+    });
+
+    test('the same program day checked in on two devices is one row', () async {
+      final w = await named([
+        const ExtOp(0, 'p7-prog-new', {'id': 'pg1', 'day': 0}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-prog-in', {'prog': 'pg1', 'day': 0, 'note': 'mine'}),
+        const ExtOp(
+            1, 'p7-prog-in', {'prog': 'pg1', 'day': 0, 'note': 'yours'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final notes = await all(w, 'SELECT note FROM rpg_program_days', 'note');
+      expect(notes, hasLength(3), reason: 'one row on each device');
+      expect(notes.toSet(), hasLength(1));
+      final rows = await all(w, 'SELECT id FROM rpg_program_days', 'id');
+      expect(rows.toSet(), hasLength(1), reason: 'the id is (program, day)');
+    });
+
+    test('the profile name and avatar set on two devices both survive',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'p7-profile', {'name': 'Hero'}),
+        const ExtOp(1, 'p7-profile', {'avatar': 'cat'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(2, 'p7-profile', {'name': 'Hero 2'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = (await at(w, i).awards.profile())!;
+        expect(p.displayName, 'Hero 2', reason: 'device $i');
+        expect(p.avatar, 'cat', reason: 'the other device\'s field is kept');
+      }
+      expect(await at(w, 0).count('SELECT COUNT(*) AS n FROM rpg_profiles'), 1);
+    });
+
+    test('the same automation run on two devices is one log row', () async {
+      final w = await named([
+        const ExtOp(0, 'p7-rule-new', {'id': 'ar1', 'name': 'rule'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-log', {'rule': 'ar1', 'event': 1, 'day': 1}),
+        const ExtOp(1, 'p7-log', {'rule': 'ar1', 'event': 1, 'day': 1}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        expect(
+            await at(w, i).count('SELECT COUNT(*) AS n FROM automation_logs'),
+            1);
+      }
+    });
+
+    test(
+        'two devices move one task to different sprints: all agree where it is',
+        () async {
+      final w = await named([
+        ...withTasks,
+        const ExtOp(0, 'p7-sprint-new', {'id': 'sp1', 'name': 'one', 'day': 0}),
+        const ExtOp(
+            0, 'p7-sprint-new', {'id': 'sp2', 'name': 'two', 'day': 14}),
+        const ExtOp(
+            0, 'p7-sprint-new', {'id': 'sp3', 'name': 'three', 'day': 28}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-sprint-add', {'sprint': 'sp1', 'task': 't1'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-sprint-add', {'sprint': 'sp2', 'task': 't1'}),
+        const ExtOp(1, 'p7-sprint-add', {'sprint': 'sp3', 'task': 't1'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final where = <String?>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        final task = (await p.db
+                .customSelect('SELECT id FROM tasks LIMIT 1')
+                .getSingle())
+            .read<String>('id');
+        final s = await p.sprints.sprintOfTask(task);
+        where.add(s?.name);
+      }
+      expect(where, hasLength(1), reason: 'the newest membership, everywhere');
+    });
+
+    test('cyclic dependencies built on two devices are read without looping',
+        () async {
+      final w = await named([
+        ...withTasks,
+        const ExtOp(0, 'p7-rel', {'a': 't1', 'b': 't2', 'kind': 'blocked_by'}),
+        const ExtOp(1, 'p7-rel', {'a': 't2', 'b': 't1', 'kind': 'blocked_by'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final edges = await at(w, i).relations.dependencyEdges();
+        expect(edges, hasLength(2), reason: 'both halves are kept');
+      }
+    });
+
+    test('a task deleted while another device votes, relates and fills a field',
+        () async {
+      final w = await named([
+        ...withTasks,
+        const ExtOp(
+            0, 'p7-field-new', {'id': 'cf1', 'name': 'Effort', 'type': 'text'}),
+        ...settleAll,
+        ...settleAll,
+        const DeleteOp(0, 'tasks', 't1'),
+        const ExtOp(1, 'p7-vote', {'task': 't1', 'voter': 'v1'}),
+        const ExtOp(1, 'p7-rel', {'a': 't1', 'b': 't2', 'kind': 'related'}),
+        const ExtOp(
+            1, 'p7-field-set', {'field': 'cf1', 'task': 't1', 'value': 'x'}),
+        const ExtOp(1, 'p7-points', {'task': 't1', 'points': 5}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        for (final t in [
+          'task_votes',
+          'task_relations',
+          'custom_field_values'
+        ]) {
+          expect(
+              await p.count('SELECT COUNT(*) AS n FROM $t '
+                  'WHERE deleted_at IS NULL'),
+              0,
+              reason: '$t of a deleted task is deleted on device $i');
+        }
+      }
+    });
+
+    test(
+        'a subject deleted while another device adds work to it: nothing is '
+        'parked, the work stays', () async {
+      final w = await named([
+        const ExtOp(0, 'p7-subj-new', {'id': 'sj1', 'name': 'Anatomy'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-subj-del', {'subj': 'sj1'}),
+        const ExtOp(1, 'p7-assn-new',
+            {'id': 'as1', 'subj': 'sj1', 'name': 'HW', 'day': 3}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM subjects WHERE deleted_at IS NULL'),
+            0);
+        expect(
+            await p.count(
+                'SELECT COUNT(*) AS n FROM assignments WHERE deleted_at IS NULL'),
+            1,
+            reason: 'restrict-by-policy: the remote delete never takes work');
+      }
+    });
+
+    test('dashboard widgets reordered on two devices converge on one order',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'p7-widget-new', {'id': 'dw1', 'kindName': 'today'}),
+        const ExtOp(0, 'p7-widget-new', {'id': 'dw2', 'kindName': 'focus'}),
+        const ExtOp(0, 'p7-widget-new', {'id': 'dw3', 'kindName': 'note'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-widget-front', {'w': 'dw1'}),
+        const ExtOp(1, 'p7-widget-front', {'w': 'dw2'}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final orders = {
+        for (var i = 0; i < 3; i++)
+          (await at(w, i).widgets.list()).map((x) => x.id).toList().toString(),
+      };
+      expect(orders, hasLength(1));
+    });
+
+    test('a student summary is the same on every device after the merge',
+        () async {
+      final w = await named([
+        const ExtOp(0, 'p7-subj-new', {'id': 'sj1', 'name': 'A'}),
+        const ExtOp(0, 'p7-subj-new', {'id': 'sj2', 'name': 'B'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'p7-subj-edit', {'subj': 'sj1', 'letter': 'A'}),
+        const ExtOp(1, 'p7-subj-edit', {'subj': 'sj2', 'letter': 'C'}),
+        const ExtOp(2, 'p7-study',
+            {'id': 'sl1', 'subj': 'sj1', 'minutes': 40, 'day': 1}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final sums = {
+        for (var i = 0; i < 3; i++)
+          (await StudentReader(at(w, i).db)
+                  .summary(today: LocalDate(2026, 2, 1)))
+              .gpa,
+      };
+      expect(sums, {30000});
+    });
   });
 
   test('a finance script is a pure function of its seed', () {

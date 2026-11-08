@@ -14,9 +14,22 @@ import 'tables/tables.dart';
 import 'tables/tables_p4.dart';
 import 'tables/tables_p5.dart';
 import 'tables/tables_p6.dart';
+import 'tables/tables_p7.dart';
 
 part 'database.g.dart';
 
+/// Schema v9: v8 plus the P7 tables, in five groups, all sync-enabled. A:
+/// `custom_field_defs`, `custom_field_values`, `assignees`, `task_votes`,
+/// `task_relations`, `sprints`, `sprint_tasks` and two new `tasks` columns
+/// (`assignee_id`, `story_points`). B: `whiteboards` and `whiteboard_elements`.
+/// C: `xp_events`, `badges`, `rpg_cards`, `rpg_profiles`, `rpg_programs` and
+/// `rpg_program_days` (every total, level, streak, rank and the hard-mode
+/// state is derived from the award rows and never stored). D:
+/// `automation_rules`, `automation_logs`, `scheduled_triggers` and
+/// `activity_log`. E: `subjects`, `assignments`, `exams`, `study_logs` and
+/// `dashboard_widgets`. Guard triggers keep the append-only facts immutable at
+/// the database level.
+///
 /// Schema v8: v7 plus the P6 ledger. `accounts`, `finance_categories`,
 /// `transactions` and `transfers` (which have existed since v1 but did not
 /// sync) are rebuilt with their final shape (new `accounts.icon`/`colour` and
@@ -110,13 +123,37 @@ part 'database.g.dart';
     Budgets,
     Files,
     TransactionReceipts,
+    CustomFieldDefs,
+    CustomFieldValues,
+    Assignees,
+    TaskVotes,
+    TaskRelations,
+    Sprints,
+    SprintTasks,
+    Whiteboards,
+    WhiteboardElements,
+    XpEvents,
+    Badges,
+    RpgCards,
+    RpgProfiles,
+    RpgPrograms,
+    RpgProgramDays,
+    AutomationRules,
+    AutomationLogs,
+    ScheduledTriggers,
+    ActivityLog,
+    Subjects,
+    Assignments,
+    Exams,
+    StudyLogs,
+    DashboardWidgets,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -168,6 +205,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
             if (from < 8 && to >= 8) {
               await _migrateV7ToV8(m);
             }
+            if (from < 9 && to >= 9) {
+              await _migrateV8ToV9(m);
+            }
           });
         },
         beforeOpen: (details) async {
@@ -207,6 +247,10 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           // any upgrade, like the sync triggers.
           if (details.versionNow >= 8) {
             await installLedgerGuards();
+          }
+          // The append-only guards of the P7 record tables (v9).
+          if (details.versionNow >= 9) {
+            await installAppendOnlyGuards();
           }
 
           if (details.wasCreated) {
@@ -533,6 +577,95 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     }
   }
 
+  /// v9. Append-only: never edit once released.
+  ///
+  /// 1. Two nullable `tasks` columns (`assignee_id`, `story_points`): nothing
+  ///    is rewritten and no row changes meaning.
+  /// 2. The twenty-four P7 tables, all new and empty, so `createTable` (today's
+  ///    definition) is correct here; a later change to one needs its own step
+  ///    with frozen DDL. Their generic and partial-unique indexes follow.
+  /// 3. A field clock (= the row's `hlc`) for each of the two new `tasks`
+  ///    columns of every existing task, written to `sync_field_clock` directly
+  ///    (the triggers do not see an ALTER) and not queued: as far as sync is
+  ///    concerned no task changed, the new fields are null everywhere, which is
+  ///    also what a v8 peer's row means.
+  ///
+  /// The capture triggers and the append-only guards are installed by
+  /// `beforeOpen` after this returns, so none of the statements above is
+  /// captured. A failing statement rolls the whole upgrade back.
+  Future<void> _migrateV8ToV9(Migrator m) async {
+    await m.addColumn(tasks, tasks.assigneeId);
+    await m.addColumn(tasks, tasks.storyPoints);
+    for (final table in <TableInfo<Table, dynamic>>[
+      customFieldDefs,
+      customFieldValues,
+      assignees,
+      taskVotes,
+      taskRelations,
+      sprints,
+      sprintTasks,
+      whiteboards,
+      whiteboardElements,
+      xpEvents,
+      badges,
+      rpgCards,
+      rpgProfiles,
+      rpgPrograms,
+      rpgProgramDays,
+      automationRules,
+      automationLogs,
+      scheduledTriggers,
+      activityLog,
+      subjects,
+      assignments,
+      exams,
+      studyLogs,
+      dashboardWidgets,
+    ]) {
+      await m.createTable(table);
+    }
+    for (final statement in [
+      for (final t in _v9NewTables) ..._indexStatementsFor(t),
+      ..._v9IndexStatements,
+    ]) {
+      await customStatement(statement);
+    }
+    for (final c in const ['assignee_id', 'story_points']) {
+      await customStatement(
+        'INSERT OR IGNORE INTO sync_field_clock '
+        '(entity_table, row_id, column_name, hlc, prev_hlc) '
+        "SELECT 'tasks', id, '$c', hlc, NULL FROM tasks",
+      );
+    }
+  }
+
+  /// Installs the append-only guard triggers of the P7 record tables (v9),
+  /// idempotently, like [installLedgerGuards] (a trigger already present with
+  /// the same text is left alone). See [appendOnlyGuardStatements].
+  Future<void> installAppendOnlyGuards() async {
+    const like = "SELECT name, sql FROM sqlite_master WHERE type = 'trigger' "
+        "AND name LIKE 'tf\\_append\\_%' ESCAPE '\\'";
+    final present = {
+      for (final r in await customSelect(like).get())
+        r.read<String>('name'): r.read<String?>('sql'),
+    };
+    final wanted = appendOnlyGuardStatements();
+    final same = present.length == wanted.length &&
+        wanted.entries.every((e) => present[e.key] == e.value);
+    if (same) return;
+    await transaction(() async {
+      // Take the write lock before looking again (a background isolate may
+      // have installed them since the read above).
+      for (final r in await customSelect(like).get()) {
+        await customStatement(
+            'DROP TRIGGER IF EXISTS "${r.read<String>('name')}"');
+      }
+      for (final sql in wanted.values) {
+        await customStatement(sql);
+      }
+    });
+  }
+
   /// Replaces [table] with a fresh copy of today's definition, keeping every
   /// row. See [_migrateV7ToV8]. The old table's indexes go with it.
   Future<void> _rebuildTable(
@@ -685,6 +818,7 @@ final List<String> _indexStatements = [
   ..._v6IndexStatements,
   ..._v7IndexStatements,
   ..._v8IndexStatements,
+  ..._v9IndexStatements,
   for (final edge in dependencyGraph)
     'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
         'ON ${edge.child} (${edge.childColumn})',
@@ -997,6 +1131,144 @@ final List<String> _v8IndexStatements = [
   'CREATE INDEX IF NOT EXISTS idx_savings_goals_position '
       'ON savings_goals (position) WHERE deleted_at IS NULL',
 ];
+
+/// The tables v9 creates (their generic indexes come from the registry).
+const List<String> _v9NewTables = [
+  'custom_field_defs',
+  'custom_field_values',
+  'assignees',
+  'task_votes',
+  'task_relations',
+  'sprints',
+  'sprint_tasks',
+  'whiteboards',
+  'whiteboard_elements',
+  'xp_events',
+  'badges',
+  'rpg_cards',
+  'rpg_profiles',
+  'rpg_programs',
+  'rpg_program_days',
+  'automation_rules',
+  'automation_logs',
+  'scheduled_triggers',
+  'activity_log',
+  'subjects',
+  'assignments',
+  'exams',
+  'study_logs',
+  'dashboard_widgets',
+];
+
+/// Schema v9 indexes that are not derived from the registry. Shared by
+/// `onCreate` and the v8 -> v9 upgrade.
+///
+/// The unique ones are the natural keys among LIVE rows (partial, so a
+/// tombstone never blocks a key that is free again); the ids of those rows are
+/// derived from the same keys, so two devices that write the same fact write
+/// the same row and these never collide across devices. Deliberately NOT
+/// unique: names (custom fields, assignees, sprints, subjects: two devices
+/// that each add "Math" offline must both be storable) and a task's sprint
+/// (a person moves a task between sprints; a concurrent pair of moves can leave
+/// two memberships, which the reader resolves).
+const List<String> _v9IndexStatements = [
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_custom_field_values_pair '
+      'ON custom_field_values (task_id, field_id) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_task_votes_pair '
+      'ON task_votes (task_id, voter_id) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_task_relations_triple '
+      'ON task_relations (from_task_id, to_task_id, kind) '
+      'WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_sprint_tasks_pair '
+      'ON sprint_tasks (sprint_id, task_id) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_badges_key '
+      'ON badges (badge_key) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_rpg_cards_key '
+      'ON rpg_cards (card_key) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_rpg_program_days_day '
+      'ON rpg_program_days (program_id, day) WHERE deleted_at IS NULL',
+  // Soft references are not foreign keys, so the generic edge indexes do not
+  // cover them.
+  'CREATE INDEX IF NOT EXISTS idx_tasks_assignee_id '
+      'ON tasks (assignee_id) WHERE deleted_at IS NULL '
+      'AND assignee_id IS NOT NULL',
+  'CREATE INDEX IF NOT EXISTS idx_task_votes_voter '
+      'ON task_votes (voter_id) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_custom_field_defs_position '
+      'ON custom_field_defs (position) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_sprints_status '
+      'ON sprints (status, start_date) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_whiteboards_project '
+      'ON whiteboards (project_id) WHERE deleted_at IS NULL',
+  // A board's elements back to front.
+  'CREATE INDEX IF NOT EXISTS idx_whiteboard_elements_z '
+      'ON whiteboard_elements (whiteboard_id, z_index) '
+      'WHERE deleted_at IS NULL',
+  // The fold reads every award; lookups by source and by day.
+  'CREATE INDEX IF NOT EXISTS idx_xp_events_source '
+      'ON xp_events (source_kind, source_id, kind)',
+  'CREATE INDEX IF NOT EXISTS idx_xp_events_occurred_on '
+      'ON xp_events (occurred_on)',
+  'CREATE INDEX IF NOT EXISTS idx_automation_logs_rule '
+      'ON automation_logs (rule_id, at_ms)',
+  'CREATE INDEX IF NOT EXISTS idx_automation_logs_at ON automation_logs (at_ms)',
+  'CREATE INDEX IF NOT EXISTS idx_activity_log_day '
+      'ON activity_log (occurred_on, at_ms) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_activity_log_entity '
+      'ON activity_log (entity_type, entity_id) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_assignments_due '
+      'ON assignments (due_date) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_exams_date '
+      'ON exams (exam_date) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_study_logs_subject_date '
+      'ON study_logs (subject_id, on_date) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_dashboard_widgets_position '
+      'ON dashboard_widgets (position) WHERE deleted_at IS NULL',
+];
+
+/// The guard triggers of the append-only tables of [appendOnlyGuards], by name
+/// (see [TaskFlowDatabase.installAppendOnlyGuards]). Up to three per table,
+/// named `tf_append_<table>_<kind>`:
+///
+/// * `im` aborts an UPDATE that changes a guarded column or the primary key.
+/// * `ni` aborts an INSERT whose id already exists (an `INSERT OR REPLACE` or
+///   an `ON CONFLICT DO UPDATE` would otherwise rewrite the fact: SQLite does
+///   not fire DELETE or UPDATE triggers for those). Append-only tables are
+///   written with a plain INSERT.
+/// * `nd` (only where the row may never be deleted) aborts an UPDATE that sets
+///   `deleted_at`.
+///
+/// Inert while a remote change is applied or a backup restored
+/// (`sync_apply_state.applying = 1`), the switch the capture triggers use.
+Map<String, String> appendOnlyGuardStatements() {
+  const idle = 'COALESCE((SELECT applying FROM sync_apply_state LIMIT 1), 0) '
+      '= 0';
+  final out = <String, String>{};
+  for (final e in appendOnlyGuards.entries) {
+    final t = e.key;
+    final guarded = ['id', ...e.value.columns];
+    final changed =
+        [for (final c in guarded) 'OLD.$c IS NOT NEW.$c'].join(' OR ');
+    out['tf_append_${t}_im'] =
+        'CREATE TRIGGER tf_append_${t}_im BEFORE UPDATE OF ${guarded.join(', ')} '
+        'ON $t\nWHEN $idle AND ($changed)\nBEGIN\n'
+        "SELECT RAISE(ABORT, 'tf_append: a $t row is an immutable fact');"
+        '\nEND';
+    out['tf_append_${t}_ni'] =
+        'CREATE TRIGGER tf_append_${t}_ni BEFORE INSERT ON $t\n'
+        'WHEN $idle AND EXISTS (SELECT 1 FROM $t WHERE id = NEW.id)\nBEGIN\n'
+        "SELECT RAISE(ABORT, 'tf_append: a $t row is an immutable fact; "
+        "it cannot be replaced');\nEND";
+    if (!e.value.allowTombstone) {
+      out['tf_append_${t}_nd'] =
+          'CREATE TRIGGER tf_append_${t}_nd BEFORE UPDATE OF deleted_at ON $t\n'
+          'WHEN $idle AND NEW.deleted_at IS NOT NULL\nBEGIN\n'
+          "SELECT RAISE(ABORT, 'tf_append: a $t row is taken back by a new "
+          "record, never deleted');\nEND";
+    }
+  }
+  return out;
+}
 
 /// The guard triggers of the four ledger tables, by name (see
 /// [TaskFlowDatabase.installLedgerGuards]).

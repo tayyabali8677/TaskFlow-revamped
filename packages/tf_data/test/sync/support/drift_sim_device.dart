@@ -1227,6 +1227,391 @@ final class DriftSimDevice implements SimNode {
         await peer.receipts.detach(id, mine.first.file.id);
         return true;
       default:
+        return _p7(op);
+    }
+  }
+
+  /// The P7 ops (schema v9). Symbolic ids: `cf` custom fields, `pp` people,
+  /// `sp` sprints, `wb` boards, `el` elements, `pg` programs, `ar` rules,
+  /// `sj` subjects, `as` assignments, `ex` exams, `sl` study logs, `dw`
+  /// widgets. Tasks are the simulator's own `t…`. Awards use the habit source
+  /// (any string id works), so two devices awarding the same habit and day
+  /// write the same row.
+  Future<bool> _p7(ExtOp op) async {
+    final p = op.params;
+    Future<String?> live(String table, Object? sym) => _liveId(table, sym);
+    LocalDate day(Object? n) => _simDay(n! as int);
+    switch (op.kind) {
+      // ── custom fields ───────────────────────────────────────────────────
+      case 'p7-field-new':
+        final f = await peer.customFields.createField(
+          name: p['name']! as String,
+          fieldType: p['type']! as String,
+        );
+        shared.real[p['id']! as String] = f.id;
+        return true;
+      case 'p7-field-edit':
+        final id = await live('custom_field_defs', p['field']);
+        if (id == null) return false;
+        await peer.customFields
+            .updateField(id, name: Value(p['name']! as String));
+        return true;
+      case 'p7-field-set':
+        final f = await live('custom_field_defs', p['field']);
+        final t = await live('tasks', p['task']);
+        if (f == null || t == null) return false;
+        await peer.customFields.setValue(t, f, '"${p['value']}"');
+        return true;
+      case 'p7-field-clear':
+        final f = await live('custom_field_defs', p['field']);
+        final t = await live('tasks', p['task']);
+        if (f == null || t == null) return false;
+        return (await peer.customFields.clearValue(t, f)) != null;
+      case 'p7-field-del':
+        final f = await live('custom_field_defs', p['field']);
+        if (f == null) return false;
+        await peer.customFields.deleteField(f);
+        return true;
+      // ── people, votes, relations ────────────────────────────────────────
+      case 'p7-person-new':
+        final a = await peer.assignees.create(name: p['name']! as String);
+        shared.real[p['id']! as String] = a.id;
+        return true;
+      case 'p7-assign':
+        final t = await live('tasks', p['task']);
+        final a =
+            p['person'] == null ? null : await live('assignees', p['person']);
+        if (t == null || (p['person'] != null && a == null)) return false;
+        return (await peer.assignees.assign(t, a)) != null;
+      case 'p7-person-del':
+        final a = await live('assignees', p['person']);
+        if (a == null) return false;
+        await peer.assignees.delete(a);
+        return true;
+      case 'p7-vote':
+        final t = await live('tasks', p['task']);
+        if (t == null) return false;
+        return (await peer.votes.add(t, voterId: p['voter']! as String)) !=
+            null;
+      case 'p7-unvote':
+        final t = await live('tasks', p['task']);
+        if (t == null) return false;
+        return (await peer.votes.remove(t, voterId: p['voter']! as String)) !=
+            null;
+      case 'p7-rel':
+        final a = await live('tasks', p['a']);
+        final b = await live('tasks', p['b']);
+        if (a == null || b == null || a == b) return false;
+        try {
+          await peer.relations.add(a, b, p['kind']! as String);
+        } on RelationRefused {
+          return false;
+        }
+        return true;
+      case 'p7-unrel':
+        final a = await live('tasks', p['a']);
+        final b = await live('tasks', p['b']);
+        if (a == null || b == null) return false;
+        return (await peer.relations.remove(a, b, p['kind']! as String)) !=
+            null;
+      // ── sprints ─────────────────────────────────────────────────────────
+      case 'p7-sprint-new':
+        final s = await peer.sprints.create(
+          name: p['name']! as String,
+          startDate: day(p['day']),
+          endDate: day((p['day']! as int) + 13),
+        );
+        shared.real[p['id']! as String] = s.id;
+        return true;
+      case 'p7-sprint-add':
+        final s = await live('sprints', p['sprint']);
+        final t = await live('tasks', p['task']);
+        if (s == null || t == null) return false;
+        return (await peer.sprints.addTask(s, t)).changedAnything;
+      case 'p7-sprint-rm':
+        final s = await live('sprints', p['sprint']);
+        final t = await live('tasks', p['task']);
+        if (s == null || t == null) return false;
+        return (await peer.sprints.removeTask(s, t)) != null;
+      case 'p7-sprint-start':
+        final s = await live('sprints', p['sprint']);
+        if (s == null) return false;
+        await peer.sprints.start(s);
+        return true;
+      case 'p7-sprint-done':
+        final s = await live('sprints', p['sprint']);
+        if (s == null) return false;
+        await peer.sprints.complete(s);
+        return true;
+      case 'p7-points':
+        final t = await live('tasks', p['task']);
+        if (t == null) return false;
+        return (await peer.sprints.setStoryPoints(t, p['points'] as int?)) !=
+            null;
+      case 'p7-sprint-del':
+        final s = await live('sprints', p['sprint']);
+        if (s == null) return false;
+        await peer.sprints.delete(s);
+        return true;
+      // ── whiteboard ──────────────────────────────────────────────────────
+      case 'p7-wb-new':
+        final b =
+            await peer.whiteboards.createBoard(title: p['name']! as String);
+        shared.real[p['id']! as String] = b.id;
+        return true;
+      case 'p7-el-new':
+        final b = await live('whiteboards', p['board']);
+        if (b == null) return false;
+        final e = await peer.whiteboards.addElement(
+          boardId: b,
+          kind: p['kindName']! as String,
+          x: (p['x']! as int).toDouble(),
+          y: (p['y']! as int).toDouble(),
+          content: (p['content'] as String?) ?? '',
+        );
+        shared.real[p['id']! as String] = e.id;
+        return true;
+      case 'p7-el-edit':
+        final e = await live('whiteboard_elements', p['el']);
+        if (e == null) return false;
+        await peer.whiteboards.updateElement(
+          e,
+          ElementPatch(
+            x: p.containsKey('x')
+                ? Value((p['x']! as int).toDouble())
+                : const Value.absent(),
+            y: p.containsKey('y')
+                ? Value((p['y']! as int).toDouble())
+                : const Value.absent(),
+            content: p.containsKey('content')
+                ? Value(p['content']! as String)
+                : const Value.absent(),
+          ),
+        );
+        return true;
+      case 'p7-el-front':
+        final e = await live('whiteboard_elements', p['el']);
+        if (e == null) return false;
+        await peer.whiteboards.bringToFront(e);
+        return true;
+      case 'p7-el-back':
+        final e = await live('whiteboard_elements', p['el']);
+        if (e == null) return false;
+        await peer.whiteboards.sendToBack(e);
+        return true;
+      case 'p7-el-del':
+        final e = await live('whiteboard_elements', p['el']);
+        if (e == null) return false;
+        await peer.whiteboards.deleteElement(e);
+        return true;
+      case 'p7-wb-del':
+        final b = await live('whiteboards', p['board']);
+        if (b == null) return false;
+        await peer.whiteboards.deleteBoard(b);
+        return true;
+      // ── the RPG record ──────────────────────────────────────────────────
+      case 'p7-award':
+        final out = await peer.awarder.habitCompleted(
+          'sim-${p['habit']}',
+          day(p['day']),
+        );
+        return !out.isEmpty;
+      case 'p7-unaward':
+        final out = await peer.awarder.habitUncompleted(
+          'sim-${p['habit']}',
+          day(p['day']),
+        );
+        return !out.isEmpty;
+      case 'p7-login':
+        return !(await peer.awarder.dailyLogin()).isEmpty;
+      case 'p7-hardmode':
+        return !(await peer.awarder.setHardMode(enabled: p['on']! as bool))
+            .isEmpty;
+      case 'p7-profile':
+        await peer.awards.saveProfile(
+          displayName: p.containsKey('name')
+              ? Value(p['name']! as String)
+              : const Value.absent(),
+          avatar: p.containsKey('avatar')
+              ? Value(p['avatar'] as String?)
+              : const Value.absent(),
+        );
+        return true;
+      case 'p7-prog-new':
+        final g = await peer.programs.start(startDate: day(p['day']));
+        shared.real[p['id']! as String] = g.id;
+        return true;
+      case 'p7-prog-in':
+        final g = await live('rpg_programs', p['prog']);
+        if (g == null) return false;
+        final r = await peer.programs.checkIn(
+          g,
+          today: day(p['day']),
+          note: p['note'] as String?,
+        );
+        return r.recorded;
+      case 'p7-prog-note':
+        final g = await live('rpg_programs', p['prog']);
+        if (g == null) return false;
+        return peer.programs.setNote(g, p['n']! as int, p['note'] as String?);
+      case 'p7-prog-reset':
+        final g = await live('rpg_programs', p['prog']);
+        if (g == null) return false;
+        return peer.programs.reset(g);
+      // ── automation and the activity log ─────────────────────────────────
+      case 'p7-rule-new':
+        final r = await peer.autoRules.create(
+          name: p['name']! as String,
+          trigger: const TaskCreatedTrigger(),
+          actions: [const ChangePriorityAction(Priority.high)],
+        );
+        shared.real[p['id']! as String] = r.id;
+        return true;
+      case 'p7-rule-edit':
+        final id = await live('automation_rules', p['rule']);
+        if (id == null) return false;
+        await peer.autoRules.update(
+          id,
+          name: p['name'] as String?,
+          enabled: p['enabled'] as bool?,
+        );
+        return true;
+      case 'p7-rule-del':
+        final id = await live('automation_rules', p['rule']);
+        if (id == null) return false;
+        await peer.autoRules.delete(id);
+        return true;
+      case 'p7-log':
+        final id = await live('automation_rules', p['rule']);
+        if (id == null) return false;
+        return (await peer.autoLogs.append([
+              AutomationLogEntry(
+                ruleId: id,
+                ruleName: 'sim',
+                eventKey: 'sim-event-${p['event']}',
+                actionIndex: 0,
+                status:
+                    p['failed'] == true ? RunStatus.failed : RunStatus.success,
+                message: 'sim',
+                atMs: peer.context.nowMillis,
+                occurredOn: day(p['day']),
+              ),
+            ])) >
+            0;
+      case 'p7-trigger-new':
+        final t = await peer.scheduledTriggers.create(
+          name: p['name']! as String,
+          minuteOfDay: p['minute']! as int,
+        );
+        shared.real[p['id']! as String] = t.id;
+        return true;
+      case 'p7-trigger-edit':
+        final id = await live('scheduled_triggers', p['trigger']);
+        if (id == null) return false;
+        await peer.scheduledTriggers
+            .update(id, enabled: Value(p['enabled']! as bool));
+        return true;
+      case 'p7-activity':
+        await peer.activity.record(
+          action: ActivityAction.updated,
+          entityType: 'task',
+          entityId: 'sim-${p['n']}',
+          entityName: 'sim ${p['n']}',
+        );
+        return true;
+      // ── student mode and dashboard widgets ──────────────────────────────
+      case 'p7-subj-new':
+        final s = await peer.subjects.create(
+          name: p['name']! as String,
+          creditsTenths: 30,
+        );
+        shared.real[p['id']! as String] = s.id;
+        return true;
+      case 'p7-subj-edit':
+        final id = await live('subjects', p['subj']);
+        if (id == null) return false;
+        await peer.subjects.update(
+          id,
+          name: p.containsKey('name')
+              ? Value(p['name']! as String)
+              : const Value.absent(),
+          letterGrade: p.containsKey('letter')
+              ? Value(p['letter'] as String?)
+              : const Value.absent(),
+        );
+        return true;
+      case 'p7-subj-del':
+        final id = await live('subjects', p['subj']);
+        if (id == null) return false;
+        await peer.subjects.delete(id);
+        return true;
+      case 'p7-assn-new':
+        final s = await live('subjects', p['subj']);
+        if (s == null) return false;
+        final a = await peer.assignments.create(
+          subjectId: s,
+          title: p['name']! as String,
+          dueDate: day(p['day']),
+        );
+        shared.real[p['id']! as String] = a.id;
+        return true;
+      case 'p7-assn-edit':
+        final id = await live('assignments', p['assn']);
+        if (id == null) return false;
+        await peer.assignments.update(
+          id,
+          status: p.containsKey('done')
+              ? Value((p['done']! as bool) ? 'done' : 'todo')
+              : const Value.absent(),
+          gradeBp: p.containsKey('grade')
+              ? Value(p['grade'] as int?)
+              : const Value.absent(),
+        );
+        return true;
+      case 'p7-exam-new':
+        final s = await live('subjects', p['subj']);
+        if (s == null) return false;
+        final e =
+            await peer.exams.create(subjectId: s, examDate: day(p['day']));
+        shared.real[p['id']! as String] = e.id;
+        return true;
+      case 'p7-study':
+        final s = await live('subjects', p['subj']);
+        if (s == null) return false;
+        final l = await peer.studyLogs.add(
+          subjectId: s,
+          minutes: p['minutes']! as int,
+          onDate: day(p['day']),
+        );
+        shared.real[p['id']! as String] = l.id;
+        return true;
+      case 'p7-study-rm':
+        final id = await live('study_logs', p['log']);
+        if (id == null) return false;
+        await peer.studyLogs.remove(id);
+        return true;
+      case 'p7-widget-new':
+        final w = await peer.widgets.add(kind: p['kindName']! as String);
+        shared.real[p['id']! as String] = w.id;
+        return true;
+      case 'p7-widget-edit':
+        final id = await live('dashboard_widgets', p['w']);
+        if (id == null) return false;
+        await peer.widgets.update(id, size: p['size'] as String?);
+        return true;
+      case 'p7-widget-front':
+        final id = await live('dashboard_widgets', p['w']);
+        if (id == null) return false;
+        final all = await peer.widgets.list();
+        if (all.isEmpty || all.last.id == id) return false;
+        await peer.widgets.move(id, afterId: all.last.id);
+        return true;
+      case 'p7-widget-del':
+        final id = await live('dashboard_widgets', p['w']);
+        if (id == null) return false;
+        await peer.widgets.remove(id);
+        return true;
+      default:
         throw ArgumentError('Unknown extension op ${op.kind}');
     }
   }
