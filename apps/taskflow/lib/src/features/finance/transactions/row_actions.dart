@@ -26,12 +26,12 @@ import '../../../core/undo/undo_service.dart';
 import '../../../di/finance_providers.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
-import '../../../router/app_routes.dart';
 import '../../projects/undo_toaster.dart';
 import '../money_messages.dart';
 import '../transaction_form/transaction_draft.dart';
 import '../transaction_form/transaction_form.dart';
 import '../transaction_form/transaction_save.dart';
+import '../transfers/transfer_actions.dart';
 import 'reverse_dialog.dart';
 import 'void_dialog.dart';
 
@@ -71,7 +71,7 @@ class TransactionActions {
     if (outcome == null || !context.mounted) return;
     switch (outcome) {
       case TransactionFormSwitchedToTransfer():
-        const FinanceTransfersRoute().go(context);
+        await TransferActions(context, ref).add();
       case TransactionFormSaved(:final saved, :final original):
         _toastSaved(saved, original);
     }

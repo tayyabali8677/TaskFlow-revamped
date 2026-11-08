@@ -70,10 +70,16 @@ class _VoidDialogState extends State<_VoidDialog> {
     final l10n = context.l10n;
     final single = widget.count == 1;
     return TfDialog(
-      title: single ? l10n.ftxVoidTitle : l10n.ftxVoidTitleMany(widget.count),
-      message: single
-          ? l10n.ftxVoidBody(widget.summary ?? '')
-          : l10n.ftxVoidBodyMany(widget.count),
+      title: widget.transfer
+          ? l10n.fxferVoidTitle
+          : single
+              ? l10n.ftxVoidTitle
+              : l10n.ftxVoidTitleMany(widget.count),
+      message: widget.transfer
+          ? l10n.fxferVoidBody(widget.summary ?? '')
+          : single
+              ? l10n.ftxVoidBody(widget.summary ?? '')
+              : l10n.ftxVoidBodyMany(widget.count),
       body: TfFormField(
         label: l10n.ftxVoidReason,
         markerText: l10n.ftxOptional,

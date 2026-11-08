@@ -19237,6 +19237,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Widen column'**
   String get ftxWiden;
+
+  /// No description provided for @fxferAccountEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet. Add one under Accounts.'**
+  String get fxferAccountEmpty;
+
+  /// No description provided for @fxferAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get fxferAccountHint;
+
+  /// No description provided for @fxferAccountOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {balance}'**
+  String fxferAccountOption(String name, String balance);
+
+  /// No description provided for @fxferAccountOptionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, balance unavailable'**
+  String fxferAccountOptionUnavailable(String name);
+
+  /// No description provided for @fxferAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transfer'**
+  String get fxferAdd;
+
+  /// No description provided for @fxferAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit view'**
+  String get fxferAudit;
+
+  /// No description provided for @fxferAuditEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected and deleted transfers appear here, with the reason and the time.'**
+  String get fxferAuditEmptyBody;
+
+  /// No description provided for @fxferAuditEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been corrected or deleted'**
+  String get fxferAuditEmptyTitle;
+
+  /// No description provided for @fxferAuditErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The audit view could not be loaded'**
+  String get fxferAuditErrorTitle;
+
+  /// No description provided for @fxferAuditIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These transfers do not move any balance. They are kept so you can see what changed and when.'**
+  String get fxferAuditIntro;
+
+  /// No description provided for @fxferAuditLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}, {date}'**
+  String fxferAuditLine(String from, String to, String date);
+
+  /// No description provided for @fxferAuditNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted: it lost a concurrent edit'**
+  String get fxferAuditNotCounted;
+
+  /// No description provided for @fxferAuditReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a correction'**
+  String get fxferAuditReplaced;
+
+  /// No description provided for @fxferAuditResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the audit view'**
+  String get fxferAuditResize;
+
+  /// No description provided for @fxferAuditRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get fxferAuditRestore;
+
+  /// No description provided for @fxferAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit view'**
+  String get fxferAuditTitle;
+
+  /// No description provided for @fxferAuditVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted (voided)'**
+  String get fxferAuditVoided;
+
+  /// No description provided for @fxferBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'This leaves the source account below zero. You can still save.'**
+  String get fxferBelowZero;
+
+  /// No description provided for @fxferCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get fxferCancel;
+
+  /// No description provided for @fxferColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get fxferColActions;
+
+  /// No description provided for @fxferColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get fxferColAmount;
+
+  /// No description provided for @fxferColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fxferColDate;
+
+  /// No description provided for @fxferColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fxferColDescription;
+
+  /// No description provided for @fxferColFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get fxferColFee;
+
+  /// No description provided for @fxferColFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fxferColFrom;
+
+  /// No description provided for @fxferColTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get fxferColTo;
+
+  /// No description provided for @fxferDeleteHasReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'This transfer has a reversal. Delete the reversal first.'**
+  String get fxferDeleteHasReversal;
+
+  /// No description provided for @fxferEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Move money between your accounts, with an optional fee. Each transfer is kept in history.'**
+  String get fxferEmptyBody;
+
+  /// No description provided for @fxferEmptyNeedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get fxferEmptyNeedAction;
+
+  /// No description provided for @fxferEmptyNeedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer moves money between two accounts.'**
+  String get fxferEmptyNeedBody;
+
+  /// No description provided for @fxferEmptyNeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a second account first'**
+  String get fxferEmptyNeedTitle;
+
+  /// No description provided for @fxferEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No transfers yet'**
+  String get fxferEmptyTitle;
+
+  /// No description provided for @fxferFeeAccountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee is taken from this account. It is not part of the amount that arrives.'**
+  String get fxferFeeAccountHelp;
+
+  /// No description provided for @fxferFeeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee {fee}, paid by {account}'**
+  String fxferFeeLine(String fee, String account);
+
+  /// No description provided for @fxferFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({currency})'**
+  String fxferFieldAmount(String currency);
+
+  /// No description provided for @fxferFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fxferFieldDate;
+
+  /// No description provided for @fxferFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fxferFieldDescription;
+
+  /// No description provided for @fxferFieldFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee ({currency})'**
+  String fxferFieldFee(String currency);
+
+  /// No description provided for @fxferFieldFeeAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account that pays the fee'**
+  String get fxferFieldFeeAccount;
+
+  /// No description provided for @fxferFieldFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From account'**
+  String get fxferFieldFrom;
+
+  /// No description provided for @fxferFieldTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get fxferFieldTo;
+
+  /// No description provided for @fxferFilterAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get fxferFilterAccount;
+
+  /// No description provided for @fxferFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts'**
+  String get fxferFilterAll;
+
+  /// No description provided for @fxferFilterAnyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Any date'**
+  String get fxferFilterAnyDate;
+
+  /// No description provided for @fxferFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get fxferFilterClear;
+
+  /// No description provided for @fxferFilterFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fxferFilterFrom;
+
+  /// No description provided for @fxferFilterTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get fxferFilterTo;
+
+  /// No description provided for @fxferFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the transfer form'**
+  String get fxferFormResize;
+
+  /// No description provided for @fxferFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transfer'**
+  String get fxferFormTitleEdit;
+
+  /// No description provided for @fxferFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New transfer'**
+  String get fxferFormTitleNew;
+
+  /// No description provided for @fxferFromNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account the money leaves.'**
+  String get fxferFromNeeded;
+
+  /// No description provided for @fxferLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get fxferLoadError;
+
+  /// No description provided for @fxferLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers could not be loaded'**
+  String get fxferLoadErrorTitle;
+
+  /// No description provided for @fxferMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get fxferMenuDelete;
+
+  /// No description provided for @fxferMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get fxferMenuEdit;
+
+  /// No description provided for @fxferMenuReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse (bounced)'**
+  String get fxferMenuReverse;
+
+  /// No description provided for @fxferNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrow column'**
+  String get fxferNarrow;
+
+  /// No description provided for @fxferNeedTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer needs two accounts. Add another account first.'**
+  String get fxferNeedTwo;
+
+  /// No description provided for @fxferNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No transfer matches the filters.'**
+  String get fxferNoMatchBody;
+
+  /// No description provided for @fxferNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get fxferNoMatchTitle;
+
+  /// No description provided for @fxferNoMatchTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 transfer is hidden by the filters} other{{count} transfers are hidden by the filters}}'**
+  String fxferNoMatchTotal(int count);
+
+  /// No description provided for @fxferOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get fxferOptional;
+
+  /// No description provided for @fxferRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get fxferRetry;
+
+  /// No description provided for @fxferReverseAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This transfer was already reversed.'**
+  String get fxferReverseAlready;
+
+  /// No description provided for @fxferReverseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}\n\nThis records that the transfer bounced: the amount goes back to the source account on the date below. Both stay in history, linked. A fee stays with the bank. To fix a mistake, use Edit instead.'**
+  String fxferReverseBody(String summary);
+
+  /// No description provided for @fxferReverseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Record reversal'**
+  String get fxferReverseConfirm;
+
+  /// No description provided for @fxferReverseOfReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'A reversal cannot be reversed.'**
+  String get fxferReverseOfReversal;
+
+  /// No description provided for @fxferReverseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this transfer?'**
+  String get fxferReverseTitle;
+
+  /// No description provided for @fxferRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String fxferRoute(String from, String to);
+
+  /// No description provided for @fxferRowActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String fxferRowActions(String name);
+
+  /// No description provided for @fxferSameAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different accounts.'**
+  String get fxferSameAccount;
+
+  /// No description provided for @fxferSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get fxferSave;
+
+  /// No description provided for @fxferSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all transfers'**
+  String get fxferSelectAll;
+
+  /// No description provided for @fxferSelectRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String fxferSelectRow(String name);
+
+  /// No description provided for @fxferSourceAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance of the source after saving'**
+  String get fxferSourceAfter;
+
+  /// No description provided for @fxferSourceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance of the source now'**
+  String get fxferSourceNow;
+
+  /// No description provided for @fxferSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}, {amount}'**
+  String fxferSummary(String from, String to, String amount);
+
+  /// No description provided for @fxferTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get fxferTableLabel;
+
+  /// No description provided for @fxferTagBounced.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal'**
+  String get fxferTagBounced;
+
+  /// No description provided for @fxferTagEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get fxferTagEdited;
+
+  /// No description provided for @fxferTagEditedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the audit view'**
+  String get fxferTagEditedHint;
+
+  /// No description provided for @fxferTagReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get fxferTagReversed;
+
+  /// No description provided for @fxferToEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No other account holds this currency.'**
+  String get fxferToEmpty;
+
+  /// No description provided for @fxferToNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account the money goes to.'**
+  String get fxferToNeeded;
+
+  /// No description provided for @fxferToastBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} is now below zero: {balance}.'**
+  String fxferToastBelowZero(String account, String balance);
+
+  /// No description provided for @fxferToastCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a correction. The original is kept in history.'**
+  String get fxferToastCorrected;
+
+  /// No description provided for @fxferToastEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Description saved.'**
+  String get fxferToastEdited;
+
+  /// No description provided for @fxferToastRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer restored.'**
+  String get fxferToastRestored;
+
+  /// No description provided for @fxferToastReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal recorded.'**
+  String get fxferToastReversed;
+
+  /// No description provided for @fxferToastSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer saved.'**
+  String get fxferToastSaved;
+
+  /// No description provided for @fxferToastVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer deleted. It is kept in history.'**
+  String get fxferToastVoided;
+
+  /// No description provided for @fxferVoidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}\n\nDeleting voids it: it stops moving money between the accounts, and stays in history where you can restore it.'**
+  String fxferVoidBody(String summary);
+
+  /// No description provided for @fxferVoidReasonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String fxferVoidReasonLine(String reason);
+
+  /// No description provided for @fxferVoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this transfer?'**
+  String get fxferVoidTitle;
+
+  /// When a transfer was voided, for example "Voided on Nov 1, 2026 at 9:00 AM".
+  ///
+  /// In en, this message translates to:
+  /// **'Voided on {date} at {time}'**
+  String fxferVoidedOn(DateTime date, DateTime time);
+
+  /// No description provided for @fxferWiden.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen column'**
+  String get fxferWiden;
 }
 
 class _AppLocalizationsDelegate

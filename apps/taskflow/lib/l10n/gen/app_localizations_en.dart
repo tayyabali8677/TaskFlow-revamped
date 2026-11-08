@@ -12407,4 +12407,344 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ftxWiden => 'Widen column';
+
+  @override
+  String get fxferAccountEmpty => 'No accounts yet. Add one under Accounts.';
+
+  @override
+  String get fxferAccountHint => 'Choose an account';
+
+  @override
+  String fxferAccountOption(String name, String balance) {
+    return '$name, $balance';
+  }
+
+  @override
+  String fxferAccountOptionUnavailable(String name) {
+    return '$name, balance unavailable';
+  }
+
+  @override
+  String get fxferAdd => 'Add transfer';
+
+  @override
+  String get fxferAudit => 'Audit view';
+
+  @override
+  String get fxferAuditEmptyBody =>
+      'Corrected and deleted transfers appear here, with the reason and the time.';
+
+  @override
+  String get fxferAuditEmptyTitle => 'Nothing has been corrected or deleted';
+
+  @override
+  String get fxferAuditErrorTitle => 'The audit view could not be loaded';
+
+  @override
+  String get fxferAuditIntro =>
+      'These transfers do not move any balance. They are kept so you can see what changed and when.';
+
+  @override
+  String fxferAuditLine(String from, String to, String date) {
+    return '$from to $to, $date';
+  }
+
+  @override
+  String get fxferAuditNotCounted => 'Not counted: it lost a concurrent edit';
+
+  @override
+  String get fxferAuditReplaced => 'Replaced by a correction';
+
+  @override
+  String get fxferAuditResize => 'Resize the audit view';
+
+  @override
+  String get fxferAuditRestore => 'Restore';
+
+  @override
+  String get fxferAuditTitle => 'Audit view';
+
+  @override
+  String get fxferAuditVoided => 'Deleted (voided)';
+
+  @override
+  String get fxferBelowZero =>
+      'This leaves the source account below zero. You can still save.';
+
+  @override
+  String get fxferCancel => 'Cancel';
+
+  @override
+  String get fxferColActions => 'Actions';
+
+  @override
+  String get fxferColAmount => 'Amount';
+
+  @override
+  String get fxferColDate => 'Date';
+
+  @override
+  String get fxferColDescription => 'Description';
+
+  @override
+  String get fxferColFee => 'Fee';
+
+  @override
+  String get fxferColFrom => 'From';
+
+  @override
+  String get fxferColTo => 'To';
+
+  @override
+  String get fxferDeleteHasReversal =>
+      'This transfer has a reversal. Delete the reversal first.';
+
+  @override
+  String get fxferEmptyBody =>
+      'Move money between your accounts, with an optional fee. Each transfer is kept in history.';
+
+  @override
+  String get fxferEmptyNeedAction => 'Add an account';
+
+  @override
+  String get fxferEmptyNeedBody =>
+      'A transfer moves money between two accounts.';
+
+  @override
+  String get fxferEmptyNeedTitle => 'Add a second account first';
+
+  @override
+  String get fxferEmptyTitle => 'No transfers yet';
+
+  @override
+  String get fxferFeeAccountHelp =>
+      'The fee is taken from this account. It is not part of the amount that arrives.';
+
+  @override
+  String fxferFeeLine(String fee, String account) {
+    return 'Fee $fee, paid by $account';
+  }
+
+  @override
+  String fxferFieldAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get fxferFieldDate => 'Date';
+
+  @override
+  String get fxferFieldDescription => 'Description';
+
+  @override
+  String fxferFieldFee(String currency) {
+    return 'Fee ($currency)';
+  }
+
+  @override
+  String get fxferFieldFeeAccount => 'Account that pays the fee';
+
+  @override
+  String get fxferFieldFrom => 'From account';
+
+  @override
+  String get fxferFieldTo => 'To account';
+
+  @override
+  String get fxferFilterAccount => 'Account';
+
+  @override
+  String get fxferFilterAll => 'All accounts';
+
+  @override
+  String get fxferFilterAnyDate => 'Any date';
+
+  @override
+  String get fxferFilterClear => 'Clear filters';
+
+  @override
+  String get fxferFilterFrom => 'From';
+
+  @override
+  String get fxferFilterTo => 'To';
+
+  @override
+  String get fxferFormResize => 'Resize the transfer form';
+
+  @override
+  String get fxferFormTitleEdit => 'Edit transfer';
+
+  @override
+  String get fxferFormTitleNew => 'New transfer';
+
+  @override
+  String get fxferFromNeeded => 'Choose the account the money leaves.';
+
+  @override
+  String get fxferLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get fxferLoadErrorTitle => 'Transfers could not be loaded';
+
+  @override
+  String get fxferMenuDelete => 'Delete';
+
+  @override
+  String get fxferMenuEdit => 'Edit';
+
+  @override
+  String get fxferMenuReverse => 'Reverse (bounced)';
+
+  @override
+  String get fxferNarrow => 'Narrow column';
+
+  @override
+  String get fxferNeedTwo =>
+      'A transfer needs two accounts. Add another account first.';
+
+  @override
+  String get fxferNoMatchBody => 'No transfer matches the filters.';
+
+  @override
+  String get fxferNoMatchTitle => 'Nothing matches';
+
+  @override
+  String fxferNoMatchTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transfers are hidden by the filters',
+      one: '1 transfer is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fxferOptional => 'Optional';
+
+  @override
+  String get fxferRetry => 'Try again';
+
+  @override
+  String get fxferReverseAlready => 'This transfer was already reversed.';
+
+  @override
+  String fxferReverseBody(String summary) {
+    return '$summary\n\nThis records that the transfer bounced: the amount goes back to the source account on the date below. Both stay in history, linked. A fee stays with the bank. To fix a mistake, use Edit instead.';
+  }
+
+  @override
+  String get fxferReverseConfirm => 'Record reversal';
+
+  @override
+  String get fxferReverseOfReversal => 'A reversal cannot be reversed.';
+
+  @override
+  String get fxferReverseTitle => 'Reverse this transfer?';
+
+  @override
+  String fxferRoute(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String fxferRowActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get fxferSameAccount => 'Choose two different accounts.';
+
+  @override
+  String get fxferSave => 'Save';
+
+  @override
+  String get fxferSelectAll => 'Select all transfers';
+
+  @override
+  String fxferSelectRow(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String get fxferSourceAfter => 'Balance of the source after saving';
+
+  @override
+  String get fxferSourceNow => 'Balance of the source now';
+
+  @override
+  String fxferSummary(String from, String to, String amount) {
+    return '$from to $to, $amount';
+  }
+
+  @override
+  String get fxferTableLabel => 'Transfers';
+
+  @override
+  String get fxferTagBounced => 'Reversal';
+
+  @override
+  String get fxferTagEdited => 'Edited';
+
+  @override
+  String get fxferTagEditedHint => 'Opens the audit view';
+
+  @override
+  String get fxferTagReversed => 'Reversed';
+
+  @override
+  String get fxferToEmpty => 'No other account holds this currency.';
+
+  @override
+  String get fxferToNeeded => 'Choose the account the money goes to.';
+
+  @override
+  String fxferToastBelowZero(String account, String balance) {
+    return '$account is now below zero: $balance.';
+  }
+
+  @override
+  String get fxferToastCorrected =>
+      'Saved as a correction. The original is kept in history.';
+
+  @override
+  String get fxferToastEdited => 'Description saved.';
+
+  @override
+  String get fxferToastRestored => 'Transfer restored.';
+
+  @override
+  String get fxferToastReversed => 'Reversal recorded.';
+
+  @override
+  String get fxferToastSaved => 'Transfer saved.';
+
+  @override
+  String get fxferToastVoided => 'Transfer deleted. It is kept in history.';
+
+  @override
+  String fxferVoidBody(String summary) {
+    return '$summary\n\nDeleting voids it: it stops moving money between the accounts, and stays in history where you can restore it.';
+  }
+
+  @override
+  String fxferVoidReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get fxferVoidTitle => 'Delete this transfer?';
+
+  @override
+  String fxferVoidedOn(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Voided on $dateString at $timeString';
+  }
+
+  @override
+  String get fxferWiden => 'Widen column';
 }
