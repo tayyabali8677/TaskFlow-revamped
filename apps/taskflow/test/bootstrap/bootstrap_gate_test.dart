@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/bootstrap/bootstrap_error_screen.dart';
 import 'package:taskflow/src/bootstrap/bootstrap_gate.dart';
+import 'package:taskflow/src/bootstrap/startup_loading_screen.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:tf_data/tf_data.dart';
 
@@ -27,7 +28,9 @@ void main() {
         ),
       ),
     );
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    // ST-04: the launch screen, with a progress bar, while the database opens.
+    expect(find.byType(StartupLoadingScreen), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pump();
@@ -36,7 +39,9 @@ void main() {
     expect(find.byType(BootstrapErrorScreen), findsNothing);
   });
 
-  testWidgets('a failing database open shows the raw message', (tester) async {
+  testWidgets(
+      'a failing database open shows plain words, never the raw '
+      'message', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -52,8 +57,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(BootstrapErrorScreen), findsOneWidget);
-    expect(find.textContaining('disk is on fire'), findsOneWidget);
+    expect(find.textContaining('disk is on fire'), findsNothing);
     expect(find.text('TaskFlow could not start'), findsOneWidget);
+    expect(find.text('Try again'), findsOneWidget);
   });
 
   testWidgets('a FileSystemException reaches the error screen promptly', (
@@ -76,6 +82,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.byType(BootstrapErrorScreen), findsOneWidget);
-    expect(find.textContaining('cannot open'), findsOneWidget);
+    expect(find.textContaining('cannot open'), findsNothing);
+    expect(find.text('TaskFlow could not start'), findsOneWidget);
   });
 }

@@ -269,7 +269,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bootstrapErrorBody =>
-      'The database could not be opened. Nothing was changed. The technical message is below.';
+      'The database could not be opened. Nothing was changed. Try again; if it keeps happening, restart your device.';
 
   @override
   String get routeNotFoundTitle => 'Page not found';
@@ -14617,4 +14617,1044 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fdashYouOwe => 'You owe';
+
+  @override
+  String get shubSearchLabel => 'Search settings';
+
+  @override
+  String get shubSearchHint => 'Search settings';
+
+  @override
+  String get shubSearchClear => 'Clear search';
+
+  @override
+  String shubNoMatchTitle(String query) {
+    return 'No setting matches \"$query\"';
+  }
+
+  @override
+  String get shubNoMatchBody =>
+      'Try a shorter word, such as theme, backup or reminder.';
+
+  @override
+  String get shubNoMatchClear => 'Show all settings';
+
+  @override
+  String get shubAppearanceRowTitle => 'Theme, accent and text size';
+
+  @override
+  String get shubKeywordsAppearance =>
+      'appearance theme dark light mode colour color accent text size font density display';
+
+  @override
+  String get shubKeywordsNotifications =>
+      'notifications alerts reminders quiet hours permission';
+
+  @override
+  String get shubKeywordsEnergy => 'energy zones focus time of day planner';
+
+  @override
+  String get shubKeywordsSync => 'sync devices pair phone computer';
+
+  @override
+  String get shubKeywordsData => 'data backup restore import export file';
+
+  @override
+  String get appearTitle => 'Appearance';
+
+  @override
+  String get appearBack => 'Back to Settings';
+
+  @override
+  String get appearIntro =>
+      'These choices apply to this device only. A change shows at once.';
+
+  @override
+  String get appearLoading => 'Loading your appearance settings';
+
+  @override
+  String get appearLoadFailedTitle => 'Your saved appearance could not be read';
+
+  @override
+  String get appearLoadFailedBody =>
+      'TaskFlow is using the defaults for now. Your other data is not affected.';
+
+  @override
+  String get appearRetry => 'Try again';
+
+  @override
+  String get appearThemeTitle => 'Theme';
+
+  @override
+  String get appearThemeBody => 'Light, dark, or follow this device.';
+
+  @override
+  String get appearThemeLabel => 'Theme';
+
+  @override
+  String get appearThemeLight => 'Light';
+
+  @override
+  String get appearThemeDark => 'Dark';
+
+  @override
+  String get appearThemeSystem => 'System';
+
+  @override
+  String get appearDensityTitle => 'Density';
+
+  @override
+  String get appearDensityBody =>
+      'How much room rows and controls take on a computer. Phones keep full-size touch targets, and a task list you set yourself keeps its own choice.';
+
+  @override
+  String get appearDensityLabel => 'Density';
+
+  @override
+  String get appearDensityComfortable => 'Comfortable';
+
+  @override
+  String get appearDensityCompact => 'Compact';
+
+  @override
+  String get appearTextTitle => 'Text size';
+
+  @override
+  String get appearTextBody =>
+      'A multiplier on the text size your device already uses.';
+
+  @override
+  String get appearTextLabel => 'Text size';
+
+  @override
+  String appearTextPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get appearAccentTitle => 'Accent colour';
+
+  @override
+  String get appearAccentBody =>
+      'Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.';
+
+  @override
+  String get appearAccentCopper => 'Copper';
+
+  @override
+  String get appearAccentNavy => 'Navy';
+
+  @override
+  String get appearAccentBlue => 'Blue';
+
+  @override
+  String get appearAccentGreen => 'Green';
+
+  @override
+  String get appearAccentPurple => 'Purple';
+
+  @override
+  String get appearAccentSlate => 'Slate';
+
+  @override
+  String appearAccentSelected(String name) {
+    return '$name, selected';
+  }
+
+  @override
+  String get appearAccentCustomLabel => 'Custom colour (hex)';
+
+  @override
+  String get appearAccentCustomHint => '#B8735A';
+
+  @override
+  String get appearAccentInvalid => 'Use six hex digits, such as #B8735A.';
+
+  @override
+  String appearAccentAdjusted(String hex) {
+    return 'Adjusted to $hex so text on it stays readable.';
+  }
+
+  @override
+  String get appearPreviewTitle => 'Preview';
+
+  @override
+  String get appearPreviewSemantic =>
+      'Preview of the current theme, text size and accent colour';
+
+  @override
+  String get appearPreviewHeading => 'My tasks';
+
+  @override
+  String get appearPreviewTask => 'Plan the week';
+
+  @override
+  String get appearPreviewPrimary => 'Primary';
+
+  @override
+  String get appearPreviewSecondary => 'Secondary';
+
+  @override
+  String get appearReset => 'Reset to defaults';
+
+  @override
+  String get appearResetDone => 'Appearance is back to the defaults.';
+
+  @override
+  String appearSummary(String theme, String density, int percent) {
+    return 'Theme: $theme. Density: $density. Text: $percent%.';
+  }
+
+  @override
+  String get kbdTitle => 'Keyboard shortcuts';
+
+  @override
+  String get kbdRowTitle => 'Keyboard shortcuts';
+
+  @override
+  String get kbdRowBody => 'Every key combination, searchable.';
+
+  @override
+  String get kbdKeywords => 'keyboard shortcuts keys hotkeys keybindings';
+
+  @override
+  String get kbdSearchHint => 'Search shortcuts';
+
+  @override
+  String get kbdSearchLabel => 'Search shortcuts';
+
+  @override
+  String get kbdSearchClear => 'Clear search';
+
+  @override
+  String get kbdClose => 'Close';
+
+  @override
+  String get kbdHardwareNote =>
+      'Shortcuts need a keyboard connected to this device.';
+
+  @override
+  String kbdNoMatchTitle(String query) {
+    return 'No shortcut matches \"$query\"';
+  }
+
+  @override
+  String get kbdNoMatchBody =>
+      'Try a key name or an action, such as undo or search.';
+
+  @override
+  String get kbdGroupGlobal => 'Everywhere';
+
+  @override
+  String get kbdGroupList => 'Lists and details';
+
+  @override
+  String get kbdGroupEditor => 'Forms and editors';
+
+  @override
+  String get kbdGroupTimer => 'Timer';
+
+  @override
+  String get kbdKeyCtrl => 'Ctrl';
+
+  @override
+  String get kbdKeyCmd => 'Cmd';
+
+  @override
+  String get kbdKeyShift => 'Shift';
+
+  @override
+  String get kbdKeyAlt => 'Alt';
+
+  @override
+  String get kbdKeyEnter => 'Enter';
+
+  @override
+  String get kbdKeyEsc => 'Esc';
+
+  @override
+  String get kbdKeyDelete => 'Delete';
+
+  @override
+  String get kbdKeyBackspace => 'Backspace';
+
+  @override
+  String get kbdKeyHome => 'Home';
+
+  @override
+  String get kbdKeyEnd => 'End';
+
+  @override
+  String get kbdKeySpace => 'Space';
+
+  @override
+  String kbdRowSemantic(String action, String keys) {
+    return '$action: $keys';
+  }
+
+  @override
+  String get kbdDescPalette => 'Open search and commands';
+
+  @override
+  String get kbdDescCapture => 'Quick capture a task';
+
+  @override
+  String get kbdDescUndo => 'Undo the last action';
+
+  @override
+  String get kbdDescShortcutsHelp => 'Show this list';
+
+  @override
+  String get kbdDescEscape =>
+      'Close the open panel, dialog or editor, or clear the selection';
+
+  @override
+  String get kbdDescListNext => 'Move to the next row';
+
+  @override
+  String get kbdDescListPrevious => 'Move to the previous row';
+
+  @override
+  String get kbdDescListExtend => 'Extend the selection while moving';
+
+  @override
+  String get kbdDescListFirst => 'Jump to the first row';
+
+  @override
+  String get kbdDescListLast => 'Jump to the last row';
+
+  @override
+  String get kbdDescListToggle => 'Select or deselect the row';
+
+  @override
+  String get kbdDescListSelectAll => 'Select every row';
+
+  @override
+  String get kbdDescListReorder => 'Move the row up or down';
+
+  @override
+  String get kbdDescListDelete => 'Delete the row or the selection';
+
+  @override
+  String get kbdDescDetailEdit => 'Edit the open task';
+
+  @override
+  String get kbdDescDetailComplete => 'Complete or reopen the open task';
+
+  @override
+  String get kbdDescDetailResize =>
+      'Resize the task panel, once its edge has focus';
+
+  @override
+  String get kbdDescReceiptStep => 'Show the previous or next receipt';
+
+  @override
+  String get kbdDescFormSave => 'Save the form';
+
+  @override
+  String get kbdDescNoteLink => 'Add a link in the note';
+
+  @override
+  String get kbdDescNoteSave => 'Save a version of the note';
+
+  @override
+  String get kbdDescKeypadDigits => 'Type digits on the amount keypad';
+
+  @override
+  String get kbdDescKeypadDecimal => 'Type the decimal point';
+
+  @override
+  String get kbdDescKeypadBackspace => 'Remove the last digit';
+
+  @override
+  String get kbdDescKeypadClear => 'Clear the amount';
+
+  @override
+  String get kbdDescPaletteMove => 'Search: move through the results';
+
+  @override
+  String get kbdDescPaletteFilter => 'Search: switch the kind of result';
+
+  @override
+  String get kbdDescPaletteOpen => 'Search: open the selected result';
+
+  @override
+  String get kbdDescPaletteComplete => 'Search: complete the selected task';
+
+  @override
+  String get kbdDescInboxToday => 'Inbox: due today';
+
+  @override
+  String get kbdDescInboxTomorrow => 'Inbox: due tomorrow';
+
+  @override
+  String get kbdDescInboxDate => 'Inbox: pick a due date';
+
+  @override
+  String get kbdDescInboxProject => 'Inbox: pick a project';
+
+  @override
+  String get kbdDescInboxPriority =>
+      'Inbox: set the priority, from 1 (highest) to 5';
+
+  @override
+  String get kbdDescInboxSomeday => 'Inbox: move to Someday';
+
+  @override
+  String get kbdDescInboxComplete => 'Inbox: complete';
+
+  @override
+  String get kbdDescInboxOpen => 'Inbox: open the task';
+
+  @override
+  String get kbdDescInboxSort => 'Inbox: open the sort panel for the row';
+
+  @override
+  String get kbdDescRitualStep => 'Daily ritual: previous or next step';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpRowTitle => 'Help topics';
+
+  @override
+  String get helpRowBody => 'How each part of TaskFlow works.';
+
+  @override
+  String get helpKeywords => 'help guide how to topics manual faq';
+
+  @override
+  String get helpBack => 'Back to Settings';
+
+  @override
+  String get helpBackToTopics => 'All topics';
+
+  @override
+  String get helpSearchHint => 'Search help';
+
+  @override
+  String get helpSearchLabel => 'Search help';
+
+  @override
+  String get helpSearchClear => 'Clear search';
+
+  @override
+  String helpNoMatchTitle(String query) {
+    return 'No help topic matches \"$query\"';
+  }
+
+  @override
+  String get helpNoMatchBody =>
+      'Try one word, such as backup, reminder or habit.';
+
+  @override
+  String get helpNoMatchClear => 'Show all topics';
+
+  @override
+  String get helpListLabel => 'Help topics';
+
+  @override
+  String helpOpenScreen(String screen) {
+    return 'Open $screen';
+  }
+
+  @override
+  String helpVersionLine(String version, String build) {
+    return 'Version $version, build $build';
+  }
+
+  @override
+  String get helpVersionUnavailable => 'Version information is not available.';
+
+  @override
+  String get helpShortcutsTitle => 'Keyboard shortcuts';
+
+  @override
+  String get helpShortcutsBody =>
+      'Every key combination the app understands, grouped by where it works.';
+
+  @override
+  String get helpShortcutsOpen => 'Show the shortcuts';
+
+  @override
+  String get helpGroupStart => 'Getting started';
+
+  @override
+  String get helpGroupTasks => 'Tasks and planning';
+
+  @override
+  String get helpGroupLife => 'Habits, goals and wellbeing';
+
+  @override
+  String get helpGroupNotes => 'Notes';
+
+  @override
+  String get helpGroupMoney => 'Money';
+
+  @override
+  String get helpGroupData => 'Your data and settings';
+
+  @override
+  String get helpTopicLocalTitle => 'Where your data lives';
+
+  @override
+  String get helpTopicLocalBody =>
+      'Everything you enter is stored in a database on this device. TaskFlow works without an internet connection, and nothing is sent anywhere unless you turn on sync yourself. Back it up from Settings so a lost device does not mean lost work.';
+
+  @override
+  String get helpTopicTodayTitle => 'Today';
+
+  @override
+  String get helpTopicTodayBody =>
+      'Today gathers what is due now, what is overdue and what you planned for the day. Complete a task from the checkbox, open it to see its details, and let the list shrink as the day goes.';
+
+  @override
+  String get helpTopicCaptureTitle => 'Quick capture';
+
+  @override
+  String get helpTopicCaptureBody =>
+      'Press Ctrl+N, or use the New button, to add a task in a few seconds. Type the title and, if you like, words such as a date or a priority; the chips under the field show what was understood. New tasks without a project land in the Inbox.';
+
+  @override
+  String get helpTopicSearchTitle => 'Search and commands';
+
+  @override
+  String get helpTopicSearchBody =>
+      'Press Ctrl+K to search tasks, notes and projects and to run commands such as switching the theme or opening a screen. On a phone, use the search button in the bar at the bottom.';
+
+  @override
+  String get helpTopicTasksTitle => 'Tasks: list, board and table';
+
+  @override
+  String get helpTopicTasksBody =>
+      'Tasks can be shown as a list, a board with columns by status, or a table you can edit in place. Filters, sorting and grouping are remembered for next time. Select several rows to change them together, and use Undo if you change your mind.';
+
+  @override
+  String get helpTopicProjectsTitle => 'Projects, areas and tags';
+
+  @override
+  String get helpTopicProjectsBody =>
+      'Projects group tasks that belong to one outcome; areas group projects by part of your life; tags cut across both. Open a project to see its tasks and progress, and manage tags from the Tags page.';
+
+  @override
+  String get helpTopicRepeatTitle => 'Repeating tasks and reminders';
+
+  @override
+  String get helpTopicRepeatBody =>
+      'Give a task a repeat rule and each occurrence appears when it is due; stopping the rule keeps the task you already have. Reminders fire at the time you set, with quiet hours and a default offset in the notification settings.';
+
+  @override
+  String get helpTopicCalendarTitle => 'Calendar and daily plan';
+
+  @override
+  String get helpTopicCalendarBody =>
+      'The calendar shows your tasks by week or month. The daily plan lays a day out in time blocks, and energy zones tell the planner when you do your best focused work.';
+
+  @override
+  String get helpTopicFocusTitle => 'Focus timer';
+
+  @override
+  String get helpTopicFocusBody =>
+      'Start a focus session on a task, work through the phase, and take the break. Sessions are saved to the focus history, and a small timer stays visible while you move around the app.';
+
+  @override
+  String get helpTopicHabitsTitle => 'Habits and routine';
+
+  @override
+  String get helpTopicHabitsBody =>
+      'Track habits with streaks and challenges, and walk through a daily routine in order. Check a habit off each day it is done; a skipped day is recorded as a skip, not as a failure.';
+
+  @override
+  String get helpTopicWellnessTitle => 'Wellness';
+
+  @override
+  String get helpTopicWellnessBody =>
+      'Log your mood, sleep, gratitude, water and steps, and read the weekly report that puts them side by side. Entries stay on your device like everything else.';
+
+  @override
+  String get helpTopicGoalsTitle => 'Goals and milestones';
+
+  @override
+  String get helpTopicGoalsBody =>
+      'Goals hold key results you can measure; milestones mark the dates that matter on the way. The weekly review helps you look back at the week and choose what comes next.';
+
+  @override
+  String get helpTopicNotesTitle => 'Notes and reading list';
+
+  @override
+  String get helpTopicNotesBody =>
+      'Notes can link to tasks and to each other, and keep earlier versions you can restore. The reading list keeps articles and books you want to get to.';
+
+  @override
+  String get helpTopicFinanceTitle => 'Finance';
+
+  @override
+  String get helpTopicFinanceBody =>
+      'Record accounts, transactions and transfers, set budgets, save toward goals and track debts. A recorded amount is never edited silently: you correct it, reverse it or void it, and the history shows what happened.';
+
+  @override
+  String get helpTopicBackupTitle => 'Backups and moving your data';
+
+  @override
+  String get helpTopicBackupBody =>
+      'Back up now, turn on automatic backups, export a copy to a place you choose, and restore from a backup after checking what it contains. Restoring makes a safety copy of your current data first.';
+
+  @override
+  String get helpTopicSyncTitle => 'Syncing devices';
+
+  @override
+  String get helpTopicSyncBody =>
+      'Pair this device with another one to keep the same data on both. Pairing and the state of each device are on the Sync page.';
+
+  @override
+  String get helpTopicAppearanceTitle => 'Appearance';
+
+  @override
+  String get helpTopicAppearanceBody =>
+      'Choose light, dark or the device setting, comfortable or compact spacing, the text size and an accent colour. These choices apply to this device only.';
+
+  @override
+  String get dbhTitle => 'Database health';
+
+  @override
+  String get dbhBack => 'Back to Settings';
+
+  @override
+  String get dbhRowTitle => 'Database health';
+
+  @override
+  String get dbhRowBody => 'Size, contents and a check for damage';
+
+  @override
+  String get dbhKeywords =>
+      'database health integrity check damage vacuum compact size storage rows diagnostics';
+
+  @override
+  String get dbhIntro =>
+      'A look at the file that holds your data. Nothing on this page changes your tasks, notes or amounts.';
+
+  @override
+  String get dbhHelpTitle => 'Database health';
+
+  @override
+  String get dbhHelpBody =>
+      'Database health shows how much is stored, checks the file for damage and, when it is safe, compacts it. Back up first if the check reports a problem.';
+
+  @override
+  String get dbhRetry => 'Try again';
+
+  @override
+  String get dbhOverviewTitle => 'This database';
+
+  @override
+  String dbhSchemaLine(int version) {
+    return 'Database version $version';
+  }
+
+  @override
+  String dbhSizeLine(String size) {
+    return 'File size: $size';
+  }
+
+  @override
+  String get dbhSizeUnknown => 'File size: unknown';
+
+  @override
+  String get dbhOverviewFailedTitle => 'The database details could not be read';
+
+  @override
+  String get dbhOverviewFailedBody =>
+      'Try again. If this keeps happening, back up your data from Data and backup.';
+
+  @override
+  String get dbhContentsTitle => 'What is stored';
+
+  @override
+  String get dbhContentsLoading => 'Counting what is stored';
+
+  @override
+  String get dbhContentsEmpty => 'Nothing is stored yet.';
+
+  @override
+  String dbhContentsRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dbhContentsDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deleted items kept for sync',
+      one: '1 deleted item kept for sync',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dbhContentsFailedTitle => 'What is stored could not be counted';
+
+  @override
+  String get dbhContentsFailedBody =>
+      'Try again. The rest of this page still works.';
+
+  @override
+  String get dbhGroupTasks => 'Tasks';
+
+  @override
+  String get dbhGroupOrganise => 'Projects, areas and goals';
+
+  @override
+  String get dbhGroupTime => 'Focus and planning';
+
+  @override
+  String get dbhGroupHabits => 'Habits and routine';
+
+  @override
+  String get dbhGroupWellness => 'Wellness';
+
+  @override
+  String get dbhGroupNotes => 'Notes and reading';
+
+  @override
+  String get dbhGroupMoney => 'Money and receipts';
+
+  @override
+  String get dbhGroupSystem => 'Settings and sync records';
+
+  @override
+  String get dbhGroupOther => 'Other';
+
+  @override
+  String get dbhBackupTitle => 'Backup';
+
+  @override
+  String get dbhBackupNow => 'Back up now';
+
+  @override
+  String get dbhBackupBusy => 'Backing up';
+
+  @override
+  String get dbhBackupDone => 'The backup was made.';
+
+  @override
+  String get dbhBackupFailed =>
+      'The backup could not be made. Check that there is free space, then try again.';
+
+  @override
+  String get dbhBackupStatusFailedTitle =>
+      'The last backup could not be looked up';
+
+  @override
+  String get dbhCheckTitle => 'Check for damage';
+
+  @override
+  String get dbhCheckBody =>
+      'Looks through the whole file for damage, and for items that point at something that no longer exists. It can take a while on a large database.';
+
+  @override
+  String get dbhCheckRun => 'Run the check';
+
+  @override
+  String get dbhCheckRunAgain => 'Run the check again';
+
+  @override
+  String dbhCheckRunning(int done, int total) {
+    return 'Checking, step $done of $total';
+  }
+
+  @override
+  String get dbhCheckBusyLabel => 'Checking the database';
+
+  @override
+  String get dbhCheckHealthy => 'No problems were found.';
+
+  @override
+  String dbhCheckStructure(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The file has $count problems.',
+      one: 'The file has 1 problem.',
+    );
+    return '$_temp0 Back up your data now, then restart TaskFlow. If the problem stays, restore from a backup.';
+  }
+
+  @override
+  String dbhCheckLinks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items point at something that no longer exists.',
+      one: '1 item points at something that no longer exists.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dbhCheckLinksIn(String groups) {
+    return 'Affected: $groups';
+  }
+
+  @override
+  String get dbhCheckLinksAdvice =>
+      'TaskFlow keeps working, but these items may not show up. Back up your data now.';
+
+  @override
+  String get dbhCheckFailedTitle => 'The check could not finish';
+
+  @override
+  String get dbhCheckFailedBody =>
+      'Try again. If it keeps failing the file may be damaged, so back up your data.';
+
+  @override
+  String get dbhCompactTitle => 'Compact the file';
+
+  @override
+  String get dbhCompactBody =>
+      'Gives back the space left by deleted items. Your data is not changed. It is offered only after a check that found no problems.';
+
+  @override
+  String get dbhCompactRun => 'Compact now';
+
+  @override
+  String get dbhCompactNeedsCheck => 'Run the check first.';
+
+  @override
+  String get dbhCompactProblems =>
+      'Not offered while the check reports problems.';
+
+  @override
+  String get dbhCompactBusy => 'A backup, import or restore is running.';
+
+  @override
+  String get dbhCompactConfirmTitle => 'Compact the database?';
+
+  @override
+  String get dbhCompactConfirmBody =>
+      'This rewrites the database file and needs about as much free space as the file itself. Keep TaskFlow open until it finishes.';
+
+  @override
+  String get dbhCompactConfirm => 'Compact';
+
+  @override
+  String get dbhCompactCancel => 'Cancel';
+
+  @override
+  String get dbhCompactRunning => 'Compacting the database';
+
+  @override
+  String get dbhCompactDone => 'The database was compacted.';
+
+  @override
+  String get dbhCompactFailed =>
+      'The database could not be compacted. Nothing was changed.';
+
+  @override
+  String get aboutTitle => 'About TaskFlow';
+
+  @override
+  String get aboutBack => 'Back to Settings';
+
+  @override
+  String get aboutRowTitle => 'About TaskFlow';
+
+  @override
+  String get aboutRowBody => 'Version, licences and diagnostics';
+
+  @override
+  String get aboutKeywords =>
+      'about version build licences licenses credits diagnostics updates platform';
+
+  @override
+  String get aboutVersion => 'Version';
+
+  @override
+  String get aboutBuild => 'Build';
+
+  @override
+  String get aboutPlatform => 'Platform';
+
+  @override
+  String get aboutSchema => 'Database version';
+
+  @override
+  String get aboutUnavailable => 'Not available';
+
+  @override
+  String get aboutOsWindows => 'Windows';
+
+  @override
+  String get aboutOsLinux => 'Linux';
+
+  @override
+  String get aboutOsMac => 'macOS';
+
+  @override
+  String get aboutOsAndroid => 'Android';
+
+  @override
+  String get aboutOsOther => 'Other';
+
+  @override
+  String get aboutLoadFailedTitle => 'The version details could not be read';
+
+  @override
+  String get aboutLoadFailedBody =>
+      'Try again. The rest of this page still works.';
+
+  @override
+  String get aboutRetry => 'Try again';
+
+  @override
+  String get aboutUpdatesTitle => 'Updates';
+
+  @override
+  String get aboutUpdatesDesktop =>
+      'TaskFlow for Windows is updated through its installer. Checking from inside the app is not available yet.';
+
+  @override
+  String get aboutUpdatesAndroid =>
+      'TaskFlow for Android is updated through the file or store you installed it from. Checking from inside the app is not available yet.';
+
+  @override
+  String get aboutUpdatesCheck => 'Check for updates';
+
+  @override
+  String get aboutUpdatesDisabled => 'Not available yet';
+
+  @override
+  String get aboutLicencesTitle => 'Licences';
+
+  @override
+  String get aboutLicencesBody =>
+      'The open-source software and fonts TaskFlow is built with.';
+
+  @override
+  String get aboutLicencesOpen => 'View licences';
+
+  @override
+  String get aboutCredits =>
+      'Fonts: Inter and Tinos, under the SIL Open Font License 1.1.';
+
+  @override
+  String get aboutDiagTitle => 'Diagnostics';
+
+  @override
+  String get aboutDiagBody =>
+      'Copies the version, platform and database details so you can share them when asking for help. It contains none of your tasks, notes or amounts.';
+
+  @override
+  String get aboutDiagCopy => 'Copy diagnostics';
+
+  @override
+  String get aboutDiagCopied => 'Diagnostics copied.';
+
+  @override
+  String get aboutDiagFailed => 'Diagnostics could not be copied.';
+
+  @override
+  String aboutDiagText(String version, String build, String platform,
+      String schema, String size) {
+    return 'TaskFlow $version (build $build)\nPlatform: $platform\nDatabase version: $schema\nDatabase size: $size';
+  }
+
+  @override
+  String get sysstMigratingTitle => 'Preparing your data';
+
+  @override
+  String get sysstMigratingBody =>
+      'TaskFlow is opening your database. After an update this can take a moment. Please keep the app open.';
+
+  @override
+  String get sysstMigratingLabel => 'Opening the database';
+
+  @override
+  String get sysstCorruptTitle => 'TaskFlow cannot read its database';
+
+  @override
+  String get sysstCorruptBody =>
+      'The database file looks damaged. Nothing has been deleted. You can restore your data from a backup, or start with an empty database and keep the damaged file aside.';
+
+  @override
+  String sysstBackupsFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count backups were found in the backup folder.',
+      one: '1 backup was found in the backup folder.',
+      zero: 'No backups were found in the backup folder.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sysstBackupsUnknown => 'The backup folder could not be read.';
+
+  @override
+  String get sysstRestoreAction => 'Restore from a backup';
+
+  @override
+  String get sysstRestoreHint =>
+      'Sets the damaged file aside, then opens Data and backup so you can choose a backup.';
+
+  @override
+  String get sysstFreshAction => 'Start with an empty database';
+
+  @override
+  String get sysstFreshConfirmTitle => 'Start with an empty database?';
+
+  @override
+  String get sysstFreshConfirmBody =>
+      'The damaged file is kept next to the new database, not deleted. Anything that is not in a backup stays in that file only.';
+
+  @override
+  String get sysstFreshConfirm => 'Start empty';
+
+  @override
+  String get sysstCancel => 'Cancel';
+
+  @override
+  String get sysstRetry => 'Try again';
+
+  @override
+  String get sysstRecovering => 'Setting the damaged file aside';
+
+  @override
+  String get sysstRecoverFailed =>
+      'The damaged file could not be moved. Close any other copy of TaskFlow and try again.';
+
+  @override
+  String get sysstFullTitle => 'This device is out of storage space';
+
+  @override
+  String get sysstFullBody =>
+      'TaskFlow cannot open or save data until some space is free. Free some space, then try again.';
+
+  @override
+  String get sysstFullBannerTitle => 'Changes cannot be saved';
+
+  @override
+  String get sysstFullBannerBody =>
+      'This device is out of storage space, so TaskFlow cannot save anything right now. Free some space, then check again.';
+
+  @override
+  String get sysstFullCheck => 'Check again';
+
+  @override
+  String get sysstFullStill =>
+      'There is still no space to save. Free some space and check again.';
+
+  @override
+  String get sysstFullOk => 'Saving works again.';
+
+  @override
+  String get sysstFullHealth => 'Database health';
 }

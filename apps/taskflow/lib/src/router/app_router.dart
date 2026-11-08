@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../di/health_providers.dart' show startLocationProvider;
 import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
@@ -36,7 +37,11 @@ import '../features/wellness/sleep_screen.dart';
 import '../features/wellness/water_steps_screen.dart';
 import '../features/wellness/wellbeing_report_screen.dart';
 import '../features/wellness/wellness_hub_screen.dart';
+import '../features/settings/appearance/appearance_screen.dart';
+import '../features/settings/about/about_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
+import '../features/settings/health/health_screen.dart';
+import '../features/settings/help/help_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
 import '../features/settings/notifications/reminders_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -69,6 +74,18 @@ const String syncPath = 'sync';
 const String notificationSettingsPath = 'notifications';
 const String remindersPath = 'reminders';
 
+/// Relative path (under `/settings`) of Appearance (S-85).
+const String appearancePath = 'appearance';
+
+/// Relative path (under `/settings`) of Help (S-93); `?topic=<id>` opens one
+/// topic.
+const String helpPath = 'help';
+
+/// Relative paths (under `/settings`) of Database health (S-95) and About
+/// (S-96).
+const String databaseHealthPath = 'database-health';
+const String aboutPath = 'about';
+
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
   for (final destination in TfDestination.values) {
@@ -96,6 +113,23 @@ Widget _screenFor(TfDestination destination) => switch (destination) {
 /// Routes that hang off a destination's own path, as children.
 List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
       TfDestination.settings => [
+          GoRoute(
+            path: appearancePath,
+            builder: (context, state) => const AppearanceScreen(),
+          ),
+          GoRoute(
+            path: databaseHealthPath,
+            builder: (context, state) => const HealthScreen(),
+          ),
+          GoRoute(
+            path: aboutPath,
+            builder: (context, state) => const AboutScreen(),
+          ),
+          GoRoute(
+            path: helpPath,
+            builder: (context, state) =>
+                HelpScreen(topicId: state.uri.queryParameters['topic']),
+          ),
           GoRoute(
             path: dataBackupPath,
             builder: (context, state) => const DataBackupScreen(),
@@ -365,6 +399,8 @@ final appNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final router = buildAppRouter(
+    // The recovery screen can ask the app to open somewhere other than Today.
+    initialLocation: ref.read(startLocationProvider) ?? '/today',
     navigatorKey: ref.watch(appNavigatorKeyProvider),
   );
   ref.onDispose(router.dispose);

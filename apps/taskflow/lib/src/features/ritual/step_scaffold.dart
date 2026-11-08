@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/shortcuts/shortcut_registry.dart';
 import '../../core/errors/error_reporter.dart';
 import '../../l10n/l10n.dart';
 
@@ -164,12 +165,16 @@ class RitualStepScaffold extends StatelessWidget {
     } else {
       body = CallbackShortcuts(
         bindings: {
-          const SingleActivator(LogicalKeyboardKey.arrowRight, alt: true): () {
-            if (!busy) onNext?.call();
-          },
-          const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): () {
-            if (!busy) onBack?.call();
-          },
+          for (final a in AppShortcutRegistry.ritualStep.activators)
+            a: () {
+              if (busy) return;
+              // Alt+Right goes on, Alt+Left goes back.
+              if (a.trigger == LogicalKeyboardKey.arrowRight) {
+                onNext?.call();
+              } else {
+                onBack?.call();
+              }
+            },
         },
         // The focus node makes the shortcuts work before anything is
         // focused; it is not a Tab stop.

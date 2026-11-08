@@ -27,6 +27,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/shortcuts/shortcut_registry.dart';
 import '../../core/errors/error_boundary.dart';
 import '../../core/selection/selection_controller.dart';
 import '../../core/feedback/write_failed.dart';
@@ -146,22 +147,21 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       if (await done && selection.isActive) selection.clear();
     }
 
-    if (k == LogicalKeyboardKey.keyT) {
+    if (AppShortcutRegistry.inboxToday.usesKey(k)) {
       after(_triage.dueToday(ids));
-    } else if (k == LogicalKeyboardKey.keyM) {
+    } else if (AppShortcutRegistry.inboxTomorrow.usesKey(k)) {
       after(_triage.dueTomorrow(ids));
-    } else if (k == LogicalKeyboardKey.keyD) {
+    } else if (AppShortcutRegistry.inboxDate.usesKey(k)) {
       after(_triage.pickDue(rowContext, ids, current: row.dueDate));
-    } else if (k == LogicalKeyboardKey.keyP) {
+    } else if (AppShortcutRegistry.inboxProject.usesKey(k)) {
       after(_triage.pickProjectFor(rowContext, ids, current: row.projectId));
-    } else if (k == LogicalKeyboardKey.keyS) {
+    } else if (AppShortcutRegistry.inboxSomeday.usesKey(k)) {
       after(_triage.someday(ids));
-    } else if (k == LogicalKeyboardKey.keyC) {
+    } else if (AppShortcutRegistry.inboxComplete.usesKey(k)) {
       after(_triage.complete(ids));
-    } else if (k == LogicalKeyboardKey.keyO) {
+    } else if (AppShortcutRegistry.inboxOpen.usesKey(k)) {
       TaskDetailRoute(row.id).go(rowContext);
-    } else if (k == LogicalKeyboardKey.enter ||
-        k == LogicalKeyboardKey.numpadEnter) {
+    } else if (AppShortcutRegistry.inboxSort.usesKey(k)) {
       _active.value = row.id;
       if (!_twoPane) {
         showTriageSheet(context, task: row, triage: _triage);
@@ -175,6 +175,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   }
 
   Priority? _priorityOf(LogicalKeyboardKey k) {
+    if (!AppShortcutRegistry.inboxPriority.usesKey(k)) return null;
     if (k == LogicalKeyboardKey.digit1) return Priority.veryHigh;
     if (k == LogicalKeyboardKey.digit2) return Priority.high;
     if (k == LogicalKeyboardKey.digit3) return Priority.medium;

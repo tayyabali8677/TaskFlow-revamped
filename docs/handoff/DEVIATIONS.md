@@ -406,3 +406,12 @@ the list afterwards. The restore itself uses bytes already read into memory.
 - **Notification buttons open the app.** Pause, Resume and End carry `showsUserInterface`, so the tap runs in the main isolate with the controller and database. A silent background action would need its own isolate and database access.
 - **Hardening scope.** The width matrix is 360 px at 2x text on both platforms, light and dark (not also 600, 1024 and 1440 for every screen), and the performance checks of P3-T18 (500 blocks, 3,000 tasks, `EXPLAIN QUERY PLAN`) were not added.
 - **Shared components changed for P3-T18 (tf_ui):** `TfTimeGrid` (header capped at 60% and scrollable, named Tab order), `TfKanbanBoard` (named column order), `TfToastHost` (the empty region is not a Tab stop). The P1 `focus_order_test.dart` was adapted: its walk now ends at the top bar's New button because Tab no longer gets trapped before it.
+
+## P7-T35 / T42 / T43 deviations (settings, help, health)
+
+- **S-84 two-pane settings.** The spec says desktop shows the section list and the section side by side. The hub is a drill-down on both platforms (each section is a route); Help is two-pane from 720 px. A two-pane settings shell would have to host every existing section screen (backup, sync, notifications, energy) inside a pane, which is a larger rework of those screens than this task.
+- **S-85 appearance.** Built: theme, density, text size, accent (curated set and a contrast-checked hex), preview, reset. Not built: palette variants (design decision pending, S-85 note), font family, colour and font pickers as overlays (inline swatches and a text field instead). Stored per device, not synced (P7-S1 in DECISIONS).
+- **S-93 guided tour.** Not built; it depends on the onboarding work (P7-T41, C-53). Help shows searchable topics, links to screens, the shortcut reference and the version.
+- **S-95 repair orphans, diagnostics export.** Not built (see P7-S8). The check reports; it does not change data.
+- **ST-04 progress.** The launch screen has an indeterminate bar, not a step count: opening a database reports no steps, and a count would need a hook in `database.dart`, which another agent is changing.
+- **ST-07 blocking notice.** A persistent banner at the top of every screen, not a modal, so backing up and freeing space stay possible.

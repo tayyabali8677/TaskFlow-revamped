@@ -16,6 +16,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/shortcuts/shortcut_registry.dart';
 import '../../core/feedback/write_failed.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
@@ -140,32 +141,37 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
     final key = event.logicalKey;
     final keyboard = HardwareKeyboard.instance;
     final command = keyboard.isControlPressed || keyboard.isMetaPressed;
-    if (key == LogicalKeyboardKey.arrowDown) {
+    if (key == LogicalKeyboardKey.arrowDown &&
+        AppShortcutRegistry.paletteMove.usesKey(key)) {
       _c.move(1);
       return KeyEventResult.handled;
     }
-    if (key == LogicalKeyboardKey.arrowUp) {
+    if (key == LogicalKeyboardKey.arrowUp &&
+        AppShortcutRegistry.paletteMove.usesKey(key)) {
       _c.move(-1);
       return KeyEventResult.handled;
     }
     if (event is KeyRepeatEvent) return KeyEventResult.ignored;
-    if (key == LogicalKeyboardKey.tab) {
+    if (AppShortcutRegistry.paletteFilter.usesKey(key)) {
       _c.cycleFilter(back: keyboard.isShiftPressed);
       return KeyEventResult.handled;
     }
-    if (key == LogicalKeyboardKey.enter ||
-        key == LogicalKeyboardKey.numpadEnter) {
+    if (AppShortcutRegistry.paletteOpen.usesKey(key)) {
       // Not while an input method is still composing text.
       if (_text.value.composing.isValid && !_text.value.composing.isCollapsed) {
         return KeyEventResult.ignored;
       }
       final entry = _c.selected;
       if (entry != null) {
-        unawaited(command ? _complete(entry) : _activate(entry));
+        unawaited(
+          command && AppShortcutRegistry.paletteComplete.matches(event)
+              ? _complete(entry)
+              : _activate(entry),
+        );
       }
       return KeyEventResult.handled;
     }
-    if (key == LogicalKeyboardKey.escape) {
+    if (AppShortcutRegistry.escape.usesKey(key)) {
       widget.onClose();
       return KeyEventResult.handled;
     }

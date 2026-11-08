@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../l10n/l10n.dart';
 
 /// A key of the amount keypad.
@@ -38,6 +39,14 @@ final class ClearKey extends AmountKey {
 
 /// The amount key a hardware [key] stands for, or null when it is not one.
 AmountKey? amountKeyOf(LogicalKeyboardKey key) {
+  // Which keys are the keypad's is the registry's to say (and the shortcut
+  // reference's to list).
+  if (!AppShortcutRegistry.keypadDigits.usesKey(key) &&
+      !AppShortcutRegistry.keypadDecimal.usesKey(key) &&
+      !AppShortcutRegistry.keypadBackspace.usesKey(key) &&
+      !AppShortcutRegistry.keypadClear.usesKey(key)) {
+    return null;
+  }
   const digits = [
     LogicalKeyboardKey.digit0,
     LogicalKeyboardKey.digit1,
@@ -66,12 +75,11 @@ AmountKey? amountKeyOf(LogicalKeyboardKey key) {
   if (d >= 0) return DigitKey(d);
   final n = numpad.indexOf(key);
   if (n >= 0) return DigitKey(n);
-  if (key == LogicalKeyboardKey.period ||
-      key == LogicalKeyboardKey.numpadDecimal) {
-    return const DecimalKey();
+  if (AppShortcutRegistry.keypadDecimal.usesKey(key)) return const DecimalKey();
+  if (AppShortcutRegistry.keypadBackspace.usesKey(key)) {
+    return const BackspaceKey();
   }
-  if (key == LogicalKeyboardKey.backspace) return const BackspaceKey();
-  if (key == LogicalKeyboardKey.delete) return const ClearKey();
+  if (AppShortcutRegistry.keypadClear.usesKey(key)) return const ClearKey();
   return null;
 }
 

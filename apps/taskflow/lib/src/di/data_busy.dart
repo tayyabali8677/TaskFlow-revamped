@@ -8,7 +8,7 @@ library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum DataOperation { importing, restoring, backingUp, exporting }
+enum DataOperation { importing, restoring, backingUp, exporting, maintenance }
 
 class DataBusy extends Notifier<DataOperation?> {
   @override

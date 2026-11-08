@@ -26,6 +26,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../core/errors/error_reporter.dart';
 import '../../../core/forms/unsaved_guard.dart';
 import '../../../di/finance_providers.dart';
@@ -658,8 +659,8 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       onSave: _save,
       child: CallbackShortcuts(
         bindings: {
-          const SingleActivator(LogicalKeyboardKey.enter, control: true): () =>
-              _save(),
+          for (final a in AppShortcutRegistry.formSave.activators)
+            a: () => _save(),
         },
         child: Column(
           children: [

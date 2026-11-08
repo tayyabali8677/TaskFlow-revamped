@@ -17,6 +17,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/view_state/view_state_store.dart';
+import '../../di/appearance_providers.dart';
 import 'view_mode.dart';
 
 /// The key under which this screen's state is stored (`view.tasks.*`).
@@ -78,7 +79,8 @@ class TaskListPrefsController extends AsyncNotifier<TaskListPrefs> {
       view: saved.smartView ?? SmartView.today,
       sort: saved.sort ?? TaskSort.byDue,
       groupBy: saved.groupBy ?? TaskGroupBy.none,
-      density: saved.density ?? TfDensity.comfortable,
+      // A list that was never given its own density follows Appearance.
+      density: saved.density ?? ref.read(appearanceProvider).density,
       scrollOffset: saved.scrollOffset ?? 0,
     );
   }
