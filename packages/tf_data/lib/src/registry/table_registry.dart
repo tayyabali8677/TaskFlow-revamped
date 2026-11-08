@@ -78,6 +78,7 @@ final class DependencyEdge {
     required this.child,
     required this.childColumn,
     required this.cascadesTombstone,
+    this.softReference = false,
   });
 
   /// The table being deleted.
@@ -98,10 +99,70 @@ final class DependencyEdge {
   /// money really moved and erasing the record of it is never what was meant.
   final bool cascadesTombstone;
 
+  /// True when [childColumn] is a plain id with NO database foreign key (the
+  /// P4-D1 rule for links that cross devices and must not fail a sync batch
+  /// that arrives out of order). The edge still drives the delete refusal, the
+  /// purge guard, the index and the purge order; only the schema tests differ:
+  /// they assert such a column has no foreign key instead of one.
+  final bool softReference;
+
   @override
   String toString() => '$parent -> $child.$childColumn'
       '${cascadesTombstone ? '' : ' (restrict)'}';
 }
+
+/// The columns of each ledger table that are written once, at insert, and never
+/// again: the money-bearing columns of 04-SR 6.1 plus the two links a record
+/// is born with. (`superseded_by_id`, `voided_at`, `void_reason`, the category
+/// and the annotations are the only things that change afterwards.) Used by the
+/// registry, the database guard triggers and the tests.
+const Map<String, List<String>> ledgerImmutableColumns = {
+  'transactions': _transactionsImmutable,
+  'transfers': _transfersImmutable,
+  'savings_contributions': _contributionsImmutable,
+  'debt_repayments': _repaymentsImmutable,
+};
+
+const List<String> _transactionsImmutable = [
+  'account_id',
+  'entry_type',
+  'amount_minor',
+  'currency',
+  'date',
+  'supersedes_id',
+  'reverses_id',
+];
+const List<String> _transfersImmutable = [
+  'from_account_id',
+  'to_account_id',
+  'amount_minor',
+  'currency',
+  'fee_minor',
+  'fee_account_id',
+  'date',
+  'supersedes_id',
+  'reverses_id',
+];
+const List<String> _contributionsImmutable = [
+  'goal_id',
+  'account_id',
+  'kind',
+  'amount_minor',
+  'currency',
+  'date',
+  'supersedes_id',
+  'reverses_id',
+];
+const List<String> _repaymentsImmutable = [
+  'debt_id',
+  'account_id',
+  'kind',
+  'amount_minor',
+  'currency',
+  'date',
+  'supersedes_id',
+  'reverses_id',
+];
 
 /// Every table in the current schema, with its class.
 ///
@@ -159,8 +220,9 @@ const List<TableSpec> schemaTables = [
   TableSpec('recurrence_rules', SyncClass.fieldLevelLww, syncEnabled: true),
   // Schema v3.
   TableSpec('reminders', SyncClass.fieldLevelLww, syncEnabled: true),
-  TableSpec('accounts', SyncClass.fieldLevelLww),
-  TableSpec('finance_categories', SyncClass.fieldLevelLww),
+  // Schema v8 (P6): the finance tables sync.
+  TableSpec('accounts', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec('finance_categories', SyncClass.fieldLevelLww, syncEnabled: true),
   TableSpec(
     'recurrence_overrides',
     SyncClass.fieldLevelLww,
@@ -266,7 +328,28 @@ const List<TableSpec> schemaTables = [
   ),
 
   // Class 5: membership rows, each with its own id, clock and tombstone.
+  // Schema v8 (P6).
+  TableSpec('savings_goals', SyncClass.fieldLevelLww, syncEnabled: true),
+  TableSpec(
+    'debts',
+    SyncClass.fieldLevelLww,
+    syncEnabled: true,
+    longTextColumns: ['description'],
+  ),
+  TableSpec(
+    'budgets',
+    SyncClass.fieldLevelLww,
+    naturalKey: ['category_id', 'period_month'],
+    syncEnabled: true,
+  ),
+
   TableSpec('task_tags', SyncClass.setMembership, syncEnabled: true),
+  TableSpec(
+    'transaction_receipts',
+    SyncClass.setMembership,
+    naturalKey: ['transaction_id', 'file_id'],
+    syncEnabled: true,
+  ),
   // Schema v6 (P4).
   TableSpec(
     'goal_links',
@@ -333,8 +416,45 @@ const List<TableSpec> schemaTables = [
       'reason',
     ],
   ),
-  TableSpec('transactions', SyncClass.appendOnly),
-  TableSpec('transfers', SyncClass.appendOnly),
+  // Schema v8 (P6): the ledger. Every money-bearing column and both chain
+  // links written at insert are immutable (a remote change to one is
+  // quarantined as an anomaly, never applied). What can change after the
+  // append: the category and description (classification and annotation, per
+  // 04-SR 6.1), `superseded_by_id` (the original learns it was corrected) and
+  // `voided_at` / `void_reason`.
+  TableSpec(
+    'transactions',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: _transactionsImmutable,
+  ),
+  TableSpec(
+    'transfers',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: _transfersImmutable,
+  ),
+  TableSpec(
+    'savings_contributions',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: _contributionsImmutable,
+  ),
+  TableSpec(
+    'debt_repayments',
+    SyncClass.appendOnly,
+    syncEnabled: true,
+    immutableColumns: _repaymentsImmutable,
+  ),
+  // The file index: content addressed, so the id is derived from the hash and
+  // two devices that add the same bytes write the same row.
+  TableSpec(
+    'files',
+    SyncClass.appendOnly,
+    naturalKey: ['sha256'],
+    syncEnabled: true,
+    immutableColumns: ['sha256', 'size_bytes', 'mime_type', 'storage_key'],
+  ),
   // Schema v5 (P3). A finished focus phase is a fact: every measured column
   // is immutable (a remote change to one is quarantined, never applied), so
   // only the tombstone can change after the append.
@@ -470,36 +590,95 @@ const List<DependencyEdge> dependencyGraph = [
   ),
 
   // Restrict-by-policy. Money that moved really moved, so deleting the account
-  // it moved through is refused rather than quietly erasing the record.
+  // it moved through is refused rather than quietly erasing the record. These
+  // are soft references (no foreign key; see the finance section comment in
+  // tables.dart): the refusal is `TombstoneService`'s, and the garbage
+  // collector's child guard keeps a row something still names.
   DependencyEdge(
     parent: 'accounts',
     child: 'transactions',
     childColumn: 'account_id',
     cascadesTombstone: false,
+    softReference: true,
   ),
   DependencyEdge(
     parent: 'accounts',
     child: 'transfers',
     childColumn: 'from_account_id',
     cascadesTombstone: false,
+    softReference: true,
   ),
   DependencyEdge(
     parent: 'accounts',
     child: 'transfers',
     childColumn: 'to_account_id',
     cascadesTombstone: false,
+    softReference: true,
   ),
   DependencyEdge(
     parent: 'accounts',
     child: 'transfers',
     childColumn: 'fee_account_id',
     cascadesTombstone: false,
+    softReference: true,
   ),
   DependencyEdge(
     parent: 'finance_categories',
     child: 'transactions',
     childColumn: 'category_id',
     cascadesTombstone: false,
+    softReference: true,
+  ),
+  // Schema v8 (P6).
+  DependencyEdge(
+    parent: 'accounts',
+    child: 'savings_contributions',
+    childColumn: 'account_id',
+    cascadesTombstone: false,
+    softReference: true,
+  ),
+  DependencyEdge(
+    parent: 'savings_goals',
+    child: 'savings_contributions',
+    childColumn: 'goal_id',
+    cascadesTombstone: false,
+    softReference: true,
+  ),
+  DependencyEdge(
+    parent: 'accounts',
+    child: 'debt_repayments',
+    childColumn: 'account_id',
+    cascadesTombstone: false,
+    softReference: true,
+  ),
+  DependencyEdge(
+    parent: 'debts',
+    child: 'debt_repayments',
+    childColumn: 'debt_id',
+    cascadesTombstone: false,
+    softReference: true,
+  ),
+  DependencyEdge(
+    parent: 'files',
+    child: 'transaction_receipts',
+    childColumn: 'file_id',
+    cascadesTombstone: false,
+    softReference: true,
+  ),
+  // A budget belongs to its category and a receipt link to its transaction:
+  // cascading, so real foreign keys (the sync store parks the child until the
+  // parent arrives).
+  DependencyEdge(
+    parent: 'finance_categories',
+    child: 'budgets',
+    childColumn: 'category_id',
+    cascadesTombstone: true,
+  ),
+  DependencyEdge(
+    parent: 'transactions',
+    child: 'transaction_receipts',
+    childColumn: 'transaction_id',
+    cascadesTombstone: true,
   ),
 
   // Schema v7 (P5). `note_folders.parent_id`, `notes.folder_id` and

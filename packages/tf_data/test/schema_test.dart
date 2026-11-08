@@ -220,7 +220,15 @@ void main() {
         final found = keys.any(
           (fk) => fk['table'] == edge.parent && fk['from'] == edge.childColumn,
         );
-        expect(found, isTrue, reason: 'declared but absent: $edge');
+        if (edge.softReference) {
+          // A soft reference is a plain id: the edge drives the delete
+          // refusal and the purge guard, and the column must NOT be a
+          // foreign key (P4-D1: a restrict key would fail a sync batch that
+          // arrives out of order).
+          expect(found, isFalse, reason: 'soft edge has a foreign key: $edge');
+        } else {
+          expect(found, isTrue, reason: 'declared but absent: $edge');
+        }
       }
     });
   });
@@ -1442,6 +1450,497 @@ void main() {
         expect(row, isNotNull, reason: name);
         expect(row!.read<String>('sql'), contains('deleted_at IS NULL'));
       }
+    });
+  });
+
+  group('schema v8 (P6 ledger)', () {
+    const classes = <String, SyncClass>{
+      'accounts': SyncClass.fieldLevelLww,
+      'finance_categories': SyncClass.fieldLevelLww,
+      'transactions': SyncClass.appendOnly,
+      'transfers': SyncClass.appendOnly,
+      'savings_goals': SyncClass.fieldLevelLww,
+      'savings_contributions': SyncClass.appendOnly,
+      'debts': SyncClass.fieldLevelLww,
+      'debt_repayments': SyncClass.appendOnly,
+      'budgets': SyncClass.fieldLevelLww,
+      'files': SyncClass.appendOnly,
+      'transaction_receipts': SyncClass.setMembership,
+    };
+    const ledgerTables = [
+      'transactions',
+      'transfers',
+      'savings_contributions',
+      'debt_repayments',
+    ];
+
+    test('schemaVersion is at least 8', () {
+      expect(db.schemaVersion, greaterThanOrEqualTo(8));
+    });
+
+    test('every finance table has its class and takes part in sync', () {
+      for (final e in classes.entries) {
+        final spec = specFor(e.key);
+        expect(spec.syncClass, e.value, reason: e.key);
+        expect(spec.syncEnabled, isTrue, reason: e.key);
+      }
+    });
+
+    test('the money columns of the four ledger tables are immutable', () {
+      for (final t in ledgerTables) {
+        final immutable = specFor(t).immutableColumns;
+        expect(immutable, ledgerImmutableColumns[t], reason: t);
+        expect(immutable, contains('amount_minor'), reason: t);
+        expect(immutable, contains('date'), reason: t);
+        expect(immutable, contains('currency'), reason: t);
+        expect(immutable, containsAll(['supersedes_id', 'reverses_id']));
+        // What may change afterwards.
+        for (final mutable in [
+          'superseded_by_id',
+          'voided_at',
+          'void_reason',
+          'deleted_at',
+        ]) {
+          expect(immutable, isNot(contains(mutable)), reason: '$t $mutable');
+        }
+      }
+      expect(specFor('transactions').immutableColumns,
+          containsAll(['account_id', 'entry_type']));
+      expect(specFor('transfers').immutableColumns,
+          containsAll(['from_account_id', 'to_account_id', 'fee_minor']));
+      expect(specFor('files').immutableColumns,
+          ['sha256', 'size_bytes', 'mime_type', 'storage_key']);
+    });
+
+    test('deterministic ids where the key is natural', () {
+      expect(specFor('budgets').naturalKey, ['category_id', 'period_month']);
+      expect(specFor('files').naturalKey, ['sha256']);
+      expect(specFor('transaction_receipts').naturalKey,
+          ['transaction_id', 'file_id']);
+      for (final t in ledgerTables) {
+        expect(specFor(t).naturalKey, isNull, reason: '$t uses random ids');
+      }
+    });
+
+    test('money is integer minor units: no REAL column in any finance table',
+        () async {
+      for (final t in classes.keys) {
+        final rows = await db.customSelect('PRAGMA table_info($t)').get();
+        for (final r in rows) {
+          final name = r.read<String>('name');
+          final type = r.read<String>('type').toUpperCase();
+          expect(type, isNot(anyOf('REAL', 'FLOAT', 'DOUBLE', 'NUMERIC')),
+              reason: '$t.$name');
+          if (name.endsWith('_minor')) {
+            expect(type, 'INTEGER', reason: '$t.$name holds money');
+          }
+        }
+      }
+    });
+
+    test('derived values are not columns (Class 3)', () async {
+      const derived = {
+        'balance',
+        'saved',
+        'saved_minor',
+        'remaining',
+        'remaining_minor',
+        'paid',
+        'paid_minor',
+        'spent',
+        'spent_minor',
+        'progress',
+        'net_worth',
+      };
+      for (final t in classes.keys) {
+        final columns = await _columnNames(db, t);
+        expect(columns.toSet().intersection(derived), isEmpty, reason: t);
+      }
+    });
+
+    test('the links of the ledger are soft references, the cascades are keys',
+        () async {
+      const soft = {
+        'transactions': ['account_id', 'category_id', 'supersedes_id'],
+        'transfers': ['from_account_id', 'to_account_id', 'fee_account_id'],
+        'savings_contributions': ['goal_id', 'account_id', 'reverses_id'],
+        'debt_repayments': ['debt_id', 'account_id', 'superseded_by_id'],
+        'transaction_receipts': ['file_id'],
+      };
+      for (final e in soft.entries) {
+        final from = {
+          for (final fk in await _foreignKeys(db, e.key)) fk['from'],
+        };
+        for (final c in e.value) {
+          expect(from, isNot(contains(c)), reason: '${e.key}.$c is soft');
+        }
+      }
+      final budgets = await _foreignKeys(db, 'budgets');
+      expect(budgets.map((f) => f['from']), ['category_id']);
+      final receipts = await _foreignKeys(db, 'transaction_receipts');
+      expect(receipts.map((f) => f['from']), ['transaction_id']);
+      // Soft edges are still declared, as restrict-by-policy.
+      for (final t in ledgerTables) {
+        final edges = dependencyGraph.where((e) => e.child == t);
+        expect(edges, isNotEmpty, reason: t);
+        for (final e in edges) {
+          expect(e.softReference, isTrue, reason: '$e');
+          expect(e.cascadesTombstone, isFalse, reason: '$e');
+        }
+      }
+      expect(
+        dependencyGraph.where((e) => e.child == 'debt_repayments').map(
+              (e) => e.parent,
+            ),
+        containsAll(['debts', 'accounts']),
+      );
+    });
+
+    test('uniqueness is among live rows only; chain links may fork', () async {
+      for (final name in [
+        'uq_budgets_category_month',
+        'uq_transaction_receipts_pair',
+        'uq_files_sha256',
+      ]) {
+        final row = await db.customSelect(
+          "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?",
+          variables: [Variable<String>(name)],
+        ).getSingleOrNull();
+        expect(row, isNotNull, reason: name);
+        expect(row!.read<String>('sql'), contains('deleted_at IS NULL'));
+      }
+      // Two devices that each correct (or reverse) one record write two rows
+      // with the same link; that fork must be storable.
+      for (final t in ledgerTables) {
+        for (final cols in await _uniqueIndexColumns(db, t)) {
+          expect(cols, isNot(contains('supersedes_id')), reason: t);
+          expect(cols, isNot(contains('reverses_id')), reason: t);
+        }
+      }
+    });
+
+    test('the ledger guard triggers exist for the four ledger tables',
+        () async {
+      final rows = await db
+          .customSelect("SELECT name FROM sqlite_master WHERE type = 'trigger' "
+              "AND name LIKE 'tf\\_ledger\\_%' ESCAPE '\\'")
+          .get();
+      expect({
+        for (final r in rows) r.read<String>('name')
+      }, {
+        for (final t in ledgerTables) ...[
+          'tf_ledger_${t}_im',
+          'tf_ledger_${t}_nd'
+        ],
+      });
+    });
+
+    test('every ledger and lookup column is indexed', () async {
+      for (final t in ledgerTables) {
+        final indexed = await _indexedColumns(db, t);
+        for (final c in ['reverses_id', 'supersedes_id', 'deleted_at', 'hlc']) {
+          expect(indexed.any((cols) => cols.first == c), isTrue,
+              reason: '$t.$c');
+        }
+      }
+      expect(
+        (await _indexedColumns(db, 'transactions'))
+            .any((c) => c.join(',') == 'account_id,date'),
+        isTrue,
+      );
+    });
+
+    group('constraints refuse impossible rows', () {
+      late Fixture f;
+      setUp(() async {
+        f = Fixture(db);
+        await f.installDevice();
+      });
+
+      Future<void> refuses(String table, Map<String, Object?> v) async {
+        await expectLater(
+          f.insert(table, v),
+          throwsA(isA<SqliteException>()),
+          reason: '$table $v',
+        );
+      }
+
+      Map<String, Object?> tx([Map<String, Object?> over = const {}]) => {
+            'account_id': 'a1',
+            'entry_type': 'expense',
+            'amount_minor': 500,
+            'currency': 'PKR',
+            'date': '2026-03-04',
+            ...over,
+          };
+
+      test('accounts and categories', () async {
+        await refuses('accounts', {
+          'name': 'x',
+          'kind': 'crypto',
+          'currency': 'PKR',
+          'opening_balance_minor': 0,
+        });
+        await refuses('accounts', {
+          'name': 'x',
+          'kind': 'cash',
+          'currency': 'PKRR',
+          'opening_balance_minor': 0,
+        });
+        await refuses('accounts', {
+          'name': 'x',
+          'kind': 'cash',
+          'currency': 'PKR',
+          'opening_balance_minor': 0,
+          'position': -1,
+        });
+        await f.insert('accounts', {
+          'name': 'Wallet',
+          'kind': 'cash',
+          'currency': 'PKR',
+          'opening_balance_minor': -500,
+          'icon': 'wallet',
+        });
+        await refuses('finance_categories', {'name': 'x', 'kind': 'transfer'});
+        await f
+            .insert('finance_categories', {'name': 'Food', 'kind': 'expense'});
+      });
+
+      test('transactions', () async {
+        await refuses('transactions', tx({'amount_minor': 0}));
+        await refuses('transactions', tx({'amount_minor': -5}));
+        await refuses('transactions', tx({'entry_type': 'transfer'}));
+        await refuses('transactions', tx({'date': '2026-3-4'}));
+        await refuses('transactions', tx({'date': 'yesterday'}));
+        await refuses('transactions', tx({'currency': 'RS'}));
+        await refuses('transactions', tx({'voided_at': -1}));
+        await refuses('transactions', tx({'account_id': null}));
+        await expectLater(
+          f.insert('transactions', tx({'supersedes_id': 'me'}), id: 'me'),
+          throwsA(isA<SqliteException>()),
+          reason: 'a record cannot supersede itself',
+        );
+        await expectLater(
+          f.insert('transactions', tx({'reverses_id': 'me'}), id: 'me'),
+          throwsA(isA<SqliteException>()),
+          reason: 'a record cannot reverse itself',
+        );
+        // An unknown account is storable: the link is soft (the repository
+        // checks it), and the database stays free of foreign key violations.
+        await f.insert('transactions', tx());
+        expect(await db.foreignKeyViolations(), isEmpty);
+      });
+
+      test('transfers', () async {
+        Map<String, Object?> tr([Map<String, Object?> over = const {}]) => {
+              'from_account_id': 'a1',
+              'to_account_id': 'a2',
+              'amount_minor': 100,
+              'currency': 'PKR',
+              'date': '2026-03-04',
+              ...over,
+            };
+        await refuses('transfers', tr({'to_account_id': 'a1'}));
+        await refuses('transfers', tr({'amount_minor': 0}));
+        await refuses('transfers', tr({'fee_minor': -1}));
+        await refuses('transfers', tr({'date': '04/03/2026'}));
+        final id = await f.insert('transfers', tr({'fee_minor': 0}));
+        expect(await f.read<int>('transfers', id, 'fee_minor'), 0);
+      });
+
+      test('savings goals and contributions', () async {
+        await refuses('savings_goals',
+            {'name': 'x', 'target_minor': 0, 'currency': 'PKR'});
+        await refuses('savings_goals', {
+          'name': 'x',
+          'target_minor': 5,
+          'currency': 'PKR',
+          'position': -1
+        });
+        await f.insert('savings_goals',
+            {'name': 'Car', 'target_minor': 100000, 'currency': 'PKR'});
+        Map<String, Object?> c([Map<String, Object?> over = const {}]) => {
+              'goal_id': 'g1',
+              'kind': 'contribution',
+              'amount_minor': 100,
+              'currency': 'PKR',
+              'date': '2026-03-04',
+              ...over,
+            };
+        await refuses('savings_contributions', c({'kind': 'gift'}));
+        await refuses('savings_contributions', c({'amount_minor': 0}));
+        await refuses('savings_contributions', c({'goal_id': null}));
+        await f.insert('savings_contributions', c({'kind': 'withdrawal'}));
+        await f.insert('savings_contributions', c());
+      });
+
+      test('debts and repayments', () async {
+        Map<String, Object?> d([Map<String, Object?> over = const {}]) => {
+              'direction': 'lent',
+              'original_minor': 1000,
+              'currency': 'PKR',
+              'date': '2026-03-04',
+              ...over,
+            };
+        await refuses('debts', d({'direction': 'gifted'}));
+        await refuses('debts', d({'original_minor': 0}));
+        await f.insert('debts', d());
+        Map<String, Object?> r([Map<String, Object?> over = const {}]) => {
+              'debt_id': 'd1',
+              'kind': 'payment',
+              'amount_minor': 100,
+              'currency': 'PKR',
+              'date': '2026-03-04',
+              ...over,
+            };
+        await refuses('debt_repayments', r({'debt_id': null}));
+        await refuses('debt_repayments', r({'kind': 'refund'}));
+        await refuses('debt_repayments', r({'amount_minor': -1}));
+        await f.insert('debt_repayments', r());
+        await f.insert('debt_repayments', r({'account_id': 'a1'}));
+      });
+
+      test('budgets', () async {
+        final cat = await f
+            .insert('finance_categories', {'name': 'F', 'kind': 'expense'});
+        Map<String, Object?> b([Map<String, Object?> over = const {}]) => {
+              'category_id': cat,
+              'period_month': '2026-03',
+              'limit_minor': 1000,
+              'currency': 'PKR',
+              ...over,
+            };
+        await refuses('budgets', b({'period_month': '2026-13'}));
+        await refuses('budgets', b({'period_month': '2026-00'}));
+        await refuses('budgets', b({'period_month': '2026-3'}));
+        await refuses('budgets', b({'limit_minor': 0}));
+        await refuses('budgets', b({'alert_threshold_pct': 0}));
+        await refuses('budgets', b({'alert_threshold_pct': 101}));
+        await refuses('budgets', b({'category_id': 'no-such-category'}));
+        final id = await f.insert('budgets', b());
+        expect(await f.read<int>('budgets', id, 'alert_threshold_pct'), 80);
+        await expectLater(
+          f.insert('budgets', b({'limit_minor': 5})),
+          throwsA(isA<SqliteException>()),
+          reason: 'one live budget per category and month',
+        );
+      });
+
+      test('files and receipt links', () async {
+        final sha = 'ab' * 32;
+        Map<String, Object?> file([Map<String, Object?> over = const {}]) => {
+              'sha256': sha,
+              'size_bytes': 10,
+              'mime_type': 'image/jpeg',
+              'storage_key': 'ab/$sha',
+              ...over,
+            };
+        await refuses(
+            'files', file({'sha256': 'abc', 'storage_key': 'ab/abc'}));
+        await refuses('files', file({'sha256': 'AB' * 32}));
+        await refuses('files', file({'storage_key': '/data/files/ab/$sha'}));
+        await refuses('files', file({'storage_key': 'cd/$sha'}));
+        await refuses('files', file({'size_bytes': -1}));
+        await refuses('files', file({'mime_type': ''}));
+        await refuses('files', file({'width': 0}));
+        final fid = await f.insert('files', file());
+        await expectLater(
+          f.insert('files', file(), id: 'another-id-same-bytes'),
+          throwsA(isA<SqliteException>()),
+          reason: 'one live row per content hash',
+        );
+        final txId = await f.insert('transactions', tx());
+        await refuses('transaction_receipts',
+            {'transaction_id': 'no-such-tx', 'file_id': fid});
+        await f.insert(
+            'transaction_receipts', {'transaction_id': txId, 'file_id': fid});
+        await expectLater(
+          f.insert(
+              'transaction_receipts', {'transaction_id': txId, 'file_id': fid}),
+          throwsA(isA<SqliteException>()),
+          reason: 'one live link per pair',
+        );
+      });
+    });
+
+    group('the ledger guards', () {
+      late Fixture f;
+      late String txId;
+      setUp(() async {
+        f = Fixture(db);
+        await f.installDevice();
+        txId = await f.insert('transactions', {
+          'account_id': 'a1',
+          'entry_type': 'expense',
+          'amount_minor': 500,
+          'currency': 'PKR',
+          'date': '2026-03-04',
+        });
+      });
+
+      var clock = 0;
+      Future<void> update(String set, [List<Object?> args = const []]) =>
+          db.customStatement(
+            'UPDATE transactions SET $set, hlc = ? WHERE id = ?',
+            [...args, 'zzzz-${(++clock).toString().padLeft(4, '0')}', txId],
+          );
+
+      test('a money-bearing column cannot be updated', () async {
+        for (final set in [
+          'amount_minor = 600',
+          "entry_type = 'income'",
+          "account_id = 'a2'",
+          "currency = 'USD'",
+          "date = '2026-03-05'",
+          "supersedes_id = 'x'",
+          "reverses_id = 'x'",
+        ]) {
+          await expectLater(
+            update(set),
+            throwsA(isA<SqliteException>()),
+            reason: set,
+          );
+        }
+        expect(await f.read<int>('transactions', txId, 'amount_minor'), 500);
+      });
+
+      test('the mutable columns can be updated', () async {
+        await update('description = ?', ['coffee']);
+        await update("category_id = 'c1'");
+        await update("superseded_by_id = 'next'");
+        await update('voided_at = 5, void_reason = ?', ['dup']);
+        expect(await f.read<String>('transactions', txId, 'description'),
+            'coffee');
+        expect(await f.read<int>('transactions', txId, 'voided_at'), 5);
+      });
+
+      test('a ledger row cannot be tombstoned, only voided', () async {
+        await expectLater(
+          update('deleted_at = 5'),
+          throwsA(isA<SqliteException>()),
+        );
+        expect(await f.read<int>('transactions', txId, 'deleted_at'), isNull);
+      });
+
+      test('a remote apply and a deliberate test write are exempt', () async {
+        await db.withCaptureSuspended(() async {
+          await update('amount_minor = 700');
+        });
+        expect(await f.read<int>('transactions', txId, 'amount_minor'), 700);
+      });
+
+      test('the guards are installed once and kept on reopen', () async {
+        final before = ledgerGuardStatements();
+        expect(before, hasLength(8));
+        await db.installLedgerGuards();
+        await db.installLedgerGuards();
+        final rows = await db
+            .customSelect("SELECT name FROM sqlite_master "
+                "WHERE type = 'trigger' AND name LIKE 'tf\\_ledger\\_%' "
+                "ESCAPE '\\'")
+            .get();
+        expect(rows, hasLength(8));
+      });
     });
   });
 }

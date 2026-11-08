@@ -13,9 +13,20 @@ import 'tables/sync_tables.dart';
 import 'tables/tables.dart';
 import 'tables/tables_p4.dart';
 import 'tables/tables_p5.dart';
+import 'tables/tables_p6.dart';
 
 part 'database.g.dart';
 
+/// Schema v8: v7 plus the P6 ledger. `accounts`, `finance_categories`,
+/// `transactions` and `transfers` (which have existed since v1 but did not
+/// sync) are rebuilt with their final shape (new `accounts.icon`/`colour` and
+/// `finance_categories.position`, CHECK constraints, and soft references in
+/// place of the foreign keys that would fail an out-of-order sync batch), and
+/// sync is enabled for them. New: `savings_goals`, `savings_contributions`,
+/// `debts`, `debt_repayments`, `budgets`, `files` and `transaction_receipts`,
+/// all sync-enabled. Four guard triggers keep the ledger facts immutable at
+/// the database level.
+///
 /// Schema v7: v6 plus the P5 tables (notes, note folders, note versions, note
 /// tags, note-task links, the reading list, templates and their items), all
 /// sync-enabled, plus the local-only `note_link_index` and the FTS5 search
@@ -92,13 +103,20 @@ part 'database.g.dart';
     ReadingItemTags,
     Templates,
     TemplateItems,
+    SavingsGoals,
+    SavingsContributions,
+    Debts,
+    DebtRepayments,
+    Budgets,
+    Files,
+    TransactionReceipts,
   ],
 )
 class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -147,6 +165,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
             if (from < 7 && to >= 7) {
               await _migrateV6ToV7(m);
             }
+            if (from < 8 && to >= 8) {
+              await _migrateV7ToV8(m);
+            }
           });
         },
         beforeOpen: (details) async {
@@ -181,6 +202,11 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
           // skipped by the installer while they do not exist.
           if (details.versionNow >= 4) {
             await SyncTriggerInstaller(this).install();
+          }
+          // The ledger guards (v8): idempotent, after the pragmas and after
+          // any upgrade, like the sync triggers.
+          if (details.versionNow >= 8) {
+            await installLedgerGuards();
           }
 
           if (details.wasCreated) {
@@ -439,6 +465,142 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     await createNoteSearchIndex();
   }
 
+  /// v8. Append-only: never edit once released.
+  ///
+  /// 1. The four finance tables that have existed since v1 are REBUILT to
+  ///    their final shape: SQLite cannot add a CHECK or drop a foreign key in
+  ///    place, so each is renamed aside, created again from today's
+  ///    definition, filled from the old rows (every shared column, byte for
+  ///    byte; new columns take their defaults) and dropped. Order matters:
+  ///    `transactions` and `transfers` first (their foreign keys to
+  ///    `accounts` and `finance_categories` go away), then those two. A row
+  ///    that violates a new CHECK (a non-positive amount, an unknown kind)
+  ///    aborts the whole step, and the surrounding transaction rolls
+  ///    everything back; nothing is dropped or invented.
+  /// 2. The seven new tables, all empty, so `createTable` is correct here; a
+  ///    later change to one needs its own step with frozen DDL.
+  /// 3. Every index for the rebuilt and the new tables (the rebuild dropped
+  ///    the old ones with their tables).
+  /// 4. Sync is enabled for the four rebuilt tables, which had no field clocks
+  ///    or outbox rows: a clock (= the row's `hlc`) for every tracked column of
+  ///    every row, and one outbox entry per row, which is the initial sync
+  ///    payload. Written to the sync tables directly, with `NOT EXISTS` /
+  ///    `OR IGNORE`, so nothing is duplicated and nothing is stamped.
+  ///
+  /// The capture triggers and the ledger guards are installed by `beforeOpen`
+  /// after this returns, so none of the statements above is captured.
+  Future<void> _migrateV7ToV8(Migrator m) async {
+    for (final table in <TableInfo<Table, dynamic>>[
+      transactions,
+      transfers,
+      accounts,
+      financeCategories,
+    ]) {
+      await _rebuildTable(m, table);
+    }
+    for (final table in <TableInfo<Table, dynamic>>[
+      savingsGoals,
+      savingsContributions,
+      debts,
+      debtRepayments,
+      budgets,
+      files,
+      transactionReceipts,
+    ]) {
+      await m.createTable(table);
+    }
+    for (final statement in [
+      for (final t in _v8Tables) ..._indexStatementsFor(t),
+      ..._v8IndexStatements,
+    ]) {
+      await customStatement(statement);
+    }
+
+    for (final t in _v8RebuiltTables) {
+      for (final c in await trackedColumns(t)) {
+        await customStatement(
+          'INSERT OR IGNORE INTO sync_field_clock '
+          '(entity_table, row_id, column_name, hlc, prev_hlc) '
+          "SELECT '$t', id, '$c', hlc, NULL FROM \"$t\"",
+        );
+      }
+      await customStatement(
+        'INSERT INTO sync_outbox (entity_table, row_id) '
+        "SELECT '$t', id FROM \"$t\" WHERE NOT EXISTS (SELECT 1 FROM "
+        "sync_outbox o WHERE o.entity_table = '$t' AND o.row_id = \"$t\".id) "
+        'ORDER BY id',
+      );
+    }
+  }
+
+  /// Replaces [table] with a fresh copy of today's definition, keeping every
+  /// row. See [_migrateV7ToV8]. The old table's indexes go with it.
+  Future<void> _rebuildTable(
+    Migrator m,
+    TableInfo<Table, dynamic> table,
+  ) async {
+    final name = table.actualTableName;
+    final aside = '${name}_pre_v8';
+    final oldColumns = {
+      for (final r in await customSelect('PRAGMA table_info("$name")').get())
+        r.read<String>('name'),
+    };
+    await customStatement('ALTER TABLE "$name" RENAME TO "$aside"');
+    await m.createTable(table);
+    final shared = [
+      for (final c in table.$columns)
+        if (oldColumns.contains(c.name)) '"${c.name}"',
+    ].join(', ');
+    await customStatement(
+      'INSERT INTO "$name" ($shared) SELECT $shared FROM "$aside"',
+    );
+    await customStatement('DROP TABLE "$aside"');
+  }
+
+  /// Installs the ledger guard triggers (v8), idempotently: a trigger that is
+  /// already present with the same text is left alone.
+  ///
+  /// Two per ledger table (`transactions`, `transfers`,
+  /// `savings_contributions`, `debt_repayments`):
+  ///
+  /// * `tf_ledger_<t>_im` aborts an UPDATE that changes a column of
+  ///   [ledgerImmutableColumns]: a money fact is never edited, a correction is
+  ///   a new row.
+  /// * `tf_ledger_<t>_nd` aborts an UPDATE that sets `deleted_at`: a ledger
+  ///   row is corrected, reversed or voided, never deleted.
+  ///
+  /// Both are inert while a remote change is applied or a backup restored
+  /// (`sync_apply_state.applying = 1`, the same switch the capture triggers
+  /// use), which is also how a test corrupts a row on purpose
+  /// (`withCaptureSuspended`).
+  Future<void> installLedgerGuards() async {
+    final present = {
+      for (final r in await customSelect(
+        "SELECT name, sql FROM sqlite_master WHERE type = 'trigger' "
+        "AND name LIKE 'tf\\_ledger\\_%' ESCAPE '\\'",
+      ).get())
+        r.read<String>('name'): r.read<String?>('sql'),
+    };
+    final wanted = ledgerGuardStatements();
+    final same = present.length == wanted.length &&
+        wanted.entries.every((e) => present[e.key] == e.value);
+    if (same) return;
+    await transaction(() async {
+      // Take the write lock before looking again (a background isolate may
+      // have installed them since the read above).
+      for (final r in await customSelect(
+        "SELECT name FROM sqlite_master WHERE type = 'trigger' "
+        "AND name LIKE 'tf\\_ledger\\_%' ESCAPE '\\'",
+      ).get()) {
+        await customStatement(
+            'DROP TRIGGER IF EXISTS "${r.read<String>('name')}"');
+      }
+      for (final sql in wanted.values) {
+        await customStatement(sql);
+      }
+    });
+  }
+
   /// Creates `notes_fts`, the derived FTS5 index over note titles and body
   /// text, if this SQLite build has FTS5. Returns whether the index exists.
   ///
@@ -520,6 +682,7 @@ final List<String> _indexStatements = [
   ..._v5IndexStatements,
   ..._v6IndexStatements,
   ..._v7IndexStatements,
+  ..._v8IndexStatements,
   for (final edge in dependencyGraph)
     'CREATE INDEX IF NOT EXISTS idx_${edge.child}_${edge.childColumn} '
         'ON ${edge.child} (${edge.childColumn})',
@@ -770,6 +933,92 @@ const List<String> _v7IndexStatements = [
   'CREATE INDEX IF NOT EXISTS idx_templates_kind '
       'ON templates (kind) WHERE deleted_at IS NULL',
 ];
+
+/// The tables v8 rebuilds (they existed since v1) and the ones it creates.
+const List<String> _v8RebuiltTables = [
+  'accounts',
+  'finance_categories',
+  'transactions',
+  'transfers',
+];
+const List<String> _v8Tables = [
+  ..._v8RebuiltTables,
+  'savings_goals',
+  'savings_contributions',
+  'debts',
+  'debt_repayments',
+  'budgets',
+  'files',
+  'transaction_receipts',
+];
+
+/// Schema v8 indexes that are not derived from the registry. Shared by
+/// `onCreate` and the v7 -> v8 upgrade.
+///
+/// Uniqueness among LIVE rows only (partial), and only where the ids are
+/// derived from the same key, so two devices that write the same fact write
+/// the same row and these never collide across devices. Deliberately NOT unique:
+/// `supersedes_id` and `reverses_id`. Two devices that correct (or reverse) the
+/// same record offline each write a row with the same link; that fork is a
+/// state the ledger must be able to hold (04-SR 6.1), so the repository
+/// refuses the second one locally and the database does not.
+final List<String> _v8IndexStatements = [
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_budgets_category_month '
+      'ON budgets (category_id, period_month) WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_transaction_receipts_pair '
+      'ON transaction_receipts (transaction_id, file_id) '
+      'WHERE deleted_at IS NULL',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_files_sha256 '
+      'ON files (sha256) WHERE deleted_at IS NULL',
+  // Balance and statement queries filter by account and date together.
+  'CREATE INDEX IF NOT EXISTS idx_transactions_account_date '
+      'ON transactions (account_id, date)',
+  'CREATE INDEX IF NOT EXISTS idx_transfers_date ON transfers (date)',
+  'CREATE INDEX IF NOT EXISTS idx_savings_contributions_account_date '
+      'ON savings_contributions (account_id, date)',
+  'CREATE INDEX IF NOT EXISTS idx_debt_repayments_account_date '
+      'ON debt_repayments (account_id, date)',
+  // "Is this record reversed", "what corrected this": the chain links.
+  for (final t in [
+    'transactions',
+    'transfers',
+    'savings_contributions',
+    'debt_repayments',
+  ]) ...[
+    'CREATE INDEX IF NOT EXISTS idx_${t}_reverses_id '
+        'ON $t (reverses_id) WHERE reverses_id IS NOT NULL',
+    'CREATE INDEX IF NOT EXISTS idx_${t}_supersedes_id '
+        'ON $t (supersedes_id) WHERE supersedes_id IS NOT NULL',
+  ],
+  'CREATE INDEX IF NOT EXISTS idx_finance_categories_kind_position '
+      'ON finance_categories (kind, position) WHERE deleted_at IS NULL',
+  'CREATE INDEX IF NOT EXISTS idx_savings_goals_position '
+      'ON savings_goals (position) WHERE deleted_at IS NULL',
+];
+
+/// The guard triggers of the four ledger tables, by name (see
+/// [TaskFlowDatabase.installLedgerGuards]).
+Map<String, String> ledgerGuardStatements() {
+  const idle = 'COALESCE((SELECT applying FROM sync_apply_state LIMIT 1), 0) '
+      '= 0';
+  final out = <String, String>{};
+  for (final e in ledgerImmutableColumns.entries) {
+    final t = e.key;
+    final cols = e.value;
+    final changed = [for (final c in cols) 'OLD.$c IS NOT NEW.$c'].join(' OR ');
+    out['tf_ledger_${t}_im'] =
+        'CREATE TRIGGER tf_ledger_${t}_im BEFORE UPDATE OF ${cols.join(', ')} '
+        'ON $t\nWHEN $idle AND ($changed)\nBEGIN\n'
+        "SELECT RAISE(ABORT, 'tf_ledger: a $t row is an immutable fact; "
+        "write a correction, a reversal or a void');\nEND";
+    out['tf_ledger_${t}_nd'] =
+        'CREATE TRIGGER tf_ledger_${t}_nd BEFORE UPDATE OF deleted_at ON $t\n'
+        'WHEN $idle AND NEW.deleted_at IS NOT NULL\nBEGIN\n'
+        "SELECT RAISE(ABORT, 'tf_ledger: a $t row is voided, never deleted');"
+        '\nEND';
+  }
+  return out;
+}
 
 /// `import_records` exactly as schema v2 defined it. Never edit.
 const String _importRecordsV2Ddl = 'CREATE TABLE "import_records" ('

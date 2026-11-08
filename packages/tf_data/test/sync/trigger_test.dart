@@ -286,16 +286,33 @@ void main() {
     });
 
     test('rows of tables that do not sync are not guarded', () async {
-      // Finance syncs in a later phase.
+      // Every replicating table syncs from schema v8 on, so the example is a
+      // local-only one: no tracking columns, no triggers.
+      await db.customStatement(
+          "INSERT INTO sync_state (key, value) VALUES ('probe', 'a')");
+      await db.customStatement(
+          "UPDATE sync_state SET value = 'b' WHERE key = 'probe'");
+      final row = await db
+          .customSelect("SELECT value FROM sync_state WHERE key = 'probe'")
+          .getSingle();
+      expect(row.read<String>('value'), 'b');
+    });
+
+    test('the finance tables sync: an account edit is captured and guarded',
+        () async {
       final id = await fixture.insert('accounts', {
         'name': 'Cash',
         'kind': 'cash',
         'currency': 'PKR',
         'opening_balance_minor': 0,
       });
-      await db.customStatement(
-          "UPDATE accounts SET name = 'Wallet' WHERE id = ?", [id]);
-      expect(await clocks('accounts', id), isEmpty);
+      expect(await clocks('accounts', id), isNotEmpty);
+      await expectLater(
+        db.customStatement(
+            "UPDATE accounts SET name = 'Wallet' WHERE id = ?", [id]),
+        throwsA(isA<SqliteException>()),
+        reason: 'an unstamped write is refused',
+      );
     });
   });
 
@@ -375,7 +392,10 @@ void main() {
         () async {
       expect(syncEnabledTables, isNotEmpty);
       for (final spec in schemaTables) {
-        final got = await triggersOn(spec.name);
+        final got = {
+          for (final n in await triggersOn(spec.name))
+            if (n.startsWith('tf_sync_')) n,
+        };
         if (spec.syncEnabled) {
           expect(
             got,
@@ -392,7 +412,7 @@ void main() {
     });
 
     test(
-        'the enabled set is tasks, time, P4 life and P5 notes tables, all replicating',
+        'the enabled set is tasks, time, P4 life, P5 notes and P6 finance tables, all replicating',
         () {
       expect(
         {for (final s in syncEnabledTables) s.name},
@@ -436,6 +456,18 @@ void main() {
           'reading_item_tags',
           'templates',
           'template_items',
+          // Schema v8 (P6).
+          'accounts',
+          'finance_categories',
+          'transactions',
+          'transfers',
+          'savings_goals',
+          'savings_contributions',
+          'debts',
+          'debt_repayments',
+          'budgets',
+          'files',
+          'transaction_receipts',
         },
       );
       for (final s in syncEnabledTables) {

@@ -670,6 +670,27 @@ class FocusTimerStates extends Table {
 }
 
 // ─── Finance ──────────────────────────────────────────────────────────────
+//
+// Schema v8 syncs the ledger. Two rules shape every table below and
+// `tables_p6.dart`:
+//
+// * **Money links are soft references.** `account_id`, `category_id` and the
+//   correction chain (`supersedes_id`, `superseded_by_id`, `reverses_id`) are
+//   plain ids with NO foreign key, for the reason recorded as P4-D1: the sync
+//   store applies a batch with foreign keys deferred and only cascading edges
+//   are held back until their parent arrives, so a restrict key to a row made
+//   on a third device that has not arrived yet would fail the WHOLE batch at
+//   commit. The restrict-by-policy edges are still declared in
+//   `dependencyGraph` (marked `softReference`), which is what refuses an
+//   account delete while ledger rows name it and what keeps the garbage
+//   collector from purging a row something still points at. The repository
+//   checks the parent exists at write time.
+// * **Strong CHECKs only on columns that cannot merge into a bad
+//   combination.** The immutable columns (written once, at insert) carry the
+//   strong checks (positive amount, known type, valid date, no self link). A
+//   mutable column carries only a single-column check, because two devices'
+//   per-field merge can pair values that no single writer wrote, and a failed
+//   CHECK at apply time would fail the whole sync batch.
 
 @DataClassName('AccountRow')
 class Accounts extends Table with SyncColumns {
@@ -692,6 +713,17 @@ class Accounts extends Table with SyncColumns {
 
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   IntColumn get position => integer().withDefault(const Constant(0))();
+
+  /// Schema v8: presentation, both optional.
+  TextColumn get icon => text().nullable()();
+  TextColumn get colour => text().nullable()();
+
+  @override
+  List<String> get customConstraints => [
+        "CHECK (kind IN ('cash', 'bank', 'card', 'wallet'))",
+        'CHECK (position >= 0)',
+        'CHECK (length(currency) = 3)',
+      ];
 }
 
 @DataClassName('FinanceCategoryRow')
@@ -703,6 +735,15 @@ class FinanceCategories extends Table with SyncColumns {
 
   TextColumn get colour => text().nullable()();
   TextColumn get icon => text().nullable()();
+
+  /// Schema v8: the order the pickers list them in.
+  IntColumn get position => integer().withDefault(const Constant(0))();
+
+  @override
+  List<String> get customConstraints => [
+        "CHECK (kind IN ('income', 'expense'))",
+        'CHECK (position >= 0)',
+      ];
 }
 
 /// Class 2 append-only fact, with the correction, reversal and void machinery
@@ -712,13 +753,14 @@ class FinanceCategories extends Table with SyncColumns {
 /// a drifting balance stops matching the transactions that produced it.
 @DataClassName('TransactionRow')
 class Transactions extends Table with SyncColumns, LedgerColumns {
-  /// `RESTRICT` by policy, not only by sync class. Deleting an account that
-  /// still has transactions must be refused; the user reassigns them first.
-  TextColumn get accountId => text().customConstraint(
-      'NOT NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT')();
+  /// Soft reference to `accounts` (restrict by policy; see the section
+  /// comment).
+  TextColumn get accountId =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
 
-  TextColumn get categoryId => text().nullable().customConstraint(
-      'NULL COLLATE BINARY REFERENCES finance_categories(id) ON DELETE RESTRICT')();
+  /// Soft reference to `finance_categories`. Mutable (classification).
+  TextColumn get categoryId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
 
   /// `income` or `expense`.
   TextColumn get entryType => text()();
@@ -735,19 +777,24 @@ class Transactions extends Table with SyncColumns, LedgerColumns {
 
   @override
   List<String> get customConstraints => [
-        'FOREIGN KEY (supersedes_id) REFERENCES transactions (id) ON DELETE RESTRICT',
-        'FOREIGN KEY (superseded_by_id) REFERENCES transactions (id) ON DELETE RESTRICT',
-        'FOREIGN KEY (reverses_id) REFERENCES transactions (id) ON DELETE RESTRICT',
+        "CHECK (entry_type IN ('income', 'expense'))",
+        'CHECK (amount_minor > 0)',
+        'CHECK (length(currency) = 3)',
+        "CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+        'CHECK (supersedes_id IS NULL OR supersedes_id <> id)',
+        'CHECK (superseded_by_id IS NULL OR superseded_by_id <> id)',
+        'CHECK (reverses_id IS NULL OR reverses_id <> id)',
+        'CHECK (voided_at IS NULL OR voided_at >= 0)',
       ];
 }
 
 /// Movement between two accounts.
 @DataClassName('TransferRow')
 class Transfers extends Table with SyncColumns, LedgerColumns {
-  TextColumn get fromAccountId => text().customConstraint(
-      'NOT NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT')();
-  TextColumn get toAccountId => text().customConstraint(
-      'NOT NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT')();
+  TextColumn get fromAccountId =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
+  TextColumn get toAccountId =>
+      text().customConstraint('NOT NULL COLLATE BINARY')();
 
   IntColumn get amountMinor => integer()();
   TextColumn get currency => text().map(const CurrencyConverter())();
@@ -757,17 +804,22 @@ class Transfers extends Table with SyncColumns, LedgerColumns {
   IntColumn get feeMinor => integer().withDefault(const Constant(0))();
 
   /// Which account bears the fee. Null means [fromAccountId].
-  TextColumn get feeAccountId => text().nullable().customConstraint(
-      'NULL COLLATE BINARY REFERENCES accounts(id) ON DELETE RESTRICT')();
+  TextColumn get feeAccountId =>
+      text().nullable().customConstraint('NULL COLLATE BINARY')();
 
   TextColumn get date => text().map(const LocalDateConverter())();
   TextColumn get description => text().nullable()();
 
   @override
   List<String> get customConstraints => [
-        'FOREIGN KEY (supersedes_id) REFERENCES transfers (id) ON DELETE RESTRICT',
-        'FOREIGN KEY (superseded_by_id) REFERENCES transfers (id) ON DELETE RESTRICT',
-        'FOREIGN KEY (reverses_id) REFERENCES transfers (id) ON DELETE RESTRICT',
         'CHECK (from_account_id <> to_account_id)',
+        'CHECK (amount_minor > 0)',
+        'CHECK (fee_minor >= 0)',
+        'CHECK (length(currency) = 3)',
+        "CHECK (date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+        'CHECK (supersedes_id IS NULL OR supersedes_id <> id)',
+        'CHECK (superseded_by_id IS NULL OR superseded_by_id <> id)',
+        'CHECK (reverses_id IS NULL OR reverses_id <> id)',
+        'CHECK (voided_at IS NULL OR voided_at >= 0)',
       ];
 }
