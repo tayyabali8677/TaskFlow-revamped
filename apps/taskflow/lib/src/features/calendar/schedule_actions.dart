@@ -39,6 +39,10 @@ class ScheduleActions {
 
   /// Puts a task on [date] at [startMinute] ([estimateMinutes] sets its
   /// length). Used by dragging a task from the plan's list onto the grid.
+  ///
+  /// A length the block cannot have (a task estimated at 0, or at more than a
+  /// day: the capture parser takes up to 30 days) is not passed on: the task
+  /// keeps its own estimate and the grid clips the block to the day.
   Future<bool> schedule(
     String taskId, {
     required String title,
@@ -52,7 +56,11 @@ class ScheduleActions {
         taskId,
         date: date,
         startMinute: startMinute,
-        estimateMinutes: estimateMinutes,
+        estimateMinutes: estimateMinutes != null &&
+                estimateMinutes >= 1 &&
+                estimateMinutes <= minutesPerDay
+            ? estimateMinutes
+            : null,
       ),
       message,
       'calendar.schedule',
@@ -60,18 +68,18 @@ class ScheduleActions {
   }
 
   /// Sets the start and length of a block in one write (the block editor).
+  /// The day is not written: the editor does not change it, and a block that
+  /// moved to another day meanwhile must stay there.
   Future<bool> update(
     String taskId, {
     required String title,
-    required LocalDate date,
     required int startMinute,
     required int estimateMinutes,
   }) {
     final message = context.l10n.calToastUpdated(title);
     return _change(
-      (r) => r.scheduleBlock(
+      (r) => r.editBlock(
         taskId,
-        date: date,
         startMinute: startMinute,
         estimateMinutes: estimateMinutes,
       ),

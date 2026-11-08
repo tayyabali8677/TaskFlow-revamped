@@ -161,6 +161,30 @@ final class SchedulingRepository {
     });
   }
 
+  /// Sets the start and the length of an existing block and leaves its day
+  /// alone (the block editor). Writing the day as well would put a block that
+  /// moved to another day while the editor was open back where it was drawn.
+  /// A [StateError] if the task has no block (it was taken off the calendar
+  /// meanwhile): nothing is written.
+  Future<ScheduleChange> editBlock(
+    String taskId, {
+    required int startMinute,
+    required int estimateMinutes,
+  }) async {
+    _checkStart(startMinute);
+    _checkLength(estimateMinutes);
+    return _apply(taskId, (current) {
+      if (!current.hasBlock) {
+        throw StateError('Task $taskId has no block to edit.');
+      }
+      return (
+        date: const Value<LocalDate?>.absent(),
+        start: Value(startMinute),
+        estimate: Value(estimateMinutes),
+      );
+    });
+  }
+
   /// Changes only the length of the block (the drag handle, 01 S-06).
   Future<ScheduleChange> resizeBlock(
     String taskId, {

@@ -782,7 +782,10 @@ final class FocusTimer {
       taskId: taskId,
       taskTitle: taskTitle,
       startedAtMs: phaseStartedAtMs,
-      endedAtMs: endedAtMs,
+      // A wall clock set back past the phase's start (the remaining time is
+      // kept, see `_settle`) would end it before it began, which the history
+      // refuses to store and so would leave the timer unable to stop.
+      endedAtMs: endedAtMs < phaseStartedAtMs ? phaseStartedAtMs : endedAtMs,
       plannedSeconds: phasePlannedMs ~/ 1000,
       actualSeconds: seconds,
       completed: completed,

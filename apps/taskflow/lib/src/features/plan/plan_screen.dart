@@ -162,7 +162,6 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
         await actions.update(
           taskId,
           title: item.title,
-          date: item.date,
           startMinute: startMinute,
           estimateMinutes: minutes,
         );
