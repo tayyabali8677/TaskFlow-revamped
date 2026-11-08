@@ -110,4 +110,24 @@ void main() {
       expect(row.scheduledStartMinute, isNull);
     });
   });
+
+  group('energy zones: what is drawn is what is stored', () {
+    test('two touching zones of one level are one zone, removed as one',
+        () async {
+      final zones =
+          EnergyZoneRepository(db, f.sync, TombstoneService(db, f.sync));
+      await zones.replaceProfile(const [
+        EnergyZone(startMinute: 360, endMinute: 540, level: EnergyLevel.peak),
+        EnergyZone(startMinute: 540, endMinute: 720, level: EnergyLevel.peak),
+      ]);
+      final shown = await zones.profile();
+      expect(shown, hasLength(1), reason: 'the profile merges them');
+      expect(shown.single.startMinute, 360);
+      expect(shown.single.endMinute, 720);
+
+      await zones.removeZone(shown.single.id!);
+      expect(await zones.profile(), isEmpty,
+          reason: 'removing the zone that is shown removes all of it');
+    });
+  });
 }

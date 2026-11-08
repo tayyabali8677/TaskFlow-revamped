@@ -209,8 +209,9 @@ void main() {
       await expectLater(
         zones.replaceProfile([
           z(0, 100, EnergyLevel.good), // would rewrite zone 1 in place
-          z(100, 200, EnergyLevel.good), // rewrite zone 2
-          z(200, 300, EnergyLevel.good), // INSERT fails
+          z(100, 200, EnergyLevel.low), // rewrite zone 2
+          z(200, 300, EnergyLevel.good), // INSERT fails (levels alternate:
+          // touching zones of one level are stored as one)
         ]),
         throwsA(anything),
       );

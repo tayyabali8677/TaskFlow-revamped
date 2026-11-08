@@ -130,6 +130,13 @@ final class EnergyZoneRepository {
       ..sort((a, b) => a.startMinute.compareTo(b.startMinute));
     final overlaps = EnergyProfile.findOverlaps(wanted);
     if (overlaps.isNotEmpty) throw EnergyZoneOverlap(overlaps);
+    // Touching zones of one level are one zone to every reader (`profile`
+    // merges them). Storing them as one keeps rows and screen the same, so
+    // removing the zone that is shown removes all of it, not half.
+    final merged = EnergyProfile.normalise(wanted);
+    wanted
+      ..clear()
+      ..addAll(merged);
 
     await _db.transaction(() async {
       final live = await _liveQuery().get();
