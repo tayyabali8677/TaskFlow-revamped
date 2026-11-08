@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'src/app.dart';
 import 'src/bootstrap/bootstrap_gate.dart';
 import 'src/core/errors/error_reporter.dart';
+import 'src/features/onboarding/onboarding_providers.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +18,11 @@ void main() {
       // Provider failures go to the reporter (developer console, bounded
       // log), never to the UI: ErrorBoundary shows fixed, localised text.
       observers: [ErrorReportingObserver(reporter)],
-      overrides: [errorReporterProvider.overrideWithValue(reporter)],
+      overrides: [
+        errorReporterProvider.overrideWithValue(reporter),
+        // First run opens setup (skippable); tests leave this off.
+        onboardingEnabledProvider.overrideWithValue(true),
+      ],
       child: const BootstrapGate(child: TaskFlowApp()),
     ),
   );

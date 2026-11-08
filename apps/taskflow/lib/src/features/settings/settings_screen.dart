@@ -103,6 +103,16 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: TfSpacing.s6),
+        Text(l10n.modulesSectionTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: TfSpacing.s2),
+        _NavRow(
+          title: l10n.modulesRowTitle,
+          body: l10n.modulesRowBody,
+          onTap: () => context.go(
+            '${destinationPath(TfDestination.settings)}/$modulesPath',
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s6),
         Text(
           l10n.settingsAboutTitle,
           style: theme.textTheme.titleMedium,

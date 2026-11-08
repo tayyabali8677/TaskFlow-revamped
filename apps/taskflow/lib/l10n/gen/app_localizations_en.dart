@@ -14790,4 +14790,255 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exportFailedNotice =>
       'The export did not finish and no file was written. Try again.';
+
+  @override
+  String onboardStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get onboardSkip => 'Skip setup';
+
+  @override
+  String get onboardSkipTitle => 'Skip setup?';
+
+  @override
+  String get onboardSkipBody =>
+      'Everything stays shown and nothing is added. You can change this any time in Settings, under Modules and setup.';
+
+  @override
+  String get onboardSkipConfirm => 'Skip setup';
+
+  @override
+  String get onboardBack => 'Back';
+
+  @override
+  String get onboardNext => 'Next';
+
+  @override
+  String get onboardFinish => 'Finish';
+
+  @override
+  String get onboardWorking => 'Setting up';
+
+  @override
+  String get onboardRestore => 'Restore from a backup instead';
+
+  @override
+  String get onboardWelcomeTitle => 'Welcome to TaskFlow';
+
+  @override
+  String get onboardWelcomeBody =>
+      'Tasks, time, habits, notes and money in one place that stays on your devices. Two quick choices make it fit you; both can be changed later.';
+
+  @override
+  String get onboardFocusTitle => 'What will you use it for?';
+
+  @override
+  String get onboardFocusWork => 'Work';
+
+  @override
+  String get onboardFocusWorkHint =>
+      'Projects, a calendar, focus sessions and analytics';
+
+  @override
+  String get onboardFocusPersonal => 'Personal';
+
+  @override
+  String get onboardFocusPersonalHint => 'Habits, notes, money and a calendar';
+
+  @override
+  String get onboardFocusStudy => 'Study';
+
+  @override
+  String get onboardFocusStudyHint =>
+      'A calendar, habits, focus sessions and notes';
+
+  @override
+  String get onboardModulesTitle => 'Choose what to show';
+
+  @override
+  String get onboardModulesBody =>
+      'Show only the parts of TaskFlow you want in the menu. Hiding a part never deletes anything.';
+
+  @override
+  String get onboardModulesAlways =>
+      'Today, Tasks and Settings are always shown.';
+
+  @override
+  String get onboardModuleInbox =>
+      'Quick capture and tasks waiting to be sorted';
+
+  @override
+  String get onboardModuleCalendar =>
+      'Week and month views, the daily plan and energy zones';
+
+  @override
+  String get onboardModuleProjects => 'Projects, areas, tags and milestones';
+
+  @override
+  String get onboardModuleHabits => 'Habits, daily routine, goals and wellness';
+
+  @override
+  String get onboardModuleFocus => 'Timer, focus sessions and history';
+
+  @override
+  String get onboardModuleNotes =>
+      'Notes, folders, templates and the reading list';
+
+  @override
+  String get onboardModuleFinance =>
+      'Accounts, transactions, budgets, savings and debts';
+
+  @override
+  String get onboardModuleAnalytics => 'Charts of your tasks, time and habits';
+
+  @override
+  String get onboardModuleAutomations =>
+      'Rules that act when something happens';
+
+  @override
+  String get onboardReadyTitle => 'You are ready';
+
+  @override
+  String onboardReadySummary(int shown, int total) {
+    return '$shown of $total modules are shown.';
+  }
+
+  @override
+  String get onboardReadyChangeLater =>
+      'Change this any time in Settings, under Modules and setup.';
+
+  @override
+  String get onboardSampleTitle => 'Sample data';
+
+  @override
+  String get onboardSampleBody =>
+      'Add a small sample project with a few tasks so you can look around. You can remove it with one button.';
+
+  @override
+  String get onboardSampleToggle => 'Add sample data';
+
+  @override
+  String get onboardSampleProject => 'Sample: getting started';
+
+  @override
+  String get onboardSampleTask1 =>
+      'Tick this task off to see how completing works';
+
+  @override
+  String get onboardSampleTask2 => 'Add a task of your own with the New button';
+
+  @override
+  String get onboardSampleTask3 => 'Open a task to see its details';
+
+  @override
+  String get onboardSampleTask4 => 'This one is high priority';
+
+  @override
+  String get onboardSampleTask5 =>
+      'Remove the sample data when you are done looking';
+
+  @override
+  String get onboardFailed =>
+      'Setup did not finish and nothing was changed. Try again.';
+
+  @override
+  String get onboardDemoBanner => 'You are looking at sample data.';
+
+  @override
+  String get onboardDemoRemove => 'Remove sample data';
+
+  @override
+  String get onboardDemoDismiss => 'Dismiss';
+
+  @override
+  String get modulesSectionTitle => 'Modules';
+
+  @override
+  String get modulesRowTitle => 'Modules and setup';
+
+  @override
+  String get modulesRowBody =>
+      'Show or hide parts of the app, remove sample data, run setup again';
+
+  @override
+  String get modulesTitle => 'Modules and setup';
+
+  @override
+  String get modulesIntro =>
+      'Choose which parts of TaskFlow appear in the menu.';
+
+  @override
+  String get modulesDataSafe =>
+      'Hiding a module never deletes its data. Show it again and everything is there.';
+
+  @override
+  String get modulesLoading => 'Loading your choice';
+
+  @override
+  String get modulesErrorTitle => 'Could not load your choice';
+
+  @override
+  String get modulesErrorBody => 'Everything stays shown. Try again.';
+
+  @override
+  String get modulesRetry => 'Try again';
+
+  @override
+  String get modulesSaveFailed =>
+      'That change could not be saved. Nothing was changed.';
+
+  @override
+  String get modulesSampleTitle => 'Sample data';
+
+  @override
+  String modulesSampleBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sample tasks are in your lists.',
+      one: '1 sample task is in your lists.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesSampleRemoveButton => 'Remove sample data';
+
+  @override
+  String get modulesSampleRemoveTitle => 'Remove the sample data?';
+
+  @override
+  String get modulesSampleRemoveBody =>
+      'Only the sample tasks are removed, and the sample project if it is empty. Anything you added stays.';
+
+  @override
+  String get modulesSampleRemoveConfirm => 'Remove';
+
+  @override
+  String modulesSampleRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Removed $count sample tasks.',
+      one: 'Removed 1 sample task.',
+      zero: 'No sample tasks were left to remove.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesSampleRemoveFailed =>
+      'The sample data could not be removed.';
+
+  @override
+  String get modulesSetupTitle => 'Setup';
+
+  @override
+  String get modulesSetupBody =>
+      'Go through the first-run choices again. Nothing is deleted.';
+
+  @override
+  String get modulesSetupButton => 'Run setup again';
 }

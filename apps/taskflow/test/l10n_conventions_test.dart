@@ -105,6 +105,8 @@ const _prefixes = <String>{
   'frcpt', // Receipt vault S-67 (P6-T17)
   'fdash', // Finance dashboard S-58 (P6-T13)
   'export', // Export your data S-90 (P7-T38)
+  'onboard', // First-run setup S-92 (P7-T41)
+  'modules', // Settings > Modules and setup, module enablement (P7-T41)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

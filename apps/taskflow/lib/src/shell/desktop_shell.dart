@@ -6,6 +6,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../features/capture/capture_launcher.dart';
 import '../features/inbox/inbox_providers.dart';
+import '../features/onboarding/onboarding_providers.dart';
 import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
 import 'focus_overlay.dart';
@@ -153,13 +154,17 @@ class _Sidebar extends ConsumerWidget {
     // long as the sidebar is on screen. Null (not yet loaded) shows nothing,
     // never a false zero.
     final inboxCount = ref.watch(inboxCountProvider);
+    // A hidden module has no row. The roving focus still counts every
+    // destination (rows are keyed by branch), and skips the hidden ones.
+    final visible = ref.watch(visibleDestinationsProvider);
+    bool shown(int i) => visible.contains(TfDestination.values[i]);
     // Rows are 32px, 40px when text is enlarged so the label still fits.
     final enlarged = MediaQuery.textScalerOf(context).scale(14) > 20;
     final density = enlarged ? TfDensity.comfortable : TfDensity.compact;
     final tabStop = roving.tabStop(
       count: _count,
       preferred: currentIndex,
-      enabled: (_) => true,
+      enabled: shown,
     );
 
     // No width animation: sidebar navigation is deliberately instant
@@ -205,7 +210,7 @@ class _Sidebar extends ConsumerWidget {
                   onKeyEvent: (node, event) => roving.onKey(
                     event,
                     count: _count,
-                    enabled: (_) => true,
+                    enabled: shown,
                     vertical: true,
                   ),
                   child: SingleChildScrollView(
@@ -216,15 +221,17 @@ class _Sidebar extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (final (i, destination)
-                            in TfDestination.values.indexed) ...[
-                          if (i > 0) const SizedBox(height: TfSpacing.s1),
+                        for (final (n, i) in [
+                          for (var i = 0; i < _count; i++)
+                            if (shown(i)) i,
+                        ].indexed) ...[
+                          if (n > 0) const SizedBox(height: TfSpacing.s1),
                           Align(
                             alignment: Alignment.centerLeft,
                             child: _item(
                               context,
                               i,
-                              destination,
+                              TfDestination.values[i],
                               tabStop,
                               inboxCount,
                             ),
