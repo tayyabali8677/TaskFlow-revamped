@@ -12761,4 +12761,337 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fcomMonthPrevious => 'Previous month';
+
+  @override
+  String get fbudAdd => 'Set a limit';
+
+  @override
+  String get fbudAddNoCategory =>
+      'Every expense category already has a limit this month.';
+
+  @override
+  String fbudBarSpoken(int percent) {
+    return '$percent percent of the limit used';
+  }
+
+  @override
+  String get fbudCancel => 'Cancel';
+
+  @override
+  String get fbudCategoryEmpty => 'No expense categories to choose.';
+
+  @override
+  String get fbudCategoryHint => 'Choose a category';
+
+  @override
+  String get fbudCategoryNeeded => 'Choose a category.';
+
+  @override
+  String get fbudCopy => 'Copy last month\'s limits';
+
+  @override
+  String fbudCopyBody(int count, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count limits from $from will be written into $to.',
+      one: 'One limit from $from will be written into $to.',
+    );
+    return '$_temp0 A category that already has its own limit in $to is left as it is.';
+  }
+
+  @override
+  String get fbudCopyClose => 'Close';
+
+  @override
+  String get fbudCopyConfirm => 'Copy limits';
+
+  @override
+  String fbudCopyLine(String name, String limit) {
+    return '$name: $limit';
+  }
+
+  @override
+  String fbudCopyMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+      one: 'and one more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fbudCopyNothing(String from, String to) {
+    return '$from has no limits of its own to copy, or $to already has its own for each of them. A limit set earlier still applies to $to.';
+  }
+
+  @override
+  String fbudCopyTitle(String to) {
+    return 'Copy limits into $to?';
+  }
+
+  @override
+  String get fbudCurrencyLabel => 'Currency';
+
+  @override
+  String fbudEditorApplies(String month) {
+    return 'This limit applies to $month and to every later month until you set another one.';
+  }
+
+  @override
+  String fbudEditorInheritedNote(DateTime from, String month) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String fromString = fromDateFormat.format(from);
+
+    return '$month uses the limit set for $fromString. Saving writes a limit for $month only; $fromString stays as it was.';
+  }
+
+  @override
+  String get fbudEditorResize => 'Widen panel';
+
+  @override
+  String get fbudEditorTitleEdit => 'Edit limit';
+
+  @override
+  String get fbudEditorTitleNew => 'Set a limit';
+
+  @override
+  String get fbudEmptyBody =>
+      'Pick a category and the most you want to spend in it each month. Below are limits based on what you spent in the last three months.';
+
+  @override
+  String get fbudEmptyBodyNoHistory =>
+      'Pick a category and the most you want to spend in it each month. Once you have a month of spending, limits are suggested here.';
+
+  @override
+  String get fbudEmptyTitle => 'No budgets yet';
+
+  @override
+  String get fbudFieldCategory => 'Category';
+
+  @override
+  String fbudFieldLimit(String currency) {
+    return 'Monthly limit ($currency)';
+  }
+
+  @override
+  String get fbudFieldThreshold => 'Warn me at (percent)';
+
+  @override
+  String fbudGoalAmounts(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String fbudGoalBarSpoken(String name, int percent) {
+    return '$name: $percent percent saved';
+  }
+
+  @override
+  String fbudGoalLine(String name, int percent) {
+    return '$name, $percent percent';
+  }
+
+  @override
+  String get fbudHistoryClose => 'Close';
+
+  @override
+  String get fbudHistoryError => 'The history could not be read.';
+
+  @override
+  String fbudHistoryTitle(String name) {
+    return '$name: last months';
+  }
+
+  @override
+  String fbudInheritedFrom(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return 'Limit carried over from $monthString';
+  }
+
+  @override
+  String get fbudLoadError =>
+      'The budgets could not be read. Nothing is shown rather than a wrong figure.';
+
+  @override
+  String get fbudLoadErrorTitle => 'Budgets could not be loaded';
+
+  @override
+  String get fbudMenuEdit => 'Edit limit';
+
+  @override
+  String fbudMenuGoToOrigin(String origin) {
+    return 'Go to $origin';
+  }
+
+  @override
+  String get fbudMenuHistory => 'History';
+
+  @override
+  String get fbudMenuRemove => 'Remove limit';
+
+  @override
+  String fbudNoneThisMonth(String month) {
+    return 'No limit applies to $month yet. Set one, or copy last month\'s limits.';
+  }
+
+  @override
+  String fbudOverallLine(String state, int percent) {
+    return '$state: $percent percent of the total limit used';
+  }
+
+  @override
+  String fbudPercentAndAlert(int percent, int alert) {
+    return '$percent percent used. Warns at $alert percent.';
+  }
+
+  @override
+  String fbudRemoveInherited(String origin) {
+    return 'This limit comes from $origin. Remove it there.';
+  }
+
+  @override
+  String fbudRowActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String fbudRowSpoken(String name, String state, String amounts) {
+    return '$name. $state. $amounts';
+  }
+
+  @override
+  String get fbudSave => 'Save';
+
+  @override
+  String get fbudSavingsError => 'Savings goals could not be read.';
+
+  @override
+  String get fbudSavingsNone => 'No open savings goals in this currency.';
+
+  @override
+  String get fbudSavingsTitle => 'Savings goals';
+
+  @override
+  String fbudSetLimitFor(String name) {
+    return 'Set a limit for $name';
+  }
+
+  @override
+  String fbudSpentLeft(String spent, String limit, String left) {
+    return 'Spent $spent of $limit. $left left.';
+  }
+
+  @override
+  String fbudSpentOnly(String spent) {
+    return 'Spent $spent. No limit.';
+  }
+
+  @override
+  String fbudSpentOver(String spent, String limit, String over) {
+    return 'Spent $spent of $limit. Over by $over.';
+  }
+
+  @override
+  String get fbudStateAt => 'At the limit';
+
+  @override
+  String get fbudStateNear => 'Near the limit';
+
+  @override
+  String get fbudStateNoLimit => 'No limit set';
+
+  @override
+  String get fbudStateNoSpend => 'No spending yet';
+
+  @override
+  String get fbudStateOver => 'Over budget';
+
+  @override
+  String get fbudStateUnder => 'On track';
+
+  @override
+  String fbudSuggestLine(String name, String limit) {
+    return '$name: $limit a month';
+  }
+
+  @override
+  String get fbudSuggestTitle => 'Suggested from your last three months';
+
+  @override
+  String fbudSuggestUse(String name) {
+    return 'Use for $name';
+  }
+
+  @override
+  String fbudSummarySpoken(
+      String month, String spent, String budgeted, String state) {
+    return '$month: spent $spent of $budgeted. $state.';
+  }
+
+  @override
+  String fbudSummaryTitle(String month) {
+    return 'Budget for $month';
+  }
+
+  @override
+  String get fbudThresholdHelp =>
+      'The budget shows a warning once this share of the limit is spent. 1 to 100.';
+
+  @override
+  String get fbudThresholdInvalid => 'Enter a whole number from 1 to 100.';
+
+  @override
+  String get fbudTitle => 'Budgets';
+
+  @override
+  String fbudToastCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count limits copied.',
+      one: 'One limit copied.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fbudToastRemoved => 'Limit removed.';
+
+  @override
+  String get fbudToastSaved => 'Limit saved.';
+
+  @override
+  String get fbudTotalBudgeted => 'Budgeted';
+
+  @override
+  String get fbudTotalOver => 'Over by';
+
+  @override
+  String get fbudTotalRemaining => 'Remaining';
+
+  @override
+  String get fbudTotalSpent => 'Spent';
+
+  @override
+  String get fbudUnbudgetedHint =>
+      'Spending in categories that have no limit this month.';
+
+  @override
+  String get fbudUnbudgetedTitle => 'Spending without a limit';
+
+  @override
+  String fbudUnbudgetedTotal(String amount) {
+    return 'Spending without a limit: $amount';
+  }
+
+  @override
+  String get fbudUncategorised => 'No category';
+
+  @override
+  String get fbudUnknownCategory => 'Unknown category';
 }

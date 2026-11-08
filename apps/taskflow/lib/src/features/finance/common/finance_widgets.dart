@@ -213,15 +213,17 @@ class MonthBar extends StatelessWidget {
           tooltip: l10n.fcomMonthPrevious,
           onPressed: () => onChanged(month.previous),
         ),
-        ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 120),
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              label,
-              key: const ValueKey('month-label'),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium,
+        Flexible(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s2),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                label,
+                key: const ValueKey('month-label'),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
           ),
         ),

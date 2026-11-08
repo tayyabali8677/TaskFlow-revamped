@@ -76,6 +76,7 @@ const moneyLogicFiles = <String>[
   'dashboard/dashboard_model.dart',
   'savings/savings_model.dart',
   'debts/debts_model.dart',
+  'budgets/budgets_model.dart',
 ];
 
 void main() {

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../router/app_routes.dart';
 import 'accounts/accounts_screen.dart';
+import 'budgets/budgets_screen.dart';
 import 'transactions/transactions_screen.dart';
 import 'transfers/transfers_screen.dart';
 
@@ -22,6 +23,11 @@ List<RouteBase> financeChildren() => <RouteBase>[
         path: financeTransfersSegment,
         name: 'finance-transfers',
         builder: (context, state) => const TransfersScreen(),
+      ),
+      GoRoute(
+        path: financeBudgetsSegment,
+        name: 'finance-budgets',
+        builder: (context, state) => const BudgetsScreen(),
       ),
       GoRoute(
         path: financeAccountsSegment,

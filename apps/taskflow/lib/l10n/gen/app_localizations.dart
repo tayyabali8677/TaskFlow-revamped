@@ -19831,6 +19831,487 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous month'**
   String get fcomMonthPrevious;
+
+  /// No description provided for @fbudAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit'**
+  String get fbudAdd;
+
+  /// No description provided for @fbudAddNoCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Every expense category already has a limit this month.'**
+  String get fbudAddNoCategory;
+
+  /// No description provided for @fbudBarSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent of the limit used'**
+  String fbudBarSpoken(int percent);
+
+  /// No description provided for @fbudCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get fbudCancel;
+
+  /// No description provided for @fbudCategoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense categories to choose.'**
+  String get fbudCategoryEmpty;
+
+  /// No description provided for @fbudCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get fbudCategoryHint;
+
+  /// No description provided for @fbudCategoryNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get fbudCategoryNeeded;
+
+  /// No description provided for @fbudCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy last month\'s limits'**
+  String get fbudCopy;
+
+  /// No description provided for @fbudCopyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One limit from {from} will be written into {to}.} other{{count} limits from {from} will be written into {to}.}} A category that already has its own limit in {to} is left as it is.'**
+  String fbudCopyBody(int count, String from, String to);
+
+  /// No description provided for @fbudCopyClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get fbudCopyClose;
+
+  /// No description provided for @fbudCopyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy limits'**
+  String get fbudCopyConfirm;
+
+  /// No description provided for @fbudCopyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {limit}'**
+  String fbudCopyLine(String name, String limit);
+
+  /// No description provided for @fbudCopyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{and one more} other{and {count} more}}'**
+  String fbudCopyMore(int count);
+
+  /// No description provided for @fbudCopyNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} has no limits of its own to copy, or {to} already has its own for each of them. A limit set earlier still applies to {to}.'**
+  String fbudCopyNothing(String from, String to);
+
+  /// No description provided for @fbudCopyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy limits into {to}?'**
+  String fbudCopyTitle(String to);
+
+  /// No description provided for @fbudCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get fbudCurrencyLabel;
+
+  /// No description provided for @fbudEditorApplies.
+  ///
+  /// In en, this message translates to:
+  /// **'This limit applies to {month} and to every later month until you set another one.'**
+  String fbudEditorApplies(String month);
+
+  /// The first name is the month the limit came from, for example "October 2026"; the second is the month being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} uses the limit set for {from}. Saving writes a limit for {month} only; {from} stays as it was.'**
+  String fbudEditorInheritedNote(DateTime from, String month);
+
+  /// No description provided for @fbudEditorResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen panel'**
+  String get fbudEditorResize;
+
+  /// No description provided for @fbudEditorTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit limit'**
+  String get fbudEditorTitleEdit;
+
+  /// No description provided for @fbudEditorTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit'**
+  String get fbudEditorTitleNew;
+
+  /// No description provided for @fbudEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category and the most you want to spend in it each month. Below are limits based on what you spent in the last three months.'**
+  String get fbudEmptyBody;
+
+  /// No description provided for @fbudEmptyBodyNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category and the most you want to spend in it each month. Once you have a month of spending, limits are suggested here.'**
+  String get fbudEmptyBodyNoHistory;
+
+  /// No description provided for @fbudEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets yet'**
+  String get fbudEmptyTitle;
+
+  /// No description provided for @fbudFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fbudFieldCategory;
+
+  /// No description provided for @fbudFieldLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit ({currency})'**
+  String fbudFieldLimit(String currency);
+
+  /// No description provided for @fbudFieldThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me at (percent)'**
+  String get fbudFieldThreshold;
+
+  /// No description provided for @fbudGoalAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String fbudGoalAmounts(String saved, String target);
+
+  /// No description provided for @fbudGoalBarSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent} percent saved'**
+  String fbudGoalBarSpoken(String name, int percent);
+
+  /// No description provided for @fbudGoalLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {percent} percent'**
+  String fbudGoalLine(String name, int percent);
+
+  /// No description provided for @fbudHistoryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get fbudHistoryClose;
+
+  /// No description provided for @fbudHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'The history could not be read.'**
+  String get fbudHistoryError;
+
+  /// No description provided for @fbudHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: last months'**
+  String fbudHistoryTitle(String name);
+
+  /// Says which earlier month a limit was set in, for example "October 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'Limit carried over from {month}'**
+  String fbudInheritedFrom(DateTime month);
+
+  /// No description provided for @fbudLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The budgets could not be read. Nothing is shown rather than a wrong figure.'**
+  String get fbudLoadError;
+
+  /// No description provided for @fbudLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets could not be loaded'**
+  String get fbudLoadErrorTitle;
+
+  /// No description provided for @fbudMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit limit'**
+  String get fbudMenuEdit;
+
+  /// No description provided for @fbudMenuGoToOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {origin}'**
+  String fbudMenuGoToOrigin(String origin);
+
+  /// No description provided for @fbudMenuHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get fbudMenuHistory;
+
+  /// No description provided for @fbudMenuRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove limit'**
+  String get fbudMenuRemove;
+
+  /// No description provided for @fbudNoneThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit applies to {month} yet. Set one, or copy last month\'s limits.'**
+  String fbudNoneThisMonth(String month);
+
+  /// No description provided for @fbudOverallLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{state}: {percent} percent of the total limit used'**
+  String fbudOverallLine(String state, int percent);
+
+  /// No description provided for @fbudPercentAndAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent used. Warns at {alert} percent.'**
+  String fbudPercentAndAlert(int percent, int alert);
+
+  /// No description provided for @fbudRemoveInherited.
+  ///
+  /// In en, this message translates to:
+  /// **'This limit comes from {origin}. Remove it there.'**
+  String fbudRemoveInherited(String origin);
+
+  /// No description provided for @fbudRowActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String fbudRowActions(String name);
+
+  /// No description provided for @fbudRowSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. {state}. {amounts}'**
+  String fbudRowSpoken(String name, String state, String amounts);
+
+  /// No description provided for @fbudSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get fbudSave;
+
+  /// No description provided for @fbudSavingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals could not be read.'**
+  String get fbudSavingsError;
+
+  /// No description provided for @fbudSavingsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No open savings goals in this currency.'**
+  String get fbudSavingsNone;
+
+  /// No description provided for @fbudSavingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get fbudSavingsTitle;
+
+  /// No description provided for @fbudSetLimitFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit for {name}'**
+  String fbudSetLimitFor(String name);
+
+  /// No description provided for @fbudSpentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent} of {limit}. {left} left.'**
+  String fbudSpentLeft(String spent, String limit, String left);
+
+  /// No description provided for @fbudSpentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent}. No limit.'**
+  String fbudSpentOnly(String spent);
+
+  /// No description provided for @fbudSpentOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent} of {limit}. Over by {over}.'**
+  String fbudSpentOver(String spent, String limit, String over);
+
+  /// No description provided for @fbudStateAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At the limit'**
+  String get fbudStateAt;
+
+  /// No description provided for @fbudStateNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the limit'**
+  String get fbudStateNear;
+
+  /// No description provided for @fbudStateNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit set'**
+  String get fbudStateNoLimit;
+
+  /// No description provided for @fbudStateNoSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending yet'**
+  String get fbudStateNoSpend;
+
+  /// No description provided for @fbudStateOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get fbudStateOver;
+
+  /// No description provided for @fbudStateUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get fbudStateUnder;
+
+  /// No description provided for @fbudSuggestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {limit} a month'**
+  String fbudSuggestLine(String name, String limit);
+
+  /// No description provided for @fbudSuggestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested from your last three months'**
+  String get fbudSuggestTitle;
+
+  /// No description provided for @fbudSuggestUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for {name}'**
+  String fbudSuggestUse(String name);
+
+  /// No description provided for @fbudSummarySpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: spent {spent} of {budgeted}. {state}.'**
+  String fbudSummarySpoken(
+      String month, String spent, String budgeted, String state);
+
+  /// No description provided for @fbudSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget for {month}'**
+  String fbudSummaryTitle(String month);
+
+  /// No description provided for @fbudThresholdHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The budget shows a warning once this share of the limit is spent. 1 to 100.'**
+  String get fbudThresholdHelp;
+
+  /// No description provided for @fbudThresholdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 100.'**
+  String get fbudThresholdInvalid;
+
+  /// No description provided for @fbudTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get fbudTitle;
+
+  /// No description provided for @fbudToastCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One limit copied.} other{{count} limits copied.}}'**
+  String fbudToastCopied(int count);
+
+  /// No description provided for @fbudToastRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit removed.'**
+  String get fbudToastRemoved;
+
+  /// No description provided for @fbudToastSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit saved.'**
+  String get fbudToastSaved;
+
+  /// No description provided for @fbudTotalBudgeted.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgeted'**
+  String get fbudTotalBudgeted;
+
+  /// No description provided for @fbudTotalOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by'**
+  String get fbudTotalOver;
+
+  /// No description provided for @fbudTotalRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get fbudTotalRemaining;
+
+  /// No description provided for @fbudTotalSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get fbudTotalSpent;
+
+  /// No description provided for @fbudUnbudgetedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending in categories that have no limit this month.'**
+  String get fbudUnbudgetedHint;
+
+  /// No description provided for @fbudUnbudgetedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending without a limit'**
+  String get fbudUnbudgetedTitle;
+
+  /// No description provided for @fbudUnbudgetedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending without a limit: {amount}'**
+  String fbudUnbudgetedTotal(String amount);
+
+  /// No description provided for @fbudUncategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get fbudUncategorised;
+
+  /// No description provided for @fbudUnknownCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown category'**
+  String get fbudUnknownCategory;
 }
 
 class _AppLocalizationsDelegate

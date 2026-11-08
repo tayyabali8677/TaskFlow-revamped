@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/di/finance_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/finance/accounts/accounts_screen.dart';
+import 'package:taskflow/src/features/finance/budgets/budgets_screen.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
 import 'package:taskflow/src/features/finance/transactions/transactions_screen.dart';
 import 'package:taskflow/src/features/finance/transfers/transfers_screen.dart';
@@ -66,6 +67,7 @@ void main() {
         '/finance/accounts': AccountsScreen,
         '/finance/transactions': TransactionsScreen,
         '/finance/transfers': TransfersScreen,
+        '/finance/budgets': BudgetsScreen,
       }.entries) {
         testWidgets('${entry.key} opens its screen inside the shell',
             (tester) async {

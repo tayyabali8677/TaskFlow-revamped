@@ -15,6 +15,7 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../../di/finance_providers.dart';
 import '../../di/providers.dart' show syncContextProvider, todayProvider;
+import 'currency_context.dart';
 import 'dashboard/dashboard_model.dart';
 import 'debts/debts_model.dart';
 import 'finance_providers.dart';
@@ -54,6 +55,18 @@ Currency effectiveCurrency(Currency selected, Iterable<AccountRow> accounts) {
   if (held.isEmpty || held.contains(selected)) return selected;
   return held.first;
 }
+
+/// The currency the finance planning screens show right now: the selected one
+/// when the person has an account in it, else the first they have.
+final financeCurrencyProvider = Provider.autoDispose<Currency>((ref) {
+  final accounts = ref.watch(financeAccountsProvider).value ?? const [];
+  return effectiveCurrency(ref.watch(selectedCurrencyProvider), accounts);
+});
+
+/// The month the finance screens look at.
+final financeMonthProvider = Provider.autoDispose<LocalMonth>(
+  (ref) => LocalMonth.of(ref.watch(selectedMonthProvider)),
+);
 
 /// Every live budget row (all months), as the domain resolver reads them.
 final budgetRowsProvider =

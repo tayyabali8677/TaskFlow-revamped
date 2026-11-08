@@ -36,6 +36,7 @@
 /// | `/finance/transactions?account` | [FinanceTransactionsRoute] | Finance |
 /// | `/finance/accounts` | [FinanceAccountsRoute] | Finance    |
 /// | `/finance/transfers` | [FinanceTransfersRoute] | Finance   |
+/// | `/finance/budgets` | [FinanceBudgetsRoute] | Finance     |
 /// | `/search?q=`        | [SearchRoute]        | none (full screen) |
 ///
 /// Areas and tags organise projects and tasks but are not among the twelve
@@ -79,6 +80,7 @@ const String financePath = '/finance';
 const String financeTransactionsSegment = 'transactions';
 const String financeAccountsSegment = 'accounts';
 const String financeTransfersSegment = 'transfers';
+const String financeBudgetsSegment = 'budgets';
 
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
 const String moodSegment = 'mood';
@@ -560,6 +562,14 @@ final class FinanceTransfersRoute extends AppRoute {
 
   @override
   String get location => '$financePath/$financeTransfersSegment';
+}
+
+/// Budgets (S-63).
+final class FinanceBudgetsRoute extends AppRoute {
+  const FinanceBudgetsRoute();
+
+  @override
+  String get location => '$financePath/$financeBudgetsSegment';
 }
 
 /// The reading list (S-57).
