@@ -12,6 +12,7 @@ export 'src/automation/automation_model.dart';
 export 'src/automation/rule_analysis.dart';
 export 'src/analytics/analytics_core.dart';
 export 'src/analytics/task_analytics.dart';
+export 'src/canvas/fractional_index.dart';
 export 'src/enums/project_status.dart';
 export 'src/enums/priority.dart';
 export 'src/enums/task_status.dart';

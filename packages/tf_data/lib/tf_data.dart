@@ -38,6 +38,19 @@ export 'src/repository/assignee_repository.dart';
 export 'src/repository/vote_repository.dart';
 export 'src/repository/relation_repository.dart';
 export 'src/repository/sprint_repository.dart';
+export 'src/repository/whiteboard_repository.dart';
+export 'src/repository/p7_ids.dart';
+export 'src/tables/tables_p7.dart'
+    show
+        assignmentTypes,
+        customFieldTypes,
+        taskRelationKinds,
+        whiteboardElementKinds;
+export 'src/repository/custom_field_repository.dart';
+export 'src/repository/assignee_repository.dart';
+export 'src/repository/vote_repository.dart';
+export 'src/repository/relation_repository.dart';
+export 'src/repository/sprint_repository.dart';
 export 'src/repository/p7_ids.dart';
 export 'src/tables/tables_p7.dart'
     show
