@@ -74,6 +74,12 @@ export 'src/repository/reminder_repository.dart';
 export 'src/util/coalesce.dart';
 export 'src/repository/task_save_coordinator.dart';
 
+// Files and receipts (P6-T06).
+export 'src/files/file_repository.dart';
+export 'src/files/file_store.dart';
+export 'src/files/file_store_io.dart';
+export 'src/files/receipt_repository.dart';
+
 // Finance (schema v8, P6).
 export 'src/repository/finance/account_repository.dart';
 export 'src/repository/finance/budget_repository.dart';
