@@ -13569,4 +13569,550 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fsavWithdrawNothing => 'Nothing is saved yet to take out.';
+
+  @override
+  String get fdebtAccountEmpty =>
+      'No account holds this currency yet. Add one under Accounts.';
+
+  @override
+  String get fdebtAccountHelpIn =>
+      'Choose the account the money comes into. Without an account only the debt changes.';
+
+  @override
+  String get fdebtAccountHelpOut =>
+      'Choose the account the money goes out of. Without an account only the debt changes.';
+
+  @override
+  String fdebtAccountOption(String name, String balance) {
+    return '$name, $balance';
+  }
+
+  @override
+  String fdebtAccountOptionUnavailable(String name) {
+    return '$name, balance unavailable';
+  }
+
+  @override
+  String get fdebtAdd => 'New debt';
+
+  @override
+  String get fdebtAuditEmpty => 'Nothing has been corrected or voided.';
+
+  @override
+  String get fdebtAuditHide => 'Hide corrected and voided payments';
+
+  @override
+  String fdebtAuditLine(String date, String amount) {
+    return '$date, $amount';
+  }
+
+  @override
+  String fdebtAuditReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get fdebtAuditReplaced => 'Replaced by a correction';
+
+  @override
+  String fdebtAuditShow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count corrected or voided payments',
+      one: 'Show 1 corrected or voided payment',
+      zero: 'Show corrected and voided payments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fdebtAuditVoided => 'Deleted (voided)';
+
+  @override
+  String get fdebtBackToDebts => 'All debts';
+
+  @override
+  String fdebtBarSpoken(int percent) {
+    return '$percent percent paid';
+  }
+
+  @override
+  String fdebtBelowZero(String account, String balance) {
+    return '$account will be below zero: $balance. You can still save.';
+  }
+
+  @override
+  String get fdebtBorrowedChoice => 'I borrowed';
+
+  @override
+  String get fdebtCancel => 'Cancel';
+
+  @override
+  String fdebtCardActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String fdebtCardSpoken(String name, String original, String left) {
+    return '$name: $original, $left left';
+  }
+
+  @override
+  String get fdebtColAccount => 'Account';
+
+  @override
+  String get fdebtColAmount => 'Amount';
+
+  @override
+  String get fdebtColDate => 'Date';
+
+  @override
+  String get fdebtColLeft => 'Left after';
+
+  @override
+  String get fdebtColNote => 'Note';
+
+  @override
+  String get fdebtCorrectionNote =>
+      'Changing the amount, the account or the date saves a correction. The original is kept in history.';
+
+  @override
+  String get fdebtCurrencyLabel => 'Currency';
+
+  @override
+  String get fdebtCurrencyLocked =>
+      'The currency cannot change once the debt exists.';
+
+  @override
+  String fdebtDateLine(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get fdebtDeleteBlocked =>
+      'A debt with payments cannot be deleted. Mark it settled instead.';
+
+  @override
+  String get fdebtDeleteBody =>
+      'A debt with no payments is removed. One that has payments cannot be deleted; mark it settled instead.';
+
+  @override
+  String get fdebtDeleteConfirm => 'Delete debt';
+
+  @override
+  String fdebtDeleteTitle(String person) {
+    return 'Delete the debt with $person?';
+  }
+
+  @override
+  String get fdebtDirectionBorrowed => 'Money you borrowed';
+
+  @override
+  String get fdebtDirectionLent => 'Money you lent';
+
+  @override
+  String get fdebtDirectionLocked =>
+      'The direction cannot change once the debt exists.';
+
+  @override
+  String get fdebtEmptyBorrowed =>
+      'Nothing borrowed. Add a debt when you borrow money.';
+
+  @override
+  String get fdebtEmptyHint =>
+      'No debts yet. Add one when you lend or borrow money; payments then bring what is left down.';
+
+  @override
+  String get fdebtEmptyLent =>
+      'Nothing lent out. Add a debt when you lend money.';
+
+  @override
+  String get fdebtFieldAccountIn => 'Paid into account';
+
+  @override
+  String get fdebtFieldAccountOut => 'Paid from account';
+
+  @override
+  String fdebtFieldAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get fdebtFieldDate => 'Date';
+
+  @override
+  String get fdebtFieldDescription => 'What it was for';
+
+  @override
+  String get fdebtFieldDirection => 'Direction';
+
+  @override
+  String get fdebtFieldNote => 'Note';
+
+  @override
+  String get fdebtFieldPersonBorrowed => 'Borrowed from';
+
+  @override
+  String get fdebtFieldPersonLent => 'Lent to';
+
+  @override
+  String fdebtFieldRepayAmount(String currency) {
+    return 'Payment ($currency)';
+  }
+
+  @override
+  String get fdebtFigureLeft => 'Left';
+
+  @override
+  String get fdebtFigureOriginal => 'Original';
+
+  @override
+  String get fdebtFigurePaid => 'Paid';
+
+  @override
+  String get fdebtFilterAll => 'All';
+
+  @override
+  String get fdebtFilterLabel => 'Show debts';
+
+  @override
+  String get fdebtFilterOpen => 'Open';
+
+  @override
+  String get fdebtFilterSettled => 'Settled';
+
+  @override
+  String get fdebtFormResize => 'Widen panel';
+
+  @override
+  String get fdebtFormTitleEdit => 'Edit debt';
+
+  @override
+  String get fdebtFormTitleNew => 'New debt';
+
+  @override
+  String get fdebtGoneBody => 'It may have been deleted on another device.';
+
+  @override
+  String get fdebtGoneTitle => 'This debt no longer exists';
+
+  @override
+  String get fdebtGroupBorrowed => 'Money you borrowed';
+
+  @override
+  String get fdebtGroupLent => 'Money you lent';
+
+  @override
+  String get fdebtLeft => 'left';
+
+  @override
+  String fdebtLeftAfter(String amount) {
+    return '$amount left after this';
+  }
+
+  @override
+  String get fdebtLentChoice => 'I lent';
+
+  @override
+  String get fdebtLoadError =>
+      'The debts could not be read. Nothing is shown rather than a wrong figure.';
+
+  @override
+  String get fdebtLoadErrorTitle => 'Debts could not be loaded';
+
+  @override
+  String get fdebtMarkEdited => 'Edited';
+
+  @override
+  String get fdebtMarkReversal => 'Reversal';
+
+  @override
+  String get fdebtMarkReversed => 'Reversed';
+
+  @override
+  String get fdebtMenuDelete => 'Delete debt';
+
+  @override
+  String get fdebtMenuDeletePayment => 'Delete';
+
+  @override
+  String get fdebtMenuEdit => 'Edit';
+
+  @override
+  String get fdebtMenuEditPayment => 'Edit';
+
+  @override
+  String get fdebtMenuReminder => 'Copy reminder note';
+
+  @override
+  String get fdebtMenuReopen => 'Reopen';
+
+  @override
+  String get fdebtMenuReverse => 'Reverse (bounced)';
+
+  @override
+  String get fdebtMenuSettle => 'Mark settled';
+
+  @override
+  String get fdebtNoAccount => 'No account';
+
+  @override
+  String get fdebtNoAccountRecord => 'No account was changed';
+
+  @override
+  String get fdebtNoMoney =>
+      'Adding a debt does not move any account. Only a payment can.';
+
+  @override
+  String get fdebtNoPerson => 'No name';
+
+  @override
+  String get fdebtNoneShownBorrowed => 'No borrowed debts match this view.';
+
+  @override
+  String get fdebtNoneShownLent => 'No lent debts match this view.';
+
+  @override
+  String fdebtOfOriginal(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String get fdebtOpen => 'Open';
+
+  @override
+  String get fdebtOptional => 'Optional';
+
+  @override
+  String get fdebtOriginalBelowPaid =>
+      'The amount cannot be lower than what has already been paid.';
+
+  @override
+  String fdebtOverpaidNote(String amount) {
+    return 'Overpaid by $amount.';
+  }
+
+  @override
+  String get fdebtOverpayAllow => 'Record it anyway as an overpayment';
+
+  @override
+  String fdebtOverpayBlocked(String extra, String left) {
+    return 'This is $extra more than the $left that is left. Lower the amount, or record it as an overpayment.';
+  }
+
+  @override
+  String fdebtPaidLine(int percent, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+      zero: 'no payments',
+    );
+    return '$percent percent paid, $_temp0';
+  }
+
+  @override
+  String fdebtPaymentSpoken(String date, String amount, String left) {
+    return '$date: $amount, $left left after';
+  }
+
+  @override
+  String fdebtPreviewAccount(String account, String change, String after) {
+    return '$account: $change, balance after $after';
+  }
+
+  @override
+  String get fdebtPreviewEmpty => 'Enter an amount to see what changes.';
+
+  @override
+  String get fdebtPreviewNoAccount =>
+      'No account is named, so no account changes.';
+
+  @override
+  String fdebtPreviewRemaining(String person, String before, String after) {
+    return '$person: $before left now, $after left after this payment';
+  }
+
+  @override
+  String get fdebtPreviewTitle => 'What this changes';
+
+  @override
+  String get fdebtPreviewUnavailable =>
+      'The balances could not be read, so the effect of this payment is not shown.';
+
+  @override
+  String fdebtRecordActions(String record) {
+    return 'Actions for $record';
+  }
+
+  @override
+  String get fdebtRecordHasReversal =>
+      'This payment has a reversal. Void the reversal first.';
+
+  @override
+  String get fdebtRecordPayment => 'Record payment';
+
+  @override
+  String get fdebtReminderHint =>
+      'A reminder is a note kept on this device. Nothing is sent to anyone.';
+
+  @override
+  String fdebtReminderText(String person, String amount, String date) {
+    return 'Reminder for $person: $amount is still owed from $date.';
+  }
+
+  @override
+  String get fdebtRepayTitleEdit => 'Edit payment';
+
+  @override
+  String get fdebtRepayTitleNew => 'Record payment';
+
+  @override
+  String get fdebtRepaymentsEmpty => 'No payments yet.';
+
+  @override
+  String get fdebtRepaymentsError => 'The payments could not be read.';
+
+  @override
+  String get fdebtRepaymentsTitle => 'Payments';
+
+  @override
+  String get fdebtRestore => 'Restore';
+
+  @override
+  String get fdebtReverseAlready => 'This payment was already reversed.';
+
+  @override
+  String fdebtReverseBody(String amount) {
+    return '$amount was paid and did not arrive (the payment bounced). A linked opposite record is added; both stay in history and the debt grows back.';
+  }
+
+  @override
+  String get fdebtReverseConfirm => 'Reverse';
+
+  @override
+  String get fdebtReverseOfReversal =>
+      'A reversal cannot be reversed. Record a new payment instead.';
+
+  @override
+  String get fdebtReverseTitle => 'Reverse this payment?';
+
+  @override
+  String get fdebtSave => 'Save';
+
+  @override
+  String fdebtSettleBody(String left) {
+    return '$left is still owed. Marking it settled stops counting it as owed. The payments stay in history.';
+  }
+
+  @override
+  String get fdebtSettleConfirm => 'Mark settled';
+
+  @override
+  String get fdebtSettleTitle => 'Mark this debt settled?';
+
+  @override
+  String get fdebtSettled => 'Settled';
+
+  @override
+  String fdebtSettledForgiven(String left) {
+    return 'Marked settled with $left left';
+  }
+
+  @override
+  String get fdebtSortLabel => 'Sort by';
+
+  @override
+  String get fdebtSortLargest => 'Most left';
+
+  @override
+  String get fdebtSortNewest => 'Newest';
+
+  @override
+  String get fdebtSortOldest => 'Oldest';
+
+  @override
+  String get fdebtTitle => 'Debts';
+
+  @override
+  String fdebtToastBelowZero(String account, String balance) {
+    return '$account is now below zero: $balance.';
+  }
+
+  @override
+  String get fdebtToastCorrected =>
+      'Saved as a correction. The original is kept in history.';
+
+  @override
+  String get fdebtToastCreated => 'Debt added.';
+
+  @override
+  String get fdebtToastDeleted => 'Debt deleted.';
+
+  @override
+  String get fdebtToastNoteSaved => 'Note saved.';
+
+  @override
+  String fdebtToastPaid(String amount, String account, String change) {
+    return 'Payment of $amount saved. $account $change.';
+  }
+
+  @override
+  String fdebtToastPaidNoAccount(String amount) {
+    return 'Payment of $amount saved. No account was changed.';
+  }
+
+  @override
+  String get fdebtToastReminderCopied => 'Reminder note copied.';
+
+  @override
+  String get fdebtToastReopened => 'Debt reopened.';
+
+  @override
+  String get fdebtToastRestored => 'Payment restored.';
+
+  @override
+  String get fdebtToastReversed => 'Reversal recorded.';
+
+  @override
+  String get fdebtToastSaved => 'Debt saved.';
+
+  @override
+  String get fdebtToastSettled => 'Marked settled.';
+
+  @override
+  String get fdebtToastVoided => 'Payment deleted. It is kept in history.';
+
+  @override
+  String get fdebtTotalNet => 'Net position';
+
+  @override
+  String get fdebtTotalOwedToYou => 'Owed to you';
+
+  @override
+  String get fdebtTotalYouOwe => 'You owe';
+
+  @override
+  String fdebtTotalsSpoken(String owed, String owe, String net) {
+    return 'Owed to you $owed. You owe $owe. Net $net.';
+  }
+
+  @override
+  String get fdebtUndoVoidReason => 'Undone';
+
+  @override
+  String fdebtVoidBody(String amount) {
+    return '$amount.\n\nDeleting voids the payment: it stops counting, what is left is worked out again from the other payments, and it stays in history where you can restore it.';
+  }
+
+  @override
+  String get fdebtVoidConfirm => 'Delete';
+
+  @override
+  String get fdebtVoidReason => 'Reason';
+
+  @override
+  String get fdebtVoidTitle => 'Delete this payment?';
 }

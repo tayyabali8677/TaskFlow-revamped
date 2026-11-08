@@ -88,3 +88,123 @@ List<DebtItem> arrangeDebts(
   });
   return out;
 }
+
+/// The position of [debt] as if the repayment [excludeId] did not exist (the
+/// figure a correction of that repayment starts from). Without an id it is the
+/// current position.
+DebtPosition positionWithout(DebtRow debt, Ledger ledger,
+        {String? excludeId}) =>
+    DebtPosition.of(
+      domainDebt(debt),
+      [
+        for (final r in ledger.allRepayments)
+          if (r.id != excludeId) r,
+      ],
+    );
+
+/// The change a repayment makes to the account it names: money comes in when
+/// the debt was lent to someone, and goes out when it was borrowed.
+Money repaymentAccountChange(DebtDirection direction, Money amount) =>
+    direction == DebtDirection.lent ? amount : -amount;
+
+/// What a repayment would do, shown before it is saved.
+final class RepaymentPreview {
+  const RepaymentPreview({
+    required this.amount,
+    required this.remainingBefore,
+    required this.remainingAfter,
+    required this.overpaidBy,
+    this.accountChange,
+    this.accountAfter,
+  });
+
+  final Money amount;
+  final Money remainingBefore;
+
+  /// Never negative: an overpayment leaves nothing to pay.
+  final Money remainingAfter;
+
+  /// How much of [amount] is more than what was left (zero when it fits).
+  final Money overpaidBy;
+
+  /// Null when no account is named.
+  final Money? accountChange;
+  final Money? accountAfter;
+
+  bool get isOverpayment => overpaidBy.isPositive;
+  bool get belowZero => accountAfter?.isNegative ?? false;
+}
+
+/// The preview of paying [amount] against [position] (without the repayment
+/// being corrected, if any). [accountBalanceBefore] null means no account.
+RepaymentPreview previewRepayment({
+  required DebtPosition position,
+  required Money amount,
+  Money? accountBalanceBefore,
+}) {
+  final check = position.check(amount);
+  final change = accountBalanceBefore == null
+      ? null
+      : repaymentAccountChange(position.debt.direction, amount);
+  return RepaymentPreview(
+    amount: amount,
+    remainingBefore: position.remaining,
+    remainingAfter:
+        check.fits ? position.remaining - amount : Money.zero(amount.currency),
+    overpaidBy: check.overpaidBy,
+    accountChange: change,
+    accountAfter: change == null ? null : accountBalanceBefore! + change,
+  );
+}
+
+/// One live repayment of a debt with what the screen shows next to it.
+final class RepaymentLine {
+  const RepaymentLine({
+    required this.row,
+    required this.remainingAfter,
+    required this.accountName,
+    required this.isReversal,
+    required this.isReversed,
+    required this.isCorrection,
+  });
+
+  final DebtRepaymentRow row;
+
+  /// What was still owed after this repayment, counting the ones dated before
+  /// it (derived; never stored).
+  final Money remainingAfter;
+  final String? accountName;
+  final bool isReversal;
+  final bool isReversed;
+  final bool isCorrection;
+
+  Money get amount => Money(row.amountMinor, row.currency);
+}
+
+/// The live repayments of [position]'s debt, newest first, each with the
+/// remaining amount after it.
+List<RepaymentLine> buildRepaymentLines({
+  required DebtPosition position,
+  required List<DebtRepaymentRow> rows,
+  required Map<String, String> accountNames,
+}) {
+  final after = {
+    for (final step in position.timeline)
+      step.repayment.id: step.remainingAfter,
+  };
+  final reversed = {
+    for (final r in rows)
+      if (r.reversesId != null) r.reversesId!,
+  };
+  return [
+    for (final r in rows)
+      RepaymentLine(
+        row: r,
+        remainingAfter: after[r.id] ?? position.remaining,
+        accountName: r.accountId == null ? null : accountNames[r.accountId],
+        isReversal: r.reversesId != null,
+        isReversed: reversed.contains(r.id),
+        isCorrection: r.supersedesId != null,
+      ),
+  ];
+}

@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../router/app_routes.dart';
 import 'accounts/accounts_screen.dart';
 import 'budgets/budgets_screen.dart';
+import 'debts/debt_detail_screen.dart';
+import 'debts/debts_screen.dart';
 import 'savings/savings_screen.dart';
 import 'transactions/transactions_screen.dart';
 import 'transfers/transfers_screen.dart';
@@ -34,6 +36,20 @@ List<RouteBase> financeChildren() => <RouteBase>[
         path: financeSavingsSegment,
         name: 'finance-goals',
         builder: (context, state) => const SavingsScreen(),
+      ),
+      GoRoute(
+        path: financeDebtsSegment,
+        name: 'finance-debts',
+        builder: (context, state) => const DebtsScreen(),
+        routes: [
+          GoRoute(
+            path: ':$idParam',
+            name: 'finance-debt',
+            builder: (context, state) => DebtDetailScreen(
+              debtId: FinanceDebtRoute.fromState(state).id,
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: financeAccountsSegment,

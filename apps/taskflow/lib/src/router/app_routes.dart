@@ -38,6 +38,8 @@
 /// | `/finance/transfers` | [FinanceTransfersRoute] | Finance   |
 /// | `/finance/budgets` | [FinanceBudgetsRoute] | Finance     |
 /// | `/finance/goals` | [FinanceSavingsRoute] | Finance       |
+/// | `/finance/debts` | [FinanceDebtsRoute] | Finance         |
+/// | `/finance/debts/:id` | [FinanceDebtRoute] | Finance       |
 /// | `/search?q=`        | [SearchRoute]        | none (full screen) |
 ///
 /// Areas and tags organise projects and tasks but are not among the twelve
@@ -83,6 +85,7 @@ const String financeAccountsSegment = 'accounts';
 const String financeTransfersSegment = 'transfers';
 const String financeBudgetsSegment = 'budgets';
 const String financeSavingsSegment = 'goals';
+const String financeDebtsSegment = 'debts';
 
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
 const String moodSegment = 'mood';
@@ -580,6 +583,27 @@ final class FinanceSavingsRoute extends AppRoute {
 
   @override
   String get location => '$financePath/$financeSavingsSegment';
+}
+
+/// Debts and loans (S-65).
+final class FinanceDebtsRoute extends AppRoute {
+  const FinanceDebtsRoute();
+
+  @override
+  String get location => '$financePath/$financeDebtsSegment';
+}
+
+/// One debt with its repayments (S-66).
+final class FinanceDebtRoute extends AppRoute {
+  const FinanceDebtRoute(this.id);
+
+  factory FinanceDebtRoute.fromState(GoRouterState state) =>
+      FinanceDebtRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId('$financePath/$financeDebtsSegment', id);
 }
 
 /// The reading list (S-57).

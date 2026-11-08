@@ -32,6 +32,16 @@ Future<void> tapAndPump(
   AppHarness h,
   Finder finder,
 ) async {
+  // A lazy list has not built it yet: scroll the first vertical list down.
+  final list = find
+      .byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      )
+      .first;
+  for (var i = 0; i < 30 && finder.evaluate().isEmpty; i++) {
+    await tester.drag(list, const Offset(0, -250));
+    await tester.pump();
+  }
   await tester.ensureVisible(finder.first);
   await tester.pumpAndSettle();
   await tester.tap(finder.first);

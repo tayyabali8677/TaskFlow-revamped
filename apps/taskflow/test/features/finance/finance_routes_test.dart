@@ -10,6 +10,8 @@ import 'package:taskflow/src/di/finance_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/finance/accounts/accounts_screen.dart';
 import 'package:taskflow/src/features/finance/budgets/budgets_screen.dart';
+import 'package:taskflow/src/features/finance/debts/debt_detail_screen.dart';
+import 'package:taskflow/src/features/finance/debts/debts_screen.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
 import 'package:taskflow/src/features/finance/savings/savings_screen.dart';
 import 'package:taskflow/src/features/finance/transactions/transactions_screen.dart';
@@ -70,6 +72,8 @@ void main() {
         '/finance/transfers': TransfersScreen,
         '/finance/budgets': BudgetsScreen,
         '/finance/goals': SavingsScreen,
+        '/finance/debts': DebtsScreen,
+        '/finance/debts/some-id': DebtDetailScreen,
       }.entries) {
         testWidgets('${entry.key} opens its screen inside the shell',
             (tester) async {
@@ -130,5 +134,7 @@ void main() {
   testWidgets('the typed routes read their location back', (tester) async {
     expect(const FinanceTransfersRoute().location, '/finance/transfers');
     expect(const FinanceAccountsRoute().location, '/finance/accounts');
+    expect(const FinanceDebtsRoute().location, '/finance/debts');
+    expect(const FinanceDebtRoute('a b').location, '/finance/debts/a%20b');
   });
 }

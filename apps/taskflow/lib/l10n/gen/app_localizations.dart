@@ -21057,6 +21057,906 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is saved yet to take out.'**
   String get fsavWithdrawNothing;
+
+  /// No description provided for @fdebtAccountEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No account holds this currency yet. Add one under Accounts.'**
+  String get fdebtAccountEmpty;
+
+  /// No description provided for @fdebtAccountHelpIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account the money comes into. Without an account only the debt changes.'**
+  String get fdebtAccountHelpIn;
+
+  /// No description provided for @fdebtAccountHelpOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account the money goes out of. Without an account only the debt changes.'**
+  String get fdebtAccountHelpOut;
+
+  /// No description provided for @fdebtAccountOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {balance}'**
+  String fdebtAccountOption(String name, String balance);
+
+  /// No description provided for @fdebtAccountOptionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, balance unavailable'**
+  String fdebtAccountOptionUnavailable(String name);
+
+  /// No description provided for @fdebtAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New debt'**
+  String get fdebtAdd;
+
+  /// No description provided for @fdebtAuditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been corrected or voided.'**
+  String get fdebtAuditEmpty;
+
+  /// No description provided for @fdebtAuditHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide corrected and voided payments'**
+  String get fdebtAuditHide;
+
+  /// No description provided for @fdebtAuditLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {amount}'**
+  String fdebtAuditLine(String date, String amount);
+
+  /// No description provided for @fdebtAuditReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String fdebtAuditReason(String reason);
+
+  /// No description provided for @fdebtAuditReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a correction'**
+  String get fdebtAuditReplaced;
+
+  /// No description provided for @fdebtAuditShow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Show corrected and voided payments} one{Show 1 corrected or voided payment} other{Show {count} corrected or voided payments}}'**
+  String fdebtAuditShow(int count);
+
+  /// No description provided for @fdebtAuditVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted (voided)'**
+  String get fdebtAuditVoided;
+
+  /// No description provided for @fdebtBackToDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'All debts'**
+  String get fdebtBackToDebts;
+
+  /// No description provided for @fdebtBarSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent paid'**
+  String fdebtBarSpoken(int percent);
+
+  /// No description provided for @fdebtBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} will be below zero: {balance}. You can still save.'**
+  String fdebtBelowZero(String account, String balance);
+
+  /// No description provided for @fdebtBorrowedChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'I borrowed'**
+  String get fdebtBorrowedChoice;
+
+  /// No description provided for @fdebtCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get fdebtCancel;
+
+  /// No description provided for @fdebtCardActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String fdebtCardActions(String name);
+
+  /// No description provided for @fdebtCardSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {original}, {left} left'**
+  String fdebtCardSpoken(String name, String original, String left);
+
+  /// No description provided for @fdebtColAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get fdebtColAccount;
+
+  /// No description provided for @fdebtColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get fdebtColAmount;
+
+  /// No description provided for @fdebtColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fdebtColDate;
+
+  /// No description provided for @fdebtColLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left after'**
+  String get fdebtColLeft;
+
+  /// No description provided for @fdebtColNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get fdebtColNote;
+
+  /// No description provided for @fdebtCorrectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the amount, the account or the date saves a correction. The original is kept in history.'**
+  String get fdebtCorrectionNote;
+
+  /// No description provided for @fdebtCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get fdebtCurrencyLabel;
+
+  /// No description provided for @fdebtCurrencyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency cannot change once the debt exists.'**
+  String get fdebtCurrencyLocked;
+
+  /// No description provided for @fdebtDateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String fdebtDateLine(String date);
+
+  /// No description provided for @fdebtDeleteBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'A debt with payments cannot be deleted. Mark it settled instead.'**
+  String get fdebtDeleteBlocked;
+
+  /// No description provided for @fdebtDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A debt with no payments is removed. One that has payments cannot be deleted; mark it settled instead.'**
+  String get fdebtDeleteBody;
+
+  /// No description provided for @fdebtDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete debt'**
+  String get fdebtDeleteConfirm;
+
+  /// No description provided for @fdebtDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the debt with {person}?'**
+  String fdebtDeleteTitle(String person);
+
+  /// No description provided for @fdebtDirectionBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you borrowed'**
+  String get fdebtDirectionBorrowed;
+
+  /// No description provided for @fdebtDirectionLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you lent'**
+  String get fdebtDirectionLent;
+
+  /// No description provided for @fdebtDirectionLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The direction cannot change once the debt exists.'**
+  String get fdebtDirectionLocked;
+
+  /// No description provided for @fdebtEmptyBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing borrowed. Add a debt when you borrow money.'**
+  String get fdebtEmptyBorrowed;
+
+  /// No description provided for @fdebtEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No debts yet. Add one when you lend or borrow money; payments then bring what is left down.'**
+  String get fdebtEmptyHint;
+
+  /// No description provided for @fdebtEmptyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing lent out. Add a debt when you lend money.'**
+  String get fdebtEmptyLent;
+
+  /// No description provided for @fdebtFieldAccountIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid into account'**
+  String get fdebtFieldAccountIn;
+
+  /// No description provided for @fdebtFieldAccountOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from account'**
+  String get fdebtFieldAccountOut;
+
+  /// No description provided for @fdebtFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({currency})'**
+  String fdebtFieldAmount(String currency);
+
+  /// No description provided for @fdebtFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fdebtFieldDate;
+
+  /// No description provided for @fdebtFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What it was for'**
+  String get fdebtFieldDescription;
+
+  /// No description provided for @fdebtFieldDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get fdebtFieldDirection;
+
+  /// No description provided for @fdebtFieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get fdebtFieldNote;
+
+  /// No description provided for @fdebtFieldPersonBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed from'**
+  String get fdebtFieldPersonBorrowed;
+
+  /// No description provided for @fdebtFieldPersonLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to'**
+  String get fdebtFieldPersonLent;
+
+  /// No description provided for @fdebtFieldRepayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment ({currency})'**
+  String fdebtFieldRepayAmount(String currency);
+
+  /// No description provided for @fdebtFigureLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get fdebtFigureLeft;
+
+  /// No description provided for @fdebtFigureOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get fdebtFigureOriginal;
+
+  /// No description provided for @fdebtFigurePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get fdebtFigurePaid;
+
+  /// No description provided for @fdebtFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get fdebtFilterAll;
+
+  /// No description provided for @fdebtFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show debts'**
+  String get fdebtFilterLabel;
+
+  /// No description provided for @fdebtFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get fdebtFilterOpen;
+
+  /// No description provided for @fdebtFilterSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get fdebtFilterSettled;
+
+  /// No description provided for @fdebtFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen panel'**
+  String get fdebtFormResize;
+
+  /// No description provided for @fdebtFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit debt'**
+  String get fdebtFormTitleEdit;
+
+  /// No description provided for @fdebtFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New debt'**
+  String get fdebtFormTitleNew;
+
+  /// No description provided for @fdebtGoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted on another device.'**
+  String get fdebtGoneBody;
+
+  /// No description provided for @fdebtGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This debt no longer exists'**
+  String get fdebtGoneTitle;
+
+  /// No description provided for @fdebtGroupBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you borrowed'**
+  String get fdebtGroupBorrowed;
+
+  /// No description provided for @fdebtGroupLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you lent'**
+  String get fdebtGroupLent;
+
+  /// No description provided for @fdebtLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get fdebtLeft;
+
+  /// No description provided for @fdebtLeftAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left after this'**
+  String fdebtLeftAfter(String amount);
+
+  /// No description provided for @fdebtLentChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'I lent'**
+  String get fdebtLentChoice;
+
+  /// No description provided for @fdebtLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The debts could not be read. Nothing is shown rather than a wrong figure.'**
+  String get fdebtLoadError;
+
+  /// No description provided for @fdebtLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts could not be loaded'**
+  String get fdebtLoadErrorTitle;
+
+  /// No description provided for @fdebtMarkEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get fdebtMarkEdited;
+
+  /// No description provided for @fdebtMarkReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal'**
+  String get fdebtMarkReversal;
+
+  /// No description provided for @fdebtMarkReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get fdebtMarkReversed;
+
+  /// No description provided for @fdebtMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete debt'**
+  String get fdebtMenuDelete;
+
+  /// No description provided for @fdebtMenuDeletePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get fdebtMenuDeletePayment;
+
+  /// No description provided for @fdebtMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get fdebtMenuEdit;
+
+  /// No description provided for @fdebtMenuEditPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get fdebtMenuEditPayment;
+
+  /// No description provided for @fdebtMenuReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy reminder note'**
+  String get fdebtMenuReminder;
+
+  /// No description provided for @fdebtMenuReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get fdebtMenuReopen;
+
+  /// No description provided for @fdebtMenuReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse (bounced)'**
+  String get fdebtMenuReverse;
+
+  /// No description provided for @fdebtMenuSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark settled'**
+  String get fdebtMenuSettle;
+
+  /// No description provided for @fdebtNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account'**
+  String get fdebtNoAccount;
+
+  /// No description provided for @fdebtNoAccountRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'No account was changed'**
+  String get fdebtNoAccountRecord;
+
+  /// No description provided for @fdebtNoMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding a debt does not move any account. Only a payment can.'**
+  String get fdebtNoMoney;
+
+  /// No description provided for @fdebtNoPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'No name'**
+  String get fdebtNoPerson;
+
+  /// No description provided for @fdebtNoneShownBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'No borrowed debts match this view.'**
+  String get fdebtNoneShownBorrowed;
+
+  /// No description provided for @fdebtNoneShownLent.
+  ///
+  /// In en, this message translates to:
+  /// **'No lent debts match this view.'**
+  String get fdebtNoneShownLent;
+
+  /// No description provided for @fdebtOfOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String fdebtOfOriginal(String amount);
+
+  /// No description provided for @fdebtOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get fdebtOpen;
+
+  /// No description provided for @fdebtOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get fdebtOptional;
+
+  /// No description provided for @fdebtOriginalBelowPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount cannot be lower than what has already been paid.'**
+  String get fdebtOriginalBelowPaid;
+
+  /// No description provided for @fdebtOverpaidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Overpaid by {amount}.'**
+  String fdebtOverpaidNote(String amount);
+
+  /// No description provided for @fdebtOverpayAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record it anyway as an overpayment'**
+  String get fdebtOverpayAllow;
+
+  /// No description provided for @fdebtOverpayBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This is {extra} more than the {left} that is left. Lower the amount, or record it as an overpayment.'**
+  String fdebtOverpayBlocked(String extra, String left);
+
+  /// No description provided for @fdebtPaidLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent paid, {count, plural, =0{no payments} one{1 payment} other{{count} payments}}'**
+  String fdebtPaidLine(int percent, int count);
+
+  /// No description provided for @fdebtPaymentSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {amount}, {left} left after'**
+  String fdebtPaymentSpoken(String date, String amount, String left);
+
+  /// No description provided for @fdebtPreviewAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'{account}: {change}, balance after {after}'**
+  String fdebtPreviewAccount(String account, String change, String after);
+
+  /// No description provided for @fdebtPreviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount to see what changes.'**
+  String get fdebtPreviewEmpty;
+
+  /// No description provided for @fdebtPreviewNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is named, so no account changes.'**
+  String get fdebtPreviewNoAccount;
+
+  /// No description provided for @fdebtPreviewRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: {before} left now, {after} left after this payment'**
+  String fdebtPreviewRemaining(String person, String before, String after);
+
+  /// No description provided for @fdebtPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What this changes'**
+  String get fdebtPreviewTitle;
+
+  /// No description provided for @fdebtPreviewUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The balances could not be read, so the effect of this payment is not shown.'**
+  String get fdebtPreviewUnavailable;
+
+  /// No description provided for @fdebtRecordActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {record}'**
+  String fdebtRecordActions(String record);
+
+  /// No description provided for @fdebtRecordHasReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment has a reversal. Void the reversal first.'**
+  String get fdebtRecordHasReversal;
+
+  /// No description provided for @fdebtRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get fdebtRecordPayment;
+
+  /// No description provided for @fdebtReminderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder is a note kept on this device. Nothing is sent to anyone.'**
+  String get fdebtReminderHint;
+
+  /// No description provided for @fdebtReminderText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder for {person}: {amount} is still owed from {date}.'**
+  String fdebtReminderText(String person, String amount, String date);
+
+  /// No description provided for @fdebtRepayTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit payment'**
+  String get fdebtRepayTitleEdit;
+
+  /// No description provided for @fdebtRepayTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get fdebtRepayTitleNew;
+
+  /// No description provided for @fdebtRepaymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet.'**
+  String get fdebtRepaymentsEmpty;
+
+  /// No description provided for @fdebtRepaymentsError.
+  ///
+  /// In en, this message translates to:
+  /// **'The payments could not be read.'**
+  String get fdebtRepaymentsError;
+
+  /// No description provided for @fdebtRepaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get fdebtRepaymentsTitle;
+
+  /// No description provided for @fdebtRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get fdebtRestore;
+
+  /// No description provided for @fdebtReverseAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment was already reversed.'**
+  String get fdebtReverseAlready;
+
+  /// No description provided for @fdebtReverseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was paid and did not arrive (the payment bounced). A linked opposite record is added; both stay in history and the debt grows back.'**
+  String fdebtReverseBody(String amount);
+
+  /// No description provided for @fdebtReverseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse'**
+  String get fdebtReverseConfirm;
+
+  /// No description provided for @fdebtReverseOfReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'A reversal cannot be reversed. Record a new payment instead.'**
+  String get fdebtReverseOfReversal;
+
+  /// No description provided for @fdebtReverseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this payment?'**
+  String get fdebtReverseTitle;
+
+  /// No description provided for @fdebtSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get fdebtSave;
+
+  /// No description provided for @fdebtSettleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} is still owed. Marking it settled stops counting it as owed. The payments stay in history.'**
+  String fdebtSettleBody(String left);
+
+  /// No description provided for @fdebtSettleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark settled'**
+  String get fdebtSettleConfirm;
+
+  /// No description provided for @fdebtSettleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this debt settled?'**
+  String get fdebtSettleTitle;
+
+  /// No description provided for @fdebtSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get fdebtSettled;
+
+  /// No description provided for @fdebtSettledForgiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked settled with {left} left'**
+  String fdebtSettledForgiven(String left);
+
+  /// No description provided for @fdebtSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get fdebtSortLabel;
+
+  /// No description provided for @fdebtSortLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Most left'**
+  String get fdebtSortLargest;
+
+  /// No description provided for @fdebtSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get fdebtSortNewest;
+
+  /// No description provided for @fdebtSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get fdebtSortOldest;
+
+  /// No description provided for @fdebtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get fdebtTitle;
+
+  /// No description provided for @fdebtToastBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} is now below zero: {balance}.'**
+  String fdebtToastBelowZero(String account, String balance);
+
+  /// No description provided for @fdebtToastCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a correction. The original is kept in history.'**
+  String get fdebtToastCorrected;
+
+  /// No description provided for @fdebtToastCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt added.'**
+  String get fdebtToastCreated;
+
+  /// No description provided for @fdebtToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt deleted.'**
+  String get fdebtToastDeleted;
+
+  /// No description provided for @fdebtToastNoteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved.'**
+  String get fdebtToastNoteSaved;
+
+  /// No description provided for @fdebtToastPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {amount} saved. {account} {change}.'**
+  String fdebtToastPaid(String amount, String account, String change);
+
+  /// No description provided for @fdebtToastPaidNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {amount} saved. No account was changed.'**
+  String fdebtToastPaidNoAccount(String amount);
+
+  /// No description provided for @fdebtToastReminderCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder note copied.'**
+  String get fdebtToastReminderCopied;
+
+  /// No description provided for @fdebtToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt reopened.'**
+  String get fdebtToastReopened;
+
+  /// No description provided for @fdebtToastRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment restored.'**
+  String get fdebtToastRestored;
+
+  /// No description provided for @fdebtToastReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal recorded.'**
+  String get fdebtToastReversed;
+
+  /// No description provided for @fdebtToastSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt saved.'**
+  String get fdebtToastSaved;
+
+  /// No description provided for @fdebtToastSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked settled.'**
+  String get fdebtToastSettled;
+
+  /// No description provided for @fdebtToastVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment deleted. It is kept in history.'**
+  String get fdebtToastVoided;
+
+  /// No description provided for @fdebtTotalNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net position'**
+  String get fdebtTotalNet;
+
+  /// No description provided for @fdebtTotalOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get fdebtTotalOwedToYou;
+
+  /// No description provided for @fdebtTotalYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get fdebtTotalYouOwe;
+
+  /// No description provided for @fdebtTotalsSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you {owed}. You owe {owe}. Net {net}.'**
+  String fdebtTotalsSpoken(String owed, String owe, String net);
+
+  /// No description provided for @fdebtUndoVoidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get fdebtUndoVoidReason;
+
+  /// No description provided for @fdebtVoidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}.\n\nDeleting voids the payment: it stops counting, what is left is worked out again from the other payments, and it stays in history where you can restore it.'**
+  String fdebtVoidBody(String amount);
+
+  /// No description provided for @fdebtVoidConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get fdebtVoidConfirm;
+
+  /// No description provided for @fdebtVoidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get fdebtVoidReason;
+
+  /// No description provided for @fdebtVoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this payment?'**
+  String get fdebtVoidTitle;
 }
 
 class _AppLocalizationsDelegate
