@@ -161,11 +161,15 @@ void main() {
         )
         .getSingle();
     // One per replicated column plus deleted_at. The contract's task row is the
-    // base task shape, so columns added by later phases (milestone_id, P4) are
-    // not in it and get no clock until a row carries them.
+    // base task shape, so columns added by later phases (milestone_id, P4;
+    // assignee_id and story_points, P7) are not in it and get no clock until a
+    // row carries them.
     final carried = s.adapter
         .dataColumns('tasks')
-        .where((col) => col != 'milestone_id')
+        .where((col) =>
+            col != 'milestone_id' &&
+            col != 'assignee_id' &&
+            col != 'story_points')
         .length;
     expect(all.read<int>('n'), carried + 1);
   });
