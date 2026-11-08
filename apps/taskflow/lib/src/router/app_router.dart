@@ -16,6 +16,7 @@ import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
+import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
@@ -111,6 +112,15 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: notificationSpikePath,
             builder: (context, state) => const NotificationSpikeScreen(),
+          ),
+        ],
+      TfDestination.notes => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'note-detail',
+            builder: (context, state) => NoteEditorScreen(
+              noteId: NoteDetailRoute.fromState(state).id,
+            ),
           ),
         ],
       TfDestination.focus => [

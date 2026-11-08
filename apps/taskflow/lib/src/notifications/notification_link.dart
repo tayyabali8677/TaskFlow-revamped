@@ -7,6 +7,7 @@
 /// Supported today:
 ///   `taskflow://task/<id>`                 -> `/tasks/<id>`
 ///   `taskflow://task/<id>?action=<action>` -> same location, plus the action
+///   `taskflow://note/<id>`                 -> `/notes/<id>` (the editor)
 ///   `taskflow://today`                     -> `/today`
 /// `/tasks/<id>` is `TaskDetailRoute` (a placeholder until P1-T10 builds the
 /// detail panel); `app_routes.dart` is the single place that builds it.
@@ -86,6 +87,13 @@ class NotificationLink {
           action: action,
           taskId: uri.pathSegments.first,
           occurrence: uri.queryParameters['occ'],
+        );
+      case 'note':
+        if (uri.pathSegments.isEmpty || uri.pathSegments.first.isEmpty) {
+          return null;
+        }
+        return NotificationLink(
+          location: NoteDetailRoute(uri.pathSegments.first).location,
         );
       case 'focus':
         return NotificationLink(location: const FocusRoute().location);

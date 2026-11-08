@@ -89,6 +89,8 @@ const _prefixes = <String>{
   'ritual', // Daily ritual wizard S-05 (P4-T15)
   'fgs', // Focus foreground-service notification, Android (P3-T14)
   'notes', // Notes list and folders S-51, S-53 (P5-T05)
+  'nedit', // Note editor S-52 (P5-T06)
+  'nver', // Note version history S-54 (P5-T07)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

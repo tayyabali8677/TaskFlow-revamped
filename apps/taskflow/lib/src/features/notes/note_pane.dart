@@ -1,13 +1,12 @@
-/// The third pane of the notes screen: the selected note.
+/// The third pane of the notes screen: the selected note, in the editor.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../l10n/l10n.dart';
-import '../../router/app_routes.dart';
+import 'editor/note_editor_view.dart';
 import 'notes_providers.dart';
 
 class NotePane extends ConsumerWidget {
@@ -31,60 +30,16 @@ class NotePane extends ConsumerWidget {
         ),
       );
     }
-    final note = ref.watch(noteProvider(id));
-    return note.when(
-      skipLoadingOnReload: true,
-      loading: () => SingleChildScrollView(
-        physics: const NeverScrollableScrollPhysics(),
-        child: TfSkeletonList(
-          semanticLabel: l10n.commonLoading,
-          rows: 4,
-          twoLines: true,
-        ),
+    // Keyed by the note, so switching notes writes the old one and opens the
+    // new one with a clean save state.
+    return KeyedSubtree(
+      key: const ValueKey('note-pane'),
+      child: NoteEditorView(
+        key: ValueKey('editor-$id'),
+        noteId: id,
+        embedded: true,
+        onLeave: () => ref.read(selectedNoteProvider.notifier).select(null),
       ),
-      error: (e, _) => TfErrorState.component(
-        title: l10n.notesLoadErrorTitle,
-        message: l10n.notesLoadError,
-        retryLabel: l10n.notesRetry,
-        onRetry: () => ref.invalidate(noteProvider(id)),
-      ),
-      data: (n) {
-        if (n == null) {
-          return Center(
-            child: Text(
-              l10n.notesPaneGone,
-              key: const ValueKey('note-pane-gone'),
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: c.textSecondary,
-              ),
-            ),
-          );
-        }
-        final doc = NoteDocument.tryParse(n.body, format: n.bodyFormat) ??
-            NoteDocument.fromPlainText(n.body);
-        return ListView(
-          key: const ValueKey('note-pane'),
-          children: [
-            Text(
-              n.title.trim().isEmpty ? l10n.notesUntitled : n.title,
-              style: theme.textTheme.headlineMedium,
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Text(
-              doc.excerpt(maxLength: 900),
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: TfSpacing.s5),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TfButton.primary(
-                label: l10n.notesPreviewOpen,
-                onPressed: () => NoteDetailRoute(id).push(context),
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 }

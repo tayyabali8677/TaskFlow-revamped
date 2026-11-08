@@ -10350,5 +10350,318 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesPaneGone => 'This note no longer exists.';
 
   @override
-  String get notesPreviewOpen => 'Open note';
+  String get neditTitleLabel => 'Note title';
+
+  @override
+  String get neditTitleHint => 'Title';
+
+  @override
+  String get neditBodyLabel => 'Note text';
+
+  @override
+  String get neditBodyHint => 'Start writing';
+
+  @override
+  String get neditLoadErrorTitle => 'This note could not be opened';
+
+  @override
+  String get neditLoadError =>
+      'Something went wrong while reading the note. Nothing was changed.';
+
+  @override
+  String get neditChipSaving => 'Saving';
+
+  @override
+  String get neditChipDirty => 'Unsaved changes';
+
+  @override
+  String get neditChipSaved => 'Saved';
+
+  @override
+  String neditChipSavedAt(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Saved $timeString';
+  }
+
+  @override
+  String get neditChipFailed => 'Not saved. Try again';
+
+  @override
+  String get neditSaveFailed =>
+      'Your latest changes could not be saved. Your text is still here and nothing was lost.';
+
+  @override
+  String get neditSaveRejected =>
+      'This note can no longer be saved. Your text is still here; copy it before you leave.';
+
+  @override
+  String get neditRetry => 'Try again';
+
+  @override
+  String get neditDeletedElsewhere =>
+      'This note was deleted on another device. Your text is still here.';
+
+  @override
+  String get neditConflict =>
+      'Another device changed this note at the same time. Its text was kept aside and can be restored.';
+
+  @override
+  String get neditConflictOpen => 'See saved versions';
+
+  @override
+  String get neditLeaveTitle => 'This note is not saved';
+
+  @override
+  String get neditLeaveMessage =>
+      'The latest changes could not be saved. Leave now and they are lost, or try saving again.';
+
+  @override
+  String get neditLeaveDiscard => 'Leave without saving';
+
+  @override
+  String get neditToolbar => 'Formatting';
+
+  @override
+  String get neditBold => 'Bold';
+
+  @override
+  String get neditItalic => 'Italic';
+
+  @override
+  String get neditHeading1 => 'Large heading';
+
+  @override
+  String get neditHeading2 => 'Small heading';
+
+  @override
+  String get neditBullets => 'Bulleted list';
+
+  @override
+  String get neditNumbers => 'Numbered list';
+
+  @override
+  String get neditChecklist => 'Checklist';
+
+  @override
+  String get neditQuote => 'Quote';
+
+  @override
+  String get neditCode => 'Code block';
+
+  @override
+  String get neditDivider => 'Divider';
+
+  @override
+  String get neditLink => 'Link';
+
+  @override
+  String get neditInsertNote => 'Link a note';
+
+  @override
+  String get neditInsertTask => 'Link a task';
+
+  @override
+  String get neditUndo => 'Undo typing';
+
+  @override
+  String get neditRedo => 'Redo typing';
+
+  @override
+  String get neditLinkTitle => 'Add a link';
+
+  @override
+  String get neditLinkField => 'Web address';
+
+  @override
+  String get neditLinkApply => 'Apply link';
+
+  @override
+  String get neditLinkRemove => 'Remove link';
+
+  @override
+  String get neditPickerTitleNote => 'Link a note';
+
+  @override
+  String get neditPickerTitleTask => 'Link a task';
+
+  @override
+  String get neditPickerSearch => 'Search by title';
+
+  @override
+  String get neditPickerNone => 'Nothing found.';
+
+  @override
+  String get neditPickerTypeTask => 'Type to find a task.';
+
+  @override
+  String get neditPickerError =>
+      'The list could not be loaded. Try again in a moment.';
+
+  @override
+  String neditCardNote(String title) {
+    return 'Note: $title';
+  }
+
+  @override
+  String neditCardTask(String title) {
+    return 'Task: $title';
+  }
+
+  @override
+  String get neditCardMissingNote => 'A note that no longer exists';
+
+  @override
+  String get neditCardMissingTask => 'A task that no longer exists';
+
+  @override
+  String get neditAddTag => 'Add tag';
+
+  @override
+  String neditRemoveTag(String name) {
+    return 'Remove tag $name';
+  }
+
+  @override
+  String get neditMenu => 'Note actions';
+
+  @override
+  String get neditSaveVersion => 'Save a version now';
+
+  @override
+  String get neditVersionSaved => 'Version saved.';
+
+  @override
+  String get neditHistory => 'Version history';
+
+  @override
+  String get neditRelatedTitle => 'Related';
+
+  @override
+  String get neditRelatedResize => 'Resize the related panel';
+
+  @override
+  String get neditRelatedErrorTitle => 'Related items could not be loaded';
+
+  @override
+  String get neditRelatedError =>
+      'Something went wrong while reading what this note is linked to.';
+
+  @override
+  String get neditRelatedEmpty =>
+      'Nothing is linked to this note yet. Link a note or a task from the toolbar.';
+
+  @override
+  String get neditBacklinks => 'Mentioned in';
+
+  @override
+  String get neditOutgoing => 'Links to';
+
+  @override
+  String get neditLinkedTasks => 'Linked tasks';
+
+  @override
+  String get neditBack => 'Back to notes';
+
+  @override
+  String get nverTitle => 'Version history';
+
+  @override
+  String get nverResize => 'Resize the version history panel';
+
+  @override
+  String get nverErrorTitle => 'Versions could not be loaded';
+
+  @override
+  String get nverError =>
+      'Something went wrong while reading the saved versions. Nothing was changed.';
+
+  @override
+  String get nverEmptyTitle => 'No saved versions yet';
+
+  @override
+  String get nverEmptyBody =>
+      'A version is saved while you write, when you ask for one, and before a restore.';
+
+  @override
+  String nverWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString';
+  }
+
+  @override
+  String get nverReasonAutosave => 'Saved while writing';
+
+  @override
+  String get nverReasonManual => 'Saved by you';
+
+  @override
+  String get nverReasonPreRestore => 'Kept before a restore';
+
+  @override
+  String get nverReasonConflict => 'From another device';
+
+  @override
+  String get nverReasonPending => 'From another device, not kept yet';
+
+  @override
+  String get nverRestoreTitle => 'Restore this version?';
+
+  @override
+  String get nverRestoreBody =>
+      'The note goes back to this text. What it says now is saved as a version first, so you can return to it.';
+
+  @override
+  String get nverRestoreConfirm => 'Restore version';
+
+  @override
+  String get nverRestoreKeep => 'Cancel';
+
+  @override
+  String get nverRestoredToast =>
+      'Version restored. The previous text is in the history.';
+
+  @override
+  String get nverKeepAsVersion => 'Keep as a version';
+
+  @override
+  String get nverRestore => 'Restore';
+
+  @override
+  String get nverDelete => 'Delete version';
+
+  @override
+  String get nverDeletedToast => 'Version deleted.';
+
+  @override
+  String get nverBack => 'Back to the list';
+
+  @override
+  String get nverCompareWith => 'Compare with';
+
+  @override
+  String get nverVsCurrent => 'The current note';
+
+  @override
+  String get nverChanges => 'Changes';
+
+  @override
+  String get nverNoBase => 'There is nothing to compare with.';
+
+  @override
+  String get nverSame => 'No difference.';
+
+  @override
+  String get nverText => 'Text of this version';
+
+  @override
+  String get nverAdded => 'Added';
+
+  @override
+  String get nverRemoved => 'Removed';
 }

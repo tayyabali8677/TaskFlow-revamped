@@ -15746,7 +15746,7 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get notesPickerDone;
 
-  /// No description provided for @notesRowEdited.
+  /// A note's last edit date, for example Nov 3, 2026.
   ///
   /// In en, this message translates to:
   /// **'Edited {date}'**
@@ -15968,11 +15968,575 @@ abstract class AppLocalizations {
   /// **'This note no longer exists.'**
   String get notesPaneGone;
 
-  /// No description provided for @notesPreviewOpen.
+  /// No description provided for @neditTitleLabel.
   ///
   /// In en, this message translates to:
-  /// **'Open note'**
-  String get notesPreviewOpen;
+  /// **'Note title'**
+  String get neditTitleLabel;
+
+  /// No description provided for @neditTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get neditTitleHint;
+
+  /// No description provided for @neditBodyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note text'**
+  String get neditBodyLabel;
+
+  /// No description provided for @neditBodyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start writing'**
+  String get neditBodyHint;
+
+  /// No description provided for @neditLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This note could not be opened'**
+  String get neditLoadErrorTitle;
+
+  /// No description provided for @neditLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading the note. Nothing was changed.'**
+  String get neditLoadError;
+
+  /// No description provided for @neditChipSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get neditChipSaving;
+
+  /// No description provided for @neditChipDirty.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get neditChipDirty;
+
+  /// No description provided for @neditChipSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get neditChipSaved;
+
+  /// The time of the last save, for example 10:24 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {time}'**
+  String neditChipSavedAt(DateTime time);
+
+  /// No description provided for @neditChipFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Try again'**
+  String get neditChipFailed;
+
+  /// No description provided for @neditSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest changes could not be saved. Your text is still here and nothing was lost.'**
+  String get neditSaveFailed;
+
+  /// No description provided for @neditSaveRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This note can no longer be saved. Your text is still here; copy it before you leave.'**
+  String get neditSaveRejected;
+
+  /// No description provided for @neditRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get neditRetry;
+
+  /// No description provided for @neditDeletedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This note was deleted on another device. Your text is still here.'**
+  String get neditDeletedElsewhere;
+
+  /// No description provided for @neditConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Another device changed this note at the same time. Its text was kept aside and can be restored.'**
+  String get neditConflict;
+
+  /// No description provided for @neditConflictOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See saved versions'**
+  String get neditConflictOpen;
+
+  /// No description provided for @neditLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This note is not saved'**
+  String get neditLeaveTitle;
+
+  /// No description provided for @neditLeaveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest changes could not be saved. Leave now and they are lost, or try saving again.'**
+  String get neditLeaveMessage;
+
+  /// No description provided for @neditLeaveDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving'**
+  String get neditLeaveDiscard;
+
+  /// No description provided for @neditToolbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Formatting'**
+  String get neditToolbar;
+
+  /// No description provided for @neditBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get neditBold;
+
+  /// No description provided for @neditItalic.
+  ///
+  /// In en, this message translates to:
+  /// **'Italic'**
+  String get neditItalic;
+
+  /// No description provided for @neditHeading1.
+  ///
+  /// In en, this message translates to:
+  /// **'Large heading'**
+  String get neditHeading1;
+
+  /// No description provided for @neditHeading2.
+  ///
+  /// In en, this message translates to:
+  /// **'Small heading'**
+  String get neditHeading2;
+
+  /// No description provided for @neditBullets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulleted list'**
+  String get neditBullets;
+
+  /// No description provided for @neditNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered list'**
+  String get neditNumbers;
+
+  /// No description provided for @neditChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get neditChecklist;
+
+  /// No description provided for @neditQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get neditQuote;
+
+  /// No description provided for @neditCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code block'**
+  String get neditCode;
+
+  /// No description provided for @neditDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'Divider'**
+  String get neditDivider;
+
+  /// No description provided for @neditLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get neditLink;
+
+  /// No description provided for @neditInsertNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a note'**
+  String get neditInsertNote;
+
+  /// No description provided for @neditInsertTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get neditInsertTask;
+
+  /// No description provided for @neditUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo typing'**
+  String get neditUndo;
+
+  /// No description provided for @neditRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo typing'**
+  String get neditRedo;
+
+  /// No description provided for @neditLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get neditLinkTitle;
+
+  /// No description provided for @neditLinkField.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get neditLinkField;
+
+  /// No description provided for @neditLinkApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply link'**
+  String get neditLinkApply;
+
+  /// No description provided for @neditLinkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove link'**
+  String get neditLinkRemove;
+
+  /// No description provided for @neditPickerTitleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a note'**
+  String get neditPickerTitleNote;
+
+  /// No description provided for @neditPickerTitleTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get neditPickerTitleTask;
+
+  /// No description provided for @neditPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title'**
+  String get neditPickerSearch;
+
+  /// No description provided for @neditPickerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get neditPickerNone;
+
+  /// No description provided for @neditPickerTypeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to find a task.'**
+  String get neditPickerTypeTask;
+
+  /// No description provided for @neditPickerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be loaded. Try again in a moment.'**
+  String get neditPickerError;
+
+  /// No description provided for @neditCardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {title}'**
+  String neditCardNote(String title);
+
+  /// No description provided for @neditCardTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task: {title}'**
+  String neditCardTask(String title);
+
+  /// No description provided for @neditCardMissingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A note that no longer exists'**
+  String get neditCardMissingNote;
+
+  /// No description provided for @neditCardMissingTask.
+  ///
+  /// In en, this message translates to:
+  /// **'A task that no longer exists'**
+  String get neditCardMissingTask;
+
+  /// No description provided for @neditAddTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get neditAddTag;
+
+  /// No description provided for @neditRemoveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {name}'**
+  String neditRemoveTag(String name);
+
+  /// No description provided for @neditMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Note actions'**
+  String get neditMenu;
+
+  /// No description provided for @neditSaveVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a version now'**
+  String get neditSaveVersion;
+
+  /// No description provided for @neditVersionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Version saved.'**
+  String get neditVersionSaved;
+
+  /// No description provided for @neditHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get neditHistory;
+
+  /// No description provided for @neditRelatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related'**
+  String get neditRelatedTitle;
+
+  /// No description provided for @neditRelatedResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the related panel'**
+  String get neditRelatedResize;
+
+  /// No description provided for @neditRelatedErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related items could not be loaded'**
+  String get neditRelatedErrorTitle;
+
+  /// No description provided for @neditRelatedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading what this note is linked to.'**
+  String get neditRelatedError;
+
+  /// No description provided for @neditRelatedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is linked to this note yet. Link a note or a task from the toolbar.'**
+  String get neditRelatedEmpty;
+
+  /// No description provided for @neditBacklinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Mentioned in'**
+  String get neditBacklinks;
+
+  /// No description provided for @neditOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Links to'**
+  String get neditOutgoing;
+
+  /// No description provided for @neditLinkedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked tasks'**
+  String get neditLinkedTasks;
+
+  /// No description provided for @neditBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to notes'**
+  String get neditBack;
+
+  /// No description provided for @nverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get nverTitle;
+
+  /// No description provided for @nverResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the version history panel'**
+  String get nverResize;
+
+  /// No description provided for @nverErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Versions could not be loaded'**
+  String get nverErrorTitle;
+
+  /// No description provided for @nverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading the saved versions. Nothing was changed.'**
+  String get nverError;
+
+  /// No description provided for @nverEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved versions yet'**
+  String get nverEmptyTitle;
+
+  /// No description provided for @nverEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A version is saved while you write, when you ask for one, and before a restore.'**
+  String get nverEmptyBody;
+
+  /// A version's date and time, for example Nov 3, 2026, 10:24 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {time}'**
+  String nverWhen(DateTime date, DateTime time);
+
+  /// No description provided for @nverReasonAutosave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved while writing'**
+  String get nverReasonAutosave;
+
+  /// No description provided for @nverReasonManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved by you'**
+  String get nverReasonManual;
+
+  /// No description provided for @nverReasonPreRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept before a restore'**
+  String get nverReasonPreRestore;
+
+  /// No description provided for @nverReasonConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'From another device'**
+  String get nverReasonConflict;
+
+  /// No description provided for @nverReasonPending.
+  ///
+  /// In en, this message translates to:
+  /// **'From another device, not kept yet'**
+  String get nverReasonPending;
+
+  /// No description provided for @nverRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this version?'**
+  String get nverRestoreTitle;
+
+  /// No description provided for @nverRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The note goes back to this text. What it says now is saved as a version first, so you can return to it.'**
+  String get nverRestoreBody;
+
+  /// No description provided for @nverRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore version'**
+  String get nverRestoreConfirm;
+
+  /// No description provided for @nverRestoreKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get nverRestoreKeep;
+
+  /// No description provided for @nverRestoredToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Version restored. The previous text is in the history.'**
+  String get nverRestoredToast;
+
+  /// No description provided for @nverKeepAsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as a version'**
+  String get nverKeepAsVersion;
+
+  /// No description provided for @nverRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get nverRestore;
+
+  /// No description provided for @nverDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete version'**
+  String get nverDelete;
+
+  /// No description provided for @nverDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Version deleted.'**
+  String get nverDeletedToast;
+
+  /// No description provided for @nverBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get nverBack;
+
+  /// No description provided for @nverCompareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with'**
+  String get nverCompareWith;
+
+  /// No description provided for @nverVsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'The current note'**
+  String get nverVsCurrent;
+
+  /// No description provided for @nverChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get nverChanges;
+
+  /// No description provided for @nverNoBase.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to compare with.'**
+  String get nverNoBase;
+
+  /// No description provided for @nverSame.
+  ///
+  /// In en, this message translates to:
+  /// **'No difference.'**
+  String get nverSame;
+
+  /// No description provided for @nverText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text of this version'**
+  String get nverText;
+
+  /// No description provided for @nverAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get nverAdded;
+
+  /// No description provided for @nverRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get nverRemoved;
 }
 
 class _AppLocalizationsDelegate
