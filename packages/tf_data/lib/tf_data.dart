@@ -35,11 +35,13 @@ export 'src/tables/tables_p7.dart'
         whiteboardElementKinds;
 export 'src/repository/assignee_repository.dart';
 export 'src/repository/automation_repository.dart';
+export 'src/repository/badge_facts_reader.dart';
 export 'src/repository/automation_runner.dart';
 export 'src/repository/custom_field_repository.dart';
 export 'src/repository/dashboard_widget_repository.dart';
 export 'src/repository/p7_ids.dart';
 export 'src/repository/relation_repository.dart';
+export 'src/repository/listener_guard.dart';
 export 'src/repository/rpg_award_repository.dart';
 export 'src/repository/rpg_awarder.dart';
 export 'src/repository/rpg_program_repository.dart';

@@ -12,9 +12,7 @@ int minor(String text, [Currency c = pkr]) => Money.parse(text, c).minorUnits;
 void rejects(String text, MoneyParseError why, [Currency c = pkr]) {
   expect(
     () => Money.parse(text, c),
-    throwsA(
-      isA<MoneyParseException>().having((e) => e.error, 'error', why),
-    ),
+    throwsA(isA<MoneyParseException>().having((e) => e.error, 'error', why)),
     reason: '"$text"',
   );
   expect(Money.tryParse(text, c), isNull);
@@ -90,8 +88,11 @@ void main() {
       for (final zero in [0x30, 0x660, 0x6F0, 0x966, 0xFF10]) {
         for (var d = 0; d <= 9; d++) {
           final text = String.fromCharCode(zero + d);
-          expect(minor(text), d * 100,
-              reason: 'U+${(zero + d).toRadixString(16)}');
+          expect(
+            minor(text),
+            d * 100,
+            reason: 'U+${(zero + d).toRadixString(16)}',
+          );
         }
       }
     });
@@ -139,7 +140,7 @@ void main() {
         '123,',
         '1,,234',
         '1,234,56',
-        '1,2345,678'
+        '1,2345,678',
       ]) {
         rejects(text, MoneyParseError.invalidGrouping);
       }
@@ -244,16 +245,20 @@ void main() {
       final rng = Random(2024);
       for (final currency in [pkr, jpy, kwd, Currency.usd]) {
         for (var i = 0; i < 400; i++) {
-          final value = rng.nextInt(1 << 31) *
+          final value =
+              rng.nextInt(1 << 31) *
               (rng.nextBool() ? 1 : -1) ~/
               (1 + rng.nextInt(1000));
           final m = Money(value, currency);
           expect(Money.parse(m.format(withSymbol: false), currency), m);
           expect(Money.parse(m.format(), currency), m, reason: m.format());
           expect(
-              Money.parse(
-                  m.format(withSymbol: false, withGrouping: false), currency),
-              m);
+            Money.parse(
+              m.format(withSymbol: false, withGrouping: false),
+              currency,
+            ),
+            m,
+          );
         }
       }
     });
@@ -306,24 +311,31 @@ void main() {
       expect(r(-20, 1, 3, RoundingMode.halfAwayFromZero).minorUnits, -7);
     });
 
-    test('a negative denominator or numerator behaves like the signed ratio',
-        () {
-      expect(r(5, 1, -2, RoundingMode.halfAwayFromZero).minorUnits, -3);
-      expect(r(5, -1, 2, RoundingMode.halfAwayFromZero).minorUnits, -3);
-      expect(r(-5, -1, -2, RoundingMode.halfAwayFromZero).minorUnits, -3);
-    });
+    test(
+      'a negative denominator or numerator behaves like the signed ratio',
+      () {
+        expect(r(5, 1, -2, RoundingMode.halfAwayFromZero).minorUnits, -3);
+        expect(r(5, -1, 2, RoundingMode.halfAwayFromZero).minorUnits, -3);
+        expect(r(-5, -1, -2, RoundingMode.halfAwayFromZero).minorUnits, -3);
+      },
+    );
 
     test('zero denominator is refused', () {
       expect(
-          () => const Money(1, pkr).multiplyRatio(1, 0), throwsArgumentError);
+        () => const Money(1, pkr).multiplyRatio(1, 0),
+        throwsArgumentError,
+      );
     });
 
     test('large amounts do not overflow in the intermediate product', () {
       const big = Money(9000000000000000, pkr);
       expect(big.multiplyRatio(3, 3), big);
       expect(big.multiplyRatio(10000, 10000), big);
-      expect(() => big.multiplyRatio(2, 1), throwsArgumentError,
-          reason: 'result beyond the exact range is refused, not wrapped');
+      expect(
+        () => big.multiplyRatio(2, 1),
+        throwsArgumentError,
+        reason: 'result beyond the exact range is refused, not wrapped',
+      );
     });
 
     test('basis points', () {
@@ -334,10 +346,12 @@ void main() {
       // 0.5 paisa rounds up under half-away
       expect(const Money(50, pkr).basisPoints(100).minorUnits, 1);
       expect(
-          const Money(50, pkr)
-              .basisPoints(100, mode: RoundingMode.towardZero)
-              .minorUnits,
-          0);
+        const Money(
+          50,
+          pkr,
+        ).basisPoints(100, mode: RoundingMode.towardZero).minorUnits,
+        0,
+      );
     });
 
     test('percentOf rounds down by default and guards the whole', () {
@@ -346,13 +360,20 @@ void main() {
       expect(const Money(1500, pkr).percentOf(const Money(1000, pkr)), 150);
       expect(const Money(-100, pkr).percentOf(const Money(1000, pkr)), -10);
       expect(
-          const Money(995, pkr).percentOf(const Money(1000, pkr),
-              mode: RoundingMode.halfAwayFromZero),
-          100);
-      expect(() => const Money(1, pkr).percentOf(const Money.zero(pkr)),
-          throwsArgumentError);
-      expect(() => const Money(1, pkr).percentOf(const Money(1, Currency.usd)),
-          throwsArgumentError);
+        const Money(995, pkr).percentOf(
+          const Money(1000, pkr),
+          mode: RoundingMode.halfAwayFromZero,
+        ),
+        100,
+      );
+      expect(
+        () => const Money(1, pkr).percentOf(const Money.zero(pkr)),
+        throwsArgumentError,
+      );
+      expect(
+        () => const Money(1, pkr).percentOf(const Money(1, Currency.usd)),
+        throwsArgumentError,
+      );
     });
   });
 
@@ -404,7 +425,9 @@ void main() {
       expect(f(1500, kwd), 'د.ك 1.500');
       expect(f(1500000, kwd), 'د.ك 1.5K');
       expect(
-          const Money(125000000, pkr).formatCompact(withSymbol: false), '1.3M');
+        const Money(125000000, pkr).formatCompact(withSymbol: false),
+        '1.3M',
+      );
     });
 
     test('is monotonic and never shows 1000 of a unit', () {
@@ -441,28 +464,36 @@ void main() {
       }
     });
 
-    test('multiplyRatio is within one unit of the exact ratio, in all modes',
-        () {
-      final rng = Random(5);
-      for (var i = 0; i < 1500; i++) {
-        final m = Money(rng.nextInt(2000001) - 1000000, pkr);
-        final n = rng.nextInt(2000) - 1000;
-        var d = 1 + rng.nextInt(1000);
-        if (rng.nextBool()) d = -d;
-        final exactTimesD = m.minorUnits * n; // result * d should be near this
-        for (final mode in RoundingMode.values) {
-          final got = m.multiplyRatio(n, d, mode: mode).minorUnits;
-          expect((got * d - exactTimesD).abs(), lessThan(d.abs()),
-              reason: '$m * $n/$d $mode');
+    test(
+      'multiplyRatio is within one unit of the exact ratio, in all modes',
+      () {
+        final rng = Random(5);
+        for (var i = 0; i < 1500; i++) {
+          final m = Money(rng.nextInt(2000001) - 1000000, pkr);
+          final n = rng.nextInt(2000) - 1000;
+          var d = 1 + rng.nextInt(1000);
+          if (rng.nextBool()) d = -d;
+          final exactTimesD =
+              m.minorUnits * n; // result * d should be near this
+          for (final mode in RoundingMode.values) {
+            final got = m.multiplyRatio(n, d, mode: mode).minorUnits;
+            expect(
+              (got * d - exactTimesD).abs(),
+              lessThan(d.abs()),
+              reason: '$m * $n/$d $mode',
+            );
+          }
+          final down = m
+              .multiplyRatio(n, d, mode: RoundingMode.floor)
+              .minorUnits;
+          final up = m.multiplyRatio(n, d, mode: RoundingMode.ceil).minorUnits;
+          final half = m
+              .multiplyRatio(n, d, mode: RoundingMode.halfAwayFromZero)
+              .minorUnits;
+          expect(down <= half && half <= up, isTrue);
+          expect(up - down, lessThanOrEqualTo(1));
         }
-        final down = m.multiplyRatio(n, d, mode: RoundingMode.floor).minorUnits;
-        final up = m.multiplyRatio(n, d, mode: RoundingMode.ceil).minorUnits;
-        final half = m
-            .multiplyRatio(n, d, mode: RoundingMode.halfAwayFromZero)
-            .minorUnits;
-        expect(down <= half && half <= up, isTrue);
-        expect(up - down, lessThanOrEqualTo(1));
-      }
-    });
+      },
+    );
   });
 }

@@ -18,13 +18,12 @@ StreakCalculator daily({
   Set<LocalDate> completions = const {},
   Set<LocalDate> skips = const {},
   LocalDate? startedOn,
-}) =>
-    StreakCalculator(
-      schedule: const HabitSchedule.daily(),
-      completions: completions,
-      skips: skips,
-      startedOn: startedOn,
-    );
+}) => StreakCalculator(
+  schedule: const HabitSchedule.daily(),
+  completions: completions,
+  skips: skips,
+  startedOn: startedOn,
+);
 
 void main() {
   group('the anchor rule', () {
@@ -69,7 +68,9 @@ void main() {
         today.addDays(-4),
       };
       expect(
-          daily(completions: completions).calculate(today: today).current, 2);
+        daily(completions: completions).calculate(today: today).current,
+        2,
+      );
     });
 
     test('a gap of two days breaks it just the same', () {
@@ -79,7 +80,9 @@ void main() {
         today.addDays(-3),
       };
       expect(
-          daily(completions: completions).calculate(today: today).current, 1);
+        daily(completions: completions).calculate(today: today).current,
+        1,
+      );
     });
 
     test('duplicate dates cannot inflate a streak', () {
@@ -89,7 +92,9 @@ void main() {
       final completions = {today, today, today.addDays(-1), today.addDays(-1)};
       expect(completions.length, 2);
       expect(
-          daily(completions: completions).calculate(today: today).current, 2);
+        daily(completions: completions).calculate(today: today).current,
+        2,
+      );
     });
   });
 
@@ -123,11 +128,7 @@ void main() {
     });
 
     test('two shields do cover a two-day gap', () {
-      final completions = {
-        today,
-        today.addDays(-3),
-        today.addDays(-4),
-      };
+      final completions = {today, today.addDays(-3), today.addDays(-4)};
       final result = daily(completions: completions)
           .calculate(today: today, availableShields: 2);
 
@@ -144,8 +145,9 @@ void main() {
 
     test('a negative shield count is rejected', () {
       expect(
-        () => daily(completions: run(3))
-            .calculate(today: today, availableShields: -1),
+        () =>
+            daily(completions: run(3))
+                .calculate(today: today, availableShields: -1),
         throwsArgumentError,
       );
     });
@@ -233,12 +235,11 @@ void main() {
     StreakCalculator mwf({
       Set<LocalDate> completions = const {},
       Set<LocalDate> skips = const {},
-    }) =>
-        StreakCalculator(
-          schedule: monWedFri,
-          completions: completions,
-          skips: skips,
-        );
+    }) => StreakCalculator(
+      schedule: monWedFri,
+      completions: completions,
+      skips: skips,
+    );
 
     test('a day that is not scheduled is not a miss', () {
       // The rule this generalises. A Mon/Wed/Fri habit has not failed on
@@ -323,8 +324,10 @@ void main() {
     });
 
     test('a brand new habit completed today has a streak of one', () {
-      final result =
-          daily(completions: {today}, startedOn: today).calculate(today: today);
+      final result = daily(
+        completions: {today},
+        startedOn: today,
+      ).calculate(today: today);
       expect(result.current, 1);
       expect(result.isPersonalBest, isTrue);
     });
@@ -337,8 +340,8 @@ void main() {
       expect(done.isCompletedToday, isTrue);
       expect(done.isAtRisk, isFalse);
 
-      final notDone =
-          daily(completions: {today.addDays(-1)}).calculate(today: today);
+      final notDone = daily(completions: {today.addDays(-1)})
+          .calculate(today: today);
       expect(notDone.isDueToday, isTrue);
       expect(notDone.isCompletedToday, isFalse);
       expect(notDone.isAtRisk, isTrue, reason: 'a live streak is exposed');
@@ -361,10 +364,12 @@ void main() {
       final current = daily(completions: run(4)).calculate(today: today);
       expect(current.isPersonalBest, isTrue);
 
-      final beaten = daily(completions: {
-        ...run(2),
-        ...run(6, end: today.addDays(-10)),
-      }).calculate(today: today);
+      final beaten = daily(
+        completions: {
+          ...run(2),
+          ...run(6, end: today.addDays(-10)),
+        },
+      ).calculate(today: today);
       expect(beaten.current, 2);
       expect(beaten.longest, 6);
       expect(beaten.isPersonalBest, isFalse);
@@ -400,14 +405,14 @@ void main() {
 
   group('completion rate', () {
     test('is completions over scheduled days', () {
-      final calc = daily(completions: {
-        today,
-        today.addDays(-1),
-        today.addDays(-3),
-      });
+      final calc = daily(
+        completions: {today, today.addDays(-1), today.addDays(-3)},
+      );
       // A seven-day window, three done.
       expect(
-          calc.completionRate(today.addDays(-6), today), closeTo(3 / 7, 1e-9));
+        calc.completionRate(today.addDays(-6), today),
+        closeTo(3 / 7, 1e-9),
+      );
     });
 
     test('counts only scheduled days for a scheduled habit', () {
@@ -459,8 +464,10 @@ void main() {
     });
 
     test('is empty for a perfect window', () {
-      expect(daily(completions: run(7)).missedBetween(today.addDays(-6), today),
-          isEmpty);
+      expect(
+        daily(completions: run(7)).missedBetween(today.addDays(-6), today),
+        isEmpty,
+      );
     });
   });
 
@@ -500,34 +507,50 @@ void main() {
     test('lists scheduled days in a range', () {
       final mwf = HabitSchedule.onWeekdays(const {1, 3, 5});
       final week = mwf.scheduledBetween(d('2026-03-16'), d('2026-03-22'));
-      expect(week.map((x) => x.toString()),
-          ['2026-03-16', '2026-03-18', '2026-03-20']);
+      expect(week.map((x) => x.toString()), [
+        '2026-03-16',
+        '2026-03-18',
+        '2026-03-20',
+      ]);
     });
 
     test('an inverted range is empty', () {
       expect(
-          const HabitSchedule.daily()
-              .scheduledBetween(d('2026-03-20'), d('2026-03-10')),
-          isEmpty);
+        const HabitSchedule.daily().scheduledBetween(
+          d('2026-03-20'),
+          d('2026-03-10'),
+        ),
+        isEmpty,
+      );
     });
 
     test('describes itself in plain language', () {
       expect(const HabitSchedule.daily().describe(), 'Every day');
       expect(HabitSchedule.weekdaysOnly().describe(), 'Every weekday');
       expect(HabitSchedule.onWeekdays(const {6, 7}).describe(), 'Weekends');
-      expect(HabitSchedule.onWeekdays(const {1, 3, 5}).describe(),
-          'Mon, Wed, Fri');
-      expect(HabitSchedule.onWeekdays(const {1, 2, 3, 4, 5, 6, 7}).describe(),
-          'Every day');
+      expect(
+        HabitSchedule.onWeekdays(const {1, 3, 5}).describe(),
+        'Mon, Wed, Fri',
+      );
+      expect(
+        HabitSchedule.onWeekdays(const {1, 2, 3, 4, 5, 6, 7}).describe(),
+        'Every day',
+      );
     });
 
     test('compares by value regardless of set order', () {
-      expect(HabitSchedule.onWeekdays(const {1, 3, 5}),
-          HabitSchedule.onWeekdays(const {5, 3, 1}));
-      expect(HabitSchedule.onWeekdays(const {1, 3, 5}).hashCode,
-          HabitSchedule.onWeekdays(const {5, 3, 1}).hashCode);
-      expect(HabitSchedule.onWeekdays(const {1, 3, 5}),
-          isNot(HabitSchedule.onWeekdays(const {1, 3})));
+      expect(
+        HabitSchedule.onWeekdays(const {1, 3, 5}),
+        HabitSchedule.onWeekdays(const {5, 3, 1}),
+      );
+      expect(
+        HabitSchedule.onWeekdays(const {1, 3, 5}).hashCode,
+        HabitSchedule.onWeekdays(const {5, 3, 1}).hashCode,
+      );
+      expect(
+        HabitSchedule.onWeekdays(const {1, 3, 5}),
+        isNot(HabitSchedule.onWeekdays(const {1, 3})),
+      );
     });
   });
 
@@ -535,9 +558,7 @@ void main() {
     test('a long history does not crawl', () {
       // Ten years of daily completions. The walk is bounded by the earliest
       // completion, not by an arbitrary scan.
-      final completions = {
-        for (var i = 0; i < 3650; i++) today.addDays(-i),
-      };
+      final completions = {for (var i = 0; i < 3650; i++) today.addDays(-i)};
       final stopwatch = Stopwatch()..start();
       final result = daily(completions: completions).calculate(today: today);
       stopwatch.stop();

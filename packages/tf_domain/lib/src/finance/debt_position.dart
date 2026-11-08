@@ -52,28 +52,32 @@ final class DebtPosition {
   ///   remaining amount after each, clamped at zero the same way.
   factory DebtPosition.of(Debt debt, Iterable<DebtRepayment> repayments) {
     final currency = debt.currency;
-    final live = [
-      for (final r in repayments)
-        if (r.debtId == debt.id && r.countsTowardBalance) r,
-    ]..sort((a, b) {
-        final byDate = a.date.compareTo(b.date);
-        return byDate != 0 ? byDate : a.id.compareTo(b.id);
-      });
+    final live =
+        [
+          for (final r in repayments)
+            if (r.debtId == debt.id && r.countsTowardBalance) r,
+        ]..sort((a, b) {
+          final byDate = a.date.compareTo(b.date);
+          return byDate != 0 ? byDate : a.id.compareTo(b.id);
+        });
 
     var paid = Money.zero(currency);
     final steps = <RepaymentStep>[];
     for (final r in live) {
       paid += r.paidEffect;
-      steps.add(RepaymentStep(
-        repayment: r,
-        remainingAfter: _remaining(debt.originalAmount, paid),
-      ));
+      steps.add(
+        RepaymentStep(
+          repayment: r,
+          remainingAfter: _remaining(debt.originalAmount, paid),
+        ),
+      );
     }
 
     final original = debt.originalAmount;
     final remaining = _remaining(original, paid);
-    final overpayment =
-        paid > original ? paid - original : Money.zero(currency);
+    final overpayment = paid > original
+        ? paid - original
+        : Money.zero(currency);
     var percent = 0;
     if (original.isPositive && paid.isPositive) {
       percent = paid.percentOf(original, mode: RoundingMode.towardZero);

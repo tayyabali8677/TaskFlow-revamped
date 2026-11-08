@@ -69,7 +69,10 @@ final class BudgetStatus {
   }) {
     if (thresholdPercent < 1 || thresholdPercent > 100) {
       throw ArgumentError.value(
-          thresholdPercent, 'thresholdPercent', 'must be 1..100');
+        thresholdPercent,
+        'thresholdPercent',
+        'must be 1..100',
+      );
     }
     final currency = spent.currency;
     final zero = Money.zero(currency);
@@ -205,8 +208,11 @@ final class BudgetSummary {
     required Iterable<LedgerEntry> entries,
     required Currency currency,
   }) {
-    final spend =
-        SpendCalculator.byCategory(entries, currency: currency, month: month);
+    final spend = SpendCalculator.byCategory(
+      entries,
+      currency: currency,
+      month: month,
+    );
     final budgets = BudgetResolver.allFor(month, rows, currency: currency);
 
     var budgeted = Money.zero(currency);
@@ -215,13 +221,15 @@ final class BudgetSummary {
     final budgetedIds = <String>{};
     for (final b in budgets) {
       final spent = spend[b.row.categoryId] ?? Money.zero(currency);
-      statuses.add(BudgetStatus.compute(
-        spent: spent,
-        limit: b.limit,
-        thresholdPercent: b.thresholdPercent,
-        categoryId: b.row.categoryId,
-        inheritedFrom: b.inheritedFrom,
-      ));
+      statuses.add(
+        BudgetStatus.compute(
+          spent: spent,
+          limit: b.limit,
+          thresholdPercent: b.thresholdPercent,
+          categoryId: b.row.categoryId,
+          inheritedFrom: b.inheritedFrom,
+        ),
+      );
       budgeted += b.limit;
       spentInBudgeted += spent;
       budgetedIds.add(b.row.categoryId);

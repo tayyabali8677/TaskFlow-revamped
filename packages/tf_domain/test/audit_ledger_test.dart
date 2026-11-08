@@ -20,15 +20,14 @@ LedgerEntry entry(
   String account = 'a',
   String date = '2026-03-10',
   String? category,
-}) =>
-    LedgerEntry(
-      id: id,
-      amount: rs(major),
-      type: type,
-      accountId: account,
-      date: d(date),
-      categoryId: category,
-    );
+}) => LedgerEntry(
+  id: id,
+  amount: rs(major),
+  type: type,
+  accountId: account,
+  date: d(date),
+  categoryId: category,
+);
 
 Ledger ledgerOf({
   List<LedgerEntry> entries = const [],
@@ -37,18 +36,17 @@ Ledger ledgerOf({
   List<DebtRepayment> repayments = const [],
   List<Debt> debts = const [],
   List<String> accounts = const ['a', 'b'],
-}) =>
-    Ledger(
-      accounts: [
-        for (final a in accounts)
-          AccountOpening(accountId: a, openingBalance: rs(1000)),
-      ],
-      entries: entries,
-      transfers: transfers,
-      contributions: contributions,
-      repayments: repayments,
-      debts: debts,
-    );
+}) => Ledger(
+  accounts: [
+    for (final a in accounts)
+      AccountOpening(accountId: a, openingBalance: rs(1000)),
+  ],
+  entries: entries,
+  transfers: transfers,
+  contributions: contributions,
+  repayments: repayments,
+  debts: debts,
+);
 
 void main() {
   group('reversing a record that no longer counts', () {
@@ -57,45 +55,56 @@ void main() {
     test('entry', () {
       final e = entry('e1', 100, EntryType.expense);
       final (orig, _) = e.correct(newId: 'e2', amount: rs(120));
-      expect(() => orig.reverse(newId: 'x', on: d('2026-03-12')),
-          throwsStateError);
+      expect(
+        () => orig.reverse(newId: 'x', on: d('2026-03-12')),
+        throwsStateError,
+      );
     });
 
     test('transfer', () {
       final t = Transfer(
-          id: 't1',
-          amount: rs(100),
-          fromAccountId: 'a',
-          toAccountId: 'b',
-          date: d('2026-03-10'));
+        id: 't1',
+        amount: rs(100),
+        fromAccountId: 'a',
+        toAccountId: 'b',
+        date: d('2026-03-10'),
+      );
       final (orig, _) = t.correct(newId: 't2', amount: rs(120));
-      expect(() => orig.reverse(newId: 'x', on: d('2026-03-12')),
-          throwsStateError);
+      expect(
+        () => orig.reverse(newId: 'x', on: d('2026-03-12')),
+        throwsStateError,
+      );
     });
 
     test('contribution', () {
       final c = SavingsContribution(
-          id: 'c1',
-          goalId: 'g',
-          amount: rs(100),
-          kind: ContributionKind.contribution,
-          date: d('2026-03-10'),
-          accountId: 'a');
+        id: 'c1',
+        goalId: 'g',
+        amount: rs(100),
+        kind: ContributionKind.contribution,
+        date: d('2026-03-10'),
+        accountId: 'a',
+      );
       final (orig, _) = c.correct(newId: 'c2', amount: rs(120));
-      expect(() => orig.reverse(newId: 'x', on: d('2026-03-12')),
-          throwsStateError);
+      expect(
+        () => orig.reverse(newId: 'x', on: d('2026-03-12')),
+        throwsStateError,
+      );
     });
 
     test('repayment', () {
       final r = DebtRepayment(
-          id: 'r1',
-          debtId: 'd',
-          amount: rs(100),
-          date: d('2026-03-10'),
-          accountId: 'a');
+        id: 'r1',
+        debtId: 'd',
+        amount: rs(100),
+        date: d('2026-03-10'),
+        accountId: 'a',
+      );
       final (orig, _) = r.correct(newId: 'r2', amount: rs(120));
-      expect(() => orig.reverse(newId: 'x', on: d('2026-03-12')),
-          throwsStateError);
+      expect(
+        () => orig.reverse(newId: 'x', on: d('2026-03-12')),
+        throwsStateError,
+      );
     });
   });
 
@@ -109,9 +118,12 @@ void main() {
         final rng = Random(seed);
         var entries = <LedgerEntry>[
           for (var i = 0; i < 4; i++)
-            entry('e$i', rng.nextInt(500) + 1,
-                rng.nextBool() ? EntryType.expense : EntryType.income,
-                category: 'c${rng.nextInt(2)}'),
+            entry(
+              'e$i',
+              rng.nextInt(500) + 1,
+              rng.nextBool() ? EntryType.expense : EntryType.income,
+              category: 'c${rng.nextInt(2)}',
+            ),
         ];
         var n = 0;
         for (var step = 0; step < 8; step++) {
@@ -122,17 +134,19 @@ void main() {
             switch (rng.nextInt(3)) {
               case 0:
                 final (o, r) = e.correct(
-                    newId: 'n${n++}', amount: rs(rng.nextInt(500) + 1));
+                  newId: 'n${n++}',
+                  amount: rs(rng.nextInt(500) + 1),
+                );
                 entries = [for (final x in entries) x.id == e.id ? o : x, r];
               case 1:
                 entries = [
                   ...entries,
-                  e.reverse(newId: 'n${n++}', on: d('2026-03-15'))
+                  e.reverse(newId: 'n${n++}', on: d('2026-03-15')),
                 ];
               case 2:
                 entries = [
                   for (final x in entries)
-                    x.id == e.id ? e.voidRecord(at: 1) : x
+                    x.id == e.id ? e.voidRecord(at: 1) : x,
                 ];
             }
           } on StateError {
@@ -163,8 +177,12 @@ void main() {
           : null;
       if (again == null) return; // refused: fine
       final month = LocalMonth(2026, 3);
-      final net = SpendCalculator.forCategory([spend, refund, again],
-          categoryId: 'food', currency: pkr, month: month);
+      final net = SpendCalculator.forCategory(
+        [spend, refund, again],
+        categoryId: 'food',
+        currency: pkr,
+        month: month,
+      );
       expect(net, rs(100));
     });
   });
@@ -181,8 +199,11 @@ void main() {
       expect(totals.income, Money.zero(pkr));
       expect(totals.expense, Money.zero(pkr));
       // Same answer as the analytics and budget code.
-      final flow = FinanceAnalytics.incomeVsExpense([spend, refund],
-          currency: pkr, months: [LocalMonth(2026, 3)]).single;
+      final flow = FinanceAnalytics.incomeVsExpense(
+        [spend, refund],
+        currency: pkr,
+        months: [LocalMonth(2026, 3)],
+      ).single;
       expect(totals.expense, flow.expense);
       expect(totals.income, flow.income);
     });
@@ -192,11 +213,13 @@ void main() {
       final refund = spend.reverse(newId: 'r1', on: d('2026-04-02'));
       final ledger = ledgerOf(entries: [spend, refund]);
       expect(
-          ledger.spendByCategory(d('2026-03-01'), d('2026-03-31'), pkr)['food'],
-          rs(500));
+        ledger.spendByCategory(d('2026-03-01'), d('2026-03-31'), pkr)['food'],
+        rs(500),
+      );
       expect(
-          ledger.spendByCategory(d('2026-04-01'), d('2026-04-30'), pkr)['food'],
-          -rs(500));
+        ledger.spendByCategory(d('2026-04-01'), d('2026-04-30'), pkr)['food'],
+        -rs(500),
+      );
     });
   });
 
@@ -206,12 +229,17 @@ void main() {
         final rng = Random(seed);
         final entries = <LedgerEntry>[];
         for (var i = 0; i < 12; i++) {
-          entries.add(entry('e$i', rng.nextInt(300) + 1,
+          entries.add(
+            entry(
+              'e$i',
+              rng.nextInt(300) + 1,
               rng.nextBool() ? EntryType.expense : EntryType.income,
               account: rng.nextBool() ? 'a' : 'b',
               date:
                   '2026-03-${(rng.nextInt(5) + 1).toString().padLeft(2, '0')}',
-              category: 'c${rng.nextInt(3)}'));
+              category: 'c${rng.nextInt(3)}',
+            ),
+          );
         }
         final transfers = [
           for (var i = 0; i < 4; i++)
@@ -226,74 +254,85 @@ void main() {
             ),
         ];
         final debt = Debt(
-            id: 'd',
-            direction: DebtDirection.borrowed,
-            originalAmount: rs(5000),
-            date: d('2026-01-01'));
+          id: 'd',
+          direction: DebtDirection.borrowed,
+          originalAmount: rs(5000),
+          date: d('2026-01-01'),
+        );
         final repayments = [
           for (var i = 0; i < 4; i++)
             DebtRepayment(
-                id: 'r$i',
-                debtId: 'd',
-                amount: rs(rng.nextInt(900) + 1),
-                date: d('2026-03-0${rng.nextInt(5) + 1}'),
-                accountId: 'a'),
+              id: 'r$i',
+              debtId: 'd',
+              amount: rs(rng.nextInt(900) + 1),
+              date: d('2026-03-0${rng.nextInt(5) + 1}'),
+              accountId: 'a',
+            ),
         ];
         Ledger build(Random r) => ledgerOf(
-              entries: [...entries]..shuffle(r),
-              transfers: [...transfers]..shuffle(r),
-              repayments: [...repayments]..shuffle(r),
-              debts: [debt],
-            );
+          entries: [...entries]..shuffle(r),
+          transfers: [...transfers]..shuffle(r),
+          repayments: [...repayments]..shuffle(r),
+          debts: [debt],
+        );
         final x = build(Random(1)), y = build(Random(2));
         for (final a in ['a', 'b']) {
           expect(x.balanceOf(a), y.balanceOf(a), reason: 'seed $seed');
           final sx = x.statement(a, from: d('2026-03-01'), to: d('2026-03-31'));
           final sy = y.statement(a, from: d('2026-03-01'), to: d('2026-03-31'));
           expect(sx.closing, sy.closing);
-          expect([
-            for (final l in sx.lines) '${l.recordId}:${l.balance}'
-          ], [
-            for (final l in sy.lines) '${l.recordId}:${l.balance}'
-          ], reason: 'seed $seed statement lines');
-          final bx = StatementBuilder.build(x,
-              accountId: a, month: LocalMonth(2026, 3));
+          expect(
+            [for (final l in sx.lines) '${l.recordId}:${l.balance}'],
+            [for (final l in sy.lines) '${l.recordId}:${l.balance}'],
+            reason: 'seed $seed statement lines',
+          );
+          final bx = StatementBuilder.build(
+            x,
+            accountId: a,
+            month: LocalMonth(2026, 3),
+          );
           expect(bx.closing, x.balanceAsOf(a, d('2026-03-31')));
         }
         final px = DebtPosition.of(debt, [...repayments]..shuffle(Random(3)));
         final py = DebtPosition.of(debt, [...repayments]..shuffle(Random(4)));
         expect(px.remaining, py.remaining);
-        expect([for (final s in px.timeline) s.remainingAfter],
-            [for (final s in py.timeline) s.remainingAfter]);
+        expect(
+          [for (final s in px.timeline) s.remainingAfter],
+          [for (final s in py.timeline) s.remainingAfter],
+        );
       }
     });
   });
 
   group('transfers and fees', () {
-    test('a fee is charged once, to one account, and net worth drops by it',
-        () {
-      final t = Transfer(
-          id: 't',
-          amount: rs(300),
-          fromAccountId: 'a',
-          toAccountId: 'b',
-          date: d('2026-03-10'),
-          charges: rs(7));
-      final ledger = ledgerOf(transfers: [t]);
-      expect(ledger.balanceOf('a'), rs(1000 - 300 - 7));
-      expect(ledger.balanceOf('b'), rs(1300));
-      expect(ledger.netWorth(pkr), rs(2000 - 7));
-    });
-
-    test('fee on the receiving account', () {
-      final t = Transfer(
+    test(
+      'a fee is charged once, to one account, and net worth drops by it',
+      () {
+        final t = Transfer(
           id: 't',
           amount: rs(300),
           fromAccountId: 'a',
           toAccountId: 'b',
           date: d('2026-03-10'),
           charges: rs(7),
-          chargesAccountId: 'b');
+        );
+        final ledger = ledgerOf(transfers: [t]);
+        expect(ledger.balanceOf('a'), rs(1000 - 300 - 7));
+        expect(ledger.balanceOf('b'), rs(1300));
+        expect(ledger.netWorth(pkr), rs(2000 - 7));
+      },
+    );
+
+    test('fee on the receiving account', () {
+      final t = Transfer(
+        id: 't',
+        amount: rs(300),
+        fromAccountId: 'a',
+        toAccountId: 'b',
+        date: d('2026-03-10'),
+        charges: rs(7),
+        chargesAccountId: 'b',
+      );
       final ledger = ledgerOf(transfers: [t]);
       expect(ledger.balanceOf('a'), rs(700));
       expect(ledger.balanceOf('b'), rs(1000 + 300 - 7));
@@ -314,30 +353,40 @@ void main() {
   group('currency mixing is loud', () {
     test('a EUR entry on a PKR account throws instead of summing', () {
       final e = LedgerEntry(
-          id: 'e',
-          amount: Money(500, Currency.eur),
-          type: EntryType.expense,
-          accountId: 'a',
-          date: d('2026-03-10'));
-      expect(() => ledgerOf(entries: [e]).balanceOf('a'),
-          throwsA(isA<ArgumentError>()));
+        id: 'e',
+        amount: Money(500, Currency.eur),
+        type: EntryType.expense,
+        accountId: 'a',
+        date: d('2026-03-10'),
+      );
+      expect(
+        () => ledgerOf(entries: [e]).balanceOf('a'),
+        throwsA(isA<ArgumentError>()),
+      );
     });
 
     test('analytics and budgets ignore other currencies, never convert', () {
       final eur = LedgerEntry(
-          id: 'e',
-          amount: Money(500, Currency.eur),
-          type: EntryType.expense,
-          accountId: 'a',
-          date: d('2026-03-10'),
-          categoryId: 'food');
+        id: 'e',
+        amount: Money(500, Currency.eur),
+        type: EntryType.expense,
+        accountId: 'a',
+        date: d('2026-03-10'),
+        categoryId: 'food',
+      );
       final month = LocalMonth(2026, 3);
-      expect(SpendCalculator.byCategory([eur], currency: pkr, month: month),
-          isEmpty);
       expect(
-          FinanceAnalytics.incomeVsExpense([eur],
-              currency: pkr, months: [month]).single.expense,
-          Money.zero(pkr));
+        SpendCalculator.byCategory([eur], currency: pkr, month: month),
+        isEmpty,
+      );
+      expect(
+        FinanceAnalytics.incomeVsExpense(
+          [eur],
+          currency: pkr,
+          months: [month],
+        ).single.expense,
+        Money.zero(pkr),
+      );
     });
   });
 }

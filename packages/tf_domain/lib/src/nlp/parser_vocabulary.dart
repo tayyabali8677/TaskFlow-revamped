@@ -85,52 +85,52 @@ class EnglishVocabulary implements ParserVocabulary {
 
   @override
   Map<String, int> get weekdays => const {
-        'monday': 1,
-        'mon': 1,
-        'tuesday': 2,
-        'tue': 2,
-        'tues': 2,
-        'wednesday': 3,
-        'wed': 3,
-        'thursday': 4,
-        'thu': 4,
-        'thur': 4,
-        'thurs': 4,
-        'friday': 5,
-        'fri': 5,
-        'saturday': 6,
-        'sat': 6,
-        'sunday': 7,
-        'sun': 7,
-      };
+    'monday': 1,
+    'mon': 1,
+    'tuesday': 2,
+    'tue': 2,
+    'tues': 2,
+    'wednesday': 3,
+    'wed': 3,
+    'thursday': 4,
+    'thu': 4,
+    'thur': 4,
+    'thurs': 4,
+    'friday': 5,
+    'fri': 5,
+    'saturday': 6,
+    'sat': 6,
+    'sunday': 7,
+    'sun': 7,
+  };
 
   @override
   Map<String, int> get months => const {
-        'january': 1,
-        'jan': 1,
-        'february': 2,
-        'feb': 2,
-        'march': 3,
-        'mar': 3,
-        'april': 4,
-        'apr': 4,
-        'may': 5,
-        'june': 6,
-        'jun': 6,
-        'july': 7,
-        'jul': 7,
-        'august': 8,
-        'aug': 8,
-        'september': 9,
-        'sept': 9,
-        'sep': 9,
-        'october': 10,
-        'oct': 10,
-        'november': 11,
-        'nov': 11,
-        'december': 12,
-        'dec': 12,
-      };
+    'january': 1,
+    'jan': 1,
+    'february': 2,
+    'feb': 2,
+    'march': 3,
+    'mar': 3,
+    'april': 4,
+    'apr': 4,
+    'may': 5,
+    'june': 6,
+    'jun': 6,
+    'july': 7,
+    'jul': 7,
+    'august': 8,
+    'aug': 8,
+    'september': 9,
+    'sept': 9,
+    'sep': 9,
+    'october': 10,
+    'oct': 10,
+    'november': 11,
+    'nov': 11,
+    'december': 12,
+    'dec': 12,
+  };
 
   @override
   List<String> get today => const ['today'];
@@ -141,8 +141,11 @@ class EnglishVocabulary implements ParserVocabulary {
   @override
   List<String> get dayAfterTomorrow => const ['day after tomorrow'];
   @override
-  List<String> get endOfMonth =>
-      const ['end of month', 'end of the month', 'eom'];
+  List<String> get endOfMonth => const [
+    'end of month',
+    'end of the month',
+    'eom',
+  ];
   @override
   List<String> get endOfWeek => const ['end of week', 'end of the week'];
 
@@ -174,8 +177,11 @@ class EnglishVocabulary implements ParserVocabulary {
   @override
   List<String> get weekdayWords => const ['weekday', 'weekdays'];
   @override
-  List<String> get lastDayOfMonth =>
-      const ['last day of the month', 'last day of month', 'month end'];
+  List<String> get lastDayOfMonth => const [
+    'last day of the month',
+    'last day of month',
+    'month end',
+  ];
 
   @override
   List<String> get hourUnits => const ['h', 'hr', 'hrs', 'hour', 'hours'];
@@ -202,23 +208,23 @@ class EnglishVocabulary implements ParserVocabulary {
 
   @override
   Map<String, Priority> get bangPriorities => const {
-        'urgent': Priority.veryHigh,
-        'critical': Priority.veryHigh,
-        'highest': Priority.veryHigh,
-        'veryhigh': Priority.veryHigh,
-        'high': Priority.high,
-        'medium': Priority.medium,
-        'med': Priority.medium,
-        'normal': Priority.medium,
-        'low': Priority.low,
-        'lowest': Priority.veryLow,
-        'verylow': Priority.veryLow,
-        '1': Priority.veryHigh,
-        '2': Priority.high,
-        '3': Priority.medium,
-        '4': Priority.low,
-        '5': Priority.veryLow,
-      };
+    'urgent': Priority.veryHigh,
+    'critical': Priority.veryHigh,
+    'highest': Priority.veryHigh,
+    'veryhigh': Priority.veryHigh,
+    'high': Priority.high,
+    'medium': Priority.medium,
+    'med': Priority.medium,
+    'normal': Priority.medium,
+    'low': Priority.low,
+    'lowest': Priority.veryLow,
+    'verylow': Priority.veryLow,
+    '1': Priority.veryHigh,
+    '2': Priority.high,
+    '3': Priority.medium,
+    '4': Priority.low,
+    '5': Priority.veryLow,
+  };
 }
 
 /// The vocabulary used when none is given.

@@ -25,10 +25,10 @@ enum DebtDirection {
   final String dbValue;
 
   static DebtDirection fromDb(String value) => values.firstWhere(
-        (d) => d.dbValue == value,
-        orElse: () =>
-            throw ArgumentError.value(value, 'value', 'unknown debt direction'),
-      );
+    (d) => d.dbValue == value,
+    orElse: () =>
+        throw ArgumentError.value(value, 'value', 'unknown debt direction'),
+  );
 }
 
 /// A debt or loan. Only the facts: `remaining`, `paid` and `settled` are
@@ -75,10 +75,10 @@ enum RepaymentKind {
   final String dbValue;
 
   static RepaymentKind fromDb(String value) => values.firstWhere(
-        (k) => k.dbValue == value,
-        orElse: () =>
-            throw ArgumentError.value(value, 'value', 'unknown repayment kind'),
-      );
+    (k) => k.dbValue == value,
+    orElse: () =>
+        throw ArgumentError.value(value, 'value', 'unknown repayment kind'),
+  );
 
   RepaymentKind get opposite => this == RepaymentKind.payment
       ? RepaymentKind.reversal
@@ -157,8 +157,10 @@ final class DebtRepayment with LedgerLifecycle {
       throw StateError('Cannot correct a voided repayment ($id).');
     }
     if (isSuperseded) {
-      throw StateError('Repayment $id was already corrected by '
-          '$supersededById. Correct that one instead.');
+      throw StateError(
+        'Repayment $id was already corrected by '
+        '$supersededById. Correct that one instead.',
+      );
     }
     final replacement = DebtRepayment(
       id: newId,
@@ -181,8 +183,10 @@ final class DebtRepayment with LedgerLifecycle {
       throw StateError('Cannot reverse a voided repayment ($id).');
     }
     if (isSuperseded) {
-      throw StateError('Repayment $id was corrected by $supersededById, so '
-          'it no longer counts. Reverse that one instead.');
+      throw StateError(
+        'Repayment $id was corrected by $supersededById, so '
+        'it no longer counts. Reverse that one instead.',
+      );
     }
     return DebtRepayment(
       id: newId,
@@ -202,53 +206,52 @@ final class DebtRepayment with LedgerLifecycle {
   }
 
   DebtRepayment unvoid() => DebtRepayment(
-        id: id,
-        debtId: debtId,
-        amount: amount,
-        date: date,
-        kind: kind,
-        accountId: accountId,
-        note: note,
-        supersedesId: supersedesId,
-        supersededById: supersededById,
-        reversesId: reversesId,
-      );
+    id: id,
+    debtId: debtId,
+    amount: amount,
+    date: date,
+    kind: kind,
+    accountId: accountId,
+    note: note,
+    supersedesId: supersedesId,
+    supersededById: supersededById,
+    reversesId: reversesId,
+  );
 
   /// Changes the note in place. Annotation, not a money fact.
   DebtRepayment annotate(String? note) => DebtRepayment(
-        id: id,
-        debtId: debtId,
-        amount: amount,
-        date: date,
-        kind: kind,
-        accountId: accountId,
-        note: note,
-        supersedesId: supersedesId,
-        supersededById: supersededById,
-        reversesId: reversesId,
-        voidedAt: voidedAt,
-        voidReason: voidReason,
-      );
+    id: id,
+    debtId: debtId,
+    amount: amount,
+    date: date,
+    kind: kind,
+    accountId: accountId,
+    note: note,
+    supersedesId: supersedesId,
+    supersededById: supersededById,
+    reversesId: reversesId,
+    voidedAt: voidedAt,
+    voidReason: voidReason,
+  );
 
   DebtRepayment _copyWith({
     String? supersededById,
     int? voidedAt,
     String? voidReason,
-  }) =>
-      DebtRepayment(
-        id: id,
-        debtId: debtId,
-        amount: amount,
-        date: date,
-        kind: kind,
-        accountId: accountId,
-        note: note,
-        supersedesId: supersedesId,
-        supersededById: supersededById ?? this.supersededById,
-        reversesId: reversesId,
-        voidedAt: voidedAt ?? this.voidedAt,
-        voidReason: voidReason ?? this.voidReason,
-      );
+  }) => DebtRepayment(
+    id: id,
+    debtId: debtId,
+    amount: amount,
+    date: date,
+    kind: kind,
+    accountId: accountId,
+    note: note,
+    supersedesId: supersedesId,
+    supersededById: supersededById ?? this.supersededById,
+    reversesId: reversesId,
+    voidedAt: voidedAt ?? this.voidedAt,
+    voidReason: voidReason ?? this.voidReason,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -266,11 +269,23 @@ final class DebtRepayment with LedgerLifecycle {
       other.voidedAt == voidedAt;
 
   @override
-  int get hashCode => Object.hash(id, debtId, amount, date, kind, accountId,
-      note, supersedesId, supersededById, reversesId, voidedAt);
+  int get hashCode => Object.hash(
+    id,
+    debtId,
+    amount,
+    date,
+    kind,
+    accountId,
+    note,
+    supersedesId,
+    supersededById,
+    reversesId,
+    voidedAt,
+  );
 
   @override
-  String toString() => 'DebtRepayment($id ${kind.dbValue} ${amount.format()} '
+  String toString() =>
+      'DebtRepayment($id ${kind.dbValue} ${amount.format()} '
       'debt $debtId on $date'
       '${isVoided ? ' [voided]' : ''}${isSuperseded ? ' [superseded]' : ''})';
 }

@@ -37,8 +37,11 @@ List<List<_Prop>> parseIcs(String text) {
   final physical = text.substring(0, text.length - 2).split('\r\n');
   final logical = <String>[];
   for (final line in physical) {
-    expect(utf8.encode(line).length, lessThanOrEqualTo(75),
-        reason: 'physical line too long: $line');
+    expect(
+      utf8.encode(line).length,
+      lessThanOrEqualTo(75),
+      reason: 'physical line too long: $line',
+    );
     expect(line.contains('\n') || line.contains('\r'), isFalse);
     if (line.startsWith(' ')) {
       logical[logical.length - 1] += line.substring(1);
@@ -161,11 +164,15 @@ void main() {
         ':20261109T090500',
       );
       expect(IcsTime.date(LocalDate(2026, 1, 2)).value, ';VALUE=DATE:20260102');
-      expect(IcsTime.utc(DateTime.utc(2026, 11, 8, 1, 2, 3)).value,
-          ':20261108T010203Z');
+      expect(
+        IcsTime.utc(DateTime.utc(2026, 11, 8, 1, 2, 3)).value,
+        ':20261108T010203Z',
+      );
       // A local instant is converted to UTC.
-      expect(IcsTime.utc(DateTime.utc(2026, 11, 8, 23, 59)).value,
-          ':20261108T235900Z');
+      expect(
+        IcsTime.utc(DateTime.utc(2026, 11, 8, 23, 59)).value,
+        ':20261108T235900Z',
+      );
     });
 
     test('a calendar stamps DTSTAMP in UTC and task times are floating', () {
@@ -185,8 +192,9 @@ void main() {
       expect(text, contains('DTEND:20261109T103000\r\n'));
       expect(text, isNot(contains('TZID')));
       // The only Z times are the stamp (and last-modified when given).
-      final zLines =
-          text.split('\r\n').where((l) => RegExp(r'T\d{6}Z$').hasMatch(l));
+      final zLines = text
+          .split('\r\n')
+          .where((l) => RegExp(r'T\d{6}Z$').hasMatch(l));
       expect(zLines.toList(), ['DTSTAMP:20261108T120005Z']);
     });
   });
@@ -195,38 +203,44 @@ void main() {
     IcsEvent? ev(IcsTaskInput t) => icsEventForTask(t);
 
     test('scheduled with a start: floating, estimate or 30 minutes', () {
-      final e = ev(IcsTaskInput(
-        id: 'a',
-        title: 'Block',
-        status: TaskStatus.pending,
-        scheduledDate: LocalDate(2026, 11, 9),
-        scheduledStartMinute: 600,
-      ))!;
+      final e = ev(
+        IcsTaskInput(
+          id: 'a',
+          title: 'Block',
+          status: TaskStatus.pending,
+          scheduledDate: LocalDate(2026, 11, 9),
+          scheduledStartMinute: 600,
+        ),
+      )!;
       expect(e.start.value, ':20261109T100000');
       expect(e.end!.value, ':20261109T103000');
       expect(e.uid, 'task-a@taskflow.app');
     });
 
     test('a block that would pass midnight ends at the next midnight', () {
-      final e = ev(IcsTaskInput(
-        id: 'a',
-        title: 'Late',
-        status: TaskStatus.pending,
-        scheduledDate: LocalDate(2026, 12, 31),
-        scheduledStartMinute: 23 * 60 + 30,
-        estimateMinutes: 120,
-      ))!;
+      final e = ev(
+        IcsTaskInput(
+          id: 'a',
+          title: 'Late',
+          status: TaskStatus.pending,
+          scheduledDate: LocalDate(2026, 12, 31),
+          scheduledStartMinute: 23 * 60 + 30,
+          estimateMinutes: 120,
+        ),
+      )!;
       expect(e.start.value, ':20261231T233000');
       expect(e.end!.value, ':20270101T000000');
     });
 
     test('scheduled without a start is an all-day event ending next day', () {
-      final e = ev(IcsTaskInput(
-        id: 'a',
-        title: 'Day',
-        status: TaskStatus.pending,
-        scheduledDate: LocalDate(2026, 2, 28),
-      ))!;
+      final e = ev(
+        IcsTaskInput(
+          id: 'a',
+          title: 'Day',
+          status: TaskStatus.pending,
+          scheduledDate: LocalDate(2026, 2, 28),
+        ),
+      )!;
       expect(e.start.value, ';VALUE=DATE:20260228');
       expect(e.end!.value, ';VALUE=DATE:20260301');
     });
@@ -269,33 +283,38 @@ void main() {
         ev(const IcsTaskInput(id: 'a', title: 'x', status: TaskStatus.pending)),
         isNull,
       );
-      final e = ev(IcsTaskInput(
-        id: 'a',
-        title: 'x',
-        status: TaskStatus.cancelled,
-        dueDate: LocalDate(2026, 11, 1),
-      ))!;
+      final e = ev(
+        IcsTaskInput(
+          id: 'a',
+          title: 'x',
+          status: TaskStatus.cancelled,
+          dueDate: LocalDate(2026, 11, 1),
+        ),
+      )!;
       expect(e.status, IcsStatus.cancelled);
     });
 
     test('events are ordered by start then uid, whatever the input order', () {
       final inputs = [
         IcsTaskInput(
-            id: 'b',
-            title: 'B',
-            status: TaskStatus.pending,
-            scheduledDate: LocalDate(2026, 11, 10)),
+          id: 'b',
+          title: 'B',
+          status: TaskStatus.pending,
+          scheduledDate: LocalDate(2026, 11, 10),
+        ),
         IcsTaskInput(
-            id: 'z',
-            title: 'Z',
-            status: TaskStatus.pending,
-            scheduledDate: LocalDate(2026, 11, 9),
-            scheduledStartMinute: 600),
+          id: 'z',
+          title: 'Z',
+          status: TaskStatus.pending,
+          scheduledDate: LocalDate(2026, 11, 9),
+          scheduledStartMinute: 600,
+        ),
         IcsTaskInput(
-            id: 'a',
-            title: 'A',
-            status: TaskStatus.pending,
-            scheduledDate: LocalDate(2026, 11, 9)),
+          id: 'a',
+          title: 'A',
+          status: TaskStatus.pending,
+          scheduledDate: LocalDate(2026, 11, 9),
+        ),
       ];
       final fwd = icsCalendarForTasks(inputs).build(stamp);
       final rev = icsCalendarForTasks(inputs.reversed).build(stamp);
@@ -318,8 +337,7 @@ void main() {
           scheduledDate: LocalDate(2026, 11, 9),
           updatedAt: DateTime.utc(2026, 11, 1, 8),
         ),
-      ], name: 'My, plan')
-          .build(stamp);
+      ], name: 'My, plan').build(stamp);
       final comps = parseIcs(text);
       expect(comps.first.first.value, 'VCALENDAR');
       expect(prop(comps.first, 'VERSION'), '2.0');
@@ -426,7 +444,8 @@ void main() {
         ),
         IcsTaskInput(
           id: '0003',
-          title: 'Call the bank about the very long and detailed matter '
+          title:
+              'Call the bank about the very long and detailed matter '
               'of the 中文 account',
           status: TaskStatus.inProgress,
           scheduledDate: LocalDate(2026, 11, 11),
@@ -440,8 +459,10 @@ void main() {
           estimateMinutes: 180,
         ),
       ];
-      final text = icsCalendarForTasks(inputs, name: 'TaskFlow')
-          .build(DateTime.utc(2026, 11, 8, 12));
+      final text = icsCalendarForTasks(
+        inputs,
+        name: 'TaskFlow',
+      ).build(DateTime.utc(2026, 11, 8, 12));
       final file = File('test/golden/export_schedule.ics');
       // The golden is stored with LF (`.gitattributes`: golden files are
       // `eol=lf`), the calendar itself is CRLF by RFC 5545; compare the two

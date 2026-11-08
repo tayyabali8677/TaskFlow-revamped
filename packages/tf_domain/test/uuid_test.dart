@@ -86,10 +86,14 @@ void main() {
   group('deterministic ids', () {
     test('two devices derive the same id for the same fact', () {
       // The entire point of section 7. Neither device has seen the other.
-      final deviceA =
-          habitCompletionId('habit-1', LocalDate.parse('2026-03-03'));
-      final deviceB =
-          habitCompletionId('habit-1', LocalDate.parse('2026-03-03'));
+      final deviceA = habitCompletionId(
+        'habit-1',
+        LocalDate.parse('2026-03-03'),
+      );
+      final deviceB = habitCompletionId(
+        'habit-1',
+        LocalDate.parse('2026-03-03'),
+      );
       expect(deviceA, deviceB);
     });
 
@@ -122,10 +126,10 @@ void main() {
       // ['a|b', 'c'] and ['a', 'b|c'] both join to 'a|b|c'. Allowing that would
       // silently merge two distinct facts onto one row.
       expect(
-        () => deterministicId(
-          NaturallyKeyedTable.budgets,
-          ['groceries|food', '2026-03'],
-        ),
+        () => deterministicId(NaturallyKeyedTable.budgets, [
+          'groceries|food',
+          '2026-03',
+        ]),
         throwsArgumentError,
       );
     });
@@ -149,8 +153,9 @@ void main() {
     });
 
     test('every naturally-keyed table has a distinct namespace', () {
-      final namespaces =
-          NaturallyKeyedTable.values.map((t) => t.namespace).toSet();
+      final namespaces = NaturallyKeyedTable.values
+          .map((t) => t.namespace)
+          .toSet();
       expect(namespaces, hasLength(NaturallyKeyedTable.values.length));
     });
 
@@ -191,8 +196,9 @@ void main() {
       // The property that buys B-tree locality on insert.
       final ids = <Uuid>[];
       for (var ms = 0; ms < 200; ms++) {
-        ids.add(Uuid.v7(
-            at: DateTime.fromMillisecondsSinceEpoch(1e12.toInt() + ms)));
+        ids.add(
+          Uuid.v7(at: DateTime.fromMillisecondsSinceEpoch(1e12.toInt() + ms)),
+        );
       }
       final shuffled = [...ids]..shuffle(Random(7));
       shuffled.sort();
@@ -245,19 +251,25 @@ void main() {
     });
 
     test('rejects the wrong length', () {
-      expect(() => Uuid.parse('0193c4e8-a1f0-7abc-8def-0123456789a'),
-          throwsFormatException);
+      expect(
+        () => Uuid.parse('0193c4e8-a1f0-7abc-8def-0123456789a'),
+        throwsFormatException,
+      );
       expect(() => Uuid.parse(''), throwsFormatException);
     });
 
     test('rejects misplaced hyphens', () {
-      expect(() => Uuid.parse('0193c4e8a-1f0-7abc-8def-0123456789ab'),
-          throwsFormatException);
+      expect(
+        () => Uuid.parse('0193c4e8a-1f0-7abc-8def-0123456789ab'),
+        throwsFormatException,
+      );
     });
 
     test('rejects non-hex characters', () {
-      expect(() => Uuid.parse('0193c4e8-a1f0-7abc-8def-0123456789az'),
-          throwsFormatException);
+      expect(
+        () => Uuid.parse('0193c4e8-a1f0-7abc-8def-0123456789az'),
+        throwsFormatException,
+      );
     });
 
     test('rejects the wrong byte count', () {

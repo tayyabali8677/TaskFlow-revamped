@@ -48,10 +48,10 @@ enum VersionReason {
   final String dbValue;
 
   static VersionReason fromDb(String value) => values.firstWhere(
-        (r) => r.dbValue == value,
-        orElse: () =>
-            throw ArgumentError.value(value, 'value', 'unknown version reason'),
-      );
+    (r) => r.dbValue == value,
+    orElse: () =>
+        throw ArgumentError.value(value, 'value', 'unknown version reason'),
+  );
 }
 
 /// The newest stored version of a note, as the policy needs to see it.
@@ -107,18 +107,23 @@ abstract final class VersionPolicy {
   }
 
   /// The size of the edit between two bodies; see the library comment.
-  static int changedChars(String before, String after,
-      {String format = bodyFormatDeltaV1}) {
-    final a = (NoteDocument.tryParse(before, format: format) ??
-            NoteDocument.fromPlainText(before))
-        .plainText
-        .runes
-        .toList(growable: false);
-    final b = (NoteDocument.tryParse(after, format: format) ??
-            NoteDocument.fromPlainText(after))
-        .plainText
-        .runes
-        .toList(growable: false);
+  static int changedChars(
+    String before,
+    String after, {
+    String format = bodyFormatDeltaV1,
+  }) {
+    final a =
+        (NoteDocument.tryParse(before, format: format) ??
+                NoteDocument.fromPlainText(before))
+            .plainText
+            .runes
+            .toList(growable: false);
+    final b =
+        (NoteDocument.tryParse(after, format: format) ??
+                NoteDocument.fromPlainText(after))
+            .plainText
+            .runes
+            .toList(growable: false);
     var prefix = 0;
     while (prefix < a.length && prefix < b.length && a[prefix] == b[prefix]) {
       prefix++;
@@ -147,10 +152,9 @@ abstract final class VersionPolicy {
       return bySaved != 0 ? bySaved : b.id.compareTo(a.id);
     }
 
-    final candidates = versions
-        .where((v) => v.reason != VersionReason.conflictLoser)
-        .toList()
-      ..sort(order);
+    final candidates =
+        versions.where((v) => v.reason != VersionReason.conflictLoser).toList()
+          ..sort(order);
 
     final remove = <String>{};
     final keptDays = <int>{};

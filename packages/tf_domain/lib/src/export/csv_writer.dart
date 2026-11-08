@@ -65,7 +65,8 @@ String csvCell(Object? value, [CsvOptions options = const CsvOptions()]) {
     text = "'$text";
   }
   if (text.isEmpty) return '""';
-  final needsQuotes = text.contains(options.delimiter) ||
+  final needsQuotes =
+      text.contains(options.delimiter) ||
       text.contains('"') ||
       text.contains('\n') ||
       text.contains('\r') ||

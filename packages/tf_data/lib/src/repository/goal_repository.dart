@@ -13,6 +13,7 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
 import 'life_ids.dart';
+import 'listener_guard.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
@@ -78,11 +79,21 @@ final class GoalWithProgress {
 
 /// Reads and writes `goals`, `key_results` and `goal_links`.
 final class GoalRepository {
-  GoalRepository(this._db, this._sync, this._tombstones);
+  GoalRepository(
+    this._db,
+    this._sync,
+    this._tombstones, {
+    this.progress,
+    ListenerGuard? guard,
+  }) : _guard = guard ?? ListenerGuard(_db);
 
   final TaskFlowDatabase _db;
   final SyncContext _sync;
   final TombstoneService _tombstones;
+
+  /// Told when a key result moves forward, inside the write, through [_guard].
+  final ProgressListener? progress;
+  final ListenerGuard _guard;
 
   static const _statuses = {'active', 'achieved', 'abandoned'};
   static const _linkTables = {
@@ -446,6 +457,15 @@ final class GoalRepository {
           unit: unit,
         ),
       );
+      final p = progress;
+      if (p != null &&
+          current.present &&
+          current.value > existing.currentValue) {
+        await _guard.run(
+          'ProgressListener.onKeyResultProgressed',
+          () => p.onKeyResultProgressed(id, '${current.value}'),
+        );
+      }
       return (await findKeyResult(id))!;
     });
   }

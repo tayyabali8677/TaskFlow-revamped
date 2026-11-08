@@ -80,11 +80,18 @@ final class StreakResult {
       other.lastCompleted == lastCompleted;
 
   @override
-  int get hashCode => Object.hash(current, longest, shieldsUsed, isDueToday,
-      isCompletedToday, lastCompleted);
+  int get hashCode => Object.hash(
+    current,
+    longest,
+    shieldsUsed,
+    isDueToday,
+    isCompletedToday,
+    lastCompleted,
+  );
 
   @override
-  String toString() => 'StreakResult(current: $current, longest: $longest, '
+  String toString() =>
+      'StreakResult(current: $current, longest: $longest, '
       'shieldsUsed: $shieldsUsed)';
 }
 
@@ -117,10 +124,7 @@ final class StreakCalculator {
   static const int _maxLookBackDays = 3660; // about ten years
 
   /// Calculates the streak as of [today].
-  StreakResult calculate({
-    required LocalDate today,
-    int availableShields = 0,
-  }) {
+  StreakResult calculate({required LocalDate today, int availableShields = 0}) {
     if (availableShields < 0) {
       throw ArgumentError.value(
         availableShields,

@@ -33,8 +33,10 @@ void main() {
         counter: 0xABCD,
         deviceId: deviceA,
       );
-      expect(clock.toString(),
-          matches(RegExp(r'^[0-9a-f]{12}-[0-9a-f]{4}-[0-9a-f]{16}$')));
+      expect(
+        clock.toString(),
+        matches(RegExp(r'^[0-9a-f]{12}-[0-9a-f]{4}-[0-9a-f]{16}$')),
+      );
     });
 
     test('round trips through parse', () {
@@ -147,13 +149,19 @@ void main() {
 
       for (final wall in [4000, 3000, 1, 0, 4999]) {
         final next = clock.tick(wallMillis: wall);
-        expect(next > clock, isTrue,
-            reason: 'tick at wall $wall must still advance');
+        expect(
+          next > clock,
+          isTrue,
+          reason: 'tick at wall $wall must still advance',
+        );
         clock = next;
       }
       expect(clock > before, isTrue);
-      expect(clock.millis, 5000,
-          reason: 'physical part held, counter advanced');
+      expect(
+        clock.millis,
+        5000,
+        reason: 'physical part held, counter advanced',
+      );
     });
 
     test('is strictly increasing over a long run', () {
@@ -191,8 +199,11 @@ void main() {
 
       final merged = a.merge(remote, wallMillis: 1500);
       expect(merged > a, isTrue);
-      expect(merged > remote, isTrue,
-          reason: 'must sort after the clock it absorbed');
+      expect(
+        merged > remote,
+        isTrue,
+        reason: 'must sort after the clock it absorbed',
+      );
       expect(merged.deviceId, deviceA, reason: 'stays this device');
     });
 
@@ -248,8 +259,10 @@ void main() {
 
       final onDeviceA = [fromA, fromB]..sort();
       final onDeviceB = [fromB, fromA]..sort();
-      expect(onDeviceA.map((c) => c.toString()).toList(),
-          onDeviceB.map((c) => c.toString()).toList());
+      expect(
+        onDeviceA.map((c) => c.toString()).toList(),
+        onDeviceB.map((c) => c.toString()).toList(),
+      );
     });
   });
 

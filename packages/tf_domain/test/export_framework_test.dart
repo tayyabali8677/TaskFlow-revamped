@@ -33,14 +33,18 @@ void main() {
 
     test('a duplicate id is refused', () {
       final r = ExporterRegistry([_spec('a', ExportFormat.json)]);
-      expect(() => r.register(_spec('a', ExportFormat.ics)),
-          throwsA(isA<ArgumentError>()));
+      expect(
+        () => r.register(_spec('a', ExportFormat.ics)),
+        throwsA(isA<ArgumentError>()),
+      );
     });
 
     test('the list cannot be changed from outside', () {
       final r = ExporterRegistry([_spec('a', ExportFormat.json)]);
-      expect(() => r.all.add(_spec('b', ExportFormat.json)),
-          throwsUnsupportedError);
+      expect(
+        () => r.all.add(_spec('b', ExportFormat.json)),
+        throwsUnsupportedError,
+      );
     });
   });
 
@@ -61,10 +65,14 @@ void main() {
 
     test('a context reports to its listener', () {
       final seen = <ExportProgress>[];
-      ExportContext(now: DateTime(2026), onProgress: seen.add)
-          .report(2, 5, 'tasks');
+      ExportContext(
+        now: DateTime(2026),
+        onProgress: seen.add,
+      ).report(2, 5, 'tasks');
       expect(
-          seen.single, const ExportProgress(done: 2, total: 5, stage: 'tasks'));
+        seen.single,
+        const ExportProgress(done: 2, total: 5, stage: 'tasks'),
+      );
     });
   });
 
@@ -81,12 +89,18 @@ void main() {
 
     test('file names carry the local date and the extension', () {
       final now = DateTime(2026, 3, 5, 23, 59);
-      expect(exportFileName('tasks', ExportFormat.csv, now),
-          'taskflow-tasks-2026-03-05.csv');
-      expect(exportFileName('schedule', ExportFormat.ics, now),
-          'taskflow-schedule-2026-03-05.ics');
-      expect(exportFileName('data', ExportFormat.json, now),
-          'taskflow-data-2026-03-05.json');
+      expect(
+        exportFileName('tasks', ExportFormat.csv, now),
+        'taskflow-tasks-2026-03-05.csv',
+      );
+      expect(
+        exportFileName('schedule', ExportFormat.ics, now),
+        'taskflow-schedule-2026-03-05.ics',
+      );
+      expect(
+        exportFileName('data', ExportFormat.json, now),
+        'taskflow-data-2026-03-05.json',
+      );
     });
 
     test('formats know their mime types', () {

@@ -27,8 +27,7 @@ enum TaskStatus {
   bool get isOpen => !isClosed;
 
   static TaskStatus fromDb(String value) => values.firstWhere(
-        (s) => s.dbValue == value,
-        orElse: () =>
-            throw ArgumentError.value(value, 'value', 'unknown status'),
-      );
+    (s) => s.dbValue == value,
+    orElse: () => throw ArgumentError.value(value, 'value', 'unknown status'),
+  );
 }

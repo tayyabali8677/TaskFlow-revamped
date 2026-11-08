@@ -99,7 +99,7 @@ abstract final class BudgetResolver {
   /// [from], for categories that have no row of their own in [to] (S-63 "copy
   /// last month forward"). Existing rows in [to] are never overwritten.
   static List<({String categoryId, Money limit, int thresholdPercent})>
-      copyForward(
+  copyForward(
     LocalMonth from,
     LocalMonth to,
     Iterable<BudgetRow> rows, {

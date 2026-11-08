@@ -107,15 +107,13 @@ Uuid deterministicId(NaturallyKeyedTable table, List<String> keyParts) {
 
 /// The id of the completion of [habitId] on [date].
 Uuid habitCompletionId(String habitId, LocalDate date) => deterministicId(
-      NaturallyKeyedTable.habitCompletions,
-      [habitId, date.toString()],
-    );
+  NaturallyKeyedTable.habitCompletions,
+  [habitId, date.toString()],
+);
 
 /// The id of the skip of [habitId] on [date].
-Uuid habitSkipId(String habitId, LocalDate date) => deterministicId(
-      NaturallyKeyedTable.habitSkips,
-      [habitId, date.toString()],
-    );
+Uuid habitSkipId(String habitId, LocalDate date) =>
+    deterministicId(NaturallyKeyedTable.habitSkips, [habitId, date.toString()]);
 
 /// The id of the override of [ruleId] at [occurrenceDate].
 ///
@@ -123,26 +121,22 @@ Uuid habitSkipId(String habitId, LocalDate date) => deterministicId(
 /// `OccurrenceOverride`. Moving Tuesday's instance to Thursday must not collide
 /// with Thursday's own instance.
 Uuid recurrenceOverrideId(String ruleId, LocalDate occurrenceDate) =>
-    deterministicId(
-      NaturallyKeyedTable.recurrenceOverrides,
-      [ruleId, occurrenceDate.toString()],
-    );
+    deterministicId(NaturallyKeyedTable.recurrenceOverrides, [
+      ruleId,
+      occurrenceDate.toString(),
+    ]);
 
 /// The id of the membership of [tagId] on [taskId] (P2 D5).
 ///
 /// Two devices tagging the same task with the same tag offline compute one id,
 /// so they merge as one row (add on one device, remove on the other becomes an
 /// ordinary last-writer-wins on `deleted_at`).
-Uuid taskTagId(String taskId, String tagId) => deterministicId(
-      NaturallyKeyedTable.taskTags,
-      [taskId, tagId],
-    );
+Uuid taskTagId(String taskId, String tagId) =>
+    deterministicId(NaturallyKeyedTable.taskTags, [taskId, tagId]);
 
 /// The id of the budget for [categoryId] in [periodMonth], as `YYYY-MM`.
-Uuid budgetId(String categoryId, String periodMonth) => deterministicId(
-      NaturallyKeyedTable.budgets,
-      [categoryId, periodMonth],
-    );
+Uuid budgetId(String categoryId, String periodMonth) =>
+    deterministicId(NaturallyKeyedTable.budgets, [categoryId, periodMonth]);
 
 /// The id of the mood log for [date].
 Uuid moodLogId(LocalDate date) =>

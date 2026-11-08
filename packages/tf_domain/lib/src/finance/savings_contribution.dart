@@ -29,10 +29,10 @@ enum ContributionKind {
   final String dbValue;
 
   static ContributionKind fromDb(String value) => values.firstWhere(
-        (k) => k.dbValue == value,
-        orElse: () => throw ArgumentError.value(
-            value, 'value', 'unknown contribution kind'),
-      );
+    (k) => k.dbValue == value,
+    orElse: () =>
+        throw ArgumentError.value(value, 'value', 'unknown contribution kind'),
+  );
 
   ContributionKind get opposite => this == ContributionKind.contribution
       ? ContributionKind.withdrawal
@@ -116,8 +116,10 @@ final class SavingsContribution with LedgerLifecycle {
       throw StateError('Cannot correct a voided contribution ($id).');
     }
     if (isSuperseded) {
-      throw StateError('Contribution $id was already corrected by '
-          '$supersededById. Correct that one instead.');
+      throw StateError(
+        'Contribution $id was already corrected by '
+        '$supersededById. Correct that one instead.',
+      );
     }
     final replacement = SavingsContribution(
       id: newId,
@@ -140,8 +142,10 @@ final class SavingsContribution with LedgerLifecycle {
       throw StateError('Cannot reverse a voided contribution ($id).');
     }
     if (isSuperseded) {
-      throw StateError('Contribution $id was corrected by $supersededById, '
-          'so it no longer counts. Reverse that one instead.');
+      throw StateError(
+        'Contribution $id was corrected by $supersededById, '
+        'so it no longer counts. Reverse that one instead.',
+      );
     }
     return SavingsContribution(
       id: newId,
@@ -163,53 +167,52 @@ final class SavingsContribution with LedgerLifecycle {
 
   /// Un-voids a record voided by mistake.
   SavingsContribution unvoid() => SavingsContribution(
-        id: id,
-        goalId: goalId,
-        amount: amount,
-        kind: kind,
-        date: date,
-        accountId: accountId,
-        note: note,
-        supersedesId: supersedesId,
-        supersededById: supersededById,
-        reversesId: reversesId,
-      );
+    id: id,
+    goalId: goalId,
+    amount: amount,
+    kind: kind,
+    date: date,
+    accountId: accountId,
+    note: note,
+    supersedesId: supersedesId,
+    supersededById: supersededById,
+    reversesId: reversesId,
+  );
 
   /// Changes the note in place. Annotation, not a money fact.
   SavingsContribution annotate(String? note) => SavingsContribution(
-        id: id,
-        goalId: goalId,
-        amount: amount,
-        kind: kind,
-        date: date,
-        accountId: accountId,
-        note: note,
-        supersedesId: supersedesId,
-        supersededById: supersededById,
-        reversesId: reversesId,
-        voidedAt: voidedAt,
-        voidReason: voidReason,
-      );
+    id: id,
+    goalId: goalId,
+    amount: amount,
+    kind: kind,
+    date: date,
+    accountId: accountId,
+    note: note,
+    supersedesId: supersedesId,
+    supersededById: supersededById,
+    reversesId: reversesId,
+    voidedAt: voidedAt,
+    voidReason: voidReason,
+  );
 
   SavingsContribution _copyWith({
     String? supersededById,
     int? voidedAt,
     String? voidReason,
-  }) =>
-      SavingsContribution(
-        id: id,
-        goalId: goalId,
-        amount: amount,
-        kind: kind,
-        date: date,
-        accountId: accountId,
-        note: note,
-        supersedesId: supersedesId,
-        supersededById: supersededById ?? this.supersededById,
-        reversesId: reversesId,
-        voidedAt: voidedAt ?? this.voidedAt,
-        voidReason: voidReason ?? this.voidReason,
-      );
+  }) => SavingsContribution(
+    id: id,
+    goalId: goalId,
+    amount: amount,
+    kind: kind,
+    date: date,
+    accountId: accountId,
+    note: note,
+    supersedesId: supersedesId,
+    supersededById: supersededById ?? this.supersededById,
+    reversesId: reversesId,
+    voidedAt: voidedAt ?? this.voidedAt,
+    voidReason: voidReason ?? this.voidReason,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -227,11 +230,23 @@ final class SavingsContribution with LedgerLifecycle {
       other.voidedAt == voidedAt;
 
   @override
-  int get hashCode => Object.hash(id, goalId, amount, kind, date, accountId,
-      note, supersedesId, supersededById, reversesId, voidedAt);
+  int get hashCode => Object.hash(
+    id,
+    goalId,
+    amount,
+    kind,
+    date,
+    accountId,
+    note,
+    supersedesId,
+    supersededById,
+    reversesId,
+    voidedAt,
+  );
 
   @override
-  String toString() => 'SavingsContribution($id ${kind.dbValue} '
+  String toString() =>
+      'SavingsContribution($id ${kind.dbValue} '
       '${amount.format()} goal $goalId on $date'
       '${isVoided ? ' [voided]' : ''}${isSuperseded ? ' [superseded]' : ''})';
 }

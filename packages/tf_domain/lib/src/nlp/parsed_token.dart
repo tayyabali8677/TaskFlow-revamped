@@ -114,7 +114,8 @@ final class ParsedToken {
   ({int start, int end}) get span => (start: start, end: end);
 
   @override
-  String toString() => 'ParsedToken(${type.name} "$text" -> $value'
+  String toString() =>
+      'ParsedToken(${type.name} "$text" -> $value'
       '${ambiguous ? ' ambiguous' : ''} [$start,$end))';
 }
 
@@ -150,10 +151,7 @@ final class ParseResult {
   /// plain text. This is what rejecting a chip does.
   String titleKeeping(Iterable<ParsedToken> rejected) {
     final rejectedSet = rejected.toSet();
-    return buildTitle(
-      input,
-      tokens.where((t) => !rejectedSet.contains(t)),
-    );
+    return buildTitle(input, tokens.where((t) => !rejectedSet.contains(t)));
   }
 
   @override

@@ -20,10 +20,7 @@ import 'savings_contribution.dart';
 
 /// An account's opening position.
 final class AccountOpening {
-  const AccountOpening({
-    required this.accountId,
-    required this.openingBalance,
-  });
+  const AccountOpening({required this.accountId, required this.openingBalance});
 
   final String accountId;
 
@@ -111,12 +108,12 @@ final class Ledger {
     Iterable<SavingsContribution> contributions = const [],
     Iterable<DebtRepayment> repayments = const [],
     Iterable<Debt> debts = const [],
-  })  : _openings = {for (final a in accounts) a.accountId: a},
-        _entries = List.unmodifiable(entries),
-        _transfers = List.unmodifiable(transfers),
-        _contributions = List.unmodifiable(contributions),
-        _repayments = List.unmodifiable(repayments),
-        _debts = {for (final d in debts) d.id: d} {
+  }) : _openings = {for (final a in accounts) a.accountId: a},
+       _entries = List.unmodifiable(entries),
+       _transfers = List.unmodifiable(transfers),
+       _contributions = List.unmodifiable(contributions),
+       _repayments = List.unmodifiable(repayments),
+       _debts = {for (final d in debts) d.id: d} {
     for (final r in _repayments) {
       if (r.accountId != null && !_debts.containsKey(r.debtId)) {
         throw ArgumentError.value(
@@ -181,50 +178,58 @@ final class Ledger {
 
     for (final e in _entries) {
       if (!keep(e) || e.accountId != accountId) continue;
-      out.add(AccountMovement(
-        date: e.date,
-        change: e.signedAmount,
-        recordId: e.id,
-        kind: LedgerRecordKind.entry,
-        note: e.description,
-        categoryId: e.categoryId,
-        record: e,
-      ));
+      out.add(
+        AccountMovement(
+          date: e.date,
+          change: e.signedAmount,
+          recordId: e.id,
+          kind: LedgerRecordKind.entry,
+          note: e.description,
+          categoryId: e.categoryId,
+          record: e,
+        ),
+      );
     }
     for (final t in _transfers) {
       if (!keep(t)) continue;
       final effect = t.effectOn(accountId, currency);
       if (effect.isZero) continue;
-      out.add(AccountMovement(
-        date: t.date,
-        change: effect,
-        recordId: t.id,
-        kind: LedgerRecordKind.transfer,
-        note: t.description,
-        record: t,
-      ));
+      out.add(
+        AccountMovement(
+          date: t.date,
+          change: effect,
+          recordId: t.id,
+          kind: LedgerRecordKind.transfer,
+          note: t.description,
+          record: t,
+        ),
+      );
     }
     for (final c in _contributions) {
       if (!keep(c) || c.accountId != accountId) continue;
-      out.add(AccountMovement(
-        date: c.date,
-        change: c.accountEffect,
-        recordId: c.id,
-        kind: LedgerRecordKind.contribution,
-        note: c.note,
-        record: c,
-      ));
+      out.add(
+        AccountMovement(
+          date: c.date,
+          change: c.accountEffect,
+          recordId: c.id,
+          kind: LedgerRecordKind.contribution,
+          note: c.note,
+          record: c,
+        ),
+      );
     }
     for (final r in _repayments) {
       if (!keep(r) || r.accountId != accountId) continue;
-      out.add(AccountMovement(
-        date: r.date,
-        change: r.accountEffect(_debts[r.debtId]!.direction),
-        recordId: r.id,
-        kind: LedgerRecordKind.repayment,
-        note: r.note,
-        record: r,
-      ));
+      out.add(
+        AccountMovement(
+          date: r.date,
+          change: r.accountEffect(_debts[r.debtId]!.direction),
+          recordId: r.id,
+          kind: LedgerRecordKind.repayment,
+          note: r.note,
+          record: r,
+        ),
+      );
     }
     return out;
   }
@@ -346,19 +351,21 @@ final class Ledger {
     final lines = <LedgerLine>[];
     for (final movement in movements) {
       running += movement.change;
-      lines.add(LedgerLine(
-        date: movement.date,
-        change: movement.change,
-        balance: running,
-        recordId: movement.recordId,
-        description: movement.note,
-      ));
+      lines.add(
+        LedgerLine(
+          date: movement.date,
+          change: movement.change,
+          balance: running,
+          recordId: movement.recordId,
+          description: movement.note,
+        ),
+      );
     }
 
     return (
       opening: opening,
       lines: List.unmodifiable(lines),
-      closing: running
+      closing: running,
     );
   }
 
@@ -550,10 +557,7 @@ final class Ledger {
 
   DebtRepayment? currentRepaymentOf(String id) => _current(_repayments, id);
 
-  static List<T> _chain<T extends LedgerLifecycle>(
-    List<T> all,
-    String id,
-  ) {
+  static List<T> _chain<T extends LedgerLifecycle>(List<T> all, String id) {
     final byId = {for (final r in all) r.id: r};
     var record = byId[id];
     if (record == null) return const [];
@@ -576,10 +580,7 @@ final class Ledger {
     return List.unmodifiable(chain);
   }
 
-  static T? _current<T extends LedgerLifecycle>(
-    List<T> all,
-    String id,
-  ) {
+  static T? _current<T extends LedgerLifecycle>(List<T> all, String id) {
     final byId = {for (final r in all) r.id: r};
     var record = byId[id];
     final seen = <String>{};

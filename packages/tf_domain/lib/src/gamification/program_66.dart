@@ -51,10 +51,8 @@ final class ProgramDay {
 /// Scoped by the program so a restarted program's day 1 never collides with
 /// the archived program's day 1. Both devices checking in on the same day
 /// compute the same id and merge to one row.
-Uuid programDayId(String programId, int day) => Uuid.v5(
-      NaturallyKeyedTable.rpgProgramDays.namespace,
-      '$programId|$day',
-    );
+Uuid programDayId(String programId, int day) =>
+    Uuid.v5(NaturallyKeyedTable.rpgProgramDays.namespace, '$programId|$day');
 
 /// What a check-in attempt did.
 enum CheckInOutcome {
@@ -164,8 +162,9 @@ final class ProgramProgress {
     }
 
     // Days that are over: every day before today, up to day 66.
-    final lastOver =
-        n < 1 ? 0 : (n - 1 > programLengthDays ? programLengthDays : n - 1);
+    final lastOver = n < 1
+        ? 0
+        : (n - 1 > programLengthDays ? programLengthDays : n - 1);
     final missed = [
       for (var d = 1; d <= lastOver; d++)
         if (!checked.contains(d)) d,
@@ -187,8 +186,9 @@ final class ProgramProgress {
     // is not over, so it does not break the run).
     final inRange = n >= 1 && n <= programLengthDays;
     final today0 = inRange && checked.contains(n);
-    var anchor =
-        n > programLengthDays ? programLengthDays : (today0 ? n : n - 1);
+    var anchor = n > programLengthDays
+        ? programLengthDays
+        : (today0 ? n : n - 1);
     var current = 0;
     if (n >= 1) {
       while (anchor >= 1 && checked.contains(anchor)) {

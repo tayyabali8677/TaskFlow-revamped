@@ -104,14 +104,16 @@ final class LoanSchedule {
         }
       }
       balance -= part;
-      list.add(LoanInstalment(
-        number: i,
-        date: firstPaymentDate.addMonths(i - 1),
-        payment: payment,
-        interest: interest,
-        principal: part,
-        balanceAfter: balance,
-      ));
+      list.add(
+        LoanInstalment(
+          number: i,
+          date: firstPaymentDate.addMonths(i - 1),
+          payment: payment,
+          interest: interest,
+          principal: part,
+          balanceAfter: balance,
+        ),
+      );
     }
     return LoanSchedule._(
       principal: principal,
@@ -151,21 +153,24 @@ final class LoanSchedule {
       } else {
         if (payment <= interest) {
           throw StateError(
-              'a payment of ${payment.format()} does not cover the '
-              '${interest.format()} of interest, so the balance never falls');
+            'a payment of ${payment.format()} does not cover the '
+            '${interest.format()} of interest, so the balance never falls',
+          );
         }
         paid = payment;
         part = payment - interest;
       }
       balance -= part;
-      list.add(LoanInstalment(
-        number: i,
-        date: firstPaymentDate.addMonths(i - 1),
-        payment: paid,
-        interest: interest,
-        principal: part,
-        balanceAfter: balance,
-      ));
+      list.add(
+        LoanInstalment(
+          number: i,
+          date: firstPaymentDate.addMonths(i - 1),
+          payment: paid,
+          interest: interest,
+          principal: part,
+          balanceAfter: balance,
+        ),
+      );
     }
     return LoanSchedule._(
       principal: principal,
@@ -189,7 +194,9 @@ final class LoanSchedule {
   int get months => instalments.length;
 
   Money get totalInterest => instalments.fold(
-      Money.zero(principal.currency), (t, i) => t + i.interest);
+    Money.zero(principal.currency),
+    (t, i) => t + i.interest,
+  );
 
   Money get totalPaid =>
       instalments.fold(Money.zero(principal.currency), (t, i) => t + i.payment);
@@ -219,7 +226,10 @@ final class LoanSchedule {
     }
     if (rate < 0 || rate > maxRateBasisPoints) {
       throw ArgumentError.value(
-          rate, 'annualRateBasisPoints', 'must be 0..$maxRateBasisPoints');
+        rate,
+        'annualRateBasisPoints',
+        'must be 0..$maxRateBasisPoints',
+      );
     }
   }
 }

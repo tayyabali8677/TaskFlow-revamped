@@ -268,20 +268,22 @@ abstract final class StatementBuilder {
       }
 
       final later = asOfRecorded != null;
-      lines.add(StatementLine(
-        date: m.date,
-        change: m.change,
-        balance: running,
-        recordId: m.recordId,
-        kind: m.kind,
-        note: m.note,
-        categoryId: m.categoryId,
-        isCorrection: record.isCorrection,
-        isReversal: record.isReversal,
-        correctedLater: later && record.isSuperseded,
-        voidedLater: later && record.isVoided,
-        supersededById: later ? record.supersededById : null,
-      ));
+      lines.add(
+        StatementLine(
+          date: m.date,
+          change: m.change,
+          balance: running,
+          recordId: m.recordId,
+          kind: m.kind,
+          note: m.note,
+          categoryId: m.categoryId,
+          isCorrection: record.isCorrection,
+          isReversal: record.isReversal,
+          correctedLater: later && record.isSuperseded,
+          voidedLater: later && record.isVoided,
+          supersededById: later ? record.supersededById : null,
+        ),
+      );
     }
 
     return Statement(
@@ -304,20 +306,19 @@ abstract final class StatementBuilder {
   static List<AccountMonthTotals> accountTotals(
     Ledger ledger,
     LocalMonth month,
-  ) =>
-      [
-        for (final id in ledger.accountIds)
-          () {
-            final s = build(ledger, accountId: id, month: month);
-            return AccountMonthTotals(
-              accountId: id,
-              opening: s.opening,
-              closing: s.closing,
-              moneyIn: s.moneyIn,
-              moneyOut: s.moneyOut,
-            );
-          }(),
-      ];
+  ) => [
+    for (final id in ledger.accountIds)
+      () {
+        final s = build(ledger, accountId: id, month: month);
+        return AccountMonthTotals(
+          accountId: id,
+          opening: s.opening,
+          closing: s.closing,
+          moneyIn: s.moneyIn,
+          moneyOut: s.moneyOut,
+        );
+      }(),
+  ];
 
   static AuditLine _auditLine(
     AccountMovement m,

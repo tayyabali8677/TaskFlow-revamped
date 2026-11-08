@@ -57,10 +57,10 @@ enum Frequency {
   bool get isMonthly => this == monthly || this == lastDayOfMonth;
 
   static Frequency fromDb(String value) => values.firstWhere(
-        (f) => f.dbValue == value,
-        orElse: () =>
-            throw ArgumentError.value(value, 'value', 'unknown frequency'),
-      );
+    (f) => f.dbValue == value,
+    orElse: () =>
+        throw ArgumentError.value(value, 'value', 'unknown frequency'),
+  );
 }
 
 /// When a rule stops producing occurrences.
@@ -158,16 +158,16 @@ final class RecurrenceRule {
 
   /// Total number of occurrences, or null when the rule never ends.
   int? get totalOccurrences => switch (end) {
-        _AfterCount(:final count) => count,
-        _ => null,
-      };
+    _AfterCount(:final count) => count,
+    _ => null,
+  };
 
   /// The end date when [end] is `onDate`, otherwise null. Lets persistence map
   /// the sealed [RecurrenceEnd] without reaching into its private subtypes.
   LocalDate? get endDate => switch (end) {
-        _OnDate(:final date) => date,
-        _ => null,
-      };
+    _OnDate(:final date) => date,
+    _ => null,
+  };
 
   /// The occurrence at [index], zero-based, or null if the rule has ended.
   ///
@@ -186,14 +186,14 @@ final class RecurrenceRule {
   }
 
   LocalDate _rawOccurrenceAt(int index) => switch (frequency) {
-        Frequency.daily => startDate.addDays(index),
-        Frequency.custom => startDate.addDays(index * interval),
-        Frequency.weekly => startDate.addDays(index * 7),
-        Frequency.biweekly => startDate.addDays(index * 14),
-        Frequency.weekdays => _weekdayAt(index),
-        Frequency.monthly => startDate.addMonths(index),
-        Frequency.lastDayOfMonth => startDate.addMonths(index).endOfMonth,
-      };
+    Frequency.daily => startDate.addDays(index),
+    Frequency.custom => startDate.addDays(index * interval),
+    Frequency.weekly => startDate.addDays(index * 7),
+    Frequency.biweekly => startDate.addDays(index * 14),
+    Frequency.weekdays => _weekdayAt(index),
+    Frequency.monthly => startDate.addMonths(index),
+    Frequency.lastDayOfMonth => startDate.addMonths(index).endOfMonth,
+  };
 
   /// The first occurrence, or null if the rule somehow produces none.
   LocalDate? get firstOccurrence => occurrenceAt(0);
@@ -276,15 +276,14 @@ final class RecurrenceRule {
 
   /// A plain-language description, for example "Every weekday".
   String describe() => switch (frequency) {
-        Frequency.daily => 'Every day',
-        Frequency.weekdays => 'Every weekday',
-        Frequency.weekly => 'Every week',
-        Frequency.biweekly => 'Every 2 weeks',
-        Frequency.monthly => 'Every month on the ${_ordinal(startDate.day)}',
-        Frequency.lastDayOfMonth => 'Last day of each month',
-        Frequency.custom =>
-          interval == 1 ? 'Every day' : 'Every $interval days',
-      };
+    Frequency.daily => 'Every day',
+    Frequency.weekdays => 'Every weekday',
+    Frequency.weekly => 'Every week',
+    Frequency.biweekly => 'Every 2 weeks',
+    Frequency.monthly => 'Every month on the ${_ordinal(startDate.day)}',
+    Frequency.lastDayOfMonth => 'Last day of each month',
+    Frequency.custom => interval == 1 ? 'Every day' : 'Every $interval days',
+  };
 
   /// The description plus its end condition, for example
   /// "Every week, until 2026-12-31".
@@ -302,13 +301,12 @@ final class RecurrenceRule {
     LocalDate? startDate,
     int? interval,
     RecurrenceEnd? end,
-  }) =>
-      RecurrenceRule(
-        frequency: frequency ?? this.frequency,
-        startDate: startDate ?? this.startDate,
-        interval: interval ?? this.interval,
-        end: end ?? this.end,
-      );
+  }) => RecurrenceRule(
+    frequency: frequency ?? this.frequency,
+    startDate: startDate ?? this.startDate,
+    interval: interval ?? this.interval,
+    end: end ?? this.end,
+  );
 
   // ── index maths ─────────────────────────────────────────────────────────
 

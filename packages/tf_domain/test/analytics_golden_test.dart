@@ -35,8 +35,8 @@ List<AnalyticsTask> tasks() {
           status: cancelled
               ? TaskStatus.cancelled
               : done
-                  ? TaskStatus.completed
-                  : (n % 2 == 0 ? TaskStatus.pending : TaskStatus.inProgress),
+              ? TaskStatus.completed
+              : (n % 2 == 0 ? TaskStatus.pending : TaskStatus.inProgress),
           priority: Priority.values[n % 5],
           createdOn: created,
           dueDate: n % 5 == 4 ? null : due,
@@ -57,32 +57,32 @@ List<AnalyticsTask> tasks() {
 }
 
 List<AnalyticsFocus> focus() => [
-      for (var i = 0; i < 120; i++)
-        if (i % 3 != 2)
-          for (var k = 0; k <= i % 2; k++)
-            AnalyticsFocus(
-              date: first.addDays(i),
-              minutes: 25 + (i * 11 + k * 17) % 50,
-              projectId: ['alpha', 'beta', 'gamma'][(i + k) % 3],
-            ),
-    ];
+  for (var i = 0; i < 120; i++)
+    if (i % 3 != 2)
+      for (var k = 0; k <= i % 2; k++)
+        AnalyticsFocus(
+          date: first.addDays(i),
+          minutes: 25 + (i * 11 + k * 17) % 50,
+          projectId: ['alpha', 'beta', 'gamma'][(i + k) % 3],
+        ),
+];
 
 List<AnalyticsMood> moods() => [
-      for (var i = 0; i < 120; i += 2)
-        AnalyticsMood(date: first.addDays(i), mood: 1 + (i * 3) % 5),
-    ];
+  for (var i = 0; i < 120; i += 2)
+    AnalyticsMood(date: first.addDays(i), mood: 1 + (i * 3) % 5),
+];
 
 List<AnalyticsHabitDay> habitDays() => [
-      for (var i = 0; i < 120; i++)
-        for (final h in ['h1', 'h2', 'h3'])
-          if ((i + h.codeUnitAt(1)) % 5 != 0)
-            AnalyticsHabitDay(
-              habitId: h,
-              date: first.addDays(i),
-              done: (i * 7 + h.codeUnitAt(1)) % 4 != 0,
-              skipped: (i + h.codeUnitAt(1)) % 13 == 0,
-            ),
-    ];
+  for (var i = 0; i < 120; i++)
+    for (final h in ['h1', 'h2', 'h3'])
+      if ((i + h.codeUnitAt(1)) % 5 != 0)
+        AnalyticsHabitDay(
+          habitId: h,
+          date: first.addDays(i),
+          done: (i * 7 + h.codeUnitAt(1)) % 4 != 0,
+          skipped: (i + h.codeUnitAt(1)) % 13 == 0,
+        ),
+];
 
 String render() {
   final b = StringBuffer();
@@ -96,7 +96,8 @@ String render() {
 
   h('period');
   line(
-      '30D ${p30.start}..${p30.end}; previous ${p30.previous.start}..${p30.previous.end}');
+    '30D ${p30.start}..${p30.end}; previous ${p30.previous.start}..${p30.previous.end}',
+  );
 
   h('completion rate 30D / previous');
   for (final p in [p30, p30.previous]) {
@@ -111,8 +112,10 @@ String render() {
   h('completion trend 90D weekly');
   final trend = TaskAnalytics.completionTrend(t, p90).dataOrNull!;
   for (final p in trend) {
-    line('${p.bucket.start}..${p.bucket.end}${p.bucket.isPartial ? '*' : ''} '
-        'created ${p.created} done ${p.completed} rate ${p.ratePercent}%');
+    line(
+      '${p.bucket.start}..${p.bucket.end}${p.bucket.isPartial ? '*' : ''} '
+      'created ${p.created} done ${p.completed} rate ${p.ratePercent}%',
+    );
   }
 
   h('weekly velocity (12 weeks)');
@@ -131,13 +134,16 @@ String render() {
   h('time per priority 90D');
   for (final s in TaskAnalytics.timePerPriority(t, p90).dataOrNull!) {
     line(
-        '${s.priority.dbValue} avg ${s.avgMinutes} n ${s.taskCount} total ${s.totalMinutes}');
+      '${s.priority.dbValue} avg ${s.avgMinutes} n ${s.taskCount} total ${s.totalMinutes}',
+    );
   }
 
   h('estimate accuracy 90D');
   final e = TaskAnalytics.estimateAccuracy(t, p90).dataOrNull!;
-  line('n ${e.total} over ${e.over} on ${e.onTrack} under ${e.under} '
-      'score ${e.accuracyScore} variance ${e.varianceMinutes}');
+  line(
+    'n ${e.total} over ${e.over} on ${e.onTrack} under ${e.under} '
+    'score ${e.accuracyScore} variance ${e.varianceMinutes}',
+  );
 
   h('late completion 90D');
   final late = TaskAnalytics.lateCompletionRate(t, p90).dataOrNull!;
@@ -146,7 +152,8 @@ String render() {
   h('hourly heatmap 90D');
   final hm = TaskAnalytics.hourlyHeatmap(t, p90).dataOrNull!;
   line(
-      'total ${hm.total} max ${hm.max} peak hour ${hm.peakHour} peak weekday ${hm.peakWeekday}');
+    'total ${hm.total} max ${hm.max} peak hour ${hm.peakHour} peak weekday ${hm.peakWeekday}',
+  );
   for (var w = 0; w < 7; w++) {
     line(hm.grid[w].join(','));
   }
@@ -176,11 +183,13 @@ String render() {
   h('focus totals 30D');
   final ft = ActivityAnalytics.focusTotals(f, p30).dataOrNull!;
   line(
-      'total ${ft.totalMinutes} sessions ${ft.sessions} active ${ft.activeDays} '
-      'best ${ft.bestDayMinutes} on ${ft.bestDay} avg session ${ft.averageSessionMinutes}');
+    'total ${ft.totalMinutes} sessions ${ft.sessions} active ${ft.activeDays} '
+    'best ${ft.bestDayMinutes} on ${ft.bestDay} avg session ${ft.averageSessionMinutes}',
+  );
   line('by weekday ${ft.minutesByWeekday.join(' ')}');
   line(
-      'vs previous ${ActivityAnalytics.compare(p30, (p) => ActivityAnalytics.focusMinutes(f, p)).percentChange?.toStringAsFixed(1)}%');
+    'vs previous ${ActivityAnalytics.compare(p30, (p) => ActivityAnalytics.focusMinutes(f, p)).percentChange?.toStringAsFixed(1)}%',
+  );
 
   h('habit rates 30D');
   final hr = ActivityAnalytics.habitRates(habitDays(), p30).dataOrNull!;
@@ -197,7 +206,8 @@ String render() {
     period: p90,
   ).dataOrNull!;
   line(
-      'points ${mc.points.length} r ${mc.r.toStringAsFixed(4)} ${mc.strength.name}');
+    'points ${mc.points.length} r ${mc.r.toStringAsFixed(4)} ${mc.strength.name}',
+  );
 
   h('goal pace');
   final gp = ActivityAnalytics.goalPace(
@@ -214,9 +224,11 @@ String render() {
     ),
     today,
   ).dataOrNull!;
-  line('progress ${gp.progressPercent}% time ${gp.timePercent}% velocity '
-      '${gp.velocity.toStringAsFixed(3)} projected ${gp.projectedPercent}% '
-      'onTrack ${gp.onTrack} left ${gp.daysLeft}');
+  line(
+    'progress ${gp.progressPercent}% time ${gp.timePercent}% velocity '
+    '${gp.velocity.toStringAsFixed(3)} projected ${gp.projectedPercent}% '
+    'onTrack ${gp.onTrack} left ${gp.daysLeft}',
+  );
 
   h('streaks');
   final active = <LocalDate>{
@@ -225,7 +237,8 @@ String render() {
   };
   final ss = ActivityAnalytics.streakSummary(active, today: today, period: p30);
   line(
-      'current ${ss.current} longest ${ss.longest} last ${ss.lastActive} in30 ${ss.activeDaysInPeriod}');
+    'current ${ss.current} longest ${ss.longest} last ${ss.lastActive} in30 ${ss.activeDaysInPeriod}',
+  );
 
   h('daily heatmap 7D');
   final counts = <LocalDate, int>{};
@@ -234,16 +247,22 @@ String render() {
       counts[x.completedOn!] = (counts[x.completedOn!] ?? 0) + 1;
     }
   }
-  line(ActivityAnalytics.dailyHeatmap(counts, p7)
-      .map((c) => '${c.count}:${c.level}')
-      .join(' '));
+  line(
+    ActivityAnalytics.dailyHeatmap(
+      counts,
+      p7,
+    ).map((c) => '${c.count}:${c.level}').join(' '),
+  );
 
   h('productivity score 30D');
-  final ps =
-      ActivityAnalytics.productivityScore(tasks: t, focus: f, period: p30)
-          .dataOrNull!;
+  final ps = ActivityAnalytics.productivityScore(
+    tasks: t,
+    focus: f,
+    period: p30,
+  ).dataOrNull!;
   line(
-      'score ${ps.score} completion ${ps.completionPercent} onTime ${ps.onTimePercent} focusDays ${ps.focusDaysPercent}');
+    'score ${ps.score} completion ${ps.completionPercent} onTime ${ps.onTimePercent} focusDays ${ps.focusDaysPercent}',
+  );
 
   h('monthly report May 2026');
   final mr = ActivityAnalytics.monthlyReport(
@@ -254,9 +273,10 @@ String render() {
     habitDays: habitDays(),
   ).dataOrNull!;
   line(
-      'created ${mr.tasksCreated} completed ${mr.tasksCompleted} focus ${mr.focusMinutes}/${mr.focusSessions} '
-      'mood ${mr.averageMood?.toStringAsFixed(2)} (${mr.moodDays}) habit ${mr.habitPercent}% '
-      'top ${mr.topCategories.map((c) => '${c.category}:${c.count}').join(',')}');
+    'created ${mr.tasksCreated} completed ${mr.tasksCompleted} focus ${mr.focusMinutes}/${mr.focusSessions} '
+    'mood ${mr.averageMood?.toStringAsFixed(2)} (${mr.moodDays}) habit ${mr.habitPercent}% '
+    'top ${mr.topCategories.map((c) => '${c.category}:${c.count}').join(',')}',
+  );
   return b.toString();
 }
 
@@ -272,7 +292,8 @@ void main() {
     expect(
       actual,
       goldenFile.readAsStringSync(),
-      reason: 'run UPDATE_GOLDENS=1 dart test test/analytics_golden_test.dart '
+      reason:
+          'run UPDATE_GOLDENS=1 dart test test/analytics_golden_test.dart '
           'if the change is intended',
     );
   });
@@ -298,7 +319,9 @@ void main() {
               expect(buckets[i - 1].end.addDays(1), buckets[i].start);
             }
             final covered = buckets.fold<int>(
-                0, (s, b) => s + b.start.daysUntil(b.end) + 1);
+              0,
+              (s, b) => s + b.start.daysUntil(b.end) + 1,
+            );
             expect(covered, len);
           }
         }

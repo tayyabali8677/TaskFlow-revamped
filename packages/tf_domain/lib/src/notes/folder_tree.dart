@@ -131,8 +131,10 @@ final class FolderTree {
   }
 
   /// Folder names from the root down to [id], for a breadcrumb.
-  List<String> pathNames(String id) =>
-      [for (final a in ancestors(id)) _rows[a]!.name, _rows[id]!.name];
+  List<String> pathNames(String id) => [
+    for (final a in ancestors(id)) _rows[a]!.name,
+    _rows[id]!.name,
+  ];
 
   /// Every folder below [id], depth first in display order.
   List<String> descendants(String id) {

@@ -91,10 +91,9 @@ void main() {
     });
 
     test('XP arriving while XP is on screen still queues', () {
-      var q = CelebrationQueue().enqueue(
-        [ev(CelebrationKind.xp, 'xp', 10)],
-        now: t(0),
-      );
+      var q = CelebrationQueue().enqueue([
+        ev(CelebrationKind.xp, 'xp', 10),
+      ], now: t(0));
       q = q.enqueue([ev(CelebrationKind.xp, 'xp', 7)], now: t(100));
       expect(q.visible.single.amount, 10);
       expect(q.pending.single.amount, 7);
@@ -111,40 +110,39 @@ void main() {
       ], now: t(0));
       expect(q.visible.single.amount, 6);
       expect(
-          q.pending.where((e) => e.kind == CelebrationKind.combo).single.amount,
-          10);
+        q.pending.where((e) => e.kind == CelebrationKind.combo).single.amount,
+        10,
+      );
     });
 
     test('a duplicate key is dropped', () {
-      var q = CelebrationQueue().enqueue(
-        [ev(CelebrationKind.badge, 'badge:a')],
-        now: t(0),
-      );
+      var q = CelebrationQueue().enqueue([
+        ev(CelebrationKind.badge, 'badge:a'),
+      ], now: t(0));
       q = q.enqueue([ev(CelebrationKind.badge, 'badge:a')], now: t(1));
       expect(q.visible, hasLength(1));
       expect(q.pending, isEmpty);
     });
 
-    test('disabled in settings: nothing ever shows, and turning off clears',
-        () {
-      var q = CelebrationQueue(enabled: false).enqueue(
-        [ev(CelebrationKind.badge, 'badge:a')],
-        now: t(0),
-      );
-      expect(q.isIdle, isTrue);
-      var on = CelebrationQueue().enqueue(
-        [ev(CelebrationKind.badge, 'badge:a')],
-        now: t(0),
-      );
-      on = on.withEnabled(false);
-      expect(on.isIdle, isTrue);
-      on = on.enqueue([ev(CelebrationKind.card, 'card:a')], now: t(5));
-      expect(on.isIdle, isTrue);
-      q = q
-          .withEnabled(true)
-          .enqueue([ev(CelebrationKind.card, 'c')], now: t(0));
-      expect(q.visible, hasLength(1));
-    });
+    test(
+      'disabled in settings: nothing ever shows, and turning off clears',
+      () {
+        var q = CelebrationQueue(enabled: false)
+            .enqueue([ev(CelebrationKind.badge, 'badge:a')], now: t(0));
+        expect(q.isIdle, isTrue);
+        var on = CelebrationQueue().enqueue([
+          ev(CelebrationKind.badge, 'badge:a'),
+        ], now: t(0));
+        on = on.withEnabled(false);
+        expect(on.isIdle, isTrue);
+        on = on.enqueue([ev(CelebrationKind.card, 'card:a')], now: t(5));
+        expect(on.isIdle, isTrue);
+        q = q.withEnabled(true).enqueue([
+          ev(CelebrationKind.card, 'c'),
+        ], now: t(0));
+        expect(q.visible, hasLength(1));
+      },
+    );
 
     test('sync-applied events never celebrate', () {
       final q = CelebrationQueue().enqueue(
@@ -179,10 +177,9 @@ void main() {
     });
 
     test('zero XP is not celebrated', () {
-      final q = CelebrationQueue().enqueue(
-        [ev(CelebrationKind.xp, 'xp', 0)],
-        now: t(0),
-      );
+      final q = CelebrationQueue().enqueue([
+        ev(CelebrationKind.xp, 'xp', 0),
+      ], now: t(0));
       expect(q.isIdle, isTrue);
     });
 
@@ -209,8 +206,10 @@ void main() {
         CelebrationKind.xp,
       ]);
       expect(events.last.amount, 80);
-      expect(CelebrationFactory.seasonEnded(2, 'Gold').kind,
-          CelebrationKind.seasonEnded);
+      expect(
+        CelebrationFactory.seasonEnded(2, 'Gold').kind,
+        CelebrationKind.seasonEnded,
+      );
     });
 
     test('the factory reports combo, streak and challenge awards', () {
@@ -236,8 +235,10 @@ void main() {
         newRecords: recs,
       );
       expect(events.where((e) => e.kind == CelebrationKind.streak).length, 2);
-      expect(events.where((e) => e.kind == CelebrationKind.challenge),
-          hasLength(1));
+      expect(
+        events.where((e) => e.kind == CelebrationKind.challenge),
+        hasLength(1),
+      );
       l = l.plus(recs);
     });
   });
@@ -275,8 +276,8 @@ void main() {
 
   group('personal records', () {
     List<TaskDoneFact> tasksOn(String date, int n, {int hour = 10}) => [
-          for (var i = 0; i < n; i++) TaskDoneFact(date: d(date), hour: hour),
-        ];
+      for (var i = 0; i < n; i++) TaskDoneFact(date: d(date), hour: hour),
+    ];
 
     test('empty history is insufficient and says what is needed', () {
       final r = personalRecords();
@@ -338,7 +339,7 @@ void main() {
           d('2026-02-27'),
           d('2026-02-28'),
           d('2026-03-01'),
-          d('2026-03-03')
+          d('2026-03-03'),
         }),
         3,
       );
@@ -451,27 +452,75 @@ void main() {
 
     test('badges and cards earned in the year are counted', () {
       var l = AwardLedger.empty;
-      l = l.plus(AwardEngine.badgeEarned(
-        l,
-        badgeKey: 'first_task',
-        on: d('2026-03-02'),
-        at: t(1),
-      ));
-      l = l.plus(AwardEngine.badgeEarned(
-        l,
-        badgeKey: 'streak_3',
-        on: d('2025-03-02'),
-        at: t(2),
-      ));
-      l = l.plus(AwardEngine.cardEarned(
-        l,
-        cardKey: 'first_light',
-        on: d('2026-04-02'),
-        at: t(3),
-      ));
+      l = l.plus(
+        AwardEngine.badgeEarned(
+          l,
+          badgeKey: 'first_task',
+          on: d('2026-03-02'),
+          at: t(1),
+        ),
+      );
+      l = l.plus(
+        AwardEngine.badgeEarned(
+          l,
+          badgeKey: 'streak_3',
+          on: d('2025-03-02'),
+          at: t(2),
+        ),
+      );
+      l = l.plus(
+        AwardEngine.cardEarned(
+          l,
+          cardKey: 'first_light',
+          on: d('2026-04-02'),
+          at: t(3),
+        ),
+      );
       final w = yearlyWrapped(year: 2026, ledger: l);
       expect(w.badgesEarned, 1);
       expect(w.cardsEarned, 1);
+    });
+  });
+
+  group('from an award outcome', () {
+    test('levels and unlocks become events without ledgers', () {
+      final events = CelebrationFactory.fromOutcome(
+        levelBefore: 2,
+        levelAfter: 3,
+        newRecords: const [],
+        newBadges: const ['first_task'],
+        newCards: const ['first_light'],
+      );
+      expect(events.map((e) => e.kind), [
+        CelebrationKind.levelUp,
+        CelebrationKind.badge,
+        CelebrationKind.card,
+      ]);
+      expect(events.first.key, 'level:3');
+    });
+
+    test('no level change and nothing new is no event', () {
+      expect(
+        CelebrationFactory.fromOutcome(
+          levelBefore: 2,
+          levelAfter: 2,
+          newRecords: const [],
+        ),
+        isEmpty,
+      );
+    });
+  });
+
+  group('BadgeFacts.copyWith', () {
+    test('replaces only the named counts', () {
+      final f = const BadgeFacts(
+        tasksCompleted: 4,
+        notesCreated: 2,
+      ).copyWith(goalsCompleted: 3);
+      expect(f.tasksCompleted, 4);
+      expect(f.notesCreated, 2);
+      expect(f.goalsCompleted, 3);
+      expect(f.level, 1);
     });
   });
 }

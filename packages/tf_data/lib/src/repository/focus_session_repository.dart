@@ -15,6 +15,7 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'listener_guard.dart';
 import 'sync_context.dart';
 import 'time_ids.dart';
 import 'tombstones.dart';
@@ -54,11 +55,22 @@ final class FocusDayTotals {
 
 /// Reads and writes `focus_sessions`.
 final class FocusSessionRepository {
-  FocusSessionRepository(this._db, this._sync, this._tombstones);
+  FocusSessionRepository(
+    this._db,
+    this._sync,
+    this._tombstones, {
+    this.progress,
+    ListenerGuard? guard,
+  }) : _guard = guard ?? ListenerGuard(_db);
 
   final TaskFlowDatabase _db;
   final SyncContext _sync;
   final TombstoneService _tombstones;
+
+  /// Told about every new finished work phase, a deleted session and a
+  /// restored one, inside the write, through [_guard].
+  final ProgressListener? progress;
+  final ListenerGuard _guard;
 
   /// The id this install gives [recordId] (a `FocusRecord.id`).
   static String idFor(DeviceId device, String recordId) =>
@@ -99,7 +111,9 @@ final class FocusSessionRepository {
               soundUsed: Value(soundUsed),
             ),
           );
-      return (await _any(id))!;
+      final row = (await _any(id))!;
+      await _awardLogged(row);
+      return row;
     });
   }
 
@@ -130,14 +144,43 @@ final class FocusSessionRepository {
   /// Deletes a session from the history (a tombstone). The returned counts
   /// carry the delete's clock for [restore]. Deleting a deleted session
   /// changes nothing.
-  Future<SubtreeCounts> delete(String id) =>
-      _tombstones.softDelete('focus_sessions', id);
+  Future<SubtreeCounts> delete(String id) => _db.transaction(() async {
+        final counts = await _tombstones.softDelete('focus_sessions', id);
+        final p = progress;
+        if (p != null && counts.total > 0) {
+          await _guard.run(
+            'ProgressListener.onFocusRemoved',
+            () => p.onFocusRemoved(id),
+          );
+        }
+        return counts;
+      });
 
   /// Undoes [delete]. Refused with [RestoreRefused] if the row changed since
   /// the delete [expectedHlc] came from (deleted again, say), and with a
   /// [StateError] if the session is not deleted.
   Future<SubtreeCounts> restore(String id, {required String expectedHlc}) =>
-      _tombstones.restore('focus_sessions', id, expectedHlc: expectedHlc);
+      _db.transaction(() async {
+        final counts = await _tombstones.restore('focus_sessions', id,
+            expectedHlc: expectedHlc);
+        final row = await find(id);
+        if (row != null) await _awardLogged(row);
+        return counts;
+      });
+
+  /// Tells [progress] about a finished work phase (not a break, not one that
+  /// was cut short).
+  Future<void> _awardLogged(FocusSessionRow row) async {
+    final p = progress;
+    if (p == null || row.kind != FocusPhase.work.dbValue || !row.completed) {
+      return;
+    }
+    final minutes = (row.actualSeconds / 60).round();
+    await _guard.run(
+      'ProgressListener.onFocusLogged',
+      () => p.onFocusLogged(row.id, minutes),
+    );
+  }
 
   // ── reads ───────────────────────────────────────────────────────────────
 

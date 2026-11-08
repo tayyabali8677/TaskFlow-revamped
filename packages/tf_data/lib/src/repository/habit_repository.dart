@@ -20,6 +20,7 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'listener_guard.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
@@ -49,11 +50,22 @@ final class HabitToday {
 /// Reads and writes `habits`, `habit_completions`, `habit_skips` and
 /// `habit_challenges`.
 final class HabitRepository {
-  HabitRepository(this._db, this._sync, this._tombstones);
+  HabitRepository(
+    this._db,
+    this._sync,
+    this._tombstones, {
+    this.progress,
+    ListenerGuard? guard,
+  }) : _guard = guard ?? ListenerGuard(_db);
 
   final TaskFlowDatabase _db;
   final SyncContext _sync;
   final TombstoneService _tombstones;
+
+  /// Told about every new tick and every tick taken back, inside the write,
+  /// through [_guard] (a failing award never undoes the tick).
+  final ProgressListener? progress;
+  final ListenerGuard _guard;
 
   static final RegExp _time = RegExp(r'^([01]\d|2[0-3]):[0-5]\d$');
   static final RegExp _days = RegExp(r'^[1-7]+$');
@@ -366,6 +378,13 @@ final class HabitRepository {
         );
       }
       await _clearSkip(habitId, date);
+      final p = progress;
+      if (p != null) {
+        await _guard.run(
+          'ProgressListener.onHabitCompleted',
+          () => p.onHabitCompleted(habitId, date),
+        );
+      }
       return (await _completionAny(id))!;
     });
   }
@@ -378,6 +397,13 @@ final class HabitRepository {
       final existing = await _completionAny(id);
       if (existing == null || existing.deletedAt != null) return false;
       await _tombstones.softDelete('habit_completions', id);
+      final p = progress;
+      if (p != null) {
+        await _guard.run(
+          'ProgressListener.onHabitUncompleted',
+          () => p.onHabitUncompleted(habitId, date),
+        );
+      }
       return true;
     });
   }

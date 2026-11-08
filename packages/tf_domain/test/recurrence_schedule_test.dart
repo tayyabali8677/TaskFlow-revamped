@@ -4,22 +4,19 @@ import 'package:tf_domain/tf_domain.dart';
 LocalDate d(String iso) => LocalDate.parse(iso);
 
 /// Every weekday from Monday 2026-03-02.
-RecurrenceRule weekdayRule() => RecurrenceRule(
-      frequency: Frequency.weekdays,
-      startDate: d('2026-03-02'),
-    );
+RecurrenceRule weekdayRule() =>
+    RecurrenceRule(frequency: Frequency.weekdays, startDate: d('2026-03-02'));
 
 RecurrenceSchedule schedule({
   Iterable<OccurrenceOverride> overrides = const [],
   bool autoAdvance = false,
   RecurrenceRule? rule,
-}) =>
-    RecurrenceSchedule(
-      rule: rule ?? weekdayRule(),
-      defaultPriority: Priority.medium,
-      overrides: overrides,
-      autoAdvance: autoAdvance,
-    );
+}) => RecurrenceSchedule(
+  rule: rule ?? weekdayRule(),
+  defaultPriority: Priority.medium,
+  overrides: overrides,
+  autoAdvance: autoAdvance,
+);
 
 void main() {
   group('untouched occurrences', () {
@@ -49,13 +46,15 @@ void main() {
     test('changing one occurrence leaves its neighbours alone', () {
       // The whole reason exceptions are stored per occurrence. Completing
       // Tuesday must not complete every Tuesday.
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          status: TaskStatus.completed,
-          priority: Priority.veryHigh,
-        ),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            status: TaskStatus.completed,
+            priority: Priority.veryHigh,
+          ),
+        ],
+      );
 
       expect(s.resolve(d('2026-03-03')).status, TaskStatus.completed);
       expect(s.resolve(d('2026-03-03')).priority, Priority.veryHigh);
@@ -68,12 +67,18 @@ void main() {
     });
 
     test('one stored row per touched occurrence, no more', () {
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-            scheduledDate: d('2026-03-03'), status: TaskStatus.completed),
-        OccurrenceOverride(
-            scheduledDate: d('2026-03-05'), status: TaskStatus.cancelled),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            status: TaskStatus.completed,
+          ),
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-05'),
+            status: TaskStatus.cancelled,
+          ),
+        ],
+      );
       expect(s.overrides.length, 2);
       expect(s.overrideFor(d('2026-03-04')), isNull);
     });
@@ -83,12 +88,14 @@ void main() {
     test('identity stays the scheduled date, not the new one', () {
       // Moving Tuesday to Thursday must not collide with Thursday's own
       // instance, and moving it again must update the same row.
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          rescheduledTo: d('2026-03-05'),
-        ),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            rescheduledTo: d('2026-03-05'),
+          ),
+        ],
+      );
 
       final moved = s.resolve(d('2026-03-03'));
       expect(moved.scheduledDate, d('2026-03-03'));
@@ -104,38 +111,47 @@ void main() {
 
     test('moving twice updates one row rather than creating two', () {
       var s = schedule();
-      s = s.withOverride(OccurrenceOverride(
-        scheduledDate: d('2026-03-03'),
-        rescheduledTo: d('2026-03-05'),
-      ));
-      s = s.withOverride(OccurrenceOverride(
-        scheduledDate: d('2026-03-03'),
-        rescheduledTo: d('2026-03-06'),
-      ));
+      s = s.withOverride(
+        OccurrenceOverride(
+          scheduledDate: d('2026-03-03'),
+          rescheduledTo: d('2026-03-05'),
+        ),
+      );
+      s = s.withOverride(
+        OccurrenceOverride(
+          scheduledDate: d('2026-03-03'),
+          rescheduledTo: d('2026-03-06'),
+        ),
+      );
 
       expect(s.overrides.length, 1);
       expect(s.resolve(d('2026-03-03')).effectiveDate, d('2026-03-06'));
     });
 
     test('an occurrence can be moved backwards', () {
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-05'),
-          rescheduledTo: d('2026-03-03'),
-        ),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-05'),
+            rescheduledTo: d('2026-03-03'),
+          ),
+        ],
+      );
       expect(s.resolve(d('2026-03-05')).effectiveDate, d('2026-03-03'));
     });
 
     test('clearing the reschedule puts it back', () {
-      var s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          rescheduledTo: d('2026-03-05'),
-        ),
-      ]);
-      final cleared =
-          s.overrideFor(d('2026-03-03'))!.copyWith(clearReschedule: true);
+      var s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            rescheduledTo: d('2026-03-05'),
+          ),
+        ],
+      );
+      final cleared = s
+          .overrideFor(d('2026-03-03'))!
+          .copyWith(clearReschedule: true);
       s = s.withOverride(cleared);
 
       expect(s.resolve(d('2026-03-03')).effectiveDate, d('2026-03-03'));
@@ -147,43 +163,59 @@ void main() {
     test('finds an occurrence rescheduled into the window', () {
       // "What is due in this window" is not the same question as "what did
       // the rule schedule in this window".
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          rescheduledTo: d('2026-03-20'),
-        ),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            rescheduledTo: d('2026-03-20'),
+          ),
+        ],
+      );
 
-      final landing =
-          s.occurrencesLandingBetween(d('2026-03-20'), d('2026-03-20'));
-      expect(landing.map((o) => o.scheduledDate.toString()),
-          contains('2026-03-03'));
+      final landing = s.occurrencesLandingBetween(
+        d('2026-03-20'),
+        d('2026-03-20'),
+      );
+      expect(
+        landing.map((o) => o.scheduledDate.toString()),
+        contains('2026-03-03'),
+      );
     });
 
     test('excludes an occurrence rescheduled out of the window', () {
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          rescheduledTo: d('2026-04-15'),
-        ),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            rescheduledTo: d('2026-04-15'),
+          ),
+        ],
+      );
 
-      final landing =
-          s.occurrencesLandingBetween(d('2026-03-02'), d('2026-03-06'));
-      expect(landing.map((o) => o.scheduledDate.toString()),
-          isNot(contains('2026-03-03')));
+      final landing = s.occurrencesLandingBetween(
+        d('2026-03-02'),
+        d('2026-03-06'),
+      );
+      expect(
+        landing.map((o) => o.scheduledDate.toString()),
+        isNot(contains('2026-03-03')),
+      );
       expect(landing.length, 4, reason: 'the other four weekdays remain');
     });
 
     test('is sorted by the date things actually land on', () {
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-06'),
-          rescheduledTo: d('2026-03-02'),
-        ),
-      ]);
-      final landing =
-          s.occurrencesLandingBetween(d('2026-03-02'), d('2026-03-06'));
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-06'),
+            rescheduledTo: d('2026-03-02'),
+          ),
+        ],
+      );
+      final landing = s.occurrencesLandingBetween(
+        d('2026-03-02'),
+        d('2026-03-06'),
+      );
       final dates = landing.map((o) => o.effectiveDate).toList();
       for (var i = 1; i < dates.length; i++) {
         expect(dates[i] >= dates[i - 1], isTrue);
@@ -192,9 +224,9 @@ void main() {
 
     test('an inverted window is empty', () {
       expect(
-          schedule()
-              .occurrencesLandingBetween(d('2026-04-01'), d('2026-03-01')),
-          isEmpty);
+        schedule().occurrencesLandingBetween(d('2026-04-01'), d('2026-03-01')),
+        isEmpty,
+      );
     });
   });
 
@@ -214,8 +246,11 @@ void main() {
 
       expect(missed.effectiveDate, today);
       expect(missed.isAutoAdvanced, isTrue);
-      expect(missed.scheduledDate, d('2026-03-03'),
-          reason: 'identity is unchanged by an auto-advance');
+      expect(
+        missed.scheduledDate,
+        d('2026-03-03'),
+        reason: 'identity is unchanged by an auto-advance',
+      );
     });
 
     test('collapses a backlog instead of stacking it up', () {
@@ -228,20 +263,26 @@ void main() {
       final landingToday = all.where((o) => o.effectiveDate == today).toList();
 
       expect(all.length, 15, reason: 'fifteen weekdays in the window');
-      expect(landingToday.length, 15,
-          reason: 'all open past occurrences collapse onto today');
+      expect(
+        landingToday.length,
+        15,
+        reason: 'all open past occurrences collapse onto today',
+      );
       for (final o in landingToday) {
         expect(o.effectiveDate, today);
       }
     });
 
     test('leaves completed work on the day it was completed', () {
-      final s = schedule(autoAdvance: true, overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          status: TaskStatus.completed,
-        ),
-      ]);
+      final s = schedule(
+        autoAdvance: true,
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            status: TaskStatus.completed,
+          ),
+        ],
+      );
       final done = s.resolve(d('2026-03-03'), today: today);
 
       expect(done.effectiveDate, d('2026-03-03'));
@@ -249,12 +290,15 @@ void main() {
     });
 
     test('leaves cancelled work alone too', () {
-      final s = schedule(autoAdvance: true, overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          status: TaskStatus.cancelled,
-        ),
-      ]);
+      final s = schedule(
+        autoAdvance: true,
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            status: TaskStatus.cancelled,
+          ),
+        ],
+      );
       expect(s.resolve(d('2026-03-03'), today: today).isAutoAdvanced, isFalse);
     });
 
@@ -295,12 +339,18 @@ void main() {
     });
 
     test('excludes completed and cancelled ones', () {
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-            scheduledDate: d('2026-03-03'), status: TaskStatus.completed),
-        OccurrenceOverride(
-            scheduledDate: d('2026-03-04'), status: TaskStatus.cancelled),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            status: TaskStatus.completed,
+          ),
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-04'),
+            status: TaskStatus.cancelled,
+          ),
+        ],
+      );
       final dates = s.overdueAsOf(today).map((o) => o.scheduledDate.toString());
 
       expect(dates, isNot(contains('2026-03-03')));
@@ -338,7 +388,9 @@ void main() {
     test('accepts a real occurrence', () {
       final s = schedule().withOverride(
         OccurrenceOverride(
-            scheduledDate: d('2026-03-04'), status: TaskStatus.completed),
+          scheduledDate: d('2026-03-04'),
+          status: TaskStatus.completed,
+        ),
       );
       expect(s.resolve(d('2026-03-04')).status, TaskStatus.completed);
     });
@@ -366,23 +418,27 @@ void main() {
   });
 
   group('immutability', () {
-    test('withOverride returns a new schedule and leaves the old one alone',
-        () {
-      final original = schedule();
-      final updated = original.withOverride(
-        OccurrenceOverride(
-            scheduledDate: d('2026-03-04'), status: TaskStatus.completed),
-      );
+    test(
+      'withOverride returns a new schedule and leaves the old one alone',
+      () {
+        final original = schedule();
+        final updated = original.withOverride(
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-04'),
+            status: TaskStatus.completed,
+          ),
+        );
 
-      expect(original.overrides, isEmpty);
-      expect(updated.overrides.length, 1);
-      expect(original.resolve(d('2026-03-04')).status, TaskStatus.pending);
-    });
+        expect(original.overrides, isEmpty);
+        expect(updated.overrides.length, 1);
+        expect(original.resolve(d('2026-03-04')).status, TaskStatus.pending);
+      },
+    );
 
     test('the overrides list cannot be modified in place', () {
-      final s = schedule(overrides: [
-        OccurrenceOverride(scheduledDate: d('2026-03-04')),
-      ]);
+      final s = schedule(
+        overrides: [OccurrenceOverride(scheduledDate: d('2026-03-04'))],
+      );
       expect(
         () =>
             s.overrides.add(OccurrenceOverride(scheduledDate: d('2026-03-05'))),
@@ -392,38 +448,43 @@ void main() {
   });
 
   group('monthly schedule with overrides', () {
-    test('a clamped occurrence can still be overridden by its scheduled date',
-        () {
-      // 28 February is what the rule produced for a 31st anchor, so that is
-      // the key, even though it is not the 31st.
-      final rule = RecurrenceRule(
-        frequency: Frequency.monthly,
-        startDate: d('2026-01-31'),
-      );
-      final s = RecurrenceSchedule(
-        rule: rule,
-        defaultPriority: Priority.low,
-      ).withOverride(
-        OccurrenceOverride(
-          scheduledDate: d('2026-02-28'),
-          status: TaskStatus.completed,
-        ),
-      );
+    test(
+      'a clamped occurrence can still be overridden by its scheduled date',
+      () {
+        // 28 February is what the rule produced for a 31st anchor, so that is
+        // the key, even though it is not the 31st.
+        final rule = RecurrenceRule(
+          frequency: Frequency.monthly,
+          startDate: d('2026-01-31'),
+        );
+        final s = RecurrenceSchedule(rule: rule, defaultPriority: Priority.low)
+            .withOverride(
+              OccurrenceOverride(
+                scheduledDate: d('2026-02-28'),
+                status: TaskStatus.completed,
+              ),
+            );
 
-      expect(s.resolve(d('2026-02-28')).status, TaskStatus.completed);
-      expect(s.resolve(d('2026-03-31')).status, TaskStatus.pending,
-          reason: 'March is untouched');
-    });
+        expect(s.resolve(d('2026-02-28')).status, TaskStatus.completed);
+        expect(
+          s.resolve(d('2026-03-31')).status,
+          TaskStatus.pending,
+          reason: 'March is untouched',
+        );
+      },
+    );
   });
 
   group('preview with overrides', () {
     test('shows stored state alongside generated dates', () {
-      final s = schedule(overrides: [
-        OccurrenceOverride(
-          scheduledDate: d('2026-03-03'),
-          status: TaskStatus.completed,
-        ),
-      ]);
+      final s = schedule(
+        overrides: [
+          OccurrenceOverride(
+            scheduledDate: d('2026-03-03'),
+            status: TaskStatus.completed,
+          ),
+        ],
+      );
       final preview = s.preview(3);
 
       expect(preview.length, 3);

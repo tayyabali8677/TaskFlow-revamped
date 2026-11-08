@@ -179,14 +179,14 @@ final class ExporterRegistry {
   }
 
   List<ExporterSpec> inGroup(String group) => [
-        for (final s in _specs)
-          if (s.group == group) s
-      ];
+    for (final s in _specs)
+      if (s.group == group) s,
+  ];
 
   List<ExporterSpec> ofFormat(ExportFormat format) => [
-        for (final s in _specs)
-          if (s.format == format) s
-      ];
+    for (final s in _specs)
+      if (s.format == format) s,
+  ];
 }
 
 /// `taskflow-<kind>-2026-11-08.<ext>` from the local date of [now].

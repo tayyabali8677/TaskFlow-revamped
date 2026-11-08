@@ -144,9 +144,9 @@ final class AwardRecord {
     int? xp,
     this.stat,
     this.statXp = 0,
-  })  : xp = xp ?? kind.defaultXp,
-        key = awardKey(kind, sourceKind, sourceId),
-        id = awardId(awardKey(kind, sourceKind, sourceId), direction, ordinal) {
+  }) : xp = xp ?? kind.defaultXp,
+       key = awardKey(kind, sourceKind, sourceId),
+       id = awardId(awardKey(kind, sourceKind, sourceId), direction, ordinal) {
     if (this.xp < 0) throw ArgumentError.value(this.xp, 'xp', 'must be >= 0');
     if (statXp < 0) {
       throw ArgumentError.value(statXp, 'statXp', 'must be >= 0');

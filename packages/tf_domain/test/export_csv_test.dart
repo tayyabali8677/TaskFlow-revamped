@@ -66,9 +66,11 @@ void main() {
         '=1+1,=2+2',
       ];
       for (final p in payloads) {
-        final out = decodeCsv(encodeCsv([
-          [p],
-        ])).single.single;
+        final out = decodeCsv(
+          encodeCsv([
+            [p],
+          ]),
+        ).single.single;
         expect(out.startsWith("'"), isTrue, reason: p);
         expect(out.substring(1), p);
       }
@@ -91,21 +93,23 @@ void main() {
 
     test('the guard applies to headers too', () {
       expect(
-          encodeCsv([
-            ['=bad', 'ok'],
-          ]),
-          "'=bad,ok\r\n");
+        encodeCsv([
+          ['=bad', 'ok'],
+        ]),
+        "'=bad,ok\r\n",
+      );
     });
   });
 
   group('rows and bytes', () {
     test('rows end in CRLF, including the last', () {
       expect(
-          encodeCsv([
-            ['a', 'b'],
-            ['1', '2'],
-          ]),
-          'a,b\r\n1,2\r\n');
+        encodeCsv([
+          ['a', 'b'],
+          ['1', '2'],
+        ]),
+        'a,b\r\n1,2\r\n',
+      );
     });
 
     test('no rows is an empty file', () {
@@ -113,10 +117,12 @@ void main() {
     });
 
     test('a row of one empty field survives as a row', () {
-      final rows = decodeCsv(encodeCsv([
-        [null],
-        ['x'],
-      ]));
+      final rows = decodeCsv(
+        encodeCsv([
+          [null],
+          ['x'],
+        ]),
+      );
       expect(rows, [
         [''],
         ['x'],
@@ -127,12 +133,9 @@ void main() {
       final plain = encodeCsvBytes([
         ['é'],
       ]);
-      final bom = encodeCsvBytes(
-        [
-          ['é'],
-        ],
-        const CsvOptions(utf8Bom: true),
-      );
+      final bom = encodeCsvBytes([
+        ['é'],
+      ], const CsvOptions(utf8Bom: true));
       expect(plain.take(3), isNot([0xEF, 0xBB, 0xBF]));
       expect(bom.take(3), [0xEF, 0xBB, 0xBF]);
       expect(bom.skip(3), plain);
@@ -157,12 +160,9 @@ void main() {
 
     test('a BOM is skipped on read', () {
       final text = utf8.decode(
-        encodeCsvBytes(
-          [
-            ['a'],
-          ],
-          const CsvOptions(utf8Bom: true),
-        ),
+        encodeCsvBytes([
+          ['a'],
+        ], const CsvOptions(utf8Bom: true)),
         allowMalformed: true,
       );
       expect(decodeCsv(text), [
@@ -172,12 +172,15 @@ void main() {
 
     test('guarded cells read back with their apostrophe', () {
       expect(
-          decodeCsv(encodeCsv([
+        decodeCsv(
+          encodeCsv([
             ['=x', 'y'],
-          ])),
-          [
-            ["'=x", 'y'],
-          ]);
+          ]),
+        ),
+        [
+          ["'=x", 'y'],
+        ],
+      );
     });
 
     test('a file with no final line break still reads', () {
@@ -212,8 +215,8 @@ void main() {
           final original = rows[i][c];
           final expected =
               original.isNotEmpty && '=+-@\t\r'.contains(original[0])
-                  ? "'$original"
-                  : original;
+              ? "'$original"
+              : original;
           expect(back[i][c], expected, reason: 'row $i cell $c');
         }
       }

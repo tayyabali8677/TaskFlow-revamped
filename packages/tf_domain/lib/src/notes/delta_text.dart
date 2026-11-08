@@ -155,15 +155,17 @@ List<NoteBlock> _parseOps(List<Object?> ops) {
       kind = BlockKind.paragraph;
     }
     final indent = attrs['indent'];
-    blocks.add(NoteBlock(
-      kind: kind,
-      text: text.toString(),
-      level: level,
-      indent: indent is int && indent > 0 ? indent : 0,
-      checked: checked,
-      hrefs: hrefs,
-      refs: refs,
-    ));
+    blocks.add(
+      NoteBlock(
+        kind: kind,
+        text: text.toString(),
+        level: level,
+        indent: indent is int && indent > 0 ? indent : 0,
+        checked: checked,
+        hrefs: hrefs,
+        refs: refs,
+      ),
+    );
     text.clear();
     hrefs = <String>[];
     refs = <NoteRef>[];
@@ -178,8 +180,9 @@ List<NoteBlock> _parseOps(List<Object?> ops) {
     }
     final insert = op['insert'];
     final rawAttrs = op['attributes'];
-    final Map<String, Object?> attrs =
-        rawAttrs is Map<String, Object?> ? rawAttrs : const <String, Object?>{};
+    final Map<String, Object?> attrs = rawAttrs is Map<String, Object?>
+        ? rawAttrs
+        : const <String, Object?>{};
 
     if (insert is String) {
       final parts = insert.split('\n');

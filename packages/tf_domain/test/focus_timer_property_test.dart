@@ -13,12 +13,12 @@ LocalDate utcPlus5(int ms) =>
     LocalDate.fromEpochDay((ms + 5 * hour) ~/ (24 * hour));
 
 FocusSettings randomSettings(Random rng) => FocusSettings(
-      workMinutes: 1 + rng.nextInt(50),
-      shortBreakMinutes: 1 + rng.nextInt(10),
-      longBreakMinutes: 1 + rng.nextInt(20),
-      longBreakEvery: 1 + rng.nextInt(5),
-      autoAdvance: rng.nextBool(),
-    );
+  workMinutes: 1 + rng.nextInt(50),
+  shortBreakMinutes: 1 + rng.nextInt(10),
+  longBreakMinutes: 1 + rng.nextInt(20),
+  longBreakEvery: 1 + rng.nextInt(5),
+  autoAdvance: rng.nextBool(),
+);
 
 /// Checks the invariants that must hold for any timer at any instant.
 void checkInvariants(FocusTimer t, int now, String why) {
@@ -28,10 +28,16 @@ void checkInvariants(FocusTimer t, int now, String why) {
     expect(remaining, 0, reason: 'idle must have no time left: $why');
     expect(t.elapsedMs(now), 0, reason: why);
   } else {
-    expect(remaining, lessThanOrEqualTo(t.phasePlannedMs),
-        reason: 'more than the phase length: $why');
-    expect(t.elapsedMs(now), inInclusiveRange(0, t.phasePlannedMs),
-        reason: why);
+    expect(
+      remaining,
+      lessThanOrEqualTo(t.phasePlannedMs),
+      reason: 'more than the phase length: $why',
+    );
+    expect(
+      t.elapsedMs(now),
+      inInclusiveRange(0, t.phasePlannedMs),
+      reason: why,
+    );
     expect(t.progress(now), inInclusiveRange(0.0, 1.0), reason: why);
   }
   if (t.status == FocusStatus.overrun) {
@@ -40,15 +46,21 @@ void checkInvariants(FocusTimer t, int now, String why) {
   // Probing other instants never yields a negative or oversize value.
   for (final probe in [now - 5 * hour, now - 1, now + 1, now + 30 * hour]) {
     final r = t.remainingMs(probe);
-    expect(r, inInclusiveRange(0, t.isIdle ? 0 : t.phasePlannedMs),
-        reason: 'probe $probe: $why');
+    expect(
+      r,
+      inInclusiveRange(0, t.isIdle ? 0 : t.phasePlannedMs),
+      reason: 'probe $probe: $why',
+    );
   }
 }
 
 void checkRecords(Iterable<FocusRecord> records, {required bool monotonic}) {
   for (final r in records) {
-    expect(r.actualSeconds, inInclusiveRange(0, r.plannedSeconds),
-        reason: '$r');
+    expect(
+      r.actualSeconds,
+      inInclusiveRange(0, r.plannedSeconds),
+      reason: '$r',
+    );
     if (r.completed) {
       expect(r.actualSeconds, r.plannedSeconds, reason: '$r');
     }
@@ -93,8 +105,11 @@ void main() {
           switch (op) {
             case 0:
               name = 'start';
-              result =
-                  timer.start(now, taskId: 't${rng.nextInt(3)}', replace: true);
+              result = timer.start(
+                now,
+                taskId: 't${rng.nextInt(3)}',
+                replace: true,
+              );
             case 1:
               name = 'pause';
               result = timer.pause(now);
@@ -112,8 +127,10 @@ void main() {
               result = timer.advance(now);
             case 6:
               name = 'restore';
-              final reloaded =
-                  FocusTimer.fromJson(timer.toJson(), dateOf: utcPlus5);
+              final reloaded = FocusTimer.fromJson(
+                timer.toJson(),
+                dateOf: utcPlus5,
+              );
               expect(reloaded, timer, reason: 'json round trip, seed $seed');
               final restored = FocusTimer.restore(reloaded, now);
               result = FocusStep(
@@ -134,7 +151,8 @@ void main() {
           }
           timer = result.timer;
           allRecords.addAll(result.records);
-          final why = 'seed $seed step $step after $name at $now '
+          final why =
+              'seed $seed step $step after $name at $now '
               '(${timer.status.name} ${timer.phase.name})';
           checkInvariants(timer, now, why);
 
@@ -146,16 +164,20 @@ void main() {
               timer.status == FocusStatus.running &&
               before.phaseStartedAtMs == timer.phaseStartedAtMs &&
               before.phase == timer.phase) {
-            expect(timer.remainingMs(now),
-                lessThanOrEqualTo(before.remainingMs(beforeNow)),
-                reason: 'remaining increased: $why');
+            expect(
+              timer.remainingMs(now),
+              lessThanOrEqualTo(before.remainingMs(beforeNow)),
+              reason: 'remaining increased: $why',
+            );
           }
           // Paused time is frozen.
           if (timer.status == FocusStatus.paused) {
             final frozen = timer.remainingMs(now);
-            expect(timer.tick(now + 7 * hour).timer.remainingMs(now + 7 * hour),
-                frozen,
-                reason: why);
+            expect(
+              timer.tick(now + 7 * hour).timer.remainingMs(now + 7 * hour),
+              frozen,
+              reason: why,
+            );
           }
           // Once stopped, nothing comes back.
           if (name == 'stop') {
@@ -187,9 +209,10 @@ void main() {
         final settings = randomSettings(rng).copyWith(autoAdvance: true);
         final away = rng.nextInt(400 * 60) * 1000 + rng.nextInt(1000);
         final started = epoch + rng.nextInt(1000) * sec;
-        final saved = FocusTimer.idle(settings: settings, dateOf: utcPlus5)
-            .start(started)
-            .timer;
+        final saved = FocusTimer.idle(
+          settings: settings,
+          dateOf: utcPlus5,
+        ).start(started).timer;
 
         // Reference: walk the pattern work, break, work, ... by minutes.
         var cursor = started;
@@ -216,9 +239,11 @@ void main() {
         expect(restored.phasesCompleted, completed, reason: 'seed $seed');
         expect(restored.timer.phase, phase, reason: 'seed $seed');
         expect(restored.timer.phaseStartedAtMs, cursor, reason: 'seed $seed');
-        expect(restored.timer.remainingMs(now),
-            cursor + settings.durationMsFor(phase) - now,
-            reason: 'seed $seed');
+        expect(
+          restored.timer.remainingMs(now),
+          cursor + settings.durationMsFor(phase) - now,
+          reason: 'seed $seed',
+        );
         // The same answer however the interval is cut up into ticks.
         var stepped = saved;
         var records = 0;
@@ -238,9 +263,10 @@ void main() {
       for (var seed = 1; seed <= 100; seed++) {
         final rng = Random(seed);
         final settings = FocusSettings(workMinutes: 20 + rng.nextInt(30));
-        var t = FocusTimer.idle(settings: settings, dateOf: utcPlus5)
-            .start(epoch)
-            .timer;
+        var t = FocusTimer.idle(
+          settings: settings,
+          dateOf: utcPlus5,
+        ).start(epoch).timer;
         var now = epoch;
         var worked = 0;
         // Alternate bursts of work and pauses within the first phase.

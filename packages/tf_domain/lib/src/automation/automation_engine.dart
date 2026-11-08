@@ -168,10 +168,7 @@ final class AppliedStep {
 
 /// One line of a dry run.
 final class DryRunStep {
-  const DryRunStep({
-    required this.action,
-    required this.applied,
-  });
+  const DryRunStep({required this.action, required this.applied});
 
   final PlannedAutomationAction action;
   final AppliedStep applied;
@@ -196,15 +193,17 @@ final class DryRunResult {
   /// Whether any rule was cut off by the depth cap or the chain guard, which
   /// is what a loop looks like in practice.
   bool get hitLoopGuard => skipped.any(
-        (s) =>
-            s.reason == SkipReason.depthExceeded ||
-            s.reason == SkipReason.alreadyRanInChain,
-      );
+    (s) =>
+        s.reason == SkipReason.depthExceeded ||
+        s.reason == SkipReason.alreadyRanInChain,
+  );
 }
 
 /// The namespace deterministic created-entity ids descend from.
-final Uuid automationEntityNamespace =
-    Uuid.v5(taskflowRootNamespace, 'automation_created_entities');
+final Uuid automationEntityNamespace = Uuid.v5(
+  taskflowRootNamespace,
+  'automation_created_entities',
+);
 
 /// The id of the task a rule creates: `uuidv5(rule | source | event | action)`.
 ///
@@ -216,11 +215,10 @@ Uuid createdTaskId({
   required String? sourceId,
   required String eventKey,
   required int actionIndex,
-}) =>
-    Uuid.v5(
-      automationEntityNamespace,
-      '$ruleId|${sourceId ?? 'none'}|$eventKey|$actionIndex',
-    );
+}) => Uuid.v5(
+  automationEntityNamespace,
+  '$ruleId|${sourceId ?? 'none'}|$eventKey|$actionIndex',
+);
 
 /// The evaluator.
 abstract final class AutomationEngine {
@@ -283,9 +281,9 @@ abstract final class AutomationEngine {
     bool blank(String? s) => s == null || s.trim().isEmpty;
     bool eq(String? s) => (s ?? '').trim().toLowerCase() == v;
     bool pick(bool isMatch) => switch (c.op) {
-          ConditionOp.isNot => !isMatch,
-          _ => isMatch,
-        };
+      ConditionOp.isNot => !isMatch,
+      _ => isMatch,
+    };
     switch (c.field) {
       case ConditionField.priority:
         return pick(t.priority.dbValue == v);
@@ -499,8 +497,7 @@ abstract final class AutomationEngine {
       for (final r in enabled)
         if (r.trigger is DaysBeforeDueTrigger)
           (r.trigger as DaysBeforeDueTrigger).days,
-    }.toList()
-      ..sort();
+    }.toList()..sort();
     final sorted = tasks.where((t) => t.isOpen && t.dueDate != null).toList()
       ..sort((a, b) => a.id.compareTo(b.id));
 
@@ -564,17 +561,19 @@ abstract final class AutomationEngine {
   /// (the task already has that status, tag or priority) raises nothing, which
   /// is what stops most self-triggering rules from looping.
   static AppliedStep apply(
-      PlannedAutomationAction a, Map<String, RuleTask> tasks) {
+    PlannedAutomationAction a,
+    Map<String, RuleTask> tasks,
+  ) {
     final store = {...tasks};
     final source = a.taskId == null ? null : store[a.taskId!];
     AppliedStep unchanged({String? notification}) => AppliedStep(
-          tasks: store,
-          changed: false,
-          followUps: const [],
-          before: source,
-          after: source,
-          notification: notification,
-        );
+      tasks: store,
+      changed: false,
+      followUps: const [],
+      before: source,
+      after: source,
+      notification: notification,
+    );
     AppliedStep changedTo(RuleTask next, List<AutomationEvent> followUps) {
       store[next.id] = next;
       return AppliedStep(
@@ -591,16 +590,15 @@ abstract final class AutomationEngine {
       RuleTask task, {
       TaskStatus? oldStatus,
       required String key,
-    }) =>
-        AutomationEvent.cascade(
-          kind: kind,
-          eventKey: key,
-          today: a.today,
-          task: task,
-          oldStatus: oldStatus,
-          depth: a.depth + 1,
-          firedRuleIds: a.chain,
-        );
+    }) => AutomationEvent.cascade(
+      kind: kind,
+      eventKey: key,
+      today: a.today,
+      task: task,
+      oldStatus: oldStatus,
+      depth: a.depth + 1,
+      firedRuleIds: a.chain,
+    );
 
     final action = a.action;
     if (action is SendNotificationAction) {

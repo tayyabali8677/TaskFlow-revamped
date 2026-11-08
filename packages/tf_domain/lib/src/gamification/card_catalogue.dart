@@ -237,9 +237,9 @@ abstract final class CardUnlocker {
 
   /// Cards whose rule holds and that are not in [owned], in catalogue order.
   static List<CardDef> newlyUnlocked(CardContext ctx, Set<String> owned) => [
-        for (final c in cardCatalogue)
-          if (!owned.contains(c.key) && c.unlock(ctx)) c,
-      ];
+    for (final c in cardCatalogue)
+      if (!owned.contains(c.key) && c.unlock(ctx)) c,
+  ];
 
   /// Owned and total counts per rarity.
   static Map<CardRarity, ({int owned, int total})> progressByRarity(

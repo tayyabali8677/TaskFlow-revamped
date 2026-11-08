@@ -24,13 +24,11 @@ import 'time_phrases.dart';
 
 /// Parses one line of quick-capture text.
 final class TaskParser {
-  TaskParser({
-    DateTime Function()? clock,
-    this.vocabulary = englishVocabulary,
-  })  : _clock = clock ?? DateTime.now,
-        _sigils = SigilParser(vocabulary),
-        _dates = DatePhrases(vocabulary),
-        _times = TimePhrases(vocabulary);
+  TaskParser({DateTime Function()? clock, this.vocabulary = englishVocabulary})
+    : _clock = clock ?? DateTime.now,
+      _sigils = SigilParser(vocabulary),
+      _dates = DatePhrases(vocabulary),
+      _times = TimePhrases(vocabulary);
 
   final DateTime Function() _clock;
   final ParserVocabulary vocabulary;

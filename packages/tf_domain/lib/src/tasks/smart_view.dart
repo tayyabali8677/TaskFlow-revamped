@@ -40,9 +40,9 @@ enum SmartView {
   SmartViewRule get rule => smartViewRules[this]!;
 
   static SmartView fromDb(String value) => values.firstWhere(
-        (v) => v.dbValue == value,
-        orElse: () => throw ArgumentError.value(value, 'value', 'unknown view'),
-      );
+    (v) => v.dbValue == value,
+    orElse: () => throw ArgumentError.value(value, 'value', 'unknown view'),
+  );
 }
 
 /// Days after which a dated task counts as Upcoming rather than Today.

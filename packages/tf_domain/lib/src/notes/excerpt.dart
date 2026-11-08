@@ -29,7 +29,8 @@ String buildExcerpt(String plainText, {int maxLength = defaultExcerptLength}) {
   if (runes.length <= maxLength) return collapsed;
 
   var end = maxLength - 1; // room for the ellipsis
-  final cutsAWord = end < runes.length &&
+  final cutsAWord =
+      end < runes.length &&
       _isSpaced(runes[end]) &&
       end > 0 &&
       _isSpaced(runes[end - 1]);

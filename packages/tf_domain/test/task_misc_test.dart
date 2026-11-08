@@ -7,14 +7,20 @@ void main() {
   group('DueLabel', () {
     final today = LocalDate(2026, 2, 28);
     DueLabel of(LocalDate? due, {LocalDate? done, int? time}) => DueLabel.of(
-        due: due, today: today, completedOn: done, timeMinute: time);
+      due: due,
+      today: today,
+      completedOn: done,
+      timeMinute: time,
+    );
 
     test('none', () => expect(of(null).kind, DueKind.none));
     test('today and tomorrow, across leap day', () {
       expect(of(today).kind, DueKind.today);
       expect(of(LocalDate(2026, 3, 1)).kind, DueKind.tomorrow);
       final leap = DueLabel.of(
-          due: LocalDate(2028, 3, 1), today: LocalDate(2028, 2, 28));
+        due: LocalDate(2028, 3, 1),
+        today: LocalDate(2028, 2, 28),
+      );
       expect(leap.kind, DueKind.inDays);
       expect(leap.days, 2);
     });
@@ -135,16 +141,22 @@ void main() {
     });
     test('equality and ordering', () {
       expect(TaskNumber(3, prefix: 'a1'), TaskNumber(3, prefix: 'A1'));
-      expect(TaskNumber(3, prefix: 'a1').hashCode,
-          TaskNumber(3, prefix: 'A1').hashCode);
+      expect(
+        TaskNumber(3, prefix: 'a1').hashCode,
+        TaskNumber(3, prefix: 'A1').hashCode,
+      );
       final sorted = [
         TaskNumber(10, prefix: 'B2'),
         TaskNumber(2, prefix: 'B2'),
         TaskNumber(2, prefix: 'A1'),
         TaskNumber(2),
       ]..sort();
-      expect(sorted.map((e) => e.toString()).toList(),
-          ['TASK-2', 'A1-2', 'B2-2', 'B2-10']);
+      expect(sorted.map((e) => e.toString()).toList(), [
+        'TASK-2',
+        'A1-2',
+        'B2-2',
+        'B2-10',
+      ]);
     });
   });
 
@@ -152,12 +164,13 @@ void main() {
     test('isParked and hasCategory', () {
       TaskSnapshot s({TaskStatus st = TaskStatus.pending, bool some = false}) =>
           TaskSnapshot(
-              id: '1',
-              title: 't',
-              status: st,
-              createdAt: DateTime(2026),
-              isSomeday: some,
-              category: 'a');
+            id: '1',
+            title: 't',
+            status: st,
+            createdAt: DateTime(2026),
+            isSomeday: some,
+            category: 'a',
+          );
       expect(s().isParked, isFalse);
       expect(s(some: true).isParked, isTrue);
       expect(s(st: TaskStatus.onHold).isParked, isTrue);
@@ -168,11 +181,15 @@ void main() {
   group('LocalMoment', () {
     test('plusMinutes crosses midnight both ways', () {
       final m = LocalMoment(LocalDate(2026, 2, 28), 30);
-      expect(m.plusMinutes(-60),
-          LocalMoment(LocalDate(2026, 2, 27), 23 * 60 + 30));
+      expect(
+        m.plusMinutes(-60),
+        LocalMoment(LocalDate(2026, 2, 27), 23 * 60 + 30),
+      );
       expect(m.plusMinutes(1440 * 2), LocalMoment(LocalDate(2026, 3, 2), 30));
-      expect(LocalMoment(LocalDate(2028, 2, 28), 1439).plusMinutes(1).date,
-          LocalDate(2028, 2, 29));
+      expect(
+        LocalMoment(LocalDate(2028, 2, 28), 1439).plusMinutes(1).date,
+        LocalDate(2028, 2, 29),
+      );
     });
     test('negative epoch', () {
       final m = LocalMoment(LocalDate(1969, 12, 31), 1439);
@@ -181,7 +198,9 @@ void main() {
     });
     test('validation, compare, format', () {
       expect(
-          () => LocalMoment(LocalDate(2026, 1, 1), 1440), throwsArgumentError);
+        () => LocalMoment(LocalDate(2026, 1, 1), 1440),
+        throwsArgumentError,
+      );
       expect(() => LocalMoment(LocalDate(2026, 1, 1), -1), throwsArgumentError);
       final a = LocalMoment(LocalDate(2026, 1, 1), 5);
       final b = LocalMoment(LocalDate(2026, 1, 1), 65);
@@ -190,8 +209,10 @@ void main() {
       expect(a.compareTo(b), lessThan(0));
       expect(a.toString(), '2026-01-01 00:05');
       expect(a.hashCode, LocalMoment(LocalDate(2026, 1, 1), 5).hashCode);
-      expect(LocalMoment.fromDateTime(DateTime(2026, 5, 6, 7, 8, 59)),
-          LocalMoment(LocalDate(2026, 5, 6), 428));
+      expect(
+        LocalMoment.fromDateTime(DateTime(2026, 5, 6, 7, 8, 59)),
+        LocalMoment(LocalDate(2026, 5, 6), 428),
+      );
       expect(a.toUtc(), DateTime(2026, 1, 1, 0, 5).toUtc());
     });
   });

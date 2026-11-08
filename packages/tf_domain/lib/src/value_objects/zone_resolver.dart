@@ -27,7 +27,12 @@ final class PlatformZoneResolver implements ZoneResolver {
       t.hour * 60 + t.minute == m.minute;
 
   static DateTime _at(LocalMoment m) => DateTime(
-      m.date.year, m.date.month, m.date.day, m.minute ~/ 60, m.minute % 60);
+    m.date.year,
+    m.date.month,
+    m.date.day,
+    m.minute ~/ 60,
+    m.minute % 60,
+  );
 
   @override
   ResolvedMoment resolve(LocalMoment wall) {

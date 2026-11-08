@@ -6,9 +6,9 @@ import 'package:tf_domain/tf_domain.dart';
 String delta(List<Object> ops) => jsonEncode(ops);
 
 Map<String, Object> text(String s, [Map<String, Object>? attrs]) => {
-      'insert': s,
-      if (attrs != null) 'attributes': attrs,
-    };
+  'insert': s,
+  if (attrs != null) 'attributes': attrs,
+};
 
 void main() {
   group('delta reader', () {
@@ -21,23 +21,25 @@ void main() {
     });
 
     test('block attributes ride on the newline', () {
-      final doc = NoteDocument.parse(delta([
-        text('Title'),
-        text('\n', {'header': 2}),
-        text('item one'),
-        text('\n', {'list': 'bullet'}),
-        text('first'),
-        text('\n', {'list': 'ordered', 'indent': 1}),
-        text('done'),
-        text('\n', {'list': 'checked'}),
-        text('todo'),
-        text('\n', {'list': 'unchecked'}),
-        text('wise'),
-        text('\n', {'blockquote': true}),
-        text('code()'),
-        text('\n', {'code-block': true}),
-        text('plain\n'),
-      ]));
+      final doc = NoteDocument.parse(
+        delta([
+          text('Title'),
+          text('\n', {'header': 2}),
+          text('item one'),
+          text('\n', {'list': 'bullet'}),
+          text('first'),
+          text('\n', {'list': 'ordered', 'indent': 1}),
+          text('done'),
+          text('\n', {'list': 'checked'}),
+          text('todo'),
+          text('\n', {'list': 'unchecked'}),
+          text('wise'),
+          text('\n', {'blockquote': true}),
+          text('code()'),
+          text('\n', {'code-block': true}),
+          text('plain\n'),
+        ]),
+      );
       expect(doc.blocks.map((b) => b.kind), [
         BlockKind.heading,
         BlockKind.bullet,
@@ -66,23 +68,27 @@ void main() {
     });
 
     test('inline formatting does not change the text', () {
-      final doc = NoteDocument.parse(delta([
-        text('bold', {'bold': true}),
-        text(' and '),
-        text('italic', {'italic': true}),
-        text('\n'),
-      ]));
+      final doc = NoteDocument.parse(
+        delta([
+          text('bold', {'bold': true}),
+          text(' and '),
+          text('italic', {'italic': true}),
+          text('\n'),
+        ]),
+      );
       expect(doc.plainText, 'bold and italic');
     });
 
     test('a divider is its own block and adds no text or words', () {
-      final doc = NoteDocument.parse(delta([
-        text('above\n'),
-        {
-          'insert': {'divider': 'hr'}
-        },
-        text('below\n'),
-      ]));
+      final doc = NoteDocument.parse(
+        delta([
+          text('above\n'),
+          {
+            'insert': {'divider': 'hr'},
+          },
+          text('below\n'),
+        ]),
+      );
       expect(doc.blocks.map((b) => b.kind), [
         BlockKind.paragraph,
         BlockKind.divider,
@@ -93,33 +99,41 @@ void main() {
     });
 
     test('a divider mid-line closes the line first', () {
-      final doc = NoteDocument.parse(delta([
-        text('lead'),
-        {
-          'insert': {'divider': 'hr'}
-        },
-      ]));
-      expect(doc.blocks.map((b) => b.kind),
-          [BlockKind.paragraph, BlockKind.divider]);
+      final doc = NoteDocument.parse(
+        delta([
+          text('lead'),
+          {
+            'insert': {'divider': 'hr'},
+          },
+        ]),
+      );
+      expect(doc.blocks.map((b) => b.kind), [
+        BlockKind.paragraph,
+        BlockKind.divider,
+      ]);
     });
 
     test('unknown embeds are ignored', () {
-      final doc = NoteDocument.parse(delta([
-        {
-          'insert': {'image': 'x.png'}
-        },
-        text('caption\n'),
-      ]));
+      final doc = NoteDocument.parse(
+        delta([
+          {
+            'insert': {'image': 'x.png'},
+          },
+          text('caption\n'),
+        ]),
+      );
       expect(doc.plainText, 'caption');
     });
 
     test('a note holding only a link card is not empty', () {
-      final doc = NoteDocument.parse(delta([
-        {
-          'insert': {'note': 'abc'}
-        },
-        text('\n'),
-      ]));
+      final doc = NoteDocument.parse(
+        delta([
+          {
+            'insert': {'note': 'abc'},
+          },
+          text('\n'),
+        ]),
+      );
       expect(doc.isEmpty, isFalse);
     });
 
@@ -133,8 +147,10 @@ void main() {
     });
 
     test('an unknown format tag is read as plain text', () {
-      final doc =
-          NoteDocument.parse('# Heading\nsome words', format: 'markdown');
+      final doc = NoteDocument.parse(
+        '# Heading\nsome words',
+        format: 'markdown',
+      );
       expect(doc.wordCount, 3);
     });
 
@@ -146,24 +162,28 @@ void main() {
   });
 
   group('outline and checklist', () {
-    final doc = NoteDocument.parse(delta([
-      text('Plan'),
-      text('\n', {'header': 1}),
-      text('   '),
-      text('\n', {'header': 2}),
-      text('Step'),
-      text('\n', {'header': 2}),
-      text('a'),
-      text('\n', {'list': 'checked'}),
-      text('b'),
-      text('\n', {'list': 'checked'}),
-      text('c'),
-      text('\n', {'list': 'unchecked'}),
-    ]));
+    final doc = NoteDocument.parse(
+      delta([
+        text('Plan'),
+        text('\n', {'header': 1}),
+        text('   '),
+        text('\n', {'header': 2}),
+        text('Step'),
+        text('\n', {'header': 2}),
+        text('a'),
+        text('\n', {'list': 'checked'}),
+        text('b'),
+        text('\n', {'list': 'checked'}),
+        text('c'),
+        text('\n', {'list': 'unchecked'}),
+      ]),
+    );
 
     test('headings skip blank ones', () {
-      expect(doc.headings.map((h) => (h.level, h.text)),
-          [(1, 'Plan'), (2, 'Step')]);
+      expect(doc.headings.map((h) => (h.level, h.text)), [
+        (1, 'Plan'),
+        (2, 'Step'),
+      ]);
     });
 
     test('checklist progress', () {
@@ -277,8 +297,10 @@ void main() {
 
     test('result never exceeds maxLength code points', () {
       for (var n = 2; n < 40; n++) {
-        final out =
-            buildExcerpt('The quick brown fox jumps over it', maxLength: n);
+        final out = buildExcerpt(
+          'The quick brown fox jumps over it',
+          maxLength: n,
+        );
         expect(out.runes.length, lessThanOrEqualTo(n));
       }
     });
@@ -288,46 +310,56 @@ void main() {
     });
 
     test('document excerpt uses the plain text', () {
-      final doc = NoteDocument.parse(delta([
-        text('Title'),
-        text('\n', {'header': 1}),
-        text('body text\n'),
-      ]));
+      final doc = NoteDocument.parse(
+        delta([
+          text('Title'),
+          text('\n', {'header': 1}),
+          text('body text\n'),
+        ]),
+      );
       expect(doc.excerpt(), 'Title body text');
     });
   });
 
   group('link extraction', () {
     test('link attributes, embeds and pasted addresses, in order, unique', () {
-      final doc = NoteDocument.parse(delta([
-        text('see '),
-        text('that note', {'link': 'taskflow://note/n-1'}),
-        text(' and '),
-        {
-          'insert': {'task': 't-9'}
-        },
-        text(' then taskflow://note/n-1 again, taskflow://task/t-2.\n'),
-        text('web', {'link': 'https://example.com/a'}),
-        text(' '),
-        text('web', {'link': 'https://example.com/a'}),
-        text(' '),
-        text('mail', {'link': 'mailto:a@b.co'}),
-        text(' '),
-        text('ftp', {'link': 'ftp://nope'}),
-        text('\n'),
-      ]));
+      final doc = NoteDocument.parse(
+        delta([
+          text('see '),
+          text('that note', {'link': 'taskflow://note/n-1'}),
+          text(' and '),
+          {
+            'insert': {'task': 't-9'},
+          },
+          text(' then taskflow://note/n-1 again, taskflow://task/t-2.\n'),
+          text('web', {'link': 'https://example.com/a'}),
+          text(' '),
+          text('web', {'link': 'https://example.com/a'}),
+          text(' '),
+          text('mail', {'link': 'mailto:a@b.co'}),
+          text(' '),
+          text('ftp', {'link': 'ftp://nope'}),
+          text('\n'),
+        ]),
+      );
       expect(doc.links.noteIds, ['n-1']);
       expect(doc.links.taskIds, ['t-9', 't-2']);
       expect(doc.links.urls, ['https://example.com/a', 'mailto:a@b.co']);
     });
 
     test('parseNoteAddress', () {
-      expect(parseNoteAddress('taskflow://note/abc'),
-          const NoteRef('note', 'abc'));
-      expect(parseNoteAddress('  TASKFLOW://Task/x_1?a=b '),
-          const NoteRef('task', 'x_1'));
-      expect(parseNoteAddress('taskflow://note/abc#h'),
-          const NoteRef('note', 'abc'));
+      expect(
+        parseNoteAddress('taskflow://note/abc'),
+        const NoteRef('note', 'abc'),
+      );
+      expect(
+        parseNoteAddress('  TASKFLOW://Task/x_1?a=b '),
+        const NoteRef('task', 'x_1'),
+      );
+      expect(
+        parseNoteAddress('taskflow://note/abc#h'),
+        const NoteRef('note', 'abc'),
+      );
       expect(parseNoteAddress('taskflow://note/'), isNull);
       expect(parseNoteAddress('taskflow://folder/abc'), isNull);
       expect(parseNoteAddress('taskflow://note/a b'), isNull);

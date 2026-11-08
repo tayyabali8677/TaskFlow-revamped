@@ -92,12 +92,18 @@ void main() {
     test('refuses to mix currencies', () {
       // There is no implicit exchange rate. Silently treating 100 USD as
       // 100 PKR would be a catastrophic, invisible bug.
-      expect(() => const Money(100, pkr) + const Money(100, usd),
-          throwsArgumentError);
-      expect(() => const Money(100, pkr) - const Money(100, usd),
-          throwsArgumentError);
-      expect(() => const Money(100, pkr).compareTo(const Money(100, usd)),
-          throwsArgumentError);
+      expect(
+        () => const Money(100, pkr) + const Money(100, usd),
+        throwsArgumentError,
+      );
+      expect(
+        () => const Money(100, pkr) - const Money(100, usd),
+        throwsArgumentError,
+      );
+      expect(
+        () => const Money(100, pkr).compareTo(const Money(100, usd)),
+        throwsArgumentError,
+      );
     });
   });
 
@@ -160,8 +166,11 @@ void main() {
       for (final weights in weightings) {
         for (var amount = -97; amount <= 97; amount += 7) {
           final parts = Money(amount, pkr).allocate(weights);
-          expect(parts.sum(pkr).minorUnits, amount,
-              reason: 'amount $amount over $weights');
+          expect(
+            parts.sum(pkr).minorUnits,
+            amount,
+            reason: 'amount $amount over $weights',
+          );
         }
       }
     });
@@ -170,7 +179,9 @@ void main() {
       expect(() => const Money(100, pkr).allocate([]), throwsArgumentError);
       expect(() => const Money(100, pkr).allocate([0, 0]), throwsArgumentError);
       expect(
-          () => const Money(100, pkr).allocate([1, -1]), throwsArgumentError);
+        () => const Money(100, pkr).allocate([1, -1]),
+        throwsArgumentError,
+      );
     });
   });
 

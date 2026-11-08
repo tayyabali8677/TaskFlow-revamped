@@ -21,8 +21,11 @@ class _FakeZone implements ZoneResolver {
     }
     return (
       local: local,
-      utc: DateTime.utc(local.date.year, local.date.month, local.date.day)
-          .add(Duration(minutes: local.minute + 480)),
+      utc: DateTime.utc(
+        local.date.year,
+        local.date.month,
+        local.date.day,
+      ).add(Duration(minutes: local.minute + 480)),
     );
   }
 }
@@ -54,8 +57,11 @@ void main() {
     );
     final r = ReminderSpec(id: 'r', taskId: 't', mode: ReminderMode.atDue);
     final local = ReminderPlanner.plan(reminders: [r], tasks: [task], now: now);
-    final utcNow =
-        ReminderPlanner.plan(reminders: [r], tasks: [task], now: now.toUtc());
+    final utcNow = ReminderPlanner.plan(
+      reminders: [r],
+      tasks: [task],
+      now: now.toUtc(),
+    );
     expect(utcNow, local);
   });
 
@@ -64,13 +70,13 @@ void main() {
     ReminderSpec at() =>
         ReminderSpec(id: 'r', taskId: 't', mode: ReminderMode.atDue);
     TaskSnapshot due(int minute) => TaskSnapshot(
-          id: 't',
-          title: 't',
-          status: TaskStatus.pending,
-          createdAt: DateTime(2026),
-          dueDate: gapDay,
-          dueTimeMinute: minute,
-        );
+      id: 't',
+      title: 't',
+      status: TaskStatus.pending,
+      createdAt: DateTime(2026),
+      dueDate: gapDay,
+      dueTimeMinute: minute,
+    );
 
     test('planner uses the resolver and shows the resolved local time', () {
       final zone = _FakeZone(gapDay, 120, 180);
@@ -90,7 +96,7 @@ void main() {
         for (final day in [
           gapDay,
           LocalDate(2026, 11, 1),
-          LocalDate(2026, 3, 29)
+          LocalDate(2026, 3, 29),
         ]) {
           final wall = LocalMoment(day, minute);
           final r = platformZone.resolve(wall);
@@ -102,22 +108,25 @@ void main() {
       }
     });
 
-    test('Los Angeles: gap goes forward, overlap takes the first occurrence',
-        () {
-      // Only meaningful where the zone has US DST rules.
-      final probe = DateTime(2026, 7, 1).timeZoneOffset;
-      if (probe != const Duration(hours: -7)) {
-        markTestSkipped('needs TZ=America/Los_Angeles');
-        return;
-      }
-      final gap = platformZone.resolve(LocalMoment(gapDay, 150));
-      expect(gap.local.toString(), '2026-03-08 03:00');
-      final first =
-          platformZone.resolve(LocalMoment(LocalDate(2026, 11, 1), 90));
-      // First 01:30 is PDT (UTC-7) = 08:30Z; the second is PST = 09:30Z.
-      expect(first.utc, DateTime.utc(2026, 11, 1, 8, 30));
-      expect(first.local.toString(), '2026-11-01 01:30');
-    });
+    test(
+      'Los Angeles: gap goes forward, overlap takes the first occurrence',
+      () {
+        // Only meaningful where the zone has US DST rules.
+        final probe = DateTime(2026, 7, 1).timeZoneOffset;
+        if (probe != const Duration(hours: -7)) {
+          markTestSkipped('needs TZ=America/Los_Angeles');
+          return;
+        }
+        final gap = platformZone.resolve(LocalMoment(gapDay, 150));
+        expect(gap.local.toString(), '2026-03-08 03:00');
+        final first = platformZone.resolve(
+          LocalMoment(LocalDate(2026, 11, 1), 90),
+        );
+        // First 01:30 is PDT (UTC-7) = 08:30Z; the second is PST = 09:30Z.
+        expect(first.utc, DateTime.utc(2026, 11, 1, 8, 30));
+        expect(first.local.toString(), '2026-11-01 01:30');
+      },
+    );
   });
 
   test('FNV id matches the reference value', () {
@@ -127,7 +136,9 @@ void main() {
     for (final u in 'a|'.codeUnits) {
       h = ((h ^ BigInt.from(u)) * prime) & BigInt.from(0xffffffff);
     }
-    expect(ReminderPlanner.notificationId('a', null),
-        (h & BigInt.from(0x7fffffff)).toInt());
+    expect(
+      ReminderPlanner.notificationId('a', null),
+      (h & BigInt.from(0x7fffffff)).toInt(),
+    );
   });
 }

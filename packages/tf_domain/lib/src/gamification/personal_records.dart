@@ -96,7 +96,7 @@ final class PersonalRecordsResult {
   /// What is missing, for the empty state. Null when there is enough.
   String? get needs => isInsufficient
       ? 'Records appear after $minRecordDays days with completed tasks, focus '
-          'sessions or habits. You have $activeDays.'
+            'sessions or habits. You have $activeDays.'
       : null;
 }
 
@@ -139,10 +139,14 @@ PersonalRecordsResult personalRecords({
     longestActivityStreak: longestRun(active),
     mostFocusMinutesInDay: _bestDay(focusByDay),
     mostFocusMinutesInWeek: _bestDay(focusByWeek),
-    mostProductiveWeekday: _bestKey(byWeekday, (k) => k)
-        ?.let((e) => (weekday: e.key, count: e.value)),
-    mostProductiveHour:
-        _bestKey(byHour, (k) => k)?.let((e) => (hour: e.key, count: e.value)),
+    mostProductiveWeekday: _bestKey(
+      byWeekday,
+      (k) => k,
+    )?.let((e) => (weekday: e.key, count: e.value)),
+    mostProductiveHour: _bestKey(
+      byHour,
+      (k) => k,
+    )?.let((e) => (hour: e.key, count: e.value)),
     bestMonth: _bestMonth(byMonth),
     totalTasks: tasks.length,
     totalFocusMinutes: totalFocus,
@@ -284,12 +288,12 @@ YearlyWrapped yearlyWrapped({
 
   final startXp = ledger.totalXpThrough(first.addDays(-1));
   final endXp = ledger.totalXpThrough(last);
-  final badges = ledger.effectiveOf(AwardKind.badgeEarned).where(
-        (r) => inYear(r.occurredOn),
-      );
-  final cards = ledger.effectiveOf(AwardKind.cardEarned).where(
-        (r) => inYear(r.occurredOn),
-      );
+  final badges = ledger
+      .effectiveOf(AwardKind.badgeEarned)
+      .where((r) => inYear(r.occurredOn));
+  final cards = ledger
+      .effectiveOf(AwardKind.cardEarned)
+      .where((r) => inYear(r.occurredOn));
 
   return YearlyWrapped(
     year: year,
@@ -309,7 +313,7 @@ YearlyWrapped yearlyWrapped({
     bestDay: records.mostTasksInDay,
     needs: records.isInsufficient
         ? 'Your year in review needs at least $minRecordDays active days in '
-            '$year. You have ${records.activeDays}.'
+              '$year. You have ${records.activeDays}.'
         : null,
   );
 }

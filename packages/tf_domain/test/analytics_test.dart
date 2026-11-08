@@ -19,21 +19,20 @@ AnalyticsTask task(
   String? project,
   String? area,
   String? category,
-}) =>
-    AnalyticsTask(
-      id: id,
-      status: done != null ? TaskStatus.completed : status,
-      priority: priority,
-      createdOn: created == null ? null : d(created),
-      dueDate: due == null ? null : d(due),
-      completedOn: done == null ? null : d(done),
-      completedHour: hour,
-      estimateMinutes: estimate,
-      loggedMinutes: logged,
-      projectId: project,
-      areaId: area,
-      category: category,
-    );
+}) => AnalyticsTask(
+  id: id,
+  status: done != null ? TaskStatus.completed : status,
+  priority: priority,
+  createdOn: created == null ? null : d(created),
+  dueDate: due == null ? null : d(due),
+  completedOn: done == null ? null : d(done),
+  completedHour: hour,
+  estimateMinutes: estimate,
+  loggedMinutes: logged,
+  projectId: project,
+  areaId: area,
+  category: category,
+);
 
 T data<T>(ChartResult<T> r) {
   expect(r.isInsufficient, isFalse, reason: 'expected data');
@@ -56,8 +55,8 @@ void oracleTests() {
 
   group('oracle parity with the old mood chart formulas', () {
     test('productivity figure, 22 inputs', () {
-      final rows =
-          (oracle['productivity'] as List).cast<Map<String, dynamic>>();
+      final rows = (oracle['productivity'] as List)
+          .cast<Map<String, dynamic>>();
       expect(rows.length, 22);
       for (final r in rows) {
         expect(
@@ -98,7 +97,9 @@ void main() {
       expect(p30.days, 30);
       expect(AnalyticsPeriod.preset(PeriodKind.last90, today: today).days, 90);
       expect(
-          AnalyticsPeriod.preset(PeriodKind.last365, today: today).days, 365);
+        AnalyticsPeriod.preset(PeriodKind.last365, today: today).days,
+        365,
+      );
     });
 
     test('previous is the equally long period just before', () {
@@ -113,16 +114,22 @@ void main() {
     });
 
     test('custom must not be backwards, and cannot be a preset kind', () {
-      expect(() => AnalyticsPeriod.custom(d('2026-03-12'), d('2026-03-10')),
-          throwsArgumentError);
-      expect(() => AnalyticsPeriod.preset(PeriodKind.custom, today: today),
-          throwsArgumentError);
+      expect(
+        () => AnalyticsPeriod.custom(d('2026-03-12'), d('2026-03-10')),
+        throwsArgumentError,
+      );
+      expect(
+        () => AnalyticsPeriod.preset(PeriodKind.custom, today: today),
+        throwsArgumentError,
+      );
       expect(AnalyticsPeriod.custom(today, today).days, 1);
     });
 
     test('periods span year ends and leap days by calendar days', () {
-      final p =
-          AnalyticsPeriod.preset(PeriodKind.last30, today: d('2028-03-05'));
+      final p = AnalyticsPeriod.preset(
+        PeriodKind.last30,
+        today: d('2028-03-05'),
+      );
       expect(p.start, d('2028-02-05'));
       expect(p.dates.contains(d('2028-02-29')), isTrue);
       expect(p.dates.length, 30);
@@ -163,8 +170,11 @@ void main() {
         AnalyticsPeriod.custom(d('2026-01-15'), d('2026-03-10')),
         BucketSize.month,
       );
-      expect(m.map((x) => x.start.toString()),
-          ['2026-01-15', '2026-02-01', '2026-03-01']);
+      expect(m.map((x) => x.start.toString()), [
+        '2026-01-15',
+        '2026-02-01',
+        '2026-03-01',
+      ]);
       expect(m[1].isPartial, isFalse);
       // A Sunday week start moves the boundary.
       final s = bucketsFor(p7, BucketSize.week, weekStart: WeekStart.sunday);
@@ -202,13 +212,12 @@ void main() {
     });
 
     test('trend: created, completed and cohort rate per week', () {
-      final t = data(TaskAnalytics.completionTrend(
-        [
+      final t = data(
+        TaskAnalytics.completionTrend([
           ...tasks,
           task('f', created: '2026-03-14', done: '2026-03-15'),
-        ],
-        p7,
-      ));
+        ], p7),
+      );
       expect(t.length, 2);
       expect(t[0].created, 1); // f
       expect(t[0].completed, 1);
@@ -220,25 +229,31 @@ void main() {
 
     test('a trend needs activity in two buckets', () {
       expect(
-        TaskAnalytics.completionTrend(
-          [task('a', created: '2026-03-16', done: '2026-03-17')],
-          p7,
-        ).isInsufficient,
+        TaskAnalytics.completionTrend([
+          task('a', created: '2026-03-16', done: '2026-03-17'),
+        ], p7).isInsufficient,
         isTrue,
       );
     });
 
     test('late completion rate', () {
-      final r = data(TaskAnalytics.lateCompletionRate(
-        [
-          task('a',
-              created: '2026-03-10', due: '2026-03-15', done: '2026-03-16'),
-          task('b',
-              created: '2026-03-10', due: '2026-03-16', done: '2026-03-16'),
+      final r = data(
+        TaskAnalytics.lateCompletionRate([
+          task(
+            'a',
+            created: '2026-03-10',
+            due: '2026-03-15',
+            done: '2026-03-16',
+          ),
+          task(
+            'b',
+            created: '2026-03-10',
+            due: '2026-03-16',
+            done: '2026-03-16',
+          ),
           task('c', created: '2026-03-10', done: '2026-03-17'),
-        ],
-        p7,
-      ));
+        ], p7),
+      );
       expect((r.completed, r.total), (1, 3));
       expect(
         TaskAnalytics.lateCompletionRate(const [], p7).isInsufficient,
@@ -282,26 +297,34 @@ void main() {
 
   group('distributions', () {
     final tasks = [
-      task('a',
-          status: TaskStatus.pending,
-          priority: Priority.high,
-          created: '2026-03-16'),
-      task('b',
-          priority: Priority.high, created: '2026-03-16', done: '2026-03-17'),
+      task(
+        'a',
+        status: TaskStatus.pending,
+        priority: Priority.high,
+        created: '2026-03-16',
+      ),
+      task(
+        'b',
+        priority: Priority.high,
+        created: '2026-03-16',
+        done: '2026-03-17',
+      ),
       task('c', priority: Priority.veryLow, created: '2026-03-18'),
       task('d', created: '2026-03-18'),
       task('old', priority: Priority.low, created: '2025-01-01'),
     ];
 
-    test('status distribution in declaration order, empty statuses omitted',
-        () {
-      final s = data(TaskAnalytics.statusDistribution(tasks, p7));
-      expect(s.map((x) => (x.key, x.count)).toList(), [
-        (TaskStatus.completed, 1),
-        (TaskStatus.pending, 3),
-      ]);
-      expect(s.map((x) => x.percent).toList(), [25, 75]);
-    });
+    test(
+      'status distribution in declaration order, empty statuses omitted',
+      () {
+        final s = data(TaskAnalytics.statusDistribution(tasks, p7));
+        expect(s.map((x) => (x.key, x.count)).toList(), [
+          (TaskStatus.completed, 1),
+          (TaskStatus.pending, 3),
+        ]);
+        expect(s.map((x) => x.percent).toList(), [25, 75]);
+      },
+    );
 
     test('priority distribution most urgent first, unprioritised left out', () {
       final s = data(TaskAnalytics.priorityDistribution(tasks, p7));
@@ -314,62 +337,76 @@ void main() {
 
     test('empty period', () {
       final empty = AnalyticsPeriod.custom(d('2020-01-01'), d('2020-01-07'));
-      expect(TaskAnalytics.statusDistribution(tasks, empty).isInsufficient,
-          isTrue);
-      expect(TaskAnalytics.priorityDistribution(tasks, empty).isInsufficient,
-          isTrue);
+      expect(
+        TaskAnalytics.statusDistribution(tasks, empty).isInsufficient,
+        isTrue,
+      );
+      expect(
+        TaskAnalytics.priorityDistribution(tasks, empty).isInsufficient,
+        isTrue,
+      );
     });
   });
 
   group('time per priority and estimates', () {
     test('average logged minutes per priority', () {
-      final r = data(TaskAnalytics.timePerPriority(
-        [
+      final r = data(
+        TaskAnalytics.timePerPriority([
           task('a', priority: Priority.high, created: '2026-03-16', logged: 30),
           task('b', priority: Priority.high, created: '2026-03-16', logged: 45),
           task('c', priority: Priority.low, created: '2026-03-16', logged: 10),
           task('d', priority: Priority.low, created: '2026-03-16'), // no time
-        ],
-        p7,
-      ));
+        ], p7),
+      );
       expect(r.length, 2);
       expect(
-          (r[0].priority, r[0].avgMinutes, r[0].taskCount, r[0].totalMinutes),
-          (Priority.high, 38, 2, 75)); // 37.5 rounds up
+        (r[0].priority, r[0].avgMinutes, r[0].taskCount, r[0].totalMinutes),
+        (Priority.high, 38, 2, 75),
+      ); // 37.5 rounds up
       expect(r[1].avgMinutes, 10);
     });
 
     test('nothing logged is insufficient', () {
       expect(
-        TaskAnalytics.timePerPriority(
-          [task('a', priority: Priority.low, created: '2026-03-16')],
-          p7,
-        ).isInsufficient,
+        TaskAnalytics.timePerPriority([
+          task('a', priority: Priority.low, created: '2026-03-16'),
+        ], p7).isInsufficient,
         isTrue,
       );
     });
 
     test('estimate accuracy buckets at plus or minus 10 percent', () {
-      final r = data(TaskAnalytics.estimateAccuracy(
-        [
-          task('over',
-              created: '2026-03-16', estimate: 60, logged: 67), // +11.7%
-          task('edge-over',
-              created: '2026-03-16',
-              estimate: 100,
-              logged: 110), // exactly +10 -> on
+      final r = data(
+        TaskAnalytics.estimateAccuracy([
+          task(
+            'over',
+            created: '2026-03-16',
+            estimate: 60,
+            logged: 67,
+          ), // +11.7%
+          task(
+            'edge-over',
+            created: '2026-03-16',
+            estimate: 100,
+            logged: 110,
+          ), // exactly +10 -> on
           task('on', created: '2026-03-16', estimate: 60, logged: 60),
-          task('edge-under',
-              created: '2026-03-16',
-              estimate: 100,
-              logged: 90), // exactly -10 -> on
-          task('under',
-              created: '2026-03-16', estimate: 60, logged: 50), // -16.7%
+          task(
+            'edge-under',
+            created: '2026-03-16',
+            estimate: 100,
+            logged: 90,
+          ), // exactly -10 -> on
+          task(
+            'under',
+            created: '2026-03-16',
+            estimate: 60,
+            logged: 50,
+          ), // -16.7%
           task('noest', created: '2026-03-16', logged: 50),
           task('nolog', created: '2026-03-16', estimate: 50),
-        ],
-        p7,
-      ));
+        ], p7),
+      );
       expect((r.total, r.over, r.onTrack, r.under), (5, 1, 3, 1));
       // (3 + 0.5) / 5 = 70%
       expect(r.accuracyScore, 70);
@@ -380,10 +417,11 @@ void main() {
 
     test('estimate accuracy needs both estimate and time', () {
       expect(
-        needs(TaskAnalytics.estimateAccuracy(
-          [task('a', created: '2026-03-16', estimate: 30)],
-          p7,
-        )),
+        needs(
+          TaskAnalytics.estimateAccuracy([
+            task('a', created: '2026-03-16', estimate: 30),
+          ], p7),
+        ),
         contains('estimate and logged time'),
       );
     });
@@ -423,23 +461,23 @@ void main() {
     test('the hour is the stored local hour, not re-derived', () {
       // Same completion with a stored hour of 0: lands in hour 0 whatever the
       // zone of the machine running this.
-      final h = data(TaskAnalytics.hourlyHeatmap(
-        [for (var i = 0; i < 5; i++) task('x$i', done: '2026-03-16', hour: 0)],
-        p7,
-      ));
+      final h = data(
+        TaskAnalytics.hourlyHeatmap([
+          for (var i = 0; i < 5; i++) task('x$i', done: '2026-03-16', hour: 0),
+        ], p7),
+      );
       expect(h.grid[0][0], 5);
     });
 
     test('a spring-forward day keeps its hours', () {
       // 2026-03-08 (US DST start): 02:00 does not exist locally, but 03:xx does.
       final p = AnalyticsPeriod.custom(d('2026-03-08'), d('2026-03-08'));
-      final h = data(TaskAnalytics.hourlyHeatmap(
-        [
+      final h = data(
+        TaskAnalytics.hourlyHeatmap([
           for (var i = 0; i < 3; i++) task('a$i', done: '2026-03-08', hour: 1),
           for (var i = 0; i < 3; i++) task('b$i', done: '2026-03-08', hour: 3),
-        ],
-        p,
-      ));
+        ], p),
+      );
       expect(h.grid[6][1], 3); // Sunday
       expect(h.grid[6][3], 3);
       expect(h.peakHour, 1); // tie goes to the earlier hour
@@ -465,20 +503,21 @@ void main() {
 
     test('nothing open is insufficient', () {
       expect(
-        TaskAnalytics.burndown(
-          [task('z', created: '2030-01-01')],
-          p,
-        ).isInsufficient,
+        TaskAnalytics.burndown([
+          task('z', created: '2030-01-01'),
+        ], p).isInsufficient,
         isTrue,
       );
       expect(TaskAnalytics.burndown(const [], p).isInsufficient, isTrue);
     });
 
     test('a board that opens empty uses the day-one count for the ideal', () {
-      final b = data(TaskAnalytics.burndown(
-        [task('n', created: '2026-03-15'), task('m', created: '2026-03-15')],
-        p,
-      ));
+      final b = data(
+        TaskAnalytics.burndown([
+          task('n', created: '2026-03-15'),
+          task('m', created: '2026-03-15'),
+        ], p),
+      );
       expect(b.first.remaining, 2);
       expect(b.first.ideal, 2); // 1.5 rounds up
       expect(b.last.ideal, 0);
@@ -488,9 +527,17 @@ void main() {
   group('time per project and area', () {
     final entries = [
       AnalyticsTimeEntry(
-          date: d('2026-03-16'), minutes: 60, projectId: 'p1', areaId: 'a1'),
+        date: d('2026-03-16'),
+        minutes: 60,
+        projectId: 'p1',
+        areaId: 'a1',
+      ),
       AnalyticsTimeEntry(
-          date: d('2026-03-17'), minutes: 30, projectId: 'p2', areaId: 'a1'),
+        date: d('2026-03-17'),
+        minutes: 30,
+        projectId: 'p2',
+        areaId: 'a1',
+      ),
       AnalyticsTimeEntry(date: d('2026-03-17'), minutes: 30, projectId: 'p1'),
       AnalyticsTimeEntry(date: d('2026-03-18'), minutes: 30),
       AnalyticsTimeEntry(date: d('2026-01-01'), minutes: 999, projectId: 'p9'),
@@ -548,7 +595,9 @@ void main() {
 
     test('empty', () {
       expect(
-          ActivityAnalytics.focusTotals(const [], p7).isInsufficient, isTrue);
+        ActivityAnalytics.focusTotals(const [], p7).isInsufficient,
+        isTrue,
+      );
       expect(ActivityAnalytics.focusMinutes(const [], p7), 0);
     });
   });
@@ -560,7 +609,11 @@ void main() {
       AnalyticsHabitDay(habitId: 'h1', date: d('2026-03-18'), done: false),
       AnalyticsHabitDay(habitId: 'h2', date: d('2026-03-16'), done: false),
       AnalyticsHabitDay(
-          habitId: 'h2', date: d('2026-03-17'), done: false, skipped: true),
+        habitId: 'h2',
+        date: d('2026-03-17'),
+        done: false,
+        skipped: true,
+      ),
       AnalyticsHabitDay(habitId: 'h2', date: d('2026-03-18'), done: true),
       AnalyticsHabitDay(habitId: 'h1', date: d('2026-01-01'), done: true),
     ];
@@ -580,13 +633,14 @@ void main() {
 
     test('only skipped days is insufficient', () {
       expect(
-        ActivityAnalytics.habitRates(
-          [
-            AnalyticsHabitDay(
-                habitId: 'h', date: d('2026-03-16'), done: false, skipped: true)
-          ],
-          p7,
-        ).isInsufficient,
+        ActivityAnalytics.habitRates([
+          AnalyticsHabitDay(
+            habitId: 'h',
+            date: d('2026-03-16'),
+            done: false,
+            skipped: true,
+          ),
+        ], p7).isInsufficient,
         isTrue,
       );
     });
@@ -594,33 +648,47 @@ void main() {
 
   group('mood versus productivity', () {
     test('daily productivity is the old formula', () {
-      expect(ActivityAnalytics.dailyProductivity(focusMinutes: 0, tasksDone: 0),
-          0);
       expect(
-          ActivityAnalytics.dailyProductivity(focusMinutes: 60, tasksDone: 3),
-          11);
+        ActivityAnalytics.dailyProductivity(focusMinutes: 0, tasksDone: 0),
+        0,
+      );
       expect(
-          ActivityAnalytics.dailyProductivity(focusMinutes: 90, tasksDone: 0),
-          8); // 7.5
+        ActivityAnalytics.dailyProductivity(focusMinutes: 60, tasksDone: 3),
+        11,
+      );
       expect(
-          ActivityAnalytics.dailyProductivity(focusMinutes: 25, tasksDone: 1),
-          4); // 4.08
+        ActivityAnalytics.dailyProductivity(focusMinutes: 90, tasksDone: 0),
+        8,
+      ); // 7.5
+      expect(
+        ActivityAnalytics.dailyProductivity(focusMinutes: 25, tasksDone: 1),
+        4,
+      ); // 4.08
     });
 
     test('pearson on known series', () {
       expect(
-          ActivityAnalytics.pearson([1, 2, 3], [2, 4, 6]), closeTo(1, 1e-12));
+        ActivityAnalytics.pearson([1, 2, 3], [2, 4, 6]),
+        closeTo(1, 1e-12),
+      );
       expect(
-          ActivityAnalytics.pearson([1, 2, 3], [6, 4, 2]), closeTo(-1, 1e-12));
+        ActivityAnalytics.pearson([1, 2, 3], [6, 4, 2]),
+        closeTo(-1, 1e-12),
+      );
       expect(ActivityAnalytics.pearson([1, 2, 3], [5, 5, 5]), 0);
-      expect(ActivityAnalytics.pearson([1, 2, 3, 4], [2, 1, 4, 3]),
-          closeTo(0.6, 1e-12));
+      expect(
+        ActivityAnalytics.pearson([1, 2, 3, 4], [2, 1, 4, 3]),
+        closeTo(0.6, 1e-12),
+      );
       expect(() => ActivityAnalytics.pearson([1], [1]), throwsArgumentError);
       expect(() => ActivityAnalytics.pearson([1, 2], [1]), throwsArgumentError);
     });
 
     ChartResult<MoodCorrelation> run(
-        int days, int Function(int) moodOf, int Function(int) doneOf) {
+      int days,
+      int Function(int) moodOf,
+      int Function(int) doneOf,
+    ) {
       final moods = <AnalyticsMood>[];
       final tasks = <AnalyticsTask>[];
       for (var i = 0; i < days; i++) {
@@ -711,7 +779,7 @@ void main() {
         end: d('2026-01-10'),
         keyResults: const [
           (current: 5, target: 0),
-          (current: 300, target: 100)
+          (current: 300, target: 100),
         ],
       );
       final r = data(ActivityAnalytics.goalPace(g, d('2026-01-05')));
@@ -729,47 +797,49 @@ void main() {
       expect(
         ActivityAnalytics.goalPace(
           AnalyticsGoal(
-              id: 'g',
-              name: 'x',
-              start: d('2026-01-01'),
-              end: d('2026-02-01'),
-              keyResults: const []),
+            id: 'g',
+            name: 'x',
+            start: d('2026-01-01'),
+            end: d('2026-02-01'),
+            keyResults: const [],
+          ),
           today,
         ).isInsufficient,
         isTrue,
       );
-      expect(ActivityAnalytics.goalPace(goal, d('2025-12-31')).isInsufficient,
-          isTrue);
+      expect(
+        ActivityAnalytics.goalPace(goal, d('2025-12-31')).isInsufficient,
+        isTrue,
+      );
     });
   });
 
   group('streak summary and daily heatmap', () {
     test('current run counts back from today, or from yesterday', () {
-      final s = ActivityAnalytics.streakSummary(
-        {d('2026-03-17'), d('2026-03-18'), d('2026-03-19')},
-        today: today,
-      );
+      final s = ActivityAnalytics.streakSummary({
+        d('2026-03-17'),
+        d('2026-03-18'),
+        d('2026-03-19'),
+      }, today: today);
       expect(s.current, 3); // today (20th) is open
       expect(s.longest, 3);
       expect(s.lastActive, d('2026-03-19'));
-      final withToday = ActivityAnalytics.streakSummary(
-        {d('2026-03-18'), d('2026-03-19'), d('2026-03-20')},
-        today: today,
-      );
+      final withToday = ActivityAnalytics.streakSummary({
+        d('2026-03-18'),
+        d('2026-03-19'),
+        d('2026-03-20'),
+      }, today: today);
       expect(withToday.current, 3);
     });
 
     test('a gap of a day breaks the run', () {
-      final s = ActivityAnalytics.streakSummary(
-        {
-          d('2026-03-10'),
-          d('2026-03-11'),
-          d('2026-03-12'),
-          d('2026-03-15'),
-          d('2026-03-16')
-        },
-        today: today,
-      );
+      final s = ActivityAnalytics.streakSummary({
+        d('2026-03-10'),
+        d('2026-03-11'),
+        d('2026-03-12'),
+        d('2026-03-15'),
+        d('2026-03-16'),
+      }, today: today);
       expect(s.current, 0);
       expect(s.longest, 3);
       expect(s.activeDaysInPeriod, 5);
@@ -786,29 +856,28 @@ void main() {
     test('empty and future dates', () {
       final e = ActivityAnalytics.streakSummary(const {}, today: today);
       expect((e.current, e.longest, e.lastActive), (0, 0, null));
-      final f =
-          ActivityAnalytics.streakSummary({d('2026-04-01')}, today: today);
+      final f = ActivityAnalytics.streakSummary({
+        d('2026-04-01'),
+      }, today: today);
       expect(f.lastActive, isNull);
     });
 
     test('the run crosses a month end and a leap day', () {
-      final s = ActivityAnalytics.streakSummary(
-        {d('2028-02-28'), d('2028-02-29'), d('2028-03-01')},
-        today: d('2028-03-01'),
-      );
+      final s = ActivityAnalytics.streakSummary({
+        d('2028-02-28'),
+        d('2028-02-29'),
+        d('2028-03-01'),
+      }, today: d('2028-03-01'));
       expect(s.current, 3);
     });
 
     test('heatmap levels by share of the busiest day', () {
-      final cells = ActivityAnalytics.dailyHeatmap(
-        {
-          d('2026-03-14'): 1,
-          d('2026-03-15'): 2,
-          d('2026-03-16'): 3,
-          d('2026-03-17'): 4,
-        },
-        p7,
-      );
+      final cells = ActivityAnalytics.dailyHeatmap({
+        d('2026-03-14'): 1,
+        d('2026-03-15'): 2,
+        d('2026-03-16'): 3,
+        d('2026-03-17'): 4,
+      }, p7);
       expect(cells.length, 7);
       expect(cells.map((c) => c.level).toList(), [2, 3, 4, 4, 0, 0, 0]);
       expect(
@@ -831,11 +900,13 @@ void main() {
         AnalyticsFocus(date: d('2026-03-17'), minutes: 10),
         AnalyticsFocus(date: d('2026-03-18'), minutes: 25),
       ];
-      final s = data(ActivityAnalytics.productivityScore(
-        tasks: tasks,
-        focus: focus,
-        period: p7,
-      ));
+      final s = data(
+        ActivityAnalytics.productivityScore(
+          tasks: tasks,
+          focus: focus,
+          period: p7,
+        ),
+      );
       expect(s.completionPercent, 67); // 2 of 3
       expect(s.onTimePercent, 50); // a on time, b late
       expect(s.focusDaysPercent, 29); // 2 focus days of 7
@@ -843,24 +914,30 @@ void main() {
       expect(s.score, 52);
     });
 
-    test('a component with nothing to measure is dropped and weights rescale',
-        () {
-      final s = data(ActivityAnalytics.productivityScore(
-        tasks: [task('a', created: '2026-03-16', done: '2026-03-17')],
-        focus: const [],
-        period: p7,
-      ));
-      expect(s.completionPercent, 100);
-      expect(s.onTimePercent, isNull); // no due date
-      expect(s.focusDaysPercent, isNull);
-      expect(s.score, 100);
-    });
+    test(
+      'a component with nothing to measure is dropped and weights rescale',
+      () {
+        final s = data(
+          ActivityAnalytics.productivityScore(
+            tasks: [task('a', created: '2026-03-16', done: '2026-03-17')],
+            focus: const [],
+            period: p7,
+          ),
+        );
+        expect(s.completionPercent, 100);
+        expect(s.onTimePercent, isNull); // no due date
+        expect(s.focusDaysPercent, isNull);
+        expect(s.score, 100);
+      },
+    );
 
     test('nothing at all is insufficient', () {
       expect(
         ActivityAnalytics.productivityScore(
-                tasks: const [], focus: const [], period: p7)
-            .isInsufficient,
+          tasks: const [],
+          focus: const [],
+          period: p7,
+        ).isInsufficient,
         isTrue,
       );
     });
@@ -869,37 +946,63 @@ void main() {
   group('monthly report', () {
     final month = LocalMonth(2026, 3);
     test('summarises the month', () {
-      final r = data(ActivityAnalytics.monthlyReport(
-        month: month,
-        tasks: [
-          task('a',
-              created: '2026-03-02', done: '2026-03-05', category: 'work'),
-          task('b',
-              created: '2026-03-02', done: '2026-03-06', category: 'work'),
-          task('c',
-              created: '2026-03-03', done: '2026-03-09', category: 'home'),
-          task('d',
-              created: '2026-03-03', done: '2026-03-09', category: 'growth'),
-          task('e',
-              created: '2026-03-04', done: '2026-04-02', category: 'work'),
-          task('f', created: '2026-02-27', status: TaskStatus.cancelled),
-        ],
-        focus: [
-          AnalyticsFocus(date: d('2026-03-05'), minutes: 25),
-          AnalyticsFocus(date: d('2026-03-06'), minutes: 50),
-          AnalyticsFocus(date: d('2026-04-06'), minutes: 90),
-        ],
-        moods: [
-          AnalyticsMood(date: d('2026-03-05'), mood: 4),
-          AnalyticsMood(date: d('2026-03-06'), mood: 5),
-        ],
-        habitDays: [
-          AnalyticsHabitDay(habitId: 'h', date: d('2026-03-05'), done: true),
-          AnalyticsHabitDay(habitId: 'h', date: d('2026-03-06'), done: false),
-          AnalyticsHabitDay(
-              habitId: 'h', date: d('2026-03-07'), done: false, skipped: true),
-        ],
-      ));
+      final r = data(
+        ActivityAnalytics.monthlyReport(
+          month: month,
+          tasks: [
+            task(
+              'a',
+              created: '2026-03-02',
+              done: '2026-03-05',
+              category: 'work',
+            ),
+            task(
+              'b',
+              created: '2026-03-02',
+              done: '2026-03-06',
+              category: 'work',
+            ),
+            task(
+              'c',
+              created: '2026-03-03',
+              done: '2026-03-09',
+              category: 'home',
+            ),
+            task(
+              'd',
+              created: '2026-03-03',
+              done: '2026-03-09',
+              category: 'growth',
+            ),
+            task(
+              'e',
+              created: '2026-03-04',
+              done: '2026-04-02',
+              category: 'work',
+            ),
+            task('f', created: '2026-02-27', status: TaskStatus.cancelled),
+          ],
+          focus: [
+            AnalyticsFocus(date: d('2026-03-05'), minutes: 25),
+            AnalyticsFocus(date: d('2026-03-06'), minutes: 50),
+            AnalyticsFocus(date: d('2026-04-06'), minutes: 90),
+          ],
+          moods: [
+            AnalyticsMood(date: d('2026-03-05'), mood: 4),
+            AnalyticsMood(date: d('2026-03-06'), mood: 5),
+          ],
+          habitDays: [
+            AnalyticsHabitDay(habitId: 'h', date: d('2026-03-05'), done: true),
+            AnalyticsHabitDay(habitId: 'h', date: d('2026-03-06'), done: false),
+            AnalyticsHabitDay(
+              habitId: 'h',
+              date: d('2026-03-07'),
+              done: false,
+              skipped: true,
+            ),
+          ],
+        ),
+      );
       expect(r.tasksCreated, 5);
       expect(r.tasksCompleted, 4);
       expect(r.focusMinutes, 75);
@@ -928,13 +1031,15 @@ void main() {
     });
 
     test('mood and habit are null when not logged', () {
-      final r = data(ActivityAnalytics.monthlyReport(
-        month: month,
-        tasks: [task('a', created: '2026-03-02')],
-        focus: const [],
-        moods: const [],
-        habitDays: const [],
-      ));
+      final r = data(
+        ActivityAnalytics.monthlyReport(
+          month: month,
+          tasks: [task('a', created: '2026-03-02')],
+          focus: const [],
+          moods: const [],
+          habitDays: const [],
+        ),
+      );
       expect(r.averageMood, isNull);
       expect(r.habitPercent, isNull);
       expect(r.topCategories, isEmpty);

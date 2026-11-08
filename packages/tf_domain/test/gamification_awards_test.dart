@@ -32,16 +32,31 @@ void main() {
 
     test('different kinds, sources, directions and ordinals differ', () {
       final ids = {
-        awardId(awardKey(AwardKind.taskComplete, 'task', 'a'),
-            AwardDirection.grant, 0),
-        awardId(awardKey(AwardKind.taskComplete, 'task', 'b'),
-            AwardDirection.grant, 0),
-        awardId(awardKey(AwardKind.habitComplete, 'task', 'a'),
-            AwardDirection.grant, 0),
-        awardId(awardKey(AwardKind.taskComplete, 'task', 'a'),
-            AwardDirection.revoke, 0),
-        awardId(awardKey(AwardKind.taskComplete, 'task', 'a'),
-            AwardDirection.grant, 1),
+        awardId(
+          awardKey(AwardKind.taskComplete, 'task', 'a'),
+          AwardDirection.grant,
+          0,
+        ),
+        awardId(
+          awardKey(AwardKind.taskComplete, 'task', 'b'),
+          AwardDirection.grant,
+          0,
+        ),
+        awardId(
+          awardKey(AwardKind.habitComplete, 'task', 'a'),
+          AwardDirection.grant,
+          0,
+        ),
+        awardId(
+          awardKey(AwardKind.taskComplete, 'task', 'a'),
+          AwardDirection.revoke,
+          0,
+        ),
+        awardId(
+          awardKey(AwardKind.taskComplete, 'task', 'a'),
+          AwardDirection.grant,
+          1,
+        ),
       };
       expect(ids.length, 5);
     });
@@ -131,8 +146,12 @@ void main() {
         l,
         AwardEngine.taskCompleted(l, taskId: 't', on: day1, at: t(1)),
       );
-      final again =
-          AwardEngine.taskCompleted(l, taskId: 't', on: day1, at: t(2));
+      final again = AwardEngine.taskCompleted(
+        l,
+        taskId: 't',
+        on: day1,
+        at: t(2),
+      );
       expect(again, isEmpty);
       expect(l.totalXp, 10);
     });
@@ -231,7 +250,9 @@ void main() {
         at: t(2000),
       );
       expect(
-          AwardLedger([...a, ...b]).totalXp, AwardLedger([...b, ...a]).totalXp);
+        AwardLedger([...a, ...b]).totalXp,
+        AwardLedger([...b, ...a]).totalXp,
+      );
     });
   });
 
@@ -381,47 +402,49 @@ void main() {
       expect(l.statXp(RpgStat.focus), 5);
     });
 
-    test('the hour bonus lands once per day when the day reaches 60 minutes',
-        () {
-      var l = AwardLedger.empty;
-      l = apply(
-        l,
-        AwardEngine.focusSessionLogged(
+    test(
+      'the hour bonus lands once per day when the day reaches 60 minutes',
+      () {
+        var l = AwardLedger.empty;
+        l = apply(
           l,
-          sessionId: 's1',
-          workMinutes: 25,
-          on: day1,
-          at: t(1),
-          focusMinutesOnDay: 25,
-        ),
-      );
-      expect(l.countEffective(AwardKind.focus1h), 0);
-      l = apply(
-        l,
-        AwardEngine.focusSessionLogged(
+          AwardEngine.focusSessionLogged(
+            l,
+            sessionId: 's1',
+            workMinutes: 25,
+            on: day1,
+            at: t(1),
+            focusMinutesOnDay: 25,
+          ),
+        );
+        expect(l.countEffective(AwardKind.focus1h), 0);
+        l = apply(
           l,
-          sessionId: 's2',
-          workMinutes: 40,
-          on: day1,
-          at: t(2),
-          focusMinutesOnDay: 65,
-        ),
-      );
-      expect(l.countEffective(AwardKind.focus1h), 1);
-      l = apply(
-        l,
-        AwardEngine.focusSessionLogged(
+          AwardEngine.focusSessionLogged(
+            l,
+            sessionId: 's2',
+            workMinutes: 40,
+            on: day1,
+            at: t(2),
+            focusMinutesOnDay: 65,
+          ),
+        );
+        expect(l.countEffective(AwardKind.focus1h), 1);
+        l = apply(
           l,
-          sessionId: 's3',
-          workMinutes: 30,
-          on: day1,
-          at: t(3),
-          focusMinutesOnDay: 95,
-        ),
-      );
-      expect(l.countEffective(AwardKind.focus1h), 1);
-      expect(l.totalXp, 5 + 5 + 20 + 5);
-    });
+          AwardEngine.focusSessionLogged(
+            l,
+            sessionId: 's3',
+            workMinutes: 30,
+            on: day1,
+            at: t(3),
+            focusMinutesOnDay: 95,
+          ),
+        );
+        expect(l.countEffective(AwardKind.focus1h), 1);
+        expect(l.totalXp, 5 + 5 + 20 + 5);
+      },
+    );
 
     test('daily login is once per local day', () {
       var l = AwardLedger.empty;

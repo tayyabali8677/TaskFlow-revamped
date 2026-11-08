@@ -12,13 +12,10 @@ const int defaultBlockMinutes = 30;
 /// and takes no time. A block that would run past midnight is clipped to the
 /// end of its day, so [endMinute] never exceeds 1440.
 final class ScheduleEntry {
-  ScheduleEntry({
-    required this.id,
-    this.startMinute,
-    int? durationMinutes,
-  }) : durationMinutes = (durationMinutes == null || durationMinutes <= 0)
-            ? defaultBlockMinutes
-            : durationMinutes {
+  ScheduleEntry({required this.id, this.startMinute, int? durationMinutes})
+    : durationMinutes = (durationMinutes == null || durationMinutes <= 0)
+          ? defaultBlockMinutes
+          : durationMinutes {
     final s = startMinute;
     if (s != null && (s < 0 || s >= minutesPerDay)) {
       throw ArgumentError.value(s, 'startMinute', 'must be 0..1439');

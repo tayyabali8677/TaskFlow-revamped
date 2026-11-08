@@ -1,15 +1,19 @@
 import 'package:test/test.dart';
 import 'package:tf_domain/tf_domain.dart';
 
-CourseGrade c(String id, int credits, String? letter,
-        {String? target, String? semester}) =>
-    CourseGrade(
-      id: id,
-      creditsTenths: credits,
-      letter: letter,
-      targetLetter: target,
-      semester: semester,
-    );
+CourseGrade c(
+  String id,
+  int credits,
+  String? letter, {
+  String? target,
+  String? semester,
+}) => CourseGrade(
+  id: id,
+  creditsTenths: credits,
+  letter: letter,
+  targetLetter: target,
+  semester: semester,
+);
 
 void main() {
   const scale = GradeScale.standard;
@@ -94,10 +98,7 @@ void main() {
     });
 
     test('a graded course keeps its letter over its target', () {
-      expect(
-        projectedGpa([c('a', 30, 'C', target: 'A')], scale),
-        20000,
-      );
+      expect(projectedGpa([c('a', 30, 'C', target: 'A')], scale), 20000);
     });
   });
 

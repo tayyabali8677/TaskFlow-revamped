@@ -14,25 +14,23 @@ HabitHistory daily({
   Set<LocalDate> completions = const {},
   Set<LocalDate> skips = const {},
   LocalDate? startedOn,
-}) =>
-    HabitHistory(
-      schedule: const HabitSchedule.daily(),
-      completions: completions,
-      skips: skips,
-      startedOn: startedOn,
-    );
+}) => HabitHistory(
+  schedule: const HabitSchedule.daily(),
+  completions: completions,
+  skips: skips,
+  startedOn: startedOn,
+);
 
 HabitHistory mwf({
   Set<LocalDate> completions = const {},
   Set<LocalDate> skips = const {},
   LocalDate? startedOn,
-}) =>
-    HabitHistory(
-      schedule: HabitSchedule.onWeekdays(const {1, 3, 5}),
-      completions: completions,
-      skips: skips,
-      startedOn: startedOn,
-    );
+}) => HabitHistory(
+  schedule: HabitSchedule.onWeekdays(const {1, 3, 5}),
+  completions: completions,
+  skips: skips,
+  startedOn: startedOn,
+);
 
 void main() {
   group('day state', () {
@@ -60,7 +58,9 @@ void main() {
     test('days before the start date are not scheduled', () {
       final started = daily(startedOn: d('2026-03-18'));
       expect(
-          started.stateOn(d('2026-03-17'), today), HabitDayState.notScheduled);
+        started.stateOn(d('2026-03-17'), today),
+        HabitDayState.notScheduled,
+      );
       expect(started.stateOn(d('2026-03-18'), today), HabitDayState.missed);
     });
 
@@ -161,8 +161,11 @@ void main() {
     });
 
     test('Sunday-start weeks shift the boundary', () {
-      final weeks =
-          daily().weeklyRates(today, weeks: 1, weekStart: WeekStart.sunday);
+      final weeks = daily().weeklyRates(
+        today,
+        weeks: 1,
+        weekStart: WeekStart.sunday,
+      );
       expect(weeks.single.start, d('2026-03-15'));
       expect(weeks.single.end, d('2026-03-21'));
     });
@@ -259,14 +262,16 @@ void main() {
 
     test('due, undone, with a streak, after the reminder time', () {
       expect(
-          daily(completions: streak).isAtRisk(at(20), reminderMinute: 19 * 60),
-          isTrue);
+        daily(completions: streak).isAtRisk(at(20), reminderMinute: 19 * 60),
+        isTrue,
+      );
     });
 
     test('before the reminder time it is not yet at risk', () {
       expect(
-          daily(completions: streak).isAtRisk(at(9), reminderMinute: 19 * 60),
-          isFalse);
+        daily(completions: streak).isAtRisk(at(9), reminderMinute: 19 * 60),
+        isFalse,
+      );
     });
 
     test('no reminder time means at risk all day', () {
@@ -276,7 +281,9 @@ void main() {
     test('done or skipped today is safe', () {
       expect(daily(completions: {...streak, today}).isAtRisk(at(22)), isFalse);
       expect(
-          daily(completions: streak, skips: {today}).isAtRisk(at(22)), isFalse);
+        daily(completions: streak, skips: {today}).isAtRisk(at(22)),
+        isFalse,
+      );
     });
 
     test('no streak, or not due today, means nothing to lose', () {
@@ -292,8 +299,10 @@ void main() {
     });
 
     test('rejects an out-of-range reminder minute', () {
-      expect(() => daily().isAtRisk(at(1), reminderMinute: 1440),
-          throwsArgumentError);
+      expect(
+        () => daily().isAtRisk(at(1), reminderMinute: 1440),
+        throwsArgumentError,
+      );
     });
   });
 
@@ -418,16 +427,18 @@ void main() {
     test('validates the challenge', () {
       expect(
         () => HabitChallenge(
-            startDate: d('2026-03-02'),
-            endDate: d('2026-03-01'),
-            targetDays: 1),
+          startDate: d('2026-03-02'),
+          endDate: d('2026-03-01'),
+          targetDays: 1,
+        ),
         throwsArgumentError,
       );
       expect(
         () => HabitChallenge(
-            startDate: d('2026-03-01'),
-            endDate: d('2026-03-02'),
-            targetDays: 0),
+          startDate: d('2026-03-01'),
+          endDate: d('2026-03-02'),
+          targetDays: 0,
+        ),
         throwsArgumentError,
       );
     });
@@ -454,9 +465,13 @@ void main() {
       expect(wouldCreateStackCycle(stacks, habitId: 'a', afterId: 'c'), isTrue);
       expect(wouldCreateStackCycle(stacks, habitId: 'a', afterId: 'a'), isTrue);
       expect(
-          wouldCreateStackCycle(stacks, habitId: 'd', afterId: 'c'), isFalse);
+        wouldCreateStackCycle(stacks, habitId: 'd', afterId: 'c'),
+        isFalse,
+      );
       expect(
-          wouldCreateStackCycle(stacks, habitId: 'c', afterId: 'a'), isFalse);
+        wouldCreateStackCycle(stacks, habitId: 'c', afterId: 'a'),
+        isFalse,
+      );
     });
   });
 
@@ -497,13 +512,17 @@ void main() {
 
         // Heatmap tallies agree with periodStats.
         final cells = [
-          for (var y = start.year; y <= now.year; y++) ...h.yearHeatmap(y, now)
+          for (var y = start.year; y <= now.year; y++) ...h.yearHeatmap(y, now),
         ].where((c) => c.date >= start && c.date <= now).toList();
-        final missed =
-            cells.where((c) => c.state == HabitDayState.missed).length;
+        final missed = cells
+            .where((c) => c.state == HabitDayState.missed)
+            .length;
         final doneScheduled = cells
-            .where((c) =>
-                c.state == HabitDayState.done && schedule.isScheduledOn(c.date))
+            .where(
+              (c) =>
+                  c.state == HabitDayState.done &&
+                  schedule.isScheduledOn(c.date),
+            )
             .length;
         expect(stats.completed, doneScheduled);
         expect(stats.eligible, doneScheduled + missed);

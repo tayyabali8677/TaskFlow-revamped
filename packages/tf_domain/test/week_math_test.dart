@@ -84,8 +84,11 @@ void main() {
       final w = windowDates(anchor, PlanWindow.week);
       expect(w.first, LocalDate(2026, 11, 2));
       expect(w.last, LocalDate(2026, 11, 8));
-      final s =
-          windowDates(anchor, PlanWindow.week, weekStart: WeekStart.sunday);
+      final s = windowDates(
+        anchor,
+        PlanWindow.week,
+        weekStart: WeekStart.sunday,
+      );
       expect(s.first, LocalDate(2026, 11, 1));
     });
 
@@ -129,26 +132,26 @@ void main() {
     });
 
     test('Sunday start: week 1 contains 1 January', () {
-      expect(
-        weekNumber(LocalDate(2023, 1, 1), weekStart: WeekStart.sunday),
-        (year: 2023, week: 1),
-      );
-      expect(
-        weekNumber(LocalDate(2022, 12, 31), weekStart: WeekStart.sunday),
-        (year: 2022, week: 53),
-      );
-      expect(
-        weekNumber(LocalDate(2024, 12, 29), weekStart: WeekStart.sunday),
-        (year: 2025, week: 1),
-      );
-      expect(
-        weekNumber(LocalDate(2026, 1, 1), weekStart: WeekStart.sunday),
-        (year: 2026, week: 1),
-      );
-      expect(
-        weekNumber(LocalDate(2026, 1, 4), weekStart: WeekStart.sunday),
-        (year: 2026, week: 2),
-      );
+      expect(weekNumber(LocalDate(2023, 1, 1), weekStart: WeekStart.sunday), (
+        year: 2023,
+        week: 1,
+      ));
+      expect(weekNumber(LocalDate(2022, 12, 31), weekStart: WeekStart.sunday), (
+        year: 2022,
+        week: 53,
+      ));
+      expect(weekNumber(LocalDate(2024, 12, 29), weekStart: WeekStart.sunday), (
+        year: 2025,
+        week: 1,
+      ));
+      expect(weekNumber(LocalDate(2026, 1, 1), weekStart: WeekStart.sunday), (
+        year: 2026,
+        week: 1,
+      ));
+      expect(weekNumber(LocalDate(2026, 1, 4), weekStart: WeekStart.sunday), (
+        year: 2026,
+        week: 2,
+      ));
     });
 
     test('week numbers increase by one per week across years', () {
@@ -188,9 +191,14 @@ void main() {
 
     test('fixedSixRows pads to six weeks', () {
       expect(
-          monthGrid(2026, 2, weekStart: WeekStart.sunday, fixedSixRows: true)
-              .length,
-          6);
+        monthGrid(
+          2026,
+          2,
+          weekStart: WeekStart.sunday,
+          fixedSixRows: true,
+        ).length,
+        6,
+      );
       expect(monthGrid(2026, 8, fixedSixRows: true).length, 6);
     });
 
@@ -216,9 +224,10 @@ void main() {
     });
 
     test('leap February has 29 in-month days', () {
-      final inMonth = monthGrid(2028, 2)
-          .expand((w) => w)
-          .where((d) => isInMonth(d, 2028, 2));
+      final inMonth = monthGrid(
+        2028,
+        2,
+      ).expand((w) => w).where((d) => isInMonth(d, 2028, 2));
       expect(inMonth.length, 29);
     });
 

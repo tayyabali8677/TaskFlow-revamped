@@ -38,10 +38,10 @@ enum ReminderMode {
   final String dbValue;
 
   static ReminderMode fromDb(String value) => values.firstWhere(
-        (m) => m.dbValue == value,
-        orElse: () =>
-            throw ArgumentError.value(value, 'value', 'unknown reminder mode'),
-      );
+    (m) => m.dbValue == value,
+    orElse: () =>
+        throw ArgumentError.value(value, 'value', 'unknown reminder mode'),
+  );
 }
 
 /// A reminder attached to a task.
@@ -58,7 +58,10 @@ final class ReminderSpec {
     if (mode == ReminderMode.beforeDue &&
         (offsetMinutes == null || offsetMinutes! < 0)) {
       throw ArgumentError.value(
-          offsetMinutes, 'offsetMinutes', 'before_due needs an offset >= 0');
+        offsetMinutes,
+        'offsetMinutes',
+        'before_due needs an offset >= 0',
+      );
     }
     if (mode == ReminderMode.absolute &&
         (remindDate == null || remindMinute == null)) {
@@ -101,8 +104,8 @@ final class QuietHours {
   bool contains(int minute) => isEmpty
       ? false
       : wrapsMidnight
-          ? minute >= startMinute || minute < endMinute
-          : minute >= startMinute && minute < endMinute;
+      ? minute >= startMinute || minute < endMinute
+      : minute >= startMinute && minute < endMinute;
 
   /// [moment], or the end of the quiet window if it falls inside it.
   LocalMoment shift(LocalMoment moment) {
@@ -151,14 +154,14 @@ final class PlannedNotification {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        reminderId,
-        fireAtLocal,
-        fireAtUtc,
-        taskId,
-        occurrenceDate,
-        title,
-      );
+    id,
+    reminderId,
+    fireAtLocal,
+    fireAtUtc,
+    taskId,
+    occurrenceDate,
+    title,
+  );
 
   @override
   String toString() => 'PlannedNotification($id, $reminderId, $fireAtLocal)';
@@ -236,8 +239,16 @@ abstract final class ReminderPlanner {
 
       if (rule != null) {
         if (rule.paused) continue;
-        _recurring(reminder, task, rule, overrides[task.id] ?? const [],
-            nowMoment, limit, defaultTimeMinute, consider);
+        _recurring(
+          reminder,
+          task,
+          rule,
+          overrides[task.id] ?? const [],
+          nowMoment,
+          limit,
+          defaultTimeMinute,
+          consider,
+        );
         continue;
       }
       if (task.status.isClosed) continue;
@@ -270,17 +281,19 @@ abstract final class ReminderPlanner {
       while (!seen.add(id)) {
         id = (id + 1) & 0x7fffffff;
       }
-      unique.add(id == n.id
-          ? n
-          : PlannedNotification(
-              id: id,
-              reminderId: n.reminderId,
-              fireAtLocal: n.fireAtLocal,
-              fireAtUtc: n.fireAtUtc,
-              taskId: n.taskId,
-              title: n.title,
-              occurrenceDate: n.occurrenceDate,
-            ));
+      unique.add(
+        id == n.id
+            ? n
+            : PlannedNotification(
+                id: id,
+                reminderId: n.reminderId,
+                fireAtLocal: n.fireAtLocal,
+                fireAtUtc: n.fireAtUtc,
+                taskId: n.taskId,
+                title: n.title,
+                occurrenceDate: n.occurrenceDate,
+              ),
+      );
     }
 
     final capped = cap < unique.length ? unique.sublist(0, cap) : unique;

@@ -46,8 +46,10 @@ final class NoteDocument {
   }
 
   /// Like [parse] but returns null instead of throwing.
-  static NoteDocument? tryParse(String body,
-      {String format = bodyFormatDeltaV1}) {
+  static NoteDocument? tryParse(
+    String body, {
+    String format = bodyFormatDeltaV1,
+  }) {
     try {
       return NoteDocument.parse(body, format: format);
     } on FormatException {
@@ -56,11 +58,11 @@ final class NoteDocument {
   }
 
   factory NoteDocument.fromPlainText(String text) => NoteDocument._(
-        List.unmodifiable([
-          for (final line in text.replaceAll('\r\n', '\n').split('\n'))
-            NoteBlock(kind: BlockKind.paragraph, text: line),
-        ]),
-      );
+    List.unmodifiable([
+      for (final line in text.replaceAll('\r\n', '\n').split('\n'))
+        NoteBlock(kind: BlockKind.paragraph, text: line),
+    ]),
+  );
 
   final List<NoteBlock> blocks;
 
@@ -71,7 +73,8 @@ final class NoteDocument {
   late final int wordCount = countWords(plainText);
 
   /// True when there is nothing to show: no text and no divider.
-  late final bool isEmpty = plainText.trim().isEmpty &&
+  late final bool isEmpty =
+      plainText.trim().isEmpty &&
       !blocks.any((b) => b.kind == BlockKind.divider) &&
       !blocks.any((b) => b.refs.isNotEmpty);
 

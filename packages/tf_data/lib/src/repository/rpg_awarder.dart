@@ -27,9 +27,11 @@ library;
 
 import 'dart:async';
 
+import 'package:drift/drift.dart' show Variable;
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'listener_guard.dart';
 import 'rpg_award_repository.dart';
 import 'write_events.dart';
 
@@ -50,17 +52,33 @@ final class AwardOutcome {
   final int levelAfter;
 
   bool get isEmpty => records.isEmpty;
+
+  /// Nothing was written (also what a failed award returns).
+  static const AwardOutcome none = AwardOutcome(
+    records: [],
+    newBadges: [],
+    newCards: [],
+    levelBefore: 1,
+    levelAfter: 1,
+  );
+
   bool get leveledUp => levelAfter > levelBefore;
 }
 
 /// Turns local events into awards.
-final class RpgAwarder implements TaskWriteListener {
+final class RpgAwarder implements TaskWriteListener, ProgressListener {
   RpgAwarder(
     this._db,
     this._awards, {
     DateTime Function()? now,
     this.extraFacts,
-  }) : _now = now ?? DateTime.now;
+    ListenerGuard? guard,
+  })  : _now = now ?? DateTime.now,
+        _guard = guard ?? ListenerGuard(_db);
+
+  /// Every call is guarded: a failing award is recorded and returns an empty
+  /// outcome, and the write that raised it stands (`listener_guard.dart`).
+  final ListenerGuard _guard;
 
   final TaskFlowDatabase _db;
   final RpgAwardRepository _awards;
@@ -156,14 +174,72 @@ final class RpgAwarder implements TaskWriteListener {
           ));
 
   /// A focus session of [workMinutes] was logged ([sessionId] is its row id).
-  Future<AwardOutcome> focusSessionLogged(String sessionId, int workMinutes) =>
-      _run((ledger, on, at) => AwardEngine.focusSessionLogged(
+  /// The one-hour bonus counts the whole day's focus time, read from the
+  /// stored sessions.
+  Future<AwardOutcome> focusSessionLogged(
+    String sessionId,
+    int workMinutes,
+  ) async {
+    final dayMinutes = await _guard.attempt(
+      'RpgAwarder focus minutes',
+      () => _focusMinutesOnDayOf(sessionId),
+    );
+    return _run((ledger, on, at) => AwardEngine.focusSessionLogged(
+          ledger,
+          sessionId: sessionId,
+          workMinutes: workMinutes,
+          on: on,
+          at: at,
+          focusMinutesOnDay: dayMinutes,
+        ));
+  }
+
+  Future<int?> _focusMinutesOnDayOf(String sessionId) async {
+    final row = await _db.customSelect(
+      'SELECT COALESCE(SUM(actual_seconds), 0) / 60 AS mins '
+      'FROM focus_sessions WHERE deleted_at IS NULL AND completed = 1 '
+      "AND kind = 'work' AND local_date = "
+      '(SELECT local_date FROM focus_sessions WHERE id = ?)',
+      variables: [Variable<String>(sessionId)],
+      readsFrom: {_db.focusSessions},
+    ).getSingleOrNull();
+    return row?.read<int>('mins');
+  }
+
+  /// A key result moved to a new step (20 XP per distinct step).
+  Future<AwardOutcome> goalKeyResultProgressed(
+    String keyResultId,
+    String progressStepId,
+  ) =>
+      _run((ledger, on, at) => AwardEngine.goalKrProgressed(
             ledger,
-            sessionId: sessionId,
-            workMinutes: workMinutes,
+            keyResultId: keyResultId,
+            progressStepId: progressStepId,
             on: on,
             at: at,
           ));
+
+  // ── ProgressListener (habits, focus, goals) ─────────────────────────────
+
+  @override
+  Future<void> onHabitCompleted(String habitId, LocalDate date) =>
+      habitCompleted(habitId, date);
+
+  @override
+  Future<void> onHabitUncompleted(String habitId, LocalDate date) =>
+      habitUncompleted(habitId, date);
+
+  @override
+  Future<void> onFocusLogged(String sessionId, int workMinutes) =>
+      focusSessionLogged(sessionId, workMinutes);
+
+  @override
+  Future<void> onFocusRemoved(String sessionId) =>
+      focusSessionRemoved(sessionId);
+
+  @override
+  Future<void> onKeyResultProgressed(String keyResultId, String stepId) =>
+      goalKeyResultProgressed(keyResultId, stepId);
 
   Future<AwardOutcome> focusSessionRemoved(String sessionId) =>
       _run((ledger, on, at) => AwardEngine.focusSessionRemoved(
@@ -233,7 +309,7 @@ final class RpgAwarder implements TaskWriteListener {
   }) async {
     final at = _now();
     final on = _day(at);
-    final outcome = await _db.transaction(() async {
+    final outcome = await _guard.attempt('RpgAwarder', () async {
       var ledger = await _awards.ledger();
       final levelBefore = ledger.level;
       final fresh = produce(ledger, on, at);
@@ -275,6 +351,7 @@ final class RpgAwarder implements TaskWriteListener {
         levelAfter: ledger.level,
       );
     });
+    if (outcome == null) return AwardOutcome.none;
     if (!outcome.isEmpty && !_outcomes.isClosed) _outcomes.add(outcome);
     return outcome;
   }
@@ -309,7 +386,7 @@ final class RpgAwarder implements TaskWriteListener {
     final focus = await _db.customSelect(
       'SELECT COUNT(*) AS n, COALESCE(SUM(actual_seconds), 0) / 60 AS mins, '
       'COALESCE(MAX(actual_seconds), 0) / 60 AS longest FROM focus_sessions '
-      "WHERE deleted_at IS NULL AND kind = 'focus' AND completed = 1",
+      "WHERE deleted_at IS NULL AND kind = 'work' AND completed = 1",
       readsFrom: {_db.focusSessions},
     ).getSingle();
     final measured = BadgeFacts(
@@ -349,6 +426,14 @@ final class RpgAwarder implements TaskWriteListener {
           "AND status = 'completed' AND priority = 'very_high'"),
     );
     final extra = extraFacts;
-    return extra == null ? measured : extra(measured);
+    if (extra == null) return measured;
+    try {
+      return await extra(measured);
+    } on Object catch (e, st) {
+      // The award goes through on the cheap counts; the badges that need the
+      // rest simply wait for the next call.
+      _guard.note('RpgAwarder badge facts', e, st);
+      return measured;
+    }
   }
 }

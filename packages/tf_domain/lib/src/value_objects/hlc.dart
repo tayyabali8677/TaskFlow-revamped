@@ -109,8 +109,11 @@ final class Hlc implements Comparable<Hlc> {
   /// preserves happens-before across devices.
   Hlc merge(Hlc remote, {required int wallMillis}) {
     _requireDeviceId(remote.deviceId);
-    final highest =
-        [millis, remote.millis, wallMillis].reduce((a, b) => a > b ? a : b);
+    final highest = [
+      millis,
+      remote.millis,
+      wallMillis,
+    ].reduce((a, b) => a > b ? a : b);
 
     if (highest > millis && highest > remote.millis) {
       // The wall clock leads both; a fresh millisecond needs no counter.
@@ -228,12 +231,9 @@ final class Hlc implements Comparable<Hlc> {
 /// forgotten at one call site, and one forgotten site is enough to corrupt a
 /// merge.
 final class HlcClock {
-  HlcClock({
-    required String deviceId,
-    int Function()? wallClock,
-    Hlc? last,
-  })  : _wallClock = wallClock ?? _systemWallClock,
-        _last = last ?? Hlc.zero(deviceId);
+  HlcClock({required String deviceId, int Function()? wallClock, Hlc? last})
+    : _wallClock = wallClock ?? _systemWallClock,
+      _last = last ?? Hlc.zero(deviceId);
 
   final int Function() _wallClock;
   Hlc _last;

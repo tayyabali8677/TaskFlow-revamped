@@ -31,16 +31,22 @@ void main() {
         if (weights.every((w) => w == 0)) weights[0] = 1;
         final amount = rng.nextInt(2000001) - 1000000;
         final parts = Money(amount, pkr).allocate(weights);
-        expect(parts.fold<int>(0, (a, p) => a + p.minorUnits), amount,
-            reason: 'seed $seed weights $weights amount $amount');
+        expect(
+          parts.fold<int>(0, (a, p) => a + p.minorUnits),
+          amount,
+          reason: 'seed $seed weights $weights amount $amount',
+        );
         final total = weights.fold<int>(0, (a, b) => a + b);
         for (var i = 0; i < n; i++) {
           if (weights[i] == 0) {
             expect(parts[i].minorUnits, 0, reason: 'seed $seed zero weight');
           }
           final exact = amount * weights[i] / total;
-          expect((parts[i].minorUnits - exact).abs() < 1.0001, isTrue,
-              reason: 'seed $seed part $i');
+          expect(
+            (parts[i].minorUnits - exact).abs() < 1.0001,
+            isTrue,
+            reason: 'seed $seed part $i',
+          );
         }
       }
     });
@@ -48,13 +54,20 @@ void main() {
     test('weights whose sum exceeds 63 bits are not silently wrapped', () {
       const w = 1 << 62;
       // Four of them sum to exactly 2^64, which wrapped to zero and threw.
-      expect(Money(400, pkr).allocate([w, w, w, w]).map((p) => p.minorUnits),
-          [100, 100, 100, 100]);
+      expect(Money(400, pkr).allocate([w, w, w, w]).map((p) => p.minorUnits), [
+        100,
+        100,
+        100,
+        100,
+      ]);
       // Uneven weights summing past 2^63 wrapped to a negative total.
       expect(
-          Money(300, pkr)
-              .allocate([3 << 61, 1 << 61, 1 << 62]).map((p) => p.minorUnits),
-          [150, 50, 100]);
+        Money(
+          300,
+          pkr,
+        ).allocate([3 << 61, 1 << 61, 1 << 62]).map((p) => p.minorUnits),
+        [150, 50, 100],
+      );
     });
 
     test('split is exact and even for negative and positive amounts', () {
@@ -103,8 +116,11 @@ void main() {
           final toHi = (ceil * den - num).abs();
           expected = toLo < toHi ? floor : (toHi < toLo ? ceil : az);
         }
-        expect(run(RoundingMode.halfAwayFromZero), expected.toInt(),
-            reason: '$a*$n/$d half');
+        expect(
+          run(RoundingMode.halfAwayFromZero),
+          expected.toInt(),
+          reason: '$a*$n/$d half',
+        );
       }
     });
   });
@@ -142,8 +158,10 @@ void main() {
     });
 
     test('bounds at 2^53 - 1 exactly', () {
-      expect(Money.parse('90071992547409.91', pkr).minorUnits,
-          Money.maxMinorUnits);
+      expect(
+        Money.parse('90071992547409.91', pkr).minorUnits,
+        Money.maxMinorUnits,
+      );
       expect(Money.tryParse('90071992547409.92', pkr), isNull);
       expect(Money.tryParse('-90071992547409.92', pkr), isNull);
       expect(Money.tryParse('9' * 40, pkr), isNull);
@@ -156,8 +174,11 @@ void main() {
       expect(Money.tryParse('USD 5', pkr), isNull);
       expect(Money.tryParse(r'$5', pkr), isNull);
       expect(Money.tryParse('5 PKR PKR', pkr), isNull);
-      expect(Money.tryParse('PKR 5 PKR', pkr), isNull,
-          reason: 'a marker on both sides is not one amount');
+      expect(
+        Money.tryParse('PKR 5 PKR', pkr),
+        isNull,
+        reason: 'a marker on both sides is not one amount',
+      );
     });
 
     test('extra fraction digits: only trailing zeros are harmless', () {

@@ -63,10 +63,10 @@ final class NoteSaveMachine {
     DateTime Function()? clock,
     String initialContent = '',
     this.debounce = const Duration(seconds: 2),
-  })  : _save = save,
-        _clock = clock ?? DateTime.now,
-        _content = initialContent,
-        _lastSaved = initialContent;
+  }) : _save = save,
+       _clock = clock ?? DateTime.now,
+       _content = initialContent,
+       _lastSaved = initialContent;
 
   final NoteSaveFunction _save;
   final DateTime Function() _clock;
