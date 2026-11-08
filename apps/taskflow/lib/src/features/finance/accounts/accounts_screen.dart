@@ -53,11 +53,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
       ],
       body: accounts.when(
         skipLoadingOnReload: true,
-        loading: () => TfSkeletonList(
-          semanticLabel: l10n.commonLoading,
-          rows: 3,
-          twoLines: true,
-        ),
+        loading: () => const FinanceLoading(rows: 3),
         error: (error, _) => TfErrorState.component(
           title: l10n.facctLoadErrorTitle,
           message: l10n.facctLoadError,

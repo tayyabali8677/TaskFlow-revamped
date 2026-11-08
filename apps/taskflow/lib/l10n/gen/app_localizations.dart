@@ -18373,6 +18373,870 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backspace, hold to clear'**
   String get fformKeypadBackspace;
+
+  /// No description provided for @ftxAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get ftxAdd;
+
+  /// No description provided for @ftxAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit view'**
+  String get ftxAudit;
+
+  /// No description provided for @ftxAuditEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected and deleted transactions appear here, with the reason and the time.'**
+  String get ftxAuditEmptyBody;
+
+  /// No description provided for @ftxAuditEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been corrected or deleted'**
+  String get ftxAuditEmptyTitle;
+
+  /// No description provided for @ftxAuditErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The audit view could not be loaded'**
+  String get ftxAuditErrorTitle;
+
+  /// No description provided for @ftxAuditHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Show history'**
+  String get ftxAuditHistory;
+
+  /// No description provided for @ftxAuditIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These transactions are not counted in your balances. They are kept so you can see what changed and when.'**
+  String get ftxAuditIntro;
+
+  /// No description provided for @ftxAuditResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the audit view'**
+  String get ftxAuditResize;
+
+  /// No description provided for @ftxAuditRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get ftxAuditRestore;
+
+  /// No description provided for @ftxAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit view'**
+  String get ftxAuditTitle;
+
+  /// No description provided for @ftxBulkClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get ftxBulkClear;
+
+  /// No description provided for @ftxBulkDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get ftxBulkDelete;
+
+  /// No description provided for @ftxBulkMixedTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Select only income or only expense to change the category.'**
+  String get ftxBulkMixedTypes;
+
+  /// No description provided for @ftxBulkRecategorise.
+  ///
+  /// In en, this message translates to:
+  /// **'Change category'**
+  String get ftxBulkRecategorise;
+
+  /// No description provided for @ftxBulkStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {done} of {total}. Stopped: {reason}'**
+  String ftxBulkStopped(int done, int total, String reason);
+
+  /// No description provided for @ftxCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get ftxCancel;
+
+  /// No description provided for @ftxColAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get ftxColAccount;
+
+  /// No description provided for @ftxColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get ftxColActions;
+
+  /// No description provided for @ftxColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get ftxColAmount;
+
+  /// No description provided for @ftxColCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get ftxColCategory;
+
+  /// No description provided for @ftxColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get ftxColDate;
+
+  /// No description provided for @ftxColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get ftxColDescription;
+
+  /// No description provided for @ftxColRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running net'**
+  String get ftxColRunning;
+
+  /// No description provided for @ftxCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 transaction} other{{count} transactions}}'**
+  String ftxCount(int count);
+
+  /// No description provided for @ftxDeleteHasRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction has a refund. Delete the refund first.'**
+  String get ftxDeleteHasRefund;
+
+  /// No description provided for @ftxEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record money you spend or receive. Every entry is kept in history, so a mistake can always be corrected.'**
+  String get ftxEmptyBody;
+
+  /// No description provided for @ftxEmptyNoAccountAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get ftxEmptyNoAccountAction;
+
+  /// No description provided for @ftxEmptyNoAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every transaction belongs to an account. Add one first.'**
+  String get ftxEmptyNoAccountBody;
+
+  /// No description provided for @ftxEmptyNoAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account first'**
+  String get ftxEmptyNoAccountTitle;
+
+  /// No description provided for @ftxEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet'**
+  String get ftxEmptyTitle;
+
+  /// No description provided for @ftxFieldAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get ftxFieldAccount;
+
+  /// No description provided for @ftxFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get ftxFieldAmount;
+
+  /// No description provided for @ftxFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get ftxFieldCategory;
+
+  /// No description provided for @ftxFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get ftxFieldDate;
+
+  /// No description provided for @ftxFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get ftxFieldDescription;
+
+  /// No description provided for @ftxFieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get ftxFieldType;
+
+  /// No description provided for @ftxFilterAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get ftxFilterAccount;
+
+  /// No description provided for @ftxFilterAllAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts'**
+  String get ftxFilterAllAccounts;
+
+  /// No description provided for @ftxFilterAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get ftxFilterAllCategories;
+
+  /// No description provided for @ftxFilterAnyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Any date'**
+  String get ftxFilterAnyDate;
+
+  /// No description provided for @ftxFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get ftxFilterCategory;
+
+  /// No description provided for @ftxFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get ftxFilterClear;
+
+  /// No description provided for @ftxFilterCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get ftxFilterCurrency;
+
+  /// No description provided for @ftxFilterFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get ftxFilterFrom;
+
+  /// No description provided for @ftxFilterTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get ftxFilterTo;
+
+  /// No description provided for @ftxFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get ftxFilterType;
+
+  /// No description provided for @ftxFilterTypeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ftxFilterTypeAll;
+
+  /// No description provided for @ftxFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get ftxFilters;
+
+  /// No description provided for @ftxFiltersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters (on)'**
+  String get ftxFiltersOn;
+
+  /// No description provided for @ftxGroupBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by'**
+  String get ftxGroupBy;
+
+  /// No description provided for @ftxGroupCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get ftxGroupCategory;
+
+  /// No description provided for @ftxGroupDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get ftxGroupDay;
+
+  /// No description provided for @ftxGroupMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get ftxGroupMonth;
+
+  /// No description provided for @ftxGroupNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grouping'**
+  String get ftxGroupNone;
+
+  /// No description provided for @ftxGroupWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get ftxGroupWeek;
+
+  /// No description provided for @ftxHeaderAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted ascending'**
+  String ftxHeaderAsc(String column);
+
+  /// No description provided for @ftxHeaderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted descending'**
+  String ftxHeaderDesc(String column);
+
+  /// Heading of a day in the transaction list, for example "Sun, Nov 1, 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String ftxHeadingDay(DateTime date);
+
+  /// Heading of a month in the transaction list, for example "November 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String ftxHeadingMonth(DateTime date);
+
+  /// No description provided for @ftxHeadingNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {net}'**
+  String ftxHeadingNet(String net);
+
+  /// No description provided for @ftxHeadingUncategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorised'**
+  String get ftxHeadingUncategorised;
+
+  /// Heading of a week in the transaction list; date is its Monday, for example "Oct 26, 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String ftxHeadingWeek(DateTime date);
+
+  /// No description provided for @ftxHistoryChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: {before} to {after}'**
+  String ftxHistoryChange(String field, String before, String after);
+
+  /// No description provided for @ftxHistoryChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'What changed'**
+  String get ftxHistoryChanged;
+
+  /// No description provided for @ftxHistoryCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction {n}'**
+  String ftxHistoryCorrection(int n);
+
+  /// No description provided for @ftxHistoryCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current version'**
+  String get ftxHistoryCurrent;
+
+  /// No description provided for @ftxHistoryErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The history could not be loaded'**
+  String get ftxHistoryErrorTitle;
+
+  /// No description provided for @ftxHistoryGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction no longer exists.'**
+  String get ftxHistoryGone;
+
+  /// No description provided for @ftxHistoryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} on {account}, {date}'**
+  String ftxHistoryLine(String type, String account, String date);
+
+  /// No description provided for @ftxHistoryNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted: it lost a concurrent edit'**
+  String get ftxHistoryNotCounted;
+
+  /// No description provided for @ftxHistoryOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get ftxHistoryOriginal;
+
+  /// No description provided for @ftxHistoryRefundOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund of {summary}'**
+  String ftxHistoryRefundOf(String summary);
+
+  /// No description provided for @ftxHistoryRefundedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded by {summary}'**
+  String ftxHistoryRefundedBy(String summary);
+
+  /// No description provided for @ftxHistoryReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a correction'**
+  String get ftxHistoryReplaced;
+
+  /// No description provided for @ftxHistoryResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the history'**
+  String get ftxHistoryResize;
+
+  /// No description provided for @ftxHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get ftxHistoryTitle;
+
+  /// No description provided for @ftxHistoryVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted (voided)'**
+  String get ftxHistoryVoided;
+
+  /// No description provided for @ftxLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get ftxLoadError;
+
+  /// No description provided for @ftxLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions could not be loaded'**
+  String get ftxLoadErrorTitle;
+
+  /// No description provided for @ftxMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get ftxMenuDelete;
+
+  /// No description provided for @ftxMenuDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get ftxMenuDuplicate;
+
+  /// No description provided for @ftxMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ftxMenuEdit;
+
+  /// No description provided for @ftxMenuHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get ftxMenuHistory;
+
+  /// No description provided for @ftxMenuReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse (refund)'**
+  String get ftxMenuReverse;
+
+  /// No description provided for @ftxNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrow column'**
+  String get ftxNarrow;
+
+  /// No description provided for @ftxNoCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get ftxNoCategory;
+
+  /// No description provided for @ftxNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description'**
+  String get ftxNoDescription;
+
+  /// No description provided for @ftxNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No transaction matches the filters.'**
+  String get ftxNoMatchBody;
+
+  /// No description provided for @ftxNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get ftxNoMatchTitle;
+
+  /// No description provided for @ftxNoMatchTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 transaction is hidden by the filters} other{{count} transactions are hidden by the filters}}'**
+  String ftxNoMatchTotal(int count);
+
+  /// No description provided for @ftxOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get ftxOptional;
+
+  /// No description provided for @ftxRecategoriseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the category changes. No history entry is made.'**
+  String get ftxRecategoriseBody;
+
+  /// No description provided for @ftxRecategoriseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Change category'**
+  String get ftxRecategoriseConfirm;
+
+  /// No description provided for @ftxRecategoriseEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories'**
+  String get ftxRecategoriseEmpty;
+
+  /// No description provided for @ftxRecategoriseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get ftxRecategoriseHint;
+
+  /// No description provided for @ftxRecategoriseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the category of {count, plural, one{1 transaction} other{{count} transactions}}'**
+  String ftxRecategoriseTitle(int count);
+
+  /// No description provided for @ftxRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get ftxRetry;
+
+  /// No description provided for @ftxReverseAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction was already refunded.'**
+  String get ftxReverseAlready;
+
+  /// No description provided for @ftxReverseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}\n\nThis records a refund: an opposite entry on the date below. Both stay in history, linked, and cancel out. Use it when the money really came back. To fix a mistake, use Edit instead.'**
+  String ftxReverseBody(String summary);
+
+  /// No description provided for @ftxReverseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Record refund'**
+  String get ftxReverseConfirm;
+
+  /// No description provided for @ftxReverseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund date'**
+  String get ftxReverseDate;
+
+  /// No description provided for @ftxReverseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get ftxReverseNote;
+
+  /// No description provided for @ftxReverseOfReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'A refund cannot be refunded.'**
+  String get ftxReverseOfReversal;
+
+  /// No description provided for @ftxReverseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this transaction?'**
+  String get ftxReverseTitle;
+
+  /// No description provided for @ftxRowActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String ftxRowActions(String name);
+
+  /// No description provided for @ftxRowMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} · {category}'**
+  String ftxRowMeta(String account, String category);
+
+  /// No description provided for @ftxRowSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {amount}'**
+  String ftxRowSummary(String label, String amount);
+
+  /// No description provided for @ftxSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get ftxSearchClear;
+
+  /// No description provided for @ftxSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search descriptions'**
+  String get ftxSearchHint;
+
+  /// No description provided for @ftxSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transactions'**
+  String get ftxSearchLabel;
+
+  /// No description provided for @ftxSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all transactions'**
+  String get ftxSelectAll;
+
+  /// No description provided for @ftxSelectRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String ftxSelectRow(String name);
+
+  /// No description provided for @ftxSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 selected} other{{count} selected}}'**
+  String ftxSelected(int count);
+
+  /// No description provided for @ftxTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get ftxTableLabel;
+
+  /// No description provided for @ftxTagEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get ftxTagEdited;
+
+  /// No description provided for @ftxTagEditedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the history of this transaction'**
+  String get ftxTagEditedHint;
+
+  /// No description provided for @ftxTagReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a receipt'**
+  String get ftxTagReceipt;
+
+  /// No description provided for @ftxTagRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get ftxTagRefund;
+
+  /// No description provided for @ftxTagRefundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the refund and the transaction it refunds'**
+  String get ftxTagRefundHint;
+
+  /// No description provided for @ftxTagRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get ftxTagRefunded;
+
+  /// No description provided for @ftxTagRefundedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the transaction and its refund'**
+  String get ftxTagRefundedHint;
+
+  /// No description provided for @ftxToastCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a correction. The original is kept in history.'**
+  String get ftxToastCorrected;
+
+  /// No description provided for @ftxToastEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get ftxToastEdited;
+
+  /// No description provided for @ftxToastRecategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Category changed on {count, plural, one{1 transaction} other{{count} transactions}}.'**
+  String ftxToastRecategorised(int count);
+
+  /// No description provided for @ftxToastRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction restored.'**
+  String get ftxToastRestored;
+
+  /// No description provided for @ftxToastReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund recorded.'**
+  String get ftxToastReversed;
+
+  /// No description provided for @ftxToastSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction saved.'**
+  String get ftxToastSaved;
+
+  /// No description provided for @ftxToastVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction deleted. It is kept in history.'**
+  String get ftxToastVoided;
+
+  /// No description provided for @ftxToastVoidedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 transaction deleted} other{{count} transactions deleted}}. They are kept in history.'**
+  String ftxToastVoidedMany(int count);
+
+  /// No description provided for @ftxTotalExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get ftxTotalExpense;
+
+  /// No description provided for @ftxTotalIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get ftxTotalIncome;
+
+  /// No description provided for @ftxTotalNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get ftxTotalNet;
+
+  /// No description provided for @ftxTypeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get ftxTypeExpense;
+
+  /// No description provided for @ftxTypeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get ftxTypeIncome;
+
+  /// No description provided for @ftxUndoVoidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone right after entering'**
+  String get ftxUndoVoidReason;
+
+  /// No description provided for @ftxVoidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}\n\nDeleting voids it: it stops counting toward your balance and totals, and stays in history where you can restore it.'**
+  String ftxVoidBody(String summary);
+
+  /// No description provided for @ftxVoidBodyMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting voids {count, plural, one{1 transaction} other{{count} transactions}}: they stop counting toward your balance and totals, and stay in history where you can restore them.'**
+  String ftxVoidBodyMany(int count);
+
+  /// No description provided for @ftxVoidConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get ftxVoidConfirm;
+
+  /// No description provided for @ftxVoidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get ftxVoidReason;
+
+  /// No description provided for @ftxVoidReasonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String ftxVoidReasonLine(String reason);
+
+  /// No description provided for @ftxVoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this transaction?'**
+  String get ftxVoidTitle;
+
+  /// No description provided for @ftxVoidTitleMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {count} transactions?'**
+  String ftxVoidTitleMany(int count);
+
+  /// When a transaction was voided, for example "Voided on Nov 1, 2026 at 9:00 AM".
+  ///
+  /// In en, this message translates to:
+  /// **'Voided on {date} at {time}'**
+  String ftxVoidedOn(DateTime date, DateTime time);
+
+  /// No description provided for @ftxWiden.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen column'**
+  String get ftxWiden;
 }
 
 class _AppLocalizationsDelegate

@@ -143,17 +143,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     super.initState();
     final edit = widget.edit;
     final source = edit ?? widget.duplicateOf;
-    _original = edit == null
-        ? null
-        : TransactionOriginal(
-            id: edit.id,
-            type: EntryType.fromDb(edit.entryType),
-            accountId: edit.accountId,
-            categoryId: edit.categoryId,
-            date: edit.date,
-            amount: Money(edit.amountMinor, edit.currency),
-            description: edit.description,
-          );
+    _original = edit == null ? null : originalOfRow(edit);
     final today = ref.read(todayProvider);
     _type =
         source == null ? EntryType.expense : EntryType.fromDb(source.entryType);

@@ -8,8 +8,32 @@
 library;
 
 import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 
 import 'transaction_draft.dart';
+
+/// The stored row as the version the form edits.
+TransactionOriginal originalOfRow(TransactionRow row) => TransactionOriginal(
+      id: row.id,
+      type: EntryType.fromDb(row.entryType),
+      accountId: row.accountId,
+      categoryId: row.categoryId,
+      date: row.date,
+      amount: Money(row.amountMinor, row.currency),
+      description: row.description,
+    );
+
+/// [original] as a draft: saving it over a newer version puts back the values
+/// it had (the Undo of an edit).
+TransactionDraft draftOfOriginal(TransactionOriginal original) =>
+    TransactionDraft(
+      type: original.type,
+      accountId: original.accountId,
+      categoryId: original.categoryId,
+      date: original.date,
+      amount: original.amount,
+      description: original.description ?? '',
+    );
 
 /// What a save wrote.
 final class SavedTransaction {

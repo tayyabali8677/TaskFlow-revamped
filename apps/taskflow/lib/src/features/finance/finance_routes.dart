@@ -6,9 +6,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../router/app_routes.dart';
 import 'accounts/accounts_screen.dart';
+import 'transactions/transactions_screen.dart';
 
 /// Children of `/finance`. Each finance screen adds its route here.
 List<RouteBase> financeChildren() => <RouteBase>[
+      GoRoute(
+        path: financeTransactionsSegment,
+        name: 'finance-transactions',
+        builder: (context, state) => TransactionsScreen(
+          link: FinanceTransactionsRoute.fromState(state),
+        ),
+      ),
       GoRoute(
         path: financeAccountsSegment,
         name: 'finance-accounts',

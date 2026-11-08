@@ -31,11 +31,7 @@ class FinanceScreen extends ConsumerWidget {
       section: FinanceSection.overview,
       body: accounts.when(
         skipLoadingOnReload: true,
-        loading: () => TfSkeletonList(
-          semanticLabel: l10n.commonLoading,
-          rows: 3,
-          twoLines: true,
-        ),
+        loading: () => const FinanceLoading(rows: 3),
         error: (error, _) => TfErrorState.component(
           title: l10n.finLoadErrorTitle,
           message: l10n.finLoadError,

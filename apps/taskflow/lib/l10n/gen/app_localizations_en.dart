@@ -11854,4 +11854,557 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fformKeypadBackspace => 'Backspace, hold to clear';
+
+  @override
+  String get ftxAdd => 'Add transaction';
+
+  @override
+  String get ftxAudit => 'Audit view';
+
+  @override
+  String get ftxAuditEmptyBody =>
+      'Corrected and deleted transactions appear here, with the reason and the time.';
+
+  @override
+  String get ftxAuditEmptyTitle => 'Nothing has been corrected or deleted';
+
+  @override
+  String get ftxAuditErrorTitle => 'The audit view could not be loaded';
+
+  @override
+  String get ftxAuditHistory => 'Show history';
+
+  @override
+  String get ftxAuditIntro =>
+      'These transactions are not counted in your balances. They are kept so you can see what changed and when.';
+
+  @override
+  String get ftxAuditResize => 'Resize the audit view';
+
+  @override
+  String get ftxAuditRestore => 'Restore';
+
+  @override
+  String get ftxAuditTitle => 'Audit view';
+
+  @override
+  String get ftxBulkClear => 'Clear selection';
+
+  @override
+  String get ftxBulkDelete => 'Delete';
+
+  @override
+  String get ftxBulkMixedTypes =>
+      'Select only income or only expense to change the category.';
+
+  @override
+  String get ftxBulkRecategorise => 'Change category';
+
+  @override
+  String ftxBulkStopped(int done, int total, String reason) {
+    return 'Deleted $done of $total. Stopped: $reason';
+  }
+
+  @override
+  String get ftxCancel => 'Cancel';
+
+  @override
+  String get ftxColAccount => 'Account';
+
+  @override
+  String get ftxColActions => 'Actions';
+
+  @override
+  String get ftxColAmount => 'Amount';
+
+  @override
+  String get ftxColCategory => 'Category';
+
+  @override
+  String get ftxColDate => 'Date';
+
+  @override
+  String get ftxColDescription => 'Description';
+
+  @override
+  String get ftxColRunning => 'Running net';
+
+  @override
+  String ftxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ftxDeleteHasRefund =>
+      'This transaction has a refund. Delete the refund first.';
+
+  @override
+  String get ftxEmptyBody =>
+      'Record money you spend or receive. Every entry is kept in history, so a mistake can always be corrected.';
+
+  @override
+  String get ftxEmptyNoAccountAction => 'Add an account';
+
+  @override
+  String get ftxEmptyNoAccountBody =>
+      'Every transaction belongs to an account. Add one first.';
+
+  @override
+  String get ftxEmptyNoAccountTitle => 'Add an account first';
+
+  @override
+  String get ftxEmptyTitle => 'No transactions yet';
+
+  @override
+  String get ftxFieldAccount => 'Account';
+
+  @override
+  String get ftxFieldAmount => 'Amount';
+
+  @override
+  String get ftxFieldCategory => 'Category';
+
+  @override
+  String get ftxFieldDate => 'Date';
+
+  @override
+  String get ftxFieldDescription => 'Description';
+
+  @override
+  String get ftxFieldType => 'Type';
+
+  @override
+  String get ftxFilterAccount => 'Account';
+
+  @override
+  String get ftxFilterAllAccounts => 'All accounts';
+
+  @override
+  String get ftxFilterAllCategories => 'All categories';
+
+  @override
+  String get ftxFilterAnyDate => 'Any date';
+
+  @override
+  String get ftxFilterCategory => 'Category';
+
+  @override
+  String get ftxFilterClear => 'Clear filters';
+
+  @override
+  String get ftxFilterCurrency => 'Currency';
+
+  @override
+  String get ftxFilterFrom => 'From';
+
+  @override
+  String get ftxFilterTo => 'To';
+
+  @override
+  String get ftxFilterType => 'Type';
+
+  @override
+  String get ftxFilterTypeAll => 'All';
+
+  @override
+  String get ftxFilters => 'Filters';
+
+  @override
+  String get ftxFiltersOn => 'Filters (on)';
+
+  @override
+  String get ftxGroupBy => 'Group by';
+
+  @override
+  String get ftxGroupCategory => 'Category';
+
+  @override
+  String get ftxGroupDay => 'Day';
+
+  @override
+  String get ftxGroupMonth => 'Month';
+
+  @override
+  String get ftxGroupNone => 'No grouping';
+
+  @override
+  String get ftxGroupWeek => 'Week';
+
+  @override
+  String ftxHeaderAsc(String column) {
+    return '$column, sorted ascending';
+  }
+
+  @override
+  String ftxHeaderDesc(String column) {
+    return '$column, sorted descending';
+  }
+
+  @override
+  String ftxHeadingDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String ftxHeadingMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String ftxHeadingNet(String net) {
+    return 'Net $net';
+  }
+
+  @override
+  String get ftxHeadingUncategorised => 'Uncategorised';
+
+  @override
+  String ftxHeadingWeek(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Week of $dateString';
+  }
+
+  @override
+  String ftxHistoryChange(String field, String before, String after) {
+    return '$field: $before to $after';
+  }
+
+  @override
+  String get ftxHistoryChanged => 'What changed';
+
+  @override
+  String ftxHistoryCorrection(int n) {
+    return 'Correction $n';
+  }
+
+  @override
+  String get ftxHistoryCurrent => 'Current version';
+
+  @override
+  String get ftxHistoryErrorTitle => 'The history could not be loaded';
+
+  @override
+  String get ftxHistoryGone => 'This transaction no longer exists.';
+
+  @override
+  String ftxHistoryLine(String type, String account, String date) {
+    return '$type on $account, $date';
+  }
+
+  @override
+  String get ftxHistoryNotCounted => 'Not counted: it lost a concurrent edit';
+
+  @override
+  String get ftxHistoryOriginal => 'Original';
+
+  @override
+  String ftxHistoryRefundOf(String summary) {
+    return 'Refund of $summary';
+  }
+
+  @override
+  String ftxHistoryRefundedBy(String summary) {
+    return 'Refunded by $summary';
+  }
+
+  @override
+  String get ftxHistoryReplaced => 'Replaced by a correction';
+
+  @override
+  String get ftxHistoryResize => 'Resize the history';
+
+  @override
+  String get ftxHistoryTitle => 'History';
+
+  @override
+  String get ftxHistoryVoided => 'Deleted (voided)';
+
+  @override
+  String get ftxLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get ftxLoadErrorTitle => 'Transactions could not be loaded';
+
+  @override
+  String get ftxMenuDelete => 'Delete';
+
+  @override
+  String get ftxMenuDuplicate => 'Duplicate';
+
+  @override
+  String get ftxMenuEdit => 'Edit';
+
+  @override
+  String get ftxMenuHistory => 'History';
+
+  @override
+  String get ftxMenuReverse => 'Reverse (refund)';
+
+  @override
+  String get ftxNarrow => 'Narrow column';
+
+  @override
+  String get ftxNoCategory => 'No category';
+
+  @override
+  String get ftxNoDescription => 'No description';
+
+  @override
+  String get ftxNoMatchBody => 'No transaction matches the filters.';
+
+  @override
+  String get ftxNoMatchTitle => 'Nothing matches';
+
+  @override
+  String ftxNoMatchTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions are hidden by the filters',
+      one: '1 transaction is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ftxOptional => 'Optional';
+
+  @override
+  String get ftxRecategoriseBody =>
+      'Only the category changes. No history entry is made.';
+
+  @override
+  String get ftxRecategoriseConfirm => 'Change category';
+
+  @override
+  String get ftxRecategoriseEmpty => 'No categories';
+
+  @override
+  String get ftxRecategoriseHint => 'Choose a category';
+
+  @override
+  String ftxRecategoriseTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Change the category of $_temp0';
+  }
+
+  @override
+  String get ftxRetry => 'Try again';
+
+  @override
+  String get ftxReverseAlready => 'This transaction was already refunded.';
+
+  @override
+  String ftxReverseBody(String summary) {
+    return '$summary\n\nThis records a refund: an opposite entry on the date below. Both stay in history, linked, and cancel out. Use it when the money really came back. To fix a mistake, use Edit instead.';
+  }
+
+  @override
+  String get ftxReverseConfirm => 'Record refund';
+
+  @override
+  String get ftxReverseDate => 'Refund date';
+
+  @override
+  String get ftxReverseNote => 'Note';
+
+  @override
+  String get ftxReverseOfReversal => 'A refund cannot be refunded.';
+
+  @override
+  String get ftxReverseTitle => 'Reverse this transaction?';
+
+  @override
+  String ftxRowActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String ftxRowMeta(String account, String category) {
+    return '$account · $category';
+  }
+
+  @override
+  String ftxRowSummary(String label, String amount) {
+    return '$label, $amount';
+  }
+
+  @override
+  String get ftxSearchClear => 'Clear search';
+
+  @override
+  String get ftxSearchHint => 'Search descriptions';
+
+  @override
+  String get ftxSearchLabel => 'Search transactions';
+
+  @override
+  String get ftxSelectAll => 'Select all transactions';
+
+  @override
+  String ftxSelectRow(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String ftxSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ftxTableLabel => 'Transactions';
+
+  @override
+  String get ftxTagEdited => 'Edited';
+
+  @override
+  String get ftxTagEditedHint => 'Opens the history of this transaction';
+
+  @override
+  String get ftxTagReceipt => 'Has a receipt';
+
+  @override
+  String get ftxTagRefund => 'Refund';
+
+  @override
+  String get ftxTagRefundHint =>
+      'Opens the refund and the transaction it refunds';
+
+  @override
+  String get ftxTagRefunded => 'Refunded';
+
+  @override
+  String get ftxTagRefundedHint => 'Opens the transaction and its refund';
+
+  @override
+  String get ftxToastCorrected =>
+      'Saved as a correction. The original is kept in history.';
+
+  @override
+  String get ftxToastEdited => 'Changes saved.';
+
+  @override
+  String ftxToastRecategorised(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Category changed on $_temp0.';
+  }
+
+  @override
+  String get ftxToastRestored => 'Transaction restored.';
+
+  @override
+  String get ftxToastReversed => 'Refund recorded.';
+
+  @override
+  String get ftxToastSaved => 'Transaction saved.';
+
+  @override
+  String get ftxToastVoided => 'Transaction deleted. It is kept in history.';
+
+  @override
+  String ftxToastVoidedMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions deleted',
+      one: '1 transaction deleted',
+    );
+    return '$_temp0. They are kept in history.';
+  }
+
+  @override
+  String get ftxTotalExpense => 'Expense';
+
+  @override
+  String get ftxTotalIncome => 'Income';
+
+  @override
+  String get ftxTotalNet => 'Net';
+
+  @override
+  String get ftxTypeExpense => 'Expense';
+
+  @override
+  String get ftxTypeIncome => 'Income';
+
+  @override
+  String get ftxUndoVoidReason => 'Undone right after entering';
+
+  @override
+  String ftxVoidBody(String summary) {
+    return '$summary\n\nDeleting voids it: it stops counting toward your balance and totals, and stays in history where you can restore it.';
+  }
+
+  @override
+  String ftxVoidBodyMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Deleting voids $_temp0: they stop counting toward your balance and totals, and stay in history where you can restore them.';
+  }
+
+  @override
+  String get ftxVoidConfirm => 'Delete';
+
+  @override
+  String get ftxVoidReason => 'Reason';
+
+  @override
+  String ftxVoidReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get ftxVoidTitle => 'Delete this transaction?';
+
+  @override
+  String ftxVoidTitleMany(int count) {
+    return 'Delete $count transactions?';
+  }
+
+  @override
+  String ftxVoidedOn(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Voided on $dateString at $timeString';
+  }
+
+  @override
+  String get ftxWiden => 'Widen column';
 }

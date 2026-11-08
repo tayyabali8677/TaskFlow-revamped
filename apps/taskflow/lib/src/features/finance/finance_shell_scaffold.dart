@@ -138,3 +138,24 @@ class FinanceScaffold extends ConsumerWidget {
     );
   }
 }
+
+/// A skeleton list that never overflows its box: at a large text size six
+/// two-line rows are taller than a short window, and a skeleton is not content
+/// worth scrolling.
+class FinanceLoading extends StatelessWidget {
+  const FinanceLoading({super.key, this.rows = 4});
+
+  final int rows;
+
+  @override
+  Widget build(BuildContext context) => ListView(
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          TfSkeletonList(
+            semanticLabel: context.l10n.commonLoading,
+            rows: rows,
+            twoLines: true,
+          ),
+        ],
+      );
+}
