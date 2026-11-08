@@ -237,3 +237,35 @@ class MonthBar extends StatelessWidget {
     );
   }
 }
+
+/// Cards in one column on a phone and two from [twoColumnWidth] of available
+/// width. Each card is as wide as a column, so text wraps instead of
+/// overflowing.
+class CardGrid extends StatelessWidget {
+  const CardGrid({
+    super.key,
+    required this.children,
+    this.twoColumnWidth = 760,
+  });
+
+  final List<Widget> children;
+  final double twoColumnWidth;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) {
+          final two = constraints.maxWidth >= twoColumnWidth;
+          const gap = TfSpacing.s4;
+          final width =
+              two ? (constraints.maxWidth - gap) / 2 : constraints.maxWidth;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final child in children)
+                SizedBox(width: width, child: child),
+            ],
+          );
+        },
+      );
+}

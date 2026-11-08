@@ -14,6 +14,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../router/app_routes.dart';
 import '../common/currency_switcher.dart';
 import '../common/finance_widgets.dart';
 import '../currency_context.dart';
@@ -220,7 +221,8 @@ class _Content extends ConsumerWidget {
         if (data.hasLines) ...[
           _SummaryCard(view: data, monthName: monthName),
           const SizedBox(height: TfSpacing.s5),
-          _Grid(
+          CardGrid(
+            twoColumnWidth: budgetsTwoColumnWidth,
             children: [
               for (final line in data.lines)
                 BudgetRowCard(
@@ -282,30 +284,6 @@ class _Content extends ConsumerWidget {
       ],
     );
   }
-}
-
-class _Grid extends StatelessWidget {
-  const _Grid({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, constraints) {
-          final two = constraints.maxWidth >= budgetsTwoColumnWidth;
-          const gap = TfSpacing.s4;
-          final width =
-              two ? (constraints.maxWidth - gap) / 2 : constraints.maxWidth;
-          return Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [
-              for (final child in children)
-                SizedBox(width: width, child: child),
-            ],
-          );
-        },
-      );
 }
 
 class _SummaryCard extends StatelessWidget {
@@ -527,7 +505,13 @@ class _SavingsSection extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CardHeading(title: l10n.fbudSavingsTitle),
+          CardHeading(
+            title: l10n.fbudSavingsTitle,
+            trailing: TfButton.tertiary(
+              label: l10n.fbudSavingsAll,
+              onPressed: () => const FinanceSavingsRoute().go(context),
+            ),
+          ),
           if (goals.hasError)
             CardError(
               message: l10n.fbudSavingsError,

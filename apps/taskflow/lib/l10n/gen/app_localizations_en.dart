@@ -13094,4 +13094,479 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fbudUnknownCategory => 'Unknown category';
+
+  @override
+  String get fbudSavingsAll => 'All savings goals';
+
+  @override
+  String get fsavAccountEmpty =>
+      'No account holds this currency yet. Add one under Accounts.';
+
+  @override
+  String get fsavAccountHelp =>
+      'Choose where the money comes from, or goes back to. Without an account only the goal changes.';
+
+  @override
+  String fsavAccountOption(String name, String balance) {
+    return '$name, $balance';
+  }
+
+  @override
+  String fsavAccountOptionUnavailable(String name) {
+    return '$name, balance unavailable';
+  }
+
+  @override
+  String get fsavAchievedBadge => 'Marked achieved';
+
+  @override
+  String get fsavAdd => 'New goal';
+
+  @override
+  String get fsavArchivedBadge => 'Archived';
+
+  @override
+  String fsavArchivedNote(String name) {
+    return '$name is archived. The record is still saved against it.';
+  }
+
+  @override
+  String get fsavAuditEmpty => 'Nothing has been corrected or voided.';
+
+  @override
+  String get fsavAuditHide => 'Hide corrected and voided records';
+
+  @override
+  String fsavAuditReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get fsavAuditReplaced => 'Replaced by a correction';
+
+  @override
+  String fsavAuditShow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count corrected or voided records',
+      one: 'Show 1 corrected or voided record',
+      zero: 'Show corrected and voided records',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fsavAuditVoided => 'Deleted (voided)';
+
+  @override
+  String fsavBelowZero(String account, String balance) {
+    return '$account will be below zero: $balance. You can still save.';
+  }
+
+  @override
+  String get fsavCancel => 'Cancel';
+
+  @override
+  String fsavCardActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String fsavCardSpoken(String name, int percent, String saved, String target) {
+    return '$name: $percent percent, $saved saved of $target';
+  }
+
+  @override
+  String fsavContribTitleAdd(String name) {
+    return 'Add to $name';
+  }
+
+  @override
+  String get fsavContribTitleEdit => 'Edit record';
+
+  @override
+  String fsavContribTitleWithdraw(String name) {
+    return 'Take out of $name';
+  }
+
+  @override
+  String get fsavContribute => 'Contribute';
+
+  @override
+  String get fsavCorrectionNote =>
+      'Changing the amount, the account or the date saves a correction. The original is kept in history.';
+
+  @override
+  String get fsavDateHint => 'No date';
+
+  @override
+  String fsavDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fsavDeleteBody =>
+      'A goal with no records is removed. A goal that has records cannot be deleted; archive it instead.';
+
+  @override
+  String get fsavDeleteConfirm => 'Delete goal';
+
+  @override
+  String fsavDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get fsavDueToday => 'Due today';
+
+  @override
+  String get fsavEmptyBody =>
+      'A goal is an amount you are saving toward. Money you put in comes out of an account you choose, so both stay in step.';
+
+  @override
+  String get fsavEmptyTitle => 'No savings goals yet';
+
+  @override
+  String get fsavFieldAccount => 'Account';
+
+  @override
+  String fsavFieldAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get fsavFieldDate => 'Date';
+
+  @override
+  String get fsavFieldEmoji => 'Emoji';
+
+  @override
+  String get fsavFieldName => 'Goal name';
+
+  @override
+  String get fsavFieldNote => 'Note';
+
+  @override
+  String fsavFieldTarget(String currency) {
+    return 'Target amount ($currency)';
+  }
+
+  @override
+  String get fsavFilterAchieved => 'Achieved';
+
+  @override
+  String get fsavFilterAll => 'All';
+
+  @override
+  String get fsavFilterArchived => 'Archived';
+
+  @override
+  String get fsavFilterEmpty => 'No goals in this view.';
+
+  @override
+  String get fsavFilterLabel => 'Show goals';
+
+  @override
+  String get fsavFilterOpen => 'Open';
+
+  @override
+  String get fsavFormResize => 'Widen panel';
+
+  @override
+  String get fsavFormTitleEdit => 'Edit goal';
+
+  @override
+  String get fsavFormTitleNew => 'New goal';
+
+  @override
+  String fsavFromAccount(String name) {
+    return 'Account: $name';
+  }
+
+  @override
+  String get fsavHistoryEmpty => 'No records yet.';
+
+  @override
+  String get fsavHistoryError => 'The history could not be read.';
+
+  @override
+  String fsavHistorySummary(String saved, String target) {
+    return 'Saved $saved of $target';
+  }
+
+  @override
+  String fsavHistoryTitle(String name) {
+    return 'History of $name';
+  }
+
+  @override
+  String get fsavKindContribution => 'Contribution';
+
+  @override
+  String get fsavKindWithdrawal => 'Withdrawal';
+
+  @override
+  String get fsavLoadError =>
+      'The goals could not be read. Nothing is shown rather than a wrong figure.';
+
+  @override
+  String get fsavLoadErrorTitle => 'Savings goals could not be loaded';
+
+  @override
+  String get fsavMarkAchieved => 'Mark achieved';
+
+  @override
+  String get fsavMarkEdited => 'Edited';
+
+  @override
+  String get fsavMarkReversal => 'Reversal';
+
+  @override
+  String get fsavMarkReversed => 'Reversed';
+
+  @override
+  String get fsavMenuArchive => 'Archive';
+
+  @override
+  String get fsavMenuDelete => 'Delete goal';
+
+  @override
+  String get fsavMenuDeleteRecord => 'Delete';
+
+  @override
+  String get fsavMenuEdit => 'Edit';
+
+  @override
+  String get fsavMenuHistory => 'History';
+
+  @override
+  String get fsavMenuMarkAchieved => 'Mark achieved';
+
+  @override
+  String get fsavMenuReopen => 'Reopen';
+
+  @override
+  String get fsavMenuReverse => 'Reverse (bounced)';
+
+  @override
+  String get fsavMenuUnarchive => 'Unarchive';
+
+  @override
+  String get fsavNameNeeded => 'Give the goal a name.';
+
+  @override
+  String get fsavNoAccount => 'No account';
+
+  @override
+  String get fsavNoAccountRecord => 'No account was changed';
+
+  @override
+  String get fsavOptional => 'Optional';
+
+  @override
+  String fsavOverWithdraw(String goal) {
+    return 'This takes out more than $goal holds. It is recorded, the account gets the full amount back, and the goal shows below zero.';
+  }
+
+  @override
+  String fsavOverWithdrawnNote(String saved) {
+    return 'More was taken out than was saved: $saved.';
+  }
+
+  @override
+  String fsavOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Overdue by $days days',
+      one: 'Overdue by 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fsavPercentShort(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String fsavPreviewAccount(String account, String change, String after) {
+    return '$account: $change, balance after $after';
+  }
+
+  @override
+  String get fsavPreviewEmpty => 'Enter an amount to see what changes.';
+
+  @override
+  String fsavPreviewGoal(String goal, String change, String after) {
+    return '$goal: $change, saved after $after';
+  }
+
+  @override
+  String get fsavPreviewNoAccount =>
+      'No account is named, so no account changes.';
+
+  @override
+  String get fsavPreviewTitle => 'What this changes';
+
+  @override
+  String get fsavPreviewUnavailable =>
+      'The account balance could not be read, so the effect on it is not shown.';
+
+  @override
+  String get fsavReachedNote => 'Target reached.';
+
+  @override
+  String fsavRecordActions(String record) {
+    return 'Actions for $record';
+  }
+
+  @override
+  String get fsavRecordHasReversal =>
+      'This record has a reversal. Void the reversal first.';
+
+  @override
+  String fsavRecordLine(String date, String kind, String amount) {
+    return '$date, $kind, $amount';
+  }
+
+  @override
+  String fsavRemaining(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String fsavRequiredMonthly(String amount) {
+    return 'Save $amount a month to reach it in time.';
+  }
+
+  @override
+  String get fsavRestore => 'Restore';
+
+  @override
+  String get fsavReverseAlready => 'This record was already reversed.';
+
+  @override
+  String fsavReverseBodyContribution(String amount, String goal) {
+    return '$amount that went into $goal was returned (the transfer bounced). A linked opposite record is added; both stay in history and the account gets the money back.';
+  }
+
+  @override
+  String fsavReverseBodyWithdrawal(String amount, String goal) {
+    return '$amount that came out of $goal did not arrive (the transfer bounced). A linked opposite record is added; both stay in history.';
+  }
+
+  @override
+  String get fsavReverseConfirm => 'Reverse';
+
+  @override
+  String get fsavReverseOfReversal =>
+      'A reversal cannot be reversed. Record a new contribution instead.';
+
+  @override
+  String get fsavReverseTitle => 'Reverse this record?';
+
+  @override
+  String fsavRingSpoken(int percent) {
+    return '$percent percent of the target saved';
+  }
+
+  @override
+  String get fsavSave => 'Save';
+
+  @override
+  String fsavSavedOf(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String fsavTargetDate(String date) {
+    return 'Target date $date';
+  }
+
+  @override
+  String get fsavTitle => 'Savings goals';
+
+  @override
+  String get fsavToastAchieved => 'Marked as achieved.';
+
+  @override
+  String get fsavToastArchived => 'Goal archived.';
+
+  @override
+  String fsavToastBelowZero(String account, String balance) {
+    return '$account is now below zero: $balance.';
+  }
+
+  @override
+  String fsavToastBoth(
+      String account, String accountChange, String goal, String goalChange) {
+    return 'Saved. $account $accountChange, $goal $goalChange.';
+  }
+
+  @override
+  String get fsavToastCorrected =>
+      'Saved as a correction. The original is kept in history.';
+
+  @override
+  String get fsavToastDeleted => 'Goal deleted.';
+
+  @override
+  String get fsavToastGoalCreated => 'Goal created.';
+
+  @override
+  String fsavToastGoalOnly(String goal, String goalChange) {
+    return 'Saved. $goal $goalChange. No account was changed.';
+  }
+
+  @override
+  String get fsavToastGoalSaved => 'Goal saved.';
+
+  @override
+  String get fsavToastNoteSaved => 'Note saved.';
+
+  @override
+  String get fsavToastReopened => 'Goal reopened.';
+
+  @override
+  String get fsavToastRestored => 'Record restored.';
+
+  @override
+  String get fsavToastReversed => 'Reversal recorded.';
+
+  @override
+  String get fsavToastUnarchived => 'Goal unarchived.';
+
+  @override
+  String get fsavToastVoided => 'Record deleted. It is kept in history.';
+
+  @override
+  String get fsavUndoVoidReason => 'Undone';
+
+  @override
+  String fsavVoidBody(String amount, String goal) {
+    return '$amount for $goal.\n\nDeleting voids the record: it stops counting toward the goal and the account, and stays in history where you can restore it.';
+  }
+
+  @override
+  String get fsavVoidConfirm => 'Delete';
+
+  @override
+  String get fsavVoidReason => 'Reason';
+
+  @override
+  String get fsavVoidTitle => 'Delete this record?';
+
+  @override
+  String get fsavWithdraw => 'Withdraw';
+
+  @override
+  String get fsavWithdrawNothing => 'Nothing is saved yet to take out.';
 }

@@ -20312,6 +20312,751 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown category'**
   String get fbudUnknownCategory;
+
+  /// No description provided for @fbudSavingsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All savings goals'**
+  String get fbudSavingsAll;
+
+  /// No description provided for @fsavAccountEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No account holds this currency yet. Add one under Accounts.'**
+  String get fsavAccountEmpty;
+
+  /// No description provided for @fsavAccountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the money comes from, or goes back to. Without an account only the goal changes.'**
+  String get fsavAccountHelp;
+
+  /// No description provided for @fsavAccountOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {balance}'**
+  String fsavAccountOption(String name, String balance);
+
+  /// No description provided for @fsavAccountOptionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, balance unavailable'**
+  String fsavAccountOptionUnavailable(String name);
+
+  /// No description provided for @fsavAchievedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked achieved'**
+  String get fsavAchievedBadge;
+
+  /// No description provided for @fsavAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get fsavAdd;
+
+  /// No description provided for @fsavArchivedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get fsavArchivedBadge;
+
+  /// No description provided for @fsavArchivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is archived. The record is still saved against it.'**
+  String fsavArchivedNote(String name);
+
+  /// No description provided for @fsavAuditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been corrected or voided.'**
+  String get fsavAuditEmpty;
+
+  /// No description provided for @fsavAuditHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide corrected and voided records'**
+  String get fsavAuditHide;
+
+  /// No description provided for @fsavAuditReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String fsavAuditReason(String reason);
+
+  /// No description provided for @fsavAuditReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a correction'**
+  String get fsavAuditReplaced;
+
+  /// No description provided for @fsavAuditShow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Show corrected and voided records} one{Show 1 corrected or voided record} other{Show {count} corrected or voided records}}'**
+  String fsavAuditShow(int count);
+
+  /// No description provided for @fsavAuditVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted (voided)'**
+  String get fsavAuditVoided;
+
+  /// No description provided for @fsavBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} will be below zero: {balance}. You can still save.'**
+  String fsavBelowZero(String account, String balance);
+
+  /// No description provided for @fsavCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get fsavCancel;
+
+  /// No description provided for @fsavCardActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String fsavCardActions(String name);
+
+  /// No description provided for @fsavCardSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent} percent, {saved} saved of {target}'**
+  String fsavCardSpoken(String name, int percent, String saved, String target);
+
+  /// No description provided for @fsavContribTitleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {name}'**
+  String fsavContribTitleAdd(String name);
+
+  /// No description provided for @fsavContribTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit record'**
+  String get fsavContribTitleEdit;
+
+  /// No description provided for @fsavContribTitleWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out of {name}'**
+  String fsavContribTitleWithdraw(String name);
+
+  /// No description provided for @fsavContribute.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribute'**
+  String get fsavContribute;
+
+  /// No description provided for @fsavCorrectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the amount, the account or the date saves a correction. The original is kept in history.'**
+  String get fsavCorrectionNote;
+
+  /// No description provided for @fsavDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get fsavDateHint;
+
+  /// No description provided for @fsavDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day left} other{{days} days left}}'**
+  String fsavDaysLeft(int days);
+
+  /// No description provided for @fsavDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal with no records is removed. A goal that has records cannot be deleted; archive it instead.'**
+  String get fsavDeleteBody;
+
+  /// No description provided for @fsavDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get fsavDeleteConfirm;
+
+  /// No description provided for @fsavDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String fsavDeleteTitle(String name);
+
+  /// No description provided for @fsavDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get fsavDueToday;
+
+  /// No description provided for @fsavEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal is an amount you are saving toward. Money you put in comes out of an account you choose, so both stay in step.'**
+  String get fsavEmptyBody;
+
+  /// No description provided for @fsavEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goals yet'**
+  String get fsavEmptyTitle;
+
+  /// No description provided for @fsavFieldAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get fsavFieldAccount;
+
+  /// No description provided for @fsavFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({currency})'**
+  String fsavFieldAmount(String currency);
+
+  /// No description provided for @fsavFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fsavFieldDate;
+
+  /// No description provided for @fsavFieldEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji'**
+  String get fsavFieldEmoji;
+
+  /// No description provided for @fsavFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get fsavFieldName;
+
+  /// No description provided for @fsavFieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get fsavFieldNote;
+
+  /// No description provided for @fsavFieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount ({currency})'**
+  String fsavFieldTarget(String currency);
+
+  /// No description provided for @fsavFilterAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get fsavFilterAchieved;
+
+  /// No description provided for @fsavFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get fsavFilterAll;
+
+  /// No description provided for @fsavFilterArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get fsavFilterArchived;
+
+  /// No description provided for @fsavFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals in this view.'**
+  String get fsavFilterEmpty;
+
+  /// No description provided for @fsavFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show goals'**
+  String get fsavFilterLabel;
+
+  /// No description provided for @fsavFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get fsavFilterOpen;
+
+  /// No description provided for @fsavFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen panel'**
+  String get fsavFormResize;
+
+  /// No description provided for @fsavFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get fsavFormTitleEdit;
+
+  /// No description provided for @fsavFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get fsavFormTitleNew;
+
+  /// No description provided for @fsavFromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {name}'**
+  String fsavFromAccount(String name);
+
+  /// No description provided for @fsavHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet.'**
+  String get fsavHistoryEmpty;
+
+  /// No description provided for @fsavHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'The history could not be read.'**
+  String get fsavHistoryError;
+
+  /// No description provided for @fsavHistorySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} of {target}'**
+  String fsavHistorySummary(String saved, String target);
+
+  /// No description provided for @fsavHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History of {name}'**
+  String fsavHistoryTitle(String name);
+
+  /// No description provided for @fsavKindContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution'**
+  String get fsavKindContribution;
+
+  /// No description provided for @fsavKindWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal'**
+  String get fsavKindWithdrawal;
+
+  /// No description provided for @fsavLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The goals could not be read. Nothing is shown rather than a wrong figure.'**
+  String get fsavLoadError;
+
+  /// No description provided for @fsavLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals could not be loaded'**
+  String get fsavLoadErrorTitle;
+
+  /// No description provided for @fsavMarkAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark achieved'**
+  String get fsavMarkAchieved;
+
+  /// No description provided for @fsavMarkEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get fsavMarkEdited;
+
+  /// No description provided for @fsavMarkReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal'**
+  String get fsavMarkReversal;
+
+  /// No description provided for @fsavMarkReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get fsavMarkReversed;
+
+  /// No description provided for @fsavMenuArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get fsavMenuArchive;
+
+  /// No description provided for @fsavMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get fsavMenuDelete;
+
+  /// No description provided for @fsavMenuDeleteRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get fsavMenuDeleteRecord;
+
+  /// No description provided for @fsavMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get fsavMenuEdit;
+
+  /// No description provided for @fsavMenuHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get fsavMenuHistory;
+
+  /// No description provided for @fsavMenuMarkAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark achieved'**
+  String get fsavMenuMarkAchieved;
+
+  /// No description provided for @fsavMenuReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get fsavMenuReopen;
+
+  /// No description provided for @fsavMenuReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse (bounced)'**
+  String get fsavMenuReverse;
+
+  /// No description provided for @fsavMenuUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get fsavMenuUnarchive;
+
+  /// No description provided for @fsavNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the goal a name.'**
+  String get fsavNameNeeded;
+
+  /// No description provided for @fsavNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account'**
+  String get fsavNoAccount;
+
+  /// No description provided for @fsavNoAccountRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'No account was changed'**
+  String get fsavNoAccountRecord;
+
+  /// No description provided for @fsavOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get fsavOptional;
+
+  /// No description provided for @fsavOverWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes out more than {goal} holds. It is recorded, the account gets the full amount back, and the goal shows below zero.'**
+  String fsavOverWithdraw(String goal);
+
+  /// No description provided for @fsavOverWithdrawnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'More was taken out than was saved: {saved}.'**
+  String fsavOverWithdrawnNote(String saved);
+
+  /// No description provided for @fsavOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}'**
+  String fsavOverdue(int days);
+
+  /// No description provided for @fsavPercentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String fsavPercentShort(int percent);
+
+  /// No description provided for @fsavPreviewAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'{account}: {change}, balance after {after}'**
+  String fsavPreviewAccount(String account, String change, String after);
+
+  /// No description provided for @fsavPreviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount to see what changes.'**
+  String get fsavPreviewEmpty;
+
+  /// No description provided for @fsavPreviewGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}: {change}, saved after {after}'**
+  String fsavPreviewGoal(String goal, String change, String after);
+
+  /// No description provided for @fsavPreviewNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is named, so no account changes.'**
+  String get fsavPreviewNoAccount;
+
+  /// No description provided for @fsavPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What this changes'**
+  String get fsavPreviewTitle;
+
+  /// No description provided for @fsavPreviewUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The account balance could not be read, so the effect on it is not shown.'**
+  String get fsavPreviewUnavailable;
+
+  /// No description provided for @fsavReachedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Target reached.'**
+  String get fsavReachedNote;
+
+  /// No description provided for @fsavRecordActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {record}'**
+  String fsavRecordActions(String record);
+
+  /// No description provided for @fsavRecordHasReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'This record has a reversal. Void the reversal first.'**
+  String get fsavRecordHasReversal;
+
+  /// No description provided for @fsavRecordLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {kind}, {amount}'**
+  String fsavRecordLine(String date, String kind, String amount);
+
+  /// No description provided for @fsavRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String fsavRemaining(String amount);
+
+  /// No description provided for @fsavRequiredMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount} a month to reach it in time.'**
+  String fsavRequiredMonthly(String amount);
+
+  /// No description provided for @fsavRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get fsavRestore;
+
+  /// No description provided for @fsavReverseAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This record was already reversed.'**
+  String get fsavReverseAlready;
+
+  /// No description provided for @fsavReverseBodyContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} that went into {goal} was returned (the transfer bounced). A linked opposite record is added; both stay in history and the account gets the money back.'**
+  String fsavReverseBodyContribution(String amount, String goal);
+
+  /// No description provided for @fsavReverseBodyWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} that came out of {goal} did not arrive (the transfer bounced). A linked opposite record is added; both stay in history.'**
+  String fsavReverseBodyWithdrawal(String amount, String goal);
+
+  /// No description provided for @fsavReverseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse'**
+  String get fsavReverseConfirm;
+
+  /// No description provided for @fsavReverseOfReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'A reversal cannot be reversed. Record a new contribution instead.'**
+  String get fsavReverseOfReversal;
+
+  /// No description provided for @fsavReverseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this record?'**
+  String get fsavReverseTitle;
+
+  /// No description provided for @fsavRingSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent of the target saved'**
+  String fsavRingSpoken(int percent);
+
+  /// No description provided for @fsavSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get fsavSave;
+
+  /// No description provided for @fsavSavedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String fsavSavedOf(String saved, String target);
+
+  /// No description provided for @fsavTargetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date {date}'**
+  String fsavTargetDate(String date);
+
+  /// No description provided for @fsavTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get fsavTitle;
+
+  /// No description provided for @fsavToastAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as achieved.'**
+  String get fsavToastAchieved;
+
+  /// No description provided for @fsavToastArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal archived.'**
+  String get fsavToastArchived;
+
+  /// No description provided for @fsavToastBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} is now below zero: {balance}.'**
+  String fsavToastBelowZero(String account, String balance);
+
+  /// No description provided for @fsavToastBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. {account} {accountChange}, {goal} {goalChange}.'**
+  String fsavToastBoth(
+      String account, String accountChange, String goal, String goalChange);
+
+  /// No description provided for @fsavToastCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a correction. The original is kept in history.'**
+  String get fsavToastCorrected;
+
+  /// No description provided for @fsavToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal deleted.'**
+  String get fsavToastDeleted;
+
+  /// No description provided for @fsavToastGoalCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal created.'**
+  String get fsavToastGoalCreated;
+
+  /// No description provided for @fsavToastGoalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. {goal} {goalChange}. No account was changed.'**
+  String fsavToastGoalOnly(String goal, String goalChange);
+
+  /// No description provided for @fsavToastGoalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal saved.'**
+  String get fsavToastGoalSaved;
+
+  /// No description provided for @fsavToastNoteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved.'**
+  String get fsavToastNoteSaved;
+
+  /// No description provided for @fsavToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reopened.'**
+  String get fsavToastReopened;
+
+  /// No description provided for @fsavToastRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Record restored.'**
+  String get fsavToastRestored;
+
+  /// No description provided for @fsavToastReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal recorded.'**
+  String get fsavToastReversed;
+
+  /// No description provided for @fsavToastUnarchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal unarchived.'**
+  String get fsavToastUnarchived;
+
+  /// No description provided for @fsavToastVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted. It is kept in history.'**
+  String get fsavToastVoided;
+
+  /// No description provided for @fsavUndoVoidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get fsavUndoVoidReason;
+
+  /// No description provided for @fsavVoidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for {goal}.\n\nDeleting voids the record: it stops counting toward the goal and the account, and stays in history where you can restore it.'**
+  String fsavVoidBody(String amount, String goal);
+
+  /// No description provided for @fsavVoidConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get fsavVoidConfirm;
+
+  /// No description provided for @fsavVoidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get fsavVoidReason;
+
+  /// No description provided for @fsavVoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this record?'**
+  String get fsavVoidTitle;
+
+  /// No description provided for @fsavWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get fsavWithdraw;
+
+  /// No description provided for @fsavWithdrawNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved yet to take out.'**
+  String get fsavWithdrawNothing;
 }
 
 class _AppLocalizationsDelegate

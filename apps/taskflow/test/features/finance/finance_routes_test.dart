@@ -11,6 +11,7 @@ import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/finance/accounts/accounts_screen.dart';
 import 'package:taskflow/src/features/finance/budgets/budgets_screen.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
+import 'package:taskflow/src/features/finance/savings/savings_screen.dart';
 import 'package:taskflow/src/features/finance/transactions/transactions_screen.dart';
 import 'package:taskflow/src/features/finance/transfers/transfers_screen.dart';
 import 'package:taskflow/src/router/app_router.dart';
@@ -68,6 +69,7 @@ void main() {
         '/finance/transactions': TransactionsScreen,
         '/finance/transfers': TransfersScreen,
         '/finance/budgets': BudgetsScreen,
+        '/finance/goals': SavingsScreen,
       }.entries) {
         testWidgets('${entry.key} opens its screen inside the shell',
             (tester) async {
