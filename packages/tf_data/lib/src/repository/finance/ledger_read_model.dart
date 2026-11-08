@@ -79,6 +79,13 @@ final class LedgerSnapshot {
       };
 }
 
+const _ledgerTables = [
+  'transactions',
+  'transfers',
+  'savings_contributions',
+  'debt_repayments',
+];
+
 final class LedgerReadModel {
   LedgerReadModel(this._db);
 
@@ -154,6 +161,17 @@ final class LedgerReadModel {
       for (final a in accounts)
         if (a.deletedAt != null && named.contains(a.id))
           LedgerAnomaly('accounts', a.id, 'deleted but still named by records'),
+      // A ledger row is voided, never deleted: no repository writes such a
+      // tombstone, so one that is here arrived from another device (a bug or
+      // an older build). It is left out of the totals like any deleted row,
+      // but the person must be told that money is missing from them.
+      for (final t in _ledgerTables)
+        for (final r in await _db
+            .customSelect('SELECT id FROM $t WHERE deleted_at IS NOT NULL '
+                'ORDER BY id')
+            .get())
+          LedgerAnomaly(t, r.read<String>('id'),
+              'deleted, but a ledger row is voided and never deleted'),
     ];
 
     bool placed(String table, String id, Iterable<String?> accountIds) {

@@ -523,6 +523,7 @@ final class TransactionRepository {
   }
 
   static void _requirePositive(Money amount) {
+    requireSafeAmount(amount);
     if (!amount.isPositive) {
       throw const LedgerRuleViolation(LedgerRule.invalid,
           'the amount is a positive magnitude; direction is the type');

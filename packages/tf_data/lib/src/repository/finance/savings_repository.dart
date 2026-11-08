@@ -580,6 +580,7 @@ final class SavingsRepository {
   }
 
   static void _requirePositive(Money m, String what) {
+    requireSafeAmount(m, what);
     if (!m.isPositive) {
       throw LedgerRuleViolation(
           LedgerRule.invalid, '$what must be a positive amount');

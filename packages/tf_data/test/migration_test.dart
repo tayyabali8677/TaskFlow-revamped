@@ -2787,7 +2787,7 @@ void main() {
           .customSelect("SELECT name FROM sqlite_master WHERE type = 'trigger' "
               "AND name LIKE 'tf\\_ledger\\_%' ESCAPE '\\'")
           .get();
-      expect(guards, hasLength(8));
+      expect(guards, hasLength(12));
       for (final name in [
         'uq_budgets_category_month',
         'uq_transaction_receipts_pair',
@@ -3068,7 +3068,7 @@ void main() {
           );
           expect(after, isNot(contains('table:transactions_pre_v8')));
           expect(after, isNot(contains('table:accounts_pre_v8')));
-          expect(after.where((s) => s.startsWith('trigger:')), hasLength(196));
+          expect(after.where((s) => s.startsWith('trigger:')), hasLength(200));
           expect(await retry.foreignKeyViolations(), isEmpty);
           // The account and its transaction were backfilled into the queue.
           expect(after, contains('outbox:2'));

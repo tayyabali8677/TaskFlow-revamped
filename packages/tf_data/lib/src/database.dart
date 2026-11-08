@@ -560,12 +560,14 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
   /// Installs the ledger guard triggers (v8), idempotently: a trigger that is
   /// already present with the same text is left alone.
   ///
-  /// Two per ledger table (`transactions`, `transfers`,
+  /// Three per ledger table (`transactions`, `transfers`,
   /// `savings_contributions`, `debt_repayments`):
   ///
   /// * `tf_ledger_<t>_im` aborts an UPDATE that changes a column of
-  ///   [ledgerImmutableColumns]: a money fact is never edited, a correction is
-  ///   a new row.
+  ///   [ledgerImmutableColumns] or the primary key: a money fact is never
+  ///   edited, a correction is a new row.
+  /// * `tf_ledger_<t>_ni` aborts an INSERT whose id already exists (an
+  ///   `INSERT OR REPLACE` would otherwise rewrite the fact silently).
   /// * `tf_ledger_<t>_nd` aborts an UPDATE that sets `deleted_at`: a ledger
   ///   row is corrected, reversed or voided, never deleted.
   ///
@@ -1005,12 +1007,26 @@ Map<String, String> ledgerGuardStatements() {
   for (final e in ledgerImmutableColumns.entries) {
     final t = e.key;
     final cols = e.value;
-    final changed = [for (final c in cols) 'OLD.$c IS NOT NEW.$c'].join(' OR ');
+    // The primary key is part of the fact: the chain links (`supersedes_id`,
+    // `reverses_id`, `superseded_by_id`) name it, so renaming a row would
+    // orphan every row that points at it.
+    final guarded = ['id', ...cols];
+    final changed =
+        [for (final c in guarded) 'OLD.$c IS NOT NEW.$c'].join(' OR ');
     out['tf_ledger_${t}_im'] =
-        'CREATE TRIGGER tf_ledger_${t}_im BEFORE UPDATE OF ${cols.join(', ')} '
+        'CREATE TRIGGER tf_ledger_${t}_im BEFORE UPDATE OF ${guarded.join(', ')} '
         'ON $t\nWHEN $idle AND ($changed)\nBEGIN\n'
         "SELECT RAISE(ABORT, 'tf_ledger: a $t row is an immutable fact; "
         "write a correction, a reversal or a void');\nEND";
+    // `INSERT OR REPLACE` deletes the old row without firing a DELETE trigger
+    // (SQLite fires those for REPLACE only with recursive_triggers on), so it
+    // would rewrite a fact, or erase its void, past the two guards above. A
+    // BEFORE INSERT trigger runs before the conflict is resolved.
+    out['tf_ledger_${t}_ni'] =
+        'CREATE TRIGGER tf_ledger_${t}_ni BEFORE INSERT ON $t\n'
+        'WHEN $idle AND EXISTS (SELECT 1 FROM $t WHERE id = NEW.id)\nBEGIN\n'
+        "SELECT RAISE(ABORT, 'tf_ledger: a $t row is an immutable fact; "
+        "it cannot be replaced');\nEND";
     out['tf_ledger_${t}_nd'] =
         'CREATE TRIGGER tf_ledger_${t}_nd BEFORE UPDATE OF deleted_at ON $t\n'
         'WHEN $idle AND NEW.deleted_at IS NOT NULL\nBEGIN\n'
