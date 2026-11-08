@@ -13,7 +13,8 @@ Updated 2026-11-08. P0 to P5 are built, audited and gated on `main`. P6 data lay
 | P4 Habits, wellness, goals, rituals | Done and audited (5 bugs fixed). |
 | P5 Notes, reading list, templates | Done and audited (13 bugs fixed). Editor uses flutter_quill 11.5.1. Not run on a device: Android IME, Windows shortcuts, FTS5 trigram search on both platforms (see OWNER-CHECKLIST section P). |
 | P6 Money | Money logic and data layer (schema v8: accounts, ledger, transfers, savings, debts, budgets, receipts) done and audited (11 bugs fixed in total). Screens in progress: accounts, transaction form, transactions, transfers first; then dashboard, budgets, savings, debts, receipts. |
-| P7 Extended, P9 Ship-ready | Not started. |
+| P7 Extended | Data layer done (schema v9: custom fields, assignees, votes, relations, sprints, whiteboard data, RPG record and award pipeline, automation, activity log, student mode, dashboard widgets; see `P7-data-progress.md`). No screens, importer or step F yet. |
+| P9 Ship-ready | Not started. |
 | P8 Old app retirement | Dropped. The old app has no real data. |
 
 ### What each finished phase contains
