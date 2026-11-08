@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 
 import 'providers.dart';
+import 'rpg_providers.dart';
 
 TaskFlowDatabase _db(Ref ref) => ref.watch(databaseProvider).requireValue;
 SyncContext _sync(Ref ref) => ref.watch(syncContextProvider).requireValue;
@@ -21,6 +22,8 @@ final habitRepositoryProvider = Provider<HabitRepository>(
     _db(ref),
     _sync(ref),
     ref.watch(tombstoneServiceProvider),
+    progress: ref.watch(rpgAwarderProvider),
+    guard: ref.watch(listenerGuardProvider),
   ),
 );
 
@@ -75,6 +78,8 @@ final goalRepositoryProvider = Provider<GoalRepository>(
     _db(ref),
     _sync(ref),
     ref.watch(tombstoneServiceProvider),
+    progress: ref.watch(rpgAwarderProvider),
+    guard: ref.watch(listenerGuardProvider),
   ),
 );
 
