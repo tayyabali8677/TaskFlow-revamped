@@ -114,6 +114,12 @@ const _prefixes = <String>{
   'export', // Export your data S-90 (P7-T38)
   'onboard', // First-run setup S-92 (P7-T41)
   'modules', // Settings > Modules and setup, module enablement (P7-T41)
+  'cfield', // Custom fields S-89 and the task detail panel (P7-T06)
+  'people', // Assignees, People screen and votes in the task detail (P7-T07)
+  'gallery', // Tasks gallery mode (P7-T08)
+  'tfiles', // Tasks files mode (P7-T08)
+  'eisen', // Eisenhower matrix S-17 (P7-T12)
+  'sprint', // Sprints S-30 (P7-T13)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

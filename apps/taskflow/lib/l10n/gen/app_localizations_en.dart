@@ -16081,4 +16081,365 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modulesSetupButton => 'Run setup again';
+
+  @override
+  String get cfieldSectionTitle => 'Tasks';
+
+  @override
+  String get cfieldRowTitle => 'Custom fields';
+
+  @override
+  String get cfieldRowBody =>
+      'Extra fields tasks can carry: text, numbers, ratings, clocks, places, buttons';
+
+  @override
+  String get cfieldKeywords =>
+      'custom fields properties columns attributes world clock location button rating';
+
+  @override
+  String get cfieldTitle => 'Custom fields';
+
+  @override
+  String get cfieldBack => 'Settings';
+
+  @override
+  String get cfieldIntro =>
+      'Fields appear in every task\'s details. Deleting a field removes its values from all tasks.';
+
+  @override
+  String get cfieldEmptyTitle => 'No custom fields yet';
+
+  @override
+  String get cfieldEmptyBody =>
+      'A custom field adds your own detail to tasks, such as a client name, a rating, the time in another city or a button that does something. Create one and it shows in every task.';
+
+  @override
+  String get cfieldNew => 'New field';
+
+  @override
+  String get cfieldNewTitle => 'New field';
+
+  @override
+  String get cfieldEditTitle => 'Edit field';
+
+  @override
+  String get cfieldNameLabel => 'Name';
+
+  @override
+  String get cfieldTypeLabel => 'Type';
+
+  @override
+  String get cfieldTypeFixed =>
+      'The type cannot change after the field is created.';
+
+  @override
+  String get cfieldTypeText => 'Text';
+
+  @override
+  String get cfieldTypeNumber => 'Number';
+
+  @override
+  String get cfieldTypeUrl => 'Link';
+
+  @override
+  String get cfieldTypeCheckbox => 'Checkbox';
+
+  @override
+  String get cfieldTypeSelect => 'Choice';
+
+  @override
+  String get cfieldTypeRating => 'Rating';
+
+  @override
+  String get cfieldTypeDate => 'Date';
+
+  @override
+  String get cfieldTypeWorldClock => 'World clock';
+
+  @override
+  String get cfieldTypeLocation => 'Location';
+
+  @override
+  String get cfieldTypeButton => 'Button';
+
+  @override
+  String get cfieldTypeUnknown => 'Unknown type';
+
+  @override
+  String cfieldUsage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used on $count tasks',
+      one: 'Used on 1 task',
+      zero: 'Not used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cfieldEditField(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String cfieldMoveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String cfieldMoveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String cfieldDeleteField(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String cfieldDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get cfieldDeleteMessage =>
+      'The field disappears from every task. You can undo this right after.';
+
+  @override
+  String get cfieldDeleteValues => 'Values lost';
+
+  @override
+  String get cfieldDeleteConfirm => 'Delete field';
+
+  @override
+  String get cfieldCancel => 'Cancel';
+
+  @override
+  String get cfieldSave => 'Save';
+
+  @override
+  String get cfieldSaving => 'Saving the field';
+
+  @override
+  String get cfieldSaveFailed =>
+      'The field could not be saved. Nothing was changed.';
+
+  @override
+  String cfieldDeleted(String name) {
+    return 'Deleted \"$name\"';
+  }
+
+  @override
+  String get cfieldErrorNameRequired => 'Give the field a name.';
+
+  @override
+  String cfieldErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String cfieldErrorNameTaken(String name) {
+    return 'A field called \"$name\" already exists.';
+  }
+
+  @override
+  String get cfieldOptionsLabel => 'Choices';
+
+  @override
+  String get cfieldOptionHint => 'Add a choice';
+
+  @override
+  String get cfieldOptionAdd => 'Add choice';
+
+  @override
+  String cfieldRemoveOption(String option) {
+    return 'Remove $option';
+  }
+
+  @override
+  String get cfieldErrorOptionTaken => 'That choice is already in the list.';
+
+  @override
+  String get cfieldErrorOptionsRequired => 'Add at least one choice.';
+
+  @override
+  String get cfieldButtonLabel => 'Button text';
+
+  @override
+  String get cfieldButtonAction => 'When pressed';
+
+  @override
+  String get cfieldErrorButtonLabel => 'Give the button some text.';
+
+  @override
+  String get cfieldActionComplete => 'Complete the task';
+
+  @override
+  String get cfieldActionNotify => 'Show a reminder message';
+
+  @override
+  String get cfieldActionLog => 'Count the press';
+
+  @override
+  String get cfieldActionDuplicate => 'Duplicate the task';
+
+  @override
+  String get cfieldShowOnCards => 'Show on gallery cards';
+
+  @override
+  String get cfieldPanelTitle => 'Custom fields';
+
+  @override
+  String get cfieldPanelEmpty => 'This task has no custom fields yet.';
+
+  @override
+  String get cfieldPanelManage => 'Manage custom fields';
+
+  @override
+  String get cfieldValueFailed =>
+      'That value could not be saved. It was put back.';
+
+  @override
+  String cfieldValueUnreadable(String type) {
+    return 'The saved value does not fit a $type field, so it is shown empty.';
+  }
+
+  @override
+  String get cfieldOptionsNone => 'No choices';
+
+  @override
+  String get cfieldSelectHint => 'Pick one';
+
+  @override
+  String get cfieldErrorNumber => 'Enter a number.';
+
+  @override
+  String get cfieldErrorUrl => 'Enter a web address such as example.com.';
+
+  @override
+  String get cfieldErrorDate => 'Enter a real date.';
+
+  @override
+  String get cfieldErrorOption => 'Pick one of the choices.';
+
+  @override
+  String get cfieldErrorRange => 'Use a rating from 1 to 5.';
+
+  @override
+  String get cfieldErrorShape => 'That value is not valid for this field.';
+
+  @override
+  String cfieldRatingStar(int stars, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars stars',
+      one: '$stars star',
+    );
+    return '$_temp0 for $name';
+  }
+
+  @override
+  String get cfieldLocationHint => 'Address or place name';
+
+  @override
+  String get cfieldLatitude => 'Latitude';
+
+  @override
+  String get cfieldLongitude => 'Longitude';
+
+  @override
+  String get cfieldErrorLocation =>
+      'Enter an address, and both coordinates or neither.';
+
+  @override
+  String get cfieldOpenInMaps => 'Open in maps';
+
+  @override
+  String get cfieldOpenInMapsNone => 'Enter a location first.';
+
+  @override
+  String get cfieldMapFailed => 'No app could open that place.';
+
+  @override
+  String cfieldButtonClicks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pressed $count times',
+      one: 'Pressed once',
+      zero: 'Not pressed yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cfieldButtonBroken(String name) {
+    return 'The button \"$name\" is not set up. Edit the field to fix it.';
+  }
+
+  @override
+  String get cfieldButtonDoneComplete => 'Task completed.';
+
+  @override
+  String get cfieldButtonDoneDuplicate => 'Task duplicated.';
+
+  @override
+  String cfieldButtonDoneNotify(String label) {
+    return '$label pressed. Do not forget this one.';
+  }
+
+  @override
+  String get cfieldButtonDoneLog => 'Press counted.';
+
+  @override
+  String get cfieldClockPick => 'Pick a city';
+
+  @override
+  String get cfieldClockClear => 'Remove the clock';
+
+  @override
+  String cfieldClockUnknown(String zone) {
+    return 'The time zone $zone is not known on this device.';
+  }
+
+  @override
+  String cfieldClockNow(String city, String time, String day, String delta) {
+    return '$city: $time, $day. $delta';
+  }
+
+  @override
+  String get cfieldClockSame => 'Same time as here';
+
+  @override
+  String cfieldClockAhead(String amount) {
+    return '$amount ahead of here';
+  }
+
+  @override
+  String cfieldClockBehind(String amount) {
+    return '$amount behind here';
+  }
+
+  @override
+  String cfieldClockHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '$hours hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cfieldClockMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String cfieldClockHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
 }

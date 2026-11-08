@@ -9,6 +9,7 @@ import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
+import '../features/custom_fields/custom_fields_screen.dart';
 import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
@@ -74,6 +75,9 @@ const String dataBackupPath = 'data-backup';
 
 /// Relative path (under `/settings`) of the Export screen (S-90, P7-T38).
 const String exportPath = 'export';
+
+/// Relative path (under `/settings`) of Custom fields (S-89, P7-T06).
+const String customFieldsPath = 'custom-fields';
 
 /// Relative path (under `/settings`) of Modules and setup (S-92, P7-T41).
 const String modulesPath = 'modules';
@@ -149,6 +153,10 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: exportPath,
             builder: (context, state) => const ExportScreen(),
+          ),
+          GoRoute(
+            path: customFieldsPath,
+            builder: (context, state) => const CustomFieldsScreen(),
           ),
           GoRoute(
             path: modulesPath,

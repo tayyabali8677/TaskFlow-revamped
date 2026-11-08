@@ -25186,6 +25186,570 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run setup again'**
   String get modulesSetupButton;
+
+  /// No description provided for @cfieldSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get cfieldSectionTitle;
+
+  /// No description provided for @cfieldRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom fields'**
+  String get cfieldRowTitle;
+
+  /// No description provided for @cfieldRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra fields tasks can carry: text, numbers, ratings, clocks, places, buttons'**
+  String get cfieldRowBody;
+
+  /// No description provided for @cfieldKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'custom fields properties columns attributes world clock location button rating'**
+  String get cfieldKeywords;
+
+  /// No description provided for @cfieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom fields'**
+  String get cfieldTitle;
+
+  /// No description provided for @cfieldBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get cfieldBack;
+
+  /// No description provided for @cfieldIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields appear in every task\'s details. Deleting a field removes its values from all tasks.'**
+  String get cfieldIntro;
+
+  /// No description provided for @cfieldEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom fields yet'**
+  String get cfieldEmptyTitle;
+
+  /// No description provided for @cfieldEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A custom field adds your own detail to tasks, such as a client name, a rating, the time in another city or a button that does something. Create one and it shows in every task.'**
+  String get cfieldEmptyBody;
+
+  /// No description provided for @cfieldNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New field'**
+  String get cfieldNew;
+
+  /// No description provided for @cfieldNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New field'**
+  String get cfieldNewTitle;
+
+  /// No description provided for @cfieldEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit field'**
+  String get cfieldEditTitle;
+
+  /// No description provided for @cfieldNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cfieldNameLabel;
+
+  /// No description provided for @cfieldTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get cfieldTypeLabel;
+
+  /// No description provided for @cfieldTypeFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'The type cannot change after the field is created.'**
+  String get cfieldTypeFixed;
+
+  /// No description provided for @cfieldTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get cfieldTypeText;
+
+  /// No description provided for @cfieldTypeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get cfieldTypeNumber;
+
+  /// No description provided for @cfieldTypeUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get cfieldTypeUrl;
+
+  /// No description provided for @cfieldTypeCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkbox'**
+  String get cfieldTypeCheckbox;
+
+  /// No description provided for @cfieldTypeSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get cfieldTypeSelect;
+
+  /// No description provided for @cfieldTypeRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get cfieldTypeRating;
+
+  /// No description provided for @cfieldTypeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get cfieldTypeDate;
+
+  /// No description provided for @cfieldTypeWorldClock.
+  ///
+  /// In en, this message translates to:
+  /// **'World clock'**
+  String get cfieldTypeWorldClock;
+
+  /// No description provided for @cfieldTypeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get cfieldTypeLocation;
+
+  /// No description provided for @cfieldTypeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Button'**
+  String get cfieldTypeButton;
+
+  /// No description provided for @cfieldTypeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown type'**
+  String get cfieldTypeUnknown;
+
+  /// No description provided for @cfieldUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not used} one{Used on 1 task} other{Used on {count} tasks}}'**
+  String cfieldUsage(int count);
+
+  /// No description provided for @cfieldEditField.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String cfieldEditField(String name);
+
+  /// No description provided for @cfieldMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String cfieldMoveUp(String name);
+
+  /// No description provided for @cfieldMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String cfieldMoveDown(String name);
+
+  /// No description provided for @cfieldDeleteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String cfieldDeleteField(String name);
+
+  /// No description provided for @cfieldDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String cfieldDeleteTitle(String name);
+
+  /// No description provided for @cfieldDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The field disappears from every task. You can undo this right after.'**
+  String get cfieldDeleteMessage;
+
+  /// No description provided for @cfieldDeleteValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Values lost'**
+  String get cfieldDeleteValues;
+
+  /// No description provided for @cfieldDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete field'**
+  String get cfieldDeleteConfirm;
+
+  /// No description provided for @cfieldCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cfieldCancel;
+
+  /// No description provided for @cfieldSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get cfieldSave;
+
+  /// No description provided for @cfieldSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the field'**
+  String get cfieldSaving;
+
+  /// No description provided for @cfieldSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The field could not be saved. Nothing was changed.'**
+  String get cfieldSaveFailed;
+
+  /// No description provided for @cfieldDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\"'**
+  String cfieldDeleted(String name);
+
+  /// No description provided for @cfieldErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the field a name.'**
+  String get cfieldErrorNameRequired;
+
+  /// No description provided for @cfieldErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String cfieldErrorNameTooLong(int max);
+
+  /// No description provided for @cfieldErrorNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A field called \"{name}\" already exists.'**
+  String cfieldErrorNameTaken(String name);
+
+  /// No description provided for @cfieldOptionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get cfieldOptionsLabel;
+
+  /// No description provided for @cfieldOptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a choice'**
+  String get cfieldOptionHint;
+
+  /// No description provided for @cfieldOptionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add choice'**
+  String get cfieldOptionAdd;
+
+  /// No description provided for @cfieldRemoveOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {option}'**
+  String cfieldRemoveOption(String option);
+
+  /// No description provided for @cfieldErrorOptionTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That choice is already in the list.'**
+  String get cfieldErrorOptionTaken;
+
+  /// No description provided for @cfieldErrorOptionsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one choice.'**
+  String get cfieldErrorOptionsRequired;
+
+  /// No description provided for @cfieldButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Button text'**
+  String get cfieldButtonLabel;
+
+  /// No description provided for @cfieldButtonAction.
+  ///
+  /// In en, this message translates to:
+  /// **'When pressed'**
+  String get cfieldButtonAction;
+
+  /// No description provided for @cfieldErrorButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the button some text.'**
+  String get cfieldErrorButtonLabel;
+
+  /// No description provided for @cfieldActionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the task'**
+  String get cfieldActionComplete;
+
+  /// No description provided for @cfieldActionNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a reminder message'**
+  String get cfieldActionNotify;
+
+  /// No description provided for @cfieldActionLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the press'**
+  String get cfieldActionLog;
+
+  /// No description provided for @cfieldActionDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate the task'**
+  String get cfieldActionDuplicate;
+
+  /// No description provided for @cfieldShowOnCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on gallery cards'**
+  String get cfieldShowOnCards;
+
+  /// No description provided for @cfieldPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom fields'**
+  String get cfieldPanelTitle;
+
+  /// No description provided for @cfieldPanelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This task has no custom fields yet.'**
+  String get cfieldPanelEmpty;
+
+  /// No description provided for @cfieldPanelManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage custom fields'**
+  String get cfieldPanelManage;
+
+  /// No description provided for @cfieldValueFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That value could not be saved. It was put back.'**
+  String get cfieldValueFailed;
+
+  /// No description provided for @cfieldValueUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved value does not fit a {type} field, so it is shown empty.'**
+  String cfieldValueUnreadable(String type);
+
+  /// No description provided for @cfieldOptionsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No choices'**
+  String get cfieldOptionsNone;
+
+  /// No description provided for @cfieldSelectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get cfieldSelectHint;
+
+  /// No description provided for @cfieldErrorNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number.'**
+  String get cfieldErrorNumber;
+
+  /// No description provided for @cfieldErrorUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address such as example.com.'**
+  String get cfieldErrorUrl;
+
+  /// No description provided for @cfieldErrorDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a real date.'**
+  String get cfieldErrorDate;
+
+  /// No description provided for @cfieldErrorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one of the choices.'**
+  String get cfieldErrorOption;
+
+  /// No description provided for @cfieldErrorRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a rating from 1 to 5.'**
+  String get cfieldErrorRange;
+
+  /// No description provided for @cfieldErrorShape.
+  ///
+  /// In en, this message translates to:
+  /// **'That value is not valid for this field.'**
+  String get cfieldErrorShape;
+
+  /// No description provided for @cfieldRatingStar.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars, plural, one{{stars} star} other{{stars} stars}} for {name}'**
+  String cfieldRatingStar(int stars, String name);
+
+  /// No description provided for @cfieldLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Address or place name'**
+  String get cfieldLocationHint;
+
+  /// No description provided for @cfieldLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get cfieldLatitude;
+
+  /// No description provided for @cfieldLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get cfieldLongitude;
+
+  /// No description provided for @cfieldErrorLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address, and both coordinates or neither.'**
+  String get cfieldErrorLocation;
+
+  /// No description provided for @cfieldOpenInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps'**
+  String get cfieldOpenInMaps;
+
+  /// No description provided for @cfieldOpenInMapsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a location first.'**
+  String get cfieldOpenInMapsNone;
+
+  /// No description provided for @cfieldMapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No app could open that place.'**
+  String get cfieldMapFailed;
+
+  /// No description provided for @cfieldButtonClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not pressed yet} one{Pressed once} other{Pressed {count} times}}'**
+  String cfieldButtonClicks(int count);
+
+  /// No description provided for @cfieldButtonBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'The button \"{name}\" is not set up. Edit the field to fix it.'**
+  String cfieldButtonBroken(String name);
+
+  /// No description provided for @cfieldButtonDoneComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed.'**
+  String get cfieldButtonDoneComplete;
+
+  /// No description provided for @cfieldButtonDoneDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Task duplicated.'**
+  String get cfieldButtonDoneDuplicate;
+
+  /// No description provided for @cfieldButtonDoneNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} pressed. Do not forget this one.'**
+  String cfieldButtonDoneNotify(String label);
+
+  /// No description provided for @cfieldButtonDoneLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Press counted.'**
+  String get cfieldButtonDoneLog;
+
+  /// No description provided for @cfieldClockPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a city'**
+  String get cfieldClockPick;
+
+  /// No description provided for @cfieldClockClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the clock'**
+  String get cfieldClockClear;
+
+  /// No description provided for @cfieldClockUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The time zone {zone} is not known on this device.'**
+  String cfieldClockUnknown(String zone);
+
+  /// No description provided for @cfieldClockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{city}: {time}, {day}. {delta}'**
+  String cfieldClockNow(String city, String time, String day, String delta);
+
+  /// No description provided for @cfieldClockSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same time as here'**
+  String get cfieldClockSame;
+
+  /// No description provided for @cfieldClockAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ahead of here'**
+  String cfieldClockAhead(String amount);
+
+  /// No description provided for @cfieldClockBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} behind here'**
+  String cfieldClockBehind(String amount);
+
+  /// No description provided for @cfieldClockHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{{hours} hour} other{{hours} hours}}'**
+  String cfieldClockHours(int hours);
+
+  /// No description provided for @cfieldClockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String cfieldClockMinutes(int minutes);
+
+  /// No description provided for @cfieldClockHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String cfieldClockHoursMinutes(int hours, int minutes);
 }
 
 class _AppLocalizationsDelegate
