@@ -4625,6 +4625,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paletteSettingBackupHint => 'Back up, restore and import';
 
   @override
+  String get paletteKindNote => 'Notes';
+
+  @override
+  String get paletteCmdGoNotes => 'Go to Notes';
+
+  @override
+  String get paletteCmdGoReading => 'Open the reading list';
+
+  @override
+  String get paletteCmdGoTemplates => 'Open templates';
+
+  @override
   String get syncSectionTitle => 'Sync';
 
   @override
@@ -9972,4 +9984,1311 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fgsEnd => 'End session';
+
+  @override
+  String get notesTitle => 'Notes';
+
+  @override
+  String get notesNew => 'New note';
+
+  @override
+  String get notesReadingLink => 'Reading list';
+
+  @override
+  String notesCountTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesRetry => 'Try again';
+
+  @override
+  String get notesUntitled => 'Untitled note';
+
+  @override
+  String get notesNoExcerpt => 'No text yet';
+
+  @override
+  String get notesSearchHint => 'Search notes';
+
+  @override
+  String get notesSearchLabel => 'Search notes by title and text';
+
+  @override
+  String get notesSearchClear => 'Clear search';
+
+  @override
+  String get notesTagFilterLabel => 'Filter by tag';
+
+  @override
+  String get notesTagAll => 'All tags';
+
+  @override
+  String get notesSortLabel => 'Sort notes';
+
+  @override
+  String get notesSortUpdated => 'Last edited';
+
+  @override
+  String get notesSortCreated => 'Date created';
+
+  @override
+  String get notesSortTitle => 'Title';
+
+  @override
+  String get notesLayoutGrid => 'Show as cards';
+
+  @override
+  String get notesLayoutList => 'Show as a list';
+
+  @override
+  String get notesPlaceAll => 'All notes';
+
+  @override
+  String get notesPlacePinned => 'Pinned';
+
+  @override
+  String get notesPlaceUnfiled => 'No folder';
+
+  @override
+  String get notesFoldersTitle => 'Folders';
+
+  @override
+  String get notesFoldersResize => 'Resize the folders panel';
+
+  @override
+  String get notesFoldersEmpty =>
+      'No folders yet. Notes live at the top level until you make one.';
+
+  @override
+  String get notesFoldersLoadError => 'The folders could not be loaded.';
+
+  @override
+  String get notesFolderNew => 'New folder';
+
+  @override
+  String get notesFolderNewSub => 'New subfolder';
+
+  @override
+  String get notesFolderRename => 'Rename or recolour';
+
+  @override
+  String get notesFolderMove => 'Move folder';
+
+  @override
+  String get notesFolderMoveUp => 'Move up';
+
+  @override
+  String get notesFolderMoveDown => 'Move down';
+
+  @override
+  String get notesFolderDelete => 'Delete folder';
+
+  @override
+  String get notesFolderTopLevel => 'Top level';
+
+  @override
+  String get notesFolderCollapseAll => 'Collapse all folders';
+
+  @override
+  String get notesFolderExpandAll => 'Expand all folders';
+
+  @override
+  String notesFolderExpand(String name) {
+    return 'Expand $name';
+  }
+
+  @override
+  String notesFolderCollapse(String name) {
+    return 'Collapse $name';
+  }
+
+  @override
+  String notesFolderMenuLabel(String name) {
+    return 'Actions for folder $name';
+  }
+
+  @override
+  String notesFolderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesFolderCycle =>
+      'A folder cannot go inside itself or one of its own subfolders.';
+
+  @override
+  String get notesFolderFormTitleNew => 'New folder';
+
+  @override
+  String get notesFolderFormTitleEdit => 'Edit folder';
+
+  @override
+  String notesFolderFormInside(String name) {
+    return 'Inside $name';
+  }
+
+  @override
+  String get notesFolderNameField => 'Folder name';
+
+  @override
+  String get notesFolderNameRequired => 'Give the folder a name.';
+
+  @override
+  String notesFolderNameTooLong(int max) {
+    return 'Keep the name to $max characters or fewer.';
+  }
+
+  @override
+  String get notesFolderColourField => 'Colour';
+
+  @override
+  String get notesFolderCreate => 'Create folder';
+
+  @override
+  String get notesFormCancel => 'Cancel';
+
+  @override
+  String get notesFormSave => 'Save';
+
+  @override
+  String notesFolderDeleteTitle(String name) {
+    return 'Delete the folder $name?';
+  }
+
+  @override
+  String get notesFolderDeleteBody =>
+      'Only the folder is deleted. Its notes move to the top level and its subfolders move up one level. No note is deleted.';
+
+  @override
+  String get notesFolderDeleteNotesMoved => 'Notes moved to the top level';
+
+  @override
+  String get notesFolderDeleteFoldersMoved => 'Subfolders moved up one level';
+
+  @override
+  String get notesFolderDeleteConfirm => 'Delete folder';
+
+  @override
+  String get notesFolderDeleteKeep => 'Keep folder';
+
+  @override
+  String notesFolderDeletedToast(String name) {
+    return 'Folder $name deleted. Its notes are at the top level.';
+  }
+
+  @override
+  String get notesPickerSearch => 'Search folders';
+
+  @override
+  String get notesPickerSearchLabel => 'Search folders by name';
+
+  @override
+  String get notesPickerNoResults => 'No folder has that name.';
+
+  @override
+  String get notesPickerEmpty => 'There are no folders yet.';
+
+  @override
+  String get notesPickerDone => 'Done';
+
+  @override
+  String notesRowEdited(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Edited $dateString';
+  }
+
+  @override
+  String notesRowWords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notesRowLinkedTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count linked tasks',
+      one: '1 linked task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notesRowMoreTags(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get notesPinnedMark => 'Pinned';
+
+  @override
+  String notesMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get notesActionOpen => 'Open';
+
+  @override
+  String get notesActionPin => 'Pin';
+
+  @override
+  String get notesActionUnpin => 'Unpin';
+
+  @override
+  String get notesActionDuplicate => 'Duplicate';
+
+  @override
+  String get notesActionMove => 'Move to folder';
+
+  @override
+  String get notesActionDelete => 'Delete';
+
+  @override
+  String notesDuplicateTitle(String title) {
+    return '$title (copy)';
+  }
+
+  @override
+  String notesMovedToast(String folder) {
+    return 'Moved to $folder.';
+  }
+
+  @override
+  String notesDeleteTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get notesDeleteBody =>
+      'The note leaves your notes together with its saved versions, tags and task links. You can undo this right afterwards.';
+
+  @override
+  String get notesDeleteVersions => 'Saved versions';
+
+  @override
+  String get notesDeleteConfirm => 'Delete note';
+
+  @override
+  String get notesDeleteKeep => 'Keep note';
+
+  @override
+  String get notesDeletedToast => 'Note deleted.';
+
+  @override
+  String get notesEmptyTitle => 'No notes yet';
+
+  @override
+  String get notesEmptyBody =>
+      'Notes hold longer writing: meeting notes, plans, things worth remembering. Each note keeps its own saved history.';
+
+  @override
+  String get notesEmptyAction => 'Write your first note';
+
+  @override
+  String get notesEmptyPlaceTitle => 'Nothing here yet';
+
+  @override
+  String get notesEmptyPlaceBody =>
+      'You have notes, but none in this place. Move a note here from its menu, or start a new one.';
+
+  @override
+  String get notesEmptyPlaceAction => 'New note here';
+
+  @override
+  String get notesEmptyPinnedTitle => 'No pinned notes';
+
+  @override
+  String get notesEmptyPinnedBody =>
+      'Pin a note from its menu to keep it at the top of the list.';
+
+  @override
+  String get notesNoResultsTitle => 'No notes match';
+
+  @override
+  String notesNoResultsQuery(String query) {
+    return 'Nothing matches $query here.';
+  }
+
+  @override
+  String get notesNoResultsTag => 'No note here has that tag.';
+
+  @override
+  String notesNoResultsTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes are hidden by the filters',
+      one: '1 note is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesClearFilters => 'Clear search and tag';
+
+  @override
+  String get notesLoadErrorTitle => 'Notes could not be loaded';
+
+  @override
+  String get notesLoadError =>
+      'Something went wrong while reading your notes. Nothing was lost.';
+
+  @override
+  String get notesPaneEmpty => 'Select a note to read it here.';
+
+  @override
+  String get notesPaneGone => 'This note no longer exists.';
+
+  @override
+  String get neditTitleLabel => 'Note title';
+
+  @override
+  String get neditTitleHint => 'Title';
+
+  @override
+  String get neditBodyLabel => 'Note text';
+
+  @override
+  String get neditBodyHint => 'Start writing';
+
+  @override
+  String get neditLoadErrorTitle => 'This note could not be opened';
+
+  @override
+  String get neditLoadError =>
+      'Something went wrong while reading the note. Nothing was changed.';
+
+  @override
+  String get neditChipSaving => 'Saving';
+
+  @override
+  String get neditChipDirty => 'Unsaved changes';
+
+  @override
+  String get neditChipSaved => 'Saved';
+
+  @override
+  String neditChipSavedAt(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Saved $timeString';
+  }
+
+  @override
+  String get neditChipFailed => 'Not saved. Try again';
+
+  @override
+  String get neditSaveFailed =>
+      'Your latest changes could not be saved. Your text is still here and nothing was lost.';
+
+  @override
+  String get neditSaveRejected =>
+      'This note can no longer be saved. Your text is still here; copy it before you leave.';
+
+  @override
+  String get neditRetry => 'Try again';
+
+  @override
+  String get neditDeletedElsewhere =>
+      'This note was deleted on another device. Your text is still here.';
+
+  @override
+  String get neditConflict =>
+      'Another device changed this note at the same time. Its text was kept aside and can be restored.';
+
+  @override
+  String get neditConflictOpen => 'See saved versions';
+
+  @override
+  String get neditLeaveTitle => 'This note is not saved';
+
+  @override
+  String get neditLeaveMessage =>
+      'The latest changes could not be saved. Leave now and they are lost, or try saving again.';
+
+  @override
+  String get neditLeaveDiscard => 'Leave without saving';
+
+  @override
+  String get neditToolbar => 'Formatting';
+
+  @override
+  String get neditBold => 'Bold';
+
+  @override
+  String get neditItalic => 'Italic';
+
+  @override
+  String get neditHeading1 => 'Large heading';
+
+  @override
+  String get neditHeading2 => 'Small heading';
+
+  @override
+  String get neditBullets => 'Bulleted list';
+
+  @override
+  String get neditNumbers => 'Numbered list';
+
+  @override
+  String get neditChecklist => 'Checklist';
+
+  @override
+  String get neditQuote => 'Quote';
+
+  @override
+  String get neditCode => 'Code block';
+
+  @override
+  String get neditDivider => 'Divider';
+
+  @override
+  String get neditLink => 'Link';
+
+  @override
+  String get neditInsertNote => 'Link a note';
+
+  @override
+  String get neditInsertTask => 'Link a task';
+
+  @override
+  String get neditUndo => 'Undo typing';
+
+  @override
+  String get neditRedo => 'Redo typing';
+
+  @override
+  String get neditLinkTitle => 'Add a link';
+
+  @override
+  String get neditLinkField => 'Web address';
+
+  @override
+  String get neditLinkApply => 'Apply link';
+
+  @override
+  String get neditLinkRemove => 'Remove link';
+
+  @override
+  String get neditPickerTitleNote => 'Link a note';
+
+  @override
+  String get neditPickerTitleTask => 'Link a task';
+
+  @override
+  String get neditPickerSearch => 'Search by title';
+
+  @override
+  String get neditPickerNone => 'Nothing found.';
+
+  @override
+  String get neditPickerTypeTask => 'Type to find a task.';
+
+  @override
+  String get neditPickerError =>
+      'The list could not be loaded. Try again in a moment.';
+
+  @override
+  String neditCardNote(String title) {
+    return 'Note: $title';
+  }
+
+  @override
+  String neditCardTask(String title) {
+    return 'Task: $title';
+  }
+
+  @override
+  String get neditCardMissingNote => 'A note that no longer exists';
+
+  @override
+  String get neditCardMissingTask => 'A task that no longer exists';
+
+  @override
+  String get neditAddTag => 'Add tag';
+
+  @override
+  String neditRemoveTag(String name) {
+    return 'Remove tag $name';
+  }
+
+  @override
+  String get neditMenu => 'Note actions';
+
+  @override
+  String get neditSaveVersion => 'Save a version now';
+
+  @override
+  String get neditVersionSaved => 'Version saved.';
+
+  @override
+  String get neditHistory => 'Version history';
+
+  @override
+  String get neditRelatedTitle => 'Related';
+
+  @override
+  String get neditRelatedResize => 'Resize the related panel';
+
+  @override
+  String get neditRelatedErrorTitle => 'Related items could not be loaded';
+
+  @override
+  String get neditRelatedError =>
+      'Something went wrong while reading what this note is linked to.';
+
+  @override
+  String get neditRelatedEmpty =>
+      'Nothing is linked to this note yet. Link a note or a task from the toolbar.';
+
+  @override
+  String get neditBacklinks => 'Mentioned in';
+
+  @override
+  String get neditOutgoing => 'Links to';
+
+  @override
+  String get neditLinkedTasks => 'Linked tasks';
+
+  @override
+  String get neditBack => 'Back to notes';
+
+  @override
+  String get nverTitle => 'Version history';
+
+  @override
+  String get nverResize => 'Resize the version history panel';
+
+  @override
+  String get nverErrorTitle => 'Versions could not be loaded';
+
+  @override
+  String get nverError =>
+      'Something went wrong while reading the saved versions. Nothing was changed.';
+
+  @override
+  String get nverEmptyTitle => 'No saved versions yet';
+
+  @override
+  String get nverEmptyBody =>
+      'A version is saved while you write, when you ask for one, and before a restore.';
+
+  @override
+  String nverWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString';
+  }
+
+  @override
+  String get nverReasonAutosave => 'Saved while writing';
+
+  @override
+  String get nverReasonManual => 'Saved by you';
+
+  @override
+  String get nverReasonPreRestore => 'Kept before a restore';
+
+  @override
+  String get nverReasonConflict => 'From another device';
+
+  @override
+  String get nverReasonPending => 'From another device, not kept yet';
+
+  @override
+  String get nverRestoreTitle => 'Restore this version?';
+
+  @override
+  String get nverRestoreBody =>
+      'The note goes back to this text. What it says now is saved as a version first, so you can return to it.';
+
+  @override
+  String get nverRestoreConfirm => 'Restore version';
+
+  @override
+  String get nverRestoreKeep => 'Cancel';
+
+  @override
+  String get nverRestoredToast =>
+      'Version restored. The previous text is in the history.';
+
+  @override
+  String get nverKeepAsVersion => 'Keep as a version';
+
+  @override
+  String get nverRestore => 'Restore';
+
+  @override
+  String get nverDelete => 'Delete version';
+
+  @override
+  String get nverDeletedToast => 'Version deleted.';
+
+  @override
+  String get nverBack => 'Back to the list';
+
+  @override
+  String get nverCompareWith => 'Compare with';
+
+  @override
+  String get nverVsCurrent => 'The current note';
+
+  @override
+  String get nverChanges => 'Changes';
+
+  @override
+  String get nverNoBase => 'There is nothing to compare with.';
+
+  @override
+  String get nverSame => 'No difference.';
+
+  @override
+  String get nverText => 'Text of this version';
+
+  @override
+  String get nverAdded => 'Added';
+
+  @override
+  String get nverRemoved => 'Removed';
+
+  @override
+  String get readingTitle => 'Reading list';
+
+  @override
+  String get readingNew => 'Add an item';
+
+  @override
+  String get readingQueueUnavailable => 'The totals could not be read.';
+
+  @override
+  String readingQueueOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items to read',
+      one: '1 item to read',
+      zero: 'Nothing left to read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readingQueueTime(String time) {
+    return 'about $time';
+  }
+
+  @override
+  String readingQueueUnestimated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count have no estimate',
+      one: '1 has no estimate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readingMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String readingHours(int count) {
+    return '$count h';
+  }
+
+  @override
+  String readingHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get readingStatusToRead => 'To read';
+
+  @override
+  String get readingStatusReading => 'Reading';
+
+  @override
+  String get readingStatusRead => 'Read';
+
+  @override
+  String get readingStatusAbandoned => 'Dropped';
+
+  @override
+  String get readingFilterAll => 'All items';
+
+  @override
+  String readingFilterStatus(String status, int count) {
+    return '$status $count';
+  }
+
+  @override
+  String get readingFilterPriority => 'Filter by priority';
+
+  @override
+  String get readingPriorityAny => 'Any priority';
+
+  @override
+  String get readingFilterTag => 'Filter by tag';
+
+  @override
+  String get readingSortLabel => 'Sort items';
+
+  @override
+  String get readingSortAdded => 'Date added';
+
+  @override
+  String get readingSortTitle => 'Title';
+
+  @override
+  String get readingSortPriority => 'Priority';
+
+  @override
+  String get readingSortEstimate => 'Time to read';
+
+  @override
+  String readingRated(int stars) {
+    return 'Rated $stars of 5';
+  }
+
+  @override
+  String readingOpenLink(String title) {
+    return 'Open the link for $title';
+  }
+
+  @override
+  String readingMenuLabel(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get readingSwipeRead => 'Mark as read';
+
+  @override
+  String get readingSwipeDrop => 'Drop';
+
+  @override
+  String get readingActionEdit => 'Edit';
+
+  @override
+  String get readingActionRead => 'Mark as read';
+
+  @override
+  String readingActionMoveTo(String status) {
+    return 'Move to $status';
+  }
+
+  @override
+  String get readingActionConvert => 'Make a task';
+
+  @override
+  String get readingActionOpenTask => 'Open the task';
+
+  @override
+  String get readingActionDelete => 'Delete';
+
+  @override
+  String readingMovedToast(String status) {
+    return 'Moved to $status.';
+  }
+
+  @override
+  String readingConvertedToast(String title) {
+    return 'Task created from $title.';
+  }
+
+  @override
+  String get readingConvertedAlready => 'This item already has a task.';
+
+  @override
+  String get readingOpenTask => 'Open task';
+
+  @override
+  String get readingDeletedToast => 'Item deleted.';
+
+  @override
+  String get readingLinkFailed => 'The link could not be opened.';
+
+  @override
+  String readingRateTitle(String title) {
+    return 'Finished $title';
+  }
+
+  @override
+  String get readingRateBody => 'Add a rating if you like. You can skip it.';
+
+  @override
+  String get readingRateLabel => 'Rating';
+
+  @override
+  String get readingRateNone => 'No rating';
+
+  @override
+  String readingRateStars(int stars) {
+    return '$stars';
+  }
+
+  @override
+  String get readingRateSave => 'Mark as read';
+
+  @override
+  String get readingFormTitleNew => 'Add an item';
+
+  @override
+  String get readingFormTitleEdit => 'Edit item';
+
+  @override
+  String get readingFormTitle => 'Title';
+
+  @override
+  String get readingFormTitleRequired => 'Give the item a title.';
+
+  @override
+  String readingFormTitleTooLong(int max) {
+    return 'Keep the title to $max characters or fewer.';
+  }
+
+  @override
+  String get readingFormUrl => 'Link';
+
+  @override
+  String get readingFormOptional => 'Optional';
+
+  @override
+  String get readingFormEstimate => 'Minutes to read';
+
+  @override
+  String get readingFormEstimateInvalid =>
+      'Enter a whole number of minutes, or leave it empty.';
+
+  @override
+  String get readingFormPriority => 'Priority';
+
+  @override
+  String get readingFormPriorityNone => 'No priority';
+
+  @override
+  String get readingFormNotes => 'Notes';
+
+  @override
+  String get readingFormAdd => 'Add item';
+
+  @override
+  String get readingUrlMissingScheme =>
+      'This link has no https:// in front. It is saved as typed.';
+
+  @override
+  String get readingUrlUnsupported =>
+      'This kind of link cannot be opened from here. It is saved as typed.';
+
+  @override
+  String get readingUrlInvalid =>
+      'This does not look like a web address. It is saved as typed.';
+
+  @override
+  String get readingUrlFix => 'Add https://';
+
+  @override
+  String get readingEmptyTitle => 'Nothing to read yet';
+
+  @override
+  String get readingEmptyBody =>
+      'Keep articles, links and books here, then pick what to read next.';
+
+  @override
+  String get readingEmptyAction => 'Add your first item';
+
+  @override
+  String get readingNoResultsTitle => 'No items match';
+
+  @override
+  String get readingNoResultsBody => 'No item fits the filters you chose.';
+
+  @override
+  String readingNoResultsTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are hidden by the filters',
+      one: '1 item is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingClearFilters => 'Clear filters';
+
+  @override
+  String get readingLoadErrorTitle => 'The reading list could not be loaded';
+
+  @override
+  String get readingLoadError =>
+      'Something went wrong while reading your list. Nothing was lost.';
+
+  @override
+  String get templatesTitle => 'Templates';
+
+  @override
+  String get templatesNewTask => 'New task template';
+
+  @override
+  String get templatesNewProject => 'New project template';
+
+  @override
+  String get templatesKindLabel => 'Kind of template';
+
+  @override
+  String get templatesKindTask => 'Task templates';
+
+  @override
+  String get templatesKindProject => 'Project templates';
+
+  @override
+  String get templatesBuiltIn => 'Built in';
+
+  @override
+  String get templatesCustom => 'Your templates';
+
+  @override
+  String get templatesBuiltInErrorTitle =>
+      'The built-in templates could not be set up';
+
+  @override
+  String get templatesBuiltInError =>
+      'Something went wrong while preparing them. Your own templates are not affected.';
+
+  @override
+  String get templatesLoadErrorTitle => 'Templates could not be loaded';
+
+  @override
+  String get templatesLoadError =>
+      'Something went wrong while reading your templates. Nothing was lost.';
+
+  @override
+  String get templatesCustomEmptyTask =>
+      'You have not made a task template yet. Copy a built-in one, or start a new one.';
+
+  @override
+  String get templatesCustomEmptyProject =>
+      'You have not made a project template yet. Copy a built-in one, or start a new one.';
+
+  @override
+  String templatesCountTask(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesCountProject(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count milestones and tasks',
+      one: '1 milestone or task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get templatesUse => 'Use template';
+
+  @override
+  String get templatesDuplicate => 'Make a copy';
+
+  @override
+  String get templatesEdit => 'Edit';
+
+  @override
+  String get templatesDelete => 'Delete';
+
+  @override
+  String get templatesShowItems => 'Show what it creates';
+
+  @override
+  String get templatesHideItems => 'Hide the list';
+
+  @override
+  String get templatesItemsError => 'The items could not be read.';
+
+  @override
+  String get templatesMilestoneMark => 'Milestone';
+
+  @override
+  String templatesDayOffset(int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: '$day days after',
+      one: '1 day after',
+      zero: 'On the start date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get templatesOptional => 'Optional';
+
+  @override
+  String templatesCopyName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String templatesDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get templatesDeleteBody =>
+      'The template is removed. Tasks and projects already made from it stay as they are. You can undo this right afterwards.';
+
+  @override
+  String get templatesDeleteConfirm => 'Delete template';
+
+  @override
+  String get templatesDeleteKeep => 'Keep template';
+
+  @override
+  String get templatesDeletedToast => 'Template deleted.';
+
+  @override
+  String templatesAppliedTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks created.',
+      one: '1 task created.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesAppliedProject(int milestones, int tasks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      milestones,
+      locale: localeName,
+      other: '$milestones milestones',
+      one: '1 milestone',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    return 'Project created with $_temp0 and $_temp1.';
+  }
+
+  @override
+  String get templatesOpenProject => 'Open project';
+
+  @override
+  String templatesApplyTitle(String name) {
+    return 'Use $name';
+  }
+
+  @override
+  String get templatesApplyBusy => 'Creating';
+
+  @override
+  String get templatesApplyFailed =>
+      'Nothing was created. Something went wrong, and no task, milestone or project was added. Try again.';
+
+  @override
+  String get templatesApplyProjectName => 'Project name';
+
+  @override
+  String get templatesApplyNameRequired => 'Give the project a name.';
+
+  @override
+  String get templatesApplyStart => 'Start date';
+
+  @override
+  String get templatesApplyProject => 'Add the tasks to a project';
+
+  @override
+  String get templatesApplyNoProject => 'No project';
+
+  @override
+  String get templatesApplyArea => 'Area';
+
+  @override
+  String get templatesApplyNoArea => 'No area';
+
+  @override
+  String templatesApplyPreviewTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks will be created.',
+      one: '1 task will be created.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templatesApplyPreviewProject(int milestones, int tasks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      milestones,
+      locale: localeName,
+      other: '$milestones milestones',
+      one: '1 milestone',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    return 'A project with $_temp0 and $_temp1 will be created.';
+  }
+
+  @override
+  String templatesApplyRange(String from, String to) {
+    return 'Dates run from $from to $to.';
+  }
+
+  @override
+  String get templatesApplyConfirm => 'Create';
+
+  @override
+  String get templatesEditorTitleNewTask => 'New task template';
+
+  @override
+  String get templatesEditorTitleNewProject => 'New project template';
+
+  @override
+  String get templatesEditorTitleEdit => 'Edit template';
+
+  @override
+  String get templatesEditorName => 'Name';
+
+  @override
+  String get templatesEditorNameRequired => 'Give the template a name.';
+
+  @override
+  String templatesEditorNameTooLong(int max) {
+    return 'Keep the name to $max characters or fewer.';
+  }
+
+  @override
+  String get templatesEditorEmoji => 'Emoji';
+
+  @override
+  String get templatesEditorDescription => 'Description';
+
+  @override
+  String get templatesEditorItems => 'What it creates';
+
+  @override
+  String get templatesEditorNeedItem => 'Add at least one task.';
+
+  @override
+  String get templatesEditorItemTitleRequired => 'Give this one a title.';
+
+  @override
+  String get templatesEditorDayInvalid =>
+      'The day must be a whole number, 0 or more.';
+
+  @override
+  String get templatesEditorEstimateInvalid =>
+      'The estimate must be a whole number of minutes.';
+
+  @override
+  String templatesEditorItemTitle(int n) {
+    return 'Title of task $n';
+  }
+
+  @override
+  String templatesEditorMilestoneTitle(int n) {
+    return 'Name of milestone $n';
+  }
+
+  @override
+  String get templatesEditorItemHint => 'Task title';
+
+  @override
+  String get templatesEditorMilestoneHint => 'Milestone name';
+
+  @override
+  String templatesEditorDay(int n) {
+    return 'Days after the start date, item $n';
+  }
+
+  @override
+  String get templatesEditorDayHint => 'Day';
+
+  @override
+  String templatesEditorPriority(int n) {
+    return 'Priority of task $n';
+  }
+
+  @override
+  String get templatesEditorPriorityNone => 'No priority';
+
+  @override
+  String templatesEditorEstimate(int n) {
+    return 'Minutes for task $n';
+  }
+
+  @override
+  String get templatesEditorEstimateHint => 'Minutes';
+
+  @override
+  String templatesEditorMoveUp(int n) {
+    return 'Move item $n up';
+  }
+
+  @override
+  String templatesEditorMoveDown(int n) {
+    return 'Move item $n down';
+  }
+
+  @override
+  String templatesEditorRemove(int n) {
+    return 'Remove item $n';
+  }
+
+  @override
+  String get templatesEditorAddTask => 'Add a task';
+
+  @override
+  String get templatesEditorAddMilestone => 'Add a milestone';
 }

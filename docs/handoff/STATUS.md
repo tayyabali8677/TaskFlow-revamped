@@ -11,7 +11,7 @@ Updated 2026-11-02. The owner was away and asked for everything up to P4 to be f
 | P2 Sync | Built and gated. **Not proven on real devices.** Needs the owner's 3-device run and OK on 3 decisions (below). |
 | P3 Time | Done, hardened. Android foreground service has **never run on a device**. |
 | P4 Habits, wellness, goals, rituals | Done and audited (5 bugs fixed). |
-| P5 Notes | **Not started, owner will start later.** The data layer (schema v7) is already on main from an earlier lane. Screens and editor are not built. A half-finished P5 screens branch exists unmerged (`worktree-agent-a1ea78dfdfbe7de77`). |
+| P5 Notes | **Screens built, gated headless, not proven on devices.** Notes list and folders, the rich text note editor (flutter_quill behind `NoteEditorController`, autosave that cannot lose typed text), version history, reading list, task and project templates, notes in the command palette and `taskflow://note/<id>` links sit on top of the schema v7 data layer. Android typing, selection handles and the Windows shortcut feel are owner checks (`OWNER-CHECKLIST.md`, section P). See `P5-progress.md`, section App lane. |
 | P6 Money | **Not started, owner will start later.** Money logic in tf_domain is built and was audited (7 bugs fixed). Data layer and screens are not built. A half-finished data branch exists unmerged (`worktree-agent-a95e47d4137aed4c7`). |
 | P7 Extended, P9 Ship-ready | Not started. |
 | P8 Old app retirement | Dropped. The old app has no real data. |

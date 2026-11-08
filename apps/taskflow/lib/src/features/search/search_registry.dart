@@ -19,6 +19,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../di/notes_providers.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
@@ -186,6 +187,39 @@ SearchSource _taskSource(ProviderContainer c, AppLocalizations l10n) =>
       l10n,
     );
 
+/// Notes, through `NoteSearchRepository` (trigram full-text search over title
+/// and text, ranked, with the match shown as the subtitle).
+final class NoteSearchSource implements SearchSource {
+  NoteSearchSource(this._search, this.l10n);
+
+  final NoteSearchRepository _search;
+  final AppLocalizations l10n;
+
+  @override
+  SearchKind get kind => SearchKind.note;
+
+  @override
+  Future<List<SearchResult>> search(String query, {int limit = 20}) async {
+    if (query.trim().isEmpty || limit < 1) return const [];
+    final hits = await _search.search(query, limit: limit);
+    return [
+      for (final h in hits)
+        SearchResult(
+          kind: SearchKind.note,
+          id: h.note.id,
+          title:
+              h.note.title.trim().isEmpty ? l10n.notesUntitled : h.note.title,
+          // The repository's order is the ranking; keep it.
+          score: h.score,
+          subtitle: h.inTitle && h.snippet.isEmpty ? null : h.snippet,
+        ),
+    ];
+  }
+}
+
+SearchSource _noteSource(ProviderContainer c, AppLocalizations l10n) =>
+    NoteSearchSource(c.read(noteSearchRepositoryProvider), l10n);
+
 /// Commands, matched on title and keywords. [suggested] are the ones shown
 /// before the user types.
 final class CommandSource implements SearchSource {
@@ -237,6 +271,7 @@ final List<SearchSourceBuilder> defaultSearchSourceBuilders = [
   _areaSource,
   _tagSource,
   _settingSource,
+  _noteSource,
 ];
 
 final searchSourceBuildersProvider = Provider<List<SearchSourceBuilder>>(

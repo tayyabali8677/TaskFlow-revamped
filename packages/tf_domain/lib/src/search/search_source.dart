@@ -6,7 +6,7 @@
 /// its tests need no database.
 library;
 
-enum SearchKind { task, project, area, tag, setting, command }
+enum SearchKind { task, project, area, tag, setting, command, note }
 
 final class SearchResult {
   const SearchResult({

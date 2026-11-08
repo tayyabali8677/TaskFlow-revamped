@@ -16,7 +16,10 @@ import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
+import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
+import '../features/reading/reading_screen.dart';
+import '../features/templates/templates_screen.dart';
 import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
@@ -113,6 +116,15 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             builder: (context, state) => const NotificationSpikeScreen(),
           ),
         ],
+      TfDestination.notes => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'note-detail',
+            builder: (context, state) => NoteEditorScreen(
+              noteId: NoteDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
       TfDestination.focus => [
           GoRoute(
             path: 'history',
@@ -161,11 +173,24 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
 /// Top-level routes that are not destinations but belong to a destination's
 /// branch, so they keep the shell and the branch's own back stack.
 List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
+      TfDestination.notes => [
+          GoRoute(
+            path: readingPath,
+            name: 'reading',
+            builder: (context, state) => const ReadingScreen(),
+          ),
+        ],
       TfDestination.tasks => [
           GoRoute(
             path: recurrencePath,
             name: 'recurrence',
             builder: (context, state) => const RecurrenceScreen(),
+          ),
+          GoRoute(
+            path: templatesPath,
+            name: 'templates',
+            builder: (context, state) =>
+                TemplatesScreen(link: TemplatesRoute.fromState(state)),
           ),
         ],
       TfDestination.calendar => [
@@ -314,6 +339,8 @@ GoRouter buildAppRouter({
                       CalendarScreen(link: CalendarRoute.fromState(state)),
                     TfDestination.focus =>
                       FocusScreen(link: FocusRoute.fromState(state)),
+                    TfDestination.notes =>
+                      NotesScreen(link: NotesRoute.fromState(state)),
                     _ => _screenFor(destination),
                   },
                   routes: _childrenOf(destination),

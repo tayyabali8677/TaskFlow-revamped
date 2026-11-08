@@ -29,6 +29,9 @@
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
 /// | `/areas`, `/areas/:id` | [AreasRoute]      | Projects     |
 /// | `/tags`             | [TagsRoute]          | Projects     |
+/// | `/notes`, `/notes/:id` | [NotesRoute], [NoteDetailRoute] | Notes |
+/// | `/reading`          | [ReadingRoute]       | Notes        |
+/// | `/templates?kind`   | [TemplatesRoute]     | Tasks        |
 /// | `/search?q=`        | [SearchRoute]        | none (full screen) |
 ///
 /// Areas and tags organise projects and tasks but are not among the twelve
@@ -63,6 +66,9 @@ const String milestonesPath = '/milestones';
 const String ritualPath = '/ritual';
 const String weeklyReviewPath = '/weekly-review';
 const String searchPath = '/search';
+const String notesPath = '/notes';
+const String readingPath = '/reading';
+const String templatesPath = '/templates';
 
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
 const String moodSegment = 'mood';
@@ -471,6 +477,74 @@ final class SearchRoute extends AppRoute {
   String get location => Uri(
         path: searchPath,
         queryParameters: query.trim().isEmpty ? null : {'q': query},
+      ).toString();
+}
+
+/// The notes list (S-51), optionally on a folder.
+final class NotesRoute extends AppRoute {
+  const NotesRoute({this.folderId});
+
+  factory NotesRoute.fromState(GoRouterState state) =>
+      NotesRoute(folderId: _nonBlank(state.uri.queryParameters['folder']));
+
+  final String? folderId;
+
+  @override
+  String get location => Uri(
+        path: notesPath,
+        queryParameters: folderId == null ? null : {'folder': folderId!},
+      ).toString();
+}
+
+/// One note in the editor (S-52). The target of `taskflow://note/<id>`.
+final class NoteDetailRoute extends AppRoute {
+  const NoteDetailRoute(this.id);
+
+  factory NoteDetailRoute.fromState(GoRouterState state) =>
+      NoteDetailRoute(state.pathParameters[idParam]!);
+
+  final String id;
+
+  @override
+  String get location => _withId(notesPath, id);
+}
+
+/// The reading list (S-57).
+final class ReadingRoute extends AppRoute {
+  const ReadingRoute();
+
+  @override
+  String get location => readingPath;
+}
+
+/// Which template list a templates screen opens on.
+enum TemplateKind {
+  task,
+  project;
+
+  static TemplateKind? tryParse(String? name) {
+    for (final k in values) {
+      if (k.name == name) return k;
+    }
+    return null;
+  }
+}
+
+/// Task templates (S-16) and project templates (S-34), one screen with a
+/// switch; [kind] picks the list it opens on.
+final class TemplatesRoute extends AppRoute {
+  const TemplatesRoute({this.kind});
+
+  factory TemplatesRoute.fromState(GoRouterState state) => TemplatesRoute(
+        kind: TemplateKind.tryParse(state.uri.queryParameters['kind']),
+      );
+
+  final TemplateKind? kind;
+
+  @override
+  String get location => Uri(
+        path: templatesPath,
+        queryParameters: kind == null ? null : {'kind': kind!.name},
       ).toString();
 }
 

@@ -8,6 +8,7 @@ import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
 import 'package:taskflow/src/features/focus/focus_screen.dart';
+import 'package:taskflow/src/features/notes/notes_screen.dart';
 import 'package:taskflow/src/features/projects/projects_screen.dart';
 import 'package:taskflow/src/features/tasks/tasks_screen.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
@@ -107,6 +108,7 @@ void main() {
         TfDestination.tasks => find.byType(TasksScreen),
         TfDestination.inbox => find.byType(InboxScreen),
         TfDestination.focus => find.byType(FocusScreen),
+        TfDestination.notes => find.byType(NotesScreen),
         _ => find.byKey(ValueKey(destination)),
       };
       expect(

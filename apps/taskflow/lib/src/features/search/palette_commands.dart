@@ -19,6 +19,7 @@ import '../../core/shortcuts/capture_entry.dart';
 import '../../core/theme/theme_mode_controller.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
+import '../../router/app_routes.dart';
 
 /// What a command gets when it runs: a live context (the one that opened the
 /// palette, or the root navigator's) and the provider container.
@@ -66,6 +67,9 @@ abstract final class PaletteCommandIds {
   static const goSettings = 'go-settings';
   static const toggleTheme = 'toggle-theme';
   static const exportData = 'export-data';
+  static const goNotes = 'go-notes';
+  static const goReading = 'go-reading';
+  static const goTemplates = 'go-templates';
 }
 
 PaletteCommand _go(
@@ -127,9 +131,32 @@ List<PaletteCommand> phase1PaletteCommands(AppLocalizations l10n) => [
       ),
     ];
 
+/// The commands of phase 5: notes, the reading list and templates.
+List<PaletteCommand> phase5PaletteCommands(AppLocalizations l10n) => [
+      _go(PaletteCommandIds.goNotes, l10n.paletteCmdGoNotes,
+          TfDestination.notes, l10n),
+      PaletteCommand(
+        id: PaletteCommandIds.goReading,
+        title: l10n.paletteCmdGoReading,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.notes]!,
+        keywords: const ['read', 'articles', 'books', 'links'],
+        run: (run) async => run.context.go(readingPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goTemplates,
+        title: l10n.paletteCmdGoTemplates,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.tasks]!,
+        keywords: const ['template', 'checklist', 'project'],
+        run: (run) async => run.context.go(templatesPath),
+      ),
+    ];
+
 /// Builders of every registered command list. Append to extend.
 final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   phase1PaletteCommands,
+  phase5PaletteCommands,
 ];
 
 final paletteCommandBuildersProvider = Provider<List<PaletteCommandBuilder>>(

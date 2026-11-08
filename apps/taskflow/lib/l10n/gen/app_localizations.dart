@@ -7415,6 +7415,30 @@ abstract class AppLocalizations {
   /// **'Back up, restore and import'**
   String get paletteSettingBackupHint;
 
+  /// No description provided for @paletteKindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get paletteKindNote;
+
+  /// No description provided for @paletteCmdGoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Notes'**
+  String get paletteCmdGoNotes;
+
+  /// No description provided for @paletteCmdGoReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the reading list'**
+  String get paletteCmdGoReading;
+
+  /// No description provided for @paletteCmdGoTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Open templates'**
+  String get paletteCmdGoTemplates;
+
   /// No description provided for @syncSectionTitle.
   ///
   /// In en, this message translates to:
@@ -15373,6 +15397,2070 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End session'**
   String get fgsEnd;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesTitle;
+
+  /// No description provided for @notesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New note'**
+  String get notesNew;
+
+  /// No description provided for @notesReadingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading list'**
+  String get notesReadingLink;
+
+  /// No description provided for @notesCountTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note} other{{count} notes}}'**
+  String notesCountTotal(int count);
+
+  /// No description provided for @notesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get notesRetry;
+
+  /// No description provided for @notesUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled note'**
+  String get notesUntitled;
+
+  /// No description provided for @notesNoExcerpt.
+  ///
+  /// In en, this message translates to:
+  /// **'No text yet'**
+  String get notesNoExcerpt;
+
+  /// No description provided for @notesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes'**
+  String get notesSearchHint;
+
+  /// No description provided for @notesSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes by title and text'**
+  String get notesSearchLabel;
+
+  /// No description provided for @notesSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get notesSearchClear;
+
+  /// No description provided for @notesTagFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by tag'**
+  String get notesTagFilterLabel;
+
+  /// No description provided for @notesTagAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All tags'**
+  String get notesTagAll;
+
+  /// No description provided for @notesSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort notes'**
+  String get notesSortLabel;
+
+  /// No description provided for @notesSortUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last edited'**
+  String get notesSortUpdated;
+
+  /// No description provided for @notesSortCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Date created'**
+  String get notesSortCreated;
+
+  /// No description provided for @notesSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get notesSortTitle;
+
+  /// No description provided for @notesLayoutGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as cards'**
+  String get notesLayoutGrid;
+
+  /// No description provided for @notesLayoutList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as a list'**
+  String get notesLayoutList;
+
+  /// No description provided for @notesPlaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All notes'**
+  String get notesPlaceAll;
+
+  /// No description provided for @notesPlacePinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get notesPlacePinned;
+
+  /// No description provided for @notesPlaceUnfiled.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder'**
+  String get notesPlaceUnfiled;
+
+  /// No description provided for @notesFoldersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Folders'**
+  String get notesFoldersTitle;
+
+  /// No description provided for @notesFoldersResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the folders panel'**
+  String get notesFoldersResize;
+
+  /// No description provided for @notesFoldersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No folders yet. Notes live at the top level until you make one.'**
+  String get notesFoldersEmpty;
+
+  /// No description provided for @notesFoldersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The folders could not be loaded.'**
+  String get notesFoldersLoadError;
+
+  /// No description provided for @notesFolderNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder'**
+  String get notesFolderNew;
+
+  /// No description provided for @notesFolderNewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'New subfolder'**
+  String get notesFolderNewSub;
+
+  /// No description provided for @notesFolderRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename or recolour'**
+  String get notesFolderRename;
+
+  /// No description provided for @notesFolderMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move folder'**
+  String get notesFolderMove;
+
+  /// No description provided for @notesFolderMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get notesFolderMoveUp;
+
+  /// No description provided for @notesFolderMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get notesFolderMoveDown;
+
+  /// No description provided for @notesFolderDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete folder'**
+  String get notesFolderDelete;
+
+  /// No description provided for @notesFolderTopLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top level'**
+  String get notesFolderTopLevel;
+
+  /// No description provided for @notesFolderCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse all folders'**
+  String get notesFolderCollapseAll;
+
+  /// No description provided for @notesFolderExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand all folders'**
+  String get notesFolderExpandAll;
+
+  /// No description provided for @notesFolderExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand {name}'**
+  String notesFolderExpand(String name);
+
+  /// No description provided for @notesFolderCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse {name}'**
+  String notesFolderCollapse(String name);
+
+  /// No description provided for @notesFolderMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for folder {name}'**
+  String notesFolderMenuLabel(String name);
+
+  /// No description provided for @notesFolderCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note} other{{count} notes}}'**
+  String notesFolderCount(int count);
+
+  /// No description provided for @notesFolderCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder cannot go inside itself or one of its own subfolders.'**
+  String get notesFolderCycle;
+
+  /// No description provided for @notesFolderFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder'**
+  String get notesFolderFormTitleNew;
+
+  /// No description provided for @notesFolderFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit folder'**
+  String get notesFolderFormTitleEdit;
+
+  /// No description provided for @notesFolderFormInside.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside {name}'**
+  String notesFolderFormInside(String name);
+
+  /// No description provided for @notesFolderNameField.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name'**
+  String get notesFolderNameField;
+
+  /// No description provided for @notesFolderNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the folder a name.'**
+  String get notesFolderNameRequired;
+
+  /// No description provided for @notesFolderNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the name to {max} characters or fewer.'**
+  String notesFolderNameTooLong(int max);
+
+  /// No description provided for @notesFolderColourField.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get notesFolderColourField;
+
+  /// No description provided for @notesFolderCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create folder'**
+  String get notesFolderCreate;
+
+  /// No description provided for @notesFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get notesFormCancel;
+
+  /// No description provided for @notesFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get notesFormSave;
+
+  /// No description provided for @notesFolderDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the folder {name}?'**
+  String notesFolderDeleteTitle(String name);
+
+  /// No description provided for @notesFolderDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the folder is deleted. Its notes move to the top level and its subfolders move up one level. No note is deleted.'**
+  String get notesFolderDeleteBody;
+
+  /// No description provided for @notesFolderDeleteNotesMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes moved to the top level'**
+  String get notesFolderDeleteNotesMoved;
+
+  /// No description provided for @notesFolderDeleteFoldersMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Subfolders moved up one level'**
+  String get notesFolderDeleteFoldersMoved;
+
+  /// No description provided for @notesFolderDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete folder'**
+  String get notesFolderDeleteConfirm;
+
+  /// No description provided for @notesFolderDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep folder'**
+  String get notesFolderDeleteKeep;
+
+  /// No description provided for @notesFolderDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder {name} deleted. Its notes are at the top level.'**
+  String notesFolderDeletedToast(String name);
+
+  /// No description provided for @notesPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search folders'**
+  String get notesPickerSearch;
+
+  /// No description provided for @notesPickerSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search folders by name'**
+  String get notesPickerSearchLabel;
+
+  /// No description provided for @notesPickerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder has that name.'**
+  String get notesPickerNoResults;
+
+  /// No description provided for @notesPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no folders yet.'**
+  String get notesPickerEmpty;
+
+  /// No description provided for @notesPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get notesPickerDone;
+
+  /// A note's last edit date, for example Nov 3, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited {date}'**
+  String notesRowEdited(DateTime date);
+
+  /// No description provided for @notesRowWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 word} other{{count} words}}'**
+  String notesRowWords(int count);
+
+  /// No description provided for @notesRowLinkedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 linked task} other{{count} linked tasks}}'**
+  String notesRowLinkedTasks(int count);
+
+  /// No description provided for @notesRowMoreTags.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String notesRowMoreTags(int count);
+
+  /// No description provided for @notesPinnedMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get notesPinnedMark;
+
+  /// No description provided for @notesMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String notesMenuLabel(String name);
+
+  /// No description provided for @notesActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notesActionOpen;
+
+  /// No description provided for @notesActionPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get notesActionPin;
+
+  /// No description provided for @notesActionUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get notesActionUnpin;
+
+  /// No description provided for @notesActionDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get notesActionDuplicate;
+
+  /// No description provided for @notesActionMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to folder'**
+  String get notesActionMove;
+
+  /// No description provided for @notesActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get notesActionDelete;
+
+  /// No description provided for @notesDuplicateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} (copy)'**
+  String notesDuplicateTitle(String title);
+
+  /// No description provided for @notesMovedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {folder}.'**
+  String notesMovedToast(String folder);
+
+  /// No description provided for @notesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String notesDeleteTitle(String title);
+
+  /// No description provided for @notesDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The note leaves your notes together with its saved versions, tags and task links. You can undo this right afterwards.'**
+  String get notesDeleteBody;
+
+  /// No description provided for @notesDeleteVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved versions'**
+  String get notesDeleteVersions;
+
+  /// No description provided for @notesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get notesDeleteConfirm;
+
+  /// No description provided for @notesDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep note'**
+  String get notesDeleteKeep;
+
+  /// No description provided for @notesDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Note deleted.'**
+  String get notesDeletedToast;
+
+  /// No description provided for @notesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes yet'**
+  String get notesEmptyTitle;
+
+  /// No description provided for @notesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes hold longer writing: meeting notes, plans, things worth remembering. Each note keeps its own saved history.'**
+  String get notesEmptyBody;
+
+  /// No description provided for @notesEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your first note'**
+  String get notesEmptyAction;
+
+  /// No description provided for @notesEmptyPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get notesEmptyPlaceTitle;
+
+  /// No description provided for @notesEmptyPlaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have notes, but none in this place. Move a note here from its menu, or start a new one.'**
+  String get notesEmptyPlaceBody;
+
+  /// No description provided for @notesEmptyPlaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New note here'**
+  String get notesEmptyPlaceAction;
+
+  /// No description provided for @notesEmptyPinnedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pinned notes'**
+  String get notesEmptyPinnedTitle;
+
+  /// No description provided for @notesEmptyPinnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin a note from its menu to keep it at the top of the list.'**
+  String get notesEmptyPinnedBody;
+
+  /// No description provided for @notesNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes match'**
+  String get notesNoResultsTitle;
+
+  /// No description provided for @notesNoResultsQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches {query} here.'**
+  String notesNoResultsQuery(String query);
+
+  /// No description provided for @notesNoResultsTag.
+  ///
+  /// In en, this message translates to:
+  /// **'No note here has that tag.'**
+  String get notesNoResultsTag;
+
+  /// No description provided for @notesNoResultsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 note is hidden by the filters} other{{count} notes are hidden by the filters}}'**
+  String notesNoResultsTotal(int count);
+
+  /// No description provided for @notesClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search and tag'**
+  String get notesClearFilters;
+
+  /// No description provided for @notesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes could not be loaded'**
+  String get notesLoadErrorTitle;
+
+  /// No description provided for @notesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading your notes. Nothing was lost.'**
+  String get notesLoadError;
+
+  /// No description provided for @notesPaneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a note to read it here.'**
+  String get notesPaneEmpty;
+
+  /// No description provided for @notesPaneGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This note no longer exists.'**
+  String get notesPaneGone;
+
+  /// No description provided for @neditTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note title'**
+  String get neditTitleLabel;
+
+  /// No description provided for @neditTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get neditTitleHint;
+
+  /// No description provided for @neditBodyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note text'**
+  String get neditBodyLabel;
+
+  /// No description provided for @neditBodyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start writing'**
+  String get neditBodyHint;
+
+  /// No description provided for @neditLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This note could not be opened'**
+  String get neditLoadErrorTitle;
+
+  /// No description provided for @neditLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading the note. Nothing was changed.'**
+  String get neditLoadError;
+
+  /// No description provided for @neditChipSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get neditChipSaving;
+
+  /// No description provided for @neditChipDirty.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get neditChipDirty;
+
+  /// No description provided for @neditChipSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get neditChipSaved;
+
+  /// The time of the last save, for example 10:24 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {time}'**
+  String neditChipSavedAt(DateTime time);
+
+  /// No description provided for @neditChipFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Try again'**
+  String get neditChipFailed;
+
+  /// No description provided for @neditSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest changes could not be saved. Your text is still here and nothing was lost.'**
+  String get neditSaveFailed;
+
+  /// No description provided for @neditSaveRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This note can no longer be saved. Your text is still here; copy it before you leave.'**
+  String get neditSaveRejected;
+
+  /// No description provided for @neditRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get neditRetry;
+
+  /// No description provided for @neditDeletedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This note was deleted on another device. Your text is still here.'**
+  String get neditDeletedElsewhere;
+
+  /// No description provided for @neditConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Another device changed this note at the same time. Its text was kept aside and can be restored.'**
+  String get neditConflict;
+
+  /// No description provided for @neditConflictOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See saved versions'**
+  String get neditConflictOpen;
+
+  /// No description provided for @neditLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This note is not saved'**
+  String get neditLeaveTitle;
+
+  /// No description provided for @neditLeaveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest changes could not be saved. Leave now and they are lost, or try saving again.'**
+  String get neditLeaveMessage;
+
+  /// No description provided for @neditLeaveDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving'**
+  String get neditLeaveDiscard;
+
+  /// No description provided for @neditToolbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Formatting'**
+  String get neditToolbar;
+
+  /// No description provided for @neditBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get neditBold;
+
+  /// No description provided for @neditItalic.
+  ///
+  /// In en, this message translates to:
+  /// **'Italic'**
+  String get neditItalic;
+
+  /// No description provided for @neditHeading1.
+  ///
+  /// In en, this message translates to:
+  /// **'Large heading'**
+  String get neditHeading1;
+
+  /// No description provided for @neditHeading2.
+  ///
+  /// In en, this message translates to:
+  /// **'Small heading'**
+  String get neditHeading2;
+
+  /// No description provided for @neditBullets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulleted list'**
+  String get neditBullets;
+
+  /// No description provided for @neditNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered list'**
+  String get neditNumbers;
+
+  /// No description provided for @neditChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get neditChecklist;
+
+  /// No description provided for @neditQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get neditQuote;
+
+  /// No description provided for @neditCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code block'**
+  String get neditCode;
+
+  /// No description provided for @neditDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'Divider'**
+  String get neditDivider;
+
+  /// No description provided for @neditLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get neditLink;
+
+  /// No description provided for @neditInsertNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a note'**
+  String get neditInsertNote;
+
+  /// No description provided for @neditInsertTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get neditInsertTask;
+
+  /// No description provided for @neditUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo typing'**
+  String get neditUndo;
+
+  /// No description provided for @neditRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo typing'**
+  String get neditRedo;
+
+  /// No description provided for @neditLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get neditLinkTitle;
+
+  /// No description provided for @neditLinkField.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get neditLinkField;
+
+  /// No description provided for @neditLinkApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply link'**
+  String get neditLinkApply;
+
+  /// No description provided for @neditLinkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove link'**
+  String get neditLinkRemove;
+
+  /// No description provided for @neditPickerTitleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a note'**
+  String get neditPickerTitleNote;
+
+  /// No description provided for @neditPickerTitleTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get neditPickerTitleTask;
+
+  /// No description provided for @neditPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title'**
+  String get neditPickerSearch;
+
+  /// No description provided for @neditPickerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get neditPickerNone;
+
+  /// No description provided for @neditPickerTypeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to find a task.'**
+  String get neditPickerTypeTask;
+
+  /// No description provided for @neditPickerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be loaded. Try again in a moment.'**
+  String get neditPickerError;
+
+  /// No description provided for @neditCardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {title}'**
+  String neditCardNote(String title);
+
+  /// No description provided for @neditCardTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task: {title}'**
+  String neditCardTask(String title);
+
+  /// No description provided for @neditCardMissingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A note that no longer exists'**
+  String get neditCardMissingNote;
+
+  /// No description provided for @neditCardMissingTask.
+  ///
+  /// In en, this message translates to:
+  /// **'A task that no longer exists'**
+  String get neditCardMissingTask;
+
+  /// No description provided for @neditAddTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get neditAddTag;
+
+  /// No description provided for @neditRemoveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {name}'**
+  String neditRemoveTag(String name);
+
+  /// No description provided for @neditMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Note actions'**
+  String get neditMenu;
+
+  /// No description provided for @neditSaveVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a version now'**
+  String get neditSaveVersion;
+
+  /// No description provided for @neditVersionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Version saved.'**
+  String get neditVersionSaved;
+
+  /// No description provided for @neditHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get neditHistory;
+
+  /// No description provided for @neditRelatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related'**
+  String get neditRelatedTitle;
+
+  /// No description provided for @neditRelatedResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the related panel'**
+  String get neditRelatedResize;
+
+  /// No description provided for @neditRelatedErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related items could not be loaded'**
+  String get neditRelatedErrorTitle;
+
+  /// No description provided for @neditRelatedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading what this note is linked to.'**
+  String get neditRelatedError;
+
+  /// No description provided for @neditRelatedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is linked to this note yet. Link a note or a task from the toolbar.'**
+  String get neditRelatedEmpty;
+
+  /// No description provided for @neditBacklinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Mentioned in'**
+  String get neditBacklinks;
+
+  /// No description provided for @neditOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Links to'**
+  String get neditOutgoing;
+
+  /// No description provided for @neditLinkedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked tasks'**
+  String get neditLinkedTasks;
+
+  /// No description provided for @neditBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to notes'**
+  String get neditBack;
+
+  /// No description provided for @nverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get nverTitle;
+
+  /// No description provided for @nverResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the version history panel'**
+  String get nverResize;
+
+  /// No description provided for @nverErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Versions could not be loaded'**
+  String get nverErrorTitle;
+
+  /// No description provided for @nverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading the saved versions. Nothing was changed.'**
+  String get nverError;
+
+  /// No description provided for @nverEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved versions yet'**
+  String get nverEmptyTitle;
+
+  /// No description provided for @nverEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A version is saved while you write, when you ask for one, and before a restore.'**
+  String get nverEmptyBody;
+
+  /// A version's date and time, for example Nov 3, 2026, 10:24 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {time}'**
+  String nverWhen(DateTime date, DateTime time);
+
+  /// No description provided for @nverReasonAutosave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved while writing'**
+  String get nverReasonAutosave;
+
+  /// No description provided for @nverReasonManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved by you'**
+  String get nverReasonManual;
+
+  /// No description provided for @nverReasonPreRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept before a restore'**
+  String get nverReasonPreRestore;
+
+  /// No description provided for @nverReasonConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'From another device'**
+  String get nverReasonConflict;
+
+  /// No description provided for @nverReasonPending.
+  ///
+  /// In en, this message translates to:
+  /// **'From another device, not kept yet'**
+  String get nverReasonPending;
+
+  /// No description provided for @nverRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this version?'**
+  String get nverRestoreTitle;
+
+  /// No description provided for @nverRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The note goes back to this text. What it says now is saved as a version first, so you can return to it.'**
+  String get nverRestoreBody;
+
+  /// No description provided for @nverRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore version'**
+  String get nverRestoreConfirm;
+
+  /// No description provided for @nverRestoreKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get nverRestoreKeep;
+
+  /// No description provided for @nverRestoredToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Version restored. The previous text is in the history.'**
+  String get nverRestoredToast;
+
+  /// No description provided for @nverKeepAsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as a version'**
+  String get nverKeepAsVersion;
+
+  /// No description provided for @nverRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get nverRestore;
+
+  /// No description provided for @nverDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete version'**
+  String get nverDelete;
+
+  /// No description provided for @nverDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Version deleted.'**
+  String get nverDeletedToast;
+
+  /// No description provided for @nverBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get nverBack;
+
+  /// No description provided for @nverCompareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with'**
+  String get nverCompareWith;
+
+  /// No description provided for @nverVsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'The current note'**
+  String get nverVsCurrent;
+
+  /// No description provided for @nverChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get nverChanges;
+
+  /// No description provided for @nverNoBase.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to compare with.'**
+  String get nverNoBase;
+
+  /// No description provided for @nverSame.
+  ///
+  /// In en, this message translates to:
+  /// **'No difference.'**
+  String get nverSame;
+
+  /// No description provided for @nverText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text of this version'**
+  String get nverText;
+
+  /// No description provided for @nverAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get nverAdded;
+
+  /// No description provided for @nverRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get nverRemoved;
+
+  /// No description provided for @readingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading list'**
+  String get readingTitle;
+
+  /// No description provided for @readingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get readingNew;
+
+  /// No description provided for @readingQueueUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The totals could not be read.'**
+  String get readingQueueUnavailable;
+
+  /// No description provided for @readingQueueOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing left to read} one{1 item to read} other{{count} items to read}}'**
+  String readingQueueOpen(int count);
+
+  /// No description provided for @readingQueueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'about {time}'**
+  String readingQueueTime(String time);
+
+  /// No description provided for @readingQueueUnestimated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 has no estimate} other{{count} have no estimate}}'**
+  String readingQueueUnestimated(int count);
+
+  /// No description provided for @readingMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String readingMinutes(int count);
+
+  /// No description provided for @readingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h'**
+  String readingHours(int count);
+
+  /// No description provided for @readingHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String readingHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @readingStatusToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'To read'**
+  String get readingStatusToRead;
+
+  /// No description provided for @readingStatusReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get readingStatusReading;
+
+  /// No description provided for @readingStatusRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get readingStatusRead;
+
+  /// No description provided for @readingStatusAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped'**
+  String get readingStatusAbandoned;
+
+  /// No description provided for @readingFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All items'**
+  String get readingFilterAll;
+
+  /// No description provided for @readingFilterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} {count}'**
+  String readingFilterStatus(String status, int count);
+
+  /// No description provided for @readingFilterPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by priority'**
+  String get readingFilterPriority;
+
+  /// No description provided for @readingPriorityAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any priority'**
+  String get readingPriorityAny;
+
+  /// No description provided for @readingFilterTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by tag'**
+  String get readingFilterTag;
+
+  /// No description provided for @readingSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort items'**
+  String get readingSortLabel;
+
+  /// No description provided for @readingSortAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Date added'**
+  String get readingSortAdded;
+
+  /// No description provided for @readingSortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get readingSortTitle;
+
+  /// No description provided for @readingSortPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get readingSortPriority;
+
+  /// No description provided for @readingSortEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read'**
+  String get readingSortEstimate;
+
+  /// No description provided for @readingRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {stars} of 5'**
+  String readingRated(int stars);
+
+  /// No description provided for @readingOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link for {title}'**
+  String readingOpenLink(String title);
+
+  /// No description provided for @readingMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String readingMenuLabel(String title);
+
+  /// No description provided for @readingSwipeRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get readingSwipeRead;
+
+  /// No description provided for @readingSwipeDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop'**
+  String get readingSwipeDrop;
+
+  /// No description provided for @readingActionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get readingActionEdit;
+
+  /// No description provided for @readingActionRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get readingActionRead;
+
+  /// No description provided for @readingActionMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {status}'**
+  String readingActionMoveTo(String status);
+
+  /// No description provided for @readingActionConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a task'**
+  String get readingActionConvert;
+
+  /// No description provided for @readingActionOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the task'**
+  String get readingActionOpenTask;
+
+  /// No description provided for @readingActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get readingActionDelete;
+
+  /// No description provided for @readingMovedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {status}.'**
+  String readingMovedToast(String status);
+
+  /// No description provided for @readingConvertedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Task created from {title}.'**
+  String readingConvertedToast(String title);
+
+  /// No description provided for @readingConvertedAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has a task.'**
+  String get readingConvertedAlready;
+
+  /// No description provided for @readingOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get readingOpenTask;
+
+  /// No description provided for @readingDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted.'**
+  String get readingDeletedToast;
+
+  /// No description provided for @readingLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get readingLinkFailed;
+
+  /// No description provided for @readingRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished {title}'**
+  String readingRateTitle(String title);
+
+  /// No description provided for @readingRateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a rating if you like. You can skip it.'**
+  String get readingRateBody;
+
+  /// No description provided for @readingRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get readingRateLabel;
+
+  /// No description provided for @readingRateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No rating'**
+  String get readingRateNone;
+
+  /// No description provided for @readingRateStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars}'**
+  String readingRateStars(int stars);
+
+  /// No description provided for @readingRateSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get readingRateSave;
+
+  /// No description provided for @readingFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get readingFormTitleNew;
+
+  /// No description provided for @readingFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get readingFormTitleEdit;
+
+  /// No description provided for @readingFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get readingFormTitle;
+
+  /// No description provided for @readingFormTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the item a title.'**
+  String get readingFormTitleRequired;
+
+  /// No description provided for @readingFormTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the title to {max} characters or fewer.'**
+  String readingFormTitleTooLong(int max);
+
+  /// No description provided for @readingFormUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get readingFormUrl;
+
+  /// No description provided for @readingFormOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get readingFormOptional;
+
+  /// No description provided for @readingFormEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes to read'**
+  String get readingFormEstimate;
+
+  /// No description provided for @readingFormEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of minutes, or leave it empty.'**
+  String get readingFormEstimateInvalid;
+
+  /// No description provided for @readingFormPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get readingFormPriority;
+
+  /// No description provided for @readingFormPriorityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No priority'**
+  String get readingFormPriorityNone;
+
+  /// No description provided for @readingFormNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get readingFormNotes;
+
+  /// No description provided for @readingFormAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get readingFormAdd;
+
+  /// No description provided for @readingUrlMissingScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has no https:// in front. It is saved as typed.'**
+  String get readingUrlMissingScheme;
+
+  /// No description provided for @readingUrlUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of link cannot be opened from here. It is saved as typed.'**
+  String get readingUrlUnsupported;
+
+  /// No description provided for @readingUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like a web address. It is saved as typed.'**
+  String get readingUrlInvalid;
+
+  /// No description provided for @readingUrlFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Add https://'**
+  String get readingUrlFix;
+
+  /// No description provided for @readingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to read yet'**
+  String get readingEmptyTitle;
+
+  /// No description provided for @readingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep articles, links and books here, then pick what to read next.'**
+  String get readingEmptyBody;
+
+  /// No description provided for @readingEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first item'**
+  String get readingEmptyAction;
+
+  /// No description provided for @readingNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match'**
+  String get readingNoResultsTitle;
+
+  /// No description provided for @readingNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No item fits the filters you chose.'**
+  String get readingNoResultsBody;
+
+  /// No description provided for @readingNoResultsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item is hidden by the filters} other{{count} items are hidden by the filters}}'**
+  String readingNoResultsTotal(int count);
+
+  /// No description provided for @readingClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get readingClearFilters;
+
+  /// No description provided for @readingLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading list could not be loaded'**
+  String get readingLoadErrorTitle;
+
+  /// No description provided for @readingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading your list. Nothing was lost.'**
+  String get readingLoadError;
+
+  /// No description provided for @templatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get templatesTitle;
+
+  /// No description provided for @templatesNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task template'**
+  String get templatesNewTask;
+
+  /// No description provided for @templatesNewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New project template'**
+  String get templatesNewProject;
+
+  /// No description provided for @templatesKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of template'**
+  String get templatesKindLabel;
+
+  /// No description provided for @templatesKindTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task templates'**
+  String get templatesKindTask;
+
+  /// No description provided for @templatesKindProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project templates'**
+  String get templatesKindProject;
+
+  /// No description provided for @templatesBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built in'**
+  String get templatesBuiltIn;
+
+  /// No description provided for @templatesCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your templates'**
+  String get templatesCustom;
+
+  /// No description provided for @templatesBuiltInErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The built-in templates could not be set up'**
+  String get templatesBuiltInErrorTitle;
+
+  /// No description provided for @templatesBuiltInError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while preparing them. Your own templates are not affected.'**
+  String get templatesBuiltInError;
+
+  /// No description provided for @templatesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates could not be loaded'**
+  String get templatesLoadErrorTitle;
+
+  /// No description provided for @templatesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading your templates. Nothing was lost.'**
+  String get templatesLoadError;
+
+  /// No description provided for @templatesCustomEmptyTask.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not made a task template yet. Copy a built-in one, or start a new one.'**
+  String get templatesCustomEmptyTask;
+
+  /// No description provided for @templatesCustomEmptyProject.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not made a project template yet. Copy a built-in one, or start a new one.'**
+  String get templatesCustomEmptyProject;
+
+  /// No description provided for @templatesCountTask.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task} other{{count} tasks}}'**
+  String templatesCountTask(int count);
+
+  /// No description provided for @templatesCountProject.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 milestone or task} other{{count} milestones and tasks}}'**
+  String templatesCountProject(int count);
+
+  /// No description provided for @templatesMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String templatesMenuLabel(String name);
+
+  /// No description provided for @templatesUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use template'**
+  String get templatesUse;
+
+  /// No description provided for @templatesDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a copy'**
+  String get templatesDuplicate;
+
+  /// No description provided for @templatesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get templatesEdit;
+
+  /// No description provided for @templatesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get templatesDelete;
+
+  /// No description provided for @templatesShowItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what it creates'**
+  String get templatesShowItems;
+
+  /// No description provided for @templatesHideItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the list'**
+  String get templatesHideItems;
+
+  /// No description provided for @templatesItemsError.
+  ///
+  /// In en, this message translates to:
+  /// **'The items could not be read.'**
+  String get templatesItemsError;
+
+  /// No description provided for @templatesMilestoneMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get templatesMilestoneMark;
+
+  /// No description provided for @templatesDayOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'{day, plural, =0{On the start date} one{1 day after} other{{day} days after}}'**
+  String templatesDayOffset(int day);
+
+  /// No description provided for @templatesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get templatesOptional;
+
+  /// No description provided for @templatesCopyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String templatesCopyName(String name);
+
+  /// No description provided for @templatesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String templatesDeleteTitle(String name);
+
+  /// No description provided for @templatesDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The template is removed. Tasks and projects already made from it stay as they are. You can undo this right afterwards.'**
+  String get templatesDeleteBody;
+
+  /// No description provided for @templatesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template'**
+  String get templatesDeleteConfirm;
+
+  /// No description provided for @templatesDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep template'**
+  String get templatesDeleteKeep;
+
+  /// No description provided for @templatesDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Template deleted.'**
+  String get templatesDeletedToast;
+
+  /// No description provided for @templatesAppliedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task created.} other{{count} tasks created.}}'**
+  String templatesAppliedTasks(int count);
+
+  /// No description provided for @templatesAppliedProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project created with {milestones, plural, one{1 milestone} other{{milestones} milestones}} and {tasks, plural, one{1 task} other{{tasks} tasks}}.'**
+  String templatesAppliedProject(int milestones, int tasks);
+
+  /// No description provided for @templatesOpenProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Open project'**
+  String get templatesOpenProject;
+
+  /// No description provided for @templatesApplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {name}'**
+  String templatesApplyTitle(String name);
+
+  /// No description provided for @templatesApplyBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating'**
+  String get templatesApplyBusy;
+
+  /// No description provided for @templatesApplyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was created. Something went wrong, and no task, milestone or project was added. Try again.'**
+  String get templatesApplyFailed;
+
+  /// No description provided for @templatesApplyProjectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get templatesApplyProjectName;
+
+  /// No description provided for @templatesApplyNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the project a name.'**
+  String get templatesApplyNameRequired;
+
+  /// No description provided for @templatesApplyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get templatesApplyStart;
+
+  /// No description provided for @templatesApplyProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the tasks to a project'**
+  String get templatesApplyProject;
+
+  /// No description provided for @templatesApplyNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get templatesApplyNoProject;
+
+  /// No description provided for @templatesApplyArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get templatesApplyArea;
+
+  /// No description provided for @templatesApplyNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get templatesApplyNoArea;
+
+  /// No description provided for @templatesApplyPreviewTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task will be created.} other{{count} tasks will be created.}}'**
+  String templatesApplyPreviewTasks(int count);
+
+  /// No description provided for @templatesApplyPreviewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'A project with {milestones, plural, one{1 milestone} other{{milestones} milestones}} and {tasks, plural, one{1 task} other{{tasks} tasks}} will be created.'**
+  String templatesApplyPreviewProject(int milestones, int tasks);
+
+  /// No description provided for @templatesApplyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates run from {from} to {to}.'**
+  String templatesApplyRange(String from, String to);
+
+  /// No description provided for @templatesApplyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get templatesApplyConfirm;
+
+  /// No description provided for @templatesEditorTitleNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task template'**
+  String get templatesEditorTitleNewTask;
+
+  /// No description provided for @templatesEditorTitleNewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New project template'**
+  String get templatesEditorTitleNewProject;
+
+  /// No description provided for @templatesEditorTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get templatesEditorTitleEdit;
+
+  /// No description provided for @templatesEditorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get templatesEditorName;
+
+  /// No description provided for @templatesEditorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the template a name.'**
+  String get templatesEditorNameRequired;
+
+  /// No description provided for @templatesEditorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the name to {max} characters or fewer.'**
+  String templatesEditorNameTooLong(int max);
+
+  /// No description provided for @templatesEditorEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji'**
+  String get templatesEditorEmoji;
+
+  /// No description provided for @templatesEditorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get templatesEditorDescription;
+
+  /// No description provided for @templatesEditorItems.
+  ///
+  /// In en, this message translates to:
+  /// **'What it creates'**
+  String get templatesEditorItems;
+
+  /// No description provided for @templatesEditorNeedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one task.'**
+  String get templatesEditorNeedItem;
+
+  /// No description provided for @templatesEditorItemTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this one a title.'**
+  String get templatesEditorItemTitleRequired;
+
+  /// No description provided for @templatesEditorDayInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The day must be a whole number, 0 or more.'**
+  String get templatesEditorDayInvalid;
+
+  /// No description provided for @templatesEditorEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The estimate must be a whole number of minutes.'**
+  String get templatesEditorEstimateInvalid;
+
+  /// No description provided for @templatesEditorItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title of task {n}'**
+  String templatesEditorItemTitle(int n);
+
+  /// No description provided for @templatesEditorMilestoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of milestone {n}'**
+  String templatesEditorMilestoneTitle(int n);
+
+  /// No description provided for @templatesEditorItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task title'**
+  String get templatesEditorItemHint;
+
+  /// No description provided for @templatesEditorMilestoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone name'**
+  String get templatesEditorMilestoneHint;
+
+  /// No description provided for @templatesEditorDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Days after the start date, item {n}'**
+  String templatesEditorDay(int n);
+
+  /// No description provided for @templatesEditorDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get templatesEditorDayHint;
+
+  /// No description provided for @templatesEditorPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority of task {n}'**
+  String templatesEditorPriority(int n);
+
+  /// No description provided for @templatesEditorPriorityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No priority'**
+  String get templatesEditorPriorityNone;
+
+  /// No description provided for @templatesEditorEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes for task {n}'**
+  String templatesEditorEstimate(int n);
+
+  /// No description provided for @templatesEditorEstimateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get templatesEditorEstimateHint;
+
+  /// No description provided for @templatesEditorMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move item {n} up'**
+  String templatesEditorMoveUp(int n);
+
+  /// No description provided for @templatesEditorMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move item {n} down'**
+  String templatesEditorMoveDown(int n);
+
+  /// No description provided for @templatesEditorRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item {n}'**
+  String templatesEditorRemove(int n);
+
+  /// No description provided for @templatesEditorAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get templatesEditorAddTask;
+
+  /// No description provided for @templatesEditorAddMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a milestone'**
+  String get templatesEditorAddMilestone;
 }
 
 class _AppLocalizationsDelegate
