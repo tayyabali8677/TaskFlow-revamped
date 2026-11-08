@@ -23,15 +23,22 @@ import '../import/task_number_allocator.dart';
 import 'sync_context.dart';
 import 'task_queries.dart';
 import 'tombstones.dart';
+import 'write_events.dart';
 import '../util/coalesce.dart';
 
 /// Reads and writes for the `tasks` table.
 final class TaskRepository {
-  TaskRepository(this._db, this._sync, this._tombstones);
+  TaskRepository(this._db, this._sync, this._tombstones, {this.listener});
 
   final TaskFlowDatabase _db;
   final SyncContext _sync;
   final TombstoneService _tombstones;
+
+  /// Told about every local create, change, delete and restore, inside the
+  /// writing transaction (`write_events.dart`): the award pipeline, the
+  /// automation runner and the activity log. Never called for a change that
+  /// arrived by sync, which does not go through this class.
+  final TaskWriteListener? listener;
 
   /// Creates a task, stamping its tracking columns and allocating its
   /// human-facing number.
@@ -55,6 +62,7 @@ final class TaskRepository {
     bool isPinned = false,
     String? category,
     int position = 0,
+    String? id,
   }) async {
     if (title.trim().isEmpty) {
       throw ArgumentError.value(title, 'title', 'cannot be blank');
@@ -66,12 +74,12 @@ final class TaskRepository {
 
     return _db.transaction(() async {
       final stamp = _sync.stamp();
-      final id = Uuid.v7().toString();
+      final taskId = id ?? Uuid.v7().toString();
       final taskNumber = await _numbers.next();
 
       await _db.into(_db.tasks).insert(
             TasksCompanion.insert(
-              id: id,
+              id: taskId,
               hlc: stamp.hlcSql,
               updatedAt: stamp.updatedAt,
               lastDeviceId: stamp.deviceSql,
@@ -92,7 +100,9 @@ final class TaskRepository {
               position: Value(position),
             ),
           );
-      return (await find(id))!;
+      final created = (await find(taskId))!;
+      await listener?.onTaskCreated(created);
+      return created;
     });
   }
 
@@ -403,6 +413,13 @@ final class TaskRepository {
         position: position,
       ),
     );
+    final l = listener;
+    if (l != null) {
+      final after = await find(existing.id);
+      if (after != null && after.hlc != existing.hlc) {
+        await l.onTaskChanged(existing, after);
+      }
+    }
     return stamp.hlcSql;
   }
 
@@ -410,8 +427,13 @@ final class TaskRepository {
   /// its subtasks, tags and recurrence rule — in one causally-coherent
   /// subtree. Never a SQL `DELETE`; see `tombstones.dart` for why a physical
   /// cascade would lose the delete on every other device.
-  Future<SubtreeCounts> delete(String id) =>
-      _tombstones.softDelete('tasks', id);
+  Future<SubtreeCounts> delete(String id) async {
+    final before = listener == null ? null : await find(id);
+    final counts = await _tombstones.softDelete('tasks', id);
+    if (before != null && counts.total > 0)
+      await listener!.onTaskDeleted(before);
+    return counts;
+  }
 
   // ── P1-T02: queries ────────────────────────────────────────────────────
 
@@ -1054,6 +1076,7 @@ final class TaskRepository {
           }
           onBeforeWrite?.call(id);
           final counts = await _tombstones.softDelete('tasks', id);
+          await listener?.onTaskDeleted(existing);
           updated.add(id);
           previous[id] = existing;
           final hlc = counts.deleteHlc;
@@ -1096,6 +1119,8 @@ final class TaskRepository {
       _db.transaction(() async {
         for (final e in deleteHlcs.entries) {
           await _tombstones.restore('tasks', e.key, expectedHlc: e.value);
+          final back = listener == null ? null : await find(e.key);
+          if (back != null) await listener!.onTaskRestored(back);
         }
       });
 
@@ -1112,6 +1137,8 @@ final class TaskRepository {
           try {
             await _tombstones.restore('tasks', id,
                 expectedHlc: deleteHlcs[id]!);
+            final back = listener == null ? null : await find(id);
+            if (back != null) await listener!.onTaskRestored(back);
             updated.add(id);
           } on StateError {
             // RestoreRefused, RestoreBlocked and "not a deleted row" are all
