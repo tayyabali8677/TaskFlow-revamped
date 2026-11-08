@@ -55,7 +55,11 @@ void main() {
     expect(tester.takeException(), isNull);
     // Settings has grown past a 300px window: the version is reached by
     // scrolling, and nothing overflows.
-    await tester.scrollUntilVisible(find.text('Version 0.1.0'), 100);
+    await tester.scrollUntilVisible(
+      find.text('Version 0.1.0'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(tester.takeException(), isNull);
     expect(find.text('Version 0.1.0'), findsOneWidget);
   });
@@ -67,8 +71,12 @@ void main() {
     await tester.pumpWidget(_app(router, fake));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.textContaining('Version'), 100);
-    await tester.longPress(find.textContaining('Version'));
+    await tester.scrollUntilVisible(
+      find.text('Version 0.1.0'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.longPress(find.text('Version 0.1.0'));
     await tester.pumpAndSettle();
     expect(find.byType(NotificationSpikeScreen), findsOneWidget);
     expect(fake.initialized, isTrue);
