@@ -11339,4 +11339,352 @@ class AppLocalizationsEn extends AppLocalizations {
   String finNetWorthIn(String currency) {
     return 'In $currency';
   }
+
+  @override
+  String get finAmountEmpty => 'Enter an amount.';
+
+  @override
+  String get finAmountNotANumber =>
+      'Use numbers and at most one decimal point.';
+
+  @override
+  String finAmountTooManyDecimals(String currency, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places decimal places',
+      one: '1 decimal place',
+      zero: 'no decimal places',
+    );
+    return '$currency has at most $_temp0.';
+  }
+
+  @override
+  String get finAmountBadGrouping =>
+      'The commas in that amount are in the wrong places.';
+
+  @override
+  String get finAmountTooLarge => 'That amount is too large.';
+
+  @override
+  String get finAmountWrongCurrency =>
+      'That amount is written in a different currency.';
+
+  @override
+  String get finAmountZero => 'The amount must be more than zero.';
+
+  @override
+  String get finAmountNegative => 'The amount cannot be negative.';
+
+  @override
+  String get finRuleNotFound =>
+      'That record no longer exists. The list has been refreshed.';
+
+  @override
+  String get finRuleVoided =>
+      'That record was voided. Restore it first if you want to change it.';
+
+  @override
+  String get finRuleSuperseded =>
+      'That record was corrected since. Open its current version instead.';
+
+  @override
+  String get finRuleReversalOfReversal =>
+      'A refund cannot be refunded. Record a new transaction instead.';
+
+  @override
+  String get finRuleAlreadyReversed =>
+      'That record already has a refund. It can be refunded only once.';
+
+  @override
+  String get finRuleHasLiveReversal =>
+      'That record has a refund. Void the refund first.';
+
+  @override
+  String get finRuleReversalOrphan =>
+      'That refund cannot be restored while the record it refunds is voided or corrected.';
+
+  @override
+  String get finRuleUnknownAccount => 'That account no longer exists.';
+
+  @override
+  String get finRuleUnknownGoal => 'That savings goal no longer exists.';
+
+  @override
+  String get finRuleUnknownDebt => 'That debt no longer exists.';
+
+  @override
+  String get finRuleUnknownCategory => 'That category no longer exists.';
+
+  @override
+  String get finRuleInvalid =>
+      'That entry is not valid. Check the amount, the date and the accounts.';
+
+  @override
+  String get finRuleCurrencyMismatch =>
+      'The amount and the account use different currencies.';
+
+  @override
+  String get finRuleNoChange =>
+      'Nothing that affects the money changed, so no correction was made.';
+
+  @override
+  String get finRuleOverpayment =>
+      'That payment is more than what is left to pay.';
+
+  @override
+  String get finRuleAccountInUse =>
+      'This account has records, so its opening balance and currency cannot change. Reconcile it to record an adjustment.';
+
+  @override
+  String get finRuleNotCurrent =>
+      'That record was corrected or voided. Edit its current version.';
+
+  @override
+  String get finRuleDeleteRestricted =>
+      'Records still use this, so it cannot be deleted. Archive it instead.';
+
+  @override
+  String get facctAdd => 'Add account';
+
+  @override
+  String get facctFormTitleNew => 'New account';
+
+  @override
+  String get facctFormTitleEdit => 'Edit account';
+
+  @override
+  String get facctFormResize => 'Resize the account form';
+
+  @override
+  String get facctFormSave => 'Save';
+
+  @override
+  String get facctFormCreate => 'Add account';
+
+  @override
+  String get facctCancel => 'Cancel';
+
+  @override
+  String get facctFieldName => 'Name';
+
+  @override
+  String get facctFieldKind => 'Type';
+
+  @override
+  String get facctFieldCurrency => 'Currency';
+
+  @override
+  String get facctFieldOpening => 'Opening balance';
+
+  @override
+  String get facctFieldColour => 'Colour';
+
+  @override
+  String get facctFieldOptional => 'Optional';
+
+  @override
+  String get facctNameRequired => 'Give the account a name.';
+
+  @override
+  String get facctOpeningHelp =>
+      'What the account holds before your first record. It cannot be changed once the account has records.';
+
+  @override
+  String get facctOpeningLocked =>
+      'Locked: this account has records. To change what it holds, reconcile it.';
+
+  @override
+  String get facctCurrencyLocked =>
+      'The currency cannot change once the account has records.';
+
+  @override
+  String get facctKindCash => 'Cash';
+
+  @override
+  String get facctKindBank => 'Bank account';
+
+  @override
+  String get facctKindCard => 'Card';
+
+  @override
+  String get facctKindWallet => 'Digital wallet';
+
+  @override
+  String get facctLoadErrorTitle => 'Accounts could not be loaded';
+
+  @override
+  String get facctLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get facctRetry => 'Try again';
+
+  @override
+  String get facctEmptyTitle => 'No accounts yet';
+
+  @override
+  String get facctEmptyBody =>
+      'Everything you record belongs to an account, such as cash or a bank account. Add one to get started.';
+
+  @override
+  String get facctEmptyAction => 'Add an account';
+
+  @override
+  String facctTotalIn(String currency) {
+    return 'Total in $currency';
+  }
+
+  @override
+  String facctActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String facctKindAndCurrency(String kind, String currency) {
+    return '$kind · $currency';
+  }
+
+  @override
+  String facctOpeningLine(String amount) {
+    return 'Opening $amount';
+  }
+
+  @override
+  String get facctNoRecords => 'No records yet';
+
+  @override
+  String facctActivityLine(int count, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '$count record',
+    );
+    return '$_temp0, last on $dateString';
+  }
+
+  @override
+  String get facctViewTransactions => 'View transactions';
+
+  @override
+  String get facctArchivedTitle => 'Archived';
+
+  @override
+  String get facctMenuEdit => 'Edit';
+
+  @override
+  String get facctMenuReconcile => 'Reconcile';
+
+  @override
+  String get facctMenuMoveUp => 'Move up';
+
+  @override
+  String get facctMenuMoveDown => 'Move down';
+
+  @override
+  String get facctMenuArchive => 'Archive';
+
+  @override
+  String get facctMenuUnarchive => 'Unarchive';
+
+  @override
+  String get facctMenuDelete => 'Delete';
+
+  @override
+  String facctToastArchived(String name) {
+    return '$name archived.';
+  }
+
+  @override
+  String facctToastDeleted(String name) {
+    return '$name deleted.';
+  }
+
+  @override
+  String facctToastAdjusted(String amount) {
+    return 'Adjustment of $amount recorded.';
+  }
+
+  @override
+  String facctDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get facctDeleteBody =>
+      'It has no records, so nothing is lost. You can undo this right after.';
+
+  @override
+  String get facctDeleteConfirm => 'Delete account';
+
+  @override
+  String facctBlockedTitle(String name) {
+    return '$name has records';
+  }
+
+  @override
+  String facctBlockedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records use this account',
+      one: '1 record uses this account',
+    );
+    return '$_temp0. An account with records cannot be deleted, because its history has to stay readable. Archive it instead: it leaves the pickers and keeps its history.';
+  }
+
+  @override
+  String get facctBlockedArchive => 'Archive instead';
+
+  @override
+  String facctReconcileTitle(String name) {
+    return 'Reconcile $name';
+  }
+
+  @override
+  String get facctReconcileIntro =>
+      'Enter the balance your bank or wallet shows. TaskFlow compares it with what your records add up to.';
+
+  @override
+  String get facctReconcileComputed => 'Calculated from records';
+
+  @override
+  String get facctReconcileField => 'Balance shown by the bank or wallet';
+
+  @override
+  String get facctReconcileMatches => 'It matches. Nothing to record.';
+
+  @override
+  String facctReconcileLower(String amount) {
+    return 'Your records are $amount lower than you stated.';
+  }
+
+  @override
+  String facctReconcileHigher(String amount) {
+    return 'Your records are $amount higher than you stated.';
+  }
+
+  @override
+  String get facctReconcileUnavailable =>
+      'The calculated balance is unavailable, so there is nothing to compare with.';
+
+  @override
+  String get facctReconcileReason => 'Reason for the adjustment';
+
+  @override
+  String get facctReconcileReasonDefault =>
+      'Reconciled with the stated balance';
+
+  @override
+  String get facctReconcileReasonRequired =>
+      'Give a reason for the adjustment.';
+
+  @override
+  String get facctReconcileRecord => 'Record adjustment';
+
+  @override
+  String get facctReconcileClose => 'Close';
 }

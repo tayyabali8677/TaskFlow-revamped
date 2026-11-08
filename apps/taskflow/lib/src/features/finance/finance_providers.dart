@@ -38,10 +38,31 @@ final ledgerSnapshotProvider =
   return ref.watch(ledgerReadModelProvider).snapshot();
 });
 
+/// The ledger's value while it recomputes: the last good snapshot stays on
+/// screen (no skeleton flash after every write), but a rebuild that failed is
+/// an error, never the stale value.
+AsyncValue<R> _fromSnapshot<R>(
+  AsyncValue<LedgerSnapshot> snapshot,
+  R Function(LedgerSnapshot s) read,
+) {
+  if (snapshot.hasError) {
+    return AsyncError<R>(
+        snapshot.error!, snapshot.stackTrace ?? StackTrace.empty);
+  }
+  final value = snapshot.value;
+  if (value == null) return AsyncLoading<R>();
+  try {
+    return AsyncData(read(value));
+  } catch (error, stack) {
+    return AsyncError<R>(error, stack);
+  }
+}
+
 /// The balance of every account, by account id.
 final accountBalancesProvider =
     Provider.autoDispose<AsyncValue<Map<String, Money>>>(
-  (ref) => ref.watch(ledgerSnapshotProvider).whenData((s) => s.balances()),
+  (ref) =>
+      _fromSnapshot(ref.watch(ledgerSnapshotProvider), (s) => s.balances()),
 );
 
 /// One account's balance. An account the ledger does not hold yet (created a
@@ -63,9 +84,10 @@ final accountBalanceProvider =
 /// a mix, so the totals are grouped first (D-17).
 final netWorthByCurrencyProvider =
     Provider.autoDispose<AsyncValue<Map<Currency, Money>>>(
-  (ref) => ref
-      .watch(ledgerSnapshotProvider)
-      .whenData((s) => s.ledger.netWorthByCurrency()),
+  (ref) => _fromSnapshot(
+    ref.watch(ledgerSnapshotProvider),
+    (s) => s.ledger.netWorthByCurrency(),
+  ),
 );
 
 /// The accounts of [currency], archived ones left out (the ones a new record

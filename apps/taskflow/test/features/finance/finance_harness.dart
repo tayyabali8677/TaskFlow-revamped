@@ -93,6 +93,7 @@ Future<AppHarness> openFinance(
   Brightness brightness = Brightness.light,
   Future<void> Function(FinanceSeed seed)? seed,
   List<Override> overrides = const [],
+  bool settle = true,
 }) async {
   _recordFrameworkErrors();
   final harness = await pumpApp(
@@ -110,7 +111,8 @@ Future<AppHarness> openFinance(
   );
   for (var i = 0; i < 6; i++) {
     await harness.settle();
-    await tester.pumpAndSettle();
+    // A skeleton animates forever: a test that looks at loading does not settle.
+    if (settle) await tester.pumpAndSettle();
   }
   return harness;
 }

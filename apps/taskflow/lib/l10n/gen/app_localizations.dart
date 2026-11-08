@@ -17551,6 +17551,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In {currency}'**
   String finNetWorthIn(String currency);
+
+  /// No description provided for @finAmountEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount.'**
+  String get finAmountEmpty;
+
+  /// No description provided for @finAmountNotANumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Use numbers and at most one decimal point.'**
+  String get finAmountNotANumber;
+
+  /// No description provided for @finAmountTooManyDecimals.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} has at most {places, plural, =0{no decimal places} one{1 decimal place} other{{places} decimal places}}.'**
+  String finAmountTooManyDecimals(String currency, int places);
+
+  /// No description provided for @finAmountBadGrouping.
+  ///
+  /// In en, this message translates to:
+  /// **'The commas in that amount are in the wrong places.'**
+  String get finAmountBadGrouping;
+
+  /// No description provided for @finAmountTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is too large.'**
+  String get finAmountTooLarge;
+
+  /// No description provided for @finAmountWrongCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is written in a different currency.'**
+  String get finAmountWrongCurrency;
+
+  /// No description provided for @finAmountZero.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount must be more than zero.'**
+  String get finAmountZero;
+
+  /// No description provided for @finAmountNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount cannot be negative.'**
+  String get finAmountNegative;
+
+  /// No description provided for @finRuleNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That record no longer exists. The list has been refreshed.'**
+  String get finRuleNotFound;
+
+  /// No description provided for @finRuleVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'That record was voided. Restore it first if you want to change it.'**
+  String get finRuleVoided;
+
+  /// No description provided for @finRuleSuperseded.
+  ///
+  /// In en, this message translates to:
+  /// **'That record was corrected since. Open its current version instead.'**
+  String get finRuleSuperseded;
+
+  /// No description provided for @finRuleReversalOfReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'A refund cannot be refunded. Record a new transaction instead.'**
+  String get finRuleReversalOfReversal;
+
+  /// No description provided for @finRuleAlreadyReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'That record already has a refund. It can be refunded only once.'**
+  String get finRuleAlreadyReversed;
+
+  /// No description provided for @finRuleHasLiveReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'That record has a refund. Void the refund first.'**
+  String get finRuleHasLiveReversal;
+
+  /// No description provided for @finRuleReversalOrphan.
+  ///
+  /// In en, this message translates to:
+  /// **'That refund cannot be restored while the record it refunds is voided or corrected.'**
+  String get finRuleReversalOrphan;
+
+  /// No description provided for @finRuleUnknownAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'That account no longer exists.'**
+  String get finRuleUnknownAccount;
+
+  /// No description provided for @finRuleUnknownGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'That savings goal no longer exists.'**
+  String get finRuleUnknownGoal;
+
+  /// No description provided for @finRuleUnknownDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'That debt no longer exists.'**
+  String get finRuleUnknownDebt;
+
+  /// No description provided for @finRuleUnknownCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'That category no longer exists.'**
+  String get finRuleUnknownCategory;
+
+  /// No description provided for @finRuleInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That entry is not valid. Check the amount, the date and the accounts.'**
+  String get finRuleInvalid;
+
+  /// No description provided for @finRuleCurrencyMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount and the account use different currencies.'**
+  String get finRuleCurrencyMismatch;
+
+  /// No description provided for @finRuleNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing that affects the money changed, so no correction was made.'**
+  String get finRuleNoChange;
+
+  /// No description provided for @finRuleOverpayment.
+  ///
+  /// In en, this message translates to:
+  /// **'That payment is more than what is left to pay.'**
+  String get finRuleOverpayment;
+
+  /// No description provided for @finRuleAccountInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has records, so its opening balance and currency cannot change. Reconcile it to record an adjustment.'**
+  String get finRuleAccountInUse;
+
+  /// No description provided for @finRuleNotCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'That record was corrected or voided. Edit its current version.'**
+  String get finRuleNotCurrent;
+
+  /// No description provided for @finRuleDeleteRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Records still use this, so it cannot be deleted. Archive it instead.'**
+  String get finRuleDeleteRestricted;
+
+  /// No description provided for @facctAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get facctAdd;
+
+  /// No description provided for @facctFormTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New account'**
+  String get facctFormTitleNew;
+
+  /// No description provided for @facctFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit account'**
+  String get facctFormTitleEdit;
+
+  /// No description provided for @facctFormResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the account form'**
+  String get facctFormResize;
+
+  /// No description provided for @facctFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get facctFormSave;
+
+  /// No description provided for @facctFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get facctFormCreate;
+
+  /// No description provided for @facctCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get facctCancel;
+
+  /// No description provided for @facctFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get facctFieldName;
+
+  /// No description provided for @facctFieldKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get facctFieldKind;
+
+  /// No description provided for @facctFieldCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get facctFieldCurrency;
+
+  /// No description provided for @facctFieldOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get facctFieldOpening;
+
+  /// No description provided for @facctFieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get facctFieldColour;
+
+  /// No description provided for @facctFieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get facctFieldOptional;
+
+  /// No description provided for @facctNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the account a name.'**
+  String get facctNameRequired;
+
+  /// No description provided for @facctOpeningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What the account holds before your first record. It cannot be changed once the account has records.'**
+  String get facctOpeningHelp;
+
+  /// No description provided for @facctOpeningLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked: this account has records. To change what it holds, reconcile it.'**
+  String get facctOpeningLocked;
+
+  /// No description provided for @facctCurrencyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency cannot change once the account has records.'**
+  String get facctCurrencyLocked;
+
+  /// No description provided for @facctKindCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get facctKindCash;
+
+  /// No description provided for @facctKindBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get facctKindBank;
+
+  /// No description provided for @facctKindCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get facctKindCard;
+
+  /// No description provided for @facctKindWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital wallet'**
+  String get facctKindWallet;
+
+  /// No description provided for @facctLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts could not be loaded'**
+  String get facctLoadErrorTitle;
+
+  /// No description provided for @facctLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get facctLoadError;
+
+  /// No description provided for @facctRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get facctRetry;
+
+  /// No description provided for @facctEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get facctEmptyTitle;
+
+  /// No description provided for @facctEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you record belongs to an account, such as cash or a bank account. Add one to get started.'**
+  String get facctEmptyBody;
+
+  /// No description provided for @facctEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get facctEmptyAction;
+
+  /// No description provided for @facctTotalIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Total in {currency}'**
+  String facctTotalIn(String currency);
+
+  /// No description provided for @facctActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String facctActions(String name);
+
+  /// No description provided for @facctKindAndCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {currency}'**
+  String facctKindAndCurrency(String kind, String currency);
+
+  /// No description provided for @facctOpeningLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {amount}'**
+  String facctOpeningLine(String amount);
+
+  /// No description provided for @facctNoRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get facctNoRecords;
+
+  /// Under an account balance: how many records count and the date of the latest, for example "12 records, last on Nov 1, 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} record} other{{count} records}}, last on {date}'**
+  String facctActivityLine(int count, DateTime date);
+
+  /// No description provided for @facctViewTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'View transactions'**
+  String get facctViewTransactions;
+
+  /// No description provided for @facctArchivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get facctArchivedTitle;
+
+  /// No description provided for @facctMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get facctMenuEdit;
+
+  /// No description provided for @facctMenuReconcile.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconcile'**
+  String get facctMenuReconcile;
+
+  /// No description provided for @facctMenuMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get facctMenuMoveUp;
+
+  /// No description provided for @facctMenuMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get facctMenuMoveDown;
+
+  /// No description provided for @facctMenuArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get facctMenuArchive;
+
+  /// No description provided for @facctMenuUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get facctMenuUnarchive;
+
+  /// No description provided for @facctMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get facctMenuDelete;
+
+  /// No description provided for @facctToastArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} archived.'**
+  String facctToastArchived(String name);
+
+  /// No description provided for @facctToastDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} deleted.'**
+  String facctToastDeleted(String name);
+
+  /// No description provided for @facctToastAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment of {amount} recorded.'**
+  String facctToastAdjusted(String amount);
+
+  /// No description provided for @facctDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String facctDeleteTitle(String name);
+
+  /// No description provided for @facctDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It has no records, so nothing is lost. You can undo this right after.'**
+  String get facctDeleteBody;
+
+  /// No description provided for @facctDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get facctDeleteConfirm;
+
+  /// No description provided for @facctBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has records'**
+  String facctBlockedTitle(String name);
+
+  /// No description provided for @facctBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 record uses this account} other{{count} records use this account}}. An account with records cannot be deleted, because its history has to stay readable. Archive it instead: it leaves the pickers and keeps its history.'**
+  String facctBlockedBody(int count);
+
+  /// No description provided for @facctBlockedArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive instead'**
+  String get facctBlockedArchive;
+
+  /// No description provided for @facctReconcileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconcile {name}'**
+  String facctReconcileTitle(String name);
+
+  /// No description provided for @facctReconcileIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the balance your bank or wallet shows. TaskFlow compares it with what your records add up to.'**
+  String get facctReconcileIntro;
+
+  /// No description provided for @facctReconcileComputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated from records'**
+  String get facctReconcileComputed;
+
+  /// No description provided for @facctReconcileField.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance shown by the bank or wallet'**
+  String get facctReconcileField;
+
+  /// No description provided for @facctReconcileMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'It matches. Nothing to record.'**
+  String get facctReconcileMatches;
+
+  /// No description provided for @facctReconcileLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are {amount} lower than you stated.'**
+  String facctReconcileLower(String amount);
+
+  /// No description provided for @facctReconcileHigher.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are {amount} higher than you stated.'**
+  String facctReconcileHigher(String amount);
+
+  /// No description provided for @facctReconcileUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The calculated balance is unavailable, so there is nothing to compare with.'**
+  String get facctReconcileUnavailable;
+
+  /// No description provided for @facctReconcileReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for the adjustment'**
+  String get facctReconcileReason;
+
+  /// No description provided for @facctReconcileReasonDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciled with the stated balance'**
+  String get facctReconcileReasonDefault;
+
+  /// No description provided for @facctReconcileReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason for the adjustment.'**
+  String get facctReconcileReasonRequired;
+
+  /// No description provided for @facctReconcileRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record adjustment'**
+  String get facctReconcileRecord;
+
+  /// No description provided for @facctReconcileClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get facctReconcileClose;
 }
 
 class _AppLocalizationsDelegate
