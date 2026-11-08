@@ -18091,6 +18091,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get facctReconcileClose;
+
+  /// No description provided for @fformTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New transaction'**
+  String get fformTitleNew;
+
+  /// No description provided for @fformTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get fformTitleEdit;
+
+  /// No description provided for @fformResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the transaction form'**
+  String get fformResize;
+
+  /// No description provided for @fformKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get fformKindLabel;
+
+  /// No description provided for @fformKindExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get fformKindExpense;
+
+  /// No description provided for @fformKindIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get fformKindIncome;
+
+  /// No description provided for @fformKindTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get fformKindTransfer;
+
+  /// No description provided for @fformTransferInEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'A transaction cannot be turned into a transfer. Record a transfer instead.'**
+  String get fformTransferInEdit;
+
+  /// No description provided for @fformFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({currency})'**
+  String fformFieldAmount(String currency);
+
+  /// No description provided for @fformClearAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the amount'**
+  String get fformClearAmount;
+
+  /// No description provided for @fformFieldAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get fformFieldAccount;
+
+  /// No description provided for @fformAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get fformAccountHint;
+
+  /// No description provided for @fformAccountEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet. Add one under Accounts.'**
+  String get fformAccountEmpty;
+
+  /// No description provided for @fformAccountNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account.'**
+  String get fformAccountNeeded;
+
+  /// No description provided for @fformAccountOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {balance}'**
+  String fformAccountOption(String name, String balance);
+
+  /// No description provided for @fformAccountOptionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, balance unavailable'**
+  String fformAccountOptionUnavailable(String name);
+
+  /// No description provided for @fformFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fformFieldCategory;
+
+  /// No description provided for @fformCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get fformCategoryHint;
+
+  /// No description provided for @fformCategoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories for this type yet.'**
+  String get fformCategoryEmpty;
+
+  /// No description provided for @fformCategoryNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get fformCategoryNeeded;
+
+  /// No description provided for @fformFrequent.
+  ///
+  /// In en, this message translates to:
+  /// **'Often used'**
+  String get fformFrequent;
+
+  /// No description provided for @fformFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fformFieldDate;
+
+  /// No description provided for @fformFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fformFieldDescription;
+
+  /// No description provided for @fformFieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get fformFieldOptional;
+
+  /// No description provided for @fformReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get fformReceipts;
+
+  /// No description provided for @fformReceiptAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a receipt'**
+  String get fformReceiptAttach;
+
+  /// No description provided for @fformReceiptStaged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be attached when you save.'**
+  String fformReceiptStaged(String name);
+
+  /// No description provided for @fformReceiptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String fformReceiptRemove(String name);
+
+  /// No description provided for @fformReceiptCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 receipt attached} other{{count} receipts attached}}'**
+  String fformReceiptCount(int count);
+
+  /// No description provided for @fformReceiptTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is larger than 10 MB.'**
+  String get fformReceiptTooLarge;
+
+  /// No description provided for @fformReceiptWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a photo (JPG, PNG, WebP or HEIC) or a PDF.'**
+  String get fformReceiptWrongType;
+
+  /// No description provided for @fformReceiptFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The transaction was saved, but the receipt could not be attached.'**
+  String get fformReceiptFailed;
+
+  /// No description provided for @fformRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a recent one'**
+  String get fformRecent;
+
+  /// No description provided for @fformRecentItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {amount}'**
+  String fformRecentItem(String label, String amount);
+
+  /// No description provided for @fformRecentNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description'**
+  String get fformRecentNoDescription;
+
+  /// No description provided for @fformSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get fformSave;
+
+  /// No description provided for @fformSaveAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and add another'**
+  String get fformSaveAnother;
+
+  /// No description provided for @fformCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get fformCancel;
+
+  /// No description provided for @fformSavedAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Ready for the next one.'**
+  String get fformSavedAnother;
+
+  /// No description provided for @fformCorrectionBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving creates a correction. The original is kept in history.'**
+  String get fformCorrectionBanner;
+
+  /// No description provided for @fformPreviewNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance now'**
+  String get fformPreviewNow;
+
+  /// No description provided for @fformPreviewAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance after saving'**
+  String get fformPreviewAfter;
+
+  /// No description provided for @fformPreviewBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'This leaves the account below zero. You can still save.'**
+  String get fformPreviewBelowZero;
+
+  /// No description provided for @fformKeypadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount keypad'**
+  String get fformKeypadLabel;
+
+  /// No description provided for @fformKeypadDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal point'**
+  String get fformKeypadDecimal;
+
+  /// No description provided for @fformKeypadDecimalOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal point, not used by this currency'**
+  String get fformKeypadDecimalOff;
+
+  /// No description provided for @fformKeypadBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Backspace, hold to clear'**
+  String get fformKeypadBackspace;
 }
 
 class _AppLocalizationsDelegate

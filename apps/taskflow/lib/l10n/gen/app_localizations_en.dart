@@ -11687,4 +11687,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facctReconcileClose => 'Close';
+
+  @override
+  String get fformTitleNew => 'New transaction';
+
+  @override
+  String get fformTitleEdit => 'Edit transaction';
+
+  @override
+  String get fformResize => 'Resize the transaction form';
+
+  @override
+  String get fformKindLabel => 'Type';
+
+  @override
+  String get fformKindExpense => 'Expense';
+
+  @override
+  String get fformKindIncome => 'Income';
+
+  @override
+  String get fformKindTransfer => 'Transfer';
+
+  @override
+  String get fformTransferInEdit =>
+      'A transaction cannot be turned into a transfer. Record a transfer instead.';
+
+  @override
+  String fformFieldAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get fformClearAmount => 'Clear the amount';
+
+  @override
+  String get fformFieldAccount => 'Account';
+
+  @override
+  String get fformAccountHint => 'Choose an account';
+
+  @override
+  String get fformAccountEmpty => 'No accounts yet. Add one under Accounts.';
+
+  @override
+  String get fformAccountNeeded => 'Choose an account.';
+
+  @override
+  String fformAccountOption(String name, String balance) {
+    return '$name, $balance';
+  }
+
+  @override
+  String fformAccountOptionUnavailable(String name) {
+    return '$name, balance unavailable';
+  }
+
+  @override
+  String get fformFieldCategory => 'Category';
+
+  @override
+  String get fformCategoryHint => 'Choose a category';
+
+  @override
+  String get fformCategoryEmpty => 'No categories for this type yet.';
+
+  @override
+  String get fformCategoryNeeded => 'Choose a category.';
+
+  @override
+  String get fformFrequent => 'Often used';
+
+  @override
+  String get fformFieldDate => 'Date';
+
+  @override
+  String get fformFieldDescription => 'Description';
+
+  @override
+  String get fformFieldOptional => 'Optional';
+
+  @override
+  String get fformReceipts => 'Receipts';
+
+  @override
+  String get fformReceiptAttach => 'Attach a receipt';
+
+  @override
+  String fformReceiptStaged(String name) {
+    return '$name will be attached when you save.';
+  }
+
+  @override
+  String fformReceiptRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String fformReceiptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receipts attached',
+      one: '1 receipt attached',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fformReceiptTooLarge => 'That file is larger than 10 MB.';
+
+  @override
+  String get fformReceiptWrongType =>
+      'Attach a photo (JPG, PNG, WebP or HEIC) or a PDF.';
+
+  @override
+  String get fformReceiptFailed =>
+      'The transaction was saved, but the receipt could not be attached.';
+
+  @override
+  String get fformRecent => 'Use a recent one';
+
+  @override
+  String fformRecentItem(String label, String amount) {
+    return '$label, $amount';
+  }
+
+  @override
+  String get fformRecentNoDescription => 'No description';
+
+  @override
+  String get fformSave => 'Save';
+
+  @override
+  String get fformSaveAnother => 'Save and add another';
+
+  @override
+  String get fformCancel => 'Cancel';
+
+  @override
+  String get fformSavedAnother => 'Saved. Ready for the next one.';
+
+  @override
+  String get fformCorrectionBanner =>
+      'Saving creates a correction. The original is kept in history.';
+
+  @override
+  String get fformPreviewNow => 'Balance now';
+
+  @override
+  String get fformPreviewAfter => 'Balance after saving';
+
+  @override
+  String get fformPreviewBelowZero =>
+      'This leaves the account below zero. You can still save.';
+
+  @override
+  String get fformKeypadLabel => 'Amount keypad';
+
+  @override
+  String get fformKeypadDecimal => 'Decimal point';
+
+  @override
+  String get fformKeypadDecimalOff =>
+      'Decimal point, not used by this currency';
+
+  @override
+  String get fformKeypadBackspace => 'Backspace, hold to clear';
 }
