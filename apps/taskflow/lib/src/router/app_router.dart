@@ -314,6 +314,8 @@ GoRouter buildAppRouter({
                       CalendarScreen(link: CalendarRoute.fromState(state)),
                     TfDestination.focus =>
                       FocusScreen(link: FocusRoute.fromState(state)),
+                    TfDestination.notes =>
+                      NotesScreen(link: NotesRoute.fromState(state)),
                     _ => _screenFor(destination),
                   },
                   routes: _childrenOf(destination),

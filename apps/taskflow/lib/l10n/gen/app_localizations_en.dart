@@ -9972,4 +9972,383 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fgsEnd => 'End session';
+
+  @override
+  String get notesTitle => 'Notes';
+
+  @override
+  String get notesNew => 'New note';
+
+  @override
+  String get notesReadingLink => 'Reading list';
+
+  @override
+  String notesCountTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesRetry => 'Try again';
+
+  @override
+  String get notesUntitled => 'Untitled note';
+
+  @override
+  String get notesNoExcerpt => 'No text yet';
+
+  @override
+  String get notesSearchHint => 'Search notes';
+
+  @override
+  String get notesSearchLabel => 'Search notes by title and text';
+
+  @override
+  String get notesSearchClear => 'Clear search';
+
+  @override
+  String get notesTagFilterLabel => 'Filter by tag';
+
+  @override
+  String get notesTagAll => 'All tags';
+
+  @override
+  String get notesSortLabel => 'Sort notes';
+
+  @override
+  String get notesSortUpdated => 'Last edited';
+
+  @override
+  String get notesSortCreated => 'Date created';
+
+  @override
+  String get notesSortTitle => 'Title';
+
+  @override
+  String get notesLayoutGrid => 'Show as cards';
+
+  @override
+  String get notesLayoutList => 'Show as a list';
+
+  @override
+  String get notesPlaceAll => 'All notes';
+
+  @override
+  String get notesPlacePinned => 'Pinned';
+
+  @override
+  String get notesPlaceUnfiled => 'No folder';
+
+  @override
+  String get notesFoldersTitle => 'Folders';
+
+  @override
+  String get notesFoldersResize => 'Resize the folders panel';
+
+  @override
+  String get notesFoldersEmpty =>
+      'No folders yet. Notes live at the top level until you make one.';
+
+  @override
+  String get notesFoldersLoadError => 'The folders could not be loaded.';
+
+  @override
+  String get notesFolderNew => 'New folder';
+
+  @override
+  String get notesFolderNewSub => 'New subfolder';
+
+  @override
+  String get notesFolderRename => 'Rename or recolour';
+
+  @override
+  String get notesFolderMove => 'Move folder';
+
+  @override
+  String get notesFolderMoveUp => 'Move up';
+
+  @override
+  String get notesFolderMoveDown => 'Move down';
+
+  @override
+  String get notesFolderDelete => 'Delete folder';
+
+  @override
+  String get notesFolderTopLevel => 'Top level';
+
+  @override
+  String get notesFolderCollapseAll => 'Collapse all folders';
+
+  @override
+  String get notesFolderExpandAll => 'Expand all folders';
+
+  @override
+  String notesFolderExpand(String name) {
+    return 'Expand $name';
+  }
+
+  @override
+  String notesFolderCollapse(String name) {
+    return 'Collapse $name';
+  }
+
+  @override
+  String notesFolderMenuLabel(String name) {
+    return 'Actions for folder $name';
+  }
+
+  @override
+  String notesFolderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesFolderCycle =>
+      'A folder cannot go inside itself or one of its own subfolders.';
+
+  @override
+  String get notesFolderFormTitleNew => 'New folder';
+
+  @override
+  String get notesFolderFormTitleEdit => 'Edit folder';
+
+  @override
+  String notesFolderFormInside(String name) {
+    return 'Inside $name';
+  }
+
+  @override
+  String get notesFolderNameField => 'Folder name';
+
+  @override
+  String get notesFolderNameRequired => 'Give the folder a name.';
+
+  @override
+  String notesFolderNameTooLong(int max) {
+    return 'Keep the name to $max characters or fewer.';
+  }
+
+  @override
+  String get notesFolderColourField => 'Colour';
+
+  @override
+  String get notesFolderCreate => 'Create folder';
+
+  @override
+  String get notesFormCancel => 'Cancel';
+
+  @override
+  String get notesFormSave => 'Save';
+
+  @override
+  String notesFolderDeleteTitle(String name) {
+    return 'Delete the folder $name?';
+  }
+
+  @override
+  String get notesFolderDeleteBody =>
+      'Only the folder is deleted. Its notes move to the top level and its subfolders move up one level. No note is deleted.';
+
+  @override
+  String get notesFolderDeleteNotesMoved => 'Notes moved to the top level';
+
+  @override
+  String get notesFolderDeleteFoldersMoved => 'Subfolders moved up one level';
+
+  @override
+  String get notesFolderDeleteConfirm => 'Delete folder';
+
+  @override
+  String get notesFolderDeleteKeep => 'Keep folder';
+
+  @override
+  String notesFolderDeletedToast(String name) {
+    return 'Folder $name deleted. Its notes are at the top level.';
+  }
+
+  @override
+  String get notesPickerSearch => 'Search folders';
+
+  @override
+  String get notesPickerSearchLabel => 'Search folders by name';
+
+  @override
+  String get notesPickerNoResults => 'No folder has that name.';
+
+  @override
+  String get notesPickerEmpty => 'There are no folders yet.';
+
+  @override
+  String get notesPickerDone => 'Done';
+
+  @override
+  String notesRowEdited(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Edited $dateString';
+  }
+
+  @override
+  String notesRowWords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notesRowLinkedTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count linked tasks',
+      one: '1 linked task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notesRowMoreTags(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get notesPinnedMark => 'Pinned';
+
+  @override
+  String notesMenuLabel(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get notesActionOpen => 'Open';
+
+  @override
+  String get notesActionPin => 'Pin';
+
+  @override
+  String get notesActionUnpin => 'Unpin';
+
+  @override
+  String get notesActionDuplicate => 'Duplicate';
+
+  @override
+  String get notesActionMove => 'Move to folder';
+
+  @override
+  String get notesActionDelete => 'Delete';
+
+  @override
+  String notesDuplicateTitle(String title) {
+    return '$title (copy)';
+  }
+
+  @override
+  String notesMovedToast(String folder) {
+    return 'Moved to $folder.';
+  }
+
+  @override
+  String notesDeleteTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get notesDeleteBody =>
+      'The note leaves your notes together with its saved versions, tags and task links. You can undo this right afterwards.';
+
+  @override
+  String get notesDeleteVersions => 'Saved versions';
+
+  @override
+  String get notesDeleteConfirm => 'Delete note';
+
+  @override
+  String get notesDeleteKeep => 'Keep note';
+
+  @override
+  String get notesDeletedToast => 'Note deleted.';
+
+  @override
+  String get notesEmptyTitle => 'No notes yet';
+
+  @override
+  String get notesEmptyBody =>
+      'Notes hold longer writing: meeting notes, plans, things worth remembering. Each note keeps its own saved history.';
+
+  @override
+  String get notesEmptyAction => 'Write your first note';
+
+  @override
+  String get notesEmptyPlaceTitle => 'Nothing here yet';
+
+  @override
+  String get notesEmptyPlaceBody =>
+      'You have notes, but none in this place. Move a note here from its menu, or start a new one.';
+
+  @override
+  String get notesEmptyPlaceAction => 'New note here';
+
+  @override
+  String get notesEmptyPinnedTitle => 'No pinned notes';
+
+  @override
+  String get notesEmptyPinnedBody =>
+      'Pin a note from its menu to keep it at the top of the list.';
+
+  @override
+  String get notesNoResultsTitle => 'No notes match';
+
+  @override
+  String notesNoResultsQuery(String query) {
+    return 'Nothing matches $query here.';
+  }
+
+  @override
+  String get notesNoResultsTag => 'No note here has that tag.';
+
+  @override
+  String notesNoResultsTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes are hidden by the filters',
+      one: '1 note is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesClearFilters => 'Clear search and tag';
+
+  @override
+  String get notesLoadErrorTitle => 'Notes could not be loaded';
+
+  @override
+  String get notesLoadError =>
+      'Something went wrong while reading your notes. Nothing was lost.';
+
+  @override
+  String get notesPaneEmpty => 'Select a note to read it here.';
+
+  @override
+  String get notesPaneGone => 'This note no longer exists.';
+
+  @override
+  String get notesPreviewOpen => 'Open note';
 }
