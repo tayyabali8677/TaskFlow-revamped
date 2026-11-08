@@ -39,7 +39,9 @@ All 24 tables: classified in `schemaTables` with `syncEnabled`, declared edges, 
 | `tf_data/test/p7_student_test` | 17 |
 | `tf_data/test/backup_p7_test` | 7 |
 | `tf_data/test/migration_test` (new v8 to v9 group, v9 atomic on both connection kinds) | 66 |
+| `tf_data/test/sync/drift_store_p7_test` (store-level class tests) | 17 |
 | `tf_data/test/sync/sim_drift_test` (200 seeds x 3 devices, 12 x 5 devices, 15 new named scenarios) | 92 |
+| Whole `tf_data` suite, one process (`dart test -j 1`), before the store tests were added: 1,646 tests; one failure (a clock count in `drift_store_behaviour_test` that did not expect the two new `tasks` columns), fixed and re-run green | |
 | `tf_data/test/schema_test`, `sync/trigger_test`, `sync/audit_migration_test`, `sync/drift_replica_store_test`, `sync/sync_service_test`, `import_writer_test`, `no_raw_delete_test`, `tombstone_test`, `backup_test`, `backup_property_test` | green |
 
 Updated pins: trigger counts (188 to 284 capture triggers, 200 to 296 with the ledger guards, 311 with the append-only guards), `migrateAndValidate` target 9, `v=9` after a retry, task clock counts, the sim `schemaVersion`, the sync skew test (9), `apps/taskflow/test/features/sync/support/sync_fakes.dart` (`currentTestSchema = 9`; the app suites were not run), the registry list in `trigger_test`, and `test/support/random_db.dart` (constraint-aware values for the new columns).
