@@ -409,9 +409,9 @@ void main() {
   });
 
   group('actions in detail', () {
-    PlannedAction planned(AutomationAction a,
+    PlannedAutomationAction planned(AutomationAction a,
             {String? taskId = 't', int depth = 0}) =>
-        PlannedAction(
+        PlannedAutomationAction(
           ruleId: 'r',
           ruleName: 'Rule r',
           actionIndex: 0,
@@ -1103,6 +1103,6 @@ void main() {
   });
 }
 
-extension on PlannedAction {
+extension on PlannedAutomationAction {
   ActionKind get kind => action.kind;
 }

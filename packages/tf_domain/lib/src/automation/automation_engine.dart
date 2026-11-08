@@ -5,7 +5,7 @@
 /// - **Deterministic.** The same rules, event and history always produce the
 ///   same actions in the same order (rules sort by priority then id).
 /// - **Pure.** No I/O and no clock: `now` is an argument. The engine does not
-///   run anything. It returns [PlannedAction]s; the runner in the data layer
+///   run anything. It returns [PlannedAutomationAction]s; the runner in the data layer
 ///   executes them, writes the log, and feeds back the events they cause.
 /// - **Safe against loops and runaways.** Three independent guards: a depth cap
 ///   (a rule chain is cut at [AutomationLimits.maxDepth]), a per-chain rule set
@@ -73,8 +73,8 @@ final class SkippedRule {
 }
 
 /// One action to run.
-final class PlannedAction {
-  const PlannedAction({
+final class PlannedAutomationAction {
+  const PlannedAutomationAction({
     required this.ruleId,
     required this.ruleName,
     required this.actionIndex,
@@ -121,7 +121,7 @@ final class EvaluationResult {
   });
 
   /// The actions to run, in order.
-  final List<PlannedAction> actions;
+  final List<PlannedAutomationAction> actions;
 
   /// Rules whose trigger matched but that did not run, and why.
   final List<SkippedRule> skipped;
@@ -173,7 +173,7 @@ final class DryRunStep {
     required this.applied,
   });
 
-  final PlannedAction action;
+  final PlannedAutomationAction action;
   final AppliedStep applied;
 }
 
@@ -387,7 +387,7 @@ abstract final class AutomationEngine {
     }
     var totalRuns = runsInWindow.values.fold<int>(0, (s, e) => s + e.length);
 
-    final actions = <PlannedAction>[];
+    final actions = <PlannedAutomationAction>[];
     final skipped = <SkippedRule>[];
     final matched = <String>[];
     final runaway = <String>[];
@@ -443,7 +443,7 @@ abstract final class AutomationEngine {
         if (a.kind.targetsTask && task == null) continue;
         any = true;
         actions.add(
-          PlannedAction(
+          PlannedAutomationAction(
             ruleId: rule.id,
             ruleName: rule.name,
             actionIndex: i,
@@ -504,7 +504,7 @@ abstract final class AutomationEngine {
     final sorted = tasks.where((t) => t.isOpen && t.dueDate != null).toList()
       ..sort((a, b) => a.id.compareTo(b.id));
 
-    final actions = <PlannedAction>[];
+    final actions = <PlannedAutomationAction>[];
     final skipped = <SkippedRule>[];
     final matched = <String>[];
     final runaway = <String>{};
@@ -563,7 +563,8 @@ abstract final class AutomationEngine {
   /// raise none (no trigger listens for them). An action that changes nothing
   /// (the task already has that status, tag or priority) raises nothing, which
   /// is what stops most self-triggering rules from looping.
-  static AppliedStep apply(PlannedAction a, Map<String, RuleTask> tasks) {
+  static AppliedStep apply(
+      PlannedAutomationAction a, Map<String, RuleTask> tasks) {
     final store = {...tasks};
     final source = a.taskId == null ? null : store[a.taskId!];
     AppliedStep unchanged({String? notification}) => AppliedStep(
