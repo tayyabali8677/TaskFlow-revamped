@@ -16,6 +16,8 @@ import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/plan/energy_zones_screen.dart';
 import 'package:taskflow/src/features/settings/appearance/appearance_screen.dart';
 import 'package:taskflow/src/features/settings/data_backup/data_backup_screen.dart';
+import 'package:taskflow/src/features/settings/help/help_screen.dart';
+import 'package:taskflow/src/features/settings/shortcuts/shortcuts_reference.dart';
 import 'package:taskflow/src/features/settings/notifications/notification_settings_screen.dart';
 import 'package:taskflow/src/features/settings/notifications/reminders_screen.dart';
 import 'package:taskflow/src/features/settings/settings_screen.dart';
@@ -30,7 +32,7 @@ import 'data_backup/harness.dart' show MemoryBackupStorage;
 Future<AppHarness> _pumpHub(
   WidgetTester tester, {
   TfPlatformKind platform = TfPlatformKind.desktop,
-  Size size = const Size(1280, 900),
+  Size size = const Size(1280, 2000),
   double textScale = 1,
   Brightness brightness = Brightness.light,
   MemoryPreferenceStore? prefs,
@@ -96,6 +98,8 @@ void main() {
         'Sync',
         'Data and backup',
         'Backups and import',
+        'Help topics',
+        'Keyboard shortcuts',
         'About',
       ]) {
         expect(find.text(text), findsWidgets, reason: text);
@@ -136,6 +140,7 @@ void main() {
       ),
       ('Reminders', '/settings/$remindersPath', RemindersScreen),
       ('Backups and import', '/settings/$dataBackupPath', DataBackupScreen),
+      ('Help topics', '/settings/$helpPath', HelpScreen),
     ];
     for (final (title, path, type) in cases) {
       testWidgets(title, (tester) async {
@@ -152,6 +157,28 @@ void main() {
       await _tapRow(app, 'Energy zones');
       expect(_location(app), '/plan/energy');
       expect(find.byType(EnergyZonesScreen), findsOneWidget);
+      await app.dispose();
+    });
+
+    testWidgets('Keyboard shortcuts opens the reference (computers only)',
+        (tester) async {
+      final app = await _pumpHub(tester);
+      await _tapRow(app, 'Keyboard shortcuts');
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(ShortcutsReferenceBody), findsOneWidget);
+      await app.dispose();
+    });
+
+    testWidgets('on a phone the shortcuts row is not promoted; Help has it',
+        (tester) async {
+      final app = await _pumpHub(
+        tester,
+        platform: TfPlatformKind.android,
+        size: const Size(400, 2000),
+      );
+      expect(find.text('Help topics'), findsOneWidget);
+      expect(find.text('Keyboard shortcuts'), findsNothing);
       await app.dispose();
     });
 
@@ -183,6 +210,11 @@ void main() {
       await app.settle();
       expect(find.text('Notification settings'), findsOneWidget);
       expect(find.text('Reminders'), findsOneWidget);
+
+      await tester.enterText(_searchField, 'hotkeys');
+      await app.settle();
+      expect(find.text('Keyboard shortcuts'), findsOneWidget);
+      expect(find.text('Reminders'), findsNothing);
     });
 
     testWidgets('a search with no match says so and can be cleared',

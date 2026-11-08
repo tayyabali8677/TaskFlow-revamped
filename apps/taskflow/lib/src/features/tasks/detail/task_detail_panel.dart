@@ -43,6 +43,7 @@ import '../../../core/errors/error_boundary.dart';
 import '../../../core/errors/error_reporter.dart';
 import '../../../core/feedback/write_failed.dart';
 import '../../../core/routes/unavailable_route_state.dart';
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
 import '../../../router/app_routes.dart';
@@ -711,7 +712,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final k = event.logicalKey;
     final kb = HardwareKeyboard.instance;
-    if (k == LogicalKeyboardKey.escape) {
+    if (AppShortcutRegistry.escape.usesKey(k)) {
       if (_typing) {
         if (_titleFocus.hasFocus && _titleDirty) {
           _title.text = _baseline!.title; // Escape in the title reverts it
@@ -727,11 +728,11 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
     }
     final task = _latest;
     if (task == null) return KeyEventResult.ignored;
-    if (k == LogicalKeyboardKey.keyE) {
+    if (AppShortcutRegistry.detailEdit.usesKey(k)) {
       unawaited(_edit(task));
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.space) {
+    if (AppShortcutRegistry.detailComplete.usesKey(k)) {
       unawaited(_toggleComplete(task));
       return KeyEventResult.handled;
     }

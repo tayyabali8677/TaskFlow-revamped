@@ -38,6 +38,7 @@ import '../features/wellness/wellbeing_report_screen.dart';
 import '../features/wellness/wellness_hub_screen.dart';
 import '../features/settings/appearance/appearance_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
+import '../features/settings/help/help_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
 import '../features/settings/notifications/reminders_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -73,6 +74,10 @@ const String remindersPath = 'reminders';
 /// Relative path (under `/settings`) of Appearance (S-85).
 const String appearancePath = 'appearance';
 
+/// Relative path (under `/settings`) of Help (S-93); `?topic=<id>` opens one
+/// topic.
+const String helpPath = 'help';
+
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
   for (final destination in TfDestination.values) {
@@ -103,6 +108,11 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: appearancePath,
             builder: (context, state) => const AppearanceScreen(),
+          ),
+          GoRoute(
+            path: helpPath,
+            builder: (context, state) =>
+                HelpScreen(topicId: state.uri.queryParameters['topic']),
           ),
           GoRoute(
             path: dataBackupPath,

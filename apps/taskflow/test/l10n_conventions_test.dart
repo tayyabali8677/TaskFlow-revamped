@@ -106,6 +106,8 @@ const _prefixes = <String>{
   'fdash', // Finance dashboard S-58 (P6-T13)
   'shub', // Settings hub rows, search and keywords (P7-T35)
   'appear', // Appearance S-85 (P7-T35)
+  'kbd', // Keyboard shortcuts reference S-94 (P7-T42)
+  'help', // Help S-93 (P7-T42)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

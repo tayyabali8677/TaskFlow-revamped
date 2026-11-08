@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/shortcuts/shortcut_registry.dart';
 import '../../core/routes/route_ids.dart';
 import '../../core/routes/unavailable_route_state.dart';
 import '../../l10n/l10n.dart';
@@ -127,6 +128,9 @@ class _ResizeHandleState extends State<_ResizeHandle> {
     }
     final step = HardwareKeyboard.instance.isShiftPressed ? 48.0 : 16.0;
     final k = event.logicalKey;
+    if (!AppShortcutRegistry.detailResize.usesKey(k)) {
+      return KeyEventResult.ignored;
+    }
     if (k == LogicalKeyboardKey.arrowLeft) {
       widget.onChanged(widget.width + step);
     } else if (k == LogicalKeyboardKey.arrowRight) {

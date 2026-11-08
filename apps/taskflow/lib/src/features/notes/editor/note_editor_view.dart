@@ -25,12 +25,12 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../core/feedback/write_failed.dart';
 import '../../../di/notes_providers.dart';
 import '../../../di/platform.dart';
@@ -553,9 +553,9 @@ class _NoteEditorViewState extends ConsumerState<NoteEditorView>
 
     final content = CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.keyK, control: true): _link,
-        const SingleActivator(LogicalKeyboardKey.keyS, control: true):
-            _saveVersion,
+        for (final a in AppShortcutRegistry.noteLink.activators) a: _link,
+        for (final a in AppShortcutRegistry.noteSave.activators)
+          a: _saveVersion,
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

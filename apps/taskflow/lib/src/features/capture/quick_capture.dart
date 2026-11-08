@@ -19,12 +19,12 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/shortcuts/shortcut_registry.dart';
 import '../../core/feedback/write_failed.dart';
 import '../../core/forms/open_editors.dart';
 import '../../core/forms/unsaved_guard.dart';
@@ -935,10 +935,8 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
       dirty: typedSomething,
       child: CallbackShortcuts(
         bindings: {
-          const SingleActivator(LogicalKeyboardKey.enter, control: true): () =>
-              unawaited(_add(close: true)),
-          const SingleActivator(LogicalKeyboardKey.enter, meta: true): () =>
-              unawaited(_add(close: true)),
+          for (final a in AppShortcutRegistry.formSave.activators)
+            a: () => unawaited(_add(close: true)),
         },
         child: Padding(
           padding: widget.asSheet

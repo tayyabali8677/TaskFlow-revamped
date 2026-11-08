@@ -69,6 +69,11 @@ void main() {
     expect(find.text('Appearance'), findsOneWidget);
     expect(find.text('Data and backup'), findsOneWidget);
     expect(find.text('About'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Version 0.1.0'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Version 0.1.0'), findsOneWidget);
 
     await tester.tap(find.text('Backups and import'));

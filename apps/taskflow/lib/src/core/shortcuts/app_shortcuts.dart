@@ -5,8 +5,12 @@
 ///    modal is already open.
 ///  * **Ctrl/Cmd+Z**: undo the newest action, only when focus is not in a text
 ///    field (the field's own undo wins) and the action has not expired.
+///  * **Ctrl/Cmd+/**: the keyboard shortcut reference (S-94).
 ///  * **Escape**: closes the topmost overlay that did not handle it itself,
 ///    otherwise clears a list selection.
+///
+/// What each key does is decided by `AppShortcutRegistry`, which this layer and
+/// every other handler read, so the reference lists exactly what works.
 ///
 /// The layer is a `Focus` that grabs focus at start-up and sits above the
 /// navigator, so the shortcuts work from a cold start, before the user has
@@ -26,7 +30,9 @@ import '../../features/capture/capture_launcher.dart';
 import '../../features/search/command_palette_launcher.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
+import '../../features/settings/shortcuts/shortcuts_reference.dart';
 import '../selection/selection_controller.dart';
+import 'shortcut_registry.dart';
 import '../undo/undo_service.dart';
 
 class AppShortcuts extends ConsumerStatefulWidget {
@@ -54,35 +60,30 @@ class _AppShortcutsState extends ConsumerState<AppShortcuts> {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final context = _overlayContext;
     if (context == null) return KeyEventResult.ignored;
-    final keyboard = HardwareKeyboard.instance;
-    final key = event.logicalKey;
-    final command = keyboard.isControlPressed || keyboard.isMetaPressed;
-
-    if (command && !keyboard.isShiftPressed && !keyboard.isAltPressed) {
-      if (key == LogicalKeyboardKey.keyK || key == LogicalKeyboardKey.keyN) {
-        if (!tfModalIsOpen(context)) {
-          if (key == LogicalKeyboardKey.keyK) {
-            unawaited(_palette(context));
-          } else {
-            unawaited(_capture(context));
-          }
+    if (AppShortcutRegistry.palette.matches(event) ||
+        AppShortcutRegistry.capture.matches(event) ||
+        AppShortcutRegistry.shortcutsHelp.matches(event)) {
+      if (!tfModalIsOpen(context)) {
+        if (AppShortcutRegistry.palette.matches(event)) {
+          unawaited(_palette(context));
+        } else if (AppShortcutRegistry.capture.matches(event)) {
+          unawaited(_capture(context));
+        } else {
+          unawaited(showShortcutsReference(context));
         }
-        return KeyEventResult.handled;
       }
-      if (key == LogicalKeyboardKey.keyZ) {
-        if (_inTextField()) return KeyEventResult.ignored;
-        final service = ref.read(undoServiceProvider);
-        // Nothing to undo (or only expired actions): let the key pass.
-        if (!service.canUndo) return KeyEventResult.ignored;
-        unawaited(_undo(context, service));
-        return KeyEventResult.handled;
-      }
+      return KeyEventResult.handled;
+    }
+    if (AppShortcutRegistry.undo.matches(event)) {
+      if (_inTextField()) return KeyEventResult.ignored;
+      final service = ref.read(undoServiceProvider);
+      // Nothing to undo (or only expired actions): let the key pass.
+      if (!service.canUndo) return KeyEventResult.ignored;
+      unawaited(_undo(context, service));
+      return KeyEventResult.handled;
     }
 
-    if (key == LogicalKeyboardKey.escape &&
-        !command &&
-        !keyboard.isShiftPressed &&
-        !keyboard.isAltPressed) {
+    if (AppShortcutRegistry.escape.matches(event)) {
       return _escape(context);
     }
     return KeyEventResult.ignored;

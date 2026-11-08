@@ -5,11 +5,13 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../di/appearance_providers.dart';
+import '../../di/platform.dart';
 import '../../di/sync_providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
 import '../../router/app_routes.dart' show EnergyZonesRoute;
 import 'data_backup/backup_controller.dart';
+import 'shortcuts/shortcuts_reference.dart';
 
 /// One row of the hub: where it goes, what it says, and the words a person
 /// might search for it by.
@@ -144,6 +146,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           keywords: l10n.shubKeywordsSync,
           onTap: () => _open(context, syncPath),
         ),
+      ]),
+      _Group(l10n.helpTitle, [
+        _Entry(
+          title: l10n.helpRowTitle,
+          body: l10n.helpRowBody,
+          keywords: l10n.helpKeywords,
+          onTap: () => _open(context, helpPath),
+        ),
+        // Reachable from Help on a phone, not promoted: it needs a keyboard.
+        if (ref.watch(platformKindProvider) != TfPlatformKind.android)
+          _Entry(
+            title: l10n.kbdRowTitle,
+            body: l10n.kbdRowBody,
+            keywords: l10n.kbdKeywords,
+            onTap: () => showShortcutsReference(context),
+          ),
       ]),
       _Group(l10n.settingsDataTitle, [
         _Entry(

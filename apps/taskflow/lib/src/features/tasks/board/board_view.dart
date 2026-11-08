@@ -22,6 +22,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../core/selection/selection_controller.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
@@ -221,7 +222,7 @@ class _ColumnAddState extends State<_ColumnAdd> {
     }
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.escape): _hide,
+        for (final a in AppShortcutRegistry.escape.activators) a: _hide,
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -452,7 +453,7 @@ class _BoardCard extends ConsumerWidget {
       canRequestFocus: false,
       onKeyEvent: (node, event) {
         if (event is KeyDownEvent &&
-            event.logicalKey == LogicalKeyboardKey.keyX &&
+            AppShortcutRegistry.listToggle.usesKey(event.logicalKey) &&
             !HardwareKeyboard.instance.isControlPressed &&
             !HardwareKeyboard.instance.isAltPressed) {
           selection.toggle(task.id);

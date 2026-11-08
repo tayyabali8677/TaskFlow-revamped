@@ -16,12 +16,12 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../core/selection/selection_controller.dart';
 import '../../../di/providers.dart';
 import '../../../l10n/l10n.dart';
@@ -535,7 +535,9 @@ class _EstimateEditorState extends State<_EstimateEditor> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return CallbackShortcuts(
-      bindings: {const SingleActivator(LogicalKeyboardKey.escape): _cancel},
+      bindings: {
+        for (final a in AppShortcutRegistry.escape.activators) a: _cancel,
+      },
       child: TfDurationField(
         value: widget.task.estimateMinutes,
         focusNode: _focus,

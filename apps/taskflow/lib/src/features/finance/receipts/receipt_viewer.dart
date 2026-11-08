@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../l10n/l10n.dart';
 import '../../tasks/form/form_labels.dart';
 import 'receipts_model.dart';
@@ -134,15 +135,11 @@ class _ViewerState extends ConsumerState<_Viewer> {
       autofocus: true,
       onKeyEvent: (node, event) {
         if (event is! KeyDownEvent) return KeyEventResult.ignored;
-        if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
-          _move(-1);
+        if (AppShortcutRegistry.receiptStep.usesKey(event.logicalKey)) {
+          _move(event.logicalKey == LogicalKeyboardKey.arrowLeft ? -1 : 1);
           return KeyEventResult.handled;
         }
-        if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
-          _move(1);
-          return KeyEventResult.handled;
-        }
-        if (event.logicalKey == LogicalKeyboardKey.escape) {
+        if (AppShortcutRegistry.escape.usesKey(event.logicalKey)) {
           Navigator.of(context).pop();
           return KeyEventResult.handled;
         }

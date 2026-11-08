@@ -5,11 +5,11 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/shortcuts/shortcut_registry.dart';
 import '../../core/errors/error_boundary.dart';
 import '../../core/feedback/write_failed.dart';
 import '../../di/providers.dart';
@@ -601,7 +601,8 @@ class _RenameRowState extends ConsumerState<_RenameRow> {
       padding: const EdgeInsets.symmetric(vertical: TfSpacing.s3),
       child: CallbackShortcuts(
         bindings: {
-          const SingleActivator(LogicalKeyboardKey.escape): widget.onDone,
+          for (final a in AppShortcutRegistry.escape.activators)
+            a: widget.onDone,
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

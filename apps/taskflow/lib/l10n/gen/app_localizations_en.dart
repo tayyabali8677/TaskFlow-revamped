@@ -14804,4 +14804,413 @@ class AppLocalizationsEn extends AppLocalizations {
   String appearSummary(String theme, String density, int percent) {
     return 'Theme: $theme. Density: $density. Text: $percent%.';
   }
+
+  @override
+  String get kbdTitle => 'Keyboard shortcuts';
+
+  @override
+  String get kbdRowTitle => 'Keyboard shortcuts';
+
+  @override
+  String get kbdRowBody => 'Every key combination, searchable.';
+
+  @override
+  String get kbdKeywords => 'keyboard shortcuts keys hotkeys keybindings';
+
+  @override
+  String get kbdSearchHint => 'Search shortcuts';
+
+  @override
+  String get kbdSearchLabel => 'Search shortcuts';
+
+  @override
+  String get kbdSearchClear => 'Clear search';
+
+  @override
+  String get kbdClose => 'Close';
+
+  @override
+  String get kbdHardwareNote =>
+      'Shortcuts need a keyboard connected to this device.';
+
+  @override
+  String kbdNoMatchTitle(String query) {
+    return 'No shortcut matches \"$query\"';
+  }
+
+  @override
+  String get kbdNoMatchBody =>
+      'Try a key name or an action, such as undo or search.';
+
+  @override
+  String get kbdGroupGlobal => 'Everywhere';
+
+  @override
+  String get kbdGroupList => 'Lists and details';
+
+  @override
+  String get kbdGroupEditor => 'Forms and editors';
+
+  @override
+  String get kbdGroupTimer => 'Timer';
+
+  @override
+  String get kbdKeyCtrl => 'Ctrl';
+
+  @override
+  String get kbdKeyCmd => 'Cmd';
+
+  @override
+  String get kbdKeyShift => 'Shift';
+
+  @override
+  String get kbdKeyAlt => 'Alt';
+
+  @override
+  String get kbdKeyEnter => 'Enter';
+
+  @override
+  String get kbdKeyEsc => 'Esc';
+
+  @override
+  String get kbdKeyDelete => 'Delete';
+
+  @override
+  String get kbdKeyBackspace => 'Backspace';
+
+  @override
+  String get kbdKeyHome => 'Home';
+
+  @override
+  String get kbdKeyEnd => 'End';
+
+  @override
+  String get kbdKeySpace => 'Space';
+
+  @override
+  String kbdRowSemantic(String action, String keys) {
+    return '$action: $keys';
+  }
+
+  @override
+  String get kbdDescPalette => 'Open search and commands';
+
+  @override
+  String get kbdDescCapture => 'Quick capture a task';
+
+  @override
+  String get kbdDescUndo => 'Undo the last action';
+
+  @override
+  String get kbdDescShortcutsHelp => 'Show this list';
+
+  @override
+  String get kbdDescEscape =>
+      'Close the open panel, dialog or editor, or clear the selection';
+
+  @override
+  String get kbdDescListNext => 'Move to the next row';
+
+  @override
+  String get kbdDescListPrevious => 'Move to the previous row';
+
+  @override
+  String get kbdDescListExtend => 'Extend the selection while moving';
+
+  @override
+  String get kbdDescListFirst => 'Jump to the first row';
+
+  @override
+  String get kbdDescListLast => 'Jump to the last row';
+
+  @override
+  String get kbdDescListToggle => 'Select or deselect the row';
+
+  @override
+  String get kbdDescListSelectAll => 'Select every row';
+
+  @override
+  String get kbdDescListReorder => 'Move the row up or down';
+
+  @override
+  String get kbdDescListDelete => 'Delete the row or the selection';
+
+  @override
+  String get kbdDescDetailEdit => 'Edit the open task';
+
+  @override
+  String get kbdDescDetailComplete => 'Complete or reopen the open task';
+
+  @override
+  String get kbdDescDetailResize =>
+      'Resize the task panel, once its edge has focus';
+
+  @override
+  String get kbdDescReceiptStep => 'Show the previous or next receipt';
+
+  @override
+  String get kbdDescFormSave => 'Save the form';
+
+  @override
+  String get kbdDescNoteLink => 'Add a link in the note';
+
+  @override
+  String get kbdDescNoteSave => 'Save a version of the note';
+
+  @override
+  String get kbdDescKeypadDigits => 'Type digits on the amount keypad';
+
+  @override
+  String get kbdDescKeypadDecimal => 'Type the decimal point';
+
+  @override
+  String get kbdDescKeypadBackspace => 'Remove the last digit';
+
+  @override
+  String get kbdDescKeypadClear => 'Clear the amount';
+
+  @override
+  String get kbdDescPaletteMove => 'Search: move through the results';
+
+  @override
+  String get kbdDescPaletteFilter => 'Search: switch the kind of result';
+
+  @override
+  String get kbdDescPaletteOpen => 'Search: open the selected result';
+
+  @override
+  String get kbdDescPaletteComplete => 'Search: complete the selected task';
+
+  @override
+  String get kbdDescInboxToday => 'Inbox: due today';
+
+  @override
+  String get kbdDescInboxTomorrow => 'Inbox: due tomorrow';
+
+  @override
+  String get kbdDescInboxDate => 'Inbox: pick a due date';
+
+  @override
+  String get kbdDescInboxProject => 'Inbox: pick a project';
+
+  @override
+  String get kbdDescInboxPriority =>
+      'Inbox: set the priority, from 1 (highest) to 5';
+
+  @override
+  String get kbdDescInboxSomeday => 'Inbox: move to Someday';
+
+  @override
+  String get kbdDescInboxComplete => 'Inbox: complete';
+
+  @override
+  String get kbdDescInboxOpen => 'Inbox: open the task';
+
+  @override
+  String get kbdDescInboxSort => 'Inbox: open the sort panel for the row';
+
+  @override
+  String get kbdDescRitualStep => 'Daily ritual: previous or next step';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpRowTitle => 'Help topics';
+
+  @override
+  String get helpRowBody => 'How each part of TaskFlow works.';
+
+  @override
+  String get helpKeywords => 'help guide how to topics manual faq';
+
+  @override
+  String get helpBack => 'Back to Settings';
+
+  @override
+  String get helpBackToTopics => 'All topics';
+
+  @override
+  String get helpSearchHint => 'Search help';
+
+  @override
+  String get helpSearchLabel => 'Search help';
+
+  @override
+  String get helpSearchClear => 'Clear search';
+
+  @override
+  String helpNoMatchTitle(String query) {
+    return 'No help topic matches \"$query\"';
+  }
+
+  @override
+  String get helpNoMatchBody =>
+      'Try one word, such as backup, reminder or habit.';
+
+  @override
+  String get helpNoMatchClear => 'Show all topics';
+
+  @override
+  String get helpListLabel => 'Help topics';
+
+  @override
+  String helpOpenScreen(String screen) {
+    return 'Open $screen';
+  }
+
+  @override
+  String helpVersionLine(String version, String build) {
+    return 'Version $version, build $build';
+  }
+
+  @override
+  String get helpVersionUnavailable => 'Version information is not available.';
+
+  @override
+  String get helpShortcutsTitle => 'Keyboard shortcuts';
+
+  @override
+  String get helpShortcutsBody =>
+      'Every key combination the app understands, grouped by where it works.';
+
+  @override
+  String get helpShortcutsOpen => 'Show the shortcuts';
+
+  @override
+  String get helpGroupStart => 'Getting started';
+
+  @override
+  String get helpGroupTasks => 'Tasks and planning';
+
+  @override
+  String get helpGroupLife => 'Habits, goals and wellbeing';
+
+  @override
+  String get helpGroupNotes => 'Notes';
+
+  @override
+  String get helpGroupMoney => 'Money';
+
+  @override
+  String get helpGroupData => 'Your data and settings';
+
+  @override
+  String get helpTopicLocalTitle => 'Where your data lives';
+
+  @override
+  String get helpTopicLocalBody =>
+      'Everything you enter is stored in a database on this device. TaskFlow works without an internet connection, and nothing is sent anywhere unless you turn on sync yourself. Back it up from Settings so a lost device does not mean lost work.';
+
+  @override
+  String get helpTopicTodayTitle => 'Today';
+
+  @override
+  String get helpTopicTodayBody =>
+      'Today gathers what is due now, what is overdue and what you planned for the day. Complete a task from the checkbox, open it to see its details, and let the list shrink as the day goes.';
+
+  @override
+  String get helpTopicCaptureTitle => 'Quick capture';
+
+  @override
+  String get helpTopicCaptureBody =>
+      'Press Ctrl+N, or use the New button, to add a task in a few seconds. Type the title and, if you like, words such as a date or a priority; the chips under the field show what was understood. New tasks without a project land in the Inbox.';
+
+  @override
+  String get helpTopicSearchTitle => 'Search and commands';
+
+  @override
+  String get helpTopicSearchBody =>
+      'Press Ctrl+K to search tasks, notes and projects and to run commands such as switching the theme or opening a screen. On a phone, use the search button in the bar at the bottom.';
+
+  @override
+  String get helpTopicTasksTitle => 'Tasks: list, board and table';
+
+  @override
+  String get helpTopicTasksBody =>
+      'Tasks can be shown as a list, a board with columns by status, or a table you can edit in place. Filters, sorting and grouping are remembered for next time. Select several rows to change them together, and use Undo if you change your mind.';
+
+  @override
+  String get helpTopicProjectsTitle => 'Projects, areas and tags';
+
+  @override
+  String get helpTopicProjectsBody =>
+      'Projects group tasks that belong to one outcome; areas group projects by part of your life; tags cut across both. Open a project to see its tasks and progress, and manage tags from the Tags page.';
+
+  @override
+  String get helpTopicRepeatTitle => 'Repeating tasks and reminders';
+
+  @override
+  String get helpTopicRepeatBody =>
+      'Give a task a repeat rule and each occurrence appears when it is due; stopping the rule keeps the task you already have. Reminders fire at the time you set, with quiet hours and a default offset in the notification settings.';
+
+  @override
+  String get helpTopicCalendarTitle => 'Calendar and daily plan';
+
+  @override
+  String get helpTopicCalendarBody =>
+      'The calendar shows your tasks by week or month. The daily plan lays a day out in time blocks, and energy zones tell the planner when you do your best focused work.';
+
+  @override
+  String get helpTopicFocusTitle => 'Focus timer';
+
+  @override
+  String get helpTopicFocusBody =>
+      'Start a focus session on a task, work through the phase, and take the break. Sessions are saved to the focus history, and a small timer stays visible while you move around the app.';
+
+  @override
+  String get helpTopicHabitsTitle => 'Habits and routine';
+
+  @override
+  String get helpTopicHabitsBody =>
+      'Track habits with streaks and challenges, and walk through a daily routine in order. Check a habit off each day it is done; a skipped day is recorded as a skip, not as a failure.';
+
+  @override
+  String get helpTopicWellnessTitle => 'Wellness';
+
+  @override
+  String get helpTopicWellnessBody =>
+      'Log your mood, sleep, gratitude, water and steps, and read the weekly report that puts them side by side. Entries stay on your device like everything else.';
+
+  @override
+  String get helpTopicGoalsTitle => 'Goals and milestones';
+
+  @override
+  String get helpTopicGoalsBody =>
+      'Goals hold key results you can measure; milestones mark the dates that matter on the way. The weekly review helps you look back at the week and choose what comes next.';
+
+  @override
+  String get helpTopicNotesTitle => 'Notes and reading list';
+
+  @override
+  String get helpTopicNotesBody =>
+      'Notes can link to tasks and to each other, and keep earlier versions you can restore. The reading list keeps articles and books you want to get to.';
+
+  @override
+  String get helpTopicFinanceTitle => 'Finance';
+
+  @override
+  String get helpTopicFinanceBody =>
+      'Record accounts, transactions and transfers, set budgets, save toward goals and track debts. A recorded amount is never edited silently: you correct it, reverse it or void it, and the history shows what happened.';
+
+  @override
+  String get helpTopicBackupTitle => 'Backups and moving your data';
+
+  @override
+  String get helpTopicBackupBody =>
+      'Back up now, turn on automatic backups, export a copy to a place you choose, and restore from a backup after checking what it contains. Restoring makes a safety copy of your current data first.';
+
+  @override
+  String get helpTopicSyncTitle => 'Syncing devices';
+
+  @override
+  String get helpTopicSyncBody =>
+      'Pair this device with another one to keep the same data on both. Pairing and the state of each device are on the Sync page.';
+
+  @override
+  String get helpTopicAppearanceTitle => 'Appearance';
+
+  @override
+  String get helpTopicAppearanceBody =>
+      'Choose light, dark or the device setting, comfortable or compact spacing, the text size and an accent colour. These choices apply to this device only.';
 }

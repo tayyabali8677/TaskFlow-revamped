@@ -12,12 +12,12 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../core/errors/error_reporter.dart';
 import '../../../core/feedback/write_failed.dart';
 import '../../../core/forms/open_editors.dart';
@@ -884,9 +884,7 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
       onSave: () => _save(close: false),
       child: CallbackShortcuts(
         bindings: {
-          const SingleActivator(LogicalKeyboardKey.enter, control: true):
-              _trySave,
-          const SingleActivator(LogicalKeyboardKey.enter, meta: true): _trySave,
+          for (final a in AppShortcutRegistry.formSave.activators) a: _trySave,
         },
         child: Focus(
           autofocus: _editing,

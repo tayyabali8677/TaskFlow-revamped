@@ -18,6 +18,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/selection/selection_controller.dart';
+import '../../core/shortcuts/shortcut_registry.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
@@ -212,56 +213,55 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
     final index = _order.indexOf(key);
     final row = _rowOf[key];
     if (index < 0 || row == null) return KeyEventResult.ignored;
-    final k = event.logicalKey;
     final kb = HardwareKeyboard.instance;
     final ctrl = kb.isControlPressed || kb.isMetaPressed;
 
-    if (kb.isAltPressed &&
-        (k == LogicalKeyboardKey.arrowUp ||
-            k == LogicalKeyboardKey.arrowDown)) {
-      _step(row, k == LogicalKeyboardKey.arrowUp ? -1 : 1);
+    if (AppShortcutRegistry.listReorder.matches(event)) {
+      _step(row, event.logicalKey == LogicalKeyboardKey.arrowUp ? -1 : 1);
       return KeyEventResult.handled;
     }
-    if (ctrl && k == LogicalKeyboardKey.keyA) {
+    if (AppShortcutRegistry.listSelectAll.matches(event)) {
       widget.selection.selectAll(_visibleIds);
       return KeyEventResult.handled;
     }
     if (ctrl || kb.isAltPressed) return KeyEventResult.ignored;
-    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.keyJ) {
-      if (kb.isShiftPressed) {
+    // Shift on a move key extends the selection to the row it lands on.
+    final extend = AppShortcutRegistry.listExtend.matches(event);
+    if (AppShortcutRegistry.listNext.matches(event, anyShift: true)) {
+      if (extend) {
         widget.selection.selectRange(row.id, _visibleIds);
       }
       _focusIndex(index + 1);
-      if (kb.isShiftPressed && index + 1 < _order.length) {
+      if (extend && index + 1 < _order.length) {
         widget.selection
             .selectRange(_rowOf[_order[index + 1]]!.id, _visibleIds);
       }
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyK) {
-      if (kb.isShiftPressed) {
+    if (AppShortcutRegistry.listPrevious.matches(event, anyShift: true)) {
+      if (extend) {
         widget.selection.selectRange(row.id, _visibleIds);
       }
       _focusIndex(index - 1);
-      if (kb.isShiftPressed && index > 0) {
+      if (extend && index > 0) {
         widget.selection
             .selectRange(_rowOf[_order[index - 1]]!.id, _visibleIds);
       }
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.home) {
+    if (AppShortcutRegistry.listFirst.matches(event, anyShift: true)) {
       _focusIndex(0);
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.end) {
+    if (AppShortcutRegistry.listLast.matches(event, anyShift: true)) {
       _focusIndex(_order.length - 1);
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.keyX) {
+    if (AppShortcutRegistry.listToggle.matches(event, anyShift: true)) {
       widget.selection.toggle(row.id);
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.delete) {
+    if (AppShortcutRegistry.listDelete.matches(event, anyShift: true)) {
       final sel = widget.selection;
       // Only rows still in the list: a stale selection never reaches the
       // delete (the screen prunes it a frame later).

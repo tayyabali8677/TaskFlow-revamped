@@ -23037,6 +23037,756 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme: {theme}. Density: {density}. Text: {percent}%.'**
   String appearSummary(String theme, String density, int percent);
+
+  /// No description provided for @kbdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get kbdTitle;
+
+  /// No description provided for @kbdRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get kbdRowTitle;
+
+  /// No description provided for @kbdRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every key combination, searchable.'**
+  String get kbdRowBody;
+
+  /// No description provided for @kbdKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'keyboard shortcuts keys hotkeys keybindings'**
+  String get kbdKeywords;
+
+  /// No description provided for @kbdSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search shortcuts'**
+  String get kbdSearchHint;
+
+  /// No description provided for @kbdSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search shortcuts'**
+  String get kbdSearchLabel;
+
+  /// No description provided for @kbdSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get kbdSearchClear;
+
+  /// No description provided for @kbdClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get kbdClose;
+
+  /// No description provided for @kbdHardwareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts need a keyboard connected to this device.'**
+  String get kbdHardwareNote;
+
+  /// No description provided for @kbdNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No shortcut matches \"{query}\"'**
+  String kbdNoMatchTitle(String query);
+
+  /// No description provided for @kbdNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a key name or an action, such as undo or search.'**
+  String get kbdNoMatchBody;
+
+  /// No description provided for @kbdGroupGlobal.
+  ///
+  /// In en, this message translates to:
+  /// **'Everywhere'**
+  String get kbdGroupGlobal;
+
+  /// No description provided for @kbdGroupList.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists and details'**
+  String get kbdGroupList;
+
+  /// No description provided for @kbdGroupEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms and editors'**
+  String get kbdGroupEditor;
+
+  /// No description provided for @kbdGroupTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get kbdGroupTimer;
+
+  /// No description provided for @kbdKeyCtrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl'**
+  String get kbdKeyCtrl;
+
+  /// No description provided for @kbdKeyCmd.
+  ///
+  /// In en, this message translates to:
+  /// **'Cmd'**
+  String get kbdKeyCmd;
+
+  /// No description provided for @kbdKeyShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get kbdKeyShift;
+
+  /// No description provided for @kbdKeyAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt'**
+  String get kbdKeyAlt;
+
+  /// No description provided for @kbdKeyEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get kbdKeyEnter;
+
+  /// No description provided for @kbdKeyEsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Esc'**
+  String get kbdKeyEsc;
+
+  /// No description provided for @kbdKeyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get kbdKeyDelete;
+
+  /// No description provided for @kbdKeyBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Backspace'**
+  String get kbdKeyBackspace;
+
+  /// No description provided for @kbdKeyHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get kbdKeyHome;
+
+  /// No description provided for @kbdKeyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get kbdKeyEnd;
+
+  /// No description provided for @kbdKeySpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get kbdKeySpace;
+
+  /// No description provided for @kbdRowSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{action}: {keys}'**
+  String kbdRowSemantic(String action, String keys);
+
+  /// No description provided for @kbdDescPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Open search and commands'**
+  String get kbdDescPalette;
+
+  /// No description provided for @kbdDescCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick capture a task'**
+  String get kbdDescCapture;
+
+  /// No description provided for @kbdDescUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the last action'**
+  String get kbdDescUndo;
+
+  /// No description provided for @kbdDescShortcutsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this list'**
+  String get kbdDescShortcutsHelp;
+
+  /// No description provided for @kbdDescEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the open panel, dialog or editor, or clear the selection'**
+  String get kbdDescEscape;
+
+  /// No description provided for @kbdDescListNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the next row'**
+  String get kbdDescListNext;
+
+  /// No description provided for @kbdDescListPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the previous row'**
+  String get kbdDescListPrevious;
+
+  /// No description provided for @kbdDescListExtend.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend the selection while moving'**
+  String get kbdDescListExtend;
+
+  /// No description provided for @kbdDescListFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to the first row'**
+  String get kbdDescListFirst;
+
+  /// No description provided for @kbdDescListLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to the last row'**
+  String get kbdDescListLast;
+
+  /// No description provided for @kbdDescListToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select or deselect the row'**
+  String get kbdDescListToggle;
+
+  /// No description provided for @kbdDescListSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select every row'**
+  String get kbdDescListSelectAll;
+
+  /// No description provided for @kbdDescListReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the row up or down'**
+  String get kbdDescListReorder;
+
+  /// No description provided for @kbdDescListDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the row or the selection'**
+  String get kbdDescListDelete;
+
+  /// No description provided for @kbdDescDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the open task'**
+  String get kbdDescDetailEdit;
+
+  /// No description provided for @kbdDescDetailComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete or reopen the open task'**
+  String get kbdDescDetailComplete;
+
+  /// No description provided for @kbdDescDetailResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the task panel, once its edge has focus'**
+  String get kbdDescDetailResize;
+
+  /// No description provided for @kbdDescReceiptStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the previous or next receipt'**
+  String get kbdDescReceiptStep;
+
+  /// No description provided for @kbdDescFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the form'**
+  String get kbdDescFormSave;
+
+  /// No description provided for @kbdDescNoteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link in the note'**
+  String get kbdDescNoteLink;
+
+  /// No description provided for @kbdDescNoteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a version of the note'**
+  String get kbdDescNoteSave;
+
+  /// No description provided for @kbdDescKeypadDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Type digits on the amount keypad'**
+  String get kbdDescKeypadDigits;
+
+  /// No description provided for @kbdDescKeypadDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the decimal point'**
+  String get kbdDescKeypadDecimal;
+
+  /// No description provided for @kbdDescKeypadBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the last digit'**
+  String get kbdDescKeypadBackspace;
+
+  /// No description provided for @kbdDescKeypadClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the amount'**
+  String get kbdDescKeypadClear;
+
+  /// No description provided for @kbdDescPaletteMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Search: move through the results'**
+  String get kbdDescPaletteMove;
+
+  /// No description provided for @kbdDescPaletteFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Search: switch the kind of result'**
+  String get kbdDescPaletteFilter;
+
+  /// No description provided for @kbdDescPaletteOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Search: open the selected result'**
+  String get kbdDescPaletteOpen;
+
+  /// No description provided for @kbdDescPaletteComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Search: complete the selected task'**
+  String get kbdDescPaletteComplete;
+
+  /// No description provided for @kbdDescInboxToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: due today'**
+  String get kbdDescInboxToday;
+
+  /// No description provided for @kbdDescInboxTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: due tomorrow'**
+  String get kbdDescInboxTomorrow;
+
+  /// No description provided for @kbdDescInboxDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: pick a due date'**
+  String get kbdDescInboxDate;
+
+  /// No description provided for @kbdDescInboxProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: pick a project'**
+  String get kbdDescInboxProject;
+
+  /// No description provided for @kbdDescInboxPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: set the priority, from 1 (highest) to 5'**
+  String get kbdDescInboxPriority;
+
+  /// No description provided for @kbdDescInboxSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: move to Someday'**
+  String get kbdDescInboxSomeday;
+
+  /// No description provided for @kbdDescInboxComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: complete'**
+  String get kbdDescInboxComplete;
+
+  /// No description provided for @kbdDescInboxOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: open the task'**
+  String get kbdDescInboxOpen;
+
+  /// No description provided for @kbdDescInboxSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: open the sort panel for the row'**
+  String get kbdDescInboxSort;
+
+  /// No description provided for @kbdDescRitualStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily ritual: previous or next step'**
+  String get kbdDescRitualStep;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTitle;
+
+  /// No description provided for @helpRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help topics'**
+  String get helpRowTitle;
+
+  /// No description provided for @helpRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How each part of TaskFlow works.'**
+  String get helpRowBody;
+
+  /// No description provided for @helpKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'help guide how to topics manual faq'**
+  String get helpKeywords;
+
+  /// No description provided for @helpBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get helpBack;
+
+  /// No description provided for @helpBackToTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'All topics'**
+  String get helpBackToTopics;
+
+  /// No description provided for @helpSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search help'**
+  String get helpSearchHint;
+
+  /// No description provided for @helpSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search help'**
+  String get helpSearchLabel;
+
+  /// No description provided for @helpSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get helpSearchClear;
+
+  /// No description provided for @helpNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No help topic matches \"{query}\"'**
+  String helpNoMatchTitle(String query);
+
+  /// No description provided for @helpNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one word, such as backup, reminder or habit.'**
+  String get helpNoMatchBody;
+
+  /// No description provided for @helpNoMatchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all topics'**
+  String get helpNoMatchClear;
+
+  /// No description provided for @helpListLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Help topics'**
+  String get helpListLabel;
+
+  /// No description provided for @helpOpenScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {screen}'**
+  String helpOpenScreen(String screen);
+
+  /// No description provided for @helpVersionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}, build {build}'**
+  String helpVersionLine(String version, String build);
+
+  /// No description provided for @helpVersionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Version information is not available.'**
+  String get helpVersionUnavailable;
+
+  /// No description provided for @helpShortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get helpShortcutsTitle;
+
+  /// No description provided for @helpShortcutsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every key combination the app understands, grouped by where it works.'**
+  String get helpShortcutsBody;
+
+  /// No description provided for @helpShortcutsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the shortcuts'**
+  String get helpShortcutsOpen;
+
+  /// No description provided for @helpGroupStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get helpGroupStart;
+
+  /// No description provided for @helpGroupTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and planning'**
+  String get helpGroupTasks;
+
+  /// No description provided for @helpGroupLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits, goals and wellbeing'**
+  String get helpGroupLife;
+
+  /// No description provided for @helpGroupNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get helpGroupNotes;
+
+  /// No description provided for @helpGroupMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get helpGroupMoney;
+
+  /// No description provided for @helpGroupData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data and settings'**
+  String get helpGroupData;
+
+  /// No description provided for @helpTopicLocalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your data lives'**
+  String get helpTopicLocalTitle;
+
+  /// No description provided for @helpTopicLocalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you enter is stored in a database on this device. TaskFlow works without an internet connection, and nothing is sent anywhere unless you turn on sync yourself. Back it up from Settings so a lost device does not mean lost work.'**
+  String get helpTopicLocalBody;
+
+  /// No description provided for @helpTopicTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get helpTopicTodayTitle;
+
+  /// No description provided for @helpTopicTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today gathers what is due now, what is overdue and what you planned for the day. Complete a task from the checkbox, open it to see its details, and let the list shrink as the day goes.'**
+  String get helpTopicTodayBody;
+
+  /// No description provided for @helpTopicCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick capture'**
+  String get helpTopicCaptureTitle;
+
+  /// No description provided for @helpTopicCaptureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Ctrl+N, or use the New button, to add a task in a few seconds. Type the title and, if you like, words such as a date or a priority; the chips under the field show what was understood. New tasks without a project land in the Inbox.'**
+  String get helpTopicCaptureBody;
+
+  /// No description provided for @helpTopicSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and commands'**
+  String get helpTopicSearchTitle;
+
+  /// No description provided for @helpTopicSearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Ctrl+K to search tasks, notes and projects and to run commands such as switching the theme or opening a screen. On a phone, use the search button in the bar at the bottom.'**
+  String get helpTopicSearchBody;
+
+  /// No description provided for @helpTopicTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks: list, board and table'**
+  String get helpTopicTasksTitle;
+
+  /// No description provided for @helpTopicTasksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks can be shown as a list, a board with columns by status, or a table you can edit in place. Filters, sorting and grouping are remembered for next time. Select several rows to change them together, and use Undo if you change your mind.'**
+  String get helpTopicTasksBody;
+
+  /// No description provided for @helpTopicProjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects, areas and tags'**
+  String get helpTopicProjectsTitle;
+
+  /// No description provided for @helpTopicProjectsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects group tasks that belong to one outcome; areas group projects by part of your life; tags cut across both. Open a project to see its tasks and progress, and manage tags from the Tags page.'**
+  String get helpTopicProjectsBody;
+
+  /// No description provided for @helpTopicRepeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating tasks and reminders'**
+  String get helpTopicRepeatTitle;
+
+  /// No description provided for @helpTopicRepeatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a task a repeat rule and each occurrence appears when it is due; stopping the rule keeps the task you already have. Reminders fire at the time you set, with quiet hours and a default offset in the notification settings.'**
+  String get helpTopicRepeatBody;
+
+  /// No description provided for @helpTopicCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar and daily plan'**
+  String get helpTopicCalendarTitle;
+
+  /// No description provided for @helpTopicCalendarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar shows your tasks by week or month. The daily plan lays a day out in time blocks, and energy zones tell the planner when you do your best focused work.'**
+  String get helpTopicCalendarBody;
+
+  /// No description provided for @helpTopicFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get helpTopicFocusTitle;
+
+  /// No description provided for @helpTopicFocusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a focus session on a task, work through the phase, and take the break. Sessions are saved to the focus history, and a small timer stays visible while you move around the app.'**
+  String get helpTopicFocusBody;
+
+  /// No description provided for @helpTopicHabitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits and routine'**
+  String get helpTopicHabitsTitle;
+
+  /// No description provided for @helpTopicHabitsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Track habits with streaks and challenges, and walk through a daily routine in order. Check a habit off each day it is done; a skipped day is recorded as a skip, not as a failure.'**
+  String get helpTopicHabitsBody;
+
+  /// No description provided for @helpTopicWellnessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellness'**
+  String get helpTopicWellnessTitle;
+
+  /// No description provided for @helpTopicWellnessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your mood, sleep, gratitude, water and steps, and read the weekly report that puts them side by side. Entries stay on your device like everything else.'**
+  String get helpTopicWellnessBody;
+
+  /// No description provided for @helpTopicGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals and milestones'**
+  String get helpTopicGoalsTitle;
+
+  /// No description provided for @helpTopicGoalsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals hold key results you can measure; milestones mark the dates that matter on the way. The weekly review helps you look back at the week and choose what comes next.'**
+  String get helpTopicGoalsBody;
+
+  /// No description provided for @helpTopicNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes and reading list'**
+  String get helpTopicNotesTitle;
+
+  /// No description provided for @helpTopicNotesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes can link to tasks and to each other, and keep earlier versions you can restore. The reading list keeps articles and books you want to get to.'**
+  String get helpTopicNotesBody;
+
+  /// No description provided for @helpTopicFinanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get helpTopicFinanceTitle;
+
+  /// No description provided for @helpTopicFinanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record accounts, transactions and transfers, set budgets, save toward goals and track debts. A recorded amount is never edited silently: you correct it, reverse it or void it, and the history shows what happened.'**
+  String get helpTopicFinanceBody;
+
+  /// No description provided for @helpTopicBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups and moving your data'**
+  String get helpTopicBackupTitle;
+
+  /// No description provided for @helpTopicBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now, turn on automatic backups, export a copy to a place you choose, and restore from a backup after checking what it contains. Restoring makes a safety copy of your current data first.'**
+  String get helpTopicBackupBody;
+
+  /// No description provided for @helpTopicSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing devices'**
+  String get helpTopicSyncTitle;
+
+  /// No description provided for @helpTopicSyncBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair this device with another one to keep the same data on both. Pairing and the state of each device are on the Sync page.'**
+  String get helpTopicSyncBody;
+
+  /// No description provided for @helpTopicAppearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get helpTopicAppearanceTitle;
+
+  /// No description provided for @helpTopicAppearanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose light, dark or the device setting, comfortable or compact spacing, the text size and an accent colour. These choices apply to this device only.'**
+  String get helpTopicAppearanceBody;
 }
 
 class _AppLocalizationsDelegate
