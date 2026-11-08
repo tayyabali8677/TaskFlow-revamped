@@ -24514,6 +24514,678 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Database health'**
   String get sysstFullHealth;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your data'**
+  String get exportTitle;
+
+  /// No description provided for @exportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of your data as a file. Nothing leaves this device unless you choose where to save it.'**
+  String get exportIntro;
+
+  /// Date of the last export, for example Nov 8, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Last export: {date}'**
+  String exportLast(DateTime date);
+
+  /// No description provided for @exportRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your data'**
+  String get exportRowTitle;
+
+  /// No description provided for @exportRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy as JSON, a calendar file or spreadsheets'**
+  String get exportRowBody;
+
+  /// No description provided for @exportOverviewLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking what you can export'**
+  String get exportOverviewLoading;
+
+  /// No description provided for @exportOverviewErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check your data'**
+  String get exportOverviewErrorTitle;
+
+  /// No description provided for @exportOverviewErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get exportOverviewErrorBody;
+
+  /// No description provided for @exportRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get exportRetry;
+
+  /// No description provided for @exportEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to export yet'**
+  String get exportEmptyTitle;
+
+  /// No description provided for @exportEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add some tasks, notes or records, then come back.'**
+  String get exportEmptyBody;
+
+  /// No description provided for @exportSectionEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get exportSectionEverything;
+
+  /// No description provided for @exportSectionCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get exportSectionCalendar;
+
+  /// No description provided for @exportSectionSpreadsheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheets'**
+  String get exportSectionSpreadsheets;
+
+  /// No description provided for @exportJsonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All your data'**
+  String get exportJsonTitle;
+
+  /// No description provided for @exportJsonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every task, project, habit, note and money record in one file, as a copy you can keep. Deleted items are left out.'**
+  String get exportJsonBody;
+
+  /// No description provided for @exportJsonIncludeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Include deleted items'**
+  String get exportJsonIncludeDeleted;
+
+  /// No description provided for @exportButtonJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all data'**
+  String get exportButtonJson;
+
+  /// No description provided for @exportIcsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get exportIcsTitle;
+
+  /// No description provided for @exportIcsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled tasks, time blocks and due dates as calendar events, for any calendar app. Times are written as local clock times, so they stay at the same hour wherever you open them.'**
+  String get exportIcsBody;
+
+  /// No description provided for @exportIcsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 event} other{{count} events}}'**
+  String exportIcsCount(int count);
+
+  /// No description provided for @exportIcsDueWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get exportIcsDueWord;
+
+  /// No description provided for @exportButtonIcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Export schedule'**
+  String get exportButtonIcs;
+
+  /// No description provided for @exportCsvIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'One file per kind of record, to open in a spreadsheet. Text that begins with = + - or @ is saved with a leading apostrophe so a spreadsheet shows it as text and never runs it.'**
+  String get exportCsvIntro;
+
+  /// No description provided for @exportCsvBom.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a byte order mark (helps Excel show accents and other scripts)'**
+  String get exportCsvBom;
+
+  /// No description provided for @exportCsvTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get exportCsvTasks;
+
+  /// No description provided for @exportCsvProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get exportCsvProjects;
+
+  /// No description provided for @exportCsvHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get exportCsvHabits;
+
+  /// No description provided for @exportCsvNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get exportCsvNotes;
+
+  /// No description provided for @exportCsvTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Money records'**
+  String get exportCsvTransactions;
+
+  /// No description provided for @exportCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item} other{{count} items}}'**
+  String exportCount(int count);
+
+  /// Button that exports one kind of record as a spreadsheet; name is for example Tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Export {name}'**
+  String exportButtonCsv(String name);
+
+  /// No description provided for @exportBusyReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Another export or backup is running'**
+  String get exportBusyReason;
+
+  /// No description provided for @exportNothingReason.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to export'**
+  String get exportNothingReason;
+
+  /// Title of the progress block; name is for example Tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting: {name}'**
+  String exportRunningTitle(String name);
+
+  /// No description provided for @exportStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting'**
+  String get exportStarting;
+
+  /// No description provided for @exportProgressCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {done} of {total}'**
+  String exportProgressCaption(int done, int total);
+
+  /// No description provided for @exportSavingCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to save the file'**
+  String get exportSavingCaption;
+
+  /// No description provided for @exportCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel export'**
+  String get exportCancel;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {fileName} with {count, plural, one{1 item} other{{count} items}}.'**
+  String exportSaved(String fileName, int count);
+
+  /// No description provided for @exportCancelledNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Export cancelled. No file was written.'**
+  String get exportCancelledNotice;
+
+  /// No description provided for @exportNothingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'There was nothing to export, so no file was written.'**
+  String get exportNothingNotice;
+
+  /// No description provided for @exportFailedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The export did not finish and no file was written. Try again.'**
+  String get exportFailedNotice;
+
+  /// No description provided for @onboardStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String onboardStepOf(int step, int total);
+
+  /// No description provided for @onboardSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip setup'**
+  String get onboardSkip;
+
+  /// No description provided for @onboardSkipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip setup?'**
+  String get onboardSkipTitle;
+
+  /// No description provided for @onboardSkipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays shown and nothing is added. You can change this any time in Settings, under Modules and setup.'**
+  String get onboardSkipBody;
+
+  /// No description provided for @onboardSkipConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip setup'**
+  String get onboardSkipConfirm;
+
+  /// No description provided for @onboardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardBack;
+
+  /// No description provided for @onboardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardNext;
+
+  /// No description provided for @onboardFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get onboardFinish;
+
+  /// No description provided for @onboardWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up'**
+  String get onboardWorking;
+
+  /// No description provided for @onboardRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup instead'**
+  String get onboardRestore;
+
+  /// No description provided for @onboardWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to TaskFlow'**
+  String get onboardWelcomeTitle;
+
+  /// No description provided for @onboardWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks, time, habits, notes and money in one place that stays on your devices. Two quick choices make it fit you; both can be changed later.'**
+  String get onboardWelcomeBody;
+
+  /// No description provided for @onboardFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What will you use it for?'**
+  String get onboardFocusTitle;
+
+  /// No description provided for @onboardFocusWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get onboardFocusWork;
+
+  /// No description provided for @onboardFocusWorkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects, a calendar, focus sessions and analytics'**
+  String get onboardFocusWorkHint;
+
+  /// No description provided for @onboardFocusPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get onboardFocusPersonal;
+
+  /// No description provided for @onboardFocusPersonalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits, notes, money and a calendar'**
+  String get onboardFocusPersonalHint;
+
+  /// No description provided for @onboardFocusStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get onboardFocusStudy;
+
+  /// No description provided for @onboardFocusStudyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A calendar, habits, focus sessions and notes'**
+  String get onboardFocusStudyHint;
+
+  /// No description provided for @onboardModulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to show'**
+  String get onboardModulesTitle;
+
+  /// No description provided for @onboardModulesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show only the parts of TaskFlow you want in the menu. Hiding a part never deletes anything.'**
+  String get onboardModulesBody;
+
+  /// No description provided for @onboardModulesAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, Tasks and Settings are always shown.'**
+  String get onboardModulesAlways;
+
+  /// No description provided for @onboardModuleInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick capture and tasks waiting to be sorted'**
+  String get onboardModuleInbox;
+
+  /// No description provided for @onboardModuleCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Week and month views, the daily plan and energy zones'**
+  String get onboardModuleCalendar;
+
+  /// No description provided for @onboardModuleProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects, areas, tags and milestones'**
+  String get onboardModuleProjects;
+
+  /// No description provided for @onboardModuleHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits, daily routine, goals and wellness'**
+  String get onboardModuleHabits;
+
+  /// No description provided for @onboardModuleFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer, focus sessions and history'**
+  String get onboardModuleFocus;
+
+  /// No description provided for @onboardModuleNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes, folders, templates and the reading list'**
+  String get onboardModuleNotes;
+
+  /// No description provided for @onboardModuleFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts, transactions, budgets, savings and debts'**
+  String get onboardModuleFinance;
+
+  /// No description provided for @onboardModuleAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts of your tasks, time and habits'**
+  String get onboardModuleAnalytics;
+
+  /// No description provided for @onboardModuleAutomations.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules that act when something happens'**
+  String get onboardModuleAutomations;
+
+  /// No description provided for @onboardReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are ready'**
+  String get onboardReadyTitle;
+
+  /// No description provided for @onboardReadySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} modules are shown.'**
+  String onboardReadySummary(int shown, int total);
+
+  /// No description provided for @onboardReadyChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this any time in Settings, under Modules and setup.'**
+  String get onboardReadyChangeLater;
+
+  /// No description provided for @onboardSampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get onboardSampleTitle;
+
+  /// No description provided for @onboardSampleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a small sample project with a few tasks so you can look around. You can remove it with one button.'**
+  String get onboardSampleBody;
+
+  /// No description provided for @onboardSampleToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add sample data'**
+  String get onboardSampleToggle;
+
+  /// No description provided for @onboardSampleProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample: getting started'**
+  String get onboardSampleProject;
+
+  /// No description provided for @onboardSampleTask1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick this task off to see how completing works'**
+  String get onboardSampleTask1;
+
+  /// No description provided for @onboardSampleTask2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task of your own with the New button'**
+  String get onboardSampleTask2;
+
+  /// No description provided for @onboardSampleTask3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a task to see its details'**
+  String get onboardSampleTask3;
+
+  /// No description provided for @onboardSampleTask4.
+  ///
+  /// In en, this message translates to:
+  /// **'This one is high priority'**
+  String get onboardSampleTask4;
+
+  /// No description provided for @onboardSampleTask5.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the sample data when you are done looking'**
+  String get onboardSampleTask5;
+
+  /// No description provided for @onboardFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup did not finish and nothing was changed. Try again.'**
+  String get onboardFailed;
+
+  /// No description provided for @onboardDemoBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You are looking at sample data.'**
+  String get onboardDemoBanner;
+
+  /// No description provided for @onboardDemoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove sample data'**
+  String get onboardDemoRemove;
+
+  /// No description provided for @onboardDemoDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get onboardDemoDismiss;
+
+  /// No description provided for @modulesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules'**
+  String get modulesSectionTitle;
+
+  /// No description provided for @modulesRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules and setup'**
+  String get modulesRowTitle;
+
+  /// No description provided for @modulesRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide parts of the app, remove sample data, run setup again'**
+  String get modulesRowBody;
+
+  /// No description provided for @modulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules and setup'**
+  String get modulesTitle;
+
+  /// No description provided for @modulesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which parts of TaskFlow appear in the menu.'**
+  String get modulesIntro;
+
+  /// No description provided for @modulesDataSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiding a module never deletes its data. Show it again and everything is there.'**
+  String get modulesDataSafe;
+
+  /// No description provided for @modulesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your choice'**
+  String get modulesLoading;
+
+  /// No description provided for @modulesErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your choice'**
+  String get modulesErrorTitle;
+
+  /// No description provided for @modulesErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays shown. Try again.'**
+  String get modulesErrorBody;
+
+  /// No description provided for @modulesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get modulesRetry;
+
+  /// No description provided for @modulesSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. Nothing was changed.'**
+  String get modulesSaveFailed;
+
+  /// No description provided for @modulesSampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get modulesSampleTitle;
+
+  /// No description provided for @modulesSampleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 sample task is in your lists.} other{{count} sample tasks are in your lists.}}'**
+  String modulesSampleBody(int count);
+
+  /// No description provided for @modulesSampleRemoveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove sample data'**
+  String get modulesSampleRemoveButton;
+
+  /// No description provided for @modulesSampleRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the sample data?'**
+  String get modulesSampleRemoveTitle;
+
+  /// No description provided for @modulesSampleRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the sample tasks are removed, and the sample project if it is empty. Anything you added stays.'**
+  String get modulesSampleRemoveBody;
+
+  /// No description provided for @modulesSampleRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get modulesSampleRemoveConfirm;
+
+  /// No description provided for @modulesSampleRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No sample tasks were left to remove.} one{Removed 1 sample task.} other{Removed {count} sample tasks.}}'**
+  String modulesSampleRemoved(int count);
+
+  /// No description provided for @modulesSampleRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sample data could not be removed.'**
+  String get modulesSampleRemoveFailed;
+
+  /// No description provided for @modulesSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get modulesSetupTitle;
+
+  /// No description provided for @modulesSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Go through the first-run choices again. Nothing is deleted.'**
+  String get modulesSetupBody;
+
+  /// No description provided for @modulesSetupButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Run setup again'**
+  String get modulesSetupButton;
 }
 
 class _AppLocalizationsDelegate

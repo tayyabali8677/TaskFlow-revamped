@@ -111,6 +111,9 @@ const _prefixes = <String>{
   'dbh', // Database health S-95 (P7-T43)
   'about', // About S-96 (P7-T43)
   'sysst', // System states ST-04, ST-05, ST-07 (P7-T43)
+  'export', // Export your data S-90 (P7-T38)
+  'onboard', // First-run setup S-92 (P7-T41)
+  'modules', // Settings > Modules and setup, module enablement (P7-T41)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

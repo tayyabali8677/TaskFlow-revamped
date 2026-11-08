@@ -65,3 +65,5 @@ export 'src/components/timer_display.dart';
 export 'src/components/parsed_token_chip.dart';
 export 'src/components/kanban_board.dart';
 export 'src/components/data_table.dart';
+export 'src/foundation/canvas_geometry.dart';
+export 'src/components/canvas_viewport.dart';

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../features/capture/capture_launcher.dart';
+import '../features/onboarding/onboarding_providers.dart';
 import '../features/search/command_palette_launcher.dart';
 import '../l10n/l10n.dart';
 import 'focus_overlay.dart';
@@ -51,7 +52,7 @@ class AndroidShell extends ConsumerWidget {
     );
   }
 
-  Future<void> _openMore(BuildContext context) {
+  Future<void> _openMore(BuildContext context, Set<TfDestination> visible) {
     final c = TfColorSet.of(context);
     final current = TfDestination.values[navigationShell.currentIndex];
     return showModalBottomSheet<void>(
@@ -61,6 +62,10 @@ class AndroidShell extends ConsumerWidget {
       isScrollControlled: true,
       builder: (sheetContext) => _MoreSheet(
         current: current,
+        destinations: [
+          for (final d in androidMoreDestinations)
+            if (visible.contains(d)) d,
+        ],
         onSelect: (destination) {
           Navigator.of(sheetContext).pop();
           _goTo(destination);
@@ -75,6 +80,8 @@ class AndroidShell extends ConsumerWidget {
     final l10n = context.l10n;
     final currentIndex = navigationShell.currentIndex;
     final current = TfDestination.values[currentIndex];
+    // A hidden module has no slot in the bar and no row in More.
+    final visible = ref.watch(visibleDestinationsProvider);
     final onMore = !androidPrimaryDestinations.contains(current);
 
     return PopScope(
@@ -125,22 +132,23 @@ class AndroidShell extends ConsumerWidget {
                   child: Row(
                     children: [
                       for (final destination in androidPrimaryDestinations)
-                        Expanded(
-                          child: TfNavItem.bottom(
-                            key: ValueKey('bottom-${destination.name}'),
-                            icon: TfNavDestinationIcon.iconOf(destination),
-                            label: destinationLabel(context, destination),
-                            selected: destination == current,
-                            onPressed: () => _goTo(destination),
+                        if (visible.contains(destination))
+                          Expanded(
+                            child: TfNavItem.bottom(
+                              key: ValueKey('bottom-${destination.name}'),
+                              icon: TfNavDestinationIcon.iconOf(destination),
+                              label: destinationLabel(context, destination),
+                              selected: destination == current,
+                              onPressed: () => _goTo(destination),
+                            ),
                           ),
-                        ),
                       Expanded(
                         child: TfNavItem.bottom(
                           key: const ValueKey('bottom-more'),
                           icon: TfIcons.more,
                           label: l10n.navMore,
                           selected: onMore,
-                          onPressed: () => _openMore(context),
+                          onPressed: () => _openMore(context, visible),
                         ),
                       ),
                     ],
@@ -238,9 +246,14 @@ class _AddButton extends StatelessWidget {
 }
 
 class _MoreSheet extends StatelessWidget {
-  const _MoreSheet({required this.current, required this.onSelect});
+  const _MoreSheet({
+    required this.current,
+    required this.destinations,
+    required this.onSelect,
+  });
 
   final TfDestination current;
+  final List<TfDestination> destinations;
   final ValueChanged<TfDestination> onSelect;
 
   @override
@@ -258,7 +271,7 @@ class _MoreSheet extends StatelessWidget {
           TfSpacing.s5,
         ),
         children: [
-          for (final destination in androidMoreDestinations)
+          for (final destination in destinations)
             Padding(
               padding: const EdgeInsets.only(bottom: TfSpacing.s2),
               child: TfNavItem.sidebar(

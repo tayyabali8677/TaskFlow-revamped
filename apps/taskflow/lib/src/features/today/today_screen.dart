@@ -17,6 +17,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../../shell/page_column.dart';
+import '../onboarding/demo_banner.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
 import '../recurrence/occurrence_section.dart';
@@ -57,6 +58,7 @@ class TodayScreen extends ConsumerWidget {
         children: [
           const _Header(),
           const SizedBox(height: TfSpacing.s5),
+          const DemoDataBanner(),
           const _QuickAdd(),
           const SizedBox(height: TfSpacing.s5),
           const RoutineMiniWidget(),

@@ -42,6 +42,9 @@ import '../features/settings/about/about_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/health/health_screen.dart';
 import '../features/settings/help/help_screen.dart';
+import '../features/onboarding/modules_settings_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/settings/export/export_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
 import '../features/settings/notifications/reminders_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -54,6 +57,9 @@ import '../features/today/today_screen.dart';
 import '../l10n/l10n.dart';
 import '../shell/app_shell.dart';
 import 'app_routes.dart';
+import 'route_guard.dart';
+
+export 'route_guard.dart' show onboardingPath;
 
 part 'app_router.g.dart';
 
@@ -65,6 +71,12 @@ const String notificationSpikePath = 'notification-check';
 
 /// Relative path (under `/settings`) of Data and backup (S-90).
 const String dataBackupPath = 'data-backup';
+
+/// Relative path (under `/settings`) of the Export screen (S-90, P7-T38).
+const String exportPath = 'export';
+
+/// Relative path (under `/settings`) of Modules and setup (S-92, P7-T41).
+const String modulesPath = 'modules';
 
 /// Relative path (under `/settings`) of Sync (P2-T16): `/settings/sync`.
 const String syncPath = 'sync';
@@ -133,6 +145,14 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: dataBackupPath,
             builder: (context, state) => const DataBackupScreen(),
+          ),
+          GoRoute(
+            path: exportPath,
+            builder: (context, state) => const ExportScreen(),
+          ),
+          GoRoute(
+            path: modulesPath,
+            builder: (context, state) => const ModulesSettingsScreen(),
           ),
           GoRoute(
             path: syncPath,
@@ -342,10 +362,15 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
 GoRouter buildAppRouter({
   String initialLocation = '/today',
   GlobalKey<NavigatorState>? navigatorKey,
+  AppRouteGuard? guard,
 }) {
   return GoRouter(
     initialLocation: initialLocation,
     navigatorKey: navigatorKey,
+    redirect: guard == null
+        ? null
+        : (context, state) => guard.redirect(state.uri.toString()),
+    refreshListenable: guard?.refresh,
     errorBuilder: (context, state) =>
         RouteNotFoundScreen(location: state.uri.toString()),
     routes: [
@@ -353,6 +378,13 @@ GoRouter buildAppRouter({
       GoRoute(
         path: '/',
         redirect: (context, state) => destinationPath(TfDestination.today),
+      ),
+      // First run, outside the shell: no navigation is shown until setup is
+      // done or skipped. Also opened from Settings to run it again.
+      GoRoute(
+        path: onboardingPath,
+        name: 'onboarding',
+        builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
         path: searchPath,
@@ -402,6 +434,7 @@ GoRouter appRouter(Ref ref) {
     // The recovery screen can ask the app to open somewhere other than Today.
     initialLocation: ref.read(startLocationProvider) ?? '/today',
     navigatorKey: ref.watch(appNavigatorKeyProvider),
+    guard: ProviderRouteGuard(ref),
   );
   ref.onDispose(router.dispose);
   return router;

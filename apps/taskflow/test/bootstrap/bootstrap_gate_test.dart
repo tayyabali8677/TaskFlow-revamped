@@ -32,8 +32,16 @@ void main() {
     expect(find.byType(StartupLoadingScreen), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
-    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
-    await tester.pump();
+    // The gate also reads the stored module choice and first-run marker
+    // (two small queries) before it shows the app.
+    for (var i = 0;
+        i < 100 && find.byKey(const Key('app')).evaluate().isEmpty;
+        i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
 
     expect(find.byKey(const Key('app')), findsOneWidget);
     expect(find.byType(BootstrapErrorScreen), findsNothing);

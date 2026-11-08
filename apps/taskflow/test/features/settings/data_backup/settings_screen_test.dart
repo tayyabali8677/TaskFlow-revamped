@@ -69,9 +69,15 @@ void main() {
 
     expect(find.text('Appearance'), findsOneWidget);
     expect(find.text('Data and backup'), findsOneWidget);
+    // The page is a lazy list; About is below the fold now that Settings
+    // has the Export and Modules rows.
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -900));
+    await h.settle(2);
     expect(find.text('About'), findsOneWidget);
     // The About row carries the version.
     expect(find.text('Version 0.1.0'), findsOneWidget);
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, 900));
+    await h.settle(2);
 
     await tester.tap(find.text('Backups and import'));
     await h.settle(4);

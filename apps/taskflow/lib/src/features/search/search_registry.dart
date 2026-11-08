@@ -23,6 +23,8 @@ import '../../di/notes_providers.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
+import '../onboarding/modules.dart';
+import '../onboarding/onboarding_providers.dart';
 import 'palette_commands.dart';
 
 /// Makes a source from the container (repositories) and localisations.
@@ -278,15 +280,52 @@ final searchSourceBuildersProvider = Provider<List<SearchSourceBuilder>>(
   (ref) => defaultSearchSourceBuilders,
 );
 
-/// Every command registered for [l10n].
+/// The module a navigation command opens, or null for the rest. A hidden
+/// module's commands are not offered (P7-T41).
+AppModule? paletteCommandModule(String commandId) => switch (commandId) {
+      PaletteCommandIds.goInbox => AppModule.inbox,
+      PaletteCommandIds.goCalendar => AppModule.calendar,
+      PaletteCommandIds.goProjects => AppModule.projects,
+      PaletteCommandIds.goNotes ||
+      PaletteCommandIds.goReading =>
+        AppModule.notes,
+      _ => null,
+    };
+
+/// The module whose data a result kind shows, or null.
+AppModule? searchKindModule(SearchKind kind) => switch (kind) {
+      SearchKind.note => AppModule.notes,
+      SearchKind.project || SearchKind.area => AppModule.projects,
+      _ => null,
+    };
+
+/// Every command registered for [l10n], without those of hidden modules.
 List<PaletteCommand> allPaletteCommands(
   ProviderContainer container,
   AppLocalizations l10n,
-) =>
-    [
-      for (final build in container.read(paletteCommandBuildersProvider))
-        ...build(l10n),
-    ];
+) {
+  final selection = container.read(moduleSelectionProvider).asData?.value ??
+      ModuleSelection.all;
+  bool shown(PaletteCommand c) {
+    final module = paletteCommandModule(c.id);
+    return module == null || selection.isEnabled(module);
+  }
+
+  return [
+    for (final build in container.read(paletteCommandBuildersProvider))
+      for (final command in build(l10n))
+        if (shown(command)) command,
+  ];
+}
+
+/// False when [source] searches a hidden module's data.
+bool _isShown(SearchSource source, ProviderContainer container) {
+  final module = searchKindModule(source.kind);
+  if (module == null) return true;
+  final selection = container.read(moduleSelectionProvider).asData?.value ??
+      ModuleSelection.all;
+  return selection.isEnabled(module);
+}
 
 /// The sources and commands of one open palette.
 final class PaletteSources {
@@ -301,7 +340,8 @@ final class PaletteSources {
     return PaletteSources._(
       [
         for (final build in container.read(searchSourceBuildersProvider))
-          build(container, l10n),
+          for (final source in [build(container, l10n)])
+            if (_isShown(source, container)) source,
         commandSource,
       ],
       commands,
