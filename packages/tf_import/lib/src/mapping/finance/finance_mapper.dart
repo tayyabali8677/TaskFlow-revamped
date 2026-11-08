@@ -460,7 +460,13 @@ final class _FinanceMapper {
             'amount had sub-minor precision and was rounded half away from zero');
       }
       if (amount.minor == 0) {
-        warn(_transactionsKey, r.id, 'zero_amount', 'amount is zero');
+        // The money schema only stores amounts above zero, and a zero changes
+        // no balance, so the record is left out with a warning (it does not
+        // count as an unimportable money record, so it cannot block a run).
+        c.skippedInvalid++;
+        warn(_transactionsKey, r.id, 'zero_amount',
+            'amount is zero; not imported (no effect on any balance)');
+        continue;
       }
       if (date.$2) {
         warn(_transactionsKey, r.id, 'date_truncated',
@@ -595,7 +601,13 @@ final class _FinanceMapper {
             'amount or charges had sub-minor precision and was rounded half away from zero');
       }
       if (amount.minor == 0) {
-        warn(_transfersKey, r.id, 'zero_amount', 'amount is zero');
+        // The money schema only stores amounts above zero, and a zero changes
+        // no balance, so the record is left out with a warning (it does not
+        // count as an unimportable money record, so it cannot block a run).
+        c.skippedInvalid++;
+        warn(_transfersKey, r.id, 'zero_amount',
+            'amount is zero; not imported (no effect on any balance)');
+        continue;
       }
       if (date.$2) {
         warn(_transfersKey, r.id, 'date_truncated',

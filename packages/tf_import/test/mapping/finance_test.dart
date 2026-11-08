@@ -298,10 +298,11 @@ void main() {
       expect(plan.counters['financeTransactions']!.balanced, isTrue);
     });
 
-    test('zero amount accepted with a warning', () {
+    test('zero amount is left out with a warning and blocks nothing', () {
       final plan = map([acct(1)], [txn(1, 1, 0)], []);
-      expect(plan.transactions.single.values['amountMinor'], 0);
+      expect(plan.transactions, isEmpty);
       expect(plan.warnings.single.code, 'zero_amount');
+      expect(plan.skippedMoney, isEmpty);
     });
 
     test('bad type, bad date, orphan account', () {
