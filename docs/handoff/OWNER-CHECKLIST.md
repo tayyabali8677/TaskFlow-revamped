@@ -430,7 +430,7 @@ Devices: **A** and **B** are the two Windows PCs, **C** is the phone. Same build
 
 Everything up to and including P4 (habits, wellness, goals, rituals) is built. Check P0 to P4 with sections A to O. P4 has no device-only steps beyond a normal pass through each screen on Windows and Android: log a habit, a mood, a sleep night, water and steps, set a goal with key results, add a milestone to a project, run the morning ritual and a weekly review, and confirm each survives closing and reopening the app.
 
-P5 (notes) and later are **not started**. The section below about the notes data layer is for when P5 starts; skip it today.
+P5 (notes) has its screens now; check them with section P. Later phases are not started.
 
 ## P5 notes data layer on devices (schema v7)
 
@@ -529,3 +529,58 @@ Start it after J to M pass. Use the app for planning, focus and capture only, an
 
 - Tab order: in the desktop window the **New** button in the top bar is the last Tab stop of every page (Ctrl+N is the quick route). The framework also does not scroll a page back to the top when Tab wraps round from the last control to the first.
 - On Android the focus notification is shown only with notifications allowed; the timer itself does not depend on it.
+
+## P. Notes, reading list and templates on devices (P5 screens)
+
+Nothing here could run in the headless container. The automated tests drive the editor through its controller and through a text-input simulation; they do not prove how a real keyboard, selection handles or a window feel. Use one Windows window and one phone. Write the device next to each result: Windows `______`, phone and Android version `______`, keyboard app `______`.
+
+### P1. The note editor on Android (the part that needs the most attention)
+
+1. Open a new note. Type a title, press the keyboard's next key, type three paragraphs with your usual keyboard (Gboard, and the Samsung keyboard if you have it). Let autocorrect and predictive text change words.
+   - [ ] Nothing you typed disappears; the chip goes from "Unsaved changes" to "Saved" about a second after you stop. Result: `______`
+2. Long-press a word, drag both selection handles, bold it, make the line a heading, then a checklist, tick an item.
+   - [ ] Handles follow your finger, the toolbar sits directly above the keyboard, buttons are reachable. Result: `______`
+3. Paste a long text from another app (several hundred words). Undo, redo.
+   - [ ] Paste keeps line breaks; undo and redo step back sensibly. Result: `______`
+4. Rotate the phone while typing; then put the app in the background mid-sentence and reopen it.
+   - [ ] The cursor and text are where you left them; the text is saved (reopen the note from the list). Result: `______`
+5. Type a sentence and press the back button at once.
+   - [ ] No "not saved" question appears and the text is in the note when you return. Result: `______`
+6. Open a very long note (paste about 10,000 words, or use a real one).
+   - [ ] Typing, scrolling and the word count stay responsive on your phone. Result: `______`
+7. Insert a link to another note and to a task from the toolbar; tap each card.
+   - [ ] Each opens its target; the back button returns to the note. Result: `______`
+
+### P2. The note editor on Windows
+
+1. Ctrl+B, Ctrl+I, Ctrl+Z, Ctrl+Y, Ctrl+K (link), Ctrl+S (saves a version, toast "Version saved."), Tab through the toolbar and the fields, Esc closes dialogs.
+   - [ ] All work and the focus ring is visible. Result: `______`
+2. Use an input method (Chinese or Japanese if you have one) in the title and the text.
+   - [ ] The composing text is not lost or doubled. Result: `______`
+3. Move the window to a high-DPI screen and back; make it 1000 px wide and wider.
+   - [ ] The folder tree, the list and the editor sit side by side and nothing overlaps. Result: `______`
+
+### P3. Versions and conflicts
+
+1. Edit a note for a few minutes, save a version from the menu, open Version history, pick an older one, read the changes, restore it. Open history again and restore the "Kept before a restore" entry.
+   - [ ] The text comes back exactly; nothing is lost either way. Result: `______`
+2. Edit the same note on two paired devices while both are offline, then sync.
+   - [ ] One text stays; the editor shows a banner; Version history lists the other one under "From another device, not kept yet" and "Keep as a version" works. Result: `______`
+
+### P4. Search
+
+- [ ] **Search index on the real builds.** `test/features/notes/fts_app_sqlite_test.dart` proves FTS5 with the trigram tokenizer through the app's own on-disk connection on the machine the tests run on. On the Windows build and on the Android build, search a note by the middle of a word (for example "dodend" for "rhododendron") and by two Chinese or Japanese characters. If the middle-of-word search finds nothing the build lacks the tokenizer and the app is using the slower scan (it still works). Result Windows `______`, Android `______`.
+- [ ] The command palette (Ctrl+K on Windows, the search button on Android) finds a note by a word in its text and opens it. Result: `______`
+
+### P5. Reading list and templates
+
+- [ ] Add an item with a real link; the open button opens your browser (Windows) and the default browser (Android). A link typed without `https://` still opens after the app adds it. Result: `______`
+- [ ] On the phone, swipe an item right (mark read, asks for a rating) and left (drop); Undo works. Result: `______`
+- [ ] Use a built-in task template and a built-in project template with real dates; tasks and milestones land on the right days (check a month end). Result: `______`
+- [ ] Make your own template, use it, delete it, press Undo. Result: `______`
+
+### P6. Known limits of this build
+
+- The note title is one line. Markdown export of a note is not built. Template-from-tasks and template-from-project have no button yet.
+- `flutter_quill` is 11.5.1 (the decision note said 11.5.0, which does not compile on the current Flutter); the app now needs Flutter 3.44 or newer.
+

@@ -1,4 +1,4 @@
-# P5 progress (data layer)
+# P5 progress (data layer, then screens)
 
 Current lane: P5 data layer only (`packages/tf_data`, plus the decision record). No `apps/` and no `tf_ui` work, no editor widget, no importer (master plan, scope change 2026-11-02). Newest entries last.
 
@@ -72,3 +72,31 @@ New: `schema_test` v7 group 14, `migration_test` 10 (6 step tests, 4 rollback ru
 - A resolver for two devices converting one reading item (two tasks result), and for two custom templates of one name (allowed, no uniqueness).
 - Verifying FTS5 with the trigram tokenizer on the Windows and Android builds (owner checklist). If a build lacks it the migration skips the table and search scans; the fallback is tested.
 - Android and Windows editor checks listed in `P5-T01-editor-decision.md`.
+
+## App lane: screens (2026-11-08)
+
+Lane: `apps/taskflow` (plus one enum value in `tf_domain`). Tasks built: P5-T05, T06, T07, T09, T11, the app side of T12, and the T14 gate notes. Old-app import and export work is skipped (master plan). The unfinished screens branch (`origin/backup/p5-notes-screens-wip`) was merged first: it held the notes list, folders, providers and a read-only note pane, all of which compiled and were kept; it had no tests, so tests came first for it, and they found three layout overflows at 2x text (fixed).
+
+### What exists
+
+- **Notes S-51 and folders S-53** (`features/notes/`): list or grid, sort, tag filter, search through `NoteSearchRepository`, pin, duplicate, move (drag on Windows, picker on Android), delete with a guarded Undo, folder create, rename, recolour, reorder, move (a cycle is refused), delete (notes go to the top level) with Undo. Three panes from 1000 px, two from 640 px, one with a folders panel below. "No notes" and "empty place" are different states. The third pane is the editor.
+- **Editor S-52** (`features/notes/editor/`): `NoteEditorController` is the seam; `quill_note_editor.dart` is the only file that imports `flutter_quill`. Title field, our own toolbar (bold, italic, two headings, bullets, numbers, checklist, quote, code, divider, link, link a note, link a task, undo, redo), tag row, save chip, word count, menu (save a version, history, related, pin, duplicate, delete), related panel (backlinks, outgoing links, linked tasks), link picker, link cards in the text. Route `/notes/:id`, the target of `taskflow://note/<id>`. Ctrl+K inserts a link, Ctrl+S saves a version.
+- **Version history S-54** (`features/notes/versions/`): list, preview, line comparison (own `text_diff.dart`, not in `tf_domain`) against the current note or another version, restore with confirmation (the repository keeps what it replaces as a pre-restore version, so restoring that returns the original), delete with a guarded Undo, texts that lost a concurrent edit offered with "Keep as a version". Two panes from 640 px, list then preview below.
+- **Reading list S-57** (`features/reading/`): counts per status as filter chips, queue totals, grouped list, filters (priority, tag), sorts, form (a doubtful link is kept and flagged), open link (`url_launcher` behind `UrlOpener`), mark read with an optional rating, move, make a task (once), delete, each with a guarded Undo; Android swipe to mark read or drop.
+- **Templates S-16 and S-34** (`features/templates/`): one screen with a switch; built-ins (written by `ensureBuiltIns` on open) and your own; preview of items; editor with day offsets, priority, estimate, milestones for project templates; copy; delete with Undo; use (start date, project or name and area; shows what will be created; whole or nothing, the dialog stays open with a plain message when it fails).
+- **Palette**: `SearchKind.note` (added to `tf_domain`), `NoteSearchSource`, three commands (Notes, Reading list, Templates).
+
+### The editor's rules (what the tests pin)
+
+Autosave 800 ms after the last key; also on pause, on losing focus, on route pop and at dispose (the last save no longer needs the widget). A stored value never replaces typing; with nothing unsaved and no focus the editor follows the stored text. A failed save keeps the text, shows a banner and a chip, offers a retry, and does not retry by itself; a note that cannot be saved any more says so and offers no retry. Leaving with a failed save asks (O-04). Versions come from `VersionPolicy` (first save, 5 minutes, 400 changed characters, manual, pre-restore, conflict loser).
+
+### Tests added (apps/taskflow, run one process at a time)
+
+`notes_screen_test` 18, `note_editor_test` 27, `quill_note_editor_test` 7, `version_history_test` 18, `note_route_test` 4, `note_palette_test` 3, `fts_app_sqlite_test` 4, `reading_screen_test` 26, `templates_screen_test` 19: 126 new. Also run and green: `l10n_conventions_test`, `no_hardcoded_text_test`, `architecture_test`, `app_router_test`, `app_routes_test`, `app_shell_test` (one expectation changed: Notes is a real screen now), the three palette test files, and `search_source_test` in `tf_domain`. `flutter analyze --fatal-infos` and `dart format --output=none` are clean. Every screen test runs 360 px wide at 2x text on both platform kinds, and keyboard operation, empty, loading and error states.
+
+### Not done
+
+- Markdown export of a note (the plan lists it under the unified export; export work is out of scope).
+- Creating a template from existing tasks or a project is in the repository (`createFromTasks`, `createFromProject`) but has no button yet.
+- The whiteboard and the knowledge graph are P7.
+- Everything on devices: see `OWNER-CHECKLIST.md`, section P.
