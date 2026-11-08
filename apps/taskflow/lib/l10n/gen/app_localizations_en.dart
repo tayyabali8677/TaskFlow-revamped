@@ -11291,4 +11291,1460 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templatesEditorAddMilestone => 'Add a milestone';
+
+  @override
+  String get finSectionOverview => 'Finance';
+
+  @override
+  String get finSectionTransactions => 'Transactions';
+
+  @override
+  String get finSectionAccounts => 'Accounts';
+
+  @override
+  String get finSectionTransfers => 'Transfers';
+
+  @override
+  String get finSectionsLabel => 'Finance sections';
+
+  @override
+  String get finBackToOverview => 'Back to Finance';
+
+  @override
+  String get finLoadErrorTitle => 'Your accounts could not be loaded';
+
+  @override
+  String get finLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get finRetry => 'Try again';
+
+  @override
+  String get finBalanceUnavailable => 'Balance unavailable';
+
+  @override
+  String get finOverviewEmptyTitle => 'Add your first account';
+
+  @override
+  String get finOverviewEmptyBody =>
+      'Every transaction belongs to an account, such as cash or a bank account. Add one to start recording money.';
+
+  @override
+  String get finOverviewEmptyAction => 'Add an account';
+
+  @override
+  String get finNetWorthTitle => 'Net worth';
+
+  @override
+  String finNetWorthIn(String currency) {
+    return 'In $currency';
+  }
+
+  @override
+  String get finAmountEmpty => 'Enter an amount.';
+
+  @override
+  String get finAmountNotANumber =>
+      'Use numbers and at most one decimal point.';
+
+  @override
+  String finAmountTooManyDecimals(String currency, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places decimal places',
+      one: '1 decimal place',
+      zero: 'no decimal places',
+    );
+    return '$currency has at most $_temp0.';
+  }
+
+  @override
+  String get finAmountBadGrouping =>
+      'The commas in that amount are in the wrong places.';
+
+  @override
+  String get finAmountTooLarge => 'That amount is too large.';
+
+  @override
+  String get finAmountWrongCurrency =>
+      'That amount is written in a different currency.';
+
+  @override
+  String get finAmountZero => 'The amount must be more than zero.';
+
+  @override
+  String get finAmountNegative => 'The amount cannot be negative.';
+
+  @override
+  String get finRuleNotFound =>
+      'That record no longer exists. The list has been refreshed.';
+
+  @override
+  String get finRuleVoided =>
+      'That record was voided. Restore it first if you want to change it.';
+
+  @override
+  String get finRuleSuperseded =>
+      'That record was corrected since. Open its current version instead.';
+
+  @override
+  String get finRuleReversalOfReversal =>
+      'A refund cannot be refunded. Record a new transaction instead.';
+
+  @override
+  String get finRuleAlreadyReversed =>
+      'That record already has a refund. It can be refunded only once.';
+
+  @override
+  String get finRuleHasLiveReversal =>
+      'That record has a refund. Void the refund first.';
+
+  @override
+  String get finRuleReversalOrphan =>
+      'That refund cannot be restored while the record it refunds is voided or corrected.';
+
+  @override
+  String get finRuleUnknownAccount => 'That account no longer exists.';
+
+  @override
+  String get finRuleUnknownGoal => 'That savings goal no longer exists.';
+
+  @override
+  String get finRuleUnknownDebt => 'That debt no longer exists.';
+
+  @override
+  String get finRuleUnknownCategory => 'That category no longer exists.';
+
+  @override
+  String get finRuleInvalid =>
+      'That entry is not valid. Check the amount, the date and the accounts.';
+
+  @override
+  String get finRuleCurrencyMismatch =>
+      'The amount and the account use different currencies.';
+
+  @override
+  String get finRuleNoChange =>
+      'Nothing that affects the money changed, so no correction was made.';
+
+  @override
+  String get finRuleOverpayment =>
+      'That payment is more than what is left to pay.';
+
+  @override
+  String get finRuleAccountInUse =>
+      'This account has records, so its opening balance and currency cannot change. Reconcile it to record an adjustment.';
+
+  @override
+  String get finRuleNotCurrent =>
+      'That record was corrected or voided. Edit its current version.';
+
+  @override
+  String get finRuleDeleteRestricted =>
+      'Records still use this, so it cannot be deleted. Archive it instead.';
+
+  @override
+  String get facctAdd => 'Add account';
+
+  @override
+  String get facctFormTitleNew => 'New account';
+
+  @override
+  String get facctFormTitleEdit => 'Edit account';
+
+  @override
+  String get facctFormResize => 'Resize the account form';
+
+  @override
+  String get facctFormSave => 'Save';
+
+  @override
+  String get facctFormCreate => 'Add account';
+
+  @override
+  String get facctCancel => 'Cancel';
+
+  @override
+  String get facctFieldName => 'Name';
+
+  @override
+  String get facctFieldKind => 'Type';
+
+  @override
+  String get facctFieldCurrency => 'Currency';
+
+  @override
+  String get facctFieldOpening => 'Opening balance';
+
+  @override
+  String get facctFieldColour => 'Colour';
+
+  @override
+  String get facctFieldOptional => 'Optional';
+
+  @override
+  String get facctNameRequired => 'Give the account a name.';
+
+  @override
+  String get facctOpeningHelp =>
+      'What the account holds before your first record. It cannot be changed once the account has records.';
+
+  @override
+  String get facctOpeningLocked =>
+      'Locked: this account has records. To change what it holds, reconcile it.';
+
+  @override
+  String get facctCurrencyLocked =>
+      'The currency cannot change once the account has records.';
+
+  @override
+  String get facctKindCash => 'Cash';
+
+  @override
+  String get facctKindBank => 'Bank account';
+
+  @override
+  String get facctKindCard => 'Card';
+
+  @override
+  String get facctKindWallet => 'Digital wallet';
+
+  @override
+  String get facctLoadErrorTitle => 'Accounts could not be loaded';
+
+  @override
+  String get facctLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get facctRetry => 'Try again';
+
+  @override
+  String get facctEmptyTitle => 'No accounts yet';
+
+  @override
+  String get facctEmptyBody =>
+      'Everything you record belongs to an account, such as cash or a bank account. Add one to get started.';
+
+  @override
+  String get facctEmptyAction => 'Add an account';
+
+  @override
+  String facctTotalIn(String currency) {
+    return 'Total in $currency';
+  }
+
+  @override
+  String facctActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String facctKindAndCurrency(String kind, String currency) {
+    return '$kind · $currency';
+  }
+
+  @override
+  String facctOpeningLine(String amount) {
+    return 'Opening $amount';
+  }
+
+  @override
+  String get facctNoRecords => 'No records yet';
+
+  @override
+  String facctActivityLine(int count, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '$count record',
+    );
+    return '$_temp0, last on $dateString';
+  }
+
+  @override
+  String get facctViewTransactions => 'View transactions';
+
+  @override
+  String get facctArchivedTitle => 'Archived';
+
+  @override
+  String get facctMenuEdit => 'Edit';
+
+  @override
+  String get facctMenuReconcile => 'Reconcile';
+
+  @override
+  String get facctMenuMoveUp => 'Move up';
+
+  @override
+  String get facctMenuMoveDown => 'Move down';
+
+  @override
+  String get facctMenuArchive => 'Archive';
+
+  @override
+  String get facctMenuUnarchive => 'Unarchive';
+
+  @override
+  String get facctMenuDelete => 'Delete';
+
+  @override
+  String facctToastArchived(String name) {
+    return '$name archived.';
+  }
+
+  @override
+  String facctToastDeleted(String name) {
+    return '$name deleted.';
+  }
+
+  @override
+  String facctToastAdjusted(String amount) {
+    return 'Adjustment of $amount recorded.';
+  }
+
+  @override
+  String facctDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get facctDeleteBody =>
+      'It has no records, so nothing is lost. You can undo this right after.';
+
+  @override
+  String get facctDeleteConfirm => 'Delete account';
+
+  @override
+  String facctBlockedTitle(String name) {
+    return '$name has records';
+  }
+
+  @override
+  String facctBlockedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records use this account',
+      one: '1 record uses this account',
+    );
+    return '$_temp0. An account with records cannot be deleted, because its history has to stay readable. Archive it instead: it leaves the pickers and keeps its history.';
+  }
+
+  @override
+  String get facctBlockedArchive => 'Archive instead';
+
+  @override
+  String facctReconcileTitle(String name) {
+    return 'Reconcile $name';
+  }
+
+  @override
+  String get facctReconcileIntro =>
+      'Enter the balance your bank or wallet shows. TaskFlow compares it with what your records add up to.';
+
+  @override
+  String get facctReconcileComputed => 'Calculated from records';
+
+  @override
+  String get facctReconcileField => 'Balance shown by the bank or wallet';
+
+  @override
+  String get facctReconcileMatches => 'It matches. Nothing to record.';
+
+  @override
+  String facctReconcileLower(String amount) {
+    return 'Your records are $amount lower than you stated.';
+  }
+
+  @override
+  String facctReconcileHigher(String amount) {
+    return 'Your records are $amount higher than you stated.';
+  }
+
+  @override
+  String get facctReconcileUnavailable =>
+      'The calculated balance is unavailable, so there is nothing to compare with.';
+
+  @override
+  String get facctReconcileReason => 'Reason for the adjustment';
+
+  @override
+  String get facctReconcileReasonDefault =>
+      'Reconciled with the stated balance';
+
+  @override
+  String get facctReconcileReasonRequired =>
+      'Give a reason for the adjustment.';
+
+  @override
+  String get facctReconcileRecord => 'Record adjustment';
+
+  @override
+  String get facctReconcileClose => 'Close';
+
+  @override
+  String get fformTitleNew => 'New transaction';
+
+  @override
+  String get fformTitleEdit => 'Edit transaction';
+
+  @override
+  String get fformResize => 'Resize the transaction form';
+
+  @override
+  String get fformKindLabel => 'Type';
+
+  @override
+  String get fformKindExpense => 'Expense';
+
+  @override
+  String get fformKindIncome => 'Income';
+
+  @override
+  String get fformKindTransfer => 'Transfer';
+
+  @override
+  String get fformTransferInEdit =>
+      'A transaction cannot be turned into a transfer. Record a transfer instead.';
+
+  @override
+  String fformFieldAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get fformClearAmount => 'Clear the amount';
+
+  @override
+  String get fformFieldAccount => 'Account';
+
+  @override
+  String get fformAccountHint => 'Choose an account';
+
+  @override
+  String get fformAccountEmpty => 'No accounts yet. Add one under Accounts.';
+
+  @override
+  String get fformAccountNeeded => 'Choose an account.';
+
+  @override
+  String fformAccountOption(String name, String balance) {
+    return '$name, $balance';
+  }
+
+  @override
+  String fformAccountOptionUnavailable(String name) {
+    return '$name, balance unavailable';
+  }
+
+  @override
+  String get fformFieldCategory => 'Category';
+
+  @override
+  String get fformCategoryHint => 'Choose a category';
+
+  @override
+  String get fformCategoryEmpty => 'No categories for this type yet.';
+
+  @override
+  String get fformCategoryNeeded => 'Choose a category.';
+
+  @override
+  String get fformFrequent => 'Often used';
+
+  @override
+  String get fformFieldDate => 'Date';
+
+  @override
+  String get fformFieldDescription => 'Description';
+
+  @override
+  String get fformFieldOptional => 'Optional';
+
+  @override
+  String get fformReceipts => 'Receipts';
+
+  @override
+  String get fformReceiptAttach => 'Attach a receipt';
+
+  @override
+  String fformReceiptStaged(String name) {
+    return '$name will be attached when you save.';
+  }
+
+  @override
+  String fformReceiptRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String fformReceiptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receipts attached',
+      one: '1 receipt attached',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fformReceiptTooLarge => 'That file is larger than 10 MB.';
+
+  @override
+  String get fformReceiptWrongType =>
+      'Attach a photo (JPG, PNG, WebP or HEIC) or a PDF.';
+
+  @override
+  String get fformReceiptFailed =>
+      'The transaction was saved, but the receipt could not be attached.';
+
+  @override
+  String get fformRecent => 'Use a recent one';
+
+  @override
+  String fformRecentItem(String label, String amount) {
+    return '$label, $amount';
+  }
+
+  @override
+  String get fformRecentNoDescription => 'No description';
+
+  @override
+  String get fformSave => 'Save';
+
+  @override
+  String get fformSaveAnother => 'Save and add another';
+
+  @override
+  String get fformCancel => 'Cancel';
+
+  @override
+  String get fformSavedAnother => 'Saved. Ready for the next one.';
+
+  @override
+  String get fformCorrectionBanner =>
+      'Saving creates a correction. The original is kept in history.';
+
+  @override
+  String get fformPreviewNow => 'Balance now';
+
+  @override
+  String get fformPreviewAfter => 'Balance after saving';
+
+  @override
+  String get fformPreviewBelowZero =>
+      'This leaves the account below zero. You can still save.';
+
+  @override
+  String get fformKeypadLabel => 'Amount keypad';
+
+  @override
+  String get fformKeypadDecimal => 'Decimal point';
+
+  @override
+  String get fformKeypadDecimalOff =>
+      'Decimal point, not used by this currency';
+
+  @override
+  String get fformKeypadBackspace => 'Backspace, hold to clear';
+
+  @override
+  String get ftxAdd => 'Add transaction';
+
+  @override
+  String get ftxAudit => 'Audit view';
+
+  @override
+  String get ftxAuditEmptyBody =>
+      'Corrected and deleted transactions appear here, with the reason and the time.';
+
+  @override
+  String get ftxAuditEmptyTitle => 'Nothing has been corrected or deleted';
+
+  @override
+  String get ftxAuditErrorTitle => 'The audit view could not be loaded';
+
+  @override
+  String get ftxAuditHistory => 'Show history';
+
+  @override
+  String get ftxAuditIntro =>
+      'These transactions are not counted in your balances. They are kept so you can see what changed and when.';
+
+  @override
+  String get ftxAuditResize => 'Resize the audit view';
+
+  @override
+  String get ftxAuditRestore => 'Restore';
+
+  @override
+  String get ftxAuditTitle => 'Audit view';
+
+  @override
+  String get ftxBulkClear => 'Clear selection';
+
+  @override
+  String get ftxBulkDelete => 'Delete';
+
+  @override
+  String get ftxBulkMixedTypes =>
+      'Select only income or only expense to change the category.';
+
+  @override
+  String get ftxBulkRecategorise => 'Change category';
+
+  @override
+  String ftxBulkStopped(int done, int total, String reason) {
+    return 'Deleted $done of $total. Stopped: $reason';
+  }
+
+  @override
+  String get ftxCancel => 'Cancel';
+
+  @override
+  String get ftxColAccount => 'Account';
+
+  @override
+  String get ftxColActions => 'Actions';
+
+  @override
+  String get ftxColAmount => 'Amount';
+
+  @override
+  String get ftxColCategory => 'Category';
+
+  @override
+  String get ftxColDate => 'Date';
+
+  @override
+  String get ftxColDescription => 'Description';
+
+  @override
+  String get ftxColRunning => 'Running net';
+
+  @override
+  String ftxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ftxDeleteHasRefund =>
+      'This transaction has a refund. Delete the refund first.';
+
+  @override
+  String get ftxEmptyBody =>
+      'Record money you spend or receive. Every entry is kept in history, so a mistake can always be corrected.';
+
+  @override
+  String get ftxEmptyNoAccountAction => 'Add an account';
+
+  @override
+  String get ftxEmptyNoAccountBody =>
+      'Every transaction belongs to an account. Add one first.';
+
+  @override
+  String get ftxEmptyNoAccountTitle => 'Add an account first';
+
+  @override
+  String get ftxEmptyTitle => 'No transactions yet';
+
+  @override
+  String get ftxFieldAccount => 'Account';
+
+  @override
+  String get ftxFieldAmount => 'Amount';
+
+  @override
+  String get ftxFieldCategory => 'Category';
+
+  @override
+  String get ftxFieldDate => 'Date';
+
+  @override
+  String get ftxFieldDescription => 'Description';
+
+  @override
+  String get ftxFieldType => 'Type';
+
+  @override
+  String get ftxFilterAccount => 'Account';
+
+  @override
+  String get ftxFilterAllAccounts => 'All accounts';
+
+  @override
+  String get ftxFilterAllCategories => 'All categories';
+
+  @override
+  String get ftxFilterAnyDate => 'Any date';
+
+  @override
+  String get ftxFilterCategory => 'Category';
+
+  @override
+  String get ftxFilterClear => 'Clear filters';
+
+  @override
+  String get ftxFilterCurrency => 'Currency';
+
+  @override
+  String get ftxFilterFrom => 'From';
+
+  @override
+  String get ftxFilterTo => 'To';
+
+  @override
+  String get ftxFilterType => 'Type';
+
+  @override
+  String get ftxFilterTypeAll => 'All';
+
+  @override
+  String get ftxFilters => 'Filters';
+
+  @override
+  String get ftxFiltersOn => 'Filters (on)';
+
+  @override
+  String get ftxGroupBy => 'Group by';
+
+  @override
+  String get ftxGroupCategory => 'Category';
+
+  @override
+  String get ftxGroupDay => 'Day';
+
+  @override
+  String get ftxGroupMonth => 'Month';
+
+  @override
+  String get ftxGroupNone => 'No grouping';
+
+  @override
+  String get ftxGroupWeek => 'Week';
+
+  @override
+  String ftxHeaderAsc(String column) {
+    return '$column, sorted ascending';
+  }
+
+  @override
+  String ftxHeaderDesc(String column) {
+    return '$column, sorted descending';
+  }
+
+  @override
+  String ftxHeadingDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String ftxHeadingMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String ftxHeadingNet(String net) {
+    return 'Net $net';
+  }
+
+  @override
+  String get ftxHeadingUncategorised => 'Uncategorised';
+
+  @override
+  String ftxHeadingWeek(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Week of $dateString';
+  }
+
+  @override
+  String ftxHistoryChange(String field, String before, String after) {
+    return '$field: $before to $after';
+  }
+
+  @override
+  String get ftxHistoryChanged => 'What changed';
+
+  @override
+  String ftxHistoryCorrection(int n) {
+    return 'Correction $n';
+  }
+
+  @override
+  String get ftxHistoryCurrent => 'Current version';
+
+  @override
+  String get ftxHistoryErrorTitle => 'The history could not be loaded';
+
+  @override
+  String get ftxHistoryGone => 'This transaction no longer exists.';
+
+  @override
+  String ftxHistoryLine(String type, String account, String date) {
+    return '$type on $account, $date';
+  }
+
+  @override
+  String get ftxHistoryNotCounted => 'Not counted: it lost a concurrent edit';
+
+  @override
+  String get ftxHistoryOriginal => 'Original';
+
+  @override
+  String ftxHistoryRefundOf(String summary) {
+    return 'Refund of $summary';
+  }
+
+  @override
+  String ftxHistoryRefundedBy(String summary) {
+    return 'Refunded by $summary';
+  }
+
+  @override
+  String get ftxHistoryReplaced => 'Replaced by a correction';
+
+  @override
+  String get ftxHistoryResize => 'Resize the history';
+
+  @override
+  String get ftxHistoryTitle => 'History';
+
+  @override
+  String get ftxHistoryVoided => 'Deleted (voided)';
+
+  @override
+  String get ftxLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get ftxLoadErrorTitle => 'Transactions could not be loaded';
+
+  @override
+  String get ftxMenuDelete => 'Delete';
+
+  @override
+  String get ftxMenuDuplicate => 'Duplicate';
+
+  @override
+  String get ftxMenuEdit => 'Edit';
+
+  @override
+  String get ftxMenuHistory => 'History';
+
+  @override
+  String get ftxMenuReverse => 'Reverse (refund)';
+
+  @override
+  String get ftxNarrow => 'Narrow column';
+
+  @override
+  String get ftxNoCategory => 'No category';
+
+  @override
+  String get ftxNoDescription => 'No description';
+
+  @override
+  String get ftxNoMatchBody => 'No transaction matches the filters.';
+
+  @override
+  String get ftxNoMatchTitle => 'Nothing matches';
+
+  @override
+  String ftxNoMatchTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions are hidden by the filters',
+      one: '1 transaction is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ftxOptional => 'Optional';
+
+  @override
+  String get ftxRecategoriseBody =>
+      'Only the category changes. No history entry is made.';
+
+  @override
+  String get ftxRecategoriseConfirm => 'Change category';
+
+  @override
+  String get ftxRecategoriseEmpty => 'No categories';
+
+  @override
+  String get ftxRecategoriseHint => 'Choose a category';
+
+  @override
+  String ftxRecategoriseTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Change the category of $_temp0';
+  }
+
+  @override
+  String get ftxRetry => 'Try again';
+
+  @override
+  String get ftxReverseAlready => 'This transaction was already refunded.';
+
+  @override
+  String ftxReverseBody(String summary) {
+    return '$summary\n\nThis records a refund: an opposite entry on the date below. Both stay in history, linked, and cancel out. Use it when the money really came back. To fix a mistake, use Edit instead.';
+  }
+
+  @override
+  String get ftxReverseConfirm => 'Record refund';
+
+  @override
+  String get ftxReverseDate => 'Refund date';
+
+  @override
+  String get ftxReverseNote => 'Note';
+
+  @override
+  String get ftxReverseOfReversal => 'A refund cannot be refunded.';
+
+  @override
+  String get ftxReverseTitle => 'Reverse this transaction?';
+
+  @override
+  String ftxRowActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String ftxRowMeta(String account, String category) {
+    return '$account · $category';
+  }
+
+  @override
+  String ftxRowSummary(String label, String amount) {
+    return '$label, $amount';
+  }
+
+  @override
+  String get ftxSearchClear => 'Clear search';
+
+  @override
+  String get ftxSearchHint => 'Search descriptions';
+
+  @override
+  String get ftxSearchLabel => 'Search transactions';
+
+  @override
+  String get ftxSelectAll => 'Select all transactions';
+
+  @override
+  String ftxSelectRow(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String ftxSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ftxTableLabel => 'Transactions';
+
+  @override
+  String get ftxTagEdited => 'Edited';
+
+  @override
+  String get ftxTagEditedHint => 'Opens the history of this transaction';
+
+  @override
+  String get ftxTagReceipt => 'Has a receipt';
+
+  @override
+  String get ftxTagRefund => 'Refund';
+
+  @override
+  String get ftxTagRefundHint =>
+      'Opens the refund and the transaction it refunds';
+
+  @override
+  String get ftxTagRefunded => 'Refunded';
+
+  @override
+  String get ftxTagRefundedHint => 'Opens the transaction and its refund';
+
+  @override
+  String get ftxToastCorrected =>
+      'Saved as a correction. The original is kept in history.';
+
+  @override
+  String get ftxToastEdited => 'Changes saved.';
+
+  @override
+  String ftxToastRecategorised(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Category changed on $_temp0.';
+  }
+
+  @override
+  String get ftxToastRestored => 'Transaction restored.';
+
+  @override
+  String get ftxToastReversed => 'Refund recorded.';
+
+  @override
+  String get ftxToastSaved => 'Transaction saved.';
+
+  @override
+  String get ftxToastVoided => 'Transaction deleted. It is kept in history.';
+
+  @override
+  String ftxToastVoidedMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions deleted',
+      one: '1 transaction deleted',
+    );
+    return '$_temp0. They are kept in history.';
+  }
+
+  @override
+  String get ftxTotalExpense => 'Expense';
+
+  @override
+  String get ftxTotalIncome => 'Income';
+
+  @override
+  String get ftxTotalNet => 'Net';
+
+  @override
+  String get ftxTypeExpense => 'Expense';
+
+  @override
+  String get ftxTypeIncome => 'Income';
+
+  @override
+  String get ftxUndoVoidReason => 'Undone right after entering';
+
+  @override
+  String ftxVoidBody(String summary) {
+    return '$summary\n\nDeleting voids it: it stops counting toward your balance and totals, and stays in history where you can restore it.';
+  }
+
+  @override
+  String ftxVoidBodyMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Deleting voids $_temp0: they stop counting toward your balance and totals, and stay in history where you can restore them.';
+  }
+
+  @override
+  String get ftxVoidConfirm => 'Delete';
+
+  @override
+  String get ftxVoidReason => 'Reason';
+
+  @override
+  String ftxVoidReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get ftxVoidTitle => 'Delete this transaction?';
+
+  @override
+  String ftxVoidTitleMany(int count) {
+    return 'Delete $count transactions?';
+  }
+
+  @override
+  String ftxVoidedOn(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Voided on $dateString at $timeString';
+  }
+
+  @override
+  String get ftxWiden => 'Widen column';
+
+  @override
+  String get fxferAccountEmpty => 'No accounts yet. Add one under Accounts.';
+
+  @override
+  String get fxferAccountHint => 'Choose an account';
+
+  @override
+  String fxferAccountOption(String name, String balance) {
+    return '$name, $balance';
+  }
+
+  @override
+  String fxferAccountOptionUnavailable(String name) {
+    return '$name, balance unavailable';
+  }
+
+  @override
+  String get fxferAdd => 'Add transfer';
+
+  @override
+  String get fxferAudit => 'Audit view';
+
+  @override
+  String get fxferAuditEmptyBody =>
+      'Corrected and deleted transfers appear here, with the reason and the time.';
+
+  @override
+  String get fxferAuditEmptyTitle => 'Nothing has been corrected or deleted';
+
+  @override
+  String get fxferAuditErrorTitle => 'The audit view could not be loaded';
+
+  @override
+  String get fxferAuditIntro =>
+      'These transfers do not move any balance. They are kept so you can see what changed and when.';
+
+  @override
+  String fxferAuditLine(String from, String to, String date) {
+    return '$from to $to, $date';
+  }
+
+  @override
+  String get fxferAuditNotCounted => 'Not counted: it lost a concurrent edit';
+
+  @override
+  String get fxferAuditReplaced => 'Replaced by a correction';
+
+  @override
+  String get fxferAuditResize => 'Resize the audit view';
+
+  @override
+  String get fxferAuditRestore => 'Restore';
+
+  @override
+  String get fxferAuditTitle => 'Audit view';
+
+  @override
+  String get fxferAuditVoided => 'Deleted (voided)';
+
+  @override
+  String get fxferBelowZero =>
+      'This leaves the source account below zero. You can still save.';
+
+  @override
+  String get fxferCancel => 'Cancel';
+
+  @override
+  String get fxferColActions => 'Actions';
+
+  @override
+  String get fxferColAmount => 'Amount';
+
+  @override
+  String get fxferColDate => 'Date';
+
+  @override
+  String get fxferColDescription => 'Description';
+
+  @override
+  String get fxferColFee => 'Fee';
+
+  @override
+  String get fxferColFrom => 'From';
+
+  @override
+  String get fxferColTo => 'To';
+
+  @override
+  String get fxferDeleteHasReversal =>
+      'This transfer has a reversal. Delete the reversal first.';
+
+  @override
+  String get fxferEmptyBody =>
+      'Move money between your accounts, with an optional fee. Each transfer is kept in history.';
+
+  @override
+  String get fxferEmptyNeedAction => 'Add an account';
+
+  @override
+  String get fxferEmptyNeedBody =>
+      'A transfer moves money between two accounts.';
+
+  @override
+  String get fxferEmptyNeedTitle => 'Add a second account first';
+
+  @override
+  String get fxferEmptyTitle => 'No transfers yet';
+
+  @override
+  String get fxferFeeAccountHelp =>
+      'The fee is taken from this account. It is not part of the amount that arrives.';
+
+  @override
+  String fxferFeeLine(String fee, String account) {
+    return 'Fee $fee, paid by $account';
+  }
+
+  @override
+  String fxferFieldAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get fxferFieldDate => 'Date';
+
+  @override
+  String get fxferFieldDescription => 'Description';
+
+  @override
+  String fxferFieldFee(String currency) {
+    return 'Fee ($currency)';
+  }
+
+  @override
+  String get fxferFieldFeeAccount => 'Account that pays the fee';
+
+  @override
+  String get fxferFieldFrom => 'From account';
+
+  @override
+  String get fxferFieldTo => 'To account';
+
+  @override
+  String get fxferFilterAccount => 'Account';
+
+  @override
+  String get fxferFilterAll => 'All accounts';
+
+  @override
+  String get fxferFilterAnyDate => 'Any date';
+
+  @override
+  String get fxferFilterClear => 'Clear filters';
+
+  @override
+  String get fxferFilterFrom => 'From';
+
+  @override
+  String get fxferFilterTo => 'To';
+
+  @override
+  String get fxferFormResize => 'Resize the transfer form';
+
+  @override
+  String get fxferFormTitleEdit => 'Edit transfer';
+
+  @override
+  String get fxferFormTitleNew => 'New transfer';
+
+  @override
+  String get fxferFromNeeded => 'Choose the account the money leaves.';
+
+  @override
+  String get fxferLoadError => 'Nothing was changed. Try again.';
+
+  @override
+  String get fxferLoadErrorTitle => 'Transfers could not be loaded';
+
+  @override
+  String get fxferMenuDelete => 'Delete';
+
+  @override
+  String get fxferMenuEdit => 'Edit';
+
+  @override
+  String get fxferMenuReverse => 'Reverse (bounced)';
+
+  @override
+  String get fxferNarrow => 'Narrow column';
+
+  @override
+  String get fxferNeedTwo =>
+      'A transfer needs two accounts. Add another account first.';
+
+  @override
+  String get fxferNoMatchBody => 'No transfer matches the filters.';
+
+  @override
+  String get fxferNoMatchTitle => 'Nothing matches';
+
+  @override
+  String fxferNoMatchTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transfers are hidden by the filters',
+      one: '1 transfer is hidden by the filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fxferOptional => 'Optional';
+
+  @override
+  String get fxferRetry => 'Try again';
+
+  @override
+  String get fxferReverseAlready => 'This transfer was already reversed.';
+
+  @override
+  String fxferReverseBody(String summary) {
+    return '$summary\n\nThis records that the transfer bounced: the amount goes back to the source account on the date below. Both stay in history, linked. A fee stays with the bank. To fix a mistake, use Edit instead.';
+  }
+
+  @override
+  String get fxferReverseConfirm => 'Record reversal';
+
+  @override
+  String get fxferReverseOfReversal => 'A reversal cannot be reversed.';
+
+  @override
+  String get fxferReverseTitle => 'Reverse this transfer?';
+
+  @override
+  String fxferRoute(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String fxferRowActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get fxferSameAccount => 'Choose two different accounts.';
+
+  @override
+  String get fxferSave => 'Save';
+
+  @override
+  String get fxferSelectAll => 'Select all transfers';
+
+  @override
+  String fxferSelectRow(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String get fxferSourceAfter => 'Balance of the source after saving';
+
+  @override
+  String get fxferSourceNow => 'Balance of the source now';
+
+  @override
+  String fxferSummary(String from, String to, String amount) {
+    return '$from to $to, $amount';
+  }
+
+  @override
+  String get fxferTableLabel => 'Transfers';
+
+  @override
+  String get fxferTagBounced => 'Reversal';
+
+  @override
+  String get fxferTagEdited => 'Edited';
+
+  @override
+  String get fxferTagEditedHint => 'Opens the audit view';
+
+  @override
+  String get fxferTagReversed => 'Reversed';
+
+  @override
+  String get fxferToEmpty => 'No other account holds this currency.';
+
+  @override
+  String get fxferToNeeded => 'Choose the account the money goes to.';
+
+  @override
+  String fxferToastBelowZero(String account, String balance) {
+    return '$account is now below zero: $balance.';
+  }
+
+  @override
+  String get fxferToastCorrected =>
+      'Saved as a correction. The original is kept in history.';
+
+  @override
+  String get fxferToastEdited => 'Description saved.';
+
+  @override
+  String get fxferToastRestored => 'Transfer restored.';
+
+  @override
+  String get fxferToastReversed => 'Reversal recorded.';
+
+  @override
+  String get fxferToastSaved => 'Transfer saved.';
+
+  @override
+  String get fxferToastVoided => 'Transfer deleted. It is kept in history.';
+
+  @override
+  String fxferVoidBody(String summary) {
+    return '$summary\n\nDeleting voids it: it stops moving money between the accounts, and stays in history where you can restore it.';
+  }
+
+  @override
+  String fxferVoidReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get fxferVoidTitle => 'Delete this transfer?';
+
+  @override
+  String fxferVoidedOn(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Voided on $dateString at $timeString';
+  }
+
+  @override
+  String get fxferWiden => 'Widen column';
 }

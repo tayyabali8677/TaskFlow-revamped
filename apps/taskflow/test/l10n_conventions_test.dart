@@ -93,6 +93,11 @@ const _prefixes = <String>{
   'nver', // Note version history S-54 (P5-T07)
   'reading', // Reading list S-57 (P5-T09)
   'templates', // Task and project templates S-16, S-34 (P5-T11)
+  'fin', // Finance shell, overview and shared chrome (P6-T08)
+  'facct', // Accounts S-61 (P6-T09)
+  'fform', // Transaction form S-60 and keypad (P6-T10)
+  'ftx', // Transactions S-59, history and audit (P6-T11)
+  'fxfer', // Transfers S-62 (P6-T12)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

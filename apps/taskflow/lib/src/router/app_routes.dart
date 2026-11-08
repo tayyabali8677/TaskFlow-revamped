@@ -32,6 +32,10 @@
 /// | `/notes`, `/notes/:id` | [NotesRoute], [NoteDetailRoute] | Notes |
 /// | `/reading`          | [ReadingRoute]       | Notes        |
 /// | `/templates?kind`   | [TemplatesRoute]     | Tasks        |
+/// | `/finance`          | [FinanceRoute]       | Finance      |
+/// | `/finance/transactions?account` | [FinanceTransactionsRoute] | Finance |
+/// | `/finance/accounts` | [FinanceAccountsRoute] | Finance    |
+/// | `/finance/transfers` | [FinanceTransfersRoute] | Finance   |
 /// | `/search?q=`        | [SearchRoute]        | none (full screen) |
 ///
 /// Areas and tags organise projects and tasks but are not among the twelve
@@ -69,6 +73,12 @@ const String searchPath = '/search';
 const String notesPath = '/notes';
 const String readingPath = '/reading';
 const String templatesPath = '/templates';
+const String financePath = '/finance';
+
+/// Relative paths (under [financePath]) of the finance sections.
+const String financeTransactionsSegment = 'transactions';
+const String financeAccountsSegment = 'accounts';
+const String financeTransfersSegment = 'transfers';
 
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
 const String moodSegment = 'mood';
@@ -507,6 +517,49 @@ final class NoteDetailRoute extends AppRoute {
 
   @override
   String get location => _withId(notesPath, id);
+}
+
+/// The finance overview (S-58 comes later; today the entry to the sections).
+final class FinanceRoute extends AppRoute {
+  const FinanceRoute();
+
+  @override
+  String get location => financePath;
+}
+
+/// Transactions (S-59). [accountId] limits the list to one account (the
+/// deep link of an account card).
+final class FinanceTransactionsRoute extends AppRoute {
+  const FinanceTransactionsRoute({this.accountId});
+
+  final String? accountId;
+
+  factory FinanceTransactionsRoute.fromState(GoRouterState state) =>
+      FinanceTransactionsRoute(
+        accountId: _nonBlank(state.uri.queryParameters['account']),
+      );
+
+  @override
+  String get location => Uri(
+        path: '$financePath/$financeTransactionsSegment',
+        queryParameters: accountId == null ? null : {'account': accountId!},
+      ).toString();
+}
+
+/// Accounts (S-61).
+final class FinanceAccountsRoute extends AppRoute {
+  const FinanceAccountsRoute();
+
+  @override
+  String get location => '$financePath/$financeAccountsSegment';
+}
+
+/// Transfers (S-62).
+final class FinanceTransfersRoute extends AppRoute {
+  const FinanceTransfersRoute();
+
+  @override
+  String get location => '$financePath/$financeTransfersSegment';
 }
 
 /// The reading list (S-57).
