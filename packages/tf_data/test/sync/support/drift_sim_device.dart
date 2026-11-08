@@ -9,6 +9,8 @@
 /// devices.
 library;
 
+import 'dart:typed_data';
+
 import 'package:drift/drift.dart' show Value, Variable;
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -102,6 +104,13 @@ final class DriftSimDevice implements SimNode {
       // A repository refused (name taken, parent gone, restore refused):
       // the op is skipped, as a person could not have done it.
       done = false;
+    } on DeleteRestrictedException {
+      // A delete the policy refuses (a category still used).
+      done = false;
+    } on LedgerRuleViolation {
+      // A money rule said no (a second reversal, a void of a reversed
+      // record): a person would have been told no.
+      done = false;
     }
     if (done) await _record(before, seqBefore);
     return done;
@@ -122,7 +131,7 @@ final class DriftSimDevice implements SimNode {
       case MemberRemoveOp():
         return _memberRemove(op);
       case LedgerAppendOp():
-        return false; // finance does not sync yet
+        return false; // the generator's own ledger op; finance has `fin-*`
       case ExtOp():
         return _ext(op);
       default:
@@ -1008,6 +1017,214 @@ final class DriftSimDevice implements SimNode {
           builtinTemplateId('weekly-review'),
           startDate: _simDay(p['day']! as int),
         );
+        return true;
+      default:
+        return _finance(op);
+    }
+  }
+
+  /// The P6 ops: accounts, categories, the four ledger tables, budgets and
+  /// receipts. Symbolic ids: `fa` accounts, `fc` categories, `fx` transactions,
+  /// `ft` transfers, `fg` goals, `fk` contributions, `fd` debts, `fp`
+  /// repayments. Amounts are integers in minor units, one currency (PKR).
+  Future<bool> _finance(ExtOp op) async {
+    final p = op.params;
+    Money rs(Object? minor) => Money(minor! as int, Currency.pkr);
+    LocalDate day(Object? n) => _simDay(n! as int);
+    Future<String?> live(String table, Object? sym) => _liveId(table, sym);
+    Future<String?> liveOrNull(String table, Object? sym) async =>
+        sym == null ? null : live(table, sym);
+    switch (op.kind) {
+      case 'fin-acct-new':
+        final a = await peer.accounts.create(
+          name: p['name']! as String,
+          kind: p['kindName']! as String,
+          openingBalance: rs(p['opening']),
+        );
+        shared.real[p['id']! as String] = a.id;
+        return true;
+      case 'fin-acct-edit':
+        final id = await live('accounts', p['acct']);
+        if (id == null) return false;
+        await peer.accounts.update(id, name: Value(p['name']! as String));
+        return true;
+      case 'fin-cat-new':
+        final c = await peer.fcats.create(
+          name: p['name']! as String,
+          kind: p['kindName']! as String,
+        );
+        shared.real[p['id']! as String] = c.id;
+        return true;
+      case 'fin-cat-del':
+        final id = await live('finance_categories', p['cat']);
+        if (id == null) return false;
+        await peer.fcats.delete(id);
+        return true;
+      case 'fin-tx-new':
+        final acct = await live('accounts', p['acct']);
+        if (acct == null) return false;
+        final t = await peer.txs.create(
+          accountId: acct,
+          type: EntryType.values.byName(p['type']! as String),
+          amount: rs(p['amount']),
+          date: day(p['day']),
+          categoryId: await liveOrNull('finance_categories', p['cat']),
+          description: p['desc'] as String?,
+        );
+        shared.real[p['id']! as String] = t.id;
+        return true;
+      case 'fin-tx-correct':
+        final id = await live('transactions', p['tx']);
+        if (id == null) return false;
+        final c = await peer.txs
+            .correct(id, amount: rs(p['amount']), date: day(p['day']));
+        shared.real[p['id']! as String] = c.id;
+        return true;
+      case 'fin-tx-reverse':
+        final id = await live('transactions', p['tx']);
+        if (id == null) return false;
+        await peer.txs.reverse(id, on: day(p['day']));
+        return true;
+      case 'fin-tx-void':
+        final id = await live('transactions', p['tx']);
+        if (id == null) return false;
+        await peer.txs.voidRecord(id, reason: 'sim');
+        return true;
+      case 'fin-tx-unvoid':
+        final id = await live('transactions', p['tx']);
+        if (id == null) return false;
+        await peer.txs.unvoid(id);
+        return true;
+      case 'fin-tx-note':
+        final id = await live('transactions', p['tx']);
+        if (id == null) return false;
+        final cat = await liveOrNull('finance_categories', p['cat']);
+        await peer.txs.updateAnnotations(
+          id,
+          description: Value(p['desc'] as String?),
+          categoryId: cat == null ? const Value.absent() : Value(cat),
+        );
+        return true;
+      case 'fin-xfer-new':
+        final from = await live('accounts', p['from']);
+        final to = await live('accounts', p['to']);
+        if (from == null || to == null || from == to) return false;
+        final w = await peer.xfers.create(
+          fromAccountId: from,
+          toAccountId: to,
+          amount: rs(p['amount']),
+          date: day(p['day']),
+          fee: p['fee'] == null ? null : rs(p['fee']),
+        );
+        shared.real[p['id']! as String] = w.row.id;
+        return true;
+      case 'fin-xfer-correct':
+        final id = await live('transfers', p['xfer']);
+        if (id == null) return false;
+        final w = await peer.xfers
+            .correct(id, amount: rs(p['amount']), date: day(p['day']));
+        shared.real[p['id']! as String] = w.row.id;
+        return true;
+      case 'fin-xfer-reverse':
+        final id = await live('transfers', p['xfer']);
+        if (id == null) return false;
+        await peer.xfers.reverse(id, on: day(p['day']));
+        return true;
+      case 'fin-xfer-void':
+        final id = await live('transfers', p['xfer']);
+        if (id == null) return false;
+        await peer.xfers.voidRecord(id);
+        return true;
+      case 'fin-goal-new':
+        final g = await peer.savings.createGoal(
+          name: p['name']! as String,
+          target: rs(p['target']),
+        );
+        shared.real[p['id']! as String] = g.id;
+        return true;
+      case 'fin-contrib':
+        final goal = await live('savings_goals', p['goal']);
+        if (goal == null) return false;
+        final acct = await liveOrNull('accounts', p['acct']);
+        final w = p['withdraw'] == true
+            ? await peer.savings.withdraw(goal,
+                amount: rs(p['amount']), date: day(p['day']), accountId: acct)
+            : await peer.savings.contribute(goal,
+                amount: rs(p['amount']), date: day(p['day']), accountId: acct);
+        shared.real[p['id']! as String] = w.row.id;
+        return true;
+      case 'fin-contrib-void':
+        final id = await live('savings_contributions', p['c']);
+        if (id == null) return false;
+        await peer.savings.voidRecord(id);
+        return true;
+      case 'fin-contrib-reverse':
+        final id = await live('savings_contributions', p['c']);
+        if (id == null) return false;
+        await peer.savings.reverse(id, on: day(p['day']));
+        return true;
+      case 'fin-debt-new':
+        final d = await peer.debts.create(
+          direction: DebtDirection.values.byName(p['direction']! as String),
+          original: rs(p['original']),
+          date: day(p['day']),
+          person: p['person'] as String?,
+        );
+        shared.real[p['id']! as String] = d.id;
+        return true;
+      case 'fin-repay':
+        final debt = await live('debts', p['debt']);
+        if (debt == null) return false;
+        final w = await peer.debts.addRepayment(
+          debt,
+          amount: rs(p['amount']),
+          date: day(p['day']),
+          accountId: await liveOrNull('accounts', p['acct']),
+          allowOverpayment: true,
+        );
+        shared.real[p['id']! as String] = w.row.id;
+        return true;
+      case 'fin-repay-void':
+        final id = await live('debt_repayments', p['r']);
+        if (id == null) return false;
+        await peer.debts.voidRecord(id);
+        return true;
+      case 'fin-repay-reverse':
+        final id = await live('debt_repayments', p['r']);
+        if (id == null) return false;
+        await peer.debts.reverse(id, on: day(p['day']));
+        return true;
+      case 'fin-budget':
+        final cat = await live('finance_categories', p['cat']);
+        if (cat == null) return false;
+        await peer.budgets.setLimit(
+          categoryId: cat,
+          month: LocalMonth(2026, 1 + (p['month']! as int)),
+          limit: rs(p['limit']),
+        );
+        return true;
+      case 'fin-budget-rm':
+        final cat = await live('finance_categories', p['cat']);
+        if (cat == null) return false;
+        await peer.budgets
+            .remove(cat, LocalMonth(2026, 1 + (p['month']! as int)));
+        return true;
+      case 'fin-receipt':
+        final id = await live('transactions', p['tx']);
+        if (id == null) return false;
+        // A small pool of blobs, so two devices attach the same bytes.
+        await peer.receipts.attach(
+          id,
+          bytes: Uint8List.fromList('receipt-${p['blob']}'.codeUnits),
+          mimeType: 'image/png',
+        );
+        return true;
+      case 'fin-receipt-detach':
+        final id = await live('transactions', p['tx']);
+        if (id == null) return false;
+        final mine = await peer.receipts.receiptsOf(id);
+        if (mine.isEmpty) return false;
+        await peer.receipts.detach(id, mine.first.file.id);
         return true;
       default:
         throw ArgumentError('Unknown extension op ${op.kind}');

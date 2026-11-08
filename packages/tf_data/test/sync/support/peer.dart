@@ -103,7 +103,24 @@ final class Peer {
           ProjectRepository(db, context, TombstoneService(db, context)),
           MilestoneRepository(db, context, TombstoneService(db, context)),
           NoteRepository(db, context, TombstoneService(db, context)),
-        );
+        ),
+        accounts =
+            AccountRepository(db, context, TombstoneService(db, context)),
+        fcats = FinanceCategoryRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+        ),
+        txs = TransactionRepository(db, context),
+        xfers = TransferRepository(db, context),
+        savings = SavingsRepository(db, context, TombstoneService(db, context)),
+        debts = DebtRepository(db, context, TombstoneService(db, context)),
+        budgets = BudgetRepository(db, context, TombstoneService(db, context)),
+        fileStore = MemoryFileStore(),
+        ledger = LedgerReadModel(db) {
+    fileRepo = FileRepository(db, context, fileStore, tombstones);
+    receipts = ReceiptRepository(db, context, fileRepo, tombstones);
+  }
 
   static Future<Peer> open({
     required String discriminator,
@@ -190,6 +207,17 @@ final class Peer {
   final ReadingRepository reading;
   final TemplateRepository templates;
   final TemplateApplier templateApplier;
+  final AccountRepository accounts;
+  final FinanceCategoryRepository fcats;
+  final TransactionRepository txs;
+  final TransferRepository xfers;
+  final SavingsRepository savings;
+  final DebtRepository debts;
+  final BudgetRepository budgets;
+  final MemoryFileStore fileStore;
+  final LedgerReadModel ledger;
+  late final FileRepository fileRepo;
+  late final ReceiptRepository receipts;
 
   String get id => service.deviceId;
 

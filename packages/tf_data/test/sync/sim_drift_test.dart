@@ -9,7 +9,7 @@ library;
 
 import 'dart:math';
 
-import 'package:drift/drift.dart' show Variable;
+import 'package:drift/drift.dart' show QueryRow, Variable;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -592,6 +592,208 @@ final class _NotesGen {
   }
 }
 
+/// The P6 finance ops of one scenario: accounts, categories, transactions with
+/// corrections, reversals and voids, transfers, savings, debts, budgets and
+/// receipts. Symbolic ids `fa` accounts, `fc` categories, `fx` transactions
+/// (a correction mints a new one), `ft` transfers, `fg` goals, `fk`
+/// contributions, `fd` debts, `fp` repayments. An op on an id the device does
+/// not hold yet (or whose rule says no) is skipped by the device.
+///
+/// The script never deletes an account (an account with records cannot be
+/// deleted anyway; two devices racing a delete against a first record is a
+/// different, named scenario) and never restores anything (a local undo).
+final class _FinanceGen {
+  _FinanceGen(this.r, this.devices);
+
+  final Random r;
+  final int devices;
+  var fa = 0, fc = 0, fx = 0, ft = 0, fg = 0, fk = 0, fd = 0, fp = 0, n = 0;
+  final Map<String, int> _maker = {};
+
+  String _pick(String prefix, int count) =>
+      '$prefix${1 + r.nextInt(count < 1 ? 1 : count)}';
+
+  int _dev(String sym) {
+    final maker = _maker[sym];
+    return maker != null && r.nextInt(100) < 75 ? maker : r.nextInt(devices);
+  }
+
+  ExtOp _onPick(String prefix, int count, String kind, String key,
+      Map<String, Object?> extra) {
+    final sym = _pick(prefix, count);
+    return ExtOp(_dev(sym), kind, {key: sym, ...extra});
+  }
+
+  /// A correction: the op runs where the corrected row was made (mostly) and
+  /// mints [newPrefix][newN] for the replacement.
+  ExtOp _corrective(String newPrefix, int newN, String prefix, int count,
+      String kind, String key, Map<String, Object?> extra) {
+    final sym = _pick(prefix, count);
+    final id = '$newPrefix$newN';
+    final d = _dev(sym);
+    _maker[id] = d;
+    return ExtOp(d, kind, {'id': id, key: sym, ...extra});
+  }
+
+  ExtOp _make(String sym, String kind, Map<String, Object?> params) {
+    final d = r.nextInt(devices);
+    _maker[sym] = d;
+    return ExtOp(d, kind, {'id': sym, ...params});
+  }
+
+  int get _amount => 100 + r.nextInt(50000);
+  int get _day => r.nextInt(40);
+
+  ExtOp next() {
+    // Something to spend from first.
+    if (fa < 2) {
+      return _make('fa${++fa}', 'fin-acct-new', {
+        'name': 'account $fa',
+        'kindName': fa.isEven ? 'bank' : 'cash',
+        'opening': 100000 + r.nextInt(900000),
+      });
+    }
+    if (fc < 2) {
+      return _make('fc${++fc}', 'fin-cat-new', {
+        'name': 'category $fc',
+        'kindName': 'expense',
+      });
+    }
+    final table = <(int, ExtOp Function())>[
+      (
+        10,
+        () => _make('fx${++fx}', 'fin-tx-new', {
+              'acct': _pick('fa', fa),
+              'type': r.nextInt(100) < 75 ? 'expense' : 'income',
+              'amount': _amount,
+              'day': _day,
+              'cat': r.nextInt(100) < 60 ? _pick('fc', fc) : null,
+              'desc': r.nextBool() ? 'tx ${++n}' : null,
+            })
+      ),
+      (
+        4,
+        () => _corrective('fx', ++fx, 'fx', fx - 1, 'fin-tx-correct', 'tx', {
+              'amount': _amount,
+              'day': _day,
+            })
+      ),
+      (3, () => _onPick('fx', fx, 'fin-tx-reverse', 'tx', {'day': _day})),
+      (2, () => _onPick('fx', fx, 'fin-tx-void', 'tx', const {})),
+      (1, () => _onPick('fx', fx, 'fin-tx-unvoid', 'tx', const {})),
+      (
+        2,
+        () => _onPick('fx', fx, 'fin-tx-note', 'tx', {
+              'desc': 'note ${++n}',
+              'cat': r.nextBool() ? _pick('fc', fc) : null
+            })
+      ),
+      (
+        4,
+        () => _make('ft${++ft}', 'fin-xfer-new', {
+              'from': _pick('fa', fa),
+              'to': _pick('fa', fa),
+              'amount': _amount,
+              'fee': r.nextInt(100) < 30 ? 10 + r.nextInt(200) : null,
+              'day': _day,
+            })
+      ),
+      (
+        1,
+        () =>
+            _corrective('ft', ++ft, 'ft', ft - 1, 'fin-xfer-correct', 'xfer', {
+              'amount': _amount,
+              'day': _day,
+            })
+      ),
+      (1, () => _onPick('ft', ft, 'fin-xfer-reverse', 'xfer', {'day': _day})),
+      (1, () => _onPick('ft', ft, 'fin-xfer-void', 'xfer', const {})),
+      (
+        1,
+        () => _make('fg${++fg}', 'fin-goal-new', {
+              'name': 'goal $fg',
+              'target': 100000 + r.nextInt(900000),
+            })
+      ),
+      (
+        4,
+        () => _make('fk${++fk}', 'fin-contrib', {
+              'goal': _pick('fg', fg),
+              'acct': r.nextInt(100) < 70 ? _pick('fa', fa) : null,
+              'amount': _amount,
+              'withdraw': r.nextInt(100) < 20,
+              'day': _day,
+            })
+      ),
+      (1, () => _onPick('fk', fk, 'fin-contrib-void', 'c', const {})),
+      (1, () => _onPick('fk', fk, 'fin-contrib-reverse', 'c', {'day': _day})),
+      (
+        1,
+        () => _make('fd${++fd}', 'fin-debt-new', {
+              'direction': r.nextBool() ? 'lent' : 'borrowed',
+              'original': 50000 + r.nextInt(500000),
+              'person': 'person $fd',
+              'day': _day,
+            })
+      ),
+      (
+        4,
+        () => _make('fp${++fp}', 'fin-repay', {
+              'debt': _pick('fd', fd),
+              'acct': r.nextInt(100) < 70 ? _pick('fa', fa) : null,
+              'amount': _amount,
+              'day': _day,
+            })
+      ),
+      (1, () => _onPick('fp', fp, 'fin-repay-void', 'r', const {})),
+      (1, () => _onPick('fp', fp, 'fin-repay-reverse', 'r', {'day': _day})),
+      (
+        3,
+        () => ExtOp(r.nextInt(devices), 'fin-budget', {
+              'cat': _pick('fc', fc),
+              'month': r.nextInt(3),
+              // Two devices that set the same month write the same row.
+              'limit': 10000 * (1 + r.nextInt(20)),
+            })
+      ),
+      (
+        1,
+        () => ExtOp(r.nextInt(devices), 'fin-budget-rm', {
+              'cat': _pick('fc', fc),
+              'month': r.nextInt(3),
+            })
+      ),
+      (3, () => _onPick('fx', fx, 'fin-receipt', 'tx', {'blob': r.nextInt(4)})),
+      (1, () => _onPick('fx', fx, 'fin-receipt-detach', 'tx', const {})),
+      (
+        1,
+        () => ExtOp(r.nextInt(devices), 'fin-acct-edit', {
+              'acct': _pick('fa', fa),
+              'name': 'renamed ${++n}',
+            })
+      ),
+      (
+        1,
+        () => _make('fc${++fc}', 'fin-cat-new', {
+              'name': 'category $fc',
+              'kindName': r.nextBool() ? 'expense' : 'income',
+            })
+      ),
+      (
+        1,
+        () => ExtOp(r.nextInt(devices), 'fin-cat-del', {'cat': _pick('fc', fc)})
+      ),
+    ];
+    final total = table.fold<int>(0, (a, e) => a + e.$1);
+    var roll = r.nextInt(total);
+    for (final (weight, build) in table) {
+      if (roll < weight) return build();
+      roll -= weight;
+    }
+    throw StateError('unreachable');
+  }
+}
+
 /// The random scenario of [seed]: the simulator's tree, tag and membership
 /// script plus recurrence rules and reminders on the tasks it makes, and
 /// (from an independent stream, so the older ops of a seed never change) the
@@ -605,6 +807,9 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
   // A fourth, independent stream for the P5 ops (notes, reading, templates).
   final notesGen = _NotesGen(Random(seed * 150001 + 71), devices);
   final notesGate = Random(seed * 150011 + 73);
+  // A fifth stream for the P6 finance ops.
+  final finance = _FinanceGen(Random(seed * 170003 + 83), devices);
+  final financeGate = Random(seed * 170021 + 89);
   final out = <SimOp>[];
   var reminder = 0;
   var timeOps = 0;
@@ -644,8 +849,117 @@ List<SimOp> driftScenario(int seed, {int length = 80, int devices = 3}) {
     // older op of every seed is unchanged.
     if (lifeGate.nextInt(100) < 40) out.add(life.next());
     if (notesGate.nextInt(100) < 35) out.add(notesGen.next());
+    if (financeGate.nextInt(100) < 45) out.add(finance.next());
   }
   return out;
+}
+
+/// The finance tables the P6 simulation covers.
+const financeTables = [
+  'accounts',
+  'finance_categories',
+  'transactions',
+  'transfers',
+  'savings_goals',
+  'savings_contributions',
+  'debts',
+  'debt_repayments',
+  'budgets',
+  'files',
+  'transaction_receipts',
+];
+
+/// Every balance, savings progress and debt position of a device, as integers
+/// keyed by what they describe. Compared across devices after a settle.
+Future<Map<String, int>> ledgerFingerprint(Peer p) async {
+  final out = <String, int>{};
+  final read = await p.ledger.allBalances();
+  for (final e in (read.balances ?? const <String, Money>{}).entries) {
+    out['account ${e.key}'] = e.value.minorUnits;
+  }
+  for (final r in await p.db
+      .customSelect('SELECT id FROM savings_goals WHERE deleted_at IS NULL')
+      .get()) {
+    final id = r.read<String>('id');
+    out['saved $id'] = (await p.savings.progress(id, LocalDate(2026, 12, 31)))
+        .saved
+        .minorUnits;
+  }
+  for (final r in await p.db
+      .customSelect('SELECT id FROM debts WHERE deleted_at IS NULL')
+      .get()) {
+    final id = r.read<String>('id');
+    final pos = await p.debts.position(id);
+    out['remaining $id'] = pos.remaining.minorUnits;
+    out['paid $id'] = pos.paid.minorUnits;
+  }
+  return out;
+}
+
+/// Account balances folded straight from the rows, with the rules written out
+/// again here and none of the read model's code: opening plus every row that
+/// counts (not voided, not corrected, not a loser of a concurrent correction).
+Future<Map<String, int>> foldBalances(Peer p) async {
+  final db = p.db;
+  final bal = <String, int>{
+    for (final r in await db
+        .customSelect('SELECT id, opening_balance_minor AS o FROM accounts '
+            'WHERE deleted_at IS NULL')
+        .get())
+      r.read<String>('id'): r.read<int>('o'),
+  };
+  void add(String? account, int delta) {
+    if (account == null || !bal.containsKey(account)) return;
+    bal[account] = bal[account]! + delta;
+  }
+
+  Future<List<QueryRow>> counting(String table, String columns) async {
+    final dead = (await effectiveSuperseders(db, table)).keys.toSet();
+    final rows = await db
+        .customSelect(
+            'SELECT id, $columns FROM $table WHERE deleted_at IS NULL '
+            'AND voided_at IS NULL AND superseded_by_id IS NULL')
+        .get();
+    return [
+      for (final r in rows)
+        if (!dead.contains(r.read<String>('id'))) r,
+    ];
+  }
+
+  for (final r in await counting(
+      'transactions', 'account_id AS a, entry_type AS t, amount_minor AS m')) {
+    add(r.read<String>('a'),
+        r.read<String>('t') == 'income' ? r.read<int>('m') : -r.read<int>('m'));
+  }
+  for (final r in await counting(
+      'transfers',
+      'from_account_id AS f, to_account_id AS t, amount_minor AS m, '
+          'fee_minor AS fee, fee_account_id AS fa')) {
+    add(r.read<String>('f'), -r.read<int>('m'));
+    add(r.read<String>('t'), r.read<int>('m'));
+    add(r.read<String?>('fa') ?? r.read<String>('f'), -r.read<int>('fee'));
+  }
+  for (final r in await counting('savings_contributions',
+      'account_id AS a, kind AS k, amount_minor AS m')) {
+    add(
+        r.read<String?>('a'),
+        r.read<String>('k') == 'contribution'
+            ? -r.read<int>('m')
+            : r.read<int>('m'));
+  }
+  final direction = {
+    for (final r
+        in await db.customSelect('SELECT id, direction FROM debts').get())
+      r.read<String>('id'): r.read<String>('direction'),
+  };
+  for (final r in await counting('debt_repayments',
+      'account_id AS a, debt_id AS d, kind AS k, amount_minor AS m')) {
+    final lent = direction[r.read<String>('d')] == 'lent';
+    final payment = r.read<String>('k') == 'payment';
+    final inwards = lent == payment;
+    add(r.read<String?>('a'), inwards ? r.read<int>('m') : -r.read<int>('m'));
+  }
+  return bal;
 }
 
 /// Checks beyond the simulator's own, on the settled world.
@@ -812,6 +1126,106 @@ Future<List<String>> driftChecks(SimWorld w) async {
       }
     } on Object catch (e) {
       out.add('${p.id}: a P5 reader failed: $e');
+    }
+
+    // P6 finance. A ledger fact is never deleted, none sits in conflict (its
+    // money columns are immutable; the few mutable ones are single fields), no
+    // live child hangs under a deleted parent, and the ledger read model
+    // finds no row naming an account, goal or debt this device does not hold.
+    for (final table in const [
+      'transactions',
+      'transfers',
+      'savings_contributions',
+      'debt_repayments',
+    ]) {
+      final deleted = await p.count(
+          'SELECT COUNT(*) AS n FROM $table WHERE deleted_at IS NOT NULL');
+      if (deleted != 0) out.add('${p.id}: $deleted $table rows were deleted');
+    }
+    for (final (child, column, parent) in const [
+      ('budgets', 'category_id', 'finance_categories'),
+      ('transaction_receipts', 'transaction_id', 'transactions'),
+    ]) {
+      final n = await p.count(
+        'SELECT COUNT(*) AS n FROM $child c JOIN $parent x '
+        'ON x.id = c.$column WHERE c.deleted_at IS NULL '
+        'AND x.deleted_at IS NOT NULL',
+      );
+      if (n != 0) out.add('${p.id}: $n live $child under a deleted $parent');
+    }
+    for (final c in await p.service.store.readConflicts()) {
+      if (const {
+        'transactions',
+        'transfers',
+        'savings_contributions',
+        'debt_repayments',
+        'files',
+        'transaction_receipts',
+      }.contains(c.table)) {
+        out.add('${p.id}: ${c.table}.${c.column} of ${c.rowId} in conflict');
+      }
+    }
+    final snapshot = await p.ledger.snapshot();
+    if (snapshot.anomalies.isNotEmpty) {
+      out.add('${p.id}: the ledger reports ${snapshot.anomalies.length} '
+          'rows it cannot place');
+    }
+    final read = await p.ledger.allBalances();
+    if (read.error != null) {
+      out.add('${p.id}: balances unavailable: ${read.error}');
+    } else {
+      // The read model against a fold written separately from raw rows.
+      final folded = await foldBalances(p);
+      final derived = {
+        for (final e in read.balances!.entries) e.key: e.value.minorUnits,
+      };
+      if (canonicalJson(folded) != canonicalJson(derived)) {
+        out.add('${p.id}: ledger balances $derived differ from the '
+            'independent fold $folded');
+      }
+    }
+  }
+
+  // The same ledger on every device: every balance, every goal's saved amount,
+  // every debt's remaining amount.
+  final prints = <String, String>{};
+  for (final n in w.devices) {
+    final p = (n as DriftSimDevice).peer;
+    prints[p.id] = canonicalJson(await ledgerFingerprint(p));
+  }
+  if (prints.values.toSet().length > 1) {
+    out.add('the ledger-derived values differ across devices: $prints');
+  }
+  // The zero-loss reference, for the finance tables the simulator's own
+  // oracle does not list: every row ever written exists and holds the value
+  // the reference model says won (a fact's money columns are written once, so
+  // they must be exactly what its author wrote).
+  final refModel = ReferenceModel(w.schema, w.writes);
+  final firstStore = w.devices.first.store;
+  final stored = await firstStore.readAll();
+  for (final table in financeTables) {
+    final actual = {
+      for (final r in stored)
+        if (r.table == table) r.id: r,
+    };
+    for (final e in (refModel.rows[table] ?? const {}).values) {
+      final a = actual[e.id];
+      if (a == null) {
+        out.add('I4 $table/${e.id} is missing');
+        continue;
+      }
+      for (final c in e.values.entries) {
+        final got = a.fields[c.key]?.value;
+        if (canonicalJson(got) != canonicalJson(c.value)) {
+          out.add('I4 $table/${e.id}.${c.key} should be ${c.value} but is '
+              '$got');
+        }
+      }
+    }
+    for (final id in actual.keys) {
+      if (!(refModel.rows[table] ?? const {}).containsKey(id)) {
+        out.add('I4 $table/$id was never written');
+      }
     }
   }
   // A rule that was set on a task that is still alive exists exactly once.
@@ -1005,6 +1419,107 @@ void main() {
         reason: 'every P5 table is written by the random scripts: $seen');
   });
 
+  test('the random scenarios reach the P6 tables', () async {
+    final seen = <String, int>{};
+    for (final seed in [for (var i = 1; i <= 24; i++) i]) {
+      final o = await runScenario(
+        driftScenario(seed),
+        _config,
+        seed: seed,
+        extra: driftChecks,
+      );
+      addTearDown(o.world.stop);
+      expect(o.violations, isEmpty, reason: 'seed $seed');
+      final p = (o.world.devices.first as DriftSimDevice).peer;
+      for (final t in const [
+        'accounts',
+        'finance_categories',
+        'transactions',
+        'transfers',
+        'savings_goals',
+        'savings_contributions',
+        'debts',
+        'debt_repayments',
+        'budgets',
+        'files',
+        'transaction_receipts',
+      ]) {
+        seen[t] =
+            (seen[t] ?? 0) + await p.count('SELECT COUNT(*) AS n FROM $t');
+      }
+      // The ledger machinery itself is exercised, not just plain inserts.
+      for (final (name, sql) in const [
+        (
+          'corrected',
+          'SELECT COUNT(*) AS n FROM transactions '
+              'WHERE superseded_by_id IS NOT NULL'
+        ),
+        (
+          'reversed',
+          'SELECT COUNT(*) AS n FROM transactions '
+              'WHERE reverses_id IS NOT NULL'
+        ),
+        (
+          'voided',
+          'SELECT COUNT(*) AS n FROM transactions WHERE voided_at IS NOT NULL'
+        ),
+      ]) {
+        seen[name] = (seen[name] ?? 0) + await p.count(sql);
+      }
+    }
+    expect({
+      for (final e in seen.entries)
+        if (e.value == 0) e.key
+    }, isEmpty,
+        reason: 'every P6 table and ledger path is written by the random '
+            'scripts: $seen');
+  });
+
+  test('a finance script is a pure function of its seed', () {
+    for (final seed in [1, 9, 40]) {
+      final a = driftScenario(seed);
+      final b = driftScenario(seed);
+      expect(
+          [for (final o in a) o.toString()], [for (final o in b) o.toString()]);
+      expect(a.whereType<ExtOp>().where((o) => o.kind.startsWith('fin-')),
+          isNotEmpty);
+    }
+  });
+
+  test('no derived value is a tracked column of a finance table', () async {
+    final db = openTestDatabase();
+    addTearDown(db.close);
+    const derived = {
+      'balance',
+      'balance_minor',
+      'saved',
+      'saved_minor',
+      'remaining',
+      'remaining_minor',
+      'paid',
+      'paid_minor',
+      'spent',
+      'spent_minor',
+      'current_minor',
+    };
+    for (final t in const [
+      'accounts',
+      'finance_categories',
+      'transactions',
+      'transfers',
+      'savings_goals',
+      'savings_contributions',
+      'debts',
+      'debt_repayments',
+      'budgets',
+      'files',
+      'transaction_receipts',
+    ]) {
+      final tracked = (await db.trackedColumns(t)).toSet();
+      expect(tracked.intersection(derived), isEmpty, reason: t);
+    }
+  });
+
   group('named scenarios', () {
     /// Runs a script, settles, checks every invariant, and keeps the world
     /// open for the test to look at.
@@ -1021,6 +1536,334 @@ void main() {
         [for (final r in await p.db.customSelect(sql).get()) r.data[c]];
 
     const settleAll = [SyncOp(0), SyncOp(1), SyncOp(2)];
+
+    // ── P6 finance ────────────────────────────────────────────────────────
+
+    /// An account with 100,000 on device 0, a category, and one expense of
+    /// 1,000 (`fx1`), delivered to all three devices.
+    List<SimOp> ledgerBase() => [
+          const ExtOp(0, 'fin-acct-new', {
+            'id': 'fa1',
+            'name': 'Cash',
+            'kindName': 'cash',
+            'opening': 100000,
+          }),
+          const ExtOp(0, 'fin-acct-new', {
+            'id': 'fa2',
+            'name': 'Bank',
+            'kindName': 'bank',
+            'opening': 500000,
+          }),
+          const ExtOp(0, 'fin-cat-new',
+              {'id': 'fc1', 'name': 'Food', 'kindName': 'expense'}),
+          const ExtOp(0, 'fin-tx-new', {
+            'id': 'fx1',
+            'acct': 'fa1',
+            'type': 'expense',
+            'amount': 1000,
+            'day': 1,
+            'cat': 'fc1',
+            'desc': 'lunch',
+          }),
+          ...settleAll,
+          ...settleAll,
+        ];
+
+    Future<Map<String, int>> balances(Peer p) async => {
+          for (final e in (await p.ledger.allBalances()).balances!.entries)
+            e.key: e.value.minorUnits,
+        };
+
+    /// The balance of [account] on every device must be one number.
+    Future<int> sameBalance(SimWorld w, String account) async {
+      final real = (w.devices.first as DriftSimDevice).shared.real[account]!;
+      final seen = <int>{};
+      for (var i = 0; i < 3; i++) {
+        seen.add((await balances(at(w, i)))[real]!);
+      }
+      expect(seen, hasLength(1), reason: 'balances of $account: $seen');
+      return seen.single;
+    }
+
+    test(
+        'both devices correct one transaction offline: both corrections are '
+        'kept, one counts, the balance is the same everywhere', () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(1, 'fin-tx-correct', {
+          'id': 'fx2',
+          'tx': 'fx1',
+          'amount': 1500,
+          'day': 2,
+        }),
+        const ExtOp(2, 'fin-tx-correct', {
+          'id': 'fx3',
+          'tx': 'fx1',
+          'amount': 2000,
+          'day': 2,
+        }),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM transactions'), 3,
+            reason: 'the original and both corrections are kept');
+        final snapshot = await p.ledger.snapshot();
+        expect(snapshot.forkLosers, hasLength(1),
+            reason: 'exactly one of the two corrections is the loser');
+        expect(snapshot.anomalies, isEmpty);
+      }
+      // Hand computed: the opening less the amount of the correction the
+      // original names as its replacement.
+      final p0 = at(w, 0);
+      final winner = await column(
+          p0,
+          'SELECT t.amount_minor AS m FROM transactions t WHERE t.id = '
+              '(SELECT superseded_by_id FROM transactions '
+              'WHERE supersedes_id IS NULL)',
+          'm');
+      final expected = 100000 - (winner.single! as int);
+      expect(await sameBalance(w, 'fa1'), expected);
+      expect(expected, anyOf(98500, 98000));
+    });
+
+    test(
+        'a void on one device and a correction on another: the correction '
+        'counts everywhere (the void names a row that was replaced)', () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(1, 'fin-tx-void', {'tx': 'fx1'}),
+        const ExtOp(2, 'fin-tx-correct', {
+          'id': 'fx2',
+          'tx': 'fx1',
+          'amount': 1500,
+          'day': 2,
+        }),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      expect(await sameBalance(w, 'fa1'), 100000 - 1500);
+      final p = at(w, 0);
+      expect(
+          await p.count('SELECT COUNT(*) AS n FROM transactions '
+              'WHERE voided_at IS NOT NULL AND superseded_by_id IS NOT NULL'),
+          1,
+          reason:
+              'the original is both voided and replaced; it counts nowhere');
+    });
+
+    test(
+        'two devices reverse one transaction offline: both reversals are '
+        'kept and counted, identically everywhere (pinned: owner decision)',
+        () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(1, 'fin-tx-reverse', {'tx': 'fx1', 'day': 3}),
+        const ExtOp(2, 'fin-tx-reverse', {'tx': 'fx1', 'day': 3}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      // 100000 - 1000 (the spend) + 1000 + 1000 (two refunds). The repository
+      // refuses a second reversal on ONE device; across devices the facts
+      // exist and are counted, and the audit view shows the pair.
+      expect(await sameBalance(w, 'fa1'), 101000);
+      expect(
+          await at(w, 0).count('SELECT COUNT(*) AS n FROM transactions '
+              'WHERE reverses_id IS NOT NULL'),
+          2);
+    });
+
+    test('one budget month set on two devices is one row', () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(
+            1, 'fin-budget', {'cat': 'fc1', 'month': 0, 'limit': 20000}),
+        const ExtOp(
+            2, 'fin-budget', {'cat': 'fc1', 'month': 0, 'limit': 30000}),
+        const ExtOp(
+            2, 'fin-budget', {'cat': 'fc1', 'month': 1, 'limit': 40000}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final seen = <String>{};
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM budgets'), 2);
+        seen.add((await column(
+                p,
+                'SELECT period_month || limit_minor AS k FROM budgets '
+                    'ORDER BY period_month',
+                'k'))
+            .join(','));
+      }
+      expect(seen, hasLength(1), reason: 'the same limits everywhere');
+    });
+
+    test(
+        'a budget removed on one device and edited on another: the later '
+        'write decides, the same on every device', () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(
+            0, 'fin-budget', {'cat': 'fc1', 'month': 0, 'limit': 20000}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(1, 'fin-budget-rm', {'cat': 'fc1', 'month': 0}),
+        const ExtOp(
+            2, 'fin-budget', {'cat': 'fc1', 'month': 0, 'limit': 25000}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      final seen = <String>{};
+      for (var i = 0; i < 3; i++) {
+        seen.add((await column(
+                at(w, i),
+                'SELECT COALESCE(deleted_at, 0) > 0 AS gone, limit_minor AS l '
+                    'FROM budgets',
+                'gone'))
+            .join());
+      }
+      expect(seen, hasLength(1));
+    });
+
+    test(
+        'the same receipt bytes from two devices are one file; the bytes '
+        'stay on the device that has them', () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(0, 'fin-tx-new', {
+          'id': 'fx2',
+          'acct': 'fa1',
+          'type': 'expense',
+          'amount': 700,
+          'day': 2,
+          'cat': null,
+          'desc': 'taxi',
+        }),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(1, 'fin-receipt', {'tx': 'fx1', 'blob': 0}),
+        const ExtOp(2, 'fin-receipt', {'tx': 'fx1', 'blob': 0}),
+        const ExtOp(1, 'fin-receipt', {'tx': 'fx2', 'blob': 0}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        final p = at(w, i);
+        expect(await p.count('SELECT COUNT(*) AS n FROM files'), 1);
+        expect(
+            await p.count('SELECT COUNT(*) AS n FROM transaction_receipts'), 2,
+            reason: 'one link per transaction, however many devices attached');
+      }
+      final fileId = (await column(at(w, 0), 'SELECT id FROM files', 'id'))
+          .single! as String;
+      expect(await at(w, 1).fileRepo.status(fileId), FileStatus.ok);
+      expect(await at(w, 2).fileRepo.status(fileId), FileStatus.ok);
+      expect(await at(w, 0).fileRepo.status(fileId), FileStatus.missing,
+          reason: 'bytes do not travel with the row');
+      // The pending file is repaired from the bytes themselves.
+      final bytes = await at(w, 1).fileRepo.read(fileId);
+      expect(await at(w, 0).fileRepo.repair(fileId, bytes!), FileStatus.ok);
+    });
+
+    test(
+        'contributions and repayments from two devices are a union that '
+        'moves the same account balance everywhere', () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(
+            0, 'fin-goal-new', {'id': 'fg1', 'name': 'Trip', 'target': 500000}),
+        const ExtOp(0, 'fin-debt-new', {
+          'id': 'fd1',
+          'direction': 'lent',
+          'original': 90000,
+          'person': 'Sam',
+          'day': 1,
+        }),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(1, 'fin-contrib', {
+          'id': 'fk1',
+          'goal': 'fg1',
+          'acct': 'fa2',
+          'amount': 10000,
+          'withdraw': false,
+          'day': 3,
+        }),
+        const ExtOp(2, 'fin-contrib', {
+          'id': 'fk2',
+          'goal': 'fg1',
+          'acct': 'fa2',
+          'amount': 20000,
+          'withdraw': false,
+          'day': 3,
+        }),
+        const ExtOp(1, 'fin-repay', {
+          'id': 'fp1',
+          'debt': 'fd1',
+          'acct': 'fa2',
+          'amount': 30000,
+          'day': 4,
+        }),
+        const ExtOp(2, 'fin-repay', {
+          'id': 'fp2',
+          'debt': 'fd1',
+          'acct': null,
+          'amount': 5000,
+          'day': 4,
+        }),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      // Bank: 500000 - 10000 - 20000 (contributions) + 30000 (lent money
+      // coming back). The bookkeeping-only repayment moves no account.
+      expect(await sameBalance(w, 'fa2'), 500000);
+      final p = at(w, 0);
+      final goal = (await column(p, 'SELECT id FROM savings_goals', 'id'))
+          .single! as String;
+      final debt =
+          (await column(p, 'SELECT id FROM debts', 'id')).single! as String;
+      for (var i = 0; i < 3; i++) {
+        final q = at(w, i);
+        expect(
+            (await q.savings.progress(goal, LocalDate(2026, 12, 31)))
+                .saved
+                .minorUnits,
+            30000);
+        final pos = await q.debts.position(debt);
+        expect(pos.paid.minorUnits, 35000);
+        expect(pos.remaining.minorUnits, 55000);
+      }
+    });
+
+    test(
+        'a repayment of a borrowed debt takes money out of the account on '
+        'every device', () async {
+      final w = await named([
+        ...ledgerBase(),
+        const ExtOp(0, 'fin-debt-new', {
+          'id': 'fd1',
+          'direction': 'borrowed',
+          'original': 90000,
+          'person': 'Sam',
+          'day': 1,
+        }),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(1, 'fin-repay', {
+          'id': 'fp1',
+          'debt': 'fd1',
+          'acct': 'fa2',
+          'amount': 30000,
+          'day': 4,
+        }),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      // Borrowed: paying it back takes money out of the bank.
+      expect(await sameBalance(w, 'fa2'), 470000);
+    });
 
     test('a subtree delete and a concurrent subtask edit', () async {
       final w = await named([
@@ -2297,6 +3140,78 @@ void main() {
         'UPDATE mood_logs SET level = 5',
       );
       expect((await checkConvergence(w)).join(), isNot(isEmpty));
+    });
+
+    test(
+        'a ledger fact changed on one device is a divergence (I1) and shows '
+        'in the ledger-derived values', () async {
+      final w = SimWorld(_config, seed: 1);
+      await w.run([
+        const ExtOp(0, 'fin-acct-new', {
+          'id': 'fa1',
+          'name': 'Cash',
+          'kindName': 'cash',
+          'opening': 100000,
+        }),
+        const ExtOp(0, 'fin-tx-new', {
+          'id': 'fx1',
+          'acct': 'fa1',
+          'type': 'expense',
+          'amount': 1000,
+          'day': 1,
+          'cat': null,
+          'desc': null,
+        }),
+        const SyncOp(0),
+        const SyncOp(1),
+        const SyncOp(2),
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      addTearDown(w.stop);
+      expect(await checkAllInvariants(w), isEmpty);
+      expect(await driftChecks(w), isEmpty);
+      await corrupt(
+        w.devices.first as DriftSimDevice,
+        'UPDATE transactions SET amount_minor = 5',
+      );
+      expect((await checkConvergence(w)).join(), isNot(isEmpty));
+      expect((await driftChecks(w)).join(),
+          contains('ledger-derived values differ across devices'));
+    });
+
+    test('a fact lost on every device is caught by the reference (I4)',
+        () async {
+      final w = SimWorld(_config, seed: 1);
+      await w.run([
+        const ExtOp(0, 'fin-acct-new', {
+          'id': 'fa1',
+          'name': 'Cash',
+          'kindName': 'cash',
+          'opening': 100000,
+        }),
+        const ExtOp(0, 'fin-tx-new', {
+          'id': 'fx1',
+          'acct': 'fa1',
+          'type': 'expense',
+          'amount': 1000,
+          'day': 1,
+          'cat': null,
+          'desc': null,
+        }),
+        const SyncOp(0),
+        const SyncOp(1),
+        const SyncOp(2),
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      addTearDown(w.stop);
+      for (final n in w.devices) {
+        await corrupt(
+          n as DriftSimDevice,
+          'UPDATE transactions SET amount_minor = 5',
+        );
+      }
+      expect(await checkConvergence(w), isEmpty);
+      expect((await driftChecks(w)).join(), contains('amount_minor'));
     });
 
     Future<SimWorld> withNote() async {
