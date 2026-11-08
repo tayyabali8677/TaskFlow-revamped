@@ -14617,4 +14617,177 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fdashYouOwe => 'You owe';
+
+  @override
+  String get exportTitle => 'Export your data';
+
+  @override
+  String get exportIntro =>
+      'Save a copy of your data as a file. Nothing leaves this device unless you choose where to save it.';
+
+  @override
+  String exportLast(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Last export: $dateString';
+  }
+
+  @override
+  String get exportRowTitle => 'Export your data';
+
+  @override
+  String get exportRowBody =>
+      'Save a copy as JSON, a calendar file or spreadsheets';
+
+  @override
+  String get exportOverviewLoading => 'Checking what you can export';
+
+  @override
+  String get exportOverviewErrorTitle => 'Could not check your data';
+
+  @override
+  String get exportOverviewErrorBody => 'Nothing was changed. Try again.';
+
+  @override
+  String get exportRetry => 'Try again';
+
+  @override
+  String get exportEmptyTitle => 'Nothing to export yet';
+
+  @override
+  String get exportEmptyBody =>
+      'Add some tasks, notes or records, then come back.';
+
+  @override
+  String get exportSectionEverything => 'Everything';
+
+  @override
+  String get exportSectionCalendar => 'Calendar';
+
+  @override
+  String get exportSectionSpreadsheets => 'Spreadsheets';
+
+  @override
+  String get exportJsonTitle => 'All your data';
+
+  @override
+  String get exportJsonBody =>
+      'Every task, project, habit, note and money record in one file, as a copy you can keep. Deleted items are left out.';
+
+  @override
+  String get exportJsonIncludeDeleted => 'Include deleted items';
+
+  @override
+  String get exportButtonJson => 'Export all data';
+
+  @override
+  String get exportIcsTitle => 'Schedule';
+
+  @override
+  String get exportIcsBody =>
+      'Scheduled tasks, time blocks and due dates as calendar events, for any calendar app. Times are written as local clock times, so they stay at the same hour wherever you open them.';
+
+  @override
+  String exportIcsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportIcsDueWord => 'Due';
+
+  @override
+  String get exportButtonIcs => 'Export schedule';
+
+  @override
+  String get exportCsvIntro =>
+      'One file per kind of record, to open in a spreadsheet. Text that begins with = + - or @ is saved with a leading apostrophe so a spreadsheet shows it as text and never runs it.';
+
+  @override
+  String get exportCsvBom =>
+      'Add a byte order mark (helps Excel show accents and other scripts)';
+
+  @override
+  String get exportCsvTasks => 'Tasks';
+
+  @override
+  String get exportCsvProjects => 'Projects';
+
+  @override
+  String get exportCsvHabits => 'Habits';
+
+  @override
+  String get exportCsvNotes => 'Notes';
+
+  @override
+  String get exportCsvTransactions => 'Money records';
+
+  @override
+  String exportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportButtonCsv(String name) {
+    return 'Export $name';
+  }
+
+  @override
+  String get exportBusyReason => 'Another export or backup is running';
+
+  @override
+  String get exportNothingReason => 'There is nothing to export';
+
+  @override
+  String exportRunningTitle(String name) {
+    return 'Exporting: $name';
+  }
+
+  @override
+  String get exportStarting => 'Starting';
+
+  @override
+  String exportProgressCaption(int done, int total) {
+    return 'Step $done of $total';
+  }
+
+  @override
+  String get exportSavingCaption => 'Choose where to save the file';
+
+  @override
+  String get exportCancel => 'Cancel export';
+
+  @override
+  String exportSaved(String fileName, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Saved $fileName with $_temp0.';
+  }
+
+  @override
+  String get exportCancelledNotice => 'Export cancelled. No file was written.';
+
+  @override
+  String get exportNothingNotice =>
+      'There was nothing to export, so no file was written.';
+
+  @override
+  String get exportFailedNotice =>
+      'The export did not finish and no file was written. Try again.';
 }

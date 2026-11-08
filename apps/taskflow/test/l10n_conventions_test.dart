@@ -104,6 +104,7 @@ const _prefixes = <String>{
   'fdebt', // Debts S-65 and debt detail S-66 (P6-T16)
   'frcpt', // Receipt vault S-67 (P6-T17)
   'fdash', // Finance dashboard S-58 (P6-T13)
+  'export', // Export your data S-90 (P7-T38)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

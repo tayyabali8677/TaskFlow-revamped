@@ -93,3 +93,6 @@ export 'src/repository/finance/ledger_rule.dart';
 export 'src/repository/finance/savings_repository.dart';
 export 'src/repository/finance/transaction_repository.dart';
 export 'src/repository/finance/transfer_repository.dart';
+
+// Export (P7-T38).
+export 'src/export/data_exporters.dart';

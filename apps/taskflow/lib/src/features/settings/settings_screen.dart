@@ -24,7 +24,6 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final c = TfColorSet.of(context);
     // A failed automatic backup surfaces here, quietly, as a second line on the
     // Data and backup row. Loading and errors show nothing.
     final failed = ref.watch(backupStatusProvider).asData?.value.lastFailure;
@@ -96,33 +95,65 @@ class SettingsScreen extends ConsumerWidget {
             '${destinationPath(TfDestination.settings)}/$dataBackupPath',
           ),
         ),
+        _NavRow(
+          title: l10n.exportRowTitle,
+          body: l10n.exportRowBody,
+          onTap: () => context.go(
+            '${destinationPath(TfDestination.settings)}/$exportPath',
+          ),
+        ),
         const SizedBox(height: TfSpacing.s6),
         Text(
           l10n.settingsAboutTitle,
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: TfSpacing.s2),
-        FutureBuilder<PackageInfo>(
-          future: packageInfo ?? PackageInfo.fromPlatform(),
-          builder: (context, snapshot) {
-            final info = snapshot.data;
-            if (info == null) return const SizedBox.shrink();
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onLongPress: () => context.go(
-                '${destinationPath(TfDestination.settings)}/'
-                '$notificationSpikePath',
-              ),
-              child: Text(
-                l10n.settingsVersionRow(info.version),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: c.textSecondary,
-                ),
-              ),
-            );
-          },
-        ),
+        _VersionRow(packageInfo: packageInfo),
       ],
+    );
+  }
+}
+
+/// The version line. Its own widget so the platform call is made when the row
+/// is built (a long page builds it lazily), not every time Settings rebuilds:
+/// a future created in a build and never listened to would report its failure
+/// to nobody.
+class _VersionRow extends StatefulWidget {
+  const _VersionRow({this.packageInfo});
+
+  final Future<PackageInfo>? packageInfo;
+
+  @override
+  State<_VersionRow> createState() => _VersionRowState();
+}
+
+class _VersionRowState extends State<_VersionRow> {
+  late final Future<PackageInfo> _info =
+      widget.packageInfo ?? PackageInfo.fromPlatform();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = TfColorSet.of(context);
+    return FutureBuilder<PackageInfo>(
+      future: _info,
+      builder: (context, snapshot) {
+        final info = snapshot.data;
+        if (info == null) return const SizedBox.shrink();
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onLongPress: () => context.go(
+            '${destinationPath(TfDestination.settings)}/'
+            '$notificationSpikePath',
+          ),
+          child: Text(
+            context.l10n.settingsVersionRow(info.version),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: c.textSecondary,
+            ),
+          ),
+        );
+      },
     );
   }
 }

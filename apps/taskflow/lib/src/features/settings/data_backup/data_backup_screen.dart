@@ -43,6 +43,16 @@ class DataBackupScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: TfSpacing.s6),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TfButton.secondary(
+                label: l10n.exportRowTitle,
+                onPressed: () => context.go(
+                  '${destinationPath(TfDestination.settings)}/$exportPath',
+                ),
+              ),
+            ),
+            const SizedBox(height: TfSpacing.s6),
             const BackupSection(),
             const GroupDivider(),
             const LegacyExportSection(),

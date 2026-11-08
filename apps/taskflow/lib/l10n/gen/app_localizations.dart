@@ -22701,6 +22701,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You owe'**
   String get fdashYouOwe;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your data'**
+  String get exportTitle;
+
+  /// No description provided for @exportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of your data as a file. Nothing leaves this device unless you choose where to save it.'**
+  String get exportIntro;
+
+  /// Date of the last export, for example Nov 8, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Last export: {date}'**
+  String exportLast(DateTime date);
+
+  /// No description provided for @exportRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your data'**
+  String get exportRowTitle;
+
+  /// No description provided for @exportRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy as JSON, a calendar file or spreadsheets'**
+  String get exportRowBody;
+
+  /// No description provided for @exportOverviewLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking what you can export'**
+  String get exportOverviewLoading;
+
+  /// No description provided for @exportOverviewErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check your data'**
+  String get exportOverviewErrorTitle;
+
+  /// No description provided for @exportOverviewErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get exportOverviewErrorBody;
+
+  /// No description provided for @exportRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get exportRetry;
+
+  /// No description provided for @exportEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to export yet'**
+  String get exportEmptyTitle;
+
+  /// No description provided for @exportEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add some tasks, notes or records, then come back.'**
+  String get exportEmptyBody;
+
+  /// No description provided for @exportSectionEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get exportSectionEverything;
+
+  /// No description provided for @exportSectionCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get exportSectionCalendar;
+
+  /// No description provided for @exportSectionSpreadsheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheets'**
+  String get exportSectionSpreadsheets;
+
+  /// No description provided for @exportJsonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All your data'**
+  String get exportJsonTitle;
+
+  /// No description provided for @exportJsonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every task, project, habit, note and money record in one file, as a copy you can keep. Deleted items are left out.'**
+  String get exportJsonBody;
+
+  /// No description provided for @exportJsonIncludeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Include deleted items'**
+  String get exportJsonIncludeDeleted;
+
+  /// No description provided for @exportButtonJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all data'**
+  String get exportButtonJson;
+
+  /// No description provided for @exportIcsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get exportIcsTitle;
+
+  /// No description provided for @exportIcsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled tasks, time blocks and due dates as calendar events, for any calendar app. Times are written as local clock times, so they stay at the same hour wherever you open them.'**
+  String get exportIcsBody;
+
+  /// No description provided for @exportIcsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 event} other{{count} events}}'**
+  String exportIcsCount(int count);
+
+  /// No description provided for @exportIcsDueWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get exportIcsDueWord;
+
+  /// No description provided for @exportButtonIcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Export schedule'**
+  String get exportButtonIcs;
+
+  /// No description provided for @exportCsvIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'One file per kind of record, to open in a spreadsheet. Text that begins with = + - or @ is saved with a leading apostrophe so a spreadsheet shows it as text and never runs it.'**
+  String get exportCsvIntro;
+
+  /// No description provided for @exportCsvBom.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a byte order mark (helps Excel show accents and other scripts)'**
+  String get exportCsvBom;
+
+  /// No description provided for @exportCsvTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get exportCsvTasks;
+
+  /// No description provided for @exportCsvProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get exportCsvProjects;
+
+  /// No description provided for @exportCsvHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get exportCsvHabits;
+
+  /// No description provided for @exportCsvNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get exportCsvNotes;
+
+  /// No description provided for @exportCsvTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Money records'**
+  String get exportCsvTransactions;
+
+  /// No description provided for @exportCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item} other{{count} items}}'**
+  String exportCount(int count);
+
+  /// Button that exports one kind of record as a spreadsheet; name is for example Tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Export {name}'**
+  String exportButtonCsv(String name);
+
+  /// No description provided for @exportBusyReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Another export or backup is running'**
+  String get exportBusyReason;
+
+  /// No description provided for @exportNothingReason.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to export'**
+  String get exportNothingReason;
+
+  /// Title of the progress block; name is for example Tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting: {name}'**
+  String exportRunningTitle(String name);
+
+  /// No description provided for @exportStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting'**
+  String get exportStarting;
+
+  /// No description provided for @exportProgressCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {done} of {total}'**
+  String exportProgressCaption(int done, int total);
+
+  /// No description provided for @exportSavingCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to save the file'**
+  String get exportSavingCaption;
+
+  /// No description provided for @exportCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel export'**
+  String get exportCancel;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {fileName} with {count, plural, one{1 item} other{{count} items}}.'**
+  String exportSaved(String fileName, int count);
+
+  /// No description provided for @exportCancelledNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Export cancelled. No file was written.'**
+  String get exportCancelledNotice;
+
+  /// No description provided for @exportNothingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'There was nothing to export, so no file was written.'**
+  String get exportNothingNotice;
+
+  /// No description provided for @exportFailedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The export did not finish and no file was written. Try again.'**
+  String get exportFailedNotice;
 }
 
 class _AppLocalizationsDelegate

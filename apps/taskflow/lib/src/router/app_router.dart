@@ -37,6 +37,7 @@ import '../features/wellness/water_steps_screen.dart';
 import '../features/wellness/wellbeing_report_screen.dart';
 import '../features/wellness/wellness_hub_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
+import '../features/settings/export/export_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
 import '../features/settings/notifications/reminders_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -60,6 +61,9 @@ const String notificationSpikePath = 'notification-check';
 
 /// Relative path (under `/settings`) of Data and backup (S-90).
 const String dataBackupPath = 'data-backup';
+
+/// Relative path (under `/settings`) of the Export screen (S-90, P7-T38).
+const String exportPath = 'export';
 
 /// Relative path (under `/settings`) of Sync (P2-T16): `/settings/sync`.
 const String syncPath = 'sync';
@@ -99,6 +103,10 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: dataBackupPath,
             builder: (context, state) => const DataBackupScreen(),
+          ),
+          GoRoute(
+            path: exportPath,
+            builder: (context, state) => const ExportScreen(),
           ),
           GoRoute(
             path: syncPath,
