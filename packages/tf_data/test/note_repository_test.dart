@@ -269,7 +269,8 @@ void main() {
 
       var r = await notes.saveBody(note.id, doc('start one'));
       expect(r.versionId, isNotNull, reason: 'no version yet');
-      expect(await versions.count(note.id), 1);
+      expect(await versions.count(note.id), 2,
+          reason: 'the new text and, before it, the text it replaced');
 
       f.clock.advance(const Duration(seconds: 30));
       r = await notes.saveBody(note.id, doc('start one two'));
@@ -288,7 +289,7 @@ void main() {
           reason: VersionReason.manual);
       expect(r.versionId, isNotNull, reason: 'manual always');
       expect((await versions.latest(note.id))!.reason, 'manual');
-      expect(await versions.count(note.id), 4);
+      expect(await versions.count(note.id), 5);
     });
 
     test('setMeta, pin and move write only differences', () async {
@@ -336,7 +337,7 @@ void main() {
       final counts = await notes.deleteCounts(note.id);
       expect(counts.byTable, {
         'notes': 1,
-        'note_versions': 1,
+        'note_versions': 2,
         'note_tags': 1,
         'note_task_links': 1
       });
@@ -355,7 +356,7 @@ void main() {
 
       await notes.restore(note.id, expectedHlc: r.deleteHlc!);
       expect((await notes.find(note.id))!.id, note.id);
-      expect(await versions.count(note.id), 1);
+      expect(await versions.count(note.id), 2);
       expect(await notes.tagIdsOf(note.id), [tag.id]);
       expect([for (final t in await links.tasksOf(note.id)) t.id], [task.id]);
       expect(
@@ -480,8 +481,8 @@ void main() {
       await notes.saveBody(note.id, doc('second edit'), title: 'T2');
       final all = await versions.list(note.id);
       expect(all.map((v) => NoteDocument.parse(v.body).plainText),
-          ['second edit', 'first edit']);
-      final first = all.last;
+          ['second edit', 'first edit', 'original']);
+      final first = all[1];
 
       f.clock.advance(const Duration(minutes: 1));
       final r1 = await versions.restore(first.id);
@@ -534,9 +535,9 @@ void main() {
       final v = (await notes.saveBody(note.id, doc('b'))).versionId!;
       final r = await versions.delete(v);
       expect(await versions.find(v), isNull);
-      expect(await versions.count(note.id), 0);
+      expect(await versions.count(note.id), 1, reason: 'the baseline stays');
       await versions.restoreDeleted(v, expectedHlc: r.deleteHlc!);
-      expect(await versions.count(note.id), 1);
+      expect(await versions.count(note.id), 2);
     });
 
     test(
@@ -817,7 +818,7 @@ void main() {
       await notes.delete(note.id);
       await folders.delete(folder.id);
       expect(await n('SELECT COUNT(*) AS n FROM notes'), 1);
-      expect(await n('SELECT COUNT(*) AS n FROM note_versions'), 1);
+      expect(await n('SELECT COUNT(*) AS n FROM note_versions'), 2);
       expect(await n('SELECT COUNT(*) AS n FROM note_folders'), 1);
       await expectLater(
           db.customStatement('DELETE FROM notes WHERE id = ?', [note.id]),

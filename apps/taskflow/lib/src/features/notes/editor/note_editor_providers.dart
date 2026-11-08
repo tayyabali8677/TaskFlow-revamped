@@ -6,14 +6,18 @@
 /// lighter controller used in tests).
 library;
 
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../../../di/notes_providers.dart';
 import '../../../di/providers.dart';
+import '../../../di/url_opener.dart';
 import '../notes_providers.dart';
 import 'note_editor_controller.dart';
+import 'note_link_policy.dart';
 import 'quill_note_editor.dart';
 
 /// Reads and writes one note for the editor.
@@ -23,11 +27,16 @@ abstract class NoteEditorStore {
 
   /// Writes title and body in one transaction. Throws on failure. A missing
   /// note throws [NoteSaveRejected]: a retry cannot help.
+  ///
+  /// [baseBody] is the stored body the text was built on. If the stored body
+  /// is something else by now (another device's edit arrived), that text is
+  /// kept as a version before it is replaced.
   Future<void> save(
     String id, {
     required String title,
     required String body,
     VersionReason reason = VersionReason.autosave,
+    String? baseBody,
   });
 }
 
@@ -45,11 +54,18 @@ final class RepositoryNoteEditorStore implements NoteEditorStore {
     required String title,
     required String body,
     VersionReason reason = VersionReason.autosave,
+    String? baseBody,
   }) async {
     if (await _notes.find(id) == null) {
       throw const NoteSaveRejected('The note no longer exists.');
     }
-    await _notes.saveBody(id, body, title: title, reason: reason);
+    await _notes.saveBody(
+      id,
+      body,
+      title: title,
+      reason: reason,
+      baseBody: baseBody,
+    );
   }
 }
 
@@ -59,7 +75,12 @@ final noteEditorStoreProvider = Provider<NoteEditorStore>(
 
 final noteEditorControllerFactoryProvider =
     Provider<NoteEditorControllerFactory>(
-  (ref) => () => QuillNoteEditorController(),
+  (ref) => () => QuillNoteEditorController(
+        onOpenLink: (url) {
+          final uri = openableNoteLink(url);
+          if (uri != null) unawaited(ref.read(urlOpenerProvider).open(uri));
+        },
+      ),
 );
 
 /// Body conflicts of a note that were not kept as versions yet, live enough

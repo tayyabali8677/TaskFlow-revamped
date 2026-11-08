@@ -164,8 +164,5 @@ final noteLinkedTaskCountProvider =
 
 /// One note, live; null once it is deleted.
 final noteProvider = StreamProvider.autoDispose.family<NoteRow?, String>(
-  (ref, id) => ref
-      .watch(noteRepositoryProvider)
-      .watchList()
-      .map((all) => all.where((n) => n.id == id).firstOrNull),
+  (ref, id) => ref.watch(noteRepositoryProvider).watchOne(id),
 );

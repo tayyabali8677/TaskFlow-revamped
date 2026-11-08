@@ -116,6 +116,14 @@ final class NoteRepository {
     }
   }
 
+  /// One live note, re-emitted when it changes; null once it is deleted.
+  /// Reads that single row, not the whole table: every link card and the
+  /// editor itself watch a note, and a save must not make each of them read
+  /// every body in the library.
+  Stream<NoteRow?> watchOne(String id) => (_db.select(_db.notes)
+        ..where((n) => n.id.equals(id) & n.deletedAt.isNull()))
+      .watchSingleOrNull();
+
   Future<Selectable<NoteRow>> _listQuery(
     NoteFilter filter,
     NoteSort sort,
@@ -241,11 +249,22 @@ final class NoteRepository {
   /// the note is written, a version is taken when `VersionPolicy` says so
   /// (always for [VersionReason.manual]), and the indexes are rewritten, in
   /// one transaction. A malformed body is refused with [ArgumentError].
+  ///
+  /// [baseBody] is the body the caller built [body] on (what it last read or
+  /// wrote). When the stored body is something else, another device changed
+  /// the note in between, and this write would replace its text without any
+  /// conflict being recorded (the clock says the write follows what it read).
+  /// The stored text is then kept as a `conflict_loser` version first.
+  ///
+  /// A note with no history yet gets its current text as a first version
+  /// before an edit replaces it, so the text a note had when it was first
+  /// edited is never the one thing that cannot be restored.
   Future<NoteSaveResult> saveBody(
     String id,
     String body, {
     String? title,
     VersionReason reason = VersionReason.autosave,
+    String? baseBody,
   }) {
     return _db.transaction(() async {
       final existing = await find(id);
@@ -257,6 +276,15 @@ final class NoteRepository {
       final titleChanged = title != null && title != existing.title;
       if (!bodyChanged && !titleChanged && reason != VersionReason.manual) {
         return NoteSaveResult(note: existing, changed: false, versionId: null);
+      }
+      final noHistory = await _latestVersion(id) == null;
+      if (bodyChanged) {
+        final foreign = baseBody != null && baseBody != existing.body;
+        if (foreign) {
+          await _keepIfNew(existing, VersionReason.conflictLoser);
+        } else if (noHistory && !NoteIndexer.documentOf(existing).isEmpty) {
+          await _keepIfNew(existing, VersionReason.autosave);
+        }
       }
       var note = existing;
       if (bodyChanged || titleChanged) {
@@ -279,7 +307,7 @@ final class NoteRepository {
         nowMillis: _sync.nowMillis,
         reason: reason,
         format: note.bodyFormat,
-        last: last == null
+        last: last == null || noHistory
             ? null
             : LastVersion(savedAt: last.savedAt, body: last.body),
       );
@@ -557,7 +585,29 @@ final class NoteRepository {
             ..limit(1))
           .getSingleOrNull();
 
-  Future<String> _insertVersion(NoteRow note, VersionReason reason) async {
+  /// Keeps the stored state of [note] as a version stamped with the time it
+  /// was written, unless a live version already holds exactly that body.
+  Future<void> _keepIfNew(NoteRow note, VersionReason reason) async {
+    final held = await _db.customSelect(
+      'SELECT 1 AS x FROM note_versions WHERE note_id = ? AND body = ? '
+      'AND deleted_at IS NULL LIMIT 1',
+      variables: [Variable<String>(note.id), Variable<String>(note.body)],
+      readsFrom: {_db.noteVersions},
+    ).get();
+    if (held.isNotEmpty) return;
+    final now = _sync.nowMillis;
+    await _insertVersion(
+      note,
+      reason,
+      savedAt: note.updatedAt < now ? note.updatedAt : now,
+    );
+  }
+
+  Future<String> _insertVersion(
+    NoteRow note,
+    VersionReason reason, {
+    int? savedAt,
+  }) async {
     final stamp = _sync.stamp();
     final id = Uuid.v7().toString();
     await _db.into(_db.noteVersions).insert(
@@ -570,7 +620,7 @@ final class NoteRepository {
             title: Value(note.title),
             body: note.body,
             bodyFormat: Value(note.bodyFormat),
-            savedAt: _sync.nowMillis,
+            savedAt: savedAt ?? _sync.nowMillis,
             reason: reason.dbValue,
           ),
         );
