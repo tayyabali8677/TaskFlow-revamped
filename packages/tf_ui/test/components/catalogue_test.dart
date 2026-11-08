@@ -314,6 +314,8 @@ const _expectedComponentFiles = {
   'now_line', 'energy_band', 'block_chip', 'time_grid', 'month_grid',
   'week_strip', 'timer_display', 'parsed_token_chip', 'kanban_board',
   'data_table', //
+  // P7-T04, canvas foundation.
+  'canvas_viewport', //
 };
 
 void main() {
