@@ -104,6 +104,8 @@ const _prefixes = <String>{
   'fdebt', // Debts S-65 and debt detail S-66 (P6-T16)
   'frcpt', // Receipt vault S-67 (P6-T17)
   'fdash', // Finance dashboard S-58 (P6-T13)
+  'shub', // Settings hub rows, search and keywords (P7-T35)
+  'appear', // Appearance S-85 (P7-T35)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

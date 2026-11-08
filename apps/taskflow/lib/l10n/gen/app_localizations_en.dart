@@ -14617,4 +14617,191 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fdashYouOwe => 'You owe';
+
+  @override
+  String get shubSearchLabel => 'Search settings';
+
+  @override
+  String get shubSearchHint => 'Search settings';
+
+  @override
+  String get shubSearchClear => 'Clear search';
+
+  @override
+  String shubNoMatchTitle(String query) {
+    return 'No setting matches \"$query\"';
+  }
+
+  @override
+  String get shubNoMatchBody =>
+      'Try a shorter word, such as theme, backup or reminder.';
+
+  @override
+  String get shubNoMatchClear => 'Show all settings';
+
+  @override
+  String get shubAppearanceRowTitle => 'Theme, accent and text size';
+
+  @override
+  String get shubKeywordsAppearance =>
+      'appearance theme dark light mode colour color accent text size font density display';
+
+  @override
+  String get shubKeywordsNotifications =>
+      'notifications alerts reminders quiet hours permission';
+
+  @override
+  String get shubKeywordsEnergy => 'energy zones focus time of day planner';
+
+  @override
+  String get shubKeywordsSync => 'sync devices pair phone computer';
+
+  @override
+  String get shubKeywordsData => 'data backup restore import export file';
+
+  @override
+  String get appearTitle => 'Appearance';
+
+  @override
+  String get appearBack => 'Back to Settings';
+
+  @override
+  String get appearIntro =>
+      'These choices apply to this device only. A change shows at once.';
+
+  @override
+  String get appearLoading => 'Loading your appearance settings';
+
+  @override
+  String get appearLoadFailedTitle => 'Your saved appearance could not be read';
+
+  @override
+  String get appearLoadFailedBody =>
+      'TaskFlow is using the defaults for now. Your other data is not affected.';
+
+  @override
+  String get appearRetry => 'Try again';
+
+  @override
+  String get appearThemeTitle => 'Theme';
+
+  @override
+  String get appearThemeBody => 'Light, dark, or follow this device.';
+
+  @override
+  String get appearThemeLabel => 'Theme';
+
+  @override
+  String get appearThemeLight => 'Light';
+
+  @override
+  String get appearThemeDark => 'Dark';
+
+  @override
+  String get appearThemeSystem => 'System';
+
+  @override
+  String get appearDensityTitle => 'Density';
+
+  @override
+  String get appearDensityBody =>
+      'How much room rows and controls take on a computer. Phones keep full-size touch targets, and a task list you set yourself keeps its own choice.';
+
+  @override
+  String get appearDensityLabel => 'Density';
+
+  @override
+  String get appearDensityComfortable => 'Comfortable';
+
+  @override
+  String get appearDensityCompact => 'Compact';
+
+  @override
+  String get appearTextTitle => 'Text size';
+
+  @override
+  String get appearTextBody =>
+      'A multiplier on the text size your device already uses.';
+
+  @override
+  String get appearTextLabel => 'Text size';
+
+  @override
+  String appearTextPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get appearAccentTitle => 'Accent colour';
+
+  @override
+  String get appearAccentBody =>
+      'Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.';
+
+  @override
+  String get appearAccentCopper => 'Copper';
+
+  @override
+  String get appearAccentNavy => 'Navy';
+
+  @override
+  String get appearAccentBlue => 'Blue';
+
+  @override
+  String get appearAccentGreen => 'Green';
+
+  @override
+  String get appearAccentPurple => 'Purple';
+
+  @override
+  String get appearAccentSlate => 'Slate';
+
+  @override
+  String appearAccentSelected(String name) {
+    return '$name, selected';
+  }
+
+  @override
+  String get appearAccentCustomLabel => 'Custom colour (hex)';
+
+  @override
+  String get appearAccentCustomHint => '#B8735A';
+
+  @override
+  String get appearAccentInvalid => 'Use six hex digits, such as #B8735A.';
+
+  @override
+  String appearAccentAdjusted(String hex) {
+    return 'Adjusted to $hex so text on it stays readable.';
+  }
+
+  @override
+  String get appearPreviewTitle => 'Preview';
+
+  @override
+  String get appearPreviewSemantic =>
+      'Preview of the current theme, text size and accent colour';
+
+  @override
+  String get appearPreviewHeading => 'My tasks';
+
+  @override
+  String get appearPreviewTask => 'Plan the week';
+
+  @override
+  String get appearPreviewPrimary => 'Primary';
+
+  @override
+  String get appearPreviewSecondary => 'Secondary';
+
+  @override
+  String get appearReset => 'Reset to defaults';
+
+  @override
+  String get appearResetDone => 'Appearance is back to the defaults.';
+
+  @override
+  String appearSummary(String theme, String density, int percent) {
+    return 'Theme: $theme. Density: $density. Text: $percent%.';
+  }
 }

@@ -4,31 +4,186 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../di/appearance_providers.dart';
 import '../../di/sync_providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
 import '../../router/app_routes.dart' show EnergyZonesRoute;
 import 'data_backup/backup_controller.dart';
 
-/// Settings: Appearance (placeholder), Data and backup (a row that opens the
-/// backup and import page), About. About carries the hidden entry to the
-/// notification check (long-press the version row; plan decision D16). One
-/// scrollable list, so a short window never overflows.
-class SettingsScreen extends ConsumerWidget {
+/// One row of the hub: where it goes, what it says, and the words a person
+/// might search for it by.
+class _Entry {
+  const _Entry({
+    required this.title,
+    required this.body,
+    required this.keywords,
+    required this.onTap,
+    this.isWarning = false,
+  });
+
+  final String title;
+  final String body;
+  final String keywords;
+  final VoidCallback onTap;
+  final bool isWarning;
+
+  bool matches(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    return '$title $body $keywords'.toLowerCase().contains(q);
+  }
+}
+
+/// A heading and the rows under it.
+class _Group {
+  const _Group(this.title, this.entries);
+
+  final String title;
+  final List<_Entry> entries;
+}
+
+/// Settings (S-84): every section as a row with its current value in a line
+/// under the title, grouped under headings, with a search box that filters the
+/// rows by title, summary and keywords. Each row opens its section as a route,
+/// so Android back and the desktop sidebar both behave. About carries the
+/// hidden entry to the notification check (long-press the version row; plan
+/// decision D16). One scrollable list, so a short window never overflows.
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key, this.packageInfo});
 
   /// Test seam; defaults to the platform's package info (the pubspec version).
   final Future<PackageInfo>? packageInfo;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  final TextEditingController _search = TextEditingController();
+  String _query = '';
+
+  /// One future for the life of the page: a new one per build would be
+  /// dropped unheard when it fails, and the error would escape.
+  late final Future<PackageInfo?> _info = _readInfo();
+
+  /// The package info, or null when the platform cannot say (the row then
+  /// simply is not shown).
+  Future<PackageInfo?> _readInfo() async {
+    try {
+      return await (widget.packageInfo ?? PackageInfo.fromPlatform());
+    } on Object {
+      return null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _open(BuildContext context, String relative) =>
+      context.go('${destinationPath(TfDestination.settings)}/$relative');
+
+  List<_Group> _groups(BuildContext context) {
+    final l10n = context.l10n;
+    final appearance = ref.watch(appearanceProvider);
+    // A failed automatic backup surfaces here, quietly, as a second line on
+    // the Data and backup row. Loading and errors show nothing.
+    final failed = ref.watch(backupStatusProvider).asData?.value.lastFailure;
+    final syncOn = ref.watch(syncSettingsProvider).value?.isSetUp ?? false;
+    final themeLabel = switch (appearance.themeMode) {
+      ThemeMode.light => l10n.appearThemeLight,
+      ThemeMode.dark => l10n.appearThemeDark,
+      ThemeMode.system => l10n.appearThemeSystem,
+    };
+    final densityLabel = switch (appearance.density) {
+      TfDensity.comfortable => l10n.appearDensityComfortable,
+      TfDensity.compact => l10n.appearDensityCompact,
+    };
+    return [
+      _Group(l10n.settingsAppearanceTitle, [
+        _Entry(
+          title: l10n.shubAppearanceRowTitle,
+          body: l10n.appearSummary(
+            themeLabel,
+            densityLabel,
+            (appearance.textScale * 100).round(),
+          ),
+          keywords: l10n.shubKeywordsAppearance,
+          onTap: () => _open(context, appearancePath),
+        ),
+      ]),
+      _Group(l10n.notifsSectionTitle, [
+        _Entry(
+          title: l10n.notifsRowSettingsTitle,
+          body: l10n.notifsRowSettingsBody,
+          keywords: l10n.shubKeywordsNotifications,
+          onTap: () => _open(context, notificationSettingsPath),
+        ),
+        _Entry(
+          title: l10n.notifsRowRemindersTitle,
+          body: l10n.notifsRowRemindersBody,
+          keywords: l10n.shubKeywordsNotifications,
+          onTap: () => _open(context, remindersPath),
+        ),
+      ]),
+      _Group(l10n.energySectionTitle, [
+        _Entry(
+          title: l10n.energyRowTitle,
+          body: l10n.energyRowBody,
+          keywords: l10n.shubKeywordsEnergy,
+          onTap: () => const EnergyZonesRoute().go(context),
+        ),
+      ]),
+      _Group(l10n.syncSectionTitle, [
+        _Entry(
+          title: l10n.syncRowTitle,
+          body: syncOn ? l10n.syncRowBodyOn : l10n.syncRowBodyOff,
+          keywords: l10n.shubKeywordsSync,
+          onTap: () => _open(context, syncPath),
+        ),
+      ]),
+      _Group(l10n.settingsDataTitle, [
+        _Entry(
+          title: l10n.settingsDataRowTitle,
+          body: failed != null
+              ? l10n.settingsDataRowBackupFailed
+              : l10n.settingsDataRowBody,
+          keywords: l10n.shubKeywordsData,
+          isWarning: failed != null,
+          onTap: () => _open(context, dataBackupPath),
+        ),
+      ]),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final c = TfColorSet.of(context);
-    // A failed automatic backup surfaces here, quietly, as a second line on the
-    // Data and backup row. Loading and errors show nothing.
-    final failed = ref.watch(backupStatusProvider).asData?.value.lastFailure;
-    final syncOn = ref.watch(syncSettingsProvider).value?.isSetUp ?? false;
+    final groups = _groups(context);
+    final searching = _query.trim().isNotEmpty;
+    final matches = [
+      for (final g in groups)
+        for (final e in g.entries)
+          if (e.matches(_query)) e,
+    ];
+
+    Widget row(_Entry e) => _NavRow(
+          title: e.title,
+          body: e.body,
+          isWarning: e.isWarning,
+          onTap: e.onTap,
+        );
+
+    void clearSearch() {
+      _search.clear();
+      setState(() => _query = '');
+    }
+
     return ListView(
       key: const ValueKey(TfDestination.settings),
       padding: const EdgeInsets.all(TfSpacing.s6),
@@ -37,91 +192,59 @@ class SettingsScreen extends ConsumerWidget {
           destinationLabel(context, TfDestination.settings),
           style: theme.textTheme.headlineLarge,
         ),
-        const SizedBox(height: TfSpacing.s6),
-        Text(
-          l10n.settingsAppearanceTitle,
-          style: theme.textTheme.titleMedium,
+        const SizedBox(height: TfSpacing.s5),
+        TfSearchField(
+          controller: _search,
+          hintText: l10n.shubSearchHint,
+          semanticLabel: l10n.shubSearchLabel,
+          clearLabel: l10n.shubSearchClear,
+          onChanged: (v) => setState(() => _query = v),
+          onCleared: clearSearch,
         ),
-        const SizedBox(height: TfSpacing.s2),
-        Text(
-          l10n.placeholderComingSoon,
-          style: theme.textTheme.bodyLarge,
-        ),
-        const SizedBox(height: TfSpacing.s6),
-        Text(l10n.notifsSectionTitle, style: theme.textTheme.titleMedium),
-        const SizedBox(height: TfSpacing.s2),
-        _NavRow(
-          title: l10n.notifsRowSettingsTitle,
-          body: l10n.notifsRowSettingsBody,
-          onTap: () => context.go(
-            '${destinationPath(TfDestination.settings)}/'
-            '$notificationSettingsPath',
-          ),
-        ),
-        _NavRow(
-          title: l10n.notifsRowRemindersTitle,
-          body: l10n.notifsRowRemindersBody,
-          onTap: () => context.go(
-            '${destinationPath(TfDestination.settings)}/$remindersPath',
-          ),
-        ),
-        const SizedBox(height: TfSpacing.s6),
-        Text(l10n.energySectionTitle, style: theme.textTheme.titleMedium),
-        const SizedBox(height: TfSpacing.s2),
-        _NavRow(
-          title: l10n.energyRowTitle,
-          body: l10n.energyRowBody,
-          onTap: () => const EnergyZonesRoute().go(context),
-        ),
-        const SizedBox(height: TfSpacing.s6),
-        Text(l10n.syncSectionTitle, style: theme.textTheme.titleMedium),
-        const SizedBox(height: TfSpacing.s2),
-        _NavRow(
-          title: l10n.syncRowTitle,
-          body: syncOn ? l10n.syncRowBodyOn : l10n.syncRowBodyOff,
-          onTap: () => context.go(
-            '${destinationPath(TfDestination.settings)}/$syncPath',
-          ),
-        ),
-        const SizedBox(height: TfSpacing.s6),
-        Text(l10n.settingsDataTitle, style: theme.textTheme.titleMedium),
-        const SizedBox(height: TfSpacing.s2),
-        _NavRow(
-          title: l10n.settingsDataRowTitle,
-          body: failed != null
-              ? l10n.settingsDataRowBackupFailed
-              : l10n.settingsDataRowBody,
-          isWarning: failed != null,
-          onTap: () => context.go(
-            '${destinationPath(TfDestination.settings)}/$dataBackupPath',
-          ),
-        ),
-        const SizedBox(height: TfSpacing.s6),
-        Text(
-          l10n.settingsAboutTitle,
-          style: theme.textTheme.titleMedium,
-        ),
-        const SizedBox(height: TfSpacing.s2),
-        FutureBuilder<PackageInfo>(
-          future: packageInfo ?? PackageInfo.fromPlatform(),
-          builder: (context, snapshot) {
-            final info = snapshot.data;
-            if (info == null) return const SizedBox.shrink();
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onLongPress: () => context.go(
-                '${destinationPath(TfDestination.settings)}/'
-                '$notificationSpikePath',
-              ),
-              child: Text(
-                l10n.settingsVersionRow(info.version),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: c.textSecondary,
+        const SizedBox(height: TfSpacing.s3),
+        if (searching && matches.isEmpty)
+          TfEmptyState.noResults(
+            title: l10n.shubNoMatchTitle(_query.trim()),
+            message: l10n.shubNoMatchBody,
+            clearLabel: l10n.shubNoMatchClear,
+            onClear: clearSearch,
+          )
+        else if (searching)
+          for (final e in matches) row(e)
+        else ...[
+          for (final g in groups) ...[
+            const SizedBox(height: TfSpacing.s3),
+            Semantics(
+              header: true,
+              child: Text(g.title, style: theme.textTheme.titleMedium),
+            ),
+            const SizedBox(height: TfSpacing.s2),
+            for (final e in g.entries) row(e),
+          ],
+          const SizedBox(height: TfSpacing.s6),
+          Text(l10n.settingsAboutTitle, style: theme.textTheme.titleMedium),
+          const SizedBox(height: TfSpacing.s2),
+          FutureBuilder<PackageInfo?>(
+            future: _info,
+            builder: (context, snapshot) {
+              final info = snapshot.data;
+              if (info == null) return const SizedBox.shrink();
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onLongPress: () => context.go(
+                  '${destinationPath(TfDestination.settings)}/'
+                  '$notificationSpikePath',
                 ),
-              ),
-            );
-          },
-        ),
+                child: Text(
+                  l10n.settingsVersionRow(info.version),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: c.textSecondary,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ],
     );
   }

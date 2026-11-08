@@ -1,0 +1,417 @@
+/// S-85 Appearance (P7-T35): every control applies at once and is stored per
+/// device, a custom colour is contrast-checked and says when it was adjusted,
+/// reset forgets the choices, and the page has loading, error and
+/// write-failure states. Checked at phone width and 2x text for both platform
+/// kinds, light and dark, and by keyboard alone.
+library;
+
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:taskflow/src/core/theme/appearance.dart';
+import 'package:taskflow/src/di/appearance_providers.dart';
+import 'package:taskflow/src/di/data_providers.dart';
+import 'package:taskflow/src/di/platform.dart';
+import 'package:taskflow/src/features/settings/appearance/appearance_screen.dart';
+import 'package:taskflow/src/router/app_router.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_ui/tf_ui.dart';
+
+import '../../../di/appearance_providers_test.dart' show FlakyStore;
+import '../../../support/pump_app.dart';
+
+Future<({AppHarness app, FlakyStore store})> _pump(
+  WidgetTester tester, {
+  TfPlatformKind platform = TfPlatformKind.desktop,
+  Size size = const Size(1280, 1600),
+  double textScale = 1,
+  Brightness brightness = Brightness.light,
+  FlakyStore? store,
+  Future<PreferenceStore> Function()? open,
+}) async {
+  final prefs = store ?? FlakyStore();
+  final app = await pumpApp(
+    tester,
+    home: const AppearanceScreen(),
+    platform: platform,
+    size: size,
+    textScale: textScale,
+    brightness: brightness,
+    overrides: [
+      preferenceStoreProvider.overrideWith(
+        (ref) => open != null ? open() : Future.value(prefs),
+      ),
+    ],
+  );
+  return (app: app, store: prefs);
+}
+
+AppearanceSettings _settings(AppHarness app) =>
+    app.container.read(appearanceProvider);
+
+Future<void> _tapText(WidgetTester tester, String text) async {
+  final finder = find.text(text).first;
+  await tester.ensureVisible(finder);
+  await tester.pump();
+  await tester.tap(finder);
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+  await tester.pump(const Duration(milliseconds: 100));
+}
+
+void main() {
+  testWidgets('shows every control with the defaults', (tester) async {
+    final h = await _pump(tester);
+    expect(find.text('Appearance'), findsOneWidget);
+    for (final label in [
+      'Theme',
+      'Density',
+      'Text size',
+      'Accent colour',
+      'Preview',
+      'Light',
+      'Dark',
+      'System',
+      'Comfortable',
+      'Compact',
+      '100%',
+      'Reset to defaults',
+    ]) {
+      expect(find.text(label), findsWidgets, reason: label);
+    }
+    // The swatches carry their names as spoken labels.
+    expect(find.bySemanticsLabel('Copper, selected'), findsOneWidget);
+    expect(_settings(h.app), AppearanceSettings.defaults);
+  });
+
+  testWidgets('theme, density and text size apply at once and are stored',
+      (tester) async {
+    final h = await _pump(tester);
+
+    await _tapText(tester, 'Dark');
+    expect(_settings(h.app).themeMode, ThemeMode.dark);
+    expect(h.store.values[AppearanceKeys.themeMode], 'dark');
+
+    await _tapText(tester, 'Compact');
+    expect(_settings(h.app).density, TfDensity.compact);
+    expect(h.store.values[AppearanceKeys.density], 'compact');
+
+    await _tapText(tester, '130%');
+    expect(_settings(h.app).textScale, 1.3);
+    expect(h.store.values[AppearanceKeys.textScale], '1.3');
+  });
+
+  testWidgets('a curated accent is chosen by its swatch', (tester) async {
+    final h = await _pump(tester);
+    final blue = find.bySemanticsLabel('Blue');
+    await tester.ensureVisible(blue);
+    await tester.tap(blue);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(_settings(h.app).accent, 'blue');
+    expect(h.store.values[AppearanceKeys.accent], 'blue');
+    expect(find.bySemanticsLabel('Blue, selected'), findsOneWidget);
+  });
+
+  group('custom colour', () {
+    testWidgets('a bad value is explained and not applied', (tester) async {
+      final h = await _pump(tester);
+      await tester.enterText(find.byType(EditableText), '#12');
+      await tester.pump();
+      expect(find.text('Use six hex digits, such as #B8735A.'), findsOneWidget);
+      expect(_settings(h.app).accent, defaultAccentId);
+    });
+
+    testWidgets('a good value applies, is stored clean, and the error clears',
+        (tester) async {
+      final h = await _pump(tester);
+      await tester.enterText(find.byType(EditableText), '#12');
+      await tester.pump();
+      await tester.enterText(find.byType(EditableText), '1b3a63');
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(find.text('Use six hex digits, such as #B8735A.'), findsNothing);
+      expect(_settings(h.app).accent, '#1B3A63');
+      expect(h.store.values[AppearanceKeys.accent], '#1B3A63');
+      // Dark enough already: nothing was moved, nothing is said.
+      expect(find.textContaining('Adjusted to'), findsNothing);
+    });
+
+    testWidgets(
+        'a colour that cannot be read on the page is adjusted and '
+        'says so', (tester) async {
+      await _pump(tester);
+      await tester.enterText(find.byType(EditableText), '#FFFF00');
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(find.textContaining('Adjusted to #'), findsOneWidget);
+      expect(
+        find.text('Adjusted to #FFFF00 so text on it stays readable.'),
+        findsNothing,
+        reason: 'the adjusted value, not the requested one, is named',
+      );
+    });
+
+    testWidgets('choosing a swatch empties the custom field', (tester) async {
+      final h = await _pump(tester);
+      await tester.enterText(find.byType(EditableText), '#336699');
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      final green = find.bySemanticsLabel('Green');
+      await tester.ensureVisible(green);
+      await tester.tap(green);
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(_settings(h.app).accent, 'green');
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+        isEmpty,
+      );
+    });
+  });
+
+  testWidgets('reset goes back to the defaults, forgets the keys and says so',
+      (tester) async {
+    final h = await _pump(tester);
+    await _tapText(tester, 'Dark');
+    await _tapText(tester, '150%');
+    expect(h.store.values, isNotEmpty);
+
+    await _tapText(tester, 'Reset to defaults');
+    expect(_settings(h.app), AppearanceSettings.defaults);
+    expect(h.store.values, isEmpty);
+    expect(find.text('Appearance is back to the defaults.'), findsOneWidget);
+    // Let the toast time out so nothing is left pending.
+    await tester.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('a custom colour saved earlier shows in the field once loaded',
+      (tester) async {
+    final store = FlakyStore()..values[AppearanceKeys.accent] = '#336699';
+    await _pump(tester, store: store);
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+      '#336699',
+    );
+  });
+
+  group('states', () {
+    testWidgets('loading: the controls are there and a skeleton says so',
+        (tester) async {
+      final gate = Completer<PreferenceStore>();
+      await _pump(tester, open: () => gate.future);
+      expect(find.bySemanticsLabel('Loading your appearance settings'),
+          findsOneWidget);
+      expect(find.text('Theme'), findsOneWidget);
+      gate.complete(FlakyStore());
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.bySemanticsLabel('Loading your appearance settings'),
+          findsNothing);
+    });
+
+    testWidgets('error: plain words, no exception text, retry works',
+        (tester) async {
+      var fail = true;
+      final h = await _pump(
+        tester,
+        open: () async {
+          if (fail) throw StateError('database is locked');
+          return FlakyStore()..values[AppearanceKeys.themeMode] = 'dark';
+        },
+      );
+      expect(
+          find.text('Your saved appearance could not be read'), findsOneWidget);
+      expect(find.textContaining('database is locked'), findsNothing);
+      expect(find.textContaining('StateError'), findsNothing);
+      expect(_settings(h.app), AppearanceSettings.defaults);
+
+      fail = false;
+      await _tapText(tester, 'Try again');
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(
+          find.text('Your saved appearance could not be read'), findsNothing);
+      expect(_settings(h.app).themeMode, ThemeMode.dark);
+    });
+
+    testWidgets('a write that fails is put back with the standard toast',
+        (tester) async {
+      final store = FlakyStore();
+      final h = await _pump(tester, store: store);
+      store.failWrites = true;
+      await _tapText(tester, 'Dark');
+      expect(_settings(h.app).themeMode, ThemeMode.system);
+      expect(
+        find.text('That change could not be saved. It was put back.'),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 10));
+    });
+  });
+
+  group('layout', () {
+    for (final platform in TfPlatformKind.values) {
+      for (final dark in [false, true]) {
+        testWidgets(
+            '360 wide, 2x text, ${platform.name}, '
+            '${dark ? 'dark' : 'light'}: no overflow, targets reachable',
+            (tester) async {
+          await _pump(
+            tester,
+            platform: platform,
+            size: const Size(360, 640),
+            textScale: 2,
+            brightness: dark ? Brightness.dark : Brightness.light,
+          );
+          expect(tester.takeException(), isNull);
+          // Scroll the whole page; nothing may overflow on the way.
+          final list = find.byKey(const ValueKey('appearance-screen'));
+          for (var i = 0; i < 12; i++) {
+            await tester.drag(list, const Offset(0, -300));
+            await tester.pump();
+          }
+          expect(tester.takeException(), isNull);
+          final reset = find.text('Reset to defaults');
+          expect(reset, findsOneWidget);
+          final box = tester.getSize(
+            find.ancestor(of: reset, matching: find.byType(TfButton)),
+          );
+          expect(box.height, greaterThanOrEqualTo(40));
+        });
+      }
+    }
+
+    testWidgets('a swatch is a 48px target on a phone', (tester) async {
+      await _pump(
+        tester,
+        platform: TfPlatformKind.android,
+        size: const Size(360, 640),
+      );
+      final blue = find.byKey(const ValueKey('accent-blue'));
+      await tester.scrollUntilVisible(blue, 100,
+          scrollable: find.byType(Scrollable).first);
+      expect(tester.getSize(blue).shortestSide, greaterThanOrEqualTo(48));
+    });
+  });
+
+  group('keyboard', () {
+    testWidgets('the theme control works by keys alone', (tester) async {
+      final h = await _pump(tester);
+      // Back button first, then the theme control (selected segment).
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(_settings(h.app).themeMode, ThemeMode.dark);
+    });
+
+    testWidgets('a swatch is a focus stop and Enter chooses it',
+        (tester) async {
+      final h = await _pump(tester);
+      Key? focusedSwatch() => FocusManager.instance.primaryFocus?.context
+          ?.findAncestorWidgetOfExactType<InkWell>()
+          ?.key;
+      // Walk the tab order to the first swatch.
+      for (var i = 0;
+          i < 14 && focusedSwatch() != const ValueKey('accent-copper');
+          i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+      }
+      expect(focusedSwatch(), const ValueKey('accent-copper'),
+          reason: 'the swatches are reachable by Tab');
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focusedSwatch(), const ValueKey('accent-navy'));
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(_settings(h.app).accent, 'navy');
+    });
+  });
+
+  group('in the real app', () {
+    testWidgets(
+        'the screen is routed under Settings and a change repaints '
+        'the whole app', (tester) async {
+      PackageInfo.setMockInitialValues(
+        appName: 'TaskFlow',
+        packageName: 'taskflow',
+        version: '0.1.0',
+        buildNumber: '1',
+        buildSignature: '',
+      );
+      final store = FlakyStore();
+      final h = await pumpApp(
+        tester,
+        useApp: true,
+        overrides: [
+          preferenceStoreProvider.overrideWith((ref) async => store),
+        ],
+      );
+      h.container.read(appRouterProvider).go('/settings/$appearancePath');
+      await h.settle();
+      expect(find.byType(AppearanceScreen), findsOneWidget);
+
+      Brightness shown() =>
+          Theme.of(tester.element(find.byType(AppearanceScreen))).brightness;
+      expect(shown(), Brightness.light);
+
+      await _tapText(tester, 'Dark');
+      await h.settle();
+      expect(shown(), Brightness.dark);
+
+      await _tapText(tester, '150%');
+      await h.settle();
+      final scale = MediaQuery.textScalerOf(
+        tester.element(find.byType(AppearanceScreen)),
+      ).scale(10);
+      expect(scale, closeTo(15, 0.01));
+
+      final blue = find.bySemanticsLabel('Blue');
+      await tester.ensureVisible(blue);
+      await tester.tap(blue);
+      await h.settle();
+      expect(
+        TfColorSet.of(tester.element(find.byType(AppearanceScreen))).copperFill,
+        isNot(TfColorSet.dark.copperFill),
+      );
+
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a saved choice is in force when the app starts',
+        (tester) async {
+      final store = FlakyStore()
+        ..values[AppearanceKeys.themeMode] = 'dark'
+        ..values[AppearanceKeys.density] = 'compact';
+      final h = await pumpApp(
+        tester,
+        useApp: true,
+        overrides: [
+          preferenceStoreProvider.overrideWith((ref) async => store),
+        ],
+      );
+      await h.settle();
+      final context = tester.element(find.byType(Scaffold).first);
+      expect(Theme.of(context).brightness, Brightness.dark);
+      expect(TfDensityScope.of(context), TfDensity.compact);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+}

@@ -36,6 +36,7 @@ import '../features/wellness/sleep_screen.dart';
 import '../features/wellness/water_steps_screen.dart';
 import '../features/wellness/wellbeing_report_screen.dart';
 import '../features/wellness/wellness_hub_screen.dart';
+import '../features/settings/appearance/appearance_screen.dart';
 import '../features/settings/data_backup/data_backup_screen.dart';
 import '../features/settings/notifications/notification_settings_screen.dart';
 import '../features/settings/notifications/reminders_screen.dart';
@@ -69,6 +70,9 @@ const String syncPath = 'sync';
 const String notificationSettingsPath = 'notifications';
 const String remindersPath = 'reminders';
 
+/// Relative path (under `/settings`) of Appearance (S-85).
+const String appearancePath = 'appearance';
+
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
   for (final destination in TfDestination.values) {
@@ -96,6 +100,10 @@ Widget _screenFor(TfDestination destination) => switch (destination) {
 /// Routes that hang off a destination's own path, as children.
 List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
       TfDestination.settings => [
+          GoRoute(
+            path: appearancePath,
+            builder: (context, state) => const AppearanceScreen(),
+          ),
           GoRoute(
             path: dataBackupPath,
             builder: (context, state) => const DataBackupScreen(),

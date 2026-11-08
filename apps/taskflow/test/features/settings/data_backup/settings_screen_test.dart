@@ -128,6 +128,8 @@ void main() {
               await tester.scrollUntilVisible(
                 find.text('Backups and import'),
                 100,
+                // The search box has a scrollable of its own.
+                scrollable: find.byType(Scrollable).first,
               );
               // The row meets the touch target on a phone.
               final row = tester.getSize(

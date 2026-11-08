@@ -1,0 +1,269 @@
+/// S-84 Settings hub (P7-T35, P7-T37): every section is a row with its current
+/// value under the title, a search box filters the rows, and the rows open
+/// their sections. Notification settings and Energy zones are reached from
+/// here (P7-T37 only asks that the hub links to them).
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:taskflow/src/core/theme/appearance.dart';
+import 'package:taskflow/src/di/appearance_providers.dart';
+import 'package:taskflow/src/di/data_providers.dart';
+import 'package:taskflow/src/di/platform.dart';
+import 'package:taskflow/src/features/plan/energy_zones_screen.dart';
+import 'package:taskflow/src/features/settings/appearance/appearance_screen.dart';
+import 'package:taskflow/src/features/settings/data_backup/data_backup_screen.dart';
+import 'package:taskflow/src/features/settings/notifications/notification_settings_screen.dart';
+import 'package:taskflow/src/features/settings/notifications/reminders_screen.dart';
+import 'package:taskflow/src/features/settings/settings_screen.dart';
+import 'package:taskflow/src/features/sync/sync_screen.dart';
+import 'package:taskflow/src/router/app_router.dart';
+import 'package:tf_data/tf_data.dart';
+import 'package:tf_ui/tf_ui.dart';
+
+import '../../support/pump_app.dart';
+import 'data_backup/harness.dart' show MemoryBackupStorage;
+
+Future<AppHarness> _pumpHub(
+  WidgetTester tester, {
+  TfPlatformKind platform = TfPlatformKind.desktop,
+  Size size = const Size(1280, 900),
+  double textScale = 1,
+  Brightness brightness = Brightness.light,
+  MemoryPreferenceStore? prefs,
+}) async {
+  PackageInfo.setMockInitialValues(
+    appName: 'TaskFlow',
+    packageName: 'taskflow',
+    version: '0.1.0',
+    buildNumber: '1',
+    buildSignature: '',
+  );
+  final store = prefs ?? MemoryPreferenceStore();
+  final app = await pumpApp(
+    tester,
+    useApp: true,
+    platform: platform,
+    size: size,
+    textScale: textScale,
+    brightness: brightness,
+    overrides: [
+      preferenceStoreProvider.overrideWith((ref) async => store),
+      backupStorageProvider.overrideWithValue(MemoryBackupStorage()),
+    ],
+  );
+  app.container.read(appRouterProvider).go('/settings');
+  await app.settle();
+  return app;
+}
+
+/// The hub's own search box (the desktop top bar has one too).
+final Finder _searchField = find.descendant(
+  of: find.byType(SettingsScreen),
+  matching: find.byType(EditableText),
+);
+
+String _location(AppHarness app) =>
+    app.container.read(appRouterProvider).state.uri.path;
+
+Future<void> _tapRow(AppHarness app, String title) async {
+  final tester = app.tester;
+  final finder = find.text(title).first;
+  await tester.scrollUntilVisible(
+    finder,
+    120,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.tap(finder);
+  await app.settle();
+}
+
+void main() {
+  group('rows and summaries', () {
+    testWidgets('every section is a row under its heading', (tester) async {
+      final app = await _pumpHub(tester);
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      for (final text in [
+        'Appearance',
+        'Theme, accent and text size',
+        'Notifications',
+        'Notification settings',
+        'Reminders',
+        'Energy zones',
+        'Sync',
+        'Data and backup',
+        'Backups and import',
+        'About',
+      ]) {
+        expect(find.text(text), findsWidgets, reason: text);
+      }
+      expect(
+          app.container.read(appearanceProvider), AppearanceSettings.defaults);
+    });
+
+    testWidgets('the Appearance row shows the current choices', (tester) async {
+      final app = await _pumpHub(tester);
+      expect(
+        find.text('Theme: System. Density: Comfortable. Text: 100%.'),
+        findsOneWidget,
+      );
+      final controller = app.container.read(appearanceProvider.notifier);
+      await controller.setThemeMode(ThemeMode.dark);
+      await controller.setDensity(TfDensity.compact);
+      await controller.setTextScale(1.15);
+      await app.settle();
+      expect(
+        find.text('Theme: Dark. Density: Compact. Text: 115%.'),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('the rows open their sections', () {
+    final cases = <(String, String, Type)>[
+      (
+        'Theme, accent and text size',
+        '/settings/$appearancePath',
+        AppearanceScreen
+      ),
+      (
+        'Notification settings',
+        '/settings/$notificationSettingsPath',
+        NotificationSettingsScreen
+      ),
+      ('Reminders', '/settings/$remindersPath', RemindersScreen),
+      ('Backups and import', '/settings/$dataBackupPath', DataBackupScreen),
+    ];
+    for (final (title, path, type) in cases) {
+      testWidgets(title, (tester) async {
+        final app = await _pumpHub(tester);
+        await _tapRow(app, title);
+        expect(_location(app), path);
+        expect(find.byType(type), findsOneWidget);
+        await app.dispose();
+      });
+    }
+
+    testWidgets('Energy zones opens the editor (P7-T37)', (tester) async {
+      final app = await _pumpHub(tester);
+      await _tapRow(app, 'Energy zones');
+      expect(_location(app), '/plan/energy');
+      expect(find.byType(EnergyZonesScreen), findsOneWidget);
+      await app.dispose();
+    });
+
+    testWidgets('Sync opens the sync page', (tester) async {
+      final app = await _pumpHub(tester);
+      await _tapRow(app, 'Sync between devices');
+      expect(_location(app), '/settings/$syncPath');
+      expect(find.byType(SyncScreen), findsOneWidget);
+      await app.dispose();
+    });
+  });
+
+  group('search', () {
+    testWidgets('filters by title, summary and keywords', (tester) async {
+      final app = await _pumpHub(tester);
+      await tester.enterText(_searchField, 'dark');
+      await app.settle();
+      // "dark" is a keyword of Appearance only.
+      expect(find.text('Theme, accent and text size'), findsOneWidget);
+      expect(find.text('Notification settings'), findsNothing);
+      expect(find.text('Backups and import'), findsNothing);
+
+      await tester.enterText(_searchField, 'BACKUP');
+      await app.settle();
+      expect(find.text('Backups and import'), findsOneWidget);
+      expect(find.text('Theme, accent and text size'), findsNothing);
+
+      await tester.enterText(_searchField, 'quiet hours');
+      await app.settle();
+      expect(find.text('Notification settings'), findsOneWidget);
+      expect(find.text('Reminders'), findsOneWidget);
+    });
+
+    testWidgets('a search with no match says so and can be cleared',
+        (tester) async {
+      final app = await _pumpHub(tester);
+      await tester.enterText(_searchField, 'zebra');
+      await app.settle();
+      expect(find.text('No setting matches "zebra"'), findsOneWidget);
+      expect(find.text('Theme, accent and text size'), findsNothing);
+
+      await tester.tap(find.text('Show all settings'));
+      await app.settle();
+      expect(find.text('No setting matches "zebra"'), findsNothing);
+      expect(find.text('Theme, accent and text size'), findsOneWidget);
+      expect(
+        tester.widget<EditableText>(_searchField).controller.text,
+        isEmpty,
+      );
+    });
+
+    testWidgets('a found row opens, and keys alone reach it', (tester) async {
+      final app = await _pumpHub(tester);
+      await tester.enterText(_searchField, 'accent');
+      await app.settle();
+      // Tab from the search field to the single remaining row, then Enter.
+      bool onRow() {
+        final focused = FocusManager.instance.primaryFocus?.context;
+        return focused != null &&
+            focused.findAncestorWidgetOfExactType<InkWell>() != null &&
+            focused.findAncestorWidgetOfExactType<SettingsScreen>() != null;
+      }
+
+      for (var i = 0; i < 8 && !onRow(); i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+      }
+      expect(onRow(), isTrue, reason: 'the found row is reachable by Tab');
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await app.settle();
+      expect(_location(app), '/settings/$appearancePath');
+    });
+
+    testWidgets('whitespace alone is not a search', (tester) async {
+      final app = await _pumpHub(tester);
+      await tester.enterText(_searchField, '   ');
+      await app.settle();
+      expect(find.text('Notifications'), findsWidgets);
+      expect(find.textContaining('No setting matches'), findsNothing);
+    });
+  });
+
+  group('layout', () {
+    for (final platform in TfPlatformKind.values) {
+      for (final dark in [false, true]) {
+        testWidgets(
+            '360 wide, 2x text, ${platform.name}, ${dark ? 'dark' : 'light'}: '
+            'no overflow', (tester) async {
+          final app = await _pumpHub(
+            tester,
+            platform: platform,
+            size: const Size(360, 700),
+            textScale: 2,
+            brightness: dark ? Brightness.dark : Brightness.light,
+          );
+          final list = find.byKey(const ValueKey(TfDestination.settings));
+          expect(list, findsOneWidget);
+          for (var i = 0; i < 10; i++) {
+            await tester.drag(list, const Offset(0, -300));
+            await tester.pump();
+          }
+          expect(tester.takeException(), isNull);
+          await app.dispose();
+        });
+      }
+    }
+  });
+
+  testWidgets('router location of the hub is /settings', (tester) async {
+    final app = await _pumpHub(tester);
+    expect(_location(app), '/settings');
+    expect(app.container.read(appRouterProvider), isA<GoRouter>());
+    await app.dispose();
+  });
+}

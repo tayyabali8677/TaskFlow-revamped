@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import 'core/shortcuts/app_shortcuts.dart';
+import 'core/theme/appearance.dart';
 import 'core/theme/theme_mode_controller.dart';
+import 'di/appearance_providers.dart';
 import 'di/platform.dart';
 import 'l10n/l10n.dart';
 import 'features/settings/data_backup/auto_backup_lifecycle.dart';
@@ -20,25 +22,42 @@ class TaskFlowApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     final android = ref.watch(platformKindProvider) == TfPlatformKind.android;
+    // The stored appearance loads in the background; until it arrives the
+    // defaults are in use. Watching the load keeps it alive for the Appearance
+    // screen's loading and error states.
+    ref.watch(appearanceLoadProvider);
+    final appearance = ref.watch(appearanceProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
-      theme: TfTheme.light(),
-      darkTheme: TfTheme.dark(),
+      theme: appearanceTheme(Brightness.light, appearance.accent),
+      darkTheme: appearanceTheme(Brightness.dark, appearance.accent),
       themeMode: ref.watch(themeModeProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
       // The overlay scope sits above the navigator: it hosts the toast stack
       // (undo toasts included), which is not a route. It is mounted once, here.
-      builder: (context, child) => AutoBackupLifecycle(
-        child: SyncLifecycle(
-          child: NotificationActivationListener(
-            router: router,
-            child: AppShortcuts(
-              child: TfOverlayScope(
-                toastBottomInset: android ? androidToastBottomInset : 0,
-                child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => MediaQuery(
+        // The chosen text size sits on top of the system's.
+        data: MediaQuery.of(context).copyWith(
+          textScaler: composeTextScaler(
+            MediaQuery.textScalerOf(context),
+            appearance.textScale,
+          ),
+        ),
+        child: TfDensityScope(
+          density: appearance.density,
+          child: AutoBackupLifecycle(
+            child: SyncLifecycle(
+              child: NotificationActivationListener(
+                router: router,
+                child: AppShortcuts(
+                  child: TfOverlayScope(
+                    toastBottomInset: android ? androidToastBottomInset : 0,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                ),
               ),
             ),
           ),

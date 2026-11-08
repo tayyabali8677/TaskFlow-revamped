@@ -22701,6 +22701,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You owe'**
   String get fdashYouOwe;
+
+  /// No description provided for @shubSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get shubSearchLabel;
+
+  /// No description provided for @shubSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get shubSearchHint;
+
+  /// No description provided for @shubSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get shubSearchClear;
+
+  /// No description provided for @shubNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No setting matches \"{query}\"'**
+  String shubNoMatchTitle(String query);
+
+  /// No description provided for @shubNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a shorter word, such as theme, backup or reminder.'**
+  String get shubNoMatchBody;
+
+  /// No description provided for @shubNoMatchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all settings'**
+  String get shubNoMatchClear;
+
+  /// No description provided for @shubAppearanceRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, accent and text size'**
+  String get shubAppearanceRowTitle;
+
+  /// No description provided for @shubKeywordsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'appearance theme dark light mode colour color accent text size font density display'**
+  String get shubKeywordsAppearance;
+
+  /// No description provided for @shubKeywordsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'notifications alerts reminders quiet hours permission'**
+  String get shubKeywordsNotifications;
+
+  /// No description provided for @shubKeywordsEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'energy zones focus time of day planner'**
+  String get shubKeywordsEnergy;
+
+  /// No description provided for @shubKeywordsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'sync devices pair phone computer'**
+  String get shubKeywordsSync;
+
+  /// No description provided for @shubKeywordsData.
+  ///
+  /// In en, this message translates to:
+  /// **'data backup restore import export file'**
+  String get shubKeywordsData;
+
+  /// No description provided for @appearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearTitle;
+
+  /// No description provided for @appearBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get appearBack;
+
+  /// No description provided for @appearIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These choices apply to this device only. A change shows at once.'**
+  String get appearIntro;
+
+  /// No description provided for @appearLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your appearance settings'**
+  String get appearLoading;
+
+  /// No description provided for @appearLoadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved appearance could not be read'**
+  String get appearLoadFailedTitle;
+
+  /// No description provided for @appearLoadFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow is using the defaults for now. Your other data is not affected.'**
+  String get appearLoadFailedBody;
+
+  /// No description provided for @appearRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get appearRetry;
+
+  /// No description provided for @appearThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearThemeTitle;
+
+  /// No description provided for @appearThemeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Light, dark, or follow this device.'**
+  String get appearThemeBody;
+
+  /// No description provided for @appearThemeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearThemeLabel;
+
+  /// No description provided for @appearThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearThemeLight;
+
+  /// No description provided for @appearThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearThemeDark;
+
+  /// No description provided for @appearThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get appearThemeSystem;
+
+  /// No description provided for @appearDensityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get appearDensityTitle;
+
+  /// No description provided for @appearDensityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How much room rows and controls take on a computer. Phones keep full-size touch targets, and a task list you set yourself keeps its own choice.'**
+  String get appearDensityBody;
+
+  /// No description provided for @appearDensityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get appearDensityLabel;
+
+  /// No description provided for @appearDensityComfortable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get appearDensityComfortable;
+
+  /// No description provided for @appearDensityCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get appearDensityCompact;
+
+  /// No description provided for @appearTextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearTextTitle;
+
+  /// No description provided for @appearTextBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A multiplier on the text size your device already uses.'**
+  String get appearTextBody;
+
+  /// No description provided for @appearTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearTextLabel;
+
+  /// No description provided for @appearTextPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String appearTextPercent(int percent);
+
+  /// No description provided for @appearAccentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent colour'**
+  String get appearAccentTitle;
+
+  /// No description provided for @appearAccentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.'**
+  String get appearAccentBody;
+
+  /// No description provided for @appearAccentCopper.
+  ///
+  /// In en, this message translates to:
+  /// **'Copper'**
+  String get appearAccentCopper;
+
+  /// No description provided for @appearAccentNavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Navy'**
+  String get appearAccentNavy;
+
+  /// No description provided for @appearAccentBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get appearAccentBlue;
+
+  /// No description provided for @appearAccentGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get appearAccentGreen;
+
+  /// No description provided for @appearAccentPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get appearAccentPurple;
+
+  /// No description provided for @appearAccentSlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Slate'**
+  String get appearAccentSlate;
+
+  /// No description provided for @appearAccentSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, selected'**
+  String appearAccentSelected(String name);
+
+  /// No description provided for @appearAccentCustomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom colour (hex)'**
+  String get appearAccentCustomLabel;
+
+  /// No description provided for @appearAccentCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'#B8735A'**
+  String get appearAccentCustomHint;
+
+  /// No description provided for @appearAccentInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use six hex digits, such as #B8735A.'**
+  String get appearAccentInvalid;
+
+  /// No description provided for @appearAccentAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted to {hex} so text on it stays readable.'**
+  String appearAccentAdjusted(String hex);
+
+  /// No description provided for @appearPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get appearPreviewTitle;
+
+  /// No description provided for @appearPreviewSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of the current theme, text size and accent colour'**
+  String get appearPreviewSemantic;
+
+  /// No description provided for @appearPreviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get appearPreviewHeading;
+
+  /// No description provided for @appearPreviewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the week'**
+  String get appearPreviewTask;
+
+  /// No description provided for @appearPreviewPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get appearPreviewPrimary;
+
+  /// No description provided for @appearPreviewSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary'**
+  String get appearPreviewSecondary;
+
+  /// No description provided for @appearReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get appearReset;
+
+  /// No description provided for @appearResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance is back to the defaults.'**
+  String get appearResetDone;
+
+  /// No description provided for @appearSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme: {theme}. Density: {density}. Text: {percent}%.'**
+  String appearSummary(String theme, String density, int percent);
 }
 
 class _AppLocalizationsDelegate
