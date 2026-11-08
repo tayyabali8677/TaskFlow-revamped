@@ -94,6 +94,7 @@ Future<AppHarness> openFinance(
   Future<void> Function(FinanceSeed seed)? seed,
   List<Override> overrides = const [],
   bool settle = true,
+  MemoryFileStore? fileStore,
 }) async {
   _recordFrameworkErrors();
   final harness = await pumpApp(
@@ -104,7 +105,9 @@ Future<AppHarness> openFinance(
     textScale: textScale,
     brightness: brightness,
     overrides: [
-      fileStoreProvider.overrideWith((ref) async => MemoryFileStore()),
+      fileStoreProvider.overrideWith(
+        (ref) async => fileStore ?? MemoryFileStore(),
+      ),
       ...overrides,
     ],
     seed: seed == null ? null : (s) => seed(FinanceSeed(s.container)),

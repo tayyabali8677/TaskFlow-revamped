@@ -14115,4 +14115,295 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fdebtVoidTitle => 'Delete this payment?';
+
+  @override
+  String get frcptAdd => 'Add receipt';
+
+  @override
+  String get frcptAddPickTitle => 'Choose a photo or PDF';
+
+  @override
+  String get frcptAllCategories => 'All categories';
+
+  @override
+  String get frcptCancel => 'Cancel';
+
+  @override
+  String get frcptChooseError => 'The transactions could not be read.';
+
+  @override
+  String get frcptChooseNoMatch => 'No transaction matches that search.';
+
+  @override
+  String get frcptChooseNone =>
+      'There are no transactions to attach a receipt to yet.';
+
+  @override
+  String frcptChooseOption(String title, String date, String amount) {
+    return '$title, $date, $amount';
+  }
+
+  @override
+  String get frcptChooseSearch => 'Search transactions';
+
+  @override
+  String get frcptChooseTitle => 'Attach to which transaction?';
+
+  @override
+  String get frcptDamaged => 'File damaged';
+
+  @override
+  String get frcptDamagedHelp =>
+      'The stored file is not the one that was added.';
+
+  @override
+  String get frcptEmptyBody =>
+      'Photos and PDFs you attach to a transaction are kept here, on this device. Add one, or attach one while you record a transaction.';
+
+  @override
+  String get frcptEmptyTitle => 'No receipts stored';
+
+  @override
+  String get frcptExport => 'Export all receipts';
+
+  @override
+  String frcptExportFileName(DateTime date) {
+    final intl.DateFormat dateDateFormat =
+        intl.DateFormat('yyyy-MM-dd', localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'receipts-$dateString.zip';
+  }
+
+  @override
+  String get frcptExportNone => 'There are no receipt files to export.';
+
+  @override
+  String get frcptExportTooBig =>
+      'The receipts are too large to export in one file. Remove some, or export a smaller set.';
+
+  @override
+  String get frcptExporting => 'Exporting...';
+
+  @override
+  String get frcptExportingReason => 'An export is already being prepared.';
+
+  @override
+  String frcptFileLine(String size) {
+    return 'File: $size';
+  }
+
+  @override
+  String get frcptFilterCategory => 'Category';
+
+  @override
+  String get frcptFilterClear => 'Clear filters';
+
+  @override
+  String get frcptFilterFrom => 'From date';
+
+  @override
+  String get frcptFilterTo => 'To date';
+
+  @override
+  String get frcptLoadError => 'The receipts could not be read.';
+
+  @override
+  String get frcptLoadErrorTitle => 'Receipts could not be loaded';
+
+  @override
+  String get frcptMenuOpen => 'View full size';
+
+  @override
+  String get frcptMissing => 'File missing';
+
+  @override
+  String get frcptMissingHelp =>
+      'The receipt is recorded but its file is not on this device.';
+
+  @override
+  String get frcptNoMatchBody => 'No receipt matches the search and filters.';
+
+  @override
+  String get frcptNoMatchTitle => 'No matching receipts';
+
+  @override
+  String get frcptNoPreview => 'No preview';
+
+  @override
+  String frcptOpen(String receipt) {
+    return 'Open full size: $receipt';
+  }
+
+  @override
+  String get frcptPanelResize => 'Widen panel';
+
+  @override
+  String get frcptPdf => 'PDF';
+
+  @override
+  String get frcptRemove => 'Remove';
+
+  @override
+  String frcptRemoveBody(String transaction) {
+    return 'The receipt is removed from $transaction. The transaction is not changed.';
+  }
+
+  @override
+  String get frcptRemoveConfirm => 'Remove receipt';
+
+  @override
+  String get frcptRemoveTitle => 'Remove this receipt?';
+
+  @override
+  String get frcptRepair => 'Repair';
+
+  @override
+  String get frcptRepairFailed =>
+      'The file was added, but it still does not match.';
+
+  @override
+  String get frcptRepairPickTitle => 'Choose the original receipt file';
+
+  @override
+  String get frcptRepairWrongFile =>
+      'That is not the same file. Choose the original photo or PDF.';
+
+  @override
+  String get frcptSaveCopy => 'Save a copy';
+
+  @override
+  String get frcptSearch => 'Search receipts';
+
+  @override
+  String get frcptSearchClear => 'Clear search';
+
+  @override
+  String frcptSizeBytes(String value) {
+    return '$value bytes';
+  }
+
+  @override
+  String frcptSizeGb(String value) {
+    return '$value GB';
+  }
+
+  @override
+  String frcptSizeKb(String value) {
+    return '$value KB';
+  }
+
+  @override
+  String frcptSizeMb(String value) {
+    return '$value MB';
+  }
+
+  @override
+  String frcptStorage(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receipt files',
+      one: '1 receipt file',
+      zero: 'No receipt files',
+    );
+    return '$_temp0 using $size';
+  }
+
+  @override
+  String get frcptStorageError => 'The storage used could not be read.';
+
+  @override
+  String frcptTileActions(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get frcptTileError => 'Could not be read';
+
+  @override
+  String frcptTileSpoken(String title, String date, String amount) {
+    return '$title, $date, $amount';
+  }
+
+  @override
+  String get frcptTitle => 'Receipts';
+
+  @override
+  String get frcptToastAdded => 'Receipt added.';
+
+  @override
+  String get frcptToastCopied => 'Copy saved.';
+
+  @override
+  String frcptToastExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count receipts.',
+      one: 'Exported 1 receipt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String frcptToastExportedSkipped(int count, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receipts',
+      one: '1 receipt',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other:
+          '$skipped could not be included because their files are missing or damaged.',
+      one: '1 could not be included because its file is missing or damaged.',
+    );
+    return 'Exported $_temp0. $_temp1';
+  }
+
+  @override
+  String get frcptToastRemoved => 'Receipt removed.';
+
+  @override
+  String get frcptToastRepaired => 'The file is back.';
+
+  @override
+  String get frcptTooLarge =>
+      'That file is larger than 10 MB. Choose a smaller photo or PDF.';
+
+  @override
+  String get frcptTransactionChanged =>
+      'That transaction was corrected or deleted. Choose its current version.';
+
+  @override
+  String frcptViewerCounter(int index, int total, String date) {
+    return '$index of $total, $date';
+  }
+
+  @override
+  String frcptViewerImage(String title) {
+    return 'Receipt for $title';
+  }
+
+  @override
+  String get frcptViewerNext => 'Next receipt';
+
+  @override
+  String get frcptViewerNoPreview =>
+      'This file cannot be shown here. Save a copy to open it in another app.';
+
+  @override
+  String get frcptViewerPrevious => 'Previous receipt';
+
+  @override
+  String frcptViewerTitle(String title) {
+    return 'Receipt: $title';
+  }
+
+  @override
+  String get frcptWrongType =>
+      'Choose a photo (JPEG, PNG, WebP, HEIC) or a PDF.';
 }

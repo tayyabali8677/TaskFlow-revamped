@@ -21957,6 +21957,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this payment?'**
   String get fdebtVoidTitle;
+
+  /// No description provided for @frcptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add receipt'**
+  String get frcptAdd;
+
+  /// No description provided for @frcptAddPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo or PDF'**
+  String get frcptAddPickTitle;
+
+  /// No description provided for @frcptAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get frcptAllCategories;
+
+  /// No description provided for @frcptCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get frcptCancel;
+
+  /// No description provided for @frcptChooseError.
+  ///
+  /// In en, this message translates to:
+  /// **'The transactions could not be read.'**
+  String get frcptChooseError;
+
+  /// No description provided for @frcptChooseNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No transaction matches that search.'**
+  String get frcptChooseNoMatch;
+
+  /// No description provided for @frcptChooseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no transactions to attach a receipt to yet.'**
+  String get frcptChooseNone;
+
+  /// No description provided for @frcptChooseOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {date}, {amount}'**
+  String frcptChooseOption(String title, String date, String amount);
+
+  /// No description provided for @frcptChooseSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transactions'**
+  String get frcptChooseSearch;
+
+  /// No description provided for @frcptChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach to which transaction?'**
+  String get frcptChooseTitle;
+
+  /// No description provided for @frcptDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'File damaged'**
+  String get frcptDamaged;
+
+  /// No description provided for @frcptDamagedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The stored file is not the one that was added.'**
+  String get frcptDamagedHelp;
+
+  /// No description provided for @frcptEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and PDFs you attach to a transaction are kept here, on this device. Add one, or attach one while you record a transaction.'**
+  String get frcptEmptyBody;
+
+  /// No description provided for @frcptEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipts stored'**
+  String get frcptEmptyTitle;
+
+  /// No description provided for @frcptExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all receipts'**
+  String get frcptExport;
+
+  /// The name of the exported archive, for example "receipts-2026-11-08.zip".
+  ///
+  /// In en, this message translates to:
+  /// **'receipts-{date}.zip'**
+  String frcptExportFileName(DateTime date);
+
+  /// No description provided for @frcptExportNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no receipt files to export.'**
+  String get frcptExportNone;
+
+  /// No description provided for @frcptExportTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipts are too large to export in one file. Remove some, or export a smaller set.'**
+  String get frcptExportTooBig;
+
+  /// No description provided for @frcptExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting...'**
+  String get frcptExporting;
+
+  /// No description provided for @frcptExportingReason.
+  ///
+  /// In en, this message translates to:
+  /// **'An export is already being prepared.'**
+  String get frcptExportingReason;
+
+  /// No description provided for @frcptFileLine.
+  ///
+  /// In en, this message translates to:
+  /// **'File: {size}'**
+  String frcptFileLine(String size);
+
+  /// No description provided for @frcptFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get frcptFilterCategory;
+
+  /// No description provided for @frcptFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get frcptFilterClear;
+
+  /// No description provided for @frcptFilterFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From date'**
+  String get frcptFilterFrom;
+
+  /// No description provided for @frcptFilterTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To date'**
+  String get frcptFilterTo;
+
+  /// No description provided for @frcptLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipts could not be read.'**
+  String get frcptLoadError;
+
+  /// No description provided for @frcptLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts could not be loaded'**
+  String get frcptLoadErrorTitle;
+
+  /// No description provided for @frcptMenuOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View full size'**
+  String get frcptMenuOpen;
+
+  /// No description provided for @frcptMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'File missing'**
+  String get frcptMissing;
+
+  /// No description provided for @frcptMissingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt is recorded but its file is not on this device.'**
+  String get frcptMissingHelp;
+
+  /// No description provided for @frcptNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt matches the search and filters.'**
+  String get frcptNoMatchBody;
+
+  /// No description provided for @frcptNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching receipts'**
+  String get frcptNoMatchTitle;
+
+  /// No description provided for @frcptNoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'No preview'**
+  String get frcptNoPreview;
+
+  /// No description provided for @frcptOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full size: {receipt}'**
+  String frcptOpen(String receipt);
+
+  /// No description provided for @frcptPanelResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen panel'**
+  String get frcptPanelResize;
+
+  /// No description provided for @frcptPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get frcptPdf;
+
+  /// No description provided for @frcptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get frcptRemove;
+
+  /// No description provided for @frcptRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt is removed from {transaction}. The transaction is not changed.'**
+  String frcptRemoveBody(String transaction);
+
+  /// No description provided for @frcptRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove receipt'**
+  String get frcptRemoveConfirm;
+
+  /// No description provided for @frcptRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this receipt?'**
+  String get frcptRemoveTitle;
+
+  /// No description provided for @frcptRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get frcptRepair;
+
+  /// No description provided for @frcptRepairFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was added, but it still does not match.'**
+  String get frcptRepairFailed;
+
+  /// No description provided for @frcptRepairPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the original receipt file'**
+  String get frcptRepairPickTitle;
+
+  /// No description provided for @frcptRepairWrongFile.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not the same file. Choose the original photo or PDF.'**
+  String get frcptRepairWrongFile;
+
+  /// No description provided for @frcptSaveCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy'**
+  String get frcptSaveCopy;
+
+  /// No description provided for @frcptSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search receipts'**
+  String get frcptSearch;
+
+  /// No description provided for @frcptSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get frcptSearchClear;
+
+  /// No description provided for @frcptSizeBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} bytes'**
+  String frcptSizeBytes(String value);
+
+  /// No description provided for @frcptSizeGb.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} GB'**
+  String frcptSizeGb(String value);
+
+  /// No description provided for @frcptSizeKb.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} KB'**
+  String frcptSizeKb(String value);
+
+  /// No description provided for @frcptSizeMb.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} MB'**
+  String frcptSizeMb(String value);
+
+  /// No description provided for @frcptStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No receipt files} one{1 receipt file} other{{count} receipt files}} using {size}'**
+  String frcptStorage(int count, String size);
+
+  /// No description provided for @frcptStorageError.
+  ///
+  /// In en, this message translates to:
+  /// **'The storage used could not be read.'**
+  String get frcptStorageError;
+
+  /// No description provided for @frcptTileActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String frcptTileActions(String title);
+
+  /// No description provided for @frcptTileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be read'**
+  String get frcptTileError;
+
+  /// No description provided for @frcptTileSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {date}, {amount}'**
+  String frcptTileSpoken(String title, String date, String amount);
+
+  /// No description provided for @frcptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get frcptTitle;
+
+  /// No description provided for @frcptToastAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt added.'**
+  String get frcptToastAdded;
+
+  /// No description provided for @frcptToastCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy saved.'**
+  String get frcptToastCopied;
+
+  /// No description provided for @frcptToastExported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Exported 1 receipt.} other{Exported {count} receipts.}}'**
+  String frcptToastExported(int count);
+
+  /// No description provided for @frcptToastExportedSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {count, plural, one{1 receipt} other{{count} receipts}}. {skipped, plural, one{1 could not be included because its file is missing or damaged.} other{{skipped} could not be included because their files are missing or damaged.}}'**
+  String frcptToastExportedSkipped(int count, int skipped);
+
+  /// No description provided for @frcptToastRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt removed.'**
+  String get frcptToastRemoved;
+
+  /// No description provided for @frcptToastRepaired.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is back.'**
+  String get frcptToastRepaired;
+
+  /// No description provided for @frcptTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is larger than 10 MB. Choose a smaller photo or PDF.'**
+  String get frcptTooLarge;
+
+  /// No description provided for @frcptTransactionChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'That transaction was corrected or deleted. Choose its current version.'**
+  String get frcptTransactionChanged;
+
+  /// No description provided for @frcptViewerCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {total}, {date}'**
+  String frcptViewerCounter(int index, int total, String date);
+
+  /// No description provided for @frcptViewerImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt for {title}'**
+  String frcptViewerImage(String title);
+
+  /// No description provided for @frcptViewerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next receipt'**
+  String get frcptViewerNext;
+
+  /// No description provided for @frcptViewerNoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'This file cannot be shown here. Save a copy to open it in another app.'**
+  String get frcptViewerNoPreview;
+
+  /// No description provided for @frcptViewerPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous receipt'**
+  String get frcptViewerPrevious;
+
+  /// No description provided for @frcptViewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt: {title}'**
+  String frcptViewerTitle(String title);
+
+  /// No description provided for @frcptWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo (JPEG, PNG, WebP, HEIC) or a PDF.'**
+  String get frcptWrongType;
 }
 
 class _AppLocalizationsDelegate

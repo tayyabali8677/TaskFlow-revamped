@@ -38,7 +38,15 @@ Future<void> tapAndPump(
         (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
       )
       .first;
-  for (var i = 0; i < 30 && finder.evaluate().isEmpty; i++) {
+  bool present() {
+    try {
+      return finder.evaluate().isNotEmpty;
+    } on StateError {
+      return false;
+    }
+  }
+
+  for (var i = 0; i < 30 && !present(); i++) {
     await tester.drag(list, const Offset(0, -250));
     await tester.pump();
   }
@@ -50,7 +58,9 @@ Future<void> tapAndPump(
 }
 
 Finder fieldByLabel(String label) => find.byWidgetPredicate(
-      (w) => w is TfTextField && w.semanticLabel == label,
+      (w) =>
+          (w is TfTextField && w.semanticLabel == label) ||
+          (w is TfSearchField && w.semanticLabel == label),
       description: 'text field "$label"',
     );
 

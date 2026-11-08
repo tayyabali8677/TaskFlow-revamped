@@ -13,6 +13,7 @@ import 'package:taskflow/src/features/finance/budgets/budgets_screen.dart';
 import 'package:taskflow/src/features/finance/debts/debt_detail_screen.dart';
 import 'package:taskflow/src/features/finance/debts/debts_screen.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
+import 'package:taskflow/src/features/finance/receipts/receipt_vault_screen.dart';
 import 'package:taskflow/src/features/finance/savings/savings_screen.dart';
 import 'package:taskflow/src/features/finance/transactions/transactions_screen.dart';
 import 'package:taskflow/src/features/finance/transfers/transfers_screen.dart';
@@ -74,6 +75,7 @@ void main() {
         '/finance/goals': SavingsScreen,
         '/finance/debts': DebtsScreen,
         '/finance/debts/some-id': DebtDetailScreen,
+        '/finance/receipts': ReceiptVaultScreen,
       }.entries) {
         testWidgets('${entry.key} opens its screen inside the shell',
             (tester) async {
@@ -135,6 +137,7 @@ void main() {
     expect(const FinanceTransfersRoute().location, '/finance/transfers');
     expect(const FinanceAccountsRoute().location, '/finance/accounts');
     expect(const FinanceDebtsRoute().location, '/finance/debts');
+    expect(const FinanceReceiptsRoute().location, '/finance/receipts');
     expect(const FinanceDebtRoute('a b').location, '/finance/debts/a%20b');
   });
 }
