@@ -61,6 +61,7 @@ export 'src/nlp/parser_vocabulary.dart';
 export 'src/nlp/task_parser.dart';
 export 'src/reminders/reminder_planner.dart';
 export 'src/search/search_source.dart';
+export 'src/student/grading.dart';
 export 'src/time/block_layout.dart';
 export 'src/time/energy_profile.dart';
 export 'src/time/focus_timer.dart';
