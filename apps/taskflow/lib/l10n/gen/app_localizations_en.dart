@@ -14406,4 +14406,215 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get frcptWrongType =>
       'Choose a photo (JPEG, PNG, WebP, HEIC) or a PDF.';
+
+  @override
+  String get fdashAddTransaction => 'Add transaction';
+
+  @override
+  String get fdashAllAccounts => 'All accounts';
+
+  @override
+  String fdashBarsSpoken(String income, String expense) {
+    return 'Income $income, spending $expense';
+  }
+
+  @override
+  String get fdashBudgetsClear => 'No budget needs attention.';
+
+  @override
+  String fdashBudgetsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+      one: 'and 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fdashBudgetsNone =>
+      'No budgets for this month. Set limits to see how you are doing.';
+
+  @override
+  String fdashBudgetsOverall(String state, String spent, String budgeted) {
+    return '$state: spent $spent of $budgeted';
+  }
+
+  @override
+  String get fdashBudgetsTitle => 'Budgets';
+
+  @override
+  String get fdashBudgetsUnavailable => 'Budget status is unavailable.';
+
+  @override
+  String fdashChangeLess(int percent) {
+    return 'Spending is $percent percent less than last month.';
+  }
+
+  @override
+  String fdashChangeMore(int percent) {
+    return 'Spending is $percent percent more than last month.';
+  }
+
+  @override
+  String get fdashChangeNone => 'No spending last month to compare with.';
+
+  @override
+  String get fdashChangeSame => 'Spending is the same as last month.';
+
+  @override
+  String get fdashCurrencyLabel => 'Currency';
+
+  @override
+  String get fdashDebtsNone => 'No open debts in this currency.';
+
+  @override
+  String fdashDebtsOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open debts',
+      one: '1 open debt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fdashDebtsTitle => 'Debts';
+
+  @override
+  String get fdashDebtsUnavailable => 'Debts are unavailable.';
+
+  @override
+  String fdashDismissAlert(String name) {
+    return 'Dismiss the alert for $name';
+  }
+
+  @override
+  String fdashDonutSpoken(String list) {
+    return 'Spending by category: $list.';
+  }
+
+  @override
+  String get fdashExpense => 'Spent';
+
+  @override
+  String fdashGoalAmounts(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String fdashGoalBarSpoken(String name, int percent) {
+    return '$name: $percent percent saved';
+  }
+
+  @override
+  String fdashGoalLine(String name, int percent) {
+    return '$name, $percent percent';
+  }
+
+  @override
+  String get fdashGoalsNone => 'No open savings goals.';
+
+  @override
+  String get fdashGoalsTitle => 'Savings goals';
+
+  @override
+  String get fdashGoalsUnavailable => 'Savings goals are unavailable.';
+
+  @override
+  String get fdashIncome => 'Income';
+
+  @override
+  String fdashMonthEmpty(String month) {
+    return 'No records in $month.';
+  }
+
+  @override
+  String fdashMonthTitle(String month) {
+    return '$month summary';
+  }
+
+  @override
+  String get fdashMonthUnavailable =>
+      'The totals for this month are unavailable.';
+
+  @override
+  String fdashMoreGoals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more goals',
+      one: 'and 1 more goal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fdashNet => 'Net';
+
+  @override
+  String get fdashOther => 'Other';
+
+  @override
+  String get fdashOwedToYou => 'Owed to you';
+
+  @override
+  String fdashPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String fdashRate(int percent) {
+    return 'Savings rate: $percent percent of income.';
+  }
+
+  @override
+  String get fdashRateNone =>
+      'No income this month, so there is no savings rate.';
+
+  @override
+  String get fdashRecentNone => 'No transactions yet.';
+
+  @override
+  String get fdashRecentTitle => 'Recent transactions';
+
+  @override
+  String get fdashRecentUnavailable => 'Recent transactions are unavailable.';
+
+  @override
+  String fdashSliceSpoken(String name, int percent) {
+    return '$name $percent percent';
+  }
+
+  @override
+  String get fdashSpendingNone => 'No spending this month.';
+
+  @override
+  String get fdashSpendingTitle => 'Spending by category';
+
+  @override
+  String get fdashSpendingUnavailable => 'Spending by category is unavailable.';
+
+  @override
+  String get fdashUncategorised => 'No category';
+
+  @override
+  String get fdashUnknownCategory => 'Unknown category';
+
+  @override
+  String get fdashViewBudgets => 'View budgets';
+
+  @override
+  String get fdashViewDebts => 'View debts';
+
+  @override
+  String get fdashViewGoals => 'View goals';
+
+  @override
+  String get fdashViewTransactions => 'All transactions';
+
+  @override
+  String get fdashYouOwe => 'You owe';
 }

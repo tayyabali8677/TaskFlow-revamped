@@ -60,18 +60,15 @@ class CardHeading extends StatelessWidget {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: TfSpacing.s3),
-      child: Row(
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: TfSpacing.s3,
+        runSpacing: TfSpacing.s1,
         children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                style: theme.textTheme.titleMedium,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
+          Semantics(
+            header: true,
+            child: Text(title, style: theme.textTheme.titleMedium),
           ),
           if (trailing != null) trailing!,
         ],

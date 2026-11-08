@@ -1,34 +1,62 @@
-/// The finance destination: net worth per currency, the accounts with their
-/// balances, and the way into every finance section.
+/// The finance dashboard (S-58): net worth per currency, the month's income and
+/// spending, where it went, how the budgets stand, savings goals and debts at
+/// a glance, and the latest transactions.
 ///
-/// The full dashboard (S-58: month totals, categories, budgets, debts) is a
-/// later task; this overview is what the module needs now. A screen that has
-/// no accounts says so and leads to creating one, since nothing else works
-/// without an account. Each block fails on its own, and a balance that cannot
-/// be computed reads as unavailable, never as zero.
+/// Every card reads and fails on its own: one that cannot be loaded says so and
+/// the rest carry on. A balance or total that cannot be computed reads as
+/// unavailable, never as zero, and while it loads there is a skeleton. A
+/// person with no account gets a setup prompt, since nothing else works without
+/// one. All figures are derived from the ledger with the domain calculators.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
-import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
-import 'balance_view.dart';
+import 'common/currency_switcher.dart';
+import 'common/finance_widgets.dart';
+import 'currency_context.dart';
+import 'dashboard/budget_alerts.dart';
+import 'dashboard/category_donut.dart';
+import 'dashboard/glance_cards.dart';
+import 'dashboard/month_summary.dart';
+import 'dashboard/net_worth_card.dart';
+import 'dashboard/recent_transactions.dart';
 import 'finance_providers.dart';
 import 'finance_shell_scaffold.dart';
+import 'planning_providers.dart';
+import 'transactions/row_actions.dart';
 
-class FinanceScreen extends ConsumerWidget {
+/// Window width from which the dashboard has two columns.
+const double dashboardTwoColumnWidth = 960;
+
+class FinanceScreen extends ConsumerStatefulWidget {
   const FinanceScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FinanceScreen> createState() => _FinanceScreenState();
+}
+
+class _FinanceScreenState extends ConsumerState<FinanceScreen> {
+  late final TransactionActions _actions = TransactionActions(context, ref);
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final accounts = ref.watch(financeAccountsProvider);
+    final hasAccount = (accounts.value ?? const []).any((a) => !a.archived);
     return FinanceScaffold(
       section: FinanceSection.overview,
+      actions: [
+        if (hasAccount)
+          TfButton.primary(
+            label: l10n.fdashAddTransaction,
+            onPressed: _actions.add,
+          ),
+      ],
       body: accounts.when(
         skipLoadingOnReload: true,
         loading: () => const FinanceLoading(rows: 3),
@@ -47,101 +75,98 @@ class FinanceScreen extends ConsumerWidget {
                   onAction: () => const FinanceAccountsRoute().go(context),
                 ),
               )
-            : _Overview(accounts: rows),
+            : _Dashboard(accounts: rows),
       ),
     );
   }
 }
 
-class _Overview extends ConsumerWidget {
-  const _Overview({required this.accounts});
+class _Dashboard extends ConsumerWidget {
+  const _Dashboard({required this.accounts});
 
   final List<AccountRow> accounts;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final worth = ref.watch(netWorthByCurrencyProvider);
-    final shown = [
-      for (final a in accounts)
-        if (!a.archived) a,
-    ].take(6).toList();
-    return ListView(
-      padding: const EdgeInsets.only(bottom: TfSpacing.s8),
+    final month = ref.watch(financeMonthProvider);
+    final currency = ref.watch(financeCurrencyProvider);
+
+    final controls = Wrap(
+      spacing: TfSpacing.s4,
+      runSpacing: TfSpacing.s3,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(l10n.finNetWorthTitle, style: theme.textTheme.titleMedium),
-        const SizedBox(height: TfSpacing.s3),
-        if (worth.hasError)
-          BalanceView(
-            key: const ValueKey('net-worth-unavailable'),
-            balance: AsyncError<Money>(worth.error!, StackTrace.empty),
-          )
-        else if (worth.value == null)
-          const BalanceView(balance: AsyncLoading<Money>())
-        else
-          for (final entry in worth.value!.entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: TfSpacing.s3),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.finNetWorthIn(entry.key.code),
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  BalanceView(
-                    balance: AsyncData(entry.value),
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                ],
-              ),
-            ),
-        const SizedBox(height: TfSpacing.s6),
-        Text(l10n.finSectionAccounts, style: theme.textTheme.titleMedium),
-        const SizedBox(height: TfSpacing.s3),
-        for (final a in shown)
-          _AccountLine(
-            account: a,
-            balance: ref.watch(accountBalanceProvider(a.id)),
-          ),
-        const SizedBox(height: TfSpacing.s6),
-        for (final s in FinanceSection.values)
-          if (s != FinanceSection.overview)
-            _SectionLink(
-              label: financeSectionLabel(context, s),
-              onTap: () => s.route.go(context),
-            ),
+        MonthBar(
+          month: month,
+          onChanged: (m) =>
+              ref.read(selectedMonthProvider.notifier).select(m.start),
+        ),
+        CurrencySwitcher(semanticLabel: l10n.fdashCurrencyLabel),
       ],
     );
-  }
-}
 
-class _AccountLine extends StatelessWidget {
-  const _AccountLine({required this.account, required this.balance});
+    final netWorth = NetWorthCard(accounts: accounts);
+    final summary = MonthSummaryCard(month: month, currency: currency);
+    final spending = CategoryDonutCard(month: month, currency: currency);
+    final budgets = BudgetHealthCard(month: month, currency: currency);
+    const goals = GoalsGlanceCard();
+    final debts = DebtsGlanceCard(currency: currency);
+    const recent = RecentTransactionsCard();
 
-  final AccountRow account;
-  final AsyncValue<Money> balance;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 40),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              account.name,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodyLarge,
-            ),
-          ),
-          const SizedBox(width: TfSpacing.s4),
-          Flexible(child: BalanceView(balance: balance)),
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final two = constraints.maxWidth >= dashboardTwoColumnWidth;
+        const gap = SizedBox(height: TfSpacing.s4);
+        Widget column(List<Widget> cards) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < cards.length; i++) ...[
+                  if (i > 0) gap,
+                  cards[i],
+                ],
+              ],
+            );
+        return ListView(
+          padding: const EdgeInsets.only(bottom: TfSpacing.s8),
+          children: [
+            controls,
+            const SizedBox(height: TfSpacing.s4),
+            if (two)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: column([netWorth, summary, spending, recent]),
+                  ),
+                  const SizedBox(width: TfSpacing.s4),
+                  Expanded(
+                    flex: 2,
+                    child: column([budgets, goals, debts]),
+                  ),
+                ],
+              )
+            else
+              column([
+                netWorth,
+                summary,
+                spending,
+                budgets,
+                goals,
+                debts,
+                recent,
+              ]),
+            const SizedBox(height: TfSpacing.s6),
+            for (final s in FinanceSection.values)
+              if (s != FinanceSection.overview)
+                _SectionLink(
+                  label: financeSectionLabel(context, s),
+                  onTap: () => s.route.go(context),
+                ),
+          ],
+        );
+      },
     );
   }
 }

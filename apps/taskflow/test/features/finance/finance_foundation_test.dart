@@ -25,6 +25,13 @@ import 'finance_harness.dart';
 
 bool _hasDigit(String s) => RegExp(r'\d').hasMatch(s);
 
+/// A figure on screen: any text with a digit that is not the name of the month
+/// ("Nov 2026"), which is a label, not an amount.
+Iterable<String> _figures(WidgetTester tester) => allTexts(tester).where(
+      (t) =>
+          _hasDigit(t) && !RegExp(r'^[A-Za-z]+ \d{4}( summary)?$').hasMatch(t),
+    );
+
 void main() {
   group('no false zero', () {
     testWidgets('a ledger that fails to build shows unavailable, no figure',
@@ -45,7 +52,7 @@ void main() {
       expect(
           find.byKey(const ValueKey('net-worth-unavailable')), findsOneWidget);
       // No figure of any kind: nothing that reads as a balance, least of all 0.
-      expect(allTexts(tester).where(_hasDigit), isEmpty);
+      expect(_figures(tester), isEmpty);
       await unmount(tester);
     });
 
@@ -65,7 +72,7 @@ void main() {
       );
       await h.settle();
       expect(find.byType(BalanceView), findsWidgets);
-      expect(allTexts(tester).where(_hasDigit), isEmpty);
+      expect(_figures(tester), isEmpty);
       expect(find.text('Balance unavailable'), findsNothing);
       await unmount(tester);
     });
@@ -77,7 +84,7 @@ void main() {
         BalanceView(balance: AsyncError<Money>('x', StackTrace.current)),
       );
       expect(find.text('Balance unavailable'), findsOneWidget);
-      expect(allTexts(tester).where(_hasDigit), isEmpty);
+      expect(_figures(tester), isEmpty);
       await unmount(tester);
     });
 
@@ -170,6 +177,13 @@ void main() {
         size: const Size(360, 800),
         seed: (s) async => s.account('Cash'),
       );
+      // The sections are the last thing on the dashboard: scroll to them.
+      for (var i = 0;
+          i < 20 && find.text('Transfers').evaluate().isEmpty;
+          i++) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -400));
+        await tester.pump();
+      }
       expect(find.text('Transactions'), findsOneWidget);
       expect(find.text('Transfers'), findsOneWidget);
       // No tab strip on Android.

@@ -22389,6 +22389,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a photo (JPEG, PNG, WebP, HEIC) or a PDF.'**
   String get frcptWrongType;
+
+  /// No description provided for @fdashAddTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get fdashAddTransaction;
+
+  /// No description provided for @fdashAllAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts'**
+  String get fdashAllAccounts;
+
+  /// No description provided for @fdashBarsSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Income {income}, spending {expense}'**
+  String fdashBarsSpoken(String income, String expense);
+
+  /// No description provided for @fdashBudgetsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget needs attention.'**
+  String get fdashBudgetsClear;
+
+  /// No description provided for @fdashBudgetsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{and 1 more} other{and {count} more}}'**
+  String fdashBudgetsMore(int count);
+
+  /// No description provided for @fdashBudgetsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets for this month. Set limits to see how you are doing.'**
+  String get fdashBudgetsNone;
+
+  /// No description provided for @fdashBudgetsOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'{state}: spent {spent} of {budgeted}'**
+  String fdashBudgetsOverall(String state, String spent, String budgeted);
+
+  /// No description provided for @fdashBudgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get fdashBudgetsTitle;
+
+  /// No description provided for @fdashBudgetsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget status is unavailable.'**
+  String get fdashBudgetsUnavailable;
+
+  /// No description provided for @fdashChangeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending is {percent} percent less than last month.'**
+  String fdashChangeLess(int percent);
+
+  /// No description provided for @fdashChangeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending is {percent} percent more than last month.'**
+  String fdashChangeMore(int percent);
+
+  /// No description provided for @fdashChangeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending last month to compare with.'**
+  String get fdashChangeNone;
+
+  /// No description provided for @fdashChangeSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending is the same as last month.'**
+  String get fdashChangeSame;
+
+  /// No description provided for @fdashCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get fdashCurrencyLabel;
+
+  /// No description provided for @fdashDebtsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No open debts in this currency.'**
+  String get fdashDebtsNone;
+
+  /// No description provided for @fdashDebtsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 open debt} other{{count} open debts}}'**
+  String fdashDebtsOpen(int count);
+
+  /// No description provided for @fdashDebtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get fdashDebtsTitle;
+
+  /// No description provided for @fdashDebtsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts are unavailable.'**
+  String get fdashDebtsUnavailable;
+
+  /// No description provided for @fdashDismissAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss the alert for {name}'**
+  String fdashDismissAlert(String name);
+
+  /// No description provided for @fdashDonutSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category: {list}.'**
+  String fdashDonutSpoken(String list);
+
+  /// No description provided for @fdashExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get fdashExpense;
+
+  /// No description provided for @fdashGoalAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String fdashGoalAmounts(String saved, String target);
+
+  /// No description provided for @fdashGoalBarSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent} percent saved'**
+  String fdashGoalBarSpoken(String name, int percent);
+
+  /// No description provided for @fdashGoalLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {percent} percent'**
+  String fdashGoalLine(String name, int percent);
+
+  /// No description provided for @fdashGoalsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No open savings goals.'**
+  String get fdashGoalsNone;
+
+  /// No description provided for @fdashGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get fdashGoalsTitle;
+
+  /// No description provided for @fdashGoalsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals are unavailable.'**
+  String get fdashGoalsUnavailable;
+
+  /// No description provided for @fdashIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get fdashIncome;
+
+  /// No description provided for @fdashMonthEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No records in {month}.'**
+  String fdashMonthEmpty(String month);
+
+  /// No description provided for @fdashMonthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} summary'**
+  String fdashMonthTitle(String month);
+
+  /// No description provided for @fdashMonthUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The totals for this month are unavailable.'**
+  String get fdashMonthUnavailable;
+
+  /// No description provided for @fdashMoreGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{and 1 more goal} other{and {count} more goals}}'**
+  String fdashMoreGoals(int count);
+
+  /// No description provided for @fdashNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get fdashNet;
+
+  /// No description provided for @fdashOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get fdashOther;
+
+  /// No description provided for @fdashOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get fdashOwedToYou;
+
+  /// No description provided for @fdashPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String fdashPercent(int percent);
+
+  /// No description provided for @fdashRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate: {percent} percent of income.'**
+  String fdashRate(int percent);
+
+  /// No description provided for @fdashRateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No income this month, so there is no savings rate.'**
+  String get fdashRateNone;
+
+  /// No description provided for @fdashRecentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet.'**
+  String get fdashRecentNone;
+
+  /// No description provided for @fdashRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions'**
+  String get fdashRecentTitle;
+
+  /// No description provided for @fdashRecentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions are unavailable.'**
+  String get fdashRecentUnavailable;
+
+  /// No description provided for @fdashSliceSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {percent} percent'**
+  String fdashSliceSpoken(String name, int percent);
+
+  /// No description provided for @fdashSpendingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending this month.'**
+  String get fdashSpendingNone;
+
+  /// No description provided for @fdashSpendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get fdashSpendingTitle;
+
+  /// No description provided for @fdashSpendingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category is unavailable.'**
+  String get fdashSpendingUnavailable;
+
+  /// No description provided for @fdashUncategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get fdashUncategorised;
+
+  /// No description provided for @fdashUnknownCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown category'**
+  String get fdashUnknownCategory;
+
+  /// No description provided for @fdashViewBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'View budgets'**
+  String get fdashViewBudgets;
+
+  /// No description provided for @fdashViewDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'View debts'**
+  String get fdashViewDebts;
+
+  /// No description provided for @fdashViewGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'View goals'**
+  String get fdashViewGoals;
+
+  /// No description provided for @fdashViewTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'All transactions'**
+  String get fdashViewTransactions;
+
+  /// No description provided for @fdashYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get fdashYouOwe;
 }
 
 class _AppLocalizationsDelegate
