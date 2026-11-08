@@ -6,6 +6,10 @@
 library tf_domain;
 
 export 'src/analytics/activity_analytics.dart';
+export 'src/automation/automation_engine.dart';
+export 'src/automation/automation_log.dart';
+export 'src/automation/automation_model.dart';
+export 'src/automation/rule_analysis.dart';
 export 'src/analytics/analytics_core.dart';
 export 'src/analytics/task_analytics.dart';
 export 'src/enums/project_status.dart';
