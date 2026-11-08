@@ -8,7 +8,6 @@
 /// debt.
 library;
 
-import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:test/test.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -65,9 +64,8 @@ void main() {
       (await db.customSelect(sql).getSingle()).data.values.first;
 
   Future<List<Map<String, Object?>>> moneyColumns(String table) async => [
-        for (final r in await db
-            .customSelect('SELECT * FROM $table ORDER BY id')
-            .get())
+        for (final r
+            in await db.customSelect('SELECT * FROM $table ORDER BY id').get())
           {
             'id': r.data['id'],
             for (final c in ledgerImmutableColumns[table]!) c: r.data[c],
@@ -155,7 +153,11 @@ void main() {
               thresholdPercent: 0),
           throwsArgumentError);
       await expectLater(
-          budgets.setLimit(categoryId: food.id, month: m3, limit: rs(5), thresholdPercent: 101),
+          budgets.setLimit(
+              categoryId: food.id,
+              month: m3,
+              limit: rs(5),
+              thresholdPercent: 101),
           throwsArgumentError);
       await expectLater(
           budgets.setLimit(categoryId: 'ghost', month: m3, limit: rs(5)),
@@ -175,8 +177,10 @@ void main() {
           reason: 'an existing row is not overwritten');
       expect(await budgets.copyForward(m3, m4), 0);
       await budgets.remove(food.id, m4);
-      expect(await budgets.copyForward(m3, m4), 1, reason: 'a removed row is revived');
-      expect(await one('SELECT COUNT(*) FROM budgets WHERE period_month = '
+      expect(await budgets.copyForward(m3, m4), 1,
+          reason: 'a removed row is revived');
+      expect(
+          await one('SELECT COUNT(*) FROM budgets WHERE period_month = '
               "'2026-04'"),
           2);
       await expectLater(budgets.copyForward(m3, m3), throwsArgumentError);
@@ -215,8 +219,10 @@ void main() {
       expect(s.ledger.spendByCategory(d1, LocalDate(2026, 3, 31), pkr)[food.id],
           rs(850));
       expect(
-          await db.customSelect('PRAGMA table_info(budgets)').get().then(
-              (r) => r.map((c) => c.read<String>('name')).toList()),
+          await db
+              .customSelect('PRAGMA table_info(budgets)')
+              .get()
+              .then((r) => r.map((c) => c.read<String>('name')).toList()),
           isNot(contains('spent_minor')));
     });
 
@@ -234,7 +240,8 @@ void main() {
   // ───────────────────────────────────────────────────────── savings goals
 
   group('savings goals', () {
-    test('create, update, achieved flag, archive; the currency locks with '
+    test(
+        'create, update, achieved flag, archive; the currency locks with '
         'contributions', () async {
       final g = await savings.createGoal(
           name: ' Car ',
@@ -250,7 +257,7 @@ void main() {
       expect(u.name, 'New car');
       expect(u.targetMinor, 2000000);
       expect(u.archived, isTrue);
-      expect((await savings.goals(includeArchived: false)), isEmpty);
+      expect(await savings.goals(includeArchived: false), isEmpty);
       expect((await savings.markAchieved(g.id)).achievedAt, isNotNull);
       expect((await savings.markAchieved(g.id, achieved: false)).achievedAt,
           isNull);
@@ -288,11 +295,13 @@ void main() {
       expect((await savings.progress(g.id, d1)).saved, rs(0));
     });
 
-    test('a withdrawal puts the money back; an accountless contribution '
+    test(
+        'a withdrawal puts the money back; an accountless contribution '
         'moves no account', () async {
       final a = await cash(1000);
       final g = await savings.createGoal(name: 'Trip', target: rs(5000));
-      await savings.contribute(g.id, amount: rs(600), date: d1, accountId: a.id);
+      await savings.contribute(g.id,
+          amount: rs(600), date: d1, accountId: a.id);
       await savings.withdraw(g.id,
           amount: rs(200), date: d2, accountId: a.id, note: 'bought a bag');
       await savings.contribute(g.id, amount: rs(100), date: d3);
@@ -317,13 +326,13 @@ void main() {
         () async {
       final a = await cash();
       final usd = await accounts.create(
-          name: 'USD', kind: 'bank', openingBalance: const Money(0, Currency.usd));
+          name: 'USD',
+          kind: 'bank',
+          openingBalance: const Money(0, Currency.usd));
       final g = await savings.createGoal(name: 'Trip', target: rs(5000));
-      await expectLater(
-          savings.contribute('ghost', amount: rs(5), date: d1),
+      await expectLater(savings.contribute('ghost', amount: rs(5), date: d1),
           violates(LedgerRule.unknownGoal));
-      await expectLater(
-          savings.contribute(g.id, amount: rs(0), date: d1),
+      await expectLater(savings.contribute(g.id, amount: rs(0), date: d1),
           violates(LedgerRule.invalid));
       await expectLater(
           savings.contribute(g.id,
@@ -354,8 +363,8 @@ void main() {
           violates(LedgerRule.superseded));
       await expectLater(
           savings.correct(c.row.id), violates(LedgerRule.noChange));
-      await expectLater(savings.voidRecord(c0.row.id),
-          violates(LedgerRule.superseded));
+      await expectLater(
+          savings.voidRecord(c0.row.id), violates(LedgerRule.superseded));
 
       final r = await savings.reverse(c.row.id, on: d2);
       expect(r.kind, 'withdrawal');
@@ -365,36 +374,38 @@ void main() {
           violates(LedgerRule.alreadyReversed));
       await expectLater(savings.reverse(r.id, on: d3),
           violates(LedgerRule.reversalOfReversal));
-      await expectLater(savings.voidRecord(c.row.id),
-          violates(LedgerRule.hasLiveReversal));
+      await expectLater(
+          savings.voidRecord(c.row.id), violates(LedgerRule.hasLiveReversal));
       await expectLater(savings.correct(c.row.id, amount: rs(1)),
           violates(LedgerRule.hasLiveReversal));
 
       await savings.voidRecord(r.id, reason: 'it did go through');
       expect(await balance(a.id), rs(650));
       await savings.voidRecord(c.row.id);
-      await expectLater(savings.unvoid(r.id),
-          violates(LedgerRule.reversalOrphan));
+      await expectLater(
+          savings.unvoid(r.id), violates(LedgerRule.reversalOrphan));
       await expectLater(savings.correct(c.row.id, amount: rs(1)),
           violates(LedgerRule.voided));
-      await expectLater(savings.reverse(c.row.id, on: d3),
-          violates(LedgerRule.voided));
+      await expectLater(
+          savings.reverse(c.row.id, on: d3), violates(LedgerRule.voided));
       final back = await savings.unvoid(c.row.id);
       expect(back.voidedAt, isNull);
       expect(await balance(a.id), rs(650));
-      expect((await savings.audit(g.id)).length, 3);
+      expect((await savings.audit(g.id)).map((x) => x.id),
+          unorderedEquals([c0.row.id, r.id]));
       expect((await savings.contributions(g.id)).map((x) => x.id), [c.row.id]);
     });
 
-    test('a note edit is an annotation: no new row, current rows only', () async {
+    test('a note edit is an annotation: no new row, current rows only',
+        () async {
       final g = await savings.createGoal(name: 'Trip', target: rs(5000));
       final c0 = await savings.contribute(g.id, amount: rs(5), date: d1);
       final u = await savings.updateNote(c0.row.id, 'salary bonus');
       expect(u.note, 'salary bonus');
       expect(await one('SELECT COUNT(*) FROM savings_contributions'), 1);
       await savings.correct(c0.row.id, amount: rs(6));
-      await expectLater(savings.updateNote(c0.row.id, 'x'),
-          violates(LedgerRule.notCurrent));
+      await expectLater(
+          savings.updateNote(c0.row.id, 'x'), violates(LedgerRule.notCurrent));
     });
 
     test('delete: a goal with contributions is refused, an empty one can go',
@@ -405,8 +416,8 @@ void main() {
       await expectLater(
           savings.deleteGoal(g.id), throwsA(isA<DeleteRestrictedException>()));
       await savings.voidRecord(c.row.id);
-      await expectLater(savings.deleteGoal(g.id),
-          throwsA(isA<DeleteRestrictedException>()),
+      await expectLater(
+          savings.deleteGoal(g.id), throwsA(isA<DeleteRestrictedException>()),
           reason: 'a voided row still names the goal');
       final counts = await savings.deleteGoal(empty.id);
       expect(await savings.findGoal(empty.id), isNull);
@@ -507,8 +518,7 @@ void main() {
     });
 
     test('a repayment needs its debt', () async {
-      await expectLater(
-          debts.addRepayment('ghost', amount: rs(5), date: d1),
+      await expectLater(debts.addRepayment('ghost', amount: rs(5), date: d1),
           violates(LedgerRule.unknownDebt));
       final d = await debts.create(
           direction: DebtDirection.lent, original: rs(100), date: d1);
@@ -552,7 +562,8 @@ void main() {
       expect(totals.iOwe, rs(1100));
     });
 
-    test('overpayment is a typed refusal unless explicitly allowed, and '
+    test(
+        'overpayment is a typed refusal unless explicitly allowed, and '
         'remaining is never negative', () async {
       final d = await debts.create(
           direction: DebtDirection.lent, original: rs(1000), date: d1);
@@ -600,7 +611,8 @@ void main() {
           {p2.row.id, r.id});
     });
 
-    test('the ledger rules: one live reversal, none of a reversal, none for a '
+    test(
+        'the ledger rules: one live reversal, none of a reversal, none for a '
         'voided or corrected one', () async {
       final d = await debts.create(
           direction: DebtDirection.borrowed, original: rs(1000), date: d1);
@@ -608,27 +620,28 @@ void main() {
       final r = await debts.reverse(p.row.id, on: d2);
       await expectLater(debts.reverse(p.row.id, on: d3),
           violates(LedgerRule.alreadyReversed));
-      await expectLater(debts.reverse(r.id, on: d3),
-          violates(LedgerRule.reversalOfReversal));
-      await expectLater(debts.voidRecord(p.row.id),
-          violates(LedgerRule.hasLiveReversal));
+      await expectLater(
+          debts.reverse(r.id, on: d3), violates(LedgerRule.reversalOfReversal));
+      await expectLater(
+          debts.voidRecord(p.row.id), violates(LedgerRule.hasLiveReversal));
       await expectLater(debts.correct(p.row.id, amount: rs(1)),
           violates(LedgerRule.hasLiveReversal));
       await debts.voidRecord(r.id);
       final again = await debts.reverse(p.row.id, on: d3);
       expect(again.reversesId, p.row.id);
-      await expectLater(debts.unvoid(r.id), violates(LedgerRule.alreadyReversed));
+      await expectLater(
+          debts.unvoid(r.id), violates(LedgerRule.alreadyReversed));
 
       final v = await debts.addRepayment(d.id, amount: rs(10), date: d1);
       await debts.voidRecord(v.row.id);
-      await expectLater(debts.correct(v.row.id, amount: rs(5)),
-          violates(LedgerRule.voided));
+      await expectLater(
+          debts.correct(v.row.id, amount: rs(5)), violates(LedgerRule.voided));
       await expectLater(
           debts.reverse(v.row.id, on: d2), violates(LedgerRule.voided));
       final c0 = await debts.addRepayment(d.id, amount: rs(10), date: d1);
       final c = await debts.correct(c0.row.id, amount: rs(20));
-      await expectLater(debts.reverse(c0.row.id, on: d2),
-          violates(LedgerRule.superseded));
+      await expectLater(
+          debts.reverse(c0.row.id, on: d2), violates(LedgerRule.superseded));
       await expectLater(debts.correct(c0.row.id, amount: rs(2)),
           violates(LedgerRule.superseded));
       expect(c.row.supersedesId, c0.row.id);
@@ -648,7 +661,8 @@ void main() {
       final ok = await debts.correct(p2.row.id, amount: rs(400));
       expect(ok.row.amountMinor, 400);
       await debts.voidRecord(p1.row.id);
-      await debts.addRepayment(d.id, amount: rs(900), date: d2);
+      await debts.addRepayment(d.id,
+          amount: rs(900), date: d2, allowOverpayment: true);
       await expectLater(
           debts.unvoid(p1.row.id), throwsA(isA<OverpaymentException>()));
       final back = await debts.unvoid(p1.row.id, allowOverpayment: true);
@@ -656,7 +670,8 @@ void main() {
       expect((await debts.position(d.id)).overpayment, rs(900));
     });
 
-    test('the original cannot drop below what was paid; a debt with '
+    test(
+        'the original cannot drop below what was paid; a debt with '
         'repayments cannot be deleted', () async {
       final d = await debts.create(
           direction: DebtDirection.lent, original: rs(1000), date: d1);
@@ -667,8 +682,8 @@ void main() {
       await expectLater(
           debts.delete(d.id), throwsA(isA<DeleteRestrictedException>()));
       await debts.voidRecord(p.row.id);
-      await expectLater(debts.delete(d.id),
-          throwsA(isA<DeleteRestrictedException>()),
+      await expectLater(
+          debts.delete(d.id), throwsA(isA<DeleteRestrictedException>()),
           reason: 'a voided repayment still names the debt');
     });
 
