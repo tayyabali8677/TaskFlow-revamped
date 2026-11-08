@@ -1,0 +1,2367 @@
+{
+ "generatedFrom": "src/lib/gamification.ts and src/lib/db/rpg.ts",
+ "xp": [
+  {
+   "xp": 0,
+   "level": 1,
+   "current": 0,
+   "needed": 50
+  },
+  {
+   "xp": 7,
+   "level": 1,
+   "current": 7,
+   "needed": 50
+  },
+  {
+   "xp": 14,
+   "level": 1,
+   "current": 14,
+   "needed": 50
+  },
+  {
+   "xp": 21,
+   "level": 1,
+   "current": 21,
+   "needed": 50
+  },
+  {
+   "xp": 28,
+   "level": 1,
+   "current": 28,
+   "needed": 50
+  },
+  {
+   "xp": 35,
+   "level": 1,
+   "current": 35,
+   "needed": 50
+  },
+  {
+   "xp": 42,
+   "level": 1,
+   "current": 42,
+   "needed": 50
+  },
+  {
+   "xp": 49,
+   "level": 1,
+   "current": 49,
+   "needed": 50
+  },
+  {
+   "xp": 50,
+   "level": 2,
+   "current": 0,
+   "needed": 100
+  },
+  {
+   "xp": 51,
+   "level": 2,
+   "current": 1,
+   "needed": 100
+  },
+  {
+   "xp": 56,
+   "level": 2,
+   "current": 6,
+   "needed": 100
+  },
+  {
+   "xp": 63,
+   "level": 2,
+   "current": 13,
+   "needed": 100
+  },
+  {
+   "xp": 70,
+   "level": 2,
+   "current": 20,
+   "needed": 100
+  },
+  {
+   "xp": 77,
+   "level": 2,
+   "current": 27,
+   "needed": 100
+  },
+  {
+   "xp": 84,
+   "level": 2,
+   "current": 34,
+   "needed": 100
+  },
+  {
+   "xp": 91,
+   "level": 2,
+   "current": 41,
+   "needed": 100
+  },
+  {
+   "xp": 98,
+   "level": 2,
+   "current": 48,
+   "needed": 100
+  },
+  {
+   "xp": 105,
+   "level": 2,
+   "current": 55,
+   "needed": 100
+  },
+  {
+   "xp": 112,
+   "level": 2,
+   "current": 62,
+   "needed": 100
+  },
+  {
+   "xp": 119,
+   "level": 2,
+   "current": 69,
+   "needed": 100
+  },
+  {
+   "xp": 126,
+   "level": 2,
+   "current": 76,
+   "needed": 100
+  },
+  {
+   "xp": 133,
+   "level": 2,
+   "current": 83,
+   "needed": 100
+  },
+  {
+   "xp": 140,
+   "level": 2,
+   "current": 90,
+   "needed": 100
+  },
+  {
+   "xp": 147,
+   "level": 2,
+   "current": 97,
+   "needed": 100
+  },
+  {
+   "xp": 149,
+   "level": 2,
+   "current": 99,
+   "needed": 100
+  },
+  {
+   "xp": 150,
+   "level": 3,
+   "current": 0,
+   "needed": 150
+  },
+  {
+   "xp": 151,
+   "level": 3,
+   "current": 1,
+   "needed": 150
+  },
+  {
+   "xp": 154,
+   "level": 3,
+   "current": 4,
+   "needed": 150
+  },
+  {
+   "xp": 161,
+   "level": 3,
+   "current": 11,
+   "needed": 150
+  },
+  {
+   "xp": 168,
+   "level": 3,
+   "current": 18,
+   "needed": 150
+  },
+  {
+   "xp": 175,
+   "level": 3,
+   "current": 25,
+   "needed": 150
+  },
+  {
+   "xp": 182,
+   "level": 3,
+   "current": 32,
+   "needed": 150
+  },
+  {
+   "xp": 189,
+   "level": 3,
+   "current": 39,
+   "needed": 150
+  },
+  {
+   "xp": 196,
+   "level": 3,
+   "current": 46,
+   "needed": 150
+  },
+  {
+   "xp": 203,
+   "level": 3,
+   "current": 53,
+   "needed": 150
+  },
+  {
+   "xp": 210,
+   "level": 3,
+   "current": 60,
+   "needed": 150
+  },
+  {
+   "xp": 217,
+   "level": 3,
+   "current": 67,
+   "needed": 150
+  },
+  {
+   "xp": 224,
+   "level": 3,
+   "current": 74,
+   "needed": 150
+  },
+  {
+   "xp": 231,
+   "level": 3,
+   "current": 81,
+   "needed": 150
+  },
+  {
+   "xp": 238,
+   "level": 3,
+   "current": 88,
+   "needed": 150
+  },
+  {
+   "xp": 245,
+   "level": 3,
+   "current": 95,
+   "needed": 150
+  },
+  {
+   "xp": 252,
+   "level": 3,
+   "current": 102,
+   "needed": 150
+  },
+  {
+   "xp": 259,
+   "level": 3,
+   "current": 109,
+   "needed": 150
+  },
+  {
+   "xp": 266,
+   "level": 3,
+   "current": 116,
+   "needed": 150
+  },
+  {
+   "xp": 273,
+   "level": 3,
+   "current": 123,
+   "needed": 150
+  },
+  {
+   "xp": 280,
+   "level": 3,
+   "current": 130,
+   "needed": 150
+  },
+  {
+   "xp": 287,
+   "level": 3,
+   "current": 137,
+   "needed": 150
+  },
+  {
+   "xp": 294,
+   "level": 3,
+   "current": 144,
+   "needed": 150
+  },
+  {
+   "xp": 299,
+   "level": 3,
+   "current": 149,
+   "needed": 150
+  },
+  {
+   "xp": 300,
+   "level": 4,
+   "current": 0,
+   "needed": 200
+  },
+  {
+   "xp": 301,
+   "level": 4,
+   "current": 1,
+   "needed": 200
+  },
+  {
+   "xp": 308,
+   "level": 4,
+   "current": 8,
+   "needed": 200
+  },
+  {
+   "xp": 315,
+   "level": 4,
+   "current": 15,
+   "needed": 200
+  },
+  {
+   "xp": 322,
+   "level": 4,
+   "current": 22,
+   "needed": 200
+  },
+  {
+   "xp": 329,
+   "level": 4,
+   "current": 29,
+   "needed": 200
+  },
+  {
+   "xp": 336,
+   "level": 4,
+   "current": 36,
+   "needed": 200
+  },
+  {
+   "xp": 343,
+   "level": 4,
+   "current": 43,
+   "needed": 200
+  },
+  {
+   "xp": 350,
+   "level": 4,
+   "current": 50,
+   "needed": 200
+  },
+  {
+   "xp": 357,
+   "level": 4,
+   "current": 57,
+   "needed": 200
+  },
+  {
+   "xp": 364,
+   "level": 4,
+   "current": 64,
+   "needed": 200
+  },
+  {
+   "xp": 371,
+   "level": 4,
+   "current": 71,
+   "needed": 200
+  },
+  {
+   "xp": 378,
+   "level": 4,
+   "current": 78,
+   "needed": 200
+  },
+  {
+   "xp": 385,
+   "level": 4,
+   "current": 85,
+   "needed": 200
+  },
+  {
+   "xp": 392,
+   "level": 4,
+   "current": 92,
+   "needed": 200
+  },
+  {
+   "xp": 399,
+   "level": 4,
+   "current": 99,
+   "needed": 200
+  },
+  {
+   "xp": 406,
+   "level": 4,
+   "current": 106,
+   "needed": 200
+  },
+  {
+   "xp": 413,
+   "level": 4,
+   "current": 113,
+   "needed": 200
+  },
+  {
+   "xp": 420,
+   "level": 4,
+   "current": 120,
+   "needed": 200
+  },
+  {
+   "xp": 427,
+   "level": 4,
+   "current": 127,
+   "needed": 200
+  },
+  {
+   "xp": 434,
+   "level": 4,
+   "current": 134,
+   "needed": 200
+  },
+  {
+   "xp": 441,
+   "level": 4,
+   "current": 141,
+   "needed": 200
+  },
+  {
+   "xp": 448,
+   "level": 4,
+   "current": 148,
+   "needed": 200
+  },
+  {
+   "xp": 455,
+   "level": 4,
+   "current": 155,
+   "needed": 200
+  },
+  {
+   "xp": 462,
+   "level": 4,
+   "current": 162,
+   "needed": 200
+  },
+  {
+   "xp": 469,
+   "level": 4,
+   "current": 169,
+   "needed": 200
+  },
+  {
+   "xp": 476,
+   "level": 4,
+   "current": 176,
+   "needed": 200
+  },
+  {
+   "xp": 483,
+   "level": 4,
+   "current": 183,
+   "needed": 200
+  },
+  {
+   "xp": 490,
+   "level": 4,
+   "current": 190,
+   "needed": 200
+  },
+  {
+   "xp": 497,
+   "level": 4,
+   "current": 197,
+   "needed": 200
+  },
+  {
+   "xp": 499,
+   "level": 4,
+   "current": 199,
+   "needed": 200
+  },
+  {
+   "xp": 500,
+   "level": 5,
+   "current": 0,
+   "needed": 250
+  },
+  {
+   "xp": 504,
+   "level": 5,
+   "current": 4,
+   "needed": 250
+  },
+  {
+   "xp": 511,
+   "level": 5,
+   "current": 11,
+   "needed": 250
+  },
+  {
+   "xp": 518,
+   "level": 5,
+   "current": 18,
+   "needed": 250
+  },
+  {
+   "xp": 525,
+   "level": 5,
+   "current": 25,
+   "needed": 250
+  },
+  {
+   "xp": 532,
+   "level": 5,
+   "current": 32,
+   "needed": 250
+  },
+  {
+   "xp": 539,
+   "level": 5,
+   "current": 39,
+   "needed": 250
+  },
+  {
+   "xp": 546,
+   "level": 5,
+   "current": 46,
+   "needed": 250
+  },
+  {
+   "xp": 553,
+   "level": 5,
+   "current": 53,
+   "needed": 250
+  },
+  {
+   "xp": 560,
+   "level": 5,
+   "current": 60,
+   "needed": 250
+  },
+  {
+   "xp": 567,
+   "level": 5,
+   "current": 67,
+   "needed": 250
+  },
+  {
+   "xp": 574,
+   "level": 5,
+   "current": 74,
+   "needed": 250
+  },
+  {
+   "xp": 581,
+   "level": 5,
+   "current": 81,
+   "needed": 250
+  },
+  {
+   "xp": 588,
+   "level": 5,
+   "current": 88,
+   "needed": 250
+  },
+  {
+   "xp": 595,
+   "level": 5,
+   "current": 95,
+   "needed": 250
+  },
+  {
+   "xp": 602,
+   "level": 5,
+   "current": 102,
+   "needed": 250
+  },
+  {
+   "xp": 609,
+   "level": 5,
+   "current": 109,
+   "needed": 250
+  },
+  {
+   "xp": 616,
+   "level": 5,
+   "current": 116,
+   "needed": 250
+  },
+  {
+   "xp": 623,
+   "level": 5,
+   "current": 123,
+   "needed": 250
+  },
+  {
+   "xp": 630,
+   "level": 5,
+   "current": 130,
+   "needed": 250
+  },
+  {
+   "xp": 637,
+   "level": 5,
+   "current": 137,
+   "needed": 250
+  },
+  {
+   "xp": 644,
+   "level": 5,
+   "current": 144,
+   "needed": 250
+  },
+  {
+   "xp": 651,
+   "level": 5,
+   "current": 151,
+   "needed": 250
+  },
+  {
+   "xp": 658,
+   "level": 5,
+   "current": 158,
+   "needed": 250
+  },
+  {
+   "xp": 665,
+   "level": 5,
+   "current": 165,
+   "needed": 250
+  },
+  {
+   "xp": 672,
+   "level": 5,
+   "current": 172,
+   "needed": 250
+  },
+  {
+   "xp": 679,
+   "level": 5,
+   "current": 179,
+   "needed": 250
+  },
+  {
+   "xp": 686,
+   "level": 5,
+   "current": 186,
+   "needed": 250
+  },
+  {
+   "xp": 693,
+   "level": 5,
+   "current": 193,
+   "needed": 250
+  },
+  {
+   "xp": 700,
+   "level": 5,
+   "current": 200,
+   "needed": 250
+  },
+  {
+   "xp": 707,
+   "level": 5,
+   "current": 207,
+   "needed": 250
+  },
+  {
+   "xp": 714,
+   "level": 5,
+   "current": 214,
+   "needed": 250
+  },
+  {
+   "xp": 721,
+   "level": 5,
+   "current": 221,
+   "needed": 250
+  },
+  {
+   "xp": 728,
+   "level": 5,
+   "current": 228,
+   "needed": 250
+  },
+  {
+   "xp": 735,
+   "level": 5,
+   "current": 235,
+   "needed": 250
+  },
+  {
+   "xp": 742,
+   "level": 5,
+   "current": 242,
+   "needed": 250
+  },
+  {
+   "xp": 749,
+   "level": 5,
+   "current": 249,
+   "needed": 250
+  },
+  {
+   "xp": 750,
+   "level": 6,
+   "current": 0,
+   "needed": 300
+  },
+  {
+   "xp": 756,
+   "level": 6,
+   "current": 6,
+   "needed": 300
+  },
+  {
+   "xp": 763,
+   "level": 6,
+   "current": 13,
+   "needed": 300
+  },
+  {
+   "xp": 770,
+   "level": 6,
+   "current": 20,
+   "needed": 300
+  },
+  {
+   "xp": 777,
+   "level": 6,
+   "current": 27,
+   "needed": 300
+  },
+  {
+   "xp": 784,
+   "level": 6,
+   "current": 34,
+   "needed": 300
+  },
+  {
+   "xp": 791,
+   "level": 6,
+   "current": 41,
+   "needed": 300
+  },
+  {
+   "xp": 798,
+   "level": 6,
+   "current": 48,
+   "needed": 300
+  },
+  {
+   "xp": 805,
+   "level": 6,
+   "current": 55,
+   "needed": 300
+  },
+  {
+   "xp": 812,
+   "level": 6,
+   "current": 62,
+   "needed": 300
+  },
+  {
+   "xp": 819,
+   "level": 6,
+   "current": 69,
+   "needed": 300
+  },
+  {
+   "xp": 826,
+   "level": 6,
+   "current": 76,
+   "needed": 300
+  },
+  {
+   "xp": 833,
+   "level": 6,
+   "current": 83,
+   "needed": 300
+  },
+  {
+   "xp": 840,
+   "level": 6,
+   "current": 90,
+   "needed": 300
+  },
+  {
+   "xp": 847,
+   "level": 6,
+   "current": 97,
+   "needed": 300
+  },
+  {
+   "xp": 854,
+   "level": 6,
+   "current": 104,
+   "needed": 300
+  },
+  {
+   "xp": 861,
+   "level": 6,
+   "current": 111,
+   "needed": 300
+  },
+  {
+   "xp": 868,
+   "level": 6,
+   "current": 118,
+   "needed": 300
+  },
+  {
+   "xp": 875,
+   "level": 6,
+   "current": 125,
+   "needed": 300
+  },
+  {
+   "xp": 882,
+   "level": 6,
+   "current": 132,
+   "needed": 300
+  },
+  {
+   "xp": 889,
+   "level": 6,
+   "current": 139,
+   "needed": 300
+  },
+  {
+   "xp": 896,
+   "level": 6,
+   "current": 146,
+   "needed": 300
+  },
+  {
+   "xp": 903,
+   "level": 6,
+   "current": 153,
+   "needed": 300
+  },
+  {
+   "xp": 910,
+   "level": 6,
+   "current": 160,
+   "needed": 300
+  },
+  {
+   "xp": 917,
+   "level": 6,
+   "current": 167,
+   "needed": 300
+  },
+  {
+   "xp": 924,
+   "level": 6,
+   "current": 174,
+   "needed": 300
+  },
+  {
+   "xp": 931,
+   "level": 6,
+   "current": 181,
+   "needed": 300
+  },
+  {
+   "xp": 938,
+   "level": 6,
+   "current": 188,
+   "needed": 300
+  },
+  {
+   "xp": 945,
+   "level": 6,
+   "current": 195,
+   "needed": 300
+  },
+  {
+   "xp": 952,
+   "level": 6,
+   "current": 202,
+   "needed": 300
+  },
+  {
+   "xp": 959,
+   "level": 6,
+   "current": 209,
+   "needed": 300
+  },
+  {
+   "xp": 966,
+   "level": 6,
+   "current": 216,
+   "needed": 300
+  },
+  {
+   "xp": 973,
+   "level": 6,
+   "current": 223,
+   "needed": 300
+  },
+  {
+   "xp": 980,
+   "level": 6,
+   "current": 230,
+   "needed": 300
+  },
+  {
+   "xp": 987,
+   "level": 6,
+   "current": 237,
+   "needed": 300
+  },
+  {
+   "xp": 994,
+   "level": 6,
+   "current": 244,
+   "needed": 300
+  },
+  {
+   "xp": 1000,
+   "level": 6,
+   "current": 250,
+   "needed": 300
+  },
+  {
+   "xp": 1001,
+   "level": 6,
+   "current": 251,
+   "needed": 300
+  },
+  {
+   "xp": 1008,
+   "level": 6,
+   "current": 258,
+   "needed": 300
+  },
+  {
+   "xp": 1015,
+   "level": 6,
+   "current": 265,
+   "needed": 300
+  },
+  {
+   "xp": 1022,
+   "level": 6,
+   "current": 272,
+   "needed": 300
+  },
+  {
+   "xp": 1029,
+   "level": 6,
+   "current": 279,
+   "needed": 300
+  },
+  {
+   "xp": 1036,
+   "level": 6,
+   "current": 286,
+   "needed": 300
+  },
+  {
+   "xp": 1043,
+   "level": 6,
+   "current": 293,
+   "needed": 300
+  },
+  {
+   "xp": 1050,
+   "level": 7,
+   "current": 0,
+   "needed": 350
+  },
+  {
+   "xp": 1057,
+   "level": 7,
+   "current": 7,
+   "needed": 350
+  },
+  {
+   "xp": 1064,
+   "level": 7,
+   "current": 14,
+   "needed": 350
+  },
+  {
+   "xp": 1071,
+   "level": 7,
+   "current": 21,
+   "needed": 350
+  },
+  {
+   "xp": 1078,
+   "level": 7,
+   "current": 28,
+   "needed": 350
+  },
+  {
+   "xp": 1085,
+   "level": 7,
+   "current": 35,
+   "needed": 350
+  },
+  {
+   "xp": 1092,
+   "level": 7,
+   "current": 42,
+   "needed": 350
+  },
+  {
+   "xp": 1099,
+   "level": 7,
+   "current": 49,
+   "needed": 350
+  },
+  {
+   "xp": 1106,
+   "level": 7,
+   "current": 56,
+   "needed": 350
+  },
+  {
+   "xp": 1113,
+   "level": 7,
+   "current": 63,
+   "needed": 350
+  },
+  {
+   "xp": 1120,
+   "level": 7,
+   "current": 70,
+   "needed": 350
+  },
+  {
+   "xp": 1127,
+   "level": 7,
+   "current": 77,
+   "needed": 350
+  },
+  {
+   "xp": 1134,
+   "level": 7,
+   "current": 84,
+   "needed": 350
+  },
+  {
+   "xp": 1141,
+   "level": 7,
+   "current": 91,
+   "needed": 350
+  },
+  {
+   "xp": 1148,
+   "level": 7,
+   "current": 98,
+   "needed": 350
+  },
+  {
+   "xp": 1155,
+   "level": 7,
+   "current": 105,
+   "needed": 350
+  },
+  {
+   "xp": 1162,
+   "level": 7,
+   "current": 112,
+   "needed": 350
+  },
+  {
+   "xp": 1169,
+   "level": 7,
+   "current": 119,
+   "needed": 350
+  },
+  {
+   "xp": 1176,
+   "level": 7,
+   "current": 126,
+   "needed": 350
+  },
+  {
+   "xp": 1183,
+   "level": 7,
+   "current": 133,
+   "needed": 350
+  },
+  {
+   "xp": 1190,
+   "level": 7,
+   "current": 140,
+   "needed": 350
+  },
+  {
+   "xp": 1197,
+   "level": 7,
+   "current": 147,
+   "needed": 350
+  },
+  {
+   "xp": 5000,
+   "level": 14,
+   "current": 450,
+   "needed": 700
+  },
+  {
+   "xp": 12475,
+   "level": 22,
+   "current": 925,
+   "needed": 1100
+  },
+  {
+   "xp": 12500,
+   "level": 22,
+   "current": 950,
+   "needed": 1100
+  },
+  {
+   "xp": 12525,
+   "level": 22,
+   "current": 975,
+   "needed": 1100
+  },
+  {
+   "xp": 100000,
+   "level": 63,
+   "current": 2350,
+   "needed": 3150
+  },
+  {
+   "xp": 250000,
+   "level": 100,
+   "current": 2500,
+   "needed": 5000
+  }
+ ],
+ "stat": [
+  {
+   "xp": 0,
+   "level": 1,
+   "current": 0,
+   "needed": 30
+  },
+  {
+   "xp": 7,
+   "level": 1,
+   "current": 7,
+   "needed": 30
+  },
+  {
+   "xp": 14,
+   "level": 1,
+   "current": 14,
+   "needed": 30
+  },
+  {
+   "xp": 21,
+   "level": 1,
+   "current": 21,
+   "needed": 30
+  },
+  {
+   "xp": 28,
+   "level": 1,
+   "current": 28,
+   "needed": 30
+  },
+  {
+   "xp": 35,
+   "level": 2,
+   "current": 5,
+   "needed": 60
+  },
+  {
+   "xp": 42,
+   "level": 2,
+   "current": 12,
+   "needed": 60
+  },
+  {
+   "xp": 49,
+   "level": 2,
+   "current": 19,
+   "needed": 60
+  },
+  {
+   "xp": 50,
+   "level": 2,
+   "current": 20,
+   "needed": 60
+  },
+  {
+   "xp": 51,
+   "level": 2,
+   "current": 21,
+   "needed": 60
+  },
+  {
+   "xp": 56,
+   "level": 2,
+   "current": 26,
+   "needed": 60
+  },
+  {
+   "xp": 63,
+   "level": 2,
+   "current": 33,
+   "needed": 60
+  },
+  {
+   "xp": 70,
+   "level": 2,
+   "current": 40,
+   "needed": 60
+  },
+  {
+   "xp": 77,
+   "level": 2,
+   "current": 47,
+   "needed": 60
+  },
+  {
+   "xp": 84,
+   "level": 2,
+   "current": 54,
+   "needed": 60
+  },
+  {
+   "xp": 91,
+   "level": 3,
+   "current": 1,
+   "needed": 90
+  },
+  {
+   "xp": 98,
+   "level": 3,
+   "current": 8,
+   "needed": 90
+  },
+  {
+   "xp": 105,
+   "level": 3,
+   "current": 15,
+   "needed": 90
+  },
+  {
+   "xp": 112,
+   "level": 3,
+   "current": 22,
+   "needed": 90
+  },
+  {
+   "xp": 119,
+   "level": 3,
+   "current": 29,
+   "needed": 90
+  },
+  {
+   "xp": 126,
+   "level": 3,
+   "current": 36,
+   "needed": 90
+  },
+  {
+   "xp": 133,
+   "level": 3,
+   "current": 43,
+   "needed": 90
+  },
+  {
+   "xp": 140,
+   "level": 3,
+   "current": 50,
+   "needed": 90
+  },
+  {
+   "xp": 147,
+   "level": 3,
+   "current": 57,
+   "needed": 90
+  },
+  {
+   "xp": 149,
+   "level": 3,
+   "current": 59,
+   "needed": 90
+  },
+  {
+   "xp": 150,
+   "level": 3,
+   "current": 60,
+   "needed": 90
+  },
+  {
+   "xp": 151,
+   "level": 3,
+   "current": 61,
+   "needed": 90
+  },
+  {
+   "xp": 154,
+   "level": 3,
+   "current": 64,
+   "needed": 90
+  },
+  {
+   "xp": 161,
+   "level": 3,
+   "current": 71,
+   "needed": 90
+  },
+  {
+   "xp": 168,
+   "level": 3,
+   "current": 78,
+   "needed": 90
+  },
+  {
+   "xp": 175,
+   "level": 3,
+   "current": 85,
+   "needed": 90
+  },
+  {
+   "xp": 182,
+   "level": 4,
+   "current": 2,
+   "needed": 120
+  },
+  {
+   "xp": 189,
+   "level": 4,
+   "current": 9,
+   "needed": 120
+  },
+  {
+   "xp": 196,
+   "level": 4,
+   "current": 16,
+   "needed": 120
+  },
+  {
+   "xp": 203,
+   "level": 4,
+   "current": 23,
+   "needed": 120
+  },
+  {
+   "xp": 210,
+   "level": 4,
+   "current": 30,
+   "needed": 120
+  },
+  {
+   "xp": 217,
+   "level": 4,
+   "current": 37,
+   "needed": 120
+  },
+  {
+   "xp": 224,
+   "level": 4,
+   "current": 44,
+   "needed": 120
+  },
+  {
+   "xp": 231,
+   "level": 4,
+   "current": 51,
+   "needed": 120
+  },
+  {
+   "xp": 238,
+   "level": 4,
+   "current": 58,
+   "needed": 120
+  },
+  {
+   "xp": 245,
+   "level": 4,
+   "current": 65,
+   "needed": 120
+  },
+  {
+   "xp": 252,
+   "level": 4,
+   "current": 72,
+   "needed": 120
+  },
+  {
+   "xp": 259,
+   "level": 4,
+   "current": 79,
+   "needed": 120
+  },
+  {
+   "xp": 266,
+   "level": 4,
+   "current": 86,
+   "needed": 120
+  },
+  {
+   "xp": 273,
+   "level": 4,
+   "current": 93,
+   "needed": 120
+  },
+  {
+   "xp": 280,
+   "level": 4,
+   "current": 100,
+   "needed": 120
+  },
+  {
+   "xp": 287,
+   "level": 4,
+   "current": 107,
+   "needed": 120
+  },
+  {
+   "xp": 294,
+   "level": 4,
+   "current": 114,
+   "needed": 120
+  },
+  {
+   "xp": 299,
+   "level": 4,
+   "current": 119,
+   "needed": 120
+  },
+  {
+   "xp": 300,
+   "level": 5,
+   "current": 0,
+   "needed": 150
+  },
+  {
+   "xp": 301,
+   "level": 5,
+   "current": 1,
+   "needed": 150
+  },
+  {
+   "xp": 308,
+   "level": 5,
+   "current": 8,
+   "needed": 150
+  },
+  {
+   "xp": 315,
+   "level": 5,
+   "current": 15,
+   "needed": 150
+  },
+  {
+   "xp": 322,
+   "level": 5,
+   "current": 22,
+   "needed": 150
+  },
+  {
+   "xp": 329,
+   "level": 5,
+   "current": 29,
+   "needed": 150
+  },
+  {
+   "xp": 336,
+   "level": 5,
+   "current": 36,
+   "needed": 150
+  },
+  {
+   "xp": 343,
+   "level": 5,
+   "current": 43,
+   "needed": 150
+  },
+  {
+   "xp": 350,
+   "level": 5,
+   "current": 50,
+   "needed": 150
+  },
+  {
+   "xp": 357,
+   "level": 5,
+   "current": 57,
+   "needed": 150
+  },
+  {
+   "xp": 364,
+   "level": 5,
+   "current": 64,
+   "needed": 150
+  },
+  {
+   "xp": 371,
+   "level": 5,
+   "current": 71,
+   "needed": 150
+  },
+  {
+   "xp": 378,
+   "level": 5,
+   "current": 78,
+   "needed": 150
+  },
+  {
+   "xp": 385,
+   "level": 5,
+   "current": 85,
+   "needed": 150
+  },
+  {
+   "xp": 392,
+   "level": 5,
+   "current": 92,
+   "needed": 150
+  },
+  {
+   "xp": 399,
+   "level": 5,
+   "current": 99,
+   "needed": 150
+  },
+  {
+   "xp": 406,
+   "level": 5,
+   "current": 106,
+   "needed": 150
+  },
+  {
+   "xp": 413,
+   "level": 5,
+   "current": 113,
+   "needed": 150
+  },
+  {
+   "xp": 420,
+   "level": 5,
+   "current": 120,
+   "needed": 150
+  },
+  {
+   "xp": 427,
+   "level": 5,
+   "current": 127,
+   "needed": 150
+  },
+  {
+   "xp": 434,
+   "level": 5,
+   "current": 134,
+   "needed": 150
+  },
+  {
+   "xp": 441,
+   "level": 5,
+   "current": 141,
+   "needed": 150
+  },
+  {
+   "xp": 448,
+   "level": 5,
+   "current": 148,
+   "needed": 150
+  },
+  {
+   "xp": 455,
+   "level": 6,
+   "current": 5,
+   "needed": 180
+  },
+  {
+   "xp": 462,
+   "level": 6,
+   "current": 12,
+   "needed": 180
+  },
+  {
+   "xp": 469,
+   "level": 6,
+   "current": 19,
+   "needed": 180
+  },
+  {
+   "xp": 476,
+   "level": 6,
+   "current": 26,
+   "needed": 180
+  },
+  {
+   "xp": 483,
+   "level": 6,
+   "current": 33,
+   "needed": 180
+  },
+  {
+   "xp": 490,
+   "level": 6,
+   "current": 40,
+   "needed": 180
+  },
+  {
+   "xp": 497,
+   "level": 6,
+   "current": 47,
+   "needed": 180
+  },
+  {
+   "xp": 499,
+   "level": 6,
+   "current": 49,
+   "needed": 180
+  },
+  {
+   "xp": 500,
+   "level": 6,
+   "current": 50,
+   "needed": 180
+  },
+  {
+   "xp": 504,
+   "level": 6,
+   "current": 54,
+   "needed": 180
+  },
+  {
+   "xp": 511,
+   "level": 6,
+   "current": 61,
+   "needed": 180
+  },
+  {
+   "xp": 518,
+   "level": 6,
+   "current": 68,
+   "needed": 180
+  },
+  {
+   "xp": 525,
+   "level": 6,
+   "current": 75,
+   "needed": 180
+  },
+  {
+   "xp": 532,
+   "level": 6,
+   "current": 82,
+   "needed": 180
+  },
+  {
+   "xp": 539,
+   "level": 6,
+   "current": 89,
+   "needed": 180
+  },
+  {
+   "xp": 546,
+   "level": 6,
+   "current": 96,
+   "needed": 180
+  },
+  {
+   "xp": 553,
+   "level": 6,
+   "current": 103,
+   "needed": 180
+  },
+  {
+   "xp": 560,
+   "level": 6,
+   "current": 110,
+   "needed": 180
+  },
+  {
+   "xp": 567,
+   "level": 6,
+   "current": 117,
+   "needed": 180
+  },
+  {
+   "xp": 574,
+   "level": 6,
+   "current": 124,
+   "needed": 180
+  },
+  {
+   "xp": 581,
+   "level": 6,
+   "current": 131,
+   "needed": 180
+  },
+  {
+   "xp": 588,
+   "level": 6,
+   "current": 138,
+   "needed": 180
+  },
+  {
+   "xp": 595,
+   "level": 6,
+   "current": 145,
+   "needed": 180
+  },
+  {
+   "xp": 602,
+   "level": 6,
+   "current": 152,
+   "needed": 180
+  },
+  {
+   "xp": 609,
+   "level": 6,
+   "current": 159,
+   "needed": 180
+  },
+  {
+   "xp": 616,
+   "level": 6,
+   "current": 166,
+   "needed": 180
+  },
+  {
+   "xp": 623,
+   "level": 6,
+   "current": 173,
+   "needed": 180
+  },
+  {
+   "xp": 630,
+   "level": 7,
+   "current": 0,
+   "needed": 210
+  },
+  {
+   "xp": 637,
+   "level": 7,
+   "current": 7,
+   "needed": 210
+  },
+  {
+   "xp": 644,
+   "level": 7,
+   "current": 14,
+   "needed": 210
+  },
+  {
+   "xp": 651,
+   "level": 7,
+   "current": 21,
+   "needed": 210
+  },
+  {
+   "xp": 658,
+   "level": 7,
+   "current": 28,
+   "needed": 210
+  },
+  {
+   "xp": 665,
+   "level": 7,
+   "current": 35,
+   "needed": 210
+  },
+  {
+   "xp": 672,
+   "level": 7,
+   "current": 42,
+   "needed": 210
+  },
+  {
+   "xp": 679,
+   "level": 7,
+   "current": 49,
+   "needed": 210
+  },
+  {
+   "xp": 686,
+   "level": 7,
+   "current": 56,
+   "needed": 210
+  },
+  {
+   "xp": 693,
+   "level": 7,
+   "current": 63,
+   "needed": 210
+  },
+  {
+   "xp": 700,
+   "level": 7,
+   "current": 70,
+   "needed": 210
+  },
+  {
+   "xp": 707,
+   "level": 7,
+   "current": 77,
+   "needed": 210
+  },
+  {
+   "xp": 714,
+   "level": 7,
+   "current": 84,
+   "needed": 210
+  },
+  {
+   "xp": 721,
+   "level": 7,
+   "current": 91,
+   "needed": 210
+  },
+  {
+   "xp": 728,
+   "level": 7,
+   "current": 98,
+   "needed": 210
+  },
+  {
+   "xp": 735,
+   "level": 7,
+   "current": 105,
+   "needed": 210
+  },
+  {
+   "xp": 742,
+   "level": 7,
+   "current": 112,
+   "needed": 210
+  },
+  {
+   "xp": 749,
+   "level": 7,
+   "current": 119,
+   "needed": 210
+  },
+  {
+   "xp": 750,
+   "level": 7,
+   "current": 120,
+   "needed": 210
+  },
+  {
+   "xp": 756,
+   "level": 7,
+   "current": 126,
+   "needed": 210
+  },
+  {
+   "xp": 763,
+   "level": 7,
+   "current": 133,
+   "needed": 210
+  },
+  {
+   "xp": 770,
+   "level": 7,
+   "current": 140,
+   "needed": 210
+  },
+  {
+   "xp": 777,
+   "level": 7,
+   "current": 147,
+   "needed": 210
+  },
+  {
+   "xp": 784,
+   "level": 7,
+   "current": 154,
+   "needed": 210
+  },
+  {
+   "xp": 791,
+   "level": 7,
+   "current": 161,
+   "needed": 210
+  },
+  {
+   "xp": 798,
+   "level": 7,
+   "current": 168,
+   "needed": 210
+  },
+  {
+   "xp": 805,
+   "level": 7,
+   "current": 175,
+   "needed": 210
+  },
+  {
+   "xp": 812,
+   "level": 7,
+   "current": 182,
+   "needed": 210
+  },
+  {
+   "xp": 819,
+   "level": 7,
+   "current": 189,
+   "needed": 210
+  },
+  {
+   "xp": 826,
+   "level": 7,
+   "current": 196,
+   "needed": 210
+  },
+  {
+   "xp": 833,
+   "level": 7,
+   "current": 203,
+   "needed": 210
+  },
+  {
+   "xp": 840,
+   "level": 8,
+   "current": 0,
+   "needed": 240
+  },
+  {
+   "xp": 847,
+   "level": 8,
+   "current": 7,
+   "needed": 240
+  },
+  {
+   "xp": 854,
+   "level": 8,
+   "current": 14,
+   "needed": 240
+  },
+  {
+   "xp": 861,
+   "level": 8,
+   "current": 21,
+   "needed": 240
+  },
+  {
+   "xp": 868,
+   "level": 8,
+   "current": 28,
+   "needed": 240
+  },
+  {
+   "xp": 875,
+   "level": 8,
+   "current": 35,
+   "needed": 240
+  },
+  {
+   "xp": 882,
+   "level": 8,
+   "current": 42,
+   "needed": 240
+  },
+  {
+   "xp": 889,
+   "level": 8,
+   "current": 49,
+   "needed": 240
+  },
+  {
+   "xp": 896,
+   "level": 8,
+   "current": 56,
+   "needed": 240
+  },
+  {
+   "xp": 903,
+   "level": 8,
+   "current": 63,
+   "needed": 240
+  },
+  {
+   "xp": 910,
+   "level": 8,
+   "current": 70,
+   "needed": 240
+  },
+  {
+   "xp": 917,
+   "level": 8,
+   "current": 77,
+   "needed": 240
+  },
+  {
+   "xp": 924,
+   "level": 8,
+   "current": 84,
+   "needed": 240
+  },
+  {
+   "xp": 931,
+   "level": 8,
+   "current": 91,
+   "needed": 240
+  },
+  {
+   "xp": 938,
+   "level": 8,
+   "current": 98,
+   "needed": 240
+  },
+  {
+   "xp": 945,
+   "level": 8,
+   "current": 105,
+   "needed": 240
+  },
+  {
+   "xp": 952,
+   "level": 8,
+   "current": 112,
+   "needed": 240
+  },
+  {
+   "xp": 959,
+   "level": 8,
+   "current": 119,
+   "needed": 240
+  },
+  {
+   "xp": 966,
+   "level": 8,
+   "current": 126,
+   "needed": 240
+  },
+  {
+   "xp": 973,
+   "level": 8,
+   "current": 133,
+   "needed": 240
+  },
+  {
+   "xp": 980,
+   "level": 8,
+   "current": 140,
+   "needed": 240
+  },
+  {
+   "xp": 987,
+   "level": 8,
+   "current": 147,
+   "needed": 240
+  },
+  {
+   "xp": 994,
+   "level": 8,
+   "current": 154,
+   "needed": 240
+  },
+  {
+   "xp": 1000,
+   "level": 8,
+   "current": 160,
+   "needed": 240
+  },
+  {
+   "xp": 1001,
+   "level": 8,
+   "current": 161,
+   "needed": 240
+  },
+  {
+   "xp": 1008,
+   "level": 8,
+   "current": 168,
+   "needed": 240
+  },
+  {
+   "xp": 1015,
+   "level": 8,
+   "current": 175,
+   "needed": 240
+  },
+  {
+   "xp": 1022,
+   "level": 8,
+   "current": 182,
+   "needed": 240
+  },
+  {
+   "xp": 1029,
+   "level": 8,
+   "current": 189,
+   "needed": 240
+  },
+  {
+   "xp": 1036,
+   "level": 8,
+   "current": 196,
+   "needed": 240
+  },
+  {
+   "xp": 1043,
+   "level": 8,
+   "current": 203,
+   "needed": 240
+  },
+  {
+   "xp": 1050,
+   "level": 8,
+   "current": 210,
+   "needed": 240
+  },
+  {
+   "xp": 1057,
+   "level": 8,
+   "current": 217,
+   "needed": 240
+  },
+  {
+   "xp": 1064,
+   "level": 8,
+   "current": 224,
+   "needed": 240
+  },
+  {
+   "xp": 1071,
+   "level": 8,
+   "current": 231,
+   "needed": 240
+  },
+  {
+   "xp": 1078,
+   "level": 8,
+   "current": 238,
+   "needed": 240
+  },
+  {
+   "xp": 1085,
+   "level": 9,
+   "current": 5,
+   "needed": 270
+  },
+  {
+   "xp": 1092,
+   "level": 9,
+   "current": 12,
+   "needed": 270
+  },
+  {
+   "xp": 1099,
+   "level": 9,
+   "current": 19,
+   "needed": 270
+  },
+  {
+   "xp": 1106,
+   "level": 9,
+   "current": 26,
+   "needed": 270
+  },
+  {
+   "xp": 1113,
+   "level": 9,
+   "current": 33,
+   "needed": 270
+  },
+  {
+   "xp": 1120,
+   "level": 9,
+   "current": 40,
+   "needed": 270
+  },
+  {
+   "xp": 1127,
+   "level": 9,
+   "current": 47,
+   "needed": 270
+  },
+  {
+   "xp": 1134,
+   "level": 9,
+   "current": 54,
+   "needed": 270
+  },
+  {
+   "xp": 1141,
+   "level": 9,
+   "current": 61,
+   "needed": 270
+  },
+  {
+   "xp": 1148,
+   "level": 9,
+   "current": 68,
+   "needed": 270
+  },
+  {
+   "xp": 1155,
+   "level": 9,
+   "current": 75,
+   "needed": 270
+  },
+  {
+   "xp": 1162,
+   "level": 9,
+   "current": 82,
+   "needed": 270
+  },
+  {
+   "xp": 1169,
+   "level": 9,
+   "current": 89,
+   "needed": 270
+  },
+  {
+   "xp": 1176,
+   "level": 9,
+   "current": 96,
+   "needed": 270
+  },
+  {
+   "xp": 1183,
+   "level": 9,
+   "current": 103,
+   "needed": 270
+  },
+  {
+   "xp": 1190,
+   "level": 9,
+   "current": 110,
+   "needed": 270
+  },
+  {
+   "xp": 1197,
+   "level": 9,
+   "current": 117,
+   "needed": 270
+  },
+  {
+   "xp": 5000,
+   "level": 18,
+   "current": 410,
+   "needed": 540
+  },
+  {
+   "xp": 12475,
+   "level": 29,
+   "current": 295,
+   "needed": 870
+  },
+  {
+   "xp": 12500,
+   "level": 29,
+   "current": 320,
+   "needed": 870
+  },
+  {
+   "xp": 12525,
+   "level": 29,
+   "current": 345,
+   "needed": 870
+  },
+  {
+   "xp": 100000,
+   "level": 82,
+   "current": 370,
+   "needed": 2460
+  },
+  {
+   "xp": 250000,
+   "level": 99,
+   "current": 104470,
+   "needed": 2970
+  }
+ ],
+ "rank": [
+  {
+   "ratio": 0,
+   "rank": "Bronze"
+  },
+  {
+   "ratio": 0.1,
+   "rank": "Bronze"
+  },
+  {
+   "ratio": 0.49,
+   "rank": "Bronze"
+  },
+  {
+   "ratio": 0.5,
+   "rank": "Silver"
+  },
+  {
+   "ratio": 0.74,
+   "rank": "Silver"
+  },
+  {
+   "ratio": 0.75,
+   "rank": "Gold"
+  },
+  {
+   "ratio": 0.99,
+   "rank": "Gold"
+  },
+  {
+   "ratio": 1,
+   "rank": "Platinum"
+  },
+  {
+   "ratio": 1.19,
+   "rank": "Platinum"
+  },
+  {
+   "ratio": 1.2,
+   "rank": "Diamond"
+  },
+  {
+   "ratio": 1.49,
+   "rank": "Diamond"
+  },
+  {
+   "ratio": 1.5,
+   "rank": "Legend"
+  },
+  {
+   "ratio": 3,
+   "rank": "Legend"
+  }
+ ],
+ "category": [
+  {
+   "category": "health",
+   "stat": "strength"
+  },
+  {
+   "category": "Growth",
+   "stat": "intelligence"
+  },
+  {
+   "category": "WORK",
+   "stat": "discipline"
+  },
+  {
+   "category": "finance",
+   "stat": "wisdom"
+  },
+  {
+   "category": "home",
+   "stat": "focus"
+  },
+  {
+   "category": "other",
+   "stat": "discipline"
+  },
+  {
+   "category": "",
+   "stat": "discipline"
+  },
+  {
+   "category": null,
+   "stat": "discipline"
+  },
+  {
+   "category": null,
+   "stat": "discipline"
+  }
+ ]
+}
