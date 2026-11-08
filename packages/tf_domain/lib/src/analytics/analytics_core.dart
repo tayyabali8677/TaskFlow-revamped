@@ -318,5 +318,5 @@ List<DayBucket> bucketsFor(
 }
 
 /// Integer percent of [part] in [whole], rounded half up, 0 when [whole] is 0.
-int percentOf(int part, int whole) =>
+int analyticsPercentOf(int part, int whole) =>
     whole == 0 ? 0 : (part * 100 + whole ~/ 2) ~/ whole;

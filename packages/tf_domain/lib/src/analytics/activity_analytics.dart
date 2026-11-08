@@ -57,7 +57,7 @@ final class HabitRate {
   /// Scheduled days that count: not skipped.
   final int eligible;
 
-  int get percent => percentOf(done, eligible);
+  int get percent => analyticsPercentOf(done, eligible);
 }
 
 /// Habit completion rates for a period.
@@ -75,7 +75,7 @@ final class HabitRates {
   final int eligible;
 
   /// Overall percent across every habit.
-  int get percent => percentOf(done, eligible);
+  int get percent => analyticsPercentOf(done, eligible);
 
   /// For each day with an eligible habit: the percent done that day.
   final List<({LocalDate date, int percent})> dailyPercent;
@@ -337,7 +337,10 @@ abstract final class ActivityAnalytics {
         eligible: counted.length,
         dailyPercent: [
           for (final d in dates)
-            (date: d, percent: percentOf(perDay[d]!.done, perDay[d]!.eligible)),
+            (
+              date: d,
+              percent: analyticsPercentOf(perDay[d]!.done, perDay[d]!.eligible)
+            ),
         ],
       ),
     );
@@ -569,7 +572,8 @@ abstract final class ActivityAnalytics {
         .toList();
     final int? completion = cohort.isEmpty
         ? null
-        : percentOf(cohort.where((t) => t.isCompleted).length, cohort.length);
+        : analyticsPercentOf(
+            cohort.where((t) => t.isCompleted).length, cohort.length);
 
     final done = list
         .where(
@@ -582,7 +586,8 @@ abstract final class ActivityAnalytics {
         .toList();
     final int? onTime = done.isEmpty
         ? null
-        : percentOf(done.where((t) => !t.completedLate).length, done.length);
+        : analyticsPercentOf(
+            done.where((t) => !t.completedLate).length, done.length);
 
     final byDay = <LocalDate, int>{};
     for (final f in focus) {
@@ -592,7 +597,7 @@ abstract final class ActivityAnalytics {
     }
     final int? focusDays = byDay.isEmpty
         ? null
-        : percentOf(
+        : analyticsPercentOf(
             byDay.values.where((m) => m >= focusDayThresholdMinutes).length,
             period.days,
           );
@@ -681,7 +686,7 @@ abstract final class ActivityAnalytics {
         moodDays: ms.map((m) => m.date).toSet().length,
         habitPercent: hs.isEmpty
             ? null
-            : percentOf(hs.where((h) => h.done).length, hs.length),
+            : analyticsPercentOf(hs.where((h) => h.done).length, hs.length),
         topCategories: [
           for (final e in top.take(3)) (category: e.key, count: e.value),
         ],

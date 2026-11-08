@@ -171,11 +171,11 @@ void main() {
       expect(s[0].end, d('2026-03-14'));
     });
 
-    test('percentOf rounds half up and tolerates zero', () {
-      expect(percentOf(1, 3), 33);
-      expect(percentOf(2, 3), 67);
-      expect(percentOf(1, 8), 13); // 12.5 -> 13
-      expect(percentOf(0, 0), 0);
+    test('analyticsPercentOf rounds half up and tolerates zero', () {
+      expect(analyticsPercentOf(1, 3), 33);
+      expect(analyticsPercentOf(2, 3), 67);
+      expect(analyticsPercentOf(1, 8), 13); // 12.5 -> 13
+      expect(analyticsPercentOf(0, 0), 0);
     });
   });
 

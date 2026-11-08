@@ -105,7 +105,7 @@ String priorityLabel(Priority p) => switch (p) {
       Priority.veryLow => 'Very Low',
     };
 
-String statusLabel(TaskStatus s) => switch (s) {
+String automationStatusLabel(TaskStatus s) => switch (s) {
       TaskStatus.completed => 'Completed',
       TaskStatus.inProgress => 'In progress',
       TaskStatus.pending => 'Pending',
@@ -540,8 +540,8 @@ abstract final class RuleSummary {
   static String _trigger(AutomationTrigger t) => switch (t) {
         StatusChangedTrigger(:final from, :final to) =>
           "When a task's status changes"
-              '${from == null ? '' : ' from ${statusLabel(from)}'}'
-              '${to == null ? '' : ' to ${statusLabel(to)}'}',
+              '${from == null ? '' : ' from ${automationStatusLabel(from)}'}'
+              '${to == null ? '' : ' to ${automationStatusLabel(to)}'}',
         DueDateReachedTrigger() => "When a task's due date arrives",
         DaysBeforeDueTrigger(:final days) =>
           'When a task is due in $days ${days == 1 ? 'day' : 'days'}',
@@ -580,7 +580,7 @@ abstract final class RuleSummary {
           return p.isEmpty ? v : priorityLabel(p.first);
         case ConditionField.status:
           final s = TaskStatus.values.where((s) => s.dbValue == v);
-          return s.isEmpty ? v : statusLabel(s.first);
+          return s.isEmpty ? v : automationStatusLabel(s.first);
         case ConditionField.project:
         case ConditionField.section:
           return nameOf == null ? v : nameOf(c.field, v);
@@ -619,7 +619,7 @@ abstract final class RuleSummary {
         ChangePriorityAction(:final priority) =>
           'set the priority to ${priorityLabel(priority)}',
         ChangeStatusAction(:final status) =>
-          'set the status to ${statusLabel(status)}',
+          'set the status to ${automationStatusLabel(status)}',
         AddTagAction(:final tag) => 'add the tag "$tag"',
         SendNotificationAction(:final message) => message.trim().isEmpty
             ? 'send a notification'

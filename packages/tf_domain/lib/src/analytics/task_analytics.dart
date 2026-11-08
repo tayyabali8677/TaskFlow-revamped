@@ -21,7 +21,7 @@ final class CompletionRate {
   final int total;
 
   /// Integer percent, half up.
-  int get percent => percentOf(completed, total);
+  int get percent => analyticsPercentOf(completed, total);
 }
 
 /// One bucket of a trend.
@@ -46,7 +46,7 @@ final class TrendPoint {
   final int cohortCompleted;
   final int cohortTotal;
 
-  int get ratePercent => percentOf(cohortCompleted, cohortTotal);
+  int get ratePercent => analyticsPercentOf(cohortCompleted, cohortTotal);
 }
 
 /// One count in a distribution.
@@ -313,7 +313,8 @@ abstract final class TaskAnalytics {
           CountShare(
             s,
             scope.where((t) => t.status == s).length,
-            percentOf(scope.where((t) => t.status == s).length, scope.length),
+            analyticsPercentOf(
+                scope.where((t) => t.status == s).length, scope.length),
           ),
     ]);
   }
@@ -337,7 +338,8 @@ abstract final class TaskAnalytics {
           CountShare(
             p,
             scope.where((t) => t.priority == p).length,
-            percentOf(scope.where((t) => t.priority == p).length, scope.length),
+            analyticsPercentOf(
+                scope.where((t) => t.priority == p).length, scope.length),
           ),
     ]);
   }
@@ -574,7 +576,7 @@ abstract final class TaskAnalytics {
       });
     return ChartResult.data([
       for (final r in rows)
-        TimeShare(r.key, r.value, percentOf(r.value, total)),
+        TimeShare(r.key, r.value, analyticsPercentOf(r.value, total)),
     ]);
   }
 }
