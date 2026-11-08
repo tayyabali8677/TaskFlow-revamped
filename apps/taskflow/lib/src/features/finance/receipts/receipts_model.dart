@@ -12,6 +12,15 @@ const int receiptMaxBytes = 10 * 1024 * 1024;
 /// The most the export holds in memory at once.
 const int receiptExportMaxBytes = 256 * 1024 * 1024;
 
+/// The most entries a plain zip holds.
+const int receiptExportMaxEntries = 0xFFFF;
+
+/// Whether an export of [count] receipts whose files add up to [totalBytes]
+/// fits the zip format and memory. A file attached to several transactions
+/// counts once per receipt, because the archive holds it once per name.
+bool exportFits({required int count, required int totalBytes}) =>
+    count <= receiptExportMaxEntries && totalBytes <= receiptExportMaxBytes;
+
 /// The media type of a receipt file by its name, or null when it is not a
 /// photo or a PDF.
 String? receiptMimeOf(String name) {
@@ -101,7 +110,20 @@ final class ReceiptFilter {
   int get hashCode => Object.hash(from, to, categoryId, text);
 }
 
-final RegExp _unsafe = RegExp(r'[\\/:*?"<>|\u0000-\u001f]');
+/// Path characters, control characters (C0 and C1), and the invisible
+/// direction marks and isolates that can make a name read as another one
+/// (`gpj.exe` written backwards after a right-to-left override).
+final RegExp _unsafe = RegExp(
+  r'[\\/:*?"<>|\x00-\x1f\x7f-\x9f]',
+);
+
+/// Zero-width characters, direction marks, embeddings, overrides and isolates,
+/// and the byte order mark: nothing visible, but they can reorder a name.
+bool _isInvisible(int rune) =>
+    (rune >= 0x200b && rune <= 0x200f) ||
+    (rune >= 0x202a && rune <= 0x202e) ||
+    (rune >= 0x2066 && rune <= 0x2069) ||
+    rune == 0xfeff;
 
 /// A safe file name stem from a date and a description:
 /// `2026-11-01 Lunch with Ali`. Path characters and control characters are
@@ -110,10 +132,9 @@ String exportStem(LocalDate date, String? description) {
   final day = '${date.year.toString().padLeft(4, '0')}-'
       '${date.month.toString().padLeft(2, '0')}-'
       '${date.day.toString().padLeft(2, '0')}';
-  final clean = (description ?? '')
-      .replaceAll(_unsafe, ' ')
-      .replaceAll(RegExp(r'\s+'), ' ')
-      .trim();
+  final clean = String.fromCharCodes(
+    (description ?? '').runes.map((r) => _isInvisible(r) ? 0x20 : r),
+  ).replaceAll(_unsafe, ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
   final cut = String.fromCharCodes(clean.runes.take(80)).trim();
   return cut.isEmpty ? day : '$day $cut';
 }

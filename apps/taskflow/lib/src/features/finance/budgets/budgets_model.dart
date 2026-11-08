@@ -226,12 +226,14 @@ List<BudgetHistoryMonth> categoryHistory({
 
 /// What copying [from] into [to] would write: the limits [from] has of its own
 /// for categories [to] has no limit of its own for. (An inherited limit is not
-/// a row of [from]; copying never invents one.)
+/// a row of [from]; copying never invents one.) The repository copies every
+/// limit of the month whatever its currency, so the confirmation passes a null
+/// [currency] and lists them all; a currency narrows the list.
 List<BudgetRow> copyForwardPreview({
   required List<BudgetRow> rows,
   required LocalMonth from,
   required LocalMonth to,
-  required Currency currency,
+  required Currency? currency,
 }) {
   final taken = {
     for (final r in rows)
@@ -240,7 +242,7 @@ List<BudgetRow> copyForwardPreview({
   return [
     for (final r in rows)
       if (r.month == from &&
-          r.limit.currency == currency &&
+          (currency == null || r.limit.currency == currency) &&
           !taken.contains(r.categoryId))
         r,
   ]..sort((a, b) => a.categoryId.compareTo(b.categoryId));
