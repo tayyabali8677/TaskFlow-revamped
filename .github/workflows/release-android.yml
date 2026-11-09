@@ -1,0 +1,266 @@
+name: Release Android
+
+# Tag-triggered APK pipeline (P9-T11). Tag `vX.Y.Z` after `dart tool/release.dart
+# bump` was committed (docs/release/CHECKLIST.md). workflow_dispatch runs the
+# whole build and gates on a branch WITHOUT publishing, for a dry run.
+#
+# Owner secrets (repository or Environment secrets, D-19):
+#   ANDROID_KEYSTORE_BASE64    the upload/release keystore, base64
+#   ANDROID_KEYSTORE_PASSWORD
+#   ANDROID_KEY_ALIAS
+#   ANDROID_KEY_PASSWORD
+# All four present: signed with the owner's key and published as a release.
+# Any missing: signed with the CI DEBUG key, files labelled UNSIGNED-DEBUG-KEY,
+# kept as workflow artifacts only, NOT published (a debug-signed APK on a
+# release page can never be updated over by a properly signed one).
+# Never commit a keystore. Losing it means installed devices can never update;
+# the owner keeps an offsite backup.
+#
+# This workflow has not run yet (no CI run exists for it); the first tag or
+# dry run is its verification.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-android-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.47.9'
+
+jobs:
+  build:
+    name: Build, gate, sign
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    outputs:
+      signed: ${{ steps.keys.outputs.signed }}
+      version: ${{ steps.ver.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      # Version comes from the tag; the tree must already say the same.
+      - name: Version from tag
+        id: ver
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            dart tool/release.dart version-from-tag "${GITHUB_REF_NAME}" | tee -a "$GITHUB_OUTPUT"
+            dart tool/release.dart check-version "${GITHUB_REF_NAME}"
+          else
+            # Dry run on a branch: use whatever the pubspec says.
+            v="$(sed -n 's/^version: *\([0-9.]*\)+\([0-9]*\).*/\1 \2/p' apps/taskflow/pubspec.yaml)"
+            echo "name=${v% *}" | tee -a "$GITHUB_OUTPUT"
+            echo "code=${v#* }" | tee -a "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare signing
+        id: keys
+        working-directory: apps/taskflow/android
+        run: |
+          set -euo pipefail
+          if [[ -n "$KEYSTORE_B64" && -n "$KEYSTORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
+            echo "$KEYSTORE_B64" | base64 --decode > upload-keystore.jks
+            {
+              echo "storeFile=upload-keystore.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > key.properties
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "gradle_flags=-PtfRequireReleaseSigning=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Owner signing secrets are missing: building with the debug key, artifacts are labelled UNSIGNED-DEBUG-KEY and will not be published."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve dependencies
+        working-directory: apps/taskflow
+        run: flutter pub get
+
+      - name: Build per-ABI APKs
+        working-directory: apps/taskflow
+        run: >
+          flutter build apk --release --split-per-abi
+          --obfuscate --split-debug-info=build/symbols
+          --build-name=${{ steps.ver.outputs.name }}
+          --build-number=${{ steps.ver.outputs.code }}
+
+      - name: Build universal APK
+        working-directory: apps/taskflow
+        run: >
+          flutter build apk --release
+          --obfuscate --split-debug-info=build/symbols-universal
+          --build-name=${{ steps.ver.outputs.name }}
+          --build-number=${{ steps.ver.outputs.code }}
+
+      # Gates run on the REAL merged release manifest and dependency graph, not
+      # on the source manifest: plugins merge permissions and services in.
+      - name: Collect merged manifest and dependency graph
+        working-directory: apps/taskflow/android
+        run: |
+          set -euo pipefail
+          mkdir -p ../build/gates
+          m="$(find ../build/app/intermediates -path '*merged_manifest/release*' -name AndroidManifest.xml | head -n1)"
+          test -n "$m" || { echo "no merged release manifest found" >&2; exit 1; }
+          cp "$m" ../build/gates/merged-manifest.xml
+          for cfg in releaseRuntimeClasspath releaseCompileClasspath; do
+            ./gradlew --no-daemon --console=plain :app:dependencies --configuration "$cfg" > "../build/gates/deps-$cfg.txt"
+          done
+
+      - name: GMS-free gate
+        run: >
+          dart tool/check_gms_free.dart
+          --manifest apps/taskflow/build/gates/merged-manifest.xml
+          --deps apps/taskflow/build/gates/deps-releaseRuntimeClasspath.txt
+          --deps apps/taskflow/build/gates/deps-releaseCompileClasspath.txt
+          --lock apps/taskflow/pubspec.lock
+
+      - name: Permission audit
+        run: >
+          dart tool/check_android_permissions.dart
+          apps/taskflow/build/gates/merged-manifest.xml
+          tool/android_permissions_allowed.txt
+
+      - name: Check signing identity
+        env:
+          SIGNED: ${{ steps.keys.outputs.signed }}
+        run: |
+          set -euo pipefail
+          apksigner="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n1)"
+          for apk in apps/taskflow/build/app/outputs/flutter-apk/*-release.apk; do
+            "$apksigner" verify --print-certs "$apk" | tee /tmp/certs.txt
+            if [[ "$SIGNED" == "true" ]] && grep -q "CN=Android Debug" /tmp/certs.txt; then
+              echo "::error::$apk is signed with the debug key although secrets were provided"; exit 1
+            fi
+          done
+
+      - name: Assemble release files
+        env:
+          SIGNED: ${{ steps.keys.outputs.signed }}
+          VERSION: ${{ steps.ver.outputs.name }}
+        run: |
+          set -euo pipefail
+          out=dist; mkdir -p "$out"
+          label=""; [[ "$SIGNED" == "true" ]] || label="-UNSIGNED-DEBUG-KEY"
+          src=apps/taskflow/build/app/outputs/flutter-apk
+          for abi in armeabi-v7a arm64-v8a x86_64; do
+            cp "$src/app-$abi-release.apk" "$out/TaskFlow-$VERSION-$abi$label.apk"
+          done
+          cp "$src/app-release.apk" "$out/TaskFlow-$VERSION-universal$label.apk"
+          # Debug symbols: needed to read an obfuscated stack trace later.
+          (cd apps/taskflow/build && zip -qr "../../../$out/TaskFlow-$VERSION-android-symbols.zip" symbols symbols-universal)
+          (cd "$out" && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            dart tool/release.dart changelog-section "$VERSION" > "$out/RELEASE-NOTES.md"
+          else
+            echo "dry run" > "$out/RELEASE-NOTES.md"
+          fi
+          if [[ "$SIGNED" != "true" ]]; then
+            printf 'UNSIGNED-DEBUG-KEY: built without the owner keystore. Do not distribute.\n' > "$out/UNSIGNED-DEBUG-KEY.txt"
+          fi
+
+      - name: Remove signing material from the runner
+        if: always()
+        run: rm -f apps/taskflow/android/key.properties apps/taskflow/android/upload-keystore.jks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-android-${{ steps.ver.outputs.name }}-${{ steps.keys.outputs.signed == 'true' && 'signed' || 'UNSIGNED-DEBUG-KEY' }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-gate-inputs
+          path: apps/taskflow/build/gates/
+          retention-days: 14
+
+  # Install the x86_64 APK on an emulator, launch it, and keep a screenshot.
+  # Best effort: emulator jobs are the flakiest part of any pipeline.
+  smoke:
+    name: Emulator install smoke test
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: taskflow-android-*
+          path: dist
+          merge-multiple: true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          script: |
+            adb install -r dist/TaskFlow-*-x86_64*.apk
+            adb shell monkey -p com.tayyabali.taskflow -c android.intent.category.LAUNCHER 1
+            sleep 15
+            adb shell pidof com.tayyabali.taskflow
+            adb exec-out screencap -p > smoke.png
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-smoke-screenshot
+          path: smoke.png
+          if-no-files-found: warn
+
+  publish:
+    name: Publish release
+    runs-on: ubuntu-latest
+    needs: [build, smoke]
+    # Only a tag, only with the owner's key. Unsigned builds stop above.
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build.outputs.signed == 'true'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: taskflow-android-${{ needs.build.outputs.version }}-signed
+          path: dist
+      # The Windows workflow publishes to the same tag; whichever runs first
+      # creates the release, the other adds its files.
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "TaskFlow $TAG" --notes-file dist/RELEASE-NOTES.md \
+            || gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          cd dist
+          # SHA256SUMS differs per platform: upload it under an Android name.
+          mv SHA256SUMS.txt SHA256SUMS-android.txt
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            TaskFlow-*.apk TaskFlow-*-android-symbols.zip SHA256SUMS-android.txt

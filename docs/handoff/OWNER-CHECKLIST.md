@@ -704,3 +704,16 @@ Headless tests pin the fonts and line heights; clipping and device fonts need a 
 2. Same PDF with a Chinese title: it must show `?` and the Export screen must say Chinese could not be drawn. Result: `______`
 3. When a non-English language ships: in Arabic and Urdu check that dots and marks above and below letters are not cut off in task rows, chips, buttons and table headers (line heights are starting values, decision P9-F3). Result: `______`
 4. On a Windows and an Android device with Chinese support, check Chinese text in a task title and a note draws in a system CJK font and is not boxes. Result: `______`
+---
+
+## Release pipelines (P9-T10, P9-T11, P9-T12)
+
+Full list: `docs/release/CHECKLIST.md` section 0. Nothing publishes until these exist.
+
+- [ ] Create the Android keystore yourself, back it up offsite, add secrets `ANDROID_KEYSTORE_BASE64`,
+      `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+- [ ] Windows certificate (or signing service) and secrets `MSIX_PFX_BASE64`, `MSIX_PFX_PASSWORD`,
+      `MSIX_PUBLISHER` (equal to the certificate subject).
+- [ ] Decide where updates are hosted (D-18); set repository variable `RELEASE_BASE_URL` if not GitHub Releases.
+- [ ] First dry run: Actions, "Release Windows" and "Release Android", Run workflow on a branch; report any failing step.
+- [ ] Review `docs/release/PRIVACY.md` and fill in contact and date.

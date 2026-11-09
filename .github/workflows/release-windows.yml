@@ -1,0 +1,247 @@
+name: Release Windows
+
+# Tag-triggered MSIX pipeline (P9-T10). Tag `vX.Y.Z` after `dart tool/release.dart
+# bump` was committed (docs/release/CHECKLIST.md). workflow_dispatch runs the
+# whole build on a branch WITHOUT publishing, for a dry run.
+#
+# Owner secrets (repository or Environment secrets, D-19):
+#   MSIX_PFX_BASE64     code-signing certificate (PFX), base64
+#   MSIX_PFX_PASSWORD
+#   MSIX_PUBLISHER      the certificate Subject, e.g. "CN=Jane Doe, O=..."
+#                       The package Publisher must equal it exactly or Windows
+#                       refuses the install; the job checks both before signing.
+# All three present: signed with the owner's certificate and published.
+# Any missing: a SELFSIGNED-TEST package (label in the file name), signed with a
+# throwaway certificate because an MSIX cannot install without a signature,
+# kept as a workflow artifact only, NOT published. It installs only on a PC that
+# trusts the certificate (Trusted People), fine for the owner's own machines.
+#
+# Update path (D-18): TaskFlow.appinstaller with UpdateSettings, built for the
+# URL in the repository variable RELEASE_BASE_URL (default: GitHub Releases
+# "latest" download URL). Owner: set the variable to a China-reachable mirror
+# if GitHub is slow there, and copy the three files to it.
+#
+# This workflow has not run yet; the first tag or dry run is its verification.
+# Steps marked "best effort" are the ones most likely to need a tweak.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.47.9'
+
+jobs:
+  build:
+    name: Build and package
+    runs-on: windows-latest
+    env:
+      PFX_B64: ${{ secrets.MSIX_PFX_BASE64 }}
+      PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
+      MSIX_PUBLISHER: ${{ secrets.MSIX_PUBLISHER }}
+    outputs:
+      signed: ${{ steps.sign.outputs.signed }}
+      version: ${{ steps.ver.outputs.name }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: Version from tag
+        id: ver
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            dart tool/release.dart version-from-tag $env:GITHUB_REF_NAME | Tee-Object -FilePath $env:GITHUB_OUTPUT -Append
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            dart tool/release.dart check-version $env:GITHUB_REF_NAME
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          } else {
+            $m = [regex]::Match((Get-Content apps/taskflow/pubspec.yaml -Raw), '(?m)^version:\s*(\d+\.\d+\.\d+)\+(\d+)')
+            "name=$($m.Groups[1].Value)" | Tee-Object -FilePath $env:GITHUB_OUTPUT -Append
+            "msix=$($m.Groups[1].Value).0" | Tee-Object -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
+      # Identity lint against the pubspec before anything is built. With the
+      # owner's secrets the publisher must equal the certificate subject.
+      - name: Lint MSIX identity (pubspec)
+        run: |
+          if ($env:MSIX_PUBLISHER) {
+            dart tool/check_msix_identity.dart --publisher "$env:MSIX_PUBLISHER"
+          } else {
+            dart tool/check_msix_identity.dart
+          }
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Resolve dependencies
+        working-directory: apps/taskflow
+        run: flutter pub get
+
+      - name: Build Windows release
+        working-directory: apps/taskflow
+        run: flutter build windows --release --build-name=${{ steps.ver.outputs.name }}
+
+      # Decide signing. The PFX subject must equal MSIX_PUBLISHER, checked on
+      # the real certificate so a typo fails here and not on a user's PC.
+      - name: Prepare certificate
+        id: sign
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+          if ($env:PFX_B64 -and $env:PFX_PASSWORD -and $env:MSIX_PUBLISHER) {
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_B64))
+            $secure = ConvertTo-SecureString $env:PFX_PASSWORD -AsPlainText -Force
+            $cert = Get-PfxCertificate -FilePath $pfx -Password $secure
+            if ($cert.Subject -ne $env:MSIX_PUBLISHER) {
+              Write-Error "MSIX_PUBLISHER '$($env:MSIX_PUBLISHER)' differs from the certificate subject '$($cert.Subject)'"
+              exit 1
+            }
+            "signed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "publisher=$($env:MSIX_PUBLISHER)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "pfx=$pfx" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            Write-Output "::warning::Owner signing secrets are missing: building a SELFSIGNED-TEST package. Nothing will be published."
+            $subject = (Get-Content apps/taskflow/pubspec.yaml | Select-String '^\s+publisher:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+            $pw = [guid]::NewGuid().ToString('N')
+            Write-Output "::add-mask::$pw"
+            $cert = New-SelfSignedCertificate -Type Custom -Subject $subject `
+              -KeyUsage DigitalSignature -FriendlyName 'TaskFlow release TEST certificate' `
+              -CertStoreLocation 'Cert:\CurrentUser\My' -NotAfter (Get-Date).AddDays(90) `
+              -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+            $secure = ConvertTo-SecureString -String $pw -Force -AsPlainText
+            Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $secure | Out-Null
+            Export-Certificate -Cert $cert -FilePath (Join-Path $env:RUNNER_TEMP 'TaskFlow-TEST.cer') | Out-Null
+            "signed=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "publisher=$subject" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "pfx=$pfx" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            Add-Content -Path $env:GITHUB_ENV -Value "TF_TEST_PFX_PASSWORD=$pw"
+          }
+
+      - name: Create MSIX
+        working-directory: apps/taskflow
+        env:
+          SIGNED: ${{ steps.sign.outputs.signed }}
+          PUBLISHER: ${{ steps.sign.outputs.publisher }}
+          PFX: ${{ steps.sign.outputs.pfx }}
+          MSIX_VERSION: ${{ steps.ver.outputs.msix }}
+        run: |
+          $password = if ($env:SIGNED -eq 'true') { $env:PFX_PASSWORD } else { $env:TF_TEST_PFX_PASSWORD }
+          dart run msix:create --build-windows false `
+            --publisher "$env:PUBLISHER" `
+            --msix-version "$env:MSIX_VERSION" `
+            --certificate-path "$env:PFX" `
+            --certificate-password "$password"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      # Lint the manifest msix generated, when it left one next to the package.
+      # Best effort: the folder layout is the msix package's, unverified here.
+      - name: Lint generated manifest
+        continue-on-error: true
+        env:
+          PUBLISHER: ${{ steps.sign.outputs.publisher }}
+        run: |
+          $m = Get-ChildItem -Path apps/taskflow/build/windows -Recurse -Filter AppxManifest.xml | Select-Object -First 1
+          if (-not $m) { Write-Warning 'no AppxManifest.xml found to lint'; exit 0 }
+          dart tool/check_msix_identity.dart --manifest $m.FullName --publisher "$env:PUBLISHER"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Assemble release files
+        id: pack
+        env:
+          SIGNED: ${{ steps.sign.outputs.signed }}
+          PUBLISHER: ${{ steps.sign.outputs.publisher }}
+          VERSION: ${{ steps.ver.outputs.name }}
+          MSIX_VERSION: ${{ steps.ver.outputs.msix }}
+          BASE_URL: ${{ vars.RELEASE_BASE_URL }}
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $label = if ($env:SIGNED -eq 'true') { '' } else { '-SELFSIGNED-TEST' }
+          $msix = Get-ChildItem -Path apps/taskflow/build/windows -Recurse -Filter taskflow.msix | Select-Object -First 1
+          if (-not $msix) { Write-Error 'taskflow.msix not found'; exit 1 }
+          $name = "TaskFlow-$($env:MSIX_VERSION)-x64$label.msix"
+          Copy-Item $msix.FullName "dist/$name"
+          $base = if ($env:BASE_URL) { $env:BASE_URL.TrimEnd('/') } else { "https://github.com/$($env:GITHUB_REPOSITORY)/releases/latest/download" }
+          $identity = (Get-Content apps/taskflow/pubspec.yaml | Select-String '^\s+identity_name:\s*(\S+)').Matches[0].Groups[1].Value
+          dart tool/make_appinstaller.dart --name $identity --publisher "$env:PUBLISHER" `
+            --version $env:MSIX_VERSION --msix-uri "$base/$name" --self-uri "$base/TaskFlow.appinstaller" `
+            | Set-Content -Encoding utf8 dist/TaskFlow.appinstaller
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if ($env:SIGNED -ne 'true') {
+            Copy-Item (Join-Path $env:RUNNER_TEMP 'TaskFlow-TEST.cer') dist/TaskFlow-TEST.cer
+            'UNSIGNED/TEST: signed with a throwaway certificate. Not for distribution.' | Set-Content dist/UNSIGNED-TEST-ONLY.txt
+          }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            dart tool/release.dart changelog-section $env:VERSION | Set-Content -Encoding utf8 dist/RELEASE-NOTES.md
+          } else { 'dry run' | Set-Content dist/RELEASE-NOTES.md }
+          $lines = Get-ChildItem dist -File | Where-Object Name -ne 'RELEASE-NOTES.md' | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
+          $lines | Set-Content -Encoding ascii dist/SHA256SUMS-windows.txt
+          $lines
+
+      - name: Remove signing material from the runner
+        if: always()
+        run: Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $env:RUNNER_TEMP 'signing.pfx')
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-windows-${{ steps.ver.outputs.name }}-${{ steps.sign.outputs.signed == 'true' && 'signed' || 'UNSIGNED-TEST' }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      # Install the package on this runner and check the process starts. Only
+      # possible with the throwaway certificate (we hold its public part).
+      # Best effort: AppX install on hosted runners can be restricted.
+      - name: Install and launch smoke test
+        if: steps.sign.outputs.signed != 'true'
+        continue-on-error: true
+        run: |
+          Import-Certificate -FilePath dist/TaskFlow-TEST.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          $pkg = (Get-ChildItem dist -Filter *.msix | Select-Object -First 1).FullName
+          Add-AppxPackage -Path $pkg
+          $app = Get-AppxPackage -Name (Get-Content apps/taskflow/pubspec.yaml | Select-String '^\s+identity_name:\s*(\S+)').Matches[0].Groups[1].Value
+          if (-not $app) { Write-Error 'package did not register'; exit 1 }
+          Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!App"
+          Start-Sleep -Seconds 15
+          if (-not (Get-Process -Name taskflow -ErrorAction SilentlyContinue)) { Write-Error 'taskflow.exe is not running'; exit 1 }
+          Write-Output 'taskflow.exe started from the installed package'
+
+  publish:
+    name: Publish release
+    runs-on: ubuntu-latest
+    needs: build
+    # Only a tag, only with the owner's certificate. Unsigned builds stop above.
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build.outputs.signed == 'true'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: taskflow-windows-${{ needs.build.outputs.version }}-signed
+          path: dist
+      # The Android workflow publishes to the same tag; whichever runs first
+      # creates the release, the other adds its files.
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "TaskFlow $TAG" --notes-file dist/RELEASE-NOTES.md \
+            || gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          cd dist
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            TaskFlow-*.msix TaskFlow.appinstaller SHA256SUMS-windows.txt
