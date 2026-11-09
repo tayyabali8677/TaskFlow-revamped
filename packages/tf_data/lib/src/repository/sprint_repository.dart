@@ -233,9 +233,8 @@ final class SprintRepository {
             'Sprint $id is ${existing.status}, not $from; cannot make it $to.');
       }
       if (exclusive) {
-        final other = (await list(status: 'active'))
-            .where((s) => s.id != id)
-            .firstOrNull;
+        final other =
+            (await list(status: 'active')).where((s) => s.id != id).firstOrNull;
         if (other != null) throw SprintAlreadyActive(other.id);
       }
       await _write(

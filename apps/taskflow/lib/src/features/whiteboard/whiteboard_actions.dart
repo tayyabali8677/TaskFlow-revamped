@@ -39,6 +39,7 @@ class WhiteboardEngine extends ChangeNotifier {
 
   SaveState _state = SaveState.idle;
   DateTime? _savedAt;
+
   /// Writes that failed and can be retried, oldest first. A later success
   /// never clears one of these.
   final List<Future<void> Function()> _failed = [];

@@ -119,8 +119,8 @@ void main() {
       expect(sw.elapsed, lessThan(const Duration(seconds: 2)),
           reason: 'forceLayout is O(n^2) on the UI thread');
       // A chosen centre and a deeper reach are capped the same way.
-      final w = buildKnowledgeView(graphOfSnapshot(s),
-          center: 'n:n0005', depth: 2);
+      final w =
+          buildKnowledgeView(graphOfSnapshot(s), center: 'n:n0005', depth: 2);
       expect(w.shown.nodes.length, lessThanOrEqualTo(knowledgeLocalCap));
       expect(w.shown.node('n:n0005'), isNotNull);
     });
@@ -183,6 +183,7 @@ void main() {
       Size size = const Size(1280, 800),
       TfPlatformKind platform = TfPlatformKind.desktop,
       double textScale = 1,
+      Brightness brightness = Brightness.light,
     }) async {
       final notes = <NoteRow>[];
       TaskRow? task;
@@ -206,6 +207,7 @@ void main() {
         size: size,
         platform: platform,
         textScale: textScale,
+        brightness: brightness,
       );
       await app.settle();
       return (app: app, notes: notes, task: task);
@@ -273,6 +275,22 @@ void main() {
         await r.app.dispose();
       });
     }
+
+    tw('dark theme at 360 px and 2x text: no overflow, nodes are named',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      final r = await open(
+        tester,
+        size: const Size(360, 740),
+        textScale: 2,
+        brightness: Brightness.dark,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('kgr-canvas')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'^Note ')), findsWidgets);
+      handle.dispose();
+      await r.app.dispose();
+    });
   });
 
   test('the knowledge graph belongs to the Notes module', () {

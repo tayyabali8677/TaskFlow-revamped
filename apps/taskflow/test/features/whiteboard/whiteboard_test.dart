@@ -169,18 +169,19 @@ void main() {
       final drawn = await items(); // the screen has not refreshed since
       now += 1000;
       expect(
-          await engine.move(
-              {n.id: const Rect.fromLTWH(50, 60, 100, 80)}, drawn),
+          await engine
+              .move({n.id: const Rect.fromLTWH(50, 60, 100, 80)}, drawn),
           isTrue);
       now += 1000;
       expect(
-          await engine.move(
-              {n.id: const Rect.fromLTWH(90, 90, 100, 80)}, drawn),
+          await engine
+              .move({n.id: const Rect.fromLTWH(90, 90, 100, 80)}, drawn),
           isTrue,
           reason: 'our own earlier write is not "changed elsewhere"');
       now += 1000;
       expect(
-          await engine.resize(drawn[n.id]!, const Rect.fromLTWH(90, 90, 200, 80)),
+          await engine.resize(
+              drawn[n.id]!, const Rect.fromLTWH(90, 90, 200, 80)),
           isTrue);
       expect((await items())[n.id]!.rect, const Rect.fromLTWH(90, 90, 200, 80));
       // A write from another device still stops a stale picture.
@@ -189,8 +190,7 @@ void main() {
           n.id, const ElementPatch(content: Value('theirs')));
       now += 1000;
       expect(
-          await engine.move(
-              {n.id: const Rect.fromLTWH(0, 0, 200, 80)}, drawn),
+          await engine.move({n.id: const Rect.fromLTWH(0, 0, 200, 80)}, drawn),
           isFalse);
     });
 
@@ -372,6 +372,7 @@ void main() {
       Size size = const Size(1280, 800),
       TfPlatformKind platform = TfPlatformKind.desktop,
       double textScale = 1,
+      Brightness brightness = Brightness.light,
       Future<void> Function(Seeder, WhiteboardRepository, String board)? seed,
     }) async {
       var board = '';
@@ -386,6 +387,7 @@ void main() {
         size: size,
         platform: platform,
         textScale: textScale,
+        brightness: brightness,
       );
       await app.settle();
       // Open the board from the list.
@@ -647,7 +649,8 @@ void main() {
       await app.dispose();
     });
 
-    tw('5,000 elements: only those on screen are built, and a pen stroke stays quick', (tester) async {
+    tw('5,000 elements: only those on screen are built, and a pen stroke stays quick',
+        (tester) async {
       final r = await open(tester, seed: (s, repo, board) async {
         for (var i = 0; i < 5000; i++) {
           await repo.addElement(
@@ -678,7 +681,8 @@ void main() {
         await tester.pump();
       }
       watch.stop();
-      debugPrint('40 pen moves over 5000 elements: ${watch.elapsedMilliseconds} ms');
+      debugPrint(
+          '40 pen moves over 5000 elements: ${watch.elapsedMilliseconds} ms');
       await g.up();
       await tester.pump();
       await r.app.settle();
@@ -700,6 +704,32 @@ void main() {
         await r.app.dispose();
       });
     }
+
+    tw('dark theme at 360 px and 2x text: no overflow, tools and notes named',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      final r = await open(
+        tester,
+        size: const Size(360, 740),
+        textScale: 2,
+        brightness: Brightness.dark,
+        seed: (s, repo, board) async {
+          await repo.addElement(
+              boardId: board,
+              kind: 'sticky',
+              x: 20,
+              y: 20,
+              w: 160,
+              h: 120,
+              content: 'Dark note');
+        },
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.bySemanticsLabel(RegExp('Dark note')), findsWidgets);
+      expect(find.bySemanticsLabel('Add note'), findsWidgets);
+      handle.dispose();
+      await r.app.dispose();
+    });
   });
 
   test('the whiteboard belongs to the Notes module', () {

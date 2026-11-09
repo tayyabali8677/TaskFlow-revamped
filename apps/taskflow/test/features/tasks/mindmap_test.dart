@@ -177,6 +177,7 @@ void main() {
       Size size = const Size(1280, 800),
       TfPlatformKind platform = TfPlatformKind.desktop,
       double textScale = 1,
+      Brightness brightness = Brightness.light,
       bool empty = false,
     }) async {
       final app = await pumpApp(
@@ -193,6 +194,7 @@ void main() {
         size: size,
         platform: platform,
         textScale: textScale,
+        brightness: brightness,
       );
       await app.settle();
       await tester.ensureVisible(find.text('Mind map'));
@@ -386,6 +388,21 @@ void main() {
         await app.dispose();
       });
     }
+
+    tw('dark theme at 360 px and 2x text: no overflow, tasks are named',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      final app = await open(
+        tester,
+        size: const Size(360, 740),
+        textScale: 2,
+        brightness: Brightness.dark,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.bySemanticsLabel('Task Plan'), findsOneWidget);
+      handle.dispose();
+      await app.dispose();
+    });
 
     tw('no tasks is the normal empty state, not a blank canvas',
         (tester) async {
