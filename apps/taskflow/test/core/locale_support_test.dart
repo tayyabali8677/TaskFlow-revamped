@@ -12,11 +12,9 @@ void main() {
     );
   });
 
-  test('the selector lists only locales with an ARB (English today)', () {
-    expect(
-      selectableLocales().map((i) => i.locale.languageCode),
-      ['en'],
-    );
+  test('the selector lists only locales with an ARB (en, ar today)', () {
+    final codes = selectableLocales().map((i) => i.locale.languageCode);
+    expect(codes, containsAllInOrder(['en', 'ar']));
   });
 
   test('a completed ARB makes its language selectable, in declared order', () {

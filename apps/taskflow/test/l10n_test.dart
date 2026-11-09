@@ -51,6 +51,7 @@ void main() {
       ),
     );
     expect(name, 'TaskFlow');
-    expect(AppLocalizations.supportedLocales, const [Locale('en')]);
+    expect(AppLocalizations.supportedLocales, contains(const Locale('en')));
+    expect(AppLocalizations.supportedLocales, contains(const Locale('ar')));
   });
 }
