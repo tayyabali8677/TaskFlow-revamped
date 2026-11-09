@@ -205,6 +205,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           keywords: l10n.cfieldKeywords,
           onTap: () => _open(context, customFieldsPath),
         ),
+        _Entry(
+          title: l10n.peopleRowTitle,
+          body: l10n.peopleRowBody,
+          keywords: l10n.peopleKeywords,
+          onTap: () => _open(context, peoplePath),
+        ),
       ]),
       _Group(l10n.modulesSectionTitle, [
         _Entry(

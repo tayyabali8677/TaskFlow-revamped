@@ -19,6 +19,7 @@ import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
+import '../features/people/people_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/reading/reading_screen.dart';
@@ -78,6 +79,9 @@ const String exportPath = 'export';
 
 /// Relative path (under `/settings`) of Custom fields (S-89, P7-T06).
 const String customFieldsPath = 'custom-fields';
+
+/// Relative path (under `/settings`) of People (P7-T07).
+const String peoplePath = 'people';
 
 /// Relative path (under `/settings`) of Modules and setup (S-92, P7-T41).
 const String modulesPath = 'modules';
@@ -157,6 +161,10 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: customFieldsPath,
             builder: (context, state) => const CustomFieldsScreen(),
+          ),
+          GoRoute(
+            path: peoplePath,
+            builder: (context, state) => const PeopleScreen(),
           ),
           GoRoute(
             path: modulesPath,

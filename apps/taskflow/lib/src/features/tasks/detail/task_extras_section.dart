@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../custom_fields/task_fields_section.dart';
+import '../../people/task_people_section.dart';
 import 'own_task_write.dart';
 
 class TaskExtrasSection extends StatelessWidget {
@@ -24,6 +25,8 @@ class TaskExtrasSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        TaskPeopleSection(taskId: taskId, ownWrite: ownWrite),
+        const SizedBox(height: TfSpacing.s6),
         TaskFieldsSection(taskId: taskId, ownWrite: ownWrite),
         const SizedBox(height: TfSpacing.s6),
       ],

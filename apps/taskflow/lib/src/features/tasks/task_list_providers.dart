@@ -7,6 +7,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../../di/providers.dart';
+import '../people/people_providers.dart';
 import '../projects/projects_providers.dart';
 import '../tags/tags_providers.dart';
 import '../today/today_providers.dart';
@@ -24,14 +25,46 @@ final taskListTasksProvider =
         ? AsyncError(prefs.error!, prefs.stackTrace ?? StackTrace.empty)
         : const AsyncLoading();
   }
-  return ref.watch(
+  final base = ref.watch(
     smartViewTasksProvider(
       p.view,
       filter: filters.toRepositoryFilter(),
       sort: p.sort,
     ),
   );
+  // The person filter and the vote sort are applied here, to the rows every
+  // mode shares (P7-T07).
+  final people = ref.watch(peopleFilterProvider);
+  if (!people.isActive) return base;
+  final votes = people.byVotes
+      ? ref.watch(voteCountsProvider).value ?? const <String, int>{}
+      : const <String, int>{};
+  return base.whenData((rows) => applyPeopleFilter(rows, people, votes));
 });
+
+/// [rows] narrowed to the person in [filter] and, when asked, with the most
+/// voted first (ties keep the order they came in).
+List<TaskRow> applyPeopleFilter(
+  List<TaskRow> rows,
+  PeopleFilter filter,
+  Map<String, int> votes,
+) {
+  var out = filter.assigneeId == null
+      ? rows
+      : [
+          for (final r in rows)
+            if (r.assigneeId == filter.assigneeId) r,
+        ];
+  if (filter.byVotes) {
+    final indexed = [for (var i = 0; i < out.length; i++) (i, out[i])]
+      ..sort((a, b) {
+        final byVotes = (votes[b.$2.id] ?? 0).compareTo(votes[a.$2.id] ?? 0);
+        return byVotes != 0 ? byVotes : a.$1.compareTo(b.$1);
+      });
+    out = [for (final (_, r) in indexed) r];
+  }
+  return out;
+}
 
 /// Live tags of every task, for row chips and tag grouping.
 final taskTagsByTaskProvider =

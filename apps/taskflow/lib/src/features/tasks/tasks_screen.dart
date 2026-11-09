@@ -24,6 +24,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../capture/capture_launcher.dart';
+import '../people/people_filter_row.dart';
 import '../capture/capture_interpret.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
@@ -385,6 +386,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
             ],
             const SizedBox(height: TfSpacing.s4),
             TaskFiltersBar(prefs: prefs),
+            const PeopleFilterRow(),
             const SizedBox(height: TfSpacing.s3),
             InlineAdd(
               hint: _addHint(l10n, prefs.view),

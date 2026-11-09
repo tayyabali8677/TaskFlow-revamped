@@ -25750,6 +25750,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours} h {minutes} min'**
   String cfieldClockHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @peopleRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleRowTitle;
+
+  /// No description provided for @peopleRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The people tasks can be given to'**
+  String get peopleRowBody;
+
+  /// No description provided for @peopleKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'people assignees assign owner team members avatar'**
+  String get peopleKeywords;
+
+  /// No description provided for @peopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleTitle;
+
+  /// No description provided for @peopleBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get peopleBack;
+
+  /// No description provided for @peopleIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks can be given to a person from this list. Deleting a person keeps their tasks and leaves them unassigned.'**
+  String get peopleIntro;
+
+  /// No description provided for @peopleEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No people yet'**
+  String get peopleEmptyTitle;
+
+  /// No description provided for @peopleEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people you hand work to, then give a task to one of them from its details. You can filter the task list by person.'**
+  String get peopleEmptyBody;
+
+  /// No description provided for @peopleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get peopleAdd;
+
+  /// No description provided for @peopleAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get peopleAddTitle;
+
+  /// No description provided for @peopleEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit person'**
+  String get peopleEditTitle;
+
+  /// No description provided for @peopleNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get peopleNameLabel;
+
+  /// No description provided for @peopleAvatarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get peopleAvatarLabel;
+
+  /// No description provided for @peopleAvatarHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One emoji or a few letters. Leave empty to use their initial.'**
+  String get peopleAvatarHelp;
+
+  /// No description provided for @peopleOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get peopleOptional;
+
+  /// No description provided for @peopleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get peopleSave;
+
+  /// No description provided for @peopleCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get peopleCancel;
+
+  /// No description provided for @peopleSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get peopleSaving;
+
+  /// No description provided for @peopleSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. Nothing was changed.'**
+  String get peopleSaveFailed;
+
+  /// No description provided for @peopleTaskCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tasks} one{1 task} other{{count} tasks}}'**
+  String peopleTaskCount(int count);
+
+  /// No description provided for @peopleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String peopleEdit(String name);
+
+  /// No description provided for @peopleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String peopleDelete(String name);
+
+  /// No description provided for @peopleDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String peopleDeleteTitle(String name);
+
+  /// No description provided for @peopleDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Their tasks stay and become unassigned. You can undo this right after.'**
+  String get peopleDeleteMessage;
+
+  /// No description provided for @peopleDeleteUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks left unassigned'**
+  String get peopleDeleteUnassigned;
+
+  /// No description provided for @peopleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete person'**
+  String get peopleDeleteConfirm;
+
+  /// No description provided for @peopleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}'**
+  String peopleDeleted(String name);
+
+  /// No description provided for @peopleErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the person a name.'**
+  String get peopleErrorNameRequired;
+
+  /// No description provided for @peopleErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String peopleErrorNameTooLong(int max);
+
+  /// No description provided for @peopleErrorNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already in the list.'**
+  String peopleErrorNameTaken(String name);
+
+  /// No description provided for @peoplePanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People and effort'**
+  String get peoplePanelTitle;
+
+  /// No description provided for @peopleAssigneeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get peopleAssigneeLabel;
+
+  /// No description provided for @peopleUnassignedOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get peopleUnassignedOption;
+
+  /// No description provided for @peopleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pick'**
+  String get peopleNone;
+
+  /// No description provided for @peopleNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person and assign'**
+  String get peopleNewHint;
+
+  /// No description provided for @peopleNewAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get peopleNewAdd;
+
+  /// No description provided for @peopleManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage people'**
+  String get peopleManage;
+
+  /// No description provided for @peopleAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Task assigned.'**
+  String get peopleAssigned;
+
+  /// No description provided for @peopleUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Task unassigned.'**
+  String get peopleUnassigned;
+
+  /// No description provided for @peopleAssignFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. It was put back.'**
+  String get peopleAssignFailed;
+
+  /// No description provided for @peoplePointsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points'**
+  String get peoplePointsLabel;
+
+  /// No description provided for @peoplePointsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not estimated'**
+  String get peoplePointsNone;
+
+  /// No description provided for @peoplePointsSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points set to {points}.'**
+  String peoplePointsSet(int points);
+
+  /// No description provided for @peoplePointsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points cleared.'**
+  String get peoplePointsCleared;
+
+  /// No description provided for @peoplePointsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The story points could not be saved. They were put back.'**
+  String get peoplePointsFailed;
+
+  /// No description provided for @peopleVotesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No votes} one{1 vote} other{{count} votes}}'**
+  String peopleVotesCount(int count);
+
+  /// No description provided for @peopleVoteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote for this task'**
+  String get peopleVoteAdd;
+
+  /// No description provided for @peopleVoteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Take my vote back'**
+  String get peopleVoteRemove;
+
+  /// No description provided for @peopleVoteAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote added.'**
+  String get peopleVoteAdded;
+
+  /// No description provided for @peopleVoteRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote taken back.'**
+  String get peopleVoteRemoved;
+
+  /// No description provided for @peopleVoteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The vote could not be saved. It was put back.'**
+  String get peopleVoteFailed;
+
+  /// No description provided for @peopleSortByVotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Most votes first'**
+  String get peopleSortByVotes;
 }
 
 class _AppLocalizationsDelegate

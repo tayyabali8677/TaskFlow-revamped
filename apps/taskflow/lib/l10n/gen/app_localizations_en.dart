@@ -16442,4 +16442,200 @@ class AppLocalizationsEn extends AppLocalizations {
   String cfieldClockHoursMinutes(int hours, int minutes) {
     return '$hours h $minutes min';
   }
+
+  @override
+  String get peopleRowTitle => 'People';
+
+  @override
+  String get peopleRowBody => 'The people tasks can be given to';
+
+  @override
+  String get peopleKeywords =>
+      'people assignees assign owner team members avatar';
+
+  @override
+  String get peopleTitle => 'People';
+
+  @override
+  String get peopleBack => 'Settings';
+
+  @override
+  String get peopleIntro =>
+      'Tasks can be given to a person from this list. Deleting a person keeps their tasks and leaves them unassigned.';
+
+  @override
+  String get peopleEmptyTitle => 'No people yet';
+
+  @override
+  String get peopleEmptyBody =>
+      'Add the people you hand work to, then give a task to one of them from its details. You can filter the task list by person.';
+
+  @override
+  String get peopleAdd => 'Add a person';
+
+  @override
+  String get peopleAddTitle => 'Add a person';
+
+  @override
+  String get peopleEditTitle => 'Edit person';
+
+  @override
+  String get peopleNameLabel => 'Name';
+
+  @override
+  String get peopleAvatarLabel => 'Avatar';
+
+  @override
+  String get peopleAvatarHelp =>
+      'One emoji or a few letters. Leave empty to use their initial.';
+
+  @override
+  String get peopleOptional => 'Optional';
+
+  @override
+  String get peopleSave => 'Save';
+
+  @override
+  String get peopleCancel => 'Cancel';
+
+  @override
+  String get peopleSaving => 'Saving';
+
+  @override
+  String get peopleSaveFailed =>
+      'That could not be saved. Nothing was changed.';
+
+  @override
+  String peopleTaskCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'No tasks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String peopleEdit(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String peopleDelete(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String peopleDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get peopleDeleteMessage =>
+      'Their tasks stay and become unassigned. You can undo this right after.';
+
+  @override
+  String get peopleDeleteUnassigned => 'Tasks left unassigned';
+
+  @override
+  String get peopleDeleteConfirm => 'Delete person';
+
+  @override
+  String peopleDeleted(String name) {
+    return 'Deleted $name';
+  }
+
+  @override
+  String get peopleErrorNameRequired => 'Give the person a name.';
+
+  @override
+  String peopleErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String peopleErrorNameTaken(String name) {
+    return '$name is already in the list.';
+  }
+
+  @override
+  String get peoplePanelTitle => 'People and effort';
+
+  @override
+  String get peopleAssigneeLabel => 'Assigned to';
+
+  @override
+  String get peopleUnassignedOption => 'Nobody';
+
+  @override
+  String get peopleNone => 'Nothing to pick';
+
+  @override
+  String get peopleNewHint => 'Add a person and assign';
+
+  @override
+  String get peopleNewAdd => 'Add';
+
+  @override
+  String get peopleManage => 'Manage people';
+
+  @override
+  String get peopleAssigned => 'Task assigned.';
+
+  @override
+  String get peopleUnassigned => 'Task unassigned.';
+
+  @override
+  String get peopleAssignFailed => 'That could not be saved. It was put back.';
+
+  @override
+  String get peoplePointsLabel => 'Story points';
+
+  @override
+  String get peoplePointsNone => 'Not estimated';
+
+  @override
+  String peoplePointsSet(int points) {
+    return 'Story points set to $points.';
+  }
+
+  @override
+  String get peoplePointsCleared => 'Story points cleared.';
+
+  @override
+  String get peoplePointsFailed =>
+      'The story points could not be saved. They were put back.';
+
+  @override
+  String peopleVotesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count votes',
+      one: '1 vote',
+      zero: 'No votes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get peopleVoteAdd => 'Vote for this task';
+
+  @override
+  String get peopleVoteRemove => 'Take my vote back';
+
+  @override
+  String get peopleVoteAdded => 'Vote added.';
+
+  @override
+  String get peopleVoteRemoved => 'Vote taken back.';
+
+  @override
+  String get peopleVoteFailed =>
+      'The vote could not be saved. It was put back.';
+
+  @override
+  String get peopleSortByVotes => 'Most votes first';
 }
