@@ -12,10 +12,10 @@ void main() {
     );
   });
 
-  test('the selector lists only locales with an ARB (English and Urdu)', () {
+  test('the selector lists only locales with an ARB', () {
     expect(
       selectableLocales().map((i) => i.locale.languageCode),
-      ['en', 'ur'],
+      ['en', 'ur', 'zh'],
     );
   });
 
