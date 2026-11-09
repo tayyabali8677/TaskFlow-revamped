@@ -99,6 +99,32 @@ void main() {
       expect(sw.elapsed, lessThan(const Duration(seconds: 10)));
     });
 
+    test('a neighbourhood is capped too: a hub linked to everything (P7-A3)',
+        () {
+      const count = knowledgeNodeCap + 500;
+      final s = snapshot(
+        notes: count,
+        links: [
+          for (var i = 1; i < count; i++)
+            (from: 'n0000', to: 'n${i.toString().padLeft(4, '0')}'),
+        ],
+      );
+      final sw = Stopwatch()..start();
+      final v = buildKnowledgeView(graphOfSnapshot(s));
+      expect(v.local, isTrue);
+      expect(v.center, 'n:n0000');
+      expect(v.shown.nodes.length, lessThanOrEqualTo(knowledgeLocalCap));
+      expect(v.shown.node('n:n0000'), isNotNull, reason: 'the centre stays');
+      expect(v.total, count);
+      expect(sw.elapsed, lessThan(const Duration(seconds: 2)),
+          reason: 'forceLayout is O(n^2) on the UI thread');
+      // A chosen centre and a deeper reach are capped the same way.
+      final w = buildKnowledgeView(graphOfSnapshot(s),
+          center: 'n:n0005', depth: 2);
+      expect(w.shown.nodes.length, lessThanOrEqualTo(knowledgeLocalCap));
+      expect(w.shown.node('n:n0005'), isNotNull);
+    });
+
     test('a chosen centre narrows to its neighbours; an unknown one is ignored',
         () {
       final s = snapshot(
