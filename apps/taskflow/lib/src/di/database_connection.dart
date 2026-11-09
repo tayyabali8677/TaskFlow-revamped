@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'pre_update_backup.dart';
+
 /// The file name of the working database inside the app-support directory.
 const databaseFileName = 'taskflow.sqlite';
 
@@ -25,15 +27,26 @@ final appSupportDirectoryProvider = Provider<Future<Directory> Function()>(
 ///
 /// WAL, foreign keys and the busy timeout are set by
 /// `TaskFlowDatabase.beforeOpen`, not here.
+///
+/// [targetSchemaVersion], when given, turns on the pre-update backup: before the
+/// file is opened (and so migrated) it is copied aside if it holds an older
+/// schema (`pre_update_backup.dart`).
 QueryExecutor openAppConnection([
   Future<Directory> Function() supportDirectory =
       getApplicationSupportDirectory,
+  int Function()? targetSchemaVersion,
 ]) {
   return LazyDatabase(() async {
     final dir = await supportDirectory();
     await dir.create(recursive: true);
-    return NativeDatabase.createInBackground(
-      File(p.join(dir.path, databaseFileName)),
-    );
+    final file = File(p.join(dir.path, databaseFileName));
+    if (targetSchemaVersion != null) {
+      await backupBeforeSchemaChange(
+        supportDir: dir,
+        database: file,
+        targetSchemaVersion: targetSchemaVersion(),
+      );
+    }
+    return NativeDatabase.createInBackground(file);
   });
 }

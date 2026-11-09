@@ -695,3 +695,17 @@ Headless tests pass at 360 px, 2x text, light and dark. These need a real device
 5. Custom fields: type text in a field and leave the task without tapping elsewhere. The text must be saved.
 6. Gallery and Files views: keyboard focus on Windows, TalkBack on Android.
 7. P7 census gaps, not built (T45-a to T45-h in `P7-census.md`): Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics. Tell me which ones you want.
+
+---
+
+## Release pipelines (P9-T10, P9-T11, P9-T12)
+
+Full list: `docs/release/CHECKLIST.md` section 0. Nothing publishes until these exist.
+
+- [ ] Create the Android keystore yourself, back it up offsite, add secrets `ANDROID_KEYSTORE_BASE64`,
+      `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+- [ ] Windows certificate (or signing service) and secrets `MSIX_PFX_BASE64`, `MSIX_PFX_PASSWORD`,
+      `MSIX_PUBLISHER` (equal to the certificate subject).
+- [ ] Decide where updates are hosted (D-18); set repository variable `RELEASE_BASE_URL` if not GitHub Releases.
+- [ ] First dry run: Actions, "Release Windows" and "Release Android", Run workflow on a branch; report any failing step.
+- [ ] Review `docs/release/PRIVACY.md` and fill in contact and date.

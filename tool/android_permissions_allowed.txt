@@ -1,0 +1,22 @@
+# Permissions the release APK may declare (P9-T11). One per line.
+# Anything in the merged manifest that is not here fails tool/check_android_permissions.dart.
+# Add a line only in a reviewed change, with the reason.
+
+android.permission.POST_NOTIFICATIONS        # local reminders (API 33+)
+android.permission.SCHEDULE_EXACT_ALARM      # exact reminder times; USE_EXACT_ALARM deliberately NOT allowed
+android.permission.RECEIVE_BOOT_COMPLETED    # restore alarms after reboot
+android.permission.FOREGROUND_SERVICE        # focus timer service
+android.permission.FOREGROUND_SERVICE_SPECIAL_USE  # Android 14 type for the focus timer
+android.permission.VIBRATE                   # merged in by flutter_local_notifications (notification vibration); normal permission, found by the first real release build
+android.permission.INTERNET                # LAN sync and update check only
+android.permission.ACCESS_WIFI_STATE         # LAN sync discovery
+android.permission.CHANGE_WIFI_MULTICAST_STATE  # LAN sync discovery beacons
+
+# Plugins may merge in a dynamic-receiver guard permission named after the
+# application id. It is not a user-facing permission.
+com.tayyabali.taskflow.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+
+# Not allowed until the feature that needs them ships and is approved:
+#   RECORD_AUDIO, PACKAGE_USAGE_STATS, SYSTEM_ALERT_WINDOW,
+#   BIND_ACCESSIBILITY_SERVICE (only if T02 chose it), REQUEST_INSTALL_PACKAGES
+#   (only with in-app update), USE_EXACT_ALARM, any FOREGROUND_SERVICE_<type> other than the above.

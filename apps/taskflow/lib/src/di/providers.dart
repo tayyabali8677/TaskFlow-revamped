@@ -30,8 +30,14 @@ part 'providers.g.dart';
 /// The working database. Closed when the provider scope is disposed.
 @Riverpod(keepAlive: true)
 Future<TaskFlowDatabase> database(Ref ref) async {
-  final db = TaskFlowDatabase(
-    openAppConnection(ref.watch(appSupportDirectoryProvider)),
+  // The connection opens lazily, after `db` exists, so it can ask the database
+  // which schema this build migrates to (pre-update backup).
+  late final TaskFlowDatabase db;
+  db = TaskFlowDatabase(
+    openAppConnection(
+      ref.watch(appSupportDirectoryProvider),
+      () => db.schemaVersion,
+    ),
   );
   ref.onDispose(db.close);
   // Force the connection open now so a failure surfaces at bootstrap, where it
