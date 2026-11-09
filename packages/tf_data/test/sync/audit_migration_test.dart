@@ -145,7 +145,7 @@ void main() {
     await a.customSelect('SELECT 1').get();
     await a.close();
     final first = raw();
-    expect(first['v'], 9);
+    expect(first['v'], 10);
     expect(first['fk'], 0);
     expect(first['integrity'], 'ok');
     expect(first['tt'], 100 * 4 * 2 + 100 * 2);

@@ -211,7 +211,9 @@ void main() {
 
       expect(await s('привет'), ['Привет Мир']);
       expect(await s('ПРИВЕТ'), ['Привет Мир']);
-      expect(await s('cafe'), isEmpty, reason: 'ASCII path is exact');
+      // Accents are optional (P9-T05): an ASCII query finds an accented title.
+      expect(await s('cafe'), ['Café olé']);
+      expect(await s('resume'), ['Café olé']);
       expect(await s('café'), ['Café olé']);
       expect(await s('CAFÉ'), ['Café olé']);
       expect(await s('resume é'), isEmpty);

@@ -27,6 +27,7 @@ import 'generated_migrations/schema_v5.dart' as v5;
 import 'generated_migrations/schema_v6.dart' as v6;
 import 'generated_migrations/schema_v7.dart' as v7;
 import 'generated_migrations/schema_v8.dart' as v8;
+import 'generated_migrations/schema_v9.dart' as v9;
 import 'support/fixture.dart';
 
 void main() {
@@ -1079,7 +1080,7 @@ void main() {
         await retry.customSelect('SELECT 1').get();
         final after = state();
         // The retry walks v3 -> v4 -> v5 -> v6 -> v7 in one open.
-        expect(after.first, 'v=9');
+        expect(after.first, 'v=10');
         expect(after, contains('table:sync_field_clock'));
         expect(after, contains('tt:${taskTagId('t1', 'g1')}'));
         expect(after, isNot(contains('tt:tt1')));
@@ -1478,7 +1479,7 @@ void main() {
         addTearDown(retry.close);
         await retry.customSelect('SELECT 1').get();
         final after = state();
-        expect(after.first, 'v=9');
+        expect(after.first, 'v=10');
         expect(after, contains('tasks.scheduled_start_minute'));
         expect(
           after,
@@ -2043,7 +2044,7 @@ void main() {
         addTearDown(retry.close);
         await retry.customSelect('SELECT 1').get();
         final after = state();
-        expect(after.first, 'v=9');
+        expect(after.first, 'v=10');
         expect(after, contains('tasks.milestone_id'));
         expect(
           after,
@@ -2456,7 +2457,7 @@ void main() {
           addTearDown(retry.close);
           await retry.customSelect('SELECT 1').get();
           final after = state();
-          expect(after.first, 'v=9');
+          expect(after.first, 'v=10');
           expect(
             after,
             containsAll(<String>[
@@ -3048,7 +3049,7 @@ void main() {
           addTearDown(retry.close);
           await retry.customSelect('SELECT 1').get();
           final after = state();
-          expect(after.first, 'v=9');
+          expect(after.first, 'v=10');
           expect(
             after,
             containsAll(<String>[
@@ -3432,15 +3433,106 @@ void main() {
       );
     });
 
-    test('a v1 database walks every step to v9', () async {
+    test('a v1 database walks every step to v10', () async {
       final schema = await verifier.schemaAt(1);
       final db = TaskFlowDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 9);
+      await verifier.migrateAndValidate(db, 10);
       expect(await db.foreignKeyViolations(), isEmpty);
       final installer = SyncTriggerInstaller(db);
       expect(
           await installer.installedNames(), installer.expectedNames().toSet());
+    });
+  });
+
+  group('v9 -> v10 (P9-T05: the search index holds folded text)', () {
+    Future<void> seedV9(DatabaseConnectionUser oldDb) async {
+      await oldDb.customStatement('PRAGMA foreign_keys = OFF');
+      // The generated v9 schema has no virtual tables; the v7 step made this.
+      await oldDb.customStatement(
+        'CREATE VIRTUAL TABLE notes_fts USING fts5(title, body, '
+        "note_id UNINDEXED, hlc UNINDEXED, tokenize = 'trigram')",
+      );
+      Future<void> note(String id, String title, String body, int n) =>
+          oldDb.customStatement(
+            'INSERT INTO notes (id, hlc, updated_at, last_device_id, '
+            'created_at, title, body, body_format) '
+            "VALUES (?, ?, 1, 'dev', 1, ?, ?, 'plain')",
+            [id, 'h$n', title, body],
+          );
+      await note('n1', 'Canción', 'كِتَابٌ مَرْحَباً', 1);
+      await note('n2', 'Zwei', 'ہماری کتاب', 2);
+      // The v9 index held the text as typed.
+      for (final n in [
+        ('n1', 'h1', 'Canción', 'كِتَابٌ مَرْحَباً'),
+        ('n2', 'h2', 'Zwei', 'ہماری کتاب'),
+      ]) {
+        await oldDb.customStatement(
+          'INSERT INTO notes_fts (title, body, note_id, hlc) '
+          'VALUES (?, ?, ?, ?)',
+          [n.$3, n.$4, n.$1, n.$2],
+        );
+      }
+    }
+
+    test('rewrites every index entry folded and keeps the clocks', () async {
+      final schema = await verifier.schemaAt(9);
+      final oldDb = v9.DatabaseAtV9(schema.newConnection());
+      await seedV9(oldDb);
+      final notesBefore =
+          await oldDb.customSelect('SELECT * FROM notes ORDER BY id').get();
+      await oldDb.close();
+
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 10);
+
+      final fts = await db
+          .customSelect('SELECT note_id, title, body, hlc FROM notes_fts '
+              'ORDER BY note_id')
+          .get();
+      expect(
+          [for (final r in fts) r.read<String>('title')], ['cancion', 'zwei']);
+      // Tashkeel gone, Arabic kaf (U+0643) and teh/heh forms unified.
+      expect(
+          fts.first.read<String>('body'),
+          'کتاب '
+          'مرحبا');
+      expect(fts.last.read<String>('body'), foldText('ہماری کتاب'));
+      expect([for (final r in fts) r.read<String>('hlc')], ['h1', 'h2']);
+      final notesAfter =
+          await db.customSelect('SELECT * FROM notes ORDER BY id').get();
+      expect([
+        for (final r in notesAfter) r.data
+      ], [
+        for (final r in notesBefore) r.data
+      ], reason: 'notes are untouched');
+      expect(await NoteIndexer(db).isConsistent(), isTrue);
+      expect(await db.foreignKeyViolations(), isEmpty);
+
+      final f = Fixture(db);
+      await f.installDevice();
+      final search =
+          NoteSearchRepository(db, f.sync, TombstoneService(db, f.sync));
+      expect([for (final h in await search.search('كتاب')) h.note.id]..sort(),
+          ['n1', 'n2']);
+      expect(
+          [for (final h in await search.search('cancion')) h.note.id], ['n1']);
+    });
+
+    test('a database without FTS5 or without notes migrates untouched',
+        () async {
+      final schema = await verifier.schemaAt(9);
+      final oldDb = v9.DatabaseAtV9(schema.newConnection());
+      await oldDb.close();
+      final db = TaskFlowDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await db.customSelect('SELECT 1').get();
+      final gone = await db
+          .customSelect("SELECT 1 FROM sqlite_master WHERE name = 'notes_fts'")
+          .get();
+      expect(gone, isEmpty);
+      expect(await NoteIndexer(db).isConsistent(), isTrue);
     });
   });
 
@@ -3549,7 +3641,7 @@ void main() {
           addTearDown(retry.close);
           await retry.customSelect('SELECT 1').get();
           final after = state();
-          expect(after.first, 'v=9');
+          expect(after.first, 'v=10');
           expect(
             after,
             containsAll(<String>[

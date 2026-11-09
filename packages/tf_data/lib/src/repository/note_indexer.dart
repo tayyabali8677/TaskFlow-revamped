@@ -73,8 +73,9 @@ final class NoteIndexer {
             'INSERT INTO notes_fts (title, body, note_id, hlc) '
             'VALUES (?, ?, ?, ?)',
             variables: [
-              Variable<String>(n.title),
-              Variable<String>(doc.plainText),
+              // Folded (P9-T05): the query side folds the same way.
+              Variable<String>(foldText(n.title)),
+              Variable<String>(foldText(doc.plainText)),
               Variable<String>(n.id),
               Variable<String>(n.hlc),
             ],

@@ -1,0 +1,6 @@
+# `large`: tests that build the ST-11 database (10,000 tasks, 5 years of
+# ledger rows) and migrate it; about a minute each. The merge gate skips them
+# (`dart test -x large`); run them with `dart test -t large`.
+tags:
+  large:
+    timeout: 10m

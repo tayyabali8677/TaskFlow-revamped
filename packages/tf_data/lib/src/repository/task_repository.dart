@@ -35,11 +35,17 @@ final class TaskRepository {
     this._tombstones, {
     this.listener,
     ListenerGuard? guard,
-  }) : _guard = guard ?? ListenerGuard(_db);
+    TextCollator? collator,
+  })  : _guard = guard ?? ListenerGuard(_db),
+        _collator = collator ?? TextCollator.root;
 
   final TaskFlowDatabase _db;
   final SyncContext _sync;
   final TombstoneService _tombstones;
+
+  /// Orders titles for a by-title sort (P9-T05). The database stays `BINARY`;
+  /// the app passes the collator of the active locale.
+  final TextCollator _collator;
 
   /// Told about every local create, change, delete and restore, inside the
   /// writing transaction (`write_events.dart`): the award pipeline, the
@@ -505,7 +511,7 @@ final class TaskRepository {
       ..where(
         (t) =>
             _viewPrefilter(t, rule, today) &
-            _filterExpr(t, filter, sqlText: dartText == null),
+            _filterExpr(t, filter, sqlText: _sqlTextOf(dartText)),
       )
       ..orderBy(_orderings(sort));
     return _watchQuery(query, coalesce, [_db.tasks, _db.taskTags]).map(
@@ -513,12 +519,20 @@ final class TaskRepository {
     );
   }
 
-  /// Text filters with non-ASCII characters cannot use SQLite's ASCII-only
-  /// LIKE folding; they are applied in Dart after the SQL narrowing.
+  /// The text filter, applied in Dart after the SQL narrowing (P9-T05).
+  /// SQLite's LIKE folds ASCII only, so `cancion` would never find `Canción`
+  /// and a non-ASCII query could not be matched in SQL at all: the text is
+  /// always checked in Dart on [foldText]. For an ASCII query SQL still
+  /// narrows (see [_textMatch]); for any other the SQL side matches nothing
+  /// itself ([_sqlTextOf] is false).
   String? _dartTextOf(TaskFilter f) {
     final text = f.text?.trim();
-    return text != null && text.isNotEmpty && hasNonAscii(text) ? text : null;
+    return text != null && text.isNotEmpty ? text : null;
   }
+
+  /// Whether SQL may narrow by [dartText]: an ASCII query, or no text.
+  static bool _sqlTextOf(String? dartText) =>
+      dartText == null || !hasNonAscii(dartText);
 
   /// Dart-side text match and title sort (Unicode-aware folding, see
   /// [foldText]); a no-op for ASCII text and non-title sorts.
@@ -539,9 +553,8 @@ final class TaskRepository {
     }
     if (sort?.field == TaskSortField.title) {
       final sign = sort!.descending ? -1 : 1;
-      final keys = {for (final r in out) r.id: foldText(r.title)};
       out = [...out]..sort((a, b) {
-          final c = keys[a.id]!.compareTo(keys[b.id]!);
+          final c = _collator.compare(a.title, b.title);
           return c != 0 ? sign * c : a.id.compareTo(b.id);
         });
     }
@@ -769,10 +782,18 @@ final class TaskRepository {
     return e;
   }
 
+  /// SQL narrowing for an ASCII [text]: a LIKE hit, or a row whose title or
+  /// notes hold any character outside printable ASCII (an accented title can
+  /// match `cancion` only after folding). Both kinds are confirmed in Dart.
   Expression<bool> _textMatch($TasksTable t, String text) {
     final pattern = '%${escapeLike(text)}%';
+    final a = t.aliasedName;
+    final nonAscii = CustomExpression<bool>(
+      '("$a"."title" GLOB \'*[^ -~]*\' OR "$a"."notes" GLOB \'*[^ -~]*\')',
+    );
     return t.title.like(pattern, escapeChar: r'\') |
-        t.notes.like(pattern, escapeChar: r'\');
+        t.notes.like(pattern, escapeChar: r'\') |
+        nonAscii;
   }
 
   /// Escapes `\`, `%` and `_` so user text matches literally in a LIKE with
@@ -830,7 +851,7 @@ final class TaskRepository {
                 ? t.projectId.isNull()
                 : t.projectId.equals(projectId)) &
             (filter.includeClosed ? const Constant(true) : _open(t)) &
-            _filterExpr(t, filter, sqlText: dartText == null),
+            _filterExpr(t, filter, sqlText: _sqlTextOf(dartText)),
       )
       ..orderBy(_orderings(sort));
     return _watchQuery(query, coalesce, [_db.tasks, _db.taskTags])
@@ -864,10 +885,12 @@ final class TaskRepository {
   /// `\` and quotes in [q] are literal. Archived tasks are excluded unless
   /// [includeArchived]. Open tasks first, then most recently edited.
   ///
-  /// ASCII queries use SQL LIKE (ASCII case-insensitive). A query with any
-  /// non-ASCII character is matched in Dart on [foldText] (Unicode lowercase,
-  /// Latin accents, Arabic/Urdu variants) over id/title/notes of the live
-  /// candidates, then only the winning rows are loaded.
+  /// ASCII queries are narrowed by SQL (LIKE, plus every row holding a
+  /// non-ASCII character) and confirmed in Dart on [foldText] (Unicode
+  /// lowercase, Latin accents, Arabic/Urdu variants), so `cancion` finds
+  /// `Canción`. A query with any non-ASCII character is matched in Dart over
+  /// id/title/notes of the live candidates, then only the winning rows are
+  /// loaded.
   Future<List<TaskRow>> search(
     String q, {
     int limit = 50,
@@ -890,9 +913,19 @@ final class TaskRepository {
         (t) => OrderingTerm.asc(_open(t).not()),
         (t) => OrderingTerm.desc(t.updatedAt),
         (t) => OrderingTerm.asc(t.id),
-      ])
-      ..limit(limit);
-    return query.get();
+      ]);
+    // The SQL side over-selects (it keeps every row with a non-ASCII
+    // character); the Dart side decides, on folded text.
+    final needle = foldText(text);
+    final out = <TaskRow>[];
+    for (final r in await query.get()) {
+      if (foldText(r.title).contains(needle) ||
+          foldText(r.notes ?? '').contains(needle)) {
+        out.add(r);
+        if (out.length == limit) break;
+      }
+    }
+    return out;
   }
 
   Future<List<TaskRow>> _searchFolded(
@@ -1369,7 +1402,7 @@ final class TaskRepository {
             (t.completedAt.isBiggerOrEqualValue(sinceMillis) |
                 (t.completedAt.isNull() &
                     t.updatedAt.isBiggerOrEqualValue(sinceMillis))) &
-            _filterExpr(t, filter, sqlText: dartText == null),
+            _filterExpr(t, filter, sqlText: _sqlTextOf(dartText)),
       )
       ..orderBy([
         (t) => OrderingTerm.desc(t.completedAt),

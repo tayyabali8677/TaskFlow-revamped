@@ -312,12 +312,12 @@ void main() {
       addTearDown(old.close);
 
       await a.areas.create(name: 'from the new build');
-      await a.service.sync(); // publishes meta at schema 9
+      await a.service.sync(); // publishes meta at schema 10
 
       final area = await old.areas.create(name: 'made on the old build');
       final blocked = await old.service.sync();
       expect(blocked.status, SyncStatus.blocked);
-      expect(blocked.updateRequiredSchema, 9);
+      expect(blocked.updateRequiredSchema, 10);
       expect(await hub.mailbox(old.id).listSegments(old.id), isEmpty);
       expect(await old.count('SELECT COUNT(*) AS n FROM areas'), 1);
 

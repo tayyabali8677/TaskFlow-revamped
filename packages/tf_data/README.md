@@ -140,3 +140,12 @@ Class 1 (field-level LWW): `areas`, `projects`, `tasks` (v5 adds `scheduled_star
 Class 5: `task_tags`. Class 2 (append-only): `habit_completions`, `habit_skips`, `transactions`, `transfers`, `focus_sessions` (v5; no foreign key, history outlives its task).
 
 Migration steps are guarded `from < N && to >= N` and must never call `m.createTable` for a table whose definition later changed (it emits today's shape); use frozen DDL instead, as the v1 -> v2 step does for `import_records`.
+
+## Large-data gate (P9-T09)
+
+`package:tf_data/large_data.dart` builds a seeded database of the ST-11 size (10,000 tasks, 20,000 ledger rows over five years, habits, 2,000 notes); `dart tool/make_large_db.dart <path>` at the repository root writes one to a file. `test/perf/` holds the query budgets (in the gate, about 5 s) and the large v1 migration (tagged `large`, about a minute, skipped by `tool/gate.sh`; run `dart test -t large` here or `tool/gate.sh --large`). Numbers: `docs/handoff/P9-perf-budgets.md`.
+
+## Search normalisation (schema v10, P9-T05)
+
+`notes_fts` holds `foldText` of the title and body (`tf_domain`, `search_fold.dart`), and queries are folded the same way, so Arabic tashkeel, Arabic/Urdu kaf, yeh and heh variants and Latin accents never decide a match. The tokenizer is still `trigram`. Task search folds too. v10's only job is to rewrite existing index entries.
+

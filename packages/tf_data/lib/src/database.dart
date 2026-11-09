@@ -153,7 +153,7 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
   TaskFlowDatabase(super.e);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -207,6 +207,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
             }
             if (from < 9 && to >= 9) {
               await _migrateV8ToV9(m);
+            }
+            if (from < 10 && to >= 10) {
+              await _migrateV9ToV10();
             }
           });
         },
@@ -468,6 +471,44 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
       '(entity_table, row_id, column_name, hlc, prev_hlc) '
       "SELECT 'tasks', id, 'milestone_id', hlc, NULL FROM tasks",
     );
+  }
+
+  /// v10 (P9-T05). No table or column changes: the derived search index
+  /// `notes_fts` now holds `foldText` of the title and body (tashkeel, Arabic
+  /// and Urdu variants, Latin accents folded), and queries fold the same way,
+  /// so every existing entry must be rewritten once. The index is local-only
+  /// and derived, so nothing is synced or backed up. Raw SQL on purpose
+  /// (frozen: it names the v9 columns, not today's table classes). Without
+  /// FTS5 there is no index and nothing to do.
+  Future<void> _migrateV9ToV10() async {
+    final fts = await customSelect(
+      "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' "
+      "AND name = 'notes_fts'",
+    ).get();
+    if (fts.isEmpty) return;
+    await customStatement('DELETE FROM notes_fts');
+    final rows = await customSelect(
+      'SELECT id, title, body, body_format, hlc FROM notes '
+      'WHERE deleted_at IS NULL',
+    ).get();
+    for (final r in rows) {
+      final body = r.read<String>('body');
+      final doc = NoteDocument.tryParse(
+            body,
+            format: r.read<String>('body_format'),
+          ) ??
+          NoteDocument.fromPlainText(body);
+      await customInsert(
+        'INSERT INTO notes_fts (title, body, note_id, hlc) '
+        'VALUES (?, ?, ?, ?)',
+        variables: [
+          Variable<String>(foldText(r.read<String>('title'))),
+          Variable<String>(foldText(doc.plainText)),
+          Variable<String>(r.read<String>('id')),
+          Variable<String>(r.read<String>('hlc')),
+        ],
+      );
+    }
   }
 
   /// v7. Append-only: never edit once released.
