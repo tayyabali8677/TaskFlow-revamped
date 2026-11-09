@@ -24,6 +24,7 @@ import '../features/knowledge/knowledge_graph_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
 import '../features/people/people_screen.dart';
 import '../features/sprints/sprints_screen.dart';
+import '../features/student/student_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/reading/reading_screen.dart';
@@ -417,6 +418,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: sprintsPath,
             name: 'sprints',
             builder: (context, state) => const SprintsScreen(),
+          ),
+          GoRoute(
+            path: studentPath,
+            name: 'student',
+            builder: (context, state) => const StudentScreen(),
           ),
         ],
       _ => const [],

@@ -30544,6 +30544,744 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'minutes of a {goal} minute goal'**
   String dashwFocusOfGoal(int goal);
+
+  /// No description provided for @studentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student mode'**
+  String get studentTitle;
+
+  /// No description provided for @studentLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Student mode'**
+  String get studentLink;
+
+  /// No description provided for @studentPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Student mode'**
+  String get studentPaletteCommand;
+
+  /// No description provided for @studentCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get studentCancel;
+
+  /// No description provided for @studentSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get studentSave;
+
+  /// No description provided for @studentSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get studentSaving;
+
+  /// No description provided for @studentSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. Nothing was changed.'**
+  String get studentSaveFailed;
+
+  /// No description provided for @studentOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get studentOptional;
+
+  /// No description provided for @studentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get studentNone;
+
+  /// No description provided for @studentSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student mode is not set up yet'**
+  String get studentSetupTitle;
+
+  /// No description provided for @studentSetupMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your subjects to keep assignments, exams and study time in one place, and to see your GPA and projected grade.'**
+  String get studentSetupMessage;
+
+  /// No description provided for @studentSetupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first subject'**
+  String get studentSetupAction;
+
+  /// No description provided for @studentStudyLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log study time'**
+  String get studentStudyLog;
+
+  /// No description provided for @studentAddSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subject'**
+  String get studentAddSubject;
+
+  /// No description provided for @studentAddAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add assignment'**
+  String get studentAddAssignment;
+
+  /// No description provided for @studentAddExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exam'**
+  String get studentAddExam;
+
+  /// No description provided for @studentGpaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GPA'**
+  String get studentGpaTitle;
+
+  /// No description provided for @studentGpaCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current GPA'**
+  String get studentGpaCurrent;
+
+  /// No description provided for @studentGpaNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grades yet. Set a subject\'s final grade to see your GPA.'**
+  String get studentGpaNone;
+
+  /// No description provided for @studentGpaSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Current GPA {gpa} out of {max}'**
+  String studentGpaSemantics(String gpa, String max);
+
+  /// No description provided for @studentGpaProjected.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected GPA'**
+  String get studentGpaProjected;
+
+  /// No description provided for @studentCreditsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits completed'**
+  String get studentCreditsCompleted;
+
+  /// No description provided for @studentNextExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Next exam'**
+  String get studentNextExam;
+
+  /// No description provided for @studentExamToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get studentExamToday;
+
+  /// No description provided for @studentExamInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{in 1 day} other{in {days} days}}'**
+  String studentExamInDays(int days);
+
+  /// No description provided for @studentExamDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day ago} other{{days} days ago}}'**
+  String studentExamDaysAgo(int days);
+
+  /// No description provided for @studentTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GPA by semester'**
+  String get studentTrendTitle;
+
+  /// No description provided for @studentTrendEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give subjects a semester and a final grade to see how your GPA moves.'**
+  String get studentTrendEmpty;
+
+  /// No description provided for @studentTrendValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{semester} (overall {cumulative})'**
+  String studentTrendValue(String semester, String cumulative);
+
+  /// No description provided for @studentSubjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get studentSubjectsTitle;
+
+  /// No description provided for @studentShowArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived'**
+  String get studentShowArchived;
+
+  /// No description provided for @studentSubjectsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No subjects to show.'**
+  String get studentSubjectsEmpty;
+
+  /// No description provided for @studentCreditsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{credits} credits'**
+  String studentCreditsLine(String credits);
+
+  /// No description provided for @studentArchivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get studentArchivedNote;
+
+  /// No description provided for @studentGradeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade {letter}, {percent}'**
+  String studentGradeSemantics(String letter, String percent);
+
+  /// No description provided for @studentUpcomingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 upcoming assignment} other{{count} upcoming assignments}}'**
+  String studentUpcomingCount(int count);
+
+  /// No description provided for @studentNoOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'No overdue items'**
+  String get studentNoOverdue;
+
+  /// No description provided for @studentOverdueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 overdue} other{{count} overdue}}'**
+  String studentOverdueCount(int count);
+
+  /// No description provided for @studentStudiedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Studied {time}'**
+  String studentStudiedTotal(String time);
+
+  /// No description provided for @studentEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get studentEdit;
+
+  /// No description provided for @studentArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get studentArchive;
+
+  /// No description provided for @studentUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get studentUnarchive;
+
+  /// No description provided for @studentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get studentDelete;
+
+  /// No description provided for @studentAssignmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignments'**
+  String get studentAssignmentsTitle;
+
+  /// No description provided for @studentFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get studentFilterAll;
+
+  /// No description provided for @studentFilterOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get studentFilterOverdue;
+
+  /// No description provided for @studentFilterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get studentFilterUpcoming;
+
+  /// No description provided for @studentFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {count}'**
+  String studentFilterLabel(String name, int count);
+
+  /// No description provided for @studentAllSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All subjects'**
+  String get studentAllSubjects;
+
+  /// No description provided for @studentFieldSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get studentFieldSubject;
+
+  /// No description provided for @studentAssignmentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No assignments yet. Add the first one to see what is due.'**
+  String get studentAssignmentsEmpty;
+
+  /// No description provided for @studentAssignmentsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No assignments match this filter.'**
+  String get studentAssignmentsNone;
+
+  /// No description provided for @studentUnknownSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown subject'**
+  String get studentUnknownSubject;
+
+  /// A due date such as Nov 12.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String studentDueOn(DateTime date);
+
+  /// No description provided for @studentScoreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {percent}'**
+  String studentScoreOf(String percent);
+
+  /// No description provided for @studentWeightOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {percent}'**
+  String studentWeightOf(String percent);
+
+  /// No description provided for @studentCreateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task'**
+  String get studentCreateTask;
+
+  /// No description provided for @studentOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get studentOpenTask;
+
+  /// No description provided for @studentStandingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get studentStandingDone;
+
+  /// No description provided for @studentDaysOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day overdue} other{{days} days overdue}}'**
+  String studentDaysOverdue(int days);
+
+  /// No description provided for @studentDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get studentDueToday;
+
+  /// No description provided for @studentDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day left} other{{days} days left}}'**
+  String studentDaysLeft(int days);
+
+  /// No description provided for @studentNoDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get studentNoDueDate;
+
+  /// No description provided for @studentExamsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams'**
+  String get studentExamsTitle;
+
+  /// No description provided for @studentExamsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exams yet. Add one to count down to it.'**
+  String get studentExamsEmpty;
+
+  /// No description provided for @studentExamLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}: {title}'**
+  String studentExamLine(String subject, String title);
+
+  /// No description provided for @studentStudyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study time'**
+  String get studentStudyTitle;
+
+  /// No description provided for @studentStudyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No study time logged yet. Log a session to start the heat map.'**
+  String get studentStudyEmpty;
+
+  /// No description provided for @studentHeatmapSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Study heat map for the last {weeks} weeks, {time} in total'**
+  String studentHeatmapSemantics(int weeks, String time);
+
+  /// No description provided for @studentMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String studentMinutesShort(int minutes);
+
+  /// No description provided for @studentHoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String studentHoursShort(int hours);
+
+  /// No description provided for @studentHoursMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String studentHoursMinutesShort(int hours, int minutes);
+
+  /// No description provided for @studentTypeHomework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework'**
+  String get studentTypeHomework;
+
+  /// No description provided for @studentTypeQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get studentTypeQuiz;
+
+  /// No description provided for @studentTypeExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get studentTypeExam;
+
+  /// No description provided for @studentTypeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get studentTypeProject;
+
+  /// No description provided for @studentTypeLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab'**
+  String get studentTypeLab;
+
+  /// No description provided for @studentSubjectNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New subject'**
+  String get studentSubjectNewTitle;
+
+  /// No description provided for @studentSubjectEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit subject'**
+  String get studentSubjectEditTitle;
+
+  /// No description provided for @studentAssignmentNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New assignment'**
+  String get studentAssignmentNewTitle;
+
+  /// No description provided for @studentAssignmentEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit assignment'**
+  String get studentAssignmentEditTitle;
+
+  /// No description provided for @studentExamNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New exam'**
+  String get studentExamNewTitle;
+
+  /// No description provided for @studentExamEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit exam'**
+  String get studentExamEditTitle;
+
+  /// No description provided for @studentFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get studentFieldName;
+
+  /// No description provided for @studentFieldTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get studentFieldTeacher;
+
+  /// No description provided for @studentFieldCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get studentFieldCredits;
+
+  /// No description provided for @studentFieldSemester.
+  ///
+  /// In en, this message translates to:
+  /// **'Semester'**
+  String get studentFieldSemester;
+
+  /// No description provided for @studentFieldGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Final grade'**
+  String get studentFieldGrade;
+
+  /// No description provided for @studentFieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target grade'**
+  String get studentFieldTarget;
+
+  /// No description provided for @studentNoGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Not graded'**
+  String get studentNoGrade;
+
+  /// No description provided for @studentFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get studentFieldTitle;
+
+  /// No description provided for @studentFieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get studentFieldType;
+
+  /// No description provided for @studentFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get studentFieldDue;
+
+  /// No description provided for @studentFieldWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight, percent of the course'**
+  String get studentFieldWeight;
+
+  /// No description provided for @studentFieldScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score, percent'**
+  String get studentFieldScore;
+
+  /// No description provided for @studentFieldExamDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam date'**
+  String get studentFieldExamDate;
+
+  /// No description provided for @studentFieldMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes studied'**
+  String get studentFieldMinutes;
+
+  /// No description provided for @studentFieldStudyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get studentFieldStudyDate;
+
+  /// No description provided for @studentDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get studentDateHint;
+
+  /// No description provided for @studentNoSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subject first.'**
+  String get studentNoSubjects;
+
+  /// No description provided for @studentChooseSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subject'**
+  String get studentChooseSubject;
+
+  /// No description provided for @studentErrNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the subject a name.'**
+  String get studentErrNameRequired;
+
+  /// No description provided for @studentErrNameLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it to {max} characters or fewer.'**
+  String studentErrNameLong(int max);
+
+  /// No description provided for @studentErrCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter credits as a number with at most one decimal, such as 3 or 3.5.'**
+  String get studentErrCredits;
+
+  /// No description provided for @studentErrSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subject.'**
+  String get studentErrSubject;
+
+  /// No description provided for @studentErrTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the assignment a title.'**
+  String get studentErrTitleRequired;
+
+  /// No description provided for @studentErrWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight from 0 to 100.'**
+  String get studentErrWeight;
+
+  /// No description provided for @studentErrGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a score as a number, such as 87 or 87.5.'**
+  String get studentErrGrade;
+
+  /// No description provided for @studentErrExamDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the exam date.'**
+  String get studentErrExamDate;
+
+  /// No description provided for @studentErrMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole minutes from 1 to 1440.'**
+  String get studentErrMinutes;
+
+  /// No description provided for @studentErrStudyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date you studied.'**
+  String get studentErrStudyDate;
+
+  /// No description provided for @studentWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get studentWriteFailed;
+
+  /// No description provided for @studentAssignmentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{title}\".'**
+  String studentAssignmentDeleted(String title);
+
+  /// No description provided for @studentExamDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted the exam \"{name}\".'**
+  String studentExamDeleted(String name);
+
+  /// No description provided for @studentSubjectArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" archived.'**
+  String studentSubjectArchived(String name);
+
+  /// No description provided for @studentSubjectUnarchived.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is back.'**
+  String studentSubjectUnarchived(String name);
+
+  /// No description provided for @studentSubjectDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String studentSubjectDeleteTitle(String name);
+
+  /// No description provided for @studentSubjectDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A subject with no assignments, exams or study time is deleted. If it has any, you will be offered to archive it instead.'**
+  String get studentSubjectDeleteMessage;
+
+  /// No description provided for @studentSubjectDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete subject'**
+  String get studentSubjectDeleteConfirm;
+
+  /// No description provided for @studentSubjectBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has work in it'**
+  String studentSubjectBlockedTitle(String name);
+
+  /// No description provided for @studentSubjectBlockedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignments, exams or study time belong to this subject, so it cannot be deleted. Archive it to hide it and keep its history.'**
+  String get studentSubjectBlockedMessage;
+
+  /// No description provided for @studentSubjectDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\".'**
+  String studentSubjectDeleted(String name);
+
+  /// No description provided for @studentStudyLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Logged 1 minute for {subject}.} other{Logged {minutes} minutes for {subject}.}}'**
+  String studentStudyLogged(int minutes, String subject);
 }
 
 class _AppLocalizationsDelegate

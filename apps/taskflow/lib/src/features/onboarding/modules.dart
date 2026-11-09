@@ -50,6 +50,7 @@ const Map<String, AppModule> _siblingRoutes = {
   'tags': AppModule.projects,
   'milestones': AppModule.projects,
   'sprints': AppModule.projects,
+  'student': AppModule.projects,
   'roadmap': AppModule.projects,
   'dependencies': AppModule.projects,
   'whiteboard': AppModule.notes,

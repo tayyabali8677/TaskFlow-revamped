@@ -72,6 +72,7 @@ abstract final class PaletteCommandIds {
   static const goTemplates = 'go-templates';
   static const goEisenhower = 'go-eisenhower';
   static const goSprints = 'go-sprints';
+  static const goStudent = 'go-student';
   static const goRoadmap = 'go-roadmap';
   static const goDependencies = 'go-dependencies';
   static const goWhiteboard = 'go-whiteboard';
@@ -160,7 +161,7 @@ List<PaletteCommand> phase5PaletteCommands(AppLocalizations l10n) => [
     ];
 
 /// The commands of phase 7: the Eisenhower matrix (a lens on Tasks) and
-/// Sprints (a section of Projects, hidden with it).
+/// Sprints and Student mode (sections of Projects, hidden with it).
 List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
       PaletteCommand(
         id: PaletteCommandIds.goEisenhower,
@@ -183,6 +184,22 @@ List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
         icon: TfIcons.destination[TfDestination.projects]!,
         keywords: const ['sprint', 'burndown', 'velocity', 'backlog', 'agile'],
         run: (run) async => run.context.go(sprintsPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goStudent,
+        title: l10n.studentPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.projects]!,
+        keywords: const [
+          'student',
+          'study',
+          'gpa',
+          'grades',
+          'exam',
+          'assignment',
+          'course',
+        ],
+        run: (run) async => run.context.go(studentPath),
       ),
     ];
 

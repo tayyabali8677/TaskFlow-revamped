@@ -287,6 +287,7 @@ AppModule? paletteCommandModule(String commandId) => switch (commandId) {
       PaletteCommandIds.goCalendar => AppModule.calendar,
       PaletteCommandIds.goProjects ||
       PaletteCommandIds.goSprints ||
+      PaletteCommandIds.goStudent ||
       PaletteCommandIds.goRoadmap ||
       PaletteCommandIds.goDependencies =>
         AppModule.projects,

@@ -19609,4 +19609,487 @@ class AppLocalizationsEn extends AppLocalizations {
   String dashwFocusOfGoal(int goal) {
     return 'minutes of a $goal minute goal';
   }
+
+  @override
+  String get studentTitle => 'Student mode';
+
+  @override
+  String get studentLink => 'Student mode';
+
+  @override
+  String get studentPaletteCommand => 'Open Student mode';
+
+  @override
+  String get studentCancel => 'Cancel';
+
+  @override
+  String get studentSave => 'Save';
+
+  @override
+  String get studentSaving => 'Saving';
+
+  @override
+  String get studentSaveFailed =>
+      'That could not be saved. Nothing was changed.';
+
+  @override
+  String get studentOptional => 'Optional';
+
+  @override
+  String get studentNone => 'None';
+
+  @override
+  String get studentSetupTitle => 'Student mode is not set up yet';
+
+  @override
+  String get studentSetupMessage =>
+      'Add your subjects to keep assignments, exams and study time in one place, and to see your GPA and projected grade.';
+
+  @override
+  String get studentSetupAction => 'Add your first subject';
+
+  @override
+  String get studentStudyLog => 'Log study time';
+
+  @override
+  String get studentAddSubject => 'Add subject';
+
+  @override
+  String get studentAddAssignment => 'Add assignment';
+
+  @override
+  String get studentAddExam => 'Add exam';
+
+  @override
+  String get studentGpaTitle => 'GPA';
+
+  @override
+  String get studentGpaCurrent => 'Current GPA';
+
+  @override
+  String get studentGpaNone =>
+      'No grades yet. Set a subject\'s final grade to see your GPA.';
+
+  @override
+  String studentGpaSemantics(String gpa, String max) {
+    return 'Current GPA $gpa out of $max';
+  }
+
+  @override
+  String get studentGpaProjected => 'Projected GPA';
+
+  @override
+  String get studentCreditsCompleted => 'Credits completed';
+
+  @override
+  String get studentNextExam => 'Next exam';
+
+  @override
+  String get studentExamToday => 'Today';
+
+  @override
+  String studentExamInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String studentExamDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentTrendTitle => 'GPA by semester';
+
+  @override
+  String get studentTrendEmpty =>
+      'Give subjects a semester and a final grade to see how your GPA moves.';
+
+  @override
+  String studentTrendValue(String semester, String cumulative) {
+    return '$semester (overall $cumulative)';
+  }
+
+  @override
+  String get studentSubjectsTitle => 'Subjects';
+
+  @override
+  String get studentShowArchived => 'Show archived';
+
+  @override
+  String get studentSubjectsEmpty => 'No subjects to show.';
+
+  @override
+  String studentCreditsLine(String credits) {
+    return '$credits credits';
+  }
+
+  @override
+  String get studentArchivedNote => 'Archived';
+
+  @override
+  String studentGradeSemantics(String letter, String percent) {
+    return 'Grade $letter, $percent';
+  }
+
+  @override
+  String studentUpcomingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count upcoming assignments',
+      one: '1 upcoming assignment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentNoOverdue => 'No overdue items';
+
+  @override
+  String studentOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue',
+      one: '1 overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String studentStudiedTotal(String time) {
+    return 'Studied $time';
+  }
+
+  @override
+  String get studentEdit => 'Edit';
+
+  @override
+  String get studentArchive => 'Archive';
+
+  @override
+  String get studentUnarchive => 'Show again';
+
+  @override
+  String get studentDelete => 'Delete';
+
+  @override
+  String get studentAssignmentsTitle => 'Assignments';
+
+  @override
+  String get studentFilterAll => 'All';
+
+  @override
+  String get studentFilterOverdue => 'Overdue';
+
+  @override
+  String get studentFilterUpcoming => 'Upcoming';
+
+  @override
+  String studentFilterLabel(String name, int count) {
+    return '$name $count';
+  }
+
+  @override
+  String get studentAllSubjects => 'All subjects';
+
+  @override
+  String get studentFieldSubject => 'Subject';
+
+  @override
+  String get studentAssignmentsEmpty =>
+      'No assignments yet. Add the first one to see what is due.';
+
+  @override
+  String get studentAssignmentsNone => 'No assignments match this filter.';
+
+  @override
+  String get studentUnknownSubject => 'Unknown subject';
+
+  @override
+  String studentDueOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Due $dateString';
+  }
+
+  @override
+  String studentScoreOf(String percent) {
+    return 'Score $percent';
+  }
+
+  @override
+  String studentWeightOf(String percent) {
+    return 'Weight $percent';
+  }
+
+  @override
+  String get studentCreateTask => 'Create task';
+
+  @override
+  String get studentOpenTask => 'Open task';
+
+  @override
+  String get studentStandingDone => 'Done';
+
+  @override
+  String studentDaysOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: '1 day overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentDueToday => 'Due today';
+
+  @override
+  String studentDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentNoDueDate => 'No due date';
+
+  @override
+  String get studentExamsTitle => 'Exams';
+
+  @override
+  String get studentExamsEmpty => 'No exams yet. Add one to count down to it.';
+
+  @override
+  String studentExamLine(String subject, String title) {
+    return '$subject: $title';
+  }
+
+  @override
+  String get studentStudyTitle => 'Study time';
+
+  @override
+  String get studentStudyEmpty =>
+      'No study time logged yet. Log a session to start the heat map.';
+
+  @override
+  String studentHeatmapSemantics(int weeks, String time) {
+    return 'Study heat map for the last $weeks weeks, $time in total';
+  }
+
+  @override
+  String studentMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String studentHoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String studentHoursMinutesShort(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get studentTypeHomework => 'Homework';
+
+  @override
+  String get studentTypeQuiz => 'Quiz';
+
+  @override
+  String get studentTypeExam => 'Exam';
+
+  @override
+  String get studentTypeProject => 'Project';
+
+  @override
+  String get studentTypeLab => 'Lab';
+
+  @override
+  String get studentSubjectNewTitle => 'New subject';
+
+  @override
+  String get studentSubjectEditTitle => 'Edit subject';
+
+  @override
+  String get studentAssignmentNewTitle => 'New assignment';
+
+  @override
+  String get studentAssignmentEditTitle => 'Edit assignment';
+
+  @override
+  String get studentExamNewTitle => 'New exam';
+
+  @override
+  String get studentExamEditTitle => 'Edit exam';
+
+  @override
+  String get studentFieldName => 'Name';
+
+  @override
+  String get studentFieldTeacher => 'Teacher';
+
+  @override
+  String get studentFieldCredits => 'Credits';
+
+  @override
+  String get studentFieldSemester => 'Semester';
+
+  @override
+  String get studentFieldGrade => 'Final grade';
+
+  @override
+  String get studentFieldTarget => 'Target grade';
+
+  @override
+  String get studentNoGrade => 'Not graded';
+
+  @override
+  String get studentFieldTitle => 'Title';
+
+  @override
+  String get studentFieldType => 'Type';
+
+  @override
+  String get studentFieldDue => 'Due date';
+
+  @override
+  String get studentFieldWeight => 'Weight, percent of the course';
+
+  @override
+  String get studentFieldScore => 'Score, percent';
+
+  @override
+  String get studentFieldExamDate => 'Exam date';
+
+  @override
+  String get studentFieldMinutes => 'Minutes studied';
+
+  @override
+  String get studentFieldStudyDate => 'Date';
+
+  @override
+  String get studentDateHint => 'Choose a date';
+
+  @override
+  String get studentNoSubjects => 'Add a subject first.';
+
+  @override
+  String get studentChooseSubject => 'Choose a subject';
+
+  @override
+  String get studentErrNameRequired => 'Give the subject a name.';
+
+  @override
+  String studentErrNameLong(int max) {
+    return 'Keep it to $max characters or fewer.';
+  }
+
+  @override
+  String get studentErrCredits =>
+      'Enter credits as a number with at most one decimal, such as 3 or 3.5.';
+
+  @override
+  String get studentErrSubject => 'Choose a subject.';
+
+  @override
+  String get studentErrTitleRequired => 'Give the assignment a title.';
+
+  @override
+  String get studentErrWeight => 'Enter a weight from 0 to 100.';
+
+  @override
+  String get studentErrGrade =>
+      'Enter a score as a number, such as 87 or 87.5.';
+
+  @override
+  String get studentErrExamDate => 'Choose the exam date.';
+
+  @override
+  String get studentErrMinutes => 'Enter whole minutes from 1 to 1440.';
+
+  @override
+  String get studentErrStudyDate => 'Choose the date you studied.';
+
+  @override
+  String get studentWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String studentAssignmentDeleted(String title) {
+    return 'Deleted \"$title\".';
+  }
+
+  @override
+  String studentExamDeleted(String name) {
+    return 'Deleted the exam \"$name\".';
+  }
+
+  @override
+  String studentSubjectArchived(String name) {
+    return '\"$name\" archived.';
+  }
+
+  @override
+  String studentSubjectUnarchived(String name) {
+    return '\"$name\" is back.';
+  }
+
+  @override
+  String studentSubjectDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get studentSubjectDeleteMessage =>
+      'A subject with no assignments, exams or study time is deleted. If it has any, you will be offered to archive it instead.';
+
+  @override
+  String get studentSubjectDeleteConfirm => 'Delete subject';
+
+  @override
+  String studentSubjectBlockedTitle(String name) {
+    return '$name has work in it';
+  }
+
+  @override
+  String get studentSubjectBlockedMessage =>
+      'Assignments, exams or study time belong to this subject, so it cannot be deleted. Archive it to hide it and keep its history.';
+
+  @override
+  String studentSubjectDeleted(String name) {
+    return 'Deleted \"$name\".';
+  }
+
+  @override
+  String studentStudyLogged(int minutes, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Logged $minutes minutes for $subject.',
+      one: 'Logged 1 minute for $subject.',
+    );
+    return '$_temp0';
+  }
 }

@@ -134,6 +134,7 @@ const _prefixes = <String>{
   'wb', // Whiteboard S-55 (P7-T15)
   'kgr', // Knowledge graph S-56 (P7-T16)
   'dashw', // Today dashboard widgets and their editor (P7-T29)
+  'student', // Student mode S-35 (P7-T31)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

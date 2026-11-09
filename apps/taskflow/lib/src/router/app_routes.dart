@@ -14,6 +14,7 @@
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/eisenhower`       | [EisenhowerRoute]    | Tasks        |
 /// | `/sprints`          | [SprintsRoute]       | Projects     |
+/// | `/student`          | [StudentRoute]       | Projects     |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
 /// | `/goals`           | [GoalsRoute]         | Habits       |
@@ -67,6 +68,7 @@ const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
 const String eisenhowerPath = '/eisenhower';
 const String sprintsPath = '/sprints';
+const String studentPath = '/student';
 const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
@@ -444,6 +446,14 @@ final class SprintsRoute extends AppRoute {
 
   @override
   String get location => sprintsPath;
+}
+
+/// Student mode (S-35), a drill-down from Projects.
+final class StudentRoute extends AppRoute {
+  const StudentRoute();
+
+  @override
+  String get location => studentPath;
 }
 
 /// Which calendar view is open.
