@@ -333,7 +333,10 @@ class _VotesRow extends ConsumerWidget {
       onRetry: () => ref.invalidate(taskVotesProvider(taskId)),
       loading: (_) =>
           TfSkeletonList(semanticLabel: l10n.commonLoading, rows: 1),
-      data: (context, v) => Row(
+      data: (context, v) => Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: TfSpacing.s4,
+        runSpacing: TfSpacing.s2,
         children: [
           Semantics(
             label: l10n.peopleVotesCount(v.count),
@@ -344,13 +347,10 @@ class _VotesRow extends ConsumerWidget {
               style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
-          const SizedBox(width: TfSpacing.s4),
-          Flexible(
-            child: TfButton.secondary(
-              key: const ValueKey('vote-toggle'),
-              label: v.mine ? l10n.peopleVoteRemove : l10n.peopleVoteAdd,
-              onPressed: () => _toggle(context, ref, v.mine),
-            ),
+          TfButton.secondary(
+            key: const ValueKey('vote-toggle'),
+            label: v.mine ? l10n.peopleVoteRemove : l10n.peopleVoteAdd,
+            onPressed: () => _toggle(context, ref, v.mine),
           ),
         ],
       ),

@@ -125,6 +125,7 @@ abstract final class AppShortcutRegistry {
   static const _taskForm = 'features/tasks/form/task_form.dart';
   static const _board = 'features/tasks/board/board_view.dart';
   static const _table = 'features/tasks/table/table_view.dart';
+  static const _gallery = 'features/tasks/gallery/gallery_view.dart';
   static const _noteEditor = 'features/notes/editor/note_editor_view.dart';
   static const _txForm =
       'features/finance/transaction_form/transaction_form.dart';
@@ -256,7 +257,7 @@ abstract final class AppShortcutRegistry {
     id: 'listToggle',
     context: ShortcutContext.list,
     chords: [KeyChord(LogicalKeyboardKey.keyX)],
-    handlers: [_taskList, _board],
+    handlers: [_taskList, _board, _gallery],
   );
   static const listSelectAll = ShortcutSpec(
     id: 'listSelectAll',
