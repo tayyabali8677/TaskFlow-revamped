@@ -9,6 +9,7 @@ import 'core/theme/theme_mode_controller.dart';
 import 'di/appearance_providers.dart';
 import 'di/platform.dart';
 import 'l10n/l10n.dart';
+import 'features/focus/blocker/focus_lock.dart';
 import 'features/progression/celebration_host.dart';
 import 'features/progression/progression_lifecycle.dart';
 import 'features/settings/data_backup/auto_backup_lifecycle.dart';
@@ -58,14 +59,16 @@ class TaskFlowApp extends ConsumerWidget {
                 child: NotificationActivationListener(
                   router: router,
                   child: AppShortcuts(
-                    child: TfOverlayScope(
-                      toastBottomInset: android ? androidToastBottomInset : 0,
-                      // The celebration overlay sits above the whole app and
-                      // takes no pointer events outside its card.
-                      child: CelebrationHost(
-                        onView: (tab) => router.go(RpgRoute(tab).location),
-                        child: StorageFullNotice(
-                          child: child ?? const SizedBox.shrink(),
+                    child: FocusLockHost(
+                      child: TfOverlayScope(
+                        toastBottomInset: android ? androidToastBottomInset : 0,
+                        // The celebration overlay sits above the whole app and
+                        // takes no pointer events outside its card.
+                        child: CelebrationHost(
+                          onView: (tab) => router.go(RpgRoute(tab).location),
+                          child: StorageFullNotice(
+                            child: child ?? const SizedBox.shrink(),
+                          ),
                         ),
                       ),
                     ),

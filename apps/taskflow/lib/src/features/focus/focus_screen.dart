@@ -20,6 +20,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../calendar/calendar_labels.dart' show durationText;
+import 'blocker/focus_lock.dart';
 import 'focus_actions.dart';
 import 'focus_controller.dart';
 import 'focus_loading.dart';
@@ -113,73 +114,80 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
     final focus = ref.watch(focusControllerProvider);
 
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1120),
-        child: ListView(
-          key: const ValueKey('focus-hub'),
-          padding: EdgeInsets.all(gutter),
-          children: [
-            Semantics(
-              header: true,
-              child:
-                  Text(l10n.focusTitle, style: theme.textTheme.headlineLarge),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Wrap(
-              spacing: TfSpacing.s3,
-              runSpacing: TfSpacing.s2,
-              children: [
-                TfButton.secondary(
-                  key: const ValueKey('focus-open-history'),
-                  label: l10n.focusHistory,
-                  onPressed: () => const FocusHistoryRoute().go(context),
-                ),
-                TfButton.secondary(
-                  key: const ValueKey('focus-open-sound'),
-                  label: l10n.fsoundLink,
-                  onPressed: () => const FocusSoundRoute().go(context),
-                ),
-                TfButton.secondary(
-                  key: const ValueKey('focus-open-settings'),
-                  label: l10n.focusSettings,
-                  onPressed: focus.value == null
-                      ? null
-                      : () => _openSettings(focus.value!),
-                ),
-              ],
-            ),
-            const SizedBox(height: TfSpacing.s5),
-            focus.when(
-              skipLoadingOnReload: true,
-              loading: () => const FocusLoading(),
-              error: (_, __) => TfErrorState.component(
-                title: l10n.focusLoadErrorTitle,
-                message: l10n.focusLoadError,
-                retryLabel: l10n.focusRetry,
-                onRetry: () => ref.invalidate(focusControllerProvider),
+    return FocusLockScope(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1120),
+          child: ListView(
+            key: const ValueKey('focus-hub'),
+            padding: EdgeInsets.all(gutter),
+            children: [
+              Semantics(
+                header: true,
+                child:
+                    Text(l10n.focusTitle, style: theme.textTheme.headlineLarge),
               ),
-              data: (state) => _Body(
-                state: state,
-                wide: width >= focusWideBreakpoint,
-                taskId: _taskId,
-                taskTitle: _taskTitle,
-                onTaskChanged: (id, title) => setState(() {
-                  _taskId = id;
-                  _taskTitle = title;
-                }),
-                switchTitle: _linkId != null && _linkId != state.timer.taskId
-                    ? _linkTitle
-                    : null,
-                onSwitch: _switchToLink,
-                onDismissSwitch: () => setState(() {
-                  _linkId = null;
-                  _linkTitle = null;
-                }),
+              const SizedBox(height: TfSpacing.s3),
+              Wrap(
+                spacing: TfSpacing.s3,
+                runSpacing: TfSpacing.s2,
+                children: [
+                  TfButton.secondary(
+                    key: const ValueKey('focus-open-history'),
+                    label: l10n.focusHistory,
+                    onPressed: () => const FocusHistoryRoute().go(context),
+                  ),
+                  TfButton.secondary(
+                    key: const ValueKey('focus-open-sound'),
+                    label: l10n.fsoundLink,
+                    onPressed: () => const FocusSoundRoute().go(context),
+                  ),
+                  TfButton.secondary(
+                    key: const ValueKey('focus-open-blocker'),
+                    label: l10n.blockerLink,
+                    onPressed: () => const FocusBlockerRoute().go(context),
+                  ),
+                  TfButton.secondary(
+                    key: const ValueKey('focus-open-settings'),
+                    label: l10n.focusSettings,
+                    onPressed: focus.value == null
+                        ? null
+                        : () => _openSettings(focus.value!),
+                  ),
+                ],
               ),
-            ),
-          ],
+              const SizedBox(height: TfSpacing.s5),
+              focus.when(
+                skipLoadingOnReload: true,
+                loading: () => const FocusLoading(),
+                error: (_, __) => TfErrorState.component(
+                  title: l10n.focusLoadErrorTitle,
+                  message: l10n.focusLoadError,
+                  retryLabel: l10n.focusRetry,
+                  onRetry: () => ref.invalidate(focusControllerProvider),
+                ),
+                data: (state) => _Body(
+                  state: state,
+                  wide: width >= focusWideBreakpoint,
+                  taskId: _taskId,
+                  taskTitle: _taskTitle,
+                  onTaskChanged: (id, title) => setState(() {
+                    _taskId = id;
+                    _taskTitle = title;
+                  }),
+                  switchTitle: _linkId != null && _linkId != state.timer.taskId
+                      ? _linkTitle
+                      : null,
+                  onSwitch: _switchToLink,
+                  onDismissSwitch: () => setState(() {
+                    _linkId = null;
+                    _linkTitle = null;
+                  }),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

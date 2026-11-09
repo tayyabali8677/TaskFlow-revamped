@@ -30,6 +30,7 @@
 /// | `/focus?task`       | [FocusRoute]         | Focus        |
 /// | `/focus/history`   | [FocusHistoryRoute]  | Focus        |
 /// | `/focus/sound`     | [FocusSoundRoute]    | Focus        |
+/// | `/focus/blocker`   | [FocusBlockerRoute]  | Focus        |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
@@ -82,6 +83,7 @@ const String routinePath = '/routine';
 const String focusPath = '/focus';
 const String focusHistoryPath = '/focus/history';
 const String focusSoundPath = '/focus/sound';
+const String focusBlockerPath = '/focus/blocker';
 const String wellnessPath = '/wellness';
 const String goalsPath = '/goals';
 const String milestonesPath = '/milestones';
@@ -600,6 +602,14 @@ final class FocusSoundRoute extends AppRoute {
 
   @override
   String get location => focusSoundPath;
+}
+
+/// Distraction blocker (S-50), under the Focus hub.
+final class FocusBlockerRoute extends AppRoute {
+  const FocusBlockerRoute();
+
+  @override
+  String get location => focusBlockerPath;
 }
 
 /// The full results screen of the command palette (S-83): the Android search

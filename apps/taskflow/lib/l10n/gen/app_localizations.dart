@@ -34944,6 +34944,972 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom statuses and renaming priorities are not part of this version.'**
   String get cateditFixedNote;
+
+  /// No description provided for @blockerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Distraction blocker'**
+  String get blockerTitle;
+
+  /// No description provided for @blockerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep chosen apps and sites out of the way while a focus session runs.'**
+  String get blockerSubtitle;
+
+  /// No description provided for @blockerLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Distraction blocker'**
+  String get blockerLink;
+
+  /// No description provided for @blockerCapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What this build can block'**
+  String get blockerCapTitle;
+
+  /// No description provided for @blockerCapNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing. This build cannot block apps or websites.'**
+  String get blockerCapNone;
+
+  /// No description provided for @blockerCapNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list is kept, and the focus lock below still works. Blocking will show up here when this device supports it.'**
+  String get blockerCapNoneBody;
+
+  /// No description provided for @blockerCapAppsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps on this device. Websites cannot be blocked.'**
+  String get blockerCapAppsOnly;
+
+  /// No description provided for @blockerCapSitesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites on this device. Apps cannot be blocked.'**
+  String get blockerCapSitesOnly;
+
+  /// No description provided for @blockerCapBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps and websites on this device.'**
+  String get blockerCapBoth;
+
+  /// No description provided for @blockerPermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions needed'**
+  String get blockerPermTitle;
+
+  /// No description provided for @blockerPermBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking cannot start until these are allowed in the system settings.'**
+  String get blockerPermBody;
+
+  /// No description provided for @blockerPermUsageAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage access'**
+  String get blockerPermUsageAccess;
+
+  /// No description provided for @blockerPermUsageAccessWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets TaskFlow see which app is open.'**
+  String get blockerPermUsageAccessWhy;
+
+  /// No description provided for @blockerPermAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get blockerPermAccessibility;
+
+  /// No description provided for @blockerPermAccessibilityWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets TaskFlow notice an app the moment it opens.'**
+  String get blockerPermAccessibilityWhy;
+
+  /// No description provided for @blockerPermDrawOverApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Display over other apps'**
+  String get blockerPermDrawOverApps;
+
+  /// No description provided for @blockerPermDrawOverAppsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets TaskFlow show the block screen.'**
+  String get blockerPermDrawOverAppsWhy;
+
+  /// No description provided for @blockerPermOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings for {name}'**
+  String blockerPermOpen(String name);
+
+  /// No description provided for @blockerPermOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings page could not be opened. Open the system settings and look for {name}.'**
+  String blockerPermOpenFailed(String name);
+
+  /// No description provided for @blockerPermRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get blockerPermRecheck;
+
+  /// No description provided for @blockerStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get blockerStatusTitle;
+
+  /// No description provided for @blockerSwitchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Block during focus sessions'**
+  String get blockerSwitchLabel;
+
+  /// No description provided for @blockerSwitchUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking is not available in this build.'**
+  String get blockerSwitchUnavailable;
+
+  /// No description provided for @blockerStatusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not blocking. This build cannot block.'**
+  String get blockerStatusUnavailable;
+
+  /// No description provided for @blockerStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off.'**
+  String get blockerStatusOff;
+
+  /// No description provided for @blockerStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'On. Blocking starts with your next focus session.'**
+  String get blockerStatusWaiting;
+
+  /// No description provided for @blockerStatusNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'On, but the list has nothing to block yet.'**
+  String get blockerStatusNoItems;
+
+  /// No description provided for @blockerStatusNeedsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'On, but waiting for a permission.'**
+  String get blockerStatusNeedsPermission;
+
+  /// No description provided for @blockerStatusBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking now.'**
+  String get blockerStatusBlocking;
+
+  /// No description provided for @blockerStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused until {time}.'**
+  String blockerStatusPaused(String time);
+
+  /// No description provided for @blockerStatusOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'The next blocked item will be let through.'**
+  String get blockerStatusOnce;
+
+  /// No description provided for @blockerSessionRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'A focus session is running.'**
+  String get blockerSessionRunning;
+
+  /// No description provided for @blockerSessionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus session is running.'**
+  String get blockerSessionNone;
+
+  /// No description provided for @blockerStrictLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode'**
+  String get blockerStrictLabel;
+
+  /// No description provided for @blockerStrictHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'During a session the list cannot be changed and blocking cannot be paused. This only locks this screen. It does not stop you closing the app or changing system settings.'**
+  String get blockerStrictHelp;
+
+  /// No description provided for @blockerStrictUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode needs blocking, which this build cannot do.'**
+  String get blockerStrictUnavailable;
+
+  /// No description provided for @blockerStrictLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode is on. The list is locked until the session ends.'**
+  String get blockerStrictLocked;
+
+  /// No description provided for @blockerStrictOffLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode cannot be turned off during a session.'**
+  String get blockerStrictOffLocked;
+
+  /// No description provided for @blockerLockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus lock'**
+  String get blockerLockTitle;
+
+  /// No description provided for @blockerLockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving a running focus session by going back or closing the window asks first. This works on every build.'**
+  String get blockerLockBody;
+
+  /// No description provided for @blockerLockToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before leaving a focus session'**
+  String get blockerLockToggle;
+
+  /// No description provided for @blockerLockDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave your focus session?'**
+  String get blockerLockDialogTitle;
+
+  /// No description provided for @blockerLockDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A session is still running. Leaving now breaks your focus.'**
+  String get blockerLockDialogBody;
+
+  /// No description provided for @blockerLockStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get blockerLockStay;
+
+  /// No description provided for @blockerLockLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave anyway'**
+  String get blockerLockLeave;
+
+  /// No description provided for @blockerListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocklist'**
+  String get blockerListTitle;
+
+  /// No description provided for @blockerListIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps and sites to keep away during a focus session. An allowed entry is let through even when a block entry matches it.'**
+  String get blockerListIntro;
+
+  /// No description provided for @blockerKindApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get blockerKindApp;
+
+  /// No description provided for @blockerKindSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get blockerKindSite;
+
+  /// No description provided for @blockerModeBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockerModeBlock;
+
+  /// No description provided for @blockerModeAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get blockerModeAllow;
+
+  /// No description provided for @blockerAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'App or website'**
+  String get blockerAddLabel;
+
+  /// No description provided for @blockerAddHintApp.
+  ///
+  /// In en, this message translates to:
+  /// **'A program or package name, such as chrome'**
+  String get blockerAddHintApp;
+
+  /// No description provided for @blockerAddHintSite.
+  ///
+  /// In en, this message translates to:
+  /// **'A site, such as youtube.com'**
+  String get blockerAddHintSite;
+
+  /// No description provided for @blockerAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get blockerAddButton;
+
+  /// No description provided for @blockerAddEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type an app or a site first.'**
+  String get blockerAddEmpty;
+
+  /// No description provided for @blockerAddInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a valid app name or site.'**
+  String get blockerAddInvalid;
+
+  /// No description provided for @blockerAddDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'That entry is already in the list.'**
+  String get blockerAddDuplicate;
+
+  /// No description provided for @blockerListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is on the list yet. Add an app or a site above.'**
+  String get blockerListEmpty;
+
+  /// No description provided for @blockerListAppsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get blockerListAppsHeading;
+
+  /// No description provided for @blockerListSitesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites'**
+  String get blockerListSitesHeading;
+
+  /// No description provided for @blockerItemAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'{pattern} (allowed)'**
+  String blockerItemAllowed(String pattern);
+
+  /// No description provided for @blockerItemRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {pattern}'**
+  String blockerItemRemove(String pattern);
+
+  /// No description provided for @blockerOverrideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let something through'**
+  String get blockerOverrideTitle;
+
+  /// No description provided for @blockerOverrideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause blocking for a short time, or let one blocked item through. Every use is logged.'**
+  String get blockerOverrideBody;
+
+  /// No description provided for @blockerOverride5.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause 5 minutes'**
+  String get blockerOverride5;
+
+  /// No description provided for @blockerOverride15.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause 15 minutes'**
+  String get blockerOverride15;
+
+  /// No description provided for @blockerOverrideOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock once'**
+  String get blockerOverrideOnce;
+
+  /// No description provided for @blockerOverrideNeedsBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Only available while a focus session is being blocked.'**
+  String get blockerOverrideNeedsBlocking;
+
+  /// No description provided for @blockerOverrideStrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available in strict mode.'**
+  String get blockerOverrideStrict;
+
+  /// No description provided for @blockerLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Override log'**
+  String get blockerLogTitle;
+
+  /// No description provided for @blockerLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No overrides yet.'**
+  String get blockerLogEmpty;
+
+  /// No description provided for @blockerLogLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{when}: {choice}'**
+  String blockerLogLine(String when, String choice);
+
+  /// No description provided for @blockerChoice5.
+  ///
+  /// In en, this message translates to:
+  /// **'paused 5 minutes'**
+  String get blockerChoice5;
+
+  /// No description provided for @blockerChoice15.
+  ///
+  /// In en, this message translates to:
+  /// **'paused 15 minutes'**
+  String get blockerChoice15;
+
+  /// No description provided for @blockerChoiceOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'unlocked once'**
+  String get blockerChoiceOnce;
+
+  /// No description provided for @blockerSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. Nothing was changed.'**
+  String get blockerSaveFailed;
+
+  /// No description provided for @blockerStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking could not start. Your focus session is not affected.'**
+  String get blockerStartFailed;
+
+  /// No description provided for @blockerDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get blockerDismiss;
+
+  /// No description provided for @voiceMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get voiceMic;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get voiceTitle;
+
+  /// No description provided for @voiceIdleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Say your task out loud. You will see the text and can change it before it is used.'**
+  String get voiceIdleBody;
+
+  /// No description provided for @voiceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get voiceStart;
+
+  /// No description provided for @voiceAskingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the microphone permission'**
+  String get voiceAskingTitle;
+
+  /// No description provided for @voiceAskingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the question from your system. Nothing is recorded until you allow it.'**
+  String get voiceAskingBody;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get voiceListening;
+
+  /// No description provided for @voiceLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Input level'**
+  String get voiceLevelLabel;
+
+  /// No description provided for @voiceElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} so far'**
+  String voiceElapsed(String time);
+
+  /// No description provided for @voiceHeardSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard so far'**
+  String get voiceHeardSoFar;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get voiceStop;
+
+  /// No description provided for @voiceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get voiceCancel;
+
+  /// No description provided for @voiceTranscribing.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing it down'**
+  String get voiceTranscribing;
+
+  /// No description provided for @voiceProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get voiceProgressLabel;
+
+  /// No description provided for @voiceReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the text'**
+  String get voiceReviewTitle;
+
+  /// No description provided for @voiceReviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What you said'**
+  String get voiceReviewLabel;
+
+  /// No description provided for @voiceReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change anything that is wrong. Nothing is saved until you add the task.'**
+  String get voiceReviewHint;
+
+  /// No description provided for @voiceParsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 detail was found. It shows as a chip once you use the text.} other{{count} details were found. They show as chips once you use the text.}}'**
+  String voiceParsed(int count);
+
+  /// No description provided for @voiceUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this text'**
+  String get voiceUse;
+
+  /// No description provided for @voiceUseBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or say something first.'**
+  String get voiceUseBlank;
+
+  /// No description provided for @voiceDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get voiceDiscard;
+
+  /// No description provided for @voiceAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak again'**
+  String get voiceAgain;
+
+  /// No description provided for @voiceNoSpeechTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing heard'**
+  String get voiceNoSpeechTitle;
+
+  /// No description provided for @voiceNoSpeechBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech was picked up. Check the microphone and try again.'**
+  String get voiceNoSpeechBody;
+
+  /// No description provided for @voiceTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get voiceTryAgain;
+
+  /// No description provided for @voiceTypeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get voiceTypeInstead;
+
+  /// No description provided for @voiceDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is off'**
+  String get voiceDeniedTitle;
+
+  /// No description provided for @voiceDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow cannot hear you without microphone permission.'**
+  String get voiceDeniedBody;
+
+  /// No description provided for @voiceDeniedBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access was refused for good. Turn it on in the system settings, then try again.'**
+  String get voiceDeniedBlockedBody;
+
+  /// No description provided for @voiceOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system settings'**
+  String get voiceOpenSettings;
+
+  /// No description provided for @voiceAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get voiceAskAgain;
+
+  /// No description provided for @voiceOpenSettingsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings page could not be opened. Open the system settings and allow the microphone for TaskFlow.'**
+  String get voiceOpenSettingsFailed;
+
+  /// No description provided for @voiceUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is not available'**
+  String get voiceUnavailableTitle;
+
+  /// No description provided for @voiceUnavailableNotInBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'This build of TaskFlow has no speech recognition. Typing works as always.'**
+  String get voiceUnavailableNotInBuild;
+
+  /// No description provided for @voiceUnavailableNoRecognizer.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has nothing to recognise speech with. Typing works as always.'**
+  String get voiceUnavailableNoRecognizer;
+
+  /// No description provided for @voiceUnavailableNoMic.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no microphone. Typing works as always.'**
+  String get voiceUnavailableNoMic;
+
+  /// No description provided for @voiceUnavailableFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition stopped working. Typing works as always.'**
+  String get voiceUnavailableFailed;
+
+  /// No description provided for @printSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Print and share'**
+  String get printSection;
+
+  /// No description provided for @printIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents to print or send. They are made on this device from what the app holds right now.'**
+  String get printIntro;
+
+  /// No description provided for @printFontNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF files use a standard font that draws Latin letters only. Arabic, Urdu, Chinese and other scripts show as ? in a PDF. The standup text keeps every character.'**
+  String get printFontNote;
+
+  /// No description provided for @printTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task list (PDF)'**
+  String get printTasksTitle;
+
+  /// No description provided for @printTasksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every open task, grouped by project, with due dates.'**
+  String get printTasksBody;
+
+  /// No description provided for @printWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly print planner (PDF)'**
+  String get printWeekTitle;
+
+  /// No description provided for @printWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This week, Monday first: tasks by day and time, and a strip for your habits. Printed sideways.'**
+  String get printWeekBody;
+
+  /// No description provided for @printDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard (PDF)'**
+  String get printDashboardTitle;
+
+  /// No description provided for @printDashboardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s figures and tasks on one page.'**
+  String get printDashboardBody;
+
+  /// No description provided for @printStandupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Standup (text)'**
+  String get printStandupTitle;
+
+  /// No description provided for @printStandupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Done yesterday, doing today and blockers, as text you can paste into a chat.'**
+  String get printStandupBody;
+
+  /// No description provided for @printButtonPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF'**
+  String get printButtonPdf;
+
+  /// No description provided for @printButtonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Save text file'**
+  String get printButtonText;
+
+  /// No description provided for @printButtonCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get printButtonCopy;
+
+  /// No description provided for @printCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied the standup to the clipboard.'**
+  String get printCopied;
+
+  /// No description provided for @printScriptWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved with a limit: {scripts} could not be drawn and show as ? in the PDF.'**
+  String printScriptWarning(String scripts);
+
+  /// No description provided for @printScriptArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic and Urdu text'**
+  String get printScriptArabic;
+
+  /// No description provided for @printScriptCjk.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese, Japanese and Korean text'**
+  String get printScriptCjk;
+
+  /// No description provided for @printScriptOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Text in other scripts'**
+  String get printScriptOther;
+
+  /// No description provided for @printLblTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get printLblTasks;
+
+  /// No description provided for @printLblWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly planner'**
+  String get printLblWeek;
+
+  /// No description provided for @printLblDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get printLblDashboard;
+
+  /// No description provided for @printLblStandup.
+  ///
+  /// In en, this message translates to:
+  /// **'Standup'**
+  String get printLblStandup;
+
+  /// No description provided for @printLblGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get printLblGenerated;
+
+  /// No description provided for @printLblWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of'**
+  String get printLblWeekOf;
+
+  /// No description provided for @printLblInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get printLblInbox;
+
+  /// No description provided for @printLblTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get printLblTask;
+
+  /// No description provided for @printLblDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get printLblDue;
+
+  /// No description provided for @printLblPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get printLblPriority;
+
+  /// No description provided for @printLblStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get printLblStatus;
+
+  /// No description provided for @printLblTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get printLblTime;
+
+  /// No description provided for @printLblHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get printLblHabits;
+
+  /// No description provided for @printLblNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get printLblNothing;
+
+  /// No description provided for @printLblOpenTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get printLblOpenTasks;
+
+  /// No description provided for @printLblDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get printLblDueToday;
+
+  /// No description provided for @printLblOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get printLblOverdue;
+
+  /// No description provided for @printLblCompletedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed today'**
+  String get printLblCompletedToday;
+
+  /// No description provided for @printLblFocusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes'**
+  String get printLblFocusMinutes;
+
+  /// No description provided for @printLblHabitsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits done'**
+  String get printLblHabitsDone;
+
+  /// No description provided for @printLblToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get printLblToday;
+
+  /// No description provided for @printLblDoneYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done yesterday'**
+  String get printLblDoneYesterday;
+
+  /// No description provided for @printLblDoingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Doing today'**
+  String get printLblDoingToday;
+
+  /// No description provided for @printLblBlockers.
+  ///
+  /// In en, this message translates to:
+  /// **'Blockers'**
+  String get printLblBlockers;
+
+  /// No description provided for @printLblNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get printLblNone;
+
+  /// No description provided for @printLblDoneMark.
+  ///
+  /// In en, this message translates to:
+  /// **'x'**
+  String get printLblDoneMark;
 }
 
 class _AppLocalizationsDelegate

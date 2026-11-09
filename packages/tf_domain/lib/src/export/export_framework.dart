@@ -10,10 +10,14 @@ library;
 
 import 'dart:typed_data';
 
+import 'print_layout.dart';
+
 enum ExportFormat {
   json('json', 'application/json'),
   ics('ics', 'text/calendar'),
-  csv('csv', 'text/csv');
+  csv('csv', 'text/csv'),
+  pdf('pdf', 'application/pdf'),
+  text('txt', 'text/plain');
 
   const ExportFormat(this.extension, this.mimeType);
   final String extension;
@@ -76,6 +80,7 @@ final class ExportOptions {
     this.includeDeleted = false,
     this.csvUtf8Bom = false,
     this.dueLabel = 'Due',
+    this.printLabels,
   });
 
   /// JSON only: also write rows that were deleted (tombstones). Off by
@@ -87,6 +92,10 @@ final class ExportOptions {
 
   /// ICS only: the word for "Due" in event descriptions and categories.
   final String dueLabel;
+
+  /// Print outputs only: the words of the layouts, in the person's language.
+  /// English when null.
+  final PrintLabels? printLabels;
 }
 
 /// Everything one run gets.
@@ -116,6 +125,7 @@ final class ExportArtifact {
     required this.bytes,
     required this.recordCount,
     this.counts = const {},
+    this.warnings = const [],
   });
 
   final String fileName;
@@ -128,6 +138,10 @@ final class ExportArtifact {
 
   /// Records by kind, for the confirmation message.
   final Map<String, int> counts;
+
+  /// Stable codes of things the person should know about the file, such as
+  /// `script-arabic` (those characters could not be drawn).
+  final List<String> warnings;
 
   bool get isEmpty => recordCount == 0;
 }

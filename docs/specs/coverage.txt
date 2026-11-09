@@ -1,0 +1,146 @@
+# Spec coverage manifest (P7-T01).
+#
+# One line per screen (S-xx), state (ST-xx) and locked feature (F-xx, the 20
+# rows of 00-STAGE-A-DECISIONS.md section 2.1). Read by
+# apps/taskflow/test/spec_coverage_test.dart, which fails when a screen or
+# feature is added to or removed from the specs without a line here, when a
+# named file is missing, or when the set of gaps differs from the deliberate
+# list in the test.
+#
+# Format:  ID | status | implementation | tests | note
+#   status          built | partial | gap | skipped
+#   implementation  files relative to apps/taskflow, comma separated, or -
+#   tests           files relative to apps/taskflow, comma separated, or -
+#   note            required for partial, gap and skipped
+# A device-bound item (needs a phone or a PC to prove) says so in the note.
+
+S-01 | built | lib/src/features/today/today_screen.dart | test/features/today/today_screen_test.dart |
+S-02 | built | lib/src/features/capture/quick_capture.dart | test/features/capture/quick_capture_test.dart | voice entry is ST-12
+S-03 | built | lib/src/features/inbox/inbox_screen.dart | test/features/inbox/inbox_screen_test.dart |
+S-04 | gap | - | - | Daily note: no per-day note entry point yet; notes exist (S-51) but nothing opens "the note for this date"
+S-05 | built | lib/src/features/ritual/ritual_hub_screen.dart | test/features/ritual/ritual_hub_test.dart |
+S-06 | built | lib/src/features/plan/plan_screen.dart | test/features/plan/plan_screen_test.dart |
+S-07 | built | lib/src/features/tasks/tasks_screen.dart | test/features/tasks/tasks_screen_test.dart | list, board, table, timeline, mind map, gallery and files modes
+S-08 | built | lib/src/features/tasks/task_detail_screen.dart | test/features/tasks/task_detail_test.dart |
+S-09 | built | lib/src/features/tasks/form/task_form.dart | test/features/tasks/task_form_test.dart |
+S-10 | built | lib/src/features/tasks/bulk/bulk_bar.dart | test/features/tasks/bulk_test.dart |
+S-11 | built | lib/src/features/tasks/task_filters_bar.dart | test/features/tasks/tasks_screen_test.dart |
+S-12 | gap | - | - | Saved views: filters are not stored under a name yet
+S-13 | built | lib/src/features/tasks/smart_view_tabs.dart | test/features/tasks/tasks_screen_test.dart | Someday is a smart view of the task workspace
+S-14 | gap | - | - | Logbook: no list of completed tasks grouped by day
+S-15 | built | lib/src/features/tags/tags_screen.dart | test/features/tags/tags_screen_test.dart |
+S-16 | built | lib/src/features/templates/templates_screen.dart | test/features/templates/templates_screen_test.dart |
+S-17 | built | lib/src/features/eisenhower/eisenhower_screen.dart | test/features/eisenhower/eisenhower_test.dart |
+S-18 | built | lib/src/features/recurrence/recurrence_screen.dart | test/features/recurrence/recurrence_screen_test.dart |
+S-19 | built | lib/src/features/recurrence/recurrence_form.dart | test/features/recurrence/recurrence_form_test.dart |
+S-20 | partial | lib/src/features/recurrence/occurrence_sheet.dart | test/features/recurrence/occurrences_in_lists_test.dart | occurrences show inside lists and a sheet; there is no dedicated schedule screen
+S-21 | built | lib/src/features/calendar/week_view.dart | test/features/calendar/week_view_test.dart |
+S-22 | built | lib/src/features/calendar/month_view.dart | test/features/calendar/month_view_test.dart |
+S-23 | partial | lib/src/features/habits/year_heatmap.dart | test/features/habits/habit_detail_screen_test.dart | the year heatmap exists for habits; a calendar-wide completion heatmap is not built
+S-24 | built | lib/src/features/settings/notifications/reminders_screen.dart | test/features/settings/notifications/reminders_screen_test.dart |
+S-25 | built | lib/src/features/projects/projects_screen.dart | test/features/projects/projects_screen_test.dart |
+S-26 | built | lib/src/features/projects/project_detail_screen.dart | test/features/projects/projects_screen_test.dart |
+S-27 | built | lib/src/features/areas/areas_screen.dart | test/features/areas/areas_screen_test.dart |
+S-28 | built | lib/src/features/milestones/milestones_overview_screen.dart | test/features/milestones/milestones_screen_test.dart |
+S-29 | built | lib/src/features/goals/goals_screen.dart | test/features/goals/goals_screen_test.dart |
+S-30 | built | lib/src/features/sprints/sprints_screen.dart | test/features/sprints/sprints_test.dart |
+S-31 | built | lib/src/features/review/weekly_review_screen.dart | test/features/review/weekly_review_screen_test.dart |
+S-32 | built | lib/src/features/dependencies/dependency_graph_screen.dart | test/features/dependencies/dependency_graph_test.dart |
+S-33 | built | lib/src/features/roadmap/roadmap_screen.dart | test/features/tasks/gantt_view_test.dart |
+S-34 | built | lib/src/features/templates/templates_screen.dart | test/features/templates/templates_screen_test.dart | the templates screen has a project kind
+S-35 | built | lib/src/features/student/student_screen.dart | test/features/student/student_test.dart |
+S-36 | built | lib/src/features/habits/habits_screen.dart | test/features/habits/habits_screen_test.dart |
+S-37 | built | lib/src/features/habits/habit_detail_screen.dart | test/features/habits/habit_detail_screen_test.dart |
+S-38 | built | lib/src/features/habits/challenge_panel.dart | test/features/habits/habit_model_test.dart |
+S-39 | built | lib/src/features/routine/routine_screen.dart | test/features/routine/routine_screen_test.dart |
+S-40 | built | lib/src/features/wellness/wellness_hub_screen.dart | test/features/wellness/wellness_hub_test.dart |
+S-41 | built | lib/src/features/wellness/mood_screen.dart | test/features/wellness/wellbeing_screens_test.dart |
+S-42 | built | lib/src/features/wellness/sleep_screen.dart | test/features/wellness/wellbeing_screens_test.dart |
+S-43 | built | lib/src/features/wellness/gratitude_screen.dart | test/features/wellness/wellbeing_screens_test.dart |
+S-44 | built | lib/src/features/wellness/water_steps_screen.dart | test/features/wellness/wellbeing_screens_test.dart |
+S-45 | built | lib/src/features/wellness/wellbeing_report_screen.dart | test/features/wellness/wellbeing_screens_test.dart |
+S-46 | built | lib/src/features/focus/focus_screen.dart | test/features/focus/focus_screen_test.dart |
+S-47 | built | lib/src/shell/focus_overlay.dart | test/shell/focus_overlay_test.dart |
+S-48 | built | lib/src/features/focus/focus_history_screen.dart | test/features/focus/focus_history_screen_test.dart |
+S-49 | built | lib/src/features/focus/sound/focus_sound_screen.dart | test/features/focus/sound/focus_sound_test.dart | sound is synthesised; hearing it is a device check
+S-50 | partial | lib/src/features/focus/blocker/blocker_screen.dart, lib/src/platform/blocker/blocker_platform.dart | test/features/focus/blocker/blocker_test.dart | focus lock, blocklist and honest states are built; enforcement is not in this build (spike record), device-bound
+S-51 | built | lib/src/features/notes/notes_screen.dart | test/features/notes/notes_screen_test.dart |
+S-52 | built | lib/src/features/notes/editor/note_editor_screen.dart | test/features/notes/note_editor_test.dart |
+S-53 | built | lib/src/features/notes/folder_tree_panel.dart | test/features/notes/notes_screen_test.dart |
+S-54 | built | lib/src/features/notes/versions/version_history_panel.dart | test/features/notes/version_history_test.dart |
+S-55 | built | lib/src/features/whiteboard/whiteboard_screen.dart | test/features/whiteboard/whiteboard_test.dart |
+S-56 | built | lib/src/features/knowledge/knowledge_graph_screen.dart | test/features/knowledge/knowledge_graph_test.dart |
+S-57 | built | lib/src/features/reading/reading_screen.dart | test/features/reading/reading_screen_test.dart |
+S-58 | built | lib/src/features/finance/finance_screen.dart | test/features/finance/dashboard_screen_test.dart |
+S-59 | built | lib/src/features/finance/transactions/transactions_screen.dart | test/features/finance/transactions_screen_test.dart |
+S-60 | built | lib/src/features/finance/transaction_form/balance_preview.dart | test/features/finance/transaction_form_test.dart |
+S-61 | built | lib/src/features/finance/accounts/accounts_screen.dart | test/features/finance/accounts_screen_test.dart |
+S-62 | built | lib/src/features/finance/transfers/transfers_screen.dart | test/features/finance/transfers_screen_test.dart |
+S-63 | built | lib/src/features/finance/budgets/budgets_screen.dart | test/features/finance/budgets_screen_test.dart |
+S-64 | built | lib/src/features/finance/savings/savings_screen.dart | test/features/finance/savings_screen_test.dart |
+S-65 | built | lib/src/features/finance/debts/debts_screen.dart | test/features/finance/debts_screen_test.dart |
+S-66 | built | lib/src/features/finance/debts/debt_detail_screen.dart | test/features/finance/debts_screen_test.dart |
+S-67 | built | lib/src/features/finance/receipts/receipt_vault_screen.dart | test/features/finance/receipt_vault_test.dart |
+S-68 | gap | - | - | Statements: no monthly statement view or export
+S-69 | gap | - | - | Finance analytics: the finance dashboard (S-58) has month summary and category donut; the longer trend screen is not built
+S-70 | built | lib/src/features/progression/character_screen.dart | test/features/progression/character_screen_test.dart |
+S-71 | built | lib/src/features/progression/collection_screen.dart | test/features/progression/collection_screen_test.dart |
+S-72 | built | lib/src/features/progression/program_screen.dart | test/features/progression/program_screen_test.dart |
+S-73 | built | lib/src/features/progression/seasons_screen.dart | test/features/progression/seasons_screen_test.dart |
+S-74 | built | lib/src/features/progression/achievements_screen.dart | test/features/progression/achievements_screen_test.dart |
+S-75 | built | lib/src/features/progression/celebration_host.dart | test/features/progression/celebration_test.dart |
+S-76 | built | lib/src/features/progression/records_screen.dart | test/features/progression/records_screen_test.dart |
+S-77 | built | lib/src/features/analytics/analytics_screen.dart | test/features/analytics/analytics_test.dart |
+S-78 | built | lib/src/features/activity/activity_screen.dart | test/features/activity/activity_test.dart |
+S-79 | built | lib/src/features/automations/automations_screen.dart | test/features/automations/automations_test.dart |
+S-80 | built | lib/src/features/automations/automations_screen.dart | test/features/automations/automations_test.dart | rule builder route /automations/rule/:id
+S-81 | built | lib/src/features/automations/automations_screen.dart | test/features/automations/automations_test.dart |
+S-82 | built | lib/src/features/automations/automations_screen.dart | test/features/automations/automations_test.dart |
+S-83 | built | lib/src/features/search/command_palette.dart, lib/src/features/search/search_screen.dart | test/features/search/command_palette_test.dart |
+S-84 | built | lib/src/features/settings/settings_screen.dart | test/features/settings/settings_hub_test.dart |
+S-85 | built | lib/src/features/settings/appearance/appearance_screen.dart | test/features/settings/appearance/appearance_screen_test.dart |
+S-86 | built | lib/src/features/settings/categories/categories_screen.dart | test/features/settings/categories/categories_test.dart | statuses and priorities stay fixed (decision P7-D2)
+S-87 | built | lib/src/features/settings/notifications/notification_settings_screen.dart | test/features/settings/notifications/notification_settings_screen_test.dart |
+S-88 | built | lib/src/features/plan/energy_zones_screen.dart | test/features/plan/energy_zones_screen_test.dart |
+S-89 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart |
+S-90 | built | lib/src/features/settings/export/export_screen.dart, lib/src/features/settings/data_backup/data_backup_screen.dart | test/features/settings/export/export_screen_test.dart | print outputs are F-15 to F-18 (section Print and share)
+S-91 | skipped | - | - | Import conflict resolution: import of old-app data is out of scope (docs/handoff/DECISIONS.md, scope change 2026-11-02)
+S-92 | built | lib/src/features/onboarding/onboarding_screen.dart | test/features/onboarding/onboarding_flow_test.dart |
+S-93 | built | lib/src/features/settings/help/help_screen.dart | test/features/settings/help/help_test.dart |
+S-94 | built | lib/src/features/settings/settings_screen.dart | test/features/settings/shortcuts/shortcuts_reference_test.dart | reference lives in the shortcuts folder
+S-95 | built | lib/src/features/settings/health/health_screen.dart | test/features/settings/health/health_screen_test.dart |
+S-96 | built | lib/src/features/settings/about/about_screen.dart | test/features/settings/about/about_screen_test.dart |
+
+ST-01 | built | lib/src/features/onboarding/onboarding_screen.dart | test/features/onboarding/onboarding_flow_test.dart |
+ST-02 | built | lib/src/features/onboarding/demo_banner.dart | test/features/onboarding/modules_test.dart |
+ST-03 | skipped | - | - | Offline: not applicable, the app is local-first (01-SCREEN-INVENTORY.md)
+ST-04 | built | lib/src/bootstrap/startup_loading_screen.dart | test/bootstrap/bootstrap_gate_test.dart |
+ST-05 | built | lib/src/bootstrap/bootstrap_error_screen.dart | test/bootstrap/recovery_test.dart |
+ST-06 | built | lib/src/features/settings/notifications/permission_states.dart | test/features/settings/notifications/notification_settings_test.dart |
+ST-07 | built | lib/src/core/errors/storage_full_notice.dart | test/core/errors/storage_full_test.dart |
+ST-08 | built | lib/src/shell/focus_overlay.dart | test/shell/focus_overlay_test.dart |
+ST-09 | built | lib/src/features/tasks/bulk/bulk_bar.dart | test/features/tasks/bulk_test.dart |
+ST-10 | built | lib/src/shell/app_shell.dart | test/hardening/narrow_scale_test.dart |
+ST-11 | gap | - | - | Very large data set: lists are lazy, but no 10,000-task behaviour test exists (P9-T09)
+ST-12 | partial | lib/src/features/capture/voice/voice_panel.dart, lib/src/platform/voice/voice_engine.dart | test/features/capture/voice/voice_capture_test.dart | all nine states, permission paths and review-before-use are built and tested with a fake engine; this build has no recognition engine (spike record), device-bound
+
+F-01 | built | lib/src/features/people/people_screen.dart | test/features/people/people_test.dart | votes
+F-02 | built | lib/src/features/people/people_screen.dart | test/features/people/people_test.dart | assignees
+F-03 | built | lib/src/features/whiteboard/whiteboard_screen.dart | test/features/whiteboard/whiteboard_test.dart |
+F-04 | built | lib/src/features/tasks/mindmap/mindmap_panel.dart | test/features/tasks/mindmap_test.dart |
+F-05 | built | lib/src/features/knowledge/knowledge_graph_screen.dart | test/features/knowledge/knowledge_graph_test.dart |
+F-06 | built | lib/src/features/dependencies/dependency_graph_screen.dart | test/features/dependencies/dependency_graph_test.dart |
+F-07 | built | lib/src/features/roadmap/roadmap_screen.dart | test/features/tasks/gantt_view_test.dart |
+F-08 | built | lib/src/features/focus/sound/focus_sound_screen.dart | test/features/focus/sound/focus_sound_test.dart | binaural beats; audible output is a device check
+F-09 | partial | lib/src/features/capture/voice/voice_panel.dart | test/features/capture/voice/voice_capture_test.dart | see ST-12: the capture flow is built, real recognition is not in this build
+F-10 | partial | lib/src/features/focus/blocker/blocker_screen.dart | test/features/focus/blocker/blocker_test.dart | see S-50: no OS-level enforcement in this build
+F-11 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | world clock field type
+F-12 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | location field type
+F-13 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | button field type
+F-14 | built | lib/src/features/student/student_screen.dart | test/features/student/student_test.dart |
+F-15 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter pdf-tasks; PDFs draw Latin letters only (decision P7-P3)
+F-16 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter pdf-week; PDFs draw Latin letters only (decision P7-P3)
+F-17 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter pdf-dashboard; PDFs draw Latin letters only (decision P7-P3)
+F-18 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter txt-standup; PDFs draw Latin letters only (decision P7-P3)
+F-19 | built | lib/src/features/tasks/gallery/gallery_view.dart | test/features/tasks/gallery_files_test.dart |
+F-20 | gap | - | - | Five languages: P9 (translations are not part of P7)

@@ -140,6 +140,9 @@ const _prefixes = <String>{
   'student', // Student mode S-35 (P7-T31)
   'fsound', // Focus sound S-49 (P7-T32)
   'catedit', // Categories S-86 (P7-T36)
+  'blocker', // Distraction blocker S-50 and the focus lock (P7-T33)
+  'voice', // Voice capture ST-12 (P7-T34)
+  'print', // Print outputs on the Export screen (P7-T39)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

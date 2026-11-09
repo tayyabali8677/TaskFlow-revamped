@@ -647,3 +647,39 @@ Nothing here could run in the headless container. The widget tests use a fake fi
    - [ ] It all works without the mouse and the focus ring is visible. Result: `______`
 3. Open Student mode from Projects. Add two subjects with credits and a final grade each, an assignment due yesterday and one due next week, an exam, and log 45 minutes.
    - [ ] The GPA, credits, Overdue and Upcoming counts, exam countdown and heat map match what you entered. Result: `______`
+
+## S. Distraction blocker and voice capture on devices (P7-T33, T34)
+
+This build ships the focus lock for real and an honest "not available in this build" blocker and voice screen. These steps check the parts a headless run could not, and collect what a future enforcing build needs.
+
+### S1. Distraction blocker and focus lock (Windows and Android)
+
+1. Open Focus, then Distraction blocker. Read the first panel.
+   - [ ] It says "Nothing. This build cannot block apps or websites." and the master switch and Strict mode are off and greyed with a reason. Result: `______`
+2. Add an app (`chrome`) and a site (`https://www.youtube.com/watch`). Close and reopen the app.
+   - [ ] The entries are still there, the site shows as `youtube.com`. Result: `______`
+3. Start a focus session, then press the Android back button on the Focus screen (phone) or close the window with the X (Windows).
+   - [ ] A dialog "Leave your focus session?" appears with Stay and Leave anyway. Stay keeps the app open. Result: `______`
+   - [ ] On Windows the close request really reaches the dialog on the installed MSIX build (it may not; note what happens). Result: `______`
+4. Turn the focus lock off on the blocker screen and repeat step 3.
+   - [ ] Nothing asks. Result: `______`
+5. Phone at the largest system font: open the blocker screen.
+   - [ ] Nothing is cut off, every button can be reached. Result: `______`
+6. For the future enforcing build, record on your own phone: Settings, Special app access, "Usage access", "Accessibility" and "Display over other apps" exist and which of them your ROM lets a sideloaded app use.
+   - [ ] Result per permission: `______`. Does the ROM kill a background service after the screen is off for ten minutes? `______`
+7. On the Windows PC, record whether an MSIX-installed app can see the foreground window of another program (needs a harness, not this build). Skip if you do not want enforcement.
+
+### S2. Voice capture (Windows and Android)
+
+This build has no speech recognition engine (decision P7-W1), so S2 checks the honest state and collects what a future engine needs.
+
+1. Open quick capture (Ctrl+N on Windows, the add button on the phone) and press Speak.
+   - [ ] A panel says "Voice input is not available" and "This build of TaskFlow has no speech recognition. Typing works as always." Result: `______`
+2. Press Type instead.
+   - [ ] The panel closes and the cursor is back in the capture field. Nothing was recorded (the phone shows no microphone indicator at any point). Result: `______`
+3. Phone at the largest system font, repeat step 1.
+   - [ ] The panel fits and Type instead can be reached. Result: `______`
+4. On the phone, note whether the system speech service exists: Settings, Languages, Voice input or Speech services. Note whether it works without a VPN and without Google services.
+   - [ ] Result: `______`
+5. If you want voice capture, decide on the offline engine (decision P7-W1) and say which languages matter most (English, Chinese, Urdu, Arabic, Spanish). The follow-up task needs a 70 to 200 MB model and a device run of: permission prompt, refusal, "don't ask again", a phone call during listening, background noise, accuracy on ten sentences per language.
+   - [ ] Decision: `______`

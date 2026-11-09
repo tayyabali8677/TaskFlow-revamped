@@ -97,8 +97,10 @@ Future<void> _settle(AppHarness h) async {
 /// what is far from the viewport does not exist yet.
 Future<void> _reveal(AppHarness h, Finder finder) async {
   final scroll = find.byType(Scrollable).first;
-  for (var i = 0; i < 40 && finder.evaluate().isEmpty; i++) {
-    await h.tester.drag(scroll, Offset(0, i < 20 ? -300 : 300));
+  // The page has grown with each section (the print outputs are the last),
+  // so look further in each direction.
+  for (var i = 0; i < 120 && finder.evaluate().isEmpty; i++) {
+    await h.tester.drag(scroll, Offset(0, i < 40 ? -300 : 300));
     await h.tester.pump();
   }
   expect(finder, findsWidgets, reason: 'never built');

@@ -8,6 +8,9 @@
 /// dialog's own Cancel).
 library;
 
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_domain/tf_domain.dart';
 
@@ -64,9 +67,22 @@ sealed class ExportNotice {
 }
 
 final class ExportSaved extends ExportNotice {
-  const ExportSaved({required this.fileName, required this.count});
+  const ExportSaved({
+    required this.fileName,
+    required this.count,
+    this.warnings = const [],
+  });
   final String fileName;
   final int count;
+
+  /// Codes from the artifact, such as `script-arabic`; the widget maps them
+  /// to words.
+  final List<String> warnings;
+}
+
+/// The text was put on the clipboard instead of in a file.
+final class ExportCopiedNotice extends ExportNotice {
+  const ExportCopiedNotice();
 }
 
 /// The person stopped it. Nothing was written.
@@ -124,10 +140,15 @@ class ExportController extends Notifier<ExportRunState> {
 
   /// Builds exporter [id] and offers the file. [dueLabel] is the word for
   /// "Due" written into calendar events.
+  ///
+  /// [printLabels] are the words of the print outputs. With [copy] the text
+  /// of a text output goes to the clipboard instead of a file.
   Future<void> run(
     String id, {
     required String dialogTitle,
     required String dueLabel,
+    PrintLabels? printLabels,
+    bool copy = false,
   }) async {
     final busy = ref.read(dataBusyProvider.notifier);
     if (state.isRunning || !busy.tryBegin(DataOperation.exporting)) return;
@@ -148,6 +169,7 @@ class ExportController extends Notifier<ExportRunState> {
             includeDeleted: choices.includeDeleted,
             csvUtf8Bom: choices.csvUtf8Bom,
             dueLabel: dueLabel,
+            printLabels: printLabels,
           ),
           onProgress: (p) {
             if (state.runningId == id) {
@@ -163,6 +185,11 @@ class ExportController extends Notifier<ExportRunState> {
       cancellation.throwIfCancelled();
       if (artifact.isEmpty) {
         notice = const ExportNothingNotice();
+      } else if (copy) {
+        await Clipboard.setData(
+          ClipboardData(text: utf8.decode(artifact.bytes)),
+        );
+        notice = const ExportCopiedNotice();
       } else {
         state = ExportRunState(runningId: id, stage: ExportStage.saving);
         final saved = await ref.read(fileGatewayProvider).saveFile(
@@ -176,6 +203,7 @@ class ExportController extends Notifier<ExportRunState> {
           notice = ExportSaved(
             fileName: artifact.fileName,
             count: artifact.recordCount,
+            warnings: artifact.warnings,
           );
           await _remember(clock());
         }
