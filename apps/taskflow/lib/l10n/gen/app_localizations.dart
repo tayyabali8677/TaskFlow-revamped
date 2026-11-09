@@ -26062,6 +26062,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Most votes first'**
   String get peopleSortByVotes;
+
+  /// No description provided for @galleryViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get galleryViewName;
+
+  /// No description provided for @galleryFieldYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get galleryFieldYes;
+
+  /// No description provided for @galleryFieldRating.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} star} other{{count} stars}}'**
+  String galleryFieldRating(int count);
+
+  /// No description provided for @galleryFieldLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {value}'**
+  String galleryFieldLine(String name, String value);
+
+  /// No description provided for @tfilesViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get tfilesViewName;
+
+  /// No description provided for @tfilesKindImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get tfilesKindImage;
+
+  /// No description provided for @tfilesKindDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get tfilesKindDocument;
+
+  /// No description provided for @tfilesKindAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get tfilesKindAudio;
+
+  /// No description provided for @tfilesKindVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get tfilesKindVideo;
+
+  /// No description provided for @tfilesKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get tfilesKindOther;
+
+  /// No description provided for @tfilesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Files on tasks are not available yet'**
+  String get tfilesEmptyTitle;
+
+  /// No description provided for @tfilesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This view will list the files attached to your tasks. Attaching a file to a task is not built yet, so there is nothing to show. Your tasks and their data are not affected.'**
+  String get tfilesEmptyBody;
+
+  /// No description provided for @tfilesNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No files of this type'**
+  String get tfilesNoResultsTitle;
+
+  /// No description provided for @tfilesNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No {kind} are attached to any task.'**
+  String tfilesNoResults(String kind);
+
+  /// No description provided for @tfilesClearFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all files'**
+  String get tfilesClearFilter;
+
+  /// No description provided for @tfilesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String tfilesFilterAll(int count);
+
+  /// No description provided for @tfilesFilterKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} ({count})'**
+  String tfilesFilterKind(String kind, int count);
+
+  /// No description provided for @tfilesPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a file to see its details.'**
+  String get tfilesPickOne;
+
+  /// No description provided for @tfilesRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, on {task}, {size}'**
+  String tfilesRowLabel(String name, String task, String size);
+
+  /// No description provided for @tfilesPendingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Not here yet'**
+  String get tfilesPendingBadge;
+
+  /// No description provided for @tfilesPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has not arrived on this device yet. It appears here once it has synced.'**
+  String get tfilesPendingBody;
+
+  /// No description provided for @tfilesOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the task'**
+  String get tfilesOpenTask;
 }
 
 class _AppLocalizationsDelegate

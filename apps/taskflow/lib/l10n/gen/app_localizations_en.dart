@@ -16638,4 +16638,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get peopleSortByVotes => 'Most votes first';
+
+  @override
+  String get galleryViewName => 'Gallery';
+
+  @override
+  String get galleryFieldYes => 'Yes';
+
+  @override
+  String galleryFieldRating(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '$count star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String galleryFieldLine(String name, String value) {
+    return '$name: $value';
+  }
+
+  @override
+  String get tfilesViewName => 'Files';
+
+  @override
+  String get tfilesKindImage => 'Images';
+
+  @override
+  String get tfilesKindDocument => 'Documents';
+
+  @override
+  String get tfilesKindAudio => 'Audio';
+
+  @override
+  String get tfilesKindVideo => 'Video';
+
+  @override
+  String get tfilesKindOther => 'Other';
+
+  @override
+  String get tfilesEmptyTitle => 'Files on tasks are not available yet';
+
+  @override
+  String get tfilesEmptyBody =>
+      'This view will list the files attached to your tasks. Attaching a file to a task is not built yet, so there is nothing to show. Your tasks and their data are not affected.';
+
+  @override
+  String get tfilesNoResultsTitle => 'No files of this type';
+
+  @override
+  String tfilesNoResults(String kind) {
+    return 'No $kind are attached to any task.';
+  }
+
+  @override
+  String get tfilesClearFilter => 'Show all files';
+
+  @override
+  String tfilesFilterAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String tfilesFilterKind(String kind, int count) {
+    return '$kind ($count)';
+  }
+
+  @override
+  String get tfilesPickOne => 'Pick a file to see its details.';
+
+  @override
+  String tfilesRowLabel(String name, String task, String size) {
+    return '$name, on $task, $size';
+  }
+
+  @override
+  String get tfilesPendingBadge => 'Not here yet';
+
+  @override
+  String get tfilesPendingBody =>
+      'This file has not arrived on this device yet. It appears here once it has synced.';
+
+  @override
+  String get tfilesOpenTask => 'Open the task';
 }
