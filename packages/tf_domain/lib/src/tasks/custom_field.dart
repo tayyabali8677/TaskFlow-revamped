@@ -14,6 +14,7 @@ library;
 
 import 'dart:convert';
 
+import '../nlp/nlp_text.dart' show normaliseDigitsKeepLength;
 import '../value_objects/local_date.dart';
 
 /// The field types, in the order the editor offers them.
@@ -107,7 +108,7 @@ FieldParse parseFieldInput(
     case CustomFieldKind.text:
       return FieldOk(jsonEncode(text));
     case CustomFieldKind.number:
-      final n = num.tryParse(text);
+      final n = parseNumberInput(text);
       if (n == null || n.isNaN || n.isInfinite) {
         return const FieldInvalid(FieldProblem.notANumber);
       }
@@ -137,6 +138,39 @@ FieldParse parseFieldInput(
     case CustomFieldKind.button:
       return const FieldInvalid(FieldProblem.wrongShape);
   }
+}
+
+/// A number as a person types it, or null.
+///
+/// Understands Arabic-Indic and Persian digits, the Arabic decimal and
+/// thousands separators, a decimal comma ("1,5"), grouped thousands ("1,234",
+/// "1.234,5", "1 234") and the Unicode minus. Only plain decimal notation (and
+/// an exponent) is accepted: Dart's own parser would also take hexadecimal
+/// text ("0x1F"), "Infinity" and "NaN".
+num? parseNumberInput(String input) {
+  var s = normaliseDigitsKeepLength(input.trim())
+      .replaceAll('−', '-')
+      .replaceAll(RegExp('[\\s   ]'), '');
+  if (s.isEmpty) return null;
+  final dots = '.'.allMatches(s).length;
+  final commas = ','.allMatches(s).length;
+  if (dots > 0 && commas > 0) {
+    final decimal = s.lastIndexOf('.') > s.lastIndexOf(',') ? '.' : ',';
+    final group = decimal == '.' ? ',' : '.';
+    if (s.split(decimal).length > 2) return null;
+    s = s.replaceAll(group, '').replaceAll(decimal, '.');
+  } else if (commas > 0) {
+    final tail = s.length - s.lastIndexOf(',') - 1;
+    s = commas == 1 && tail != 3
+        ? s.replaceAll(',', '.')
+        : s.replaceAll(',', '');
+  } else if (dots > 1) {
+    s = s.replaceAll('.', '');
+  }
+  if (!RegExp(r'^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$').hasMatch(s)) {
+    return null;
+  }
+  return num.tryParse(s.startsWith('+') ? s.substring(1) : s);
 }
 
 String? _normaliseUrl(String text) {
