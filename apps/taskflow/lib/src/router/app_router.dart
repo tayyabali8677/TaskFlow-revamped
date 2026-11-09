@@ -10,6 +10,7 @@ import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/custom_fields/custom_fields_screen.dart';
+import '../features/eisenhower/eisenhower_screen.dart';
 import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
@@ -257,6 +258,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: recurrencePath,
             name: 'recurrence',
             builder: (context, state) => const RecurrenceScreen(),
+          ),
+          GoRoute(
+            path: eisenhowerPath,
+            name: 'eisenhower',
+            builder: (context, state) => const EisenhowerScreen(),
           ),
           GoRoute(
             path: templatesPath,

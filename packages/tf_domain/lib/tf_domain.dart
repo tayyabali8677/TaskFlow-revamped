@@ -77,6 +77,7 @@ export 'src/sync/uuid.dart';
 export 'src/value_objects/hlc.dart';
 export 'src/tasks/custom_field.dart';
 export 'src/tasks/due_label.dart';
+export 'src/tasks/eisenhower.dart';
 export 'src/tasks/position.dart';
 export 'src/tasks/smart_view.dart';
 export 'src/tasks/task_number.dart';

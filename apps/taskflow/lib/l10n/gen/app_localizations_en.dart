@@ -16724,4 +16724,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tfilesOpenTask => 'Open the task';
+
+  @override
+  String get eisenLink => 'Eisenhower matrix';
+
+  @override
+  String get eisenPaletteCommand => 'Go to the Eisenhower matrix';
+
+  @override
+  String get eisenTitle => 'Eisenhower matrix';
+
+  @override
+  String get eisenIntro =>
+      'Open tasks sorted by urgency and importance. Priority decides importance and the due date decides urgency, so moving a task changes one or both.';
+
+  @override
+  String get eisenDoNow => 'Do now';
+
+  @override
+  String get eisenDoNowHint => 'Urgent and important';
+
+  @override
+  String get eisenSchedule => 'Schedule';
+
+  @override
+  String get eisenScheduleHint => 'Important, not urgent';
+
+  @override
+  String get eisenDelegate => 'Delegate';
+
+  @override
+  String get eisenDelegateHint => 'Urgent, not important';
+
+  @override
+  String get eisenEliminate => 'Eliminate';
+
+  @override
+  String get eisenEliminateHint => 'Neither urgent nor important';
+
+  @override
+  String get eisenProjectLabel => 'Project';
+
+  @override
+  String get eisenAllProjects => 'All projects';
+
+  @override
+  String get eisenNoProjects => 'Nothing to pick';
+
+  @override
+  String get eisenRules => 'Quadrant rules';
+
+  @override
+  String get eisenEmptyTitle => 'No open tasks to sort';
+
+  @override
+  String get eisenEmptyBody =>
+      'The matrix sorts the tasks you still have to do. Add a task with a priority and a due date and it lands in a quadrant.';
+
+  @override
+  String get eisenEmptyAction => 'Go to Tasks';
+
+  @override
+  String get eisenQuadrantEmpty => 'Nothing here.';
+
+  @override
+  String eisenCountLabel(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'no tasks',
+    );
+    return '$name, $_temp0';
+  }
+
+  @override
+  String eisenTaskMenu(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get eisenTaskMenuLabel => 'Task actions';
+
+  @override
+  String get eisenMoveTo => 'Move to';
+
+  @override
+  String eisenMovedTo(String title, String quadrant) {
+    return 'Moved \"$title\" to $quadrant.';
+  }
+
+  @override
+  String get eisenMoveFailed =>
+      'That move could not be saved. The task was put back.';
+
+  @override
+  String get eisenMoveStale =>
+      'That task changed somewhere else, so it was not moved. Look at it again.';
+
+  @override
+  String get eisenRulesTitle => 'Quadrant rules';
+
+  @override
+  String get eisenRulesBody =>
+      'Choose what counts as important and as urgent. Tasks are sorted again at once.';
+
+  @override
+  String get eisenImportantLabel => 'Important from';
+
+  @override
+  String eisenImportantOption(String priority) {
+    return '$priority and above';
+  }
+
+  @override
+  String get eisenUrgentLabel => 'Urgent when due within';
+
+  @override
+  String eisenUrgentOption(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+      zero: 'Today or overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eisenSave => 'Save';
+
+  @override
+  String get eisenCancel => 'Cancel';
+
+  @override
+  String get eisenSaving => 'Saving';
+
+  @override
+  String get eisenRulesFailed =>
+      'The rules could not be saved. Nothing was changed.';
 }

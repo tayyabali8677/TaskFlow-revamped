@@ -329,13 +329,25 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                     style: Theme.of(context).textTheme.headlineLarge,
                   ),
                 ),
-                // The only in-app way to the list of repeating tasks.
-                IntrinsicWidth(
-                  child: TfButton.tertiary(
-                    key: const ValueKey('tasks-repeating-link'),
-                    label: l10n.recurrenceTitle,
-                    onPressed: () => const RecurrenceRoute().go(context),
-                  ),
+                Wrap(
+                  spacing: TfSpacing.s2,
+                  children: [
+                    // The only in-app way to the list of repeating tasks.
+                    IntrinsicWidth(
+                      child: TfButton.tertiary(
+                        key: const ValueKey('tasks-repeating-link'),
+                        label: l10n.recurrenceTitle,
+                        onPressed: () => const RecurrenceRoute().go(context),
+                      ),
+                    ),
+                    IntrinsicWidth(
+                      child: TfButton.tertiary(
+                        key: const ValueKey('tasks-eisenhower-link'),
+                        label: l10n.eisenLink,
+                        onPressed: () => const EisenhowerRoute().go(context),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

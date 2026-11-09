@@ -26194,6 +26194,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the task'**
   String get tfilesOpenTask;
+
+  /// No description provided for @eisenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Eisenhower matrix'**
+  String get eisenLink;
+
+  /// No description provided for @eisenPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the Eisenhower matrix'**
+  String get eisenPaletteCommand;
+
+  /// No description provided for @eisenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Eisenhower matrix'**
+  String get eisenTitle;
+
+  /// No description provided for @eisenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks sorted by urgency and importance. Priority decides importance and the due date decides urgency, so moving a task changes one or both.'**
+  String get eisenIntro;
+
+  /// No description provided for @eisenDoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Do now'**
+  String get eisenDoNow;
+
+  /// No description provided for @eisenDoNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent and important'**
+  String get eisenDoNowHint;
+
+  /// No description provided for @eisenSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get eisenSchedule;
+
+  /// No description provided for @eisenScheduleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Important, not urgent'**
+  String get eisenScheduleHint;
+
+  /// No description provided for @eisenDelegate.
+  ///
+  /// In en, this message translates to:
+  /// **'Delegate'**
+  String get eisenDelegate;
+
+  /// No description provided for @eisenDelegateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent, not important'**
+  String get eisenDelegateHint;
+
+  /// No description provided for @eisenEliminate.
+  ///
+  /// In en, this message translates to:
+  /// **'Eliminate'**
+  String get eisenEliminate;
+
+  /// No description provided for @eisenEliminateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither urgent nor important'**
+  String get eisenEliminateHint;
+
+  /// No description provided for @eisenProjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get eisenProjectLabel;
+
+  /// No description provided for @eisenAllProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All projects'**
+  String get eisenAllProjects;
+
+  /// No description provided for @eisenNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pick'**
+  String get eisenNoProjects;
+
+  /// No description provided for @eisenRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrant rules'**
+  String get eisenRules;
+
+  /// No description provided for @eisenEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No open tasks to sort'**
+  String get eisenEmptyTitle;
+
+  /// No description provided for @eisenEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The matrix sorts the tasks you still have to do. Add a task with a priority and a due date and it lands in a quadrant.'**
+  String get eisenEmptyBody;
+
+  /// No description provided for @eisenEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get eisenEmptyAction;
+
+  /// No description provided for @eisenQuadrantEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here.'**
+  String get eisenQuadrantEmpty;
+
+  /// No description provided for @eisenCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count, plural, =0{no tasks} one{1 task} other{{count} tasks}}'**
+  String eisenCountLabel(String name, int count);
+
+  /// No description provided for @eisenTaskMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String eisenTaskMenu(String title);
+
+  /// No description provided for @eisenTaskMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task actions'**
+  String get eisenTaskMenuLabel;
+
+  /// No description provided for @eisenMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to'**
+  String get eisenMoveTo;
+
+  /// No description provided for @eisenMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved \"{title}\" to {quadrant}.'**
+  String eisenMovedTo(String title, String quadrant);
+
+  /// No description provided for @eisenMoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That move could not be saved. The task was put back.'**
+  String get eisenMoveFailed;
+
+  /// No description provided for @eisenMoveStale.
+  ///
+  /// In en, this message translates to:
+  /// **'That task changed somewhere else, so it was not moved. Look at it again.'**
+  String get eisenMoveStale;
+
+  /// No description provided for @eisenRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrant rules'**
+  String get eisenRulesTitle;
+
+  /// No description provided for @eisenRulesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what counts as important and as urgent. Tasks are sorted again at once.'**
+  String get eisenRulesBody;
+
+  /// No description provided for @eisenImportantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Important from'**
+  String get eisenImportantLabel;
+
+  /// No description provided for @eisenImportantOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{priority} and above'**
+  String eisenImportantOption(String priority);
+
+  /// No description provided for @eisenUrgentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent when due within'**
+  String get eisenUrgentLabel;
+
+  /// No description provided for @eisenUrgentOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today or overdue} one{1 day} other{{days} days}}'**
+  String eisenUrgentOption(int days);
+
+  /// No description provided for @eisenSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get eisenSave;
+
+  /// No description provided for @eisenCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eisenCancel;
+
+  /// No description provided for @eisenSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get eisenSaving;
+
+  /// No description provided for @eisenRulesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules could not be saved. Nothing was changed.'**
+  String get eisenRulesFailed;
 }
 
 class _AppLocalizationsDelegate

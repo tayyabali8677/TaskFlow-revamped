@@ -12,6 +12,8 @@
 /// | `/tasks?view&project&tag` | [TasksRoute]   | Tasks        |
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
+/// | `/eisenhower`       | [EisenhowerRoute]    | Tasks        |
+/// | `/sprints`          | [SprintsRoute]       | Projects     |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
 /// | `/goals`           | [GoalsRoute]         | Habits       |
@@ -62,6 +64,8 @@ const String projectsPath = '/projects';
 const String areasPath = '/areas';
 const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
+const String eisenhowerPath = '/eisenhower';
+const String sprintsPath = '/sprints';
 const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
@@ -383,6 +387,22 @@ final class RecurrenceRoute extends AppRoute {
 
   @override
   String get location => recurrencePath;
+}
+
+/// The Eisenhower matrix (S-17), a lens on the open tasks.
+final class EisenhowerRoute extends AppRoute {
+  const EisenhowerRoute();
+
+  @override
+  String get location => eisenhowerPath;
+}
+
+/// Sprints (S-30), a section of the Projects module.
+final class SprintsRoute extends AppRoute {
+  const SprintsRoute();
+
+  @override
+  String get location => sprintsPath;
 }
 
 /// Which calendar view is open.
