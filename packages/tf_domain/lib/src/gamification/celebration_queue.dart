@@ -89,9 +89,9 @@ final class CelebrationQueue {
     this.maxVisible = 1,
     this.visibleFor = const Duration(milliseconds: 4000),
     this.maxPending = 12,
-  }) : _visible = const [],
-       _pending = const [],
-       _nextSeq = 0;
+  })  : _visible = const [],
+        _pending = const [],
+        _nextSeq = 0;
 
   const CelebrationQueue._(
     this.enabled,
@@ -126,8 +126,8 @@ final class CelebrationQueue {
 
   /// Waiting, in the order they will be shown.
   List<CelebrationEvent> get pending => List.unmodifiable(
-    (_pending.toList()..sort(_byPriority)).map((e) => e.event),
-  );
+        (_pending.toList()..sort(_byPriority)).map((e) => e.event),
+      );
 
   bool get isIdle => _visible.isEmpty && _pending.isEmpty;
 
@@ -147,15 +147,16 @@ final class CelebrationQueue {
     List<_Entry>? visible,
     List<_Entry>? pending,
     int? nextSeq,
-  }) => CelebrationQueue._(
-    enabled,
-    maxVisible,
-    visibleFor,
-    maxPending,
-    visible ?? _visible,
-    pending ?? _pending,
-    nextSeq ?? _nextSeq,
-  );
+  }) =>
+      CelebrationQueue._(
+        enabled,
+        maxVisible,
+        visibleFor,
+        maxPending,
+        visible ?? _visible,
+        pending ?? _pending,
+        nextSeq ?? _nextSeq,
+      );
 
   /// A copy with the settings switch changed. Turning it off clears the queue.
   CelebrationQueue withEnabled(bool value) => value == enabled
@@ -217,8 +218,7 @@ final class CelebrationQueue {
         final i = mergeInto((e) => e.kind == CelebrationKind.xp);
         if (i < 0) return null;
         final old = pending[i];
-        return [...pending]
-          ..[i] = _Entry(
+        return [...pending]..[i] = _Entry(
             CelebrationEvent(
               kind: CelebrationKind.xp,
               key: old.event.key,
@@ -252,14 +252,12 @@ final class CelebrationQueue {
 
   /// The user dismissed the celebration with [key].
   CelebrationQueue dismiss(String key, DateTime now) => _promote(
-    _with(
-      visible: [
-        for (final e in _visible)
-          if (e.event.key != key) e,
-      ],
-    ),
-    now,
-  );
+        _with(visible: [
+          for (final e in _visible)
+            if (e.event.key != key) e,
+        ]),
+        now,
+      );
 
   /// Drops everything, visible and waiting.
   CelebrationQueue clear() => _with(visible: const [], pending: const []);
@@ -287,13 +285,14 @@ abstract final class CelebrationFactory {
     required Iterable<AwardRecord> newRecords,
     Iterable<String> newBadges = const [],
     Iterable<String> newCards = const [],
-  }) => fromOutcome(
-    levelBefore: before.level,
-    levelAfter: after.level,
-    newRecords: newRecords,
-    newBadges: newBadges,
-    newCards: newCards,
-  );
+  }) =>
+      fromOutcome(
+        levelBefore: before.level,
+        levelAfter: after.level,
+        newRecords: newRecords,
+        newBadges: newBadges,
+        newCards: newCards,
+      );
 
   /// [fromAwards] for a caller that has the two levels but not the ledgers (the
   /// award pipeline's outcome).

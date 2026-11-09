@@ -15,14 +15,15 @@ SavingsContribution contrib(
   String? account = bank,
   ContributionKind kind = ContributionKind.contribution,
   String date = '2026-03-05',
-}) => SavingsContribution(
-  id: id,
-  goalId: goal,
-  amount: rs(rupees),
-  kind: kind,
-  date: d(date),
-  accountId: account,
-);
+}) =>
+    SavingsContribution(
+      id: id,
+      goalId: goal,
+      amount: rs(rupees),
+      kind: kind,
+      date: d(date),
+      accountId: account,
+    );
 
 DebtRepayment repay(
   String id,
@@ -30,13 +31,14 @@ DebtRepayment repay(
   String debt = 'd1',
   String? account = bank,
   String date = '2026-03-05',
-}) => DebtRepayment(
-  id: id,
-  debtId: debt,
-  amount: rs(rupees),
-  date: d(date),
-  accountId: account,
-);
+}) =>
+    DebtRepayment(
+      id: id,
+      debtId: debt,
+      amount: rs(rupees),
+      date: d(date),
+      accountId: account,
+    );
 
 Debt debt(
   String id,
@@ -44,28 +46,30 @@ Debt debt(
   DebtDirection direction = DebtDirection.lent,
   bool settled = false,
   Currency currency = pkr,
-}) => Debt(
-  id: id,
-  direction: direction,
-  originalAmount: Money.of(rupees, 0, currency),
-  date: d('2026-01-01'),
-  person: 'Sam',
-  markedSettled: settled,
-);
+}) =>
+    Debt(
+      id: id,
+      direction: direction,
+      originalAmount: Money.of(rupees, 0, currency),
+      date: d('2026-01-01'),
+      person: 'Sam',
+      markedSettled: settled,
+    );
 
 Ledger ledger({
   List<SavingsContribution> contributions = const [],
   List<DebtRepayment> repayments = const [],
   List<Debt> debts = const [],
-}) => Ledger(
-  accounts: [
-    AccountOpening(accountId: bank, openingBalance: rs(10000)),
-    AccountOpening(accountId: wallet, openingBalance: rs(500)),
-  ],
-  contributions: contributions,
-  repayments: repayments,
-  debts: debts,
-);
+}) =>
+    Ledger(
+      accounts: [
+        AccountOpening(accountId: bank, openingBalance: rs(10000)),
+        AccountOpening(accountId: wallet, openingBalance: rs(500)),
+      ],
+      contributions: contributions,
+      repayments: repayments,
+      debts: debts,
+    );
 
 void main() {
   group('contribution record', () {
@@ -87,10 +91,8 @@ void main() {
 
     test('correct supersedes, keeping the original untouched', () {
       final original = contrib('c1', 1000);
-      final (superseded, replacement) = original.correct(
-        newId: 'c2',
-        amount: rs(1200),
-      );
+      final (superseded, replacement) =
+          original.correct(newId: 'c2', amount: rs(1200));
       expect(superseded.supersededById, 'c2');
       expect(superseded.amount, rs(1000));
       expect(replacement.supersedesId, 'c1');
@@ -101,22 +103,16 @@ void main() {
 
     test('correct can detach or change the account', () {
       final original = contrib('c1', 100);
+      expect(original.correct(newId: 'x', clearAccount: true).$2.accountId,
+          isNull);
       expect(
-        original.correct(newId: 'x', clearAccount: true).$2.accountId,
-        isNull,
-      );
-      expect(
-        original.correct(newId: 'x', accountId: wallet).$2.accountId,
-        wallet,
-      );
+          original.correct(newId: 'x', accountId: wallet).$2.accountId, wallet);
     });
 
     test('a voided or already corrected record cannot be corrected', () {
       final original = contrib('c1', 100);
-      expect(
-        () => original.voidRecord(at: 1).correct(newId: 'x'),
-        throwsStateError,
-      );
+      expect(() => original.voidRecord(at: 1).correct(newId: 'x'),
+          throwsStateError);
       final (superseded, _) = original.correct(newId: 'c2', amount: rs(5));
       expect(() => superseded.correct(newId: 'c3'), throwsStateError);
     });
@@ -134,20 +130,16 @@ void main() {
 
     test('a reversal of a withdrawal is a contribution', () {
       final w = contrib('w', 10, kind: ContributionKind.withdrawal);
-      expect(
-        w.reverse(newId: 'r', on: d('2026-03-09')).kind,
-        ContributionKind.contribution,
-      );
+      expect(w.reverse(newId: 'r', on: d('2026-03-09')).kind,
+          ContributionKind.contribution);
     });
 
     test('reversing a voided record is refused', () {
       expect(
-        () => contrib(
-          'c',
-          1,
-        ).voidRecord(at: 1).reverse(newId: 'r', on: d('2026-03-09')),
-        throwsStateError,
-      );
+          () => contrib('c', 1)
+              .voidRecord(at: 1)
+              .reverse(newId: 'r', on: d('2026-03-09')),
+          throwsStateError);
     });
 
     test('void excludes; unvoid restores; void is idempotent', () {
@@ -226,12 +218,10 @@ void main() {
     });
 
     test('a withdrawal returns money to the account', () {
-      final l = ledger(
-        contributions: [
-          contrib('c1', 1000),
-          contrib('c2', 250, kind: ContributionKind.withdrawal),
-        ],
-      );
+      final l = ledger(contributions: [
+        contrib('c1', 1000),
+        contrib('c2', 250, kind: ContributionKind.withdrawal),
+      ]);
       expect(l.balanceOf(bank), rs(9250));
     });
 
@@ -244,10 +234,8 @@ void main() {
     test('voided, superseded and reversed behave as for entries', () {
       final c = contrib('c1', 1000);
       var l = ledger(contributions: [c]);
-      expect(
-        l.apply(contributions: [c.voidRecord(at: 1)]).balanceOf(bank),
-        rs(10000),
-      );
+      expect(l.apply(contributions: [c.voidRecord(at: 1)]).balanceOf(bank),
+          rs(10000));
 
       final (old, fresh) = c.correct(newId: 'c2', amount: rs(1500));
       l = l.apply(contributions: [old, fresh]);
@@ -261,12 +249,10 @@ void main() {
     });
 
     test('balance as of a date and statements include them', () {
-      final l = ledger(
-        contributions: [
-          contrib('c1', 1000, date: '2026-03-05'),
-          contrib('c2', 200, date: '2026-03-15'),
-        ],
-      );
+      final l = ledger(contributions: [
+        contrib('c1', 1000, date: '2026-03-05'),
+        contrib('c2', 200, date: '2026-03-15'),
+      ]);
       expect(l.balanceAsOf(bank, d('2026-03-10')), rs(9000));
       expect(l.balanceAsOf(bank, d('2026-03-15')), rs(8800));
       final s = l.statement(bank, from: d('2026-03-01'), to: d('2026-03-31'));
@@ -280,19 +266,15 @@ void main() {
       final (o1, r1) = c.correct(newId: 'c2', amount: rs(1100));
       final (o2, r2) = r1.correct(newId: 'c3', amount: rs(1200));
       final l = ledger(contributions: [o1, o2, r2]);
-      expect(l.historyOfContribution('c2').map((x) => x.id), [
-        'c1',
-        'c2',
-        'c3',
-      ]);
+      expect(
+          l.historyOfContribution('c2').map((x) => x.id), ['c1', 'c2', 'c3']);
       expect(l.currentContributionOf('c1')!.id, 'c3');
       expect(l.currentContributionOf('c3')!.amount, rs(1200));
       expect(l.historyOfContribution('nope'), isEmpty);
       expect(
-        ledger(contributions: [c.voidRecord(at: 1)])
-            .currentContributionOf('c1'),
-        isNull,
-      );
+          ledger(contributions: [c.voidRecord(at: 1)])
+              .currentContributionOf('c1'),
+          isNull);
     });
 
     test('mixing a USD contribution into a PKR account is refused', () {
@@ -304,10 +286,8 @@ void main() {
         date: d('2026-03-05'),
         accountId: bank,
       );
-      expect(
-        () => ledger(contributions: [bad]).balanceOf(bank),
-        throwsArgumentError,
-      );
+      expect(() => ledger(contributions: [bad]).balanceOf(bank),
+          throwsArgumentError);
     });
   });
 
@@ -341,10 +321,7 @@ void main() {
       final r = repay('r1', 500);
       final l = ledger(
         debts: [debt('d1', 2000)],
-        repayments: [
-          r,
-          r.reverse(newId: 'r1r', on: d('2026-03-12')),
-        ],
+        repayments: [r, r.reverse(newId: 'r1r', on: d('2026-03-12'))],
       );
       expect(l.balanceOf(bank), rs(10000));
     });
@@ -398,11 +375,9 @@ void main() {
     );
     final today = d('2026-03-15');
 
-    SavingsProgress progress(
-      List<SavingsContribution> cs, {
-      SavingsGoal? g,
-      LocalDate? now,
-    }) => SavingsProgress.of(g ?? goal, cs, now ?? today);
+    SavingsProgress progress(List<SavingsContribution> cs,
+            {SavingsGoal? g, LocalDate? now}) =>
+        SavingsProgress.of(g ?? goal, cs, now ?? today);
 
     test('saved is the sum of live contributions for this goal only', () {
       final p = progress([
@@ -467,88 +442,69 @@ void main() {
     });
 
     test('a leftover part of a month counts as another month', () {
-      final p = progress(
-        [],
-        g: SavingsGoal(
-          id: 'g1',
-          name: 'x',
-          target: rs(100),
-          targetDate: d('2026-06-16'),
-        ),
-      );
+      final p = progress([],
+          g: SavingsGoal(
+              id: 'g1',
+              name: 'x',
+              target: rs(100),
+              targetDate: d('2026-06-16')));
       expect(p.monthsRemaining, 4);
       expect(p.requiredMonthly, rs(25));
     });
 
     test('month counting clamps at month ends', () {
-      final p = progress(
-        [],
-        now: d('2026-01-31'),
-        g: SavingsGoal(
-          id: 'g1',
-          name: 'x',
-          target: rs(100),
-          targetDate: d('2026-02-28'),
-        ),
-      );
+      final p = progress([],
+          now: d('2026-01-31'),
+          g: SavingsGoal(
+              id: 'g1',
+              name: 'x',
+              target: rs(100),
+              targetDate: d('2026-02-28')));
       expect(p.monthsRemaining, 1);
       expect(p.requiredMonthly, rs(100));
     });
 
     test('no target date: no schedule figures', () {
-      final p = progress(
-        [],
-        g: SavingsGoal(id: 'g1', name: 'x', target: rs(100)),
-      );
+      final p =
+          progress([], g: SavingsGoal(id: 'g1', name: 'x', target: rs(100)));
       expect(p.daysRemaining, isNull);
       expect(p.requiredMonthly, isNull);
       expect(p.isOverdue, isFalse);
     });
 
     test('due today or past: the whole remainder is due now', () {
-      final todayGoal = SavingsGoal(
-        id: 'g1',
-        name: 'x',
-        target: rs(100),
-        targetDate: today,
-      );
+      final todayGoal =
+          SavingsGoal(id: 'g1', name: 'x', target: rs(100), targetDate: today);
       final onDay = progress([contrib('a', 40)], g: todayGoal);
       expect(onDay.monthsRemaining, 0);
       expect(onDay.requiredMonthly, rs(60));
       expect(onDay.daysRemaining, 0);
       expect(onDay.isOverdue, isFalse);
 
-      final past = progress(
-        [contrib('a', 40)],
-        g: SavingsGoal(
-          id: 'g1',
-          name: 'x',
-          target: rs(100),
-          targetDate: d('2026-03-01'),
-        ),
-      );
+      final past = progress([contrib('a', 40)],
+          g: SavingsGoal(
+              id: 'g1',
+              name: 'x',
+              target: rs(100),
+              targetDate: d('2026-03-01')));
       expect(past.isOverdue, isTrue);
       expect(past.daysRemaining, -14);
       expect(past.requiredMonthly, rs(60));
     });
 
     test('an achieved goal is never overdue', () {
-      final p = progress(
-        [contrib('a', 100)],
-        g: SavingsGoal(
-          id: 'g1',
-          name: 'x',
-          target: rs(100),
-          targetDate: d('2026-03-01'),
-        ),
-      );
+      final p = progress([contrib('a', 100)],
+          g: SavingsGoal(
+              id: 'g1',
+              name: 'x',
+              target: rs(100),
+              targetDate: d('2026-03-01')));
       expect(p.isOverdue, isFalse);
     });
 
     test('a zero target is never reported achieved or divided by', () {
-      final p = progress([
-        contrib('a', 5),
-      ], g: SavingsGoal(id: 'g1', name: 'x', target: rs(0)));
+      final p = progress([contrib('a', 5)],
+          g: SavingsGoal(id: 'g1', name: 'x', target: rs(0)));
       expect(p.isAchieved, isFalse);
       expect(p.percent, 0);
     });
@@ -602,20 +558,18 @@ void main() {
       final big = debt('d2', 1000);
       final p = DebtPosition.of(big, [
         DebtRepayment(
-          id: 'a',
-          debtId: 'd2',
-          amount: const Money(99999, pkr),
-          date: d('2026-03-01'),
-        ),
+            id: 'a',
+            debtId: 'd2',
+            amount: const Money(99999, pkr),
+            date: d('2026-03-01')),
       ]);
       expect(p.percentPaid, 99);
       expect(p.isSettled, isFalse);
     });
 
     test('marked settled counts as settled with money outstanding', () {
-      final p = position([
-        repay('a', 100),
-      ], d_: debt('d1', 1000, settled: true));
+      final p =
+          position([repay('a', 100)], d_: debt('d1', 1000, settled: true));
       expect(p.isSettled, isTrue);
       expect(p.remaining, rs(900));
     });
@@ -632,18 +586,10 @@ void main() {
         repay('tie-b', 50, date: '2026-03-10'),
         repay('tie-a', 50, date: '2026-03-10'),
       ]);
-      expect(p.timeline.map((s) => s.repayment.id), [
-        'early',
-        'tie-a',
-        'tie-b',
-        'late',
-      ]);
-      expect(p.timeline.map((s) => s.remainingAfter), [
-        rs(700),
-        rs(650),
-        rs(600),
-        rs(500),
-      ]);
+      expect(p.timeline.map((s) => s.repayment.id),
+          ['early', 'tie-a', 'tie-b', 'late']);
+      expect(p.timeline.map((s) => s.remainingAfter),
+          [rs(700), rs(650), rs(600), rs(500)]);
       expect(p.lastRepaymentDate, d('2026-03-20'));
       expect(position([]).lastRepaymentDate, isNull);
     });

@@ -83,10 +83,10 @@ final class FocusSettings {
     this.longBreakMinutes = 15,
     this.longBreakEvery = 4,
     this.autoAdvance = true,
-  }) : assert(workMinutes >= 1),
-       assert(shortBreakMinutes >= 1),
-       assert(longBreakMinutes >= 1),
-       assert(longBreakEvery >= 1);
+  })  : assert(workMinutes >= 1),
+        assert(shortBreakMinutes >= 1),
+        assert(longBreakMinutes >= 1),
+        assert(longBreakEvery >= 1);
 
   static const FocusSettings classic = FocusSettings();
   static const FocusSettings short = FocusSettings(
@@ -117,10 +117,10 @@ final class FocusSettings {
   final bool autoAdvance;
 
   int minutesFor(FocusPhase phase) => switch (phase) {
-    FocusPhase.work => workMinutes,
-    FocusPhase.shortBreak => shortBreakMinutes,
-    FocusPhase.longBreak => longBreakMinutes,
-  };
+        FocusPhase.work => workMinutes,
+        FocusPhase.shortBreak => shortBreakMinutes,
+        FocusPhase.longBreak => longBreakMinutes,
+      };
 
   int durationMsFor(FocusPhase phase) => minutesFor(phase) * 60000;
 
@@ -130,21 +130,22 @@ final class FocusSettings {
     int? longBreakMinutes,
     int? longBreakEvery,
     bool? autoAdvance,
-  }) => FocusSettings(
-    workMinutes: workMinutes ?? this.workMinutes,
-    shortBreakMinutes: shortBreakMinutes ?? this.shortBreakMinutes,
-    longBreakMinutes: longBreakMinutes ?? this.longBreakMinutes,
-    longBreakEvery: longBreakEvery ?? this.longBreakEvery,
-    autoAdvance: autoAdvance ?? this.autoAdvance,
-  );
+  }) =>
+      FocusSettings(
+        workMinutes: workMinutes ?? this.workMinutes,
+        shortBreakMinutes: shortBreakMinutes ?? this.shortBreakMinutes,
+        longBreakMinutes: longBreakMinutes ?? this.longBreakMinutes,
+        longBreakEvery: longBreakEvery ?? this.longBreakEvery,
+        autoAdvance: autoAdvance ?? this.autoAdvance,
+      );
 
   Map<String, Object?> toJson() => {
-    'work_minutes': workMinutes,
-    'short_break_minutes': shortBreakMinutes,
-    'long_break_minutes': longBreakMinutes,
-    'long_break_every': longBreakEvery,
-    'auto_advance': autoAdvance,
-  };
+        'work_minutes': workMinutes,
+        'short_break_minutes': shortBreakMinutes,
+        'long_break_minutes': longBreakMinutes,
+        'long_break_every': longBreakEvery,
+        'auto_advance': autoAdvance,
+      };
 
   /// Reads settings, clamping anything missing or nonsensical to a usable
   /// value rather than failing: a corrupt row must not brick the timer.
@@ -177,12 +178,12 @@ final class FocusSettings {
 
   @override
   int get hashCode => Object.hash(
-    workMinutes,
-    shortBreakMinutes,
-    longBreakMinutes,
-    longBreakEvery,
-    autoAdvance,
-  );
+        workMinutes,
+        shortBreakMinutes,
+        longBreakMinutes,
+        longBreakEvery,
+        autoAdvance,
+      );
 }
 
 /// Why a phase ended.
@@ -304,9 +305,9 @@ final class FocusStep {
 
   /// The records of every phase that ended, in order.
   List<FocusRecord> get records => [
-    for (final e in events)
-      if (e is FocusPhaseEnded) e.record,
-  ];
+        for (final e in events)
+          if (e is FocusPhaseEnded) e.record,
+      ];
 }
 
 /// The outcome of [FocusTimer.restore].
@@ -338,9 +339,9 @@ final class FocusRestore {
   final bool hasMore;
 
   List<FocusRecord> get records => [
-    for (final e in events)
-      if (e is FocusPhaseEnded) e.record,
-  ];
+        for (final e in events)
+          if (e is FocusPhaseEnded) e.record,
+      ];
 }
 
 /// The local date of an epoch-millisecond instant on this device.
@@ -380,16 +381,16 @@ final class FocusTimer {
   const FocusTimer.idle({
     this.settings = FocusSettings.classic,
     this.dateOf = deviceLocalDateOf,
-  }) : status = FocusStatus.idle,
-       phase = FocusPhase.work,
-       taskId = null,
-       taskTitle = null,
-       phaseStartedAtMs = 0,
-       phaseEndsAtMs = 0,
-       phasePlannedMs = 0,
-       pausedRemainingMs = 0,
-       cycleIndex = 0,
-       lastSeenMs = 0;
+  })  : status = FocusStatus.idle,
+        phase = FocusPhase.work,
+        taskId = null,
+        taskTitle = null,
+        phaseStartedAtMs = 0,
+        phaseEndsAtMs = 0,
+        phasePlannedMs = 0,
+        pausedRemainingMs = 0,
+        cycleIndex = 0,
+        lastSeenMs = 0;
 
   /// Most phases one operation will settle. A guard against a timer left
   /// running for months; [FocusStep.hasMore] reports when it was hit.
@@ -507,61 +508,62 @@ final class FocusTimer {
 
   /// Pauses a running phase.
   FocusStep pause(int nowMs) => _after(nowMs, (t) {
-    if (t.status != FocusStatus.running) return FocusStep(t, const []);
-    return FocusStep(
-      t._copy(
-        status: FocusStatus.paused,
-        pausedRemainingMs: t.remainingMs(nowMs),
-        lastSeenMs: nowMs,
-      ),
-      const [],
-    );
-  });
+        if (t.status != FocusStatus.running) return FocusStep(t, const []);
+        return FocusStep(
+          t._copy(
+            status: FocusStatus.paused,
+            pausedRemainingMs: t.remainingMs(nowMs),
+            lastSeenMs: nowMs,
+          ),
+          const [],
+        );
+      });
 
   /// Resumes a paused phase; its end moves to `now + remaining`.
   FocusStep resume(int nowMs) => _after(nowMs, (t) {
-    if (t.status != FocusStatus.paused) return FocusStep(t, const []);
-    return FocusStep(
-      t._copy(
-        status: FocusStatus.running,
-        phaseEndsAtMs: nowMs + t.pausedRemainingMs,
-        pausedRemainingMs: 0,
-        lastSeenMs: nowMs,
-      ),
-      const [],
-    );
-  });
+        if (t.status != FocusStatus.paused) return FocusStep(t, const []);
+        return FocusStep(
+          t._copy(
+            status: FocusStatus.running,
+            phaseEndsAtMs: nowMs + t.pausedRemainingMs,
+            pausedRemainingMs: 0,
+            lastSeenMs: nowMs,
+          ),
+          const [],
+        );
+      });
 
   /// Ends the current phase early and starts the next one. Skipping a work
   /// phase does not count towards the long-break cycle. From overrun it is
   /// the same as [advance].
   FocusStep skip(int nowMs) => _after(nowMs, (t) {
-    switch (t.status) {
-      case FocusStatus.idle:
-        return FocusStep(t, const []);
-      case FocusStatus.overrun:
-        return t._advance(nowMs);
-      case FocusStatus.running:
-      case FocusStatus.paused:
-        final events = <FocusEvent>[];
-        final record = t._record(
-          endedAtMs: nowMs,
-          completed: false,
-          actualMs: t.elapsedMs(nowMs),
-        );
-        if (record != null) {
-          events.add(FocusPhaseEnded(record, FocusEndReason.skipped));
+        switch (t.status) {
+          case FocusStatus.idle:
+            return FocusStep(t, const []);
+          case FocusStatus.overrun:
+            return t._advance(nowMs);
+          case FocusStatus.running:
+          case FocusStatus.paused:
+            final events = <FocusEvent>[];
+            final record = t._record(
+              endedAtMs: nowMs,
+              completed: false,
+              actualMs: t.elapsedMs(nowMs),
+            );
+            if (record != null) {
+              events.add(FocusPhaseEnded(record, FocusEndReason.skipped));
+            }
+            final next = _phaseAfter(t.phase, t.cycleIndex);
+            final moved = t
+                ._copy(
+                  cycleIndex:
+                      t.phase == FocusPhase.longBreak ? 0 : t.cycleIndex,
+                )
+                ._begin(next, nowMs);
+            events.add(FocusPhaseStarted(next, nowMs, moved.phaseEndsAtMs));
+            return FocusStep(moved, events);
         }
-        final next = _phaseAfter(t.phase, t.cycleIndex);
-        final moved = t
-            ._copy(
-              cycleIndex: t.phase == FocusPhase.longBreak ? 0 : t.cycleIndex,
-            )
-            ._begin(next, nowMs);
-        events.add(FocusPhaseStarted(next, nowMs, moved.phaseEndsAtMs));
-        return FocusStep(moved, events);
-    }
-  });
+      });
 
   /// Starts the next phase after an overrun.
   FocusStep advance(int nowMs) => _after(nowMs, (t) => t._advance(nowMs));
@@ -569,23 +571,23 @@ final class FocusTimer {
   /// Stops the timer. A partial phase is recorded as not completed, unless
   /// no whole second was spent in it.
   FocusStep stop(int nowMs) => _after(nowMs, (t) {
-    if (t.isIdle) return FocusStep(t, const []);
-    final events = <FocusEvent>[];
-    if (t.status != FocusStatus.overrun) {
-      final record = t._record(
-        endedAtMs: nowMs,
-        completed: false,
-        actualMs: t.elapsedMs(nowMs),
-      );
-      if (record != null) {
-        events.add(FocusPhaseEnded(record, FocusEndReason.stopped));
-      }
-    }
-    return FocusStep(
-      FocusTimer.idle(settings: t.settings, dateOf: t.dateOf),
-      events,
-    );
-  });
+        if (t.isIdle) return FocusStep(t, const []);
+        final events = <FocusEvent>[];
+        if (t.status != FocusStatus.overrun) {
+          final record = t._record(
+            endedAtMs: nowMs,
+            completed: false,
+            actualMs: t.elapsedMs(nowMs),
+          );
+          if (record != null) {
+            events.add(FocusPhaseEnded(record, FocusEndReason.stopped));
+          }
+        }
+        return FocusStep(
+          FocusTimer.idle(settings: t.settings, dateOf: t.dateOf),
+          events,
+        );
+      });
 
   /// Replaces the settings used for phases that start from now on.
   FocusTimer withSettings(FocusSettings settings) => _copy(settings: settings);
@@ -593,18 +595,18 @@ final class FocusTimer {
   // ---- persistence --------------------------------------------------------
 
   Map<String, Object?> toJson() => {
-    'status': status.dbValue,
-    'phase': phase.dbValue,
-    'task_id': taskId,
-    'task_title': taskTitle,
-    'phase_started_at': phaseStartedAtMs,
-    'phase_ends_at': phaseEndsAtMs,
-    'phase_planned_ms': phasePlannedMs,
-    'paused_remaining_ms': pausedRemainingMs,
-    'cycle_index': cycleIndex,
-    'last_seen_at': lastSeenMs,
-    'settings': settings.toJson(),
-  };
+        'status': status.dbValue,
+        'phase': phase.dbValue,
+        'task_id': taskId,
+        'task_title': taskTitle,
+        'phase_started_at': phaseStartedAtMs,
+        'phase_ends_at': phaseEndsAtMs,
+        'phase_planned_ms': phasePlannedMs,
+        'paused_remaining_ms': pausedRemainingMs,
+        'cycle_index': cycleIndex,
+        'last_seen_at': lastSeenMs,
+        'settings': settings.toJson(),
+      };
 
   /// Reads persisted state. Never throws: anything unreadable or
   /// inconsistent yields an idle timer, because a corrupt row must not stop
@@ -717,29 +719,31 @@ final class FocusTimer {
     int? pausedRemainingMs,
     int? cycleIndex,
     int? lastSeenMs,
-  }) => FocusTimer._(
-    settings: settings ?? this.settings,
-    status: status ?? this.status,
-    phase: phase ?? this.phase,
-    taskId: clearTask ? null : (taskId ?? this.taskId),
-    taskTitle: clearTask ? null : (taskTitle ?? this.taskTitle),
-    phaseStartedAtMs: phaseStartedAtMs ?? this.phaseStartedAtMs,
-    phaseEndsAtMs: phaseEndsAtMs ?? this.phaseEndsAtMs,
-    phasePlannedMs: phasePlannedMs ?? this.phasePlannedMs,
-    pausedRemainingMs: pausedRemainingMs ?? this.pausedRemainingMs,
-    cycleIndex: cycleIndex ?? this.cycleIndex,
-    lastSeenMs: lastSeenMs ?? this.lastSeenMs,
-    dateOf: dateOf,
-  );
+  }) =>
+      FocusTimer._(
+        settings: settings ?? this.settings,
+        status: status ?? this.status,
+        phase: phase ?? this.phase,
+        taskId: clearTask ? null : (taskId ?? this.taskId),
+        taskTitle: clearTask ? null : (taskTitle ?? this.taskTitle),
+        phaseStartedAtMs: phaseStartedAtMs ?? this.phaseStartedAtMs,
+        phaseEndsAtMs: phaseEndsAtMs ?? this.phaseEndsAtMs,
+        phasePlannedMs: phasePlannedMs ?? this.phasePlannedMs,
+        pausedRemainingMs: pausedRemainingMs ?? this.pausedRemainingMs,
+        cycleIndex: cycleIndex ?? this.cycleIndex,
+        lastSeenMs: lastSeenMs ?? this.lastSeenMs,
+        dateOf: dateOf,
+      );
 
   /// Settles to [nowMs], then applies [op] to the result.
   FocusStep _after(int nowMs, FocusStep Function(FocusTimer) op) {
     final settled = _settle(nowMs);
     final result = op(settled.timer);
-    return FocusStep(result.timer, [
-      ...settled.events,
-      ...result.events,
-    ], hasMore: settled.hasMore);
+    return FocusStep(
+      result.timer,
+      [...settled.events, ...result.events],
+      hasMore: settled.hasMore,
+    );
   }
 
   /// A running phase of kind [next] beginning at [startMs].
@@ -851,16 +855,16 @@ final class FocusTimer {
 
   @override
   int get hashCode => Object.hash(
-    settings,
-    status,
-    phase,
-    taskId,
-    phaseStartedAtMs,
-    phaseEndsAtMs,
-    pausedRemainingMs,
-    cycleIndex,
-    lastSeenMs,
-  );
+        settings,
+        status,
+        phase,
+        taskId,
+        phaseStartedAtMs,
+        phaseEndsAtMs,
+        pausedRemainingMs,
+        cycleIndex,
+        lastSeenMs,
+      );
 
   @override
   String toString() =>

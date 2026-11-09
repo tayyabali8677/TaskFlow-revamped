@@ -17,19 +17,20 @@ void main() {
     bool someday = false,
     bool template = false,
     bool archived = false,
-  }) => TaskSnapshot(
-    id: 'x',
-    title: 'x',
-    status: status,
-    createdAt: created ?? old,
-    dueDate: due,
-    scheduledDate: scheduled,
-    projectId: project,
-    category: category,
-    isSomeday: someday,
-    isTemplate: template,
-    isArchived: archived,
-  );
+  }) =>
+      TaskSnapshot(
+        id: 'x',
+        title: 'x',
+        status: status,
+        createdAt: created ?? old,
+        dueDate: due,
+        scheduledDate: scheduled,
+        projectId: project,
+        category: category,
+        isSomeday: someday,
+        isTemplate: template,
+        isArchived: archived,
+      );
 
   bool m(SmartView v, TaskSnapshot task) =>
       v.rule.matches(task, today: today, now: now);
@@ -43,30 +44,22 @@ void main() {
     test('undated is not Today, unless scheduled for today', () {
       expect(m(SmartView.today, t()), isFalse);
       expect(m(SmartView.today, t(scheduled: today)), isTrue);
-      expect(
-        m(SmartView.today, t(scheduled: today, due: today.addDays(9))),
-        isTrue,
-      );
+      expect(m(SmartView.today, t(scheduled: today, due: today.addDays(9))),
+          isTrue);
       expect(m(SmartView.today, t(scheduled: today.addDays(1))), isFalse);
     });
     test('closed, template, archived, someday-flagged are excluded', () {
-      expect(
-        m(SmartView.today, t(due: today, status: TaskStatus.completed)),
-        isFalse,
-      );
-      expect(
-        m(SmartView.today, t(due: today, status: TaskStatus.cancelled)),
-        isFalse,
-      );
+      expect(m(SmartView.today, t(due: today, status: TaskStatus.completed)),
+          isFalse);
+      expect(m(SmartView.today, t(due: today, status: TaskStatus.cancelled)),
+          isFalse);
       expect(m(SmartView.today, t(due: today, template: true)), isFalse);
       expect(m(SmartView.today, t(due: today, archived: true)), isFalse);
       expect(m(SmartView.today, t(due: today, someday: true)), isFalse);
     });
     test('on hold but dated stays (old app behaviour)', () {
       expect(
-        m(SmartView.today, t(due: today, status: TaskStatus.onHold)),
-        isTrue,
-      );
+          m(SmartView.today, t(due: today, status: TaskStatus.onHold)), isTrue);
     });
   });
 
@@ -87,15 +80,13 @@ void main() {
       expect(m(SmartView.anytime, t(due: today.addDays(365))), isTrue);
       expect(m(SmartView.anytime, t(due: today.addDays(366))), isFalse);
     });
-    test(
-      'undated with project or category is Anytime, bare undated is Inbox',
-      () {
-        expect(m(SmartView.anytime, t(project: 'p')), isTrue);
-        expect(m(SmartView.anytime, t(category: 'work')), isTrue);
-        expect(m(SmartView.anytime, t()), isFalse);
-        expect(m(SmartView.anytime, t(project: 'p', someday: true)), isFalse);
-      },
-    );
+    test('undated with project or category is Anytime, bare undated is Inbox',
+        () {
+      expect(m(SmartView.anytime, t(project: 'p')), isTrue);
+      expect(m(SmartView.anytime, t(category: 'work')), isTrue);
+      expect(m(SmartView.anytime, t()), isFalse);
+      expect(m(SmartView.anytime, t(project: 'p', someday: true)), isFalse);
+    });
   });
 
   group('Someday', () {
@@ -109,9 +100,8 @@ void main() {
     });
     test('closed someday is excluded', () {
       expect(
-        m(SmartView.someday, t(someday: true, status: TaskStatus.completed)),
-        isFalse,
-      );
+          m(SmartView.someday, t(someday: true, status: TaskStatus.completed)),
+          isFalse);
     });
   });
 
@@ -123,22 +113,17 @@ void main() {
       expect(m(SmartView.inbox, t(due: today, created: fresh)), isTrue);
       expect(m(SmartView.inbox, t(due: today, created: old)), isFalse);
       expect(
-        m(
-          SmartView.inbox,
-          t(due: today, created: now.subtract(const Duration(hours: 24))),
-        ),
-        isFalse,
-      );
+          m(SmartView.inbox,
+              t(due: today, created: now.subtract(const Duration(hours: 24)))),
+          isFalse);
       expect(
-        m(
-          SmartView.inbox,
-          t(
-            due: today,
-            created: now.subtract(const Duration(hours: 23, minutes: 59)),
-          ),
-        ),
-        isTrue,
-      );
+          m(
+              SmartView.inbox,
+              t(
+                  due: today,
+                  created:
+                      now.subtract(const Duration(hours: 23, minutes: 59)))),
+          isTrue);
     });
     test('triage removes it', () {
       expect(m(SmartView.inbox, t(project: 'p')), isFalse);
@@ -165,19 +150,16 @@ void main() {
   test('leap-day window uses calendar days', () {
     final eve = LocalDate(2028, 2, 28);
     final rule = SmartView.upcoming.rule;
-    bool at(LocalDate d) => rule.matches(
-      t(due: d),
-      today: eve,
-      now: now,
-    );
-    expect(
-      [
-        at(LocalDate(2028, 2, 29)),
-        at(LocalDate(2028, 3, 29)),
-        at(LocalDate(2028, 3, 30)),
-      ],
-      [true, true, false],
-    );
+    bool at(LocalDate d) => rule.matches(t(due: d), today: eve, now: now);
+    expect([
+      at(LocalDate(2028, 2, 29)),
+      at(LocalDate(2028, 3, 29)),
+      at(LocalDate(2028, 3, 30)),
+    ], [
+      true,
+      true,
+      false
+    ]);
   });
 
   test('fromDb round-trips and rejects unknown', () {

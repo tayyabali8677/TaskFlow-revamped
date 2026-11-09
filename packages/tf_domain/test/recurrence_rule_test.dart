@@ -13,12 +13,8 @@ void main() {
     );
 
     test('produces consecutive days across a month boundary', () {
-      expect(iso(rule.between(d('2026-01-30'), d('2026-02-02'))), [
-        '2026-01-30',
-        '2026-01-31',
-        '2026-02-01',
-        '2026-02-02',
-      ]);
+      expect(iso(rule.between(d('2026-01-30'), d('2026-02-02'))),
+          ['2026-01-30', '2026-01-31', '2026-02-01', '2026-02-02']);
     });
 
     test('indexes directly from the start date', () {
@@ -34,12 +30,8 @@ void main() {
         frequency: Frequency.weekdays,
         startDate: d('2026-01-30'),
       );
-      expect(iso(rule.between(d('2026-01-30'), d('2026-02-04'))), [
-        '2026-01-30',
-        '2026-02-02',
-        '2026-02-03',
-        '2026-02-04',
-      ]);
+      expect(iso(rule.between(d('2026-01-30'), d('2026-02-04'))),
+          ['2026-01-30', '2026-02-02', '2026-02-03', '2026-02-04']);
     });
 
     test('a rule created on a weekend starts on the Monday', () {
@@ -60,11 +52,8 @@ void main() {
         startDate: d('2026-01-01'),
       );
       for (var i = 0; i < 500; i++) {
-        expect(
-          rule.occurrenceAt(i)!.weekday,
-          lessThanOrEqualTo(5),
-          reason: 'index $i',
-        );
+        expect(rule.occurrenceAt(i)!.weekday, lessThanOrEqualTo(5),
+            reason: 'index $i');
       }
     });
 
@@ -84,11 +73,8 @@ void main() {
         frequency: Frequency.weekdays,
         startDate: d('2026-12-31'),
       );
-      expect(iso(rule.between(d('2026-12-31'), d('2027-01-04'))), [
-        '2026-12-31',
-        '2027-01-01',
-        '2027-01-04',
-      ]);
+      expect(iso(rule.between(d('2026-12-31'), d('2027-01-04'))),
+          ['2026-12-31', '2027-01-01', '2027-01-04']);
     });
   });
 
@@ -104,7 +90,7 @@ void main() {
         '2026-03-11',
         '2026-03-18',
         '2026-03-25',
-        '2026-04-01',
+        '2026-04-01'
       ]);
       for (final date in dates) {
         expect(date.weekday, d('2026-03-04').weekday);
@@ -116,12 +102,8 @@ void main() {
         frequency: Frequency.biweekly,
         startDate: d('2026-03-04'),
       );
-      expect(iso(rule.between(d('2026-03-04'), d('2026-04-15'))), [
-        '2026-03-04',
-        '2026-03-18',
-        '2026-04-01',
-        '2026-04-15',
-      ]);
+      expect(iso(rule.between(d('2026-03-04'), d('2026-04-15'))),
+          ['2026-03-04', '2026-03-18', '2026-04-01', '2026-04-15']);
     });
   });
 
@@ -157,12 +139,8 @@ void main() {
         frequency: Frequency.monthly,
         startDate: d('2026-01-30'),
       );
-      expect(iso(rule.preview(4)), [
-        '2026-01-30',
-        '2026-02-28',
-        '2026-03-30',
-        '2026-04-30',
-      ]);
+      expect(iso(rule.preview(4)),
+          ['2026-01-30', '2026-02-28', '2026-03-30', '2026-04-30']);
     });
 
     test('a mid-month anchor never clamps', () {
@@ -180,12 +158,8 @@ void main() {
         frequency: Frequency.monthly,
         startDate: d('2026-11-15'),
       );
-      expect(iso(rule.preview(4)), [
-        '2026-11-15',
-        '2026-12-15',
-        '2027-01-15',
-        '2027-02-15',
-      ]);
+      expect(iso(rule.preview(4)),
+          ['2026-11-15', '2026-12-15', '2027-01-15', '2027-02-15']);
     });
   });
 
@@ -227,11 +201,8 @@ void main() {
         startDate: d('2025-01-31'),
       );
       for (final date in rule.preview(36)) {
-        expect(
-          date.addDays(1).month,
-          isNot(date.month),
-          reason: '$date should be the final day of its month',
-        );
+        expect(date.addDays(1).month, isNot(date.month),
+            reason: '$date should be the final day of its month');
       }
     });
   });
@@ -248,7 +219,7 @@ void main() {
         '2026-01-04',
         '2026-01-07',
         '2026-01-10',
-        '2026-01-13',
+        '2026-01-13'
       ]);
     });
 
@@ -318,11 +289,8 @@ void main() {
         startDate: d('2026-01-01'),
         end: RecurrenceEnd.afterOccurrences(3),
       );
-      expect(iso(rule.between(d('2026-01-01'), d('2026-12-31'))), [
-        '2026-01-01',
-        '2026-01-08',
-        '2026-01-15',
-      ]);
+      expect(iso(rule.between(d('2026-01-01'), d('2026-12-31'))),
+          ['2026-01-01', '2026-01-08', '2026-01-15']);
       expect(rule.totalOccurrences, 3);
       expect(rule.occurrenceAt(3), isNull);
       expect(rule.lastOccurrence.toString(), '2026-01-15');
@@ -356,10 +324,8 @@ void main() {
     });
 
     test('a range starting before the rule begins at the rule', () {
-      expect(iso(rule.between(d('2019-12-30'), d('2020-01-02'))), [
-        '2020-01-01',
-        '2020-01-02',
-      ]);
+      expect(iso(rule.between(d('2019-12-30'), d('2020-01-02'))),
+          ['2020-01-01', '2020-01-02']);
     });
 
     test('an inverted range is empty rather than an error', () {
@@ -367,9 +333,8 @@ void main() {
     });
 
     test('a single-day range works', () {
-      expect(iso(rule.between(d('2026-05-01'), d('2026-05-01'))), [
-        '2026-05-01',
-      ]);
+      expect(
+          iso(rule.between(d('2026-05-01'), d('2026-05-01'))), ['2026-05-01']);
     });
 
     test('a far-future range does not walk from the start date', () {
@@ -401,11 +366,8 @@ void main() {
       expect(rule.includes(d('2026-03-04')), isTrue);
       expect(rule.includes(d('2026-03-11')), isTrue);
       expect(rule.includes(d('2026-03-05')), isFalse);
-      expect(
-        rule.includes(d('2026-03-03')),
-        isFalse,
-        reason: 'before the start date',
-      );
+      expect(rule.includes(d('2026-03-03')), isFalse,
+          reason: 'before the start date');
     });
 
     test('nextAfter is strictly after', () {
@@ -445,10 +407,8 @@ void main() {
         frequency: Frequency.daily,
         startDate: d('2026-01-01'),
       );
-      expect(iso(rule.preview(2, from: d('2026-06-15'))), [
-        '2026-06-15',
-        '2026-06-16',
-      ]);
+      expect(iso(rule.preview(2, from: d('2026-06-15'))),
+          ['2026-06-15', '2026-06-16']);
     });
 
     test('stops short at the rule end rather than padding', () {
@@ -475,31 +435,20 @@ void main() {
       final rules = [
         RecurrenceRule(frequency: Frequency.daily, startDate: d('2026-01-15')),
         RecurrenceRule(
-          frequency: Frequency.weekdays,
-          startDate: d('2026-01-17'),
-        ),
+            frequency: Frequency.weekdays, startDate: d('2026-01-17')),
         RecurrenceRule(frequency: Frequency.weekly, startDate: d('2026-02-03')),
         RecurrenceRule(
-          frequency: Frequency.biweekly,
-          startDate: d('2026-02-03'),
-        ),
+            frequency: Frequency.biweekly, startDate: d('2026-02-03')),
         RecurrenceRule(
-          frequency: Frequency.monthly,
-          startDate: d('2026-01-31'),
-        ),
+            frequency: Frequency.monthly, startDate: d('2026-01-31')),
         RecurrenceRule(
-          frequency: Frequency.monthly,
-          startDate: d('2026-01-15'),
-        ),
+            frequency: Frequency.monthly, startDate: d('2026-01-15')),
         RecurrenceRule(
-          frequency: Frequency.lastDayOfMonth,
-          startDate: d('2026-01-05'),
-        ),
+            frequency: Frequency.lastDayOfMonth, startDate: d('2026-01-05')),
         RecurrenceRule(
-          frequency: Frequency.custom,
-          interval: 5,
-          startDate: d('2026-01-01'),
-        ),
+            frequency: Frequency.custom,
+            interval: 5,
+            startDate: d('2026-01-01')),
       ];
 
       for (final rule in rules) {
@@ -513,31 +462,23 @@ void main() {
 
         // Generated dates are strictly increasing and never duplicated.
         for (var i = 1; i < generated.length; i++) {
-          expect(
-            generated[i] > generated[i - 1],
-            isTrue,
-            reason: '$label produced ${generated[i]} after ${generated[i - 1]}',
-          );
+          expect(generated[i] > generated[i - 1], isTrue,
+              reason:
+                  '$label produced ${generated[i]} after ${generated[i - 1]}');
         }
 
         // nextAfter walks the same sequence.
         for (var i = 0; i < generated.length - 1; i++) {
-          expect(
-            rule.nextAfter(generated[i]),
-            generated[i + 1],
-            reason: '$label from ${generated[i]}',
-          );
+          expect(rule.nextAfter(generated[i]), generated[i + 1],
+              reason: '$label from ${generated[i]}');
         }
 
         // Nothing between two occurrences is included.
         for (var i = 0; i < generated.length - 1; i++) {
           var probe = generated[i].addDays(1);
           while (probe < generated[i + 1]) {
-            expect(
-              rule.includes(probe),
-              isFalse,
-              reason: '$label should not include $probe',
-            );
+            expect(rule.includes(probe), isFalse,
+                reason: '$label should not include $probe');
             probe = probe.addDays(1);
           }
         }
@@ -553,39 +494,29 @@ void main() {
         'Every day',
       );
       expect(
-        RecurrenceRule(
-          frequency: Frequency.weekdays,
-          startDate: jan31,
-        ).describe(),
+        RecurrenceRule(frequency: Frequency.weekdays, startDate: jan31)
+            .describe(),
         'Every weekday',
       );
       expect(
-        RecurrenceRule(
-          frequency: Frequency.weekly,
-          startDate: jan31,
-        ).describe(),
+        RecurrenceRule(frequency: Frequency.weekly, startDate: jan31)
+            .describe(),
         'Every week',
       );
       expect(
-        RecurrenceRule(
-          frequency: Frequency.biweekly,
-          startDate: jan31,
-        ).describe(),
+        RecurrenceRule(frequency: Frequency.biweekly, startDate: jan31)
+            .describe(),
         'Every 2 weeks',
       );
       expect(
-        RecurrenceRule(
-          frequency: Frequency.lastDayOfMonth,
-          startDate: jan31,
-        ).describe(),
+        RecurrenceRule(frequency: Frequency.lastDayOfMonth, startDate: jan31)
+            .describe(),
         'Last day of each month',
       );
       expect(
         RecurrenceRule(
-          frequency: Frequency.custom,
-          interval: 3,
-          startDate: jan31,
-        ).describe(),
+                frequency: Frequency.custom, interval: 3, startDate: jan31)
+            .describe(),
         'Every 3 days',
       );
     });
@@ -663,14 +594,10 @@ void main() {
         frequency: Frequency.daily,
         startDate: d('2026-01-01'),
       );
+      expect(rule.copyWith(frequency: Frequency.weekly).frequency,
+          Frequency.weekly);
       expect(
-        rule.copyWith(frequency: Frequency.weekly).frequency,
-        Frequency.weekly,
-      );
-      expect(
-        rule.copyWith(startDate: d('2026-02-01')).startDate,
-        d('2026-02-01'),
-      );
+          rule.copyWith(startDate: d('2026-02-01')).startDate, d('2026-02-01'));
       expect(rule.copyWith().hashCode, rule.hashCode);
     });
   });

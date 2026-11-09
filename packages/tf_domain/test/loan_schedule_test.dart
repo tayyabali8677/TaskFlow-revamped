@@ -7,17 +7,14 @@ LocalDate d(String iso) => LocalDate.parse(iso);
 const pkr = Currency.pkr;
 Money rs(int rupees) => Money.of(rupees, 0, pkr);
 
-LoanSchedule level(
-  Money principal,
-  int bp,
-  int months, {
-  String first = '2026-02-15',
-}) => LoanSchedule.level(
-  principal: principal,
-  annualRateBasisPoints: bp,
-  months: months,
-  firstPaymentDate: d(first),
-);
+LoanSchedule level(Money principal, int bp, int months,
+        {String first = '2026-02-15'}) =>
+    LoanSchedule.level(
+      principal: principal,
+      annualRateBasisPoints: bp,
+      months: months,
+      firstPaymentDate: d(first),
+    );
 
 void expectConsistent(LoanSchedule s) {
   final currency = s.principal.currency;
@@ -26,11 +23,8 @@ void expectConsistent(LoanSchedule s) {
   var interestSum = Money.zero(currency);
   var paidSum = Money.zero(currency);
   for (final i in s.instalments) {
-    expect(
-      i.payment,
-      i.interest + i.principal,
-      reason: 'instalment ${i.number}',
-    );
+    expect(i.payment, i.interest + i.principal,
+        reason: 'instalment ${i.number}');
     expect(i.principal.isNegative, isFalse);
     expect(i.interest.isNegative, isFalse);
     balance -= i.principal;
@@ -46,10 +40,8 @@ void expectConsistent(LoanSchedule s) {
   expect(paidSum, s.totalPaid);
   expect(s.totalPaid, s.principal + s.totalInterest);
   for (var i = 1; i < s.instalments.length; i++) {
-    expect(
-      s.instalments[i].balanceAfter <= s.instalments[i - 1].balanceAfter,
-      isTrue,
-    );
+    expect(s.instalments[i].balanceAfter <= s.instalments[i - 1].balanceAfter,
+        isTrue);
     expect(s.instalments[i].number, s.instalments[i - 1].number + 1);
   }
 }
@@ -63,9 +55,7 @@ void main() {
       expect(s.months, 12);
       expect(s.instalments.first.interest, rs(10000));
       expect(
-        s.instalments.first.principal,
-        const Money(8884879 - 1000000, pkr),
-      );
+          s.instalments.first.principal, const Money(8884879 - 1000000, pkr));
       expectConsistent(s);
     });
 
@@ -92,12 +82,8 @@ void main() {
 
     test('dates step monthly from the first date without drifting', () {
       final s = level(rs(1000), 600, 4, first: '2026-01-31');
-      expect(s.instalments.map((i) => i.date.toString()), [
-        '2026-01-31',
-        '2026-02-28',
-        '2026-03-31',
-        '2026-04-30',
-      ]);
+      expect(s.instalments.map((i) => i.date.toString()),
+          ['2026-01-31', '2026-02-28', '2026-03-31', '2026-04-30']);
       expect(s.payoffDate, d('2026-04-30'));
     });
 
@@ -171,10 +157,8 @@ void main() {
 
     test('a payment that does not cover the interest is refused', () {
       expect(() => fixed(rs(100000), 1200, rs(1000)), throwsStateError);
-      expect(
-        () => fixed(rs(100000), 1200, const Money(99999, pkr)),
-        throwsStateError,
-      );
+      expect(() => fixed(rs(100000), 1200, const Money(99999, pkr)),
+          throwsStateError);
     });
 
     test('a payment equal to the first interest never pays off', () {
@@ -182,10 +166,8 @@ void main() {
     });
 
     test('a barely sufficient payment is refused past the maximum length', () {
-      expect(
-        () => fixed(rs(1000000), 1200, const Money(1000001, pkr)),
-        throwsStateError,
-      );
+      expect(() => fixed(rs(1000000), 1200, const Money(1000001, pkr)),
+          throwsStateError);
     });
 
     test('zero rate: straight division', () {
@@ -199,21 +181,19 @@ void main() {
       expect(() => fixed(rs(100), 100, rs(0)), throwsArgumentError);
     });
 
-    test(
-      'paying the rounded level payment ends within one tiny extra month',
-      () {
-        final lvl = level(rs(500000), 900, 24);
-        final fx = fixed(rs(500000), 900, lvl.firstPayment);
-        expectConsistent(fx);
-        // The level payment is rounded, so it can be a hair short of exact and
-        // leave a final instalment of a few minor units in month 25.
-        expect(fx.months, inInclusiveRange(24, 25));
-        if (fx.months == 25) {
-          expect(fx.instalments.last.payment.minorUnits, lessThan(100));
-        }
-        expect((fx.totalPaid - lvl.totalPaid).abs.minorUnits, lessThan(125));
-      },
-    );
+    test('paying the rounded level payment ends within one tiny extra month',
+        () {
+      final lvl = level(rs(500000), 900, 24);
+      final fx = fixed(rs(500000), 900, lvl.firstPayment);
+      expectConsistent(fx);
+      // The level payment is rounded, so it can be a hair short of exact and
+      // leave a final instalment of a few minor units in month 25.
+      expect(fx.months, inInclusiveRange(24, 25));
+      if (fx.months == 25) {
+        expect(fx.instalments.last.payment.minorUnits, lessThan(100));
+      }
+      expect((fx.totalPaid - lvl.totalPaid).abs.minorUnits, lessThan(125));
+    });
   });
 
   group('invariants (seeded)', () {

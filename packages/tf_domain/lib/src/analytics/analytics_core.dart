@@ -69,9 +69,8 @@ final class AnalyticsPeriod {
   }
 
   /// Every date in the period, oldest first.
-  List<LocalDate> get dates => [
-    for (var i = 0; i < days; i++) start.addDays(i),
-  ];
+  List<LocalDate> get dates =>
+      [for (var i = 0; i < days; i++) start.addDays(i)];
 
   @override
   bool operator ==(Object other) =>

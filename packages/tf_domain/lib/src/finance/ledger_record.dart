@@ -48,10 +48,10 @@ enum EntryType {
   final String dbValue;
 
   static EntryType fromDb(String value) => values.firstWhere(
-    (t) => t.dbValue == value,
-    orElse: () =>
-        throw ArgumentError.value(value, 'value', 'unknown entry type'),
-  );
+        (t) => t.dbValue == value,
+        orElse: () =>
+            throw ArgumentError.value(value, 'value', 'unknown entry type'),
+      );
 }
 
 /// Lifecycle state shared by every record that moves money.
@@ -159,16 +159,12 @@ final class LedgerEntry with LedgerLifecycle {
     String? description,
   }) {
     if (isVoided) {
-      throw StateError(
-        'Cannot correct a voided record ($id). Un-void it '
-        'first, or write a new record.',
-      );
+      throw StateError('Cannot correct a voided record ($id). Un-void it '
+          'first, or write a new record.');
     }
     if (isSuperseded) {
-      throw StateError(
-        'Record $id was already corrected by $supersededById. '
-        'Correct that one instead, so the chain stays linear.',
-      );
+      throw StateError('Record $id was already corrected by $supersededById. '
+          'Correct that one instead, so the chain stays linear.');
     }
 
     final replacement = LedgerEntry(
@@ -200,19 +196,15 @@ final class LedgerEntry with LedgerLifecycle {
       throw StateError('Cannot reverse a voided record ($id).');
     }
     if (isSuperseded) {
-      throw StateError(
-        'Record $id was corrected by $supersededById, so it '
-        'no longer counts. Reverse that one instead.',
-      );
+      throw StateError('Record $id was corrected by $supersededById, so it '
+          'no longer counts. Reverse that one instead.');
     }
     if (isReversal) {
       // CategoryFlow reads an income-typed reversal as a refunded expense and
       // an expense-typed one as a clawed-back income. Reversing a reversal
       // would flip the type back and be read the wrong way round.
-      throw StateError(
-        'Record $id is itself a reversal of $reversesId. '
-        'Record a new entry instead of reversing a reversal.',
-      );
+      throw StateError('Record $id is itself a reversal of $reversesId. '
+          'Record a new entry instead of reversing a reversal.');
     }
     return LedgerEntry(
       id: newId,
@@ -237,17 +229,17 @@ final class LedgerEntry with LedgerLifecycle {
 
   /// Un-voids a record voided by mistake.
   LedgerEntry unvoid() => LedgerEntry(
-    id: id,
-    amount: amount,
-    type: type,
-    accountId: accountId,
-    date: date,
-    categoryId: categoryId,
-    description: description,
-    supersedesId: supersedesId,
-    supersededById: supersededById,
-    reversesId: reversesId,
-  );
+        id: id,
+        amount: amount,
+        type: type,
+        accountId: accountId,
+        date: date,
+        categoryId: categoryId,
+        description: description,
+        supersedesId: supersedesId,
+        supersededById: supersededById,
+        reversesId: reversesId,
+      );
 
   /// Changes the category in place. Creates no new record, because a category
   /// is classification rather than a money fact.
@@ -256,9 +248,7 @@ final class LedgerEntry with LedgerLifecycle {
 
   /// Changes the description in place. Annotation, not a money fact.
   LedgerEntry annotate(String? description) => _copyWith(
-    description: description,
-    clearDescription: description == null,
-  );
+      description: description, clearDescription: description == null);
 
   LedgerEntry _copyWith({
     String? supersededById,
@@ -268,20 +258,21 @@ final class LedgerEntry with LedgerLifecycle {
     String? description,
     bool clearCategory = false,
     bool clearDescription = false,
-  }) => LedgerEntry(
-    id: id,
-    amount: amount,
-    type: type,
-    accountId: accountId,
-    date: date,
-    categoryId: clearCategory ? null : categoryId ?? this.categoryId,
-    description: clearDescription ? null : description ?? this.description,
-    supersedesId: supersedesId,
-    supersededById: supersededById ?? this.supersededById,
-    reversesId: reversesId,
-    voidedAt: voidedAt ?? this.voidedAt,
-    voidReason: voidReason ?? this.voidReason,
-  );
+  }) =>
+      LedgerEntry(
+        id: id,
+        amount: amount,
+        type: type,
+        accountId: accountId,
+        date: date,
+        categoryId: clearCategory ? null : categoryId ?? this.categoryId,
+        description: clearDescription ? null : description ?? this.description,
+        supersedesId: supersedesId,
+        supersededById: supersededById ?? this.supersededById,
+        reversesId: reversesId,
+        voidedAt: voidedAt ?? this.voidedAt,
+        voidReason: voidReason ?? this.voidReason,
+      );
 
   @override
   bool operator ==(Object other) =>
@@ -299,19 +290,8 @@ final class LedgerEntry with LedgerLifecycle {
       other.voidedAt == voidedAt;
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    amount,
-    type,
-    accountId,
-    date,
-    categoryId,
-    description,
-    supersedesId,
-    supersededById,
-    reversesId,
-    voidedAt,
-  );
+  int get hashCode => Object.hash(id, amount, type, accountId, date, categoryId,
+      description, supersedesId, supersededById, reversesId, voidedAt);
 
   @override
   String toString() {
@@ -401,18 +381,18 @@ final class Transfer with LedgerLifecycle {
 
   /// Un-voids a transfer voided by mistake.
   Transfer unvoid() => Transfer(
-    id: id,
-    amount: amount,
-    fromAccountId: fromAccountId,
-    toAccountId: toAccountId,
-    date: date,
-    charges: charges,
-    chargesAccountId: chargesAccountId,
-    description: description,
-    supersedesId: supersedesId,
-    supersededById: supersededById,
-    reversesId: reversesId,
-  );
+        id: id,
+        amount: amount,
+        fromAccountId: fromAccountId,
+        toAccountId: toAccountId,
+        date: date,
+        charges: charges,
+        chargesAccountId: chargesAccountId,
+        description: description,
+        supersedesId: supersedesId,
+        supersededById: supersededById,
+        reversesId: reversesId,
+      );
 
   /// Corrects this transfer, returning the original marked superseded plus
   /// the replacement.
@@ -431,8 +411,7 @@ final class Transfer with LedgerLifecycle {
     }
     if (isSuperseded) {
       throw StateError(
-        'Transfer $id was already corrected by $supersededById.',
-      );
+          'Transfer $id was already corrected by $supersededById.');
     }
 
     final replacement = Transfer(
@@ -457,10 +436,8 @@ final class Transfer with LedgerLifecycle {
       throw StateError('Cannot reverse a voided transfer ($id).');
     }
     if (isSuperseded) {
-      throw StateError(
-        'Transfer $id was corrected by $supersededById, so it '
-        'no longer counts. Reverse that one instead.',
-      );
+      throw StateError('Transfer $id was corrected by $supersededById, so it '
+          'no longer counts. Reverse that one instead.');
     }
     return Transfer(
       id: newId,
@@ -477,21 +454,22 @@ final class Transfer with LedgerLifecycle {
     String? supersededById,
     int? voidedAt,
     String? voidReason,
-  }) => Transfer(
-    id: id,
-    amount: amount,
-    fromAccountId: fromAccountId,
-    toAccountId: toAccountId,
-    date: date,
-    charges: charges,
-    chargesAccountId: chargesAccountId,
-    description: description,
-    supersedesId: supersedesId,
-    supersededById: supersededById ?? this.supersededById,
-    reversesId: reversesId,
-    voidedAt: voidedAt ?? this.voidedAt,
-    voidReason: voidReason ?? this.voidReason,
-  );
+  }) =>
+      Transfer(
+        id: id,
+        amount: amount,
+        fromAccountId: fromAccountId,
+        toAccountId: toAccountId,
+        date: date,
+        charges: charges,
+        chargesAccountId: chargesAccountId,
+        description: description,
+        supersedesId: supersedesId,
+        supersededById: supersededById ?? this.supersededById,
+        reversesId: reversesId,
+        voidedAt: voidedAt ?? this.voidedAt,
+        voidReason: voidReason ?? this.voidReason,
+      );
 
   @override
   bool operator ==(Object other) =>
@@ -507,17 +485,8 @@ final class Transfer with LedgerLifecycle {
       other.voidedAt == voidedAt;
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    amount,
-    fromAccountId,
-    toAccountId,
-    date,
-    charges,
-    chargesAccountId,
-    supersededById,
-    voidedAt,
-  );
+  int get hashCode => Object.hash(id, amount, fromAccountId, toAccountId, date,
+      charges, chargesAccountId, supersededById, voidedAt);
 
   @override
   String toString() =>

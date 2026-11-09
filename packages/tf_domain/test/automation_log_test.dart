@@ -10,17 +10,18 @@ AutomationLogEntry entry(
   int at, {
   int action = 0,
   String? task,
-}) => AutomationLogEntry(
-  ruleId: rule,
-  ruleName: 'Rule $rule',
-  eventKey: event,
-  actionIndex: action,
-  status: status,
-  message: status == RunStatus.success ? 'ok' : 'boom',
-  atMs: at,
-  occurredOn: d('2026-03-20'),
-  taskId: task,
-);
+}) =>
+    AutomationLogEntry(
+      ruleId: rule,
+      ruleName: 'Rule $rule',
+      eventKey: event,
+      actionIndex: action,
+      status: status,
+      message: status == RunStatus.success ? 'ok' : 'boom',
+      atMs: at,
+      occurredOn: d('2026-03-20'),
+      taskId: task,
+    );
 
 void main() {
   group('log entry ids', () {
@@ -72,61 +73,45 @@ void main() {
 
     test('health judged on the last five runs', () {
       List<AutomationLogEntry> runs(List<bool> failed) => [
-        for (var i = 0; i < failed.length; i++)
-          entry(
-            'r',
-            'e$i',
-            failed[i] ? RunStatus.failed : RunStatus.success,
-            i * 10,
-          ),
-      ];
+            for (var i = 0; i < failed.length; i++)
+              entry('r', 'e$i',
+                  failed[i] ? RunStatus.failed : RunStatus.success, i * 10),
+          ];
+      expect(RuleRunStats.fromLog(runs([false, false, false])).health,
+          RuleHealth.healthy);
       expect(
-        RuleRunStats.fromLog(runs([false, false, false])).health,
-        RuleHealth.healthy,
-      );
+          RuleRunStats.fromLog(runs([true, false, false, false, false])).health,
+          RuleHealth.degraded);
       expect(
-        RuleRunStats.fromLog(runs([true, false, false, false, false])).health,
-        RuleHealth.degraded,
-      );
+          RuleRunStats.fromLog(runs([true, true, false, false, false])).health,
+          RuleHealth.degraded);
       expect(
-        RuleRunStats.fromLog(runs([true, true, false, false, false])).health,
-        RuleHealth.degraded,
-      );
-      expect(
-        RuleRunStats.fromLog(runs([true, true, true, false, false])).health,
-        RuleHealth.failing,
-      );
+          RuleRunStats.fromLog(runs([true, true, true, false, false])).health,
+          RuleHealth.failing);
       // Old failures fall out of the window of five.
       expect(
         RuleRunStats.fromLog(
-          runs([true, true, true, false, false, false, false, false]),
-        ).health,
+            runs([true, true, true, false, false, false, false, false])).health,
         RuleHealth.healthy,
       );
     });
 
     test('failing repeatedly means the last three runs all failed', () {
       List<AutomationLogEntry> runs(List<bool> failed) => [
-        for (var i = 0; i < failed.length; i++)
-          entry(
-            'r',
-            'e$i',
-            failed[i] ? RunStatus.failed : RunStatus.success,
-            i * 10,
-          ),
-      ];
+            for (var i = 0; i < failed.length; i++)
+              entry('r', 'e$i',
+                  failed[i] ? RunStatus.failed : RunStatus.success, i * 10),
+          ];
       expect(
-        RuleRunStats.fromLog(runs([false, true, true, true])).failingRepeatedly,
-        isTrue,
-      );
+          RuleRunStats.fromLog(runs([false, true, true, true]))
+              .failingRepeatedly,
+          isTrue);
       expect(
-        RuleRunStats.fromLog(runs([true, true, false, true])).failingRepeatedly,
-        isFalse,
-      );
+          RuleRunStats.fromLog(runs([true, true, false, true]))
+              .failingRepeatedly,
+          isFalse);
       expect(
-        RuleRunStats.fromLog(runs([true, true])).failingRepeatedly,
-        isFalse,
-      );
+          RuleRunStats.fromLog(runs([true, true])).failingRepeatedly, isFalse);
     });
 
     test('order of arrival and duplicate rows do not matter', () {
@@ -182,26 +167,21 @@ void main() {
       String name,
       int at,
       String day,
-    ) => ActivityLogEntry(
-      id: id,
-      action: action,
-      entityType: type,
-      entityId: 'x',
-      entityName: name,
-      atMs: at,
-      occurredOn: d(day),
-    );
+    ) =>
+        ActivityLogEntry(
+          id: id,
+          action: action,
+          entityType: type,
+          entityId: 'x',
+          entityName: name,
+          atMs: at,
+          occurredOn: d(day),
+        );
 
     final log = [
       a('1', ActivityAction.created, 'task', 'Write report', 100, '2026-03-19'),
-      a(
-        '2',
-        ActivityAction.completed,
-        'task',
-        'Write report',
-        200,
-        '2026-03-20',
-      ),
+      a('2', ActivityAction.completed, 'task', 'Write report', 200,
+          '2026-03-20'),
       a('3', ActivityAction.updated, 'habit', 'Read', 300, '2026-03-20'),
       a('4', ActivityAction.deleted, 'task', 'Old idea', 150, '2026-03-20'),
       a('5', ActivityAction.created, 'sprint', 'Sprint 4', 50, '2026-03-18'),
@@ -209,57 +189,52 @@ void main() {
 
     test('grouped by day, newest day first, newest entry first', () {
       final g = groupActivityByDay(log);
-      expect(g.map((x) => x.date.toString()), [
-        '2026-03-20',
-        '2026-03-19',
-        '2026-03-18',
-      ]);
+      expect(g.map((x) => x.date.toString()),
+          ['2026-03-20', '2026-03-19', '2026-03-18']);
       expect(g.first.entries.map((e) => e.id), ['3', '2', '4']);
     });
 
     test('filters by action, type, search and range', () {
       expect(
-        groupActivityByDay(
-          log,
-          actions: {ActivityAction.created},
-        ).expand((x) => x.entries).map((e) => e.id).toSet(),
+        groupActivityByDay(log, actions: {ActivityAction.created})
+            .expand((x) => x.entries)
+            .map((e) => e.id)
+            .toSet(),
         {'1', '5'},
       );
       expect(
-        groupActivityByDay(
-          log,
-          entityTypes: {'habit'},
-        ).single.entries.single.id,
+        groupActivityByDay(log, entityTypes: {'habit'})
+            .single
+            .entries
+            .single
+            .id,
         '3',
       );
       expect(
-        groupActivityByDay(
-          log,
-          search: ' REPORT ',
-        ).expand((x) => x.entries).length,
+        groupActivityByDay(log, search: ' REPORT ')
+            .expand((x) => x.entries)
+            .length,
         2,
       );
       expect(
-        groupActivityByDay(
-          log,
-          from: d('2026-03-19'),
-          to: d('2026-03-19'),
-        ).single.entries.single.id,
+        groupActivityByDay(log, from: d('2026-03-19'), to: d('2026-03-19'))
+            .single
+            .entries
+            .single
+            .id,
         '1',
       );
       expect(groupActivityByDay(log, search: 'nothing here'), isEmpty);
     });
 
-    test(
-      'an entry about a deleted entity still reads from its name snapshot',
-      () {
-        final deleted = groupActivityByDay(
-          log,
-          actions: {ActivityAction.deleted},
-        ).single.entries.single;
-        expect(deleted.entityName, 'Old idea');
-      },
-    );
+    test('an entry about a deleted entity still reads from its name snapshot',
+        () {
+      final deleted = groupActivityByDay(log, actions: {ActivityAction.deleted})
+          .single
+          .entries
+          .single;
+      expect(deleted.entityName, 'Old idea');
+    });
 
     test('an empty log has no days', () {
       expect(groupActivityByDay(const []), isEmpty);

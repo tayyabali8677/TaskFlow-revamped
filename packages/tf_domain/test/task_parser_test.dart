@@ -46,9 +46,8 @@ const List<Row> golden = [
   Row('important: call bank', 'call bank', ['priority=high']),
   Row('Clean desk low priority', 'Clean desk', ['priority=low']),
   Row('Prepare high priority report', 'Prepare report', ['priority=high']),
-  Row('Do p1 first and urgent later', 'Do first and urgent later', [
-    'priority=very_high',
-  ]),
+  Row('Do p1 first and urgent later', 'Do first and urgent later',
+      ['priority=very_high']),
   Row('Fix bug p6', 'Fix bug p6'),
   Row('Fix bug p10', 'Fix bug p10'),
   Row('Fix bug p0', 'Fix bug p0'),
@@ -115,9 +114,8 @@ const List<Row> golden = [
   Row('Review nov 3', 'Review', ['date=2027-11-03']),
   Row('Review december 25', 'Review', ['date=2026-12-25']),
   // Old precedence: tomorrow beats a weekday name.
-  Row('Call tomorrow about monday report', 'Call about monday report', [
-    'date=2026-11-05',
-  ]),
+  Row('Call tomorrow about monday report', 'Call about monday report',
+      ['date=2026-11-05']),
   // ---- dates (extensions) -------------------------------------------------
   Row('Review tonight', 'Review', ['date=2026-11-04']),
   Row('Review day after tomorrow', 'Review', ['date=2026-11-06']),
@@ -219,27 +217,29 @@ const List<Row> golden = [
   Row('Gym every monday', 'Gym', ['recurrence=weekly@1']),
   Row('Gym every Tue', 'Gym', ['recurrence=weekly@2']),
   Row('Gym every other friday', 'Gym', ['recurrence=biweekly@5']),
-  Row('Close books every last day of the month', 'Close books', [
-    'recurrence=last_day_of_month',
-  ]),
-  Row('Close books every month end', 'Close books', [
-    'recurrence=last_day_of_month',
-  ]),
+  Row('Close books every last day of the month', 'Close books',
+      ['recurrence=last_day_of_month']),
+  Row('Close books every month end', 'Close books',
+      ['recurrence=last_day_of_month']),
   Row('Gym every monday at 6am', 'Gym', ['recurrence=weekly@1', 'time=360']),
   Row('Weekly report', 'Weekly report'),
   Row('Daily standup', 'Daily standup'),
   Row('Every thing counts', 'Every thing counts'),
   Row('Sweep every 400 days', 'Sweep every 400 days'),
   // ---- everything together ------------------------------------------------
-  Row('Call Sam tomorrow at 4pm p2 #work @phone ~30m +Website', 'Call Sam', [
-    'date=2026-11-05',
-    'time=960',
-    'priority=high',
-    'category=work',
-    'tag=phone',
-    'estimate=30',
-    'project=Website',
-  ]),
+  Row(
+    'Call Sam tomorrow at 4pm p2 #work @phone ~30m +Website',
+    'Call Sam',
+    [
+      'date=2026-11-05',
+      'time=960',
+      'priority=high',
+      'category=work',
+      'tag=phone',
+      'estimate=30',
+      'project=Website',
+    ],
+  ),
   Row('Buy milk, tomorrow', 'Buy milk', ['date=2026-11-05']),
   Row('  spaced   out   tomorrow  ', 'spaced out', ['date=2026-11-05']),
   // ---- adversarial: words that look like syntax ---------------------------
@@ -319,12 +319,16 @@ void main() {
         for (final t in r.tokens.reversed) {
           rest = '${rest.substring(0, t.start)} ${rest.substring(t.end)}';
         }
-        expect(r.title, buildTitle(row.input, r.tokens), reason: row.input);
         expect(
-          rest
-              .replaceAll(RegExp(r'\s+'), ' ')
-              .trim()
-              .replaceAll(RegExp(r'^[,;:\s]+|[,;:\s]+$'), ''),
+          r.title,
+          buildTitle(row.input, r.tokens),
+          reason: row.input,
+        );
+        expect(
+          rest.replaceAll(RegExp(r'\s+'), ' ').trim().replaceAll(
+                RegExp(r'^[,;:\s]+|[,;:\s]+$'),
+                '',
+              ),
           r.title.replaceAll(RegExp(r'\s+([,;:])'), r'$1'),
           reason: row.input,
         );
@@ -358,21 +362,17 @@ void main() {
 
     test('digits in Arabic-Indic or Persian form parse like ASCII ones', () {
       String convert(String s, int zero) => String.fromCharCodes(
-        s.runes.map((r) => r >= 0x30 && r <= 0x39 ? zero + r - 0x30 : r),
-      );
+            s.runes.map((r) => r >= 0x30 && r <= 0x39 ? zero + r - 0x30 : r),
+          );
       for (final row in golden) {
         final ascii = parser.parse(row.input);
         for (final zero in const [0x0660, 0x06F0]) {
           final other = parser.parse(convert(row.input, zero));
-          expect(
-            summary(other),
-            summary(ascii),
-            reason: '${row.input} with digits at U+${zero.toRadixString(16)}',
-          );
-          expect(
-            [for (final t in other.tokens) t.span],
-            [for (final t in ascii.tokens) t.span],
-          );
+          expect(summary(other), summary(ascii),
+              reason:
+                  '${row.input} with digits at U+${zero.toRadixString(16)}');
+          expect([for (final t in other.tokens) t.span],
+              [for (final t in ascii.tokens) t.span]);
         }
       }
     });
@@ -467,11 +467,8 @@ void main() {
           TokenType.project,
           TokenType.recurrence,
         ]) {
-          expect(
-            r.tokensOf(type).length,
-            lessThanOrEqualTo(1),
-            reason: '$type in "$input"',
-          );
+          expect(r.tokensOf(type).length, lessThanOrEqualTo(1),
+              reason: '$type in "$input"');
         }
       }
     });
@@ -480,70 +477,42 @@ void main() {
   group('calendar edges', () {
     test('year boundary', () {
       final p = parserAt(DateTime(2026, 12, 30));
-      expect(
-        p.parse('x in 3 days').firstOf(TokenType.date)!.value,
-        LocalDate(2027, 1, 2),
-      );
-      expect(
-        p.parse('x jan 1').firstOf(TokenType.date)!.value,
-        LocalDate(2027, 1, 1),
-      );
-      expect(
-        p.parse('x dec 30').firstOf(TokenType.date)!.value,
-        LocalDate(2026, 12, 30),
-      );
-      expect(
-        p.parse('x dec 29').firstOf(TokenType.date)!.value,
-        LocalDate(2027, 12, 29),
-      );
-      expect(
-        p.parse('x end of month').firstOf(TokenType.date)!.value,
-        LocalDate(2026, 12, 31),
-      );
-      expect(
-        p.parse('x next year').firstOf(TokenType.date)!.value,
-        LocalDate(2027, 12, 30),
-      );
+      expect(p.parse('x in 3 days').firstOf(TokenType.date)!.value,
+          LocalDate(2027, 1, 2));
+      expect(p.parse('x jan 1').firstOf(TokenType.date)!.value,
+          LocalDate(2027, 1, 1));
+      expect(p.parse('x dec 30').firstOf(TokenType.date)!.value,
+          LocalDate(2026, 12, 30));
+      expect(p.parse('x dec 29').firstOf(TokenType.date)!.value,
+          LocalDate(2027, 12, 29));
+      expect(p.parse('x end of month').firstOf(TokenType.date)!.value,
+          LocalDate(2026, 12, 31));
+      expect(p.parse('x next year').firstOf(TokenType.date)!.value,
+          LocalDate(2027, 12, 30));
     });
 
     test('month end and leap days', () {
       final jan31 = parserAt(DateTime(2027, 1, 31));
-      expect(
-        jan31.parse('x next month').firstOf(TokenType.date)!.value,
-        LocalDate(2027, 2, 28),
-      );
-      expect(
-        jan31.parse('x in 1 month').firstOf(TokenType.date)!.value,
-        LocalDate(2027, 2, 28),
-      );
+      expect(jan31.parse('x next month').firstOf(TokenType.date)!.value,
+          LocalDate(2027, 2, 28));
+      expect(jan31.parse('x in 1 month').firstOf(TokenType.date)!.value,
+          LocalDate(2027, 2, 28));
       final leapJan31 = parserAt(DateTime(2028, 1, 31));
-      expect(
-        leapJan31.parse('x next month').firstOf(TokenType.date)!.value,
-        LocalDate(2028, 2, 29),
-      );
+      expect(leapJan31.parse('x next month').firstOf(TokenType.date)!.value,
+          LocalDate(2028, 2, 29));
       final feb28 = parserAt(DateTime(2028, 2, 28));
-      expect(
-        feb28.parse('x tomorrow').firstOf(TokenType.date)!.value,
-        LocalDate(2028, 2, 29),
-      );
-      expect(
-        feb28.parse('x end of month').firstOf(TokenType.date)!.value,
-        LocalDate(2028, 2, 29),
-      );
+      expect(feb28.parse('x tomorrow').firstOf(TokenType.date)!.value,
+          LocalDate(2028, 2, 29));
+      expect(feb28.parse('x end of month').firstOf(TokenType.date)!.value,
+          LocalDate(2028, 2, 29));
       final feb29 = parserAt(DateTime(2028, 2, 29));
-      expect(
-        feb29.parse('x next year').firstOf(TokenType.date)!.value,
-        LocalDate(2029, 2, 28),
-      );
-      expect(
-        feb29.parse('x feb 29').firstOf(TokenType.date)!.value,
-        LocalDate(2028, 2, 29),
-      );
+      expect(feb29.parse('x next year').firstOf(TokenType.date)!.value,
+          LocalDate(2029, 2, 28));
+      expect(feb29.parse('x feb 29').firstOf(TokenType.date)!.value,
+          LocalDate(2028, 2, 29));
       final mar2028 = parserAt(DateTime(2028, 3, 1));
-      expect(
-        mar2028.parse('x feb 29').firstOf(TokenType.date)!.value,
-        LocalDate(2032, 2, 29),
-      );
+      expect(mar2028.parse('x feb 29').firstOf(TokenType.date)!.value,
+          LocalDate(2032, 2, 29));
     });
 
     test('on a Sunday', () {
@@ -562,23 +531,17 @@ void main() {
     test('the clock is read on every parse', () {
       var now = DateTime(2026, 11, 4);
       final p = TaskParser(clock: () => now);
-      expect(
-        p.parse('x tomorrow').firstOf(TokenType.date)!.value,
-        LocalDate(2026, 11, 5),
-      );
+      expect(p.parse('x tomorrow').firstOf(TokenType.date)!.value,
+          LocalDate(2026, 11, 5));
       now = DateTime(2026, 11, 30, 23, 59);
-      expect(
-        p.parse('x tomorrow').firstOf(TokenType.date)!.value,
-        LocalDate(2026, 12, 1),
-      );
+      expect(p.parse('x tomorrow').firstOf(TokenType.date)!.value,
+          LocalDate(2026, 12, 1));
     });
 
     test('late evening is still today (local date, not UTC)', () {
       final p = parserAt(DateTime(2026, 11, 4, 23, 59));
-      expect(
-        p.parse('x today').firstOf(TokenType.date)!.value,
-        LocalDate(2026, 11, 4),
-      );
+      expect(p.parse('x today').firstOf(TokenType.date)!.value,
+          LocalDate(2026, 11, 4));
     });
   });
 
@@ -687,22 +650,14 @@ void main() {
 
   group('recurrence hints', () {
     test('equality and toString', () {
-      expect(
-        const RecurrenceHint(Frequency.weekly, weekday: 1),
-        const RecurrenceHint(Frequency.weekly, weekday: 1),
-      );
-      expect(
-        const RecurrenceHint(Frequency.weekly),
-        isNot(const RecurrenceHint(Frequency.daily)),
-      );
-      expect(
-        const RecurrenceHint(Frequency.custom, interval: 3).toString(),
-        contains('custom'),
-      );
-      expect(
-        const RecurrenceHint(Frequency.daily).hashCode,
-        const RecurrenceHint(Frequency.daily).hashCode,
-      );
+      expect(const RecurrenceHint(Frequency.weekly, weekday: 1),
+          const RecurrenceHint(Frequency.weekly, weekday: 1));
+      expect(const RecurrenceHint(Frequency.weekly),
+          isNot(const RecurrenceHint(Frequency.daily)));
+      expect(const RecurrenceHint(Frequency.custom, interval: 3).toString(),
+          contains('custom'));
+      expect(const RecurrenceHint(Frequency.daily).hashCode,
+          const RecurrenceHint(Frequency.daily).hashCode);
     });
 
     test('every weekday leaves the date alone', () {
@@ -713,10 +668,8 @@ void main() {
     test('"every monday" is a recurrence, not a date', () {
       final r = parser.parse('Gym every monday');
       expect(r.firstOf(TokenType.date), isNull);
-      expect(
-        (r.firstOf(TokenType.recurrence)!.value as RecurrenceHint).weekday,
-        1,
-      );
+      expect((r.firstOf(TokenType.recurrence)!.value as RecurrenceHint).weekday,
+          1);
     });
   });
 
@@ -729,11 +682,12 @@ void main() {
     });
 
     test('a custom vocabulary can replace the words', () {
-      final p = TaskParser(clock: () => today, vocabulary: const _Shouty());
-      expect(
-        p.parse('x MORGEN').firstOf(TokenType.date)!.value,
-        LocalDate(2026, 11, 5),
+      final p = TaskParser(
+        clock: () => today,
+        vocabulary: const _Shouty(),
       );
+      expect(p.parse('x MORGEN').firstOf(TokenType.date)!.value,
+          LocalDate(2026, 11, 5));
       expect(p.parse('x tomorrow').firstOf(TokenType.date), isNull);
     });
   });

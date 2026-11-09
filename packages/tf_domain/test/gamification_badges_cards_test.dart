@@ -157,21 +157,14 @@ void main() {
     for (final b in badgeCatalogue) {
       test('${b.key}: earned at the target, not on empty facts', () {
         final facts = factsFor(b.key);
-        expect(
-          b.measure(facts),
-          greaterThanOrEqualTo(b.target),
-          reason: 'meets target',
-        );
-        expect(
-          BadgeEvaluator.newlyEarned(facts, const {}).map((x) => x.key),
-          contains(b.key),
-        );
+        expect(b.measure(facts), greaterThanOrEqualTo(b.target),
+            reason: 'meets target');
+        expect(BadgeEvaluator.newlyEarned(facts, const {}).map((x) => x.key),
+            contains(b.key));
         // Negative: a brand new user (level 1, nothing else) never earns it.
         expect(
-          BadgeEvaluator.newlyEarned(
-            const BadgeFacts(),
-            const {},
-          ).map((x) => x.key),
+          BadgeEvaluator.newlyEarned(const BadgeFacts(), const {})
+              .map((x) => x.key),
           isNot(contains(b.key)),
         );
         // Already owned: not offered again.
@@ -188,36 +181,27 @@ void main() {
       expect(earned('task_50', const BadgeFacts(tasksCompleted: 49)), isFalse);
       expect(earned('task_50', const BadgeFacts(tasksCompleted: 50)), isTrue);
       expect(earned('streak_7', const BadgeFacts(longestStreak: 6)), isFalse);
-      expect(
-        earned('focus_1h', const BadgeFacts(bestFocusDayMinutes: 59)),
-        isFalse,
-      );
-      expect(
-        earned('focus_10h', const BadgeFacts(totalFocusMinutes: 599)),
-        isFalse,
-      );
+      expect(earned('focus_1h', const BadgeFacts(bestFocusDayMinutes: 59)),
+          isFalse);
+      expect(earned('focus_10h', const BadgeFacts(totalFocusMinutes: 599)),
+          isFalse);
       expect(earned('level_10', const BadgeFacts(level: 9)), isFalse);
       expect(earned('xp_1000', const BadgeFacts(totalXp: 999)), isFalse);
       expect(
-        earned('deep_worker', const BadgeFacts(longestFocusSessionMinutes: 89)),
-        isFalse,
-      );
+          earned(
+              'deep_worker', const BadgeFacts(longestFocusSessionMinutes: 89)),
+          isFalse);
       expect(
-        earned('overachiever', const BadgeFacts(bestDailyGoalPercent: 199)),
-        isFalse,
-      );
+          earned('overachiever', const BadgeFacts(bestDailyGoalPercent: 199)),
+          isFalse);
       expect(
-        earned('notes_wizard', const BadgeFacts(notesCreated: 19)),
-        isFalse,
-      );
+          earned('notes_wizard', const BadgeFacts(notesCreated: 19)), isFalse);
     });
 
     test('level badges use the level, not XP', () {
       expect(
-        BadgeEvaluator.newlyEarned(
-          const BadgeFacts(totalXp: 99999),
-          const {},
-        ).map((b) => b.key),
+        BadgeEvaluator.newlyEarned(const BadgeFacts(totalXp: 99999), const {})
+            .map((b) => b.key),
         isNot(contains('level_10')),
       );
     });
@@ -226,16 +210,12 @@ void main() {
   group('progress and summary', () {
     test('progress is clamped to the target', () {
       final b = BadgeEvaluator.byKey('task_50')!;
-      final p = BadgeEvaluator.progress(
-        b,
-        const BadgeFacts(tasksCompleted: 20),
-      );
+      final p =
+          BadgeEvaluator.progress(b, const BadgeFacts(tasksCompleted: 20));
       expect((p.current, p.target, p.earned), (20, 50, false));
       expect(p.fraction, 0.4);
-      final over = BadgeEvaluator.progress(
-        b,
-        const BadgeFacts(tasksCompleted: 900),
-      );
+      final over =
+          BadgeEvaluator.progress(b, const BadgeFacts(tasksCompleted: 900));
       expect((over.current, over.earned), (50, true));
     });
 
@@ -252,7 +232,10 @@ void main() {
       expect(s.earnedByTier[BadgeTier.bronze], 2);
       expect(s.earnedByTier[BadgeTier.silver], 1);
       expect(s.percent, 5);
-      expect(s.totalByTier.values.fold<int>(0, (a, b) => a + b), 56);
+      expect(
+        s.totalByTier.values.fold<int>(0, (a, b) => a + b),
+        56,
+      );
     });
 
     test('unknown key', () {
@@ -278,15 +261,16 @@ void main() {
       int seasons = 0,
       int program = 0,
       Map<RpgStat, int> stats = const {},
-    }) => CardContext(
-      level: level,
-      tasksCompleted: tasks,
-      badges: badges,
-      longestStreak: streak,
-      seasonsCompleted: seasons,
-      programDays: program,
-      stats: stats,
-    );
+    }) =>
+        CardContext(
+          level: level,
+          tasksCompleted: tasks,
+          badges: badges,
+          longestStreak: streak,
+          seasonsCompleted: seasons,
+          programDays: program,
+          stats: stats,
+        );
 
     List<String> unlocked(CardContext c) =>
         CardUnlocker.newlyUnlocked(c, const {}).map((x) => x.key).toList();
@@ -317,18 +301,16 @@ void main() {
     test('high levels unlock the epics and legendary in order', () {
       expect(unlocked(ctx(level: 10)), ['first_light', 'awakened']);
       expect(unlocked(ctx(level: 20)), ['first_light', 'awakened', 'monarch']);
-      expect(unlocked(ctx(level: 50)), [
-        'first_light',
-        'awakened',
-        'monarch',
-        'ascendant',
-      ]);
+      expect(unlocked(ctx(level: 50)),
+          ['first_light', 'awakened', 'monarch', 'ascendant']);
       expect(unlocked(ctx(streak: 30)), ['streak_keeper', 'unbroken']);
     });
 
     test('polymath needs all five stats at level 8', () {
       // Level 8 starts at 30 * (1+2+...+7) = 840.
-      final four = {for (final s in RpgStat.values.take(4)) s: 840};
+      final four = {
+        for (final s in RpgStat.values.take(4)) s: 840,
+      };
       expect(unlocked(ctx(stats: four)).contains('polymath'), isFalse);
       final five = {for (final s in RpgStat.values) s: 840};
       expect(unlocked(ctx(stats: five)).contains('polymath'), isTrue);
@@ -345,7 +327,10 @@ void main() {
       final p = CardUnlocker.progressByRarity({'first_light', 'awakened'});
       expect(p[CardRarity.common], (owned: 1, total: 3));
       expect(p[CardRarity.epic]!.owned, 1);
-      expect(p.values.fold<int>(0, (a, b) => a + b.total), 14);
+      expect(
+        p.values.fold<int>(0, (a, b) => a + b.total),
+        14,
+      );
     });
   });
 

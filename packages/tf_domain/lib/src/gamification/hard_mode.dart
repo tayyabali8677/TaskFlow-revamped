@@ -45,14 +45,14 @@ final class HardModeToggle {
 
   /// The switch events in force in [ledger], oldest first.
   static List<HardModeToggle> fromLedger(AwardLedger ledger) => [
-    for (final r in ledger.effective)
-      if (r.kind == AwardKind.hardModeOn || r.kind == AwardKind.hardModeOff)
-        HardModeToggle(
-          enabled: r.kind == AwardKind.hardModeOn,
-          on: r.occurredOn,
-          atMs: r.occurredAtMs,
-        ),
-  ];
+        for (final r in ledger.effective)
+          if (r.kind == AwardKind.hardModeOn || r.kind == AwardKind.hardModeOff)
+            HardModeToggle(
+              enabled: r.kind == AwardKind.hardModeOn,
+              on: r.occurredOn,
+              atMs: r.occurredAtMs,
+            ),
+      ];
 }
 
 /// How one judged day turned out.
@@ -92,9 +92,9 @@ final class HardModeState {
 
   /// The days that cost a life.
   List<LocalDate> get missedDays => [
-    for (final d in days)
-      if (!d.active) d.date,
-  ];
+        for (final d in days)
+          if (!d.active) d.date,
+      ];
 
   /// How many times the penalty has applied.
   int get penaltyCount => days.where((d) => d.penaltyApplied).length;
@@ -193,14 +193,15 @@ abstract final class HardModeRecords {
     required bool enabled,
     required LocalDate on,
     required DateTime at,
-  }) => AwardEngine.grant(
-    ledger,
-    kind: enabled ? AwardKind.hardModeOn : AwardKind.hardModeOff,
-    sourceKind: 'hardmode',
-    sourceId: '${at.millisecondsSinceEpoch}',
-    on: on,
-    at: at,
-  );
+  }) =>
+      AwardEngine.grant(
+        ledger,
+        kind: enabled ? AwardKind.hardModeOn : AwardKind.hardModeOff,
+        sourceKind: 'hardmode',
+        sourceId: '${at.millisecondsSinceEpoch}',
+        on: on,
+        at: at,
+      );
 
   /// The life-lost and penalty records for judged [state] days not yet in
   /// [ledger]. Keyed by the judged date, so a sweep that runs twice, or on two

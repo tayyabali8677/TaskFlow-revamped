@@ -145,10 +145,8 @@ int weeksBetween(
   LocalDate b, {
   WeekStart weekStart = WeekStart.monday,
 }) =>
-    startOfWeek(
-      a,
-      weekStart: weekStart,
-    ).daysUntil(startOfWeek(b, weekStart: weekStart)) ~/
+    startOfWeek(a, weekStart: weekStart)
+        .daysUntil(startOfWeek(b, weekStart: weekStart)) ~/
     7;
 
 /// Calendar months from the month of [a] to the month of [b].

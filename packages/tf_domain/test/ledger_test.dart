@@ -19,15 +19,16 @@ LedgerEntry expense(
   String date = '2026-03-10',
   String? category,
   String? note,
-}) => LedgerEntry(
-  id: id,
-  amount: rs(rupees),
-  type: EntryType.expense,
-  accountId: account,
-  date: d(date),
-  categoryId: category,
-  description: note,
-);
+}) =>
+    LedgerEntry(
+      id: id,
+      amount: rs(rupees),
+      type: EntryType.expense,
+      accountId: account,
+      date: d(date),
+      categoryId: category,
+      description: note,
+    );
 
 LedgerEntry income(
   String id,
@@ -35,34 +36,38 @@ LedgerEntry income(
   String account = bank,
   String date = '2026-03-01',
   String? category,
-}) => LedgerEntry(
-  id: id,
-  amount: rs(rupees),
-  type: EntryType.income,
-  accountId: account,
-  date: d(date),
-  categoryId: category,
-);
+}) =>
+    LedgerEntry(
+      id: id,
+      amount: rs(rupees),
+      type: EntryType.income,
+      accountId: account,
+      date: d(date),
+      categoryId: category,
+    );
 
 Ledger ledgerWith({
   List<LedgerEntry> entries = const [],
   List<Transfer> transfers = const [],
-}) => Ledger(
-  accounts: [opening(wallet, 5000), opening(bank, 50000), opening(savings, 0)],
-  entries: entries,
-  transfers: transfers,
-);
+}) =>
+    Ledger(
+      accounts: [
+        opening(wallet, 5000),
+        opening(bank, 50000),
+        opening(savings, 0)
+      ],
+      entries: entries,
+      transfers: transfers,
+    );
 
 void main() {
   group('balance is derived', () {
     test('opening plus live records, never a stored total', () {
-      final ledger = ledgerWith(
-        entries: [
-          expense('e1', 500),
-          expense('e2', 300),
-          income('i1', 2000, account: wallet),
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        expense('e1', 500),
+        expense('e2', 300),
+        income('i1', 2000, account: wallet),
+      ]);
       // 5000 - 500 - 300 + 2000
       expect(ledger.balanceOf(wallet), rs(6200));
     });
@@ -79,24 +84,20 @@ void main() {
 
     test('matches a hand-computed fixture including every record kind', () {
       final original = expense('e1', 1000);
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       final voided = expense('e2', 400).voidRecord(at: 1, reason: 'duplicate');
       final real = expense('e3', 250);
       final reversal = real.reverse(newId: 'e3r', on: d('2026-03-12'));
 
-      final ledger = ledgerWith(
-        entries: [
-          superseded, // excluded, superseded
-          correction, // -1200
-          voided, //     excluded, voided
-          real, //       -250
-          reversal, //   +250
-          income('i1', 3000, account: wallet), // +3000
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        superseded, // excluded, superseded
+        correction, // -1200
+        voided, //     excluded, voided
+        real, //       -250
+        reversal, //   +250
+        income('i1', 3000, account: wallet), // +3000
+      ]);
 
       // 5000 - 1200 - 250 + 250 + 3000 = 6800
       expect(ledger.balanceOf(wallet), rs(6800));
@@ -106,17 +107,12 @@ void main() {
   group('correction', () {
     test('supersedes rather than mutating', () {
       final original = expense('e1', 1000);
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
 
       expect(superseded.id, 'e1', reason: 'same record, now marked');
-      expect(
-        superseded.amount,
-        rs(1000),
-        reason: 'the original amount is kept',
-      );
+      expect(superseded.amount, rs(1000),
+          reason: 'the original amount is kept');
       expect(superseded.supersededById, 'e1b');
       expect(superseded.countsTowardBalance, isFalse);
 
@@ -127,10 +123,8 @@ void main() {
 
     test('only the current version counts toward the balance', () {
       final original = expense('e1', 1000);
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       final ledger = ledgerWith(entries: [superseded, correction]);
 
       expect(ledger.balanceOf(wallet), rs(3800), reason: '5000 - 1200');
@@ -142,10 +136,8 @@ void main() {
       entries.add(current);
 
       for (var i = 2; i <= 6; i++) {
-        final (superseded, next) = current.correct(
-          newId: 'e$i',
-          amount: rs(100 * i),
-        );
+        final (superseded, next) =
+            current.correct(newId: 'e$i', amount: rs(100 * i));
         entries = [
           ...entries.where((e) => e.id != superseded.id),
           superseded,
@@ -162,33 +154,24 @@ void main() {
 
     test('history keeps every version, oldest first', () {
       final original = expense('e1', 1000, note: 'Groceries');
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       final ledger = ledgerWith(entries: [superseded, correction]);
 
       final history = ledger.historyOf('e1');
       expect(history.map((e) => e.id), ['e1', 'e1b']);
-      expect(
-        history.first.amount,
-        rs(1000),
-        reason: 'the original is retained, not destroyed',
-      );
+      expect(history.first.amount, rs(1000),
+          reason: 'the original is retained, not destroyed');
     });
 
     test('history is the same whichever version you ask about', () {
       final original = expense('e1', 1000);
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       final ledger = ledgerWith(entries: [superseded, correction]);
 
-      expect(
-        ledger.historyOf('e1').map((e) => e.id),
-        ledger.historyOf('e1b').map((e) => e.id),
-      );
+      expect(ledger.historyOf('e1').map((e) => e.id),
+          ledger.historyOf('e1b').map((e) => e.id));
     });
 
     test('correcting an already-corrected record is refused', () {
@@ -197,18 +180,14 @@ void main() {
       final original = expense('e1', 1000);
       final (superseded, _) = original.correct(newId: 'e1b', amount: rs(1200));
 
-      expect(
-        () => superseded.correct(newId: 'e1c', amount: rs(1300)),
-        throwsStateError,
-      );
+      expect(() => superseded.correct(newId: 'e1c', amount: rs(1300)),
+          throwsStateError);
     });
 
     test('correcting a voided record is refused', () {
       final voided = expense('e1', 1000).voidRecord(at: 1);
-      expect(
-        () => voided.correct(newId: 'e1b', amount: rs(1200)),
-        throwsStateError,
-      );
+      expect(() => voided.correct(newId: 'e1b', amount: rs(1200)),
+          throwsStateError);
     });
 
     test('an unchanged field carries through', () {
@@ -232,11 +211,8 @@ void main() {
 
       expect(original.countsTowardBalance, isTrue);
       expect(reversal.countsTowardBalance, isTrue);
-      expect(
-        ledger.balanceOf(wallet),
-        rs(5000),
-        reason: 'back where it started',
-      );
+      expect(ledger.balanceOf(wallet), rs(5000),
+          reason: 'back where it started');
     });
 
     test('flips the direction', () {
@@ -245,10 +221,8 @@ void main() {
       expect(refund.type, EntryType.income);
 
       final earn = income('i1', 500);
-      expect(
-        earn.reverse(newId: 'i1r', on: d('2026-03-15')).type,
-        EntryType.expense,
-      );
+      expect(earn.reverse(newId: 'i1r', on: d('2026-03-15')).type,
+          EntryType.expense);
     });
 
     test('keeps its own date, not the original one', () {
@@ -262,11 +236,8 @@ void main() {
       final original = expense('e1', 500);
       final reversal = original.reverse(newId: 'e1r', on: d('2026-03-15'));
 
-      expect(
-        original.isSuperseded,
-        isFalse,
-        reason: 'the original still counts',
-      );
+      expect(original.isSuperseded, isFalse,
+          reason: 'the original still counts');
       expect(reversal.isCorrection, isFalse);
       expect(reversal.isReversal, isTrue);
       expect(reversal.reversesId, 'e1');
@@ -284,10 +255,8 @@ void main() {
 
     test('reversing a voided record is refused', () {
       final voided = expense('e1', 500).voidRecord(at: 1);
-      expect(
-        () => voided.reverse(newId: 'e1r', on: d('2026-03-15')),
-        throwsStateError,
-      );
+      expect(() => voided.reverse(newId: 'e1r', on: d('2026-03-15')),
+          throwsStateError);
     });
   });
 
@@ -303,10 +272,8 @@ void main() {
     test('retains the record for the audit view', () {
       // Reconciling against a real bank statement months later needs to see
       // what was voided and when. This is why void is not a delete.
-      final voided = expense(
-        'e1',
-        500,
-      ).voidRecord(at: 1699999999, reason: 'dupe');
+      final voided =
+          expense('e1', 500).voidRecord(at: 1699999999, reason: 'dupe');
       final ledger = ledgerWith(entries: [voided]);
 
       expect(ledger.allEntries.length, 1);
@@ -337,10 +304,8 @@ void main() {
       // The original stays superseded, so nothing counts. currentVersionOf
       // reports that honestly rather than silently falling back.
       final original = expense('e1', 1000);
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       final voidedCorrection = correction.voidRecord(at: 1);
 
       final ledger = ledgerWith(entries: [superseded, voidedCorrection]);
@@ -414,11 +379,8 @@ void main() {
       final ledger = ledgerWith(transfers: [transfer]);
 
       expect(ledger.balanceOf(bank), rs(39950), reason: '50000 - 10000 - 50');
-      expect(
-        ledger.balanceOf(savings),
-        rs(10000),
-        reason: 'the receiver gets the full amount',
-      );
+      expect(ledger.balanceOf(savings), rs(10000),
+          reason: 'the receiver gets the full amount');
     });
 
     test('the fee can fall on a third account', () {
@@ -472,10 +434,8 @@ void main() {
         toAccountId: savings,
         date: d('2026-03-05'),
       );
-      final (superseded, correction) = original.correct(
-        newId: 't1b',
-        amount: rs(12000),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 't1b', amount: rs(12000));
       final ledger = ledgerWith(transfers: [superseded, correction]);
 
       expect(ledger.balanceOf(bank), rs(38000));
@@ -513,37 +473,32 @@ void main() {
 
   group('balance as of a date', () {
     test('ignores anything later', () {
-      final ledger = ledgerWith(
-        entries: [
-          expense('e1', 500, date: '2026-03-01'),
-          expense('e2', 300, date: '2026-03-20'),
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        expense('e1', 500, date: '2026-03-01'),
+        expense('e2', 300, date: '2026-03-20'),
+      ]);
 
       expect(ledger.balanceAsOf(wallet, d('2026-03-10')), rs(4500));
       expect(ledger.balanceAsOf(wallet, d('2026-03-31')), rs(4200));
     });
 
     test('includes the day itself', () {
-      final ledger = ledgerWith(
-        entries: [expense('e1', 500, date: '2026-03-10')],
-      );
+      final ledger =
+          ledgerWith(entries: [expense('e1', 500, date: '2026-03-10')]);
       expect(ledger.balanceAsOf(wallet, d('2026-03-10')), rs(4500));
       expect(ledger.balanceAsOf(wallet, d('2026-03-09')), rs(5000));
     });
 
     test('accounts for transfers too', () {
-      final ledger = ledgerWith(
-        transfers: [
-          Transfer(
-            id: 't1',
-            amount: rs(1000),
-            fromAccountId: bank,
-            toAccountId: wallet,
-            date: d('2026-03-15'),
-          ),
-        ],
-      );
+      final ledger = ledgerWith(transfers: [
+        Transfer(
+          id: 't1',
+          amount: rs(1000),
+          fromAccountId: bank,
+          toAccountId: wallet,
+          date: d('2026-03-15'),
+        ),
+      ]);
       expect(ledger.balanceAsOf(wallet, d('2026-03-14')), rs(5000));
       expect(ledger.balanceAsOf(wallet, d('2026-03-15')), rs(6000));
     });
@@ -551,21 +506,16 @@ void main() {
 
   group('statement', () {
     test('opens, runs and closes so the arithmetic reconciles', () {
-      final ledger = ledgerWith(
-        entries: [
-          expense('e0', 1000, date: '2026-02-20'),
-          expense('e1', 500, date: '2026-03-05', note: 'Fuel'),
-          income('i1', 2000, account: wallet, date: '2026-03-10'),
-          expense('e2', 300, date: '2026-03-15'),
-          expense('e3', 100, date: '2026-04-02'),
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        expense('e0', 1000, date: '2026-02-20'),
+        expense('e1', 500, date: '2026-03-05', note: 'Fuel'),
+        income('i1', 2000, account: wallet, date: '2026-03-10'),
+        expense('e2', 300, date: '2026-03-15'),
+        expense('e3', 100, date: '2026-04-02'),
+      ]);
 
-      final s = ledger.statement(
-        wallet,
-        from: d('2026-03-01'),
-        to: d('2026-03-31'),
-      );
+      final s =
+          ledger.statement(wallet, from: d('2026-03-01'), to: d('2026-03-31'));
 
       expect(s.opening, rs(4000), reason: '5000 - 1000 before the window');
       expect(s.lines.length, 3);
@@ -576,18 +526,13 @@ void main() {
 
     test('excludes voided and superseded records', () {
       final original = expense('e1', 1000, date: '2026-03-05');
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       final voided = expense('e2', 400, date: '2026-03-06').voidRecord(at: 1);
 
       final ledger = ledgerWith(entries: [superseded, correction, voided]);
-      final s = ledger.statement(
-        wallet,
-        from: d('2026-03-01'),
-        to: d('2026-03-31'),
-      );
+      final s =
+          ledger.statement(wallet, from: d('2026-03-01'), to: d('2026-03-31'));
 
       expect(s.lines.length, 1);
       expect(s.lines.single.recordId, 'e1b');
@@ -595,23 +540,18 @@ void main() {
     });
 
     test('includes transfer effects', () {
-      final ledger = ledgerWith(
-        transfers: [
-          Transfer(
-            id: 't1',
-            amount: rs(1000),
-            fromAccountId: wallet,
-            toAccountId: bank,
-            date: d('2026-03-10'),
-            charges: rs(25),
-          ),
-        ],
-      );
-      final s = ledger.statement(
-        wallet,
-        from: d('2026-03-01'),
-        to: d('2026-03-31'),
-      );
+      final ledger = ledgerWith(transfers: [
+        Transfer(
+          id: 't1',
+          amount: rs(1000),
+          fromAccountId: wallet,
+          toAccountId: bank,
+          date: d('2026-03-10'),
+          charges: rs(25),
+        ),
+      ]);
+      final s =
+          ledger.statement(wallet, from: d('2026-03-01'), to: d('2026-03-31'));
 
       expect(s.lines.length, 1);
       expect(s.lines.single.change, rs(-1025), reason: 'amount plus the fee');
@@ -619,14 +559,10 @@ void main() {
     });
 
     test('is empty but still reconciles when nothing happened', () {
-      final ledger = ledgerWith(
-        entries: [expense('e1', 500, date: '2026-01-05')],
-      );
-      final s = ledger.statement(
-        wallet,
-        from: d('2026-03-01'),
-        to: d('2026-03-31'),
-      );
+      final ledger =
+          ledgerWith(entries: [expense('e1', 500, date: '2026-01-05')]);
+      final s =
+          ledger.statement(wallet, from: d('2026-03-01'), to: d('2026-03-31'));
 
       expect(s.lines, isEmpty);
       expect(s.opening, rs(4500));
@@ -636,44 +572,31 @@ void main() {
 
   group('analytics', () {
     test('sums spend per category', () {
-      final ledger = ledgerWith(
-        entries: [
-          expense('e1', 500, category: 'food'),
-          expense('e2', 300, category: 'food'),
-          expense('e3', 200, category: 'transport'),
-          income('i1', 5000, account: wallet, category: 'salary'),
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        expense('e1', 500, category: 'food'),
+        expense('e2', 300, category: 'food'),
+        expense('e3', 200, category: 'transport'),
+        income('i1', 5000, account: wallet, category: 'salary'),
+      ]);
 
-      final spend = ledger.spendByCategory(
-        d('2026-03-01'),
-        d('2026-03-31'),
-        pkr,
-      );
+      final spend =
+          ledger.spendByCategory(d('2026-03-01'), d('2026-03-31'), pkr);
       expect(spend['food'], rs(800));
       expect(spend['transport'], rs(200));
-      expect(
-        spend.containsKey('salary'),
-        isFalse,
-        reason: 'income is not spend',
-      );
+      expect(spend.containsKey('salary'), isFalse,
+          reason: 'income is not spend');
     });
 
     test('keeps uncategorised spend rather than dropping it', () {
       // Dropping it would make the category totals disagree with the overall
       // expense total, which is the kind of thing nobody notices for months.
-      final ledger = ledgerWith(
-        entries: [
-          expense('e1', 500, category: 'food'),
-          expense('e2', 300),
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        expense('e1', 500, category: 'food'),
+        expense('e2', 300),
+      ]);
 
-      final spend = ledger.spendByCategory(
-        d('2026-03-01'),
-        d('2026-03-31'),
-        pkr,
-      );
+      final spend =
+          ledger.spendByCategory(d('2026-03-01'), d('2026-03-31'), pkr);
       expect(spend[''], rs(300));
 
       final total = spend.values.sum(pkr);
@@ -683,12 +606,10 @@ void main() {
 
     test('excludes voided and superseded records', () {
       final voided = expense('e1', 500, category: 'food').voidRecord(at: 1);
-      final ledger = ledgerWith(
-        entries: [
-          voided,
-          expense('e2', 300, category: 'food'),
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        voided,
+        expense('e2', 300, category: 'food'),
+      ]);
 
       expect(
         ledger.spendByCategory(d('2026-03-01'), d('2026-03-31'), pkr)['food'],
@@ -697,13 +618,11 @@ void main() {
     });
 
     test('totals income, expense and net', () {
-      final ledger = ledgerWith(
-        entries: [
-          income('i1', 5000, account: wallet, date: '2026-03-01'),
-          expense('e1', 1200, date: '2026-03-05'),
-          expense('e2', 800, date: '2026-03-06'),
-        ],
-      );
+      final ledger = ledgerWith(entries: [
+        income('i1', 5000, account: wallet, date: '2026-03-01'),
+        expense('e1', 1200, date: '2026-03-05'),
+        expense('e2', 800, date: '2026-03-06'),
+      ]);
 
       final t = ledger.totals(d('2026-03-01'), d('2026-03-31'), pkr);
       expect(t.income, rs(5000));
@@ -720,15 +639,13 @@ void main() {
     });
 
     test('refuses to total across currencies without a rate', () {
-      final mixed = Ledger(
-        accounts: [
-          opening(wallet, 5000),
-          AccountOpening(
-            accountId: 'usd-acc',
-            openingBalance: Money.of(100, 0, Currency.usd),
-          ),
-        ],
-      );
+      final mixed = Ledger(accounts: [
+        opening(wallet, 5000),
+        AccountOpening(
+          accountId: 'usd-acc',
+          openingBalance: Money.of(100, 0, Currency.usd),
+        ),
+      ]);
       expect(() => mixed.netWorth(pkr), throwsArgumentError);
     });
   });
@@ -738,10 +655,8 @@ void main() {
       final original = expense('e1', 1000);
       final ledger = ledgerWith(entries: [original]);
 
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       final updated = ledger.apply(entries: [superseded, correction]);
 
       expect(ledger.balanceOf(wallet), rs(4000), reason: 'unchanged');
@@ -766,26 +681,18 @@ void main() {
       // should be caught.
       final original = expense('e1', 1000);
 
-      final (superseded, correction) = original.correct(
-        newId: 'e1b',
-        amount: rs(1200),
-      );
+      final (superseded, correction) =
+          original.correct(newId: 'e1b', amount: rs(1200));
       expect(correction.id, isNot(original.id));
-      expect(
-        superseded.amount,
-        original.amount,
-        reason: 'the original amount survives the correction',
-      );
+      expect(superseded.amount, original.amount,
+          reason: 'the original amount survives the correction');
 
       final reversal = original.reverse(newId: 'e1r', on: d('2026-03-15'));
       expect(reversal.id, isNot(original.id));
 
       final voided = original.voidRecord(at: 1);
-      expect(
-        voided.amount,
-        original.amount,
-        reason: 'voiding does not alter the amount, only whether it counts',
-      );
+      expect(voided.amount, original.amount,
+          reason: 'voiding does not alter the amount, only whether it counts');
     });
   });
 }

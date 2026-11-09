@@ -9,20 +9,15 @@ LocalMonth m(String s) => LocalMonth.parse(s);
 const pkr = Currency.pkr;
 Money rs(int rupees) => Money.of(rupees, 0, pkr);
 
-BudgetRow row(
-  String id,
-  String category,
-  String month,
-  int limit, {
-  int threshold = 80,
-  Currency currency = pkr,
-}) => BudgetRow(
-  id: id,
-  categoryId: category,
-  month: m(month),
-  limit: Money.of(limit, 0, currency),
-  thresholdPercent: threshold,
-);
+BudgetRow row(String id, String category, String month, int limit,
+        {int threshold = 80, Currency currency = pkr}) =>
+    BudgetRow(
+      id: id,
+      categoryId: category,
+      month: m(month),
+      limit: Money.of(limit, 0, currency),
+      thresholdPercent: threshold,
+    );
 
 LedgerEntry spend(
   String id,
@@ -31,14 +26,15 @@ LedgerEntry spend(
   String date = '2026-03-10',
   EntryType type = EntryType.expense,
   Currency currency = pkr,
-}) => LedgerEntry(
-  id: id,
-  amount: Money.of(rupees, 0, currency),
-  type: type,
-  accountId: 'a',
-  date: d(date),
-  categoryId: category,
-);
+}) =>
+    LedgerEntry(
+      id: id,
+      amount: Money.of(rupees, 0, currency),
+      type: type,
+      accountId: 'a',
+      date: d(date),
+      categoryId: category,
+    );
 
 BudgetStatus status(int spent, int? limit, {int threshold = 80}) =>
     BudgetStatus.compute(
@@ -80,9 +76,7 @@ void main() {
 
     test('inherits across a year boundary', () {
       expect(
-        BudgetResolver.effective('fuel', m('2027-01'), rows)!.limit,
-        rs(400),
-      );
+          BudgetResolver.effective('fuel', m('2027-01'), rows)!.limit, rs(400));
     });
 
     test('a duplicate row for the same month resolves by greater id', () {
@@ -91,13 +85,10 @@ void main() {
         row('b', 'food', '2026-03', 200),
       ];
       expect(
-        BudgetResolver.effective('food', m('2026-03'), dup)!.limit,
-        rs(200),
-      );
+          BudgetResolver.effective('food', m('2026-03'), dup)!.limit, rs(200));
       expect(
-        BudgetResolver.effective('food', m('2026-03'), dup.reversed)!.limit,
-        rs(200),
-      );
+          BudgetResolver.effective('food', m('2026-03'), dup.reversed)!.limit,
+          rs(200));
     });
 
     test('rows in another currency are ignored when a currency is given', () {
@@ -106,14 +97,9 @@ void main() {
         row('b', 'food', '2026-03', 999, currency: Currency.usd),
       ];
       expect(
-        BudgetResolver.effective(
-          'food',
-          m('2026-03'),
-          mixed,
-          currency: pkr,
-        )!.limit,
-        rs(100),
-      );
+          BudgetResolver.effective('food', m('2026-03'), mixed, currency: pkr)!
+              .limit,
+          rs(100));
     });
 
     test('allFor lists each category once, ordered', () {
@@ -124,10 +110,8 @@ void main() {
     });
 
     test('copyForward gives only categories the target month lacks', () {
-      final copies = BudgetResolver.copyForward(m('2026-03'), m('2026-04'), [
-        ...rows,
-        row('r4', 'fuel', '2026-04', 450),
-      ]);
+      final copies = BudgetResolver.copyForward(m('2026-03'), m('2026-04'),
+          [...rows, row('r4', 'fuel', '2026-04', 450)]);
       expect(copies.map((c) => c.categoryId), ['food']);
       expect(copies.single.limit, rs(1500));
       expect(copies.single.thresholdPercent, 80);
@@ -168,16 +152,10 @@ void main() {
     test('threshold compares exactly, not on rounded percent', () {
       // 79.9% of 1000.00 is under an 80% threshold.
       final s = BudgetStatus.compute(
-        spent: Money(79999, pkr),
-        limit: rs(1000),
-        thresholdPercent: 80,
-      );
+          spent: Money(79999, pkr), limit: rs(1000), thresholdPercent: 80);
       expect(s.state, BudgetState.under);
       final t = BudgetStatus.compute(
-        spent: Money(80000, pkr),
-        limit: rs(1000),
-        thresholdPercent: 80,
-      );
+          spent: Money(80000, pkr), limit: rs(1000), thresholdPercent: 80);
       expect(t.state, BudgetState.nearLimit);
     });
 
@@ -229,45 +207,28 @@ void main() {
         spend('f', 5, category: null),
         spend('g', 1000, type: EntryType.income),
       ];
-      final by = SpendCalculator.byCategory(
-        entries,
-        currency: pkr,
-        month: m('2026-03'),
-      );
+      final by = SpendCalculator.byCategory(entries,
+          currency: pkr, month: m('2026-03'));
       expect(by['food'], rs(150));
       expect(by['fuel'], rs(70));
       expect(by[SpendCalculator.uncategorised], rs(5));
       expect(by.containsKey('salary'), isFalse);
       expect(
-        SpendCalculator.forCategory(
-          entries,
-          categoryId: 'food',
-          currency: pkr,
-          month: m('2026-03'),
-        ),
-        rs(150),
-      );
+          SpendCalculator.forCategory(entries,
+              categoryId: 'food', currency: pkr, month: m('2026-03')),
+          rs(150));
       expect(
-        SpendCalculator.forCategory(
-          entries,
-          categoryId: 'none',
-          currency: pkr,
-          month: m('2026-03'),
-        ),
-        rs(0),
-      );
+          SpendCalculator.forCategory(entries,
+              categoryId: 'none', currency: pkr, month: m('2026-03')),
+          rs(0));
     });
 
     test('voided and superseded entries count as nothing', () {
       final a = spend('a', 100);
       final (old, fresh) = a.correct(newId: 'a2', amount: rs(120));
       final b = spend('b', 40).voidRecord(at: 1);
-      final total = SpendCalculator.forCategory(
-        [old, fresh, b],
-        categoryId: 'food',
-        currency: pkr,
-        month: m('2026-03'),
-      );
+      final total = SpendCalculator.forCategory([old, fresh, b],
+          categoryId: 'food', currency: pkr, month: m('2026-03'));
       expect(total, rs(120));
     });
 
@@ -276,39 +237,20 @@ void main() {
       final refund = a.reverse(newId: 'a-r', on: d('2026-04-02'));
       final entries = [a, refund];
       expect(
-        SpendCalculator.forCategory(
-          entries,
-          categoryId: 'food',
-          currency: pkr,
-          month: m('2026-03'),
-        ),
-        rs(100),
-      );
+          SpendCalculator.forCategory(entries,
+              categoryId: 'food', currency: pkr, month: m('2026-03')),
+          rs(100));
       expect(
-        SpendCalculator.forCategory(
-          entries,
-          categoryId: 'food',
-          currency: pkr,
-          month: m('2026-04'),
-        ),
-        rs(-100),
-      );
+          SpendCalculator.forCategory(entries,
+              categoryId: 'food', currency: pkr, month: m('2026-04')),
+          rs(-100));
       // Over both months, original and reversal net to zero.
       expect(
-        SpendCalculator.forCategory(
-              entries,
-              categoryId: 'food',
-              currency: pkr,
-              month: m('2026-03'),
-            ) +
-            SpendCalculator.forCategory(
-              entries,
-              categoryId: 'food',
-              currency: pkr,
-              month: m('2026-04'),
-            ),
-        rs(0),
-      );
+          SpendCalculator.forCategory(entries,
+                  categoryId: 'food', currency: pkr, month: m('2026-03')) +
+              SpendCalculator.forCategory(entries,
+                  categoryId: 'food', currency: pkr, month: m('2026-04')),
+          rs(0));
     });
 
     test('a reversed income is not spending', () {
@@ -316,13 +258,9 @@ void main() {
       final back = income.reverse(newId: 'i-r', on: d('2026-03-12'));
       expect(back.type, EntryType.expense);
       expect(
-        SpendCalculator.byCategory(
-          [income, back],
-          currency: pkr,
-          month: m('2026-03'),
-        ),
-        isEmpty,
-      );
+          SpendCalculator.byCategory([income, back],
+              currency: pkr, month: m('2026-03')),
+          isEmpty);
     });
 
     test('a corrected refund stays a refund', () {
@@ -331,14 +269,9 @@ void main() {
       final (old, fresh) = refund.correct(newId: 'a-r2', amount: rs(60));
       expect(fresh.isReversal, isTrue, reason: 'the link survives correction');
       expect(
-        SpendCalculator.forCategory(
-          [a, old, fresh],
-          categoryId: 'food',
-          currency: pkr,
-          month: m('2026-03'),
-        ),
-        rs(40),
-      );
+          SpendCalculator.forCategory([a, old, fresh],
+              categoryId: 'food', currency: pkr, month: m('2026-03')),
+          rs(40));
     });
 
     test('other currencies are ignored', () {
@@ -347,14 +280,9 @@ void main() {
         spend('u', 999, currency: Currency.usd),
       ];
       expect(
-        SpendCalculator.forCategory(
-          entries,
-          categoryId: 'food',
-          currency: pkr,
-          month: m('2026-03'),
-        ),
-        rs(100),
-      );
+          SpendCalculator.forCategory(entries,
+              categoryId: 'food', currency: pkr, month: m('2026-03')),
+          rs(100));
     });
   });
 
@@ -374,11 +302,7 @@ void main() {
 
     test('statuses, totals and alerts for the month', () {
       final s = BudgetSummary.of(
-        month: m('2026-03'),
-        rows: rows,
-        entries: entries,
-        currency: pkr,
-      );
+          month: m('2026-03'), rows: rows, entries: entries, currency: pkr);
       expect(s.statuses.map((x) => x.categoryId), ['food', 'fuel', 'fun']);
       expect(s.statuses.map((x) => x.state), [
         BudgetState.nearLimit,
@@ -396,11 +320,7 @@ void main() {
 
     test('a month before any budget has no statuses', () {
       final s = BudgetSummary.of(
-        month: m('2025-06'),
-        rows: rows,
-        entries: entries,
-        currency: pkr,
-      );
+          month: m('2025-06'), rows: rows, entries: entries, currency: pkr);
       expect(s.statuses, isEmpty);
       expect(s.totalBudgeted, rs(0));
       expect(s.overall.state, BudgetState.noLimitSet);
@@ -408,15 +328,9 @@ void main() {
 
     test('a budget with nothing spent is no-spend-yet', () {
       final s = BudgetSummary.of(
-        month: m('2026-03'),
-        rows: rows,
-        entries: const [],
-        currency: pkr,
-      );
+          month: m('2026-03'), rows: rows, entries: const [], currency: pkr);
       expect(
-        s.statuses.every((x) => x.state == BudgetState.noSpendYet),
-        isTrue,
-      );
+          s.statuses.every((x) => x.state == BudgetState.noSpendYet), isTrue);
       expect(s.alerts, isEmpty);
     });
   });
@@ -448,10 +362,8 @@ void main() {
         expect(s.state, expected, reason: '$spent/$limit @ $threshold');
         expect(s.remaining!.isNegative, isFalse);
         expect(s.overage.isNegative, isFalse);
-        expect(
-          (s.remaining! + s.overage).minorUnits,
-          spent <= limit ? limit - spent : s.overage.minorUnits,
-        );
+        expect((s.remaining! + s.overage).minorUnits,
+            spent <= limit ? limit - spent : s.overage.minorUnits);
         expect(s.percentUsed, spent > 0 ? spent * 100 ~/ limit : 0);
       }
     });
@@ -472,10 +384,8 @@ void main() {
           entries.add(e);
           switch (rng.nextInt(4)) {
             case 0:
-              final (o, r) = e.correct(
-                newId: 'e${n++}',
-                amount: rs(1 + rng.nextInt(500)),
-              );
+              final (o, r) =
+                  e.correct(newId: 'e${n++}', amount: rs(1 + rng.nextInt(500)));
               entries
                 ..removeLast()
                 ..addAll([o, r]);
@@ -489,11 +399,8 @@ void main() {
           }
         }
         for (final month in [m('2026-03'), m('2026-04')]) {
-          final by = SpendCalculator.byCategory(
-            entries,
-            currency: pkr,
-            month: month,
-          );
+          final by =
+              SpendCalculator.byCategory(entries, currency: pkr, month: month);
           var expected = 0;
           for (final e in entries) {
             if (!e.countsTowardBalance || !month.contains(e.date)) continue;

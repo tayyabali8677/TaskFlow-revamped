@@ -201,10 +201,8 @@ final class Money implements Comparable<Money> {
     }
     // BigInt: the weights themselves may be amounts, and their sum can pass
     // 2^63 (or 2^53 on the web), where an int total wraps or loses bits.
-    final total = weights.fold<BigInt>(
-      BigInt.zero,
-      (a, b) => a + BigInt.from(b),
-    );
+    final total =
+        weights.fold<BigInt>(BigInt.zero, (a, b) => a + BigInt.from(b));
     if (total == BigInt.zero) {
       throw ArgumentError.value(weights, 'weights', 'must not sum to zero');
     }
@@ -213,8 +211,8 @@ final class Money implements Comparable<Money> {
     var allocated = 0;
     for (final weight in weights) {
       // BigInt: minorUnits * weight can exceed 64 bits for large amounts.
-      final share = (BigInt.from(minorUnits) * BigInt.from(weight) ~/ total)
-          .toInt();
+      final share =
+          (BigInt.from(minorUnits) * BigInt.from(weight) ~/ total).toInt();
       parts.add(share);
       allocated += share;
     }
@@ -281,13 +279,17 @@ final class Money implements Comparable<Money> {
   Money basisPoints(
     int basisPoints, {
     RoundingMode mode = RoundingMode.halfAwayFromZero,
-  }) => multiplyRatio(basisPoints, 10000, mode: mode);
+  }) =>
+      multiplyRatio(basisPoints, 10000, mode: mode);
 
   /// This amount as a whole percentage of [whole], rounded with [mode]
   /// (default: down, so 99.9% reads as 99%, never 100%).
   ///
   /// [whole] must be positive and in the same currency.
-  int percentOf(Money whole, {RoundingMode mode = RoundingMode.towardZero}) {
+  int percentOf(
+    Money whole, {
+    RoundingMode mode = RoundingMode.towardZero,
+  }) {
     _assertSameCurrency(whole);
     if (!whole.isPositive) {
       throw ArgumentError.value(whole, 'whole', 'must be positive');
@@ -433,10 +435,8 @@ final class Money implements Comparable<Money> {
     }
     buffer.write(grouped);
     if (currency.decimals > 0) {
-      final minor = (magnitude % factor).toString().padLeft(
-        currency.decimals,
-        '0',
-      );
+      final minor =
+          (magnitude % factor).toString().padLeft(currency.decimals, '0');
       buffer
         ..write('.')
         ..write(minor);
@@ -587,7 +587,7 @@ enum MoneyParseError {
 /// Thrown by [Money.parse].
 class MoneyParseException extends FormatException {
   MoneyParseException(this.error, String input)
-    : super('cannot read "$input" as an amount: ${error.name}', input);
+      : super('cannot read "$input" as an amount: ${error.name}', input);
 
   final MoneyParseError error;
 }
@@ -715,8 +715,7 @@ Money _parseMoney(String input, Currency currency) {
     final middle = groups.sublist(1, groups.length - 1);
     // A leading zero is not a thousands group: `0,500` is how a
     // comma-decimal user writes half a unit, not five hundred.
-    final firstOk =
-        groups.first.isNotEmpty &&
+    final firstOk = groups.first.isNotEmpty &&
         groups.first.length <= 3 &&
         !groups.first.startsWith('0');
     final western = groups.skip(1).every((g) => g.length == 3);

@@ -12,8 +12,8 @@ enum ProjectStatus {
   final String dbValue;
 
   static ProjectStatus fromDb(String value) => values.firstWhere(
-    (s) => s.dbValue == value,
-    orElse: () =>
-        throw ArgumentError.value(value, 'value', 'unknown project status'),
-  );
+        (s) => s.dbValue == value,
+        orElse: () =>
+            throw ArgumentError.value(value, 'value', 'unknown project status'),
+      );
 }

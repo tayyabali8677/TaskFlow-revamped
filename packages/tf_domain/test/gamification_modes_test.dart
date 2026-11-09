@@ -90,12 +90,8 @@ void main() {
         today: d('2026-03-13'),
       );
       // Judged: 2nd, 3rd (clean), then 11th clean, 12th missed.
-      expect(s.days.map((x) => x.date.toString()), [
-        '2026-03-02',
-        '2026-03-03',
-        '2026-03-11',
-        '2026-03-12',
-      ]);
+      expect(s.days.map((x) => x.date.toString()),
+          ['2026-03-02', '2026-03-03', '2026-03-11', '2026-03-12']);
       expect(s.lives, 2);
       // The streak was 2, carried through the off period and the 11th, then
       // reset by the miss.
@@ -118,7 +114,7 @@ void main() {
         toggles: [
           on('2026-03-01', 1),
           on('2026-03-01', 1),
-          off('2026-03-04', 5),
+          off('2026-03-04', 5)
         ],
         activeDates: const {},
         today: d('2026-03-09'),
@@ -132,45 +128,36 @@ void main() {
       expect(a.lives, b.lives);
     });
 
-    test(
-      'records: a sweep run twice, or on two devices, writes each fact once',
-      () {
-        final state = deriveHardMode(
-          toggles: [on('2026-03-01', 1)],
-          activeDates: const {},
-          today: d('2026-03-05'),
-        );
-        final first = HardModeRecords.forDays(
-          AwardLedger.empty,
-          state,
-          at: t(100),
-        );
-        // 3 missed days -> 3 life_lost + 1 penalty.
-        expect(first.where((r) => r.kind == AwardKind.lifeLost).length, 3);
-        expect(
-          first.where((r) => r.kind == AwardKind.hardModePenalty).length,
-          1,
-        );
-        final ledger = AwardLedger(first);
-        expect(HardModeRecords.forDays(ledger, state, at: t(200)), isEmpty);
-        final otherDevice = HardModeRecords.forDays(
-          AwardLedger.empty,
-          state,
-          at: t(300),
-        );
-        expect(AwardLedger([...first, ...otherDevice]).records.length, 4);
-      },
-    );
+    test('records: a sweep run twice, or on two devices, writes each fact once',
+        () {
+      final state = deriveHardMode(
+        toggles: [on('2026-03-01', 1)],
+        activeDates: const {},
+        today: d('2026-03-05'),
+      );
+      final first = HardModeRecords.forDays(
+        AwardLedger.empty,
+        state,
+        at: t(100),
+      );
+      // 3 missed days -> 3 life_lost + 1 penalty.
+      expect(first.where((r) => r.kind == AwardKind.lifeLost).length, 3);
+      expect(first.where((r) => r.kind == AwardKind.hardModePenalty).length, 1);
+      final ledger = AwardLedger(first);
+      expect(HardModeRecords.forDays(ledger, state, at: t(200)), isEmpty);
+      final otherDevice = HardModeRecords.forDays(
+        AwardLedger.empty,
+        state,
+        at: t(300),
+      );
+      expect(AwardLedger([...first, ...otherDevice]).records.length, 4);
+    });
 
     test('the penalty reduces XP and floors at zero', () {
       var ledger = AwardLedger.empty;
       ledger = ledger.plus(
-        AwardEngine.sprintCompleted(
-          ledger,
-          sprintId: 's',
-          on: d('2026-03-02'),
-          at: t(1),
-        ),
+        AwardEngine.sprintCompleted(ledger,
+            sprintId: 's', on: d('2026-03-02'), at: t(1)),
       );
       expect(ledger.totalXp, 80);
       final state = deriveHardMode(
@@ -185,20 +172,12 @@ void main() {
     test('toggle records round trip through the ledger', () {
       var ledger = AwardLedger.empty;
       ledger = ledger.plus(
-        HardModeRecords.toggled(
-          ledger,
-          enabled: true,
-          on: d('2026-03-01'),
-          at: t(10),
-        ),
+        HardModeRecords.toggled(ledger,
+            enabled: true, on: d('2026-03-01'), at: t(10)),
       );
       ledger = ledger.plus(
-        HardModeRecords.toggled(
-          ledger,
-          enabled: false,
-          on: d('2026-03-04'),
-          at: t(20),
-        ),
+        HardModeRecords.toggled(ledger,
+            enabled: false, on: d('2026-03-04'), at: t(20)),
       );
       final toggles = HardModeToggle.fromLedger(ledger);
       expect(toggles.map((x) => x.enabled), [true, false]);
@@ -333,44 +312,33 @@ void main() {
       final cal = SeasonCalendar(anchor);
       final ha = SeasonEngine.history(a, cal, today: d('2026-03-10'));
       final hb = SeasonEngine.history(b, cal, today: d('2026-03-10'));
-      expect(
-        ha.map((s) => (s.xpEarned, s.rank)).toList(),
-        hb.map((s) => (s.xpEarned, s.rank)).toList(),
-      );
+      expect(ha.map((s) => (s.xpEarned, s.rank)).toList(),
+          hb.map((s) => (s.xpEarned, s.rank)).toList());
       expect(ha.length, 3);
     });
 
-    test(
-      'season XP ignores deductions, tasks counted from effective awards',
-      () {
-        var l = AwardLedger.empty;
-        for (var i = 0; i < 3; i++) {
-          l = l.plus(
-            AwardEngine.taskCompleted(
-              l,
-              taskId: 't$i',
-              on: d('2026-01-05'),
-              at: t(i),
-            ),
-          );
-        }
-        l = l.plus(
-          AwardEngine.taskUncompleted(
-            l,
-            taskId: 't0',
-            on: d('2026-01-06'),
-            at: t(10),
-          ),
-        );
-        final s = SeasonEngine.active(
+    test('season XP ignores deductions, tasks counted from effective awards',
+        () {
+      var l = AwardLedger.empty;
+      for (var i = 0; i < 3; i++) {
+        l = l.plus(AwardEngine.taskCompleted(
           l,
-          SeasonCalendar(anchor),
-          today: d('2026-01-07'),
-        )!;
-        expect(s.tasksCompleted, 2);
-        expect(s.xpEarned, 20);
-      },
-    );
+          taskId: 't$i',
+          on: d('2026-01-05'),
+          at: t(i),
+        ));
+      }
+      l = l.plus(AwardEngine.taskUncompleted(
+        l,
+        taskId: 't0',
+        on: d('2026-01-06'),
+        at: t(10),
+      ));
+      final s = SeasonEngine.active(l, SeasonCalendar(anchor),
+          today: d('2026-01-07'))!;
+      expect(s.tasksCompleted, 2);
+      expect(s.xpEarned, 20);
+    });
 
     test('anchor comes from the earliest in-force award', () {
       final l = xpOn([('2026-02-05', 10), ('2026-01-20', 10)]);
@@ -378,31 +346,24 @@ void main() {
       expect(SeasonCalendar.anchorFor(AwardLedger.empty), isNull);
     });
 
-    test(
-      'a season that has not started is an error; no seasons before anchor',
-      () {
-        final cal = SeasonCalendar(anchor);
-        expect(
-          () => SeasonEngine.summarise(
-            AwardLedger.empty,
-            cal,
-            2,
-            today: d('2026-01-10'),
-          ),
-          throwsArgumentError,
-        );
-        expect(
-          SeasonEngine.active(AwardLedger.empty, cal, today: d('2025-12-01')),
-          isNull,
-        );
-        expect(
+    test('a season that has not started is an error; no seasons before anchor',
+        () {
+      final cal = SeasonCalendar(anchor);
+      expect(
+        () => SeasonEngine.summarise(AwardLedger.empty, cal, 2,
+            today: d('2026-01-10')),
+        throwsArgumentError,
+      );
+      expect(
+        SeasonEngine.active(AwardLedger.empty, cal, today: d('2025-12-01')),
+        isNull,
+      );
+      expect(
           SeasonEngine.history(AwardLedger.empty, cal, today: d('2025-12-01')),
-          isEmpty,
-        );
-        expect(SeasonEngine.completedCount(cal, today: d('2026-03-10')), 2);
-        expect(cal.anchor, anchor);
-      },
-    );
+          isEmpty);
+      expect(SeasonEngine.completedCount(cal, today: d('2026-03-10')), 2);
+      expect(cal.anchor, anchor);
+    });
   });
 
   group('66-day program', () {
@@ -418,12 +379,8 @@ void main() {
     });
 
     test('check-in records a day, with a trimmed optional note', () {
-      final r = checkIn(
-        plan,
-        const [],
-        today: d('2026-03-03'),
-        note: '  ran  ',
-      );
+      final r =
+          checkIn(plan, const [], today: d('2026-03-03'), note: '  ran  ');
       expect(r.recorded, isTrue);
       expect(r.day!.day, 3);
       expect(r.day!.note, 'ran');
@@ -442,14 +399,10 @@ void main() {
     });
 
     test('before the start and after day 66', () {
-      expect(
-        checkIn(plan, const [], today: d('2026-02-28')).outcome,
-        CheckInOutcome.notStarted,
-      );
-      expect(
-        checkIn(plan, const [], today: d('2026-05-06')).outcome,
-        CheckInOutcome.programEnded,
-      );
+      expect(checkIn(plan, const [], today: d('2026-02-28')).outcome,
+          CheckInOutcome.notStarted);
+      expect(checkIn(plan, const [], today: d('2026-05-06')).outcome,
+          CheckInOutcome.programEnded);
     });
 
     test('day ids are deterministic and scoped to the program', () {
@@ -459,8 +412,8 @@ void main() {
     });
 
     List<ProgramDay> checked(List<int> days) => [
-      for (final n in days) ProgramDay(day: n, date: plan.dateOf(n)),
-    ];
+          for (final n in days) ProgramDay(day: n, date: plan.dateOf(n)),
+        ];
 
     test('progress: missed days, streaks and today', () {
       final p = ProgramProgress.of(
@@ -522,10 +475,14 @@ void main() {
     });
 
     test('out of range day numbers are ignored', () {
-      final p = ProgramProgress.of(plan, [
-        ProgramDay(day: 0, date: d('2026-01-01')),
-        ProgramDay(day: 99, date: d('2026-01-01')),
-      ], today: d('2026-03-03'));
+      final p = ProgramProgress.of(
+        plan,
+        [
+          ProgramDay(day: 0, date: d('2026-01-01')),
+          ProgramDay(day: 99, date: d('2026-01-01'))
+        ],
+        today: d('2026-03-03'),
+      );
       expect(p.checkedDays, 0);
     });
   });

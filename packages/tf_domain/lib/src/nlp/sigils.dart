@@ -26,10 +26,7 @@ final class SigilParser {
     _project = rx('$_before\\+(?:\\x22([^\\x22]+)\\x22|($_nameChars+))');
 
     _pLevel = rx('${wordStart}p([1-5])$wordEnd');
-    _bang = rx(
-      r'(?<![\p{L}\p{N}_!])!'
-      '${alt(v.bangPriorities.keys)}$wordEnd',
-    );
+    _bang = rx(r'(?<![\p{L}\p{N}_!])!' '${alt(v.bangPriorities.keys)}$wordEnd');
     _urgent = rx('(?<![@#+])$wordStart${alt(v.urgentWords)}$wordEnd');
     _important = rx('(?<![@#+])$wordStart${alt(v.importantWords)}$wordEnd');
     _lowPhrase = rx('$wordStart${alt(v.lowPriorityPhrases)}$wordEnd');
@@ -37,8 +34,7 @@ final class SigilParser {
 
     final hour = alt(v.hourUnits);
     final minuteUnit = '(?:m|\\s*${alt(v.minuteWords)})';
-    final hoursBody =
-        '(?<h>\\d+(?:\\.\\d+)?)\\s*$hour'
+    final hoursBody = '(?<h>\\d+(?:\\.\\d+)?)\\s*$hour'
         '(?:\\s*(?<hm>\\d{1,2})$minuteUnit|(?<hb>\\d{1,2}))?';
     const notInNumber = r'(?<![\p{L}\p{N}_.,])';
     _estimateTilde = rx(
@@ -171,10 +167,8 @@ final class SigilParser {
   /// fits exactly one name resolves to it, several is ambiguous, none is
   /// unknown.
   static ({Object value, TokenMatch match, List<String> candidates}) _matchName(
-    String typed,
-    Iterable<String>? names, {
-    bool lowerCase = false,
-  }) {
+      String typed, Iterable<String>? names,
+      {bool lowerCase = false}) {
     if (names == null) {
       return (
         value: lowerCase ? typed.toLowerCase() : typed,
@@ -189,16 +183,14 @@ final class SigilParser {
       return (
         value: exact.single,
         match: TokenMatch.resolved,
-        candidates: exact,
+        candidates: exact
       );
     }
     if (exact.length > 1) {
       return (value: typed, match: TokenMatch.ambiguous, candidates: exact);
     }
-    final prefix = all
-        .where((name) => _fold(name).startsWith(folded))
-        .toSet()
-        .toList();
+    final prefix =
+        all.where((name) => _fold(name).startsWith(folded)).toSet().toList();
     if (prefix.length == 1) {
       return (
         value: prefix.single,
@@ -223,12 +215,12 @@ final class SigilParser {
   /// earliest wins. The words are ignored inside `@tag` and `#category`.
   ParsedToken? findPriority(String original, String n, Claims claims) {
     ParsedToken make(RegExpMatch m, Priority p) => ParsedToken(
-      type: TokenType.priority,
-      start: m.start,
-      end: m.end,
-      text: original.substring(m.start, m.end),
-      value: p,
-    );
+          type: TokenType.priority,
+          start: m.start,
+          end: m.end,
+          text: original.substring(m.start, m.end),
+          value: p,
+        );
 
     for (final m in _pLevel.allMatches(n)) {
       if (!claims.isFree(m.start, m.end)) continue;
@@ -312,10 +304,8 @@ final class SigilParser {
     return null;
   }
 
-  static final RegExp _inBefore = RegExp(
-    r'(?:^|[^\p{L}])in\s+$',
-    unicode: true,
-  );
+  static final RegExp _inBefore =
+      RegExp(r'(?:^|[^\p{L}])in\s+$', unicode: true);
 
   bool _followsIn(String n, int start) =>
       _inBefore.hasMatch(n.substring(0, start).toLowerCase());
@@ -367,8 +357,7 @@ final class SigilParser {
       return false;
     }
 
-    final found =
-        tryPattern(_everyOther, (m) {
+    final found = tryPattern(_everyOther, (m) {
           final u = m.namedGroup('u')!.toLowerCase();
           if (isUnit(u, v.dayUnits)) {
             return const RecurrenceHint(Frequency.custom, interval: 2);
@@ -389,9 +378,7 @@ final class SigilParser {
           };
         }) ||
         tryPattern(
-          _everyWeekday,
-          (m) => const RecurrenceHint(Frequency.weekdays),
-        ) ||
+            _everyWeekday, (m) => const RecurrenceHint(Frequency.weekdays)) ||
         tryPattern(
           _everyLastDay,
           (m) => const RecurrenceHint(Frequency.lastDayOfMonth),

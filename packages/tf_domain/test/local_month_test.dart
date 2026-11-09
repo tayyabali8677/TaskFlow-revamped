@@ -68,12 +68,8 @@ void main() {
     test('monthsUntil and through', () {
       expect(m('2026-03').monthsUntil(m('2027-01')), 10);
       expect(m('2027-01').monthsUntil(m('2026-03')), -10);
-      expect(m('2025-11').through(m('2026-02')), [
-        m('2025-11'),
-        m('2025-12'),
-        m('2026-01'),
-        m('2026-02'),
-      ]);
+      expect(m('2025-11').through(m('2026-02')),
+          [m('2025-11'), m('2025-12'), m('2026-01'), m('2026-02')]);
       expect(m('2026-03').through(m('2026-03')), [m('2026-03')]);
       expect(m('2026-03').through(m('2026-01')), isEmpty);
     });
@@ -85,11 +81,8 @@ void main() {
       expect(m('2026-02') > m('2026-01'), isTrue);
       expect(m('2026-02') <= m('2026-02'), isTrue);
       expect(m('2026-02') >= m('2026-03'), isFalse);
-      expect([m('2026-02'), m('2025-12'), m('2026-01')]..sort(), [
-        m('2025-12'),
-        m('2026-01'),
-        m('2026-02'),
-      ]);
+      expect([m('2026-02'), m('2025-12'), m('2026-01')]..sort(),
+          [m('2025-12'), m('2026-01'), m('2026-02')]);
     });
 
     test('equal months are equal and hash alike', () {

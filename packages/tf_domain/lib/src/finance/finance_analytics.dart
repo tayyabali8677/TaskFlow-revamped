@@ -119,12 +119,9 @@ final class MonthComparison {
   /// the earlier month had no net spending to compare against.
   int? get percentChange => spendBefore.isPositive
       ? delta
-            .multiplyRatio(
-              100,
-              spendBefore.minorUnits,
-              mode: RoundingMode.towardZero,
-            )
-            .minorUnits
+          .multiplyRatio(100, spendBefore.minorUnits,
+              mode: RoundingMode.towardZero)
+          .minorUnits
       : null;
 }
 
@@ -242,11 +239,8 @@ abstract final class FinanceAnalytics {
           categoryId: t.key,
           total: t.value,
           shareBasisPoints: t.value
-              .multiplyRatio(
-                10000,
-                all.minorUnits,
-                mode: RoundingMode.towardZero,
-              )
+              .multiplyRatio(10000, all.minorUnits,
+                  mode: RoundingMode.towardZero)
               .minorUnits,
         ),
     ];
@@ -289,10 +283,7 @@ abstract final class FinanceAnalytics {
     return [
       for (final k in keys.take(limit))
         DescriptionTotal(
-          description: display[k]!,
-          total: totals[k]!,
-          count: counts[k]!,
-        ),
+            description: display[k]!, total: totals[k]!, count: counts[k]!),
     ];
   }
 
@@ -335,18 +326,17 @@ abstract final class FinanceAnalytics {
     final a = _spendByCategory(entries, currency, before);
     final b = _spendByCategory(entries, currency, after);
     final ids = {...a.keys, ...b.keys}.toList();
-    final changes =
-        [
-          for (final id in ids)
-            CategoryChange(
-              categoryId: id,
-              before: a[id] ?? Money.zero(currency),
-              after: b[id] ?? Money.zero(currency),
-            ),
-        ]..sort((x, y) {
-          final byDelta = y.delta.abs.compareTo(x.delta.abs);
-          return byDelta != 0 ? byDelta : x.categoryId.compareTo(y.categoryId);
-        });
+    final changes = [
+      for (final id in ids)
+        CategoryChange(
+          categoryId: id,
+          before: a[id] ?? Money.zero(currency),
+          after: b[id] ?? Money.zero(currency),
+        ),
+    ]..sort((x, y) {
+        final byDelta = y.delta.abs.compareTo(x.delta.abs);
+        return byDelta != 0 ? byDelta : x.categoryId.compareTo(y.categoryId);
+      });
     return MonthComparison(
       before: before,
       after: after,
@@ -408,8 +398,7 @@ abstract final class FinanceAnalytics {
       entryCount: live.length,
       distinctDays: days.length,
       distinctMonths: months.length,
-      canSummarise:
-          live.length >= minEntriesToSummarise &&
+      canSummarise: live.length >= minEntriesToSummarise &&
           days.length >= minDaysToSummarise,
       canShowTrend: months.length >= 2,
       canProject:
@@ -420,9 +409,9 @@ abstract final class FinanceAnalytics {
   static Iterable<LedgerEntry> _scoped(
     Iterable<LedgerEntry> entries,
     Currency currency,
-  ) => entries.where(
-    (e) => e.countsTowardBalance && e.amount.currency == currency,
-  );
+  ) =>
+      entries
+          .where((e) => e.countsTowardBalance && e.amount.currency == currency);
 
   static Map<String, Money> _spendByCategory(
     Iterable<LedgerEntry> entries,

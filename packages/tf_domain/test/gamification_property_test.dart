@@ -217,17 +217,16 @@ void main() {
           notesCreated: rnd.nextInt(30),
         );
         SettleResult run(AwardLedger l) => settle(
-          ledger: l,
-          facts: facts,
-          ownedBadges: const {},
-          ownedCards: const {},
-          on: base,
-          at: t(99),
-          seasonsCompleted: 1,
-        );
-        final shuffled = AwardLedger(
-          [...ledger.records]..shuffle(Random(seed)),
-        );
+              ledger: l,
+              facts: facts,
+              ownedBadges: const {},
+              ownedCards: const {},
+              on: base,
+              at: t(99),
+              seasonsCompleted: 1,
+            );
+        final shuffled =
+            AwardLedger([...ledger.records]..shuffle(Random(seed)));
         final a = run(ledger);
         final b = run(shuffled);
         expect(a.newBadges.toSet(), b.newBadges.toSet());

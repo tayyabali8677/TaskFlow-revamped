@@ -177,13 +177,11 @@ List<GpaTrendPoint> gpaTrend(
     final own = gpa(inSemester, scale);
     final running = gpa(seen, scale);
     if (own != null && running != null) {
-      out.add(
-        GpaTrendPoint(
-          semester: semester,
-          semesterGpa: own,
-          cumulativeGpa: running,
-        ),
-      );
+      out.add(GpaTrendPoint(
+        semester: semester,
+        semesterGpa: own,
+        cumulativeGpa: running,
+      ));
     }
   }
   return out;

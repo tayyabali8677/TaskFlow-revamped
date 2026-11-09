@@ -28,14 +28,14 @@ final class NoteLinks {
   final List<String> urls;
 
   List<String> get noteIds => [
-    for (final r in refs)
-      if (r.kind == 'note') r.id,
-  ];
+        for (final r in refs)
+          if (r.kind == 'note') r.id,
+      ];
 
   List<String> get taskIds => [
-    for (final r in refs)
-      if (r.kind == 'task') r.id,
-  ];
+        for (final r in refs)
+          if (r.kind == 'task') r.id,
+      ];
 
   static const empty = NoteLinks(refs: [], urls: []);
 }
@@ -74,9 +74,7 @@ NoteLinks extractLinks(List<NoteBlock> blocks) {
     }
   }
   return NoteLinks(
-    refs: List.unmodifiable(refs),
-    urls: List.unmodifiable(urls),
-  );
+      refs: List.unmodifiable(refs), urls: List.unmodifiable(urls));
 }
 
 bool _isExternal(String href) {

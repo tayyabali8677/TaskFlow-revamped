@@ -40,9 +40,9 @@ enum TriggerKind {
   bool get hasTaskContext => this != timeOfDay;
 
   static TriggerKind fromWire(String value) => values.firstWhere(
-    (k) => k.wire == value,
-    orElse: () => throw FormatException('unknown trigger "$value"'),
-  );
+        (k) => k.wire == value,
+        orElse: () => throw FormatException('unknown trigger "$value"'),
+      );
 }
 
 sealed class AutomationTrigger {
@@ -93,10 +93,10 @@ final class StatusChangedTrigger extends AutomationTrigger {
 
   @override
   Map<String, Object?> toJson() => {
-    'kind': kind.wire,
-    'from': from?.dbValue,
-    'to': to?.dbValue,
-  };
+        'kind': kind.wire,
+        'from': from?.dbValue,
+        'to': to?.dbValue,
+      };
 }
 
 /// A task's due date is today.
@@ -139,10 +139,10 @@ final class TimeOfDayTrigger extends AutomationTrigger {
 
   @override
   Map<String, Object?> toJson() => {
-    'kind': kind.wire,
-    'minuteOfDay': minuteOfDay,
-    'weekdays': weekdays.toList()..sort(),
-  };
+        'kind': kind.wire,
+        'minuteOfDay': minuteOfDay,
+        'weekdays': weekdays.toList()..sort(),
+      };
 }
 
 final class TaskCompletedTrigger extends AutomationTrigger {
@@ -181,9 +181,9 @@ enum ConditionField {
   final String wire;
 
   static ConditionField fromWire(String v) => values.firstWhere(
-    (f) => f.wire == v,
-    orElse: () => throw FormatException('unknown condition field "$v"'),
-  );
+        (f) => f.wire == v,
+        orElse: () => throw FormatException('unknown condition field "$v"'),
+      );
 }
 
 enum ConditionOp {
@@ -202,9 +202,9 @@ enum ConditionOp {
   bool get needsValue => this != isEmpty && this != notEmpty;
 
   static ConditionOp fromWire(String v) => values.firstWhere(
-    (o) => o.wire == v,
-    orElse: () => throw FormatException('unknown operator "$v"'),
-  );
+        (o) => o.wire == v,
+        orElse: () => throw FormatException('unknown operator "$v"'),
+      );
 }
 
 /// Which operators make sense for each field. The builder offers only these and
@@ -267,11 +267,8 @@ final class AutomationCondition {
   final ConditionOp op;
   final String value;
 
-  Map<String, Object?> toJson() => {
-    'field': field.wire,
-    'op': op.wire,
-    'value': value,
-  };
+  Map<String, Object?> toJson() =>
+      {'field': field.wire, 'op': op.wire, 'value': value};
 
   static AutomationCondition fromJson(Map<String, Object?> json) =>
       AutomationCondition(
@@ -316,9 +313,9 @@ enum ActionKind {
       this == archiveTask;
 
   static ActionKind fromWire(String v) => values.firstWhere(
-    (k) => k.wire == v,
-    orElse: () => throw FormatException('unknown action "$v"'),
-  );
+        (k) => k.wire == v,
+        orElse: () => throw FormatException('unknown action "$v"'),
+      );
 }
 
 sealed class AutomationAction {
@@ -362,10 +359,8 @@ final class ChangePriorityAction extends AutomationAction {
   ActionKind get kind => ActionKind.changePriority;
 
   @override
-  Map<String, Object?> toJson() => {
-    'kind': kind.wire,
-    'priority': priority.dbValue,
-  };
+  Map<String, Object?> toJson() =>
+      {'kind': kind.wire, 'priority': priority.dbValue};
 }
 
 final class ChangeStatusAction extends AutomationAction {
@@ -376,10 +371,8 @@ final class ChangeStatusAction extends AutomationAction {
   ActionKind get kind => ActionKind.changeStatus;
 
   @override
-  Map<String, Object?> toJson() => {
-    'kind': kind.wire,
-    'status': status.dbValue,
-  };
+  Map<String, Object?> toJson() =>
+      {'kind': kind.wire, 'status': status.dbValue};
 }
 
 final class AddTagAction extends AutomationAction {
@@ -420,11 +413,11 @@ final class CreateTaskAction extends AutomationAction {
 
   @override
   Map<String, Object?> toJson() => {
-    'kind': kind.wire,
-    'title': title,
-    'priority': priority?.dbValue,
-    'dueInDays': dueInDays,
-  };
+        'kind': kind.wire,
+        'title': title,
+        'priority': priority?.dbValue,
+        'dueInDays': dueInDays,
+      };
 }
 
 final class MoveToSectionAction extends AutomationAction {
@@ -484,43 +477,44 @@ final class AutomationRule {
     AutomationTrigger? trigger,
     List<AutomationCondition>? conditions,
     List<AutomationAction>? actions,
-  }) => AutomationRule(
-    id: id,
-    name: name ?? this.name,
-    enabled: enabled ?? this.enabled,
-    priority: priority ?? this.priority,
-    trigger: trigger ?? this.trigger,
-    conditions: conditions ?? this.conditions,
-    actions: actions ?? this.actions,
-  );
+  }) =>
+      AutomationRule(
+        id: id,
+        name: name ?? this.name,
+        enabled: enabled ?? this.enabled,
+        priority: priority ?? this.priority,
+        trigger: trigger ?? this.trigger,
+        conditions: conditions ?? this.conditions,
+        actions: actions ?? this.actions,
+      );
 
   Map<String, Object?> toJson() => {
-    'id': id,
-    'name': name,
-    'enabled': enabled,
-    'priority': priority,
-    'trigger': trigger.toJson(),
-    'conditions': [for (final c in conditions) c.toJson()],
-    'actions': [for (final a in actions) a.toJson()],
-  };
+        'id': id,
+        'name': name,
+        'enabled': enabled,
+        'priority': priority,
+        'trigger': trigger.toJson(),
+        'conditions': [for (final c in conditions) c.toJson()],
+        'actions': [for (final a in actions) a.toJson()],
+      };
 
   static AutomationRule fromJson(Map<String, Object?> json) => AutomationRule(
-    id: _str(json, 'id'),
-    name: _str(json, 'name'),
-    enabled: (json['enabled'] as bool?) ?? true,
-    priority: (json['priority'] as int?) ?? 0,
-    trigger: AutomationTrigger.fromJson(
-      (json['trigger']! as Map).cast<String, Object?>(),
-    ),
-    conditions: [
-      for (final c in (json['conditions'] as List<Object?>? ?? const []))
-        AutomationCondition.fromJson((c! as Map).cast<String, Object?>()),
-    ],
-    actions: [
-      for (final a in (json['actions'] as List<Object?>? ?? const []))
-        AutomationAction.fromJson((a! as Map).cast<String, Object?>()),
-    ],
-  );
+        id: _str(json, 'id'),
+        name: _str(json, 'name'),
+        enabled: (json['enabled'] as bool?) ?? true,
+        priority: (json['priority'] as int?) ?? 0,
+        trigger: AutomationTrigger.fromJson(
+          (json['trigger']! as Map).cast<String, Object?>(),
+        ),
+        conditions: [
+          for (final c in (json['conditions'] as List<Object?>? ?? const []))
+            AutomationCondition.fromJson((c! as Map).cast<String, Object?>()),
+        ],
+        actions: [
+          for (final a in (json['actions'] as List<Object?>? ?? const []))
+            AutomationAction.fromJson((a! as Map).cast<String, Object?>()),
+        ],
+      );
 
   /// Builds a rule from the old app's shape: one trigger, one action, params
   /// as JSON maps (`triggerValue` and `actionValue` already decoded).
@@ -538,37 +532,33 @@ final class AutomationRule {
   }) {
     final AutomationTrigger t = switch (trigger) {
       'status_changed' => StatusChangedTrigger(
-        from: _statusOrNull(triggerParams['fromStatus']),
-        to: _statusOrNull(triggerParams['toStatus']),
-      ),
+          from: _statusOrNull(triggerParams['fromStatus']),
+          to: _statusOrNull(triggerParams['toStatus']),
+        ),
       'due_date_reached' => const DueDateReachedTrigger(),
       'days_before_due' => DaysBeforeDueTrigger(
-        days: (triggerParams['days'] as num?)?.toInt() ?? 1,
-      ),
+          days: (triggerParams['days'] as num?)?.toInt() ?? 1,
+        ),
       'time_of_day' => TimeOfDayTrigger(
-        minuteOfDay: _legacyMinute(triggerParams['time']),
-      ),
+          minuteOfDay: _legacyMinute(triggerParams['time']),
+        ),
       'task_completed' => const TaskCompletedTrigger(),
       'task_created' => const TaskCreatedTrigger(),
       _ => throw FormatException('unknown legacy trigger "$trigger"'),
     };
     final AutomationAction a = switch (action) {
-      'change_priority' => ChangePriorityAction(
-        Priority.fromDb('${actionParams['priority']}'),
-      ),
-      'change_status' => ChangeStatusAction(
-        TaskStatus.fromDb('${actionParams['status']}'),
-      ),
+      'change_priority' =>
+        ChangePriorityAction(Priority.fromDb('${actionParams['priority']}')),
+      'change_status' =>
+        ChangeStatusAction(TaskStatus.fromDb('${actionParams['status']}')),
       'add_tag' => AddTagAction('${actionParams['tag'] ?? ''}'),
-      'send_notification' => SendNotificationAction(
-        '${actionParams['message'] ?? ''}',
-      ),
+      'send_notification' =>
+        SendNotificationAction('${actionParams['message'] ?? ''}'),
       'create_task' => CreateTaskAction(
-        title: '${actionParams['title'] ?? actionParams['name'] ?? ''}',
-      ),
-      'move_to_section' => MoveToSectionAction(
-        '${actionParams['sectionId'] ?? ''}',
-      ),
+          title: '${actionParams['title'] ?? actionParams['name'] ?? ''}',
+        ),
+      'move_to_section' =>
+        MoveToSectionAction('${actionParams['sectionId'] ?? ''}'),
       'archive_task' => const ArchiveTaskAction(),
       _ => throw FormatException('unknown legacy action "$action"'),
     };
@@ -631,19 +621,20 @@ final class RuleTask {
     Set<String>? tags,
     String? sectionId,
     bool? isArchived,
-  }) => RuleTask(
-    id: id,
-    title: title,
-    status: status ?? this.status,
-    priority: priority ?? this.priority,
-    tags: tags ?? this.tags,
-    category: category,
-    dueDate: dueDate,
-    projectId: projectId,
-    sectionId: sectionId ?? this.sectionId,
-    assignee: assignee,
-    isArchived: isArchived ?? this.isArchived,
-  );
+  }) =>
+      RuleTask(
+        id: id,
+        title: title,
+        status: status ?? this.status,
+        priority: priority ?? this.priority,
+        tags: tags ?? this.tags,
+        category: category,
+        dueDate: dueDate,
+        projectId: projectId,
+        sectionId: sectionId ?? this.sectionId,
+        assignee: assignee,
+        isArchived: isArchived ?? this.isArchived,
+      );
 
   @override
   bool operator ==(Object other) =>
@@ -662,18 +653,18 @@ final class RuleTask {
 
   @override
   int get hashCode => Object.hash(
-    id,
-    title,
-    status,
-    priority,
-    Object.hashAllUnordered(tags),
-    category,
-    dueDate,
-    projectId,
-    sectionId,
-    assignee,
-    isArchived,
-  );
+        id,
+        title,
+        status,
+        priority,
+        Object.hashAllUnordered(tags),
+        category,
+        dueDate,
+        projectId,
+        sectionId,
+        assignee,
+        isArchived,
+      );
 }
 
 bool _setEq(Set<String> a, Set<String> b) =>
@@ -720,12 +711,13 @@ final class AutomationEvent {
     RuleTask task, {
     required String eventKey,
     required LocalDate today,
-  }) => AutomationEvent._(
-    kind: EventKind.taskCreated,
-    eventKey: eventKey,
-    today: today,
-    task: task,
-  );
+  }) =>
+      AutomationEvent._(
+        kind: EventKind.taskCreated,
+        eventKey: eventKey,
+        today: today,
+        task: task,
+      );
 
   /// A task's status changed from [oldStatus] to `task.status`.
   factory AutomationEvent.statusChanged(
@@ -733,13 +725,14 @@ final class AutomationEvent {
     required TaskStatus oldStatus,
     required String eventKey,
     required LocalDate today,
-  }) => AutomationEvent._(
-    kind: EventKind.statusChanged,
-    eventKey: eventKey,
-    today: today,
-    task: task,
-    oldStatus: oldStatus,
-  );
+  }) =>
+      AutomationEvent._(
+        kind: EventKind.statusChanged,
+        eventKey: eventKey,
+        today: today,
+        task: task,
+        oldStatus: oldStatus,
+      );
 
   /// Local time advanced from [fromMinute] (exclusive) to [toMinute]
   /// (inclusive) on [today]. A rule set for a minute inside the window fires
@@ -748,37 +741,38 @@ final class AutomationEvent {
     required LocalDate today,
     required int fromMinute,
     required int toMinute,
-  }) => AutomationEvent._(
-    kind: EventKind.timeTick,
-    eventKey: 'tick:$today:$fromMinute-$toMinute',
-    today: today,
-    fromMinute: fromMinute,
-    toMinute: toMinute,
-  );
+  }) =>
+      AutomationEvent._(
+        kind: EventKind.timeTick,
+        eventKey: 'tick:$today:$fromMinute-$toMinute',
+        today: today,
+        fromMinute: fromMinute,
+        toMinute: toMinute,
+      );
 
   /// A task is due today.
-  factory AutomationEvent.dueReached(
-    RuleTask task, {
-    required LocalDate today,
-  }) => AutomationEvent._(
-    kind: EventKind.dueReached,
-    eventKey: 'due:${task.id}:$today',
-    today: today,
-    task: task,
-  );
+  factory AutomationEvent.dueReached(RuleTask task,
+          {required LocalDate today}) =>
+      AutomationEvent._(
+        kind: EventKind.dueReached,
+        eventKey: 'due:${task.id}:$today',
+        today: today,
+        task: task,
+      );
 
   /// A task is due in [days] days.
   factory AutomationEvent.dueSoon(
     RuleTask task, {
     required int days,
     required LocalDate today,
-  }) => AutomationEvent._(
-    kind: EventKind.dueSoon,
-    eventKey: 'soon:${task.id}:$days:${task.dueDate}',
-    today: today,
-    task: task,
-    daysBefore: days,
-  );
+  }) =>
+      AutomationEvent._(
+        kind: EventKind.dueSoon,
+        eventKey: 'soon:${task.id}:$days:${task.dueDate}',
+        today: today,
+        task: task,
+        daysBefore: days,
+      );
 
   final EventKind kind;
   final String eventKey;
@@ -811,15 +805,16 @@ final class AutomationEvent {
     required int depth,
     required Set<String> firedRuleIds,
     TaskStatus? oldStatus,
-  }) => AutomationEvent._(
-    kind: kind,
-    eventKey: eventKey,
-    today: today,
-    task: task,
-    oldStatus: oldStatus,
-    depth: depth,
-    firedRuleIds: firedRuleIds,
-  );
+  }) =>
+      AutomationEvent._(
+        kind: kind,
+        eventKey: eventKey,
+        today: today,
+        task: task,
+        oldStatus: oldStatus,
+        depth: depth,
+        firedRuleIds: firedRuleIds,
+      );
 }
 
 // -- small decoding helpers ---------------------------------------------------

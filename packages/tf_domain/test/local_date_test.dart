@@ -17,11 +17,8 @@ void main() {
       expect(LocalDate(2024, 2, 29).day, 29);
       expect(() => LocalDate(2026, 2, 29), throwsArgumentError);
       expect(LocalDate(2000, 2, 29).day, 29, reason: '2000 is a leap year');
-      expect(
-        () => LocalDate(1900, 2, 29),
-        throwsArgumentError,
-        reason: '1900 is divisible by 100 but not 400',
-      );
+      expect(() => LocalDate(1900, 2, 29), throwsArgumentError,
+          reason: '1900 is divisible by 100 but not 400');
     });
   });
 
@@ -31,7 +28,7 @@ void main() {
         '2026-01-01',
         '1999-12-31',
         '2024-02-29',
-        '0001-01-01',
+        '0001-01-01'
       ]) {
         expect(LocalDate.parse(iso).toString(), iso);
       }

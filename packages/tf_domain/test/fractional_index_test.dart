@@ -32,26 +32,24 @@ void main() {
       expect(FractionalIndex.isValid(n), isTrue);
     });
 
-    test(
-      '1,000 insertions at the same spot never collide and stay ordered',
-      () {
-        final keys = <String>[
-          FractionalIndex.between(null, null),
-          FractionalIndex.after(FractionalIndex.between(null, null)),
-        ];
-        // Always insert just after the first key (the worst case: the gap
-        // between the first key and its successor keeps halving).
-        for (var i = 0; i < 1000; i++) {
-          final k = FractionalIndex.between(keys.first, keys[1]);
-          expect(k.compareTo(keys.first), greaterThan(0));
-          expect(k.compareTo(keys[1]), lessThan(0));
-          keys.insert(1, k);
-        }
-        expect(keys.toSet().length, keys.length);
-        final sorted = [...keys]..sort();
-        expect(sorted, keys);
-      },
-    );
+    test('1,000 insertions at the same spot never collide and stay ordered',
+        () {
+      final keys = <String>[
+        FractionalIndex.between(null, null),
+        FractionalIndex.after(FractionalIndex.between(null, null)),
+      ];
+      // Always insert just after the first key (the worst case: the gap
+      // between the first key and its successor keeps halving).
+      for (var i = 0; i < 1000; i++) {
+        final k = FractionalIndex.between(keys.first, keys[1]);
+        expect(k.compareTo(keys.first), greaterThan(0));
+        expect(k.compareTo(keys[1]), lessThan(0));
+        keys.insert(1, k);
+      }
+      expect(keys.toSet().length, keys.length);
+      final sorted = [...keys]..sort();
+      expect(sorted, keys);
+    });
 
     test('1,000 appends and 1,000 prepends stay ordered and unique', () {
       var last = FractionalIndex.between(null, null);

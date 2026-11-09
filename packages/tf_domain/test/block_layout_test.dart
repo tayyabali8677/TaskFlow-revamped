@@ -11,19 +11,13 @@ void main() {
     test('defaults a missing or non-positive estimate to 30 minutes', () {
       expect(ScheduleEntry(id: 'a', startMinute: 60).durationMinutes, 30);
       expect(
-        ScheduleEntry(
-          id: 'a',
-          startMinute: 60,
-          durationMinutes: 0,
-        ).durationMinutes,
+        ScheduleEntry(id: 'a', startMinute: 60, durationMinutes: 0)
+            .durationMinutes,
         30,
       );
       expect(
-        ScheduleEntry(
-          id: 'a',
-          startMinute: 60,
-          durationMinutes: -5,
-        ).durationMinutes,
+        ScheduleEntry(id: 'a', startMinute: 60, durationMinutes: -5)
+            .durationMinutes,
         30,
       );
     });
@@ -44,13 +38,9 @@ void main() {
 
     test('rejects a start outside the day', () {
       expect(
-        () => ScheduleEntry(id: 'a', startMinute: 1440),
-        throwsArgumentError,
-      );
+          () => ScheduleEntry(id: 'a', startMinute: 1440), throwsArgumentError);
       expect(
-        () => ScheduleEntry(id: 'a', startMinute: -1),
-        throwsArgumentError,
-      );
+          () => ScheduleEntry(id: 'a', startMinute: -1), throwsArgumentError);
     });
 
     test('touching blocks do not overlap', () {
@@ -126,7 +116,11 @@ void main() {
     });
 
     test('separate clusters have independent column counts', () {
-      final l = layoutDay([e('a', 0, 60), e('b', 30, 60), e('c', 300, 60)]);
+      final l = layoutDay([
+        e('a', 0, 60),
+        e('b', 30, 60),
+        e('c', 300, 60),
+      ]);
       final byId = {for (final b in l.blocks) b.entry.id: b};
       expect(byId['a']!.columnCount, 2);
       expect(byId['c']!.columnCount, 1);
@@ -183,16 +177,13 @@ void main() {
       final rng = Random(7);
       final items = [
         for (var i = 0; i < 25; i++)
-          e(
-            't${i.toString().padLeft(2, '0')}',
-            rng.nextInt(20) * 30,
-            15 + rng.nextInt(6) * 30,
-          ),
+          e('t${i.toString().padLeft(2, '0')}', rng.nextInt(20) * 30,
+              15 + rng.nextInt(6) * 30),
       ];
-      String describe(List<ScheduleEntry> list) => layoutDay(list).blocks
-          .map(
-            (b) => '${b.entry.id}:${b.column}/${b.columnCount}/${b.columnSpan}',
-          )
+      String describe(List<ScheduleEntry> list) => layoutDay(list)
+          .blocks
+          .map((b) =>
+              '${b.entry.id}:${b.column}/${b.columnCount}/${b.columnSpan}')
           .join(',');
       final reference = describe(items);
       for (var k = 0; k < 10; k++) {
@@ -215,8 +206,7 @@ void main() {
           expect(a.visualEndMinute, greaterThan(a.visualStartMinute));
           for (final b in l.blocks) {
             if (identical(a, b)) continue;
-            final overlap =
-                a.visualStartMinute < b.visualEndMinute &&
+            final overlap = a.visualStartMinute < b.visualEndMinute &&
                 b.visualStartMinute < a.visualEndMinute;
             if (!overlap) continue;
             // Overlapping blocks must not occupy the same column, nor may

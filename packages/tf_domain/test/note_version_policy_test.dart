@@ -54,22 +54,22 @@ void main() {
 
     test('older than five minutes snapshots; exactly five does not', () {
       bool at(int offset) => VersionPolicy.shouldSnapshot(
-        newBody: body('b'),
-        nowMillis: t0 + offset,
-        reason: VersionReason.autosave,
-        last: last('a'),
-      );
+            newBody: body('b'),
+            nowMillis: t0 + offset,
+            reason: VersionReason.autosave,
+            last: last('a'),
+          );
       expect(at(5 * minute), isFalse);
       expect(at(5 * minute + 1), isTrue);
     });
 
     test('400 changed characters snapshot at once; 399 do not', () {
       bool with_(int n) => VersionPolicy.shouldSnapshot(
-        newBody: body('x' * n),
-        nowMillis: t0 + minute,
-        reason: VersionReason.autosave,
-        last: last(''),
-      );
+            newBody: body('x' * n),
+            nowMillis: t0 + minute,
+            reason: VersionReason.autosave,
+            last: last(''),
+          );
       expect(with_(399), isFalse);
       expect(with_(400), isTrue);
     });
@@ -102,8 +102,7 @@ void main() {
 
     test('a formatting-only change snapshots by time, not by size', () {
       final plain = body('word');
-      const bold =
-          '[{"insert":"word","attributes":{"bold":true}},'
+      const bold = '[{"insert":"word","attributes":{"bold":true}},'
           '{"insert":"\\n"}]';
       expect(VersionPolicy.changedChars(plain, bold), 0);
       expect(
@@ -147,24 +146,18 @@ void main() {
   });
 
   group('retention', () {
-    VersionStub v(
-      String id,
-      int ageDays, {
-      VersionReason reason = VersionReason.autosave,
-      int extra = 0,
-    }) => VersionStub(
-      id: id,
-      savedAt: t0 - ageDays * day - extra,
-      reason: reason,
-    );
+    VersionStub v(String id, int ageDays,
+            {VersionReason reason = VersionReason.autosave, int extra = 0}) =>
+        VersionStub(
+          id: id,
+          savedAt: t0 - ageDays * day - extra,
+          reason: reason,
+        );
 
     test('nothing to remove for a small recent history', () {
       expect(
-        VersionPolicy.planRetention([
-          v('a', 0),
-          v('b', 1),
-          v('c', 29),
-        ], nowMillis: t0),
+        VersionPolicy.planRetention([v('a', 0), v('b', 1), v('c', 29)],
+            nowMillis: t0),
         isEmpty,
       );
     });
@@ -174,25 +167,21 @@ void main() {
       const base = (t0 ~/ day) * day - 40 * day;
       final versions = [
         const VersionStub(
-          id: 'x',
-          savedAt: base + 20 * 60 * minute,
-          reason: VersionReason.autosave,
-        ),
+            id: 'x',
+            savedAt: base + 20 * 60 * minute,
+            reason: VersionReason.autosave),
         const VersionStub(
-          id: 'y',
-          savedAt: base + 10 * 60 * minute,
-          reason: VersionReason.autosave,
-        ),
+            id: 'y',
+            savedAt: base + 10 * 60 * minute,
+            reason: VersionReason.autosave),
         const VersionStub(
-          id: 'z',
-          savedAt: base + 1 * 60 * minute,
-          reason: VersionReason.manual,
-        ),
+            id: 'z',
+            savedAt: base + 1 * 60 * minute,
+            reason: VersionReason.manual),
         const VersionStub(
-          id: 'w',
-          savedAt: base - 5 * 60 * minute,
-          reason: VersionReason.autosave,
-        ),
+            id: 'w',
+            savedAt: base - 5 * 60 * minute,
+            reason: VersionReason.autosave),
       ];
       // w is on the previous day, so it survives.
       expect(VersionPolicy.planRetention(versions, nowMillis: t0), ['z', 'y']);
@@ -202,23 +191,18 @@ void main() {
       const midnight = (t0 ~/ day) * day - 40 * day;
       final versions = [
         const VersionStub(
-          id: 'late',
-          savedAt: midnight + 23 * 60 * minute,
-          reason: VersionReason.autosave,
-        ),
+            id: 'late',
+            savedAt: midnight + 23 * 60 * minute,
+            reason: VersionReason.autosave),
         const VersionStub(
-          id: 'early',
-          savedAt: midnight + 21 * 60 * minute,
-          reason: VersionReason.autosave,
-        ),
+            id: 'early',
+            savedAt: midnight + 21 * 60 * minute,
+            reason: VersionReason.autosave),
       ];
       expect(VersionPolicy.planRetention(versions, nowMillis: t0), ['early']);
       expect(
-        VersionPolicy.planRetention(
-          versions,
-          nowMillis: t0,
-          utcOffsetMinutes: 120,
-        ),
+        VersionPolicy.planRetention(versions,
+            nowMillis: t0, utcOffsetMinutes: 120),
         isEmpty,
         reason: '23:00 UTC is already the next local day at UTC+2',
       );
@@ -226,7 +210,7 @@ void main() {
 
     test('the cap keeps the newest 100', () {
       final versions = [
-        for (var i = 0; i < 130; i++) v('v$i', 0, extra: i * 1000),
+        for (var i = 0; i < 130; i++) v('v$i', 0, extra: i * 1000)
       ];
       final remove = VersionPolicy.planRetention(versions, nowMillis: t0);
       expect(remove, hasLength(30));
@@ -235,17 +219,15 @@ void main() {
       expect(remove.last, 'v100');
     });
 
-    test(
-      'conflict losers are never removed and do not count toward the cap',
-      () {
-        final versions = [
-          for (var i = 0; i < 100; i++) v('v$i', 0, extra: i * 1000),
-          for (var i = 0; i < 10; i++)
-            v('c$i', 90 + i, reason: VersionReason.conflictLoser),
-        ];
-        expect(VersionPolicy.planRetention(versions, nowMillis: t0), isEmpty);
-      },
-    );
+    test('conflict losers are never removed and do not count toward the cap',
+        () {
+      final versions = [
+        for (var i = 0; i < 100; i++) v('v$i', 0, extra: i * 1000),
+        for (var i = 0; i < 10; i++)
+          v('c$i', 90 + i, reason: VersionReason.conflictLoser),
+      ];
+      expect(VersionPolicy.planRetention(versions, nowMillis: t0), isEmpty);
+    });
 
     test('is deterministic whatever the input order', () {
       final rng = Random(5);
@@ -277,14 +259,11 @@ void main() {
                   : VersionReason.autosave,
             ),
         ];
-        final remove = VersionPolicy.planRetention(
-          versions,
-          nowMillis: t0,
-        ).toSet();
+        final remove =
+            VersionPolicy.planRetention(versions, nowMillis: t0).toSet();
         final kept = versions.where((x) => !remove.contains(x.id)).toList();
-        final nonLoser = kept
-            .where((x) => x.reason != VersionReason.conflictLoser)
-            .toList();
+        final nonLoser =
+            kept.where((x) => x.reason != VersionReason.conflictLoser).toList();
         expect(nonLoser.length, lessThanOrEqualTo(VersionPolicy.maxVersions));
         expect(
           versions
@@ -299,12 +278,11 @@ void main() {
             .toList();
         expect(oldDays.toSet().length, oldDays.length);
         // The newest non-loser is never removed.
-        final newest =
-            (versions
-                    .where((x) => x.reason != VersionReason.conflictLoser)
-                    .toList()
-                  ..sort((a, b) => b.savedAt.compareTo(a.savedAt)))
-                .first;
+        final newest = (versions
+                .where((x) => x.reason != VersionReason.conflictLoser)
+                .toList()
+              ..sort((a, b) => b.savedAt.compareTo(a.savedAt)))
+            .first;
         expect(remove, isNot(contains(newest.id)));
       }
     });

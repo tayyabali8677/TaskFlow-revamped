@@ -30,36 +30,26 @@ void main() {
         final principal = Money(rng.nextInt(50000000) + 1, pkr);
         final rate = rng.nextInt(4) == 0 ? 0 : rng.nextInt(6000);
         final months = rng.nextInt(120) + 1;
-        final first = d(
-          '2026-01-${(rng.nextInt(31) + 1).toString().padLeft(2, '0')}',
-        );
+        final first =
+            d('2026-01-${(rng.nextInt(31) + 1).toString().padLeft(2, '0')}');
         final s = LoanSchedule.level(
-          principal: principal,
-          annualRateBasisPoints: rate,
-          months: months,
-          firstPaymentDate: first,
-        );
+            principal: principal,
+            annualRateBasisPoints: rate,
+            months: months,
+            firstPaymentDate: first);
         expect(s.instalments.length, months);
-        expect(
-          s.instalments.last.balanceAfter,
-          Money.zero(pkr),
-          reason: 'seed $seed',
-        );
+        expect(s.instalments.last.balanceAfter, Money.zero(pkr),
+            reason: 'seed $seed');
         var balance = principal;
         var sumPrincipal = Money.zero(pkr);
         for (final i in s.instalments) {
           final expectedInterest = Money(
-            _halfAway(
-              BigInt.from(balance.minorUnits) * BigInt.from(rate),
-              BigInt.from(120000),
-            ).toInt(),
-            pkr,
-          );
-          expect(
-            i.interest,
-            expectedInterest,
-            reason: 'seed $seed #${i.number}',
-          );
+              _halfAway(BigInt.from(balance.minorUnits) * BigInt.from(rate),
+                      BigInt.from(120000))
+                  .toInt(),
+              pkr);
+          expect(i.interest, expectedInterest,
+              reason: 'seed $seed #${i.number}');
           expect(i.payment, i.principal + i.interest, reason: 'seed $seed');
           expect(i.principal.isNegative, isFalse, reason: 'seed $seed');
           expect(i.balanceAfter, balance - i.principal);
@@ -79,16 +69,11 @@ void main() {
         // 0.5 * ((1+r)^n - 1) / r units, plus half a unit per period of
         // interest rounding. Ordinary loans stay within a few units.
         final r = rate / 120000;
-        final bound = r == 0
-            ? 1
-            : 0.5 * (pow(1 + r, months) - 1) / r + months * 0.5 + 2;
-        expect(
-          drift <= bound,
-          isTrue,
-          reason:
-              'seed $seed drift $drift bound $bound ($rate bp, '
-              '$months months)',
-        );
+        final bound =
+            r == 0 ? 1 : 0.5 * (pow(1 + r, months) - 1) / r + months * 0.5 + 2;
+        expect(drift <= bound, isTrue,
+            reason: 'seed $seed drift $drift bound $bound ($rate bp, '
+                '$months months)');
         if (rate <= 1500 && months <= 60) {
           expect(drift <= 40, isTrue, reason: 'seed $seed ordinary loan');
         }
@@ -97,27 +82,25 @@ void main() {
 
     test('31st clamps to month end without drifting, incl. leap February', () {
       final s = LoanSchedule.level(
-        principal: rs(1200),
-        annualRateBasisPoints: 1200,
-        months: 5,
-        firstPaymentDate: d('2027-12-31'),
-      );
+          principal: rs(1200),
+          annualRateBasisPoints: 1200,
+          months: 5,
+          firstPaymentDate: d('2027-12-31'));
       expect(s.instalments.map((i) => i.date.toString()), [
         '2027-12-31',
         '2028-01-31',
         '2028-02-29',
         '2028-03-31',
-        '2028-04-30',
+        '2028-04-30'
       ]);
     });
 
     test('one-minor-unit principal at a huge rate still ends at zero', () {
       final s = LoanSchedule.level(
-        principal: Money(1, pkr),
-        annualRateBasisPoints: LoanSchedule.maxRateBasisPoints,
-        months: 36,
-        firstPaymentDate: d('2026-01-31'),
-      );
+          principal: Money(1, pkr),
+          annualRateBasisPoints: LoanSchedule.maxRateBasisPoints,
+          months: 36,
+          firstPaymentDate: d('2026-01-31'));
       expect(s.instalments.last.balanceAfter, Money.zero(pkr));
       for (final i in s.instalments) {
         expect(i.principal.isNegative, isFalse);
@@ -136,16 +119,12 @@ void main() {
         final interest = principal.multiplyRatio(rate, 120000).minorUnits;
         final payment = Money(interest + rng.nextInt(2000000) + 1, pkr);
         final s = LoanSchedule.fixedPayment(
-          principal: principal,
-          annualRateBasisPoints: rate,
-          payment: payment,
-          firstPaymentDate: d('2026-01-15'),
-        );
-        expect(
-          s.instalments.last.balanceAfter,
-          Money.zero(pkr),
-          reason: 'seed $seed',
-        );
+            principal: principal,
+            annualRateBasisPoints: rate,
+            payment: payment,
+            firstPaymentDate: d('2026-01-15'));
+        expect(s.instalments.last.balanceAfter, Money.zero(pkr),
+            reason: 'seed $seed');
         for (final i in s.instalments.take(s.months - 1)) {
           expect(i.payment, payment, reason: 'seed $seed');
         }
@@ -165,9 +144,7 @@ void main() {
       expect(jan.limit, rs(500));
       expect(jan.inheritedFrom, LocalMonth(2025, 12));
       expect(
-        BudgetResolver.effective('food', LocalMonth(2025, 11), rows),
-        isNull,
-      );
+          BudgetResolver.effective('food', LocalMonth(2025, 11), rows), isNull);
     });
 
     test('a later row does not leak into earlier months', () {
@@ -175,18 +152,12 @@ void main() {
         row('b1', 'food', LocalMonth(2026, 1), 500),
         row('b2', 'food', LocalMonth(2026, 6), 900),
       ];
-      expect(
-        BudgetResolver.effective('food', LocalMonth(2026, 5), rows)!.limit,
-        rs(500),
-      );
-      expect(
-        BudgetResolver.effective('food', LocalMonth(2026, 6), rows)!.limit,
-        rs(900),
-      );
-      expect(
-        BudgetResolver.effective('food', LocalMonth(2027, 2), rows)!.limit,
-        rs(900),
-      );
+      expect(BudgetResolver.effective('food', LocalMonth(2026, 5), rows)!.limit,
+          rs(500));
+      expect(BudgetResolver.effective('food', LocalMonth(2026, 6), rows)!.limit,
+          rs(900));
+      expect(BudgetResolver.effective('food', LocalMonth(2027, 2), rows)!.limit,
+          rs(900));
     });
 
     test('LocalMonth arithmetic crosses years both ways and is exact', () {
@@ -201,22 +172,18 @@ void main() {
       expect(LocalMonth(2100, 2).daysInMonth, 28);
       expect(LocalMonth(2000, 2).daysInMonth, 29);
       m = LocalMonth(0, 1);
-      expect(
-        () => m.plusMonths(-1),
-        throwsArgumentError,
-        reason: 'year -1 is outside the type; must not wrap to year 0',
-      );
+      expect(() => m.plusMonths(-1), throwsArgumentError,
+          reason: 'year -1 is outside the type; must not wrap to year 0');
     });
 
     test('leap day belongs to February only; month edges are exact', () {
       LedgerEntry e(String id, String date) => LedgerEntry(
-        id: id,
-        amount: rs(100),
-        type: EntryType.expense,
-        accountId: 'a',
-        date: d(date),
-        categoryId: 'food',
-      );
+          id: id,
+          amount: rs(100),
+          type: EntryType.expense,
+          accountId: 'a',
+          date: d(date),
+          categoryId: 'food');
       final entries = [
         e('1', '2028-01-31'),
         e('2', '2028-02-01'),
@@ -225,12 +192,8 @@ void main() {
         e('5', '2027-02-28'),
         e('6', '2027-03-01'),
       ];
-      Money feb(int y) => SpendCalculator.forCategory(
-        entries,
-        categoryId: 'food',
-        currency: pkr,
-        month: LocalMonth(y, 2),
-      );
+      Money feb(int y) => SpendCalculator.forCategory(entries,
+          categoryId: 'food', currency: pkr, month: LocalMonth(y, 2));
       expect(feb(2028), rs(200));
       expect(feb(2027), rs(100));
     });
@@ -238,10 +201,9 @@ void main() {
     test('status thresholds are exact at the boundary', () {
       BudgetStatus s(int spent, {int limit = 1000, int t = 80}) =>
           BudgetStatus.compute(
-            spent: Money(spent, pkr),
-            limit: Money(limit, pkr),
-            thresholdPercent: t,
-          );
+              spent: Money(spent, pkr),
+              limit: Money(limit, pkr),
+              thresholdPercent: t);
       expect(s(799).state, BudgetState.under);
       expect(s(800).state, BudgetState.nearLimit);
       expect(s(999).state, BudgetState.nearLimit);
@@ -255,69 +217,58 @@ void main() {
       expect(s(799999, limit: 1000000).percentUsed, 79);
       // No overflow near 2^53.
       expect(
-        BudgetStatus.compute(
-          spent: Money(Money.maxMinorUnits, pkr),
-          limit: Money(Money.maxMinorUnits - 1, pkr),
-        ).state,
-        BudgetState.over,
-      );
+          BudgetStatus.compute(
+                  spent: Money(Money.maxMinorUnits, pkr),
+                  limit: Money(Money.maxMinorUnits - 1, pkr))
+              .state,
+          BudgetState.over);
     });
 
     test('refund after the month nets into the later month only', () {
       final spend = LedgerEntry(
-        id: 'e',
-        amount: rs(100),
-        type: EntryType.expense,
-        accountId: 'a',
-        date: d('2026-12-31'),
-        categoryId: 'food',
-      );
+          id: 'e',
+          amount: rs(100),
+          type: EntryType.expense,
+          accountId: 'a',
+          date: d('2026-12-31'),
+          categoryId: 'food');
       final refund = spend.reverse(newId: 'r', on: d('2027-01-01'));
-      Money m(LocalMonth month) => SpendCalculator.forCategory(
-        [spend, refund],
-        categoryId: 'food',
-        currency: pkr,
-        month: month,
-      );
+      Money m(LocalMonth month) => SpendCalculator.forCategory([spend, refund],
+          categoryId: 'food', currency: pkr, month: month);
       expect(m(LocalMonth(2026, 12)), rs(100));
       expect(m(LocalMonth(2027, 1)), -rs(100));
     });
   });
 
   group('savings and debts', () {
-    test('required monthly always reaches the target, never overshoots by a '
+    test(
+        'required monthly always reaches the target, never overshoots by a '
         'full month', () {
       for (final seed in List.generate(80, (i) => i)) {
         final rng = Random(seed);
         final goal = SavingsGoal(
-          id: 'g',
-          name: 'x',
-          target: Money(rng.nextInt(10000000) + 1, pkr),
-          targetDate: d('2026-01-31').addDays(rng.nextInt(900)),
-        );
+            id: 'g',
+            name: 'x',
+            target: Money(rng.nextInt(10000000) + 1, pkr),
+            targetDate: d('2026-01-31').addDays(rng.nextInt(900)));
         final saved = Money(rng.nextInt(goal.target.minorUnits), pkr);
         final c = SavingsContribution(
-          id: 'c',
-          goalId: 'g',
-          amount: saved,
-          kind: ContributionKind.contribution,
-          date: d('2025-12-01'),
-        );
+            id: 'c',
+            goalId: 'g',
+            amount: saved,
+            kind: ContributionKind.contribution,
+            date: d('2025-12-01'));
         final p = SavingsProgress.of(goal, [c], d('2026-01-31'));
         if (p.isAchieved) continue;
         final monthly = p.requiredMonthly!;
         if (p.monthsRemaining > 0) {
+          expect(monthly * p.monthsRemaining >= p.remaining, isTrue,
+              reason: 'seed $seed');
           expect(
-            monthly * p.monthsRemaining >= p.remaining,
-            isTrue,
-            reason: 'seed $seed',
-          );
-          expect(
-            monthly * p.monthsRemaining - p.remaining <
-                Money(p.monthsRemaining, pkr),
-            isTrue,
-            reason: 'seed $seed overshoot',
-          );
+              monthly * p.monthsRemaining - p.remaining <
+                  Money(p.monthsRemaining, pkr),
+              isTrue,
+              reason: 'seed $seed overshoot');
         } else {
           expect(monthly, p.remaining);
         }
@@ -328,12 +279,11 @@ void main() {
     test('percent never reads 100 before the goal is reached', () {
       final goal = SavingsGoal(id: 'g', name: 'x', target: Money(100000, pkr));
       final c = SavingsContribution(
-        id: 'c',
-        goalId: 'g',
-        amount: Money(99999, pkr),
-        kind: ContributionKind.contribution,
-        date: d('2026-01-01'),
-      );
+          id: 'c',
+          goalId: 'g',
+          amount: Money(99999, pkr),
+          kind: ContributionKind.contribution,
+          date: d('2026-01-01'));
       final p = SavingsProgress.of(goal, [c], d('2026-01-02'));
       expect(p.percent, 99);
       expect(p.isAchieved, isFalse);
@@ -341,11 +291,10 @@ void main() {
 
     test('debt: overpayment, reversal, void and un-void recompute exactly', () {
       final debt = Debt(
-        id: 'd',
-        direction: DebtDirection.lent,
-        originalAmount: rs(1000),
-        date: d('2026-01-01'),
-      );
+          id: 'd',
+          direction: DebtDirection.lent,
+          originalAmount: rs(1000),
+          date: d('2026-01-01'));
       DebtRepayment pay(String id, int major, String date) =>
           DebtRepayment(id: id, debtId: 'd', amount: rs(major), date: d(date));
       final p1 = pay('p1', 600, '2026-02-01');
@@ -369,38 +318,35 @@ void main() {
       // 999.99 of 1000 is 99%, not settled.
       final almost = DebtPosition.of(debt, [
         DebtRepayment(
-          id: 'x',
-          debtId: 'd',
-          amount: Money(99999, pkr),
-          date: d('2026-02-01'),
-        ),
+            id: 'x',
+            debtId: 'd',
+            amount: Money(99999, pkr),
+            date: d('2026-02-01'))
       ]);
       expect(almost.percentPaid, 99);
       expect(almost.isSettled, isFalse);
     });
 
-    test('lent repayment raises the account, borrowed lowers it; reversal '
+    test(
+        'lent repayment raises the account, borrowed lowers it; reversal '
         'undoes it', () {
       for (final dir in DebtDirection.values) {
         final debt = Debt(
-          id: 'd',
-          direction: dir,
-          originalAmount: rs(1000),
-          date: d('2026-01-01'),
-        );
+            id: 'd',
+            direction: dir,
+            originalAmount: rs(1000),
+            date: d('2026-01-01'));
         final r = DebtRepayment(
-          id: 'r',
-          debtId: 'd',
-          amount: rs(100),
-          date: d('2026-02-01'),
-          accountId: 'a',
-        );
+            id: 'r',
+            debtId: 'd',
+            amount: rs(100),
+            date: d('2026-02-01'),
+            accountId: 'a');
         final back = r.reverse(newId: 'rb', on: d('2026-02-02'));
         Ledger l(List<DebtRepayment> rs_) => Ledger(
-          accounts: [AccountOpening(accountId: 'a', openingBalance: rs(500))],
-          repayments: rs_,
-          debts: [debt],
-        );
+            accounts: [AccountOpening(accountId: 'a', openingBalance: rs(500))],
+            repayments: rs_,
+            debts: [debt]);
         final sign = dir == DebtDirection.lent ? 1 : -1;
         expect(l([r]).balanceOf('a'), rs(500 + sign * 100));
         expect(l([r, back]).balanceOf('a'), rs(500));
@@ -412,10 +358,9 @@ void main() {
     test('month-end projection uses the real month length', () {
       Money? proj(String today, int spent) =>
           FinanceAnalytics.projectedMonthEndSpend(
-            spentSoFar: Money(spent, pkr),
-            month: LocalMonth.of(d(today)),
-            today: d(today),
-          );
+              spentSoFar: Money(spent, pkr),
+              month: LocalMonth.of(d(today)),
+              today: d(today));
       // 29 days in Feb 2028: 1000 spent by day 10 -> 2900.
       expect(proj('2028-02-10', 1000), Money(2900, pkr));
       expect(proj('2027-02-10', 1000), Money(2800, pkr));

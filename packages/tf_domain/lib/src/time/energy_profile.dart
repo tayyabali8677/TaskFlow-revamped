@@ -18,9 +18,10 @@ enum EnergyLevel {
   final String dbValue;
 
   static EnergyLevel fromDb(String value) => values.firstWhere(
-    (l) => l.dbValue == value,
-    orElse: () => throw ArgumentError.value(value, 'value', 'unknown level'),
-  );
+        (l) => l.dbValue == value,
+        orElse: () =>
+            throw ArgumentError.value(value, 'value', 'unknown level'),
+      );
 }
 
 /// One zone: a level over `[startMinute, endMinute)`.
@@ -52,7 +53,11 @@ final class EnergyZone {
   bool overlaps(EnergyZone other) =>
       startMinute < other.endMinute && other.startMinute < endMinute;
 
-  EnergyZone copyWith({int? startMinute, int? endMinute, EnergyLevel? level}) =>
+  EnergyZone copyWith({
+    int? startMinute,
+    int? endMinute,
+    EnergyLevel? level,
+  }) =>
       EnergyZone(
         startMinute: startMinute ?? this.startMinute,
         endMinute: endMinute ?? this.endMinute,

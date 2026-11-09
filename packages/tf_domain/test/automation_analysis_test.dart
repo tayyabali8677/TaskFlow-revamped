@@ -13,18 +13,18 @@ AutomationRule rule(
   List<AutomationCondition> conditions = const [],
   String? name,
   bool enabled = true,
-}) => AutomationRule(
-  id: id,
-  name: name ?? 'Rule $id',
-  trigger: trigger,
-  actions: actions,
-  conditions: conditions,
-  enabled: enabled,
-);
+}) =>
+    AutomationRule(
+      id: id,
+      name: name ?? 'Rule $id',
+      trigger: trigger,
+      actions: actions,
+      conditions: conditions,
+      enabled: enabled,
+    );
 
-Set<IssueCode> codes(List<RuleIssue> issues) => {
-  for (final i in issues) i.code,
-};
+Set<IssueCode> codes(List<RuleIssue> issues) =>
+    {for (final i in issues) i.code};
 
 RuleTask task(
   String id, {
@@ -33,20 +33,20 @@ RuleTask task(
   String? due,
   bool archived = false,
   Set<String> tags = const {},
-}) => RuleTask(
-  id: id,
-  status: status,
-  priority: priority,
-  dueDate: due == null ? null : d(due),
-  isArchived: archived,
-  tags: tags,
-);
+}) =>
+    RuleTask(
+      id: id,
+      status: status,
+      priority: priority,
+      dueDate: due == null ? null : d(due),
+      isArchived: archived,
+      tags: tags,
+    );
 
 void main() {
   group('validation', () {
-    final ok = rule('r', const TaskCompletedTrigger(), [
-      const AddTagAction('done'),
-    ]);
+    final ok =
+        rule('r', const TaskCompletedTrigger(), [const AddTagAction('done')]);
 
     test('a sound rule has no issues and can be saved', () {
       expect(RuleValidator.validate(ok), isEmpty);
@@ -55,95 +55,63 @@ void main() {
 
     test('name and action counts', () {
       expect(
-        codes(
-          RuleValidator.validate(
-            rule('r', const TaskCompletedTrigger(), [], name: '  '),
-          ),
-        ),
-        {IssueCode.nameEmpty, IssueCode.noActions},
-      );
+          codes(RuleValidator.validate(
+              rule('r', const TaskCompletedTrigger(), [], name: '  '))),
+          {IssueCode.nameEmpty, IssueCode.noActions});
       expect(
-        codes(
-          RuleValidator.validate(
-            rule('r', const TaskCompletedTrigger(), [
-              const ArchiveTaskAction(),
-            ], name: 'x' * 81),
-          ),
-        ),
+        codes(RuleValidator.validate(
+          rule('r', const TaskCompletedTrigger(), [const ArchiveTaskAction()],
+              name: 'x' * 81),
+        )),
         {IssueCode.nameTooLong},
       );
       expect(
-        codes(
-          RuleValidator.validate(
-            rule('r', const TaskCompletedTrigger(), [
-              for (var i = 0; i < 11; i++) AddTagAction('t$i'),
-            ]),
-          ),
-        ),
+        codes(RuleValidator.validate(
+          rule('r', const TaskCompletedTrigger(), [
+            for (var i = 0; i < 11; i++) AddTagAction('t$i'),
+          ]),
+        )),
         {IssueCode.tooManyActions},
       );
       expect(
-        codes(
-          RuleValidator.validate(
-            rule(
-              'r',
-              const TaskCompletedTrigger(),
-              [const ArchiveTaskAction()],
-              conditions: [
-                for (var i = 0; i < 11; i++)
-                  AutomationCondition(
-                    field: ConditionField.tags,
-                    op: ConditionOp.contains,
-                    value: 't$i',
-                  ),
-              ],
-            ),
-          ),
-        ),
+        codes(RuleValidator.validate(
+          rule('r', const TaskCompletedTrigger(), [
+            const ArchiveTaskAction()
+          ], conditions: [
+            for (var i = 0; i < 11; i++)
+              AutomationCondition(
+                  field: ConditionField.tags,
+                  op: ConditionOp.contains,
+                  value: 't$i'),
+          ]),
+        )),
         {IssueCode.tooManyConditions},
       );
     });
 
     test('trigger parameter ranges', () {
       IssueCode? only(AutomationTrigger t) {
-        final c = codes(
-          RuleValidator.validate(
-            rule('r', t, [const SendNotificationAction('x')]),
-          ),
-        );
+        final c = codes(RuleValidator.validate(
+            rule('r', t, [const SendNotificationAction('x')])));
         return c.isEmpty ? null : c.single;
       }
 
       expect(only(const DaysBeforeDueTrigger(days: 0)), IssueCode.invalidDays);
       expect(
-        only(const DaysBeforeDueTrigger(days: 366)),
-        IssueCode.invalidDays,
-      );
+          only(const DaysBeforeDueTrigger(days: 366)), IssueCode.invalidDays);
       expect(only(const DaysBeforeDueTrigger(days: 365)), isNull);
       expect(
-        only(const TimeOfDayTrigger(minuteOfDay: -1)),
-        IssueCode.invalidTime,
-      );
-      expect(
-        only(const TimeOfDayTrigger(minuteOfDay: 1440)),
-        IssueCode.invalidTime,
-      );
+          only(const TimeOfDayTrigger(minuteOfDay: -1)), IssueCode.invalidTime);
+      expect(only(const TimeOfDayTrigger(minuteOfDay: 1440)),
+          IssueCode.invalidTime);
       expect(only(const TimeOfDayTrigger(minuteOfDay: 1439)), isNull);
+      expect(only(const TimeOfDayTrigger(minuteOfDay: 60, weekdays: {0})),
+          IssueCode.invalidWeekday);
+      expect(only(const TimeOfDayTrigger(minuteOfDay: 60, weekdays: {8})),
+          IssueCode.invalidWeekday);
       expect(
-        only(const TimeOfDayTrigger(minuteOfDay: 60, weekdays: {0})),
-        IssueCode.invalidWeekday,
-      );
-      expect(
-        only(const TimeOfDayTrigger(minuteOfDay: 60, weekdays: {8})),
-        IssueCode.invalidWeekday,
-      );
-      expect(
-        only(
-          const StatusChangedTrigger(
-            from: TaskStatus.pending,
-            to: TaskStatus.pending,
-          ),
-        ),
+        only(const StatusChangedTrigger(
+            from: TaskStatus.pending, to: TaskStatus.pending)),
         IssueCode.sameStatus,
       );
     });
@@ -159,9 +127,8 @@ void main() {
         final issues = RuleValidator.validate(
           rule('r', const TimeOfDayTrigger(minuteOfDay: 540), [a]),
         );
-        expect(codes(issues), {
-          IssueCode.timeTriggerNeedsTask,
-        }, reason: '${a.kind}');
+        expect(codes(issues), {IssueCode.timeTriggerNeedsTask},
+            reason: '${a.kind}');
         expect(issues.single.isError, isTrue);
         expect(issues.single.message, contains('Create task'));
       }
@@ -171,67 +138,49 @@ void main() {
       ]) {
         expect(
           RuleValidator.validate(
-            rule('r', const TimeOfDayTrigger(minuteOfDay: 540), [a]),
-          ),
+              rule('r', const TimeOfDayTrigger(minuteOfDay: 540), [a])),
           isEmpty,
         );
       }
       expect(
-        codes(
-          RuleValidator.validate(
-            rule(
-              'r',
-              const TimeOfDayTrigger(minuteOfDay: 540),
-              [const SendNotificationAction('x')],
-              conditions: const [
-                AutomationCondition(
+        codes(RuleValidator.validate(
+          rule(
+            'r',
+            const TimeOfDayTrigger(minuteOfDay: 540),
+            [const SendNotificationAction('x')],
+            conditions: const [
+              AutomationCondition(
                   field: ConditionField.priority,
                   op: ConditionOp.isOp,
-                  value: 'high',
-                ),
-              ],
-            ),
+                  value: 'high'),
+            ],
           ),
-        ),
+        )),
         {IssueCode.timeTriggerHasConditions},
       );
     });
 
     test('condition operators are checked against the field', () {
       IssueCode? one(ConditionField f, ConditionOp o, [String v = 'x']) {
-        final c = codes(
-          RuleValidator.validate(
-            rule(
-              'r',
-              const TaskCompletedTrigger(),
-              [const ArchiveTaskAction()],
-              conditions: [AutomationCondition(field: f, op: o, value: v)],
-            ),
-          ),
-        );
+        final c = codes(RuleValidator.validate(rule(
+          'r',
+          const TaskCompletedTrigger(),
+          [const ArchiveTaskAction()],
+          conditions: [AutomationCondition(field: f, op: o, value: v)],
+        )));
         return c.isEmpty ? null : c.single;
       }
 
-      expect(
-        one(ConditionField.priority, ConditionOp.contains, 'high'),
-        IssueCode.conditionOpNotAllowed,
-      );
-      expect(
-        one(ConditionField.priority, ConditionOp.before, 'high'),
-        IssueCode.conditionOpNotAllowed,
-      );
-      expect(
-        one(ConditionField.status, ConditionOp.isEmpty),
-        IssueCode.conditionOpNotAllowed,
-      );
-      expect(
-        one(ConditionField.tags, ConditionOp.isOp, 'a'),
-        IssueCode.conditionOpNotAllowed,
-      );
-      expect(
-        one(ConditionField.dueDate, ConditionOp.contains, 'a'),
-        IssueCode.conditionOpNotAllowed,
-      );
+      expect(one(ConditionField.priority, ConditionOp.contains, 'high'),
+          IssueCode.conditionOpNotAllowed);
+      expect(one(ConditionField.priority, ConditionOp.before, 'high'),
+          IssueCode.conditionOpNotAllowed);
+      expect(one(ConditionField.status, ConditionOp.isEmpty),
+          IssueCode.conditionOpNotAllowed);
+      expect(one(ConditionField.tags, ConditionOp.isOp, 'a'),
+          IssueCode.conditionOpNotAllowed);
+      expect(one(ConditionField.dueDate, ConditionOp.contains, 'a'),
+          IssueCode.conditionOpNotAllowed);
       expect(one(ConditionField.priority, ConditionOp.isOp, 'high'), isNull);
       expect(one(ConditionField.tags, ConditionOp.contains, 'a'), isNull);
       expect(one(ConditionField.dueDate, ConditionOp.before, '+3'), isNull);
@@ -240,105 +189,83 @@ void main() {
 
     test('condition values: required and well-formed', () {
       IssueCode? one(ConditionField f, ConditionOp o, String v) {
-        final c = codes(
-          RuleValidator.validate(
-            rule(
-              'r',
-              const TaskCompletedTrigger(),
-              [const ArchiveTaskAction()],
-              conditions: [AutomationCondition(field: f, op: o, value: v)],
-            ),
-          ),
-        );
+        final c = codes(RuleValidator.validate(rule(
+          'r',
+          const TaskCompletedTrigger(),
+          [const ArchiveTaskAction()],
+          conditions: [AutomationCondition(field: f, op: o, value: v)],
+        )));
         return c.isEmpty ? null : c.single;
       }
 
-      expect(
-        one(ConditionField.tags, ConditionOp.contains, '  '),
-        IssueCode.conditionValueMissing,
-      );
-      expect(
-        one(ConditionField.priority, ConditionOp.isOp, 'urgent'),
-        IssueCode.conditionValueInvalid,
-      );
-      expect(
-        one(ConditionField.status, ConditionOp.isOp, 'done'),
-        IssueCode.conditionValueInvalid,
-      );
-      expect(
-        one(ConditionField.dueDate, ConditionOp.before, 'tomorrowish'),
-        IssueCode.conditionValueInvalid,
-      );
-      expect(
-        one(ConditionField.dueDate, ConditionOp.before, '2026-13-01'),
-        IssueCode.conditionValueInvalid,
-      );
+      expect(one(ConditionField.tags, ConditionOp.contains, '  '),
+          IssueCode.conditionValueMissing);
+      expect(one(ConditionField.priority, ConditionOp.isOp, 'urgent'),
+          IssueCode.conditionValueInvalid);
+      expect(one(ConditionField.status, ConditionOp.isOp, 'done'),
+          IssueCode.conditionValueInvalid);
+      expect(one(ConditionField.dueDate, ConditionOp.before, 'tomorrowish'),
+          IssueCode.conditionValueInvalid);
+      expect(one(ConditionField.dueDate, ConditionOp.before, '2026-13-01'),
+          IssueCode.conditionValueInvalid);
       expect(one(ConditionField.dueDate, ConditionOp.before, 'today'), isNull);
       expect(one(ConditionField.dueDate, ConditionOp.after, '-2'), isNull);
       expect(
-        one(ConditionField.dueDate, ConditionOp.isOp, '2026-03-20'),
-        isNull,
-      );
+          one(ConditionField.dueDate, ConditionOp.isOp, '2026-03-20'), isNull);
     });
 
     test('action parameters', () {
       IssueCode? one(AutomationAction a) {
-        final c = codes(
-          RuleValidator.validate(rule('r', const TaskCompletedTrigger(), [a])),
-        );
+        final c = codes(RuleValidator.validate(
+            rule('r', const TaskCompletedTrigger(), [a])));
         return c.isEmpty ? null : c.single;
       }
 
       expect(one(const AddTagAction(' ')), IssueCode.actionParamMissing);
       expect(
-        one(const CreateTaskAction(title: '')),
-        IssueCode.actionParamMissing,
-      );
-      expect(
-        one(const CreateTaskAction(title: 'x', dueInDays: -1)),
-        IssueCode.invalidDays,
-      );
-      expect(
-        one(const CreateTaskAction(title: 'x', dueInDays: 3651)),
-        IssueCode.invalidDays,
-      );
+          one(const CreateTaskAction(title: '')), IssueCode.actionParamMissing);
+      expect(one(const CreateTaskAction(title: 'x', dueInDays: -1)),
+          IssueCode.invalidDays);
+      expect(one(const CreateTaskAction(title: 'x', dueInDays: 3651)),
+          IssueCode.invalidDays);
       expect(one(const MoveToSectionAction('')), IssueCode.actionParamMissing);
       expect(one(const SendNotificationAction('')), isNull);
     });
 
     test('duplicate and conflicting actions are warnings, not errors', () {
-      final dup = RuleValidator.validate(
-        rule('r', const TaskCompletedTrigger(), [
-          const AddTagAction('x'),
-          const AddTagAction('x'),
-        ]),
-      );
+      final dup = RuleValidator.validate(rule(
+        'r',
+        const TaskCompletedTrigger(),
+        [const AddTagAction('x'), const AddTagAction('x')],
+      ));
       expect(codes(dup), {IssueCode.duplicateAction});
       expect(dup.single.isError, isFalse);
-      final conflict = RuleValidator.validate(
-        rule('r', const TaskCompletedTrigger(), [
+      final conflict = RuleValidator.validate(rule(
+        'r',
+        const TaskCompletedTrigger(),
+        [
           const ChangePriorityAction(Priority.low),
-          const ChangePriorityAction(Priority.high),
-        ]),
-      );
+          const ChangePriorityAction(Priority.high)
+        ],
+      ));
       expect(codes(conflict), {IssueCode.conflictingActions});
       expect(
-        RuleValidator.isSavable(
-          rule('r', const TaskCompletedTrigger(), [
-            const ChangeStatusAction(TaskStatus.pending),
-            const ChangeStatusAction(TaskStatus.onHold),
-          ]),
-        ),
-        isTrue,
-      );
+          RuleValidator.isSavable(rule(
+            'r',
+            const TaskCompletedTrigger(),
+            [
+              const ChangeStatusAction(TaskStatus.pending),
+              const ChangeStatusAction(TaskStatus.onHold)
+            ],
+          )),
+          isTrue);
     });
   });
 
   group('loop detection', () {
     test('a rule that creates a task on task created sets itself off', () {
-      final r = rule('r', const TaskCreatedTrigger(), [
-        const CreateTaskAction(title: 'x'),
-      ]);
+      final r = rule('r', const TaskCreatedTrigger(),
+          [const CreateTaskAction(title: 'x')]);
       final w = LoopAnalysis.analyse([r]);
       expect(w.single.isSelf, isTrue);
       expect(w.single.ruleIds, ['r']);
@@ -348,38 +275,36 @@ void main() {
       expect(issues.single.isError, isFalse);
     });
 
-    test('completed then set status to pending is not a loop; to completed is a no-op', () {
+    test(
+        'completed then set status to pending is not a loop; to completed is a no-op',
+        () {
       expect(
         LoopAnalysis.analyse([
-          rule('r', const TaskCompletedTrigger(), [
-            const ChangeStatusAction(TaskStatus.pending),
-          ]),
+          rule('r', const TaskCompletedTrigger(),
+              [const ChangeStatusAction(TaskStatus.pending)]),
         ]),
         isEmpty,
       );
       expect(
         LoopAnalysis.analyse([
-          rule('r', const TaskCompletedTrigger(), [
-            const ChangeStatusAction(TaskStatus.completed),
-          ]),
+          rule('r', const TaskCompletedTrigger(),
+              [const ChangeStatusAction(TaskStatus.completed)]),
         ]),
         isEmpty,
       );
     });
 
     test('any status change then set a status can retrigger itself', () {
-      final r = rule('r', const StatusChangedTrigger(), [
-        const ChangeStatusAction(TaskStatus.onHold),
-      ]);
+      final r = rule('r', const StatusChangedTrigger(),
+          [const ChangeStatusAction(TaskStatus.onHold)]);
       expect(LoopAnalysis.analyse([r]).single.isSelf, isTrue);
     });
 
     test('a status change to X that sets X again is not a loop', () {
       expect(
         LoopAnalysis.analyse([
-          rule('r', const StatusChangedTrigger(to: TaskStatus.onHold), [
-            const ChangeStatusAction(TaskStatus.onHold),
-          ]),
+          rule('r', const StatusChangedTrigger(to: TaskStatus.onHold),
+              [const ChangeStatusAction(TaskStatus.onHold)]),
         ]),
         isEmpty,
       );
@@ -394,10 +319,9 @@ void main() {
         [const ChangeStatusAction(TaskStatus.onHold)],
         conditions: const [
           AutomationCondition(
-            field: ConditionField.status,
-            op: ConditionOp.isOp,
-            value: 'pending',
-          ),
+              field: ConditionField.status,
+              op: ConditionOp.isOp,
+              value: 'pending'),
         ],
       );
       expect(LoopAnalysis.analyse([r]), isEmpty);
@@ -409,55 +333,53 @@ void main() {
         const StatusChangedTrigger(to: TaskStatus.inProgress),
         [const ChangeStatusAction(TaskStatus.pending)],
       );
-      final b = rule('b', const StatusChangedTrigger(to: TaskStatus.pending), [
-        const ChangeStatusAction(TaskStatus.inProgress),
-      ]);
+      final b = rule(
+        'b',
+        const StatusChangedTrigger(to: TaskStatus.pending),
+        [const ChangeStatusAction(TaskStatus.inProgress)],
+      );
       final w = LoopAnalysis.analyse([a, b]);
       expect(w.single.ruleIds, ['a', 'b']);
       expect(w.single.isSelf, isFalse);
       expect(w.single.message, contains('each other'));
       // The builder, editing "a" next to the saved "b", is warned.
-      expect(codes(RuleValidator.validate(a, otherRules: [b])), {
-        IssueCode.loopCycle,
-      });
+      expect(codes(RuleValidator.validate(a, otherRules: [b])),
+          {IssueCode.loopCycle});
       // Alone, "a" is fine.
       expect(RuleValidator.validate(a), isEmpty);
     });
 
-    test(
-      'completing into creating a task that is then completed is a cycle',
-      () {
-        final a = rule('a', const TaskCompletedTrigger(), [
-          const CreateTaskAction(title: 'next'),
-        ]);
-        final b = rule('b', const TaskCreatedTrigger(), [
-          const ChangeStatusAction(TaskStatus.completed),
-        ]);
-        expect(LoopAnalysis.analyse([a, b]).single.ruleIds, ['a', 'b']);
-      },
-    );
+    test('completing into creating a task that is then completed is a cycle',
+        () {
+      final a = rule('a', const TaskCompletedTrigger(),
+          [const CreateTaskAction(title: 'next')]);
+      final b = rule('b', const TaskCreatedTrigger(),
+          [const ChangeStatusAction(TaskStatus.completed)]);
+      expect(LoopAnalysis.analyse([a, b]).single.ruleIds, ['a', 'b']);
+    });
 
-    test('a created task that fails the other rule\'s condition does not cycle', () {
-      final a = rule('a', const TaskCompletedTrigger(), [
-        const CreateTaskAction(title: 'next'),
-      ]);
+    test('a created task that fails the other rule\'s condition does not cycle',
+        () {
+      final a = rule('a', const TaskCompletedTrigger(),
+          [const CreateTaskAction(title: 'next')]);
       final b = rule(
         'b',
         const TaskCreatedTrigger(),
         [const ChangeStatusAction(TaskStatus.completed)],
         conditions: const [
           AutomationCondition(
-            field: ConditionField.status,
-            op: ConditionOp.isOp,
-            value: 'completed',
-          ),
+              field: ConditionField.status,
+              op: ConditionOp.isOp,
+              value: 'completed'),
         ],
       );
       // A new task starts not started, so b's condition can never hold for it.
       expect(LoopAnalysis.analyse([a, b]), isEmpty);
     });
 
-    test('priority, tag, section and archive actions raise no events, so cannot loop', () {
+    test(
+        'priority, tag, section and archive actions raise no events, so cannot loop',
+        () {
       for (final act in <AutomationAction>[
         const ChangePriorityAction(Priority.high),
         const AddTagAction('x'),
@@ -467,7 +389,7 @@ void main() {
       ]) {
         expect(
           LoopAnalysis.analyse([
-            rule('r', const StatusChangedTrigger(), [act]),
+            rule('r', const StatusChangedTrigger(), [act])
           ]),
           isEmpty,
           reason: '${act.kind}',
@@ -476,20 +398,18 @@ void main() {
     });
 
     test('disabled rules are ignored, but the rule being edited is not', () {
-      final a = rule('a', const TaskCreatedTrigger(), [
-        const CreateTaskAction(title: 'x'),
-      ], enabled: false);
+      final a = rule(
+          'a', const TaskCreatedTrigger(), [const CreateTaskAction(title: 'x')],
+          enabled: false);
       expect(LoopAnalysis.analyse([a]), isEmpty);
       expect(LoopAnalysis.forRule(a, const []).single.isSelf, isTrue);
     });
 
     test('forRule reports only loops that include the rule', () {
-      final x = rule('x', const TaskCreatedTrigger(), [
-        const CreateTaskAction(title: 'x'),
-      ]);
-      final fine = rule('fine', const TaskCompletedTrigger(), [
-        const AddTagAction('t'),
-      ]);
+      final x = rule('x', const TaskCreatedTrigger(),
+          [const CreateTaskAction(title: 'x')]);
+      final fine =
+          rule('fine', const TaskCompletedTrigger(), [const AddTagAction('t')]);
       expect(LoopAnalysis.forRule(fine, [x]), isEmpty);
       expect(LoopAnalysis.forRule(x, [fine]).single.ruleIds, ['x']);
     });
@@ -501,98 +421,62 @@ void main() {
     test('triggers', () {
       String t(AutomationTrigger tr) =>
           s(rule('r', tr, [const ArchiveTaskAction()]));
+      expect(t(const TaskCompletedTrigger()),
+          'When a task is completed, then archive it.');
+      expect(t(const TaskCreatedTrigger()),
+          'When a task is created, then archive it.');
+      expect(t(const DueDateReachedTrigger()),
+          "When a task's due date arrives, then archive it.");
+      expect(t(const DaysBeforeDueTrigger(days: 1)),
+          'When a task is due in 1 day, then archive it.');
+      expect(t(const DaysBeforeDueTrigger(days: 3)),
+          'When a task is due in 3 days, then archive it.');
+      expect(t(const StatusChangedTrigger()),
+          "When a task's status changes, then archive it.");
       expect(
-        t(const TaskCompletedTrigger()),
-        'When a task is completed, then archive it.',
-      );
-      expect(
-        t(const TaskCreatedTrigger()),
-        'When a task is created, then archive it.',
-      );
-      expect(
-        t(const DueDateReachedTrigger()),
-        "When a task's due date arrives, then archive it.",
-      );
-      expect(
-        t(const DaysBeforeDueTrigger(days: 1)),
-        'When a task is due in 1 day, then archive it.',
-      );
-      expect(
-        t(const DaysBeforeDueTrigger(days: 3)),
-        'When a task is due in 3 days, then archive it.',
-      );
-      expect(
-        t(const StatusChangedTrigger()),
-        "When a task's status changes, then archive it.",
-      );
-      expect(
-        t(
-          const StatusChangedTrigger(
-            from: TaskStatus.pending,
-            to: TaskStatus.completed,
-          ),
-        ),
+        t(const StatusChangedTrigger(
+            from: TaskStatus.pending, to: TaskStatus.completed)),
         "When a task's status changes from Pending to Completed, then archive it.",
       );
       expect(
         t(const StatusChangedTrigger(to: TaskStatus.onHold)),
         "When a task's status changes to On hold, then archive it.",
       );
+      expect(t(const TimeOfDayTrigger(minuteOfDay: 540)),
+          'Every day at 09:00, then archive it.');
       expect(
-        t(const TimeOfDayTrigger(minuteOfDay: 540)),
-        'Every day at 09:00, then archive it.',
-      );
+          t(const TimeOfDayTrigger(
+              minuteOfDay: 18 * 60 + 5, weekdays: {1, 2, 3, 4, 5})),
+          'Every weekday at 18:05, then archive it.');
+      expect(t(const TimeOfDayTrigger(minuteOfDay: 0, weekdays: {6, 7})),
+          'Every weekend at 00:00, then archive it.');
+      expect(t(const TimeOfDayTrigger(minuteOfDay: 600, weekdays: {1, 3})),
+          'Every Mon, Wed at 10:00, then archive it.');
       expect(
-        t(
-          const TimeOfDayTrigger(
-            minuteOfDay: 18 * 60 + 5,
-            weekdays: {1, 2, 3, 4, 5},
-          ),
-        ),
-        'Every weekday at 18:05, then archive it.',
-      );
-      expect(
-        t(const TimeOfDayTrigger(minuteOfDay: 0, weekdays: {6, 7})),
-        'Every weekend at 00:00, then archive it.',
-      );
-      expect(
-        t(const TimeOfDayTrigger(minuteOfDay: 600, weekdays: {1, 3})),
-        'Every Mon, Wed at 10:00, then archive it.',
-      );
-      expect(
-        t(
-          const TimeOfDayTrigger(
-            minuteOfDay: 600,
-            weekdays: {1, 2, 3, 4, 5, 6, 7},
-          ),
-        ),
-        'Every day at 10:00, then archive it.',
-      );
+          t(const TimeOfDayTrigger(
+              minuteOfDay: 600, weekdays: {1, 2, 3, 4, 5, 6, 7})),
+          'Every day at 10:00, then archive it.');
     });
 
     test('actions, joined with commas and "and"', () {
       expect(
-        s(
-          rule('r', const TaskCompletedTrigger(), [
-            const ChangePriorityAction(Priority.veryHigh),
-            const ChangeStatusAction(TaskStatus.inProgress),
-            const AddTagAction('x'),
-          ]),
-        ),
+        s(rule('r', const TaskCompletedTrigger(), [
+          const ChangePriorityAction(Priority.veryHigh),
+          const ChangeStatusAction(TaskStatus.inProgress),
+          const AddTagAction('x'),
+        ])),
         'When a task is completed, then set the priority to Very High, set the '
         'status to In progress and add the tag "x".',
       );
       expect(
-        s(
-          rule('r', const TaskCompletedTrigger(), [
-            const SendNotificationAction(''),
-            const SendNotificationAction('Well done'),
-            const CreateTaskAction(title: 'Retro', dueInDays: 1),
-            const CreateTaskAction(title: 'Plan', dueInDays: 5),
-            const CreateTaskAction(title: 'Idle'),
-            const MoveToSectionAction('s1'),
-          ]),
-        ),
+        s(rule('r', const TaskCompletedTrigger(), [
+          const SendNotificationAction(''),
+          const SendNotificationAction('Well done'),
+          const CreateTaskAction(title: 'Retro', dueInDays: 1),
+          const CreateTaskAction(title: 'Plan', dueInDays: 5),
+          const CreateTaskAction(title: 'Idle'),
+          const MoveToSectionAction('s1'),
+        ])),
         'When a task is completed, then send a notification, send a '
         'notification saying "Well done", create the task "Retro" due in 1 day, '
         'create the task "Plan" due in 5 days, create the task "Idle" and move it to s1.',
@@ -601,40 +485,33 @@ void main() {
 
     test('conditions', () {
       expect(
-        s(
-          rule(
-            'r',
-            const TaskCreatedTrigger(),
-            [const AddTagAction('x')],
-            conditions: const [
-              AutomationCondition(
+        s(rule(
+          'r',
+          const TaskCreatedTrigger(),
+          [const AddTagAction('x')],
+          conditions: const [
+            AutomationCondition(
                 field: ConditionField.priority,
                 op: ConditionOp.isOp,
-                value: 'high',
-              ),
-              AutomationCondition(
+                value: 'high'),
+            AutomationCondition(
                 field: ConditionField.status,
                 op: ConditionOp.isNot,
-                value: 'completed',
-              ),
-              AutomationCondition(
+                value: 'completed'),
+            AutomationCondition(
                 field: ConditionField.tags,
                 op: ConditionOp.contains,
-                value: 'urgent',
-              ),
-              AutomationCondition(
+                value: 'urgent'),
+            AutomationCondition(
                 field: ConditionField.dueDate,
                 op: ConditionOp.before,
-                value: '+3',
-              ),
-              AutomationCondition(
+                value: '+3'),
+            AutomationCondition(
                 field: ConditionField.category,
                 op: ConditionOp.contains,
-                value: 'wor',
-              ),
-            ],
-          ),
-        ),
+                value: 'wor'),
+          ],
+        )),
         'When a task is created, if priority is High and status is not '
         'Completed and tags include "urgent" and due date is before in 3 days '
         'and category contains "wor", then add the tag "x".',
@@ -642,68 +519,38 @@ void main() {
     });
 
     test('empty and set operators, dates', () {
-      String c(AutomationCondition cond) => s(
-        rule(
-          'r',
-          const TaskCreatedTrigger(),
-          [const ArchiveTaskAction()],
-          conditions: [cond],
-        ),
-      );
+      String c(AutomationCondition cond) => s(rule(
+            'r',
+            const TaskCreatedTrigger(),
+            [const ArchiveTaskAction()],
+            conditions: [cond],
+          ));
       expect(
-        c(
-          const AutomationCondition(
-            field: ConditionField.tags,
-            op: ConditionOp.isEmpty,
-          ),
-        ),
-        contains('if there are no tags'),
-      );
+          c(const AutomationCondition(
+              field: ConditionField.tags, op: ConditionOp.isEmpty)),
+          contains('if there are no tags'));
       expect(
-        c(
-          const AutomationCondition(
-            field: ConditionField.tags,
-            op: ConditionOp.notEmpty,
-          ),
-        ),
-        contains('if there are tags'),
-      );
+          c(const AutomationCondition(
+              field: ConditionField.tags, op: ConditionOp.notEmpty)),
+          contains('if there are tags'));
       expect(
-        c(
-          const AutomationCondition(
-            field: ConditionField.category,
-            op: ConditionOp.isEmpty,
-          ),
-        ),
-        contains('if category is empty'),
-      );
+          c(const AutomationCondition(
+              field: ConditionField.category, op: ConditionOp.isEmpty)),
+          contains('if category is empty'));
       expect(
-        c(
-          const AutomationCondition(
-            field: ConditionField.dueDate,
-            op: ConditionOp.notEmpty,
-          ),
-        ),
-        contains('if due date is set'),
-      );
+          c(const AutomationCondition(
+              field: ConditionField.dueDate, op: ConditionOp.notEmpty)),
+          contains('if due date is set'));
       expect(
-        c(
-          const AutomationCondition(
-            field: ConditionField.dueDate,
-            op: ConditionOp.after,
-            value: '-2',
-          ),
-        ),
+        c(const AutomationCondition(
+            field: ConditionField.dueDate, op: ConditionOp.after, value: '-2')),
         contains('due date is after 2 days ago'),
       );
       expect(
-        c(
-          const AutomationCondition(
+        c(const AutomationCondition(
             field: ConditionField.dueDate,
             op: ConditionOp.isOp,
-            value: 'today',
-          ),
-        ),
+            value: 'today')),
         contains('due date is today'),
       );
     });
@@ -715,10 +562,7 @@ void main() {
         [const MoveToSectionAction('s1')],
         conditions: const [
           AutomationCondition(
-            field: ConditionField.project,
-            op: ConditionOp.isOp,
-            value: 'p1',
-          ),
+              field: ConditionField.project, op: ConditionOp.isOp, value: 'p1'),
         ],
       );
       expect(
@@ -731,10 +575,8 @@ void main() {
     });
 
     test('a rule with no action yet still reads', () {
-      expect(
-        s(rule('r', const TaskCompletedTrigger(), [])),
-        'When a task is completed, then (no action yet).',
-      );
+      expect(s(rule('r', const TaskCompletedTrigger(), [])),
+          'When a task is completed, then (no action yet).');
     });
   });
 
@@ -767,10 +609,9 @@ void main() {
           [const ArchiveTaskAction()],
           conditions: const [
             AutomationCondition(
-              field: ConditionField.priority,
-              op: ConditionOp.isOp,
-              value: 'high',
-            ),
+                field: ConditionField.priority,
+                op: ConditionOp.isOp,
+                value: 'high'),
           ],
         ),
         tasks,
@@ -790,9 +631,8 @@ void main() {
       );
       expect(
         RulePreview.count(
-          rule('r', const DaysBeforeDueTrigger(days: 3), [
-            const ArchiveTaskAction(),
-          ]),
+          rule('r', const DaysBeforeDueTrigger(days: 3),
+              [const ArchiveTaskAction()]),
           tasks,
           today: today,
         ).sampleTaskIds,
@@ -803,9 +643,8 @@ void main() {
     test('status trigger with and without a target status', () {
       expect(
         RulePreview.count(
-          rule('r', const StatusChangedTrigger(to: TaskStatus.inProgress), [
-            const ArchiveTaskAction(),
-          ]),
+          rule('r', const StatusChangedTrigger(to: TaskStatus.inProgress),
+              [const ArchiveTaskAction()]),
           tasks,
           today: today,
         ).matching,
@@ -831,9 +670,8 @@ void main() {
         6,
       );
       final t = RulePreview.count(
-        rule('r', const TimeOfDayTrigger(minuteOfDay: 60), [
-          const SendNotificationAction('x'),
-        ]),
+        rule('r', const TimeOfDayTrigger(minuteOfDay: 60),
+            [const SendNotificationAction('x')]),
         tasks,
         today: today,
       );
@@ -859,17 +697,15 @@ void main() {
         [const ArchiveTaskAction()],
         conditions: const [
           AutomationCondition(
-            field: ConditionField.priority,
-            op: ConditionOp.isOp,
-            value: 'high',
-          ),
+              field: ConditionField.priority,
+              op: ConditionOp.isOp,
+              value: 'high'),
         ],
       );
       final now = DateTime.utc(2026, 3, 20, 10);
       var viaEngine = 0;
-      for (final t in tasks.where(
-        (t) => !t.isArchived && t.status == TaskStatus.completed,
-      )) {
+      for (final t in tasks
+          .where((t) => !t.isArchived && t.status == TaskStatus.completed)) {
         // Treat each completed task as if it had just been completed.
         final e = AutomationEvent.statusChanged(
           t,
@@ -877,11 +713,9 @@ void main() {
           eventKey: 'p-${t.id}',
           today: today,
         );
-        viaEngine += AutomationEngine.evaluate(
-          rules: [r],
-          event: e,
-          now: now,
-        ).actions.length;
+        viaEngine += AutomationEngine.evaluate(rules: [r], event: e, now: now)
+            .actions
+            .length;
       }
       expect(viaEngine, RulePreview.count(r, tasks, today: today).matching);
     });
@@ -894,19 +728,14 @@ void main() {
       enabled: false,
       priority: 4,
       trigger: const StatusChangedTrigger(
-        from: TaskStatus.pending,
-        to: TaskStatus.completed,
-      ),
+          from: TaskStatus.pending, to: TaskStatus.completed),
       conditions: const [
         AutomationCondition(
-          field: ConditionField.dueDate,
-          op: ConditionOp.before,
-          value: 'today',
-        ),
+            field: ConditionField.dueDate,
+            op: ConditionOp.before,
+            value: 'today'),
         AutomationCondition(
-          field: ConditionField.tags,
-          op: ConditionOp.isEmpty,
-        ),
+            field: ConditionField.tags, op: ConditionOp.isEmpty),
       ],
       actions: const [
         ChangePriorityAction(Priority.low),
@@ -923,9 +752,7 @@ void main() {
       final triggers = <AutomationTrigger>[
         const StatusChangedTrigger(),
         const StatusChangedTrigger(
-          from: TaskStatus.pending,
-          to: TaskStatus.completed,
-        ),
+            from: TaskStatus.pending, to: TaskStatus.completed),
         const DueDateReachedTrigger(),
         const DaysBeforeDueTrigger(days: 4),
         const TimeOfDayTrigger(minuteOfDay: 601, weekdays: {1, 3, 7}),
@@ -938,11 +765,8 @@ void main() {
         final back = AutomationRule.fromJson(
           (jsonDecode(jsonEncode(r.toJson())) as Map).cast<String, Object?>(),
         );
-        expect(
-          jsonEncode(back.toJson()),
-          jsonEncode(r.toJson()),
-          reason: '${t.kind}',
-        );
+        expect(jsonEncode(back.toJson()), jsonEncode(r.toJson()),
+            reason: '${t.kind}');
         expect(back.trigger.kind, t.kind);
       }
       final back = AutomationRule.fromJson(
@@ -955,33 +779,21 @@ void main() {
     });
 
     test('bad JSON is a FormatException, not a silent default', () {
+      expect(() => AutomationTrigger.fromJson({'kind': 'nope'}),
+          throwsFormatException);
+      expect(() => AutomationAction.fromJson({'kind': 'nope'}),
+          throwsFormatException);
+      expect(() => AutomationAction.fromJson({'kind': 'add_tag'}),
+          throwsFormatException);
       expect(
-        () => AutomationTrigger.fromJson({'kind': 'nope'}),
+        () => AutomationCondition.fromJson(
+            {'field': 'x', 'op': 'is', 'value': ''}),
         throwsFormatException,
       );
       expect(
-        () => AutomationAction.fromJson({'kind': 'nope'}),
-        throwsFormatException,
-      );
-      expect(
-        () => AutomationAction.fromJson({'kind': 'add_tag'}),
-        throwsFormatException,
-      );
-      expect(
-        () => AutomationCondition.fromJson({
-          'field': 'x',
-          'op': 'is',
-          'value': '',
-        }),
-        throwsFormatException,
-      );
-      expect(
-        () => AutomationTrigger.fromJson({
-          'kind': 'days_before_due',
-          'days': 'x',
-        }),
-        throwsFormatException,
-      );
+          () => AutomationTrigger.fromJson(
+              {'kind': 'days_before_due', 'days': 'x'}),
+          throwsFormatException);
     });
 
     test('old rules import as one trigger, no conditions, one action', () {
@@ -1008,14 +820,14 @@ void main() {
         'days_before_due',
         'time_of_day',
         'task_completed',
-        'task_created',
+        'task_created'
       ]) {
         for (final a in [
           'change_priority',
           'change_status',
           'add_tag',
           'send_notification',
-          'archive_task',
+          'archive_task'
         ]) {
           final r = AutomationRule.fromLegacy(
             id: 'x',
@@ -1028,7 +840,7 @@ void main() {
               'priority': 'high',
               'status': 'pending',
               'tag': 't',
-              'message': 'm',
+              'message': 'm'
             },
           );
           expect(r.actions, hasLength(1), reason: '$t/$a');

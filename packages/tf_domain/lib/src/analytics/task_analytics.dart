@@ -258,7 +258,7 @@ abstract final class TaskAnalytics {
   /// [today] (the old "weekly velocity", 12 weeks). Always returns [weeks]
   /// points; the last is the current, partial week.
   static List<({LocalDate weekStart, int count, bool isCurrent})>
-  weeklyVelocity(
+      weeklyVelocity(
     Iterable<AnalyticsTask> tasks, {
     required LocalDate today,
     int weeks = 12,
@@ -290,9 +290,10 @@ abstract final class TaskAnalytics {
   /// tasks completed per week").
   static double averageVelocity(
     List<({LocalDate weekStart, int count, bool isCurrent})> velocity,
-  ) => velocity.isEmpty
-      ? 0
-      : velocity.fold<int>(0, (s, p) => s + p.count) / velocity.length;
+  ) =>
+      velocity.isEmpty
+          ? 0
+          : velocity.fold<int>(0, (s, p) => s + p.count) / velocity.length;
 
   /// Tasks in [period] by status, in the status declaration order, empty
   /// statuses left out.
@@ -313,9 +314,7 @@ abstract final class TaskAnalytics {
             s,
             scope.where((t) => t.status == s).length,
             analyticsPercentOf(
-              scope.where((t) => t.status == s).length,
-              scope.length,
-            ),
+                scope.where((t) => t.status == s).length, scope.length),
           ),
     ]);
   }
@@ -326,9 +325,8 @@ abstract final class TaskAnalytics {
     Iterable<AnalyticsTask> tasks,
     AnalyticsPeriod period,
   ) {
-    final scope = tasks
-        .where((t) => t.inPeriod(period) && t.priority != null)
-        .toList();
+    final scope =
+        tasks.where((t) => t.inPeriod(period) && t.priority != null).toList();
     if (scope.isEmpty) {
       return const ChartResult.insufficient(
         needs: 'at least one task with a priority in this period',
@@ -341,9 +339,7 @@ abstract final class TaskAnalytics {
             p,
             scope.where((t) => t.priority == p).length,
             analyticsPercentOf(
-              scope.where((t) => t.priority == p).length,
-              scope.length,
-            ),
+                scope.where((t) => t.priority == p).length, scope.length),
           ),
     ]);
   }
@@ -505,9 +501,8 @@ abstract final class TaskAnalytics {
       return true;
     }
 
-    final opening = live
-        .where((t) => openOn(t, period.start.addDays(-1)))
-        .length;
+    final opening =
+        live.where((t) => openOn(t, period.start.addDays(-1))).length;
     final everOpen = live.where(
       (t) => t.createdOn == null || !t.createdOn!.isAfter(period.end),
     );
@@ -541,13 +536,15 @@ abstract final class TaskAnalytics {
   static ChartResult<List<TimeShare>> timePerProject(
     Iterable<AnalyticsTimeEntry> entries,
     AnalyticsPeriod period,
-  ) => _timeBy(entries, period, (e) => e.projectId, 'a project');
+  ) =>
+      _timeBy(entries, period, (e) => e.projectId, 'a project');
 
   /// Tracked minutes by area, most first.
   static ChartResult<List<TimeShare>> timePerArea(
     Iterable<AnalyticsTimeEntry> entries,
     AnalyticsPeriod period,
-  ) => _timeBy(entries, period, (e) => e.areaId, 'an area');
+  ) =>
+      _timeBy(entries, period, (e) => e.areaId, 'an area');
 
   static ChartResult<List<TimeShare>> _timeBy(
     Iterable<AnalyticsTimeEntry> entries,

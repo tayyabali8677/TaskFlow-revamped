@@ -13,45 +13,29 @@ void main() {
   group('EnergyProfile defaults', () {
     test('match the old app: morning peak, afternoon low, evening good', () {
       expect(EnergyProfile.defaults.length, 3);
-      expect(
-        EnergyProfile.levelAt(EnergyProfile.defaults, 8 * 60),
-        EnergyLevel.peak,
-      );
-      expect(
-        EnergyProfile.levelAt(EnergyProfile.defaults, 14 * 60),
-        EnergyLevel.low,
-      );
-      expect(
-        EnergyProfile.levelAt(EnergyProfile.defaults, 19 * 60),
-        EnergyLevel.good,
-      );
+      expect(EnergyProfile.levelAt(EnergyProfile.defaults, 8 * 60),
+          EnergyLevel.peak);
+      expect(EnergyProfile.levelAt(EnergyProfile.defaults, 14 * 60),
+          EnergyLevel.low);
+      expect(EnergyProfile.levelAt(EnergyProfile.defaults, 19 * 60),
+          EnergyLevel.good);
     });
 
     test('the defaults are already clean', () {
       expect(EnergyProfile.hasOverlap(EnergyProfile.defaults), isFalse);
-      expect(
-        EnergyProfile.normalise(EnergyProfile.defaults),
-        EnergyProfile.defaults,
-      );
+      expect(EnergyProfile.normalise(EnergyProfile.defaults),
+          EnergyProfile.defaults);
     });
 
     test('boundaries are half-open; a gap counts as low', () {
       expect(
-        EnergyProfile.levelAt(EnergyProfile.defaults, 359),
-        EnergyLevel.low,
-      );
+          EnergyProfile.levelAt(EnergyProfile.defaults, 359), EnergyLevel.low);
       expect(
-        EnergyProfile.levelAt(EnergyProfile.defaults, 360),
-        EnergyLevel.peak,
-      );
+          EnergyProfile.levelAt(EnergyProfile.defaults, 360), EnergyLevel.peak);
       expect(
-        EnergyProfile.levelAt(EnergyProfile.defaults, 719),
-        EnergyLevel.peak,
-      );
+          EnergyProfile.levelAt(EnergyProfile.defaults, 719), EnergyLevel.peak);
       expect(
-        EnergyProfile.levelAt(EnergyProfile.defaults, 720),
-        EnergyLevel.low,
-      );
+          EnergyProfile.levelAt(EnergyProfile.defaults, 720), EnergyLevel.low);
       expect(EnergyProfile.zoneAt(EnergyProfile.defaults, 1320), isNull);
     });
   });
@@ -115,7 +99,10 @@ void main() {
         z(700, 600, EnergyLevel.peak),
         z(1500, 1600, EnergyLevel.peak),
       ]);
-      expect(out, [z(0, 60, EnergyLevel.low), z(1400, 1440, EnergyLevel.good)]);
+      expect(out, [
+        z(0, 60, EnergyLevel.low),
+        z(1400, 1440, EnergyLevel.good),
+      ]);
     });
 
     test('the earlier zone wins an overlap; the later is trimmed', () {
@@ -154,11 +141,8 @@ void main() {
         final rng = Random(seed);
         final zones = [
           for (var i = 0; i < rng.nextInt(8); i++)
-            z(
-              rng.nextInt(1700) - 100,
-              rng.nextInt(1700) - 100,
-              EnergyLevel.values[rng.nextInt(3)],
-            ),
+            z(rng.nextInt(1700) - 100, rng.nextInt(1700) - 100,
+                EnergyLevel.values[rng.nextInt(3)]),
         ];
         final out = EnergyProfile.normalise(zones);
         expect(EnergyProfile.hasOverlap(out), isFalse, reason: 'seed $seed');
@@ -166,9 +150,7 @@ void main() {
           expect(out[i].isValid, isTrue);
           if (i > 0) {
             expect(
-              out[i].startMinute,
-              greaterThanOrEqualTo(out[i - 1].endMinute),
-            );
+                out[i].startMinute, greaterThanOrEqualTo(out[i - 1].endMinute));
           }
         }
         expect(EnergyProfile.normalise(out), out, reason: 'seed $seed');
@@ -178,9 +160,10 @@ void main() {
 
   group('place', () {
     test('the new zone wins and splits what it lands inside', () {
-      final out = EnergyProfile.place([
-        z(0, 600, EnergyLevel.low),
-      ], z(100, 200, EnergyLevel.peak));
+      final out = EnergyProfile.place(
+        [z(0, 600, EnergyLevel.low)],
+        z(100, 200, EnergyLevel.peak),
+      );
       expect(out, [
         z(0, 100, EnergyLevel.low),
         z(100, 200, EnergyLevel.peak),
@@ -189,11 +172,14 @@ void main() {
     });
 
     test('trims neighbours and removes covered zones', () {
-      final out = EnergyProfile.place([
-        z(0, 100, EnergyLevel.low),
-        z(100, 200, EnergyLevel.good),
-        z(200, 300, EnergyLevel.low),
-      ], z(50, 250, EnergyLevel.peak));
+      final out = EnergyProfile.place(
+        [
+          z(0, 100, EnergyLevel.low),
+          z(100, 200, EnergyLevel.good),
+          z(200, 300, EnergyLevel.low),
+        ],
+        z(50, 250, EnergyLevel.peak),
+      );
       expect(out, [
         z(0, 50, EnergyLevel.low),
         z(50, 250, EnergyLevel.peak),
@@ -204,9 +190,7 @@ void main() {
     test('an invalid zone changes nothing', () {
       expect(
         EnergyProfile.place(
-          EnergyProfile.defaults,
-          z(50, 50, EnergyLevel.peak),
-        ),
+            EnergyProfile.defaults, z(50, 50, EnergyLevel.peak)),
         EnergyProfile.defaults,
       );
     });
@@ -284,19 +268,17 @@ void main() {
       expect(c.scheduledMinutes, 60);
     });
 
-    test(
-      'overlapping entries both count and are reported as double-booked',
-      () {
-        final c = PlanCapacity.compute([
-          b('a', 9 * 60, 60),
-          b('b', 9 * 60 + 30, 60),
-          b('c', 15 * 60, 30),
-        ]);
-        expect(c.scheduledMinutes, 150);
-        expect(c.overlapMinutes, 30);
-        expect(c.hasDoubleBooking, isTrue);
-      },
-    );
+    test('overlapping entries both count and are reported as double-booked',
+        () {
+      final c = PlanCapacity.compute([
+        b('a', 9 * 60, 60),
+        b('b', 9 * 60 + 30, 60),
+        b('c', 15 * 60, 30),
+      ]);
+      expect(c.scheduledMinutes, 150);
+      expect(c.overlapMinutes, 30);
+      expect(c.hasDoubleBooking, isTrue);
+    });
 
     test('three-deep overlap is counted once as overlap time', () {
       final c = PlanCapacity.compute([

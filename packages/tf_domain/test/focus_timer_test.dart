@@ -146,10 +146,8 @@ void main() {
       expect(r.taskTitle, 'A');
       expect(r.startedAtMs, t0);
       expect(r.endedAtMs, t0 + 7 * min + 30 * sec);
-      expect(
-        (step.events.single as FocusPhaseEnded).reason,
-        FocusEndReason.stopped,
-      );
+      expect((step.events.single as FocusPhaseEnded).reason,
+          FocusEndReason.stopped);
     });
 
     test('stopping within the first second records nothing', () {
@@ -172,10 +170,8 @@ void main() {
 
     test('starting while active throws unless replace is set', () {
       final t = fresh().start(t0, taskId: 'a').timer;
-      expect(
-        () => t.start(t0 + min, taskId: 'b'),
-        throwsA(isA<FocusAlreadyActive>()),
-      );
+      expect(() => t.start(t0 + min, taskId: 'b'),
+          throwsA(isA<FocusAlreadyActive>()));
       final step = t.start(t0 + 5 * min, taskId: 'b', replace: true);
       expect(step.timer.taskId, 'b');
       expect(step.timer.phaseStartedAtMs, t0 + 5 * min);
@@ -208,10 +204,8 @@ void main() {
       expect(step.timer.status, FocusStatus.running);
       expect(step.timer.phaseStartedAtMs, t0 + 25 * min);
       expect(step.timer.phaseEndsAtMs, t0 + 30 * min);
-      expect(
-        step.events.whereType<FocusPhaseStarted>().single.phase,
-        FocusPhase.shortBreak,
-      );
+      expect(step.events.whereType<FocusPhaseStarted>().single.phase,
+          FocusPhase.shortBreak);
     });
 
     test('the phase ends exactly at its end instant, not before', () {
@@ -246,11 +240,8 @@ void main() {
         FocusPhase.longBreak, // after the 4th work session
         FocusPhase.work,
       ]);
-      expect(
-        t.cycleIndex,
-        0,
-        reason: 'finishing the long break resets the set',
-      );
+      expect(t.cycleIndex, 0,
+          reason: 'finishing the long break resets the set');
     });
 
     test('longBreakEvery is honoured', () {
@@ -304,8 +295,7 @@ void main() {
     test('changing settings affects the next phase, not the one running', () {
       var t = fresh().start(t0).timer;
       t = t.withSettings(
-        const FocusSettings(workMinutes: 50, shortBreakMinutes: 9),
-      );
+          const FocusSettings(workMinutes: 50, shortBreakMinutes: 9));
       expect(t.remainingMs(t0), 25 * min);
       t = t.tick(t0 + 25 * min).timer;
       expect(t.phaseEndsAtMs - t.phaseStartedAtMs, 9 * min);
@@ -316,10 +306,8 @@ void main() {
     const manual = FocusSettings(autoAdvance: false);
 
     test('a finished phase waits at zero', () {
-      final step = fresh(manual)
-          .start(t0, taskId: 'a')
-          .timer
-          .tick(t0 + 28 * min);
+      final step =
+          fresh(manual).start(t0, taskId: 'a').timer.tick(t0 + 28 * min);
       expect(step.timer.status, FocusStatus.overrun);
       expect(step.timer.phase, FocusPhase.work);
       expect(step.timer.remainingMs(t0 + 28 * min), 0);
@@ -387,9 +375,8 @@ void main() {
     final lateEvening = DateTime.utc(2026, 3, 1, 18, 30).millisecondsSinceEpoch;
 
     test('a session counts for the date it started', () {
-      final t = fresh(const FocusSettings(workMinutes: 90))
-          .start(lateEvening)
-          .timer;
+      final t =
+          fresh(const FocusSettings(workMinutes: 90)).start(lateEvening).timer;
       final done = t.tick(lateEvening + 90 * min);
       final r = done.records.single;
       expect(r.localDate, LocalDate(2026, 3, 1));
@@ -398,24 +385,20 @@ void main() {
 
     test('the next session after midnight counts for the new day', () {
       final t = fresh().start(lateEvening + 40 * min).timer;
-      expect(
-        t.tick(lateEvening + 65 * min).records.single.localDate,
-        LocalDate(2026, 3, 2),
-      );
+      expect(t.tick(lateEvening + 65 * min).records.single.localDate,
+          LocalDate(2026, 3, 2));
     });
 
     test('a partial session stopped after midnight keeps its start date', () {
-      final t = fresh(const FocusSettings(workMinutes: 90))
-          .start(lateEvening)
-          .timer;
+      final t =
+          fresh(const FocusSettings(workMinutes: 90)).start(lateEvening).timer;
       final r = t.stop(lateEvening + 60 * min).records.single;
       expect(r.localDate, LocalDate(2026, 3, 1));
     });
 
     test('focusMinutesByDate groups work by start date', () {
-      var t = fresh(const FocusSettings(workMinutes: 90))
-          .start(lateEvening)
-          .timer;
+      var t =
+          fresh(const FocusSettings(workMinutes: 90)).start(lateEvening).timer;
       final all = <FocusRecord>[];
       final a = t.tick(lateEvening + 95 * min);
       all.addAll(a.records);
@@ -508,9 +491,8 @@ void main() {
     });
 
     test('with auto-advance off it lands in overrun after one phase', () {
-      final saved = fresh(const FocusSettings(autoAdvance: false))
-          .start(t0)
-          .timer;
+      final saved =
+          fresh(const FocusSettings(autoAdvance: false)).start(t0).timer;
       final r = FocusTimer.restore(saved, t0 + 8 * hour);
       expect(r.phasesCompleted, 1);
       expect(r.timer.status, FocusStatus.overrun);
@@ -561,13 +543,11 @@ void main() {
     });
 
     test('settle limit reports hasMore and continues on the next tick', () {
-      final saved = fresh(
-        const FocusSettings(
-          workMinutes: 1,
-          shortBreakMinutes: 1,
-          longBreakMinutes: 1,
-        ),
-      ).start(t0).timer;
+      final saved = fresh(const FocusSettings(
+        workMinutes: 1,
+        shortBreakMinutes: 1,
+        longBreakMinutes: 1,
+      )).start(t0).timer;
       final now = t0 + 5000 * min;
       final r = FocusTimer.restore(saved, now);
       expect(r.hasMore, isTrue);
@@ -639,14 +619,10 @@ void main() {
     test('nonsense numbers give idle', () {
       final good = fresh().start(t0).timer.toJson();
       expect(
-        FocusTimer.fromJson({...good, 'phase_planned_ms': 0}).isIdle,
-        isTrue,
-      );
+          FocusTimer.fromJson({...good, 'phase_planned_ms': 0}).isIdle, isTrue);
       expect(FocusTimer.fromJson({...good, 'cycle_index': -1}).isIdle, isTrue);
-      expect(
-        FocusTimer.fromJson({...good, 'phase_ends_at': 'soon'}).isIdle,
-        isTrue,
-      );
+      expect(FocusTimer.fromJson({...good, 'phase_ends_at': 'soon'}).isIdle,
+          isTrue);
       final paused = fresh().start(t0).timer.pause(t0 + min).timer.toJson();
       expect(
         FocusTimer.fromJson({...paused, 'paused_remaining_ms': 99 * hour})

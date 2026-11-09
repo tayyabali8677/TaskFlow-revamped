@@ -255,10 +255,8 @@ abstract final class SeasonEngine {
 
   /// How many seasons have closed by [today]. Feeds the "Season Victor" card
   /// (the old rule counted every completed season, whatever its rank).
-  static int completedCount(
-    SeasonCalendar calendar, {
-    required LocalDate today,
-  }) {
+  static int completedCount(SeasonCalendar calendar,
+      {required LocalDate today}) {
     final current = calendar.seasonOn(today);
     return current == null ? 0 : current.number - 1;
   }

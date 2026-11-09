@@ -190,16 +190,17 @@ abstract final class AwardEngine {
     required LocalDate habitDate,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.habitComplete,
-    sourceKind: 'habit',
-    sourceId: '$habitId:$habitDate',
-    on: on,
-    at: at,
-    stat: RpgStat.discipline,
-    statXp: habitStatXp,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.habitComplete,
+        sourceKind: 'habit',
+        sourceId: '$habitId:$habitDate',
+        on: on,
+        at: at,
+        stat: RpgStat.discipline,
+        statXp: habitStatXp,
+      );
 
   /// A habit completion was removed.
   static List<AwardRecord> habitUncompleted(
@@ -208,14 +209,15 @@ abstract final class AwardEngine {
     required LocalDate habitDate,
     required LocalDate on,
     required DateTime at,
-  }) => revoke(
-    ledger,
-    kind: AwardKind.habitComplete,
-    sourceKind: 'habit',
-    sourceId: '$habitId:$habitDate',
-    on: on,
-    at: at,
-  );
+  }) =>
+      revoke(
+        ledger,
+        kind: AwardKind.habitComplete,
+        sourceKind: 'habit',
+        sourceId: '$habitId:$habitDate',
+        on: on,
+        at: at,
+      );
 
   /// A routine step was done. 8 XP.
   static List<AwardRecord> routineStepDone(
@@ -224,14 +226,15 @@ abstract final class AwardEngine {
     required LocalDate stepDate,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.routineStep,
-    sourceKind: 'routine',
-    sourceId: '$stepId:$stepDate',
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.routineStep,
+        sourceKind: 'routine',
+        sourceId: '$stepId:$stepDate',
+        on: on,
+        at: at,
+      );
 
   /// A focus session finished: 5 XP and `max(2, round(mins / 5))` focus stat XP.
   ///
@@ -275,14 +278,15 @@ abstract final class AwardEngine {
     required String sessionId,
     required LocalDate on,
     required DateTime at,
-  }) => revoke(
-    ledger,
-    kind: AwardKind.focusSession,
-    sourceKind: 'focus',
-    sourceId: sessionId,
-    on: on,
-    at: at,
-  );
+  }) =>
+      revoke(
+        ledger,
+        kind: AwardKind.focusSession,
+        sourceKind: 'focus',
+        sourceId: sessionId,
+        on: on,
+        at: at,
+      );
 
   // -- once-a-day, once-a-week and milestones ---------------------------------
 
@@ -291,14 +295,15 @@ abstract final class AwardEngine {
     AwardLedger ledger, {
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.dailyLogin,
-    sourceKind: 'login',
-    sourceId: on.toString(),
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.dailyLogin,
+        sourceKind: 'login',
+        sourceId: on.toString(),
+        on: on,
+        at: at,
+      );
 
   /// One more day of a streak. 10 XP.
   static List<AwardRecord> streakDayContinued(
@@ -306,14 +311,15 @@ abstract final class AwardEngine {
     required String streakSourceId,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.streakDay,
-    sourceKind: 'streak',
-    sourceId: '$streakSourceId:$on',
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.streakDay,
+        sourceKind: 'streak',
+        sourceId: '$streakSourceId:$on',
+        on: on,
+        at: at,
+      );
 
   /// Streak milestones reached at [streakLength]: 7, 30 and 100 days (50, 200
   /// and 500 XP). Every milestone at or below the length is returned if not
@@ -352,14 +358,15 @@ abstract final class AwardEngine {
     required String sprintId,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.sprintComplete,
-    sourceKind: 'sprint',
-    sourceId: sprintId,
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.sprintComplete,
+        sourceKind: 'sprint',
+        sourceId: sprintId,
+        on: on,
+        at: at,
+      );
 
   /// A key result moved forward. 20 XP per distinct progress step.
   static List<AwardRecord> goalKrProgressed(
@@ -368,14 +375,15 @@ abstract final class AwardEngine {
     required String progressStepId,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.goalKrProgress,
-    sourceKind: 'key_result',
-    sourceId: '$keyResultId:$progressStepId',
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.goalKrProgress,
+        sourceKind: 'key_result',
+        sourceId: '$keyResultId:$progressStepId',
+        on: on,
+        at: at,
+      );
 
   /// A weekly challenge was completed. 100 XP, once per ISO week.
   static List<AwardRecord> weeklyChallengeCompleted(
@@ -383,14 +391,15 @@ abstract final class AwardEngine {
     required String weekId,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.weeklyChallenge,
-    sourceKind: 'week',
-    sourceId: weekId,
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.weeklyChallenge,
+        sourceKind: 'week',
+        sourceId: weekId,
+        on: on,
+        at: at,
+      );
 
   /// A day of the 66-day program was checked in. 20 XP and 5 discipline.
   static List<AwardRecord> programCheckedIn(
@@ -399,16 +408,17 @@ abstract final class AwardEngine {
     required int day,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.programCheckIn,
-    sourceKind: 'program_day',
-    sourceId: '$programId:$day',
-    on: on,
-    at: at,
-    stat: RpgStat.discipline,
-    statXp: programStatXp,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.programCheckIn,
+        sourceKind: 'program_day',
+        sourceId: '$programId:$day',
+        on: on,
+        at: at,
+        stat: RpgStat.discipline,
+        statXp: programStatXp,
+      );
 
   /// A badge was earned. 10 XP, once per badge for ever.
   static List<AwardRecord> badgeEarned(
@@ -416,14 +426,15 @@ abstract final class AwardEngine {
     required String badgeKey,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.badgeEarned,
-    sourceKind: 'badge',
-    sourceId: badgeKey,
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.badgeEarned,
+        sourceKind: 'badge',
+        sourceId: badgeKey,
+        on: on,
+        at: at,
+      );
 
   /// A card was unlocked. 15 XP, once per card for ever.
   static List<AwardRecord> cardEarned(
@@ -431,14 +442,15 @@ abstract final class AwardEngine {
     required String cardKey,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.cardEarned,
-    sourceKind: 'card',
-    sourceId: cardKey,
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.cardEarned,
+        sourceKind: 'card',
+        sourceId: cardKey,
+        on: on,
+        at: at,
+      );
 
   // -- streak shields ---------------------------------------------------------
 
@@ -448,14 +460,15 @@ abstract final class AwardEngine {
     required String sourceId,
     required LocalDate on,
     required DateTime at,
-  }) => grant(
-    ledger,
-    kind: AwardKind.shieldGranted,
-    sourceKind: 'shield',
-    sourceId: sourceId,
-    on: on,
-    at: at,
-  );
+  }) =>
+      grant(
+        ledger,
+        kind: AwardKind.shieldGranted,
+        sourceKind: 'shield',
+        sourceId: sourceId,
+        on: on,
+        at: at,
+      );
 
   /// Spends one shield for [sourceId] (what it protected, for example a habit
   /// and date). Returns nothing when no shield is left or it was already spent

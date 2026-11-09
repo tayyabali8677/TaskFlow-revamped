@@ -28,7 +28,8 @@ enum Priority implements Comparable<Priority> {
   bool isMoreUrgentThan(Priority other) => rank < other.rank;
 
   static Priority fromDb(String value) => values.firstWhere(
-    (p) => p.dbValue == value,
-    orElse: () => throw ArgumentError.value(value, 'value', 'unknown priority'),
-  );
+        (p) => p.dbValue == value,
+        orElse: () =>
+            throw ArgumentError.value(value, 'value', 'unknown priority'),
+      );
 }

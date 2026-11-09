@@ -6,17 +6,15 @@ LocalDate d(String iso) => LocalDate.parse(iso);
 const pkr = Currency.pkr;
 Money rs(int rupees) => Money.of(rupees, 0, pkr);
 
-LedgerEntry entry(
-  String id,
-  int rupees, {
-  EntryType type = EntryType.expense,
-}) => LedgerEntry(
-  id: id,
-  amount: rs(rupees),
-  type: type,
-  accountId: 'a',
-  date: d('2026-03-10'),
-);
+LedgerEntry entry(String id, int rupees,
+        {EntryType type = EntryType.expense}) =>
+    LedgerEntry(
+      id: id,
+      amount: rs(rupees),
+      type: type,
+      accountId: 'a',
+      date: d('2026-03-10'),
+    );
 
 void main() {
   group('AccountReconciliation', () {
@@ -44,9 +42,7 @@ void main() {
 
     test('works down to the minor unit and with negative balances', () {
       final r = AccountReconciliation.compare(
-        const Money(-1001, pkr),
-        const Money(-1000, pkr),
-      );
+          const Money(-1001, pkr), const Money(-1000, pkr));
       expect(r.difference.minorUnits, 1);
       expect(r.computed.minorUnits, -1001);
       expect(r.stated.minorUnits, -1000);
@@ -56,29 +52,23 @@ void main() {
       final ledger = Ledger(
         accounts: [AccountOpening(accountId: 'a', openingBalance: rs(500))],
       );
-      final result = AccountReconciliation.compare(
-        ledger.balanceOf('a'),
-        rs(437),
-      );
+      final result =
+          AccountReconciliation.compare(ledger.balanceOf('a'), rs(437));
       final fix = result.suggestedAdjustment!;
-      final adjusted = ledger.apply(
-        entries: [entry('fix', fix.amount.minorUnits ~/ 100, type: fix.type)],
-      );
+      final adjusted = ledger.apply(entries: [
+        entry('fix', fix.amount.minorUnits ~/ 100, type: fix.type)
+      ]);
       expect(
-        AccountReconciliation.compare(
-          adjusted.balanceOf('a'),
-          rs(437),
-        ).isReconciled,
-        isTrue,
-      );
+          AccountReconciliation.compare(adjusted.balanceOf('a'), rs(437))
+              .isReconciled,
+          isTrue);
     });
 
     test('refuses to compare across currencies', () {
       expect(
-        () =>
-            AccountReconciliation.compare(rs(1), Money.of(1, 0, Currency.usd)),
-        throwsArgumentError,
-      );
+          () => AccountReconciliation.compare(
+              rs(1), Money.of(1, 0, Currency.usd)),
+          throwsArgumentError);
     });
   });
 
@@ -160,11 +150,7 @@ void main() {
       expect(cr.correct(newId: 'cr2', amount: rs(5)).$2.reversesId, 'c');
 
       final r = DebtRepayment(
-        id: 'r',
-        debtId: 'd',
-        amount: rs(10),
-        date: d('2026-03-10'),
-      );
+          id: 'r', debtId: 'd', amount: rs(10), date: d('2026-03-10'));
       final rr = r.reverse(newId: 'rr', on: d('2026-03-11'));
       expect(rr.correct(newId: 'rr2', amount: rs(5)).$2.reversesId, 'r');
 
@@ -206,9 +192,7 @@ void main() {
         AccountOpening(accountId: 'a', openingBalance: rs(100)),
         AccountOpening(accountId: 'b', openingBalance: rs(50)),
         AccountOpening(
-          accountId: 'u',
-          openingBalance: Money.of(7, 0, Currency.usd),
-        ),
+            accountId: 'u', openingBalance: Money.of(7, 0, Currency.usd)),
       ],
     );
 
@@ -223,11 +207,8 @@ void main() {
       expect(totals[pkr], rs(150));
       expect(totals[Currency.usd], Money.of(7, 0, Currency.usd));
       expect(totals, hasLength(2));
-      expect(
-        () => ledger.netWorth(pkr),
-        throwsArgumentError,
-        reason: 'the single-currency total still refuses to mix',
-      );
+      expect(() => ledger.netWorth(pkr), throwsArgumentError,
+          reason: 'the single-currency total still refuses to mix');
     });
 
     test('movementsOf rejects an unknown account', () {

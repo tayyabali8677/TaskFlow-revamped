@@ -51,7 +51,7 @@ final class IcsDate extends IcsTime {
 
 final class IcsFloating extends IcsTime {
   const IcsFloating(this.date, this.minuteOfDay)
-    : assert(minuteOfDay >= 0 && minuteOfDay < minutesPerDay);
+      : assert(minuteOfDay >= 0 && minuteOfDay < minutesPerDay);
 
   final LocalDate date;
 
@@ -162,7 +162,11 @@ List<String> foldIcsLine(String line) {
 
 /// A calendar: a header and its events, as the text of an `.ics` file.
 final class IcsCalendar {
-  const IcsCalendar({required this.prodId, required this.events, this.name});
+  const IcsCalendar({
+    required this.prodId,
+    required this.events,
+    this.name,
+  });
 
   /// `-//Company//Product//EN`.
   final String prodId;
@@ -349,15 +353,14 @@ IcsCalendar icsCalendarForTasks(
   String? name,
   String dueLabel = 'Due',
 }) {
-  final events =
-      <IcsEvent>[
-        for (final t in tasks)
-          if (icsEventForTask(t, dueLabel: dueLabel) case final e?) e,
-      ]..sort((a, b) {
-        final byStart = a.start.value
-            .replaceFirst(';VALUE=DATE', '')
-            .compareTo(b.start.value.replaceFirst(';VALUE=DATE', ''));
-        return byStart != 0 ? byStart : a.uid.compareTo(b.uid);
-      });
+  final events = <IcsEvent>[
+    for (final t in tasks)
+      if (icsEventForTask(t, dueLabel: dueLabel) case final e?) e,
+  ]..sort((a, b) {
+      final byStart = a.start.value.replaceFirst(';VALUE=DATE', '').compareTo(
+            b.start.value.replaceFirst(';VALUE=DATE', ''),
+          );
+      return byStart != 0 ? byStart : a.uid.compareTo(b.uid);
+    });
   return IcsCalendar(prodId: prodId, name: name, events: events);
 }

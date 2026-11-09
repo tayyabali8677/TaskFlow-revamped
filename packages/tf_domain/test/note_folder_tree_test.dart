@@ -126,16 +126,10 @@ void main() {
     });
 
     test('collapsed folders hide their descendants but stay visible', () {
-      expect(tree.flatten(collapsed: {'work'}).map((n) => n.id), [
-        'home',
-        'work',
-      ]);
-      expect(tree.flatten(collapsed: {'proj'}).map((n) => n.id), [
-        'home',
-        'work',
-        'proj',
-        'misc',
-      ]);
+      expect(
+          tree.flatten(collapsed: {'work'}).map((n) => n.id), ['home', 'work']);
+      expect(tree.flatten(collapsed: {'proj'}).map((n) => n.id),
+          ['home', 'work', 'proj', 'misc']);
     });
   });
 
@@ -166,11 +160,8 @@ void main() {
         final n = 1 + rng.nextInt(25);
         final rows = [
           for (var i = 0; i < n; i++)
-            f(
-              'f$i',
-              rng.nextInt(4) == 0 ? null : 'f${rng.nextInt(n + 3)}',
-              pos: rng.nextInt(3),
-            ),
+            f('f$i', rng.nextInt(4) == 0 ? null : 'f${rng.nextInt(n + 3)}',
+                pos: rng.nextInt(3)),
         ];
         final t = FolderTree(rows);
         // Every folder reaches a root; flatten lists each exactly once.
@@ -186,11 +177,10 @@ void main() {
               for (final r in rows)
                 if (r.id == row.id)
                   NoteFolderRow(
-                    id: r.id,
-                    name: r.name,
-                    parentId: target,
-                    position: r.position,
-                  )
+                      id: r.id,
+                      name: r.name,
+                      parentId: target,
+                      position: r.position)
                 else
                   r,
             ]);

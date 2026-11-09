@@ -54,13 +54,15 @@ final class OccurrenceOverride {
     String? notes,
     bool clearReschedule = false,
     bool clearPriority = false,
-  }) => OccurrenceOverride(
-    scheduledDate: scheduledDate,
-    status: status ?? this.status,
-    rescheduledTo: clearReschedule ? null : rescheduledTo ?? this.rescheduledTo,
-    priority: clearPriority ? null : priority ?? this.priority,
-    notes: notes ?? this.notes,
-  );
+  }) =>
+      OccurrenceOverride(
+        scheduledDate: scheduledDate,
+        status: status ?? this.status,
+        rescheduledTo:
+            clearReschedule ? null : rescheduledTo ?? this.rescheduledTo,
+        priority: clearPriority ? null : priority ?? this.priority,
+        notes: notes ?? this.notes,
+      );
 
   @override
   bool operator ==(Object other) =>
@@ -76,8 +78,7 @@ final class OccurrenceOverride {
       Object.hash(scheduledDate, status, rescheduledTo, priority, notes);
 
   @override
-  String toString() =>
-      'OccurrenceOverride($scheduledDate '
+  String toString() => 'OccurrenceOverride($scheduledDate '
       '${isRescheduled ? '-> $rescheduledTo ' : ''}${status.dbValue})';
 }
 
@@ -123,13 +124,7 @@ final class Occurrence {
 
   @override
   int get hashCode => Object.hash(
-    scheduledDate,
-    effectiveDate,
-    status,
-    priority,
-    notes,
-    isAutoAdvanced,
-  );
+      scheduledDate, effectiveDate, status, priority, notes, isAutoAdvanced);
 
   @override
   String toString() =>
@@ -144,7 +139,9 @@ final class RecurrenceSchedule {
     required this.defaultPriority,
     Iterable<OccurrenceOverride> overrides = const [],
     this.autoAdvance = false,
-  }) : _overrides = {for (final o in overrides) o.scheduledDate: o};
+  }) : _overrides = {
+          for (final o in overrides) o.scheduledDate: o,
+        };
 
   final RecurrenceRule rule;
 
@@ -196,10 +193,8 @@ final class RecurrenceSchedule {
   }) {
     if (to < from) return const [];
 
-    final scanned = rule.between(
-      from.addDays(-slackDays),
-      to.addDays(slackDays),
-    );
+    final scanned =
+        rule.between(from.addDays(-slackDays), to.addDays(slackDays));
     final result = <Occurrence>[];
     for (final date in scanned) {
       final occurrence = _resolve(date, today: today);
@@ -228,11 +223,10 @@ final class RecurrenceSchedule {
   /// instead of left behind.
   List<Occurrence> overdueAsOf(LocalDate today, {int lookBackDays = 370}) {
     if (autoAdvance) return const [];
-    return between(
-      today.addDays(-lookBackDays),
-      today.addDays(-1),
-      today: today,
-    ).where((o) => o.isOpen && o.effectiveDate < today).toList(growable: false);
+    return between(today.addDays(-lookBackDays), today.addDays(-1),
+            today: today)
+        .where((o) => o.isOpen && o.effectiveDate < today)
+        .toList(growable: false);
   }
 
   Occurrence _resolve(LocalDate scheduledDate, {LocalDate? today}) {

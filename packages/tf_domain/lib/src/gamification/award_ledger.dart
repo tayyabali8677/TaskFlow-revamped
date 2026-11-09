@@ -111,9 +111,8 @@ final class AwardLedger {
   ///
   /// The old app clamped after every step, which makes the total depend on the
   /// order of events. This is `max(0, earned - deducted)`, which does not.
-  late final int totalXp = xpEarned - xpDeducted < 0
-      ? 0
-      : xpEarned - xpDeducted;
+  late final int totalXp =
+      xpEarned - xpDeducted < 0 ? 0 : xpEarned - xpDeducted;
 
   /// The account level.
   late final int level = xpToLevel(totalXp);
@@ -172,8 +171,7 @@ final class AwardLedger {
 
   /// Streak shields in hand: granted minus used, never below zero.
   int get shields {
-    final n =
-        countEffective(AwardKind.shieldGranted) -
+    final n = countEffective(AwardKind.shieldGranted) -
         countEffective(AwardKind.shieldUsed);
     return n < 0 ? 0 : n;
   }

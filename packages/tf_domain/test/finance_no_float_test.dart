@@ -79,9 +79,8 @@ List<File> financeFiles() {
 
 void main() {
   test('the scan itself sees the finance files', () {
-    final names = financeFiles()
-        .map((f) => f.path.replaceAll('\\', '/'))
-        .toList();
+    final names =
+        financeFiles().map((f) => f.path.replaceAll('\\', '/')).toList();
     expect(names, contains('lib/src/value_objects/money.dart'));
     expect(names, contains('lib/src/finance/ledger.dart'));
     expect(names.length, greaterThanOrEqualTo(7));
@@ -101,10 +100,8 @@ final y = b / 2;
     expect(code, isNot(contains('double')));
     expect(code, contains('a ~/ 2'));
     expect(code, contains('b / 2'));
-    expect(
-      forbidden['division (use ~/ or multiplyRatio)']!.allMatches(code),
-      hasLength(1),
-    );
+    expect(forbidden['division (use ~/ or multiplyRatio)']!.allMatches(code),
+        hasLength(1));
   });
 
   for (final file in financeFiles()) {
@@ -115,10 +112,8 @@ final y = b / 2;
         if (hits.isEmpty) continue;
         final first = hits.first;
         final line = '\n'.allMatches(code.substring(0, first.start)).length + 1;
-        fail(
-          '${file.path}:$line uses ${entry.key}: '
-          '"${code.split('\n')[line - 1].trim()}"',
-        );
+        fail('${file.path}:$line uses ${entry.key}: '
+            '"${code.split('\n')[line - 1].trim()}"');
       }
     });
   }

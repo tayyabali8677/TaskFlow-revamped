@@ -18,18 +18,19 @@ RuleTask task(
   String? project = 'p1',
   String? section,
   bool archived = false,
-}) => RuleTask(
-  id: id,
-  title: 'Task $id',
-  status: status,
-  priority: priority,
-  tags: tags,
-  category: category,
-  dueDate: due == null ? null : d(due),
-  projectId: project,
-  sectionId: section,
-  isArchived: archived,
-);
+}) =>
+    RuleTask(
+      id: id,
+      title: 'Task $id',
+      status: status,
+      priority: priority,
+      tags: tags,
+      category: category,
+      dueDate: due == null ? null : d(due),
+      projectId: project,
+      sectionId: section,
+      isArchived: archived,
+    );
 
 AutomationRule rule(
   String id,
@@ -38,23 +39,24 @@ AutomationRule rule(
   List<AutomationCondition> conditions = const [],
   bool enabled = true,
   int priority = 0,
-}) => AutomationRule(
-  id: id,
-  name: 'Rule $id',
-  trigger: trigger,
-  actions: actions,
-  conditions: conditions,
-  enabled: enabled,
-  priority: priority,
-);
-
-AutomationEvent statusEvent(RuleTask t, TaskStatus old, {String key = 'e1'}) =>
-    AutomationEvent.statusChanged(
-      t,
-      oldStatus: old,
-      eventKey: key,
-      today: today,
+}) =>
+    AutomationRule(
+      id: id,
+      name: 'Rule $id',
+      trigger: trigger,
+      actions: actions,
+      conditions: conditions,
+      enabled: enabled,
+      priority: priority,
     );
+
+AutomationEvent statusEvent(
+  RuleTask t,
+  TaskStatus old, {
+  String key = 'e1',
+}) =>
+    AutomationEvent.statusChanged(t,
+        oldStatus: old, eventKey: key, today: today);
 
 AutomationEvent createdEvent(RuleTask t, {String key = 'c1'}) =>
     AutomationEvent.taskCreated(t, eventKey: key, today: today);
@@ -72,12 +74,8 @@ void main() {
       expect(m(const StatusChangedTrigger(to: TaskStatus.inProgress)), isTrue);
       expect(m(const StatusChangedTrigger(to: TaskStatus.completed)), isFalse);
       expect(
-        m(
-          const StatusChangedTrigger(
-            from: TaskStatus.pending,
-            to: TaskStatus.inProgress,
-          ),
-        ),
+        m(const StatusChangedTrigger(
+            from: TaskStatus.pending, to: TaskStatus.inProgress)),
         isTrue,
       );
     });
@@ -88,9 +86,7 @@ void main() {
         AutomationEngine.triggerMatches(
           t,
           statusEvent(
-            task('t', status: TaskStatus.completed),
-            TaskStatus.pending,
-          ),
+              task('t', status: TaskStatus.completed), TaskStatus.pending),
         ),
         isTrue,
       );
@@ -98,9 +94,7 @@ void main() {
         AutomationEngine.triggerMatches(
           t,
           statusEvent(
-            task('t', status: TaskStatus.completed),
-            TaskStatus.completed,
-          ),
+              task('t', status: TaskStatus.completed), TaskStatus.completed),
         ),
         isFalse,
       );
@@ -132,10 +126,10 @@ void main() {
 
     test('time of day fires when its minute is inside the window', () {
       AutomationEvent tick(int from, int to) => AutomationEvent.timeTick(
-        today: today,
-        fromMinute: from,
-        toMinute: to,
-      );
+            today: today,
+            fromMinute: from,
+            toMinute: to,
+          );
       const nine = TimeOfDayTrigger(minuteOfDay: 540);
       expect(AutomationEngine.triggerMatches(nine, tick(539, 540)), isTrue);
       expect(AutomationEngine.triggerMatches(nine, tick(500, 600)), isTrue);
@@ -206,137 +200,87 @@ void main() {
 
     test('priority and status', () {
       final t = task('t', priority: Priority.high, status: TaskStatus.pending);
-      expect(
-        holds(c(ConditionField.priority, ConditionOp.isOp, 'high'), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.priority, ConditionOp.isOp, 'low'), t),
-        isFalse,
-      );
-      expect(
-        holds(c(ConditionField.priority, ConditionOp.isNot, 'low'), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.status, ConditionOp.isOp, 'pending'), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.status, ConditionOp.isNot, 'pending'), t),
-        isFalse,
-      );
+      expect(holds(c(ConditionField.priority, ConditionOp.isOp, 'high'), t),
+          isTrue);
+      expect(holds(c(ConditionField.priority, ConditionOp.isOp, 'low'), t),
+          isFalse);
+      expect(holds(c(ConditionField.priority, ConditionOp.isNot, 'low'), t),
+          isTrue);
+      expect(holds(c(ConditionField.status, ConditionOp.isOp, 'pending'), t),
+          isTrue);
+      expect(holds(c(ConditionField.status, ConditionOp.isNot, 'pending'), t),
+          isFalse);
     });
 
     test('category is case-insensitive; contains; empty', () {
       final t = task('t', category: 'Work Stuff');
       expect(
-        holds(c(ConditionField.category, ConditionOp.isOp, 'work stuff'), t),
-        isTrue,
-      );
+          holds(c(ConditionField.category, ConditionOp.isOp, 'work stuff'), t),
+          isTrue);
       expect(
-        holds(c(ConditionField.category, ConditionOp.contains, 'stuff'), t),
-        isTrue,
-      );
+          holds(c(ConditionField.category, ConditionOp.contains, 'stuff'), t),
+          isTrue);
+      expect(holds(c(ConditionField.category, ConditionOp.isNot, 'home'), t),
+          isTrue);
       expect(
-        holds(c(ConditionField.category, ConditionOp.isNot, 'home'), t),
-        isTrue,
-      );
+          holds(c(ConditionField.category, ConditionOp.notEmpty), t), isTrue);
+      expect(holds(c(ConditionField.category, ConditionOp.isEmpty), task('u')),
+          isTrue);
       expect(
-        holds(c(ConditionField.category, ConditionOp.notEmpty), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.category, ConditionOp.isEmpty), task('u')),
-        isTrue,
-      );
-      expect(
-        holds(
-          c(ConditionField.category, ConditionOp.isEmpty),
-          task('u', category: '  '),
-        ),
+        holds(c(ConditionField.category, ConditionOp.isEmpty),
+            task('u', category: '  ')),
         isTrue,
       );
     });
 
     test('tags', () {
       final t = task('t', tags: {'Urgent', 'home'});
-      expect(
-        holds(c(ConditionField.tags, ConditionOp.contains, 'urgent'), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.tags, ConditionOp.contains, 'work'), t),
-        isFalse,
-      );
+      expect(holds(c(ConditionField.tags, ConditionOp.contains, 'urgent'), t),
+          isTrue);
+      expect(holds(c(ConditionField.tags, ConditionOp.contains, 'work'), t),
+          isFalse);
       expect(holds(c(ConditionField.tags, ConditionOp.notEmpty), t), isTrue);
-      expect(
-        holds(c(ConditionField.tags, ConditionOp.isEmpty), task('u')),
-        isTrue,
-      );
+      expect(holds(c(ConditionField.tags, ConditionOp.isEmpty), task('u')),
+          isTrue);
     });
 
     test('due date: absolute, today and offsets', () {
       final t = task('t', due: '2026-03-22');
       expect(
-        holds(c(ConditionField.dueDate, ConditionOp.isOp, '2026-03-22'), t),
-        isTrue,
-      );
+          holds(c(ConditionField.dueDate, ConditionOp.isOp, '2026-03-22'), t),
+          isTrue);
+      expect(holds(c(ConditionField.dueDate, ConditionOp.after, 'today'), t),
+          isTrue);
+      expect(holds(c(ConditionField.dueDate, ConditionOp.before, '+3'), t),
+          isTrue);
+      expect(holds(c(ConditionField.dueDate, ConditionOp.before, '+2'), t),
+          isFalse);
       expect(
-        holds(c(ConditionField.dueDate, ConditionOp.after, 'today'), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.dueDate, ConditionOp.before, '+3'), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.dueDate, ConditionOp.before, '+2'), t),
-        isFalse,
-      );
-      expect(
-        holds(c(ConditionField.dueDate, ConditionOp.after, '-1'), t),
-        isTrue,
-      );
+          holds(c(ConditionField.dueDate, ConditionOp.after, '-1'), t), isTrue);
       expect(holds(c(ConditionField.dueDate, ConditionOp.notEmpty), t), isTrue);
       expect(holds(c(ConditionField.dueDate, ConditionOp.isEmpty), t), isFalse);
       // No due date: comparisons are false, empty is true.
       expect(
-        holds(
-          c(ConditionField.dueDate, ConditionOp.before, 'today'),
-          task('u'),
-        ),
-        isFalse,
-      );
-      expect(
-        holds(c(ConditionField.dueDate, ConditionOp.isEmpty), task('u')),
-        isTrue,
-      );
+          holds(c(ConditionField.dueDate, ConditionOp.before, 'today'),
+              task('u')),
+          isFalse);
+      expect(holds(c(ConditionField.dueDate, ConditionOp.isEmpty), task('u')),
+          isTrue);
       // An unreadable value never matches.
-      expect(
-        holds(c(ConditionField.dueDate, ConditionOp.before, 'soonish'), t),
-        isFalse,
-      );
+      expect(holds(c(ConditionField.dueDate, ConditionOp.before, 'soonish'), t),
+          isFalse);
     });
 
     test('project, section, assignee', () {
       final t = task('t', project: 'p1', section: 's1');
       expect(
-        holds(c(ConditionField.project, ConditionOp.isOp, 'p1'), t),
-        isTrue,
-      );
+          holds(c(ConditionField.project, ConditionOp.isOp, 'p1'), t), isTrue);
+      expect(holds(c(ConditionField.project, ConditionOp.isNot, 'p1'), t),
+          isFalse);
       expect(
-        holds(c(ConditionField.project, ConditionOp.isNot, 'p1'), t),
-        isFalse,
-      );
-      expect(
-        holds(c(ConditionField.section, ConditionOp.isOp, 's1'), t),
-        isTrue,
-      );
-      expect(
-        holds(c(ConditionField.section, ConditionOp.isEmpty), task('u')),
-        isTrue,
-      );
+          holds(c(ConditionField.section, ConditionOp.isOp, 's1'), t), isTrue);
+      expect(holds(c(ConditionField.section, ConditionOp.isEmpty), task('u')),
+          isTrue);
       expect(holds(c(ConditionField.assignee, ConditionOp.isEmpty), t), isTrue);
     });
 
@@ -364,9 +308,7 @@ void main() {
       TriggerKind.statusChanged: (
         const StatusChangedTrigger(to: TaskStatus.inProgress),
         statusEvent(
-          base.copyWith(status: TaskStatus.inProgress),
-          TaskStatus.pending,
-        ),
+            base.copyWith(status: TaskStatus.inProgress), TaskStatus.pending),
       ),
       TriggerKind.dueDateReached: (
         const DueDateReachedTrigger(),
@@ -383,11 +325,12 @@ void main() {
       TriggerKind.taskCompleted: (
         const TaskCompletedTrigger(),
         statusEvent(
-          base.copyWith(status: TaskStatus.completed),
-          TaskStatus.pending,
-        ),
+            base.copyWith(status: TaskStatus.completed), TaskStatus.pending),
       ),
-      TriggerKind.taskCreated: (const TaskCreatedTrigger(), createdEvent(base)),
+      TriggerKind.taskCreated: (
+        const TaskCreatedTrigger(),
+        createdEvent(base),
+      ),
     };
 
     final actions = <ActionKind, AutomationAction>{
@@ -428,7 +371,9 @@ void main() {
           expect(planned.kind, ak);
           expect(planned.taskId, tk == TriggerKind.timeOfDay ? isNull : 't1');
 
-          final store = {if (event.task != null) event.task!.id: event.task!};
+          final store = {
+            if (event.task != null) event.task!.id: event.task!,
+          };
           final applied = AutomationEngine.apply(planned, store);
           final after = applied.tasks['t1'];
           switch (ak) {
@@ -464,68 +409,60 @@ void main() {
   });
 
   group('actions in detail', () {
-    PlannedAutomationAction planned(
-      AutomationAction a, {
-      String? taskId = 't',
-      int depth = 0,
-    }) => PlannedAutomationAction(
-      ruleId: 'r',
-      ruleName: 'Rule r',
-      actionIndex: 0,
-      action: a,
-      eventKey: 'e',
-      depth: depth,
-      chain: const {'r'},
-      today: today,
-      taskId: taskId,
-      createdEntityId: a is CreateTaskAction
-          ? createdTaskId(
-              ruleId: 'r',
-              sourceId: taskId,
-              eventKey: 'e',
-              actionIndex: 0,
-            )
-          : null,
-    );
+    PlannedAutomationAction planned(AutomationAction a,
+            {String? taskId = 't', int depth = 0}) =>
+        PlannedAutomationAction(
+          ruleId: 'r',
+          ruleName: 'Rule r',
+          actionIndex: 0,
+          action: a,
+          eventKey: 'e',
+          depth: depth,
+          chain: const {'r'},
+          today: today,
+          taskId: taskId,
+          createdEntityId: a is CreateTaskAction
+              ? createdTaskId(
+                  ruleId: 'r', sourceId: taskId, eventKey: 'e', actionIndex: 0)
+              : null,
+        );
 
-    test(
-      'an action that changes nothing is not a change and raises no event',
-      () {
-        final t = task(
-          't',
+    test('an action that changes nothing is not a change and raises no event',
+        () {
+      final t = task('t',
           status: TaskStatus.onHold,
           priority: Priority.high,
           tags: {'x'},
-          section: 's1',
-        );
-        final store = {'t': t};
-        for (final a in <AutomationAction>[
-          const ChangeStatusAction(TaskStatus.onHold),
-          const ChangePriorityAction(Priority.high),
-          const AddTagAction('X'),
-          const MoveToSectionAction('s1'),
-        ]) {
-          final r = AutomationEngine.apply(planned(a), store);
-          expect(r.changed, isFalse, reason: '${a.kind}');
-          expect(r.followUps, isEmpty);
-        }
-        expect(
-          AutomationEngine.apply(planned(const ArchiveTaskAction()), {
-            't': t.copyWith(isArchived: true),
-          }).changed,
-          isFalse,
-        );
-      },
-    );
+          section: 's1');
+      final store = {'t': t};
+      for (final a in <AutomationAction>[
+        const ChangeStatusAction(TaskStatus.onHold),
+        const ChangePriorityAction(Priority.high),
+        const AddTagAction('X'),
+        const MoveToSectionAction('s1'),
+      ]) {
+        final r = AutomationEngine.apply(planned(a), store);
+        expect(r.changed, isFalse, reason: '${a.kind}');
+        expect(r.followUps, isEmpty);
+      }
+      expect(
+        AutomationEngine.apply(
+          planned(const ArchiveTaskAction()),
+          {'t': t.copyWith(isArchived: true)},
+        ).changed,
+        isFalse,
+      );
+    });
 
     test('a blank tag is ignored', () {
-      final r = AutomationEngine.apply(planned(const AddTagAction('  ')), {
-        't': task('t'),
-      });
+      final r = AutomationEngine.apply(
+          planned(const AddTagAction('  ')), {'t': task('t')});
       expect(r.changed, isFalse);
     });
 
-    test('create task: in the source project, ids are deterministic, repeats are no-ops', () {
+    test(
+        'create task: in the source project, ids are deterministic, repeats are no-ops',
+        () {
       final a = planned(const CreateTaskAction(title: 'Next'));
       final store = {'t': task('t', project: 'proj')};
       final first = AutomationEngine.apply(a, store);
@@ -577,15 +514,12 @@ void main() {
     test('rules run in priority then id order', () {
       final result = AutomationEngine.evaluate(
         rules: [
-          rule('b', const TaskCompletedTrigger(), [
-            const AddTagAction('b'),
-          ], priority: 1),
-          rule('z', const TaskCompletedTrigger(), [
-            const AddTagAction('z'),
-          ], priority: 0),
-          rule('a', const TaskCompletedTrigger(), [
-            const AddTagAction('a'),
-          ], priority: 1),
+          rule('b', const TaskCompletedTrigger(), [const AddTagAction('b')],
+              priority: 1),
+          rule('z', const TaskCompletedTrigger(), [const AddTagAction('z')],
+              priority: 0),
+          rule('a', const TaskCompletedTrigger(), [const AddTagAction('a')],
+              priority: 1),
         ],
         event: completing,
         now: now,
@@ -596,9 +530,8 @@ void main() {
     test('a disabled rule is reported, not run', () {
       final result = AutomationEngine.evaluate(
         rules: [
-          rule('r', const TaskCompletedTrigger(), [
-            const ArchiveTaskAction(),
-          ], enabled: false),
+          rule('r', const TaskCompletedTrigger(), [const ArchiveTaskAction()],
+              enabled: false),
         ],
         event: completing,
         now: now,
@@ -642,7 +575,7 @@ void main() {
       );
       final result = AutomationEngine.evaluate(
         rules: [
-          rule('r', const TaskCompletedTrigger(), [const ArchiveTaskAction()]),
+          rule('r', const TaskCompletedTrigger(), [const ArchiveTaskAction()])
         ],
         event: chained,
         now: now,
@@ -652,33 +585,27 @@ void main() {
 
     test('depth 3 cuts the chain: depths 0 to 2 run, 3 does not', () {
       AutomationEvent at(int depth) => AutomationEvent.cascade(
-        kind: EventKind.statusChanged,
-        eventKey: 'd$depth',
-        today: today,
-        task: task('t', status: TaskStatus.completed),
-        oldStatus: TaskStatus.pending,
-        depth: depth,
-        firedRuleIds: const {},
-      );
+            kind: EventKind.statusChanged,
+            eventKey: 'd$depth',
+            today: today,
+            task: task('t', status: TaskStatus.completed),
+            oldStatus: TaskStatus.pending,
+            depth: depth,
+            firedRuleIds: const {},
+          );
       final rules = [
-        rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]),
+        rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')])
       ];
       for (final depth in [0, 1, 2]) {
         expect(
-          AutomationEngine.evaluate(
-            rules: rules,
-            event: at(depth),
-            now: now,
-          ).actions,
+          AutomationEngine.evaluate(rules: rules, event: at(depth), now: now)
+              .actions,
           hasLength(1),
           reason: 'depth $depth',
         );
       }
-      final cut = AutomationEngine.evaluate(
-        rules: rules,
-        event: at(3),
-        now: now,
-      );
+      final cut =
+          AutomationEngine.evaluate(rules: rules, event: at(3), now: now);
       expect(cut.actions, isEmpty);
       expect(cut.skipped.single.reason, SkipReason.depthExceeded);
       // A custom limit.
@@ -693,41 +620,39 @@ void main() {
       );
     });
 
-    test(
-      'a rule that already ran for this event is skipped (second device)',
-      () {
-        final first = AutomationEngine.evaluate(
-          rules: [
-            rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]),
-          ],
-          event: completing,
-          now: now,
-        );
-        final a = first.actions.single;
-        final log = [
-          AutomationLogEntry(
-            ruleId: a.ruleId,
-            ruleName: a.ruleName,
-            eventKey: a.eventKey,
-            actionIndex: a.actionIndex,
-            status: RunStatus.success,
-            message: 'ok',
-            atMs: now.millisecondsSinceEpoch,
-            occurredOn: today,
-          ),
-        ];
-        final second = AutomationEngine.evaluate(
-          rules: [
-            rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]),
-          ],
-          event: completing,
-          now: now,
-          history: log,
-        );
-        expect(second.actions, isEmpty);
-        expect(second.skipped.single.reason, SkipReason.alreadyRanForEvent);
-      },
-    );
+    test('a rule that already ran for this event is skipped (second device)',
+        () {
+      final first = AutomationEngine.evaluate(
+        rules: [
+          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')])
+        ],
+        event: completing,
+        now: now,
+      );
+      final a = first.actions.single;
+      final log = [
+        AutomationLogEntry(
+          ruleId: a.ruleId,
+          ruleName: a.ruleName,
+          eventKey: a.eventKey,
+          actionIndex: a.actionIndex,
+          status: RunStatus.success,
+          message: 'ok',
+          atMs: now.millisecondsSinceEpoch,
+          occurredOn: today,
+        ),
+      ];
+      final second = AutomationEngine.evaluate(
+        rules: [
+          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')])
+        ],
+        event: completing,
+        now: now,
+        history: log,
+      );
+      expect(second.actions, isEmpty);
+      expect(second.skipped.single.reason, SkipReason.alreadyRanForEvent);
+    });
 
     test('a failed earlier run does not block a retry', () {
       final log = [
@@ -744,7 +669,7 @@ void main() {
       ];
       final result = AutomationEngine.evaluate(
         rules: [
-          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]),
+          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')])
         ],
         event: completing,
         now: now,
@@ -754,30 +679,26 @@ void main() {
     });
 
     List<AutomationLogEntry> runs(String ruleId, int n, {int ago = 1000}) => [
-      for (var i = 0; i < n; i++)
-        AutomationLogEntry(
-          ruleId: ruleId,
-          ruleName: 'Rule $ruleId',
-          eventKey: 'old$i',
-          actionIndex: 0,
-          status: RunStatus.success,
-          message: 'ok',
-          atMs: now.millisecondsSinceEpoch - ago - i,
-          occurredOn: today,
-        ),
-    ];
+          for (var i = 0; i < n; i++)
+            AutomationLogEntry(
+              ruleId: ruleId,
+              ruleName: 'Rule $ruleId',
+              eventKey: 'old$i',
+              actionIndex: 0,
+              status: RunStatus.success,
+              message: 'ok',
+              atMs: now.millisecondsSinceEpoch - ago - i,
+              occurredOn: today,
+            ),
+        ];
 
     test('per-rule rate cap trips and names the runaway rule', () {
-      final r = rule('r', const TaskCompletedTrigger(), [
-        const AddTagAction('x'),
-      ]);
+      final r =
+          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]);
       expect(
         AutomationEngine.evaluate(
-          rules: [r],
-          event: completing,
-          now: now,
-          history: runs('r', 9),
-        ).actions,
+                rules: [r], event: completing, now: now, history: runs('r', 9))
+            .actions,
         hasLength(1),
       );
       final tripped = AutomationEngine.evaluate(
@@ -792,9 +713,8 @@ void main() {
     });
 
     test('runs older than the window do not count', () {
-      final r = rule('r', const TaskCompletedTrigger(), [
-        const AddTagAction('x'),
-      ]);
+      final r =
+          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]);
       final result = AutomationEngine.evaluate(
         rules: [r],
         event: completing,
@@ -805,10 +725,11 @@ void main() {
     });
 
     test('global cap across rules', () {
-      final r = rule('r', const TaskCompletedTrigger(), [
-        const AddTagAction('x'),
-      ]);
-      final history = [for (var k = 0; k < 6; k++) ...runs('other$k', 9)];
+      final r =
+          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]);
+      final history = [
+        for (var k = 0; k < 6; k++) ...runs('other$k', 9),
+      ];
       final result = AutomationEngine.evaluate(
         rules: [r],
         event: completing,
@@ -821,9 +742,8 @@ void main() {
     });
 
     test('the cap counts distinct events, not actions', () {
-      final r = rule('r', const TaskCompletedTrigger(), [
-        const AddTagAction('x'),
-      ]);
+      final r =
+          rule('r', const TaskCompletedTrigger(), [const AddTagAction('x')]);
       final multi = [
         for (var a = 0; a < 20; a++)
           AutomationLogEntry(
@@ -839,11 +759,8 @@ void main() {
       ];
       expect(
         AutomationEngine.evaluate(
-          rules: [r],
-          event: completing,
-          now: now,
-          history: multi,
-        ).actions,
+                rules: [r], event: completing, now: now, history: multi)
+            .actions,
         hasLength(1),
       );
     });
@@ -861,102 +778,61 @@ void main() {
         now: now,
       );
       expect(result.actions.map((a) => a.actionIndex), [0, 1, 2]);
-      expect(result.actions.map((a) => a.stepKey), [
-        'r|e1|0',
-        'r|e1|1',
-        'r|e1|2',
-      ]);
+      expect(
+          result.actions.map((a) => a.stepKey), ['r|e1|0', 'r|e1|1', 'r|e1|2']);
     });
   });
 
   group('deterministic created ids', () {
     test('same rule, source and event give the same id on two devices', () {
       final a = createdTaskId(
-        ruleId: 'r',
-        sourceId: 't',
-        eventKey: 'e',
-        actionIndex: 0,
-      );
+          ruleId: 'r', sourceId: 't', eventKey: 'e', actionIndex: 0);
       final b = createdTaskId(
-        ruleId: 'r',
-        sourceId: 't',
-        eventKey: 'e',
-        actionIndex: 0,
-      );
+          ruleId: 'r', sourceId: 't', eventKey: 'e', actionIndex: 0);
       expect(a, b);
       expect(a.version, 5);
     });
 
     test('any part changing changes the id', () {
       final base = createdTaskId(
-        ruleId: 'r',
-        sourceId: 't',
-        eventKey: 'e',
-        actionIndex: 0,
-      );
+          ruleId: 'r', sourceId: 't', eventKey: 'e', actionIndex: 0);
       expect(
-        createdTaskId(
-          ruleId: 'r2',
-          sourceId: 't',
-          eventKey: 'e',
-          actionIndex: 0,
-        ),
-        isNot(base),
-      );
+          createdTaskId(
+              ruleId: 'r2', sourceId: 't', eventKey: 'e', actionIndex: 0),
+          isNot(base));
       expect(
-        createdTaskId(
-          ruleId: 'r',
-          sourceId: 't2',
-          eventKey: 'e',
-          actionIndex: 0,
-        ),
-        isNot(base),
-      );
+          createdTaskId(
+              ruleId: 'r', sourceId: 't2', eventKey: 'e', actionIndex: 0),
+          isNot(base));
       expect(
-        createdTaskId(
-          ruleId: 'r',
-          sourceId: 't',
-          eventKey: 'e2',
-          actionIndex: 0,
-        ),
-        isNot(base),
-      );
+          createdTaskId(
+              ruleId: 'r', sourceId: 't', eventKey: 'e2', actionIndex: 0),
+          isNot(base));
       expect(
-        createdTaskId(
-          ruleId: 'r',
-          sourceId: 't',
-          eventKey: 'e',
-          actionIndex: 1,
-        ),
-        isNot(base),
-      );
+          createdTaskId(
+              ruleId: 'r', sourceId: 't', eventKey: 'e', actionIndex: 1),
+          isNot(base));
       expect(
-        createdTaskId(
-          ruleId: 'r',
-          sourceId: null,
-          eventKey: 'e',
-          actionIndex: 0,
-        ),
-        isNot(base),
-      );
+          createdTaskId(
+              ruleId: 'r', sourceId: null, eventKey: 'e', actionIndex: 0),
+          isNot(base));
     });
 
     test('two devices running the same time trigger create one task', () {
-      final r = rule('daily', const TimeOfDayTrigger(minuteOfDay: 540), [
-        const CreateTaskAction(title: 'Plan the day'),
-      ]);
+      final r = rule(
+        'daily',
+        const TimeOfDayTrigger(minuteOfDay: 540),
+        [const CreateTaskAction(title: 'Plan the day')],
+      );
       // Each device ticks over a different window around 09:00. The event key
       // for a time-of-day rule is per rule and day, so the ids still agree.
       AutomationEvent tick(int from, int to) => AutomationEvent.timeTick(
-        today: today,
-        fromMinute: from,
-        toMinute: to,
-      );
+            today: today,
+            fromMinute: from,
+            toMinute: to,
+          );
       final a = AutomationEngine.evaluate(
-        rules: [r],
-        event: tick(530, 545),
-        now: now,
-      );
+          rules: [r], event: tick(530, 545), now: now);
       final b = AutomationEngine.evaluate(
         rules: [r],
         event: tick(538, 541),
@@ -964,9 +840,7 @@ void main() {
       );
       expect(a.actions.single.eventKey, 'time:2026-03-20:540');
       expect(
-        a.actions.single.createdEntityId,
-        b.actions.single.createdEntityId,
-      );
+          a.actions.single.createdEntityId, b.actions.single.createdEntityId);
       var store = <String, RuleTask>{};
       store = AutomationEngine.apply(a.actions.single, store).tasks;
       final secondApply = AutomationEngine.apply(b.actions.single, store);
@@ -977,15 +851,13 @@ void main() {
 
   group('sweep for date triggers', () {
     final rules = [
-      rule('due', const DueDateReachedTrigger(), [
-        const ChangePriorityAction(Priority.veryHigh),
-      ]),
-      rule('soon', const DaysBeforeDueTrigger(days: 2), [
-        const AddTagAction('soon'),
-      ]),
-      rule('soon7', const DaysBeforeDueTrigger(days: 7), [
-        const AddTagAction('week'),
-      ], enabled: false),
+      rule('due', const DueDateReachedTrigger(),
+          [const ChangePriorityAction(Priority.veryHigh)]),
+      rule('soon', const DaysBeforeDueTrigger(days: 2),
+          [const AddTagAction('soon')]),
+      rule('soon7', const DaysBeforeDueTrigger(days: 7),
+          [const AddTagAction('week')],
+          enabled: false),
     ];
     final tasks = [
       task('a', due: '2026-03-20'),
@@ -1004,10 +876,10 @@ void main() {
         today: today,
         now: now,
       );
-      expect(r.actions.map((a) => '${a.ruleId}:${a.taskId}').toList(), [
-        'due:a',
-        'soon:b',
-      ]);
+      expect(
+        r.actions.map((a) => '${a.ruleId}:${a.taskId}').toList(),
+        ['due:a', 'soon:b'],
+      );
     });
 
     test('re-running the sweep the same day plans nothing new', () {
@@ -1042,19 +914,17 @@ void main() {
 
     test('the sweep respects the cap across tasks', () {
       final many = [
-        for (var i = 0; i < 80; i++) task('t$i', due: '2026-03-20'),
+        for (var i = 0; i < 80; i++) task('t$i', due: '2026-03-20')
       ];
       final r = AutomationEngine.evaluateSweep(
         rules: [
-          rule('due', const DueDateReachedTrigger(), [const AddTagAction('x')]),
+          rule('due', const DueDateReachedTrigger(), [const AddTagAction('x')])
         ],
         tasks: many,
         today: today,
         now: now,
         limits: const AutomationLimits(
-          maxRunsPerRulePerWindow: 1000,
-          maxRunsPerWindow: 50,
-        ),
+            maxRunsPerRulePerWindow: 1000, maxRunsPerWindow: 50),
       );
       expect(r.actions.length, 50);
     });
@@ -1067,9 +937,8 @@ void main() {
           const AddTagAction('shipped'),
           const CreateTaskAction(title: 'Retro'),
         ]),
-        rule('new', const TaskCreatedTrigger(), [
-          const ChangePriorityAction(Priority.low),
-        ]),
+        rule('new', const TaskCreatedTrigger(),
+            [const ChangePriorityAction(Priority.low)]),
       ];
       final t = task('t', status: TaskStatus.completed);
       final result = AutomationEngine.dryRun(
@@ -1080,9 +949,8 @@ void main() {
       );
       expect(result.steps.map((s) => s.action.ruleId), ['done', 'done', 'new']);
       expect(result.finalTasks['t']!.tags, {'shipped'});
-      final created = result.finalTasks.values.firstWhere(
-        (x) => x.title == 'Retro',
-      );
+      final created =
+          result.finalTasks.values.firstWhere((x) => x.title == 'Retro');
       expect(created.priority, Priority.low);
       expect(result.truncated, isFalse);
       expect(result.hitLoopGuard, isFalse);
@@ -1090,12 +958,16 @@ void main() {
 
     test('two rules that flip a status are stopped by the guards', () {
       final rules = [
-        rule('ab', const StatusChangedTrigger(to: TaskStatus.inProgress), [
-          const ChangeStatusAction(TaskStatus.pending),
-        ]),
-        rule('ba', const StatusChangedTrigger(to: TaskStatus.pending), [
-          const ChangeStatusAction(TaskStatus.inProgress),
-        ]),
+        rule(
+          'ab',
+          const StatusChangedTrigger(to: TaskStatus.inProgress),
+          [const ChangeStatusAction(TaskStatus.pending)],
+        ),
+        rule(
+          'ba',
+          const StatusChangedTrigger(to: TaskStatus.pending),
+          [const ChangeStatusAction(TaskStatus.inProgress)],
+        ),
       ];
       final t = task('t', status: TaskStatus.inProgress);
       final result = AutomationEngine.dryRun(
@@ -1113,9 +985,8 @@ void main() {
 
     test('a create-task rule on task created stops at the depth cap', () {
       final rules = [
-        rule('spawn', const TaskCreatedTrigger(), [
-          const CreateTaskAction(title: 'again'),
-        ]),
+        rule('spawn', const TaskCreatedTrigger(),
+            [const CreateTaskAction(title: 'again')]),
       ];
       final t = task('t');
       final result = AutomationEngine.dryRun(
@@ -1133,9 +1004,8 @@ void main() {
     test('the simulation step cap truncates', () {
       final rules = [
         for (var i = 0; i < 6; i++)
-          rule('r$i', const TaskCreatedTrigger(), [
-            const CreateTaskAction(title: 'x'),
-          ]),
+          rule('r$i', const TaskCreatedTrigger(),
+              [const CreateTaskAction(title: 'x')]),
       ];
       final t = task('t');
       final result = AutomationEngine.dryRun(
@@ -1174,17 +1044,22 @@ void main() {
         const ArchiveTaskAction(),
         const SendNotificationAction('x'),
       ];
-      return rule('r$i', triggers[rnd.nextInt(triggers.length)], [
-        for (var k = 0; k <= rnd.nextInt(3); k++)
-          actions[rnd.nextInt(actions.length)],
-      ], priority: rnd.nextInt(3));
+      return rule(
+        'r$i',
+        triggers[rnd.nextInt(triggers.length)],
+        [
+          for (var k = 0; k <= rnd.nextInt(3); k++)
+            actions[rnd.nextInt(actions.length)]
+        ],
+        priority: rnd.nextInt(3),
+      );
     }
 
     for (var seed = 0; seed < 60; seed++) {
       test('seed $seed', () {
         final rnd = Random(seed);
         final rules = [
-          for (var i = 0; i < 2 + rnd.nextInt(6); i++) randomRule(rnd, i),
+          for (var i = 0; i < 2 + rnd.nextInt(6); i++) randomRule(rnd, i)
         ];
         final t = task('t', status: TaskStatus.values[rnd.nextInt(6)]);
         final event = rnd.nextBool()
@@ -1194,11 +1069,11 @@ void main() {
                 TaskStatus.values[rnd.nextInt(6)],
               );
         DryRunResult run(List<AutomationRule> rs) => AutomationEngine.dryRun(
-          rules: rs,
-          event: event,
-          tasks: [t],
-          now: now,
-        );
+              rules: rs,
+              event: event,
+              tasks: [t],
+              now: now,
+            );
         final a = run(rules);
         final b = run(rules);
         // Deterministic: same plan twice.

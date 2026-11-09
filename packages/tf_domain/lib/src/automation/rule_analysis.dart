@@ -98,21 +98,21 @@ const int maxRuleNameLength = 80;
 /// English labels for the summary. The summary is a convenience for the
 /// builder and list; the app localises it at the UI layer.
 String priorityLabel(Priority p) => switch (p) {
-  Priority.veryHigh => 'Very High',
-  Priority.high => 'High',
-  Priority.medium => 'Medium',
-  Priority.low => 'Low',
-  Priority.veryLow => 'Very Low',
-};
+      Priority.veryHigh => 'Very High',
+      Priority.high => 'High',
+      Priority.medium => 'Medium',
+      Priority.low => 'Low',
+      Priority.veryLow => 'Very Low',
+    };
 
 String automationStatusLabel(TaskStatus s) => switch (s) {
-  TaskStatus.completed => 'Completed',
-  TaskStatus.inProgress => 'In progress',
-  TaskStatus.pending => 'Pending',
-  TaskStatus.notStarted => 'Not started',
-  TaskStatus.onHold => 'On hold',
-  TaskStatus.cancelled => 'Cancelled',
-};
+      TaskStatus.completed => 'Completed',
+      TaskStatus.inProgress => 'In progress',
+      TaskStatus.pending => 'Pending',
+      TaskStatus.notStarted => 'Not started',
+      TaskStatus.onHold => 'On hold',
+      TaskStatus.cancelled => 'Cancelled',
+    };
 
 /// Rule validation.
 abstract final class RuleValidator {
@@ -218,16 +218,17 @@ abstract final class RuleValidator {
   static bool isSavable(
     AutomationRule rule, {
     Iterable<AutomationRule> otherRules = const [],
-  }) => !validate(rule, otherRules: otherRules).any((i) => i.isError);
+  }) =>
+      !validate(rule, otherRules: otherRules).any((i) => i.isError);
 
   static String _verb(ActionKind k) => switch (k) {
-    ActionKind.changePriority => 'change a priority',
-    ActionKind.changeStatus => 'change a status',
-    ActionKind.addTag => 'add a tag',
-    ActionKind.moveToSection => 'move a task',
-    ActionKind.archiveTask => 'archive a task',
-    _ => 'act on a task',
-  };
+        ActionKind.changePriority => 'change a priority',
+        ActionKind.changeStatus => 'change a status',
+        ActionKind.addTag => 'add a tag',
+        ActionKind.moveToSection => 'move a task',
+        ActionKind.archiveTask => 'archive a task',
+        _ => 'act on a task',
+      };
 
   static void _trigger(
     AutomationTrigger t,
@@ -248,9 +249,7 @@ abstract final class RuleValidator {
       case TimeOfDayTrigger(:final minuteOfDay, :final weekdays):
         if (minuteOfDay < 0 || minuteOfDay > 1439) {
           error(
-            IssueCode.invalidTime,
-            'Choose a time between 00:00 and 23:59.',
-          );
+              IssueCode.invalidTime, 'Choose a time between 00:00 and 23:59.');
         }
         if (weekdays.any((w) => w < 1 || w > 7)) {
           error(IssueCode.invalidWeekday, 'Weekdays are Monday to Sunday.');
@@ -310,15 +309,11 @@ abstract final class RuleValidator {
       case CreateTaskAction(:final title, :final dueInDays):
         if (title.trim().isEmpty) {
           error(
-            IssueCode.actionParamMissing,
-            'Enter a title for the new task.',
-          );
+              IssueCode.actionParamMissing, 'Enter a title for the new task.');
         }
         if (dueInDays != null && (dueInDays < 0 || dueInDays > 3650)) {
-          error(
-            IssueCode.invalidDays,
-            'The due date must be 0 to 3650 days ahead.',
-          );
+          error(IssueCode.invalidDays,
+              'The due date must be 0 to 3650 days ahead.');
         }
       case MoveToSectionAction(:final sectionId):
         if (sectionId.trim().isEmpty) {
@@ -337,7 +332,7 @@ abstract final class RuleValidator {
 abstract final class LoopAnalysis {
   /// What a rule's actions can emit, as `(kind, newStatus, oldStatus)`.
   static List<({EventKind kind, TaskStatus? status, TaskStatus? oldStatus})>
-  _emitted(AutomationRule r) {
+      _emitted(AutomationRule r) {
     // While the rule runs, the task is in the status its trigger names, if the
     // trigger names one.
     final TaskStatus? known = switch (r.trigger) {
@@ -354,13 +349,13 @@ abstract final class LoopAnalysis {
           out.add((
             kind: EventKind.statusChanged,
             status: status,
-            oldStatus: known,
+            oldStatus: known
           ));
         case CreateTaskAction():
           out.add((
             kind: EventKind.taskCreated,
             status: TaskStatus.notStarted,
-            oldStatus: null,
+            oldStatus: null
           ));
         default:
           break;
@@ -382,10 +377,9 @@ abstract final class LoopAnalysis {
         e.kind == EventKind.statusChanged &&
             (to == null || to == e.status) &&
             (from == null || e.oldStatus == null || from == e.oldStatus),
-      TaskCompletedTrigger() =>
-        e.kind == EventKind.statusChanged &&
-            e.status == TaskStatus.completed &&
-            e.oldStatus != TaskStatus.completed,
+      TaskCompletedTrigger() => e.kind == EventKind.statusChanged &&
+          e.status == TaskStatus.completed &&
+          e.oldStatus != TaskStatus.completed,
       TaskCreatedTrigger() => e.kind == EventKind.taskCreated,
       _ => false,
     };
@@ -397,8 +391,7 @@ abstract final class LoopAnalysis {
         ? RuleTask(
             id: '_',
             status: TaskStatus.notStarted,
-            priority:
-                from.actions
+            priority: from.actions
                     .whereType<CreateTaskAction>()
                     .map((a) => a.priority)
                     .firstWhere((p) => p != null, orElse: () => null) ??
@@ -414,10 +407,7 @@ abstract final class LoopAnalysis {
           c,
     ];
     return AutomationEngine.conditionsHold(
-      checkable,
-      after,
-      LocalDate(2000, 1, 1),
-    );
+        checkable, after, LocalDate(2000, 1, 1));
   }
 
   /// Every cycle among the enabled rules in [rules], one warning per strongly
@@ -548,18 +538,18 @@ abstract final class RuleSummary {
   }
 
   static String _trigger(AutomationTrigger t) => switch (t) {
-    StatusChangedTrigger(:final from, :final to) =>
-      "When a task's status changes"
-          '${from == null ? '' : ' from ${automationStatusLabel(from)}'}'
-          '${to == null ? '' : ' to ${automationStatusLabel(to)}'}',
-    DueDateReachedTrigger() => "When a task's due date arrives",
-    DaysBeforeDueTrigger(:final days) =>
-      'When a task is due in $days ${days == 1 ? 'day' : 'days'}',
-    TimeOfDayTrigger(:final minuteOfDay, :final weekdays) =>
-      '${_days(weekdays)} at ${_hhmm(minuteOfDay)}',
-    TaskCompletedTrigger() => 'When a task is completed',
-    TaskCreatedTrigger() => 'When a task is created',
-  };
+        StatusChangedTrigger(:final from, :final to) =>
+          "When a task's status changes"
+              '${from == null ? '' : ' from ${automationStatusLabel(from)}'}'
+              '${to == null ? '' : ' to ${automationStatusLabel(to)}'}',
+        DueDateReachedTrigger() => "When a task's due date arrives",
+        DaysBeforeDueTrigger(:final days) =>
+          'When a task is due in $days ${days == 1 ? 'day' : 'days'}',
+        TimeOfDayTrigger(:final minuteOfDay, :final weekdays) =>
+          '${_days(weekdays)} at ${_hhmm(minuteOfDay)}',
+        TaskCompletedTrigger() => 'When a task is completed',
+        TaskCreatedTrigger() => 'When a task is created',
+      };
 
   static String _days(Set<int> weekdays) {
     if (weekdays.isEmpty || weekdays.length == 7) return 'Every day';
@@ -624,23 +614,23 @@ abstract final class RuleSummary {
   static String _action(
     AutomationAction a,
     String Function(ConditionField, String)? nameOf,
-  ) => switch (a) {
-    ChangePriorityAction(:final priority) =>
-      'set the priority to ${priorityLabel(priority)}',
-    ChangeStatusAction(:final status) =>
-      'set the status to ${automationStatusLabel(status)}',
-    AddTagAction(:final tag) => 'add the tag "$tag"',
-    SendNotificationAction(:final message) =>
-      message.trim().isEmpty
-          ? 'send a notification'
-          : 'send a notification saying "$message"',
-    CreateTaskAction(:final title, :final dueInDays) =>
-      'create the task "$title"'
-          '${dueInDays == null ? '' : ' due in $dueInDays ${dueInDays == 1 ? 'day' : 'days'}'}',
-    MoveToSectionAction(:final sectionId) =>
-      'move it to ${nameOf == null ? sectionId : nameOf(ConditionField.section, sectionId)}',
-    ArchiveTaskAction() => 'archive it',
-  };
+  ) =>
+      switch (a) {
+        ChangePriorityAction(:final priority) =>
+          'set the priority to ${priorityLabel(priority)}',
+        ChangeStatusAction(:final status) =>
+          'set the status to ${automationStatusLabel(status)}',
+        AddTagAction(:final tag) => 'add the tag "$tag"',
+        SendNotificationAction(:final message) => message.trim().isEmpty
+            ? 'send a notification'
+            : 'send a notification saying "$message"',
+        CreateTaskAction(:final title, :final dueInDays) =>
+          'create the task "$title"'
+              '${dueInDays == null ? '' : ' due in $dueInDays ${dueInDays == 1 ? 'day' : 'days'}'}',
+        MoveToSectionAction(:final sectionId) =>
+          'move it to ${nameOf == null ? sectionId : nameOf(ConditionField.section, sectionId)}',
+        ArchiveTaskAction() => 'archive it',
+      };
 
   static String _join(List<String> parts) {
     if (parts.length == 1) return parts.single;
@@ -683,13 +673,11 @@ abstract final class RulePreview {
         TimeOfDayTrigger() => false,
       };
     }).toList();
-    final matching =
-        candidates
-            .where(
-              (t) => AutomationEngine.conditionsHold(rule.conditions, t, today),
-            )
-            .toList()
-          ..sort((a, b) => a.id.compareTo(b.id));
+    final matching = candidates
+        .where(
+            (t) => AutomationEngine.conditionsHold(rule.conditions, t, today))
+        .toList()
+      ..sort((a, b) => a.id.compareTo(b.id));
     return PreviewResult(
       matching: matching.length,
       considered: candidates.length,

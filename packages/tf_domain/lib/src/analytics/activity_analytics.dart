@@ -285,9 +285,10 @@ abstract final class ActivityAnalytics {
   static int focusMinutes(
     Iterable<AnalyticsFocus> sessions,
     AnalyticsPeriod period,
-  ) => sessions
-      .where((s) => period.contains(s.date))
-      .fold<int>(0, (a, s) => a + s.minutes);
+  ) =>
+      sessions
+          .where((s) => period.contains(s.date))
+          .fold<int>(0, (a, s) => a + s.minutes);
 
   // -- habits -----------------------------------------------------------------
 
@@ -297,9 +298,8 @@ abstract final class ActivityAnalytics {
     Iterable<AnalyticsHabitDay> days,
     AnalyticsPeriod period,
   ) {
-    final counted = days
-        .where((d) => period.contains(d.date) && !d.skipped)
-        .toList();
+    final counted =
+        days.where((d) => period.contains(d.date) && !d.skipped).toList();
     if (counted.isEmpty) {
       return const ChartResult.insufficient(
         needs: 'at least one scheduled habit day in this period',
@@ -321,19 +321,14 @@ abstract final class ActivityAnalytics {
       );
       if (d.done) done++;
     }
-    final rates =
-        [
-          for (final e in perHabit.entries)
-            HabitRate(
-              habitId: e.key,
-              done: e.value.done,
-              eligible: e.value.eligible,
-            ),
-        ]..sort((a, b) {
-          final c =
-              b.done * a.eligible - a.done * b.eligible; // b.rate - a.rate
-          return c != 0 ? c : a.habitId.compareTo(b.habitId);
-        });
+    final rates = [
+      for (final e in perHabit.entries)
+        HabitRate(
+            habitId: e.key, done: e.value.done, eligible: e.value.eligible),
+    ]..sort((a, b) {
+        final c = b.done * a.eligible - a.done * b.eligible; // b.rate - a.rate
+        return c != 0 ? c : a.habitId.compareTo(b.habitId);
+      });
     final dates = perDay.keys.toList()..sort();
     return ChartResult.data(
       HabitRates(
@@ -344,7 +339,7 @@ abstract final class ActivityAnalytics {
           for (final d in dates)
             (
               date: d,
-              percent: analyticsPercentOf(perDay[d]!.done, perDay[d]!.eligible),
+              percent: analyticsPercentOf(perDay[d]!.done, perDay[d]!.eligible)
             ),
         ],
       ),
@@ -358,15 +353,15 @@ abstract final class ActivityAnalytics {
   static int dailyProductivity({
     required int focusMinutes,
     required int tasksDone,
-  }) => (focusMinutes / 60 * 5 + tasksDone * 2).round();
+  }) =>
+      (focusMinutes / 60 * 5 + tasksDone * 2).round();
 
   /// Pearson correlation of two equally long series, or 0 when either is
   /// constant. Throws if the lengths differ or there are fewer than two points.
   static double pearson(List<num> xs, List<num> ys) {
     if (xs.length != ys.length) {
       throw ArgumentError(
-        'series differ in length: ${xs.length} vs ${ys.length}',
-      );
+          'series differ in length: ${xs.length} vs ${ys.length}');
     }
     if (xs.length < 2) throw ArgumentError('need at least two points');
     final n = xs.length;
@@ -425,8 +420,7 @@ abstract final class ActivityAnalytics {
     points.sort((a, b) => a.date.compareTo(b.date));
     if (points.length < 3) {
       return const ChartResult.insufficient(
-        needs:
-            'at least 3 days with a mood log and either focus time or a '
+        needs: 'at least 3 days with a mood log and either focus time or a '
             'completed task',
       );
     }
@@ -579,9 +573,7 @@ abstract final class ActivityAnalytics {
     final int? completion = cohort.isEmpty
         ? null
         : analyticsPercentOf(
-            cohort.where((t) => t.isCompleted).length,
-            cohort.length,
-          );
+            cohort.where((t) => t.isCompleted).length, cohort.length);
 
     final done = list
         .where(
@@ -595,9 +587,7 @@ abstract final class ActivityAnalytics {
     final int? onTime = done.isEmpty
         ? null
         : analyticsPercentOf(
-            done.where((t) => !t.completedLate).length,
-            done.length,
-          );
+            done.where((t) => !t.completedLate).length, done.length);
 
     final byDay = <LocalDate, int>{};
     for (final f in focus) {
@@ -649,26 +639,21 @@ abstract final class ActivityAnalytics {
   }) {
     final period = AnalyticsPeriod.custom(month.start, month.end);
     final created = tasks
-        .where(
-          (t) =>
-              !t.isCancelled &&
-              t.createdOn != null &&
-              period.contains(t.createdOn!),
-        )
+        .where((t) =>
+            !t.isCancelled &&
+            t.createdOn != null &&
+            period.contains(t.createdOn!))
         .length;
     final completed = tasks
-        .where(
-          (t) =>
-              t.isCompleted &&
-              t.completedOn != null &&
-              period.contains(t.completedOn!),
-        )
+        .where((t) =>
+            t.isCompleted &&
+            t.completedOn != null &&
+            period.contains(t.completedOn!))
         .toList();
     final fs = focus.where((f) => period.contains(f.date)).toList();
     final ms = moods.where((m) => period.contains(m.date)).toList();
-    final hs = habitDays
-        .where((h) => period.contains(h.date) && !h.skipped)
-        .toList();
+    final hs =
+        habitDays.where((h) => period.contains(h.date) && !h.skipped).toList();
     if (created == 0 &&
         completed.isEmpty &&
         fs.isEmpty &&
@@ -716,7 +701,8 @@ abstract final class ActivityAnalytics {
   static PeriodDelta compare(
     AnalyticsPeriod period,
     num Function(AnalyticsPeriod) figure,
-  ) => PeriodDelta(current: figure(period), previous: figure(period.previous));
+  ) =>
+      PeriodDelta(current: figure(period), previous: figure(period.previous));
 
   /// The weekday (ISO 1..7) with the most focus minutes, or null.
   static int? bestFocusWeekday(FocusTotals totals) {

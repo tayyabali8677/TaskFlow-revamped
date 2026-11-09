@@ -131,8 +131,8 @@ final class HabitHistory {
     required Set<LocalDate> completions,
     Set<LocalDate> skips = const {},
     this.startedOn,
-  }) : completions = Set.unmodifiable(completions),
-       skips = Set.unmodifiable(skips);
+  })  : completions = Set.unmodifiable(completions),
+        skips = Set.unmodifiable(skips);
 
   final HabitSchedule schedule;
   final Set<LocalDate> completions;
@@ -292,10 +292,7 @@ final class HabitHistory {
     if (reminderMinute != null &&
         (reminderMinute < 0 || reminderMinute >= minutesPerDay)) {
       throw ArgumentError.value(
-        reminderMinute,
-        'reminderMinute',
-        'not 0..1439',
-      );
+          reminderMinute, 'reminderMinute', 'not 0..1439');
     }
     final today = now.date;
     if (!schedule.isScheduledOn(today)) return false;
@@ -424,9 +421,8 @@ final class ChallengeProgress {
       status = ChallengeStatus.active;
     }
 
-    final windowFrom = today < challenge.startDate
-        ? challenge.startDate
-        : today;
+    final windowFrom =
+        today < challenge.startDate ? challenge.startDate : today;
     final daysLeft = today > challenge.endDate
         ? 0
         : windowFrom.daysUntil(challenge.endDate) + 1;

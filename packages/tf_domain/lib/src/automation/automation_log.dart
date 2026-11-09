@@ -19,16 +19,14 @@ enum RunStatus {
   final String wire;
 
   static RunStatus fromWire(String v) => values.firstWhere(
-    (s) => s.wire == v,
-    orElse: () => throw FormatException('unknown run status "$v"'),
-  );
+        (s) => s.wire == v,
+        orElse: () => throw FormatException('unknown run status "$v"'),
+      );
 }
 
 /// The namespace automation log ids descend from.
-final Uuid automationLogNamespace = Uuid.v5(
-  taskflowRootNamespace,
-  'automation_logs',
-);
+final Uuid automationLogNamespace =
+    Uuid.v5(taskflowRootNamespace, 'automation_logs');
 
 /// One action of one rule run, for one event.
 ///
@@ -156,8 +154,8 @@ final class RuleRunStats {
       health: failures == 0
           ? RuleHealth.healthy
           : failures >= 3
-          ? RuleHealth.failing
-          : RuleHealth.degraded,
+              ? RuleHealth.failing
+              : RuleHealth.degraded,
       failingRepeatedly:
           last3.length == 3 && last3.every((r) => r.value.failed),
     );
@@ -185,10 +183,11 @@ List<AutomationLogEntry> filterLog(
     if (status != null && e.status != status) continue;
     byId[e.id.toString()] = e;
   }
-  return byId.values.toList()..sort((a, b) {
-    final c = b.atMs.compareTo(a.atMs);
-    return c != 0 ? c : a.id.toString().compareTo(b.id.toString());
-  });
+  return byId.values.toList()
+    ..sort((a, b) {
+      final c = b.atMs.compareTo(a.atMs);
+      return c != 0 ? c : a.id.toString().compareTo(b.id.toString());
+    });
 }
 
 // -- activity log (S-78) ------------------------------------------------------
@@ -272,10 +271,11 @@ List<ActivityDay> groupActivityByDay(
     for (final d in days)
       ActivityDay(
         d,
-        byDay[d]!..sort((a, b) {
-          final c = b.atMs.compareTo(a.atMs);
-          return c != 0 ? c : a.id.compareTo(b.id);
-        }),
+        byDay[d]!
+          ..sort((a, b) {
+            final c = b.atMs.compareTo(a.atMs);
+            return c != 0 ? c : a.id.compareTo(b.id);
+          }),
       ),
   ];
 }

@@ -40,7 +40,12 @@ final class DatePhrases {
     _iso = rx('$wordStart(\\d{4})-(\\d{2})-(\\d{2})$wordEnd');
     _in = rx(
       '$wordStart${alt(v.inWord)}\\s+(?<n>\\d{1,4})\\s+'
-      '(?<u>${alt([...v.weekUnits, ...v.dayUnits, ...v.monthUnits, ...v.yearUnits])})'
+      '(?<u>${alt([
+            ...v.weekUnits,
+            ...v.dayUnits,
+            ...v.monthUnits,
+            ...v.yearUnits
+          ])})'
       '$wordEnd',
     );
     _nextYear = rx('$wordStart$next\\s+${alt(v.yearUnits)}$wordEnd');

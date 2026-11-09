@@ -85,10 +85,7 @@ void main() {
 
     test('typing back to the initial text of a never-saved note is idle', () {
       final m = NoteSaveMachine(
-        save: store.save,
-        clock: clock.call,
-        initialContent: 'start',
-      );
+          save: store.save, clock: clock.call, initialContent: 'start');
       m.edit('start!');
       m.edit('start');
       expect(m.status, NoteSaveStatus.idle);
@@ -263,20 +260,18 @@ void main() {
       expect(machine.status, NoteSaveStatus.failed);
     });
 
-    test(
-      'a second caller does not auto-retry a failed in-flight write',
-      () async {
-        store.manual = true;
-        store.failWith = StateError('x');
-        machine.edit('a');
-        final one = machine.flush();
-        final two = machine.flush();
-        store.pending[0].complete();
-        expect(await one, isFalse);
-        expect(await two, isFalse);
-        expect(store.pending, hasLength(1));
-      },
-    );
+    test('a second caller does not auto-retry a failed in-flight write',
+        () async {
+      store.manual = true;
+      store.failWith = StateError('x');
+      machine.edit('a');
+      final one = machine.flush();
+      final two = machine.flush();
+      store.pending[0].complete();
+      expect(await one, isFalse);
+      expect(await two, isFalse);
+      expect(store.pending, hasLength(1));
+    });
 
     test('canClose is false while a save is in flight', () async {
       store.manual = true;

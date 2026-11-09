@@ -22,9 +22,9 @@ final class LocalMoment implements Comparable<LocalMoment> {
 
   /// Reads the wall-clock fields of [time]; seconds are dropped.
   factory LocalMoment.fromDateTime(DateTime time) => LocalMoment(
-    LocalDate(time.year, time.month, time.day),
-    time.hour * 60 + time.minute,
-  );
+        LocalDate(time.year, time.month, time.day),
+        time.hour * 60 + time.minute,
+      );
 
   /// Builds a moment from minutes since 1970-01-01 00:00 floating.
   factory LocalMoment.fromEpochMinutes(int minutes) {
@@ -52,13 +52,9 @@ final class LocalMoment implements Comparable<LocalMoment> {
   ///
   /// Platform-defined in a daylight-saving gap or overlap; the reminder
   /// planner uses a `ZoneResolver` instead, which fixes the rule.
-  DateTime toUtc() => DateTime(
-    date.year,
-    date.month,
-    date.day,
-    minute ~/ 60,
-    minute % 60,
-  ).toUtc();
+  DateTime toUtc() =>
+      DateTime(date.year, date.month, date.day, minute ~/ 60, minute % 60)
+          .toUtc();
 
   bool isBefore(LocalMoment other) => epochMinutes < other.epochMinutes;
   bool isAfter(LocalMoment other) => epochMinutes > other.epochMinutes;

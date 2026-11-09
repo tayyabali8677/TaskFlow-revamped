@@ -15,25 +15,25 @@ void main() {
     bool someday = false,
     bool template = false,
     String title = 'Pay rent',
-  }) => TaskSnapshot(
-    id: id,
-    title: title,
-    status: status,
-    createdAt: DateTime(2026),
-    dueDate: due,
-    dueTimeMinute: time,
-    isSomeday: someday,
-    isTemplate: template,
-  );
+  }) =>
+      TaskSnapshot(
+        id: id,
+        title: title,
+        status: status,
+        createdAt: DateTime(2026),
+        dueDate: due,
+        dueTimeMinute: time,
+        isSomeday: someday,
+        isTemplate: template,
+      );
 
   ReminderSpec atDue(String id, String taskId) =>
       ReminderSpec(id: id, taskId: taskId, mode: ReminderMode.atDue);
   ReminderSpec before(String id, String taskId, int minutes) => ReminderSpec(
-    id: id,
-    taskId: taskId,
-    mode: ReminderMode.beforeDue,
-    offsetMinutes: minutes,
-  );
+      id: id,
+      taskId: taskId,
+      mode: ReminderMode.beforeDue,
+      offsetMinutes: minutes);
 
   List<PlannedNotification> plan(
     List<ReminderSpec> reminders,
@@ -44,23 +44,22 @@ void main() {
     Duration horizon = const Duration(days: 14),
     int cap = 100,
     QuietHours? quiet,
-  }) => ReminderPlanner.plan(
-    reminders: reminders,
-    tasks: tasks,
-    rules: rules,
-    overrides: overrides,
-    now: at ?? now,
-    horizon: horizon,
-    cap: cap,
-    quietHours: quiet,
-  );
+  }) =>
+      ReminderPlanner.plan(
+        reminders: reminders,
+        tasks: tasks,
+        rules: rules,
+        overrides: overrides,
+        now: at ?? now,
+        horizon: horizon,
+        cap: cap,
+        quietHours: quiet,
+      );
 
   group('one-off tasks', () {
     test('at_due uses the due time; local and utc agree', () {
-      final out = plan(
-        [atDue('r', 't')],
-        [task('t', due: LocalDate(2026, 11, 2), time: 570)],
-      );
+      final out = plan([atDue('r', 't')],
+          [task('t', due: LocalDate(2026, 11, 2), time: 570)]);
       expect(out.single.fireAtLocal.toString(), '2026-11-02 09:30');
       expect(out.single.fireAtUtc, DateTime(2026, 11, 2, 9, 30).toUtc());
       expect(out.single.fireAtUtc.isUtc, isTrue);
@@ -71,18 +70,14 @@ void main() {
     });
 
     test('date-only task falls back to 09:00', () {
-      final out = plan(
-        [atDue('r', 't')],
-        [task('t', due: LocalDate(2026, 11, 2))],
-      );
+      final out =
+          plan([atDue('r', 't')], [task('t', due: LocalDate(2026, 11, 2))]);
       expect(out.single.fireAtLocal.minute, 540);
     });
 
     test('before_due offset crossing midnight', () {
-      final out = plan(
-        [before('r', 't', 30)],
-        [task('t', due: LocalDate(2026, 11, 2), time: 10)],
-      );
+      final out = plan([before('r', 't', 30)],
+          [task('t', due: LocalDate(2026, 11, 2), time: 10)]);
       expect(out.single.fireAtLocal.toString(), '2026-11-01 23:40');
     });
 
@@ -104,12 +99,11 @@ void main() {
 
     test('absolute fires at its own moment, even without a due date', () {
       final r = ReminderSpec(
-        id: 'a',
-        taskId: 't',
-        mode: ReminderMode.absolute,
-        remindDate: LocalDate(2026, 11, 3),
-        remindMinute: 480,
-      );
+          id: 'a',
+          taskId: 't',
+          mode: ReminderMode.absolute,
+          remindDate: LocalDate(2026, 11, 3),
+          remindMinute: 480);
       final out = plan([r], [task('t')]);
       expect(out.single.fireAtLocal.toString(), '2026-11-03 08:00');
     });
@@ -119,11 +113,8 @@ void main() {
         task('past', due: LocalDate(2026, 11, 1), time: 600), // == now
         task('old', due: LocalDate(2026, 10, 1)),
         task('done', due: LocalDate(2026, 11, 5), status: TaskStatus.completed),
-        task(
-          'cancel',
-          due: LocalDate(2026, 11, 5),
-          status: TaskStatus.cancelled,
-        ),
+        task('cancel',
+            due: LocalDate(2026, 11, 5), status: TaskStatus.cancelled),
         task('some', due: LocalDate(2026, 11, 5), someday: true),
         task('hold', due: LocalDate(2026, 11, 5), status: TaskStatus.onHold),
         task('undated'),
@@ -134,11 +125,10 @@ void main() {
         for (final t in tasks) atDue('r-${t.id}', t.id),
         atDue('r-missing', 'nope'),
         ReminderSpec(
-          id: 'r-dis',
-          taskId: 'ok',
-          mode: ReminderMode.atDue,
-          dismissedAt: 1,
-        ),
+            id: 'r-dis',
+            taskId: 'ok',
+            mode: ReminderMode.atDue,
+            dismissedAt: 1),
       ];
       final out = plan(reminders, tasks);
       expect(out.map((n) => n.reminderId), ['r-ok']);
@@ -148,10 +138,8 @@ void main() {
       final t1 = task('a', due: LocalDate(2026, 11, 1), time: 601);
       final edge = task('b', due: LocalDate(2026, 11, 15), time: 600);
       final over = task('c', due: LocalDate(2026, 11, 15), time: 601);
-      final out = plan(
-        [atDue('ra', 'a'), atDue('rb', 'b'), atDue('rc', 'c')],
-        [t1, edge, over],
-      );
+      final out = plan([atDue('ra', 'a'), atDue('rb', 'b'), atDue('rc', 'c')],
+          [t1, edge, over]);
       expect(out.map((n) => n.reminderId), ['ra', 'rb']);
     });
 
@@ -160,11 +148,8 @@ void main() {
         for (var i = 0; i < 10; i++)
           task('t$i', due: LocalDate(2026, 11, 2).addDays(i)),
       ];
-      final out = plan(
-        [for (final t in tasks) atDue('r${t.id}', t.id)],
-        tasks,
-        cap: 3,
-      );
+      final out =
+          plan([for (final t in tasks) atDue('r${t.id}', t.id)], tasks, cap: 3);
       expect(out.map((n) => n.taskId), ['t0', 't1', 't2']);
     });
   });
@@ -173,20 +158,20 @@ void main() {
     const overnight = const QuietHours(startMinute: 22 * 60, endMinute: 7 * 60);
 
     test('late evening shifts to next morning', () {
-      final out = plan(
-        [atDue('r', 't')],
-        [task('t', due: LocalDate(2026, 11, 2), time: 23 * 60 + 30)],
-        quiet: overnight,
-      );
+      final out = plan([
+        atDue('r', 't')
+      ], [
+        task('t', due: LocalDate(2026, 11, 2), time: 23 * 60 + 30)
+      ], quiet: overnight);
       expect(out.single.fireAtLocal.toString(), '2026-11-03 07:00');
     });
 
     test('early morning shifts to the same morning', () {
-      final out = plan(
-        [atDue('r', 't')],
-        [task('t', due: LocalDate(2026, 11, 2), time: 3 * 60)],
-        quiet: overnight,
-      );
+      final out = plan([
+        atDue('r', 't')
+      ], [
+        task('t', due: LocalDate(2026, 11, 2), time: 3 * 60)
+      ], quiet: overnight);
       expect(out.single.fireAtLocal.toString(), '2026-11-02 07:00');
     });
 
@@ -208,11 +193,11 @@ void main() {
     });
 
     test('a shifted reminder that lands past the horizon is dropped', () {
-      final out = plan(
-        [atDue('r', 't')],
-        [task('t', due: LocalDate(2026, 11, 15), time: 9 * 60 + 59)],
-        quiet: const QuietHours(startMinute: 9 * 60, endMinute: 12 * 60),
-      );
+      final out = plan([
+        atDue('r', 't')
+      ], [
+        task('t', due: LocalDate(2026, 11, 15), time: 9 * 60 + 59)
+      ], quiet: const QuietHours(startMinute: 9 * 60, endMinute: 12 * 60));
       expect(out, isEmpty);
     });
   });
@@ -221,9 +206,7 @@ void main() {
     final daily = RecurrenceBinding(
       taskId: 'tpl',
       rule: RecurrenceRule(
-        frequency: Frequency.daily,
-        startDate: LocalDate(2026, 11, 1),
-      ),
+          frequency: Frequency.daily, startDate: LocalDate(2026, 11, 1)),
     );
     final tpl = task('tpl', template: true, time: 540, title: 'Stretch');
 
@@ -237,70 +220,54 @@ void main() {
       expect(out.map((n) => n.id).toSet().length, 14);
     });
 
-    test(
-      'completed and skipped occurrences are not planned; reschedules move',
-      () {
-        final out = plan(
-          [atDue('r', 'tpl')],
-          [tpl],
-          rules: [daily],
-          overrides: {
-            'tpl': [
-              OccurrenceOverride(
-                scheduledDate: LocalDate(2026, 11, 3),
-                status: TaskStatus.completed,
-              ),
-              OccurrenceOverride(
-                scheduledDate: LocalDate(2026, 11, 4),
-                status: TaskStatus.cancelled,
-              ),
-              OccurrenceOverride(
-                scheduledDate: LocalDate(2026, 11, 5),
-                rescheduledTo: LocalDate(2026, 11, 20),
-              ),
-            ],
-          },
-        );
-        final dates = out.map((n) => n.occurrenceDate.toString()).toList();
-        expect(dates, isNot(contains('2026-11-03')));
-        expect(dates, isNot(contains('2026-11-04')));
-        // The 5th now lands on the 20th: outside the 14-day horizon.
-        expect(dates, isNot(contains('2026-11-05')));
-        expect(out.length, 11);
-      },
-    );
-
-    test('completing occurrence N makes N+1 the next one', () {
-      final first = plan(
+    test('completed and skipped occurrences are not planned; reschedules move',
+        () {
+      final out = plan(
         [atDue('r', 'tpl')],
         [tpl],
         rules: [daily],
-        at: DateTime(2026, 11, 1, 8),
-      );
-      expect(first.first.occurrenceDate, LocalDate(2026, 11, 1));
-      final after = plan(
-        [atDue('r', 'tpl')],
-        [tpl],
-        rules: [daily],
-        at: DateTime(2026, 11, 1, 8),
         overrides: {
           'tpl': [
             OccurrenceOverride(
-              scheduledDate: LocalDate(2026, 11, 1),
-              status: TaskStatus.completed,
-            ),
+                scheduledDate: LocalDate(2026, 11, 3),
+                status: TaskStatus.completed),
+            OccurrenceOverride(
+                scheduledDate: LocalDate(2026, 11, 4),
+                status: TaskStatus.cancelled),
+            OccurrenceOverride(
+                scheduledDate: LocalDate(2026, 11, 5),
+                rescheduledTo: LocalDate(2026, 11, 20)),
           ],
         },
       );
+      final dates = out.map((n) => n.occurrenceDate.toString()).toList();
+      expect(dates, isNot(contains('2026-11-03')));
+      expect(dates, isNot(contains('2026-11-04')));
+      // The 5th now lands on the 20th: outside the 14-day horizon.
+      expect(dates, isNot(contains('2026-11-05')));
+      expect(out.length, 11);
+    });
+
+    test('completing occurrence N makes N+1 the next one', () {
+      final first = plan([atDue('r', 'tpl')], [tpl],
+          rules: [daily], at: DateTime(2026, 11, 1, 8));
+      expect(first.first.occurrenceDate, LocalDate(2026, 11, 1));
+      final after = plan([atDue('r', 'tpl')], [tpl],
+          rules: [daily],
+          at: DateTime(2026, 11, 1, 8),
+          overrides: {
+            'tpl': [
+              OccurrenceOverride(
+                  scheduledDate: LocalDate(2026, 11, 1),
+                  status: TaskStatus.completed),
+            ],
+          });
       expect(after.first.occurrenceDate, LocalDate(2026, 11, 2));
     });
 
     test('paused rule and template without rule plan nothing', () {
-      final paused = RecurrenceBinding(
-        taskId: 'tpl',
-        rule: daily.rule,
-        paused: true,
-      );
+      final paused =
+          RecurrenceBinding(taskId: 'tpl', rule: daily.rule, paused: true);
       expect(plan([atDue('r', 'tpl')], [tpl], rules: [paused]), isEmpty);
       expect(plan([atDue('r', 'tpl')], [tpl]), isEmpty);
     });
@@ -309,31 +276,21 @@ void main() {
       final weekly = RecurrenceBinding(
         taskId: 'tpl',
         rule: RecurrenceRule(
-          frequency: Frequency.weekly,
-          startDate: LocalDate(2026, 11, 22),
-        ),
+            frequency: Frequency.weekly, startDate: LocalDate(2026, 11, 22)),
       );
       final out = plan([before('r', 'tpl', 2 * 1440)], [tpl], rules: [weekly]);
       // Occurrence 11-22 09:00 fires 11-20 09:00: outside 14 days of 11-01.
       expect(out, isEmpty);
-      final wide = plan(
-        [before('r', 'tpl', 2 * 1440)],
-        [tpl],
-        rules: [weekly],
-        horizon: const Duration(days: 21),
-      );
+      final wide = plan([before('r', 'tpl', 2 * 1440)], [tpl],
+          rules: [weekly], horizon: const Duration(days: 21));
       expect(wide.single.fireAtLocal.toString(), '2026-11-20 09:00');
       expect(wide.single.occurrenceDate, LocalDate(2026, 11, 22));
     });
 
     test('offset crossing midnight on a recurring task', () {
       final early = task('tpl', template: true, time: 15);
-      final out = plan(
-        [before('r', 'tpl', 30)],
-        [early],
-        rules: [daily],
-        horizon: const Duration(days: 2),
-      );
+      final out = plan([before('r', 'tpl', 30)], [early],
+          rules: [daily], horizon: const Duration(days: 2));
       expect(out.first.fireAtLocal.toString(), '2026-11-01 23:45');
       expect(out.first.occurrenceDate, LocalDate(2026, 11, 2));
     });
@@ -342,28 +299,21 @@ void main() {
       final monthly = RecurrenceBinding(
         taskId: 'tpl',
         rule: RecurrenceRule(
-          frequency: Frequency.monthly,
-          startDate: LocalDate(2026, 1, 31),
-        ),
+            frequency: Frequency.monthly, startDate: LocalDate(2026, 1, 31)),
       );
-      final out = plan(
-        [atDue('r', 'tpl')],
-        [tpl],
-        rules: [monthly],
-        at: DateTime(2026, 2, 20, 10),
-      );
+      final out = plan([atDue('r', 'tpl')], [tpl],
+          rules: [monthly], at: DateTime(2026, 2, 20, 10));
       expect(out.single.occurrenceDate, LocalDate(2026, 2, 28));
       expect(out.single.fireAtLocal.toString(), '2026-02-28 09:00');
     });
 
     test('absolute reminder on a template fires once', () {
       final r = ReminderSpec(
-        id: 'a',
-        taskId: 'tpl',
-        mode: ReminderMode.absolute,
-        remindDate: LocalDate(2026, 11, 4),
-        remindMinute: 600,
-      );
+          id: 'a',
+          taskId: 'tpl',
+          mode: ReminderMode.absolute,
+          remindDate: LocalDate(2026, 11, 4),
+          remindMinute: 600);
       final out = plan([r], [tpl], rules: [daily]);
       expect(out.single.fireAtLocal.toString(), '2026-11-04 10:00');
       expect(out.single.occurrenceDate, isNull);
@@ -377,10 +327,8 @@ void main() {
       final b = plan([atDue('r', 't')], tasks);
       expect(a, b);
       expect(a.single.hashCode, b.single.hashCode);
-      final moved = plan(
-        [atDue('r', 't')],
-        [task('t', due: LocalDate(2026, 11, 9), time: 600)],
-      );
+      final moved = plan([atDue('r', 't')],
+          [task('t', due: LocalDate(2026, 11, 9), time: 600)]);
       expect(moved.single.id, a.single.id);
       expect(moved.single.fireAtLocal == a.single.fireAtLocal, isFalse);
       expect(a.single.toString(), contains('r'));
@@ -391,10 +339,8 @@ void main() {
       final two = ReminderPlanner.notificationId('r', LocalDate(2026, 11, 3));
       expect(one, isNot(two));
       expect(one, inInclusiveRange(0, 0x7fffffff));
-      expect(
-        ReminderPlanner.notificationId('r', null),
-        ReminderPlanner.notificationId('r', null),
-      );
+      expect(ReminderPlanner.notificationId('r', null),
+          ReminderPlanner.notificationId('r', null));
     });
 
     test('colliding hashes are separated deterministically', () {
@@ -435,18 +381,15 @@ void main() {
     });
     test('ReminderSpec validates', () {
       expect(
-        () => ReminderSpec(
-          id: 'r',
-          taskId: 't',
-          mode: ReminderMode.beforeDue,
-          offsetMinutes: -1,
-        ),
-        throwsArgumentError,
-      );
+          () => ReminderSpec(
+              id: 'r',
+              taskId: 't',
+              mode: ReminderMode.beforeDue,
+              offsetMinutes: -1),
+          throwsArgumentError);
       expect(
-        () => ReminderSpec(id: 'r', taskId: 't', mode: ReminderMode.absolute),
-        throwsArgumentError,
-      );
+          () => ReminderSpec(id: 'r', taskId: 't', mode: ReminderMode.absolute),
+          throwsArgumentError);
     });
   });
 }

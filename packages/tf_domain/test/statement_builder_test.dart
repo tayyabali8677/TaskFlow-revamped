@@ -19,41 +19,38 @@ LedgerEntry entry(
   String? category,
   String account = bank,
   String? note,
-}) => LedgerEntry(
-  id: id,
-  amount: rs(rupees),
-  type: type,
-  accountId: account,
-  date: d(date),
-  categoryId: category,
-  description: note,
-);
+}) =>
+    LedgerEntry(
+      id: id,
+      amount: rs(rupees),
+      type: type,
+      accountId: account,
+      date: d(date),
+      categoryId: category,
+      description: note,
+    );
 
 Ledger ledger({
   List<LedgerEntry> entries = const [],
   List<Transfer> transfers = const [],
   List<SavingsContribution> contributions = const [],
-}) => Ledger(
-  accounts: [
-    AccountOpening(accountId: bank, openingBalance: rs(10000)),
-    AccountOpening(accountId: wallet, openingBalance: rs(500)),
-  ],
-  entries: entries,
-  transfers: transfers,
-  contributions: contributions,
-);
+}) =>
+    Ledger(
+      accounts: [
+        AccountOpening(accountId: bank, openingBalance: rs(10000)),
+        AccountOpening(accountId: wallet, openingBalance: rs(500)),
+      ],
+      entries: entries,
+      transfers: transfers,
+      contributions: contributions,
+    );
 
 void main() {
   group('current basis', () {
     final entries = [
       entry('feb', 300, date: '2026-02-20'),
-      entry(
-        'pay',
-        5000,
-        type: EntryType.income,
-        date: '2026-03-01',
-        category: 'salary',
-      ),
+      entry('pay', 5000,
+          type: EntryType.income, date: '2026-03-01', category: 'salary'),
       entry('food1', 200, date: '2026-03-05', category: 'food'),
       entry('food2', 100, date: '2026-03-20', category: 'food'),
       entry('misc', 50, date: '2026-03-31'),
@@ -61,19 +58,12 @@ void main() {
     ];
 
     test('opens, runs and closes; the arithmetic reconciles', () {
-      final s = StatementBuilder.build(
-        ledger(entries: entries),
-        accountId: bank,
-        month: m('2026-03'),
-      );
+      final s = StatementBuilder.build(ledger(entries: entries),
+          accountId: bank, month: m('2026-03'));
       expect(s.opening, rs(9700));
       expect(s.lines.map((l) => l.recordId), ['pay', 'food1', 'food2', 'misc']);
-      expect(s.lines.map((l) => l.balance), [
-        rs(14700),
-        rs(14500),
-        rs(14400),
-        rs(14350),
-      ]);
+      expect(s.lines.map((l) => l.balance),
+          [rs(14700), rs(14500), rs(14400), rs(14350)]);
       expect(s.closing, rs(14350));
       expect(s.moneyIn, rs(5000));
       expect(s.moneyOut, rs(350));
@@ -84,11 +74,8 @@ void main() {
     test('equals Ledger.statement and the ledger balances', () {
       final l = ledger(entries: entries);
       final s = StatementBuilder.build(l, accountId: bank, month: m('2026-03'));
-      final plain = l.statement(
-        bank,
-        from: d('2026-03-01'),
-        to: d('2026-03-31'),
-      );
+      final plain =
+          l.statement(bank, from: d('2026-03-01'), to: d('2026-03-31'));
       expect(s.opening, plain.opening);
       expect(s.closing, plain.closing);
       expect(s.lines.map((x) => x.change), plain.lines.map((x) => x.change));
@@ -98,11 +85,8 @@ void main() {
     test('totals by category net refunds; uncategorised is keyed empty', () {
       final food = entries[2];
       final refund = food.reverse(newId: 'refund', on: d('2026-03-25'));
-      final s = StatementBuilder.build(
-        ledger(entries: [...entries, refund]),
-        accountId: bank,
-        month: m('2026-03'),
-      );
+      final s = StatementBuilder.build(ledger(entries: [...entries, refund]),
+          accountId: bank, month: m('2026-03'));
       expect(s.expenseByCategory['food'], rs(100)); // 200 + 100 - 200
       expect(s.expenseByCategory[''], rs(50));
       expect(s.incomeByCategory['salary'], rs(5000));
@@ -113,10 +97,13 @@ void main() {
       final food = entries[2];
       final (old, fresh) = food.correct(newId: 'food1b', amount: rs(250));
       final s = StatementBuilder.build(
-        ledger(entries: [...entries.where((e) => e.id != 'food1'), old, fresh]),
-        accountId: bank,
-        month: m('2026-03'),
-      );
+          ledger(entries: [
+            ...entries.where((e) => e.id != 'food1'),
+            old,
+            fresh,
+          ]),
+          accountId: bank,
+          month: m('2026-03'));
       final line = s.lines.firstWhere((l) => l.recordId == 'food1b');
       expect(line.isCorrection, isTrue);
       expect(line.change, rs(-250));
@@ -131,10 +118,9 @@ void main() {
     test('voided rows are audit only, with the reason', () {
       final voided = entries[3].voidRecord(at: 1700000000000, reason: 'dup');
       final s = StatementBuilder.build(
-        ledger(entries: [...entries.where((e) => e.id != 'food2'), voided]),
-        accountId: bank,
-        month: m('2026-03'),
-      );
+          ledger(entries: [...entries.where((e) => e.id != 'food2'), voided]),
+          accountId: bank,
+          month: m('2026-03'));
       expect(s.lines.map((l) => l.recordId), ['pay', 'food1', 'misc']);
       expect(s.audit.single.reason, AuditReason.voided);
       expect(s.audit.single.voidReason, 'dup');
@@ -145,11 +131,8 @@ void main() {
     test('reversals are lines of their own', () {
       final pay = entries[1];
       final back = pay.reverse(newId: 'pay-r', on: d('2026-03-15'));
-      final s = StatementBuilder.build(
-        ledger(entries: [...entries, back]),
-        accountId: bank,
-        month: m('2026-03'),
-      );
+      final s = StatementBuilder.build(ledger(entries: [...entries, back]),
+          accountId: bank, month: m('2026-03'));
       final line = s.lines.firstWhere((l) => l.recordId == 'pay-r');
       expect(line.isReversal, isTrue);
       expect(s.incomeByCategory['salary'], rs(0));
@@ -175,27 +158,19 @@ void main() {
       );
       final l = ledger(transfers: [t], contributions: [c]);
       final s = StatementBuilder.build(l, accountId: bank, month: m('2026-03'));
-      expect(s.lines.map((x) => x.kind), [
-        LedgerRecordKind.transfer,
-        LedgerRecordKind.contribution,
-      ]);
+      expect(s.lines.map((x) => x.kind),
+          [LedgerRecordKind.transfer, LedgerRecordKind.contribution]);
       expect(s.lines.map((x) => x.change), [rs(-1010), rs(-400)]);
       expect(s.closing, rs(8590));
-      final w = StatementBuilder.build(
-        l,
-        accountId: wallet,
-        month: m('2026-03'),
-      );
+      final w =
+          StatementBuilder.build(l, accountId: wallet, month: m('2026-03'));
       expect(w.closing, rs(1500));
       expect(w.moneyIn, rs(1000));
     });
 
     test('an empty month still reconciles', () {
-      final s = StatementBuilder.build(
-        ledger(entries: entries),
-        accountId: bank,
-        month: m('2026-06'),
-      );
+      final s = StatementBuilder.build(ledger(entries: entries),
+          accountId: bank, month: m('2026-06'));
       expect(s.lines, isEmpty);
       expect(s.opening, s.closing);
       expect(s.opening, rs(13351));
@@ -203,9 +178,7 @@ void main() {
 
     test('accountTotals covers every account', () {
       final totals = StatementBuilder.accountTotals(
-        ledger(entries: entries),
-        m('2026-03'),
-      );
+          ledger(entries: entries), m('2026-03'));
       expect(totals.map((t) => t.accountId), [bank, wallet]);
       expect(totals.first.opening, rs(9700));
       expect(totals.first.closing, rs(14350));
@@ -216,13 +189,9 @@ void main() {
 
     test('an unknown account is an error, not an empty statement', () {
       expect(
-        () => StatementBuilder.build(
-          ledger(),
-          accountId: 'nope',
-          month: m('2026-03'),
-        ),
-        throwsArgumentError,
-      );
+          () => StatementBuilder.build(ledger(),
+              accountId: 'nope', month: m('2026-03')),
+          throwsArgumentError);
     });
   });
 
@@ -244,13 +213,11 @@ void main() {
     final l = ledger(entries: [foodOld, foodNew, rent, voidedDup]);
 
     test('shows the rows as they stood at the instant', () {
-      final s = StatementBuilder.build(
-        l,
-        accountId: bank,
-        month: m('2026-03'),
-        asOfRecorded: endOfMarch,
-        recordedAt: recordedAt,
-      );
+      final s = StatementBuilder.build(l,
+          accountId: bank,
+          month: m('2026-03'),
+          asOfRecorded: endOfMarch,
+          recordedAt: recordedAt);
       expect(s.lines.map((x) => x.recordId), ['food', 'rent', 'dup']);
       expect(s.lines.map((x) => x.change), [rs(-200), rs(-700), rs(-50)]);
       expect(s.closing, rs(9050));
@@ -259,22 +226,18 @@ void main() {
     });
 
     test('later corrections and voids are flagged, not hidden', () {
-      final s = StatementBuilder.build(
-        l,
-        accountId: bank,
-        month: m('2026-03'),
-        asOfRecorded: endOfMarch,
-        recordedAt: recordedAt,
-      );
+      final s = StatementBuilder.build(l,
+          accountId: bank,
+          month: m('2026-03'),
+          asOfRecorded: endOfMarch,
+          recordedAt: recordedAt);
       final f = s.lines.firstWhere((x) => x.recordId == 'food');
       expect(f.correctedLater, isTrue);
       expect(f.supersededById, 'food2');
       final v = s.lines.firstWhere((x) => x.recordId == 'dup');
       expect(v.voidedLater, isTrue);
-      expect(
-        s.lines.firstWhere((x) => x.recordId == 'rent').correctedLater,
-        isFalse,
-      );
+      expect(s.lines.firstWhere((x) => x.recordId == 'rent').correctedLater,
+          isFalse);
       expect(s.hasLaterCorrections, isTrue);
       // The correction itself was not on the March statement.
       expect(s.audit.single.recordId, 'food2');
@@ -282,62 +245,45 @@ void main() {
     });
 
     test('a later view equals the current basis', () {
-      final later = StatementBuilder.build(
-        l,
-        accountId: bank,
-        month: m('2026-03'),
-        asOfRecorded: 9999,
-        recordedAt: recordedAt,
-      );
-      final current = StatementBuilder.build(
-        l,
-        accountId: bank,
-        month: m('2026-03'),
-      );
-      expect(
-        later.lines.map((x) => x.recordId),
-        current.lines.map((x) => x.recordId),
-      );
+      final later = StatementBuilder.build(l,
+          accountId: bank,
+          month: m('2026-03'),
+          asOfRecorded: 9999,
+          recordedAt: recordedAt);
+      final current =
+          StatementBuilder.build(l, accountId: bank, month: m('2026-03'));
+      expect(later.lines.map((x) => x.recordId),
+          current.lines.map((x) => x.recordId));
       expect(later.closing, current.closing);
       expect(later.hasLaterCorrections, isFalse);
-      expect(
-        later.audit.map((a) => a.reason),
-        containsAll([AuditReason.superseded, AuditReason.voided]),
-      );
+      expect(later.audit.map((a) => a.reason),
+          containsAll([AuditReason.superseded, AuditReason.voided]));
     });
 
     test('opening balance honours what was recorded before the month', () {
       final jan = entry('jan', 100, date: '2026-01-10');
       final lateJan = entry('late-jan', 30, date: '2026-01-11');
-      final s = StatementBuilder.build(
-        ledger(entries: [jan, lateJan]),
-        accountId: bank,
-        month: m('2026-03'),
-        asOfRecorded: 500,
-        recordedAt: {'jan': 100, 'late-jan': 900},
-      );
+      final s = StatementBuilder.build(ledger(entries: [jan, lateJan]),
+          accountId: bank,
+          month: m('2026-03'),
+          asOfRecorded: 500,
+          recordedAt: {'jan': 100, 'late-jan': 900});
       expect(s.opening, rs(9900), reason: 'late-jan was recorded afterwards');
       expect(s.audit, isEmpty, reason: 'audit lists only rows dated in March');
     });
 
     test('rows with no recorded time count as recorded from the start', () {
-      final s = StatementBuilder.build(
-        ledger(entries: [rent]),
-        accountId: bank,
-        month: m('2026-03'),
-        asOfRecorded: 0,
-      );
+      final s = StatementBuilder.build(ledger(entries: [rent]),
+          accountId: bank, month: m('2026-03'), asOfRecorded: 0);
       expect(s.lines, hasLength(1));
     });
 
     test('totals by category use the as-recorded rows', () {
-      final s = StatementBuilder.build(
-        l,
-        accountId: bank,
-        month: m('2026-03'),
-        asOfRecorded: endOfMarch,
-        recordedAt: recordedAt,
-      );
+      final s = StatementBuilder.build(l,
+          accountId: bank,
+          month: m('2026-03'),
+          asOfRecorded: endOfMarch,
+          recordedAt: recordedAt);
       expect(s.expenseByCategory['food'], rs(200));
       expect(s.expenseByCategory[''], rs(750));
     });
@@ -360,10 +306,8 @@ void main() {
           );
           switch (rng.nextInt(5)) {
             case 0:
-              final (o, r) = e.correct(
-                newId: 'e${n++}',
-                amount: rs(1 + rng.nextInt(900)),
-              );
+              final (o, r) =
+                  e.correct(newId: 'e${n++}', amount: rs(1 + rng.nextInt(900)));
               entries.addAll([o, r]);
             case 1:
               entries
@@ -378,11 +322,8 @@ void main() {
         final l = ledger(entries: entries);
         for (final month in [m('2026-02'), m('2026-03'), m('2026-04')]) {
           for (final account in [bank, wallet]) {
-            final s = StatementBuilder.build(
-              l,
-              accountId: account,
-              month: month,
-            );
+            final s =
+                StatementBuilder.build(l, accountId: account, month: month);
             var running = s.opening;
             for (final line in s.lines) {
               running += line.change;

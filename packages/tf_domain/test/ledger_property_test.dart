@@ -21,14 +21,8 @@ LocalDate day(Random rng) =>
 Money amt(Random rng) => Money(rng.nextInt(500000) + 1, pkr);
 
 class World {
-  World(
-    this.openings,
-    this.entries,
-    this.transfers,
-    this.contributions,
-    this.repayments,
-    this.debts,
-  );
+  World(this.openings, this.entries, this.transfers, this.contributions,
+      this.repayments, this.debts);
 
   final List<AccountOpening> openings;
   final List<LedgerEntry> entries;
@@ -38,23 +32,23 @@ class World {
   final List<Debt> debts;
 
   Ledger ledger() => Ledger(
-    accounts: openings,
-    entries: entries,
-    transfers: transfers,
-    contributions: contributions,
-    repayments: repayments,
-    debts: debts,
-  );
+        accounts: openings,
+        entries: entries,
+        transfers: transfers,
+        contributions: contributions,
+        repayments: repayments,
+        debts: debts,
+      );
 
   /// Same records in a random order.
   Ledger shuffled(Random rng) => Ledger(
-    accounts: [...openings]..shuffle(rng),
-    entries: [...entries]..shuffle(rng),
-    transfers: [...transfers]..shuffle(rng),
-    contributions: [...contributions]..shuffle(rng),
-    repayments: [...repayments]..shuffle(rng),
-    debts: [...debts]..shuffle(rng),
-  );
+        accounts: [...openings]..shuffle(rng),
+        entries: [...entries]..shuffle(rng),
+        transfers: [...transfers]..shuffle(rng),
+        contributions: [...contributions]..shuffle(rng),
+        repayments: [...repayments]..shuffle(rng),
+        debts: [...debts]..shuffle(rng),
+      );
 
   /// The expected balance, computed without using [Ledger].
   int expected(String account) {
@@ -85,8 +79,7 @@ class World {
     }
     for (final r in repayments) {
       if (!r.countsTowardBalance || r.accountId != account) continue;
-      final lent =
-          debts.firstWhere((d) => d.id == r.debtId).direction ==
+      final lent = debts.firstWhere((d) => d.id == r.debtId).direction ==
           DebtDirection.lent;
       final paid = r.kind == RepaymentKind.payment
           ? r.amount.minorUnits
@@ -117,8 +110,7 @@ class World {
     }
     for (final r in repayments) {
       if (!r.countsTowardBalance || r.accountId == null) continue;
-      final lent =
-          debts.firstWhere((d) => d.id == r.debtId).direction ==
+      final lent = debts.firstWhere((d) => d.id == r.debtId).direction ==
           DebtDirection.lent;
       final paid = r.kind == RepaymentKind.payment
           ? r.amount.minorUnits
@@ -160,65 +152,56 @@ World makeWorld(Random rng, {bool lifecycle = true}) {
   var repayments = <DebtRepayment>[];
 
   for (var i = 0; i < 25; i++) {
-    entries.add(
-      LedgerEntry(
-        id: id('e'),
-        amount: amt(rng),
-        type: EntryType.values[rng.nextInt(2)],
-        accountId: acc(),
-        date: day(rng),
-        categoryId: 'c${rng.nextInt(4)}',
-      ),
-    );
+    entries.add(LedgerEntry(
+      id: id('e'),
+      amount: amt(rng),
+      type: EntryType.values[rng.nextInt(2)],
+      accountId: acc(),
+      date: day(rng),
+      categoryId: 'c${rng.nextInt(4)}',
+    ));
   }
   for (var i = 0; i < 12; i++) {
     final from = acc();
     var to = acc();
     if (to == from) to = accountIds[(accountIds.indexOf(from) + 1) % 4];
     final fee = rng.nextInt(3) == 0 ? Money(rng.nextInt(5000) + 1, pkr) : null;
-    transfers.add(
-      Transfer(
-        id: id('t'),
-        amount: amt(rng),
-        fromAccountId: from,
-        toAccountId: to,
-        date: day(rng),
-        charges: fee,
-        chargesAccountId: fee != null && rng.nextBool() ? acc() : null,
-      ),
-    );
+    transfers.add(Transfer(
+      id: id('t'),
+      amount: amt(rng),
+      fromAccountId: from,
+      toAccountId: to,
+      date: day(rng),
+      charges: fee,
+      chargesAccountId: fee != null && rng.nextBool() ? acc() : null,
+    ));
   }
   for (var i = 0; i < 12; i++) {
-    contributions.add(
-      SavingsContribution(
-        id: id('c'),
-        goalId: 'goal${rng.nextInt(3)}',
-        amount: amt(rng),
-        kind: ContributionKind.values[rng.nextInt(2)],
-        date: day(rng),
-        accountId: rng.nextInt(4) == 0 ? null : acc(),
-      ),
-    );
+    contributions.add(SavingsContribution(
+      id: id('c'),
+      goalId: 'goal${rng.nextInt(3)}',
+      amount: amt(rng),
+      kind: ContributionKind.values[rng.nextInt(2)],
+      date: day(rng),
+      accountId: rng.nextInt(4) == 0 ? null : acc(),
+    ));
   }
   for (var i = 0; i < 12; i++) {
-    repayments.add(
-      DebtRepayment(
-        id: id('r'),
-        debtId: debts[rng.nextInt(3)].id,
-        amount: amt(rng),
-        date: day(rng),
-        accountId: rng.nextInt(4) == 0 ? null : acc(),
-      ),
-    );
+    repayments.add(DebtRepayment(
+      id: id('r'),
+      debtId: debts[rng.nextInt(3)].id,
+      amount: amt(rng),
+      date: day(rng),
+      accountId: rng.nextInt(4) == 0 ? null : acc(),
+    ));
   }
 
   if (lifecycle) {
     // Random corrections (sometimes chained), reversals and voids.
     T pick<T>(List<T> list) => list[rng.nextInt(list.length)];
     for (var i = 0; i < 10; i++) {
-      final live = entries
-          .where((e) => e.countsTowardBalance && !e.isReversal)
-          .toList();
+      final live =
+          entries.where((e) => e.countsTowardBalance && !e.isReversal).toList();
       if (live.isEmpty) break;
       final e = pick(live);
       switch (rng.nextInt(3)) {
@@ -229,7 +212,7 @@ World makeWorld(Random rng, {bool lifecycle = true}) {
           entries = [...entries, e.reverse(newId: id('e'), on: day(rng))];
         case 2:
           entries = [
-            for (final x in entries) x.id == e.id ? e.voidRecord(at: 1) : x,
+            for (final x in entries) x.id == e.id ? e.voidRecord(at: 1) : x
           ];
       }
     }
@@ -247,7 +230,7 @@ World makeWorld(Random rng, {bool lifecycle = true}) {
           transfers = [...transfers, t.reverse(newId: id('t'), on: day(rng))];
         case 2:
           transfers = [
-            for (final x in transfers) x.id == t.id ? t.voidRecord(at: 1) : x,
+            for (final x in transfers) x.id == t.id ? t.voidRecord(at: 1) : x
           ];
       }
     }
@@ -262,17 +245,17 @@ World makeWorld(Random rng, {bool lifecycle = true}) {
           final (o, r) = c.correct(newId: id('c'), amount: amt(rng));
           contributions = [
             for (final x in contributions) x.id == c.id ? o : x,
-            r,
+            r
           ];
         case 1:
           contributions = [
             ...contributions,
-            c.reverse(newId: id('c'), on: day(rng)),
+            c.reverse(newId: id('c'), on: day(rng))
           ];
         case 2:
           contributions = [
             for (final x in contributions)
-              x.id == c.id ? c.voidRecord(at: 1) : x,
+              x.id == c.id ? c.voidRecord(at: 1) : x
           ];
       }
     }
@@ -290,7 +273,7 @@ World makeWorld(Random rng, {bool lifecycle = true}) {
           repayments = [...repayments, r.reverse(newId: id('r'), on: day(rng))];
         case 2:
           repayments = [
-            for (final x in repayments) x.id == r.id ? r.voidRecord(at: 1) : x,
+            for (final x in repayments) x.id == r.id ? r.voidRecord(at: 1) : x
           ];
       }
     }
@@ -305,11 +288,8 @@ void main() {
         final world = makeWorld(Random(seed));
         final ledger = world.ledger();
         for (final a in accountIds) {
-          expect(
-            ledger.balanceOf(a).minorUnits,
-            world.expected(a),
-            reason: 'account $a, seed $seed',
-          );
+          expect(ledger.balanceOf(a).minorUnits, world.expected(a),
+              reason: 'account $a, seed $seed');
         }
       });
 
@@ -320,11 +300,8 @@ void main() {
         for (var round = 0; round < 5; round++) {
           final shuffled = world.shuffled(rng);
           for (final a in accountIds) {
-            expect(
-              shuffled.balanceOf(a),
-              base.balanceOf(a),
-              reason: 'account $a, round $round, seed $seed',
-            );
+            expect(shuffled.balanceOf(a), base.balanceOf(a),
+                reason: 'account $a, round $round, seed $seed');
           }
           expect(shuffled.netWorth(pkr), base.netWorth(pkr));
         }
@@ -332,15 +309,11 @@ void main() {
 
       test('seed $seed: net worth moves only by what crossed the boundary', () {
         final world = makeWorld(Random(seed));
-        final openingTotal = world.openings.fold<int>(
-          0,
-          (a, o) => a + o.openingBalance.minorUnits,
-        );
-        expect(
-          world.ledger().netWorth(pkr).minorUnits,
-          openingTotal + world.externalFlow(),
-          reason: 'transfers between tracked accounts must net to zero',
-        );
+        final openingTotal = world.openings
+            .fold<int>(0, (a, o) => a + o.openingBalance.minorUnits);
+        expect(world.ledger().netWorth(pkr).minorUnits,
+            openingTotal + world.externalFlow(),
+            reason: 'transfers between tracked accounts must net to zero');
       });
     }
   });
@@ -356,10 +329,8 @@ void main() {
           final s = ledger.statement(a, from: from, to: to);
           expect(s.opening, ledger.balanceAsOf(a, from.addDays(-1)));
           expect(s.closing, ledger.balanceAsOf(a, to));
-          final sum = s.lines.fold<Money>(
-            Money.zero(pkr),
-            (t, l) => t + l.change,
-          );
+          final sum =
+              s.lines.fold<Money>(Money.zero(pkr), (t, l) => t + l.change);
           expect(s.opening + sum, s.closing);
           var running = s.opening;
           for (final line in s.lines) {
@@ -369,10 +340,8 @@ void main() {
         }
         // Balance as of the end of time is the balance.
         for (final a in accountIds) {
-          expect(
-            ledger.balanceAsOf(a, LocalDate(2100, 1, 1)),
-            ledger.balanceOf(a),
-          );
+          expect(ledger.balanceAsOf(a, LocalDate(2100, 1, 1)),
+              ledger.balanceOf(a));
         }
       });
     }
@@ -380,74 +349,63 @@ void main() {
 
   group('reversal cancels the original', () {
     for (final seed in seeds) {
-      test(
-        'seed $seed: a transaction and its reversal net to exactly zero',
-        () {
-          final rng = Random(seed + 9);
-          final world = makeWorld(rng, lifecycle: false);
-          final base = world.ledger();
-          final e = world.entries[rng.nextInt(world.entries.length)];
-          final c =
-              world.contributions[rng.nextInt(world.contributions.length)];
-          final r = world.repayments[rng.nextInt(world.repayments.length)];
-          final after = base.apply(
-            entries: [e.reverse(newId: 'x1', on: day(rng))],
-            contributions: [c.reverse(newId: 'x2', on: day(rng))],
-            repayments: [r.reverse(newId: 'x3', on: day(rng))],
-          );
-          final without = Ledger(
-            accounts: world.openings,
-            entries: world.entries.where((x) => x.id != e.id),
-            transfers: world.transfers,
-            contributions: world.contributions.where((x) => x.id != c.id),
-            repayments: world.repayments.where((x) => x.id != r.id),
-            debts: world.debts,
-          );
-          for (final a in accountIds) {
-            expect(
-              after.balanceOf(a),
-              without.balanceOf(a),
-              reason: 'account $a, seed $seed',
-            );
-          }
-          // Both records remain visible in the audit lists.
-          expect(after.allEntries.length, base.allEntries.length + 1);
-          expect(after.liveEntries.length, base.liveEntries.length + 1);
-        },
-      );
+      test('seed $seed: a transaction and its reversal net to exactly zero',
+          () {
+        final rng = Random(seed + 9);
+        final world = makeWorld(rng, lifecycle: false);
+        final base = world.ledger();
+        final e = world.entries[rng.nextInt(world.entries.length)];
+        final c = world.contributions[rng.nextInt(world.contributions.length)];
+        final r = world.repayments[rng.nextInt(world.repayments.length)];
+        final after = base.apply(
+          entries: [e.reverse(newId: 'x1', on: day(rng))],
+          contributions: [c.reverse(newId: 'x2', on: day(rng))],
+          repayments: [r.reverse(newId: 'x3', on: day(rng))],
+        );
+        final without = Ledger(
+          accounts: world.openings,
+          entries: world.entries.where((x) => x.id != e.id),
+          transfers: world.transfers,
+          contributions: world.contributions.where((x) => x.id != c.id),
+          repayments: world.repayments.where((x) => x.id != r.id),
+          debts: world.debts,
+        );
+        for (final a in accountIds) {
+          expect(after.balanceOf(a), without.balanceOf(a),
+              reason: 'account $a, seed $seed');
+        }
+        // Both records remain visible in the audit lists.
+        expect(after.allEntries.length, base.allEntries.length + 1);
+        expect(after.liveEntries.length, base.liveEntries.length + 1);
+      });
 
-      test(
-        'seed $seed: a reversed transfer returns the principal, not the fee',
-        () {
-          final rng = Random(seed + 17);
-          final from = accountIds[rng.nextInt(4)];
-          final to =
-              accountIds[(accountIds.indexOf(from) + 1 + rng.nextInt(3)) % 4];
-          final fee = Money(rng.nextInt(9000) + 1, pkr);
-          final t = Transfer(
-            id: 't',
-            amount: amt(rng),
-            fromAccountId: from,
-            toAccountId: to,
-            date: day(rng),
-            charges: fee,
-          );
-          final openings = [
-            for (final a in accountIds)
-              AccountOpening(accountId: a, openingBalance: Money(1000, pkr)),
-          ];
-          final both = Ledger(
-            accounts: openings,
-            transfers: [
-              t,
-              t.reverse(newId: 'tr', on: day(rng)),
-            ],
-          );
-          // The bank kept the fee even though the transfer bounced.
-          expect(both.balanceOf(from), Money(1000, pkr) - fee);
-          expect(both.balanceOf(to), Money(1000, pkr));
-        },
-      );
+      test('seed $seed: a reversed transfer returns the principal, not the fee',
+          () {
+        final rng = Random(seed + 17);
+        final from = accountIds[rng.nextInt(4)];
+        final to =
+            accountIds[(accountIds.indexOf(from) + 1 + rng.nextInt(3)) % 4];
+        final fee = Money(rng.nextInt(9000) + 1, pkr);
+        final t = Transfer(
+          id: 't',
+          amount: amt(rng),
+          fromAccountId: from,
+          toAccountId: to,
+          date: day(rng),
+          charges: fee,
+        );
+        final openings = [
+          for (final a in accountIds)
+            AccountOpening(accountId: a, openingBalance: Money(1000, pkr)),
+        ];
+        final both = Ledger(
+          accounts: openings,
+          transfers: [t, t.reverse(newId: 'tr', on: day(rng))],
+        );
+        // The bank kept the fee even though the transfer bounced.
+        expect(both.balanceOf(from), Money(1000, pkr) - fee);
+        expect(both.balanceOf(to), Money(1000, pkr));
+      });
 
       test('seed $seed: a transfer with no fee reverses to nothing', () {
         final rng = Random(seed + 13);
@@ -467,10 +425,7 @@ void main() {
         ];
         final both = Ledger(
           accounts: openings,
-          transfers: [
-            t,
-            t.reverse(newId: 'tr', on: day(rng)),
-          ],
+          transfers: [t, t.reverse(newId: 'tr', on: day(rng))],
         );
         for (final a in accountIds) {
           expect(both.balanceOf(a), Money(1000, pkr));
@@ -508,11 +463,8 @@ void main() {
         for (final a in accountIds) {
           expect(voided.balanceOf(a), removed.balanceOf(a));
         }
-        expect(
-          voided.allEntries.length,
-          base.allEntries.length,
-          reason: 'voided rows stay for the audit view',
-        );
+        expect(voided.allEntries.length, base.allEntries.length,
+            reason: 'voided rows stay for the audit view');
 
         // Unvoid restores the original exactly.
         final restored = voided.apply(
@@ -610,16 +562,10 @@ void main() {
         final world = makeWorld(Random(seed));
         final ledger = world.ledger();
         for (var g = 0; g < 3; g++) {
-          final goal = SavingsGoal(
-            id: 'goal$g',
-            name: 'g',
-            target: Money(5000000, pkr),
-          );
+          final goal =
+              SavingsGoal(id: 'goal$g', name: 'g', target: Money(5000000, pkr));
           final progress = SavingsProgress.of(
-            goal,
-            ledger.allContributions,
-            LocalDate(2026, 5, 1),
-          );
+              goal, ledger.allContributions, LocalDate(2026, 5, 1));
           var saved = 0;
           for (final c in world.contributions) {
             if (c.goalId != goal.id || !c.countsTowardBalance) continue;
@@ -629,11 +575,10 @@ void main() {
           }
           expect(progress.saved.minorUnits, saved);
           expect(
-            progress.saved,
-            ledger
-                .contributionsFor(goal.id)
-                .fold<Money>(Money.zero(pkr), (t, c) => t + c.goalEffect),
-          );
+              progress.saved,
+              ledger
+                  .contributionsFor(goal.id)
+                  .fold<Money>(Money.zero(pkr), (t, c) => t + c.goalEffect));
         }
         for (final debt in world.debts) {
           final position = DebtPosition.of(debt, ledger.allRepayments);

@@ -78,8 +78,8 @@ final class LocalMonth implements Comparable<LocalMonth> {
 
   /// Every month from this one to [last] inclusive.
   List<LocalMonth> through(LocalMonth last) => [
-    for (var i = 0; i <= monthsUntil(last); i++) plusMonths(i),
-  ];
+        for (var i = 0; i <= monthsUntil(last); i++) plusMonths(i),
+      ];
 
   /// `YYYY-MM`, the storage form.
   @override
