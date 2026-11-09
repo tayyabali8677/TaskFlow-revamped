@@ -285,14 +285,31 @@ abstract final class CelebrationFactory {
     required Iterable<AwardRecord> newRecords,
     Iterable<String> newBadges = const [],
     Iterable<String> newCards = const [],
+  }) =>
+      fromOutcome(
+        levelBefore: before.level,
+        levelAfter: after.level,
+        newRecords: newRecords,
+        newBadges: newBadges,
+        newCards: newCards,
+      );
+
+  /// [fromAwards] for a caller that has the two levels but not the ledgers (the
+  /// award pipeline's outcome).
+  static List<CelebrationEvent> fromOutcome({
+    required int levelBefore,
+    required int levelAfter,
+    required Iterable<AwardRecord> newRecords,
+    Iterable<String> newBadges = const [],
+    Iterable<String> newCards = const [],
   }) {
     final out = <CelebrationEvent>[];
-    if (after.level > before.level) {
+    if (levelAfter > levelBefore) {
       out.add(
         CelebrationEvent(
           kind: CelebrationKind.levelUp,
-          key: 'level:${after.level}',
-          amount: after.level,
+          key: 'level:$levelAfter',
+          amount: levelAfter,
         ),
       );
     }

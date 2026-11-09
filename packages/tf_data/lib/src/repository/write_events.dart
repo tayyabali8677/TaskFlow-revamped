@@ -12,12 +12,14 @@
 /// **Inside the writing transaction.** A listener runs in the same database
 /// transaction as the write that raised the event, after the write: the award,
 /// the log entry and the write commit or roll back together, so they cannot
-/// desync. A listener that throws rolls the write back; the listeners here
-/// therefore catch what they can survive (a failing automation action is a log
-/// entry, not an error).
+/// desync. **A listener that throws does NOT roll the write back:** every call
+/// goes through a `ListenerGuard` (`listener_guard.dart`) in a savepoint of its
+/// own, so what the listener had written is undone, the failure is recorded and
+/// the write stands. (A failing automation action is still just a log entry.)
 library;
 
 import '../database.dart';
+import 'listener_guard.dart';
 
 /// What a task write did, for a listener.
 abstract interface class TaskWriteListener {
@@ -36,36 +38,44 @@ abstract interface class TaskWriteListener {
 }
 
 /// Several listeners, called in order.
+///
+/// With a [guard] each member runs on its own, in a nested transaction: one
+/// that throws is rolled back and recorded and the next still runs. Without
+/// one the members run bare, as before (the repository still guards the
+/// whole call).
 final class CompositeTaskListener implements TaskWriteListener {
-  const CompositeTaskListener(this.listeners);
+  const CompositeTaskListener(this.listeners, {this.guard});
 
   final List<TaskWriteListener> listeners;
+  final ListenerGuard? guard;
 
-  @override
-  Future<void> onTaskCreated(TaskRow task) async {
+  Future<void> _each(
+    String event,
+    Future<void> Function(TaskWriteListener l) call,
+  ) async {
+    final g = guard;
     for (final l in listeners) {
-      await l.onTaskCreated(task);
+      if (g == null) {
+        await call(l);
+      } else {
+        await g.run('${l.runtimeType}.$event', () => call(l));
+      }
     }
   }
 
   @override
-  Future<void> onTaskChanged(TaskRow before, TaskRow after) async {
-    for (final l in listeners) {
-      await l.onTaskChanged(before, after);
-    }
-  }
+  Future<void> onTaskCreated(TaskRow task) =>
+      _each('onTaskCreated', (l) => l.onTaskCreated(task));
 
   @override
-  Future<void> onTaskDeleted(TaskRow task) async {
-    for (final l in listeners) {
-      await l.onTaskDeleted(task);
-    }
-  }
+  Future<void> onTaskChanged(TaskRow before, TaskRow after) =>
+      _each('onTaskChanged', (l) => l.onTaskChanged(before, after));
 
   @override
-  Future<void> onTaskRestored(TaskRow task) async {
-    for (final l in listeners) {
-      await l.onTaskRestored(task);
-    }
-  }
+  Future<void> onTaskDeleted(TaskRow task) =>
+      _each('onTaskDeleted', (l) => l.onTaskDeleted(task));
+
+  @override
+  Future<void> onTaskRestored(TaskRow task) =>
+      _each('onTaskRestored', (l) => l.onTaskRestored(task));
 }

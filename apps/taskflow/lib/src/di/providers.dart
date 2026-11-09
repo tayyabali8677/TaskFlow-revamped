@@ -23,6 +23,7 @@ import 'package:tf_domain/tf_domain.dart';
 
 import 'database_connection.dart';
 import 'platform.dart';
+import 'rpg_providers.dart';
 
 part 'providers.g.dart';
 
@@ -75,6 +76,10 @@ TaskRepository taskRepository(Ref ref) => TaskRepository(
       _db(ref),
       _sync(ref),
       ref.watch(tombstoneServiceProvider),
+      // Awards, automations and the activity log hear every LOCAL write; a
+      // throwing member is undone and recorded, never the write (rpg_providers).
+      listener: ref.watch(taskWriteListenerProvider),
+      guard: ref.watch(listenerGuardProvider),
     );
 
 @Riverpod(keepAlive: true)

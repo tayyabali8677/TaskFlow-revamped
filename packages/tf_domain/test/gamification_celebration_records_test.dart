@@ -474,4 +474,44 @@ void main() {
       expect(w.cardsEarned, 1);
     });
   });
+
+  group('from an award outcome', () {
+    test('levels and unlocks become events without ledgers', () {
+      final events = CelebrationFactory.fromOutcome(
+        levelBefore: 2,
+        levelAfter: 3,
+        newRecords: const [],
+        newBadges: const ['first_task'],
+        newCards: const ['first_light'],
+      );
+      expect(events.map((e) => e.kind), [
+        CelebrationKind.levelUp,
+        CelebrationKind.badge,
+        CelebrationKind.card,
+      ]);
+      expect(events.first.key, 'level:3');
+    });
+
+    test('no level change and nothing new is no event', () {
+      expect(
+        CelebrationFactory.fromOutcome(
+          levelBefore: 2,
+          levelAfter: 2,
+          newRecords: const [],
+        ),
+        isEmpty,
+      );
+    });
+  });
+
+  group('BadgeFacts.copyWith', () {
+    test('replaces only the named counts', () {
+      final f = const BadgeFacts(tasksCompleted: 4, notesCreated: 2)
+          .copyWith(goalsCompleted: 3);
+      expect(f.tasksCompleted, 4);
+      expect(f.notesCreated, 2);
+      expect(f.goalsCompleted, 3);
+      expect(f.level, 1);
+    });
+  });
 }

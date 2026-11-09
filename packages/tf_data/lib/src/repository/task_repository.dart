@@ -22,13 +22,20 @@ import '../database.dart';
 import '../import/task_number_allocator.dart';
 import 'sync_context.dart';
 import 'task_queries.dart';
+import 'listener_guard.dart';
 import 'tombstones.dart';
 import 'write_events.dart';
 import '../util/coalesce.dart';
 
 /// Reads and writes for the `tasks` table.
 final class TaskRepository {
-  TaskRepository(this._db, this._sync, this._tombstones, {this.listener});
+  TaskRepository(
+    this._db,
+    this._sync,
+    this._tombstones, {
+    this.listener,
+    ListenerGuard? guard,
+  }) : _guard = guard ?? ListenerGuard(_db);
 
   final TaskFlowDatabase _db;
   final SyncContext _sync;
@@ -39,6 +46,19 @@ final class TaskRepository {
   /// automation runner and the activity log. Never called for a change that
   /// arrived by sync, which does not go through this class.
   final TaskWriteListener? listener;
+
+  /// Runs every listener call in a savepoint of its own and catches what it
+  /// throws, so a failing listener never costs the write (`listener_guard.dart`).
+  final ListenerGuard _guard;
+
+  Future<void> _notify(
+    String event,
+    Future<void> Function(TaskWriteListener l) call,
+  ) async {
+    final l = listener;
+    if (l == null) return;
+    await _guard.run('TaskWriteListener.$event', () => call(l));
+  }
 
   /// Creates a task, stamping its tracking columns and allocating its
   /// human-facing number.
@@ -101,7 +121,7 @@ final class TaskRepository {
             ),
           );
       final created = (await find(taskId))!;
-      await listener?.onTaskCreated(created);
+      await _notify('onTaskCreated', (l) => l.onTaskCreated(created));
       return created;
     });
   }
@@ -413,11 +433,10 @@ final class TaskRepository {
         position: position,
       ),
     );
-    final l = listener;
-    if (l != null) {
+    if (listener != null) {
       final after = await find(existing.id);
       if (after != null && after.hlc != existing.hlc) {
-        await l.onTaskChanged(existing, after);
+        await _notify('onTaskChanged', (l) => l.onTaskChanged(existing, after));
       }
     }
     return stamp.hlcSql;
@@ -427,12 +446,18 @@ final class TaskRepository {
   /// its subtasks, tags and recurrence rule — in one causally-coherent
   /// subtree. Never a SQL `DELETE`; see `tombstones.dart` for why a physical
   /// cascade would lose the delete on every other device.
-  Future<SubtreeCounts> delete(String id) async {
-    final before = listener == null ? null : await find(id);
-    final counts = await _tombstones.softDelete('tasks', id);
-    if (before != null && counts.total > 0)
-      await listener!.onTaskDeleted(before);
-    return counts;
+  Future<SubtreeCounts> delete(String id) {
+    if (listener == null) return _tombstones.softDelete('tasks', id);
+    // One transaction: the delete and what the listeners write for it commit
+    // together, like every other listener call.
+    return _db.transaction(() async {
+      final before = await find(id);
+      final counts = await _tombstones.softDelete('tasks', id);
+      if (before != null && counts.total > 0) {
+        await _notify('onTaskDeleted', (l) => l.onTaskDeleted(before));
+      }
+      return counts;
+    });
   }
 
   // ── P1-T02: queries ────────────────────────────────────────────────────
@@ -1076,7 +1101,7 @@ final class TaskRepository {
           }
           onBeforeWrite?.call(id);
           final counts = await _tombstones.softDelete('tasks', id);
-          await listener?.onTaskDeleted(existing);
+          await _notify('onTaskDeleted', (l) => l.onTaskDeleted(existing));
           updated.add(id);
           previous[id] = existing;
           final hlc = counts.deleteHlc;
@@ -1120,7 +1145,9 @@ final class TaskRepository {
         for (final e in deleteHlcs.entries) {
           await _tombstones.restore('tasks', e.key, expectedHlc: e.value);
           final back = listener == null ? null : await find(e.key);
-          if (back != null) await listener!.onTaskRestored(back);
+          if (back != null) {
+            await _notify('onTaskRestored', (l) => l.onTaskRestored(back));
+          }
         }
       });
 
@@ -1138,7 +1165,9 @@ final class TaskRepository {
             await _tombstones.restore('tasks', id,
                 expectedHlc: deleteHlcs[id]!);
             final back = listener == null ? null : await find(id);
-            if (back != null) await listener!.onTaskRestored(back);
+            if (back != null) {
+              await _notify('onTaskRestored', (l) => l.onTaskRestored(back));
+            }
             updated.add(id);
           } on StateError {
             // RestoreRefused, RestoreBlocked and "not a deleted row" are all

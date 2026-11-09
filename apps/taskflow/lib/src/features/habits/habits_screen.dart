@@ -128,6 +128,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
               onRoutine: () => const RoutineRoute().go(context),
               onWellness: () => const WellnessRoute().go(context),
               onGoals: () => const GoalsRoute().go(context),
+              onProgress: () => const RpgRoute().go(context),
             ),
             const SizedBox(height: TfSpacing.s5),
             board.when(
@@ -166,12 +167,14 @@ class _Header extends StatelessWidget {
     required this.onRoutine,
     required this.onWellness,
     required this.onGoals,
+    required this.onProgress,
   });
 
   final VoidCallback onAdd;
   final VoidCallback onRoutine;
   final VoidCallback onWellness;
   final VoidCallback onGoals;
+  final VoidCallback onProgress;
 
   @override
   Widget build(BuildContext context) {
@@ -202,6 +205,11 @@ class _Header extends StatelessWidget {
             TfButton.tertiary(
               label: l10n.goalsTitle,
               onPressed: onGoals,
+            ),
+            TfButton.tertiary(
+              key: const ValueKey('habits-progress'),
+              label: l10n.rpgOpenFromHabits,
+              onPressed: onProgress,
             ),
             TfButton.primary(label: l10n.habitsAdd, onPressed: onAdd),
           ],
