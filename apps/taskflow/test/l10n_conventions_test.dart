@@ -338,13 +338,17 @@ void main() {
         reason: 'run `flutter gen-l10n`: ${missing.join(', ')}');
   });
 
-  test('the template ARB is the only locale for now', () {
+  test('the locales with an ARB are English (template) and Chinese', () {
+    // Other languages (ur, ar, es) land in their own P9-T03 tasks. `tool/l10n_check.dart`
+    // checks that app_zh.arb matches the template key for key.
     final arbs = Directory('lib/l10n')
         .listSync()
         .whereType<File>()
         .where((f) => f.path.endsWith('.arb'))
-        .map((f) => f.uri.pathSegments.last);
-    expect(arbs, ['app_en.arb']);
+        .map((f) => f.uri.pathSegments.last)
+        .toList()
+      ..sort();
+    expect(arbs, ['app_en.arb', 'app_zh.arb']);
     expect(AppLocalizationsEn().localeName, 'en');
     expect(const Locale('en'), isNotNull);
   });

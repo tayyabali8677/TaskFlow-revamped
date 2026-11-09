@@ -51,6 +51,10 @@ void main() {
       ),
     );
     expect(name, 'TaskFlow');
-    expect(AppLocalizations.supportedLocales, const [Locale('en')]);
+    // English first, then the languages whose ARB exists (zh, P9-T03).
+    expect(AppLocalizations.supportedLocales, const [
+      Locale('en'),
+      Locale('zh'),
+    ]);
   });
 }
