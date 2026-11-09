@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-09. P0 to P6 are built, audited and gated on `main`. P7 screens, engines and data are on `main` and gated; a last canvas and graph audit is running, then the P7 exit step (T46). P9 not started. Update this file at the end of every working session.
+Updated 2026-11-09. P0 to P7 are built, audited and gated on `main`. P9 is in progress (see the table). Update this file at the end of every working session.
 
 ## Where we are
 
@@ -14,7 +14,7 @@ Updated 2026-11-09. P0 to P6 are built, audited and gated on `main`. P7 screens,
 | P5 Notes, reading list, templates | Done and audited (13 bugs fixed). Editor uses flutter_quill 11.5.1. Not run on a device: Android IME, Windows shortcuts, FTS5 trigram search on both platforms (see OWNER-CHECKLIST section P). |
 | P6 Money | Done and audited: accounts, transactions, transfers, dashboard, budgets, savings, debts, receipts (schema v8). 11 bugs fixed in the data audit. Receipts and ledger rules need real-device checks. |
 | P7 Extended | Screens, engines and data on `main` (schema v9): custom fields, people and votes, Eisenhower, sprints, Gantt, mind map, dependencies, whiteboard, knowledge graph, analytics, automations, RPG progression, dashboard, student mode, onboarding modules, export and print outputs. Game and automation audit done. Canvas and graph audit running. Census gaps S-04, S-12, S-14, S-20, S-23, S-68, S-69, ST-11 go to the owner list as T45-a to T45-h. |
-| P9 Ship-ready | Not started. |
+| P9 Ship-ready | In progress. On `main`: l10n checker and pseudo-locales, locale formatters, Noto Naskh font and PDF embedding, Android and Windows release pipelines (never run in CI), GMS-free and permission gates, release tool, pre-update backup, all four translations (ur, zh, ar, es; machine, unreviewed). Running: RTL layout pass, Chinese and Arabic search, large-data budgets. Left: text-scale sweep, accessibility audit, golden candidates, ship docs, last audit. |
 | P8 Old app retirement | Dropped. The old app has no real data. |
 
 ### What each finished phase contains
