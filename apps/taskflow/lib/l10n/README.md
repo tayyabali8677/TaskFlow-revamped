@@ -1,7 +1,10 @@
 # Localisation conventions
 
-English only until P9; every string still goes through `lib/l10n/app_en.arb`
-and `context.l10n` from the first widget. Regenerate with `flutter gen-l10n`
+English is the template; every string goes through `lib/l10n/app_en.arb`
+and `context.l10n` from the first widget. Urdu (`app_ur.arb`, P9-T03a) is
+complete and is machine-translated and unreviewed until the owner signs it off
+(`docs/i18n/review-ur.md`); `zh-Hans`, `ar` and `es` are not added yet.
+Regenerate with `flutter gen-l10n`
 (runs on `flutter pub get` and `flutter test`; the output in `gen/` is
 committed).
 
