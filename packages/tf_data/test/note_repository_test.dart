@@ -733,7 +733,8 @@ void main() {
       final title = await db.customSelect(
           "SELECT title FROM notes_fts WHERE note_id = ?",
           variables: [Variable<String>(b.id)]).getSingle();
-      expect(title.read<String>('title'), 'Renamed');
+      // The index holds the folded form (P9-T05).
+      expect(title.read<String>('title'), 'renamed');
     });
 
     test(

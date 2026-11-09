@@ -1860,7 +1860,7 @@ void main() {
     final adapter = await SyncSchemaAdapter.build(db);
     await db.close();
     _config = SimConfig(
-      schemaVersion: 9,
+      schemaVersion: 10,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators.take(3).toList(),
       nodeFactory: driftSimNode,
@@ -1883,7 +1883,7 @@ void main() {
   test('random scenarios, 5 devices, longer scripts', () async {
     final config = SimConfig(
       deviceCount: 5,
-      schemaVersion: 9,
+      schemaVersion: 10,
       resolvesDuplicates: true,
       deviceIds: peerDiscriminators,
       nodeFactory: driftSimNode,

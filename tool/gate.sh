@@ -2,13 +2,22 @@
 # The merge gate: format, analyze and test every package. Exits non-zero on the
 # first failure, so `tool/gate.sh && git push` can never push a red tree.
 #
-# Usage: tool/gate.sh [--tz ZONE]   (default zone: Asia/Karachi)
+# Usage: tool/gate.sh [--tz ZONE] [--large]   (default zone: Asia/Karachi)
+#   --large  also run the tests tagged `large` (the ST-11 database and the
+#            large v1 migration, about a minute; packages/tf_data/dart_test.yaml).
 # Needs Flutter on PATH (export PATH=/root/flutter/bin:$PATH in the cloud box).
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 zone="Asia/Karachi"
-if [[ "${1:-}" == "--tz" ]]; then zone="${2:?zone}"; fi
+large=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --tz) zone="${2:?zone}"; shift 2 ;;
+    --large) large=1; shift ;;
+    *) echo "unknown option: $1" >&2; exit 64 ;;
+  esac
+done
 
 step() { printf '\n== %s\n' "$*"; }
 
@@ -22,7 +31,11 @@ for pkg in tf_domain tf_sync tf_data tf_import; do
   dart pub get >/dev/null
   dart format --output=none --set-exit-if-changed .
   dart analyze --fatal-infos
-  TZ="$zone" dart test
+  if [[ "$pkg" == "tf_data" && "$large" == 0 ]]; then
+    TZ="$zone" dart test -x large
+  else
+    TZ="$zone" dart test
+  fi
 done
 
 step "l10n translations"; dart "$root/tool/l10n_check.dart"

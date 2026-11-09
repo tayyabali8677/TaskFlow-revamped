@@ -13,12 +13,18 @@
 /// (or with [forceScan], for tests) the repository scans the bodies instead:
 /// slower, same answers.
 ///
+/// Normalisation (P9-T05): the index holds [foldText] of the title and of the
+/// body, and every query term is folded the same way, so tashkeel, Arabic and
+/// Urdu yeh/kaf/heh variants and Latin accents never decide a match. The text
+/// shown (title, snippet, highlights) always comes from the note itself.
+///
 /// Ranking: `bm25` with the title weighted eight times the body, then most
 /// recently edited. Highlights and snippets are computed here from the plain
 /// text, not by SQLite, so they are identical on both paths.
 library;
 
 import 'package:drift/drift.dart';
+import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
 import 'note_folder_repository.dart';
@@ -100,6 +106,17 @@ final class NoteSearchRepository {
     return out.toList();
   }
 
+  /// [termsOf] with every term passed through [foldText] (what the index
+  /// holds); terms that fold to nothing (a lone diacritic) are dropped.
+  static List<String> foldedTermsOf(String query) {
+    final out = <String>{};
+    for (final t in termsOf(query)) {
+      final f = foldText(t);
+      if (f.isNotEmpty) out.add(f);
+    }
+    return out.toList();
+  }
+
   /// Every spelling of [term] (at most two code points) with each character
   /// in lower or upper case. SQLite's `LIKE` folds only ASCII, so a short term
   /// in another script (`é`, `пр`) is matched against these.
@@ -126,7 +143,7 @@ final class NoteSearchRepository {
     bool includeSubfolders = false,
     String? tagId,
   }) async {
-    final terms = termsOf(query);
+    final terms = foldedTermsOf(query);
     if (terms.isEmpty || limit <= 0) return const [];
     final allowed = await _allowedFolders(folderId, includeSubfolders);
     final rows = forceScan || !await _indexer.ftsAvailable
@@ -206,30 +223,24 @@ final class NoteSearchRepository {
       ));
     }
     for (final t in short) {
-      final likes = [
-        for (final v in caseVariants(t)) '%${_escapeLike(v)}%',
-      ];
-      where.add('(${[
-        for (final _ in likes)
-          "(notes_fts.title LIKE ? ESCAPE '\\' "
-              "OR notes_fts.body LIKE ? ESCAPE '\\')",
-      ].join(' OR ')})');
-      for (final like in likes) {
-        vars
-          ..add(Variable<String>(like))
-          ..add(Variable<String>(like));
-      }
+      // The index text is folded and lower-cased in Dart, so the term is
+      // matched as it is; only `%`, `_` and the backslash need escaping.
+      final like = '%${_escapeLike(t)}%';
+      where.add("(notes_fts.title LIKE ? ESCAPE '\\' "
+          "OR notes_fts.body LIKE ? ESCAPE '\\')");
+      vars
+        ..add(Variable<String>(like))
+        ..add(Variable<String>(like));
     }
     _scope(where, vars, tagId, allowed);
     final rank = long.isEmpty ? '0.0' : 'bm25(notes_fts, 8.0, 1.0)';
     // The order is decided here and only the best [limit] rows leave SQLite
     // (a common word matches thousands of notes; their text and snippets are
     // not needed): a title that contains a term first, then relevance.
-    final inTitle = terms.map((_) => 'instr(lower(notes_fts.title), ?) > 0');
+    final inTitle = terms.map((_) => 'instr(notes_fts.title, ?) > 0');
     final titleVars = [for (final t in terms) Variable<String>(t)];
     final rows = await _db.customSelect(
-      'SELECT n.*, notes_fts.title AS f_title, notes_fts.body AS f_body, '
-      '$rank AS rank FROM notes_fts JOIN notes n ON n.id = notes_fts.note_id '
+      'SELECT n.*, $rank AS rank FROM notes_fts JOIN notes n ON n.id = notes_fts.note_id '
       'WHERE ${where.join(' AND ')} '
       'ORDER BY (${inTitle.join(' OR ')}) DESC, $rank, n.updated_at DESC, '
       'n.id LIMIT ?',
@@ -238,10 +249,8 @@ final class NoteSearchRepository {
     ).get();
     return [
       for (final r in rows)
-        _hit(
+        _hitOf(
           _db.notes.map(r.data),
-          r.read<String>('f_title'),
-          r.read<String>('f_body'),
           terms,
           // bm25 is negative, more negative is better.
           -r.read<double>('rank'),
@@ -268,8 +277,8 @@ final class NoteSearchRepository {
     for (final r in rows) {
       final note = _db.notes.map(r.data);
       final plain = NoteIndexer.documentOf(note).plainText;
-      final title = note.title.toLowerCase();
-      final body = plain.toLowerCase();
+      final title = foldText(note.title);
+      final body = foldText(plain);
       if (terms.every((t) => title.contains(t) || body.contains(t))) {
         out.add(_hit(note, note.title, plain, terms, 0));
       }
@@ -309,6 +318,15 @@ final class NoteSearchRepository {
     return {folderId, if (subfolders) ...tree.descendants(folderId)};
   }
 
+  NoteSearchHit _hitOf(NoteRow note, List<String> terms, double bm25) => _hit(
+        note,
+        note.title,
+        NoteIndexer.documentOf(note).plainText,
+        terms,
+        bm25,
+      );
+
+  /// [terms] are folded; [title] and [plain] are the note's own text.
   NoteSearchHit _hit(
     NoteRow note,
     String title,
@@ -316,8 +334,8 @@ final class NoteSearchRepository {
     List<String> terms,
     double bm25,
   ) {
-    final lowerTitle = title.toLowerCase();
-    final inTitle = terms.any(lowerTitle.contains);
+    final foldedTitle = foldText(title);
+    final inTitle = terms.any(foldedTitle.contains);
     final (snippet, highlights) = _snippet(plain, terms);
     // Title hits outrank body hits whatever the index said; the rest of the
     // order is the index's.
@@ -333,15 +351,19 @@ final class NoteSearchRepository {
   static (String, List<(int, int)>) _snippet(String plain, List<String> terms) {
     final text = plain.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (text.isEmpty) return ('', const []);
-    final pattern = RegExp(
-      terms.map(RegExp.escape).join('|'),
-      caseSensitive: false,
-    );
-    final first = pattern.firstMatch(text);
+    final folded = foldWithOffsets(text);
+    final pattern = RegExp(terms.map(RegExp.escape).join('|'));
+    // Matches are found in the folded text and mapped back to the original.
+    final matches = <(int, int)>[
+      for (final m in pattern.allMatches(folded.text))
+        if (m.end > m.start) folded.sourceRange(m.start, m.end),
+    ];
     const before = 24;
     const after = 80;
     var start = 0;
-    if (first != null && first.start > before) start = first.start - before;
+    if (matches.isNotEmpty && matches.first.$1 > before) {
+      start = matches.first.$1 - before;
+    }
     var end = start + before + after;
     if (end > text.length) end = text.length;
     // Never cut a surrogate pair in half.
@@ -351,8 +373,9 @@ final class NoteSearchRepository {
     final prefix = start > 0 ? '…' : '';
     final suffix = end < text.length ? '…' : '';
     final highlights = <(int, int)>[
-      for (final m in pattern.allMatches(window))
-        (prefix.length + m.start, prefix.length + m.end),
+      for (final m in matches)
+        if (m.$1 >= start && m.$2 <= end)
+          (prefix.length + m.$1 - start, prefix.length + m.$2 - start),
     ];
     return ('$prefix$window$suffix', highlights);
   }

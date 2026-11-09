@@ -17,7 +17,7 @@ A ground-up rebuild of [TaskFlow](https://github.com/tayyabali8677/taskflow) (Ne
 | P1: daily driver | **In progress.** Data layer, design system and app plumbing are done. Task list, forms, capture, projects, areas, tags, reminders, export back to the old app and importer v2 are being built |
 | P2 to P9 | Planned in detail, not started |
 
-Run everything the merge gate runs with `tool/gate.sh` (format, analyze and test every package). The cloud box needs Flutter on `PATH`.
+Run everything the merge gate runs with `tool/gate.sh` (format, analyze and test every package; `--large` adds the tests tagged `large`, the large-database migration, about a minute). The cloud box needs Flutter on `PATH`.
 
 ---
 

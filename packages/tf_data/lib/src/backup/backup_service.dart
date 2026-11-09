@@ -266,6 +266,11 @@ final Map<int, BackupTableMigration> backupMigrations = {
       tables.putIfAbsent(t, () => []);
     }
   },
+  // v9 -> v10 (P9-T05): no table or column changed; only the derived search
+  // index `notes_fts` (never in a backup) holds folded text. A restore
+  // rebuilds it with `NoteIndexer.rebuildAll`, which writes the folded form.
+  // Keep in step with `TaskFlowDatabase._migrateV9ToV10`.
+  9: (tables) {},
 };
 
 /// Upper bound on the decompressed size, so a hostile or damaged file cannot
