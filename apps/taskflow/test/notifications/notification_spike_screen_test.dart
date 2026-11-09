@@ -76,6 +76,8 @@ void main() {
       100,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('Version 0.1.0'));
+    await tester.pump();
     await tester.longPress(find.text('Version 0.1.0'));
     await tester.pumpAndSettle();
     expect(find.byType(NotificationSpikeScreen), findsOneWidget);

@@ -50,7 +50,16 @@ void main() {
     final (router, h) = await _open(tester, '/settings');
     final row = find.text('Save a copy as JSON, a calendar file or '
         'spreadsheets');
-    await tester.ensureVisible(row);
+    await tester.scrollUntilVisible(
+      row,
+      200,
+      scrollable: find
+          .ancestor(
+            of: find.text('Search settings'),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.pump();
     await tester.tap(row);
     await h.settle();

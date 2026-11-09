@@ -179,8 +179,13 @@ void main() {
         ),
       );
       expect(find.byType(StartupLoadingScreen), findsOneWidget);
-      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
-      await tester.pump();
+      // The database opens, then the two start-up preference reads finish.
+      for (var i = 0; i < 4; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
       expect(find.byKey(const Key('app')), findsOneWidget);
     });
 
