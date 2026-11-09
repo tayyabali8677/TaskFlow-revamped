@@ -339,7 +339,8 @@ void main() {
         reason: 'run `flutter gen-l10n`: ${missing.join(', ')}');
   });
 
-  test('the locales with an ARB include English (template), Urdu and Chinese',
+  test(
+      'the locales with an ARB include English (template), Urdu, Chinese and Arabic',
       () {
     // `tool/l10n_check.dart` checks each against the template key for key.
     final arbs = Directory('lib/l10n')
@@ -348,7 +349,8 @@ void main() {
         .where((f) => f.path.endsWith('.arb'))
         .map((f) => f.uri.pathSegments.last)
         .toSet();
-    expect(arbs, containsAll(['app_en.arb', 'app_ur.arb', 'app_zh.arb']));
+    expect(arbs,
+        containsAll(['app_en.arb', 'app_ur.arb', 'app_zh.arb', 'app_ar.arb']));
     expect(AppLocalizationsEn().localeName, 'en');
     expect(AppLocalizationsUr().localeName, 'ur');
     expect(const Locale('en'), isNotNull);

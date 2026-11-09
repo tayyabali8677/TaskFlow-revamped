@@ -54,7 +54,8 @@ void main() {
     // English first, then the languages whose ARB exists.
     expect(
       AppLocalizations.supportedLocales,
-      containsAll(const [Locale('en'), Locale('ur'), Locale('zh')]),
+      containsAll(
+          const [Locale('en'), Locale('ur'), Locale('zh'), Locale('ar')]),
     );
   });
 
