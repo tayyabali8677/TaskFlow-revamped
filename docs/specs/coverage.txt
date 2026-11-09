@@ -103,7 +103,7 @@ S-86 | built | lib/src/features/settings/categories/categories_screen.dart | tes
 S-87 | built | lib/src/features/settings/notifications/notification_settings_screen.dart | test/features/settings/notifications/notification_settings_screen_test.dart |
 S-88 | built | lib/src/features/plan/energy_zones_screen.dart | test/features/plan/energy_zones_screen_test.dart |
 S-89 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart |
-S-90 | built | lib/src/features/settings/export/export_screen.dart, lib/src/features/settings/data_backup/data_backup_screen.dart | test/features/settings/export/export_screen_test.dart | print outputs are F-15 to F-18
+S-90 | built | lib/src/features/settings/export/export_screen.dart, lib/src/features/settings/data_backup/data_backup_screen.dart | test/features/settings/export/export_screen_test.dart | print outputs are F-15 to F-18 (section Print and share)
 S-91 | skipped | - | - | Import conflict resolution: import of old-app data is out of scope (docs/handoff/DECISIONS.md, scope change 2026-11-02)
 S-92 | built | lib/src/features/onboarding/onboarding_screen.dart | test/features/onboarding/onboarding_flow_test.dart |
 S-93 | built | lib/src/features/settings/help/help_screen.dart | test/features/settings/help/help_test.dart |
@@ -138,9 +138,9 @@ F-11 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/f
 F-12 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | location field type
 F-13 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | button field type
 F-14 | built | lib/src/features/student/student_screen.dart | test/features/student/student_test.dart |
-F-15 | gap | - | - | Task PDF: built by P7-T39
-F-16 | gap | - | - | Weekly print planner: built by P7-T39
-F-17 | gap | - | - | Dashboard export: built by P7-T39
-F-18 | gap | - | - | Standup export: built by P7-T39
+F-15 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter pdf-tasks; PDFs draw Latin letters only (decision P7-P3)
+F-16 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter pdf-week; PDFs draw Latin letters only (decision P7-P3)
+F-17 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter pdf-dashboard; PDFs draw Latin letters only (decision P7-P3)
+F-18 | built | ../../packages/tf_data/lib/src/export/print_exporters.dart, lib/src/features/settings/export/export_screen.dart | ../../packages/tf_data/test/print_export_test.dart, test/features/settings/export/export_print_test.dart | exporter txt-standup; PDFs draw Latin letters only (decision P7-P3)
 F-19 | built | lib/src/features/tasks/gallery/gallery_view.dart | test/features/tasks/gallery_files_test.dart |
 F-20 | gap | - | - | Five languages: P9 (translations are not part of P7)

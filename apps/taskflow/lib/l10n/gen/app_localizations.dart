@@ -35640,6 +35640,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speech recognition stopped working. Typing works as always.'**
   String get voiceUnavailableFailed;
+
+  /// No description provided for @printSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Print and share'**
+  String get printSection;
+
+  /// No description provided for @printIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents to print or send. They are made on this device from what the app holds right now.'**
+  String get printIntro;
+
+  /// No description provided for @printFontNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF files use a standard font that draws Latin letters only. Arabic, Urdu, Chinese and other scripts show as ? in a PDF. The standup text keeps every character.'**
+  String get printFontNote;
+
+  /// No description provided for @printTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task list (PDF)'**
+  String get printTasksTitle;
+
+  /// No description provided for @printTasksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every open task, grouped by project, with due dates.'**
+  String get printTasksBody;
+
+  /// No description provided for @printWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly print planner (PDF)'**
+  String get printWeekTitle;
+
+  /// No description provided for @printWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This week, Monday first: tasks by day and time, and a strip for your habits. Printed sideways.'**
+  String get printWeekBody;
+
+  /// No description provided for @printDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard (PDF)'**
+  String get printDashboardTitle;
+
+  /// No description provided for @printDashboardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s figures and tasks on one page.'**
+  String get printDashboardBody;
+
+  /// No description provided for @printStandupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Standup (text)'**
+  String get printStandupTitle;
+
+  /// No description provided for @printStandupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Done yesterday, doing today and blockers, as text you can paste into a chat.'**
+  String get printStandupBody;
+
+  /// No description provided for @printButtonPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF'**
+  String get printButtonPdf;
+
+  /// No description provided for @printButtonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Save text file'**
+  String get printButtonText;
+
+  /// No description provided for @printButtonCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get printButtonCopy;
+
+  /// No description provided for @printCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied the standup to the clipboard.'**
+  String get printCopied;
+
+  /// No description provided for @printScriptWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved with a limit: {scripts} could not be drawn and show as ? in the PDF.'**
+  String printScriptWarning(String scripts);
+
+  /// No description provided for @printScriptArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic and Urdu text'**
+  String get printScriptArabic;
+
+  /// No description provided for @printScriptCjk.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese, Japanese and Korean text'**
+  String get printScriptCjk;
+
+  /// No description provided for @printScriptOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Text in other scripts'**
+  String get printScriptOther;
+
+  /// No description provided for @printLblTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get printLblTasks;
+
+  /// No description provided for @printLblWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly planner'**
+  String get printLblWeek;
+
+  /// No description provided for @printLblDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get printLblDashboard;
+
+  /// No description provided for @printLblStandup.
+  ///
+  /// In en, this message translates to:
+  /// **'Standup'**
+  String get printLblStandup;
+
+  /// No description provided for @printLblGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get printLblGenerated;
+
+  /// No description provided for @printLblWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of'**
+  String get printLblWeekOf;
+
+  /// No description provided for @printLblInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get printLblInbox;
+
+  /// No description provided for @printLblTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get printLblTask;
+
+  /// No description provided for @printLblDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get printLblDue;
+
+  /// No description provided for @printLblPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get printLblPriority;
+
+  /// No description provided for @printLblStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get printLblStatus;
+
+  /// No description provided for @printLblTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get printLblTime;
+
+  /// No description provided for @printLblHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get printLblHabits;
+
+  /// No description provided for @printLblNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get printLblNothing;
+
+  /// No description provided for @printLblOpenTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get printLblOpenTasks;
+
+  /// No description provided for @printLblDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get printLblDueToday;
+
+  /// No description provided for @printLblOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get printLblOverdue;
+
+  /// No description provided for @printLblCompletedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed today'**
+  String get printLblCompletedToday;
+
+  /// No description provided for @printLblFocusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes'**
+  String get printLblFocusMinutes;
+
+  /// No description provided for @printLblHabitsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits done'**
+  String get printLblHabitsDone;
+
+  /// No description provided for @printLblToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get printLblToday;
+
+  /// No description provided for @printLblDoneYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done yesterday'**
+  String get printLblDoneYesterday;
+
+  /// No description provided for @printLblDoingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Doing today'**
+  String get printLblDoingToday;
+
+  /// No description provided for @printLblBlockers.
+  ///
+  /// In en, this message translates to:
+  /// **'Blockers'**
+  String get printLblBlockers;
+
+  /// No description provided for @printLblNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get printLblNone;
+
+  /// No description provided for @printLblDoneMark.
+  ///
+  /// In en, this message translates to:
+  /// **'x'**
+  String get printLblDoneMark;
 }
 
 class _AppLocalizationsDelegate

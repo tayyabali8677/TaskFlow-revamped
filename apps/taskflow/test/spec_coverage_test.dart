@@ -17,10 +17,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// Items that are deliberately not built or only partly built in this phase,
 /// each with its reason in the manifest. Keep sorted.
 const Set<String> knownGaps = {
-  'F-15', // task PDF: P7-T39
-  'F-16', // weekly print planner: P7-T39
-  'F-17', // dashboard export: P7-T39
-  'F-18', // standup export: P7-T39
   'F-20', // five languages: P9
   'S-04', // daily note
   'S-12', // saved views

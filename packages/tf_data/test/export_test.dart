@@ -56,6 +56,10 @@ void main() {
         ExportIds.csvHabits,
         ExportIds.csvNotes,
         ExportIds.csvTransactions,
+        PrintExportIds.taskPdf,
+        PrintExportIds.weekPdf,
+        PrintExportIds.dashboardPdf,
+        PrintExportIds.standupText,
       ]);
       expect(registry.inGroup(ExportIds.groupSpreadsheet), hasLength(5));
       expect(registry[ExportIds.icsSchedule]!.format, ExportFormat.ics);

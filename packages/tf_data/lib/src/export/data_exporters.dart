@@ -19,6 +19,7 @@ import '../backup/backup_format.dart' show canonicalJson;
 import '../backup/canonical_dump.dart';
 import '../database.dart';
 import '../registry/table_registry.dart';
+import 'print_exporters.dart';
 
 /// Stable exporter ids, as stored in tests and mapped to text by the screen.
 abstract final class ExportIds {
@@ -43,8 +44,12 @@ const String dataExportFormatName = 'taskflow-export';
 const int dataExportFormatVersion = 1;
 
 /// Every exporter, in display order.
-ExporterRegistry buildExporterRegistry(TaskFlowDatabase db) {
+ExporterRegistry buildExporterRegistry(
+  TaskFlowDatabase db, {
+  bool compressPdf = true,
+}) {
   final exporter = DataExporter(db);
+  final print = PrintExporters(db, compress: compressPdf);
   return ExporterRegistry([
     ExporterSpec(
       id: ExportIds.jsonFull,
@@ -87,6 +92,30 @@ ExporterRegistry buildExporterRegistry(TaskFlowDatabase db) {
       format: ExportFormat.csv,
       group: ExportIds.groupSpreadsheet,
       build: exporter.transactionsCsv,
+    ),
+    ExporterSpec(
+      id: PrintExportIds.taskPdf,
+      format: ExportFormat.pdf,
+      group: PrintExportIds.groupPrint,
+      build: print.taskPdf,
+    ),
+    ExporterSpec(
+      id: PrintExportIds.weekPdf,
+      format: ExportFormat.pdf,
+      group: PrintExportIds.groupPrint,
+      build: print.weekPdf,
+    ),
+    ExporterSpec(
+      id: PrintExportIds.dashboardPdf,
+      format: ExportFormat.pdf,
+      group: PrintExportIds.groupPrint,
+      build: print.dashboardPdf,
+    ),
+    ExporterSpec(
+      id: PrintExportIds.standupText,
+      format: ExportFormat.text,
+      group: PrintExportIds.groupPrint,
+      build: print.standupText,
     ),
   ]);
 }

@@ -23013,4 +23013,146 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get voiceUnavailableFailed =>
       'Speech recognition stopped working. Typing works as always.';
+
+  @override
+  String get printSection => 'Print and share';
+
+  @override
+  String get printIntro =>
+      'Documents to print or send. They are made on this device from what the app holds right now.';
+
+  @override
+  String get printFontNote =>
+      'PDF files use a standard font that draws Latin letters only. Arabic, Urdu, Chinese and other scripts show as ? in a PDF. The standup text keeps every character.';
+
+  @override
+  String get printTasksTitle => 'Task list (PDF)';
+
+  @override
+  String get printTasksBody =>
+      'Every open task, grouped by project, with due dates.';
+
+  @override
+  String get printWeekTitle => 'Weekly print planner (PDF)';
+
+  @override
+  String get printWeekBody =>
+      'This week, Monday first: tasks by day and time, and a strip for your habits. Printed sideways.';
+
+  @override
+  String get printDashboardTitle => 'Dashboard (PDF)';
+
+  @override
+  String get printDashboardBody => 'Today\'s figures and tasks on one page.';
+
+  @override
+  String get printStandupTitle => 'Standup (text)';
+
+  @override
+  String get printStandupBody =>
+      'Done yesterday, doing today and blockers, as text you can paste into a chat.';
+
+  @override
+  String get printButtonPdf => 'Save PDF';
+
+  @override
+  String get printButtonText => 'Save text file';
+
+  @override
+  String get printButtonCopy => 'Copy text';
+
+  @override
+  String get printCopied => 'Copied the standup to the clipboard.';
+
+  @override
+  String printScriptWarning(String scripts) {
+    return 'Saved with a limit: $scripts could not be drawn and show as ? in the PDF.';
+  }
+
+  @override
+  String get printScriptArabic => 'Arabic and Urdu text';
+
+  @override
+  String get printScriptCjk => 'Chinese, Japanese and Korean text';
+
+  @override
+  String get printScriptOther => 'Text in other scripts';
+
+  @override
+  String get printLblTasks => 'Tasks';
+
+  @override
+  String get printLblWeek => 'Weekly planner';
+
+  @override
+  String get printLblDashboard => 'Dashboard';
+
+  @override
+  String get printLblStandup => 'Standup';
+
+  @override
+  String get printLblGenerated => 'Generated';
+
+  @override
+  String get printLblWeekOf => 'Week of';
+
+  @override
+  String get printLblInbox => 'Inbox';
+
+  @override
+  String get printLblTask => 'Task';
+
+  @override
+  String get printLblDue => 'Due';
+
+  @override
+  String get printLblPriority => 'Priority';
+
+  @override
+  String get printLblStatus => 'Status';
+
+  @override
+  String get printLblTime => 'Time';
+
+  @override
+  String get printLblHabits => 'Habits';
+
+  @override
+  String get printLblNothing => 'Nothing';
+
+  @override
+  String get printLblOpenTasks => 'Open tasks';
+
+  @override
+  String get printLblDueToday => 'Due today';
+
+  @override
+  String get printLblOverdue => 'Overdue';
+
+  @override
+  String get printLblCompletedToday => 'Completed today';
+
+  @override
+  String get printLblFocusMinutes => 'Focus minutes';
+
+  @override
+  String get printLblHabitsDone => 'Habits done';
+
+  @override
+  String get printLblToday => 'Today';
+
+  @override
+  String get printLblDoneYesterday => 'Done yesterday';
+
+  @override
+  String get printLblDoingToday => 'Doing today';
+
+  @override
+  String get printLblBlockers => 'Blockers';
+
+  @override
+  String get printLblNone => 'None';
+
+  @override
+  String get printLblDoneMark => 'x';
 }

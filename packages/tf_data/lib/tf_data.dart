@@ -125,3 +125,5 @@ export 'src/repository/finance/transfer_repository.dart';
 
 // Export (P7-T38).
 export 'src/export/data_exporters.dart';
+export 'src/export/pdf_writer.dart';
+export 'src/export/print_exporters.dart';

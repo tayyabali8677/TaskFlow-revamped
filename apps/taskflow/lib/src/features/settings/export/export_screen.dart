@@ -10,7 +10,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tf_data/tf_data.dart' show ExportIds, ExportOverview;
+import 'package:tf_data/tf_data.dart'
+    show ExportIds, ExportOverview, PrintExportIds;
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../di/data_busy.dart';
@@ -19,6 +20,7 @@ import '../../../l10n/l10n.dart';
 import '../../../router/app_router.dart';
 import '../data_backup/shared_widgets.dart';
 import 'export_controller.dart';
+import 'print_labels.dart';
 
 class ExportScreen extends ConsumerWidget {
   const ExportScreen({super.key});
@@ -119,12 +121,24 @@ class _Sections extends ConsumerWidget {
   final ExportOverview overview;
   final bool blocked;
 
-  void _run(WidgetRef ref, BuildContext context, String id, String title) {
+  void _run(
+    WidgetRef ref,
+    BuildContext context,
+    String id,
+    String title, {
+    bool copy = false,
+  }) {
+    final l10n = context.l10n;
     unawaited(
       ref.read(exportControllerProvider.notifier).run(
             id,
             dialogTitle: title,
-            dueLabel: context.l10n.exportIcsDueWord,
+            dueLabel: l10n.exportIcsDueWord,
+            printLabels: buildPrintLabels(
+              l10n,
+              Localizations.localeOf(context).toLanguageTag(),
+            ),
+            copy: copy,
           ),
     );
   }
@@ -148,6 +162,33 @@ class _Sections extends ConsumerWidget {
           onPressed:
               blocked || count == 0 ? null : () => _run(ref, context, id, name),
         );
+
+    Widget printRow(
+      String id,
+      String name,
+      String body,
+      String buttonLabel,
+      int count, {
+      String? copyLabel,
+    }) {
+      final disabled = blocked
+          ? l10n.exportBusyReason
+          : count == 0
+              ? l10n.exportNothingReason
+              : null;
+      return _ExportRow(
+        key: ValueKey('export-$id'),
+        title: name,
+        body: body,
+        buttonLabel: buttonLabel,
+        disabledReason: disabled,
+        onPressed: disabled != null ? null : () => _run(ref, context, id, name),
+        copyLabel: copyLabel,
+        onCopy: disabled != null
+            ? null
+            : () => _run(ref, context, id, name, copy: true),
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,6 +271,56 @@ class _Sections extends ConsumerWidget {
           l10n.exportCsvTransactions,
           overview.transactions,
         ),
+        const GroupDivider(),
+        SubHeading(l10n.printSection),
+        const SizedBox(height: TfSpacing.s3),
+        Text(
+          l10n.printIntro,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: TfColorSet.of(context).textSecondary,
+              ),
+        ),
+        const SizedBox(height: TfSpacing.s2),
+        Text(
+          l10n.printFontNote,
+          key: const ValueKey('print-font-note'),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: TfColorSet.of(context).textSecondary,
+              ),
+        ),
+        const SizedBox(height: TfSpacing.s4),
+        printRow(
+          PrintExportIds.taskPdf,
+          l10n.printTasksTitle,
+          l10n.printTasksBody,
+          l10n.printButtonPdf,
+          overview.tasks,
+        ),
+        const SizedBox(height: TfSpacing.s4),
+        printRow(
+          PrintExportIds.weekPdf,
+          l10n.printWeekTitle,
+          l10n.printWeekBody,
+          l10n.printButtonPdf,
+          overview.scheduled + overview.habits,
+        ),
+        const SizedBox(height: TfSpacing.s4),
+        printRow(
+          PrintExportIds.dashboardPdf,
+          l10n.printDashboardTitle,
+          l10n.printDashboardBody,
+          l10n.printButtonPdf,
+          overview.tasks + overview.habits,
+        ),
+        const SizedBox(height: TfSpacing.s4),
+        printRow(
+          PrintExportIds.standupText,
+          l10n.printStandupTitle,
+          l10n.printStandupBody,
+          l10n.printButtonText,
+          1,
+          copyLabel: l10n.printButtonCopy,
+        ),
       ],
     );
   }
@@ -246,6 +337,8 @@ class _ExportRow extends StatelessWidget {
     this.countText,
     this.extra,
     this.disabledReason,
+    this.copyLabel,
+    this.onCopy,
   });
 
   final String title;
@@ -255,6 +348,10 @@ class _ExportRow extends StatelessWidget {
   final String buttonLabel;
   final VoidCallback? onPressed;
   final String? disabledReason;
+
+  /// A second button beside the first: copy instead of save.
+  final String? copyLabel;
+  final VoidCallback? onCopy;
 
   @override
   Widget build(BuildContext context) {
@@ -278,10 +375,23 @@ class _ExportRow extends StatelessWidget {
           extra!,
         ],
         const SizedBox(height: TfSpacing.s3),
-        TfButton.secondary(
-          label: buttonLabel,
-          onPressed: onPressed,
-          disabledReason: disabledReason,
+        Wrap(
+          spacing: TfSpacing.s3,
+          runSpacing: TfSpacing.s3,
+          children: [
+            TfButton.secondary(
+              label: buttonLabel,
+              onPressed: onPressed,
+              disabledReason: disabledReason,
+            ),
+            if (copyLabel != null)
+              TfButton.secondary(
+                key: const ValueKey('export-copy'),
+                label: copyLabel!,
+                onPressed: onCopy,
+                disabledReason: disabledReason,
+              ),
+          ],
         ),
       ],
     );
@@ -296,6 +406,10 @@ String _exporterName(AppLocalizations l10n, String id) => switch (id) {
       ExportIds.csvHabits => l10n.exportCsvHabits,
       ExportIds.csvNotes => l10n.exportCsvNotes,
       ExportIds.csvTransactions => l10n.exportCsvTransactions,
+      PrintExportIds.taskPdf => l10n.printTasksTitle,
+      PrintExportIds.weekPdf => l10n.printWeekTitle,
+      PrintExportIds.dashboardPdf => l10n.printDashboardTitle,
+      PrintExportIds.standupText => l10n.printStandupTitle,
       _ => id,
     };
 
@@ -337,9 +451,17 @@ class _NoticeView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return switch (notice) {
-      ExportSaved(:final fileName, :final count) => InlineNotice(
+      ExportSaved(:final fileName, :final count, :final warnings) =>
+        InlineNotice(
           key: const ValueKey('export-notice'),
-          text: l10n.exportSaved(fileName, count),
+          text: warnings.isEmpty
+              ? l10n.exportSaved(fileName, count)
+              : '${l10n.exportSaved(fileName, count)} '
+                  '${l10n.printScriptWarning(_scriptNames(l10n, warnings))}',
+        ),
+      ExportCopiedNotice() => InlineNotice(
+          key: const ValueKey('export-notice'),
+          text: l10n.printCopied,
         ),
       ExportCancelledNotice() => InlineNotice(
           key: const ValueKey('export-notice'),
@@ -357,3 +479,13 @@ class _NoticeView extends StatelessWidget {
     };
   }
 }
+
+/// `script-arabic`, `script-cjk` and `script-other` as words.
+String _scriptNames(AppLocalizations l10n, List<String> warnings) => [
+      for (final w in warnings)
+        switch (w) {
+          'script-arabic' => l10n.printScriptArabic,
+          'script-cjk' => l10n.printScriptCjk,
+          _ => l10n.printScriptOther,
+        },
+    ].join(', ');

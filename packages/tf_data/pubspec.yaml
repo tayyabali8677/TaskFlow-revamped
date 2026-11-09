@@ -13,6 +13,9 @@ dependencies:
   # SHA-256 for the backup checksum. First-party, pure Dart.
   crypto: ^3.0.0
   drift: ^2.20.0
+  # Print outputs (P7-T39): pure Dart PDF writer, Apache-2.0, no native code.
+  # Pinned exactly (docs/ROADMAP.md section 5).
+  pdf: 3.13.1
   tf_domain:
     path: ../tf_domain
   # The sync engine and the ReplicaStore contract the Drift store implements.
