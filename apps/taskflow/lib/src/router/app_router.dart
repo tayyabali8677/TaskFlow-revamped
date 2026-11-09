@@ -9,6 +9,7 @@ import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
+import '../features/dependencies/dependency_graph_screen.dart';
 import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
@@ -362,6 +363,13 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: roadmapPath,
             name: 'roadmap',
             builder: (context, state) => const RoadmapScreen(),
+          ),
+          GoRoute(
+            path: dependenciesPath,
+            name: 'dependencies',
+            builder: (context, state) => DependencyGraphScreen(
+              projectId: DependenciesRoute.fromState(state).projectId,
+            ),
           ),
           GoRoute(
             path: milestonesPath,

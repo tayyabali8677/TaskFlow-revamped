@@ -178,6 +178,11 @@ class _GanttPanelState extends ConsumerState<GanttPanel> {
               ),
             ),
           ),
+        TfButton.tertiary(
+          key: const ValueKey('gantt-deps-link'),
+          label: l10n.ganttOpenDependencies,
+          onPressed: () => const DependenciesRoute().go(context),
+        ),
         SizedBox(
           width: compact ? double.infinity : 220,
           child: TfToggle(
