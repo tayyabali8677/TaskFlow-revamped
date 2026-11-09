@@ -57,14 +57,18 @@ final class AnalyticsReader {
   /// [createdAtFrom]) and its tracked minutes folded from the focus rows.
   Future<List<AnalyticsTask>> tasks({DateTime? now}) async {
     final minutes = <String, int>{};
+    // The same per-session rounding as [focus], so the minutes of a task are
+    // exactly the sessions listed against it (a sum of seconds rounded once
+    // can differ from the sum of the rounded sessions by minutes).
     final focusRows = await _db.customSelect(
-      'SELECT task_id, SUM(actual_seconds) AS s FROM focus_sessions '
+      'SELECT task_id, actual_seconds AS s FROM focus_sessions '
       "WHERE deleted_at IS NULL AND kind = 'work' AND task_id IS NOT NULL "
-      'GROUP BY task_id',
+      'AND actual_seconds > 0',
       readsFrom: {_db.focusSessions},
     ).get();
     for (final r in focusRows) {
-      minutes[r.read<String>('task_id')] = (r.read<int>('s') / 60).round();
+      final id = r.read<String>('task_id');
+      minutes[id] = (minutes[id] ?? 0) + (r.read<int>('s') / 60).round();
     }
     final rows = await _db.customSelect(
       'SELECT t.id, t.status, t.priority, t.due_date, t.completed_at, '

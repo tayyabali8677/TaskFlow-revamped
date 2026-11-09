@@ -118,7 +118,19 @@ GradePoints? gpa(Iterable<CourseGrade> courses, GradeScale scale) {
     weighted += p * c.creditsTenths;
     credits += c.creditsTenths;
   }
-  return credits == 0 ? null : _divRound(weighted, credits);
+  return credits == 0 ? null : _gpaRound(weighted, credits);
+}
+
+/// [_divRound] for a GPA that is shown to two places (hundredths, half up).
+///
+/// Rounding to four places and then the screen rounding to two is a double
+/// rounding: 2.09496 becomes 2.0950 and is shown as 2.10 where the exact value
+/// rounds to 2.09. A value that lands on a two-place half boundary (...50) from
+/// below is therefore stored one unit lower (...49), so rounding it again
+/// gives the same two places as rounding the exact quotient.
+int _gpaRound(int numerator, int denominator) {
+  final q = _divRound(numerator, denominator);
+  return q % 100 == 50 && numerator < q * denominator ? q - 1 : q;
 }
 
 /// The GPA if every ungraded course that has a target letter ends on it. A

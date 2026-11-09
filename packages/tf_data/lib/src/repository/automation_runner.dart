@@ -115,7 +115,12 @@ final class AutomationRunner implements TaskWriteListener {
 
   final AutomationLimits limits;
 
-  bool _applying = false;
+  /// Marks the zone of this runner's own writes. A flag on the object would
+  /// also drop a person's write that happens to land while a time tick is
+  /// waiting (on a notification, say): its rules would silently not run.
+  static const Symbol _zoneKey = #tfAutomationRunnerApplying;
+
+  bool get _applying => Zone.current[_zoneKey] == this;
 
   // ── the primary device ──────────────────────────────────────────────────
 
@@ -257,7 +262,7 @@ final class AutomationRunner implements TaskWriteListener {
       toMinute: toMinute,
     );
     for (final t in due) {
-      await triggers.markFired(t.id, today);
+      await triggers.markFired(t.id, today, minuteOfDay: t.minuteOfDay);
     }
     return due;
   }
@@ -268,12 +273,7 @@ final class AutomationRunner implements TaskWriteListener {
     Future<AutomationRunReport> Function() body,
   ) async {
     if (_applying) return AutomationRunReport.none;
-    _applying = true;
-    try {
-      return await body();
-    } finally {
-      _applying = false;
-    }
+    return runZoned(body, zoneValues: {_zoneKey: this});
   }
 
   Future<List<AutomationLogEntry>> _history(DateTime now) => _logs.entries(

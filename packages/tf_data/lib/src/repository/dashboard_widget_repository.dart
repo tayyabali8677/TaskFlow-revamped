@@ -41,6 +41,7 @@ final class DashboardWidgetRepository {
       throw ArgumentError.value(size, 'size', 'is not a widget size');
     }
     return _db.transaction(() async {
+      if (afterId != null) await _untie();
       final live = await list();
       String position;
       if (afterId == null) {
@@ -85,6 +86,44 @@ final class DashboardWidgetRepository {
           (w) => OrderingTerm.asc(w.id),
         ]))
       .get();
+
+  /// Gives widgets that share one order key their own keys, keeping the order
+  /// they already show in (key, then id).
+  ///
+  /// Two devices that each move a widget into the same gap write the same key
+  /// (a midpoint is a function of its neighbours), and after the merge two rows
+  /// tie. `FractionalIndex.between` refuses a tied pair, so without this the
+  /// person could neither drag a widget between them nor add one after them.
+  /// Only the rows after the first of a tie are written, one column each.
+  Future<void> _untie() async {
+    final rows = await list();
+    String? previous;
+    for (var i = 0; i < rows.length; i++) {
+      final row = rows[i];
+      if (previous == null || row.position != rows[i - 1].position) {
+        previous = row.position;
+        continue;
+      }
+      var j = i;
+      while (j < rows.length && rows[j].position == row.position) {
+        j++;
+      }
+      final upper = j < rows.length ? rows[j].position : null;
+      final key = FractionalIndex.between(previous, upper);
+      final stamp = _sync.stamp();
+      await (_db.update(_db.dashboardWidgets)
+            ..where((r) => r.id.equals(row.id)))
+          .write(
+        DashboardWidgetsCompanion(
+          hlc: Value(stamp.hlcSql),
+          updatedAt: Value(stamp.updatedAt),
+          lastDeviceId: Value(stamp.deviceSql),
+          position: Value(key),
+        ),
+      );
+      previous = key;
+    }
+  }
 
   /// Seeds the built-in widgets of [kinds] that have never been seeded (no
   /// row at all, live or removed). Returns the ids it wrote.
@@ -151,6 +190,7 @@ final class DashboardWidgetRepository {
     String? beforeId,
   }) {
     return _db.transaction(() async {
+      await _untie();
       final w = await find(id);
       if (w == null)
         throw StateError('Widget $id does not exist or is deleted.');

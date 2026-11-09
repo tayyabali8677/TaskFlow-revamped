@@ -61,8 +61,15 @@ final class AutomationTicker {
     final today = LocalDate(at.year, at.month, at.day);
     final minute = at.hour * 60 + at.minute;
     if (_swept != today) {
-      _swept = today;
-      await _runner.runSweep(today: today);
+      // Marked done only once it ran: a sweep that failed (a locked database,
+      // a rule that would not read) is tried again at the next step instead
+      // of being lost for the whole day.
+      try {
+        await _runner.runSweep(today: today);
+        _swept = today;
+      } on Object {
+        // The ticks and the scheduled triggers below must not wait on it.
+      }
     }
     // `(from, to]`: the first step of a day covers only the current minute.
     final from = _day == today ? _lastMinute! : minute - 1;

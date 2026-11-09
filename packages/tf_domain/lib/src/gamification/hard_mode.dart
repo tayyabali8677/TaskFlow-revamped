@@ -203,6 +203,50 @@ abstract final class HardModeRecords {
         at: at,
       );
 
+  /// Revokes the life-lost and penalty records of days that [state] no longer
+  /// judges as they were written: a completion for a judged day can arrive
+  /// after the sweep (another device, a late edit), which makes the day clean
+  /// and moves the day the last life goes. The stale records are taken back
+  /// (a revoke, never a delete); [forDays] then writes what is missing, so the
+  /// stored deductions always match what the switches and the active days
+  /// derive.
+  static List<AwardRecord> revokeStale(
+    AwardLedger ledger,
+    HardModeState state, {
+    required DateTime at,
+  }) {
+    final lost = {
+      for (final d in state.days)
+        if (!d.active) d.date.toString(),
+    };
+    final penalised = {
+      for (final d in state.days)
+        if (d.penaltyApplied) d.date.toString(),
+    };
+    final out = <AwardRecord>[];
+    for (final (kind, wanted) in [
+      (AwardKind.lifeLost, lost),
+      (AwardKind.hardModePenalty, penalised),
+    ]) {
+      for (final r in ledger.effectiveOf(kind).toList()) {
+        if (r.sourceKind != 'hardmode_day' || wanted.contains(r.sourceId)) {
+          continue;
+        }
+        out.addAll(
+          AwardEngine.revoke(
+            ledger,
+            kind: kind,
+            sourceKind: r.sourceKind,
+            sourceId: r.sourceId,
+            on: r.occurredOn,
+            at: at,
+          ),
+        );
+      }
+    }
+    return out;
+  }
+
   /// The life-lost and penalty records for judged [state] days not yet in
   /// [ledger]. Keyed by the judged date, so a sweep that runs twice, or on two
   /// devices, writes each fact once.

@@ -540,20 +540,30 @@ final class ScheduledTriggerRepository {
       if (!t.enabled) continue;
       if (t.weekdaysMask & (1 << (today.weekday - 1)) == 0) continue;
       if (t.minuteOfDay <= fromMinute || t.minuteOfDay > toMinute) continue;
-      if (await _prefs.get(_firedKey(t.id)) == today.toString()) continue;
+      final fired = await _prefs.get(_firedKey(t.id));
+      // A mark written for a time is void once the trigger is moved: it has
+      // not yet been reached at its new time. (A plain date is a mark from an
+      // older build and counts for any time.)
+      if (fired == today.toString() || fired == '$today@${t.minuteOfDay}') {
+        continue;
+      }
       out.add(t);
     }
     return out;
   }
 
-  /// Records on THIS device that [id] fired on [today].
-  Future<void> markFired(String id, LocalDate today) =>
-      _prefs.set(_firedKey(id), today.toString());
+  /// Records on THIS device that [id] fired on [today] at [minuteOfDay]
+  /// (without it the mark holds for any time that day).
+  Future<void> markFired(String id, LocalDate today, {int? minuteOfDay}) =>
+      _prefs.set(
+        _firedKey(id),
+        minuteOfDay == null ? today.toString() : '$today@$minuteOfDay',
+      );
 
   /// The day [id] last fired on THIS device, or null.
   Future<LocalDate?> lastFired(String id) async {
     final raw = await _prefs.get(_firedKey(id));
-    return raw == null ? null : LocalDate.tryParse(raw);
+    return raw == null ? null : LocalDate.tryParse(raw.split('@').first);
   }
 }
 

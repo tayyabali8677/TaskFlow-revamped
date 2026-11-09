@@ -295,7 +295,13 @@ final class RpgAwarder implements TaskWriteListener, ProgressListener {
   /// (their keys are the day). Safe to run on every start.
   Future<AwardOutcome> sweepHardMode() => _run((ledger, on, at) {
         final state = RpgAwardRepository.hardModeOf(ledger, on);
-        return HardModeRecords.forDays(ledger, state, at: at);
+        // A completion that reached a judged day after the sweep (sync, a
+        // late edit) makes that day clean: take its deductions back first.
+        final stale = HardModeRecords.revokeStale(ledger, state, at: at);
+        return [
+          ...stale,
+          ...HardModeRecords.forDays(ledger.plus(stale), state, at: at),
+        ];
       }, settleAfter: false);
 
   // ── the pipeline ────────────────────────────────────────────────────────
