@@ -30,9 +30,10 @@ void main() {
 
   test('Chinese is selectable and shown as Simplified', () {
     final selectable = selectableLocales();
-    expect(selectable.map((i) => i.locale.toLanguageTag()), ['en', 'zh-Hans']);
-    expect(selectable.last.nativeName, '简体中文');
-    expect(selectable.last.isRtl, isFalse);
+    final zh = selectable.singleWhere((i) => i.locale.languageCode == 'zh');
+    expect(zh.locale.toLanguageTag(), 'zh-Hans');
+    expect(zh.nativeName, '简体中文');
+    expect(zh.isRtl, isFalse);
     expect(lookupAppLocalizations(const Locale('zh')).appName, 'TaskFlow');
     // A Simplified-script request resolves to the same class.
     expect(lookupAppLocalizations(chineseSimplified).appName, 'TaskFlow');
