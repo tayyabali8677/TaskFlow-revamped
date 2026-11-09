@@ -17,7 +17,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// Items that are deliberately not built or only partly built in this phase,
 /// each with its reason in the manifest. Keep sorted.
 const Set<String> knownGaps = {
-  'F-09', // voice capture: P7-T34
   'F-15', // task PDF: P7-T39
   'F-16', // weekly print planner: P7-T39
   'F-17', // dashboard export: P7-T39
@@ -29,7 +28,6 @@ const Set<String> knownGaps = {
   'S-68', // finance statements
   'S-69', // finance analytics
   'ST-11', // very large data set: P9-T09
-  'ST-12', // voice capture: P7-T34
 };
 
 /// Items that are out of scope on purpose.
@@ -40,6 +38,8 @@ const Set<String> knownSkips = {
 
 /// Items built but not complete: the part that is missing is in the note.
 const Set<String> knownPartials = {
+  'F-09', // voice: the flow is built, no recognition engine in this build
+  'ST-12', // same
   'F-10', // blocker: focus lock and honest screen, no OS enforcement
   'S-50', // same
   'S-20', // schedule: occurrences in lists, no dedicated screen

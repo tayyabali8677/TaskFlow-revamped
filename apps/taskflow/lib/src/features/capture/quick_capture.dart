@@ -41,6 +41,7 @@ import '../tasks/task_display.dart' show estimateText;
 import '../tasks/form/task_form_values.dart';
 import 'capture_interpret.dart';
 import 'capture_launcher.dart';
+import 'voice/voice_panel.dart';
 
 /// Project and priority remembered from the last capture, when the user turns
 /// "Remember project and priority" on. In memory for the session.
@@ -199,6 +200,9 @@ class _Effective {
 
 class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
   final _title = _TokenController();
+
+  /// Whether the voice panel (ST-12) is open under the field.
+  bool _voiceOpen = false;
   final _focus = FocusNode();
   late final TaskParser _parser = TaskParser(clock: ref.read(clockProvider));
   ChipDecisions _decisions = ChipDecisions.none;
@@ -299,6 +303,22 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
           (t) => types.contains(t.type) && applies(t, _decisions),
         );
     if (tokens.isNotEmpty) _decisions = _decisions.reject(tokens);
+  }
+
+  void _closeVoice() {
+    if (!mounted) return;
+    setState(() => _voiceOpen = false);
+    _focus.requestFocus();
+  }
+
+  /// The confirmed transcript joins what is typed. Nothing is saved: it is
+  /// text in the field, with its chips, until the person presses Add.
+  void _useVoice(String text) {
+    final typed = _title.text.trimRight();
+    _title.text = typed.isEmpty ? text : '$typed $text';
+    _title.selection = TextSelection.collapsed(offset: _title.text.length);
+    _decisions = _decisions.keepOnly(_parse().tokens);
+    _closeVoice();
   }
 
   Future<void> _add({required bool close}) async {
@@ -881,6 +901,27 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
             l10n.capparseNeedsTitle,
             key: const ValueKey('capture-needs-title'),
             style: muted,
+          ),
+        ],
+        const SizedBox(height: TfSpacing.s2),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: IntrinsicWidth(
+            child: TfButton.tertiary(
+              key: const ValueKey('capture-voice'),
+              label: l10n.voiceMic,
+              onPressed:
+                  _voiceOpen ? null : () => setState(() => _voiceOpen = true),
+            ),
+          ),
+        ),
+        if (_voiceOpen) ...[
+          const SizedBox(height: TfSpacing.s3),
+          VoiceCapturePanel(
+            key: const ValueKey('capture-voice-panel'),
+            language: Localizations.localeOf(context).toLanguageTag(),
+            onClose: _closeVoice,
+            onUse: _useVoice,
           ),
         ],
         const SizedBox(height: TfSpacing.s4),

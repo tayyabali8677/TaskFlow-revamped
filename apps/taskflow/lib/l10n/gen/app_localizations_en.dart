@@ -22880,4 +22880,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get blockerDismiss => 'Dismiss';
+
+  @override
+  String get voiceMic => 'Speak';
+
+  @override
+  String get voiceTitle => 'Voice input';
+
+  @override
+  String get voiceIdleBody =>
+      'Say your task out loud. You will see the text and can change it before it is used.';
+
+  @override
+  String get voiceStart => 'Start';
+
+  @override
+  String get voiceAskingTitle => 'Waiting for the microphone permission';
+
+  @override
+  String get voiceAskingBody =>
+      'Answer the question from your system. Nothing is recorded until you allow it.';
+
+  @override
+  String get voiceListening => 'Listening';
+
+  @override
+  String get voiceLevelLabel => 'Input level';
+
+  @override
+  String voiceElapsed(String time) {
+    return '$time so far';
+  }
+
+  @override
+  String get voiceHeardSoFar => 'Heard so far';
+
+  @override
+  String get voiceStop => 'Stop';
+
+  @override
+  String get voiceCancel => 'Cancel';
+
+  @override
+  String get voiceTranscribing => 'Writing it down';
+
+  @override
+  String get voiceProgressLabel => 'Progress';
+
+  @override
+  String get voiceReviewTitle => 'Check the text';
+
+  @override
+  String get voiceReviewLabel => 'What you said';
+
+  @override
+  String get voiceReviewHint =>
+      'Change anything that is wrong. Nothing is saved until you add the task.';
+
+  @override
+  String voiceParsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count details were found. They show as chips once you use the text.',
+      one: '1 detail was found. It shows as a chip once you use the text.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceUse => 'Use this text';
+
+  @override
+  String get voiceUseBlank => 'Type or say something first.';
+
+  @override
+  String get voiceDiscard => 'Discard';
+
+  @override
+  String get voiceAgain => 'Speak again';
+
+  @override
+  String get voiceNoSpeechTitle => 'Nothing heard';
+
+  @override
+  String get voiceNoSpeechBody =>
+      'No speech was picked up. Check the microphone and try again.';
+
+  @override
+  String get voiceTryAgain => 'Try again';
+
+  @override
+  String get voiceTypeInstead => 'Type instead';
+
+  @override
+  String get voiceDeniedTitle => 'The microphone is off';
+
+  @override
+  String get voiceDeniedBody =>
+      'TaskFlow cannot hear you without microphone permission.';
+
+  @override
+  String get voiceDeniedBlockedBody =>
+      'Microphone access was refused for good. Turn it on in the system settings, then try again.';
+
+  @override
+  String get voiceOpenSettings => 'Open system settings';
+
+  @override
+  String get voiceAskAgain => 'Ask again';
+
+  @override
+  String get voiceOpenSettingsFailed =>
+      'The settings page could not be opened. Open the system settings and allow the microphone for TaskFlow.';
+
+  @override
+  String get voiceUnavailableTitle => 'Voice input is not available';
+
+  @override
+  String get voiceUnavailableNotInBuild =>
+      'This build of TaskFlow has no speech recognition. Typing works as always.';
+
+  @override
+  String get voiceUnavailableNoRecognizer =>
+      'This device has nothing to recognise speech with. Typing works as always.';
+
+  @override
+  String get voiceUnavailableNoMic =>
+      'This device has no microphone. Typing works as always.';
+
+  @override
+  String get voiceUnavailableFailed =>
+      'Speech recognition stopped working. Typing works as always.';
 }

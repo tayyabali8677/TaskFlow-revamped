@@ -35418,6 +35418,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get blockerDismiss;
+
+  /// No description provided for @voiceMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get voiceMic;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get voiceTitle;
+
+  /// No description provided for @voiceIdleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Say your task out loud. You will see the text and can change it before it is used.'**
+  String get voiceIdleBody;
+
+  /// No description provided for @voiceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get voiceStart;
+
+  /// No description provided for @voiceAskingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the microphone permission'**
+  String get voiceAskingTitle;
+
+  /// No description provided for @voiceAskingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the question from your system. Nothing is recorded until you allow it.'**
+  String get voiceAskingBody;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get voiceListening;
+
+  /// No description provided for @voiceLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Input level'**
+  String get voiceLevelLabel;
+
+  /// No description provided for @voiceElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} so far'**
+  String voiceElapsed(String time);
+
+  /// No description provided for @voiceHeardSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard so far'**
+  String get voiceHeardSoFar;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get voiceStop;
+
+  /// No description provided for @voiceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get voiceCancel;
+
+  /// No description provided for @voiceTranscribing.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing it down'**
+  String get voiceTranscribing;
+
+  /// No description provided for @voiceProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get voiceProgressLabel;
+
+  /// No description provided for @voiceReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the text'**
+  String get voiceReviewTitle;
+
+  /// No description provided for @voiceReviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What you said'**
+  String get voiceReviewLabel;
+
+  /// No description provided for @voiceReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change anything that is wrong. Nothing is saved until you add the task.'**
+  String get voiceReviewHint;
+
+  /// No description provided for @voiceParsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 detail was found. It shows as a chip once you use the text.} other{{count} details were found. They show as chips once you use the text.}}'**
+  String voiceParsed(int count);
+
+  /// No description provided for @voiceUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this text'**
+  String get voiceUse;
+
+  /// No description provided for @voiceUseBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or say something first.'**
+  String get voiceUseBlank;
+
+  /// No description provided for @voiceDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get voiceDiscard;
+
+  /// No description provided for @voiceAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak again'**
+  String get voiceAgain;
+
+  /// No description provided for @voiceNoSpeechTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing heard'**
+  String get voiceNoSpeechTitle;
+
+  /// No description provided for @voiceNoSpeechBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech was picked up. Check the microphone and try again.'**
+  String get voiceNoSpeechBody;
+
+  /// No description provided for @voiceTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get voiceTryAgain;
+
+  /// No description provided for @voiceTypeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get voiceTypeInstead;
+
+  /// No description provided for @voiceDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is off'**
+  String get voiceDeniedTitle;
+
+  /// No description provided for @voiceDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow cannot hear you without microphone permission.'**
+  String get voiceDeniedBody;
+
+  /// No description provided for @voiceDeniedBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access was refused for good. Turn it on in the system settings, then try again.'**
+  String get voiceDeniedBlockedBody;
+
+  /// No description provided for @voiceOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system settings'**
+  String get voiceOpenSettings;
+
+  /// No description provided for @voiceAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get voiceAskAgain;
+
+  /// No description provided for @voiceOpenSettingsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings page could not be opened. Open the system settings and allow the microphone for TaskFlow.'**
+  String get voiceOpenSettingsFailed;
+
+  /// No description provided for @voiceUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is not available'**
+  String get voiceUnavailableTitle;
+
+  /// No description provided for @voiceUnavailableNotInBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'This build of TaskFlow has no speech recognition. Typing works as always.'**
+  String get voiceUnavailableNotInBuild;
+
+  /// No description provided for @voiceUnavailableNoRecognizer.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has nothing to recognise speech with. Typing works as always.'**
+  String get voiceUnavailableNoRecognizer;
+
+  /// No description provided for @voiceUnavailableNoMic.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no microphone. Typing works as always.'**
+  String get voiceUnavailableNoMic;
+
+  /// No description provided for @voiceUnavailableFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition stopped working. Typing works as always.'**
+  String get voiceUnavailableFailed;
 }
 
 class _AppLocalizationsDelegate

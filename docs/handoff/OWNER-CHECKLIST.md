@@ -671,4 +671,15 @@ This build ships the focus lock for real and an honest "not available in this bu
 
 ### S2. Voice capture (Windows and Android)
 
-Added with P7-T34 below.
+This build has no speech recognition engine (decision P7-W1), so S2 checks the honest state and collects what a future engine needs.
+
+1. Open quick capture (Ctrl+N on Windows, the add button on the phone) and press Speak.
+   - [ ] A panel says "Voice input is not available" and "This build of TaskFlow has no speech recognition. Typing works as always." Result: `______`
+2. Press Type instead.
+   - [ ] The panel closes and the cursor is back in the capture field. Nothing was recorded (the phone shows no microphone indicator at any point). Result: `______`
+3. Phone at the largest system font, repeat step 1.
+   - [ ] The panel fits and Type instead can be reached. Result: `______`
+4. On the phone, note whether the system speech service exists: Settings, Languages, Voice input or Speech services. Note whether it works without a VPN and without Google services.
+   - [ ] Result: `______`
+5. If you want voice capture, decide on the offline engine (decision P7-W1) and say which languages matter most (English, Chinese, Urdu, Arabic, Spanish). The follow-up task needs a 70 to 200 MB model and a device run of: permission prompt, refusal, "don't ask again", a phone call during listening, background noise, accuracy on ten sentences per language.
+   - [ ] Decision: `______`
