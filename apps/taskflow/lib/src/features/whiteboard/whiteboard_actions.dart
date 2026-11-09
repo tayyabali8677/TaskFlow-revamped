@@ -165,11 +165,14 @@ class WhiteboardEngine extends ChangeNotifier {
         if (seen[id] != null)
           id: (x: seen[id]!.rect.left, y: seen[id]!.rect.top),
     };
-    final guards = {for (final id in to.keys) id: seen[id]!.hlc};
+    final guards = {for (final id in to.keys) id: _guard(id, seen[id]!.hlc)};
     final ok = await run(() async {
       await _repo.moveElements(next, expectedHlcs: guards);
     });
     if (!ok) return false;
+    for (final e in guards.entries) {
+      _superseded.putIfAbsent(e.key, () => {}).add(e.value);
+    }
     await _remember(to.keys);
     history.push(_MoveCommand(this, before, next, label));
     return true;
@@ -189,9 +192,11 @@ class WhiteboardEngine extends ChangeNotifier {
       h: Value(to.height),
     );
     final ok = await run(() async {
-      await _repo.updateElement(seen.id, after, expectedHlc: seen.hlc);
+      await _repo.updateElement(seen.id, after,
+          expectedHlc: _guard(seen.id, seen.hlc));
     });
     if (!ok) return false;
+    _superseded.putIfAbsent(seen.id, () => {}).add(seen.hlc);
     await _remember([seen.id]);
     history.push(_PatchCommand(this, seen.id, before, after, label));
     return true;
@@ -202,9 +207,11 @@ class WhiteboardEngine extends ChangeNotifier {
     final before = ElementPatch(content: Value(seen.text));
     final after = ElementPatch(content: Value(text));
     final ok = await run(() async {
-      await _repo.updateElement(seen.id, after, expectedHlc: seen.hlc);
+      await _repo.updateElement(seen.id, after,
+          expectedHlc: _guard(seen.id, seen.hlc));
     });
     if (!ok) return false;
+    _superseded.putIfAbsent(seen.id, () => {}).add(seen.hlc);
     await _remember([seen.id]);
     history.push(_PatchCommand(this, seen.id, before, after, label));
     return true;
@@ -215,9 +222,11 @@ class WhiteboardEngine extends ChangeNotifier {
     final before = ElementPatch(styleJson: Value(wbStyleJson(seen.tone)));
     final after = ElementPatch(styleJson: Value(wbStyleJson(tone)));
     final ok = await run(() async {
-      await _repo.updateElement(seen.id, after, expectedHlc: seen.hlc);
+      await _repo.updateElement(seen.id, after,
+          expectedHlc: _guard(seen.id, seen.hlc));
     });
     if (!ok) return false;
+    _superseded.putIfAbsent(seen.id, () => {}).add(seen.hlc);
     await _remember([seen.id]);
     history.push(_PatchCommand(this, seen.id, before, after, label));
     return true;
@@ -245,8 +254,25 @@ class WhiteboardEngine extends ChangeNotifier {
   Future<void> _remember(Iterable<String> ids) async {
     for (final id in ids) {
       final row = await _repo.findElement(id);
-      if (row != null) _mine[id] = row.hlc;
+      if (row == null) continue;
+      final old = _mine[id];
+      if (old != null && old != row.hlc) {
+        _superseded.putIfAbsent(id, () => {}).add(old);
+      }
+      _mine[id] = row.hlc;
     }
+  }
+
+  /// Hlcs that one of our own writes replaced, by element id.
+  final Map<String, Set<String>> _superseded = {};
+
+  /// The hlc to guard a write with: the one the screen drew, unless our own
+  /// later write already replaced it (the stream had not refreshed yet, a
+  /// second drag began). A change made elsewhere is neither, so it still
+  /// stops the write.
+  String _guard(String id, String seen) {
+    if (_superseded[id]?.contains(seen) ?? false) return _mine[id] ?? seen;
+    return seen;
   }
 
   // ── what history uses ──────────────────────────────────────────────────

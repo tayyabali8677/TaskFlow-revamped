@@ -163,6 +163,37 @@ void main() {
       expect((await items()).keys, [n.id]);
     });
 
+    test('two drags in a row from the same stale picture both land (P7-A6)',
+        () async {
+      final n = await note('hello');
+      final drawn = await items(); // the screen has not refreshed since
+      now += 1000;
+      expect(
+          await engine.move(
+              {n.id: const Rect.fromLTWH(50, 60, 100, 80)}, drawn),
+          isTrue);
+      now += 1000;
+      expect(
+          await engine.move(
+              {n.id: const Rect.fromLTWH(90, 90, 100, 80)}, drawn),
+          isTrue,
+          reason: 'our own earlier write is not "changed elsewhere"');
+      now += 1000;
+      expect(
+          await engine.resize(drawn[n.id]!, const Rect.fromLTWH(90, 90, 200, 80)),
+          isTrue);
+      expect((await items())[n.id]!.rect, const Rect.fromLTWH(90, 90, 200, 80));
+      // A write from another device still stops a stale picture.
+      now += 1000;
+      await repo.updateElement(
+          n.id, const ElementPatch(content: Value('theirs')));
+      now += 1000;
+      expect(
+          await engine.move(
+              {n.id: const Rect.fromLTWH(0, 0, 200, 80)}, drawn),
+          isFalse);
+    });
+
     test('a move over a newer edit is refused and the newer value stays',
         () async {
       final n = await note('hello');
@@ -515,6 +546,36 @@ void main() {
       expect(s.kind, 'stroke');
       expect(s.points!.length, greaterThanOrEqualTo(4));
       expect(s.points!.length.isEven, isTrue);
+      await r.app.dispose();
+    });
+
+    tw('turning the pen off and on with a finger down still draws (P7-A5)',
+        (tester) async {
+      final r = await open(tester);
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      final surface = find.byKey(const ValueKey('wb-pen-surface'));
+      final stuck = await tester.startGesture(tester.getCenter(surface));
+      // Pen off and on again while that finger is still down: the surface
+      // was unmounted, so its pointer-up never arrives.
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      final g = await tester.startGesture(
+          tester.getCenter(find.byKey(const ValueKey('wb-pen-surface'))) +
+              const Offset(40, 40));
+      for (var i = 1; i <= 12; i++) {
+        await g.moveBy(const Offset(10, 6));
+        await tester.pump();
+      }
+      await g.up();
+      await tester.pump();
+      await r.app.settle();
+      final items = await stored(r.app, r.board);
+      expect(items.where((i) => i.isStroke), hasLength(1),
+          reason: 'a stale pointer count made the next stroke a "pinch"');
+      await stuck.up();
       await r.app.dispose();
     });
 

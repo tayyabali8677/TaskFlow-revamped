@@ -467,6 +467,9 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
           label: _pen ? l10n.wbPenOff : l10n.wbPenOn,
           onPressed: () => setState(() {
             _flushStroke();
+            // The pen surface mounts and unmounts here: a pointer-up for a
+            // finger still down will never reach it.
+            _pointers = 0;
             _pen = !_pen;
           }),
         ),
