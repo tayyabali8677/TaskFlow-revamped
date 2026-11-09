@@ -85,11 +85,24 @@ class MindMapActions {
       message: l10n.mmapMoved(title),
       debugLabel: 'mindmap.reparent',
       undo: () async {
+        // Old parents first, new parent last (as the move itself did): the
+        // task never has no parent in between. If an old parent cannot come
+        // back (the tree changed since and it would be a cycle), put back what
+        // was added and refuse, leaving the task where the move put it.
+        final added = <String>[];
+        try {
+          for (final old in previous) {
+            await relations.add(old, taskId, 'parent_of');
+            added.add(old);
+          }
+        } on RelationRefused {
+          for (final a in added) {
+            await relations.remove(a, taskId, 'parent_of');
+          }
+          throw const UndoRefused();
+        }
         if (newParentId != null) {
           await relations.remove(newParentId, taskId, 'parent_of');
-        }
-        for (final old in previous) {
-          await relations.add(old, taskId, 'parent_of');
         }
       },
     );

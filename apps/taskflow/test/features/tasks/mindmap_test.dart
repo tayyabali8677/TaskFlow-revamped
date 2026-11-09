@@ -271,6 +271,41 @@ void main() {
       await app.dispose();
     });
 
+    tw('an undo that would make a cycle is refused and the task keeps a parent (P7-A4)',
+        (tester) async {
+      final app = await open(tester);
+      final plan = await byTitle(app, 'Plan');
+      final ship = await byTitle(app, 'Ship');
+      final loose = await byTitle(app, 'Loose');
+      final rel = app.container.read(taskRelationRepositoryProvider);
+      await app.write(() => rel.add(plan.id, ship.id, 'parent_of'));
+      await app.settle();
+      final canvas = tester.widget<TfCanvasViewport>(
+        find.byKey(const ValueKey('mindmap-canvas')),
+      );
+      canvas.controller
+          .select({taskMindId(ship.id)}, focus: taskMindId(ship.id));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('mmap-move')));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.byKey(ValueKey('mmap-move-${loose.id}')));
+      await tester.pump(const Duration(milliseconds: 400));
+      await app.settle();
+      expect(await app.write(() => rel.watchEdges('parent_of').first),
+          [(from: loose.id, to: ship.id)]);
+      // Meanwhile the old parent became Ship's child: Plan under Ship.
+      await app.write(() => rel.add(ship.id, plan.id, 'parent_of'));
+      await app.settle();
+      await tapToastAction(tester, 'Undo');
+      await app.settle();
+      final after = await app.write(() => rel.watchEdges('parent_of').first);
+      expect(after, contains((from: loose.id, to: ship.id)),
+          reason: 'a refused undo must not leave Ship without a parent');
+      expect(after, contains((from: ship.id, to: plan.id)));
+      await app.dispose();
+    });
+
     tw('moving a task under its own child is refused and nothing changes',
         (tester) async {
       final app = await open(tester);
