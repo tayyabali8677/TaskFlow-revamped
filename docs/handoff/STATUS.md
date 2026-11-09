@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-08. P0 to P5 are built, audited and gated on `main`. P6 data layer is done and audited; P6 screens are in progress. P7 and P9 not started. Update this file at the end of every working session.
+Updated 2026-11-09. P0 to P6 are built, audited and gated on `main`. P7 screens, engines and data are on `main` and gated; a last canvas and graph audit is running, then the P7 exit step (T46). P9 not started. Update this file at the end of every working session.
 
 ## Where we are
 
@@ -12,8 +12,8 @@ Updated 2026-11-08. P0 to P5 are built, audited and gated on `main`. P6 data lay
 | P3 Time | Done, hardened. Android foreground service has **never run on a device**. |
 | P4 Habits, wellness, goals, rituals | Done and audited (5 bugs fixed). |
 | P5 Notes, reading list, templates | Done and audited (13 bugs fixed). Editor uses flutter_quill 11.5.1. Not run on a device: Android IME, Windows shortcuts, FTS5 trigram search on both platforms (see OWNER-CHECKLIST section P). |
-| P6 Money | Money logic and data layer (schema v8: accounts, ledger, transfers, savings, debts, budgets, receipts) done and audited (11 bugs fixed in total). Screens in progress: accounts, transaction form, transactions, transfers first; then dashboard, budgets, savings, debts, receipts. |
-| P7 Extended | Data layer done (schema v9: custom fields, assignees, votes, relations, sprints, whiteboard data, RPG record and award pipeline, automation, activity log, student mode, dashboard widgets; see `P7-data-progress.md`). No screens, importer or step F yet. |
+| P6 Money | Done and audited: accounts, transactions, transfers, dashboard, budgets, savings, debts, receipts (schema v8). 11 bugs fixed in the data audit. Receipts and ledger rules need real-device checks. |
+| P7 Extended | Screens, engines and data on `main` (schema v9): custom fields, people and votes, Eisenhower, sprints, Gantt, mind map, dependencies, whiteboard, knowledge graph, analytics, automations, RPG progression, dashboard, student mode, onboarding modules, export and print outputs. Game and automation audit done. Canvas and graph audit running. Census gaps S-04, S-12, S-14, S-20, S-23, S-68, S-69, ST-11 go to the owner list as T45-a to T45-h. |
 | P9 Ship-ready | Not started. |
 | P8 Old app retirement | Dropped. The old app has no real data. |
 
