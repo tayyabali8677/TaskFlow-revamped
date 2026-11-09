@@ -70,6 +70,8 @@ abstract final class PaletteCommandIds {
   static const goNotes = 'go-notes';
   static const goReading = 'go-reading';
   static const goTemplates = 'go-templates';
+  static const goEisenhower = 'go-eisenhower';
+  static const goSprints = 'go-sprints';
 }
 
 PaletteCommand _go(
@@ -153,10 +155,38 @@ List<PaletteCommand> phase5PaletteCommands(AppLocalizations l10n) => [
       ),
     ];
 
+/// The commands of phase 7: the Eisenhower matrix (a lens on Tasks) and
+/// Sprints (a section of Projects, hidden with it).
+List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
+      PaletteCommand(
+        id: PaletteCommandIds.goEisenhower,
+        title: l10n.eisenPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.tasks]!,
+        keywords: const [
+          'urgent',
+          'important',
+          'matrix',
+          'quadrant',
+          'priority'
+        ],
+        run: (run) async => run.context.go(eisenhowerPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goSprints,
+        title: l10n.sprintPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.projects]!,
+        keywords: const ['sprint', 'burndown', 'velocity', 'backlog', 'agile'],
+        run: (run) async => run.context.go(sprintsPath),
+      ),
+    ];
+
 /// Builders of every registered command list. Append to extend.
 final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   phase1PaletteCommands,
   phase5PaletteCommands,
+  phase7PaletteCommands,
 ];
 
 final paletteCommandBuildersProvider = Provider<List<PaletteCommandBuilder>>(

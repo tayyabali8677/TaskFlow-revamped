@@ -121,6 +121,12 @@ const _prefixes = <String>{
   'rcel', // Celebration overlay S-75 (P7-T21)
   'rseason', // Seasons S-73 (P7-T22)
   'rrec', // Personal records and yearly wrapped S-76 (P7-T22)
+  'cfield', // Custom fields S-89 and the task detail panel (P7-T06)
+  'people', // Assignees, People screen and votes in the task detail (P7-T07)
+  'gallery', // Tasks gallery mode (P7-T08)
+  'tfiles', // Tasks files mode (P7-T08)
+  'eisen', // Eisenhower matrix S-17 (P7-T12)
+  'sprint', // Sprints S-30 (P7-T13)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

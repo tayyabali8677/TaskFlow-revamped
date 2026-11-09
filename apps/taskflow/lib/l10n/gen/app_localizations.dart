@@ -26698,6 +26698,1776 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The image could not be saved.'**
   String get rrecShareFailed;
+
+  /// No description provided for @cfieldSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get cfieldSectionTitle;
+
+  /// No description provided for @cfieldRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom fields'**
+  String get cfieldRowTitle;
+
+  /// No description provided for @cfieldRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra fields tasks can carry: text, numbers, ratings, clocks, places, buttons'**
+  String get cfieldRowBody;
+
+  /// No description provided for @cfieldKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'custom fields properties columns attributes world clock location button rating'**
+  String get cfieldKeywords;
+
+  /// No description provided for @cfieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom fields'**
+  String get cfieldTitle;
+
+  /// No description provided for @cfieldBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get cfieldBack;
+
+  /// No description provided for @cfieldIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields appear in every task\'s details. Deleting a field removes its values from all tasks.'**
+  String get cfieldIntro;
+
+  /// No description provided for @cfieldEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom fields yet'**
+  String get cfieldEmptyTitle;
+
+  /// No description provided for @cfieldEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A custom field adds your own detail to tasks, such as a client name, a rating, the time in another city or a button that does something. Create one and it shows in every task.'**
+  String get cfieldEmptyBody;
+
+  /// No description provided for @cfieldNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New field'**
+  String get cfieldNew;
+
+  /// No description provided for @cfieldNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New field'**
+  String get cfieldNewTitle;
+
+  /// No description provided for @cfieldEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit field'**
+  String get cfieldEditTitle;
+
+  /// No description provided for @cfieldNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cfieldNameLabel;
+
+  /// No description provided for @cfieldTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get cfieldTypeLabel;
+
+  /// No description provided for @cfieldTypeFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'The type cannot change after the field is created.'**
+  String get cfieldTypeFixed;
+
+  /// No description provided for @cfieldTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get cfieldTypeText;
+
+  /// No description provided for @cfieldTypeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get cfieldTypeNumber;
+
+  /// No description provided for @cfieldTypeUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get cfieldTypeUrl;
+
+  /// No description provided for @cfieldTypeCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkbox'**
+  String get cfieldTypeCheckbox;
+
+  /// No description provided for @cfieldTypeSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get cfieldTypeSelect;
+
+  /// No description provided for @cfieldTypeRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get cfieldTypeRating;
+
+  /// No description provided for @cfieldTypeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get cfieldTypeDate;
+
+  /// No description provided for @cfieldTypeWorldClock.
+  ///
+  /// In en, this message translates to:
+  /// **'World clock'**
+  String get cfieldTypeWorldClock;
+
+  /// No description provided for @cfieldTypeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get cfieldTypeLocation;
+
+  /// No description provided for @cfieldTypeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Button'**
+  String get cfieldTypeButton;
+
+  /// No description provided for @cfieldTypeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown type'**
+  String get cfieldTypeUnknown;
+
+  /// No description provided for @cfieldUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not used} one{Used on 1 task} other{Used on {count} tasks}}'**
+  String cfieldUsage(int count);
+
+  /// No description provided for @cfieldEditField.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String cfieldEditField(String name);
+
+  /// No description provided for @cfieldMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String cfieldMoveUp(String name);
+
+  /// No description provided for @cfieldMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String cfieldMoveDown(String name);
+
+  /// No description provided for @cfieldDeleteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String cfieldDeleteField(String name);
+
+  /// No description provided for @cfieldDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String cfieldDeleteTitle(String name);
+
+  /// No description provided for @cfieldDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The field disappears from every task. You can undo this right after.'**
+  String get cfieldDeleteMessage;
+
+  /// No description provided for @cfieldDeleteValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Values lost'**
+  String get cfieldDeleteValues;
+
+  /// No description provided for @cfieldDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete field'**
+  String get cfieldDeleteConfirm;
+
+  /// No description provided for @cfieldCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cfieldCancel;
+
+  /// No description provided for @cfieldSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get cfieldSave;
+
+  /// No description provided for @cfieldSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the field'**
+  String get cfieldSaving;
+
+  /// No description provided for @cfieldSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The field could not be saved. Nothing was changed.'**
+  String get cfieldSaveFailed;
+
+  /// No description provided for @cfieldDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\"'**
+  String cfieldDeleted(String name);
+
+  /// No description provided for @cfieldErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the field a name.'**
+  String get cfieldErrorNameRequired;
+
+  /// No description provided for @cfieldErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String cfieldErrorNameTooLong(int max);
+
+  /// No description provided for @cfieldErrorNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A field called \"{name}\" already exists.'**
+  String cfieldErrorNameTaken(String name);
+
+  /// No description provided for @cfieldOptionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get cfieldOptionsLabel;
+
+  /// No description provided for @cfieldOptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a choice'**
+  String get cfieldOptionHint;
+
+  /// No description provided for @cfieldOptionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add choice'**
+  String get cfieldOptionAdd;
+
+  /// No description provided for @cfieldRemoveOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {option}'**
+  String cfieldRemoveOption(String option);
+
+  /// No description provided for @cfieldErrorOptionTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That choice is already in the list.'**
+  String get cfieldErrorOptionTaken;
+
+  /// No description provided for @cfieldErrorOptionsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one choice.'**
+  String get cfieldErrorOptionsRequired;
+
+  /// No description provided for @cfieldButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Button text'**
+  String get cfieldButtonLabel;
+
+  /// No description provided for @cfieldButtonAction.
+  ///
+  /// In en, this message translates to:
+  /// **'When pressed'**
+  String get cfieldButtonAction;
+
+  /// No description provided for @cfieldErrorButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the button some text.'**
+  String get cfieldErrorButtonLabel;
+
+  /// No description provided for @cfieldActionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the task'**
+  String get cfieldActionComplete;
+
+  /// No description provided for @cfieldActionNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a reminder message'**
+  String get cfieldActionNotify;
+
+  /// No description provided for @cfieldActionLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the press'**
+  String get cfieldActionLog;
+
+  /// No description provided for @cfieldActionDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate the task'**
+  String get cfieldActionDuplicate;
+
+  /// No description provided for @cfieldShowOnCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on gallery cards'**
+  String get cfieldShowOnCards;
+
+  /// No description provided for @cfieldPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom fields'**
+  String get cfieldPanelTitle;
+
+  /// No description provided for @cfieldPanelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This task has no custom fields yet.'**
+  String get cfieldPanelEmpty;
+
+  /// No description provided for @cfieldPanelManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage custom fields'**
+  String get cfieldPanelManage;
+
+  /// No description provided for @cfieldValueFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That value could not be saved. It was put back.'**
+  String get cfieldValueFailed;
+
+  /// No description provided for @cfieldValueUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved value does not fit a {type} field, so it is shown empty.'**
+  String cfieldValueUnreadable(String type);
+
+  /// No description provided for @cfieldOptionsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No choices'**
+  String get cfieldOptionsNone;
+
+  /// No description provided for @cfieldSelectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get cfieldSelectHint;
+
+  /// No description provided for @cfieldErrorNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number.'**
+  String get cfieldErrorNumber;
+
+  /// No description provided for @cfieldErrorUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address such as example.com.'**
+  String get cfieldErrorUrl;
+
+  /// No description provided for @cfieldErrorDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a real date.'**
+  String get cfieldErrorDate;
+
+  /// No description provided for @cfieldErrorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one of the choices.'**
+  String get cfieldErrorOption;
+
+  /// No description provided for @cfieldErrorRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a rating from 1 to 5.'**
+  String get cfieldErrorRange;
+
+  /// No description provided for @cfieldErrorShape.
+  ///
+  /// In en, this message translates to:
+  /// **'That value is not valid for this field.'**
+  String get cfieldErrorShape;
+
+  /// No description provided for @cfieldRatingStar.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars, plural, one{{stars} star} other{{stars} stars}} for {name}'**
+  String cfieldRatingStar(int stars, String name);
+
+  /// No description provided for @cfieldLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Address or place name'**
+  String get cfieldLocationHint;
+
+  /// No description provided for @cfieldLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get cfieldLatitude;
+
+  /// No description provided for @cfieldLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get cfieldLongitude;
+
+  /// No description provided for @cfieldErrorLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address, and both coordinates or neither.'**
+  String get cfieldErrorLocation;
+
+  /// No description provided for @cfieldOpenInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps'**
+  String get cfieldOpenInMaps;
+
+  /// No description provided for @cfieldOpenInMapsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a location first.'**
+  String get cfieldOpenInMapsNone;
+
+  /// No description provided for @cfieldMapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No app could open that place.'**
+  String get cfieldMapFailed;
+
+  /// No description provided for @cfieldButtonClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not pressed yet} one{Pressed once} other{Pressed {count} times}}'**
+  String cfieldButtonClicks(int count);
+
+  /// No description provided for @cfieldButtonBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'The button \"{name}\" is not set up. Edit the field to fix it.'**
+  String cfieldButtonBroken(String name);
+
+  /// No description provided for @cfieldButtonDoneComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed.'**
+  String get cfieldButtonDoneComplete;
+
+  /// No description provided for @cfieldButtonDoneDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Task duplicated.'**
+  String get cfieldButtonDoneDuplicate;
+
+  /// No description provided for @cfieldButtonDoneNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} pressed. Do not forget this one.'**
+  String cfieldButtonDoneNotify(String label);
+
+  /// No description provided for @cfieldButtonDoneLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Press counted.'**
+  String get cfieldButtonDoneLog;
+
+  /// No description provided for @cfieldClockPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a city'**
+  String get cfieldClockPick;
+
+  /// No description provided for @cfieldClockClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the clock'**
+  String get cfieldClockClear;
+
+  /// No description provided for @cfieldClockUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The time zone {zone} is not known on this device.'**
+  String cfieldClockUnknown(String zone);
+
+  /// No description provided for @cfieldClockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{city}: {time}, {day}. {delta}'**
+  String cfieldClockNow(String city, String time, String day, String delta);
+
+  /// No description provided for @cfieldClockSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same time as here'**
+  String get cfieldClockSame;
+
+  /// No description provided for @cfieldClockAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ahead of here'**
+  String cfieldClockAhead(String amount);
+
+  /// No description provided for @cfieldClockBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} behind here'**
+  String cfieldClockBehind(String amount);
+
+  /// No description provided for @cfieldClockHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{{hours} hour} other{{hours} hours}}'**
+  String cfieldClockHours(int hours);
+
+  /// No description provided for @cfieldClockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String cfieldClockMinutes(int minutes);
+
+  /// No description provided for @cfieldClockHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String cfieldClockHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @peopleRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleRowTitle;
+
+  /// No description provided for @peopleRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The people tasks can be given to'**
+  String get peopleRowBody;
+
+  /// No description provided for @peopleKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'people assignees assign owner team members avatar'**
+  String get peopleKeywords;
+
+  /// No description provided for @peopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleTitle;
+
+  /// No description provided for @peopleBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get peopleBack;
+
+  /// No description provided for @peopleIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks can be given to a person from this list. Deleting a person keeps their tasks and leaves them unassigned.'**
+  String get peopleIntro;
+
+  /// No description provided for @peopleEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No people yet'**
+  String get peopleEmptyTitle;
+
+  /// No description provided for @peopleEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people you hand work to, then give a task to one of them from its details. You can filter the task list by person.'**
+  String get peopleEmptyBody;
+
+  /// No description provided for @peopleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get peopleAdd;
+
+  /// No description provided for @peopleAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get peopleAddTitle;
+
+  /// No description provided for @peopleEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit person'**
+  String get peopleEditTitle;
+
+  /// No description provided for @peopleNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get peopleNameLabel;
+
+  /// No description provided for @peopleAvatarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get peopleAvatarLabel;
+
+  /// No description provided for @peopleAvatarHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One emoji or a few letters. Leave empty to use their initial.'**
+  String get peopleAvatarHelp;
+
+  /// No description provided for @peopleOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get peopleOptional;
+
+  /// No description provided for @peopleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get peopleSave;
+
+  /// No description provided for @peopleCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get peopleCancel;
+
+  /// No description provided for @peopleSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get peopleSaving;
+
+  /// No description provided for @peopleSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. Nothing was changed.'**
+  String get peopleSaveFailed;
+
+  /// No description provided for @peopleTaskCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tasks} one{1 task} other{{count} tasks}}'**
+  String peopleTaskCount(int count);
+
+  /// No description provided for @peopleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String peopleEdit(String name);
+
+  /// No description provided for @peopleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String peopleDelete(String name);
+
+  /// No description provided for @peopleDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String peopleDeleteTitle(String name);
+
+  /// No description provided for @peopleDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Their tasks stay and become unassigned. You can undo this right after.'**
+  String get peopleDeleteMessage;
+
+  /// No description provided for @peopleDeleteUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks left unassigned'**
+  String get peopleDeleteUnassigned;
+
+  /// No description provided for @peopleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete person'**
+  String get peopleDeleteConfirm;
+
+  /// No description provided for @peopleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}'**
+  String peopleDeleted(String name);
+
+  /// No description provided for @peopleErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the person a name.'**
+  String get peopleErrorNameRequired;
+
+  /// No description provided for @peopleErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String peopleErrorNameTooLong(int max);
+
+  /// No description provided for @peopleErrorNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already in the list.'**
+  String peopleErrorNameTaken(String name);
+
+  /// No description provided for @peoplePanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People and effort'**
+  String get peoplePanelTitle;
+
+  /// No description provided for @peopleAssigneeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get peopleAssigneeLabel;
+
+  /// No description provided for @peopleUnassignedOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get peopleUnassignedOption;
+
+  /// No description provided for @peopleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pick'**
+  String get peopleNone;
+
+  /// No description provided for @peopleNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person and assign'**
+  String get peopleNewHint;
+
+  /// No description provided for @peopleNewAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get peopleNewAdd;
+
+  /// No description provided for @peopleManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage people'**
+  String get peopleManage;
+
+  /// No description provided for @peopleAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Task assigned.'**
+  String get peopleAssigned;
+
+  /// No description provided for @peopleUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Task unassigned.'**
+  String get peopleUnassigned;
+
+  /// No description provided for @peopleAssignFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. It was put back.'**
+  String get peopleAssignFailed;
+
+  /// No description provided for @peoplePointsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points'**
+  String get peoplePointsLabel;
+
+  /// No description provided for @peoplePointsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not estimated'**
+  String get peoplePointsNone;
+
+  /// No description provided for @peoplePointsSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points set to {points}.'**
+  String peoplePointsSet(int points);
+
+  /// No description provided for @peoplePointsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points cleared.'**
+  String get peoplePointsCleared;
+
+  /// No description provided for @peoplePointsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The story points could not be saved. They were put back.'**
+  String get peoplePointsFailed;
+
+  /// No description provided for @peopleVotesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No votes} one{1 vote} other{{count} votes}}'**
+  String peopleVotesCount(int count);
+
+  /// No description provided for @peopleVoteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote for this task'**
+  String get peopleVoteAdd;
+
+  /// No description provided for @peopleVoteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Take my vote back'**
+  String get peopleVoteRemove;
+
+  /// No description provided for @peopleVoteAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote added.'**
+  String get peopleVoteAdded;
+
+  /// No description provided for @peopleVoteRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote taken back.'**
+  String get peopleVoteRemoved;
+
+  /// No description provided for @peopleVoteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The vote could not be saved. It was put back.'**
+  String get peopleVoteFailed;
+
+  /// No description provided for @peopleSortByVotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Most votes first'**
+  String get peopleSortByVotes;
+
+  /// No description provided for @galleryViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get galleryViewName;
+
+  /// No description provided for @galleryFieldYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get galleryFieldYes;
+
+  /// No description provided for @galleryFieldRating.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} star} other{{count} stars}}'**
+  String galleryFieldRating(int count);
+
+  /// No description provided for @galleryFieldLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {value}'**
+  String galleryFieldLine(String name, String value);
+
+  /// No description provided for @tfilesViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get tfilesViewName;
+
+  /// No description provided for @tfilesKindImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get tfilesKindImage;
+
+  /// No description provided for @tfilesKindDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get tfilesKindDocument;
+
+  /// No description provided for @tfilesKindAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get tfilesKindAudio;
+
+  /// No description provided for @tfilesKindVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get tfilesKindVideo;
+
+  /// No description provided for @tfilesKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get tfilesKindOther;
+
+  /// No description provided for @tfilesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Files on tasks are not available yet'**
+  String get tfilesEmptyTitle;
+
+  /// No description provided for @tfilesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This view will list the files attached to your tasks. Attaching a file to a task is not built yet, so there is nothing to show. Your tasks and their data are not affected.'**
+  String get tfilesEmptyBody;
+
+  /// No description provided for @tfilesNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No files of this type'**
+  String get tfilesNoResultsTitle;
+
+  /// No description provided for @tfilesNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No {kind} are attached to any task.'**
+  String tfilesNoResults(String kind);
+
+  /// No description provided for @tfilesClearFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all files'**
+  String get tfilesClearFilter;
+
+  /// No description provided for @tfilesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String tfilesFilterAll(int count);
+
+  /// No description provided for @tfilesFilterKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} ({count})'**
+  String tfilesFilterKind(String kind, int count);
+
+  /// No description provided for @tfilesPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a file to see its details.'**
+  String get tfilesPickOne;
+
+  /// No description provided for @tfilesRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, on {task}, {size}'**
+  String tfilesRowLabel(String name, String task, String size);
+
+  /// No description provided for @tfilesPendingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Not here yet'**
+  String get tfilesPendingBadge;
+
+  /// No description provided for @tfilesPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has not arrived on this device yet. It appears here once it has synced.'**
+  String get tfilesPendingBody;
+
+  /// No description provided for @tfilesOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the task'**
+  String get tfilesOpenTask;
+
+  /// No description provided for @eisenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Eisenhower matrix'**
+  String get eisenLink;
+
+  /// No description provided for @eisenPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the Eisenhower matrix'**
+  String get eisenPaletteCommand;
+
+  /// No description provided for @eisenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Eisenhower matrix'**
+  String get eisenTitle;
+
+  /// No description provided for @eisenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks sorted by urgency and importance. Priority decides importance and the due date decides urgency, so moving a task changes one or both.'**
+  String get eisenIntro;
+
+  /// No description provided for @eisenDoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Do now'**
+  String get eisenDoNow;
+
+  /// No description provided for @eisenDoNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent and important'**
+  String get eisenDoNowHint;
+
+  /// No description provided for @eisenSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get eisenSchedule;
+
+  /// No description provided for @eisenScheduleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Important, not urgent'**
+  String get eisenScheduleHint;
+
+  /// No description provided for @eisenDelegate.
+  ///
+  /// In en, this message translates to:
+  /// **'Delegate'**
+  String get eisenDelegate;
+
+  /// No description provided for @eisenDelegateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent, not important'**
+  String get eisenDelegateHint;
+
+  /// No description provided for @eisenEliminate.
+  ///
+  /// In en, this message translates to:
+  /// **'Eliminate'**
+  String get eisenEliminate;
+
+  /// No description provided for @eisenEliminateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither urgent nor important'**
+  String get eisenEliminateHint;
+
+  /// No description provided for @eisenProjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get eisenProjectLabel;
+
+  /// No description provided for @eisenAllProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All projects'**
+  String get eisenAllProjects;
+
+  /// No description provided for @eisenNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pick'**
+  String get eisenNoProjects;
+
+  /// No description provided for @eisenRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrant rules'**
+  String get eisenRules;
+
+  /// No description provided for @eisenEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No open tasks to sort'**
+  String get eisenEmptyTitle;
+
+  /// No description provided for @eisenEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The matrix sorts the tasks you still have to do. Add a task with a priority and a due date and it lands in a quadrant.'**
+  String get eisenEmptyBody;
+
+  /// No description provided for @eisenEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get eisenEmptyAction;
+
+  /// No description provided for @eisenQuadrantEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here.'**
+  String get eisenQuadrantEmpty;
+
+  /// No description provided for @eisenCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {count, plural, =0{no tasks} one{1 task} other{{count} tasks}}'**
+  String eisenCountLabel(String name, int count);
+
+  /// No description provided for @eisenTaskMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {title}'**
+  String eisenTaskMenu(String title);
+
+  /// No description provided for @eisenTaskMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task actions'**
+  String get eisenTaskMenuLabel;
+
+  /// No description provided for @eisenMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to'**
+  String get eisenMoveTo;
+
+  /// No description provided for @eisenMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved \"{title}\" to {quadrant}.'**
+  String eisenMovedTo(String title, String quadrant);
+
+  /// No description provided for @eisenMoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That move could not be saved. The task was put back.'**
+  String get eisenMoveFailed;
+
+  /// No description provided for @eisenMoveStale.
+  ///
+  /// In en, this message translates to:
+  /// **'That task changed somewhere else, so it was not moved. Look at it again.'**
+  String get eisenMoveStale;
+
+  /// No description provided for @eisenRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrant rules'**
+  String get eisenRulesTitle;
+
+  /// No description provided for @eisenRulesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what counts as important and as urgent. Tasks are sorted again at once.'**
+  String get eisenRulesBody;
+
+  /// No description provided for @eisenImportantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Important from'**
+  String get eisenImportantLabel;
+
+  /// No description provided for @eisenImportantOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{priority} and above'**
+  String eisenImportantOption(String priority);
+
+  /// No description provided for @eisenUrgentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent when due within'**
+  String get eisenUrgentLabel;
+
+  /// No description provided for @eisenUrgentOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today or overdue} one{1 day} other{{days} days}}'**
+  String eisenUrgentOption(int days);
+
+  /// No description provided for @eisenSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get eisenSave;
+
+  /// No description provided for @eisenCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eisenCancel;
+
+  /// No description provided for @eisenSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get eisenSaving;
+
+  /// No description provided for @eisenRulesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules could not be saved. Nothing was changed.'**
+  String get eisenRulesFailed;
+
+  /// No description provided for @sprintLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprints'**
+  String get sprintLink;
+
+  /// No description provided for @sprintPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Sprints'**
+  String get sprintPaletteCommand;
+
+  /// No description provided for @sprintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprints'**
+  String get sprintTitle;
+
+  /// No description provided for @sprintNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New sprint'**
+  String get sprintNew;
+
+  /// No description provided for @sprintNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New sprint'**
+  String get sprintNewTitle;
+
+  /// No description provided for @sprintEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sprint'**
+  String get sprintEditTitle;
+
+  /// No description provided for @sprintEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprints yet'**
+  String get sprintEmptyTitle;
+
+  /// No description provided for @sprintEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A sprint is a short, fixed stretch of time, usually one or two weeks, with a chosen set of tasks to finish in it. Plan one, start it, and watch the burndown to see whether you are on pace. When it ends, decide what happens to anything unfinished.'**
+  String get sprintEmptyBody;
+
+  /// No description provided for @sprintPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a sprint to see its tasks and numbers.'**
+  String get sprintPickOne;
+
+  /// No description provided for @sprintBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'All sprints'**
+  String get sprintBackToList;
+
+  /// No description provided for @sprintPhasesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint phase'**
+  String get sprintPhasesLabel;
+
+  /// No description provided for @sprintPhasePlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get sprintPhasePlanned;
+
+  /// No description provided for @sprintPhaseActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get sprintPhaseActive;
+
+  /// No description provided for @sprintPhaseCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get sprintPhaseCompleted;
+
+  /// No description provided for @sprintTabLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase} ({count})'**
+  String sprintTabLabel(String phase, int count);
+
+  /// No description provided for @sprintTabEmptyPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprint is being planned. Create one to start choosing tasks.'**
+  String get sprintTabEmptyPlanned;
+
+  /// No description provided for @sprintTabEmptyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprint is running. Start a planned one.'**
+  String get sprintTabEmptyActive;
+
+  /// No description provided for @sprintTabEmptyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprint has finished yet.'**
+  String get sprintTabEmptyCompleted;
+
+  /// No description provided for @sprintDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String sprintDates(String start, String end);
+
+  /// No description provided for @sprintTileNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {tasks} tasks, {donePoints} of {points} points'**
+  String sprintTileNumbers(int done, int tasks, int donePoints, int points);
+
+  /// No description provided for @sprintStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {tasks} tasks done, {donePoints} of {points} story points done.'**
+  String sprintStats(int done, int tasks, int donePoints, int points);
+
+  /// No description provided for @sprintDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day left} other{{days} days left}}'**
+  String sprintDaysLeft(int days);
+
+  /// No description provided for @sprintOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Ended 1 day ago} other{Ended {days} days ago}}'**
+  String sprintOverdue(int days);
+
+  /// No description provided for @sprintStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start sprint'**
+  String get sprintStart;
+
+  /// No description provided for @sprintComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete sprint'**
+  String get sprintComplete;
+
+  /// No description provided for @sprintEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sprintEdit;
+
+  /// No description provided for @sprintDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get sprintDelete;
+
+  /// No description provided for @sprintCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sprintCancel;
+
+  /// No description provided for @sprintSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sprintSave;
+
+  /// No description provided for @sprintSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the sprint'**
+  String get sprintSaving;
+
+  /// No description provided for @sprintSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sprint could not be saved. Nothing was changed.'**
+  String get sprintSaveFailed;
+
+  /// No description provided for @sprintWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get sprintWriteFailed;
+
+  /// No description provided for @sprintStartBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one sprint can be active. Complete \"{name}\" first.'**
+  String sprintStartBlocked(String name);
+
+  /// No description provided for @sprintStartNotPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a sprint that is being planned can start.'**
+  String get sprintStartNotPlanned;
+
+  /// No description provided for @sprintStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" started.'**
+  String sprintStarted(String name);
+
+  /// No description provided for @sprintNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sprintNameLabel;
+
+  /// No description provided for @sprintGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get sprintGoalLabel;
+
+  /// No description provided for @sprintOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get sprintOptional;
+
+  /// No description provided for @sprintStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get sprintStartLabel;
+
+  /// No description provided for @sprintEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get sprintEndLabel;
+
+  /// No description provided for @sprintErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the sprint a name.'**
+  String get sprintErrorNameRequired;
+
+  /// No description provided for @sprintErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String sprintErrorNameTooLong(int max);
+
+  /// No description provided for @sprintErrorDatesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a start and an end date.'**
+  String get sprintErrorDatesRequired;
+
+  /// No description provided for @sprintErrorEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'A sprint cannot end before it starts.'**
+  String get sprintErrorEndBeforeStart;
+
+  /// No description provided for @sprintCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete \"{name}\"?'**
+  String sprintCompleteTitle(String name);
+
+  /// No description provided for @sprintCompleteAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Every task in this sprint is finished.'**
+  String get sprintCompleteAllDone;
+
+  /// No description provided for @sprintCompleteUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task is not finished. What should happen to it?} other{{count} tasks are not finished. What should happen to them?}}'**
+  String sprintCompleteUnfinished(int count);
+
+  /// No description provided for @sprintCarryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished tasks'**
+  String get sprintCarryLabel;
+
+  /// No description provided for @sprintCarryNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Move them to a planned sprint'**
+  String get sprintCarryNext;
+
+  /// No description provided for @sprintCarryNoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no planned sprint to move them to.'**
+  String get sprintCarryNoNext;
+
+  /// No description provided for @sprintCarryTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to'**
+  String get sprintCarryTarget;
+
+  /// No description provided for @sprintNoneToPick.
+  ///
+  /// In en, this message translates to:
+  /// **'No planned sprint'**
+  String get sprintNoneToPick;
+
+  /// No description provided for @sprintCarryBacklog.
+  ///
+  /// In en, this message translates to:
+  /// **'Take them out of the sprint (back to the backlog)'**
+  String get sprintCarryBacklog;
+
+  /// No description provided for @sprintCarryLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave them in this sprint, unfinished'**
+  String get sprintCarryLeave;
+
+  /// No description provided for @sprintCompleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete sprint'**
+  String get sprintCompleteConfirm;
+
+  /// No description provided for @sprintCompleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sprint could not be completed. Nothing was changed.'**
+  String get sprintCompleteFailed;
+
+  /// No description provided for @sprintCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" completed.'**
+  String sprintCompleted(String name);
+
+  /// No description provided for @sprintDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String sprintDeleteTitle(String name);
+
+  /// No description provided for @sprintDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks stay; only the sprint and its list go. You can undo this right after.'**
+  String get sprintDeleteMessage;
+
+  /// No description provided for @sprintDeleteMemberships.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks taken out of the sprint'**
+  String get sprintDeleteMemberships;
+
+  /// No description provided for @sprintDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete sprint'**
+  String get sprintDeleteConfirm;
+
+  /// No description provided for @sprintDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\".'**
+  String sprintDeleted(String name);
+
+  /// No description provided for @sprintBurndownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Burndown'**
+  String get sprintBurndownTitle;
+
+  /// No description provided for @sprintVelocityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Velocity'**
+  String get sprintVelocityTitle;
+
+  /// No description provided for @sprintTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get sprintTasksTitle;
+
+  /// No description provided for @sprintAddTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tasks'**
+  String get sprintAddTasks;
+
+  /// No description provided for @sprintTasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet. Add some from your open tasks.'**
+  String get sprintTasksEmpty;
+
+  /// No description provided for @sprintTasksAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Added 1 task.} other{Added {count} tasks.}}'**
+  String sprintTasksAdded(int count);
+
+  /// No description provided for @sprintTaskRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed \"{title}\" from the sprint.'**
+  String sprintTaskRemoved(String title);
+
+  /// No description provided for @sprintRemoveTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {title} from the sprint'**
+  String sprintRemoveTask(String title);
+
+  /// No description provided for @sprintPointsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points for {title}'**
+  String sprintPointsFor(String title);
+
+  /// No description provided for @sprintPointsOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, one{{points} point} other{{points} points}}'**
+  String sprintPointsOption(int points);
+
+  /// No description provided for @sprintVelocityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a sprint to see how much you deliver in one.'**
+  String get sprintVelocityEmpty;
+
+  /// No description provided for @sprintVelocityRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {done} of {committed} points'**
+  String sprintVelocityRow(String name, int done, int committed);
+
+  /// No description provided for @sprintVelocityAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of the last three sprints: {points} points.'**
+  String sprintVelocityAverage(String points);
+
+  /// No description provided for @sprintPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tasks'**
+  String get sprintPickTitle;
+
+  /// No description provided for @sprintPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks that are not in another sprint.'**
+  String get sprintPickBody;
+
+  /// No description provided for @sprintPickSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get sprintPickSearch;
+
+  /// No description provided for @sprintPickClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get sprintPickClear;
+
+  /// No description provided for @sprintPickEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every open task is already in a sprint.'**
+  String get sprintPickEmpty;
+
+  /// No description provided for @sprintPickNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get sprintPickNoMatch;
+
+  /// No description provided for @sprintPickRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({points} points)'**
+  String sprintPickRow(String title, int points);
+
+  /// No description provided for @sprintPickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Add} one{Add 1 task} other{Add {count} tasks}}'**
+  String sprintPickAdd(int count);
+
+  /// No description provided for @sprintUnitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get sprintUnitPoints;
+
+  /// No description provided for @sprintUnitTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks'**
+  String get sprintUnitTasks;
+
+  /// No description provided for @sprintLegendActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get sprintLegendActual;
+
+  /// No description provided for @sprintLegendIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal pace'**
+  String get sprintLegendIdeal;
+
+  /// No description provided for @sprintChartNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no days to chart.'**
+  String get sprintChartNone;
+
+  /// No description provided for @sprintChartNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The sprint has not started. {total} {unit} to do.'**
+  String sprintChartNotStarted(int total, String unit);
+
+  /// No description provided for @sprintChartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {total} {unit} remain; an even pace would leave {ideal}.'**
+  String sprintChartSummary(int remaining, int total, String unit, int ideal);
 }
 
 class _AppLocalizationsDelegate

@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 
 import '../../../di/providers.dart';
+import '../../people/people_providers.dart';
 import '../task_list_state.dart';
 import 'board_model.dart';
 
@@ -30,10 +31,19 @@ final boardClosedTasksProvider =
   final since = today.addDays(-boardClosedDays);
   final sinceMillis =
       DateTime(since.year, since.month, since.day).millisecondsSinceEpoch;
-  return ref.watch(
+  final closed = ref.watch(
     _closedStream((
       filter: filters.toRepositoryFilter(),
       sinceMillis: sinceMillis,
     )),
+  );
+  // The person filter narrows the closed columns too (P7-T07).
+  final person = ref.watch(peopleFilterProvider).assigneeId;
+  if (person == null) return closed;
+  return closed.whenData(
+    (rows) => [
+      for (final r in rows)
+        if (r.assigneeId == person) r,
+    ],
   );
 });

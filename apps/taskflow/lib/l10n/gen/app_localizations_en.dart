@@ -17121,4 +17121,1156 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rrecShareFailed => 'The image could not be saved.';
+
+  @override
+  String get cfieldSectionTitle => 'Tasks';
+
+  @override
+  String get cfieldRowTitle => 'Custom fields';
+
+  @override
+  String get cfieldRowBody =>
+      'Extra fields tasks can carry: text, numbers, ratings, clocks, places, buttons';
+
+  @override
+  String get cfieldKeywords =>
+      'custom fields properties columns attributes world clock location button rating';
+
+  @override
+  String get cfieldTitle => 'Custom fields';
+
+  @override
+  String get cfieldBack => 'Settings';
+
+  @override
+  String get cfieldIntro =>
+      'Fields appear in every task\'s details. Deleting a field removes its values from all tasks.';
+
+  @override
+  String get cfieldEmptyTitle => 'No custom fields yet';
+
+  @override
+  String get cfieldEmptyBody =>
+      'A custom field adds your own detail to tasks, such as a client name, a rating, the time in another city or a button that does something. Create one and it shows in every task.';
+
+  @override
+  String get cfieldNew => 'New field';
+
+  @override
+  String get cfieldNewTitle => 'New field';
+
+  @override
+  String get cfieldEditTitle => 'Edit field';
+
+  @override
+  String get cfieldNameLabel => 'Name';
+
+  @override
+  String get cfieldTypeLabel => 'Type';
+
+  @override
+  String get cfieldTypeFixed =>
+      'The type cannot change after the field is created.';
+
+  @override
+  String get cfieldTypeText => 'Text';
+
+  @override
+  String get cfieldTypeNumber => 'Number';
+
+  @override
+  String get cfieldTypeUrl => 'Link';
+
+  @override
+  String get cfieldTypeCheckbox => 'Checkbox';
+
+  @override
+  String get cfieldTypeSelect => 'Choice';
+
+  @override
+  String get cfieldTypeRating => 'Rating';
+
+  @override
+  String get cfieldTypeDate => 'Date';
+
+  @override
+  String get cfieldTypeWorldClock => 'World clock';
+
+  @override
+  String get cfieldTypeLocation => 'Location';
+
+  @override
+  String get cfieldTypeButton => 'Button';
+
+  @override
+  String get cfieldTypeUnknown => 'Unknown type';
+
+  @override
+  String cfieldUsage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used on $count tasks',
+      one: 'Used on 1 task',
+      zero: 'Not used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cfieldEditField(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String cfieldMoveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String cfieldMoveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String cfieldDeleteField(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String cfieldDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get cfieldDeleteMessage =>
+      'The field disappears from every task. You can undo this right after.';
+
+  @override
+  String get cfieldDeleteValues => 'Values lost';
+
+  @override
+  String get cfieldDeleteConfirm => 'Delete field';
+
+  @override
+  String get cfieldCancel => 'Cancel';
+
+  @override
+  String get cfieldSave => 'Save';
+
+  @override
+  String get cfieldSaving => 'Saving the field';
+
+  @override
+  String get cfieldSaveFailed =>
+      'The field could not be saved. Nothing was changed.';
+
+  @override
+  String cfieldDeleted(String name) {
+    return 'Deleted \"$name\"';
+  }
+
+  @override
+  String get cfieldErrorNameRequired => 'Give the field a name.';
+
+  @override
+  String cfieldErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String cfieldErrorNameTaken(String name) {
+    return 'A field called \"$name\" already exists.';
+  }
+
+  @override
+  String get cfieldOptionsLabel => 'Choices';
+
+  @override
+  String get cfieldOptionHint => 'Add a choice';
+
+  @override
+  String get cfieldOptionAdd => 'Add choice';
+
+  @override
+  String cfieldRemoveOption(String option) {
+    return 'Remove $option';
+  }
+
+  @override
+  String get cfieldErrorOptionTaken => 'That choice is already in the list.';
+
+  @override
+  String get cfieldErrorOptionsRequired => 'Add at least one choice.';
+
+  @override
+  String get cfieldButtonLabel => 'Button text';
+
+  @override
+  String get cfieldButtonAction => 'When pressed';
+
+  @override
+  String get cfieldErrorButtonLabel => 'Give the button some text.';
+
+  @override
+  String get cfieldActionComplete => 'Complete the task';
+
+  @override
+  String get cfieldActionNotify => 'Show a reminder message';
+
+  @override
+  String get cfieldActionLog => 'Count the press';
+
+  @override
+  String get cfieldActionDuplicate => 'Duplicate the task';
+
+  @override
+  String get cfieldShowOnCards => 'Show on gallery cards';
+
+  @override
+  String get cfieldPanelTitle => 'Custom fields';
+
+  @override
+  String get cfieldPanelEmpty => 'This task has no custom fields yet.';
+
+  @override
+  String get cfieldPanelManage => 'Manage custom fields';
+
+  @override
+  String get cfieldValueFailed =>
+      'That value could not be saved. It was put back.';
+
+  @override
+  String cfieldValueUnreadable(String type) {
+    return 'The saved value does not fit a $type field, so it is shown empty.';
+  }
+
+  @override
+  String get cfieldOptionsNone => 'No choices';
+
+  @override
+  String get cfieldSelectHint => 'Pick one';
+
+  @override
+  String get cfieldErrorNumber => 'Enter a number.';
+
+  @override
+  String get cfieldErrorUrl => 'Enter a web address such as example.com.';
+
+  @override
+  String get cfieldErrorDate => 'Enter a real date.';
+
+  @override
+  String get cfieldErrorOption => 'Pick one of the choices.';
+
+  @override
+  String get cfieldErrorRange => 'Use a rating from 1 to 5.';
+
+  @override
+  String get cfieldErrorShape => 'That value is not valid for this field.';
+
+  @override
+  String cfieldRatingStar(int stars, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars stars',
+      one: '$stars star',
+    );
+    return '$_temp0 for $name';
+  }
+
+  @override
+  String get cfieldLocationHint => 'Address or place name';
+
+  @override
+  String get cfieldLatitude => 'Latitude';
+
+  @override
+  String get cfieldLongitude => 'Longitude';
+
+  @override
+  String get cfieldErrorLocation =>
+      'Enter an address, and both coordinates or neither.';
+
+  @override
+  String get cfieldOpenInMaps => 'Open in maps';
+
+  @override
+  String get cfieldOpenInMapsNone => 'Enter a location first.';
+
+  @override
+  String get cfieldMapFailed => 'No app could open that place.';
+
+  @override
+  String cfieldButtonClicks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pressed $count times',
+      one: 'Pressed once',
+      zero: 'Not pressed yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cfieldButtonBroken(String name) {
+    return 'The button \"$name\" is not set up. Edit the field to fix it.';
+  }
+
+  @override
+  String get cfieldButtonDoneComplete => 'Task completed.';
+
+  @override
+  String get cfieldButtonDoneDuplicate => 'Task duplicated.';
+
+  @override
+  String cfieldButtonDoneNotify(String label) {
+    return '$label pressed. Do not forget this one.';
+  }
+
+  @override
+  String get cfieldButtonDoneLog => 'Press counted.';
+
+  @override
+  String get cfieldClockPick => 'Pick a city';
+
+  @override
+  String get cfieldClockClear => 'Remove the clock';
+
+  @override
+  String cfieldClockUnknown(String zone) {
+    return 'The time zone $zone is not known on this device.';
+  }
+
+  @override
+  String cfieldClockNow(String city, String time, String day, String delta) {
+    return '$city: $time, $day. $delta';
+  }
+
+  @override
+  String get cfieldClockSame => 'Same time as here';
+
+  @override
+  String cfieldClockAhead(String amount) {
+    return '$amount ahead of here';
+  }
+
+  @override
+  String cfieldClockBehind(String amount) {
+    return '$amount behind here';
+  }
+
+  @override
+  String cfieldClockHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '$hours hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cfieldClockMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String cfieldClockHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get peopleRowTitle => 'People';
+
+  @override
+  String get peopleRowBody => 'The people tasks can be given to';
+
+  @override
+  String get peopleKeywords =>
+      'people assignees assign owner team members avatar';
+
+  @override
+  String get peopleTitle => 'People';
+
+  @override
+  String get peopleBack => 'Settings';
+
+  @override
+  String get peopleIntro =>
+      'Tasks can be given to a person from this list. Deleting a person keeps their tasks and leaves them unassigned.';
+
+  @override
+  String get peopleEmptyTitle => 'No people yet';
+
+  @override
+  String get peopleEmptyBody =>
+      'Add the people you hand work to, then give a task to one of them from its details. You can filter the task list by person.';
+
+  @override
+  String get peopleAdd => 'Add a person';
+
+  @override
+  String get peopleAddTitle => 'Add a person';
+
+  @override
+  String get peopleEditTitle => 'Edit person';
+
+  @override
+  String get peopleNameLabel => 'Name';
+
+  @override
+  String get peopleAvatarLabel => 'Avatar';
+
+  @override
+  String get peopleAvatarHelp =>
+      'One emoji or a few letters. Leave empty to use their initial.';
+
+  @override
+  String get peopleOptional => 'Optional';
+
+  @override
+  String get peopleSave => 'Save';
+
+  @override
+  String get peopleCancel => 'Cancel';
+
+  @override
+  String get peopleSaving => 'Saving';
+
+  @override
+  String get peopleSaveFailed =>
+      'That could not be saved. Nothing was changed.';
+
+  @override
+  String peopleTaskCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'No tasks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String peopleEdit(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String peopleDelete(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String peopleDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get peopleDeleteMessage =>
+      'Their tasks stay and become unassigned. You can undo this right after.';
+
+  @override
+  String get peopleDeleteUnassigned => 'Tasks left unassigned';
+
+  @override
+  String get peopleDeleteConfirm => 'Delete person';
+
+  @override
+  String peopleDeleted(String name) {
+    return 'Deleted $name';
+  }
+
+  @override
+  String get peopleErrorNameRequired => 'Give the person a name.';
+
+  @override
+  String peopleErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String peopleErrorNameTaken(String name) {
+    return '$name is already in the list.';
+  }
+
+  @override
+  String get peoplePanelTitle => 'People and effort';
+
+  @override
+  String get peopleAssigneeLabel => 'Assigned to';
+
+  @override
+  String get peopleUnassignedOption => 'Nobody';
+
+  @override
+  String get peopleNone => 'Nothing to pick';
+
+  @override
+  String get peopleNewHint => 'Add a person and assign';
+
+  @override
+  String get peopleNewAdd => 'Add';
+
+  @override
+  String get peopleManage => 'Manage people';
+
+  @override
+  String get peopleAssigned => 'Task assigned.';
+
+  @override
+  String get peopleUnassigned => 'Task unassigned.';
+
+  @override
+  String get peopleAssignFailed => 'That could not be saved. It was put back.';
+
+  @override
+  String get peoplePointsLabel => 'Story points';
+
+  @override
+  String get peoplePointsNone => 'Not estimated';
+
+  @override
+  String peoplePointsSet(int points) {
+    return 'Story points set to $points.';
+  }
+
+  @override
+  String get peoplePointsCleared => 'Story points cleared.';
+
+  @override
+  String get peoplePointsFailed =>
+      'The story points could not be saved. They were put back.';
+
+  @override
+  String peopleVotesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count votes',
+      one: '1 vote',
+      zero: 'No votes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get peopleVoteAdd => 'Vote for this task';
+
+  @override
+  String get peopleVoteRemove => 'Take my vote back';
+
+  @override
+  String get peopleVoteAdded => 'Vote added.';
+
+  @override
+  String get peopleVoteRemoved => 'Vote taken back.';
+
+  @override
+  String get peopleVoteFailed =>
+      'The vote could not be saved. It was put back.';
+
+  @override
+  String get peopleSortByVotes => 'Most votes first';
+
+  @override
+  String get galleryViewName => 'Gallery';
+
+  @override
+  String get galleryFieldYes => 'Yes';
+
+  @override
+  String galleryFieldRating(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '$count star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String galleryFieldLine(String name, String value) {
+    return '$name: $value';
+  }
+
+  @override
+  String get tfilesViewName => 'Files';
+
+  @override
+  String get tfilesKindImage => 'Images';
+
+  @override
+  String get tfilesKindDocument => 'Documents';
+
+  @override
+  String get tfilesKindAudio => 'Audio';
+
+  @override
+  String get tfilesKindVideo => 'Video';
+
+  @override
+  String get tfilesKindOther => 'Other';
+
+  @override
+  String get tfilesEmptyTitle => 'Files on tasks are not available yet';
+
+  @override
+  String get tfilesEmptyBody =>
+      'This view will list the files attached to your tasks. Attaching a file to a task is not built yet, so there is nothing to show. Your tasks and their data are not affected.';
+
+  @override
+  String get tfilesNoResultsTitle => 'No files of this type';
+
+  @override
+  String tfilesNoResults(String kind) {
+    return 'No $kind are attached to any task.';
+  }
+
+  @override
+  String get tfilesClearFilter => 'Show all files';
+
+  @override
+  String tfilesFilterAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String tfilesFilterKind(String kind, int count) {
+    return '$kind ($count)';
+  }
+
+  @override
+  String get tfilesPickOne => 'Pick a file to see its details.';
+
+  @override
+  String tfilesRowLabel(String name, String task, String size) {
+    return '$name, on $task, $size';
+  }
+
+  @override
+  String get tfilesPendingBadge => 'Not here yet';
+
+  @override
+  String get tfilesPendingBody =>
+      'This file has not arrived on this device yet. It appears here once it has synced.';
+
+  @override
+  String get tfilesOpenTask => 'Open the task';
+
+  @override
+  String get eisenLink => 'Eisenhower matrix';
+
+  @override
+  String get eisenPaletteCommand => 'Go to the Eisenhower matrix';
+
+  @override
+  String get eisenTitle => 'Eisenhower matrix';
+
+  @override
+  String get eisenIntro =>
+      'Open tasks sorted by urgency and importance. Priority decides importance and the due date decides urgency, so moving a task changes one or both.';
+
+  @override
+  String get eisenDoNow => 'Do now';
+
+  @override
+  String get eisenDoNowHint => 'Urgent and important';
+
+  @override
+  String get eisenSchedule => 'Schedule';
+
+  @override
+  String get eisenScheduleHint => 'Important, not urgent';
+
+  @override
+  String get eisenDelegate => 'Delegate';
+
+  @override
+  String get eisenDelegateHint => 'Urgent, not important';
+
+  @override
+  String get eisenEliminate => 'Eliminate';
+
+  @override
+  String get eisenEliminateHint => 'Neither urgent nor important';
+
+  @override
+  String get eisenProjectLabel => 'Project';
+
+  @override
+  String get eisenAllProjects => 'All projects';
+
+  @override
+  String get eisenNoProjects => 'Nothing to pick';
+
+  @override
+  String get eisenRules => 'Quadrant rules';
+
+  @override
+  String get eisenEmptyTitle => 'No open tasks to sort';
+
+  @override
+  String get eisenEmptyBody =>
+      'The matrix sorts the tasks you still have to do. Add a task with a priority and a due date and it lands in a quadrant.';
+
+  @override
+  String get eisenEmptyAction => 'Go to Tasks';
+
+  @override
+  String get eisenQuadrantEmpty => 'Nothing here.';
+
+  @override
+  String eisenCountLabel(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+      zero: 'no tasks',
+    );
+    return '$name, $_temp0';
+  }
+
+  @override
+  String eisenTaskMenu(String title) {
+    return 'Actions for $title';
+  }
+
+  @override
+  String get eisenTaskMenuLabel => 'Task actions';
+
+  @override
+  String get eisenMoveTo => 'Move to';
+
+  @override
+  String eisenMovedTo(String title, String quadrant) {
+    return 'Moved \"$title\" to $quadrant.';
+  }
+
+  @override
+  String get eisenMoveFailed =>
+      'That move could not be saved. The task was put back.';
+
+  @override
+  String get eisenMoveStale =>
+      'That task changed somewhere else, so it was not moved. Look at it again.';
+
+  @override
+  String get eisenRulesTitle => 'Quadrant rules';
+
+  @override
+  String get eisenRulesBody =>
+      'Choose what counts as important and as urgent. Tasks are sorted again at once.';
+
+  @override
+  String get eisenImportantLabel => 'Important from';
+
+  @override
+  String eisenImportantOption(String priority) {
+    return '$priority and above';
+  }
+
+  @override
+  String get eisenUrgentLabel => 'Urgent when due within';
+
+  @override
+  String eisenUrgentOption(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+      zero: 'Today or overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eisenSave => 'Save';
+
+  @override
+  String get eisenCancel => 'Cancel';
+
+  @override
+  String get eisenSaving => 'Saving';
+
+  @override
+  String get eisenRulesFailed =>
+      'The rules could not be saved. Nothing was changed.';
+
+  @override
+  String get sprintLink => 'Sprints';
+
+  @override
+  String get sprintPaletteCommand => 'Go to Sprints';
+
+  @override
+  String get sprintTitle => 'Sprints';
+
+  @override
+  String get sprintNew => 'New sprint';
+
+  @override
+  String get sprintNewTitle => 'New sprint';
+
+  @override
+  String get sprintEditTitle => 'Edit sprint';
+
+  @override
+  String get sprintEmptyTitle => 'No sprints yet';
+
+  @override
+  String get sprintEmptyBody =>
+      'A sprint is a short, fixed stretch of time, usually one or two weeks, with a chosen set of tasks to finish in it. Plan one, start it, and watch the burndown to see whether you are on pace. When it ends, decide what happens to anything unfinished.';
+
+  @override
+  String get sprintPickOne => 'Pick a sprint to see its tasks and numbers.';
+
+  @override
+  String get sprintBackToList => 'All sprints';
+
+  @override
+  String get sprintPhasesLabel => 'Sprint phase';
+
+  @override
+  String get sprintPhasePlanned => 'Planning';
+
+  @override
+  String get sprintPhaseActive => 'Active';
+
+  @override
+  String get sprintPhaseCompleted => 'Completed';
+
+  @override
+  String sprintTabLabel(String phase, int count) {
+    return '$phase ($count)';
+  }
+
+  @override
+  String get sprintTabEmptyPlanned =>
+      'No sprint is being planned. Create one to start choosing tasks.';
+
+  @override
+  String get sprintTabEmptyActive =>
+      'No sprint is running. Start a planned one.';
+
+  @override
+  String get sprintTabEmptyCompleted => 'No sprint has finished yet.';
+
+  @override
+  String sprintDates(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String sprintTileNumbers(int done, int tasks, int donePoints, int points) {
+    return '$done of $tasks tasks, $donePoints of $points points';
+  }
+
+  @override
+  String sprintStats(int done, int tasks, int donePoints, int points) {
+    return '$done of $tasks tasks done, $donePoints of $points story points done.';
+  }
+
+  @override
+  String sprintDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sprintOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ended $days days ago',
+      one: 'Ended 1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintStart => 'Start sprint';
+
+  @override
+  String get sprintComplete => 'Complete sprint';
+
+  @override
+  String get sprintEdit => 'Edit';
+
+  @override
+  String get sprintDelete => 'Delete';
+
+  @override
+  String get sprintCancel => 'Cancel';
+
+  @override
+  String get sprintSave => 'Save';
+
+  @override
+  String get sprintSaving => 'Saving the sprint';
+
+  @override
+  String get sprintSaveFailed =>
+      'The sprint could not be saved. Nothing was changed.';
+
+  @override
+  String get sprintWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String sprintStartBlocked(String name) {
+    return 'Only one sprint can be active. Complete \"$name\" first.';
+  }
+
+  @override
+  String get sprintStartNotPlanned =>
+      'Only a sprint that is being planned can start.';
+
+  @override
+  String sprintStarted(String name) {
+    return '\"$name\" started.';
+  }
+
+  @override
+  String get sprintNameLabel => 'Name';
+
+  @override
+  String get sprintGoalLabel => 'Goal';
+
+  @override
+  String get sprintOptional => 'Optional';
+
+  @override
+  String get sprintStartLabel => 'Starts';
+
+  @override
+  String get sprintEndLabel => 'Ends';
+
+  @override
+  String get sprintErrorNameRequired => 'Give the sprint a name.';
+
+  @override
+  String sprintErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get sprintErrorDatesRequired => 'Choose a start and an end date.';
+
+  @override
+  String get sprintErrorEndBeforeStart =>
+      'A sprint cannot end before it starts.';
+
+  @override
+  String sprintCompleteTitle(String name) {
+    return 'Complete \"$name\"?';
+  }
+
+  @override
+  String get sprintCompleteAllDone => 'Every task in this sprint is finished.';
+
+  @override
+  String sprintCompleteUnfinished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are not finished. What should happen to them?',
+      one: '1 task is not finished. What should happen to it?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintCarryLabel => 'Unfinished tasks';
+
+  @override
+  String get sprintCarryNext => 'Move them to a planned sprint';
+
+  @override
+  String get sprintCarryNoNext => 'There is no planned sprint to move them to.';
+
+  @override
+  String get sprintCarryTarget => 'Move to';
+
+  @override
+  String get sprintNoneToPick => 'No planned sprint';
+
+  @override
+  String get sprintCarryBacklog =>
+      'Take them out of the sprint (back to the backlog)';
+
+  @override
+  String get sprintCarryLeave => 'Leave them in this sprint, unfinished';
+
+  @override
+  String get sprintCompleteConfirm => 'Complete sprint';
+
+  @override
+  String get sprintCompleteFailed =>
+      'The sprint could not be completed. Nothing was changed.';
+
+  @override
+  String sprintCompleted(String name) {
+    return '\"$name\" completed.';
+  }
+
+  @override
+  String sprintDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get sprintDeleteMessage =>
+      'The tasks stay; only the sprint and its list go. You can undo this right after.';
+
+  @override
+  String get sprintDeleteMemberships => 'Tasks taken out of the sprint';
+
+  @override
+  String get sprintDeleteConfirm => 'Delete sprint';
+
+  @override
+  String sprintDeleted(String name) {
+    return 'Deleted \"$name\".';
+  }
+
+  @override
+  String get sprintBurndownTitle => 'Burndown';
+
+  @override
+  String get sprintVelocityTitle => 'Velocity';
+
+  @override
+  String get sprintTasksTitle => 'Tasks';
+
+  @override
+  String get sprintAddTasks => 'Add tasks';
+
+  @override
+  String get sprintTasksEmpty => 'No tasks yet. Add some from your open tasks.';
+
+  @override
+  String sprintTasksAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count tasks.',
+      one: 'Added 1 task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sprintTaskRemoved(String title) {
+    return 'Removed \"$title\" from the sprint.';
+  }
+
+  @override
+  String sprintRemoveTask(String title) {
+    return 'Remove $title from the sprint';
+  }
+
+  @override
+  String sprintPointsFor(String title) {
+    return 'Story points for $title';
+  }
+
+  @override
+  String sprintPointsOption(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '$points point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintVelocityEmpty =>
+      'Complete a sprint to see how much you deliver in one.';
+
+  @override
+  String sprintVelocityRow(String name, int done, int committed) {
+    return '$name: $done of $committed points';
+  }
+
+  @override
+  String sprintVelocityAverage(String points) {
+    return 'Average of the last three sprints: $points points.';
+  }
+
+  @override
+  String get sprintPickTitle => 'Add tasks';
+
+  @override
+  String get sprintPickBody => 'Open tasks that are not in another sprint.';
+
+  @override
+  String get sprintPickSearch => 'Search tasks';
+
+  @override
+  String get sprintPickClear => 'Clear search';
+
+  @override
+  String get sprintPickEmpty => 'Every open task is already in a sprint.';
+
+  @override
+  String get sprintPickNoMatch => 'No task matches.';
+
+  @override
+  String sprintPickRow(String title, int points) {
+    return '$title ($points points)';
+  }
+
+  @override
+  String sprintPickAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count tasks',
+      one: 'Add 1 task',
+      zero: 'Add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintUnitPoints => 'points';
+
+  @override
+  String get sprintUnitTasks => 'tasks';
+
+  @override
+  String get sprintLegendActual => 'Remaining';
+
+  @override
+  String get sprintLegendIdeal => 'Ideal pace';
+
+  @override
+  String get sprintChartNone => 'There are no days to chart.';
+
+  @override
+  String sprintChartNotStarted(int total, String unit) {
+    return 'The sprint has not started. $total $unit to do.';
+  }
+
+  @override
+  String sprintChartSummary(int remaining, int total, String unit, int ideal) {
+    return '$remaining of $total $unit remain; an even pace would leave $ideal.';
+  }
 }

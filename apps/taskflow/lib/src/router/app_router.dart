@@ -9,6 +9,8 @@ import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
+import '../features/custom_fields/custom_fields_screen.dart';
+import '../features/eisenhower/eisenhower_screen.dart';
 import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
@@ -18,6 +20,8 @@ import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
+import '../features/people/people_screen.dart';
+import '../features/sprints/sprints_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/reading/reading_screen.dart';
@@ -75,6 +79,12 @@ const String dataBackupPath = 'data-backup';
 
 /// Relative path (under `/settings`) of the Export screen (S-90, P7-T38).
 const String exportPath = 'export';
+
+/// Relative path (under `/settings`) of Custom fields (S-89, P7-T06).
+const String customFieldsPath = 'custom-fields';
+
+/// Relative path (under `/settings`) of People (P7-T07).
+const String peoplePath = 'people';
 
 /// Relative path (under `/settings`) of Modules and setup (S-92, P7-T41).
 const String modulesPath = 'modules';
@@ -150,6 +160,14 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: exportPath,
             builder: (context, state) => const ExportScreen(),
+          ),
+          GoRoute(
+            path: customFieldsPath,
+            builder: (context, state) => const CustomFieldsScreen(),
+          ),
+          GoRoute(
+            path: peoplePath,
+            builder: (context, state) => const PeopleScreen(),
           ),
           GoRoute(
             path: modulesPath,
@@ -242,6 +260,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: recurrencePath,
             name: 'recurrence',
             builder: (context, state) => const RecurrenceScreen(),
+          ),
+          GoRoute(
+            path: eisenhowerPath,
+            name: 'eisenhower',
+            builder: (context, state) => const EisenhowerScreen(),
           ),
           GoRoute(
             path: templatesPath,
@@ -361,6 +384,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: milestonesPath,
             name: 'milestones',
             builder: (context, state) => const MilestonesOverviewScreen(),
+          ),
+          GoRoute(
+            path: sprintsPath,
+            name: 'sprints',
+            builder: (context, state) => const SprintsScreen(),
           ),
         ],
       _ => const [],

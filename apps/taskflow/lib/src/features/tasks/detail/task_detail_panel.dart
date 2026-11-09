@@ -58,6 +58,7 @@ import '../tasks_providers.dart';
 import 'detail_providers.dart';
 import 'draft_store.dart';
 import 'subtasks_section.dart';
+import 'task_extras_section.dart';
 
 /// How long typing must pause before notes are saved.
 const Duration notesAutosaveDelay = Duration(milliseconds: 800);
@@ -521,6 +522,29 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
     });
   }
 
+  /// A write to the task row made by a section of the panel (assignee, story
+  /// points, a button field). It runs in the same queue as the panel's own
+  /// writes, counts as in flight while it settles, and the hlc it returns is
+  /// registered as ours, so neither a "changed elsewhere" banner nor a stale
+  /// guard follows it.
+  Future<void> _ownTaskWrite(Future<String?> Function() op) {
+    _inflight++;
+    return _serial(() async {
+      try {
+        final hlc = await op();
+        if (hlc != null) {
+          _ownHlcs.add(hlc);
+          final known = _knownHlc;
+          if (known == null || hlc.compareTo(known) >= 0) _knownHlc = hlc;
+        }
+      } finally {
+        _inflight--;
+      }
+    }).whenComplete(() {
+      if (!_disposed) _afterWrite();
+    });
+  }
+
   /// A write found the task moved: look at the stored version now and show it
   /// (the conflict banner when there is typed text, else a refresh).
   Future<void> _outsideChange() async {
@@ -926,6 +950,7 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
                 const SizedBox(height: TfSpacing.s6),
                 SubtasksSection(taskId: task.id),
                 const SizedBox(height: TfSpacing.s6),
+                TaskExtrasSection(taskId: task.id, ownWrite: _ownTaskWrite),
                 _meta(context, task),
                 const SizedBox(height: TfSpacing.s6),
                 _footerActions(context, task),
