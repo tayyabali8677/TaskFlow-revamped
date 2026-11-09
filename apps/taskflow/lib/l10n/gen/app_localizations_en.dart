@@ -19255,4 +19255,358 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kgrLegend =>
       'Lines show links in the text and to tasks, and notes that share a tag or a task. Dragging a node only moves it for now; the graph is drawn from your data.';
+
+  @override
+  String get dashwCustomise => 'Customise';
+
+  @override
+  String get dashwDone => 'Done';
+
+  @override
+  String get dashwEditHint =>
+      'Arrange the widgets on Today. Hidden widgets stay here so you can show them again.';
+
+  @override
+  String get dashwNothingTitle => 'Every widget is hidden';
+
+  @override
+  String get dashwNothingBody =>
+      'Choose Customise to show them again or to add one.';
+
+  @override
+  String get dashwAdd => 'Add widget';
+
+  @override
+  String get dashwAddTitle => 'Add a widget';
+
+  @override
+  String dashwAddNamed(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get dashwPanelClose => 'Close';
+
+  @override
+  String get dashwPanelResize => 'Resize the panel';
+
+  @override
+  String get dashwKindQuickAdd => 'Quick add';
+
+  @override
+  String get dashwKindRoutine => 'Routine';
+
+  @override
+  String get dashwKindTasks => 'Tasks due';
+
+  @override
+  String get dashwKindRituals => 'Daily rituals';
+
+  @override
+  String get dashwKindNumber => 'Number';
+
+  @override
+  String get dashwKindProgress => 'Progress';
+
+  @override
+  String get dashwKindCountdown => 'Countdown';
+
+  @override
+  String get dashwKindNote => 'Note';
+
+  @override
+  String get dashwKindUrl => 'Link';
+
+  @override
+  String get dashwKindFocus => 'Focus today';
+
+  @override
+  String get dashwDescQuickAdd => 'One field that adds a task due today.';
+
+  @override
+  String get dashwDescRoutine => 'Today\'s routine items with their checks.';
+
+  @override
+  String get dashwDescTasks =>
+      'Overdue tasks, tasks due today and repeating tasks.';
+
+  @override
+  String get dashwDescRituals =>
+      'Links to the morning, evening and weekly rituals.';
+
+  @override
+  String get dashwDescNumber =>
+      'One figure: open, overdue, due today or done today.';
+
+  @override
+  String get dashwDescProgress =>
+      'How much of today\'s work is done, as a bar or a ring.';
+
+  @override
+  String get dashwDescCountdown => 'Days left until a date you choose.';
+
+  @override
+  String get dashwDescNote => 'A short note that stays on Today.';
+
+  @override
+  String get dashwDescUrl =>
+      'A link card that opens a web address outside the app.';
+
+  @override
+  String get dashwDescFocus =>
+      'Minutes of focus so far today, against your goal.';
+
+  @override
+  String dashwMoveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String dashwMoveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String dashwConfigure(String name) {
+    return 'Settings for $name';
+  }
+
+  @override
+  String dashwSizeOf(String name) {
+    return 'Size of $name';
+  }
+
+  @override
+  String get dashwSizeSmall => 'Small';
+
+  @override
+  String get dashwSizeMedium => 'Medium';
+
+  @override
+  String get dashwSizeLarge => 'Large';
+
+  @override
+  String get dashwHide => 'Hide';
+
+  @override
+  String get dashwShow => 'Show';
+
+  @override
+  String get dashwRemove => 'Remove';
+
+  @override
+  String dashwHiddenRow(String name) {
+    return '$name (hidden)';
+  }
+
+  @override
+  String get dashwHidden => 'Widget hidden.';
+
+  @override
+  String get dashwShown => 'Widget shown.';
+
+  @override
+  String get dashwMoved => 'Widget moved.';
+
+  @override
+  String get dashwResized => 'Size changed.';
+
+  @override
+  String get dashwSaved => 'Widget settings saved.';
+
+  @override
+  String get dashwAdded => 'Widget added.';
+
+  @override
+  String get dashwRemoved => 'Widget removed.';
+
+  @override
+  String get dashwWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String dashwRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get dashwRemoveMessage =>
+      'The widget leaves Today on all your devices. You can undo this for a few seconds.';
+
+  @override
+  String get dashwRemoveConfirm => 'Remove widget';
+
+  @override
+  String get dashwCancel => 'Cancel';
+
+  @override
+  String get dashwSave => 'Save';
+
+  @override
+  String get dashwAddConfirm => 'Add';
+
+  @override
+  String dashwConfigTitle(String name) {
+    return 'Settings: $name';
+  }
+
+  @override
+  String dashwConfigAddTitle(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get dashwFieldTitle => 'Title';
+
+  @override
+  String get dashwOptional => 'Optional';
+
+  @override
+  String get dashwFieldSource => 'Count';
+
+  @override
+  String get dashwSourceOpen => 'Open tasks (overdue and due today)';
+
+  @override
+  String get dashwSourceOverdue => 'Overdue tasks';
+
+  @override
+  String get dashwSourceDue => 'Due today';
+
+  @override
+  String get dashwSourceDone => 'Done today';
+
+  @override
+  String get dashwFieldStyle => 'Style';
+
+  @override
+  String get dashwStyleBar => 'Bar';
+
+  @override
+  String get dashwStyleRing => 'Ring';
+
+  @override
+  String get dashwFieldDate => 'Date';
+
+  @override
+  String get dashwDateHint => 'Choose a date';
+
+  @override
+  String get dashwFieldText => 'Text';
+
+  @override
+  String get dashwFieldUrl => 'Web address';
+
+  @override
+  String get dashwErrTitle => 'Give the countdown a title.';
+
+  @override
+  String dashwErrTitleLong(int max) {
+    return 'Keep the title to $max characters or fewer.';
+  }
+
+  @override
+  String get dashwErrDate => 'Choose the date to count to.';
+
+  @override
+  String get dashwErrText => 'Write something for the note.';
+
+  @override
+  String dashwErrTextLong(int max) {
+    return 'Keep the note to $max characters or fewer.';
+  }
+
+  @override
+  String get dashwErrUrl =>
+      'Enter a web address that starts with http or https.';
+
+  @override
+  String get dashwNumberOpen => 'Open tasks';
+
+  @override
+  String get dashwNumberOverdue => 'Overdue';
+
+  @override
+  String get dashwNumberDue => 'Due today';
+
+  @override
+  String get dashwNumberDone => 'Done today';
+
+  @override
+  String dashwNumberSemantics(int count, String caption) {
+    return '$count $caption';
+  }
+
+  @override
+  String get dashwProgressTitle => 'Today\'s progress';
+
+  @override
+  String dashwProgressSummary(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String dashwProgressSemantics(int percent, String summary) {
+    return '$percent percent. $summary';
+  }
+
+  @override
+  String get dashwProgressNone => 'Nothing is due today.';
+
+  @override
+  String get dashwCountdownToday => 'Today';
+
+  @override
+  String dashwCountdownDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'days to go',
+      one: 'day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashwCountdownPast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'days ago',
+      one: 'day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashwCountdownUnset => 'Choose a date in the widget settings.';
+
+  @override
+  String get dashwNoteEmpty => 'Write a note in the widget settings.';
+
+  @override
+  String get dashwUrlOpen => 'Open link';
+
+  @override
+  String get dashwUrlInvalid =>
+      'This address cannot be opened. Check the widget settings.';
+
+  @override
+  String get dashwUrlFailed => 'The link could not be opened.';
+
+  @override
+  String dashwFocusMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'minutes of focus',
+      one: 'minute of focus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashwFocusOfGoal(int goal) {
+    return 'minutes of a $goal minute goal';
+  }
 }

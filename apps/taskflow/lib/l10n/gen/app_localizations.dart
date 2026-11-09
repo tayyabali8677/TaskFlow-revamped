@@ -29968,6 +29968,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lines show links in the text and to tasks, and notes that share a tag or a task. Dragging a node only moves it for now; the graph is drawn from your data.'**
   String get kgrLegend;
+
+  /// No description provided for @dashwCustomise.
+  ///
+  /// In en, this message translates to:
+  /// **'Customise'**
+  String get dashwCustomise;
+
+  /// No description provided for @dashwDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get dashwDone;
+
+  /// No description provided for @dashwEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange the widgets on Today. Hidden widgets stay here so you can show them again.'**
+  String get dashwEditHint;
+
+  /// No description provided for @dashwNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every widget is hidden'**
+  String get dashwNothingTitle;
+
+  /// No description provided for @dashwNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Customise to show them again or to add one.'**
+  String get dashwNothingBody;
+
+  /// No description provided for @dashwAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add widget'**
+  String get dashwAdd;
+
+  /// No description provided for @dashwAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a widget'**
+  String get dashwAddTitle;
+
+  /// No description provided for @dashwAddNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String dashwAddNamed(String name);
+
+  /// No description provided for @dashwPanelClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get dashwPanelClose;
+
+  /// No description provided for @dashwPanelResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the panel'**
+  String get dashwPanelResize;
+
+  /// No description provided for @dashwKindQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get dashwKindQuickAdd;
+
+  /// No description provided for @dashwKindRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get dashwKindRoutine;
+
+  /// No description provided for @dashwKindTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks due'**
+  String get dashwKindTasks;
+
+  /// No description provided for @dashwKindRituals.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily rituals'**
+  String get dashwKindRituals;
+
+  /// No description provided for @dashwKindNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get dashwKindNumber;
+
+  /// No description provided for @dashwKindProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get dashwKindProgress;
+
+  /// No description provided for @dashwKindCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get dashwKindCountdown;
+
+  /// No description provided for @dashwKindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get dashwKindNote;
+
+  /// No description provided for @dashwKindUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get dashwKindUrl;
+
+  /// No description provided for @dashwKindFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus today'**
+  String get dashwKindFocus;
+
+  /// No description provided for @dashwDescQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'One field that adds a task due today.'**
+  String get dashwDescQuickAdd;
+
+  /// No description provided for @dashwDescRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s routine items with their checks.'**
+  String get dashwDescRoutine;
+
+  /// No description provided for @dashwDescTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue tasks, tasks due today and repeating tasks.'**
+  String get dashwDescTasks;
+
+  /// No description provided for @dashwDescRituals.
+  ///
+  /// In en, this message translates to:
+  /// **'Links to the morning, evening and weekly rituals.'**
+  String get dashwDescRituals;
+
+  /// No description provided for @dashwDescNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'One figure: open, overdue, due today or done today.'**
+  String get dashwDescNumber;
+
+  /// No description provided for @dashwDescProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of today\'s work is done, as a bar or a ring.'**
+  String get dashwDescProgress;
+
+  /// No description provided for @dashwDescCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left until a date you choose.'**
+  String get dashwDescCountdown;
+
+  /// No description provided for @dashwDescNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A short note that stays on Today.'**
+  String get dashwDescNote;
+
+  /// No description provided for @dashwDescUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'A link card that opens a web address outside the app.'**
+  String get dashwDescUrl;
+
+  /// No description provided for @dashwDescFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes of focus so far today, against your goal.'**
+  String get dashwDescFocus;
+
+  /// No description provided for @dashwMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String dashwMoveUp(String name);
+
+  /// No description provided for @dashwMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String dashwMoveDown(String name);
+
+  /// No description provided for @dashwConfigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings for {name}'**
+  String dashwConfigure(String name);
+
+  /// No description provided for @dashwSizeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of {name}'**
+  String dashwSizeOf(String name);
+
+  /// No description provided for @dashwSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get dashwSizeSmall;
+
+  /// No description provided for @dashwSizeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get dashwSizeMedium;
+
+  /// No description provided for @dashwSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get dashwSizeLarge;
+
+  /// No description provided for @dashwHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get dashwHide;
+
+  /// No description provided for @dashwShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get dashwShow;
+
+  /// No description provided for @dashwRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get dashwRemove;
+
+  /// No description provided for @dashwHiddenRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (hidden)'**
+  String dashwHiddenRow(String name);
+
+  /// No description provided for @dashwHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget hidden.'**
+  String get dashwHidden;
+
+  /// No description provided for @dashwShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget shown.'**
+  String get dashwShown;
+
+  /// No description provided for @dashwMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget moved.'**
+  String get dashwMoved;
+
+  /// No description provided for @dashwResized.
+  ///
+  /// In en, this message translates to:
+  /// **'Size changed.'**
+  String get dashwResized;
+
+  /// No description provided for @dashwSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget settings saved.'**
+  String get dashwSaved;
+
+  /// No description provided for @dashwAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget added.'**
+  String get dashwAdded;
+
+  /// No description provided for @dashwRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget removed.'**
+  String get dashwRemoved;
+
+  /// No description provided for @dashwWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get dashwWriteFailed;
+
+  /// No description provided for @dashwRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String dashwRemoveTitle(String name);
+
+  /// No description provided for @dashwRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The widget leaves Today on all your devices. You can undo this for a few seconds.'**
+  String get dashwRemoveMessage;
+
+  /// No description provided for @dashwRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove widget'**
+  String get dashwRemoveConfirm;
+
+  /// No description provided for @dashwCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dashwCancel;
+
+  /// No description provided for @dashwSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get dashwSave;
+
+  /// No description provided for @dashwAddConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get dashwAddConfirm;
+
+  /// No description provided for @dashwConfigTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings: {name}'**
+  String dashwConfigTitle(String name);
+
+  /// No description provided for @dashwConfigAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String dashwConfigAddTitle(String name);
+
+  /// No description provided for @dashwFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get dashwFieldTitle;
+
+  /// No description provided for @dashwOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get dashwOptional;
+
+  /// No description provided for @dashwFieldSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get dashwFieldSource;
+
+  /// No description provided for @dashwSourceOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks (overdue and due today)'**
+  String get dashwSourceOpen;
+
+  /// No description provided for @dashwSourceOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue tasks'**
+  String get dashwSourceOverdue;
+
+  /// No description provided for @dashwSourceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dashwSourceDue;
+
+  /// No description provided for @dashwSourceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get dashwSourceDone;
+
+  /// No description provided for @dashwFieldStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get dashwFieldStyle;
+
+  /// No description provided for @dashwStyleBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar'**
+  String get dashwStyleBar;
+
+  /// No description provided for @dashwStyleRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring'**
+  String get dashwStyleRing;
+
+  /// No description provided for @dashwFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dashwFieldDate;
+
+  /// No description provided for @dashwDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get dashwDateHint;
+
+  /// No description provided for @dashwFieldText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get dashwFieldText;
+
+  /// No description provided for @dashwFieldUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get dashwFieldUrl;
+
+  /// No description provided for @dashwErrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the countdown a title.'**
+  String get dashwErrTitle;
+
+  /// No description provided for @dashwErrTitleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the title to {max} characters or fewer.'**
+  String dashwErrTitleLong(int max);
+
+  /// No description provided for @dashwErrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date to count to.'**
+  String get dashwErrDate;
+
+  /// No description provided for @dashwErrText.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something for the note.'**
+  String get dashwErrText;
+
+  /// No description provided for @dashwErrTextLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the note to {max} characters or fewer.'**
+  String dashwErrTextLong(int max);
+
+  /// No description provided for @dashwErrUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address that starts with http or https.'**
+  String get dashwErrUrl;
+
+  /// No description provided for @dashwNumberOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get dashwNumberOpen;
+
+  /// No description provided for @dashwNumberOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get dashwNumberOverdue;
+
+  /// No description provided for @dashwNumberDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dashwNumberDue;
+
+  /// No description provided for @dashwNumberDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get dashwNumberDone;
+
+  /// No description provided for @dashwNumberSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {caption}'**
+  String dashwNumberSemantics(int count, String caption);
+
+  /// No description provided for @dashwProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s progress'**
+  String get dashwProgressTitle;
+
+  /// No description provided for @dashwProgressSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String dashwProgressSummary(int done, int total);
+
+  /// No description provided for @dashwProgressSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent. {summary}'**
+  String dashwProgressSemantics(int percent, String summary);
+
+  /// No description provided for @dashwProgressNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due today.'**
+  String get dashwProgressNone;
+
+  /// No description provided for @dashwCountdownToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dashwCountdownToday;
+
+  /// No description provided for @dashwCountdownDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{day to go} other{days to go}}'**
+  String dashwCountdownDays(int days);
+
+  /// No description provided for @dashwCountdownPast.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{day ago} other{days ago}}'**
+  String dashwCountdownPast(int days);
+
+  /// No description provided for @dashwCountdownUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date in the widget settings.'**
+  String get dashwCountdownUnset;
+
+  /// No description provided for @dashwNoteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note in the widget settings.'**
+  String get dashwNoteEmpty;
+
+  /// No description provided for @dashwUrlOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open link'**
+  String get dashwUrlOpen;
+
+  /// No description provided for @dashwUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This address cannot be opened. Check the widget settings.'**
+  String get dashwUrlInvalid;
+
+  /// No description provided for @dashwUrlFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get dashwUrlFailed;
+
+  /// No description provided for @dashwFocusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{minute of focus} other{minutes of focus}}'**
+  String dashwFocusMinutes(int minutes);
+
+  /// No description provided for @dashwFocusOfGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes of a {goal} minute goal'**
+  String dashwFocusOfGoal(int goal);
 }
 
 class _AppLocalizationsDelegate

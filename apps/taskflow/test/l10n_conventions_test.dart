@@ -133,6 +133,7 @@ const _prefixes = <String>{
   'depg', // Dependency graph S-32 (P7-T11)
   'wb', // Whiteboard S-55 (P7-T15)
   'kgr', // Knowledge graph S-56 (P7-T16)
+  'dashw', // Today dashboard widgets and their editor (P7-T29)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
