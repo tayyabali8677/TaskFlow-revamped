@@ -26804,8 +26804,8 @@ abstract class AppLocalizations {
   /// No description provided for @ganttQuarter.
   ///
   /// In en, this message translates to:
-  /// **'Q{n}'**
-  String ganttQuarter(int n);
+  /// **'Q {quarter}'**
+  String ganttQuarter(int quarter);
 
   /// No description provided for @ganttGroupBy.
   ///
@@ -27880,18 +27880,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Redo'**
   String get wbRedo;
-
-  /// No description provided for @wbNothingToUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to undo.'**
-  String get wbNothingToUndo;
-
-  /// No description provided for @wbNothingToRedo.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to redo.'**
-  String get wbNothingToRedo;
 
   /// No description provided for @wbPickFirst.
   ///

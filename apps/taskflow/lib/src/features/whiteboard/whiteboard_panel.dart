@@ -59,6 +59,10 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
   WbTone _penTone = WbTone.neutral;
   int _pointers = 0;
 
+  /// The undo label of a stroke, kept so a stroke flushed on dispose (no
+  /// context left) still has its words.
+  String _strokeLabel = '';
+
   @override
   void initState() {
     super.initState();
@@ -113,7 +117,7 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
         rect: rect,
         relativePoints: relativeStroke(simple, rect),
         tone: _penTone,
-        label: 'stroke',
+        label: _strokeLabel,
       ),
     );
   }
@@ -359,6 +363,7 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    _strokeLabel = l10n.wbKindStroke;
     final c = TfColorSet.of(context);
     final rows = ref.watch(whiteboardElementsProvider(widget.boardId));
     _items = wbItemsOf(rows.value ?? const []);

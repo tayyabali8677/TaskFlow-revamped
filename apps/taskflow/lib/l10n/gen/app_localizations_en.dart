@@ -17178,8 +17178,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ganttScaleQuarter => 'Quarter';
 
   @override
-  String ganttQuarter(int n) {
-    return 'Q$n';
+  String ganttQuarter(int quarter) {
+    return 'Q $quarter';
   }
 
   @override
@@ -17894,12 +17894,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wbRedo => 'Redo';
-
-  @override
-  String get wbNothingToUndo => 'Nothing to undo.';
-
-  @override
-  String get wbNothingToRedo => 'Nothing to redo.';
 
   @override
   String get wbPickFirst => 'Select something on the board first.';

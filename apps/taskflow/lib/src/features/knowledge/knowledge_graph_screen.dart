@@ -10,7 +10,6 @@
 /// freezing the screen.
 library;
 
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
@@ -227,6 +226,7 @@ class _KnowledgeGraphScreenState extends ConsumerState<KnowledgeGraphScreen> {
     }
 
     final orphans = shown.orphans.length;
+    final clusterLabel = l10n.kgrClusterButton(_clusterName(l10n, _cluster));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -262,8 +262,7 @@ class _KnowledgeGraphScreenState extends ConsumerState<KnowledgeGraphScreen> {
                       Builder(
                         builder: (ctx) => TfButton.secondary(
                           key: const ValueKey('kgr-cluster'),
-                          label: l10n
-                              .kgrClusterButton(_clusterName(l10n, _cluster)),
+                          label: clusterLabel,
                           onPressed: () => showTfMenu(
                             ctx,
                             semanticLabel: l10n.kgrClusterBy,
