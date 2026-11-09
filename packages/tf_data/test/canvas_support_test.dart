@@ -43,7 +43,8 @@ void main() {
       final b = await boards.createBoard();
       final e = await boards.addElement(boardId: b.id, kind: 'sticky', x: 5);
       f.clock.advance(const Duration(seconds: 1));
-      await boards.updateElement(e.id, const ElementPatch(content: Value<String>('newer')));
+      await boards.updateElement(
+          e.id, const ElementPatch(content: Value<String>('newer')));
       f.clock.advance(const Duration(seconds: 1));
       await expectLater(
         boards.updateElement(
@@ -75,7 +76,8 @@ void main() {
       final a = await boards.addElement(boardId: b.id, kind: 'sticky');
       final c = await boards.addElement(boardId: b.id, kind: 'sticky');
       f.clock.advance(const Duration(seconds: 1));
-      await boards.updateElement(c.id, const ElementPatch(content: Value('edited')));
+      await boards.updateElement(
+          c.id, const ElementPatch(content: Value('edited')));
       await expectLater(
         boards.moveElements(
           {a.id: (x: 10, y: 10), c.id: (x: 20, y: 20)},
