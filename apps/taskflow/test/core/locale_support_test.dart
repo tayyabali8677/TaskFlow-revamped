@@ -12,10 +12,10 @@ void main() {
     );
   });
 
-  test('the selector lists only locales with an ARB (English today)', () {
+  test('the selector lists only locales with an ARB (English, Spanish)', () {
     expect(
       selectableLocales().map((i) => i.locale.languageCode),
-      ['en'],
+      ['en', 'es'],
     );
   });
 
