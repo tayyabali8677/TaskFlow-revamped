@@ -16801,4 +16801,324 @@ class AppLocalizationsEn extends AppLocalizations {
   String rcelSeasonEnded(int number, String rank) {
     return 'Season $number ended: $rank';
   }
+
+  @override
+  String get rseasonNoneTitle => 'No season yet';
+
+  @override
+  String get rseasonNoneBody =>
+      'Your first 30-day season starts on the day you earn your first XP.';
+
+  @override
+  String rseasonRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String rseasonDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rseasonXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String rseasonTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks completed',
+      one: '1 task completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rseasonFirst =>
+      'This is your first season, so there is nothing to beat yet. Every XP you earn now sets the bar for the next one.';
+
+  @override
+  String rseasonRival(int xp) {
+    return 'Your best earlier season: $xp XP';
+  }
+
+  @override
+  String rseasonGap(int xp) {
+    return '$xp XP to beat it';
+  }
+
+  @override
+  String get rseasonAhead => 'You are ahead of your best earlier season.';
+
+  @override
+  String rseasonProjected(int xp, String rank) {
+    return 'On course for $xp XP, $rank';
+  }
+
+  @override
+  String get rseasonHistoryHeading => 'Earlier seasons';
+
+  @override
+  String rseasonRowLabel(int number, int xp, String rank) {
+    return 'Season $number, $xp XP, $rank';
+  }
+
+  @override
+  String get rseasonClose => 'Close';
+
+  @override
+  String rseasonRankEarned(String rank) {
+    return 'Rank earned: $rank';
+  }
+
+  @override
+  String get rseasonRankHelpOpen => 'How ranks work';
+
+  @override
+  String get rseasonRankHelpTitle => 'Season ranks';
+
+  @override
+  String get rseasonRankHelpBody =>
+      'A season\'s rank compares its XP with your best earlier season.';
+
+  @override
+  String rseasonRankBelow(String rank, int percent) {
+    return '$rank: under $percent% of it';
+  }
+
+  @override
+  String rseasonRankFrom(String rank, int percent) {
+    return '$rank: $percent% or more';
+  }
+
+  @override
+  String get rseasonRankFirstRule =>
+      'A first season has nothing to compare with: any XP counts as 120% and no XP as 0%.';
+
+  @override
+  String get rseasonRankBronze => 'Bronze';
+
+  @override
+  String get rseasonRankSilver => 'Silver';
+
+  @override
+  String get rseasonRankGold => 'Gold';
+
+  @override
+  String get rseasonRankPlatinum => 'Platinum';
+
+  @override
+  String get rseasonRankDiamond => 'Diamond';
+
+  @override
+  String get rseasonRankLegend => 'Legend';
+
+  @override
+  String get rrecHeading => 'Personal records';
+
+  @override
+  String rrecNeeds(int min, int have) {
+    return 'Records appear after $min days with completed tasks, focus sessions or habits. You have $have.';
+  }
+
+  @override
+  String rrecDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rrecTasksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rrecMostTasks => 'Most tasks in a day';
+
+  @override
+  String rrecOnDate(String what, String date) {
+    return '$what on $date';
+  }
+
+  @override
+  String get rrecLongestRun => 'Longest run of active days';
+
+  @override
+  String get rrecFocusDay => 'Most focus in a day';
+
+  @override
+  String get rrecFocusWeek => 'Most focus in a week';
+
+  @override
+  String rrecMinutesOn(int minutes, String date) {
+    return '$minutes min on $date';
+  }
+
+  @override
+  String rrecMinutesWeek(int minutes, String date) {
+    return '$minutes min, week of $date';
+  }
+
+  @override
+  String get rrecWeekday => 'Most productive day of the week';
+
+  @override
+  String get rrecHour => 'Most productive hour';
+
+  @override
+  String rrecWithCount(String label, String tasks) {
+    return '$label ($tasks)';
+  }
+
+  @override
+  String get rrecBestMonth => 'Best month';
+
+  @override
+  String get rrecWrappedHeading => 'Year in review';
+
+  @override
+  String get rrecYearPicker => 'Year';
+
+  @override
+  String rrecWrappedNeeds(int min, int year, int have) {
+    return 'Your year in review needs at least $min active days in $year. You have $have.';
+  }
+
+  @override
+  String get rrecWrappedNoHistory =>
+      'Nothing is recorded yet. Once you complete tasks, focus or tick habits, your year in review appears here.';
+
+  @override
+  String rrecStoryActive(String span, int year) {
+    return '$span in $year';
+  }
+
+  @override
+  String get rrecStoryActiveLead => 'Active days';
+
+  @override
+  String rrecStoryTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks completed',
+      one: '1 task completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rrecStoryBestDay(String date, String tasks) {
+    return 'Best day: $date, $tasks';
+  }
+
+  @override
+  String rrecStoryFocus(int minutes) {
+    return '$minutes minutes of focus';
+  }
+
+  @override
+  String rrecStoryHabits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habit ticks',
+      one: '1 habit tick',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rrecStoryXp(int xp) {
+    return '$xp XP earned';
+  }
+
+  @override
+  String rrecStoryLevels(int from, int to) {
+    return 'Level $from to level $to';
+  }
+
+  @override
+  String rrecStoryBadges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count badges earned',
+      one: '1 badge earned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rrecStoryCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards unlocked',
+      one: '1 card unlocked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rrecStoryRun(String span) {
+    return 'Longest run: $span';
+  }
+
+  @override
+  String rrecStoryMonth(String month) {
+    return 'Busiest month: $month';
+  }
+
+  @override
+  String rrecStoryWeekday(String day) {
+    return 'Busiest day of the week: $day';
+  }
+
+  @override
+  String rrecPageLabel(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get rrecNext => 'Next';
+
+  @override
+  String get rrecPrevious => 'Previous';
+
+  @override
+  String get rrecShare => 'Save as image';
+
+  @override
+  String get rrecShareTitle => 'Save your year in review';
+
+  @override
+  String rrecShareName(int year) {
+    return 'taskflow-$year.png';
+  }
+
+  @override
+  String get rrecShareDone => 'Image saved.';
+
+  @override
+  String get rrecShareFailed => 'The image could not be saved.';
 }

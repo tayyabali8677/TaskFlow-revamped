@@ -119,6 +119,8 @@ const _prefixes = <String>{
   'rprog', // 66-Day Reset S-72 (P7-T20)
   'rbadge', // Achievements S-74 (P7-T21)
   'rcel', // Celebration overlay S-75 (P7-T21)
+  'rseason', // Seasons S-73 (P7-T22)
+  'rrec', // Personal records and yearly wrapped S-76 (P7-T22)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

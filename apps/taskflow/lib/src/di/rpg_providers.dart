@@ -147,6 +147,11 @@ final taskWriteListenerProvider = Provider<TaskWriteListener>(
   ),
 );
 
+/// The facts behind the personal records and the yearly wrapped.
+final progressHistoryReaderProvider = Provider<ProgressHistoryReader>(
+  (ref) => ProgressHistoryReader(_db(ref)),
+);
+
 /// The 66-day programs, awarding XP for a check-in.
 final rpgProgramRepositoryProvider = Provider<RpgProgramRepository>(
   (ref) => RpgProgramRepository(

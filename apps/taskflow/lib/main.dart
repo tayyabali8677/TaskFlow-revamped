@@ -5,6 +5,7 @@ import 'src/app.dart';
 import 'src/bootstrap/bootstrap_gate.dart';
 import 'src/core/errors/error_reporter.dart';
 import 'src/features/onboarding/onboarding_providers.dart';
+import 'src/features/progression/progression_lifecycle.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +23,8 @@ void main() {
         errorReporterProvider.overrideWithValue(reporter),
         // First run opens setup (skippable); tests leave this off.
         onboardingEnabledProvider.overrideWithValue(true),
+        // Daily login, hard-mode sweep, season end and the automation ticker.
+        progressionLifecycleEnabledProvider.overrideWithValue(true),
       ],
       child: const BootstrapGate(child: TaskFlowApp()),
     ),

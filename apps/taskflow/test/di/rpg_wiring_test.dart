@@ -4,12 +4,10 @@
 library;
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/life_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
-import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/di/rpg_providers.dart';
 import 'package:taskflow/src/di/time_providers.dart';
 import 'package:taskflow/src/features/automations/automation_ticker.dart';

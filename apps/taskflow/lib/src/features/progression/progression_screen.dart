@@ -13,6 +13,8 @@ import 'achievements_screen.dart';
 import 'character_screen.dart';
 import 'collection_screen.dart';
 import 'program_screen.dart';
+import 'records_screen.dart';
+import 'seasons_screen.dart';
 
 /// The section [tab] inside the shared page frame.
 class ProgressionScreen extends StatelessWidget {
@@ -29,8 +31,8 @@ class ProgressionScreen extends StatelessWidget {
         ProgressionTab.cards => const [CardsSection()],
         ProgressionTab.program => const [ProgramSection()],
         ProgressionTab.achievements => const [AchievementsSection()],
-        // The other sections arrive with their own screens.
-        _ => const [],
+        ProgressionTab.seasons => const [SeasonsSection()],
+        ProgressionTab.records => const [RecordsSection()],
       },
     );
   }

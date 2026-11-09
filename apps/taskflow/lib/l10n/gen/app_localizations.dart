@@ -26296,6 +26296,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Season {number} ended: {rank}'**
   String rcelSeasonEnded(int number, String rank);
+
+  /// No description provided for @rseasonNoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No season yet'**
+  String get rseasonNoneTitle;
+
+  /// No description provided for @rseasonNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first 30-day season starts on the day you earn your first XP.'**
+  String get rseasonNoneBody;
+
+  /// No description provided for @rseasonRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String rseasonRange(String start, String end);
+
+  /// No description provided for @rseasonDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day left} other{{count} days left}}'**
+  String rseasonDaysLeft(int count);
+
+  /// No description provided for @rseasonXp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String rseasonXp(int xp);
+
+  /// No description provided for @rseasonTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task completed} other{{count} tasks completed}}'**
+  String rseasonTasks(int count);
+
+  /// No description provided for @rseasonFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your first season, so there is nothing to beat yet. Every XP you earn now sets the bar for the next one.'**
+  String get rseasonFirst;
+
+  /// No description provided for @rseasonRival.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best earlier season: {xp} XP'**
+  String rseasonRival(int xp);
+
+  /// No description provided for @rseasonGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to beat it'**
+  String rseasonGap(int xp);
+
+  /// No description provided for @rseasonAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'You are ahead of your best earlier season.'**
+  String get rseasonAhead;
+
+  /// No description provided for @rseasonProjected.
+  ///
+  /// In en, this message translates to:
+  /// **'On course for {xp} XP, {rank}'**
+  String rseasonProjected(int xp, String rank);
+
+  /// No description provided for @rseasonHistoryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier seasons'**
+  String get rseasonHistoryHeading;
+
+  /// No description provided for @rseasonRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Season {number}, {xp} XP, {rank}'**
+  String rseasonRowLabel(int number, int xp, String rank);
+
+  /// No description provided for @rseasonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get rseasonClose;
+
+  /// No description provided for @rseasonRankEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank earned: {rank}'**
+  String rseasonRankEarned(String rank);
+
+  /// No description provided for @rseasonRankHelpOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'How ranks work'**
+  String get rseasonRankHelpOpen;
+
+  /// No description provided for @rseasonRankHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Season ranks'**
+  String get rseasonRankHelpTitle;
+
+  /// No description provided for @rseasonRankHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A season\'s rank compares its XP with your best earlier season.'**
+  String get rseasonRankHelpBody;
+
+  /// No description provided for @rseasonRankBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{rank}: under {percent}% of it'**
+  String rseasonRankBelow(String rank, int percent);
+
+  /// No description provided for @rseasonRankFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{rank}: {percent}% or more'**
+  String rseasonRankFrom(String rank, int percent);
+
+  /// No description provided for @rseasonRankFirstRule.
+  ///
+  /// In en, this message translates to:
+  /// **'A first season has nothing to compare with: any XP counts as 120% and no XP as 0%.'**
+  String get rseasonRankFirstRule;
+
+  /// No description provided for @rseasonRankBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get rseasonRankBronze;
+
+  /// No description provided for @rseasonRankSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get rseasonRankSilver;
+
+  /// No description provided for @rseasonRankGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get rseasonRankGold;
+
+  /// No description provided for @rseasonRankPlatinum.
+  ///
+  /// In en, this message translates to:
+  /// **'Platinum'**
+  String get rseasonRankPlatinum;
+
+  /// No description provided for @rseasonRankDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get rseasonRankDiamond;
+
+  /// No description provided for @rseasonRankLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get rseasonRankLegend;
+
+  /// No description provided for @rrecHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal records'**
+  String get rrecHeading;
+
+  /// No description provided for @rrecNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Records appear after {min} days with completed tasks, focus sessions or habits. You have {have}.'**
+  String rrecNeeds(int min, int have);
+
+  /// No description provided for @rrecDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  String rrecDays(int count);
+
+  /// No description provided for @rrecTasksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task} other{{count} tasks}}'**
+  String rrecTasksCount(int count);
+
+  /// No description provided for @rrecMostTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Most tasks in a day'**
+  String get rrecMostTasks;
+
+  /// No description provided for @rrecOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} on {date}'**
+  String rrecOnDate(String what, String date);
+
+  /// No description provided for @rrecLongestRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest run of active days'**
+  String get rrecLongestRun;
+
+  /// No description provided for @rrecFocusDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Most focus in a day'**
+  String get rrecFocusDay;
+
+  /// No description provided for @rrecFocusWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Most focus in a week'**
+  String get rrecFocusWeek;
+
+  /// No description provided for @rrecMinutesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min on {date}'**
+  String rrecMinutesOn(int minutes, String date);
+
+  /// No description provided for @rrecMinutesWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min, week of {date}'**
+  String rrecMinutesWeek(int minutes, String date);
+
+  /// No description provided for @rrecWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Most productive day of the week'**
+  String get rrecWeekday;
+
+  /// No description provided for @rrecHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Most productive hour'**
+  String get rrecHour;
+
+  /// No description provided for @rrecWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({tasks})'**
+  String rrecWithCount(String label, String tasks);
+
+  /// No description provided for @rrecBestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Best month'**
+  String get rrecBestMonth;
+
+  /// No description provided for @rrecWrappedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Year in review'**
+  String get rrecWrappedHeading;
+
+  /// No description provided for @rrecYearPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get rrecYearPicker;
+
+  /// No description provided for @rrecWrappedNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Your year in review needs at least {min} active days in {year}. You have {have}.'**
+  String rrecWrappedNeeds(int min, int year, int have);
+
+  /// No description provided for @rrecWrappedNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is recorded yet. Once you complete tasks, focus or tick habits, your year in review appears here.'**
+  String get rrecWrappedNoHistory;
+
+  /// No description provided for @rrecStoryActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{span} in {year}'**
+  String rrecStoryActive(String span, int year);
+
+  /// No description provided for @rrecStoryActiveLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get rrecStoryActiveLead;
+
+  /// No description provided for @rrecStoryTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task completed} other{{count} tasks completed}}'**
+  String rrecStoryTasks(int count);
+
+  /// No description provided for @rrecStoryBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day: {date}, {tasks}'**
+  String rrecStoryBestDay(String date, String tasks);
+
+  /// No description provided for @rrecStoryFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes of focus'**
+  String rrecStoryFocus(int minutes);
+
+  /// No description provided for @rrecStoryHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 habit tick} other{{count} habit ticks}}'**
+  String rrecStoryHabits(int count);
+
+  /// No description provided for @rrecStoryXp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP earned'**
+  String rrecStoryXp(int xp);
+
+  /// No description provided for @rrecStoryLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {from} to level {to}'**
+  String rrecStoryLevels(int from, int to);
+
+  /// No description provided for @rrecStoryBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 badge earned} other{{count} badges earned}}'**
+  String rrecStoryBadges(int count);
+
+  /// No description provided for @rrecStoryCards.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 card unlocked} other{{count} cards unlocked}}'**
+  String rrecStoryCards(int count);
+
+  /// No description provided for @rrecStoryRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest run: {span}'**
+  String rrecStoryRun(String span);
+
+  /// No description provided for @rrecStoryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest month: {month}'**
+  String rrecStoryMonth(String month);
+
+  /// No description provided for @rrecStoryWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest day of the week: {day}'**
+  String rrecStoryWeekday(String day);
+
+  /// No description provided for @rrecPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String rrecPageLabel(int page, int total);
+
+  /// No description provided for @rrecNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get rrecNext;
+
+  /// No description provided for @rrecPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get rrecPrevious;
+
+  /// No description provided for @rrecShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as image'**
+  String get rrecShare;
+
+  /// No description provided for @rrecShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your year in review'**
+  String get rrecShareTitle;
+
+  /// No description provided for @rrecShareName.
+  ///
+  /// In en, this message translates to:
+  /// **'taskflow-{year}.png'**
+  String rrecShareName(int year);
+
+  /// No description provided for @rrecShareDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved.'**
+  String get rrecShareDone;
+
+  /// No description provided for @rrecShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be saved.'**
+  String get rrecShareFailed;
 }
 
 class _AppLocalizationsDelegate
