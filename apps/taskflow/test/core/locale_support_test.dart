@@ -15,7 +15,7 @@ void main() {
   test('the selector lists only locales with an ARB', () {
     expect(
       selectableLocales().map((i) => i.locale.languageCode),
-      ['en', 'ur', 'zh', 'ar'],
+      ['en', 'ur', 'zh', 'ar', 'es'],
     );
   });
 
