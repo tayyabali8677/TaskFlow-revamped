@@ -4634,6 +4634,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paletteCmdGoReading => 'Open the reading list';
 
   @override
+  String get paletteCmdGoRoadmap => 'Open the roadmap';
+
+  @override
+  String get paletteCmdGoDependencies => 'Open the dependency graph';
+
+  @override
+  String get paletteCmdGoWhiteboard => 'Open the whiteboard';
+
+  @override
+  String get paletteCmdGoKnowledgeGraph => 'Open the knowledge graph';
+
+  @override
   String get paletteCmdGoTemplates => 'Open templates';
 
   @override
@@ -14949,6 +14961,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kbdDescReceiptStep => 'Show the previous or next receipt';
 
   @override
+  String get kbdDescGanttBar =>
+      'On a timeline bar: Alt and Left or Right move its first day, Shift and Left or Right its last day (Left or Right alone moves the whole bar)';
+
+  @override
+  String get kbdDescWhiteboardUndo => 'Whiteboard: undo';
+
+  @override
+  String get kbdDescWhiteboardRedo => 'Whiteboard: redo';
+
+  @override
+  String get kbdDescWhiteboardDuplicate =>
+      'Whiteboard: duplicate the selection';
+
+  @override
   String get kbdDescFormSave => 'Save the form';
 
   @override
@@ -17705,4 +17731,382 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depgRefused => 'That dependency could not be added.';
+
+  @override
+  String get wbTitle => 'Whiteboard';
+
+  @override
+  String get wbUntitled => 'Untitled board';
+
+  @override
+  String get wbBoardsLink => 'All boards';
+
+  @override
+  String get wbNewBoard => 'New board';
+
+  @override
+  String get wbNewBoardTitle => 'New whiteboard';
+
+  @override
+  String get wbBoardNameHint => 'Board name';
+
+  @override
+  String get wbCreate => 'Create';
+
+  @override
+  String get wbCancel => 'Cancel';
+
+  @override
+  String get wbSave => 'Save';
+
+  @override
+  String wbEdited(String date) {
+    return 'Edited $date';
+  }
+
+  @override
+  String get wbFirstTitle => 'No whiteboards yet';
+
+  @override
+  String get wbFirstMessage =>
+      'A whiteboard holds notes, shapes, drawings and cards that point at your tasks. Make one to think something through.';
+
+  @override
+  String get wbGoneTitle => 'This board is gone';
+
+  @override
+  String get wbGoneMessage =>
+      'It was deleted, perhaps on another device. Go back to the list of boards.';
+
+  @override
+  String get wbCanvasLabel => 'Whiteboard';
+
+  @override
+  String get wbEmptyTitle => 'An empty board';
+
+  @override
+  String get wbEmptyMessage =>
+      'Add a note, a shape or a task card from the buttons above.';
+
+  @override
+  String get wbErrorTitle => 'The board did not load';
+
+  @override
+  String wbSummary(int elements, int links) {
+    String _temp0 = intl.Intl.pluralLogic(
+      elements,
+      locale: localeName,
+      other: '$elements elements',
+      one: '1 element',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      links,
+      locale: localeName,
+      other: '$links connectors',
+      one: '1 connector',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get wbKindSticky => 'Note';
+
+  @override
+  String get wbKindText => 'Text';
+
+  @override
+  String get wbKindRectangle => 'Rectangle';
+
+  @override
+  String get wbKindRounded => 'Rounded box';
+
+  @override
+  String get wbKindEllipse => 'Ellipse';
+
+  @override
+  String get wbKindDiamond => 'Diamond';
+
+  @override
+  String get wbKindFrame => 'Frame';
+
+  @override
+  String get wbKindStroke => 'Drawing';
+
+  @override
+  String get wbKindConnector => 'Connector';
+
+  @override
+  String get wbKindCard => 'Task card';
+
+  @override
+  String get wbAddNote => 'Add note';
+
+  @override
+  String get wbAddText => 'Add text';
+
+  @override
+  String get wbAddShape => 'Add shape';
+
+  @override
+  String get wbLinkTask => 'Link a task';
+
+  @override
+  String get wbConnect => 'Connect to…';
+
+  @override
+  String get wbPenOn => 'Draw';
+
+  @override
+  String get wbPenOff => 'Stop drawing';
+
+  @override
+  String get wbColour => 'Colour';
+
+  @override
+  String get wbToneNeutral => 'Grey';
+
+  @override
+  String get wbToneGreen => 'Green';
+
+  @override
+  String get wbToneYellow => 'Yellow';
+
+  @override
+  String get wbToneBlue => 'Blue';
+
+  @override
+  String get wbToneRed => 'Red';
+
+  @override
+  String get wbFront => 'Bring to front';
+
+  @override
+  String get wbBack => 'Send to back';
+
+  @override
+  String get wbDuplicate => 'Duplicate';
+
+  @override
+  String get wbDelete => 'Delete';
+
+  @override
+  String get wbUndo => 'Undo';
+
+  @override
+  String get wbRedo => 'Redo';
+
+  @override
+  String get wbNothingToUndo => 'Nothing to undo.';
+
+  @override
+  String get wbNothingToRedo => 'Nothing to redo.';
+
+  @override
+  String get wbPickFirst => 'Select something on the board first.';
+
+  @override
+  String get wbSaveImage => 'Save as image';
+
+  @override
+  String get wbSaveImageTitle => 'Save the whiteboard as an image';
+
+  @override
+  String get wbImageName => 'whiteboard.png';
+
+  @override
+  String get wbImageSaved => 'Image saved.';
+
+  @override
+  String get wbImageFailed => 'The image could not be saved.';
+
+  @override
+  String get wbSaving => 'Saving…';
+
+  @override
+  String get wbSaved => 'Saved just now';
+
+  @override
+  String get wbNotSaved => 'Not saved. Your change is kept here.';
+
+  @override
+  String get wbRetry => 'Retry';
+
+  @override
+  String get wbSaveFailedToast => 'That change could not be saved.';
+
+  @override
+  String get wbChangedElsewhere =>
+      'That was changed somewhere else first. Your change was not applied.';
+
+  @override
+  String get wbHistoryRefused =>
+      'That step was skipped: the item was changed since.';
+
+  @override
+  String wbEditTitle(String kind) {
+    return 'Edit $kind';
+  }
+
+  @override
+  String get wbTextHint => 'Words';
+
+  @override
+  String wbConnectTitle(String from) {
+    return 'Connect $from to';
+  }
+
+  @override
+  String get wbConnectNone =>
+      'There is nothing else on the board to connect to.';
+
+  @override
+  String get wbLinkTitle => 'Link a task';
+
+  @override
+  String get wbSearchTasks => 'Search tasks';
+
+  @override
+  String get wbClearSearch => 'Clear search';
+
+  @override
+  String get wbNoTask => 'No task matches.';
+
+  @override
+  String get wbTaskGone => 'Task not found';
+
+  @override
+  String get wbMoveUndo => 'Move';
+
+  @override
+  String get wbResizeUndo => 'Resize';
+
+  @override
+  String get wbEditUndo => 'Edit text';
+
+  @override
+  String get wbDuplicateUndo => 'Duplicate';
+
+  @override
+  String get kgrTitle => 'Knowledge graph';
+
+  @override
+  String get kgrNotesLink => 'Notes';
+
+  @override
+  String get kgrEmptyTitle => 'No notes to connect yet';
+
+  @override
+  String get kgrEmptyMessage =>
+      'Write a few notes and link them to each other, to tags or to tasks. The graph draws itself from those links.';
+
+  @override
+  String get kgrCanvasLabel => 'Knowledge graph';
+
+  @override
+  String get kgrNothingTitle => 'Nothing to show';
+
+  @override
+  String get kgrNothingMessage =>
+      'Turn notes or tasks back on, or show everything.';
+
+  @override
+  String get kgrErrorTitle => 'The graph did not load';
+
+  @override
+  String kgrSummary(int nodes, int links, int orphans) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nodes,
+      locale: localeName,
+      other: '$nodes nodes',
+      one: '1 node',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      links,
+      locale: localeName,
+      other: '$links links',
+      one: '1 link',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      orphans,
+      locale: localeName,
+      other: '$orphans without links',
+      one: '1 without links',
+    );
+    return '$_temp0, $_temp1, $_temp2';
+  }
+
+  @override
+  String kgrNodeNote(int count, String title) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count links',
+      one: '1 link',
+    );
+    return 'Note $title, $_temp0';
+  }
+
+  @override
+  String kgrNodeTask(int count, String title) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count links',
+      one: '1 link',
+    );
+    return 'Task $title, $_temp0';
+  }
+
+  @override
+  String get kgrSearchHint => 'Find a note or task';
+
+  @override
+  String get kgrSearchClear => 'Clear search';
+
+  @override
+  String get kgrFind => 'Find';
+
+  @override
+  String get kgrClusterBy => 'Group by';
+
+  @override
+  String kgrClusterButton(String cluster) {
+    return 'Group: $cluster';
+  }
+
+  @override
+  String get kgrClusterNone => 'No grouping';
+
+  @override
+  String get kgrClusterTag => 'Tag';
+
+  @override
+  String get kgrClusterFolder => 'Folder';
+
+  @override
+  String get kgrShowNotes => 'Show notes';
+
+  @override
+  String get kgrShowTasks => 'Show tasks';
+
+  @override
+  String get kgrOpen => 'Open';
+
+  @override
+  String get kgrNeighbours => 'Show neighbours';
+
+  @override
+  String get kgrShowAll => 'Show everything';
+
+  @override
+  String get kgrPickFirst => 'Select a note or task first.';
+
+  @override
+  String kgrLocalNote(int shown, int total) {
+    return 'Showing $shown of $total nodes around the chosen one.';
+  }
+
+  @override
+  String get kgrLegend =>
+      'Lines show links in the text and to tasks, and notes that share a tag or a task. Dragging a node only moves it for now; the graph is drawn from your data.';
 }

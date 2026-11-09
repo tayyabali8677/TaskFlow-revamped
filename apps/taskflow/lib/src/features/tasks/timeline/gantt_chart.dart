@@ -22,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../core/shortcuts/shortcut_registry.dart';
 import '../../../l10n/l10n.dart';
 import '../task_display.dart' show statusTone;
 import 'gantt_model.dart';
@@ -525,7 +526,7 @@ class _BarViewState extends State<_BarView> {
     int dir = 0;
     if (k == LogicalKeyboardKey.arrowLeft) dir = -1;
     if (k == LogicalKeyboardKey.arrowRight) dir = 1;
-    if (dir != 0) {
+    if (dir != 0 && AppShortcutRegistry.ganttBar.matches(e)) {
       if (kb.isShiftPressed) {
         _step(_Grab.end, dir);
       } else if (kb.isAltPressed) {

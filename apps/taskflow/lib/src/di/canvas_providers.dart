@@ -92,3 +92,16 @@ final checklistsProvider = FutureProvider.autoDispose
 final noteGraphSnapshotProvider = StreamProvider.autoDispose<NoteGraphSnapshot>(
   (ref) => ref.watch(noteGraphReaderProvider).watchSnapshot(),
 );
+
+/// The whiteboards, newest edit first, live.
+final whiteboardBoardsProvider =
+    StreamProvider.autoDispose<List<WhiteboardRow>>(
+  (ref) => ref.watch(whiteboardRepositoryProvider).watchBoards(),
+);
+
+/// The elements of one board, back to front, live.
+final whiteboardElementsProvider =
+    StreamProvider.autoDispose.family<List<WhiteboardElementRow>, String>(
+  (ref, boardId) =>
+      ref.watch(whiteboardRepositoryProvider).watchElements(boardId),
+);

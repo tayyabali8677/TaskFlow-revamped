@@ -7433,6 +7433,30 @@ abstract class AppLocalizations {
   /// **'Open the reading list'**
   String get paletteCmdGoReading;
 
+  /// No description provided for @paletteCmdGoRoadmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the roadmap'**
+  String get paletteCmdGoRoadmap;
+
+  /// No description provided for @paletteCmdGoDependencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the dependency graph'**
+  String get paletteCmdGoDependencies;
+
+  /// No description provided for @paletteCmdGoWhiteboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the whiteboard'**
+  String get paletteCmdGoWhiteboard;
+
+  /// No description provided for @paletteCmdGoKnowledgeGraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the knowledge graph'**
+  String get paletteCmdGoKnowledgeGraph;
+
   /// No description provided for @paletteCmdGoTemplates.
   ///
   /// In en, this message translates to:
@@ -23308,6 +23332,30 @@ abstract class AppLocalizations {
   /// **'Show the previous or next receipt'**
   String get kbdDescReceiptStep;
 
+  /// No description provided for @kbdDescGanttBar.
+  ///
+  /// In en, this message translates to:
+  /// **'On a timeline bar: Alt and Left or Right move its first day, Shift and Left or Right its last day (Left or Right alone moves the whole bar)'**
+  String get kbdDescGanttBar;
+
+  /// No description provided for @kbdDescWhiteboardUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard: undo'**
+  String get kbdDescWhiteboardUndo;
+
+  /// No description provided for @kbdDescWhiteboardRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard: redo'**
+  String get kbdDescWhiteboardRedo;
+
+  /// No description provided for @kbdDescWhiteboardDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard: duplicate the selection'**
+  String get kbdDescWhiteboardDuplicate;
+
   /// No description provided for @kbdDescFormSave.
   ///
   /// In en, this message translates to:
@@ -27544,6 +27592,624 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That dependency could not be added.'**
   String get depgRefused;
+
+  /// No description provided for @wbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard'**
+  String get wbTitle;
+
+  /// No description provided for @wbUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled board'**
+  String get wbUntitled;
+
+  /// No description provided for @wbBoardsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'All boards'**
+  String get wbBoardsLink;
+
+  /// No description provided for @wbNewBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'New board'**
+  String get wbNewBoard;
+
+  /// No description provided for @wbNewBoardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New whiteboard'**
+  String get wbNewBoardTitle;
+
+  /// No description provided for @wbBoardNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Board name'**
+  String get wbBoardNameHint;
+
+  /// No description provided for @wbCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get wbCreate;
+
+  /// No description provided for @wbCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get wbCancel;
+
+  /// No description provided for @wbSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wbSave;
+
+  /// No description provided for @wbEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited {date}'**
+  String wbEdited(String date);
+
+  /// No description provided for @wbFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No whiteboards yet'**
+  String get wbFirstTitle;
+
+  /// No description provided for @wbFirstMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A whiteboard holds notes, shapes, drawings and cards that point at your tasks. Make one to think something through.'**
+  String get wbFirstMessage;
+
+  /// No description provided for @wbGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This board is gone'**
+  String get wbGoneTitle;
+
+  /// No description provided for @wbGoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It was deleted, perhaps on another device. Go back to the list of boards.'**
+  String get wbGoneMessage;
+
+  /// No description provided for @wbCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard'**
+  String get wbCanvasLabel;
+
+  /// No description provided for @wbEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An empty board'**
+  String get wbEmptyTitle;
+
+  /// No description provided for @wbEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note, a shape or a task card from the buttons above.'**
+  String get wbEmptyMessage;
+
+  /// No description provided for @wbErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not load'**
+  String get wbErrorTitle;
+
+  /// No description provided for @wbSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{elements, plural, one{1 element} other{{elements} elements}}, {links, plural, one{1 connector} other{{links} connectors}}'**
+  String wbSummary(int elements, int links);
+
+  /// No description provided for @wbKindSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get wbKindSticky;
+
+  /// No description provided for @wbKindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get wbKindText;
+
+  /// No description provided for @wbKindRectangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle'**
+  String get wbKindRectangle;
+
+  /// No description provided for @wbKindRounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded box'**
+  String get wbKindRounded;
+
+  /// No description provided for @wbKindEllipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Ellipse'**
+  String get wbKindEllipse;
+
+  /// No description provided for @wbKindDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get wbKindDiamond;
+
+  /// No description provided for @wbKindFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get wbKindFrame;
+
+  /// No description provided for @wbKindStroke.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing'**
+  String get wbKindStroke;
+
+  /// No description provided for @wbKindConnector.
+  ///
+  /// In en, this message translates to:
+  /// **'Connector'**
+  String get wbKindConnector;
+
+  /// No description provided for @wbKindCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Task card'**
+  String get wbKindCard;
+
+  /// No description provided for @wbAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get wbAddNote;
+
+  /// No description provided for @wbAddText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add text'**
+  String get wbAddText;
+
+  /// No description provided for @wbAddShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Add shape'**
+  String get wbAddShape;
+
+  /// No description provided for @wbLinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get wbLinkTask;
+
+  /// No description provided for @wbConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to…'**
+  String get wbConnect;
+
+  /// No description provided for @wbPenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get wbPenOn;
+
+  /// No description provided for @wbPenOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop drawing'**
+  String get wbPenOff;
+
+  /// No description provided for @wbColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get wbColour;
+
+  /// No description provided for @wbToneNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey'**
+  String get wbToneNeutral;
+
+  /// No description provided for @wbToneGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get wbToneGreen;
+
+  /// No description provided for @wbToneYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get wbToneYellow;
+
+  /// No description provided for @wbToneBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get wbToneBlue;
+
+  /// No description provided for @wbToneRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get wbToneRed;
+
+  /// No description provided for @wbFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring to front'**
+  String get wbFront;
+
+  /// No description provided for @wbBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to back'**
+  String get wbBack;
+
+  /// No description provided for @wbDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get wbDuplicate;
+
+  /// No description provided for @wbDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wbDelete;
+
+  /// No description provided for @wbUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wbUndo;
+
+  /// No description provided for @wbRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get wbRedo;
+
+  /// No description provided for @wbNothingToUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to undo.'**
+  String get wbNothingToUndo;
+
+  /// No description provided for @wbNothingToRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to redo.'**
+  String get wbNothingToRedo;
+
+  /// No description provided for @wbPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select something on the board first.'**
+  String get wbPickFirst;
+
+  /// No description provided for @wbSaveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as image'**
+  String get wbSaveImage;
+
+  /// No description provided for @wbSaveImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the whiteboard as an image'**
+  String get wbSaveImageTitle;
+
+  /// No description provided for @wbImageName.
+  ///
+  /// In en, this message translates to:
+  /// **'whiteboard.png'**
+  String get wbImageName;
+
+  /// No description provided for @wbImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved.'**
+  String get wbImageSaved;
+
+  /// No description provided for @wbImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be saved.'**
+  String get wbImageFailed;
+
+  /// No description provided for @wbSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get wbSaving;
+
+  /// No description provided for @wbSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved just now'**
+  String get wbSaved;
+
+  /// No description provided for @wbNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Your change is kept here.'**
+  String get wbNotSaved;
+
+  /// No description provided for @wbRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get wbRetry;
+
+  /// No description provided for @wbSaveFailedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved.'**
+  String get wbSaveFailedToast;
+
+  /// No description provided for @wbChangedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'That was changed somewhere else first. Your change was not applied.'**
+  String get wbChangedElsewhere;
+
+  /// No description provided for @wbHistoryRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'That step was skipped: the item was changed since.'**
+  String get wbHistoryRefused;
+
+  /// No description provided for @wbEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {kind}'**
+  String wbEditTitle(String kind);
+
+  /// No description provided for @wbTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get wbTextHint;
+
+  /// No description provided for @wbConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {from} to'**
+  String wbConnectTitle(String from);
+
+  /// No description provided for @wbConnectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing else on the board to connect to.'**
+  String get wbConnectNone;
+
+  /// No description provided for @wbLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get wbLinkTitle;
+
+  /// No description provided for @wbSearchTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get wbSearchTasks;
+
+  /// No description provided for @wbClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get wbClearSearch;
+
+  /// No description provided for @wbNoTask.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get wbNoTask;
+
+  /// No description provided for @wbTaskGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Task not found'**
+  String get wbTaskGone;
+
+  /// No description provided for @wbMoveUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get wbMoveUndo;
+
+  /// No description provided for @wbResizeUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize'**
+  String get wbResizeUndo;
+
+  /// No description provided for @wbEditUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text'**
+  String get wbEditUndo;
+
+  /// No description provided for @wbDuplicateUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get wbDuplicateUndo;
+
+  /// No description provided for @kgrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge graph'**
+  String get kgrTitle;
+
+  /// No description provided for @kgrNotesLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get kgrNotesLink;
+
+  /// No description provided for @kgrEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes to connect yet'**
+  String get kgrEmptyTitle;
+
+  /// No description provided for @kgrEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a few notes and link them to each other, to tags or to tasks. The graph draws itself from those links.'**
+  String get kgrEmptyMessage;
+
+  /// No description provided for @kgrCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge graph'**
+  String get kgrCanvasLabel;
+
+  /// No description provided for @kgrNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show'**
+  String get kgrNothingTitle;
+
+  /// No description provided for @kgrNothingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn notes or tasks back on, or show everything.'**
+  String get kgrNothingMessage;
+
+  /// No description provided for @kgrErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The graph did not load'**
+  String get kgrErrorTitle;
+
+  /// No description provided for @kgrSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes, plural, one{1 node} other{{nodes} nodes}}, {links, plural, one{1 link} other{{links} links}}, {orphans, plural, one{1 without links} other{{orphans} without links}}'**
+  String kgrSummary(int nodes, int links, int orphans);
+
+  /// No description provided for @kgrNodeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note {title}, {count, plural, one{1 link} other{{count} links}}'**
+  String kgrNodeNote(int count, String title);
+
+  /// No description provided for @kgrNodeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task {title}, {count, plural, one{1 link} other{{count} links}}'**
+  String kgrNodeTask(int count, String title);
+
+  /// No description provided for @kgrSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a note or task'**
+  String get kgrSearchHint;
+
+  /// No description provided for @kgrSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get kgrSearchClear;
+
+  /// No description provided for @kgrFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get kgrFind;
+
+  /// No description provided for @kgrClusterBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by'**
+  String get kgrClusterBy;
+
+  /// No description provided for @kgrClusterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {cluster}'**
+  String kgrClusterButton(String cluster);
+
+  /// No description provided for @kgrClusterNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grouping'**
+  String get kgrClusterNone;
+
+  /// No description provided for @kgrClusterTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get kgrClusterTag;
+
+  /// No description provided for @kgrClusterFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get kgrClusterFolder;
+
+  /// No description provided for @kgrShowNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show notes'**
+  String get kgrShowNotes;
+
+  /// No description provided for @kgrShowTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tasks'**
+  String get kgrShowTasks;
+
+  /// No description provided for @kgrOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get kgrOpen;
+
+  /// No description provided for @kgrNeighbours.
+  ///
+  /// In en, this message translates to:
+  /// **'Show neighbours'**
+  String get kgrNeighbours;
+
+  /// No description provided for @kgrShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show everything'**
+  String get kgrShowAll;
+
+  /// No description provided for @kgrPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a note or task first.'**
+  String get kgrPickFirst;
+
+  /// No description provided for @kgrLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} nodes around the chosen one.'**
+  String kgrLocalNote(int shown, int total);
+
+  /// No description provided for @kgrLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines show links in the text and to tasks, and notes that share a tag or a task. Dragging a node only moves it for now; the graph is drawn from your data.'**
+  String get kgrLegend;
 }
 
 class _AppLocalizationsDelegate

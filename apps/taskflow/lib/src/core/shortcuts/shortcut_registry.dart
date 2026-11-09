@@ -135,6 +135,8 @@ abstract final class AppShortcutRegistry {
   static const _ritual = 'features/ritual/step_scaffold.dart';
   static const _quickCapture = 'features/capture/quick_capture.dart';
   static const _tags = 'features/tags/tags_screen.dart';
+  static const _gantt = 'features/tasks/timeline/gantt_chart.dart';
+  static const _whiteboard = 'features/whiteboard/whiteboard_panel.dart';
 
   // ─── Global ───────────────────────────────────────────────────────────
   static const palette = ShortcutSpec(
@@ -301,6 +303,40 @@ abstract final class AppShortcutRegistry {
       KeyChord(LogicalKeyboardKey.end),
     ],
     handlers: [_detailScreen],
+  );
+  static const ganttBar = ShortcutSpec(
+    id: 'ganttBar',
+    context: ShortcutContext.list,
+    chords: [
+      KeyChord(LogicalKeyboardKey.arrowLeft),
+      KeyChord(LogicalKeyboardKey.arrowRight),
+      KeyChord(LogicalKeyboardKey.arrowLeft, alt: true),
+      KeyChord(LogicalKeyboardKey.arrowRight, alt: true),
+      KeyChord(LogicalKeyboardKey.arrowLeft, shift: true),
+      KeyChord(LogicalKeyboardKey.arrowRight, shift: true),
+    ],
+    handlers: [_gantt],
+  );
+  static const whiteboardUndo = ShortcutSpec(
+    id: 'whiteboardUndo',
+    context: ShortcutContext.editor,
+    chords: [KeyChord(LogicalKeyboardKey.keyZ, command: true)],
+    handlers: [_whiteboard],
+  );
+  static const whiteboardRedo = ShortcutSpec(
+    id: 'whiteboardRedo',
+    context: ShortcutContext.editor,
+    chords: [
+      KeyChord(LogicalKeyboardKey.keyY, command: true),
+      KeyChord(LogicalKeyboardKey.keyZ, command: true, shift: true),
+    ],
+    handlers: [_whiteboard],
+  );
+  static const whiteboardDuplicate = ShortcutSpec(
+    id: 'whiteboardDuplicate',
+    context: ShortcutContext.editor,
+    chords: [KeyChord(LogicalKeyboardKey.keyD, command: true)],
+    handlers: [_whiteboard],
   );
   static const receiptStep = ShortcutSpec(
     id: 'receiptStep',
@@ -484,6 +520,10 @@ abstract final class AppShortcutRegistry {
     detailComplete,
     detailResize,
     receiptStep,
+    ganttBar,
+    whiteboardUndo,
+    whiteboardRedo,
+    whiteboardDuplicate,
     inboxToday,
     inboxTomorrow,
     inboxDate,

@@ -34,6 +34,7 @@ import '../features/progression/progression_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
 import '../features/search/search_screen.dart';
+import '../features/whiteboard/whiteboard_screen.dart';
 import '../features/wellness/gratitude_screen.dart';
 import '../features/wellness/mood_screen.dart';
 import '../features/wellness/sleep_screen.dart';
@@ -237,6 +238,13 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: readingPath,
             name: 'reading',
             builder: (context, state) => const ReadingScreen(),
+          ),
+          GoRoute(
+            path: whiteboardPath,
+            name: 'whiteboard',
+            builder: (context, state) => WhiteboardScreen(
+              boardId: WhiteboardRoute.fromState(state).boardId,
+            ),
           ),
         ],
       TfDestination.tasks => [
