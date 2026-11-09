@@ -79,6 +79,7 @@ export 'src/tasks/custom_field.dart';
 export 'src/tasks/due_label.dart';
 export 'src/tasks/eisenhower.dart';
 export 'src/tasks/position.dart';
+export 'src/tasks/sprint_math.dart';
 export 'src/tasks/smart_view.dart';
 export 'src/tasks/task_number.dart';
 export 'src/tasks/task_snapshot.dart';

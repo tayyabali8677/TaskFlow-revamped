@@ -26416,6 +26416,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The rules could not be saved. Nothing was changed.'**
   String get eisenRulesFailed;
+
+  /// No description provided for @sprintLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprints'**
+  String get sprintLink;
+
+  /// No description provided for @sprintPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Sprints'**
+  String get sprintPaletteCommand;
+
+  /// No description provided for @sprintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprints'**
+  String get sprintTitle;
+
+  /// No description provided for @sprintNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New sprint'**
+  String get sprintNew;
+
+  /// No description provided for @sprintNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New sprint'**
+  String get sprintNewTitle;
+
+  /// No description provided for @sprintEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sprint'**
+  String get sprintEditTitle;
+
+  /// No description provided for @sprintEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprints yet'**
+  String get sprintEmptyTitle;
+
+  /// No description provided for @sprintEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A sprint is a short, fixed stretch of time, usually one or two weeks, with a chosen set of tasks to finish in it. Plan one, start it, and watch the burndown to see whether you are on pace. When it ends, decide what happens to anything unfinished.'**
+  String get sprintEmptyBody;
+
+  /// No description provided for @sprintPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a sprint to see its tasks and numbers.'**
+  String get sprintPickOne;
+
+  /// No description provided for @sprintBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'All sprints'**
+  String get sprintBackToList;
+
+  /// No description provided for @sprintPhasesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint phase'**
+  String get sprintPhasesLabel;
+
+  /// No description provided for @sprintPhasePlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get sprintPhasePlanned;
+
+  /// No description provided for @sprintPhaseActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get sprintPhaseActive;
+
+  /// No description provided for @sprintPhaseCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get sprintPhaseCompleted;
+
+  /// No description provided for @sprintTabLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase} ({count})'**
+  String sprintTabLabel(String phase, int count);
+
+  /// No description provided for @sprintTabEmptyPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprint is being planned. Create one to start choosing tasks.'**
+  String get sprintTabEmptyPlanned;
+
+  /// No description provided for @sprintTabEmptyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprint is running. Start a planned one.'**
+  String get sprintTabEmptyActive;
+
+  /// No description provided for @sprintTabEmptyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprint has finished yet.'**
+  String get sprintTabEmptyCompleted;
+
+  /// No description provided for @sprintDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String sprintDates(String start, String end);
+
+  /// No description provided for @sprintTileNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {tasks} tasks, {donePoints} of {points} points'**
+  String sprintTileNumbers(int done, int tasks, int donePoints, int points);
+
+  /// No description provided for @sprintStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {tasks} tasks done, {donePoints} of {points} story points done.'**
+  String sprintStats(int done, int tasks, int donePoints, int points);
+
+  /// No description provided for @sprintDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day left} other{{days} days left}}'**
+  String sprintDaysLeft(int days);
+
+  /// No description provided for @sprintOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Ended 1 day ago} other{Ended {days} days ago}}'**
+  String sprintOverdue(int days);
+
+  /// No description provided for @sprintStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start sprint'**
+  String get sprintStart;
+
+  /// No description provided for @sprintComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete sprint'**
+  String get sprintComplete;
+
+  /// No description provided for @sprintEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sprintEdit;
+
+  /// No description provided for @sprintDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get sprintDelete;
+
+  /// No description provided for @sprintCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sprintCancel;
+
+  /// No description provided for @sprintSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sprintSave;
+
+  /// No description provided for @sprintSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the sprint'**
+  String get sprintSaving;
+
+  /// No description provided for @sprintSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sprint could not be saved. Nothing was changed.'**
+  String get sprintSaveFailed;
+
+  /// No description provided for @sprintWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get sprintWriteFailed;
+
+  /// No description provided for @sprintStartBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one sprint can be active. Complete \"{name}\" first.'**
+  String sprintStartBlocked(String name);
+
+  /// No description provided for @sprintStartNotPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a sprint that is being planned can start.'**
+  String get sprintStartNotPlanned;
+
+  /// No description provided for @sprintStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" started.'**
+  String sprintStarted(String name);
+
+  /// No description provided for @sprintNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sprintNameLabel;
+
+  /// No description provided for @sprintGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get sprintGoalLabel;
+
+  /// No description provided for @sprintOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get sprintOptional;
+
+  /// No description provided for @sprintStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get sprintStartLabel;
+
+  /// No description provided for @sprintEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get sprintEndLabel;
+
+  /// No description provided for @sprintErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the sprint a name.'**
+  String get sprintErrorNameRequired;
+
+  /// No description provided for @sprintErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String sprintErrorNameTooLong(int max);
+
+  /// No description provided for @sprintErrorDatesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a start and an end date.'**
+  String get sprintErrorDatesRequired;
+
+  /// No description provided for @sprintErrorEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'A sprint cannot end before it starts.'**
+  String get sprintErrorEndBeforeStart;
+
+  /// No description provided for @sprintCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete \"{name}\"?'**
+  String sprintCompleteTitle(String name);
+
+  /// No description provided for @sprintCompleteAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Every task in this sprint is finished.'**
+  String get sprintCompleteAllDone;
+
+  /// No description provided for @sprintCompleteUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task is not finished. What should happen to it?} other{{count} tasks are not finished. What should happen to them?}}'**
+  String sprintCompleteUnfinished(int count);
+
+  /// No description provided for @sprintCarryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished tasks'**
+  String get sprintCarryLabel;
+
+  /// No description provided for @sprintCarryNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Move them to a planned sprint'**
+  String get sprintCarryNext;
+
+  /// No description provided for @sprintCarryNoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no planned sprint to move them to.'**
+  String get sprintCarryNoNext;
+
+  /// No description provided for @sprintCarryTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to'**
+  String get sprintCarryTarget;
+
+  /// No description provided for @sprintNoneToPick.
+  ///
+  /// In en, this message translates to:
+  /// **'No planned sprint'**
+  String get sprintNoneToPick;
+
+  /// No description provided for @sprintCarryBacklog.
+  ///
+  /// In en, this message translates to:
+  /// **'Take them out of the sprint (back to the backlog)'**
+  String get sprintCarryBacklog;
+
+  /// No description provided for @sprintCarryLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave them in this sprint, unfinished'**
+  String get sprintCarryLeave;
+
+  /// No description provided for @sprintCompleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete sprint'**
+  String get sprintCompleteConfirm;
+
+  /// No description provided for @sprintCompleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sprint could not be completed. Nothing was changed.'**
+  String get sprintCompleteFailed;
+
+  /// No description provided for @sprintCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" completed.'**
+  String sprintCompleted(String name);
+
+  /// No description provided for @sprintDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String sprintDeleteTitle(String name);
+
+  /// No description provided for @sprintDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks stay; only the sprint and its list go. You can undo this right after.'**
+  String get sprintDeleteMessage;
+
+  /// No description provided for @sprintDeleteMemberships.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks taken out of the sprint'**
+  String get sprintDeleteMemberships;
+
+  /// No description provided for @sprintDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete sprint'**
+  String get sprintDeleteConfirm;
+
+  /// No description provided for @sprintDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\".'**
+  String sprintDeleted(String name);
+
+  /// No description provided for @sprintBurndownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Burndown'**
+  String get sprintBurndownTitle;
+
+  /// No description provided for @sprintVelocityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Velocity'**
+  String get sprintVelocityTitle;
+
+  /// No description provided for @sprintTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get sprintTasksTitle;
+
+  /// No description provided for @sprintAddTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tasks'**
+  String get sprintAddTasks;
+
+  /// No description provided for @sprintTasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet. Add some from your open tasks.'**
+  String get sprintTasksEmpty;
+
+  /// No description provided for @sprintTasksAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Added 1 task.} other{Added {count} tasks.}}'**
+  String sprintTasksAdded(int count);
+
+  /// No description provided for @sprintTaskRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed \"{title}\" from the sprint.'**
+  String sprintTaskRemoved(String title);
+
+  /// No description provided for @sprintRemoveTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {title} from the sprint'**
+  String sprintRemoveTask(String title);
+
+  /// No description provided for @sprintPointsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Story points for {title}'**
+  String sprintPointsFor(String title);
+
+  /// No description provided for @sprintPointsOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, one{{points} point} other{{points} points}}'**
+  String sprintPointsOption(int points);
+
+  /// No description provided for @sprintVelocityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a sprint to see how much you deliver in one.'**
+  String get sprintVelocityEmpty;
+
+  /// No description provided for @sprintVelocityRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {done} of {committed} points'**
+  String sprintVelocityRow(String name, int done, int committed);
+
+  /// No description provided for @sprintVelocityAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of the last three sprints: {points} points.'**
+  String sprintVelocityAverage(String points);
+
+  /// No description provided for @sprintPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tasks'**
+  String get sprintPickTitle;
+
+  /// No description provided for @sprintPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks that are not in another sprint.'**
+  String get sprintPickBody;
+
+  /// No description provided for @sprintPickSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get sprintPickSearch;
+
+  /// No description provided for @sprintPickClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get sprintPickClear;
+
+  /// No description provided for @sprintPickEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every open task is already in a sprint.'**
+  String get sprintPickEmpty;
+
+  /// No description provided for @sprintPickNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get sprintPickNoMatch;
+
+  /// No description provided for @sprintPickRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({points} points)'**
+  String sprintPickRow(String title, int points);
+
+  /// No description provided for @sprintPickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Add} one{Add 1 task} other{Add {count} tasks}}'**
+  String sprintPickAdd(int count);
+
+  /// No description provided for @sprintUnitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get sprintUnitPoints;
+
+  /// No description provided for @sprintUnitTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks'**
+  String get sprintUnitTasks;
+
+  /// No description provided for @sprintLegendActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get sprintLegendActual;
+
+  /// No description provided for @sprintLegendIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal pace'**
+  String get sprintLegendIdeal;
+
+  /// No description provided for @sprintChartNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no days to chart.'**
+  String get sprintChartNone;
+
+  /// No description provided for @sprintChartNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The sprint has not started. {total} {unit} to do.'**
+  String sprintChartNotStarted(int total, String unit);
+
+  /// No description provided for @sprintChartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {total} {unit} remain; an even pace would leave {ideal}.'**
+  String sprintChartSummary(int remaining, int total, String unit, int ideal);
 }
 
 class _AppLocalizationsDelegate

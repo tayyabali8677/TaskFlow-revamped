@@ -155,7 +155,8 @@ List<PaletteCommand> phase5PaletteCommands(AppLocalizations l10n) => [
       ),
     ];
 
-/// The commands of phase 7: the Eisenhower matrix (a lens on Tasks).
+/// The commands of phase 7: the Eisenhower matrix (a lens on Tasks) and
+/// Sprints (a section of Projects, hidden with it).
 List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
       PaletteCommand(
         id: PaletteCommandIds.goEisenhower,
@@ -170,6 +171,14 @@ List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
           'priority'
         ],
         run: (run) async => run.context.go(eisenhowerPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goSprints,
+        title: l10n.sprintPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.projects]!,
+        keywords: const ['sprint', 'burndown', 'velocity', 'backlog', 'agile'],
+        run: (run) async => run.context.go(sprintsPath),
       ),
     ];
 

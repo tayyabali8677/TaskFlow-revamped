@@ -100,6 +100,12 @@ class _Header extends ConsumerWidget {
           label: l10n.projectsTagsLink,
           onPressed: () => const TagsRoute().go(context),
         )),
+        IntrinsicWidth(
+            child: TfButton.tertiary(
+          key: const ValueKey('projects-sprints-link'),
+          label: l10n.sprintLink,
+          onPressed: () => const SprintsRoute().go(context),
+        )),
       ],
     );
   }

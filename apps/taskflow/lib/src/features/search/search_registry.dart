@@ -285,7 +285,9 @@ final searchSourceBuildersProvider = Provider<List<SearchSourceBuilder>>(
 AppModule? paletteCommandModule(String commandId) => switch (commandId) {
       PaletteCommandIds.goInbox => AppModule.inbox,
       PaletteCommandIds.goCalendar => AppModule.calendar,
-      PaletteCommandIds.goProjects => AppModule.projects,
+      PaletteCommandIds.goProjects ||
+      PaletteCommandIds.goSprints =>
+        AppModule.projects,
       PaletteCommandIds.goNotes ||
       PaletteCommandIds.goReading =>
         AppModule.notes,

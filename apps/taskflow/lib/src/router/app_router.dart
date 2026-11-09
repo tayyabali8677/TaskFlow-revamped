@@ -21,6 +21,7 @@ import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
 import '../features/people/people_screen.dart';
+import '../features/sprints/sprints_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/reading/reading_screen.dart';
@@ -367,6 +368,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: milestonesPath,
             name: 'milestones',
             builder: (context, state) => const MilestonesOverviewScreen(),
+          ),
+          GoRoute(
+            path: sprintsPath,
+            name: 'sprints',
+            builder: (context, state) => const SprintsScreen(),
           ),
         ],
       _ => const [],

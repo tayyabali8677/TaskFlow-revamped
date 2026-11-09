@@ -16865,4 +16865,372 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get eisenRulesFailed =>
       'The rules could not be saved. Nothing was changed.';
+
+  @override
+  String get sprintLink => 'Sprints';
+
+  @override
+  String get sprintPaletteCommand => 'Go to Sprints';
+
+  @override
+  String get sprintTitle => 'Sprints';
+
+  @override
+  String get sprintNew => 'New sprint';
+
+  @override
+  String get sprintNewTitle => 'New sprint';
+
+  @override
+  String get sprintEditTitle => 'Edit sprint';
+
+  @override
+  String get sprintEmptyTitle => 'No sprints yet';
+
+  @override
+  String get sprintEmptyBody =>
+      'A sprint is a short, fixed stretch of time, usually one or two weeks, with a chosen set of tasks to finish in it. Plan one, start it, and watch the burndown to see whether you are on pace. When it ends, decide what happens to anything unfinished.';
+
+  @override
+  String get sprintPickOne => 'Pick a sprint to see its tasks and numbers.';
+
+  @override
+  String get sprintBackToList => 'All sprints';
+
+  @override
+  String get sprintPhasesLabel => 'Sprint phase';
+
+  @override
+  String get sprintPhasePlanned => 'Planning';
+
+  @override
+  String get sprintPhaseActive => 'Active';
+
+  @override
+  String get sprintPhaseCompleted => 'Completed';
+
+  @override
+  String sprintTabLabel(String phase, int count) {
+    return '$phase ($count)';
+  }
+
+  @override
+  String get sprintTabEmptyPlanned =>
+      'No sprint is being planned. Create one to start choosing tasks.';
+
+  @override
+  String get sprintTabEmptyActive =>
+      'No sprint is running. Start a planned one.';
+
+  @override
+  String get sprintTabEmptyCompleted => 'No sprint has finished yet.';
+
+  @override
+  String sprintDates(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String sprintTileNumbers(int done, int tasks, int donePoints, int points) {
+    return '$done of $tasks tasks, $donePoints of $points points';
+  }
+
+  @override
+  String sprintStats(int done, int tasks, int donePoints, int points) {
+    return '$done of $tasks tasks done, $donePoints of $points story points done.';
+  }
+
+  @override
+  String sprintDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sprintOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ended $days days ago',
+      one: 'Ended 1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintStart => 'Start sprint';
+
+  @override
+  String get sprintComplete => 'Complete sprint';
+
+  @override
+  String get sprintEdit => 'Edit';
+
+  @override
+  String get sprintDelete => 'Delete';
+
+  @override
+  String get sprintCancel => 'Cancel';
+
+  @override
+  String get sprintSave => 'Save';
+
+  @override
+  String get sprintSaving => 'Saving the sprint';
+
+  @override
+  String get sprintSaveFailed =>
+      'The sprint could not be saved. Nothing was changed.';
+
+  @override
+  String get sprintWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String sprintStartBlocked(String name) {
+    return 'Only one sprint can be active. Complete \"$name\" first.';
+  }
+
+  @override
+  String get sprintStartNotPlanned =>
+      'Only a sprint that is being planned can start.';
+
+  @override
+  String sprintStarted(String name) {
+    return '\"$name\" started.';
+  }
+
+  @override
+  String get sprintNameLabel => 'Name';
+
+  @override
+  String get sprintGoalLabel => 'Goal';
+
+  @override
+  String get sprintOptional => 'Optional';
+
+  @override
+  String get sprintStartLabel => 'Starts';
+
+  @override
+  String get sprintEndLabel => 'Ends';
+
+  @override
+  String get sprintErrorNameRequired => 'Give the sprint a name.';
+
+  @override
+  String sprintErrorNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get sprintErrorDatesRequired => 'Choose a start and an end date.';
+
+  @override
+  String get sprintErrorEndBeforeStart =>
+      'A sprint cannot end before it starts.';
+
+  @override
+  String sprintCompleteTitle(String name) {
+    return 'Complete \"$name\"?';
+  }
+
+  @override
+  String get sprintCompleteAllDone => 'Every task in this sprint is finished.';
+
+  @override
+  String sprintCompleteUnfinished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are not finished. What should happen to them?',
+      one: '1 task is not finished. What should happen to it?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintCarryLabel => 'Unfinished tasks';
+
+  @override
+  String get sprintCarryNext => 'Move them to a planned sprint';
+
+  @override
+  String get sprintCarryNoNext => 'There is no planned sprint to move them to.';
+
+  @override
+  String get sprintCarryTarget => 'Move to';
+
+  @override
+  String get sprintNoneToPick => 'No planned sprint';
+
+  @override
+  String get sprintCarryBacklog =>
+      'Take them out of the sprint (back to the backlog)';
+
+  @override
+  String get sprintCarryLeave => 'Leave them in this sprint, unfinished';
+
+  @override
+  String get sprintCompleteConfirm => 'Complete sprint';
+
+  @override
+  String get sprintCompleteFailed =>
+      'The sprint could not be completed. Nothing was changed.';
+
+  @override
+  String sprintCompleted(String name) {
+    return '\"$name\" completed.';
+  }
+
+  @override
+  String sprintDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get sprintDeleteMessage =>
+      'The tasks stay; only the sprint and its list go. You can undo this right after.';
+
+  @override
+  String get sprintDeleteMemberships => 'Tasks taken out of the sprint';
+
+  @override
+  String get sprintDeleteConfirm => 'Delete sprint';
+
+  @override
+  String sprintDeleted(String name) {
+    return 'Deleted \"$name\".';
+  }
+
+  @override
+  String get sprintBurndownTitle => 'Burndown';
+
+  @override
+  String get sprintVelocityTitle => 'Velocity';
+
+  @override
+  String get sprintTasksTitle => 'Tasks';
+
+  @override
+  String get sprintAddTasks => 'Add tasks';
+
+  @override
+  String get sprintTasksEmpty => 'No tasks yet. Add some from your open tasks.';
+
+  @override
+  String sprintTasksAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count tasks.',
+      one: 'Added 1 task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sprintTaskRemoved(String title) {
+    return 'Removed \"$title\" from the sprint.';
+  }
+
+  @override
+  String sprintRemoveTask(String title) {
+    return 'Remove $title from the sprint';
+  }
+
+  @override
+  String sprintPointsFor(String title) {
+    return 'Story points for $title';
+  }
+
+  @override
+  String sprintPointsOption(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '$points point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintVelocityEmpty =>
+      'Complete a sprint to see how much you deliver in one.';
+
+  @override
+  String sprintVelocityRow(String name, int done, int committed) {
+    return '$name: $done of $committed points';
+  }
+
+  @override
+  String sprintVelocityAverage(String points) {
+    return 'Average of the last three sprints: $points points.';
+  }
+
+  @override
+  String get sprintPickTitle => 'Add tasks';
+
+  @override
+  String get sprintPickBody => 'Open tasks that are not in another sprint.';
+
+  @override
+  String get sprintPickSearch => 'Search tasks';
+
+  @override
+  String get sprintPickClear => 'Clear search';
+
+  @override
+  String get sprintPickEmpty => 'Every open task is already in a sprint.';
+
+  @override
+  String get sprintPickNoMatch => 'No task matches.';
+
+  @override
+  String sprintPickRow(String title, int points) {
+    return '$title ($points points)';
+  }
+
+  @override
+  String sprintPickAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count tasks',
+      one: 'Add 1 task',
+      zero: 'Add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sprintUnitPoints => 'points';
+
+  @override
+  String get sprintUnitTasks => 'tasks';
+
+  @override
+  String get sprintLegendActual => 'Remaining';
+
+  @override
+  String get sprintLegendIdeal => 'Ideal pace';
+
+  @override
+  String get sprintChartNone => 'There are no days to chart.';
+
+  @override
+  String sprintChartNotStarted(int total, String unit) {
+    return 'The sprint has not started. $total $unit to do.';
+  }
+
+  @override
+  String sprintChartSummary(int remaining, int total, String unit, int ideal) {
+    return '$remaining of $total $unit remain; an even pace would leave $ideal.';
+  }
 }
