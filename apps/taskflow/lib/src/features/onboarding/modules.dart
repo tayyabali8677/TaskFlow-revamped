@@ -44,6 +44,7 @@ const Map<String, AppModule> _siblingRoutes = {
   'routine': AppModule.habits,
   'goals': AppModule.habits,
   'wellness': AppModule.habits,
+  'rpg': AppModule.habits,
   'reading': AppModule.notes,
   'areas': AppModule.projects,
   'tags': AppModule.projects,

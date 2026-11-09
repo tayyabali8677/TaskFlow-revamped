@@ -461,6 +461,9 @@ void main() {
     testWidgets('empty explains habits and offers starters', (tester) async {
       final h = await _open(tester);
       expect(find.text('Habits you repeat, counted for you'), findsOneWidget);
+      // The header grew by the Progress link, which can push the starters
+      // below the fold of an 800 px window.
+      await tester.ensureVisible(find.text('Add Read'));
       await tester.tap(find.text('Add Read'));
       await tester.pumpAndSettle();
       await h.settle();

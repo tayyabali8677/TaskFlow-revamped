@@ -16081,4 +16081,594 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modulesSetupButton => 'Run setup again';
+
+  @override
+  String get rpgTitle => 'Progress';
+
+  @override
+  String get rpgTabsLabel => 'Progress sections';
+
+  @override
+  String get rpgTabCharacter => 'Character';
+
+  @override
+  String get rpgTabCards => 'Cards';
+
+  @override
+  String get rpgTabProgram => '66-Day Reset';
+
+  @override
+  String get rpgTabAchievements => 'Achievements';
+
+  @override
+  String get rpgTabSeasons => 'Seasons';
+
+  @override
+  String get rpgTabRecords => 'Records';
+
+  @override
+  String get rpgOpenFromHabits => 'Progress';
+
+  @override
+  String get rpgLoadErrorTitle => 'Your progress could not be loaded';
+
+  @override
+  String get rpgLoadError => 'Nothing was lost. Try again.';
+
+  @override
+  String get rpgRetry => 'Try again';
+
+  @override
+  String get rpgLoading => 'Loading your progress';
+
+  @override
+  String rpgLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String rpgXpInLevel(int current, int needed) {
+    return '$current of $needed XP to the next level';
+  }
+
+  @override
+  String rpgTotalXp(int xp) {
+    return '$xp XP in total';
+  }
+
+  @override
+  String rpgLevelBarLabel(int level) {
+    return 'Progress through level $level';
+  }
+
+  @override
+  String get rpgBeginningTitle => 'Your story starts here';
+
+  @override
+  String get rpgBeginningBody =>
+      'You are level 1 and have no XP yet. Finish a task, tick a habit or complete a focus session and it shows up here.';
+
+  @override
+  String get rpgStatsHeading => 'Attributes';
+
+  @override
+  String get rpgStatStrength => 'Strength';
+
+  @override
+  String get rpgStatIntelligence => 'Intelligence';
+
+  @override
+  String get rpgStatDiscipline => 'Discipline';
+
+  @override
+  String get rpgStatWisdom => 'Wisdom';
+
+  @override
+  String get rpgStatFocus => 'Focus';
+
+  @override
+  String get rpgStatBlurbStrength => 'Health, fitness and physical habits.';
+
+  @override
+  String get rpgStatBlurbIntelligence => 'Learning, reading and growth.';
+
+  @override
+  String get rpgStatBlurbDiscipline =>
+      'Tasks finished, habits kept and work shipped.';
+
+  @override
+  String get rpgStatBlurbWisdom => 'Planning, money and reflection.';
+
+  @override
+  String get rpgStatBlurbFocus => 'Deep work and focus sessions.';
+
+  @override
+  String rpgStatLevelXp(int level, int xp) {
+    return 'Level $level · $xp XP';
+  }
+
+  @override
+  String rpgStatToNext(int current, int needed) {
+    return '$current of $needed XP to the next level';
+  }
+
+  @override
+  String get rpgStatDetailHow => 'What earns it';
+
+  @override
+  String get rpgStatRulesFocus =>
+      'Each finished focus session adds focus XP: one point for every five minutes, at least two.';
+
+  @override
+  String get rpgStatRulesDiscipline =>
+      'Each habit tick adds 3 and each 66-day check-in adds 5. A completed task adds 4 when its category is not one of the others.';
+
+  @override
+  String get rpgStatRulesOther =>
+      'A completed task in the matching category adds 4 XP to this attribute.';
+
+  @override
+  String get rpgStatClose => 'Close';
+
+  @override
+  String get rpgHardHeading => 'Hard mode';
+
+  @override
+  String get rpgHardOffSummary =>
+      'Off. Turn it on to lose a life on every day without a completed task, habit or focus session.';
+
+  @override
+  String get rpgHardOnSummary =>
+      'On. A day with no completed task, habit or focus session costs a life.';
+
+  @override
+  String rpgHardLives(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lives left',
+      one: '1 life left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rpgHardStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clean days in a row',
+      one: '1 clean day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rpgHardSwitch => 'Hard mode';
+
+  @override
+  String get rpgHardOnTitle => 'Turn on hard mode?';
+
+  @override
+  String rpgHardOnBody(int xp) {
+    return 'From tomorrow, every day without a completed task, habit or focus session costs a life. When the last of your 3 lives is gone you lose $xp XP and the lives reset to 3.';
+  }
+
+  @override
+  String get rpgHardOnConfirm => 'Turn on';
+
+  @override
+  String get rpgHardOffTitle => 'Turn off hard mode?';
+
+  @override
+  String get rpgHardOffBody =>
+      'Lives and the clean-day streak stop counting. Days already judged stay judged.';
+
+  @override
+  String get rpgHardOffConfirm => 'Turn off';
+
+  @override
+  String get rpgHardCancel => 'Cancel';
+
+  @override
+  String get rpgHardFailed =>
+      'Hard mode could not be changed. Nothing was changed.';
+
+  @override
+  String get rpgRecentHeading => 'Recent XP';
+
+  @override
+  String get rpgRecentEmpty => 'XP you earn is listed here, newest first.';
+
+  @override
+  String get rpgHistoryOpen => 'XP history';
+
+  @override
+  String get rpgHistoryEmpty => 'No XP yet.';
+
+  @override
+  String rpgAwardRow(String what, int xp, String date) {
+    return '$what, $xp XP, $date';
+  }
+
+  @override
+  String rpgXpGain(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String rpgXpLoss(int xp) {
+    return '-$xp XP';
+  }
+
+  @override
+  String get rpgKindTaskComplete => 'Task completed';
+
+  @override
+  String get rpgKindHabitComplete => 'Habit ticked';
+
+  @override
+  String get rpgKindRoutineStep => 'Routine step';
+
+  @override
+  String get rpgKindStreakDay => 'Streak day';
+
+  @override
+  String get rpgKindStreak7 => '7-day streak';
+
+  @override
+  String get rpgKindStreak30 => '30-day streak';
+
+  @override
+  String get rpgKindStreak100 => '100-day streak';
+
+  @override
+  String get rpgKindSprintComplete => 'Sprint completed';
+
+  @override
+  String get rpgKindGoalKrProgress => 'Key result progress';
+
+  @override
+  String get rpgKindFocusSession => 'Focus session';
+
+  @override
+  String get rpgKindFocus1h => 'An hour of focus';
+
+  @override
+  String get rpgKindDailyLogin => 'Daily login';
+
+  @override
+  String get rpgKindWeeklyChallenge => 'Weekly challenge';
+
+  @override
+  String get rpgKindCombo5 => 'Combo of 5';
+
+  @override
+  String get rpgKindCombo10 => 'Combo of 10';
+
+  @override
+  String get rpgKindBadgeEarned => 'Badge earned';
+
+  @override
+  String get rpgKindCardEarned => 'Card earned';
+
+  @override
+  String get rpgKindProgramCheckIn => '66-Day Reset check-in';
+
+  @override
+  String get rpgKindHardModePenalty => 'Hard mode penalty';
+
+  @override
+  String get rpgKindOther => 'Award';
+
+  @override
+  String rpgSummaryCards(int owned, int total) {
+    return '$owned of $total cards';
+  }
+
+  @override
+  String rpgSummaryBadges(int owned, int total) {
+    return '$owned of $total badges';
+  }
+
+  @override
+  String rpgSummaryShields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count streak shields',
+      one: '1 streak shield',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rpgSummaryCombo(int count) {
+    return 'Combo today: $count';
+  }
+
+  @override
+  String rpgSeasonHeading(int number) {
+    return 'Season $number';
+  }
+
+  @override
+  String rpgSeasonLine(int xp, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$xp XP, $_temp0';
+  }
+
+  @override
+  String get rpgSeasonNone => 'Your first season starts with your first XP.';
+
+  @override
+  String get rpgSeeCards => 'Cards';
+
+  @override
+  String get rpgSeeBadges => 'Achievements';
+
+  @override
+  String get rpgSeeProgram => '66-Day Reset';
+
+  @override
+  String get rpgSeeSeasons => 'Seasons';
+
+  @override
+  String get rpgCelebrationsHeading => 'Celebrations';
+
+  @override
+  String get rpgCelebrationsSwitch => 'Show celebrations';
+
+  @override
+  String get rpgCelebrationsHelp =>
+      'A short message when you level up or earn a badge or card. This device only. XP is earned either way.';
+
+  @override
+  String get rpgCelebrationsFailed => 'That setting could not be saved.';
+
+  @override
+  String get rcardHeading => 'Collection';
+
+  @override
+  String rcardProgressLine(int owned, int total) {
+    return '$owned of $total cards';
+  }
+
+  @override
+  String get rcardRarityCommon => 'Common';
+
+  @override
+  String get rcardRarityRare => 'Rare';
+
+  @override
+  String get rcardRarityEpic => 'Epic';
+
+  @override
+  String get rcardRarityLegendary => 'Legendary';
+
+  @override
+  String rcardRarityProgress(String rarity, int owned, int total) {
+    return '$rarity: $owned of $total';
+  }
+
+  @override
+  String get rcardFilterAll => 'All';
+
+  @override
+  String get rcardStateOwned => 'Owned';
+
+  @override
+  String get rcardStateLocked => 'Locked';
+
+  @override
+  String rcardEarnedOn(String date) {
+    return 'Earned $date';
+  }
+
+  @override
+  String rcardTileLabel(String name, String rarity, String state) {
+    return '$name, $rarity, $state';
+  }
+
+  @override
+  String get rcardHintHeading => 'How to unlock';
+
+  @override
+  String get rcardNoMatchTitle => 'No cards match';
+
+  @override
+  String get rcardNoMatchBody => 'Try another rarity or show every card.';
+
+  @override
+  String get rcardClearFilters => 'Show all cards';
+
+  @override
+  String get rcardClose => 'Close';
+
+  @override
+  String get rprogEmptyTitle => 'Build a habit in 66 days';
+
+  @override
+  String get rprogEmptyBody =>
+      'Pick one thing and check in every day for 66 days. A missed day does not end it: you decide when to start again.';
+
+  @override
+  String get rprogStart => 'Start today';
+
+  @override
+  String get rprogStartFailed => 'The program could not be started.';
+
+  @override
+  String rprogDayOf(int day) {
+    return 'Day $day of 66';
+  }
+
+  @override
+  String rprogStatChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days checked in',
+      one: '1 day checked in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rprogStatMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days missed',
+      one: '1 day missed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rprogStatStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count day streak',
+      one: '1 day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rprogCheckIn => 'Check in for today';
+
+  @override
+  String get rprogCheckedToday => 'Checked in today';
+
+  @override
+  String rprogCheckInTitle(int day) {
+    return 'Check in for day $day';
+  }
+
+  @override
+  String get rprogNoteLabel => 'Note (optional)';
+
+  @override
+  String get rprogNoteHint => 'How did today go?';
+
+  @override
+  String get rprogCheckInSave => 'Check in';
+
+  @override
+  String get rprogCancel => 'Cancel';
+
+  @override
+  String get rprogCheckInFailed => 'The check-in could not be saved.';
+
+  @override
+  String rprogEnded(int count) {
+    return 'The 66 days are over: $count of 66 were checked in. Start a new program whenever you like.';
+  }
+
+  @override
+  String get rprogCompleted => 'All 66 days are checked in. Well done.';
+
+  @override
+  String get rprogGridLabel => 'The 66 days';
+
+  @override
+  String rprogCellChecked(int day) {
+    return 'Day $day, checked in';
+  }
+
+  @override
+  String rprogCellMissed(int day) {
+    return 'Day $day, missed';
+  }
+
+  @override
+  String rprogCellToday(int day) {
+    return 'Day $day, today, not checked in yet';
+  }
+
+  @override
+  String rprogCellFuture(int day) {
+    return 'Day $day, not yet';
+  }
+
+  @override
+  String rprogNoteTitle(int day) {
+    return 'Day $day note';
+  }
+
+  @override
+  String get rprogNoteEmpty => 'No note for this day.';
+
+  @override
+  String get rprogNoteSave => 'Save note';
+
+  @override
+  String get rprogNoteSaveFailed => 'The note could not be saved.';
+
+  @override
+  String rprogResetNudge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days missed in a row.',
+      one: '1 day missed in a row.',
+    );
+    return '$_temp0 Missing days does not end the program. If you want a clean run you can start again. Nothing resets by itself.';
+  }
+
+  @override
+  String get rprogReset => 'Reset program';
+
+  @override
+  String get rprogResetTitle => 'Reset the 66-day program?';
+
+  @override
+  String rprogResetMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checked-in days',
+      one: '1 checked-in day',
+    );
+    return 'This archives the program and its $_temp0. It cannot be undone. The XP you earned stays.';
+  }
+
+  @override
+  String get rprogResetPhrase => 'reset';
+
+  @override
+  String get rprogResetField => 'Type \"reset\" to confirm';
+
+  @override
+  String get rprogResetDisabled => 'Type the word to continue';
+
+  @override
+  String get rprogResetConfirm => 'Reset';
+
+  @override
+  String get rprogResetFailed => 'The program could not be reset.';
+
+  @override
+  String get rprogHistoryHeading => 'Earlier programs';
+
+  @override
+  String rprogHistoryLine(String title, String date, int checked) {
+    return '$title, started $date: $checked of 66 days';
+  }
+
+  @override
+  String get rprogHistoryReset => 'Reset';
+
+  @override
+  String get rprogHistoryDone => 'Completed';
+
+  @override
+  String get rprogHistoryEnded => 'Ended';
 }

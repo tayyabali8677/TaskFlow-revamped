@@ -32,6 +32,7 @@
 /// | `/notes`, `/notes/:id` | [NotesRoute], [NoteDetailRoute] | Notes |
 /// | `/reading`          | [ReadingRoute]       | Notes        |
 /// | `/templates?kind`   | [TemplatesRoute]     | Tasks        |
+/// | `/rpg`, `/rpg/{collection,program,achievements,seasons,records}` | [RpgRoute] | Habits |
 /// | `/finance`          | [FinanceRoute]       | Finance      |
 /// | `/finance/transactions?account` | [FinanceTransactionsRoute] | Finance |
 /// | `/finance/accounts` | [FinanceAccountsRoute] | Finance    |
@@ -79,6 +80,7 @@ const String notesPath = '/notes';
 const String readingPath = '/reading';
 const String templatesPath = '/templates';
 const String financePath = '/finance';
+const String rpgPath = '/rpg';
 
 /// Relative paths (under [financePath]) of the finance sections.
 const String financeTransactionsSegment = 'transactions';
@@ -211,6 +213,41 @@ final class GoalsRoute extends AppRoute {
 
   @override
   String get location => goalsPath;
+}
+
+/// The sections of the progression screens (S-70 to S-76). The first is the
+/// character at `/rpg`; the others are `/rpg/<segment>`.
+enum ProgressionTab {
+  character(''),
+  cards('collection'),
+  program('program'),
+  achievements('achievements'),
+  seasons('seasons'),
+  records('records');
+
+  const ProgressionTab(this.segment);
+
+  final String segment;
+
+  static ProgressionTab fromSegment(String? segment) {
+    for (final t in values) {
+      if (t.segment == (segment ?? '')) return t;
+    }
+    return character;
+  }
+}
+
+/// Progression: character, cards, 66-day program, achievements, seasons and
+/// records. Reached from the Habits header (like Goals, decision D-6: no
+/// sidebar item), so it belongs to the Habits module.
+final class RpgRoute extends AppRoute {
+  const RpgRoute([this.tab = ProgressionTab.character]);
+
+  final ProgressionTab tab;
+
+  @override
+  String get location =>
+      tab == ProgressionTab.character ? rpgPath : '$rpgPath/${tab.segment}';
 }
 
 /// The wellness hub (S-40).

@@ -446,13 +446,18 @@ final class TaskRepository {
   /// its subtasks, tags and recurrence rule — in one causally-coherent
   /// subtree. Never a SQL `DELETE`; see `tombstones.dart` for why a physical
   /// cascade would lose the delete on every other device.
-  Future<SubtreeCounts> delete(String id) async {
-    final before = listener == null ? null : await find(id);
-    final counts = await _tombstones.softDelete('tasks', id);
-    if (before != null && counts.total > 0) {
-      await _notify('onTaskDeleted', (l) => l.onTaskDeleted(before));
-    }
-    return counts;
+  Future<SubtreeCounts> delete(String id) {
+    if (listener == null) return _tombstones.softDelete('tasks', id);
+    // One transaction: the delete and what the listeners write for it commit
+    // together, like every other listener call.
+    return _db.transaction(() async {
+      final before = await find(id);
+      final counts = await _tombstones.softDelete('tasks', id);
+      if (before != null && counts.total > 0) {
+        await _notify('onTaskDeleted', (l) => l.onTaskDeleted(before));
+      }
+      return counts;
+    });
   }
 
   // ── P1-T02: queries ────────────────────────────────────────────────────

@@ -247,6 +247,14 @@ final class RpgAwardRepository {
           r.badgeKey: r.earnedOn,
       };
 
+  /// When each owned card was earned.
+  Future<Map<String, LocalDate>> cardDates() async => {
+        for (final r in await (_db.select(_db.rpgCards)
+              ..where((c) => c.deletedAt.isNull()))
+            .get())
+          r.cardKey: r.earnedOn,
+      };
+
   // ── profile ─────────────────────────────────────────────────────────────
 
   /// The stored identity, or null.

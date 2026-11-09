@@ -25186,6 +25186,912 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run setup again'**
   String get modulesSetupButton;
+
+  /// No description provided for @rpgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get rpgTitle;
+
+  /// No description provided for @rpgTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress sections'**
+  String get rpgTabsLabel;
+
+  /// No description provided for @rpgTabCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get rpgTabCharacter;
+
+  /// No description provided for @rpgTabCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get rpgTabCards;
+
+  /// No description provided for @rpgTabProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'66-Day Reset'**
+  String get rpgTabProgram;
+
+  /// No description provided for @rpgTabAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get rpgTabAchievements;
+
+  /// No description provided for @rpgTabSeasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get rpgTabSeasons;
+
+  /// No description provided for @rpgTabRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get rpgTabRecords;
+
+  /// No description provided for @rpgOpenFromHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get rpgOpenFromHabits;
+
+  /// No description provided for @rpgLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress could not be loaded'**
+  String get rpgLoadErrorTitle;
+
+  /// No description provided for @rpgLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was lost. Try again.'**
+  String get rpgLoadError;
+
+  /// No description provided for @rpgRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get rpgRetry;
+
+  /// No description provided for @rpgLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your progress'**
+  String get rpgLoading;
+
+  /// No description provided for @rpgLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String rpgLevel(int level);
+
+  /// No description provided for @rpgXpInLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {needed} XP to the next level'**
+  String rpgXpInLevel(int current, int needed);
+
+  /// No description provided for @rpgTotalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP in total'**
+  String rpgTotalXp(int xp);
+
+  /// No description provided for @rpgLevelBarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress through level {level}'**
+  String rpgLevelBarLabel(int level);
+
+  /// No description provided for @rpgBeginningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story starts here'**
+  String get rpgBeginningTitle;
+
+  /// No description provided for @rpgBeginningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are level 1 and have no XP yet. Finish a task, tick a habit or complete a focus session and it shows up here.'**
+  String get rpgBeginningBody;
+
+  /// No description provided for @rpgStatsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Attributes'**
+  String get rpgStatsHeading;
+
+  /// No description provided for @rpgStatStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get rpgStatStrength;
+
+  /// No description provided for @rpgStatIntelligence.
+  ///
+  /// In en, this message translates to:
+  /// **'Intelligence'**
+  String get rpgStatIntelligence;
+
+  /// No description provided for @rpgStatDiscipline.
+  ///
+  /// In en, this message translates to:
+  /// **'Discipline'**
+  String get rpgStatDiscipline;
+
+  /// No description provided for @rpgStatWisdom.
+  ///
+  /// In en, this message translates to:
+  /// **'Wisdom'**
+  String get rpgStatWisdom;
+
+  /// No description provided for @rpgStatFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get rpgStatFocus;
+
+  /// No description provided for @rpgStatBlurbStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Health, fitness and physical habits.'**
+  String get rpgStatBlurbStrength;
+
+  /// No description provided for @rpgStatBlurbIntelligence.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning, reading and growth.'**
+  String get rpgStatBlurbIntelligence;
+
+  /// No description provided for @rpgStatBlurbDiscipline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks finished, habits kept and work shipped.'**
+  String get rpgStatBlurbDiscipline;
+
+  /// No description provided for @rpgStatBlurbWisdom.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning, money and reflection.'**
+  String get rpgStatBlurbWisdom;
+
+  /// No description provided for @rpgStatBlurbFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep work and focus sessions.'**
+  String get rpgStatBlurbFocus;
+
+  /// No description provided for @rpgStatLevelXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} · {xp} XP'**
+  String rpgStatLevelXp(int level, int xp);
+
+  /// No description provided for @rpgStatToNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {needed} XP to the next level'**
+  String rpgStatToNext(int current, int needed);
+
+  /// No description provided for @rpgStatDetailHow.
+  ///
+  /// In en, this message translates to:
+  /// **'What earns it'**
+  String get rpgStatDetailHow;
+
+  /// No description provided for @rpgStatRulesFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Each finished focus session adds focus XP: one point for every five minutes, at least two.'**
+  String get rpgStatRulesFocus;
+
+  /// No description provided for @rpgStatRulesDiscipline.
+  ///
+  /// In en, this message translates to:
+  /// **'Each habit tick adds 3 and each 66-day check-in adds 5. A completed task adds 4 when its category is not one of the others.'**
+  String get rpgStatRulesDiscipline;
+
+  /// No description provided for @rpgStatRulesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'A completed task in the matching category adds 4 XP to this attribute.'**
+  String get rpgStatRulesOther;
+
+  /// No description provided for @rpgStatClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get rpgStatClose;
+
+  /// No description provided for @rpgHardHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard mode'**
+  String get rpgHardHeading;
+
+  /// No description provided for @rpgHardOffSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Turn it on to lose a life on every day without a completed task, habit or focus session.'**
+  String get rpgHardOffSummary;
+
+  /// No description provided for @rpgHardOnSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'On. A day with no completed task, habit or focus session costs a life.'**
+  String get rpgHardOnSummary;
+
+  /// No description provided for @rpgHardLives.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 life left} other{{count} lives left}}'**
+  String rpgHardLives(int count);
+
+  /// No description provided for @rpgHardStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 clean day in a row} other{{count} clean days in a row}}'**
+  String rpgHardStreak(int count);
+
+  /// No description provided for @rpgHardSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard mode'**
+  String get rpgHardSwitch;
+
+  /// No description provided for @rpgHardOnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on hard mode?'**
+  String get rpgHardOnTitle;
+
+  /// No description provided for @rpgHardOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From tomorrow, every day without a completed task, habit or focus session costs a life. When the last of your 3 lives is gone you lose {xp} XP and the lives reset to 3.'**
+  String rpgHardOnBody(int xp);
+
+  /// No description provided for @rpgHardOnConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get rpgHardOnConfirm;
+
+  /// No description provided for @rpgHardOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off hard mode?'**
+  String get rpgHardOffTitle;
+
+  /// No description provided for @rpgHardOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives and the clean-day streak stop counting. Days already judged stay judged.'**
+  String get rpgHardOffBody;
+
+  /// No description provided for @rpgHardOffConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get rpgHardOffConfirm;
+
+  /// No description provided for @rpgHardCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get rpgHardCancel;
+
+  /// No description provided for @rpgHardFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard mode could not be changed. Nothing was changed.'**
+  String get rpgHardFailed;
+
+  /// No description provided for @rpgRecentHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent XP'**
+  String get rpgRecentHeading;
+
+  /// No description provided for @rpgRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'XP you earn is listed here, newest first.'**
+  String get rpgRecentEmpty;
+
+  /// No description provided for @rpgHistoryOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'XP history'**
+  String get rpgHistoryOpen;
+
+  /// No description provided for @rpgHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No XP yet.'**
+  String get rpgHistoryEmpty;
+
+  /// No description provided for @rpgAwardRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}, {xp} XP, {date}'**
+  String rpgAwardRow(String what, int xp, String date);
+
+  /// No description provided for @rpgXpGain.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String rpgXpGain(int xp);
+
+  /// No description provided for @rpgXpLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'-{xp} XP'**
+  String rpgXpLoss(int xp);
+
+  /// No description provided for @rpgKindTaskComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed'**
+  String get rpgKindTaskComplete;
+
+  /// No description provided for @rpgKindHabitComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit ticked'**
+  String get rpgKindHabitComplete;
+
+  /// No description provided for @rpgKindRoutineStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine step'**
+  String get rpgKindRoutineStep;
+
+  /// No description provided for @rpgKindStreakDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak day'**
+  String get rpgKindStreakDay;
+
+  /// No description provided for @rpgKindStreak7.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day streak'**
+  String get rpgKindStreak7;
+
+  /// No description provided for @rpgKindStreak30.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day streak'**
+  String get rpgKindStreak30;
+
+  /// No description provided for @rpgKindStreak100.
+  ///
+  /// In en, this message translates to:
+  /// **'100-day streak'**
+  String get rpgKindStreak100;
+
+  /// No description provided for @rpgKindSprintComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint completed'**
+  String get rpgKindSprintComplete;
+
+  /// No description provided for @rpgKindGoalKrProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Key result progress'**
+  String get rpgKindGoalKrProgress;
+
+  /// No description provided for @rpgKindFocusSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get rpgKindFocusSession;
+
+  /// No description provided for @rpgKindFocus1h.
+  ///
+  /// In en, this message translates to:
+  /// **'An hour of focus'**
+  String get rpgKindFocus1h;
+
+  /// No description provided for @rpgKindDailyLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily login'**
+  String get rpgKindDailyLogin;
+
+  /// No description provided for @rpgKindWeeklyChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly challenge'**
+  String get rpgKindWeeklyChallenge;
+
+  /// No description provided for @rpgKindCombo5.
+  ///
+  /// In en, this message translates to:
+  /// **'Combo of 5'**
+  String get rpgKindCombo5;
+
+  /// No description provided for @rpgKindCombo10.
+  ///
+  /// In en, this message translates to:
+  /// **'Combo of 10'**
+  String get rpgKindCombo10;
+
+  /// No description provided for @rpgKindBadgeEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge earned'**
+  String get rpgKindBadgeEarned;
+
+  /// No description provided for @rpgKindCardEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Card earned'**
+  String get rpgKindCardEarned;
+
+  /// No description provided for @rpgKindProgramCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'66-Day Reset check-in'**
+  String get rpgKindProgramCheckIn;
+
+  /// No description provided for @rpgKindHardModePenalty.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard mode penalty'**
+  String get rpgKindHardModePenalty;
+
+  /// No description provided for @rpgKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Award'**
+  String get rpgKindOther;
+
+  /// No description provided for @rpgSummaryCards.
+  ///
+  /// In en, this message translates to:
+  /// **'{owned} of {total} cards'**
+  String rpgSummaryCards(int owned, int total);
+
+  /// No description provided for @rpgSummaryBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'{owned} of {total} badges'**
+  String rpgSummaryBadges(int owned, int total);
+
+  /// No description provided for @rpgSummaryShields.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 streak shield} other{{count} streak shields}}'**
+  String rpgSummaryShields(int count);
+
+  /// No description provided for @rpgSummaryCombo.
+  ///
+  /// In en, this message translates to:
+  /// **'Combo today: {count}'**
+  String rpgSummaryCombo(int count);
+
+  /// No description provided for @rpgSeasonHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Season {number}'**
+  String rpgSeasonHeading(int number);
+
+  /// No description provided for @rpgSeasonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP, {days, plural, one{1 day left} other{{days} days left}}'**
+  String rpgSeasonLine(int xp, int days);
+
+  /// No description provided for @rpgSeasonNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first season starts with your first XP.'**
+  String get rpgSeasonNone;
+
+  /// No description provided for @rpgSeeCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get rpgSeeCards;
+
+  /// No description provided for @rpgSeeBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get rpgSeeBadges;
+
+  /// No description provided for @rpgSeeProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'66-Day Reset'**
+  String get rpgSeeProgram;
+
+  /// No description provided for @rpgSeeSeasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get rpgSeeSeasons;
+
+  /// No description provided for @rpgCelebrationsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrations'**
+  String get rpgCelebrationsHeading;
+
+  /// No description provided for @rpgCelebrationsSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show celebrations'**
+  String get rpgCelebrationsSwitch;
+
+  /// No description provided for @rpgCelebrationsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A short message when you level up or earn a badge or card. This device only. XP is earned either way.'**
+  String get rpgCelebrationsHelp;
+
+  /// No description provided for @rpgCelebrationsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That setting could not be saved.'**
+  String get rpgCelebrationsFailed;
+
+  /// No description provided for @rcardHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get rcardHeading;
+
+  /// No description provided for @rcardProgressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{owned} of {total} cards'**
+  String rcardProgressLine(int owned, int total);
+
+  /// No description provided for @rcardRarityCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Common'**
+  String get rcardRarityCommon;
+
+  /// No description provided for @rcardRarityRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare'**
+  String get rcardRarityRare;
+
+  /// No description provided for @rcardRarityEpic.
+  ///
+  /// In en, this message translates to:
+  /// **'Epic'**
+  String get rcardRarityEpic;
+
+  /// No description provided for @rcardRarityLegendary.
+  ///
+  /// In en, this message translates to:
+  /// **'Legendary'**
+  String get rcardRarityLegendary;
+
+  /// No description provided for @rcardRarityProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{rarity}: {owned} of {total}'**
+  String rcardRarityProgress(String rarity, int owned, int total);
+
+  /// No description provided for @rcardFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get rcardFilterAll;
+
+  /// No description provided for @rcardStateOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get rcardStateOwned;
+
+  /// No description provided for @rcardStateLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get rcardStateLocked;
+
+  /// No description provided for @rcardEarnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned {date}'**
+  String rcardEarnedOn(String date);
+
+  /// No description provided for @rcardTileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {rarity}, {state}'**
+  String rcardTileLabel(String name, String rarity, String state);
+
+  /// No description provided for @rcardHintHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How to unlock'**
+  String get rcardHintHeading;
+
+  /// No description provided for @rcardNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards match'**
+  String get rcardNoMatchTitle;
+
+  /// No description provided for @rcardNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another rarity or show every card.'**
+  String get rcardNoMatchBody;
+
+  /// No description provided for @rcardClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all cards'**
+  String get rcardClearFilters;
+
+  /// No description provided for @rcardClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get rcardClose;
+
+  /// No description provided for @rprogEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a habit in 66 days'**
+  String get rprogEmptyTitle;
+
+  /// No description provided for @rprogEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one thing and check in every day for 66 days. A missed day does not end it: you decide when to start again.'**
+  String get rprogEmptyBody;
+
+  /// No description provided for @rprogStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start today'**
+  String get rprogStart;
+
+  /// No description provided for @rprogStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The program could not be started.'**
+  String get rprogStartFailed;
+
+  /// No description provided for @rprogDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of 66'**
+  String rprogDayOf(int day);
+
+  /// No description provided for @rprogStatChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day checked in} other{{count} days checked in}}'**
+  String rprogStatChecked(int count);
+
+  /// No description provided for @rprogStatMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day missed} other{{count} days missed}}'**
+  String rprogStatMissed(int count);
+
+  /// No description provided for @rprogStatStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day streak} other{{count} day streak}}'**
+  String rprogStatStreak(int count);
+
+  /// No description provided for @rprogCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in for today'**
+  String get rprogCheckIn;
+
+  /// No description provided for @rprogCheckedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in today'**
+  String get rprogCheckedToday;
+
+  /// No description provided for @rprogCheckInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in for day {day}'**
+  String rprogCheckInTitle(int day);
+
+  /// No description provided for @rprogNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get rprogNoteLabel;
+
+  /// No description provided for @rprogNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How did today go?'**
+  String get rprogNoteHint;
+
+  /// No description provided for @rprogCheckInSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get rprogCheckInSave;
+
+  /// No description provided for @rprogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get rprogCancel;
+
+  /// No description provided for @rprogCheckInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The check-in could not be saved.'**
+  String get rprogCheckInFailed;
+
+  /// No description provided for @rprogEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The 66 days are over: {count} of 66 were checked in. Start a new program whenever you like.'**
+  String rprogEnded(int count);
+
+  /// No description provided for @rprogCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'All 66 days are checked in. Well done.'**
+  String get rprogCompleted;
+
+  /// No description provided for @rprogGridLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'The 66 days'**
+  String get rprogGridLabel;
+
+  /// No description provided for @rprogCellChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}, checked in'**
+  String rprogCellChecked(int day);
+
+  /// No description provided for @rprogCellMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}, missed'**
+  String rprogCellMissed(int day);
+
+  /// No description provided for @rprogCellToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}, today, not checked in yet'**
+  String rprogCellToday(int day);
+
+  /// No description provided for @rprogCellFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}, not yet'**
+  String rprogCellFuture(int day);
+
+  /// No description provided for @rprogNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} note'**
+  String rprogNoteTitle(int day);
+
+  /// No description provided for @rprogNoteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No note for this day.'**
+  String get rprogNoteEmpty;
+
+  /// No description provided for @rprogNoteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get rprogNoteSave;
+
+  /// No description provided for @rprogNoteSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The note could not be saved.'**
+  String get rprogNoteSaveFailed;
+
+  /// No description provided for @rprogResetNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day missed in a row.} other{{count} days missed in a row.}} Missing days does not end the program. If you want a clean run you can start again. Nothing resets by itself.'**
+  String rprogResetNudge(int count);
+
+  /// No description provided for @rprogReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset program'**
+  String get rprogReset;
+
+  /// No description provided for @rprogResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the 66-day program?'**
+  String get rprogResetTitle;
+
+  /// No description provided for @rprogResetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This archives the program and its {count, plural, one{1 checked-in day} other{{count} checked-in days}}. It cannot be undone. The XP you earned stays.'**
+  String rprogResetMessage(int count);
+
+  /// No description provided for @rprogResetPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'reset'**
+  String get rprogResetPhrase;
+
+  /// No description provided for @rprogResetField.
+  ///
+  /// In en, this message translates to:
+  /// **'Type \"reset\" to confirm'**
+  String get rprogResetField;
+
+  /// No description provided for @rprogResetDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the word to continue'**
+  String get rprogResetDisabled;
+
+  /// No description provided for @rprogResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get rprogResetConfirm;
+
+  /// No description provided for @rprogResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The program could not be reset.'**
+  String get rprogResetFailed;
+
+  /// No description provided for @rprogHistoryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier programs'**
+  String get rprogHistoryHeading;
+
+  /// No description provided for @rprogHistoryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, started {date}: {checked} of 66 days'**
+  String rprogHistoryLine(String title, String date, int checked);
+
+  /// No description provided for @rprogHistoryReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get rprogHistoryReset;
+
+  /// No description provided for @rprogHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get rprogHistoryDone;
+
+  /// No description provided for @rprogHistoryEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get rprogHistoryEnded;
 }
 
 class _AppLocalizationsDelegate

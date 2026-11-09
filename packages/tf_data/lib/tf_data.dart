@@ -42,6 +42,7 @@ export 'src/repository/dashboard_widget_repository.dart';
 export 'src/repository/p7_ids.dart';
 export 'src/repository/relation_repository.dart';
 export 'src/repository/listener_guard.dart';
+export 'src/repository/progress_history_reader.dart';
 export 'src/repository/rpg_award_repository.dart';
 export 'src/repository/rpg_awarder.dart';
 export 'src/repository/rpg_program_repository.dart';

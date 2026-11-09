@@ -114,6 +114,9 @@ const _prefixes = <String>{
   'export', // Export your data S-90 (P7-T38)
   'onboard', // First-run setup S-92 (P7-T41)
   'modules', // Settings > Modules and setup, module enablement (P7-T41)
+  'rpg', // Progression shell and character S-70 (P7-T19)
+  'rcard', // Card collection S-71 (P7-T20)
+  'rprog', // 66-Day Reset S-72 (P7-T20)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
