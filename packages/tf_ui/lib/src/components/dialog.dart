@@ -150,9 +150,9 @@ final class TfDialog extends StatelessWidget {
     final media = MediaQuery.of(context);
     return Center(
       child: Padding(
-        padding: EdgeInsets.only(
-          left: TfSpacing.s5,
-          right: TfSpacing.s5,
+        padding: EdgeInsetsDirectional.only(
+          start: TfSpacing.s5,
+          end: TfSpacing.s5,
           top: TfSpacing.s5,
           bottom: TfSpacing.s5 + media.viewInsets.bottom,
         ),

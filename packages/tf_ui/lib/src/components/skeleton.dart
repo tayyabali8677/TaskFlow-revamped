@@ -327,7 +327,7 @@ final class _TfProgressBarState extends State<TfProgressBar>
                   final w = constraints.maxWidth;
                   if (value != null) {
                     return Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: AnimatedContainer(
                         duration: TfMotion.of(context).base,
                         curve: TfMotion.of(context).standard,
@@ -341,7 +341,7 @@ final class _TfProgressBarState extends State<TfProgressBar>
                     // Reduced motion: a static segment says "working" without
                     // moving.
                     return Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Container(width: segment, color: c.copperFill),
                     );
                   }
@@ -349,8 +349,8 @@ final class _TfProgressBarState extends State<TfProgressBar>
                     animation: _controller,
                     builder: (context, _) => Stack(
                       children: [
-                        Positioned(
-                          left: (w + segment) * _controller.value - segment,
+                        PositionedDirectional(
+                          start: (w + segment) * _controller.value - segment,
                           width: segment,
                           top: 0,
                           bottom: 0,

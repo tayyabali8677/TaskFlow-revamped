@@ -452,7 +452,7 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
           children: [
             for (final kind in _c.filters)
               Padding(
-                padding: const EdgeInsets.only(right: TfSpacing.s3),
+                padding: const EdgeInsetsDirectional.only(end: TfSpacing.s3),
                 child: TfChip.selectable(
                   key: ValueKey('palette-filter-${kind?.name ?? 'all'}'),
                   label: kind == null
@@ -704,8 +704,8 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
                     head,
                     const SizedBox(height: TfSpacing.s3),
                     Padding(
-                      padding: const EdgeInsets.only(
-                          left: TfIcons.dense + TfSpacing.s4),
+                      padding: const EdgeInsetsDirectional.only(
+                          start: TfIcons.dense + TfSpacing.s4),
                       child: Wrap(
                         spacing: TfSpacing.s3,
                         runSpacing: TfSpacing.s3,

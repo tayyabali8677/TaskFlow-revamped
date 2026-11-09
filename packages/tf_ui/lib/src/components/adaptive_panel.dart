@@ -208,7 +208,7 @@ final class _PanelPageState extends State<_PanelPage> {
     if (wide) {
       final width = _clamp(_width, size.width);
       panel = Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: SizedBox(
           width: width,
           height: double.infinity,
@@ -223,7 +223,8 @@ final class _PanelPageState extends State<_PanelPage> {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: c.surface,
-                      border: Border(left: BorderSide(color: c.borderDivider)),
+                      border: BorderDirectional(
+                          start: BorderSide(color: c.borderDivider)),
                       boxShadow: TfElevation.medium,
                     ),
                     child: Material(
@@ -239,8 +240,8 @@ final class _PanelPageState extends State<_PanelPage> {
                   ),
                 ),
               ),
-              Positioned(
-                left: 0,
+              PositionedDirectional(
+                start: 0,
                 top: 0,
                 bottom: 0,
                 child: _ResizeHandle(
@@ -347,10 +348,16 @@ final class _ResizeHandleState extends State<_ResizeHandle> {
     final key = event.logicalKey;
     final step = HardwareKeyboard.instance.isShiftPressed ? 48.0 : 16.0;
     double? next;
-    // The handle is on the drawer's left edge, so widening is leftwards.
-    if (key == LogicalKeyboardKey.arrowLeft) {
+    // The handle is on the drawer's leading edge, so widening is away from it:
+    // leftwards in a left-to-right layout, rightwards in a right-to-left one.
+    final rtl = Directionality.of(node.context!) == TextDirection.rtl;
+    final widen =
+        rtl ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowLeft;
+    final narrow =
+        rtl ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight;
+    if (key == widen) {
       next = widget.width + step;
-    } else if (key == LogicalKeyboardKey.arrowRight) {
+    } else if (key == narrow) {
       next = widget.width - step;
     } else if (key == LogicalKeyboardKey.home) {
       next = widget.min;
@@ -389,13 +396,16 @@ final class _ResizeHandleState extends State<_ResizeHandle> {
           onExit: (_) => setState(() => _hovered = false),
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
-            onHorizontalDragUpdate: (d) =>
-                widget.onChanged(widget.width - d.delta.dx),
+            onHorizontalDragUpdate: (d) => widget.onChanged(
+              Directionality.of(context) == TextDirection.rtl
+                  ? widget.width + d.delta.dx
+                  : widget.width - d.delta.dx,
+            ),
             onHorizontalDragEnd: (_) => widget.onCommitted(),
             child: SizedBox(
               width: 12,
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: AnimatedContainer(
                   duration: TfMotion.of(context).fast,
                   width: _focus.hasFocus ? TfFocusRing.width : 2,

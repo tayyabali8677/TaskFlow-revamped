@@ -411,8 +411,8 @@ class _Timeline extends StatelessWidget {
                     child: Stack(
                       children: [
                         for (final z in zones)
-                          Positioned(
-                            left: x(z.startMinute),
+                          PositionedDirectional(
+                            start: x(z.startMinute),
                             width: x(z.endMinute) - x(z.startMinute),
                             top: 0,
                             bottom: 0,
@@ -437,8 +437,8 @@ class _Timeline extends StatelessWidget {
                     clipBehavior: Clip.none,
                     children: [
                       for (final h in const [0, 6, 12, 18, 24])
-                        Positioned(
-                          left: (x(h * 60) - (h == 24 ? 40 : 0))
+                        PositionedDirectional(
+                          start: (x(h * 60) - (h == 24 ? 40 : 0))
                               .clamp(0.0, w - 40)
                               .toDouble(),
                           width: 40,

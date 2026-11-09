@@ -529,7 +529,8 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
         );
       }
       return Padding(
-        padding: EdgeInsets.only(right: children.isEmpty ? 0 : TfSpacing.s3),
+        padding: EdgeInsetsDirectional.only(
+            end: children.isEmpty ? 0 : TfSpacing.s3),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -596,7 +597,7 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
         return row(
           i: k,
           leading: Padding(
-            padding: const EdgeInsets.only(right: TfSpacing.s3),
+            padding: const EdgeInsetsDirectional.only(end: TfSpacing.s3),
             child: Icon(Symbols.add, size: TfIcons.dense, color: c.copperText),
           ),
           label: labels.createLabel!(_q),
@@ -689,7 +690,7 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
           Padding(
             padding: const EdgeInsets.all(TfSpacing.s3),
             child: Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: IntrinsicWidth(
                 child: TfButton.primary(
                   label: labels.doneLabel,

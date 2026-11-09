@@ -106,7 +106,9 @@ final class TfToggleState extends State<TfToggle> {
                   width: trackWidth,
                   height: trackHeight,
                   padding: const EdgeInsets.all((trackHeight - thumb) / 2),
-                  alignment: on ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment: on
+                      ? AlignmentDirectional.centerEnd
+                      : AlignmentDirectional.centerStart,
                   decoration: BoxDecoration(
                     color: trackColor,
                     borderRadius: BorderRadius.circular(trackHeight / 2),

@@ -147,7 +147,7 @@ final class TfKanbanBoard extends StatelessWidget {
                 controller: PageController(viewportFraction: 0.88),
                 itemCount: columns.length,
                 itemBuilder: (context, i) => Padding(
-                  padding: const EdgeInsets.only(right: TfSpacing.s3),
+                  padding: const EdgeInsetsDirectional.only(end: TfSpacing.s3),
                   child: col(i),
                 ),
               );

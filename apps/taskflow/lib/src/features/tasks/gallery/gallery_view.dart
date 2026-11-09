@@ -101,7 +101,7 @@ class _TaskGalleryViewState extends ConsumerState<TaskGalleryView> {
           key: const ValueKey('task-gallery-page'),
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(
+              padding: EdgeInsetsDirectional.fromSTEB(
                 widget.padding.left,
                 widget.padding.top,
                 widget.padding.right,
@@ -111,7 +111,7 @@ class _TaskGalleryViewState extends ConsumerState<TaskGalleryView> {
             ),
             if (rows.isEmpty)
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(
+                padding: EdgeInsetsDirectional.fromSTEB(
                   widget.padding.left,
                   0,
                   widget.padding.right,
@@ -121,7 +121,7 @@ class _TaskGalleryViewState extends ConsumerState<TaskGalleryView> {
               )
             else
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(
+                padding: EdgeInsetsDirectional.fromSTEB(
                   widget.padding.left,
                   0,
                   widget.padding.right,

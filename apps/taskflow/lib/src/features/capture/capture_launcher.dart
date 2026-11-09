@@ -80,7 +80,7 @@ final class PlaceholderCaptureLauncher implements CaptureLauncher {
                   style: DefaultTextStyle.of(context).style),
               const SizedBox(height: TfSpacing.s5),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: TfButton.secondary(
                   label: l10n.shellCaptureClose,
                   onPressed: () => Navigator.of(context).pop(),

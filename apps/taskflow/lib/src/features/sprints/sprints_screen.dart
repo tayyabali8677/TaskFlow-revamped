@@ -155,7 +155,7 @@ class _SprintsScreenState extends ConsumerState<SprintsScreen> {
                       Expanded(
                         child: selected == null
                             ? Align(
-                                alignment: Alignment.topLeft,
+                                alignment: AlignmentDirectional.topStart,
                                 child: Text(
                                   l10n.sprintPickOne,
                                   style: Theme.of(context).textTheme.bodyMedium,

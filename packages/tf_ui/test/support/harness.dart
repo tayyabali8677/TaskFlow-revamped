@@ -13,6 +13,9 @@ Widget tfHarness(
   bool disableAnimations = false,
   bool center = true,
   bool overlayScope = false,
+
+  /// Reading direction above the navigator, so routes and overlays inherit it.
+  TextDirection? direction,
 }) {
   final base = brightness == Brightness.dark ? TfTheme.dark() : TfTheme.light();
   return MaterialApp(
@@ -25,12 +28,19 @@ Widget tfHarness(
       ),
       child: TfDensityScope(
         density: density,
-        child: overlayScope ? TfOverlayScope(child: app!) : app!,
+        child: _directed(
+          direction,
+          overlayScope ? TfOverlayScope(child: app!) : app!,
+        ),
       ),
     ),
     home: Scaffold(body: center ? Center(child: child) : child),
   );
 }
+
+Widget _directed(TextDirection? direction, Widget child) => direction == null
+    ? child
+    : Directionality(textDirection: direction, child: child);
 
 /// The light and dark colour sets, for tests that run in both.
 const Map<String, Brightness> tfBrightnesses = {

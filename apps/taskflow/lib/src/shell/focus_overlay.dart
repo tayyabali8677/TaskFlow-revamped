@@ -219,7 +219,8 @@ class _Bar extends ConsumerWidget {
                       children: [
                         if (digits != null)
                           Padding(
-                            padding: const EdgeInsets.only(left: TfSpacing.s2),
+                            padding: const EdgeInsetsDirectional.only(
+                                start: TfSpacing.s2),
                             child: digits,
                           ),
                         const Spacer(),

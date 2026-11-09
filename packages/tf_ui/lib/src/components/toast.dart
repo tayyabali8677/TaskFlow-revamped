@@ -530,7 +530,7 @@ final class _ToastTileState extends State<_ToastTile>
         boxShadow: TfElevation.medium,
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
+        padding: const EdgeInsetsDirectional.fromSTEB(
           TfSpacing.s4,
           TfSpacing.s2,
           TfSpacing.s2,
@@ -580,12 +580,13 @@ final class _ToastTileState extends State<_ToastTile>
                   ),
                 ),
                 if (!inline && action != null)
-                  Align(alignment: Alignment.centerRight, child: action),
+                  Align(
+                      alignment: AlignmentDirectional.centerEnd, child: action),
                 if (_data.progress != null)
                   Padding(
-                    padding: const EdgeInsets.only(
+                    padding: const EdgeInsetsDirectional.only(
                       top: TfSpacing.s2,
-                      right: TfSpacing.s3,
+                      end: TfSpacing.s3,
                       bottom: TfSpacing.s3,
                     ),
                     child: ValueListenableBuilder<double?>(

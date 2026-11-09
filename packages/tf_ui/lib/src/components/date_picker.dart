@@ -659,7 +659,7 @@ final class TfDatePickerPanel extends StatelessWidget {
               TfSpacing.s3,
             ),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: IntrinsicWidth(
                 child: TfButton.tertiary(
                   label: labels.clearLabel,

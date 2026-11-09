@@ -117,7 +117,7 @@ final class TfBanner extends StatelessWidget {
                     ),
                   );
             return Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: const EdgeInsetsDirectional.fromSTEB(
                 TfSpacing.s4,
                 TfSpacing.s2,
                 TfSpacing.s2,
@@ -150,7 +150,7 @@ final class TfBanner extends StatelessWidget {
                                 text,
                                 const SizedBox(height: TfSpacing.s2),
                                 Align(
-                                  alignment: Alignment.centerLeft,
+                                  alignment: AlignmentDirectional.centerStart,
                                   child: action,
                                 ),
                               ],

@@ -312,7 +312,7 @@ Future<void> showStatDetail(
             Text(statRules(l10n, stat)),
             const SizedBox(height: TfSpacing.s5),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TfButton.secondary(
                 label: l10n.rpgStatClose,
                 onPressed: () => Navigator.of(ctx).pop(),
@@ -602,7 +602,7 @@ class RecentSection extends ConsumerWidget {
                 for (final r in records.take(_shown)) _AwardLine(record: r),
                 if (records.length > _shown)
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TfButton.tertiary(
                       key: const ValueKey('rpg-history'),
                       label: l10n.rpgHistoryOpen,

@@ -107,7 +107,7 @@ class _DetailState extends ConsumerState<_Detail> {
         padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, bottom),
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: IntrinsicWidth(
                 child: TfButton.tertiary(
               label: l10n.projectsDetailBack,
@@ -248,7 +248,7 @@ class _Header extends ConsumerWidget {
         ],
         const SizedBox(height: TfSpacing.s4),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: IntrinsicWidth(
               child: TfButton.secondary(
             label: l10n.projectsDetailEdit,

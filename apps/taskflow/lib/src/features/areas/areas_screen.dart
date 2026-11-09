@@ -100,7 +100,7 @@ class _AreaListState extends ConsumerState<_AreaList> {
         padding: EdgeInsets.fromLTRB(g, g, g, _bottom(context)),
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: IntrinsicWidth(
                 child: TfButton.tertiary(
               label: l10n.areasBack,
@@ -431,7 +431,7 @@ class _AreaDetail extends ConsumerWidget {
         padding: EdgeInsets.fromLTRB(g, g, g, _bottom(context)),
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: IntrinsicWidth(
                 child: TfButton.tertiary(
               label: l10n.areasBack,

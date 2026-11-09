@@ -651,7 +651,7 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
       if (_hasRule) ...[
         const SizedBox(height: TfSpacing.s5),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: IntrinsicWidth(
             child: TfToggle(
               key: const ValueKey('rule-active'),
@@ -670,7 +670,7 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
         ),
         const SizedBox(height: TfSpacing.s6),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: IntrinsicWidth(
             child: TfButton.secondary(
               key: const ValueKey('rule-stop'),
@@ -688,7 +688,7 @@ class _RecurrenceFormState extends ConsumerState<RecurrenceForm> {
         ),
         const SizedBox(height: TfSpacing.s5),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: IntrinsicWidth(
             child: TfButton.tertiary(
               key: const ValueKey('rule-delete'),

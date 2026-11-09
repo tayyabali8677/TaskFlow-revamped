@@ -28,7 +28,25 @@ enum TfDestination {
   settings,
 }
 
+/// Material Symbols' `skip_next` with `matchTextDirection` on, so `Icon` flips
+/// it in a right-to-left layout. The font marks arrows and chevrons itself but
+/// not this one, and "skip" points along the reading direction like they do.
+const IconData _skipNext = IconData(
+  0xe044,
+  fontFamily: 'MaterialSymbolsOutlined',
+  fontPackage: 'material_symbols_icons',
+  matchTextDirection: true,
+);
+
 /// §18.2: the variable-font axes for default (outline) and active (filled).
+///
+/// **Mirroring in right-to-left (P9-T04).** An icon that points along the
+/// reading direction flips in Urdu and Arabic: `back`, `previous`, `next`,
+/// `chevronRight` (disclosure and submenu), `skip` and the two sidebar icons.
+/// An icon that is a symbol, an object or a vertical direction does not: check,
+/// close, add, play, pause, up and down arrows, the calendar, the clock.
+/// `Icon` does the flip when the `IconData` has `matchTextDirection` set, which
+/// `test/foundation/rtl_test.dart` pins for every icon named here.
 abstract final class TfIcons {
   static const double defaultWeight = 400;
   static const double activeWeight = 500;
@@ -106,7 +124,7 @@ abstract final class TfIcons {
 
   /// §18.5, repeating tasks (P1-T18, T19): skip one occurrence, resume a
   /// paused rule.
-  static const IconData skip = Symbols.skip_next;
+  static const IconData skip = _skipNext;
   static const IconData resume = Symbols.play_circle;
 
   /// §18.5, time components (P3-T04): timer controls, the energy zone and a

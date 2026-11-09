@@ -231,7 +231,7 @@ class _Tile extends StatelessWidget {
         children: [
           if (selecting)
             Padding(
-              padding: const EdgeInsets.only(right: TfSpacing.s3),
+              padding: const EdgeInsetsDirectional.only(end: TfSpacing.s3),
               child: Semantics(
                 label: l10n.ftxSelectRow(title),
                 checked: selected,
@@ -245,7 +245,8 @@ class _Tile extends StatelessWidget {
             )
           else
             Padding(
-              padding: const EdgeInsets.only(right: TfSpacing.s4, top: 2),
+              padding:
+                  const EdgeInsetsDirectional.only(end: TfSpacing.s4, top: 2),
               child: ExcludeSemantics(
                 child: Icon(
                   financeCategoryIcon(item.categoryIcon),
@@ -259,7 +260,7 @@ class _Tile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (narrow) ...[
-                  Text(
+                  TfBidiText(
                     title,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
@@ -270,7 +271,7 @@ class _Tile extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
+                        child: TfBidiText(
                           title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,

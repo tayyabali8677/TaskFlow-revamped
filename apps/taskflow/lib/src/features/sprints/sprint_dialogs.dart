@@ -291,7 +291,8 @@ class _CompleteDialogState extends State<_CompleteDialog> {
                 ),
                 if (_choice == Carryover.nextSprint && canNext)
                   Padding(
-                    padding: const EdgeInsets.only(left: TfSpacing.s6),
+                    padding:
+                        const EdgeInsetsDirectional.only(start: TfSpacing.s6),
                     child: SizedBox(
                       width: 260,
                       child: TfSelect<String>(

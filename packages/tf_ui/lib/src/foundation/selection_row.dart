@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
 import 'density_scope.dart';
+import 'text_direction.dart';
 
 final class TfSelectionRow extends StatelessWidget {
   const TfSelectionRow({
@@ -35,7 +36,7 @@ final class TfSelectionRow extends StatelessWidget {
           control,
           const SizedBox(width: TfSpacing.s3),
           Flexible(
-            child: Text(
+            child: TfBidiText(
               label,
               style: Theme.of(context)
                   .textTheme

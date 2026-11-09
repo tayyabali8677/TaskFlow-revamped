@@ -403,7 +403,7 @@ class _ArchivedRow extends StatelessWidget {
         runSpacing: TfSpacing.s2,
         children: [
           Icon(habitIcon(habit.icon), size: TfIcons.dense),
-          Text(habit.name, style: Theme.of(context).textTheme.titleSmall),
+          TfBidiText(habit.name, style: Theme.of(context).textTheme.titleSmall),
           TfButton.secondary(
             label: l10n.habitsUnarchive,
             onPressed: onUnarchive,

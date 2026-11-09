@@ -142,7 +142,7 @@ class _Current extends ConsumerWidget {
         const SizedBox(height: TfSpacing.s4),
         if (progress.status == ProgramStatus.active)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TfButton.primary(
               key: const ValueKey('rprog-checkin'),
               label: progress.checkedInToday
@@ -192,7 +192,7 @@ class _Current extends ConsumerWidget {
         ),
         const SizedBox(height: TfSpacing.s5),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: nudge
               ? TfButton.secondary(
                   key: const ValueKey('rprog-reset'),

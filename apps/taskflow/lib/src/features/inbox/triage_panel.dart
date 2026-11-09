@@ -88,7 +88,7 @@ class TriagePanel extends ConsumerWidget {
         field(
           l10n.inboxFieldProject,
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Builder(
               builder: (ctx) => IntrinsicWidth(
                   child: TfButton.secondary(
@@ -143,7 +143,7 @@ class TriagePanel extends ConsumerWidget {
         field(
           l10n.inboxFieldPriority,
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Builder(
               builder: (ctx) => IntrinsicWidth(
                   child: TfButton.secondary(

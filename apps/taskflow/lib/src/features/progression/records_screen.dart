@@ -354,7 +354,7 @@ class _WrappedState extends ConsumerState<_Wrapped> {
                   ),
                 ),
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: TfButton.secondary(
                     key: const ValueKey('rrec-save'),
                     label: l10n.rrecShare,

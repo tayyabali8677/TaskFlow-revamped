@@ -118,7 +118,8 @@ final class _TfInputShellState extends State<TfInputShell> {
           constraints: widget.minHeight == null
               ? null
               : BoxConstraints(minHeight: widget.minHeight!),
-          alignment: widget.height == null ? null : Alignment.centerLeft,
+          alignment:
+              widget.height == null ? null : AlignmentDirectional.centerStart,
           decoration: BoxDecoration(color: fill, borderRadius: radius),
           foregroundDecoration: BoxDecoration(
             borderRadius: radius,

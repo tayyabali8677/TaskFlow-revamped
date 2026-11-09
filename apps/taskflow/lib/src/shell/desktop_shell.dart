@@ -190,7 +190,7 @@ class _Sidebar extends ConsumerWidget {
                           horizontal: TfSpacing.s6,
                         ),
                         child: Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: Text(
                             l10n.appName,
                             maxLines: 1,
@@ -227,7 +227,7 @@ class _Sidebar extends ConsumerWidget {
                         ].indexed) ...[
                           if (n > 0) const SizedBox(height: TfSpacing.s1),
                           Align(
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             child: _item(
                               context,
                               i,
@@ -254,7 +254,7 @@ class _Sidebar extends ConsumerWidget {
                     vertical: TfSpacing.s3,
                   ),
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TfNavItem.sidebar(
                       key: const ValueKey('sidebar-toggle'),
                       tone: TfNavTone.onNavy,
@@ -327,7 +327,7 @@ class _TopBar extends StatelessWidget {
         children: [
           Expanded(
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
                 // The field is a launcher: typing happens in the command

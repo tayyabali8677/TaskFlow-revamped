@@ -343,7 +343,7 @@ Future<void> showBadgeDetail(
               ),
             const SizedBox(height: TfSpacing.s5),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TfButton.secondary(
                 label: l10n.rbadgeClose,
                 onPressed: () => Navigator.of(ctx).pop(),

@@ -72,9 +72,9 @@ final class TfEnergyBand extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: fillFor(c, level),
-              border: Border(
+              border: BorderDirectional(
                 top: BorderSide(color: edge, width: heavy ? 2 : 1),
-                left:
+                start:
                     heavy ? BorderSide(color: edge, width: 2) : BorderSide.none,
               ),
             ),
