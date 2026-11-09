@@ -279,6 +279,26 @@ void main() {
       expect((await app.write(() => r.sprintOfTask(open.id)))!.id, a.id);
     });
 
+    tw('undoing a completion after another sprint started is refused (P7-U8)',
+        (t) async {
+      final (app, a, b, _, open) = await world(t);
+      await t.tap(find.byKey(const ValueKey('sprint-complete')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('sprint-complete-confirm')));
+      await t.pumpAndSettle();
+      await app.settle();
+      final r = repoOf(app);
+      await app.write(() => r.start(b.id));
+      await t.pumpAndSettle();
+      await tapToastAction(t, 'Undo');
+      await app.settle();
+      expect((await app.write(() => r.find(a.id)))!.status, 'completed');
+      expect((await app.write(() => r.find(b.id)))!.status, 'active');
+      expect((await app.write(() => r.list(status: 'active'))), hasLength(1));
+      expect((await app.write(() => r.sprintOfTask(open.id)))!.id, b.id,
+          reason: 'the moved task stays where the completion put it');
+    });
+
     tw('backlog takes them out; leave keeps them', (t) async {
       final (app, a, _, _, open) = await world(t);
       await t.tap(find.byKey(const ValueKey('sprint-complete')));

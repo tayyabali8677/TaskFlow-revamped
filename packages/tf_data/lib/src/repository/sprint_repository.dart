@@ -24,6 +24,15 @@ import 'tombstones.dart';
 /// Called inside the transaction that completes a sprint (the award pipeline).
 typedef SprintCompletedHook = Future<void> Function(SprintRow sprint);
 
+/// Thrown by [SprintRepository.reopen] when another sprint is active: a
+/// second active sprint is never created by a reopen (P7-U8).
+final class SprintAlreadyActive extends StateError {
+  SprintAlreadyActive(this.activeSprintId)
+      : super('Sprint $activeSprintId is active; finish it first.');
+
+  final String activeSprintId;
+}
+
 /// What a sprint's tasks add up to.
 final class SprintStats {
   const SprintStats({
@@ -196,12 +205,14 @@ final class SprintRepository {
         completedAt: true,
       );
 
-  /// completed -> active (undoing a completion).
+  /// completed -> active (undoing a completion). Refused with
+  /// [SprintAlreadyActive] while another sprint is active.
   Future<SprintRow> reopen(String id) => _transition(
         id,
         from: 'completed',
         to: 'active',
         clearCompleted: true,
+        exclusive: true,
       );
 
   Future<SprintRow> _transition(
@@ -210,6 +221,7 @@ final class SprintRepository {
     required String to,
     bool completedAt = false,
     bool clearCompleted = false,
+    bool exclusive = false,
   }) {
     return _db.transaction(() async {
       final existing = await find(id);
@@ -219,6 +231,12 @@ final class SprintRepository {
       if (existing.status != from) {
         throw StateError(
             'Sprint $id is ${existing.status}, not $from; cannot make it $to.');
+      }
+      if (exclusive) {
+        final other = (await list(status: 'active'))
+            .where((s) => s.id != id)
+            .firstOrNull;
+        if (other != null) throw SprintAlreadyActive(other.id);
       }
       await _write(
         id,

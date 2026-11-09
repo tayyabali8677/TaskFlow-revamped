@@ -465,6 +465,22 @@ void main() {
       await expectLater(() => sprints.start(s.id), throwsStateError);
     });
 
+    test('reopen is refused while another sprint is active (P7-U8)', () async {
+      final a = await sprint('A', 'active');
+      await sprints.complete(a.id);
+      final b = await sprint('B', 'active'); // started after A was completed
+      await expectLater(
+          () => sprints.reopen(a.id), throwsA(isA<SprintAlreadyActive>()));
+      expect((await sprints.find(a.id))!.status, 'completed');
+      expect((await sprints.find(a.id))!.completedAt, isNotNull);
+      // Once B is done, A can come back.
+      await sprints.complete(b.id);
+      expect((await sprints.reopen(a.id)).status, 'active');
+      // A is active again, so B cannot be reopened.
+      await expectLater(
+          () => sprints.reopen(b.id), throwsA(isA<SprintAlreadyActive>()));
+    });
+
     test('completing runs the award hook in the same transaction', () async {
       final seen = <String>[];
       final withHook = SprintRepository(db, fixture.sync, tombstones,

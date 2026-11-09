@@ -481,7 +481,12 @@ class _SprintDetailState extends ConsumerState<SprintDetail> {
         if (now == null || now.hlc != completed.hlc) {
           throw const UndoRefused();
         }
-        await repo.reopen(sprint.id);
+        try {
+          await repo.reopen(sprint.id);
+        } on SprintAlreadyActive {
+          // Another sprint was started since: nothing was changed.
+          throw const UndoRefused();
+        }
         for (final m in moves.reversed) {
           await repo.undoAddTask(m);
         }
