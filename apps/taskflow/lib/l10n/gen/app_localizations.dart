@@ -29376,6 +29376,312 @@ abstract class AppLocalizations {
   /// **'{title}: {score}. {parts}. {compare}'**
   String anlSpokenScore(
       String title, String score, String parts, String compare);
+
+  /// No description provided for @anlActivityLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get anlActivityLink;
+
+  /// No description provided for @anlPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get anlPaletteCommand;
+
+  /// No description provided for @actlogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get actlogTitle;
+
+  /// No description provided for @actlogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you created, completed, changed, deleted and restored on this device.'**
+  String get actlogSubtitle;
+
+  /// No description provided for @actlogCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get actlogCreated;
+
+  /// No description provided for @actlogCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get actlogCompleted;
+
+  /// No description provided for @actlogUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get actlogUpdated;
+
+  /// No description provided for @actlogDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get actlogDeleted;
+
+  /// No description provided for @actlogRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get actlogRestored;
+
+  /// No description provided for @actlogTypeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get actlogTypeTask;
+
+  /// No description provided for @actlogTypeHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit'**
+  String get actlogTypeHabit;
+
+  /// No description provided for @actlogTypeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get actlogTypeProject;
+
+  /// No description provided for @actlogTypeSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint'**
+  String get actlogTypeSprint;
+
+  /// No description provided for @actlogTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get actlogTypeOther;
+
+  /// No description provided for @actlogRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How far back'**
+  String get actlogRangeLabel;
+
+  /// No description provided for @actlogRange7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get actlogRange7;
+
+  /// No description provided for @actlogRange30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get actlogRange30;
+
+  /// No description provided for @actlogRange90.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get actlogRange90;
+
+  /// No description provided for @actlogRangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get actlogRangeAll;
+
+  /// No description provided for @actlogSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get actlogSearchHint;
+
+  /// No description provided for @actlogSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get actlogSearchClear;
+
+  /// No description provided for @actlogChipCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String actlogChipCount(String label, int count);
+
+  /// No description provided for @actlogTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =0{No entries} =1{1 entry} other{{total} entries}}'**
+  String actlogTotal(int total);
+
+  /// No description provided for @actlogEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity recorded'**
+  String get actlogEmptyTitle;
+
+  /// No description provided for @actlogEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create, complete, change or delete a task, a line appears here.'**
+  String get actlogEmptyBody;
+
+  /// No description provided for @actlogEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get actlogEmptyAction;
+
+  /// No description provided for @actlogNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries match'**
+  String get actlogNoMatchTitle;
+
+  /// No description provided for @actlogNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the filters or the search to see more.'**
+  String get actlogNoMatchBody;
+
+  /// No description provided for @actlogClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get actlogClearFilters;
+
+  /// No description provided for @actlogTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {limit} entries. Choose a shorter range to see the rest.'**
+  String actlogTruncated(int limit);
+
+  /// No description provided for @actlogToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get actlogToday;
+
+  /// No description provided for @actlogYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get actlogYesterday;
+
+  /// A day heading with the weekday, for example Mon, Nov 2, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String actlogDay(DateTime date);
+
+  /// No description provided for @actlogDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String actlogDayCount(int count);
+
+  /// No description provided for @actlogRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} · {type}'**
+  String actlogRow(String action, String type);
+
+  /// A time of day, for example 9:41 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String actlogTime(DateTime time);
+
+  /// No description provided for @actlogUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled'**
+  String get actlogUntitled;
+
+  /// No description provided for @actlogGone.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer exists'**
+  String get actlogGone;
+
+  /// No description provided for @actlogSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} {type} {name}, {time}'**
+  String actlogSpoken(String action, String type, String name, String time);
+
+  /// No description provided for @actlogSpokenGone.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} {type} {name}, {time}. No longer exists.'**
+  String actlogSpokenGone(String action, String type, String name, String time);
+
+  /// No description provided for @actlogClearOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear old entries'**
+  String get actlogClearOld;
+
+  /// No description provided for @actlogClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear old entries'**
+  String get actlogClearTitle;
+
+  /// No description provided for @actlogClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes entries from the log. The tasks, habits and projects they mention are not touched. This cannot be undone.'**
+  String get actlogClearBody;
+
+  /// No description provided for @actlogClearAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Older than'**
+  String get actlogClearAge;
+
+  /// No description provided for @actlogClearDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String actlogClearDays(int days);
+
+  /// The date is the cut-off day, for example Oct 3, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing is older than {date}.} =1{1 entry from before {date} will be removed.} other{{count} entries from before {date} will be removed.}}'**
+  String actlogClearCount(int count, DateTime date);
+
+  /// No description provided for @actlogClearNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no entries that old.'**
+  String get actlogClearNothing;
+
+  /// No description provided for @actlogClearCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actlogClearCancel;
+
+  /// No description provided for @actlogClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear entries'**
+  String get actlogClearConfirm;
+
+  /// No description provided for @actlogCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Cleared 1 entry.} other{Cleared {count} entries.}}'**
+  String actlogCleared(int count);
+
+  /// No description provided for @actlogPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get actlogPaletteCommand;
 }
 
 class _AppLocalizationsDelegate

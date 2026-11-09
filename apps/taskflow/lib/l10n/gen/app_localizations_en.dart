@@ -18986,4 +18986,221 @@ class AppLocalizationsEn extends AppLocalizations {
       String title, String score, String parts, String compare) {
     return '$title: $score. $parts. $compare';
   }
+
+  @override
+  String get anlActivityLink => 'Activity log';
+
+  @override
+  String get anlPaletteCommand => 'Analytics';
+
+  @override
+  String get actlogTitle => 'Activity log';
+
+  @override
+  String get actlogSubtitle =>
+      'What you created, completed, changed, deleted and restored on this device.';
+
+  @override
+  String get actlogCreated => 'Created';
+
+  @override
+  String get actlogCompleted => 'Completed';
+
+  @override
+  String get actlogUpdated => 'Updated';
+
+  @override
+  String get actlogDeleted => 'Deleted';
+
+  @override
+  String get actlogRestored => 'Restored';
+
+  @override
+  String get actlogTypeTask => 'Task';
+
+  @override
+  String get actlogTypeHabit => 'Habit';
+
+  @override
+  String get actlogTypeProject => 'Project';
+
+  @override
+  String get actlogTypeSprint => 'Sprint';
+
+  @override
+  String get actlogTypeOther => 'Item';
+
+  @override
+  String get actlogRangeLabel => 'How far back';
+
+  @override
+  String get actlogRange7 => '7 days';
+
+  @override
+  String get actlogRange30 => '30 days';
+
+  @override
+  String get actlogRange90 => '90 days';
+
+  @override
+  String get actlogRangeAll => 'All';
+
+  @override
+  String get actlogSearchHint => 'Search by name';
+
+  @override
+  String get actlogSearchClear => 'Clear search';
+
+  @override
+  String actlogChipCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String actlogTotal(int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total entries',
+      one: '1 entry',
+      zero: 'No entries',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actlogEmptyTitle => 'No activity recorded';
+
+  @override
+  String get actlogEmptyBody =>
+      'When you create, complete, change or delete a task, a line appears here.';
+
+  @override
+  String get actlogEmptyAction => 'Go to Tasks';
+
+  @override
+  String get actlogNoMatchTitle => 'No entries match';
+
+  @override
+  String get actlogNoMatchBody =>
+      'Change the filters or the search to see more.';
+
+  @override
+  String get actlogClearFilters => 'Clear filters';
+
+  @override
+  String actlogTruncated(int limit) {
+    return 'Showing the newest $limit entries. Choose a shorter range to see the rest.';
+  }
+
+  @override
+  String get actlogToday => 'Today';
+
+  @override
+  String get actlogYesterday => 'Yesterday';
+
+  @override
+  String actlogDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String actlogDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String actlogRow(String action, String type) {
+    return '$action · $type';
+  }
+
+  @override
+  String actlogTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get actlogUntitled => 'Untitled';
+
+  @override
+  String get actlogGone => 'No longer exists';
+
+  @override
+  String actlogSpoken(String action, String type, String name, String time) {
+    return '$action $type $name, $time';
+  }
+
+  @override
+  String actlogSpokenGone(
+      String action, String type, String name, String time) {
+    return '$action $type $name, $time. No longer exists.';
+  }
+
+  @override
+  String get actlogClearOld => 'Clear old entries';
+
+  @override
+  String get actlogClearTitle => 'Clear old entries';
+
+  @override
+  String get actlogClearBody =>
+      'Removes entries from the log. The tasks, habits and projects they mention are not touched. This cannot be undone.';
+
+  @override
+  String get actlogClearAge => 'Older than';
+
+  @override
+  String actlogClearDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String actlogClearCount(int count, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries from before $dateString will be removed.',
+      one: '1 entry from before $dateString will be removed.',
+      zero: 'Nothing is older than $dateString.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actlogClearNothing => 'There are no entries that old.';
+
+  @override
+  String get actlogClearCancel => 'Cancel';
+
+  @override
+  String get actlogClearConfirm => 'Clear entries';
+
+  @override
+  String actlogCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cleared $count entries.',
+      one: 'Cleared 1 entry.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actlogPaletteCommand => 'Activity log';
 }

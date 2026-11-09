@@ -72,6 +72,8 @@ abstract final class PaletteCommandIds {
   static const goTemplates = 'go-templates';
   static const goEisenhower = 'go-eisenhower';
   static const goSprints = 'go-sprints';
+  static const goAnalytics = 'go-analytics';
+  static const goActivity = 'go-activity';
 }
 
 PaletteCommand _go(
@@ -179,6 +181,16 @@ List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
         icon: TfIcons.destination[TfDestination.projects]!,
         keywords: const ['sprint', 'burndown', 'velocity', 'backlog', 'agile'],
         run: (run) async => run.context.go(sprintsPath),
+      ),
+      _go(PaletteCommandIds.goAnalytics, l10n.anlPaletteCommand,
+          TfDestination.analytics, l10n),
+      PaletteCommand(
+        id: PaletteCommandIds.goActivity,
+        title: l10n.actlogPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.analytics]!,
+        keywords: const ['history', 'log', 'changes', 'recent'],
+        run: (run) async => run.context.go(activityPath),
       ),
     ];
 

@@ -555,6 +555,74 @@ final class ActivityRepository {
     return [for (final r in await q.get()) _entry(r)];
   }
 
+  /// Live entries on local days [from]..[to] (either end open when null),
+  /// newest first, at most [limit]. The screen reads a range, not the whole
+  /// log, which only grows.
+  Future<List<ActivityLogEntry>> entriesBetween({
+    LocalDate? from,
+    LocalDate? to,
+    int limit = 2000,
+  }) async {
+    final q = _db.select(_db.activityLog)
+      ..where(
+        (a) =>
+            a.deletedAt.isNull() &
+            (from == null
+                ? const Constant(true)
+                : a.occurredOn.isBiggerOrEqualValue(from.toString())) &
+            (to == null
+                ? const Constant(true)
+                : a.occurredOn.isSmallerOrEqualValue(to.toString())),
+      )
+      ..orderBy([
+        (a) => OrderingTerm.desc(a.atMs),
+        (a) => OrderingTerm.asc(a.id),
+      ])
+      ..limit(limit);
+    return [for (final r in await q.get()) _entry(r)];
+  }
+
+  /// How many live entries are from before [before] (what "clear old" would
+  /// remove).
+  Future<int> countBefore(LocalDate before) async => (await _db.customSelect(
+        'SELECT COUNT(*) AS n FROM activity_log WHERE deleted_at IS NULL '
+        'AND occurred_on < ?',
+        variables: [Variable<String>(before.toString())],
+        readsFrom: {_db.activityLog},
+      ).getSingle())
+          .read<int>('n');
+
+  /// Which of [ids] still name a live [entityType] row, or null when this
+  /// version has no table for the type (it cannot tell, and the screen says
+  /// nothing either way). An id that is not in the result names a row that was
+  /// deleted, so the screen shows the entry as gone instead of linking to
+  /// nothing.
+  Future<Set<String>?> existing(String entityType, Iterable<String> ids) async {
+    final table = switch (entityType) {
+      'task' => 'tasks',
+      'habit' => 'habits',
+      'project' => 'projects',
+      'sprint' => 'sprints',
+      _ => null,
+    };
+    if (table == null) return null;
+    final list = ids.toSet().toList();
+    final found = <String>{};
+    // Chunked: SQLite caps the number of variables in one statement.
+    for (var i = 0; i < list.length; i += 500) {
+      final chunk =
+          list.sublist(i, i + 500 > list.length ? list.length : i + 500);
+      final rows = await _db.customSelect(
+        'SELECT id FROM $table WHERE deleted_at IS NULL AND id IN '
+        '(${List.filled(chunk.length, '?').join(',')})',
+        variables: [for (final id in chunk) Variable<String>(id)],
+        readsFrom: {_db.tasks, _db.habits, _db.projects, _db.sprints},
+      ).get();
+      found.addAll(rows.map((r) => r.read<String>('id')));
+    }
+    return found;
+  }
+
   /// The log grouped by local day with the screen's filters (the domain
   /// grouping).
   Future<List<ActivityDay>> grouped({

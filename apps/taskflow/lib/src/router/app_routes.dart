@@ -14,6 +14,7 @@
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/eisenhower`       | [EisenhowerRoute]    | Tasks        |
 /// | `/sprints`          | [SprintsRoute]       | Projects     |
+/// | `/activity`         | [ActivityRoute]      | Analytics    |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
 /// | `/goals`           | [GoalsRoute]         | Habits       |
@@ -67,6 +68,7 @@ const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
 const String eisenhowerPath = '/eisenhower';
 const String sprintsPath = '/sprints';
+const String activityPath = '/activity';
 const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
@@ -440,6 +442,14 @@ final class SprintsRoute extends AppRoute {
 
   @override
   String get location => sprintsPath;
+}
+
+/// The activity log (S-78), a section of the Analytics module.
+final class ActivityRoute extends AppRoute {
+  const ActivityRoute();
+
+  @override
+  String get location => activityPath;
 }
 
 /// Which calendar view is open.

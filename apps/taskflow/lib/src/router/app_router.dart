@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../di/health_providers.dart' show startLocationProvider;
+import '../features/activity/activity_screen.dart';
 import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
@@ -271,6 +272,13 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             name: 'templates',
             builder: (context, state) =>
                 TemplatesScreen(link: TemplatesRoute.fromState(state)),
+          ),
+        ],
+      TfDestination.analytics => [
+          GoRoute(
+            path: activityPath,
+            name: 'activity',
+            builder: (context, state) => const ActivityScreen(),
           ),
         ],
       TfDestination.calendar => [

@@ -128,6 +128,7 @@ const _prefixes = <String>{
   'eisen', // Eisenhower matrix S-17 (P7-T12)
   'sprint', // Sprints S-30 (P7-T13)
   'anl', // Analytics S-77 (P7-T24)
+  'actlog', // Activity log S-78 (P7-T25)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

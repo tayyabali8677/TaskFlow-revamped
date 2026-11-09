@@ -50,6 +50,7 @@ const Map<String, AppModule> _siblingRoutes = {
   'tags': AppModule.projects,
   'milestones': AppModule.projects,
   'sprints': AppModule.projects,
+  'activity': AppModule.analytics,
 };
 
 /// The module that owns the route at [path] (`/habits/abc`, `/plan`), or null

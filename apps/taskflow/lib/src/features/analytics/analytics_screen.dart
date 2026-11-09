@@ -24,6 +24,7 @@ import '../../core/errors/error_boundary.dart';
 import '../../core/feedback/write_failed.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../../router/app_routes.dart';
 import '../tasks/form/form_labels.dart';
 import 'analytics_providers.dart';
 import 'charts.dart';
@@ -123,6 +124,13 @@ class AnalyticsScreen extends ConsumerWidget {
                 spacing: TfSpacing.s3,
                 runSpacing: TfSpacing.s3,
                 children: [
+                  IntrinsicWidth(
+                    child: TfButton.secondary(
+                      key: const ValueKey('analytics-activity'),
+                      label: l10n.anlActivityLink,
+                      onPressed: () => const ActivityRoute().go(context),
+                    ),
+                  ),
                   IntrinsicWidth(
                     child: TfButton.secondary(
                       key: const ValueKey('analytics-choose'),
