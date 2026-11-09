@@ -26698,6 +26698,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The image could not be saved.'**
   String get rrecShareFailed;
+
+  /// No description provided for @ganttViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get ganttViewName;
+
+  /// No description provided for @ganttTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roadmap'**
+  String get ganttTitle;
+
+  /// No description provided for @ganttProjectsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get ganttProjectsLink;
+
+  /// No description provided for @ganttScaleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get ganttScaleLabel;
+
+  /// No description provided for @ganttScaleButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale: {scale}'**
+  String ganttScaleButton(String scale);
+
+  /// No description provided for @ganttScaleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get ganttScaleDay;
+
+  /// No description provided for @ganttScaleWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get ganttScaleWeek;
+
+  /// No description provided for @ganttScaleMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get ganttScaleMonth;
+
+  /// No description provided for @ganttScaleQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get ganttScaleQuarter;
+
+  /// No description provided for @ganttQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Q{n}'**
+  String ganttQuarter(int n);
+
+  /// No description provided for @ganttGroupBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by'**
+  String get ganttGroupBy;
+
+  /// No description provided for @ganttGroupButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {group}'**
+  String ganttGroupButton(String group);
+
+  /// No description provided for @ganttGroupNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grouping'**
+  String get ganttGroupNone;
+
+  /// No description provided for @ganttGroupProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get ganttGroupProject;
+
+  /// No description provided for @ganttGroupArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get ganttGroupArea;
+
+  /// No description provided for @ganttNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get ganttNoProject;
+
+  /// No description provided for @ganttNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get ganttNoArea;
+
+  /// No description provided for @ganttCriticalPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Show critical path'**
+  String get ganttCriticalPath;
+
+  /// No description provided for @ganttLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar colour shows status. The filled part shows progress. The copper line is today.'**
+  String get ganttLegend;
+
+  /// No description provided for @ganttArrowsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency arrows could not be loaded. The bars are still shown.'**
+  String get ganttArrowsFailed;
+
+  /// No description provided for @ganttCycleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task is part of a circular dependency.} other{{count} tasks are part of circular dependencies.}}'**
+  String ganttCycleNote(int count);
+
+  /// No description provided for @ganttEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No dated tasks to plot'**
+  String get ganttEmptyTitle;
+
+  /// No description provided for @ganttEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a task a start or due date and it appears here as a bar.'**
+  String get ganttEmptyMessage;
+
+  /// No description provided for @ganttSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 bar} other{{count} bars}}'**
+  String ganttSummary(int count);
+
+  /// No description provided for @ganttBarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {start} to {end}'**
+  String ganttBarLabel(String title, String start, String end);
+
+  /// No description provided for @ganttBarCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'On the critical path'**
+  String get ganttBarCritical;
+
+  /// No description provided for @ganttGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count, plural, one{1 task} other{{count} tasks}}'**
+  String ganttGroupLabel(int count, String label);
+
+  /// No description provided for @ganttActionEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move one day earlier'**
+  String get ganttActionEarlier;
+
+  /// No description provided for @ganttActionLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move one day later'**
+  String get ganttActionLater;
+
+  /// No description provided for @ganttActionLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'End one day later'**
+  String get ganttActionLonger;
+
+  /// No description provided for @ganttActionShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'End one day earlier'**
+  String get ganttActionShorter;
+
+  /// No description provided for @ganttReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get ganttReschedule;
+
+  /// No description provided for @ganttRescheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule {title}'**
+  String ganttRescheduleTitle(String title);
+
+  /// No description provided for @ganttFieldStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get ganttFieldStart;
+
+  /// No description provided for @ganttFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get ganttFieldDue;
+
+  /// No description provided for @ganttFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get ganttFieldDate;
+
+  /// No description provided for @ganttRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'The due date cannot be before the start date.'**
+  String get ganttRangeError;
+
+  /// No description provided for @ganttSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save dates'**
+  String get ganttSave;
+
+  /// No description provided for @ganttOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get ganttOpenTask;
+
+  /// No description provided for @ganttMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled {title}'**
+  String ganttMoved(String title);
+
+  /// No description provided for @ganttMovedConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled {title}. It now overlaps {blocker}, which it depends on.'**
+  String ganttMovedConflict(String title, String blocker);
+
+  /// No description provided for @ganttChangedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was changed somewhere else. Nothing was moved.'**
+  String ganttChangedElsewhere(String title);
 }
 
 class _AppLocalizationsDelegate

@@ -5,7 +5,8 @@ library;
 enum TasksViewMode {
   list,
   board,
-  table;
+  table,
+  timeline;
 
   /// The stored name; an unknown one (an older or newer build) reads as null.
   static TasksViewMode? fromName(String? name) {

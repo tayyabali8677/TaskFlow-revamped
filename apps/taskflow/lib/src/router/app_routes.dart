@@ -81,6 +81,10 @@ const String readingPath = '/reading';
 const String templatesPath = '/templates';
 const String financePath = '/finance';
 const String rpgPath = '/rpg';
+const String roadmapPath = '/roadmap';
+const String dependenciesPath = '/dependencies';
+const String whiteboardPath = '/whiteboard';
+const String knowledgeGraphPath = '/knowledge-graph';
 
 /// Relative paths (under [financePath]) of the finance sections.
 const String financeTransactionsSegment = 'transactions';
@@ -651,6 +655,57 @@ final class FinanceReceiptsRoute extends AppRoute {
 
   @override
   String get location => '$financePath/$financeReceiptsSegment';
+}
+
+/// The Gantt roadmap (S-33).
+final class RoadmapRoute extends AppRoute {
+  const RoadmapRoute();
+
+  @override
+  String get location => roadmapPath;
+}
+
+/// The dependency graph (S-32). [projectId] scopes it to one project; null is
+/// the tasks that belong to no project.
+final class DependenciesRoute extends AppRoute {
+  const DependenciesRoute({this.projectId});
+
+  factory DependenciesRoute.fromState(GoRouterState state) => DependenciesRoute(
+        projectId: _nonBlank(state.uri.queryParameters['project']),
+      );
+
+  final String? projectId;
+
+  @override
+  String get location => Uri(
+        path: dependenciesPath,
+        queryParameters: projectId == null ? null : {'project': projectId},
+      ).toString();
+}
+
+/// The whiteboard (S-55); [boardId] opens one board.
+final class WhiteboardRoute extends AppRoute {
+  const WhiteboardRoute({this.boardId});
+
+  factory WhiteboardRoute.fromState(GoRouterState state) => WhiteboardRoute(
+        boardId: _nonBlank(state.uri.queryParameters['board']),
+      );
+
+  final String? boardId;
+
+  @override
+  String get location => Uri(
+        path: whiteboardPath,
+        queryParameters: boardId == null ? null : {'board': boardId},
+      ).toString();
+}
+
+/// The knowledge graph (S-56); [focus] centres it on a note or task node.
+final class KnowledgeGraphRoute extends AppRoute {
+  const KnowledgeGraphRoute();
+
+  @override
+  String get location => knowledgeGraphPath;
 }
 
 /// The reading list (S-57).

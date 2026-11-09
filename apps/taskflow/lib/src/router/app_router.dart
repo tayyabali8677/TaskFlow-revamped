@@ -26,6 +26,7 @@ import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/review/weekly_review_screen.dart';
+import '../features/roadmap/roadmap_screen.dart';
 import '../features/ritual/ritual_hub_screen.dart';
 import '../features/routine/routine_screen.dart';
 import '../features/progression/progression_screen.dart';
@@ -356,6 +357,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: tagsPath,
             name: 'tags',
             builder: (context, state) => const TagsScreen(),
+          ),
+          GoRoute(
+            path: roadmapPath,
+            name: 'roadmap',
+            builder: (context, state) => const RoadmapScreen(),
           ),
           GoRoute(
             path: milestonesPath,

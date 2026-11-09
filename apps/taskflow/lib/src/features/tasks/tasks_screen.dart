@@ -45,6 +45,7 @@ import 'task_list_providers.dart';
 import 'task_list_state.dart';
 import 'table/table_prefs.dart';
 import 'table/table_view.dart';
+import 'timeline/gantt_panel.dart';
 import 'task_list_view.dart';
 import 'view_mode.dart';
 
@@ -371,6 +372,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                       value: TasksViewMode.table,
                       label: l10n.tasktableViewName,
                     ),
+                    TfSegment(
+                      value: TasksViewMode.timeline,
+                      label: l10n.ganttViewName,
+                    ),
                   ],
                 ),
               ),
@@ -545,6 +550,45 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
           data: (context, rows) => table(rows),
         );
 
+        Widget timeline(List<TaskRow> rows) => LayoutBuilder(
+              builder: (context, box) {
+                final height = math.max(560.0, box.maxHeight - 120);
+                return SingleChildScrollView(
+                  key: const ValueKey('task-timeline-page'),
+                  padding: EdgeInsets.fromLTRB(
+                    gutter,
+                    contextualTop ? TfSpacing.s4 : gutter,
+                    gutter,
+                    bottomInset,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      header,
+                      if (rows.isEmpty)
+                        _empty(context, prefs, filters, counts)
+                      else
+                        SizedBox(
+                          height: height,
+                          child: GanttPanel(
+                            key: const ValueKey('task-timeline'),
+                            tasks: rows,
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            );
+
+        final Widget timelineBody = ErrorBoundary<List<TaskRow>>(
+          value: tasks,
+          reportAs: 'TasksTimeline',
+          onRetry: () => ref.invalidate(taskListTasksProvider),
+          loading: (_) => skeletonBoard(),
+          data: (context, rows) => timeline(rows),
+        );
+
         return PopScope(
           canPop: !selecting,
           onPopInvokedWithResult: (didPop, _) {
@@ -566,48 +610,52 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                         ? boardBody
                         : mode == TasksViewMode.table
                             ? tableBody
-                            : ErrorBoundary<List<TaskRow>>(
-                                value: tasks,
-                                reportAs: 'TasksList',
-                                onRetry: () =>
-                                    ref.invalidate(taskListTasksProvider),
-                                loading: (context) => list(
-                                    const [],
-                                    TfSkeletonList(
-                                      semanticLabel: l10n.commonLoading,
-                                    )),
-                                data: (context, rows) => rows.isEmpty
-                                    ? !occurrences.hasValue &&
-                                            !occurrences.hasError
-                                        // Repeating tasks may still fill the list: never
-                                        // a false empty state while they load.
-                                        ? list(
-                                            const [],
-                                            TfSkeletonList(
-                                              semanticLabel: l10n.commonLoading,
-                                              rows: 4,
-                                            ),
-                                          )
-                                        : (occurrences.value?.isEmpty ?? true)
+                            : mode == TasksViewMode.timeline
+                                ? timelineBody
+                                : ErrorBoundary<List<TaskRow>>(
+                                    value: tasks,
+                                    reportAs: 'TasksList',
+                                    onRetry: () =>
+                                        ref.invalidate(taskListTasksProvider),
+                                    loading: (context) => list(
+                                        const [],
+                                        TfSkeletonList(
+                                          semanticLabel: l10n.commonLoading,
+                                        )),
+                                    data: (context, rows) => rows.isEmpty
+                                        ? !occurrences.hasValue &&
+                                                !occurrences.hasError
+                                            // Repeating tasks may still fill the list: never
+                                            // a false empty state while they load.
                                             ? list(
                                                 const [],
-                                                _empty(context, prefs, filters,
-                                                    counts))
-                                            : list(const [], null)
-                                    : list(
-                                        groupTasks(
-                                          rows,
-                                          prefs.groupBy,
-                                          today: today,
-                                          projectNames: {
-                                            for (final p in projects.values)
-                                              p.id: p.name,
-                                          },
-                                          tagsByTask: tagsByTask,
-                                        ),
-                                        null,
-                                      ),
-                              ),
+                                                TfSkeletonList(
+                                                  semanticLabel:
+                                                      l10n.commonLoading,
+                                                  rows: 4,
+                                                ),
+                                              )
+                                            : (occurrences.value?.isEmpty ??
+                                                    true)
+                                                ? list(
+                                                    const [],
+                                                    _empty(context, prefs,
+                                                        filters, counts))
+                                                : list(const [], null)
+                                        : list(
+                                            groupTasks(
+                                              rows,
+                                              prefs.groupBy,
+                                              today: today,
+                                              projectNames: {
+                                                for (final p in projects.values)
+                                                  p.id: p.name,
+                                              },
+                                              tagsByTask: tagsByTask,
+                                            ),
+                                            null,
+                                          ),
+                                  ),
                   ),
                   if (selecting && !contextualTop) bar,
                 ],

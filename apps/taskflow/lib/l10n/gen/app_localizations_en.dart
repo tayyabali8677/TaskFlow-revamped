@@ -17121,4 +17121,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rrecShareFailed => 'The image could not be saved.';
+
+  @override
+  String get ganttViewName => 'Timeline';
+
+  @override
+  String get ganttTitle => 'Roadmap';
+
+  @override
+  String get ganttProjectsLink => 'Projects';
+
+  @override
+  String get ganttScaleLabel => 'Scale';
+
+  @override
+  String ganttScaleButton(String scale) {
+    return 'Scale: $scale';
+  }
+
+  @override
+  String get ganttScaleDay => 'Day';
+
+  @override
+  String get ganttScaleWeek => 'Week';
+
+  @override
+  String get ganttScaleMonth => 'Month';
+
+  @override
+  String get ganttScaleQuarter => 'Quarter';
+
+  @override
+  String ganttQuarter(int n) {
+    return 'Q$n';
+  }
+
+  @override
+  String get ganttGroupBy => 'Group by';
+
+  @override
+  String ganttGroupButton(String group) {
+    return 'Group: $group';
+  }
+
+  @override
+  String get ganttGroupNone => 'No grouping';
+
+  @override
+  String get ganttGroupProject => 'Project';
+
+  @override
+  String get ganttGroupArea => 'Area';
+
+  @override
+  String get ganttNoProject => 'No project';
+
+  @override
+  String get ganttNoArea => 'No area';
+
+  @override
+  String get ganttCriticalPath => 'Show critical path';
+
+  @override
+  String get ganttLegend =>
+      'Bar colour shows status. The filled part shows progress. The copper line is today.';
+
+  @override
+  String get ganttArrowsFailed =>
+      'Dependency arrows could not be loaded. The bars are still shown.';
+
+  @override
+  String ganttCycleNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are part of circular dependencies.',
+      one: '1 task is part of a circular dependency.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ganttEmptyTitle => 'No dated tasks to plot';
+
+  @override
+  String get ganttEmptyMessage =>
+      'Give a task a start or due date and it appears here as a bar.';
+
+  @override
+  String ganttSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bars',
+      one: '1 bar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ganttBarLabel(String title, String start, String end) {
+    return '$title, $start to $end';
+  }
+
+  @override
+  String get ganttBarCritical => 'On the critical path';
+
+  @override
+  String ganttGroupLabel(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$label, $_temp0';
+  }
+
+  @override
+  String get ganttActionEarlier => 'Move one day earlier';
+
+  @override
+  String get ganttActionLater => 'Move one day later';
+
+  @override
+  String get ganttActionLonger => 'End one day later';
+
+  @override
+  String get ganttActionShorter => 'End one day earlier';
+
+  @override
+  String get ganttReschedule => 'Reschedule';
+
+  @override
+  String ganttRescheduleTitle(String title) {
+    return 'Reschedule $title';
+  }
+
+  @override
+  String get ganttFieldStart => 'Start';
+
+  @override
+  String get ganttFieldDue => 'Due';
+
+  @override
+  String get ganttFieldDate => 'Date';
+
+  @override
+  String get ganttRangeError => 'The due date cannot be before the start date.';
+
+  @override
+  String get ganttSave => 'Save dates';
+
+  @override
+  String get ganttOpenTask => 'Open task';
+
+  @override
+  String ganttMoved(String title) {
+    return 'Rescheduled $title';
+  }
+
+  @override
+  String ganttMovedConflict(String title, String blocker) {
+    return 'Rescheduled $title. It now overlaps $blocker, which it depends on.';
+  }
+
+  @override
+  String ganttChangedElsewhere(String title) {
+    return '$title was changed somewhere else. Nothing was moved.';
+  }
 }
