@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale, PlatformDispatcher;
+
 import 'package:flutter/widgets.dart';
 import 'package:tf_ui/tf_ui.dart';
 
@@ -30,4 +32,14 @@ String destinationLabel(BuildContext context, TfDestination destination) {
     TfDestination.automations => l10n.destAutomations,
     TfDestination.settings => l10n.destSettings,
   };
+}
+
+/// The strings in the device's language, for text made outside any widget tree
+/// (a notification). Falls back to English.
+AppLocalizations deviceL10n() {
+  try {
+    return lookupAppLocalizations(PlatformDispatcher.instance.locale);
+  } on Object {
+    return lookupAppLocalizations(const Locale('en'));
+  }
 }

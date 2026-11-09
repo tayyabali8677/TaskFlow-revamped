@@ -235,6 +235,59 @@ final class AutomationRuleRepository {
     );
   }
 
+  /// Every live, non-template task as the rules see it (tags by name), for the
+  /// preview count and the test against current data. One query for the tasks
+  /// and one for the tags.
+  Future<List<RuleTask>> ruleTasks() async {
+    final tags = <String, Set<String>>{};
+    for (final r in await _db.customSelect(
+      'SELECT m.task_id AS task_id, g.name AS name FROM task_tags m '
+      'JOIN tags g ON g.id = m.tag_id '
+      'WHERE m.deleted_at IS NULL AND g.deleted_at IS NULL',
+      readsFrom: {_db.taskTags, _db.tags},
+    ).get()) {
+      (tags[r.read<String>('task_id')] ??= {}).add(r.read<String>('name'));
+    }
+    final rows = await (_db.select(_db.tasks)
+          ..where((t) => t.deletedAt.isNull() & t.isTemplate.equals(false)))
+        .get();
+    return [
+      for (final t in rows)
+        RuleTask(
+          id: t.id,
+          title: t.title,
+          status: t.status,
+          priority: t.priority,
+          tags: tags[t.id] ?? const {},
+          category: t.category,
+          dueDate: t.dueDate,
+          projectId: t.projectId,
+          assignee: t.assigneeId,
+          isArchived: t.isArchived,
+        ),
+    ];
+  }
+
+  /// Current titles of the live tasks among [ids] (a deleted task is absent).
+  Future<Map<String, String>> liveTaskTitles(Iterable<String> ids) async {
+    final list = ids.toSet().toList();
+    final out = <String, String>{};
+    for (var i = 0; i < list.length; i += 500) {
+      final chunk =
+          list.sublist(i, i + 500 > list.length ? list.length : i + 500);
+      final rows = await _db.customSelect(
+        'SELECT id, title FROM tasks WHERE deleted_at IS NULL AND id IN '
+        '(${List.filled(chunk.length, '?').join(',')})',
+        variables: [for (final id in chunk) Variable<String>(id)],
+        readsFrom: {_db.tasks},
+      ).get();
+      for (final r in rows) {
+        out[r.read<String>('id')] = r.read<String>('title');
+      }
+    }
+    return out;
+  }
+
   /// Puts the rules in the order of [orderedIds] (priority 0, 1, ...), writing
   /// only those whose priority changes.
   Future<void> reorder(List<String> orderedIds) => _db.transaction(() async {
@@ -496,6 +549,12 @@ final class ScheduledTriggerRepository {
   /// Records on THIS device that [id] fired on [today].
   Future<void> markFired(String id, LocalDate today) =>
       _prefs.set(_firedKey(id), today.toString());
+
+  /// The day [id] last fired on THIS device, or null.
+  Future<LocalDate?> lastFired(String id) async {
+    final raw = await _prefs.get(_firedKey(id));
+    return raw == null ? null : LocalDate.tryParse(raw);
+  }
 }
 
 /// Reads and writes `activity_log`.

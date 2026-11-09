@@ -667,4 +667,94 @@ void main() {
       expect(e.every((x) => x.entityName == 'Gone soon'), isTrue);
     });
   });
+
+  group('what the automation screens read and the notification wiring', () {
+    test(
+        'ruleTasks maps every live task with its tags; liveTaskTitles skips deleted',
+        () async {
+      final a = await tasks.create(title: 'A', priority: Priority.high);
+      final b = await tasks.create(title: 'B');
+      final tag = await tags.create(name: 'x');
+      await taskTags.add(taskId: a.id, tagId: tag.id);
+      await tasks.delete(b.id);
+      final list = await rules.ruleTasks();
+      expect(list.map((t) => t.title), ['A']);
+      expect(list.single.tags, {'x'});
+      expect(list.single.priority, Priority.high);
+      expect(await rules.liveTaskTitles([a.id, b.id, 'nope']), {a.id: 'A'});
+      expect(await rules.liveTaskTitles(const []), isEmpty);
+    });
+
+    test('lastFired reads the per-device day after a trigger fires', () async {
+      final triggers =
+          ScheduledTriggerRepository(db, fixture.sync, tombstones, prefs);
+      final t = await triggers.create(name: 'Stand up', minuteOfDay: 540);
+      expect(await triggers.lastFired(t.id), isNull);
+      await triggers.markFired(t.id, LocalDate(2026, 11, 3));
+      expect(await triggers.lastFired(t.id), LocalDate(2026, 11, 3));
+    });
+
+    test('a refused notification fails the action in the log, not the write',
+        () async {
+      final plain = TaskRepository(db, fixture.sync, tombstones);
+      final refusing = AutomationRunner(
+        db,
+        fixture.sync,
+        rules: rules,
+        logs: logs,
+        tasks: plain,
+        tags: tags,
+        taskTags: taskTags,
+        preferences: prefs,
+        now: () => now,
+        onNotification: (rule, msg) =>
+            throw UnsupportedError(automationNotificationsOffMessage),
+      );
+      final listening = TaskRepository(
+        db,
+        fixture.sync,
+        tombstones,
+        listener: refusing,
+      );
+      await rule(
+        trigger: const TaskCreatedTrigger(),
+        actions: [const SendNotificationAction('hi')],
+      );
+      final t = await listening.create(title: 'still created');
+      expect(await tasks.find(t.id), isNotNull);
+      final entry = (await logs.entries()).single;
+      expect(entry.status, RunStatus.failed);
+      expect(entry.message, automationNotificationsOffMessage);
+    });
+
+    test('an awaited notification that succeeds is logged as notified',
+        () async {
+      final seen = <String>[];
+      final ok = AutomationRunner(
+        db,
+        fixture.sync,
+        rules: rules,
+        logs: logs,
+        tasks: TaskRepository(db, fixture.sync, tombstones),
+        tags: tags,
+        taskTags: taskTags,
+        preferences: prefs,
+        now: () => now,
+        onNotification: (rule, msg) async {
+          await Future<void>.delayed(Duration.zero);
+          seen.add('$rule|$msg');
+        },
+      );
+      final listening =
+          TaskRepository(db, fixture.sync, tombstones, listener: ok);
+      await rule(
+        name: 'Ping',
+        trigger: const TaskCreatedTrigger(),
+        actions: [const SendNotificationAction('hello')],
+      );
+      await listening.create(title: 'x');
+      expect(seen, ['Ping|hello']);
+      expect((await logs.entries()).single.status, RunStatus.success);
+    });
+  });
 }

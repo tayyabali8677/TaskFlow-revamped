@@ -129,6 +129,7 @@ const _prefixes = <String>{
   'sprint', // Sprints S-30 (P7-T13)
   'anl', // Analytics S-77 (P7-T24)
   'actlog', // Activity log S-78 (P7-T25)
+  'auto', // Automations, rule builder, scheduled triggers, logs S-79..S-82 (P7-T28)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

@@ -15,6 +15,7 @@
 /// | `/eisenhower`       | [EisenhowerRoute]    | Tasks        |
 /// | `/sprints`          | [SprintsRoute]       | Projects     |
 /// | `/activity`         | [ActivityRoute]      | Analytics    |
+/// | `/automations`, `/automations/rule/:id` | [AutomationsRoute], [RuleBuilderRoute] | Automations |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
 /// | `/goals`           | [GoalsRoute]         | Habits       |
@@ -69,6 +70,7 @@ const String recurrencePath = '/recurrence';
 const String eisenhowerPath = '/eisenhower';
 const String sprintsPath = '/sprints';
 const String activityPath = '/activity';
+const String automationsPath = '/automations';
 const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
@@ -450,6 +452,34 @@ final class ActivityRoute extends AppRoute {
 
   @override
   String get location => activityPath;
+}
+
+/// The automations screen (S-79, S-81, S-82).
+final class AutomationsRoute extends AppRoute {
+  const AutomationsRoute();
+
+  @override
+  String get location => automationsPath;
+}
+
+/// The rule builder (S-80): a new rule (no [id]) or an existing one, optionally
+/// starting from a template.
+final class RuleBuilderRoute extends AppRoute {
+  const RuleBuilderRoute({this.id, this.template});
+
+  factory RuleBuilderRoute.fromState(GoRouterState state) => RuleBuilderRoute(
+        id: state.pathParameters[idParam],
+        template: state.uri.queryParameters['template'],
+      );
+
+  final String? id;
+  final String? template;
+
+  @override
+  String get location {
+    final query = template == null ? '' : '?template=$template';
+    return '$automationsPath/rule/${id ?? 'new'}$query';
+  }
 }
 
 /// Which calendar view is open.

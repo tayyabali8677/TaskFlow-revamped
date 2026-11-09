@@ -12,6 +12,8 @@ import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 
+import '../notifications/automation_notifier.dart';
+import '../notifications/notification_providers.dart';
 import 'providers.dart';
 
 TaskFlowDatabase _db(Ref ref) => ref.watch(databaseProvider).requireValue;
@@ -32,3 +34,43 @@ final activityChangesProvider = Provider<Stream<void>>((ref) {
       )
       .map((_) {});
 });
+
+/// Fires when a rule, a log entry, a scheduled trigger or a task changes (the
+/// preview count and the log read tasks too).
+final automationChangesProvider = Provider<Stream<void>>((ref) {
+  final db = _db(ref);
+  return db
+      .tableUpdates(
+        TableUpdateQuery.onAllTables([
+          db.automationRules,
+          db.automationLogs,
+          db.scheduledTriggers,
+          db.tasks,
+          db.taskTags,
+          db.tags,
+        ]),
+      )
+      .map((_) {});
+});
+
+/// Scheduled triggers. The day one last fired is a per-device preference.
+final scheduledTriggerRepositoryProvider = Provider<ScheduledTriggerRepository>(
+  (ref) {
+    final sync = ref.watch(syncContextProvider).requireValue;
+    return ScheduledTriggerRepository(
+      _db(ref),
+      sync,
+      ref.watch(tombstoneServiceProvider),
+      DevicePreferencesStore(_db(ref), sync.deviceId),
+    );
+  },
+);
+
+/// Shows what automation notifies: a rule's action and a trigger's message,
+/// through the notification scheduler (the fake in tests).
+final automationNotifierProvider = Provider<AutomationNotifier>(
+  (ref) => AutomationNotifier(
+    scheduler: ref.watch(notificationSchedulerProvider),
+    now: ref.watch(clockProvider),
+  ),
+);

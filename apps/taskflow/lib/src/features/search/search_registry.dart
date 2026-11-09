@@ -294,6 +294,7 @@ AppModule? paletteCommandModule(String commandId) => switch (commandId) {
       PaletteCommandIds.goAnalytics ||
       PaletteCommandIds.goActivity =>
         AppModule.analytics,
+      PaletteCommandIds.goAutomations => AppModule.automations,
       _ => null,
     };
 

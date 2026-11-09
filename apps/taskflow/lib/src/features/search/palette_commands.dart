@@ -74,6 +74,7 @@ abstract final class PaletteCommandIds {
   static const goSprints = 'go-sprints';
   static const goAnalytics = 'go-analytics';
   static const goActivity = 'go-activity';
+  static const goAutomations = 'go-automations';
 }
 
 PaletteCommand _go(
@@ -184,6 +185,8 @@ List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
       ),
       _go(PaletteCommandIds.goAnalytics, l10n.anlPaletteCommand,
           TfDestination.analytics, l10n),
+      _go(PaletteCommandIds.goAutomations, l10n.autoPaletteCommand,
+          TfDestination.automations, l10n),
       PaletteCommand(
         id: PaletteCommandIds.goActivity,
         title: l10n.actlogPaletteCommand,
