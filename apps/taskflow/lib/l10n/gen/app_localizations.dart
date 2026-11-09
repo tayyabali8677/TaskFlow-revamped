@@ -26092,6 +26092,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ended'**
   String get rprogHistoryEnded;
+
+  /// No description provided for @rbadgeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{owned} of {total} earned, {percent}% complete'**
+  String rbadgeSummary(int owned, int total, int percent);
+
+  /// No description provided for @rbadgeTierCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier}: {owned} of {total}'**
+  String rbadgeTierCount(String tier, int owned, int total);
+
+  /// No description provided for @rbadgeTierBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get rbadgeTierBronze;
+
+  /// No description provided for @rbadgeTierSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get rbadgeTierSilver;
+
+  /// No description provided for @rbadgeTierGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get rbadgeTierGold;
+
+  /// No description provided for @rbadgeTierDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get rbadgeTierDiamond;
+
+  /// No description provided for @rbadgeFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get rbadgeFilterAll;
+
+  /// No description provided for @rbadgeStateEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get rbadgeStateEarned;
+
+  /// No description provided for @rbadgeStateNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get rbadgeStateNotYet;
+
+  /// No description provided for @rbadgeTileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {tier}, {state}'**
+  String rbadgeTileLabel(String name, String tier, String state);
+
+  /// No description provided for @rbadgeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {target}'**
+  String rbadgeProgress(int current, int target);
+
+  /// No description provided for @rbadgeEarnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned {date}'**
+  String rbadgeEarnedOn(String date);
+
+  /// No description provided for @rbadgeCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'What it takes'**
+  String get rbadgeCondition;
+
+  /// No description provided for @rbadgeNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'{description} Needs {target}.'**
+  String rbadgeNeeds(String description, int target);
+
+  /// No description provided for @rbadgeNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No badges match'**
+  String get rbadgeNoMatchTitle;
+
+  /// No description provided for @rbadgeNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another tier or show every badge.'**
+  String get rbadgeNoMatchBody;
+
+  /// No description provided for @rbadgeClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all badges'**
+  String get rbadgeClear;
+
+  /// No description provided for @rbadgeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get rbadgeClose;
+
+  /// No description provided for @rcelDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get rcelDismiss;
+
+  /// No description provided for @rcelView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get rcelView;
+
+  /// No description provided for @rcelRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebration'**
+  String get rcelRegion;
+
+  /// No description provided for @rcelLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String rcelLevelUp(int level);
+
+  /// No description provided for @rcelLevelUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {level}.'**
+  String rcelLevelUpBody(int level);
+
+  /// No description provided for @rcelBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge earned: {name}'**
+  String rcelBadge(String name);
+
+  /// No description provided for @rcelBadgeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge earned'**
+  String get rcelBadgeUnknown;
+
+  /// No description provided for @rcelCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card unlocked: {name}'**
+  String rcelCard(String name);
+
+  /// No description provided for @rcelCardUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Card unlocked'**
+  String get rcelCardUnknown;
+
+  /// No description provided for @rcelProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'66-Day Reset complete'**
+  String get rcelProgram;
+
+  /// No description provided for @rcelProgramBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All 66 days are checked in.'**
+  String get rcelProgramBody;
+
+  /// No description provided for @rcelChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly challenge complete'**
+  String get rcelChallenge;
+
+  /// No description provided for @rcelStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-day streak'**
+  String rcelStreak(int count);
+
+  /// No description provided for @rcelCombo.
+  ///
+  /// In en, this message translates to:
+  /// **'Combo of {count}'**
+  String rcelCombo(int count);
+
+  /// No description provided for @rcelXp.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} XP'**
+  String rcelXp(int amount);
+
+  /// No description provided for @rcelSeasonEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Season {number} ended: {rank}'**
+  String rcelSeasonEnded(int number, String rank);
 }
 
 class _AppLocalizationsDelegate

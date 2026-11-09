@@ -9,6 +9,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
+import 'achievements_screen.dart';
 import 'character_screen.dart';
 import 'collection_screen.dart';
 import 'program_screen.dart';
@@ -27,6 +28,7 @@ class ProgressionScreen extends StatelessWidget {
         ProgressionTab.character => const [CharacterSections()],
         ProgressionTab.cards => const [CardsSection()],
         ProgressionTab.program => const [ProgramSection()],
+        ProgressionTab.achievements => const [AchievementsSection()],
         // The other sections arrive with their own screens.
         _ => const [],
       },

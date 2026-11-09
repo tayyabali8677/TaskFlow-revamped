@@ -16671,4 +16671,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rprogHistoryEnded => 'Ended';
+
+  @override
+  String rbadgeSummary(int owned, int total, int percent) {
+    return '$owned of $total earned, $percent% complete';
+  }
+
+  @override
+  String rbadgeTierCount(String tier, int owned, int total) {
+    return '$tier: $owned of $total';
+  }
+
+  @override
+  String get rbadgeTierBronze => 'Bronze';
+
+  @override
+  String get rbadgeTierSilver => 'Silver';
+
+  @override
+  String get rbadgeTierGold => 'Gold';
+
+  @override
+  String get rbadgeTierDiamond => 'Diamond';
+
+  @override
+  String get rbadgeFilterAll => 'All';
+
+  @override
+  String get rbadgeStateEarned => 'Earned';
+
+  @override
+  String get rbadgeStateNotYet => 'Not yet';
+
+  @override
+  String rbadgeTileLabel(String name, String tier, String state) {
+    return '$name, $tier, $state';
+  }
+
+  @override
+  String rbadgeProgress(int current, int target) {
+    return '$current of $target';
+  }
+
+  @override
+  String rbadgeEarnedOn(String date) {
+    return 'Earned $date';
+  }
+
+  @override
+  String get rbadgeCondition => 'What it takes';
+
+  @override
+  String rbadgeNeeds(String description, int target) {
+    return '$description Needs $target.';
+  }
+
+  @override
+  String get rbadgeNoMatchTitle => 'No badges match';
+
+  @override
+  String get rbadgeNoMatchBody => 'Try another tier or show every badge.';
+
+  @override
+  String get rbadgeClear => 'Show all badges';
+
+  @override
+  String get rbadgeClose => 'Close';
+
+  @override
+  String get rcelDismiss => 'Dismiss';
+
+  @override
+  String get rcelView => 'View';
+
+  @override
+  String get rcelRegion => 'Celebration';
+
+  @override
+  String rcelLevelUp(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String rcelLevelUpBody(int level) {
+    return 'You reached level $level.';
+  }
+
+  @override
+  String rcelBadge(String name) {
+    return 'Badge earned: $name';
+  }
+
+  @override
+  String get rcelBadgeUnknown => 'Badge earned';
+
+  @override
+  String rcelCard(String name) {
+    return 'Card unlocked: $name';
+  }
+
+  @override
+  String get rcelCardUnknown => 'Card unlocked';
+
+  @override
+  String get rcelProgram => '66-Day Reset complete';
+
+  @override
+  String get rcelProgramBody => 'All 66 days are checked in.';
+
+  @override
+  String get rcelChallenge => 'Weekly challenge complete';
+
+  @override
+  String rcelStreak(int count) {
+    return '$count-day streak';
+  }
+
+  @override
+  String rcelCombo(int count) {
+    return 'Combo of $count';
+  }
+
+  @override
+  String rcelXp(int amount) {
+    return '+$amount XP';
+  }
+
+  @override
+  String rcelSeasonEnded(int number, String rank) {
+    return 'Season $number ended: $rank';
+  }
 }

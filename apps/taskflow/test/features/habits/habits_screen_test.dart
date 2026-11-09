@@ -459,11 +459,10 @@ void main() {
 
   group('empty, loading and error', () {
     testWidgets('empty explains habits and offers starters', (tester) async {
-      final h = await _open(tester);
+      // 900 px tall: the header grew by the Progress link and wraps, which
+      // pushed the starters below the fold of an 800 px window.
+      final h = await _open(tester, size: const Size(1280, 900));
       expect(find.text('Habits you repeat, counted for you'), findsOneWidget);
-      // The header grew by the Progress link, which can push the starters
-      // below the fold of an 800 px window.
-      await tester.ensureVisible(find.text('Add Read'));
       await tester.tap(find.text('Add Read'));
       await tester.pumpAndSettle();
       await h.settle();

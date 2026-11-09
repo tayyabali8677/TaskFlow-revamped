@@ -117,6 +117,8 @@ const _prefixes = <String>{
   'rpg', // Progression shell and character S-70 (P7-T19)
   'rcard', // Card collection S-71 (P7-T20)
   'rprog', // 66-Day Reset S-72 (P7-T20)
+  'rbadge', // Achievements S-74 (P7-T21)
+  'rcel', // Celebration overlay S-75 (P7-T21)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

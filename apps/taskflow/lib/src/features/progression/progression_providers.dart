@@ -129,6 +129,32 @@ final cardBoardProvider =
   return liveRpg(ref, awards.cardDates);
 });
 
+// ── badges ────────────────────────────────────────────────────────────────
+
+/// The owned badges with their dates, and the measured facts the progress
+/// toward the rest is read from.
+final class BadgeBoard {
+  const BadgeBoard({required this.owned, required this.facts});
+
+  final Map<String, LocalDate> owned;
+  final BadgeFacts facts;
+}
+
+final badgeBoardProvider = StreamProvider.autoDispose<BadgeBoard>((ref) {
+  final awards = ref.watch(rpgAwardRepositoryProvider);
+  final awarder = ref.watch(rpgAwarderProvider);
+  return liveRpg(ref, () async {
+    final ledger = await awards.ledger();
+    final owned = await awards.badgeDates();
+    final facts = (await awarder.readBadgeFacts(ledger)).withDerived(
+      totalXp: ledger.totalXp,
+      level: ledger.level,
+      badgesEarned: owned.length,
+    );
+    return BadgeBoard(owned: owned, facts: facts);
+  });
+});
+
 // ── the 66-day program ────────────────────────────────────────────────────
 
 /// A program that was reset or ended, for the history.
