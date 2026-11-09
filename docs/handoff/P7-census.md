@@ -1,0 +1,80 @@
+# P7 census (P7-T01)
+
+Written 2026-11-09. The machine-checked part is `docs/specs/coverage.txt`
+(one line per screen S-01 to S-96, state ST-01 to ST-12 and locked feature F-01
+to F-20) and `apps/taskflow/test/spec_coverage_test.dart`. This page is the
+readable summary: what the census found, the gap list, and what already exists
+so later tasks do not rebuild it.
+
+## Result
+
+| | Count |
+|---|---|
+| Screens in `01-SCREEN-INVENTORY.md` | 96 |
+| States ST-01 to ST-12 | 12 |
+| Locked features (`00` section 2.1) | 20 |
+| Mapped to code and a test (`built`) | see the manifest; every one names a file that exists and a test file with tests |
+| Partly built | S-20, S-23 |
+| Deliberately skipped | S-91 (old-app import), ST-03 (offline: not applicable) |
+
+The test fails when a screen, state or feature appears in or disappears from the
+specs without a manifest line, when a named file is missing, when a named test
+file has no tests, when the set of gaps differs from `knownGaps` in the test,
+and when `app_routes.dart` gets a new top-level path constant nobody has
+accounted for.
+
+## Gap list (after this census)
+
+Closed in this phase by their own tasks, then removed from `knownGaps`:
+
+| Item | Closed by |
+|---|---|
+| S-50 Distraction blocker, F-10 | P7-T33 |
+| ST-12 Voice capture, F-09 | P7-T34 |
+| F-15 Task PDF, F-16 Weekly print planner, F-17 Dashboard export, F-18 Standup export | P7-T39 |
+
+Still open at the end of this phase, with the reason in the manifest:
+
+| Item | What is missing | Size |
+|---|---|---|
+| S-04 Daily note | no "the note for this date" entry point | S |
+| S-12 Saved views | filters cannot be stored under a name | M |
+| S-14 Logbook | no list of completed tasks grouped by day | S |
+| S-20 Schedule | no dedicated occurrences screen (occurrences show in lists) | M |
+| S-23 Heatmap | habits have a year heatmap, no calendar-wide one | M |
+| S-68 Statements | no monthly statement view or export | M |
+| S-69 Finance analytics | trend screen beyond the dashboard | L |
+| ST-11 Very large data | lists are lazy; no 10,000-task behaviour test | M (P9-T09) |
+| F-20 Five languages | P9 | L each |
+| S-91 Import conflict resolution | skipped on purpose (old-app import is out of scope) | n/a |
+
+## What already exists (so nothing is rebuilt)
+
+Tables in `schemaTables` (schema v9), by owner. Infra means a sync, search or
+device-local table with no screen of its own.
+
+| Owner | Tables |
+|---|---|
+| Tasks S-07 to S-11, S-13, S-17 | `tasks`, `subtasks`, `tags`, `task_tags`, `task_relations`, `task_votes`, `assignees`, `custom_field_defs`, `custom_field_values` |
+| Projects, goals, sprints S-25 to S-33 | `projects`, `areas`, `milestones`, `goals`, `key_results`, `goal_links`, `sprints`, `sprint_tasks`, `weekly_reviews` |
+| Templates S-16, S-34 | `templates`, `template_items` |
+| Recurrence and reminders S-18, S-19, S-24 | `recurrence_rules`, `recurrence_overrides`, `reminders`, `reminder_registrations` (infra) |
+| Time S-06, S-88 | `energy_zones`, daily plan blocks on `tasks` |
+| Habits, routine, wellness S-36 to S-45 | `habits`, `habit_completions`, `habit_skips`, `habit_challenges`, `routine_items`, `routine_logs`, `ritual_logs`, `mood_logs`, `sleep_logs`, `gratitude_entries`, `wellness_days` |
+| Focus S-46 to S-49 | `focus_sessions`, `focus_timer_state` (infra) |
+| Notes S-51 to S-57 | `notes`, `note_folders`, `note_tags`, `note_versions`, `note_task_links`, `note_link_index` (infra), `notes_fts` (infra), `whiteboards`, `whiteboard_elements`, `reading_items`, `reading_item_tags` |
+| Finance S-58 to S-67 | `accounts`, `transactions`, `transfers`, `finance_categories`, `budgets`, `savings_goals`, `savings_contributions`, `debts`, `debt_repayments`, `transaction_receipts`, `files` |
+| Character S-70 to S-76 | `xp_events`, `badges`, `rpg_cards`, `rpg_profiles`, `rpg_programs`, `rpg_program_days` |
+| Automation and activity S-77 to S-82 | `automation_rules`, `automation_logs`, `scheduled_triggers`, `activity_log` |
+| Student S-35 | `subjects`, `assignments`, `exams`, `study_logs` |
+| Today widgets (EX-01) | `dashboard_widgets` |
+| Infra (sync, device, import) | `device`, `device_preferences`, `import_runs`, `import_records`, `sync_*` |
+
+Existing pieces the later tasks reuse: the natural-language capture parser
+(`tf_domain/lib/src/nlp`), the export framework (`ExporterRegistry`,
+`ExportContext`, cancellation and progress; `tf_domain/lib/src/export`), the
+`FileGateway` save dialog, `FocusController` (session running state), the
+module enablement guard (`modules.dart`, `route_guard.dart`), the device
+preference store. Energy zones, story points, task relations, custom statuses
+(fixed set by decision P7-D2), `settings` keys and charts all exist. The PDF
+package is chosen in P7-T39 (`pdf`, see `docs/superpowers/specs/`).
