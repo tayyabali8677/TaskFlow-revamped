@@ -53,6 +53,7 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
   late final WhiteboardRepository _repo;
   Map<String, WbItem> _byId = {};
   List<WbItem> _items = const [];
+  List<WhiteboardElementRow>? _rowsSeen;
 
   bool _pen = false;
   final List<double> _stroke = [];
@@ -366,8 +367,14 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
     _strokeLabel = l10n.wbKindStroke;
     final c = TfColorSet.of(context);
     final rows = ref.watch(whiteboardElementsProvider(widget.boardId));
-    _items = wbItemsOf(rows.value ?? const []);
-    _byId = {for (final i in _items) i.id: i};
+    // Parsing every row (style and stroke JSON) is O(n): do it when the rows
+    // change, not on every pointer move of a stroke or pan.
+    final list = rows.value;
+    if (!identical(list, _rowsSeen) || _rowsSeen == null) {
+      _rowsSeen = list;
+      _items = wbItemsOf(list ?? const []);
+      _byId = {for (final i in _items) i.id: i};
+    }
     final canvasItems = [
       for (final i in _items)
         if (!i.isConnector)

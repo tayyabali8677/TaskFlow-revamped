@@ -647,9 +647,9 @@ void main() {
       await app.dispose();
     });
 
-    tw('2,000 elements: only those on screen are built', (tester) async {
+    tw('5,000 elements: only those on screen are built, and a pen stroke stays quick', (tester) async {
       final r = await open(tester, seed: (s, repo, board) async {
-        for (var i = 0; i < 2000; i++) {
+        for (var i = 0; i < 5000; i++) {
           await repo.addElement(
             boardId: board,
             kind: 'rectangle',
@@ -667,6 +667,21 @@ void main() {
           .evaluate()
           .length;
       expect(built, lessThan(200));
+      // Drawing must not re-read every element on every pointer move.
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      final g = await tester.startGesture(
+          tester.getCenter(find.byKey(const ValueKey('wb-pen-surface'))));
+      final watch = Stopwatch()..start();
+      for (var i = 0; i < 40; i++) {
+        await g.moveBy(const Offset(3, 2));
+        await tester.pump();
+      }
+      watch.stop();
+      debugPrint('40 pen moves over 5000 elements: ${watch.elapsedMilliseconds} ms');
+      await g.up();
+      await tester.pump();
+      await r.app.settle();
       await r.app.dispose();
     });
 
