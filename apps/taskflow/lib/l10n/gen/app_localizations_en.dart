@@ -22605,4 +22605,279 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cateditFixedNote =>
       'Custom statuses and renaming priorities are not part of this version.';
+
+  @override
+  String get blockerTitle => 'Distraction blocker';
+
+  @override
+  String get blockerSubtitle =>
+      'Keep chosen apps and sites out of the way while a focus session runs.';
+
+  @override
+  String get blockerLink => 'Distraction blocker';
+
+  @override
+  String get blockerCapTitle => 'What this build can block';
+
+  @override
+  String get blockerCapNone =>
+      'Nothing. This build cannot block apps or websites.';
+
+  @override
+  String get blockerCapNoneBody =>
+      'Your list is kept, and the focus lock below still works. Blocking will show up here when this device supports it.';
+
+  @override
+  String get blockerCapAppsOnly =>
+      'Apps on this device. Websites cannot be blocked.';
+
+  @override
+  String get blockerCapSitesOnly =>
+      'Websites on this device. Apps cannot be blocked.';
+
+  @override
+  String get blockerCapBoth => 'Apps and websites on this device.';
+
+  @override
+  String get blockerPermTitle => 'Permissions needed';
+
+  @override
+  String get blockerPermBody =>
+      'Blocking cannot start until these are allowed in the system settings.';
+
+  @override
+  String get blockerPermUsageAccess => 'Usage access';
+
+  @override
+  String get blockerPermUsageAccessWhy =>
+      'Lets TaskFlow see which app is open.';
+
+  @override
+  String get blockerPermAccessibility => 'Accessibility';
+
+  @override
+  String get blockerPermAccessibilityWhy =>
+      'Lets TaskFlow notice an app the moment it opens.';
+
+  @override
+  String get blockerPermDrawOverApps => 'Display over other apps';
+
+  @override
+  String get blockerPermDrawOverAppsWhy =>
+      'Lets TaskFlow show the block screen.';
+
+  @override
+  String blockerPermOpen(String name) {
+    return 'Open settings for $name';
+  }
+
+  @override
+  String blockerPermOpenFailed(String name) {
+    return 'The settings page could not be opened. Open the system settings and look for $name.';
+  }
+
+  @override
+  String get blockerPermRecheck => 'Check again';
+
+  @override
+  String get blockerStatusTitle => 'Status';
+
+  @override
+  String get blockerSwitchLabel => 'Block during focus sessions';
+
+  @override
+  String get blockerSwitchUnavailable =>
+      'Blocking is not available in this build.';
+
+  @override
+  String get blockerStatusUnavailable =>
+      'Not blocking. This build cannot block.';
+
+  @override
+  String get blockerStatusOff => 'Off.';
+
+  @override
+  String get blockerStatusWaiting =>
+      'On. Blocking starts with your next focus session.';
+
+  @override
+  String get blockerStatusNoItems =>
+      'On, but the list has nothing to block yet.';
+
+  @override
+  String get blockerStatusNeedsPermission =>
+      'On, but waiting for a permission.';
+
+  @override
+  String get blockerStatusBlocking => 'Blocking now.';
+
+  @override
+  String blockerStatusPaused(String time) {
+    return 'Paused until $time.';
+  }
+
+  @override
+  String get blockerStatusOnce => 'The next blocked item will be let through.';
+
+  @override
+  String get blockerSessionRunning => 'A focus session is running.';
+
+  @override
+  String get blockerSessionNone => 'No focus session is running.';
+
+  @override
+  String get blockerStrictLabel => 'Strict mode';
+
+  @override
+  String get blockerStrictHelp =>
+      'During a session the list cannot be changed and blocking cannot be paused. This only locks this screen. It does not stop you closing the app or changing system settings.';
+
+  @override
+  String get blockerStrictUnavailable =>
+      'Strict mode needs blocking, which this build cannot do.';
+
+  @override
+  String get blockerStrictLocked =>
+      'Strict mode is on. The list is locked until the session ends.';
+
+  @override
+  String get blockerStrictOffLocked =>
+      'Strict mode cannot be turned off during a session.';
+
+  @override
+  String get blockerLockTitle => 'Focus lock';
+
+  @override
+  String get blockerLockBody =>
+      'Leaving a running focus session by going back or closing the window asks first. This works on every build.';
+
+  @override
+  String get blockerLockToggle => 'Ask before leaving a focus session';
+
+  @override
+  String get blockerLockDialogTitle => 'Leave your focus session?';
+
+  @override
+  String get blockerLockDialogBody =>
+      'A session is still running. Leaving now breaks your focus.';
+
+  @override
+  String get blockerLockStay => 'Stay';
+
+  @override
+  String get blockerLockLeave => 'Leave anyway';
+
+  @override
+  String get blockerListTitle => 'Blocklist';
+
+  @override
+  String get blockerListIntro =>
+      'Apps and sites to keep away during a focus session. An allowed entry is let through even when a block entry matches it.';
+
+  @override
+  String get blockerKindApp => 'App';
+
+  @override
+  String get blockerKindSite => 'Website';
+
+  @override
+  String get blockerModeBlock => 'Block';
+
+  @override
+  String get blockerModeAllow => 'Allow';
+
+  @override
+  String get blockerAddLabel => 'App or website';
+
+  @override
+  String get blockerAddHintApp => 'A program or package name, such as chrome';
+
+  @override
+  String get blockerAddHintSite => 'A site, such as youtube.com';
+
+  @override
+  String get blockerAddButton => 'Add';
+
+  @override
+  String get blockerAddEmpty => 'Type an app or a site first.';
+
+  @override
+  String get blockerAddInvalid => 'That is not a valid app name or site.';
+
+  @override
+  String get blockerAddDuplicate => 'That entry is already in the list.';
+
+  @override
+  String get blockerListEmpty =>
+      'Nothing is on the list yet. Add an app or a site above.';
+
+  @override
+  String get blockerListAppsHeading => 'Apps';
+
+  @override
+  String get blockerListSitesHeading => 'Websites';
+
+  @override
+  String blockerItemAllowed(String pattern) {
+    return '$pattern (allowed)';
+  }
+
+  @override
+  String blockerItemRemove(String pattern) {
+    return 'Remove $pattern';
+  }
+
+  @override
+  String get blockerOverrideTitle => 'Let something through';
+
+  @override
+  String get blockerOverrideBody =>
+      'Pause blocking for a short time, or let one blocked item through. Every use is logged.';
+
+  @override
+  String get blockerOverride5 => 'Pause 5 minutes';
+
+  @override
+  String get blockerOverride15 => 'Pause 15 minutes';
+
+  @override
+  String get blockerOverrideOnce => 'Unlock once';
+
+  @override
+  String get blockerOverrideNeedsBlocking =>
+      'Only available while a focus session is being blocked.';
+
+  @override
+  String get blockerOverrideStrict => 'Not available in strict mode.';
+
+  @override
+  String get blockerLogTitle => 'Override log';
+
+  @override
+  String get blockerLogEmpty => 'No overrides yet.';
+
+  @override
+  String blockerLogLine(String when, String choice) {
+    return '$when: $choice';
+  }
+
+  @override
+  String get blockerChoice5 => 'paused 5 minutes';
+
+  @override
+  String get blockerChoice15 => 'paused 15 minutes';
+
+  @override
+  String get blockerChoiceOnce => 'unlocked once';
+
+  @override
+  String get blockerSaveFailed =>
+      'That change could not be saved. Nothing was changed.';
+
+  @override
+  String get blockerStartFailed =>
+      'Blocking could not start. Your focus session is not affected.';
+
+  @override
+  String get blockerDismiss => 'Dismiss';
 }

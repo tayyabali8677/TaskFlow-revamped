@@ -18,7 +18,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// each with its reason in the manifest. Keep sorted.
 const Set<String> knownGaps = {
   'F-09', // voice capture: P7-T34
-  'F-10', // distraction blocker: P7-T33
   'F-15', // task PDF: P7-T39
   'F-16', // weekly print planner: P7-T39
   'F-17', // dashboard export: P7-T39
@@ -27,7 +26,6 @@ const Set<String> knownGaps = {
   'S-04', // daily note
   'S-12', // saved views
   'S-14', // logbook
-  'S-50', // distraction blocker: P7-T33
   'S-68', // finance statements
   'S-69', // finance analytics
   'ST-11', // very large data set: P9-T09
@@ -42,6 +40,8 @@ const Set<String> knownSkips = {
 
 /// Items built but not complete: the part that is missing is in the note.
 const Set<String> knownPartials = {
+  'F-10', // blocker: focus lock and honest screen, no OS enforcement
+  'S-50', // same
   'S-20', // schedule: occurrences in lists, no dedicated screen
   'S-23', // heatmap: habits only
 };
@@ -237,6 +237,7 @@ const Set<String> _knownRoutePaths = {
   '/focus',
   '/focus/history',
   '/focus/sound',
+  '/focus/blocker',
   '/wellness',
   '/goals',
   '/milestones',

@@ -10,6 +10,7 @@ export 'src/audio/ambient.dart';
 export 'src/audio/binaural.dart';
 export 'src/audio/wav.dart';
 export 'src/automation/automation_engine.dart';
+export 'src/blocker/blocker.dart';
 export 'src/automation/automation_log.dart';
 export 'src/automation/automation_model.dart';
 export 'src/automation/rule_analysis.dart';
