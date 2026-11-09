@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/core/theme/theme_mode_controller.dart';
+import 'package:taskflow/src/features/progression/progression_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/search/search_registry.dart';
 import 'package:taskflow/src/router/app_router.dart';
@@ -47,8 +48,19 @@ Future<AppHarness> _app(
       size: size,
       textScale: textScale,
       seed: seed,
-      overrides: overrides,
+      // Completing a task earns XP; its celebration card has a timer that
+      // starts in real time inside the database write. These tests are about
+      // the palette, so the card is switched off.
+      overrides: [
+        celebrationsEnabledProvider.overrideWith(_CelebrationsOff.new),
+        ...overrides,
+      ],
     );
+
+class _CelebrationsOff extends CelebrationsEnabledNotifier {
+  @override
+  Future<bool> build() async => false;
+}
 
 Future<void> _ctrl(WidgetTester tester, LogicalKeyboardKey key) async {
   await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);

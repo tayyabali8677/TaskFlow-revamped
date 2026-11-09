@@ -259,13 +259,19 @@ class _CelebrationCardState extends ConsumerState<_CelebrationCard>
                 ],
               ),
             ),
-            IconButton(
-              key: const ValueKey('rcel-dismiss'),
-              tooltip: l10n.rcelDismiss,
-              icon: const Icon(Icons.close),
-              onPressed: () => ref
-                  .read(celebrationControllerProvider.notifier)
-                  .dismiss(widget.event.key),
+            // No tooltip: this card sits above the navigator, so there is no
+            // Overlay for a tooltip to use. The label is spoken instead.
+            Semantics(
+              button: true,
+              label: l10n.rcelDismiss,
+              excludeSemantics: true,
+              child: IconButton(
+                key: const ValueKey('rcel-dismiss'),
+                icon: const Icon(Icons.close),
+                onPressed: () => ref
+                    .read(celebrationControllerProvider.notifier)
+                    .dismiss(widget.event.key),
+              ),
             ),
           ],
         ),
