@@ -48,6 +48,8 @@ import 'task_list_providers.dart';
 import 'task_list_state.dart';
 import 'table/table_prefs.dart';
 import 'table/table_view.dart';
+import 'mindmap/mindmap_panel.dart';
+import 'timeline/gantt_panel.dart';
 import 'task_list_view.dart';
 import 'view_mode.dart';
 
@@ -394,6 +396,14 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                       value: TasksViewMode.files,
                       label: l10n.tfilesViewName,
                     ),
+                    TfSegment(
+                      value: TasksViewMode.timeline,
+                      label: l10n.ganttViewName,
+                    ),
+                    TfSegment(
+                      value: TasksViewMode.mindmap,
+                      label: l10n.mmapViewName,
+                    ),
                   ],
                 ),
               ),
@@ -616,6 +626,84 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
           padding: pagePadding,
         );
 
+        Widget timeline(List<TaskRow> rows) => LayoutBuilder(
+              builder: (context, box) {
+                final height = math.max(560.0, box.maxHeight - 120);
+                return SingleChildScrollView(
+                  key: const ValueKey('task-timeline-page'),
+                  padding: EdgeInsets.fromLTRB(
+                    gutter,
+                    contextualTop ? TfSpacing.s4 : gutter,
+                    gutter,
+                    bottomInset,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      header,
+                      if (rows.isEmpty)
+                        _empty(context, prefs, filters, counts)
+                      else
+                        SizedBox(
+                          height: height,
+                          child: GanttPanel(
+                            key: const ValueKey('task-timeline'),
+                            tasks: rows,
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            );
+
+        final Widget timelineBody = ErrorBoundary<List<TaskRow>>(
+          value: tasks,
+          reportAs: 'TasksTimeline',
+          onRetry: () => ref.invalidate(taskListTasksProvider),
+          loading: (_) => skeletonBoard(),
+          data: (context, rows) => timeline(rows),
+        );
+
+        Widget mindmap(List<TaskRow> rows) => LayoutBuilder(
+              builder: (context, box) {
+                final height = math.max(560.0, box.maxHeight - 120);
+                return SingleChildScrollView(
+                  key: const ValueKey('task-mindmap-page'),
+                  padding: EdgeInsets.fromLTRB(
+                    gutter,
+                    contextualTop ? TfSpacing.s4 : gutter,
+                    gutter,
+                    bottomInset,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      header,
+                      if (rows.isEmpty)
+                        _empty(context, prefs, filters, counts)
+                      else
+                        SizedBox(
+                          height: height,
+                          child: MindMapPanel(
+                            key: const ValueKey('task-mindmap'),
+                            tasks: rows,
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            );
+
+        final Widget mindmapBody = ErrorBoundary<List<TaskRow>>(
+          value: tasks,
+          reportAs: 'TasksMindMap',
+          onRetry: () => ref.invalidate(taskListTasksProvider),
+          loading: (_) => skeletonBoard(),
+          data: (context, rows) => mindmap(rows),
+        );
+
         return PopScope(
           canPop: !selecting,
           onPopInvokedWithResult: (didPop, _) {
@@ -641,51 +729,65 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                                 ? galleryBody
                                 : mode == TasksViewMode.files
                                     ? filesBody
-                                    : ErrorBoundary<List<TaskRow>>(
-                                        value: tasks,
-                                        reportAs: 'TasksList',
-                                        onRetry: () => ref
-                                            .invalidate(taskListTasksProvider),
-                                        loading: (context) => list(
-                                            const [],
-                                            TfSkeletonList(
-                                              semanticLabel: l10n.commonLoading,
-                                            )),
-                                        data: (context, rows) => rows.isEmpty
-                                            ? !occurrences.hasValue &&
-                                                    !occurrences.hasError
-                                                // Repeating tasks may still fill the list: never
-                                                // a false empty state while they load.
-                                                ? list(
+                                    : mode == TasksViewMode.timeline
+                                        ? timelineBody
+                                        : mode == TasksViewMode.mindmap
+                                            ? mindmapBody
+                                            : ErrorBoundary<List<TaskRow>>(
+                                                value: tasks,
+                                                reportAs: 'TasksList',
+                                                onRetry: () => ref.invalidate(
+                                                    taskListTasksProvider),
+                                                loading: (context) => list(
                                                     const [],
                                                     TfSkeletonList(
                                                       semanticLabel:
                                                           l10n.commonLoading,
-                                                      rows: 4,
-                                                    ),
-                                                  )
-                                                : (occurrences.value?.isEmpty ??
-                                                        true)
-                                                    ? list(
-                                                        const [],
-                                                        _empty(context, prefs,
-                                                            filters, counts))
-                                                    : list(const [], null)
-                                            : list(
-                                                groupTasks(
-                                                  rows,
-                                                  prefs.groupBy,
-                                                  today: today,
-                                                  projectNames: {
-                                                    for (final p
-                                                        in projects.values)
-                                                      p.id: p.name,
-                                                  },
-                                                  tagsByTask: tagsByTask,
-                                                ),
-                                                null,
+                                                    )),
+                                                data: (context, rows) => rows
+                                                        .isEmpty
+                                                    ? !occurrences.hasValue &&
+                                                            !occurrences
+                                                                .hasError
+                                                        // Repeating tasks may still fill the list: never
+                                                        // a false empty state while they load.
+                                                        ? list(
+                                                            const [],
+                                                            TfSkeletonList(
+                                                              semanticLabel: l10n
+                                                                  .commonLoading,
+                                                              rows: 4,
+                                                            ),
+                                                          )
+                                                        : (occurrences.value
+                                                                    ?.isEmpty ??
+                                                                true)
+                                                            ? list(
+                                                                const [],
+                                                                _empty(
+                                                                    context,
+                                                                    prefs,
+                                                                    filters,
+                                                                    counts))
+                                                            : list(
+                                                                const [], null)
+                                                    : list(
+                                                        groupTasks(
+                                                          rows,
+                                                          prefs.groupBy,
+                                                          today: today,
+                                                          projectNames: {
+                                                            for (final p
+                                                                in projects
+                                                                    .values)
+                                                              p.id: p.name,
+                                                          },
+                                                          tagsByTask:
+                                                              tagsByTask,
+                                                        ),
+                                                        null,
+                                                      ),
                                               ),
-                                      ),
                   ),
                   if (selecting && !contextualTop) bar,
                 ],

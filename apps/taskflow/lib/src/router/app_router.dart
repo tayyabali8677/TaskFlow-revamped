@@ -11,6 +11,7 @@ import '../features/automations/automations_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/custom_fields/custom_fields_screen.dart';
 import '../features/eisenhower/eisenhower_screen.dart';
+import '../features/dependencies/dependency_graph_screen.dart';
 import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
@@ -19,6 +20,7 @@ import '../features/goals/goals_screen.dart';
 import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
+import '../features/knowledge/knowledge_graph_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
 import '../features/people/people_screen.dart';
 import '../features/sprints/sprints_screen.dart';
@@ -30,12 +32,14 @@ import '../features/plan/energy_zones_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/projects/project_detail_screen.dart';
 import '../features/review/weekly_review_screen.dart';
+import '../features/roadmap/roadmap_screen.dart';
 import '../features/ritual/ritual_hub_screen.dart';
 import '../features/routine/routine_screen.dart';
 import '../features/progression/progression_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
 import '../features/search/search_screen.dart';
+import '../features/whiteboard/whiteboard_screen.dart';
 import '../features/wellness/gratitude_screen.dart';
 import '../features/wellness/mood_screen.dart';
 import '../features/wellness/sleep_screen.dart';
@@ -254,6 +258,18 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             name: 'reading',
             builder: (context, state) => const ReadingScreen(),
           ),
+          GoRoute(
+            path: knowledgeGraphPath,
+            name: 'knowledge-graph',
+            builder: (context, state) => const KnowledgeGraphScreen(),
+          ),
+          GoRoute(
+            path: whiteboardPath,
+            name: 'whiteboard',
+            builder: (context, state) => WhiteboardScreen(
+              boardId: WhiteboardRoute.fromState(state).boardId,
+            ),
+          ),
         ],
       TfDestination.tasks => [
           GoRoute(
@@ -379,6 +395,18 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: tagsPath,
             name: 'tags',
             builder: (context, state) => const TagsScreen(),
+          ),
+          GoRoute(
+            path: roadmapPath,
+            name: 'roadmap',
+            builder: (context, state) => const RoadmapScreen(),
+          ),
+          GoRoute(
+            path: dependenciesPath,
+            name: 'dependencies',
+            builder: (context, state) => DependencyGraphScreen(
+              projectId: DependenciesRoute.fromState(state).projectId,
+            ),
           ),
           GoRoute(
             path: milestonesPath,

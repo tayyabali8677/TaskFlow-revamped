@@ -837,6 +837,29 @@ final class TaskRepository {
         .map((rows) => _postProcess(rows, dartText, sort));
   }
 
+  /// Live tasks, open and closed, that have a start, due or scheduled date:
+  /// what the timeline and the roadmap draw. With [projectId], only that
+  /// project's. Sorted by start (or due) date, then title.
+  Stream<List<TaskRow>> watchDated({String? projectId}) {
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) =>
+            _visible(t) &
+            (t.startDate.isNotNull() |
+                t.dueDate.isNotNull() |
+                t.scheduledDate.isNotNull()) &
+            (projectId == null
+                ? const Constant(true)
+                : t.projectId.equals(projectId)),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.dueDate),
+        (t) => OrderingTerm.asc(t.title.lower()),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    return query.watch();
+  }
+
   /// Title/notes substring search over live, non-template tasks. `%`, `_`,
   /// `\` and quotes in [q] are literal. Archived tasks are excluded unless
   /// [includeArchived]. Open tasks first, then most recently edited.

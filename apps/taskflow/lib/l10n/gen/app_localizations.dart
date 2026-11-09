@@ -7433,6 +7433,30 @@ abstract class AppLocalizations {
   /// **'Open the reading list'**
   String get paletteCmdGoReading;
 
+  /// No description provided for @paletteCmdGoRoadmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the roadmap'**
+  String get paletteCmdGoRoadmap;
+
+  /// No description provided for @paletteCmdGoDependencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the dependency graph'**
+  String get paletteCmdGoDependencies;
+
+  /// No description provided for @paletteCmdGoWhiteboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the whiteboard'**
+  String get paletteCmdGoWhiteboard;
+
+  /// No description provided for @paletteCmdGoKnowledgeGraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the knowledge graph'**
+  String get paletteCmdGoKnowledgeGraph;
+
   /// No description provided for @paletteCmdGoTemplates.
   ///
   /// In en, this message translates to:
@@ -23308,6 +23332,30 @@ abstract class AppLocalizations {
   /// **'Show the previous or next receipt'**
   String get kbdDescReceiptStep;
 
+  /// No description provided for @kbdDescGanttBar.
+  ///
+  /// In en, this message translates to:
+  /// **'On a timeline bar: Alt and Left or Right move its first day, Shift and Left or Right its last day (Left or Right alone moves the whole bar)'**
+  String get kbdDescGanttBar;
+
+  /// No description provided for @kbdDescWhiteboardUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard: undo'**
+  String get kbdDescWhiteboardUndo;
+
+  /// No description provided for @kbdDescWhiteboardRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard: redo'**
+  String get kbdDescWhiteboardRedo;
+
+  /// No description provided for @kbdDescWhiteboardDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard: duplicate the selection'**
+  String get kbdDescWhiteboardDuplicate;
+
   /// No description provided for @kbdDescFormSave.
   ///
   /// In en, this message translates to:
@@ -28468,6 +28516,1458 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{remaining} of {total} {unit} remain; an even pace would leave {ideal}.'**
   String sprintChartSummary(int remaining, int total, String unit, int ideal);
+
+  /// No description provided for @ganttViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get ganttViewName;
+
+  /// No description provided for @ganttTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roadmap'**
+  String get ganttTitle;
+
+  /// No description provided for @ganttProjectsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get ganttProjectsLink;
+
+  /// No description provided for @ganttScaleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get ganttScaleLabel;
+
+  /// No description provided for @ganttScaleButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale: {scale}'**
+  String ganttScaleButton(String scale);
+
+  /// No description provided for @ganttScaleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get ganttScaleDay;
+
+  /// No description provided for @ganttScaleWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get ganttScaleWeek;
+
+  /// No description provided for @ganttScaleMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get ganttScaleMonth;
+
+  /// No description provided for @ganttScaleQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get ganttScaleQuarter;
+
+  /// No description provided for @ganttQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Q {quarter}'**
+  String ganttQuarter(int quarter);
+
+  /// No description provided for @ganttGroupBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by'**
+  String get ganttGroupBy;
+
+  /// No description provided for @ganttGroupButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {group}'**
+  String ganttGroupButton(String group);
+
+  /// No description provided for @ganttGroupNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grouping'**
+  String get ganttGroupNone;
+
+  /// No description provided for @ganttGroupProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get ganttGroupProject;
+
+  /// No description provided for @ganttGroupArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get ganttGroupArea;
+
+  /// No description provided for @ganttNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get ganttNoProject;
+
+  /// No description provided for @ganttNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get ganttNoArea;
+
+  /// No description provided for @ganttCriticalPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Show critical path'**
+  String get ganttCriticalPath;
+
+  /// No description provided for @ganttLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar colour shows status. The filled part shows progress. The copper line is today.'**
+  String get ganttLegend;
+
+  /// No description provided for @ganttArrowsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency arrows could not be loaded. The bars are still shown.'**
+  String get ganttArrowsFailed;
+
+  /// No description provided for @ganttCycleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task is part of a circular dependency.} other{{count} tasks are part of circular dependencies.}}'**
+  String ganttCycleNote(int count);
+
+  /// No description provided for @ganttEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No dated tasks to plot'**
+  String get ganttEmptyTitle;
+
+  /// No description provided for @ganttEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a task a start or due date and it appears here as a bar.'**
+  String get ganttEmptyMessage;
+
+  /// No description provided for @ganttSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 bar} other{{count} bars}}'**
+  String ganttSummary(int count);
+
+  /// No description provided for @ganttBarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {start} to {end}'**
+  String ganttBarLabel(String title, String start, String end);
+
+  /// No description provided for @ganttBarCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'On the critical path'**
+  String get ganttBarCritical;
+
+  /// No description provided for @ganttGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count, plural, one{1 task} other{{count} tasks}}'**
+  String ganttGroupLabel(int count, String label);
+
+  /// No description provided for @ganttActionEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move one day earlier'**
+  String get ganttActionEarlier;
+
+  /// No description provided for @ganttActionLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move one day later'**
+  String get ganttActionLater;
+
+  /// No description provided for @ganttActionLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'End one day later'**
+  String get ganttActionLonger;
+
+  /// No description provided for @ganttActionShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'End one day earlier'**
+  String get ganttActionShorter;
+
+  /// No description provided for @ganttReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get ganttReschedule;
+
+  /// No description provided for @ganttRescheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule {title}'**
+  String ganttRescheduleTitle(String title);
+
+  /// No description provided for @ganttFieldStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get ganttFieldStart;
+
+  /// No description provided for @ganttFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get ganttFieldDue;
+
+  /// No description provided for @ganttFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get ganttFieldDate;
+
+  /// No description provided for @ganttRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'The due date cannot be before the start date.'**
+  String get ganttRangeError;
+
+  /// No description provided for @ganttSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save dates'**
+  String get ganttSave;
+
+  /// No description provided for @ganttOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get ganttOpenTask;
+
+  /// No description provided for @ganttOpenDependencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency graph'**
+  String get ganttOpenDependencies;
+
+  /// No description provided for @ganttMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled {title}'**
+  String ganttMoved(String title);
+
+  /// No description provided for @ganttMovedConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled {title}. It now overlaps {blocker}, which it depends on.'**
+  String ganttMovedConflict(String title, String blocker);
+
+  /// No description provided for @ganttChangedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was changed somewhere else. Nothing was moved.'**
+  String ganttChangedElsewhere(String title);
+
+  /// No description provided for @cvsZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get cvsZoomIn;
+
+  /// No description provided for @cvsZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get cvsZoomOut;
+
+  /// No description provided for @cvsFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit everything on screen'**
+  String get cvsFit;
+
+  /// No description provided for @cvsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous item'**
+  String get cvsPrevious;
+
+  /// No description provided for @cvsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next item'**
+  String get cvsNext;
+
+  /// No description provided for @cvsZoomPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String cvsZoomPercent(int percent);
+
+  /// No description provided for @cvsMinimap.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview map. Tap to move the view.'**
+  String get cvsMinimap;
+
+  /// No description provided for @cvsMoveLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Move left'**
+  String get cvsMoveLeft;
+
+  /// No description provided for @cvsMoveRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Move right'**
+  String get cvsMoveRight;
+
+  /// No description provided for @cvsMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get cvsMoveUp;
+
+  /// No description provided for @cvsMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get cvsMoveDown;
+
+  /// No description provided for @cvsGrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Make bigger'**
+  String get cvsGrow;
+
+  /// No description provided for @cvsShrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Make smaller'**
+  String get cvsShrink;
+
+  /// No description provided for @cvsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get cvsOpen;
+
+  /// No description provided for @cvsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get cvsDelete;
+
+  /// No description provided for @cvsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get cvsLoading;
+
+  /// No description provided for @cvsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get cvsRetry;
+
+  /// No description provided for @mmapViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind map'**
+  String get mmapViewName;
+
+  /// No description provided for @mmapCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind map of your tasks'**
+  String get mmapCanvasLabel;
+
+  /// No description provided for @mmapRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get mmapRoot;
+
+  /// No description provided for @mmapNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get mmapNoProject;
+
+  /// No description provided for @mmapEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to map'**
+  String get mmapEmptyTitle;
+
+  /// No description provided for @mmapEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks you add appear here as branches.'**
+  String get mmapEmptyMessage;
+
+  /// No description provided for @mmapErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The mind map did not load'**
+  String get mmapErrorTitle;
+
+  /// No description provided for @mmapSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes, plural, one{1 node} other{{nodes} nodes}}, {links, plural, one{1 link} other{{links} links}}'**
+  String mmapSummary(int nodes, int links);
+
+  /// No description provided for @mmapNodeRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, all tasks'**
+  String mmapNodeRoot(String title);
+
+  /// No description provided for @mmapNodeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project {title}'**
+  String mmapNodeProject(String title);
+
+  /// No description provided for @mmapNodeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task {title}'**
+  String mmapNodeTask(String title);
+
+  /// No description provided for @mmapNodeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist item {title}'**
+  String mmapNodeItem(String title);
+
+  /// No description provided for @mmapNodeItemDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist item {title}, done'**
+  String mmapNodeItemDone(String title);
+
+  /// No description provided for @mmapNodeExpanded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 child shown} other{{count} children shown}}'**
+  String mmapNodeExpanded(int count);
+
+  /// No description provided for @mmapNodeCollapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 child hidden} other{{count} children hidden}}'**
+  String mmapNodeCollapsed(int count);
+
+  /// No description provided for @mmapExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get mmapExpand;
+
+  /// No description provided for @mmapCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse'**
+  String get mmapCollapse;
+
+  /// No description provided for @mmapAddChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add child'**
+  String get mmapAddChild;
+
+  /// No description provided for @mmapAddChildTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task here'**
+  String get mmapAddChildTitle;
+
+  /// No description provided for @mmapAddChildHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task name'**
+  String get mmapAddChildHint;
+
+  /// No description provided for @mmapCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mmapCancel;
+
+  /// No description provided for @mmapClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get mmapClear;
+
+  /// No description provided for @mmapMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to…'**
+  String get mmapMoveTo;
+
+  /// No description provided for @mmapMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {title} under'**
+  String mmapMoveTitle(String title);
+
+  /// No description provided for @mmapMoveSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get mmapMoveSearch;
+
+  /// No description provided for @mmapMoveNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No parent (top level)'**
+  String get mmapMoveNone;
+
+  /// No description provided for @mmapMoveNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get mmapMoveNoMatch;
+
+  /// No description provided for @mmapPickNodeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a node first.'**
+  String get mmapPickNodeFirst;
+
+  /// No description provided for @mmapPickTaskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a task first.'**
+  String get mmapPickTaskFirst;
+
+  /// No description provided for @mmapMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {title}'**
+  String mmapMoved(String title);
+
+  /// No description provided for @mmapCycleRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} cannot go there: it would sit under itself.'**
+  String mmapCycleRefused(String title);
+
+  /// No description provided for @mmapRelationsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent links could not be loaded. Tasks are shown without them.'**
+  String get mmapRelationsFailed;
+
+  /// No description provided for @mmapSaveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as image'**
+  String get mmapSaveImage;
+
+  /// No description provided for @mmapSaveImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the mind map as an image'**
+  String get mmapSaveImageTitle;
+
+  /// No description provided for @mmapImageName.
+  ///
+  /// In en, this message translates to:
+  /// **'mind-map.png'**
+  String get mmapImageName;
+
+  /// No description provided for @mmapImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved.'**
+  String get mmapImageSaved;
+
+  /// No description provided for @mmapImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be saved.'**
+  String get mmapImageFailed;
+
+  /// No description provided for @depgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependencies'**
+  String get depgTitle;
+
+  /// No description provided for @depgProjectsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get depgProjectsLink;
+
+  /// No description provided for @depgProjectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Project: {name}'**
+  String depgProjectButton(String name);
+
+  /// No description provided for @depgProjectMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get depgProjectMenu;
+
+  /// No description provided for @depgNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get depgNoProject;
+
+  /// No description provided for @depgNoTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks here'**
+  String get depgNoTasksTitle;
+
+  /// No description provided for @depgNoTasksMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tasks to this project, then say which ones wait for others.'**
+  String get depgNoTasksMessage;
+
+  /// No description provided for @depgEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No dependencies defined'**
+  String get depgEmptyTitle;
+
+  /// No description provided for @depgEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A dependency says one task cannot start before another is done. Add one to see the order and the critical path.'**
+  String get depgEmptyMessage;
+
+  /// No description provided for @depgAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dependency'**
+  String get depgAdd;
+
+  /// No description provided for @depgLinksFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency links could not be loaded.'**
+  String get depgLinksFailed;
+
+  /// No description provided for @depgCycleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circular dependency'**
+  String get depgCycleTitle;
+
+  /// No description provided for @depgCycleMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 loop of tasks wait for each other, so no order is possible:} other{{count} loops of tasks wait for each other, so no order is possible:}}'**
+  String depgCycleMessage(int count);
+
+  /// No description provided for @depgCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Show critical path'**
+  String get depgCritical;
+
+  /// No description provided for @depgCriticalSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest chain: {count, plural, one{1 task} other{{count} tasks}}, {days, plural, one{1 day} other{{days} days}}.'**
+  String depgCriticalSummary(int count, int days);
+
+  /// No description provided for @depgCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency graph'**
+  String get depgCanvasLabel;
+
+  /// No description provided for @depgErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The graph did not load'**
+  String get depgErrorTitle;
+
+  /// No description provided for @depgSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes, plural, one{1 task} other{{nodes} tasks}}, {links, plural, one{1 dependency} other{{links} dependencies}}'**
+  String depgSummary(int nodes, int links);
+
+  /// No description provided for @depgNodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {status}'**
+  String depgNodeLabel(String title, String status);
+
+  /// No description provided for @depgNodeBlockedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{waits for 1 task} other{waits for {count} tasks}}'**
+  String depgNodeBlockedBy(int count);
+
+  /// No description provided for @depgNodeBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{blocks 1 task} other{blocks {count} tasks}}'**
+  String depgNodeBlocks(int count);
+
+  /// No description provided for @depgNodeCyclic.
+  ///
+  /// In en, this message translates to:
+  /// **'part of a circular dependency'**
+  String get depgNodeCyclic;
+
+  /// No description provided for @depgNodeCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'on the critical path'**
+  String get depgNodeCritical;
+
+  /// No description provided for @depgStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get depgStatusCompleted;
+
+  /// No description provided for @depgStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get depgStatusInProgress;
+
+  /// No description provided for @depgStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get depgStatusPending;
+
+  /// No description provided for @depgStatusNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get depgStatusNotStarted;
+
+  /// No description provided for @depgStatusOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get depgStatusOnHold;
+
+  /// No description provided for @depgStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get depgStatusCancelled;
+
+  /// No description provided for @depgBlockedByHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for'**
+  String get depgBlockedByHeading;
+
+  /// No description provided for @depgBlocksHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks'**
+  String get depgBlocksHeading;
+
+  /// No description provided for @depgNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get depgNone;
+
+  /// No description provided for @depgRemoveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove dependency on {title}'**
+  String depgRemoveLabel(String title);
+
+  /// No description provided for @depgOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get depgOpenTask;
+
+  /// No description provided for @depgPickBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Which task has to wait?'**
+  String get depgPickBlocked;
+
+  /// No description provided for @depgPickBlocker.
+  ///
+  /// In en, this message translates to:
+  /// **'What does {title} wait for?'**
+  String depgPickBlocker(String title);
+
+  /// No description provided for @depgSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get depgSearch;
+
+  /// No description provided for @depgClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get depgClearSearch;
+
+  /// No description provided for @depgNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get depgNoMatch;
+
+  /// No description provided for @depgAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{blocked} now waits for {blocker}.'**
+  String depgAdded(String blocked, String blocker);
+
+  /// No description provided for @depgRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{blocked} no longer waits for {blocker}.'**
+  String depgRemoved(String blocked, String blocker);
+
+  /// No description provided for @depgCycleRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{blocked} cannot wait for {blocker}: {blocker} already waits for it, directly or through other tasks.'**
+  String depgCycleRefused(String blocked, String blocker);
+
+  /// No description provided for @depgSameTask.
+  ///
+  /// In en, this message translates to:
+  /// **'A task cannot wait for itself.'**
+  String get depgSameTask;
+
+  /// No description provided for @depgRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'That dependency could not be added.'**
+  String get depgRefused;
+
+  /// No description provided for @wbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard'**
+  String get wbTitle;
+
+  /// No description provided for @wbUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled board'**
+  String get wbUntitled;
+
+  /// No description provided for @wbBoardsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'All boards'**
+  String get wbBoardsLink;
+
+  /// No description provided for @wbNewBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'New board'**
+  String get wbNewBoard;
+
+  /// No description provided for @wbNewBoardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New whiteboard'**
+  String get wbNewBoardTitle;
+
+  /// No description provided for @wbBoardNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Board name'**
+  String get wbBoardNameHint;
+
+  /// No description provided for @wbCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get wbCreate;
+
+  /// No description provided for @wbCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get wbCancel;
+
+  /// No description provided for @wbSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wbSave;
+
+  /// No description provided for @wbEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited {date}'**
+  String wbEdited(String date);
+
+  /// No description provided for @wbFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No whiteboards yet'**
+  String get wbFirstTitle;
+
+  /// No description provided for @wbFirstMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A whiteboard holds notes, shapes, drawings and cards that point at your tasks. Make one to think something through.'**
+  String get wbFirstMessage;
+
+  /// No description provided for @wbGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This board is gone'**
+  String get wbGoneTitle;
+
+  /// No description provided for @wbGoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It was deleted, perhaps on another device. Go back to the list of boards.'**
+  String get wbGoneMessage;
+
+  /// No description provided for @wbCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard'**
+  String get wbCanvasLabel;
+
+  /// No description provided for @wbEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An empty board'**
+  String get wbEmptyTitle;
+
+  /// No description provided for @wbEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note, a shape or a task card from the buttons above.'**
+  String get wbEmptyMessage;
+
+  /// No description provided for @wbErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not load'**
+  String get wbErrorTitle;
+
+  /// No description provided for @wbSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{elements, plural, one{1 element} other{{elements} elements}}, {links, plural, one{1 connector} other{{links} connectors}}'**
+  String wbSummary(int elements, int links);
+
+  /// No description provided for @wbKindSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get wbKindSticky;
+
+  /// No description provided for @wbKindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get wbKindText;
+
+  /// No description provided for @wbKindRectangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle'**
+  String get wbKindRectangle;
+
+  /// No description provided for @wbKindRounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded box'**
+  String get wbKindRounded;
+
+  /// No description provided for @wbKindEllipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Ellipse'**
+  String get wbKindEllipse;
+
+  /// No description provided for @wbKindDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get wbKindDiamond;
+
+  /// No description provided for @wbKindFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get wbKindFrame;
+
+  /// No description provided for @wbKindStroke.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing'**
+  String get wbKindStroke;
+
+  /// No description provided for @wbKindConnector.
+  ///
+  /// In en, this message translates to:
+  /// **'Connector'**
+  String get wbKindConnector;
+
+  /// No description provided for @wbKindCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Task card'**
+  String get wbKindCard;
+
+  /// No description provided for @wbAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get wbAddNote;
+
+  /// No description provided for @wbAddText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add text'**
+  String get wbAddText;
+
+  /// No description provided for @wbAddShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Add shape'**
+  String get wbAddShape;
+
+  /// No description provided for @wbLinkTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get wbLinkTask;
+
+  /// No description provided for @wbConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to…'**
+  String get wbConnect;
+
+  /// No description provided for @wbPenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get wbPenOn;
+
+  /// No description provided for @wbPenOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop drawing'**
+  String get wbPenOff;
+
+  /// No description provided for @wbColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get wbColour;
+
+  /// No description provided for @wbToneNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey'**
+  String get wbToneNeutral;
+
+  /// No description provided for @wbToneGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get wbToneGreen;
+
+  /// No description provided for @wbToneYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get wbToneYellow;
+
+  /// No description provided for @wbToneBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get wbToneBlue;
+
+  /// No description provided for @wbToneRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get wbToneRed;
+
+  /// No description provided for @wbFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring to front'**
+  String get wbFront;
+
+  /// No description provided for @wbBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to back'**
+  String get wbBack;
+
+  /// No description provided for @wbDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get wbDuplicate;
+
+  /// No description provided for @wbDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wbDelete;
+
+  /// No description provided for @wbUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wbUndo;
+
+  /// No description provided for @wbRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get wbRedo;
+
+  /// No description provided for @wbPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select something on the board first.'**
+  String get wbPickFirst;
+
+  /// No description provided for @wbSaveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as image'**
+  String get wbSaveImage;
+
+  /// No description provided for @wbSaveImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the whiteboard as an image'**
+  String get wbSaveImageTitle;
+
+  /// No description provided for @wbImageName.
+  ///
+  /// In en, this message translates to:
+  /// **'whiteboard.png'**
+  String get wbImageName;
+
+  /// No description provided for @wbImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved.'**
+  String get wbImageSaved;
+
+  /// No description provided for @wbImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be saved.'**
+  String get wbImageFailed;
+
+  /// No description provided for @wbSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get wbSaving;
+
+  /// No description provided for @wbSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved just now'**
+  String get wbSaved;
+
+  /// No description provided for @wbNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Your change is kept here.'**
+  String get wbNotSaved;
+
+  /// No description provided for @wbRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get wbRetry;
+
+  /// No description provided for @wbSaveFailedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved.'**
+  String get wbSaveFailedToast;
+
+  /// No description provided for @wbChangedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'That was changed somewhere else first. Your change was not applied.'**
+  String get wbChangedElsewhere;
+
+  /// No description provided for @wbHistoryRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'That step was skipped: the item was changed since.'**
+  String get wbHistoryRefused;
+
+  /// No description provided for @wbEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {kind}'**
+  String wbEditTitle(String kind);
+
+  /// No description provided for @wbTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get wbTextHint;
+
+  /// No description provided for @wbConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {from} to'**
+  String wbConnectTitle(String from);
+
+  /// No description provided for @wbConnectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing else on the board to connect to.'**
+  String get wbConnectNone;
+
+  /// No description provided for @wbLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a task'**
+  String get wbLinkTitle;
+
+  /// No description provided for @wbSearchTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get wbSearchTasks;
+
+  /// No description provided for @wbClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get wbClearSearch;
+
+  /// No description provided for @wbNoTask.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get wbNoTask;
+
+  /// No description provided for @wbTaskGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Task not found'**
+  String get wbTaskGone;
+
+  /// No description provided for @wbMoveUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get wbMoveUndo;
+
+  /// No description provided for @wbResizeUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize'**
+  String get wbResizeUndo;
+
+  /// No description provided for @wbEditUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text'**
+  String get wbEditUndo;
+
+  /// No description provided for @wbDuplicateUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get wbDuplicateUndo;
+
+  /// No description provided for @kgrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge graph'**
+  String get kgrTitle;
+
+  /// No description provided for @kgrNotesLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get kgrNotesLink;
+
+  /// No description provided for @kgrEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes to connect yet'**
+  String get kgrEmptyTitle;
+
+  /// No description provided for @kgrEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a few notes and link them to each other, to tags or to tasks. The graph draws itself from those links.'**
+  String get kgrEmptyMessage;
+
+  /// No description provided for @kgrCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge graph'**
+  String get kgrCanvasLabel;
+
+  /// No description provided for @kgrNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show'**
+  String get kgrNothingTitle;
+
+  /// No description provided for @kgrNothingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn notes or tasks back on, or show everything.'**
+  String get kgrNothingMessage;
+
+  /// No description provided for @kgrErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The graph did not load'**
+  String get kgrErrorTitle;
+
+  /// No description provided for @kgrSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes, plural, one{1 node} other{{nodes} nodes}}, {links, plural, one{1 link} other{{links} links}}, {orphans, plural, one{1 without links} other{{orphans} without links}}'**
+  String kgrSummary(int nodes, int links, int orphans);
+
+  /// No description provided for @kgrNodeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note {title}, {count, plural, one{1 link} other{{count} links}}'**
+  String kgrNodeNote(int count, String title);
+
+  /// No description provided for @kgrNodeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task {title}, {count, plural, one{1 link} other{{count} links}}'**
+  String kgrNodeTask(int count, String title);
+
+  /// No description provided for @kgrSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a note or task'**
+  String get kgrSearchHint;
+
+  /// No description provided for @kgrSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get kgrSearchClear;
+
+  /// No description provided for @kgrFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get kgrFind;
+
+  /// No description provided for @kgrClusterBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by'**
+  String get kgrClusterBy;
+
+  /// No description provided for @kgrClusterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {cluster}'**
+  String kgrClusterButton(String cluster);
+
+  /// No description provided for @kgrClusterNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grouping'**
+  String get kgrClusterNone;
+
+  /// No description provided for @kgrClusterTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get kgrClusterTag;
+
+  /// No description provided for @kgrClusterFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get kgrClusterFolder;
+
+  /// No description provided for @kgrShowNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show notes'**
+  String get kgrShowNotes;
+
+  /// No description provided for @kgrShowTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tasks'**
+  String get kgrShowTasks;
+
+  /// No description provided for @kgrOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get kgrOpen;
+
+  /// No description provided for @kgrNeighbours.
+  ///
+  /// In en, this message translates to:
+  /// **'Show neighbours'**
+  String get kgrNeighbours;
+
+  /// No description provided for @kgrShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show everything'**
+  String get kgrShowAll;
+
+  /// No description provided for @kgrPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a note or task first.'**
+  String get kgrPickFirst;
+
+  /// No description provided for @kgrLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} nodes around the chosen one.'**
+  String kgrLocalNote(int shown, int total);
+
+  /// No description provided for @kgrLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines show links in the text and to tasks, and notes that share a tag or a task. Dragging a node only moves it for now; the graph is drawn from your data.'**
+  String get kgrLegend;
 }
 
 class _AppLocalizationsDelegate

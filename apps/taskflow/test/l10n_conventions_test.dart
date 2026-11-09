@@ -127,6 +127,12 @@ const _prefixes = <String>{
   'tfiles', // Tasks files mode (P7-T08)
   'eisen', // Eisenhower matrix S-17 (P7-T12)
   'sprint', // Sprints S-30 (P7-T13)
+  'gantt', // Timeline mode S-07 and Gantt roadmap S-33 (P7-T09)
+  'cvs', // words shared by the canvas screens (P7-T10)
+  'mmap', // Mind map mode of Tasks S-07 (P7-T10)
+  'depg', // Dependency graph S-32 (P7-T11)
+  'wb', // Whiteboard S-55 (P7-T15)
+  'kgr', // Knowledge graph S-56 (P7-T16)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

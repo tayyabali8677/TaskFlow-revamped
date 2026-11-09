@@ -7,7 +7,9 @@ enum TasksViewMode {
   board,
   table,
   gallery,
-  files;
+  files,
+  timeline,
+  mindmap;
 
   /// The stored name; an unknown one (an older or newer build) reads as null.
   static TasksViewMode? fromName(String? name) {

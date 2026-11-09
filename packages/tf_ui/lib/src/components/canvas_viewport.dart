@@ -71,6 +71,14 @@ import 'skeleton.dart';
 
 export '../foundation/canvas_geometry.dart';
 
+/// Paints a layer of the scene. [visible] is the part of the scene on screen
+/// (scene units); [scale] is the view's zoom.
+typedef TfScenePainter = void Function(
+  Canvas canvas,
+  Rect visible,
+  double scale,
+);
+
 /// One thing on the canvas.
 @immutable
 final class TfCanvasItem implements TfCanvasPlaced {
@@ -318,6 +326,8 @@ final class TfCanvasViewport extends StatefulWidget {
     this.autoFit = false,
     this.emptyChild,
     this.cullMargin = 64,
+    this.paintBackdrop,
+    this.paintForeground,
     super.key,
   });
 
@@ -351,6 +361,17 @@ final class TfCanvasViewport extends StatefulWidget {
 
   /// Pixels around the viewport inside which items are still built.
   final double cullMargin;
+
+  /// Draws behind the items, in scene units (arrows, connectors, strokes).
+  /// Called on every paint with the canvas set up so that scene coordinates
+  /// can be used directly, the part of the scene that is on screen, and the
+  /// current scale (so a line can keep its on-screen width). Not part of the
+  /// accessibility tree: the caller describes the drawing in [summary].
+  final TfScenePainter? paintBackdrop;
+
+  /// Like [paintBackdrop] but drawn over the items (highlights, a link being
+  /// made).
+  final TfScenePainter? paintForeground;
 
   @override
   State<TfCanvasViewport> createState() => _TfCanvasViewportState();
@@ -870,7 +891,11 @@ final class _TfCanvasViewportState extends State<TfCanvasViewport> {
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
+                      if (widget.paintBackdrop != null)
+                        _sceneLayer(visible, t.scale, widget.paintBackdrop!),
                       for (final item in built) _buildItem(item),
+                      if (widget.paintForeground != null)
+                        _sceneLayer(visible, t.scale, widget.paintForeground!),
                     ],
                   ),
                 ),
@@ -991,6 +1016,19 @@ final class _TfCanvasViewportState extends State<TfCanvasViewport> {
     );
   }
 
+  Widget _sceneLayer(Rect visible, double scale, TfScenePainter paint) {
+    return Positioned.fromRect(
+      rect: visible,
+      child: ExcludeSemantics(
+        child: IgnorePointer(
+          child: CustomPaint(
+            painter: _SceneLayerPainter(visible, scale, paint),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildItem(TfCanvasItem item) {
     final l = widget.labels;
     final r = _rectOf(item);
@@ -1055,6 +1093,30 @@ final class _TfCanvasViewportState extends State<TfCanvasViewport> {
 }
 
 // ── painters ──────────────────────────────────────────────────────────────
+
+/// Runs a caller's [TfScenePainter] with the canvas moved so that the scene
+/// origin is the origin. Always repaints: the callback closes over the caller's
+/// data and the view rebuilds whenever either changes.
+final class _SceneLayerPainter extends CustomPainter {
+  _SceneLayerPainter(this.visible, this.scale, this.draw);
+
+  final Rect visible;
+  final double scale;
+  final TfScenePainter draw;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..save()
+      ..translate(-visible.left, -visible.top)
+      ..clipRect(visible);
+    draw(canvas, visible, scale);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+}
 
 final class _GridPainter extends CustomPainter {
   _GridPainter({
