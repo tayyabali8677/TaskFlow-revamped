@@ -655,7 +655,9 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     if (same) return;
     await transaction(() async {
       // Take the write lock before looking again (a background isolate may
-      // have installed them since the read above).
+      // have installed them since the read above). See [installLedgerGuards]
+      // for why a read is not enough.
+      await customStatement('UPDATE sync_state SET value = value WHERE 0');
       for (final r in await customSelect(like).get()) {
         await customStatement(
             'DROP TRIGGER IF EXISTS "${r.read<String>('name')}"');
@@ -722,7 +724,12 @@ class TaskFlowDatabase extends _$TaskFlowDatabase {
     if (same) return;
     await transaction(() async {
       // Take the write lock before looking again (a background isolate may
-      // have installed them since the read above).
+      // have installed them since the read above). A read does not take it:
+      // a deferred transaction that starts with a read and then writes fails
+      // at once with "database is locked" when another connection committed
+      // in between, whatever the busy timeout. An UPDATE that matches no row
+      // still takes the write lock and reads the newest snapshot.
+      await customStatement('UPDATE sync_state SET value = value WHERE 0');
       for (final r in await customSelect(
         "SELECT name FROM sqlite_master WHERE type = 'trigger' "
         "AND name LIKE 'tf\\_ledger\\_%' ESCAPE '\\'",
