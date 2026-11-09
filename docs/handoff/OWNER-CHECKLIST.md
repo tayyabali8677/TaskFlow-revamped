@@ -695,3 +695,12 @@ Headless tests pass at 360 px, 2x text, light and dark. These need a real device
 5. Custom fields: type text in a field and leave the task without tapping elsewhere. The text must be saved.
 6. Gallery and Files views: keyboard focus on Windows, TalkBack on Android.
 7. P7 census gaps, not built (T45-a to T45-h in `P7-census.md`): Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics. Tell me which ones you want.
+
+## U. Arabic, Urdu and Chinese type, and PDF export (P9-T02)
+
+Headless tests pin the fonts and line heights; clipping and device fonts need a real screen. The app has one language today, so a UI in another language is not reachable yet: use a debug build that forces the locale, or check the PDF.
+
+1. Export a task PDF containing an Arabic title and an Urdu title (Export screen, Task list). Open it: letters join and the line reads right to left. Known limits (decision P9-F4): Urdu heh-goal may show in its Arabic shape, marks are not positioned, mixed Arabic and Latin lines follow a simple rule. Say if it is not good enough to print. Result: `______`
+2. Same PDF with a Chinese title: it must show `?` and the Export screen must say Chinese could not be drawn. Result: `______`
+3. When a non-English language ships: in Arabic and Urdu check that dots and marks above and below letters are not cut off in task rows, chips, buttons and table headers (line heights are starting values, decision P9-F3). Result: `______`
+4. On a Windows and an Android device with Chinese support, check Chinese text in a task title and a note draws in a system CJK font and is not boxes. Result: `______`

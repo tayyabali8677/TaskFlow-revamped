@@ -57,3 +57,7 @@ is localised elsewhere) carries `// l10n-ignore` with the reason.
   `tooltip: '...'` (and the other text parameters) in `lib/`.
 * `test/l10n_conventions_test.dart`: prefixes and blocks, placeholders, plurals,
   used and unused keys, generated code current.
+
+## Checking translations (P9-T01)
+
+`dart tool/l10n_check.dart` (from the repository root) compares every `app_<locale>.arb` with `app_en.arb`: same keys, placeholders, plural and select structure, plural branches the language actually has, and no unused keys. It exits 1 on errors; `--allow-missing <locale>` makes missing keys a warning while a language is in progress. `--write-pseudo <dir>` writes the pseudo-locales `app_en_XA.arb` (accents, +40% length, brackets) and `app_ar_XB.arb` (right-to-left). A language shows in the language selector only once its ARB exists (`lib/src/l10n/locale_support.dart`). Formatters for numbers, money, dates and week start are in `tf_domain` (`TfLocaleFormat`).

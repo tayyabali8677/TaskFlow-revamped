@@ -147,6 +147,8 @@ Two families: **Tinos** (serif, headings — a Google-Fonts metric match for Tim
 | `labelMedium` | Button Text |
 | `labelSmall` | Numeric / Tabular |
 
+> **Script revision, 2026-11-09 (P9-T02, decisions D-01 and D-14).** Tinos and Inter have no Arabic, Urdu or CJK glyphs. Every text style now carries a `fontFamilyFallback`: bundled **Noto Naskh Arabic** (Arabic and Urdu), then the system CJK fonts (`Microsoft YaHei`, `Noto Sans SC`, `Noto Sans CJK SC`, `Source Han Sans SC`, `PingFang SC`); no CJK font is bundled. In an Arabic or Urdu UI Naskh is the primary family for headings and body and Latin falls back to Tinos or Inter. **Line height is locale-specific**: the value in the table above is the Latin value; for other locales it is multiplied and raised to a floor (Arabic x1.2, floor 1.45; Urdu x1.3, floor 1.6; Chinese x1.1, floor 1.3; English and Spanish unchanged). Implemented in `tf_ui` `TfScripts` and `TfTheme.light/dark({locale})`; the values are pinned by `test/theme/scripts_test.dart`. They are starting values and need an on-device check for clipped marks.
+
 Numeric/tabular style must use `FontFeature.tabularFigures()` in Flutter wherever numbers appear in a column (finance rows, stat tiles) — the board calls this out as its own row, and it matters most in the finance module (`04-SYNC-READINESS.md`-adjacent work).
 
 ---

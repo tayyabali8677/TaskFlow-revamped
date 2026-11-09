@@ -134,7 +134,7 @@ void main() {
       }
       await reveal(h, find.byKey(const ValueKey('print-font-note')));
       expect(
-        find.textContaining('Latin letters only'),
+        find.textContaining('draw Latin, Arabic and Urdu text'),
         findsOneWidget,
       );
       expect(find.text('Save PDF'), findsNWidgets(3));
@@ -246,8 +246,8 @@ void main() {
 
   group('characters', () {
     testWidgets(
-        'a PDF with Arabic and Chinese titles saves and says what '
-        'could not be drawn', (t) async {
+        'a PDF with Arabic and Chinese titles draws the Arabic (Naskh is '
+        'embedded) and says the Chinese could not be drawn', (t) async {
       final gateway = SavedGateway();
       final h = await open(
         t,
@@ -257,9 +257,9 @@ void main() {
       await tapRow(h, PrintExportIds.taskPdf, 'Save PDF');
       expect(gateway.saved, hasLength(1));
       await reveal(h, find.byKey(const ValueKey('export-notice')));
-      expect(find.textContaining('Arabic and Urdu text'), findsOneWidget);
-      expect(find.textContaining('Chinese, Japanese and Korean text'),
-          findsOneWidget);
+      // Only the notice after saving: the standing note also names Arabic.
+      expect(
+          find.textContaining('Saved with a limit: Chinese'), findsOneWidget);
       expect(find.textContaining('show as ? in the PDF'), findsOneWidget);
     });
 

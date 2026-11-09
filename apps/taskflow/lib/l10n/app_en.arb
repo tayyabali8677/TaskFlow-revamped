@@ -7326,7 +7326,7 @@
 
   "printSection": "Print and share",
   "printIntro": "Documents to print or send. They are made on this device from what the app holds right now.",
-  "printFontNote": "PDF files use a standard font that draws Latin letters only. Arabic, Urdu, Chinese and other scripts show as ? in a PDF. The standup text keeps every character.",
+  "printFontNote": "PDF files draw Latin, Arabic and Urdu text. Chinese, Japanese, Korean and other scripts show as ? in a PDF. The standup text keeps every character.",
   "printTasksTitle": "Task list (PDF)",
   "printTasksBody": "Every open task, grouped by project, with due dates.",
   "printWeekTitle": "Weekly print planner (PDF)",

@@ -9,6 +9,7 @@ export 'src/tokens/colors.dart';
 export 'src/tokens/icons.dart';
 export 'src/tokens/metrics.dart';
 export 'src/tokens/motion.dart';
+export 'src/theme/scripts.dart';
 export 'src/theme/theme.dart';
 export 'src/components/button.dart';
 export 'src/components/form_field.dart';

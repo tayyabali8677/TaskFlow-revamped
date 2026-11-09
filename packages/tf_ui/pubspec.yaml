@@ -33,3 +33,10 @@ flutter:
         - asset: fonts/Tinos-Regular.ttf
         - asset: fonts/Tinos-Bold.ttf
           weight: 700
+    # Arabic and Urdu (D-14: Naskh for both). Static files, so no variable axis.
+    # No CJK font is bundled; see lib/src/theme/scripts.dart.
+    - family: NotoNaskhArabic
+      fonts:
+        - asset: fonts/NotoNaskhArabic-Regular.ttf
+        - asset: fonts/NotoNaskhArabic-Bold.ttf
+          weight: 700

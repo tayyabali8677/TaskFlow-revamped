@@ -64,6 +64,7 @@ final class Currency {
   /// Zero-decimal currency. Included so the decimals field is exercised by
   /// something other than 2 and cannot quietly be assumed.
   static const jpy = Currency(code: 'JPY', symbol: '¥', decimals: 0);
+  static const cny = Currency(code: 'CNY', symbol: '¥', decimals: 2);
 
   /// Three-decimal currency, the other end of the range.
   static const kwd = Currency(code: 'KWD', symbol: 'د.ك', decimals: 3);
@@ -78,6 +79,7 @@ final class Currency {
     aed,
     sar,
     jpy,
+    cny,
     kwd,
   ];
 

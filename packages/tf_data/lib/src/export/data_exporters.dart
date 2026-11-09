@@ -19,6 +19,7 @@ import '../backup/backup_format.dart' show canonicalJson;
 import '../backup/canonical_dump.dart';
 import '../database.dart';
 import '../registry/table_registry.dart';
+import 'pdf_fonts.dart';
 import 'print_exporters.dart';
 
 /// Stable exporter ids, as stored in tests and mapped to text by the screen.
@@ -47,9 +48,10 @@ const int dataExportFormatVersion = 1;
 ExporterRegistry buildExporterRegistry(
   TaskFlowDatabase db, {
   bool compressPdf = true,
+  PdfFontSet? pdfFonts,
 }) {
   final exporter = DataExporter(db);
-  final print = PrintExporters(db, compress: compressPdf);
+  final print = PrintExporters(db, compress: compressPdf, fonts: pdfFonts);
   return ExporterRegistry([
     ExporterSpec(
       id: ExportIds.jsonFull,

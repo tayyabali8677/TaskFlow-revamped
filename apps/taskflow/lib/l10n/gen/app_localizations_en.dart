@@ -23023,7 +23023,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printFontNote =>
-      'PDF files use a standard font that draws Latin letters only. Arabic, Urdu, Chinese and other scripts show as ? in a PDF. The standup text keeps every character.';
+      'PDF files draw Latin, Arabic and Urdu text. Chinese, Japanese, Korean and other scripts show as ? in a PDF. The standup text keeps every character.';
 
   @override
   String get printTasksTitle => 'Task list (PDF)';

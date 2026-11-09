@@ -160,11 +160,19 @@ const _punctuation = <int, String>{
 
 /// The scripts in [texts] that the PDF font cannot draw. Typographic
 /// punctuation that [pdfSafeText] can map is not counted.
-Set<PrintScript> unsupportedScripts(Iterable<String> texts) {
+///
+/// [canDraw] says which other code points the PDF's embedded fonts cover (P9-T02);
+/// without it only Latin-1 is drawable.
+Set<PrintScript> unsupportedScripts(
+  Iterable<String> texts, {
+  bool Function(int rune)? canDraw,
+}) {
   final found = <PrintScript>{};
   for (final t in texts) {
     for (final c in t.runes) {
       if (_drawable(c) || _punctuation.containsKey(c) || c < 0x20) continue;
+      if (canDraw != null && canDraw(c))
+        continue; // typographic marks returned above
       found.add(_scriptOf(c));
     }
   }
@@ -172,11 +180,13 @@ Set<PrintScript> unsupportedScripts(Iterable<String> texts) {
 }
 
 /// [text] as the PDF font can draw it: typographic punctuation becomes its
-/// plain form, control characters a space, and anything else `?`.
-String pdfSafeText(String text) {
+/// plain form, control characters a space, and anything else `?`. [canDraw]
+/// lists further code points an embedded font covers; they are kept.
+String pdfSafeText(String text, {bool Function(int rune)? canDraw}) {
   final out = StringBuffer();
   for (final c in text.runes) {
-    if (_drawable(c)) {
+    if (_drawable(c) ||
+        (canDraw != null && !_punctuation.containsKey(c) && canDraw(c))) {
       out.writeCharCode(c);
     } else if (_punctuation[c] case final p?) {
       out.write(p);

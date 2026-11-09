@@ -20,6 +20,7 @@ import 'package:drift/drift.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
+import 'pdf_fonts.dart';
 import 'pdf_writer.dart';
 
 /// Stable ids of the print exporters.
@@ -44,20 +45,23 @@ bool _open(TaskRow t) =>
 
 /// `script-arabic`, `script-cjk`, `script-other` for each script in [doc]
 /// that the PDF font cannot draw.
-List<String> scriptWarnings(PrintDocument doc) => [
+List<String> scriptWarnings(PrintDocument doc, {PdfFontSet? fonts}) => [
       for (final s
-          in unsupportedScripts(doc.allText).toList()
+          in unsupportedScripts(doc.allText, canDraw: fonts?.canDraw).toList()
             ..sort((a, b) => a.index.compareTo(b.index)))
         'script-${s.name}',
     ];
 
 final class PrintExporters {
-  PrintExporters(this._db, {this.compress = true});
+  PrintExporters(this._db, {this.compress = true, this.fonts});
 
   final TaskFlowDatabase _db;
 
   /// Off only in tests that read the text back out of the PDF.
   final bool compress;
+
+  /// Embedded fonts for Arabic and Urdu (P9-T02); null keeps Latin-1 only.
+  final PdfFontSet? fonts;
 
   PrintLabels _labels(ExportContext ctx) =>
       ctx.options.printLabels ?? PrintLabels.english;
@@ -111,7 +115,7 @@ final class PrintExporters {
         mimeType: ExportFormat.pdf.mimeType,
         bytes: bytes,
         recordCount: records,
-        warnings: scriptWarnings(doc),
+        warnings: scriptWarnings(doc, fonts: fonts),
       );
 
   // ── Task PDF ──────────────────────────────────────────────────────────────
@@ -133,6 +137,7 @@ final class PrintExporters {
     final bytes = await writePrintPdf(
       doc,
       compress: compress,
+      fonts: fonts,
       cancellation: ctx.cancellation,
     );
     ctx.report(3, 3);
@@ -207,6 +212,7 @@ final class PrintExporters {
     final bytes = await writePrintPdf(
       doc,
       compress: compress,
+      fonts: fonts,
       cancellation: ctx.cancellation,
     );
     ctx.report(4, 4);
@@ -276,6 +282,7 @@ final class PrintExporters {
     final bytes = await writePrintPdf(
       doc,
       compress: compress,
+      fonts: fonts,
       cancellation: ctx.cancellation,
     );
     ctx.report(3, 3);

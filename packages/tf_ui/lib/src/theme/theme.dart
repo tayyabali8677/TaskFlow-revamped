@@ -6,14 +6,28 @@ library;
 import 'package:flutter/material.dart';
 
 import '../tokens/colors.dart';
+import 'scripts.dart';
 
 /// Builds the app's light and dark themes.
 abstract final class TfTheme {
-  static ThemeData light() => _build(TfColorSet.light);
-  static ThemeData dark() => _build(TfColorSet.dark);
+  /// [locale] selects the script rules of [TfScripts] (line height, primary
+  /// font); null is the Latin scale of TOKENS section 7.
+  static ThemeData light({Locale? locale}) =>
+      _build(TfColorSet.light, locale: locale);
+  static ThemeData dark({Locale? locale}) =>
+      _build(TfColorSet.dark, locale: locale);
 
-  static ThemeData _build(TfColorSet colors) {
-    final textTheme = _textTheme(colors);
+  /// [base] with its text theme rebuilt for [locale]. For a theme that is
+  /// built before the locale is known: apply it where `Localizations` is
+  /// available. Colours, including a chosen accent, are kept.
+  static ThemeData localize(ThemeData base, Locale locale) {
+    final colors = base.extension<TfColors>()?.set;
+    if (colors == null) return base;
+    return base.copyWith(textTheme: _textTheme(colors, locale: locale));
+  }
+
+  static ThemeData _build(TfColorSet colors, {Locale? locale}) {
+    final textTheme = _textTheme(colors, locale: locale);
     return ThemeData(
       brightness: colors.brightness,
       scaffoldBackgroundColor: colors.background,
@@ -39,17 +53,30 @@ abstract final class TfTheme {
 
   /// §7: two families, Tinos for headings, Inter for everything else.
   /// Tabular figures for numeric text per §7's numeric/tabular row.
-  static TextTheme _textTheme(TfColorSet colors) {
+  ///
+  /// Script support (P9-T02): every style carries a font fallback, so Arabic,
+  /// Urdu and Chinese text draws in any locale. In an Arabic or Urdu UI the
+  /// Naskh family leads and Latin falls back to Tinos or Inter; line heights
+  /// follow [TfScripts.adjustHeight].
+  static TextTheme _textTheme(TfColorSet colors, {Locale? locale}) {
+    final script = TfScripts.of(locale);
+    final naskhLeads = TfScripts.isRtl(script);
+    double line(double latin) => TfScripts.adjustHeight(latin, script);
+    List<String> fallback(String latinFamily) => naskhLeads
+        ? [latinFamily, ...TfScripts.cjkFallback]
+        : [TfScripts.naskh, ...TfScripts.cjkFallback];
+
     TextStyle tinos({
       required double size,
       required FontWeight weight,
       required double height,
     }) =>
         TextStyle(
-          fontFamily: 'Tinos',
+          fontFamily: naskhLeads ? TfScripts.naskh : 'Tinos',
+          fontFamilyFallback: fallback('Tinos'),
           fontSize: size,
           fontWeight: weight,
-          height: height,
+          height: line(height),
           color: colors.textPrimary,
         );
 
@@ -61,15 +88,18 @@ abstract final class TfTheme {
       List<FontFeature>? features,
     }) =>
         TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: naskhLeads ? TfScripts.naskh : 'Inter',
+          fontFamilyFallback: fallback('Inter'),
           fontSize: size,
           fontWeight: weight,
-          height: height,
+          height: line(height),
           color: color ?? colors.textPrimary,
           fontFeatures: features,
           // Inter ships as one variable file; fontWeight alone does not move
-          // its wght axis.
-          fontVariations: [FontVariation.weight(weight.value.toDouble())],
+          // its wght axis. Naskh is two static files and has none.
+          fontVariations: naskhLeads
+              ? null
+              : [FontVariation.weight(weight.value.toDouble())],
         );
 
     return TextTheme(
