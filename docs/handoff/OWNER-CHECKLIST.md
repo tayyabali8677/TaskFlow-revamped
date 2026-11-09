@@ -683,3 +683,15 @@ This build has no speech recognition engine (decision P7-W1), so S2 checks the h
    - [ ] Result: `______`
 5. If you want voice capture, decide on the offline engine (decision P7-W1) and say which languages matter most (English, Chinese, Urdu, Arabic, Spanish). The follow-up task needs a 70 to 200 MB model and a device run of: permission prompt, refusal, "don't ask again", a phone call during listening, background noise, accuracy on ten sentences per language.
    - [ ] Decision: `______`
+
+## T. Canvas, graph and task extensions on devices (P7 screens)
+
+Headless tests pass at 360 px, 2x text, light and dark. These need a real device or window.
+
+1. Whiteboard: draw with a finger, then with a pen. Toggle pen mode with a finger down. Pinch zoom. Move, resize, delete and undo elements. Try a board with a few thousand elements and watch for lag.
+2. Knowledge graph: open a note linked to hundreds of notes. The neighbourhood view shows at most 400. Check it stays smooth.
+3. Mind map: drag a task under a new parent, then Undo. Try to make a cycle and check it is refused.
+4. Sprints: start, complete, then reopen a sprint while another is active. Reopen must be refused. Two devices can still both start a sprint (known gap, decision P7-U8).
+5. Custom fields: type text in a field and leave the task without tapping elsewhere. The text must be saved.
+6. Gallery and Files views: keyboard focus on Windows, TalkBack on Android.
+7. P7 census gaps, not built (T45-a to T45-h in `P7-census.md`): Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics. Tell me which ones you want.
