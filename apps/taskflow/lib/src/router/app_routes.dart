@@ -27,6 +27,7 @@
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
 /// | `/focus?task`       | [FocusRoute]         | Focus        |
 /// | `/focus/history`   | [FocusHistoryRoute]  | Focus        |
+/// | `/focus/sound`     | [FocusSoundRoute]    | Focus        |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
@@ -76,6 +77,7 @@ const String habitsPath = '/habits';
 const String routinePath = '/routine';
 const String focusPath = '/focus';
 const String focusHistoryPath = '/focus/history';
+const String focusSoundPath = '/focus/sound';
 const String wellnessPath = '/wellness';
 const String goalsPath = '/goals';
 const String milestonesPath = '/milestones';
@@ -550,6 +552,14 @@ final class FocusHistoryRoute extends AppRoute {
 
   @override
   String get location => focusHistoryPath;
+}
+
+/// Focus sound (S-49), under the Focus hub.
+final class FocusSoundRoute extends AppRoute {
+  const FocusSoundRoute();
+
+  @override
+  String get location => focusSoundPath;
 }
 
 /// The full results screen of the command palette (S-83): the Android search

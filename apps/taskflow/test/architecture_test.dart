@@ -34,6 +34,10 @@ List<String> findArchitectureViolations(String path, String source) {
         !path.endsWith('/data_backup/file_gateway.dart')) {
       // Native dialogs sit behind FileGateway so tests inject bytes.
       violations.add('$at imports package:file_picker outside FileGateway');
+    } else if (uri.startsWith('package:audioplayers/') &&
+        !path.endsWith('/audio/audioplayers_engine.dart')) {
+      // The sound plugin sits behind FocusAudioEngine so tests inject a fake.
+      violations.add('$at imports package:audioplayers outside its engine');
     } else if (uri.startsWith('package:tf_data/src/') ||
         RegExp(r'tf_data/lib/src/').hasMatch(uri)) {
       violations.add('$at imports tf_data/src');
@@ -121,6 +125,28 @@ void main() {
           'lib/src/features/x.dart',
           "import 'package:tf_data/tf_data.dart';\n"
               '// TaskFlowDatabase is only named in di',
+        ),
+        isEmpty,
+      );
+    });
+
+    test('audioplayers is allowed only in its engine file', () {
+      const src = "import 'package:audioplayers/audioplayers.dart';";
+      expect(
+        findArchitectureViolations('lib/src/features/x.dart', src),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/features/focus/sound/focus_sound_controller.dart',
+          src,
+        ),
+        hasLength(1),
+      );
+      expect(
+        findArchitectureViolations(
+          'lib/src/audio/audioplayers_engine.dart',
+          src,
         ),
         isEmpty,
       );

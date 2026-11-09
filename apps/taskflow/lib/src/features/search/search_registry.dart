@@ -291,6 +291,7 @@ AppModule? paletteCommandModule(String commandId) => switch (commandId) {
       PaletteCommandIds.goRoadmap ||
       PaletteCommandIds.goDependencies =>
         AppModule.projects,
+      PaletteCommandIds.goFocusSound => AppModule.focus,
       PaletteCommandIds.goNotes ||
       PaletteCommandIds.goReading ||
       PaletteCommandIds.goWhiteboard ||

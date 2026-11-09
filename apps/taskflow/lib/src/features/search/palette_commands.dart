@@ -73,6 +73,7 @@ abstract final class PaletteCommandIds {
   static const goEisenhower = 'go-eisenhower';
   static const goSprints = 'go-sprints';
   static const goStudent = 'go-student';
+  static const goFocusSound = 'go-focus-sound';
   static const goRoadmap = 'go-roadmap';
   static const goDependencies = 'go-dependencies';
   static const goWhiteboard = 'go-whiteboard';
@@ -200,6 +201,21 @@ List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
           'course',
         ],
         run: (run) async => run.context.go(studentPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goFocusSound,
+        title: l10n.fsoundPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.focus]!,
+        keywords: const [
+          'sound',
+          'audio',
+          'rain',
+          'noise',
+          'binaural',
+          'music'
+        ],
+        run: (run) async => run.context.go(focusSoundPath),
       ),
     ];
 

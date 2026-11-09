@@ -31282,6 +31282,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes, plural, one{Logged 1 minute for {subject}.} other{Logged {minutes} minutes for {subject}.}}'**
   String studentStudyLogged(int minutes, String subject);
+
+  /// No description provided for @fsoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sound'**
+  String get fsoundTitle;
+
+  /// No description provided for @fsoundSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient sound for deeper concentration.'**
+  String get fsoundSubtitle;
+
+  /// No description provided for @fsoundLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get fsoundLink;
+
+  /// No description provided for @fsoundPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Focus sound'**
+  String get fsoundPaletteCommand;
+
+  /// No description provided for @fsoundUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound is not available on this build'**
+  String get fsoundUnavailableTitle;
+
+  /// No description provided for @fsoundUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still choose your sounds here and they are remembered. Your focus timer works as usual.'**
+  String get fsoundUnavailableBody;
+
+  /// No description provided for @fsoundProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The sound could not be played'**
+  String get fsoundProblemTitle;
+
+  /// No description provided for @fsoundProblemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus timer is not affected. Try again, or choose another sound.'**
+  String get fsoundProblemBody;
+
+  /// No description provided for @fsoundDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get fsoundDismiss;
+
+  /// No description provided for @fsoundNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get fsoundNowPlaying;
+
+  /// No description provided for @fsoundNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected'**
+  String get fsoundNothing;
+
+  /// No description provided for @fsoundMix.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String fsoundMix(String first, String second);
+
+  /// No description provided for @fsoundPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get fsoundPlay;
+
+  /// No description provided for @fsoundStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get fsoundStop;
+
+  /// No description provided for @fsoundPlayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sound first.'**
+  String get fsoundPlayNothing;
+
+  /// No description provided for @fsoundPlayUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound is not available on this build.'**
+  String get fsoundPlayUnavailable;
+
+  /// No description provided for @fsoundTimerLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left on the sleep timer'**
+  String fsoundTimerLeft(String time);
+
+  /// No description provided for @fsoundTimerEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The sleep timer stopped the sound.'**
+  String get fsoundTimerEnded;
+
+  /// No description provided for @fsoundVolumeAmbient.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient volume'**
+  String get fsoundVolumeAmbient;
+
+  /// No description provided for @fsoundVolumeBinaural.
+  ///
+  /// In en, this message translates to:
+  /// **'Binaural volume'**
+  String get fsoundVolumeBinaural;
+
+  /// No description provided for @fsoundVolumeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent'**
+  String fsoundVolumeValue(int percent);
+
+  /// No description provided for @fsoundAmbientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient sounds'**
+  String get fsoundAmbientTitle;
+
+  /// No description provided for @fsoundAmbientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sound to focus. Choose it again to turn it off.'**
+  String get fsoundAmbientHint;
+
+  /// No description provided for @fsoundRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get fsoundRain;
+
+  /// No description provided for @fsoundCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Café'**
+  String get fsoundCafe;
+
+  /// No description provided for @fsoundForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get fsoundForest;
+
+  /// No description provided for @fsoundBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown noise'**
+  String get fsoundBrown;
+
+  /// No description provided for @fsoundWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White noise'**
+  String get fsoundWhite;
+
+  /// No description provided for @fsoundOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get fsoundOcean;
+
+  /// No description provided for @fsoundBinauralTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Binaural focus (optional)'**
+  String get fsoundBinauralTitle;
+
+  /// No description provided for @fsoundBinauralIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Two slightly different tones, one in each ear. Optional, and not a medical treatment.'**
+  String get fsoundBinauralIntro;
+
+  /// No description provided for @fsoundHeadphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Use stereo headphones. Binaural tones do not work through speakers.'**
+  String get fsoundHeadphones;
+
+  /// No description provided for @fsoundBinauralOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get fsoundBinauralOff;
+
+  /// No description provided for @fsoundPresetDeepFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Focus'**
+  String get fsoundPresetDeepFocus;
+
+  /// No description provided for @fsoundPresetFlowState.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow State'**
+  String get fsoundPresetFlowState;
+
+  /// No description provided for @fsoundPresetCalmFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm Focus'**
+  String get fsoundPresetCalmFocus;
+
+  /// No description provided for @fsoundPresetDeepRelax.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Relax'**
+  String get fsoundPresetDeepRelax;
+
+  /// No description provided for @fsoundPresetDeepSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Sleep'**
+  String get fsoundPresetDeepSleep;
+
+  /// No description provided for @fsoundNoteDeepFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta waves, 14 Hz. Active thinking.'**
+  String get fsoundNoteDeepFocus;
+
+  /// No description provided for @fsoundNoteFlowState.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamma waves, 40 Hz. Peak performance.'**
+  String get fsoundNoteFlowState;
+
+  /// No description provided for @fsoundNoteCalmFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Alpha waves, 8 Hz. Relaxed focus.'**
+  String get fsoundNoteCalmFocus;
+
+  /// No description provided for @fsoundNoteDeepRelax.
+  ///
+  /// In en, this message translates to:
+  /// **'Theta waves, 5 Hz. Meditation.'**
+  String get fsoundNoteDeepRelax;
+
+  /// No description provided for @fsoundNoteDeepSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Delta waves, 2 Hz. Sleep.'**
+  String get fsoundNoteDeepSleep;
+
+  /// No description provided for @fsoundPresetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. {note}'**
+  String fsoundPresetLabel(String name, String note);
+
+  /// No description provided for @fsoundTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer and default'**
+  String get fsoundTimerTitle;
+
+  /// No description provided for @fsoundTimerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the sound after'**
+  String get fsoundTimerLabel;
+
+  /// No description provided for @fsoundTimerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get fsoundTimerOff;
+
+  /// No description provided for @fsoundTimerMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String fsoundTimerMinutes(int minutes);
+
+  /// No description provided for @fsoundSaveDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as my default'**
+  String get fsoundSaveDefault;
+
+  /// No description provided for @fsoundUseDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my default'**
+  String get fsoundUseDefault;
+
+  /// No description provided for @fsoundNoDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a default first.'**
+  String get fsoundNoDefault;
 }
 
 class _AppLocalizationsDelegate

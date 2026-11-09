@@ -20092,4 +20092,172 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get fsoundTitle => 'Focus sound';
+
+  @override
+  String get fsoundSubtitle => 'Ambient sound for deeper concentration.';
+
+  @override
+  String get fsoundLink => 'Sound';
+
+  @override
+  String get fsoundPaletteCommand => 'Open Focus sound';
+
+  @override
+  String get fsoundUnavailableTitle => 'Sound is not available on this build';
+
+  @override
+  String get fsoundUnavailableBody =>
+      'You can still choose your sounds here and they are remembered. Your focus timer works as usual.';
+
+  @override
+  String get fsoundProblemTitle => 'The sound could not be played';
+
+  @override
+  String get fsoundProblemBody =>
+      'Your focus timer is not affected. Try again, or choose another sound.';
+
+  @override
+  String get fsoundDismiss => 'Dismiss';
+
+  @override
+  String get fsoundNowPlaying => 'Sound';
+
+  @override
+  String get fsoundNothing => 'Nothing selected';
+
+  @override
+  String fsoundMix(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get fsoundPlay => 'Play';
+
+  @override
+  String get fsoundStop => 'Stop';
+
+  @override
+  String get fsoundPlayNothing => 'Choose a sound first.';
+
+  @override
+  String get fsoundPlayUnavailable => 'Sound is not available on this build.';
+
+  @override
+  String fsoundTimerLeft(String time) {
+    return '$time left on the sleep timer';
+  }
+
+  @override
+  String get fsoundTimerEnded => 'The sleep timer stopped the sound.';
+
+  @override
+  String get fsoundVolumeAmbient => 'Ambient volume';
+
+  @override
+  String get fsoundVolumeBinaural => 'Binaural volume';
+
+  @override
+  String fsoundVolumeValue(int percent) {
+    return '$percent percent';
+  }
+
+  @override
+  String get fsoundAmbientTitle => 'Ambient sounds';
+
+  @override
+  String get fsoundAmbientHint =>
+      'Choose a sound to focus. Choose it again to turn it off.';
+
+  @override
+  String get fsoundRain => 'Rain';
+
+  @override
+  String get fsoundCafe => 'Café';
+
+  @override
+  String get fsoundForest => 'Forest';
+
+  @override
+  String get fsoundBrown => 'Brown noise';
+
+  @override
+  String get fsoundWhite => 'White noise';
+
+  @override
+  String get fsoundOcean => 'Ocean';
+
+  @override
+  String get fsoundBinauralTitle => 'Binaural focus (optional)';
+
+  @override
+  String get fsoundBinauralIntro =>
+      'Two slightly different tones, one in each ear. Optional, and not a medical treatment.';
+
+  @override
+  String get fsoundHeadphones =>
+      'Use stereo headphones. Binaural tones do not work through speakers.';
+
+  @override
+  String get fsoundBinauralOff => 'Off';
+
+  @override
+  String get fsoundPresetDeepFocus => 'Deep Focus';
+
+  @override
+  String get fsoundPresetFlowState => 'Flow State';
+
+  @override
+  String get fsoundPresetCalmFocus => 'Calm Focus';
+
+  @override
+  String get fsoundPresetDeepRelax => 'Deep Relax';
+
+  @override
+  String get fsoundPresetDeepSleep => 'Deep Sleep';
+
+  @override
+  String get fsoundNoteDeepFocus => 'Beta waves, 14 Hz. Active thinking.';
+
+  @override
+  String get fsoundNoteFlowState => 'Gamma waves, 40 Hz. Peak performance.';
+
+  @override
+  String get fsoundNoteCalmFocus => 'Alpha waves, 8 Hz. Relaxed focus.';
+
+  @override
+  String get fsoundNoteDeepRelax => 'Theta waves, 5 Hz. Meditation.';
+
+  @override
+  String get fsoundNoteDeepSleep => 'Delta waves, 2 Hz. Sleep.';
+
+  @override
+  String fsoundPresetLabel(String name, String note) {
+    return '$name. $note';
+  }
+
+  @override
+  String get fsoundTimerTitle => 'Sleep timer and default';
+
+  @override
+  String get fsoundTimerLabel => 'Stop the sound after';
+
+  @override
+  String get fsoundTimerOff => 'Off';
+
+  @override
+  String fsoundTimerMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get fsoundSaveDefault => 'Save as my default';
+
+  @override
+  String get fsoundUseDefault => 'Use my default';
+
+  @override
+  String get fsoundNoDefault => 'Save a default first.';
 }

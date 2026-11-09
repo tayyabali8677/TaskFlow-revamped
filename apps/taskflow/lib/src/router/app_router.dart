@@ -16,6 +16,7 @@ import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
 import '../features/focus/focus_screen.dart';
+import '../features/focus/sound/focus_sound_screen.dart';
 import '../features/goals/goals_screen.dart';
 import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
@@ -210,6 +211,11 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             path: 'history',
             name: 'focus-history',
             builder: (context, state) => const FocusHistoryScreen(),
+          ),
+          GoRoute(
+            path: 'sound',
+            name: 'focus-sound',
+            builder: (context, state) => const FocusSoundScreen(),
           ),
         ],
       TfDestination.tasks => [
