@@ -162,7 +162,7 @@ final class _TfErrorStateState extends State<TfErrorState> {
         Align(
           alignment: widget.level == TfErrorLevel.screen
               ? Alignment.center
-              : Alignment.centerLeft,
+              : AlignmentDirectional.centerStart,
           child: Semantics(
             button: true,
             expanded: _expanded,

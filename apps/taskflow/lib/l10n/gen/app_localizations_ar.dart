@@ -181,7 +181,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String priorityLabel(String level) {
-    return 'الأولوية: $level';
+    return 'الأولوية: ⁨$level⁩';
   }
 
   @override
@@ -207,7 +207,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String settingsVersionRow(String version) {
-    return 'الإصدار $version';
+    return 'الإصدار ⁨$version⁩';
   }
 
   @override
@@ -244,12 +244,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String spikePermissionResult(String result) {
-    return 'الإذن: $result';
+    return 'الإذن: ⁨$result⁩';
   }
 
   @override
   String spikeScheduled(String time, int count) {
-    return 'تمت الجدولة في $time. قيد الانتظار: $count.';
+    return 'تمت الجدولة في ⁨$time⁩. قيد الانتظار: $count.';
   }
 
   @override
@@ -259,7 +259,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String spikeActivated(String location, String action) {
-    return 'فُتح من تذكير: $location، الإجراء: $action';
+    return 'فُتح من تذكير: ⁨$location⁩، الإجراء: ⁨$action⁩';
   }
 
   @override
@@ -267,7 +267,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String spikeError(String message) {
-    return 'فشل: $message';
+    return 'فشل: ⁨$message⁩';
   }
 
   @override
@@ -294,7 +294,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routeNotFoundBody(String location) {
-    return 'لا توجد صفحة في $location.';
+    return 'لا توجد صفحة في ⁨$location⁩.';
   }
 
   @override
@@ -400,7 +400,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String backupLocation(String path) {
-    return 'تُحفظ النسخ الاحتياطية على هذا الجهاز في $path.';
+    return 'تُحفظ النسخ الاحتياطية على هذا الجهاز في ⁨$path⁩.';
   }
 
   @override
@@ -519,12 +519,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sizeKilobytes(String value) {
-    return '$value ك.ب';
+    return '⁨$value⁩ ك.ب';
   }
 
   @override
   String sizeMegabytes(String value) {
-    return '$value م.ب';
+    return '⁨$value⁩ م.ب';
   }
 
   @override
@@ -595,7 +595,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String backupRejectedNothingChanged(String reason) {
-    return '$reason لم يتغير شيء.';
+    return '⁨$reason⁩ لم يتغير شيء.';
   }
 
   @override
@@ -624,7 +624,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String restoreDialogTypePrompt(String word) {
-    return 'اكتب \"$word\" للتأكيد';
+    return 'اكتب \"⁨$word⁩\" للتأكيد';
   }
 
   @override
@@ -735,7 +735,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String importFileLine(String name, String size) {
-    return '$name، $size';
+    return '⁨$name⁩، ⁨$size⁩';
   }
 
   @override
@@ -983,12 +983,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reconDetail(String tf, String old) {
-    return 'TaskFlow: $tf. مجموع سجلات التطبيق القديم: $old.';
+    return 'TaskFlow: ⁨$tf⁩. مجموع سجلات التطبيق القديم: ⁨$old⁩.';
   }
 
   @override
   String reconDetailDrift(String tf, String stored, String old) {
-    return 'TaskFlow: $tf. أظهر التطبيق القديم $stored لكن مجموع سجلاته هو $old.';
+    return 'TaskFlow: ⁨$tf⁩. أظهر التطبيق القديم ⁨$stored⁩ لكن مجموع سجلاته هو ⁨$old⁩.';
   }
 
   @override
@@ -1115,27 +1115,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasklistFilterProjectActive(String name) {
-    return 'المشروع: $name';
+    return 'المشروع: ⁨$name⁩';
   }
 
   @override
   String tasklistFilterTagActive(String name) {
-    return 'الوسم: $name';
+    return 'الوسم: ⁨$name⁩';
   }
 
   @override
   String tasklistFilterPriorityActive(String names) {
-    return 'الأولوية: $names';
+    return 'الأولوية: ⁨$names⁩';
   }
 
   @override
   String tasklistFilterStatusActive(String names) {
-    return 'الحالة: $names';
+    return 'الحالة: ⁨$names⁩';
   }
 
   @override
   String tasklistFilterRemove(String filter) {
-    return 'إزالة عامل التصفية $filter';
+    return 'إزالة عامل التصفية ⁨$filter⁩';
   }
 
   @override
@@ -1194,7 +1194,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasklistSortBy(String name) {
-    return 'الترتيب: $name';
+    return 'الترتيب: ⁨$name⁩';
   }
 
   @override
@@ -1217,7 +1217,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasklistGroupBy(String name) {
-    return 'التجميع: $name';
+    return 'التجميع: ⁨$name⁩';
   }
 
   @override
@@ -1258,12 +1258,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasklistCollapseGroup(String name) {
-    return 'طيّ $name';
+    return 'طيّ ⁨$name⁩';
   }
 
   @override
   String tasklistExpandGroup(String name) {
-    return 'توسيع $name';
+    return 'توسيع ⁨$name⁩';
   }
 
   @override
@@ -1375,22 +1375,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasklistCompleteLabel(String title) {
-    return 'إكمال $title';
+    return 'إكمال ⁨$title⁩';
   }
 
   @override
   String tasklistReopenLabel(String title) {
-    return 'إعادة فتح $title';
+    return 'إعادة فتح ⁨$title⁩';
   }
 
   @override
   String tasklistSelectLabel(String title) {
-    return 'تحديد $title';
+    return 'تحديد ⁨$title⁩';
   }
 
   @override
   String tasklistDragHandle(String title) {
-    return 'اسحب لإعادة ترتيب $title';
+    return 'اسحب لإعادة ترتيب ⁨$title⁩';
   }
 
   @override
@@ -1715,7 +1715,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasklistFailRow(String title, String reason) {
-    return '$title: $reason';
+    return '⁨$title⁩: ⁨$reason⁩';
   }
 
   @override
@@ -1859,12 +1859,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasklistUndoPartial(int reverted, int skipped, String titles) {
-    return 'تمت إعادة $reverted، وتخطي $skipped: $titles';
+    return 'تمت إعادة $reverted، وتخطي $skipped: ⁨$titles⁩';
   }
 
   @override
   String tasklistUndoSkippedTitles(String titles, int count) {
-    return '$titles و$count أخرى';
+    return '⁨$titles⁩ و$count أخرى';
   }
 
   @override
@@ -2150,7 +2150,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskFormDeleteMessage(String title) {
-    return 'سيحذف هذا «$title» وما يتبعها.';
+    return 'سيحذف هذا «⁨$title⁩» وما يتبعها.';
   }
 
   @override
@@ -2326,7 +2326,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskFormProjectCreate(String name) {
-    return 'إنشاء المشروع «$name»';
+    return 'إنشاء المشروع «⁨$name⁩»';
   }
 
   @override
@@ -2334,7 +2334,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskFormProjectExists(String name) {
-    return 'يوجد بالفعل مشروع باسم «$name».';
+    return 'يوجد بالفعل مشروع باسم «⁨$name⁩».';
   }
 
   @override
@@ -2354,7 +2354,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskFormTagCreate(String name) {
-    return 'إنشاء الوسم «$name»';
+    return 'إنشاء الوسم «⁨$name⁩»';
   }
 
   @override
@@ -2362,7 +2362,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskFormTagExists(String name) {
-    return 'يوجد بالفعل وسم باسم «$name».';
+    return 'يوجد بالفعل وسم باسم «⁨$name⁩».';
   }
 
   @override
@@ -2503,7 +2503,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String captureDestinationProject(String name) {
-    return 'تذهب إلى $name';
+    return 'تذهب إلى ⁨$name⁩';
   }
 
   @override
@@ -2511,7 +2511,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String captureAdded(String title) {
-    return 'تمت إضافة «$title».';
+    return 'تمت إضافة «⁨$title⁩».';
   }
 
   @override
@@ -2582,7 +2582,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String projectsGroupToggle(String name) {
-    return 'إظهار $name أو إخفاؤه';
+    return 'إظهار ⁨$name⁩ أو إخفاؤه';
   }
 
   @override
@@ -2601,7 +2601,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String projectsGroupAddProject(String name) {
-    return 'أضف مشروعًا إلى $name';
+    return 'أضف مشروعًا إلى ⁨$name⁩';
   }
 
   @override
@@ -2650,7 +2650,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String projectsMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -2682,52 +2682,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String projectsToastPaused(String name) {
-    return 'تم إيقاف $name مؤقتًا.';
+    return 'تم إيقاف ⁨$name⁩ مؤقتًا.';
   }
 
   @override
   String projectsToastResumed(String name) {
-    return 'تم استئناف $name.';
+    return 'تم استئناف ⁨$name⁩.';
   }
 
   @override
   String projectsToastCompleted(String name) {
-    return 'تم تحديد $name كمكتمل.';
+    return 'تم تحديد ⁨$name⁩ كمكتمل.';
   }
 
   @override
   String projectsToastReopened(String name) {
-    return 'أُعيد فتح $name.';
+    return 'أُعيد فتح ⁨$name⁩.';
   }
 
   @override
   String projectsToastArchived(String name) {
-    return 'تمت أرشفة $name.';
+    return 'تمت أرشفة ⁨$name⁩.';
   }
 
   @override
   String projectsToastRestored(String name) {
-    return 'تمت استعادة $name.';
+    return 'تمت استعادة ⁨$name⁩.';
   }
 
   @override
   String projectsToastMovedNone(String name) {
-    return 'نُقل $name خارج مجاله.';
+    return 'نُقل ⁨$name⁩ خارج مجاله.';
   }
 
   @override
   String projectsToastDeleted(String name) {
-    return 'تم حذف $name.';
+    return 'تم حذف ⁨$name⁩.';
   }
 
   @override
   String projectsToastMoved(String name, String area) {
-    return 'نُقل $name إلى $area.';
+    return 'نُقل ⁨$name⁩ إلى ⁨$area⁩.';
   }
 
   @override
   String projectsDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -2918,7 +2918,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String projectsDetailEmptyBody(String name) {
-    return 'أضف المهمة الأولى في الأعلى. ستذهب إلى $name.';
+    return 'أضف المهمة الأولى في الأعلى. ستذهب إلى ⁨$name⁩.';
   }
 
   @override
@@ -2933,7 +2933,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String projectsDetailCheckbox(String title) {
-    return 'إكمال $title';
+    return 'إكمال ⁨$title⁩';
   }
 
   @override
@@ -2998,7 +2998,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String areasMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -3018,12 +3018,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String areasMoveUpLabel(String name) {
-    return 'نقل $name لأعلى';
+    return 'نقل ⁨$name⁩ لأعلى';
   }
 
   @override
   String areasMoveDownLabel(String name) {
-    return 'نقل $name لأسفل';
+    return 'نقل ⁨$name⁩ لأسفل';
   }
 
   @override
@@ -3034,7 +3034,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String areasDragHandle(String name) {
-    return 'اسحب لإعادة ترتيب $name';
+    return 'اسحب لإعادة ترتيب ⁨$name⁩';
   }
 
   @override
@@ -3071,7 +3071,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String areasDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -3105,12 +3105,12 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مشروعاه الآن في «بلا مجال».',
       one: 'مشروعه الآن في «بلا مجال».',
     );
-    return 'تم حذف $name. $_temp0';
+    return 'تم حذف ⁨$name⁩. $_temp0';
   }
 
   @override
   String areasToastDeletedEmpty(String name) {
-    return 'تم حذف $name.';
+    return 'تم حذف ⁨$name⁩.';
   }
 
   @override
@@ -3146,7 +3146,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tagsUseExisting(String name) {
-    return 'الإبقاء على \"$name\" بدلًا منه';
+    return 'الإبقاء على \"⁨$name⁩\" بدلًا منه';
   }
 
   @override
@@ -3210,17 +3210,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tagsErrorTaken(String name) {
-    return 'يوجد بالفعل وسم باسم \"$name\".';
+    return 'يوجد بالفعل وسم باسم \"⁨$name⁩\".';
   }
 
   @override
   String tagsErrorSimilar(String name) {
-    return 'هذا قريب جدًا من الوسم الموجود \"$name\".';
+    return 'هذا قريب جدًا من الوسم الموجود \"⁨$name⁩\".';
   }
 
   @override
   String tagsMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -3243,7 +3243,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tagsRenameLabel(String name) {
-    return 'إعادة تسمية $name';
+    return 'إعادة تسمية ⁨$name⁩';
   }
 
   @override
@@ -3251,17 +3251,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tagsMergeInstead(String name, String existing) {
-    return 'دمج \"$name\" في \"$existing\" بدلًا من ذلك';
+    return 'دمج \"⁨$name⁩\" في \"⁨$existing⁩\" بدلًا من ذلك';
   }
 
   @override
   String tagsMergeTitle(String name) {
-    return 'دمج $name';
+    return 'دمج ⁨$name⁩';
   }
 
   @override
   String tagsMergeMessage(String name) {
-    return 'كل مهمة موسومة بـ$name تحصل على الوسم الذي تختاره، ثم يُزال $name.';
+    return 'كل مهمة موسومة بـ⁨$name⁩ تحصل على الوسم الذي تختاره، ثم يُزال ⁨$name⁩.';
   }
 
   @override
@@ -3281,7 +3281,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مهمتان',
       one: 'مهمة واحدة',
     );
-    return '$name ($_temp0)';
+    return '⁨$name⁩ ($_temp0)';
   }
 
   @override
@@ -3289,17 +3289,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tagsMergeGain(String name) {
-    return 'مهام ستحصل على $name';
+    return 'مهام ستحصل على ⁨$name⁩';
   }
 
   @override
   String tagsMergeAlready(String name) {
-    return 'مهام لها $name بالفعل';
+    return 'مهام لها ⁨$name⁩ بالفعل';
   }
 
   @override
   String tagsMergeRemoved(String name) {
-    return 'سيُزال الوسم $name';
+    return 'سيُزال الوسم ⁨$name⁩';
   }
 
   @override
@@ -3328,12 +3328,12 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'حصلت مهمتان على',
       one: 'حصلت مهمة واحدة على',
     );
-    return 'تم دمج $source في $target. $_temp0 $target.';
+    return 'تم دمج ⁨$source⁩ في ⁨$target⁩. $_temp0 ⁨$target⁩.';
   }
 
   @override
   String tagsDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -3348,7 +3348,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tagsToastDeleted(String name) {
-    return 'تم حذف $name.';
+    return 'تم حذف ⁨$name⁩.';
   }
 
   @override
@@ -3500,7 +3500,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleSentence(String description) {
-    return 'سيتكرر هذا: $description.';
+    return 'سيتكرر هذا: ⁨$description⁩.';
   }
 
   @override
@@ -3536,7 +3536,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleDateClamped(String date) {
-    return '$date (آخر يوم)';
+    return '⁨$date⁩ (آخر يوم)';
   }
 
   @override
@@ -3546,7 +3546,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleNoteShortMonthExample(int day, String date) {
-    return 'الأشهر التي فيها أقل من $day يومًا تستخدم آخر يوم فيها بدلًا من ذلك، مثل $date.';
+    return 'الأشهر التي فيها أقل من $day يومًا تستخدم آخر يوم فيها بدلًا من ذلك، مثل ⁨$date⁩.';
   }
 
   @override
@@ -3555,7 +3555,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleNoteWeekdayLater(String date) {
-    return 'أول تاريخ هو عطلة نهاية أسبوع، لذا فأول مرة هي $date.';
+    return 'أول تاريخ هو عطلة نهاية أسبوع، لذا فأول مرة هي ⁨$date⁩.';
   }
 
   @override
@@ -3593,7 +3593,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleDescribeUntil(String summary, String date) {
-    return '$summary، حتى $date';
+    return '⁨$summary⁩، حتى ⁨$date⁩';
   }
 
   @override
@@ -3607,12 +3607,12 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مرتين',
       one: 'مرة واحدة',
     );
-    return '$summary، $_temp0';
+    return '⁨$summary⁩، $_temp0';
   }
 
   @override
   String rruleDeleteTitle(String title) {
-    return 'حذف $title؟';
+    return 'حذف ⁨$title⁩؟';
   }
 
   @override
@@ -3639,17 +3639,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleToastDeleted(String title) {
-    return 'تم حذف $title.';
+    return 'تم حذف ⁨$title⁩.';
   }
 
   @override
   String rruleToastPaused(String title) {
-    return 'تم إيقاف $title مؤقتًا.';
+    return 'تم إيقاف ⁨$title⁩ مؤقتًا.';
   }
 
   @override
   String rruleToastResumed(String title) {
-    return 'تم استئناف $title.';
+    return 'تم استئناف ⁨$title⁩.';
   }
 
   @override
@@ -3664,7 +3664,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleListNext(String date) {
-    return 'التالي: $date';
+    return 'التالي: ⁨$date⁩';
   }
 
   @override
@@ -3672,7 +3672,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleListMovedFrom(String date) {
-    return 'نُقلت من $date';
+    return 'نُقلت من ⁨$date⁩';
   }
 
   @override
@@ -3697,12 +3697,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rruleListEditLabel(String title) {
-    return 'تعديل تكرار $title';
+    return 'تعديل تكرار ⁨$title⁩';
   }
 
   @override
   String rruleListActionsLabel(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
@@ -3722,17 +3722,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String occCompleteLabel(String title) {
-    return 'إكمال $title لهذا اليوم';
+    return 'إكمال ⁨$title⁩ لهذا اليوم';
   }
 
   @override
   String occMenuLabel(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
   String occTagMoved(String date) {
-    return 'نُقلت من $date';
+    return 'نُقلت من ⁨$date⁩';
   }
 
   @override
@@ -3764,32 +3764,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String occToastCompleted(String title) {
-    return 'اكتملت $title لهذا اليوم.';
+    return 'اكتملت ⁨$title⁩ لهذا اليوم.';
   }
 
   @override
   String occToastSkipped(String title) {
-    return 'تم تخطي $title لهذا اليوم.';
+    return 'تم تخطي ⁨$title⁩ لهذا اليوم.';
   }
 
   @override
   String occToastMoved(String title, String date) {
-    return 'نُقلت $title إلى $date.';
+    return 'نُقلت ⁨$title⁩ إلى ⁨$date⁩.';
   }
 
   @override
   String occToastPriority(String title) {
-    return 'تم تغيير أولوية $title لهذا اليوم.';
+    return 'تم تغيير أولوية ⁨$title⁩ لهذا اليوم.';
   }
 
   @override
   String occToastEdited(String title) {
-    return 'تم تعديل $title لهذا اليوم.';
+    return 'تم تعديل ⁨$title⁩ لهذا اليوم.';
   }
 
   @override
   String occToastCleared(String title) {
-    return 'أُعيدت $title إلى التكرار.';
+    return 'أُعيدت ⁨$title⁩ إلى التكرار.';
   }
 
   @override
@@ -3833,12 +3833,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String occSheetTitle(String title) {
-    return '$title';
+    return '⁨$title⁩';
   }
 
   @override
   String occSheetScheduled(String date) {
-    return 'مجدولة في $date';
+    return 'مجدولة في ⁨$date⁩';
   }
 
   @override
@@ -3885,12 +3885,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rstopTitle(String title) {
-    return 'إيقاف تكرار $title؟';
+    return 'إيقاف تكرار ⁨$title⁩؟';
   }
 
   @override
   String rstopMessage(String title) {
-    return 'تصبح $title مهمة عادية مرة أخرى وتظهر في قوائم مهامك. تبقى ملاحظاتها ومهامها الفرعية ووسومها. يمكنك التراجع عن ذلك لبضع دقائق.';
+    return 'تصبح ⁨$title⁩ مهمة عادية مرة أخرى وتظهر في قوائم مهامك. تبقى ملاحظاتها ومهامها الفرعية ووسومها. يمكنك التراجع عن ذلك لبضع دقائق.';
   }
 
   @override
@@ -3904,7 +3904,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rstopToast(String title) {
-    return 'لم تعد $title تتكرر.';
+    return 'لم تعد ⁨$title⁩ تتكرر.';
   }
 
   @override
@@ -4061,7 +4061,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskdetailBreadcrumbIn(String project) {
-    return 'المهام / $project';
+    return 'المهام / ⁨$project⁩';
   }
 
   @override
@@ -4090,7 +4090,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskdetailDueAt(String date, String time) {
-    return '$date في $time';
+    return '⁨$date⁩ في ⁨$time⁩';
   }
 
   @override
@@ -4099,12 +4099,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskdetailReminderAt(String date, String time) {
-    return '$date في $time';
+    return '⁨$date⁩ في ⁨$time⁩';
   }
 
   @override
   String taskdetailTagRemove(String name) {
-    return 'إزالة الوسم $name';
+    return 'إزالة الوسم ⁨$name⁩';
   }
 
   @override
@@ -4152,17 +4152,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskdetailCreated(String when) {
-    return 'أُنشئت $when';
+    return 'أُنشئت ⁨$when⁩';
   }
 
   @override
   String taskdetailEdited(String when) {
-    return 'عُدّلت $when';
+    return 'عُدّلت ⁨$when⁩';
   }
 
   @override
   String taskdetailCompleted(String when) {
-    return 'اكتملت $when';
+    return 'اكتملت ⁨$when⁩';
   }
 
   @override
@@ -4190,17 +4190,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskdetailSubtaskComplete(String title) {
-    return 'إكمال $title';
+    return 'إكمال ⁨$title⁩';
   }
 
   @override
   String taskdetailSubtaskReopen(String title) {
-    return 'إعادة فتح $title';
+    return 'إعادة فتح ⁨$title⁩';
   }
 
   @override
   String taskdetailSubtaskMore(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
@@ -4317,7 +4317,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString في $time';
+    return '$dateString في ⁨$time⁩';
   }
 
   @override
@@ -4378,12 +4378,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notifsCancelMessage(String title) {
-    return 'لن تذكّرك $title في هذا الوقت. وتبقى المهمة.';
+    return 'لن تذكّرك ⁨$title⁩ في هذا الوقت. وتبقى المهمة.';
   }
 
   @override
   String notifsCancelMessageRepeating(String title) {
-    return 'يُلغى تذكير هذا اليوم فقط. تظل الأيام الأخرى من $title تذكّرك.';
+    return 'يُلغى تذكير هذا اليوم فقط. تظل الأيام الأخرى من ⁨$title⁩ تذكّرك.';
   }
 
   @override
@@ -4658,12 +4658,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String paletteGroupFailed(String group) {
-    return 'تعذّر البحث في $group. النتائج الأخرى ما زالت هنا.';
+    return 'تعذّر البحث في ⁨$group⁩. النتائج الأخرى ما زالت هنا.';
   }
 
   @override
   String paletteNoResults(String query) {
-    return 'لا شيء يطابق \"$query\".';
+    return 'لا شيء يطابق \"⁨$query⁩\".';
   }
 
   @override
@@ -4672,7 +4672,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String paletteCreateTask(String query) {
-    return 'إنشاء المهمة \"$query\"';
+    return 'إنشاء المهمة \"⁨$query⁩\"';
   }
 
   @override
@@ -4690,7 +4690,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String paletteCompleted(String title) {
-    return 'اكتملت $title.';
+    return 'اكتملت ⁨$title⁩.';
   }
 
   @override
@@ -4698,7 +4698,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String paletteTaskAdded(String title) {
-    return 'تمت إضافة \"$title\" إلى صندوق الوارد.';
+    return 'تمت إضافة \"⁨$title⁩\" إلى صندوق الوارد.';
   }
 
   @override
@@ -4710,7 +4710,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String paletteDueOn(String date) {
-    return 'مستحقة في $date';
+    return 'مستحقة في ⁨$date⁩';
   }
 
   @override
@@ -4843,7 +4843,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String syncSetupFolderPicked(String path) {
-    return 'المجلد: $path';
+    return 'المجلد: ⁨$path⁩';
   }
 
   @override
@@ -4908,7 +4908,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String syncStatusPartialBody(String devices) {
-    return 'لا تستجيب: $devices. ستُعاد المحاولة معها.';
+    return 'لا تستجيب: ⁨$devices⁩. ستُعاد المحاولة معها.';
   }
 
   @override
@@ -5007,7 +5007,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String syncForgetTitle(String name) {
-    return 'نسيان $name؟';
+    return 'نسيان ⁨$name⁩؟';
   }
 
   @override
@@ -5039,7 +5039,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String syncMyAddresses(String addresses) {
-    return 'يمكن الوصول إلى هذا الجهاز على: $addresses';
+    return 'يمكن الوصول إلى هذا الجهاز على: ⁨$addresses⁩';
   }
 
   @override
@@ -5216,7 +5216,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String syncAttnItem(String kind, String name) {
-    return '$kind: $name';
+    return '⁨$kind⁩: ⁨$name⁩';
   }
 
   @override
@@ -5260,7 +5260,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String syncConflictBody(String field) {
-    return 'غيّر جهازان $field في الوقت نفسه. يُعرض التغيير الأحدث. وتُحفظ هذه النسخة الأقدم هنا لتتمكن من نسخها مرة أخرى:';
+    return 'غيّر جهازان ⁨$field⁩ في الوقت نفسه. يُعرض التغيير الأحدث. وتُحفظ هذه النسخة الأقدم هنا لتتمكن من نسخها مرة أخرى:';
   }
 
   @override
@@ -5445,7 +5445,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مهمتان',
       one: 'مهمة واحدة',
     );
-    return '$_temp0، $time';
+    return '$_temp0، ⁨$time⁩';
   }
 
   @override
@@ -5453,10 +5453,10 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'focus': 'جلسة تركيز، $title، $range',
-        'repeat': '$title، متكررة، $range',
-        'done': '$title، منجزة، $range',
-        'other': '$title، $range',
+        'focus': 'جلسة تركيز، ⁨$title⁩، ⁨$range⁩',
+        'repeat': '⁨$title⁩، متكررة، ⁨$range⁩',
+        'done': '⁨$title⁩، منجزة، ⁨$range⁩',
+        'other': '⁨$title⁩، ⁨$range⁩',
       },
     );
     return '$_temp0';
@@ -5543,7 +5543,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString، $range';
+    return '$dateString، ⁨$range⁩';
   }
 
   @override
@@ -5590,47 +5590,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calToastScheduled(String title) {
-    return 'تمت جدولة $title.';
+    return 'تمت جدولة ⁨$title⁩.';
   }
 
   @override
   String calToastMoved(String title) {
-    return 'نُقلت $title.';
+    return 'نُقلت ⁨$title⁩.';
   }
 
   @override
   String calToastResized(String title) {
-    return 'تم تغيير مدة $title.';
+    return 'تم تغيير مدة ⁨$title⁩.';
   }
 
   @override
   String calToastUpdated(String title) {
-    return 'تم تحديث $title.';
+    return 'تم تحديث ⁨$title⁩.';
   }
 
   @override
   String calToastUnscheduled(String title) {
-    return 'أُزيلت $title من التقويم.';
+    return 'أُزيلت ⁨$title⁩ من التقويم.';
   }
 
   @override
   String calToastMovedToDay(String title) {
-    return 'نُقلت $title إلى يوم آخر.';
+    return 'نُقلت ⁨$title⁩ إلى يوم آخر.';
   }
 
   @override
   String calToastAdded(String title) {
-    return 'تمت إضافة $title.';
+    return 'تمت إضافة ⁨$title⁩.';
   }
 
   @override
   String calToastDone(String title) {
-    return 'تم تحديد $title كمنجزة.';
+    return 'تم تحديد ⁨$title⁩ كمنجزة.';
   }
 
   @override
   String calToastReopened(String title) {
-    return 'تم تحديد $title كغير منجزة.';
+    return 'تم تحديد ⁨$title⁩ كغير منجزة.';
   }
 
   @override
@@ -5721,7 +5721,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calMonthSummary(String summary) {
-    return 'هذا الشهر: $summary';
+    return 'هذا الشهر: ⁨$summary⁩';
   }
 
   @override
@@ -5750,7 +5750,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calDetailMoveTo(String title) {
-    return 'نقل $title إلى يوم آخر';
+    return 'نقل ⁨$title⁩ إلى يوم آخر';
   }
 
   @override
@@ -5783,12 +5783,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String energyZoneSemantics(String level, String range) {
-    return '$level، $range';
+    return '⁨$level⁩، ⁨$range⁩';
   }
 
   @override
   String energyNow(String level, String range) {
-    return 'الآن: $level، $range';
+    return 'الآن: ⁨$level⁩، ⁨$range⁩';
   }
 
   @override
@@ -5799,7 +5799,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String energyLevelField(String range) {
-    return 'مستوى الطاقة، $range';
+    return 'مستوى الطاقة، ⁨$range⁩';
   }
 
   @override
@@ -5810,12 +5810,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String energyFieldLabel(String field, String range) {
-    return '$field، $range';
+    return '⁨$field⁩، ⁨$range⁩';
   }
 
   @override
   String energyRemove(String range) {
-    return 'إزالة المنطقة $range';
+    return 'إزالة المنطقة ⁨$range⁩';
   }
 
   @override
@@ -5840,7 +5840,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String energyOverlap(
       String levelA, String rangeA, String levelB, String rangeB) {
-    return 'لا يمكن أن تتداخل المناطق: $levelA، $rangeA و$levelB، $rangeB. لم يتغير شيء.';
+    return 'لا يمكن أن تتداخل المناطق: ⁨$levelA⁩، ⁨$rangeA⁩ و⁨$levelB⁩، ⁨$rangeB⁩. لم يتغير شيء.';
   }
 
   @override
@@ -5848,7 +5848,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String energyToastRemoved(String level, String range) {
-    return 'أُزيلت $level، $range.';
+    return 'أُزيلت ⁨$level⁩، ⁨$range⁩.';
   }
 
   @override
@@ -5889,27 +5889,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String planCapacityLine(String planned, String available) {
-    return 'مخطط $planned من $available';
+    return 'مخطط ⁨$planned⁩ من ⁨$available⁩';
   }
 
   @override
   String planCapacityWindow(String window) {
-    return '$window';
+    return '⁨$window⁩';
   }
 
   @override
   String planCapacityBar(String planned, String available) {
-    return '$planned مخطط من $available';
+    return '⁨$planned⁩ مخطط من ⁨$available⁩';
   }
 
   @override
   String planCapacityFree(String time) {
-    return '$time متاح';
+    return '⁨$time⁩ متاح';
   }
 
   @override
   String planCapacityOver(String time) {
-    return 'زيادة $time';
+    return 'زيادة ⁨$time⁩';
   }
 
   @override
@@ -5917,17 +5917,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String planOverCommitted(String planned, String available) {
-    return 'المخطط $planned ويوم العمل فيه $available. انقل شيئًا إلى يوم آخر أو قصّر كتلة.';
+    return 'المخطط ⁨$planned⁩ ويوم العمل فيه ⁨$available⁩. انقل شيئًا إلى يوم آخر أو قصّر كتلة.';
   }
 
   @override
   String planDoubleBooked(String time) {
-    return '$time محجوز مرتين: الكتل متداخلة.';
+    return '⁨$time⁩ محجوز مرتين: الكتل متداخلة.';
   }
 
   @override
   String planPeakOver(String asked, String exists) {
-    return '$asked مخطط في ساعات ذروة الطاقة، والمتاح منها $exists فقط.';
+    return '⁨$asked⁩ مخطط في ساعات ذروة الطاقة، والمتاح منها ⁨$exists⁩ فقط.';
   }
 
   @override
@@ -5959,7 +5959,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String planPlaceLabel(String title) {
-    return 'وضع $title في اليوم';
+    return 'وضع ⁨$title⁩ في اليوم';
   }
 
   @override
@@ -5972,7 +5972,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String planPlacing(String title) {
-    return 'اختر وقتًا لـ$title.';
+    return 'اختر وقتًا لـ⁨$title⁩.';
   }
 
   @override
@@ -6035,7 +6035,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kanbanMovedTo(String title, String column) {
-    return 'نُقلت $title إلى $column.';
+    return 'نُقلت ⁨$title⁩ إلى ⁨$column⁩.';
   }
 
   @override
@@ -6047,12 +6047,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kanbanCardLabel(String title, String column) {
-    return '$title، $column';
+    return '⁨$title⁩، ⁨$column⁩';
   }
 
   @override
   String kanbanCardMenu(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
@@ -6063,7 +6063,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kanbanAddLabel(String column) {
-    return 'مهمة جديدة في $column';
+    return 'مهمة جديدة في ⁨$column⁩';
   }
 
   @override
@@ -6107,12 +6107,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasktableHeaderAsc(String column) {
-    return '$column، مرتب تصاعديًا';
+    return '⁨$column⁩، مرتب تصاعديًا';
   }
 
   @override
   String tasktableHeaderDesc(String column) {
-    return '$column، مرتب تنازليًا';
+    return '⁨$column⁩، مرتب تنازليًا';
   }
 
   @override
@@ -6123,17 +6123,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasktableEditStatus(String title) {
-    return 'حالة $title';
+    return 'حالة ⁨$title⁩';
   }
 
   @override
   String tasktableEditPriority(String title) {
-    return 'أولوية $title';
+    return 'أولوية ⁨$title⁩';
   }
 
   @override
   String tasktableEditEstimate(String title) {
-    return 'تقدير $title';
+    return 'تقدير ⁨$title⁩';
   }
 
   @override
@@ -6246,27 +6246,27 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String capparseChipSemantic(
       String type, String value, String state, String hint) {
-    return '$type، $value، $state. $hint';
+    return '⁨$type⁩، ⁨$value⁩، ⁨$state⁩. ⁨$hint⁩';
   }
 
   @override
   String capparseRemove(String type) {
-    return 'ترك $type كنص';
+    return 'ترك ⁨$type⁩ كنص';
   }
 
   @override
   String capparseNewProject(String name) {
-    return 'مشروع جديد $name';
+    return 'مشروع جديد ⁨$name⁩';
   }
 
   @override
   String capparseCreateProject(String name) {
-    return 'إنشاء المشروع $name';
+    return 'إنشاء المشروع ⁨$name⁩';
   }
 
   @override
   String capparseUseReading(String value) {
-    return 'استخدام $value';
+    return 'استخدام ⁨$value⁩';
   }
 
   @override
@@ -6274,12 +6274,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String capparseChoiceMenu(String type) {
-    return 'اختر لـ$type';
+    return 'اختر لـ⁨$type⁩';
   }
 
   @override
   String capparseDestinationNew(String name) {
-    return 'تذهب إلى مشروع جديد، $name';
+    return 'تذهب إلى مشروع جديد، ⁨$name⁩';
   }
 
   @override
@@ -6288,7 +6288,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String capparseRepeatOffer(String frequency) {
-    return 'هل تريدها أن تتكرر؟ وُجد: $frequency.';
+    return 'هل تريدها أن تتكرر؟ وُجد: ⁨$frequency⁩.';
   }
 
   @override
@@ -6396,12 +6396,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitsStreakLine(String current, String best) {
-    return 'السلسلة $current، الأفضل $best';
+    return 'السلسلة ⁨$current⁩، الأفضل ⁨$best⁩';
   }
 
   @override
   String habitsStreakLineRest(String current, String best) {
-    return 'السلسلة $current، الأفضل $best. غير مستحقة اليوم.';
+    return 'السلسلة ⁨$current⁩، الأفضل ⁨$best⁩. غير مستحقة اليوم.';
   }
 
   @override
@@ -6416,7 +6416,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitsToggleLabel(String name) {
-    return 'أُنجزت اليوم: $name';
+    return 'أُنجزت اليوم: ⁨$name⁩';
   }
 
   @override
@@ -6429,7 +6429,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitsStripLabel(String name, int days) {
-    return '$name، آخر $days يومًا';
+    return '⁨$name⁩، آخر $days يومًا';
   }
 
   @override
@@ -6437,7 +6437,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString، $state';
+    return '$dateString، ⁨$state⁩';
   }
 
   @override
@@ -6457,7 +6457,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitsMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -6505,7 +6505,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitsStarterAdd(String name) {
-    return 'إضافة $name';
+    return 'إضافة ⁨$name⁩';
   }
 
   @override
@@ -6525,7 +6525,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitsDayTitle(String name) {
-    return 'تسجيل يوم لـ$name';
+    return 'تسجيل يوم لـ⁨$name⁩';
   }
 
   @override
@@ -6533,7 +6533,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitsDayState(String state) {
-    return 'هذا اليوم: $state';
+    return 'هذا اليوم: ⁨$state⁩';
   }
 
   @override
@@ -6562,7 +6562,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return 'تم تحديد $name كمنجزة في $dateString';
+    return 'تم تحديد ⁨$name⁩ كمنجزة في $dateString';
   }
 
   @override
@@ -6570,7 +6570,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return 'أُزيل إنجاز $name في $dateString';
+    return 'أُزيل إنجاز ⁨$name⁩ في $dateString';
   }
 
   @override
@@ -6578,7 +6578,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return 'تم تخطي $name في $dateString';
+    return 'تم تخطي ⁨$name⁩ في $dateString';
   }
 
   @override
@@ -6586,27 +6586,27 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return 'أُزيل تخطي $name في $dateString';
+    return 'أُزيل تخطي ⁨$name⁩ في $dateString';
   }
 
   @override
   String habitsToastArchived(String name) {
-    return 'تمت أرشفة $name';
+    return 'تمت أرشفة ⁨$name⁩';
   }
 
   @override
   String habitsToastUnarchived(String name) {
-    return 'عادت $name إلى القائمة';
+    return 'عادت ⁨$name⁩ إلى القائمة';
   }
 
   @override
   String habitsToastDeleted(String name) {
-    return 'تم حذف $name';
+    return 'تم حذف ⁨$name⁩';
   }
 
   @override
   String habitsDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -6741,7 +6741,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String habitdBestDayValue(String day, int done, int eligible) {
-    return '$day، $done من $eligible';
+    return '⁨$day⁩، $done من $eligible';
   }
 
   @override
@@ -6901,7 +6901,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString، $state';
+    return '$dateString، ⁨$state⁩';
   }
 
   @override
@@ -6909,7 +6909,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String chalAbandonTitle(String title) {
-    return 'التخلي عن $title؟';
+    return 'التخلي عن ⁨$title⁩؟';
   }
 
   @override
@@ -6921,7 +6921,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String chalToastAbandoned(String title) {
-    return 'تم التخلي عن $title';
+    return 'تم التخلي عن ⁨$title⁩';
   }
 
   @override
@@ -6941,7 +6941,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String chalFormTitle(String habit) {
-    return 'بدء تحدٍّ لـ$habit';
+    return 'بدء تحدٍّ لـ⁨$habit⁩';
   }
 
   @override
@@ -7061,17 +7061,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routineCheckLabel(String name) {
-    return 'تم: $name';
+    return 'تم: ⁨$name⁩';
   }
 
   @override
   String routineDecrease(String name) {
-    return 'أقل: $name';
+    return 'أقل: ⁨$name⁩';
   }
 
   @override
   String routineIncrease(String name) {
-    return 'أكثر: $name';
+    return 'أكثر: ⁨$name⁩';
   }
 
   @override
@@ -7081,7 +7081,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routineValueEdit(String name, int value, int target) {
-    return 'تحديد قيمة $name، وهي الآن $value من $target';
+    return 'تحديد قيمة ⁨$name⁩، وهي الآن $value من $target';
   }
 
   @override
@@ -7099,7 +7099,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routineStripLabel(String name, int days) {
-    return '$name، آخر $days يومًا';
+    return '⁨$name⁩، آخر $days يومًا';
   }
 
   @override
@@ -7110,7 +7110,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routineMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -7156,22 +7156,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routineToastArchived(String name) {
-    return 'تمت أرشفة $name';
+    return 'تمت أرشفة ⁨$name⁩';
   }
 
   @override
   String routineToastUnarchived(String name) {
-    return 'عاد $name إلى القائمة';
+    return 'عاد ⁨$name⁩ إلى القائمة';
   }
 
   @override
   String routineToastDeleted(String name) {
-    return 'تم حذف $name';
+    return 'تم حذف ⁨$name⁩';
   }
 
   @override
   String routineDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -7202,7 +7202,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routineStarterAdd(String name) {
-    return 'إضافة $name';
+    return 'إضافة ⁨$name⁩';
   }
 
   @override
@@ -7266,7 +7266,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String routineSetValueTitle(String name) {
-    return 'تحديد $name';
+    return 'تحديد ⁨$name⁩';
   }
 
   @override
@@ -7308,7 +7308,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fnotifyBodyWorkTask(String task) {
-    return 'أنهيت جلسة تركيز على $task.';
+    return 'أنهيت جلسة تركيز على ⁨$task⁩.';
   }
 
   @override
@@ -7346,12 +7346,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String focusSemantics(String phase) {
-    return '$phase';
+    return '⁨$phase⁩';
   }
 
   @override
   String focusSemanticsTask(String phase, String task) {
-    return '$phase، على $task';
+    return '⁨$phase⁩، على ⁨$task⁩';
   }
 
   @override
@@ -7432,11 +7432,11 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       sessions,
       locale: localeName,
-      other: 'مضى نحو $away، وهو يكفي لـ$sessions جلسة تركيز.',
-      many: 'مضى نحو $away، وهو يكفي لـ$sessions جلسة تركيز.',
-      few: 'مضى نحو $away، وهو يكفي لـ$sessions جلسات تركيز.',
-      two: 'مضى نحو $away، وهو يكفي لجلستي تركيز.',
-      one: 'مضى نحو $away، وهو يكفي لجلسة تركيز واحدة.',
+      other: 'مضى نحو ⁨$away⁩، وهو يكفي لـ$sessions جلسة تركيز.',
+      many: 'مضى نحو ⁨$away⁩، وهو يكفي لـ$sessions جلسة تركيز.',
+      few: 'مضى نحو ⁨$away⁩، وهو يكفي لـ$sessions جلسات تركيز.',
+      two: 'مضى نحو ⁨$away⁩، وهو يكفي لجلستي تركيز.',
+      one: 'مضى نحو ⁨$away⁩، وهو يكفي لجلسة تركيز واحدة.',
     );
     return '$_temp0 هل تحتسبها وقت تركيز؟';
   }
@@ -7460,7 +7460,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String focusSwitchBanner(String task) {
-    return 'توجد جلسة جارية. هل تنتقل إلى $task؟';
+    return 'توجد جلسة جارية. هل تنتقل إلى ⁨$task⁩؟';
   }
 
   @override
@@ -7471,7 +7471,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String focusReplaceMessage(String task) {
-    return 'يُحفظ الوقت الذي عملته بالفعل. وتبدأ جلسة جديدة على $task.';
+    return 'يُحفظ الوقت الذي عملته بالفعل. وتبدأ جلسة جديدة على ⁨$task⁩.';
   }
 
   @override
@@ -7492,7 +7492,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String focusGoalFigure(String done, String goal) {
-    return '$done من $goal';
+    return '⁨$done⁩ من ⁨$goal⁩';
   }
 
   @override
@@ -7543,17 +7543,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String focusSessionLine(String range, String length) {
-    return '$range، $length';
+    return '⁨$range⁩، ⁨$length⁩';
   }
 
   @override
   String focusSessionDelete(String title) {
-    return 'حذف الجلسة $title';
+    return 'حذف الجلسة ⁨$title⁩';
   }
 
   @override
   String focusToastDeleted(String title) {
-    return 'تم حذف الجلسة $title';
+    return 'تم حذف الجلسة ⁨$title⁩';
   }
 
   @override
@@ -7643,7 +7643,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$time في $dateString';
+    return '⁨$time⁩ في $dateString';
   }
 
   @override
@@ -7665,7 +7665,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fhistDayTotal(String time, String sessions) {
-    return '$time في $sessions';
+    return '⁨$time⁩ في ⁨$sessions⁩';
   }
 
   @override
@@ -7754,7 +7754,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wellCardErrorTitle(String card) {
-    return 'تعذّر تحميل $card';
+    return 'تعذّر تحميل ⁨$card⁩';
   }
 
   @override
@@ -7886,7 +7886,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wellWaterChartLabel(int days, String average, int logged) {
-    return 'الماء خلال آخر $days يومًا: $average أكواب في اليوم في $logged أيام مسجّلة.';
+    return 'الماء خلال آخر $days يومًا: ⁨$average⁩ أكواب في اليوم في $logged أيام مسجّلة.';
   }
 
   @override
@@ -7896,7 +7896,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wellStepsLabel(String count, String goal) {
-    return '$count من $goal خطوة';
+    return '⁨$count⁩ من ⁨$goal⁩ خطوة';
   }
 
   @override
@@ -7913,7 +7913,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wellStepsChartLabel(int days, String average, int logged) {
-    return 'الخطوات خلال آخر $days يومًا: $average في اليوم في $logged أيام مسجّلة.';
+    return 'الخطوات خلال آخر $days يومًا: ⁨$average⁩ في اليوم في $logged أيام مسجّلة.';
   }
 
   @override
@@ -8014,7 +8014,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String moodLoggedAs(String name) {
-    return 'سُجّل كـ$name. اختر مستوى آخر لتغييره.';
+    return 'سُجّل كـ⁨$name⁩. اختر مستوى آخر لتغييره.';
   }
 
   @override
@@ -8054,7 +8054,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String moodChartLabel(int days, String average, int logged) {
-    return 'المزاج خلال آخر $days يومًا: المتوسط $average من 5 في $logged أيام مسجّلة.';
+    return 'المزاج خلال آخر $days يومًا: المتوسط ⁨$average⁩ من 5 في $logged أيام مسجّلة.';
   }
 
   @override
@@ -8064,7 +8064,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String moodAverageValue(String value) {
-    return '$value من 5';
+    return '⁨$value⁩ من 5';
   }
 
   @override
@@ -8084,12 +8084,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String moodHistoryRow(String date, String name) {
-    return '$date، $name';
+    return '⁨$date⁩، ⁨$name⁩';
   }
 
   @override
   String moodHistoryRowNote(String date, String name, String note) {
-    return '$date، $name. $note';
+    return '⁨$date⁩، ⁨$name⁩. ⁨$note⁩';
   }
 
   @override
@@ -8114,7 +8114,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sleepLoggedAs(String duration) {
-    return 'سُجّل: $duration. غيّر الأوقات لتعديله.';
+    return 'سُجّل: ⁨$duration⁩. غيّر الأوقات لتعديله.';
   }
 
   @override
@@ -8128,7 +8128,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sleepDuration(String duration) {
-    return 'نمتَ $duration';
+    return 'نمتَ ⁨$duration⁩';
   }
 
   @override
@@ -8143,12 +8143,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sleepGoalMet(String goal) {
-    return 'تحقق هدف $goal.';
+    return 'تحقق هدف ⁨$goal⁩.';
   }
 
   @override
   String sleepGoalShort(String short, String goal) {
-    return 'أقل بمقدار $short من هدف $goal.';
+    return 'أقل بمقدار ⁨$short⁩ من هدف ⁨$goal⁩.';
   }
 
   @override
@@ -8189,7 +8189,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sleepGoalButton(String duration) {
-    return 'الهدف: $duration';
+    return 'الهدف: ⁨$duration⁩';
   }
 
   @override
@@ -8199,7 +8199,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sleepChartLabel(int days, String average, int logged) {
-    return 'النوم خلال آخر $days يومًا: $average في الليلة في $logged ليالٍ مسجّلة.';
+    return 'النوم خلال آخر $days يومًا: ⁨$average⁩ في الليلة في $logged ليالٍ مسجّلة.';
   }
 
   @override
@@ -8233,17 +8233,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sleepHistoryRow(String date, String duration) {
-    return '$date، $duration';
+    return '⁨$date⁩، ⁨$duration⁩';
   }
 
   @override
   String sleepHistoryRowQuality(String date, String duration, int quality) {
-    return '$date، $duration، الجودة $quality من 5';
+    return '⁨$date⁩، ⁨$duration⁩، الجودة $quality من 5';
   }
 
   @override
   String sleepHistoryTimes(String bed, String wake) {
-    return 'من $bed إلى $wake';
+    return 'من ⁨$bed⁩ إلى ⁨$wake⁩';
   }
 
   @override
@@ -8312,7 +8312,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String gratSearchNone(String query) {
-    return 'لا يحتوي أي سطر على \"$query\".';
+    return 'لا يحتوي أي سطر على \"⁨$query⁩\".';
   }
 
   @override
@@ -8334,7 +8334,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String gratEntryLabel(String date, String text) {
-    return '$date: $text. افتح ذلك اليوم.';
+    return '⁨$date⁩: ⁨$text⁩. افتح ذلك اليوم.';
   }
 
   @override
@@ -8437,7 +8437,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbrGlasses(String value) {
-    return '$value أكواب';
+    return '⁨$value⁩ أكواب';
   }
 
   @override
@@ -8479,12 +8479,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbrUp(String value) {
-    return 'أعلى بمقدار $value من الأسبوع الماضي';
+    return 'أعلى بمقدار ⁨$value⁩ من الأسبوع الماضي';
   }
 
   @override
   String wbrDown(String value) {
-    return 'أقل بمقدار $value من الأسبوع الماضي';
+    return 'أقل بمقدار ⁨$value⁩ من الأسبوع الماضي';
   }
 
   @override
@@ -8495,7 +8495,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbrFigureLabel(String label, String value, String comparison) {
-    return '$label: $value. $comparison.';
+    return '⁨$label⁩: ⁨$value⁩. ⁨$comparison⁩.';
   }
 
   @override
@@ -8585,12 +8585,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbrDetailMood(String average) {
-    return 'المتوسط $average من 5';
+    return 'المتوسط ⁨$average⁩ من 5';
   }
 
   @override
   String wbrDetailSleep(String average) {
-    return 'المتوسط $average ساعات في الليلة';
+    return 'المتوسط ⁨$average⁩ ساعات في الليلة';
   }
 
   @override
@@ -8612,12 +8612,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbrFactorRow(String name, String detail, String state) {
-    return '$name: $detail. $state.';
+    return '⁨$name⁩: ⁨$detail⁩. ⁨$state⁩.';
   }
 
   @override
   String wbrFactorNoData(String name) {
-    return '$name: لا بيانات بعد، مستبعد من المجموع.';
+    return '⁨$name⁩: لا بيانات بعد، مستبعد من المجموع.';
   }
 
   @override
@@ -8675,7 +8675,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalsEmptyTitle(String quarter) {
-    return 'لا أهداف لـ$quarter بعد';
+    return 'لا أهداف لـ⁨$quarter⁩ بعد';
   }
 
   @override
@@ -8690,7 +8690,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalsGoToQuarter(String quarter, int count) {
-    return '$quarter ($count)';
+    return '⁨$quarter⁩ ($count)';
   }
 
   @override
@@ -8720,7 +8720,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalsProgressLabel(String goal) {
-    return 'تقدم $goal';
+    return 'تقدم ⁨$goal⁩';
   }
 
   @override
@@ -8808,12 +8808,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalsOpenLabel(String goal) {
-    return 'فتح $goal';
+    return 'فتح ⁨$goal⁩';
   }
 
   @override
   String goalsMenuLabel(String goal) {
-    return 'إجراءات $goal';
+    return 'إجراءات ⁨$goal⁩';
   }
 
   @override
@@ -8864,32 +8864,32 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String targetString = targetNumberFormat.format(target);
 
-    return '$currentString من $targetString $unit';
+    return '$currentString من $targetString ⁨$unit⁩';
   }
 
   @override
   String goalsKrEditValue(String title, String value) {
-    return '$title: $value. غيّر القيمة.';
+    return '⁨$title⁩: ⁨$value⁩. غيّر القيمة.';
   }
 
   @override
   String goalsKrLessFor(String title) {
-    return 'خفض $title';
+    return 'خفض ⁨$title⁩';
   }
 
   @override
   String goalsKrMoreFor(String title) {
-    return 'رفع $title';
+    return 'رفع ⁨$title⁩';
   }
 
   @override
   String goalsKrProgressLabel(String title) {
-    return 'تقدم $title';
+    return 'تقدم ⁨$title⁩';
   }
 
   @override
   String goalsKrMenuLabel(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
@@ -8907,7 +8907,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String targetString = targetNumberFormat.format(target);
 
-    return 'الهدف: $targetString $unit';
+    return 'الهدف: $targetString ⁨$unit⁩';
   }
 
   @override
@@ -9023,17 +9023,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalsLinkAction(String name) {
-    return 'ربط $name';
+    return 'ربط ⁨$name⁩';
   }
 
   @override
   String goalsUnlinkAction(String name) {
-    return 'إلغاء ربط $name';
+    return 'إلغاء ربط ⁨$name⁩';
   }
 
   @override
   String goalsLinkDone(String name) {
-    return '$name (منجزة)';
+    return '⁨$name⁩ (منجزة)';
   }
 
   @override
@@ -9050,7 +9050,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalsDeleteTitle(String goal) {
-    return 'حذف $goal؟';
+    return 'حذف ⁨$goal⁩؟';
   }
 
   @override
@@ -9068,37 +9068,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String goalsToastAchieved(String goal) {
-    return 'تم تحديد $goal كمحقَّق';
+    return 'تم تحديد ⁨$goal⁩ كمحقَّق';
   }
 
   @override
   String goalsToastAbandoned(String goal) {
-    return 'تم التخلي عن $goal';
+    return 'تم التخلي عن ⁨$goal⁩';
   }
 
   @override
   String goalsToastReopened(String goal) {
-    return 'أُعيد فتح $goal';
+    return 'أُعيد فتح ⁨$goal⁩';
   }
 
   @override
   String goalsToastDuplicated(String goal, String quarter) {
-    return 'نُسخ $goal إلى $quarter';
+    return 'نُسخ ⁨$goal⁩ إلى ⁨$quarter⁩';
   }
 
   @override
   String goalsToastDeleted(String goal) {
-    return 'تم حذف $goal';
+    return 'تم حذف ⁨$goal⁩';
   }
 
   @override
   String goalsToastKeyResultDeleted(String title) {
-    return 'تم حذف $title';
+    return 'تم حذف ⁨$title⁩';
   }
 
   @override
   String goalsToastUnlinked(String name) {
-    return 'أُلغي ربط $name';
+    return 'أُلغي ربط ⁨$name⁩';
   }
 
   @override
@@ -9203,22 +9203,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String milesProgressLabel(String name) {
-    return 'تقدم مهام $name';
+    return 'تقدم مهام ⁨$name⁩';
   }
 
   @override
   String milesCompleteLabel(String name) {
-    return 'إكمال $name';
+    return 'إكمال ⁨$name⁩';
   }
 
   @override
   String milesReopenLabel(String name) {
-    return 'إعادة فتح $name';
+    return 'إعادة فتح ⁨$name⁩';
   }
 
   @override
   String milesMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -9273,7 +9273,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String milesTasksTitle(String name) {
-    return 'مهام $name';
+    return 'مهام ⁨$name⁩';
   }
 
   @override
@@ -9291,22 +9291,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String milesTaskElsewhere(String name) {
-    return 'مرتبطة بـ$name';
+    return 'مرتبطة بـ⁨$name⁩';
   }
 
   @override
   String milesLinkTask(String title) {
-    return 'ربط $title';
+    return 'ربط ⁨$title⁩';
   }
 
   @override
   String milesUnlinkTask(String title) {
-    return 'إلغاء ربط $title';
+    return 'إلغاء ربط ⁨$title⁩';
   }
 
   @override
   String milesDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -9321,17 +9321,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String milesToastCompleted(String name) {
-    return 'اكتمل $name';
+    return 'اكتمل ⁨$name⁩';
   }
 
   @override
   String milesToastReopened(String name) {
-    return 'أُعيد فتح $name';
+    return 'أُعيد فتح ⁨$name⁩';
   }
 
   @override
   String milesToastDeleted(String name) {
-    return 'تم حذف $name';
+    return 'تم حذف ⁨$name⁩';
   }
 
   @override
@@ -9765,7 +9765,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reviewPriorityRemove(String text) {
-    return 'إزالة الأولوية: $text';
+    return 'إزالة الأولوية: ⁨$text⁩';
   }
 
   @override
@@ -9804,7 +9804,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ritualSegmentDone(String name) {
-    return '$name، تم';
+    return '⁨$name⁩، تم';
   }
 
   @override
@@ -9845,7 +9845,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ritualRailStep(int number, String title) {
-    return 'الخطوة $number: $title';
+    return 'الخطوة $number: ⁨$title⁩';
   }
 
   @override
@@ -9983,7 +9983,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ritualTopRemove(String title) {
-    return 'إزالة من الثلاثة الأهم: $title';
+    return 'إزالة من الثلاثة الأهم: ⁨$title⁩';
   }
 
   @override
@@ -10252,12 +10252,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fgsTitlePaused(String phase) {
-    return '$phase، متوقفة مؤقتًا';
+    return '⁨$phase⁩، متوقفة مؤقتًا';
   }
 
   @override
   String fgsBodyPaused(String time) {
-    return 'بقي $time';
+    return 'بقي ⁨$time⁩';
   }
 
   @override
@@ -10382,17 +10382,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notesFolderExpand(String name) {
-    return 'توسيع $name';
+    return 'توسيع ⁨$name⁩';
   }
 
   @override
   String notesFolderCollapse(String name) {
-    return 'طيّ $name';
+    return 'طيّ ⁨$name⁩';
   }
 
   @override
   String notesFolderMenuLabel(String name) {
-    return 'إجراءات المجلد $name';
+    return 'إجراءات المجلد ⁨$name⁩';
   }
 
   @override
@@ -10421,7 +10421,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notesFolderFormInside(String name) {
-    return 'داخل $name';
+    return 'داخل ⁨$name⁩';
   }
 
   @override
@@ -10449,7 +10449,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notesFolderDeleteTitle(String name) {
-    return 'حذف المجلد $name؟';
+    return 'حذف المجلد ⁨$name⁩؟';
   }
 
   @override
@@ -10471,7 +10471,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notesFolderDeletedToast(String name) {
-    return 'تم حذف المجلد $name. ملاحظاته في المستوى الأعلى.';
+    return 'تم حذف المجلد ⁨$name⁩. ملاحظاته في المستوى الأعلى.';
   }
 
   @override
@@ -10535,7 +10535,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notesMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -10558,17 +10558,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notesDuplicateTitle(String title) {
-    return '$title (نسخة)';
+    return '⁨$title⁩ (نسخة)';
   }
 
   @override
   String notesMovedToast(String folder) {
-    return 'نُقلت إلى $folder.';
+    return 'نُقلت إلى ⁨$folder⁩.';
   }
 
   @override
   String notesDeleteTitle(String title) {
-    return 'حذف $title؟';
+    return 'حذف ⁨$title⁩؟';
   }
 
   @override
@@ -10619,7 +10619,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notesNoResultsQuery(String query) {
-    return 'لا شيء يطابق $query هنا.';
+    return 'لا شيء يطابق ⁨$query⁩ هنا.';
   }
 
   @override
@@ -10804,12 +10804,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String neditCardNote(String title) {
-    return 'ملاحظة: $title';
+    return 'ملاحظة: ⁨$title⁩';
   }
 
   @override
   String neditCardTask(String title) {
-    return 'مهمة: $title';
+    return 'مهمة: ⁨$title⁩';
   }
 
   @override
@@ -10823,7 +10823,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String neditRemoveTag(String name) {
-    return 'إزالة الوسم $name';
+    return 'إزالة الوسم ⁨$name⁩';
   }
 
   @override
@@ -10992,7 +10992,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String readingQueueTime(String time) {
-    return 'نحو $time';
+    return 'نحو ⁨$time⁩';
   }
 
   @override
@@ -11041,7 +11041,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String readingFilterStatus(String status, int count) {
-    return '$status $count';
+    return '⁨$status⁩ $count';
   }
 
   @override
@@ -11075,12 +11075,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String readingOpenLink(String title) {
-    return 'فتح رابط $title';
+    return 'فتح رابط ⁨$title⁩';
   }
 
   @override
   String readingMenuLabel(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
@@ -11097,7 +11097,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String readingActionMoveTo(String status) {
-    return 'نقل إلى $status';
+    return 'نقل إلى ⁨$status⁩';
   }
 
   @override
@@ -11111,12 +11111,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String readingMovedToast(String status) {
-    return 'نُقل إلى $status.';
+    return 'نُقل إلى ⁨$status⁩.';
   }
 
   @override
   String readingConvertedToast(String title) {
-    return 'أُنشئت مهمة من $title.';
+    return 'أُنشئت مهمة من ⁨$title⁩.';
   }
 
   @override
@@ -11133,7 +11133,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String readingRateTitle(String title) {
-    return 'أنهيت $title';
+    return 'أنهيت ⁨$title⁩';
   }
 
   @override
@@ -11324,7 +11324,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String templatesMenuLabel(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -11371,12 +11371,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String templatesCopyName(String name) {
-    return '$name (نسخة)';
+    return '⁨$name⁩ (نسخة)';
   }
 
   @override
   String templatesDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -11434,7 +11434,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String templatesApplyTitle(String name) {
-    return 'استخدام $name';
+    return 'استخدام ⁨$name⁩';
   }
 
   @override
@@ -11504,7 +11504,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String templatesApplyRange(String from, String to) {
-    return 'تمتد التواريخ من $from إلى $to.';
+    return 'تمتد التواريخ من ⁨$from⁩ إلى ⁨$to⁩.';
   }
 
   @override
@@ -11659,7 +11659,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String finNetWorthIn(String currency) {
-    return 'بـ$currency';
+    return 'بـ⁨$currency⁩';
   }
 
   @override
@@ -11681,7 +11681,7 @@ class AppLocalizationsAr extends AppLocalizations {
       one: 'خانة عشرية واحدة',
       zero: 'بلا خانات عشرية',
     );
-    return '$currency فيها $_temp0 على الأكثر.';
+    return '⁨$currency⁩ فيها $_temp0 على الأكثر.';
   }
 
   @override
@@ -11851,22 +11851,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String facctTotalIn(String currency) {
-    return 'الإجمالي بـ$currency';
+    return 'الإجمالي بـ⁨$currency⁩';
   }
 
   @override
   String facctActions(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
   String facctKindAndCurrency(String kind, String currency) {
-    return '$kind · $currency';
+    return '⁨$kind⁩ · ⁨$currency⁩';
   }
 
   @override
   String facctOpeningLine(String amount) {
-    return 'الافتتاحي $amount';
+    return 'الافتتاحي ⁨$amount⁩';
   }
 
   @override
@@ -11918,22 +11918,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String facctToastArchived(String name) {
-    return 'تمت أرشفة $name.';
+    return 'تمت أرشفة ⁨$name⁩.';
   }
 
   @override
   String facctToastDeleted(String name) {
-    return 'تم حذف $name.';
+    return 'تم حذف ⁨$name⁩.';
   }
 
   @override
   String facctToastAdjusted(String amount) {
-    return 'تم تسجيل تسوية بمبلغ $amount.';
+    return 'تم تسجيل تسوية بمبلغ ⁨$amount⁩.';
   }
 
   @override
   String facctDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -11945,7 +11945,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String facctBlockedTitle(String name) {
-    return 'لـ$name سجلات';
+    return 'لـ⁨$name⁩ سجلات';
   }
 
   @override
@@ -11967,7 +11967,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String facctReconcileTitle(String name) {
-    return 'مطابقة $name';
+    return 'مطابقة ⁨$name⁩';
   }
 
   @override
@@ -11985,12 +11985,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String facctReconcileLower(String amount) {
-    return 'سجلاتك أقل بمقدار $amount مما ذكرت.';
+    return 'سجلاتك أقل بمقدار ⁨$amount⁩ مما ذكرت.';
   }
 
   @override
   String facctReconcileHigher(String amount) {
-    return 'سجلاتك أكثر بمقدار $amount مما ذكرت.';
+    return 'سجلاتك أكثر بمقدار ⁨$amount⁩ مما ذكرت.';
   }
 
   @override
@@ -12039,7 +12039,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fformFieldAmount(String currency) {
-    return 'المبلغ ($currency)';
+    return 'المبلغ (⁨$currency⁩)';
   }
 
   @override
@@ -12059,12 +12059,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fformAccountOption(String name, String balance) {
-    return '$name، $balance';
+    return '⁨$name⁩، ⁨$balance⁩';
   }
 
   @override
   String fformAccountOptionUnavailable(String name) {
-    return '$name، الرصيد غير متاح';
+    return '⁨$name⁩، الرصيد غير متاح';
   }
 
   @override
@@ -12099,12 +12099,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fformReceiptStaged(String name) {
-    return 'سيُرفق $name عند الحفظ.';
+    return 'سيُرفق ⁨$name⁩ عند الحفظ.';
   }
 
   @override
   String fformReceiptRemove(String name) {
-    return 'إزالة $name';
+    return 'إزالة ⁨$name⁩';
   }
 
   @override
@@ -12136,7 +12136,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fformRecentItem(String label, String amount) {
-    return '$label، $amount';
+    return '⁨$label⁩، ⁨$amount⁩';
   }
 
   @override
@@ -12226,7 +12226,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxBulkStopped(int done, int total, String reason) {
-    return 'حُذف $done من $total. توقف: $reason';
+    return 'حُذف $done من $total. توقف: ⁨$reason⁩';
   }
 
   @override
@@ -12365,12 +12365,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxHeaderAsc(String column) {
-    return '$column، مرتب تصاعديًا';
+    return '⁨$column⁩، مرتب تصاعديًا';
   }
 
   @override
   String ftxHeaderDesc(String column) {
-    return '$column، مرتب تنازليًا';
+    return '⁨$column⁩، مرتب تنازليًا';
   }
 
   @override
@@ -12391,7 +12391,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxHeadingNet(String net) {
-    return 'الصافي $net';
+    return 'الصافي ⁨$net⁩';
   }
 
   @override
@@ -12407,7 +12407,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxHistoryChange(String field, String before, String after) {
-    return '$field: من $before إلى $after';
+    return '⁨$field⁩: من ⁨$before⁩ إلى ⁨$after⁩';
   }
 
   @override
@@ -12429,7 +12429,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxHistoryLine(String type, String account, String date) {
-    return '$type على $account، $date';
+    return '⁨$type⁩ على ⁨$account⁩، ⁨$date⁩';
   }
 
   @override
@@ -12440,12 +12440,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxHistoryRefundOf(String summary) {
-    return 'استرداد $summary';
+    return 'استرداد ⁨$summary⁩';
   }
 
   @override
   String ftxHistoryRefundedBy(String summary) {
-    return 'مُستردَّة بـ$summary';
+    return 'مُستردَّة بـ⁨$summary⁩';
   }
 
   @override
@@ -12547,7 +12547,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxReverseBody(String summary) {
-    return '$summary\n\nيسجّل هذا استردادًا: إدخالًا معاكسًا في التاريخ أدناه. يبقى الإدخالان في السجل مرتبطين ويلغي أحدهما الآخر. استخدمه عندما تعود الأموال فعلًا. ولتصحيح خطأ، استخدم «تعديل» بدلًا من ذلك.';
+    return '⁨$summary⁩\n\nيسجّل هذا استردادًا: إدخالًا معاكسًا في التاريخ أدناه. يبقى الإدخالان في السجل مرتبطين ويلغي أحدهما الآخر. استخدمه عندما تعود الأموال فعلًا. ولتصحيح خطأ، استخدم «تعديل» بدلًا من ذلك.';
   }
 
   @override
@@ -12567,17 +12567,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxRowActions(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
   String ftxRowMeta(String account, String category) {
-    return '$account · $category';
+    return '⁨$account⁩ · ⁨$category⁩';
   }
 
   @override
   String ftxRowSummary(String label, String amount) {
-    return '$label، $amount';
+    return '⁨$label⁩، ⁨$amount⁩';
   }
 
   @override
@@ -12594,7 +12594,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxSelectRow(String name) {
-    return 'تحديد $name';
+    return 'تحديد ⁨$name⁩';
   }
 
   @override
@@ -12702,7 +12702,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxVoidBody(String summary) {
-    return '$summary\n\nالحذف يُبطلها: تتوقف عن الاحتساب في رصيدك وإجمالياتك، وتبقى في السجل حيث يمكنك استعادتها.';
+    return '⁨$summary⁩\n\nالحذف يُبطلها: تتوقف عن الاحتساب في رصيدك وإجمالياتك، وتبقى في السجل حيث يمكنك استعادتها.';
   }
 
   @override
@@ -12727,7 +12727,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ftxVoidReasonLine(String reason) {
-    return 'السبب: $reason';
+    return 'السبب: ⁨$reason⁩';
   }
 
   @override
@@ -12759,12 +12759,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferAccountOption(String name, String balance) {
-    return '$name، $balance';
+    return '⁨$name⁩، ⁨$balance⁩';
   }
 
   @override
   String fxferAccountOptionUnavailable(String name) {
-    return '$name، الرصيد غير متاح';
+    return '⁨$name⁩، الرصيد غير متاح';
   }
 
   @override
@@ -12789,7 +12789,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferAuditLine(String from, String to, String date) {
-    return 'من $from إلى $to، $date';
+    return 'من ⁨$from⁩ إلى ⁨$to⁩، ⁨$date⁩';
   }
 
   @override
@@ -12863,12 +12863,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferFeeLine(String fee, String account) {
-    return 'الرسوم $fee، يدفعها $account';
+    return 'الرسوم ⁨$fee⁩، يدفعها ⁨$account⁩';
   }
 
   @override
   String fxferFieldAmount(String currency) {
-    return 'المبلغ ($currency)';
+    return 'المبلغ (⁨$currency⁩)';
   }
 
   @override
@@ -12879,7 +12879,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferFieldFee(String currency) {
-    return 'الرسوم ($currency)';
+    return 'الرسوم (⁨$currency⁩)';
   }
 
   @override
@@ -12973,7 +12973,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferReverseBody(String summary) {
-    return '$summary\n\nيسجّل هذا أن التحويل ارتدّ: يعود المبلغ إلى الحساب المصدر في التاريخ أدناه. يبقى الإدخالان في السجل مرتبطين. وتبقى الرسوم لدى البنك. ولتصحيح خطأ، استخدم «تعديل» بدلًا من ذلك.';
+    return '⁨$summary⁩\n\nيسجّل هذا أن التحويل ارتدّ: يعود المبلغ إلى الحساب المصدر في التاريخ أدناه. يبقى الإدخالان في السجل مرتبطين. وتبقى الرسوم لدى البنك. ولتصحيح خطأ، استخدم «تعديل» بدلًا من ذلك.';
   }
 
   @override
@@ -12987,12 +12987,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferRoute(String from, String to) {
-    return 'من $from إلى $to';
+    return 'من ⁨$from⁩ إلى ⁨$to⁩';
   }
 
   @override
   String fxferRowActions(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
@@ -13006,7 +13006,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferSelectRow(String name) {
-    return 'تحديد $name';
+    return 'تحديد ⁨$name⁩';
   }
 
   @override
@@ -13017,7 +13017,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferSummary(String from, String to, String amount) {
-    return 'من $from إلى $to، $amount';
+    return 'من ⁨$from⁩ إلى ⁨$to⁩، ⁨$amount⁩';
   }
 
   @override
@@ -13043,7 +13043,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferToastBelowZero(String account, String balance) {
-    return '$account تحت الصفر الآن: $balance.';
+    return '⁨$account⁩ تحت الصفر الآن: ⁨$balance⁩.';
   }
 
   @override
@@ -13067,12 +13067,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fxferVoidBody(String summary) {
-    return '$summary\n\nالحذف يُبطله: يتوقف عن نقل الأموال بين الحسابين، ويبقى في السجل حيث يمكنك استعادته.';
+    return '⁨$summary⁩\n\nالحذف يُبطله: يتوقف عن نقل الأموال بين الحسابين، ويبقى في السجل حيث يمكنك استعادته.';
   }
 
   @override
   String fxferVoidReasonLine(String reason) {
-    return 'السبب: $reason';
+    return 'السبب: ⁨$reason⁩';
   }
 
   @override
@@ -13136,13 +13136,13 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ستُكتب $count حد من $from في $to.',
-      many: 'ستُكتب $count حدًا من $from في $to.',
-      few: 'ستُكتب $count حدود من $from في $to.',
-      two: 'سيُكتب حدّان من $from في $to.',
-      one: 'سيُكتب حد واحد من $from في $to.',
+      other: 'ستُكتب $count حد من ⁨$from⁩ في ⁨$to⁩.',
+      many: 'ستُكتب $count حدًا من ⁨$from⁩ في ⁨$to⁩.',
+      few: 'ستُكتب $count حدود من ⁨$from⁩ في ⁨$to⁩.',
+      two: 'سيُكتب حدّان من ⁨$from⁩ في ⁨$to⁩.',
+      one: 'سيُكتب حد واحد من ⁨$from⁩ في ⁨$to⁩.',
     );
-    return '$_temp0 أي فئة لها حدها الخاص في $to تُترك كما هي.';
+    return '$_temp0 أي فئة لها حدها الخاص في ⁨$to⁩ تُترك كما هي.';
   }
 
   @override
@@ -13153,7 +13153,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudCopyLine(String name, String limit) {
-    return '$name: $limit';
+    return '⁨$name⁩: ⁨$limit⁩';
   }
 
   @override
@@ -13172,12 +13172,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudCopyNothing(String from, String to) {
-    return 'ليس لـ$from حدود خاصة للنسخ، أو أن لـ$to حدًا خاصًا بكل منها بالفعل. ما زال أي حد وُضع سابقًا ساريًا على $to.';
+    return 'ليس لـ⁨$from⁩ حدود خاصة للنسخ، أو أن لـ⁨$to⁩ حدًا خاصًا بكل منها بالفعل. ما زال أي حد وُضع سابقًا ساريًا على ⁨$to⁩.';
   }
 
   @override
   String fbudCopyTitle(String to) {
-    return 'نسخ الحدود إلى $to؟';
+    return 'نسخ الحدود إلى ⁨$to⁩؟';
   }
 
   @override
@@ -13185,7 +13185,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudEditorApplies(String month) {
-    return 'يسري هذا الحد على $month وعلى كل شهر لاحق حتى تضع حدًا آخر.';
+    return 'يسري هذا الحد على ⁨$month⁩ وعلى كل شهر لاحق حتى تضع حدًا آخر.';
   }
 
   @override
@@ -13193,7 +13193,7 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat fromDateFormat = intl.DateFormat.yMMMM(localeName);
     final String fromString = fromDateFormat.format(from);
 
-    return 'يستخدم $month الحد الموضوع لـ$fromString. الحفظ يكتب حدًا لـ$month فقط؛ ويبقى $fromString كما كان.';
+    return 'يستخدم ⁨$month⁩ الحد الموضوع لـ$fromString. الحفظ يكتب حدًا لـ⁨$month⁩ فقط؛ ويبقى $fromString كما كان.';
   }
 
   @override
@@ -13221,7 +13221,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudFieldLimit(String currency) {
-    return 'الحد الشهري ($currency)';
+    return 'الحد الشهري (⁨$currency⁩)';
   }
 
   @override
@@ -13229,17 +13229,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudGoalAmounts(String saved, String target) {
-    return '$saved من $target';
+    return '⁨$saved⁩ من ⁨$target⁩';
   }
 
   @override
   String fbudGoalBarSpoken(String name, int percent) {
-    return '$name: تم ادخار $percent بالمئة';
+    return '⁨$name⁩: تم ادخار $percent بالمئة';
   }
 
   @override
   String fbudGoalLine(String name, int percent) {
-    return '$name، $percent بالمئة';
+    return '⁨$name⁩، $percent بالمئة';
   }
 
   @override
@@ -13250,7 +13250,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudHistoryTitle(String name) {
-    return '$name: الأشهر الأخيرة';
+    return '⁨$name⁩: الأشهر الأخيرة';
   }
 
   @override
@@ -13273,7 +13273,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudMenuGoToOrigin(String origin) {
-    return 'الذهاب إلى $origin';
+    return 'الذهاب إلى ⁨$origin⁩';
   }
 
   @override
@@ -13284,12 +13284,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudNoneThisMonth(String month) {
-    return 'لا يسري أي حد على $month بعد. ضع حدًا، أو انسخ حدود الشهر الماضي.';
+    return 'لا يسري أي حد على ⁨$month⁩ بعد. ضع حدًا، أو انسخ حدود الشهر الماضي.';
   }
 
   @override
   String fbudOverallLine(String state, int percent) {
-    return '$state: استُخدم $percent بالمئة من الحد الإجمالي';
+    return '⁨$state⁩: استُخدم $percent بالمئة من الحد الإجمالي';
   }
 
   @override
@@ -13299,17 +13299,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudRemoveInherited(String origin) {
-    return 'يأتي هذا الحد من $origin. أزله هناك.';
+    return 'يأتي هذا الحد من ⁨$origin⁩. أزله هناك.';
   }
 
   @override
   String fbudRowActions(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
   String fbudRowSpoken(String name, String state, String amounts) {
-    return '$name. $state. $amounts';
+    return '⁨$name⁩. ⁨$state⁩. ⁨$amounts⁩';
   }
 
   @override
@@ -13326,22 +13326,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudSetLimitFor(String name) {
-    return 'تحديد حد لـ$name';
+    return 'تحديد حد لـ⁨$name⁩';
   }
 
   @override
   String fbudSpentLeft(String spent, String limit, String left) {
-    return 'أُنفق $spent من $limit. بقي $left.';
+    return 'أُنفق ⁨$spent⁩ من ⁨$limit⁩. بقي ⁨$left⁩.';
   }
 
   @override
   String fbudSpentOnly(String spent) {
-    return 'أُنفق $spent. بلا حد.';
+    return 'أُنفق ⁨$spent⁩. بلا حد.';
   }
 
   @override
   String fbudSpentOver(String spent, String limit, String over) {
-    return 'أُنفق $spent من $limit. تجاوز بمقدار $over.';
+    return 'أُنفق ⁨$spent⁩ من ⁨$limit⁩. تجاوز بمقدار ⁨$over⁩.';
   }
 
   @override
@@ -13364,7 +13364,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudSuggestLine(String name, String limit) {
-    return '$name: $limit في الشهر';
+    return '⁨$name⁩: ⁨$limit⁩ في الشهر';
   }
 
   @override
@@ -13372,18 +13372,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudSuggestUse(String name) {
-    return 'استخدام لـ$name';
+    return 'استخدام لـ⁨$name⁩';
   }
 
   @override
   String fbudSummarySpoken(
       String month, String spent, String budgeted, String state) {
-    return '$month: أُنفق $spent من $budgeted. $state.';
+    return '⁨$month⁩: أُنفق ⁨$spent⁩ من ⁨$budgeted⁩. ⁨$state⁩.';
   }
 
   @override
   String fbudSummaryTitle(String month) {
-    return 'ميزانية $month';
+    return 'ميزانية ⁨$month⁩';
   }
 
   @override
@@ -13436,7 +13436,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudUnbudgetedTotal(String amount) {
-    return 'إنفاق بلا حد: $amount';
+    return 'إنفاق بلا حد: ⁨$amount⁩';
   }
 
   @override
@@ -13458,12 +13458,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavAccountOption(String name, String balance) {
-    return '$name، $balance';
+    return '⁨$name⁩، ⁨$balance⁩';
   }
 
   @override
   String fsavAccountOptionUnavailable(String name) {
-    return '$name، الرصيد غير متاح';
+    return '⁨$name⁩، الرصيد غير متاح';
   }
 
   @override
@@ -13477,7 +13477,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavArchivedNote(String name) {
-    return '$name مؤرشف. ما زال السجل محفوظًا عليه.';
+    return '⁨$name⁩ مؤرشف. ما زال السجل محفوظًا عليه.';
   }
 
   @override
@@ -13488,7 +13488,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavAuditReason(String reason) {
-    return 'السبب: $reason';
+    return 'السبب: ⁨$reason⁩';
   }
 
   @override
@@ -13514,7 +13514,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavBelowZero(String account, String balance) {
-    return 'سيصبح $account تحت الصفر: $balance. ما زال بإمكانك الحفظ.';
+    return 'سيصبح ⁨$account⁩ تحت الصفر: ⁨$balance⁩. ما زال بإمكانك الحفظ.';
   }
 
   @override
@@ -13522,17 +13522,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavCardActions(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
   String fsavCardSpoken(String name, int percent, String saved, String target) {
-    return '$name: $percent بالمئة، تم ادخار $saved من $target';
+    return '⁨$name⁩: $percent بالمئة، تم ادخار ⁨$saved⁩ من ⁨$target⁩';
   }
 
   @override
   String fsavContribTitleAdd(String name) {
-    return 'الإضافة إلى $name';
+    return 'الإضافة إلى ⁨$name⁩';
   }
 
   @override
@@ -13540,7 +13540,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavContribTitleWithdraw(String name) {
-    return 'السحب من $name';
+    return 'السحب من ⁨$name⁩';
   }
 
   @override
@@ -13576,7 +13576,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -13594,7 +13594,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavFieldAmount(String currency) {
-    return 'المبلغ ($currency)';
+    return 'المبلغ (⁨$currency⁩)';
   }
 
   @override
@@ -13611,7 +13611,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavFieldTarget(String currency) {
-    return 'المبلغ المستهدف ($currency)';
+    return 'المبلغ المستهدف (⁨$currency⁩)';
   }
 
   @override
@@ -13643,7 +13643,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavFromAccount(String name) {
-    return 'الحساب: $name';
+    return 'الحساب: ⁨$name⁩';
   }
 
   @override
@@ -13654,12 +13654,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavHistorySummary(String saved, String target) {
-    return 'تم ادخار $saved من $target';
+    return 'تم ادخار ⁨$saved⁩ من ⁨$target⁩';
   }
 
   @override
   String fsavHistoryTitle(String name) {
-    return 'سجل $name';
+    return 'سجل ⁨$name⁩';
   }
 
   @override
@@ -13728,12 +13728,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavOverWithdraw(String goal) {
-    return 'هذا يسحب أكثر مما يحتويه $goal. يُسجَّل، ويستعيد الحساب المبلغ كاملًا، ويظهر الهدف تحت الصفر.';
+    return 'هذا يسحب أكثر مما يحتويه ⁨$goal⁩. يُسجَّل، ويستعيد الحساب المبلغ كاملًا، ويظهر الهدف تحت الصفر.';
   }
 
   @override
   String fsavOverWithdrawnNote(String saved) {
-    return 'سُحب أكثر مما ادُّخر: $saved.';
+    return 'سُحب أكثر مما ادُّخر: ⁨$saved⁩.';
   }
 
   @override
@@ -13757,7 +13757,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavPreviewAccount(String account, String change, String after) {
-    return '$account: $change، الرصيد بعد ذلك $after';
+    return '⁨$account⁩: ⁨$change⁩، الرصيد بعد ذلك ⁨$after⁩';
   }
 
   @override
@@ -13765,7 +13765,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavPreviewGoal(String goal, String change, String after) {
-    return '$goal: $change، المدّخر بعد ذلك $after';
+    return '⁨$goal⁩: ⁨$change⁩، المدّخر بعد ذلك ⁨$after⁩';
   }
 
   @override
@@ -13783,7 +13783,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavRecordActions(String record) {
-    return 'إجراءات $record';
+    return 'إجراءات ⁨$record⁩';
   }
 
   @override
@@ -13791,17 +13791,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavRecordLine(String date, String kind, String amount) {
-    return '$date، $kind، $amount';
+    return '⁨$date⁩، ⁨$kind⁩، ⁨$amount⁩';
   }
 
   @override
   String fsavRemaining(String amount) {
-    return 'باقٍ $amount';
+    return 'باقٍ ⁨$amount⁩';
   }
 
   @override
   String fsavRequiredMonthly(String amount) {
-    return 'ادّخر $amount شهريًا لبلوغه في الوقت المحدد.';
+    return 'ادّخر ⁨$amount⁩ شهريًا لبلوغه في الوقت المحدد.';
   }
 
   @override
@@ -13812,12 +13812,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavReverseBodyContribution(String amount, String goal) {
-    return 'أُعيد $amount الذي دخل في $goal (ارتدّ التحويل). يُضاف سجل معاكس مرتبط؛ ويبقى الاثنان في السجل ويستعيد الحساب الأموال.';
+    return 'أُعيد ⁨$amount⁩ الذي دخل في ⁨$goal⁩ (ارتدّ التحويل). يُضاف سجل معاكس مرتبط؛ ويبقى الاثنان في السجل ويستعيد الحساب الأموال.';
   }
 
   @override
   String fsavReverseBodyWithdrawal(String amount, String goal) {
-    return '$amount الذي خرج من $goal لم يصل (ارتدّ التحويل). يُضاف سجل معاكس مرتبط؛ ويبقى الاثنان في السجل.';
+    return '⁨$amount⁩ الذي خرج من ⁨$goal⁩ لم يصل (ارتدّ التحويل). يُضاف سجل معاكس مرتبط؛ ويبقى الاثنان في السجل.';
   }
 
   @override
@@ -13840,12 +13840,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavSavedOf(String saved, String target) {
-    return '$saved من $target';
+    return '⁨$saved⁩ من ⁨$target⁩';
   }
 
   @override
   String fsavTargetDate(String date) {
-    return 'التاريخ المستهدف $date';
+    return 'التاريخ المستهدف ⁨$date⁩';
   }
 
   @override
@@ -13859,13 +13859,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavToastBelowZero(String account, String balance) {
-    return '$account تحت الصفر الآن: $balance.';
+    return '⁨$account⁩ تحت الصفر الآن: ⁨$balance⁩.';
   }
 
   @override
   String fsavToastBoth(
       String account, String accountChange, String goal, String goalChange) {
-    return 'تم الحفظ. $account $accountChange، و$goal $goalChange.';
+    return 'تم الحفظ. ⁨$account⁩ ⁨$accountChange⁩، و⁨$goal⁩ ⁨$goalChange⁩.';
   }
 
   @override
@@ -13880,7 +13880,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavToastGoalOnly(String goal, String goalChange) {
-    return 'تم الحفظ. $goal $goalChange. لم يتغير أي حساب.';
+    return 'تم الحفظ. ⁨$goal⁩ ⁨$goalChange⁩. لم يتغير أي حساب.';
   }
 
   @override
@@ -13909,7 +13909,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavVoidBody(String amount, String goal) {
-    return '$amount لـ$goal.\n\nالحذف يُبطل السجل: يتوقف عن الاحتساب في الهدف والحساب، ويبقى في السجل حيث يمكنك استعادته.';
+    return '⁨$amount⁩ لـ⁨$goal⁩.\n\nالحذف يُبطل السجل: يتوقف عن الاحتساب في الهدف والحساب، ويبقى في السجل حيث يمكنك استعادته.';
   }
 
   @override
@@ -13941,12 +13941,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtAccountOption(String name, String balance) {
-    return '$name، $balance';
+    return '⁨$name⁩، ⁨$balance⁩';
   }
 
   @override
   String fdebtAccountOptionUnavailable(String name) {
-    return '$name، الرصيد غير متاح';
+    return '⁨$name⁩، الرصيد غير متاح';
   }
 
   @override
@@ -13960,12 +13960,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtAuditLine(String date, String amount) {
-    return '$date، $amount';
+    return '⁨$date⁩، ⁨$amount⁩';
   }
 
   @override
   String fdebtAuditReason(String reason) {
-    return 'السبب: $reason';
+    return 'السبب: ⁨$reason⁩';
   }
 
   @override
@@ -13999,7 +13999,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtBelowZero(String account, String balance) {
-    return 'سيصبح $account تحت الصفر: $balance. ما زال بإمكانك الحفظ.';
+    return 'سيصبح ⁨$account⁩ تحت الصفر: ⁨$balance⁩. ما زال بإمكانك الحفظ.';
   }
 
   @override
@@ -14010,12 +14010,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtCardActions(String name) {
-    return 'إجراءات $name';
+    return 'إجراءات ⁨$name⁩';
   }
 
   @override
   String fdebtCardSpoken(String name, String original, String left) {
-    return '$name: $original، بقي $left';
+    return '⁨$name⁩: ⁨$original⁩، بقي ⁨$left⁩';
   }
 
   @override
@@ -14045,7 +14045,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtDateLine(String date) {
-    return 'منذ $date';
+    return 'منذ ⁨$date⁩';
   }
 
   @override
@@ -14061,7 +14061,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtDeleteTitle(String person) {
-    return 'حذف الدين مع $person؟';
+    return 'حذف الدين مع ⁨$person⁩؟';
   }
 
   @override
@@ -14091,7 +14091,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtFieldAmount(String currency) {
-    return 'المبلغ ($currency)';
+    return 'المبلغ (⁨$currency⁩)';
   }
 
   @override
@@ -14114,7 +14114,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtFieldRepayAmount(String currency) {
-    return 'الدفعة ($currency)';
+    return 'الدفعة (⁨$currency⁩)';
   }
 
   @override
@@ -14164,7 +14164,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtLeftAfter(String amount) {
-    return 'بقي $amount بعد هذه';
+    return 'بقي ⁨$amount⁩ بعد هذه';
   }
 
   @override
@@ -14231,7 +14231,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtOfOriginal(String amount) {
-    return 'من $amount';
+    return 'من ⁨$amount⁩';
   }
 
   @override
@@ -14246,7 +14246,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtOverpaidNote(String amount) {
-    return 'دُفع زيادة بمقدار $amount.';
+    return 'دُفع زيادة بمقدار ⁨$amount⁩.';
   }
 
   @override
@@ -14254,7 +14254,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtOverpayBlocked(String extra, String left) {
-    return 'هذا أكثر بمقدار $extra من الـ$left المتبقية. خفّض المبلغ، أو سجّله كدفع زائد.';
+    return 'هذا أكثر بمقدار ⁨$extra⁩ من الـ⁨$left⁩ المتبقية. خفّض المبلغ، أو سجّله كدفع زائد.';
   }
 
   @override
@@ -14274,12 +14274,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtPaymentSpoken(String date, String amount, String left) {
-    return '$date: $amount، بقي $left بعدها';
+    return '⁨$date⁩: ⁨$amount⁩، بقي ⁨$left⁩ بعدها';
   }
 
   @override
   String fdebtPreviewAccount(String account, String change, String after) {
-    return '$account: $change، الرصيد بعد ذلك $after';
+    return '⁨$account⁩: ⁨$change⁩، الرصيد بعد ذلك ⁨$after⁩';
   }
 
   @override
@@ -14290,7 +14290,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtPreviewRemaining(String person, String before, String after) {
-    return '$person: المتبقي الآن $before، والمتبقي بعد هذه الدفعة $after';
+    return '⁨$person⁩: المتبقي الآن ⁨$before⁩، والمتبقي بعد هذه الدفعة ⁨$after⁩';
   }
 
   @override
@@ -14302,7 +14302,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtRecordActions(String record) {
-    return 'إجراءات $record';
+    return 'إجراءات ⁨$record⁩';
   }
 
   @override
@@ -14317,7 +14317,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtReminderText(String person, String amount, String date) {
-    return 'تذكير لـ$person: ما زال $amount مستحقًا منذ $date.';
+    return 'تذكير لـ⁨$person⁩: ما زال ⁨$amount⁩ مستحقًا منذ ⁨$date⁩.';
   }
 
   @override
@@ -14343,7 +14343,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtReverseBody(String amount) {
-    return 'دُفع $amount ولم يصل (ارتدّت الدفعة). يُضاف سجل معاكس مرتبط؛ ويبقى الاثنان في السجل ويعود الدين ليكبر.';
+    return 'دُفع ⁨$amount⁩ ولم يصل (ارتدّت الدفعة). يُضاف سجل معاكس مرتبط؛ ويبقى الاثنان في السجل ويعود الدين ليكبر.';
   }
 
   @override
@@ -14361,7 +14361,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtSettleBody(String left) {
-    return 'ما زال $left مستحقًا. تحديده كمسدَّد يوقف احتسابه كمستحق. وتبقى الدفعات في السجل.';
+    return 'ما زال ⁨$left⁩ مستحقًا. تحديده كمسدَّد يوقف احتسابه كمستحق. وتبقى الدفعات في السجل.';
   }
 
   @override
@@ -14375,7 +14375,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtSettledForgiven(String left) {
-    return 'حُدد كمسدَّد وبقي $left';
+    return 'حُدد كمسدَّد وبقي ⁨$left⁩';
   }
 
   @override
@@ -14395,7 +14395,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtToastBelowZero(String account, String balance) {
-    return '$account تحت الصفر الآن: $balance.';
+    return '⁨$account⁩ تحت الصفر الآن: ⁨$balance⁩.';
   }
 
   @override
@@ -14413,12 +14413,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtToastPaid(String amount, String account, String change) {
-    return 'تم حفظ دفعة بمبلغ $amount. $account $change.';
+    return 'تم حفظ دفعة بمبلغ ⁨$amount⁩. ⁨$account⁩ ⁨$change⁩.';
   }
 
   @override
   String fdebtToastPaidNoAccount(String amount) {
-    return 'تم حفظ دفعة بمبلغ $amount. لم يتغير أي حساب.';
+    return 'تم حفظ دفعة بمبلغ ⁨$amount⁩. لم يتغير أي حساب.';
   }
 
   @override
@@ -14453,7 +14453,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtTotalsSpoken(String owed, String owe, String net) {
-    return 'مستحق لك $owed. مستحق عليك $owe. الصافي $net.';
+    return 'مستحق لك ⁨$owed⁩. مستحق عليك ⁨$owe⁩. الصافي ⁨$net⁩.';
   }
 
   @override
@@ -14461,7 +14461,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdebtVoidBody(String amount) {
-    return '$amount.\n\nالحذف يُبطل الدفعة: تتوقف عن الاحتساب، ويُعاد حساب المتبقي من الدفعات الأخرى، وتبقى في السجل حيث يمكنك استعادتها.';
+    return '⁨$amount⁩.\n\nالحذف يُبطل الدفعة: تتوقف عن الاحتساب، ويُعاد حساب المتبقي من الدفعات الأخرى، وتبقى في السجل حيث يمكنك استعادتها.';
   }
 
   @override
@@ -14496,7 +14496,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptChooseOption(String title, String date, String amount) {
-    return '$title، $date، $amount';
+    return '⁨$title⁩، ⁨$date⁩، ⁨$amount⁩';
   }
 
   @override
@@ -14545,7 +14545,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptFileLine(String size) {
-    return 'الملف: $size';
+    return 'الملف: ⁨$size⁩';
   }
 
   @override
@@ -14586,7 +14586,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptOpen(String receipt) {
-    return 'فتح بالحجم الكامل: $receipt';
+    return 'فتح بالحجم الكامل: ⁨$receipt⁩';
   }
 
   @override
@@ -14600,7 +14600,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptRemoveBody(String transaction) {
-    return 'يُزال الإيصال من $transaction. لا تتغير المعاملة.';
+    return 'يُزال الإيصال من ⁨$transaction⁩. لا تتغير المعاملة.';
   }
 
   @override
@@ -14633,22 +14633,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptSizeBytes(String value) {
-    return '$value بايت';
+    return '⁨$value⁩ بايت';
   }
 
   @override
   String frcptSizeGb(String value) {
-    return '$value غ.ب';
+    return '⁨$value⁩ غ.ب';
   }
 
   @override
   String frcptSizeKb(String value) {
-    return '$value ك.ب';
+    return '⁨$value⁩ ك.ب';
   }
 
   @override
   String frcptSizeMb(String value) {
-    return '$value م.ب';
+    return '⁨$value⁩ م.ب';
   }
 
   @override
@@ -14663,7 +14663,7 @@ class AppLocalizationsAr extends AppLocalizations {
       one: 'ملف إيصال واحد',
       zero: 'لا ملفات إيصالات',
     );
-    return '$_temp0 تشغل $size';
+    return '$_temp0 تشغل ⁨$size⁩';
   }
 
   @override
@@ -14671,7 +14671,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptTileActions(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
@@ -14679,7 +14679,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptTileSpoken(String title, String date, String amount) {
-    return '$title، $date، $amount';
+    return '⁨$title⁩، ⁨$date⁩، ⁨$amount⁩';
   }
 
   @override
@@ -14744,12 +14744,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptViewerCounter(int index, int total, String date) {
-    return '$index من $total، $date';
+    return '$index من $total، ⁨$date⁩';
   }
 
   @override
   String frcptViewerImage(String title) {
-    return 'إيصال $title';
+    return 'إيصال ⁨$title⁩';
   }
 
   @override
@@ -14764,7 +14764,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptViewerTitle(String title) {
-    return 'الإيصال: $title';
+    return 'الإيصال: ⁨$title⁩';
   }
 
   @override
@@ -14779,7 +14779,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashBarsSpoken(String income, String expense) {
-    return 'الدخل $income، الإنفاق $expense';
+    return 'الدخل ⁨$income⁩، الإنفاق ⁨$expense⁩';
   }
 
   @override
@@ -14805,7 +14805,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashBudgetsOverall(String state, String spent, String budgeted) {
-    return '$state: أُنفق $spent من $budgeted';
+    return '⁨$state⁩: أُنفق ⁨$spent⁩ من ⁨$budgeted⁩';
   }
 
   @override
@@ -14858,12 +14858,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashDismissAlert(String name) {
-    return 'إخفاء التنبيه الخاص بـ$name';
+    return 'إخفاء التنبيه الخاص بـ⁨$name⁩';
   }
 
   @override
   String fdashDonutSpoken(String list) {
-    return 'الإنفاق حسب الفئة: $list.';
+    return 'الإنفاق حسب الفئة: ⁨$list⁩.';
   }
 
   @override
@@ -14871,17 +14871,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashGoalAmounts(String saved, String target) {
-    return '$saved من $target';
+    return '⁨$saved⁩ من ⁨$target⁩';
   }
 
   @override
   String fdashGoalBarSpoken(String name, int percent) {
-    return '$name: تم ادخار $percent بالمئة';
+    return '⁨$name⁩: تم ادخار $percent بالمئة';
   }
 
   @override
   String fdashGoalLine(String name, int percent) {
-    return '$name، $percent بالمئة';
+    return '⁨$name⁩، $percent بالمئة';
   }
 
   @override
@@ -14898,12 +14898,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashMonthEmpty(String month) {
-    return 'لا سجلات في $month.';
+    return 'لا سجلات في ⁨$month⁩.';
   }
 
   @override
   String fdashMonthTitle(String month) {
-    return 'ملخص $month';
+    return 'ملخص ⁨$month⁩';
   }
 
   @override
@@ -14956,7 +14956,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashSliceSpoken(String name, int percent) {
-    return '$name $percent بالمئة';
+    return '⁨$name⁩ $percent بالمئة';
   }
 
   @override
@@ -15000,7 +15000,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String shubNoMatchTitle(String query) {
-    return 'لا يوجد إعداد يطابق \"$query\"';
+    return 'لا يوجد إعداد يطابق \"⁨$query⁩\"';
   }
 
   @override
@@ -15132,7 +15132,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String appearAccentSelected(String name) {
-    return '$name، محدد';
+    return '⁨$name⁩، محدد';
   }
 
   @override
@@ -15147,7 +15147,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String appearAccentAdjusted(String hex) {
-    return 'عُدّل إلى $hex ليبقى النص عليه مقروءًا.';
+    return 'عُدّل إلى ⁨$hex⁩ ليبقى النص عليه مقروءًا.';
   }
 
   @override
@@ -15177,7 +15177,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String appearSummary(String theme, String density, int percent) {
-    return 'السمة: $theme. الكثافة: $density. النص: $percent%.';
+    return 'السمة: ⁨$theme⁩. الكثافة: ⁨$density⁩. النص: $percent%.';
   }
 
   @override
@@ -15211,7 +15211,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kbdNoMatchTitle(String query) {
-    return 'لا يوجد اختصار يطابق \"$query\"';
+    return 'لا يوجد اختصار يطابق \"⁨$query⁩\"';
   }
 
   @override
@@ -15264,7 +15264,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kbdRowSemantic(String action, String keys) {
-    return '$action: $keys';
+    return '⁨$action⁩: ⁨$keys⁩';
   }
 
   @override
@@ -15430,7 +15430,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String helpNoMatchTitle(String query) {
-    return 'لا يوجد موضوع مساعدة يطابق \"$query\"';
+    return 'لا يوجد موضوع مساعدة يطابق \"⁨$query⁩\"';
   }
 
   @override
@@ -15445,12 +15445,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String helpOpenScreen(String screen) {
-    return 'فتح $screen';
+    return 'فتح ⁨$screen⁩';
   }
 
   @override
   String helpVersionLine(String version, String build) {
-    return 'الإصدار $version، البناء $build';
+    return 'الإصدار ⁨$version⁩، البناء ⁨$build⁩';
   }
 
   @override
@@ -15643,7 +15643,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dbhSizeLine(String size) {
-    return 'حجم الملف: $size';
+    return 'حجم الملف: ⁨$size⁩';
   }
 
   @override
@@ -15800,7 +15800,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dbhCheckLinksIn(String groups) {
-    return 'المتأثر: $groups';
+    return 'المتأثر: ⁨$groups⁩';
   }
 
   @override
@@ -15962,7 +15962,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String aboutDiagText(String version, String build, String platform,
       String schema, String size) {
-    return 'TaskFlow $version (البناء $build)\nالمنصة: $platform\nإصدار قاعدة البيانات: $schema\nحجم قاعدة البيانات: $size';
+    return 'TaskFlow ⁨$version⁩ (البناء ⁨$build⁩)\nالمنصة: ⁨$platform⁩\nإصدار قاعدة البيانات: ⁨$schema⁩\nحجم قاعدة البيانات: ⁨$size⁩';
   }
 
   @override
@@ -16189,7 +16189,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String exportButtonCsv(String name) {
-    return 'تصدير $name';
+    return 'تصدير ⁨$name⁩';
   }
 
   @override
@@ -16200,7 +16200,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String exportRunningTitle(String name) {
-    return 'جارٍ التصدير: $name';
+    return 'جارٍ التصدير: ⁨$name⁩';
   }
 
   @override
@@ -16228,7 +16228,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'عنصرين',
       one: 'عنصر واحد',
     );
-    return 'تم حفظ $fileName مع $_temp0.';
+    return 'تم حفظ ⁨$fileName⁩ مع $_temp0.';
   }
 
   @override
@@ -16704,7 +16704,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rpgAwardRow(String what, int xp, String date) {
-    return '$what، $xp نقطة خبرة، $date';
+    return '⁨$what⁩، $xp نقطة خبرة، ⁨$date⁩';
   }
 
   @override
@@ -16875,7 +16875,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rcardRarityProgress(String rarity, int owned, int total) {
-    return '$rarity: $owned من $total';
+    return '⁨$rarity⁩: $owned من $total';
   }
 
   @override
@@ -16889,12 +16889,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rcardEarnedOn(String date) {
-    return 'اكتُسبت $date';
+    return 'اكتُسبت ⁨$date⁩';
   }
 
   @override
   String rcardTileLabel(String name, String rarity, String state) {
-    return '$name، $rarity، $state';
+    return '⁨$name⁩، ⁨$rarity⁩، ⁨$state⁩';
   }
 
   @override
@@ -17097,7 +17097,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rprogHistoryLine(String title, String date, int checked) {
-    return '$title، بدأ في $date: $checked من 66 يومًا';
+    return '⁨$title⁩، بدأ في ⁨$date⁩: $checked من 66 يومًا';
   }
 
   @override
@@ -17116,7 +17116,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rbadgeTierCount(String tier, int owned, int total) {
-    return '$tier: $owned من $total';
+    return '⁨$tier⁩: $owned من $total';
   }
 
   @override
@@ -17142,7 +17142,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rbadgeTileLabel(String name, String tier, String state) {
-    return '$name، $tier، $state';
+    return '⁨$name⁩، ⁨$tier⁩، ⁨$state⁩';
   }
 
   @override
@@ -17152,7 +17152,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rbadgeEarnedOn(String date) {
-    return 'اكتُسبت $date';
+    return 'اكتُسبت ⁨$date⁩';
   }
 
   @override
@@ -17160,7 +17160,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rbadgeNeeds(String description, int target) {
-    return '$description المطلوب $target.';
+    return '⁨$description⁩ المطلوب $target.';
   }
 
   @override
@@ -17196,7 +17196,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rcelBadge(String name) {
-    return 'شارة مكتسبة: $name';
+    return 'شارة مكتسبة: ⁨$name⁩';
   }
 
   @override
@@ -17204,7 +17204,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rcelCard(String name) {
-    return 'بطاقة مفتوحة: $name';
+    return 'بطاقة مفتوحة: ⁨$name⁩';
   }
 
   @override
@@ -17236,7 +17236,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rcelSeasonEnded(int number, String rank) {
-    return 'انتهى الموسم $number: $rank';
+    return 'انتهى الموسم $number: ⁨$rank⁩';
   }
 
   @override
@@ -17248,7 +17248,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rseasonRange(String start, String end) {
-    return 'من $start إلى $end';
+    return 'من ⁨$start⁩ إلى ⁨$end⁩';
   }
 
   @override
@@ -17303,7 +17303,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rseasonProjected(int xp, String rank) {
-    return 'على المسار لبلوغ $xp نقطة خبرة، $rank';
+    return 'على المسار لبلوغ $xp نقطة خبرة، ⁨$rank⁩';
   }
 
   @override
@@ -17311,7 +17311,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rseasonRowLabel(int number, int xp, String rank) {
-    return 'الموسم $number، $xp نقطة خبرة، $rank';
+    return 'الموسم $number، $xp نقطة خبرة، ⁨$rank⁩';
   }
 
   @override
@@ -17319,7 +17319,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rseasonRankEarned(String rank) {
-    return 'الرتبة المكتسبة: $rank';
+    return 'الرتبة المكتسبة: ⁨$rank⁩';
   }
 
   @override
@@ -17334,12 +17334,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rseasonRankBelow(String rank, int percent) {
-    return '$rank: أقل من $percent% منه';
+    return '⁨$rank⁩: أقل من $percent% منه';
   }
 
   @override
   String rseasonRankFrom(String rank, int percent) {
-    return '$rank: $percent% أو أكثر';
+    return '⁨$rank⁩: $percent% أو أكثر';
   }
 
   @override
@@ -17405,7 +17405,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rrecOnDate(String what, String date) {
-    return '$what في $date';
+    return '⁨$what⁩ في ⁨$date⁩';
   }
 
   @override
@@ -17419,12 +17419,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rrecMinutesOn(int minutes, String date) {
-    return '$minutes دقيقة في $date';
+    return '$minutes دقيقة في ⁨$date⁩';
   }
 
   @override
   String rrecMinutesWeek(int minutes, String date) {
-    return '$minutes دقيقة، أسبوع $date';
+    return '$minutes دقيقة، أسبوع ⁨$date⁩';
   }
 
   @override
@@ -17435,7 +17435,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rrecWithCount(String label, String tasks) {
-    return '$label ($tasks)';
+    return '⁨$label⁩ (⁨$tasks⁩)';
   }
 
   @override
@@ -17458,7 +17458,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rrecStoryActive(String span, int year) {
-    return '$span في $year';
+    return '⁨$span⁩ في $year';
   }
 
   @override
@@ -17480,7 +17480,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rrecStoryBestDay(String date, String tasks) {
-    return 'أفضل يوم: $date، $tasks';
+    return 'أفضل يوم: ⁨$date⁩، ⁨$tasks⁩';
   }
 
   @override
@@ -17542,17 +17542,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rrecStoryRun(String span) {
-    return 'أطول سلسلة: $span';
+    return 'أطول سلسلة: ⁨$span⁩';
   }
 
   @override
   String rrecStoryMonth(String month) {
-    return 'أكثر الأشهر انشغالًا: $month';
+    return 'أكثر الأشهر انشغالًا: ⁨$month⁩';
   }
 
   @override
   String rrecStoryWeekday(String day) {
-    return 'أكثر أيام الأسبوع انشغالًا: $day';
+    return 'أكثر أيام الأسبوع انشغالًا: ⁨$day⁩';
   }
 
   @override
@@ -17682,27 +17682,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldEditField(String name) {
-    return 'تعديل $name';
+    return 'تعديل ⁨$name⁩';
   }
 
   @override
   String cfieldMoveUp(String name) {
-    return 'نقل $name لأعلى';
+    return 'نقل ⁨$name⁩ لأعلى';
   }
 
   @override
   String cfieldMoveDown(String name) {
-    return 'نقل $name لأسفل';
+    return 'نقل ⁨$name⁩ لأسفل';
   }
 
   @override
   String cfieldDeleteField(String name) {
-    return 'حذف $name';
+    return 'حذف ⁨$name⁩';
   }
 
   @override
   String cfieldDeleteTitle(String name) {
-    return 'حذف \"$name\"؟';
+    return 'حذف \"⁨$name⁩\"؟';
   }
 
   @override
@@ -17729,7 +17729,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldDeleted(String name) {
-    return 'تم حذف \"$name\"';
+    return 'تم حذف \"⁨$name⁩\"';
   }
 
   @override
@@ -17742,7 +17742,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldErrorNameTaken(String name) {
-    return 'يوجد بالفعل حقل باسم \"$name\".';
+    return 'يوجد بالفعل حقل باسم \"⁨$name⁩\".';
   }
 
   @override
@@ -17756,7 +17756,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldRemoveOption(String option) {
-    return 'إزالة $option';
+    return 'إزالة ⁨$option⁩';
   }
 
   @override
@@ -17804,7 +17804,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldValueUnreadable(String type) {
-    return 'القيمة المحفوظة لا تناسب حقل $type، لذا تُعرض فارغة.';
+    return 'القيمة المحفوظة لا تناسب حقل ⁨$type⁩، لذا تُعرض فارغة.';
   }
 
   @override
@@ -17842,7 +17842,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'نجمتان',
       one: 'نجمة واحدة',
     );
-    return '$_temp0 لـ$name';
+    return '$_temp0 لـ⁨$name⁩';
   }
 
   @override
@@ -17884,7 +17884,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldButtonBroken(String name) {
-    return 'الزر \"$name\" غير مُعدّ. عدّل الحقل لإصلاحه.';
+    return 'الزر \"⁨$name⁩\" غير مُعدّ. عدّل الحقل لإصلاحه.';
   }
 
   @override
@@ -17895,7 +17895,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldButtonDoneNotify(String label) {
-    return 'تم الضغط على $label. لا تنسَ هذا.';
+    return 'تم الضغط على ⁨$label⁩. لا تنسَ هذا.';
   }
 
   @override
@@ -17909,12 +17909,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldClockUnknown(String zone) {
-    return 'المنطقة الزمنية $zone غير معروفة على هذا الجهاز.';
+    return 'المنطقة الزمنية ⁨$zone⁩ غير معروفة على هذا الجهاز.';
   }
 
   @override
   String cfieldClockNow(String city, String time, String day, String delta) {
-    return '$city: $time، $day. $delta';
+    return '⁨$city⁩: ⁨$time⁩، ⁨$day⁩. ⁨$delta⁩';
   }
 
   @override
@@ -17922,12 +17922,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cfieldClockAhead(String amount) {
-    return 'متقدمة بـ$amount عن هنا';
+    return 'متقدمة بـ⁨$amount⁩ عن هنا';
   }
 
   @override
   String cfieldClockBehind(String amount) {
-    return 'متأخرة بـ$amount عن هنا';
+    return 'متأخرة بـ⁨$amount⁩ عن هنا';
   }
 
   @override
@@ -18032,17 +18032,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String peopleEdit(String name) {
-    return 'تعديل $name';
+    return 'تعديل ⁨$name⁩';
   }
 
   @override
   String peopleDelete(String name) {
-    return 'حذف $name';
+    return 'حذف ⁨$name⁩';
   }
 
   @override
   String peopleDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -18057,7 +18057,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String peopleDeleted(String name) {
-    return 'تم حذف $name';
+    return 'تم حذف ⁨$name⁩';
   }
 
   @override
@@ -18070,7 +18070,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String peopleErrorNameTaken(String name) {
-    return '$name موجود بالفعل في القائمة.';
+    return '⁨$name⁩ موجود بالفعل في القائمة.';
   }
 
   @override
@@ -18176,7 +18176,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String galleryFieldLine(String name, String value) {
-    return '$name: $value';
+    return '⁨$name⁩: ⁨$value⁩';
   }
 
   @override
@@ -18209,7 +18209,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tfilesNoResults(String kind) {
-    return 'لا يوجد $kind مرفق بأي مهمة.';
+    return 'لا يوجد ⁨$kind⁩ مرفق بأي مهمة.';
   }
 
   @override
@@ -18222,7 +18222,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tfilesFilterKind(String kind, int count) {
-    return '$kind ($count)';
+    return '⁨$kind⁩ ($count)';
   }
 
   @override
@@ -18230,7 +18230,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tfilesRowLabel(String name, String task, String size) {
-    return '$name، في $task، $size';
+    return '⁨$name⁩، في ⁨$task⁩، ⁨$size⁩';
   }
 
   @override
@@ -18317,12 +18317,12 @@ class AppLocalizationsAr extends AppLocalizations {
       one: 'مهمة واحدة',
       zero: 'لا مهام',
     );
-    return '$name، $_temp0';
+    return '⁨$name⁩، $_temp0';
   }
 
   @override
   String eisenTaskMenu(String title) {
-    return 'إجراءات $title';
+    return 'إجراءات ⁨$title⁩';
   }
 
   @override
@@ -18333,7 +18333,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String eisenMovedTo(String title, String quadrant) {
-    return 'نُقلت \"$title\" إلى $quadrant.';
+    return 'نُقلت \"⁨$title⁩\" إلى ⁨$quadrant⁩.';
   }
 
   @override
@@ -18355,7 +18355,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String eisenImportantOption(String priority) {
-    return '$priority وما فوق';
+    return '⁨$priority⁩ وما فوق';
   }
 
   @override
@@ -18433,7 +18433,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintTabLabel(String phase, int count) {
-    return '$phase ($count)';
+    return '⁨$phase⁩ ($count)';
   }
 
   @override
@@ -18448,7 +18448,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintDates(String start, String end) {
-    return 'من $start إلى $end';
+    return 'من ⁨$start⁩ إلى ⁨$end⁩';
   }
 
   @override
@@ -18518,7 +18518,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintStartBlocked(String name) {
-    return 'يمكن أن يكون سبرنت واحد فقط نشطًا. أكمل \"$name\" أولًا.';
+    return 'يمكن أن يكون سبرنت واحد فقط نشطًا. أكمل \"⁨$name⁩\" أولًا.';
   }
 
   @override
@@ -18526,7 +18526,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintStarted(String name) {
-    return 'بدأ \"$name\".';
+    return 'بدأ \"⁨$name⁩\".';
   }
 
   @override
@@ -18561,7 +18561,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintCompleteTitle(String name) {
-    return 'إكمال \"$name\"؟';
+    return 'إكمال \"⁨$name⁩\"؟';
   }
 
   @override
@@ -18611,12 +18611,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintCompleted(String name) {
-    return 'اكتمل \"$name\".';
+    return 'اكتمل \"⁨$name⁩\".';
   }
 
   @override
   String sprintDeleteTitle(String name) {
-    return 'حذف \"$name\"؟';
+    return 'حذف \"⁨$name⁩\"؟';
   }
 
   @override
@@ -18631,7 +18631,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintDeleted(String name) {
-    return 'تم حذف \"$name\".';
+    return 'تم حذف \"⁨$name⁩\".';
   }
 
   @override
@@ -18665,17 +18665,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintTaskRemoved(String title) {
-    return 'أُزيلت \"$title\" من السبرنت.';
+    return 'أُزيلت \"⁨$title⁩\" من السبرنت.';
   }
 
   @override
   String sprintRemoveTask(String title) {
-    return 'إزالة $title من السبرنت';
+    return 'إزالة ⁨$title⁩ من السبرنت';
   }
 
   @override
   String sprintPointsFor(String title) {
-    return 'نقاط القصة لـ$title';
+    return 'نقاط القصة لـ⁨$title⁩';
   }
 
   @override
@@ -18698,12 +18698,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintVelocityRow(String name, int done, int committed) {
-    return '$name: $done من $committed نقطة';
+    return '⁨$name⁩: $done من $committed نقطة';
   }
 
   @override
   String sprintVelocityAverage(String points) {
-    return 'متوسط آخر ثلاثة سبرنتات: $points نقطة.';
+    return 'متوسط آخر ثلاثة سبرنتات: ⁨$points⁩ نقطة.';
   }
 
   @override
@@ -18726,7 +18726,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintPickRow(String title, int points) {
-    return '$title ($points نقطة)';
+    return '⁨$title⁩ ($points نقطة)';
   }
 
   @override
@@ -18761,12 +18761,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sprintChartNotStarted(int total, String unit) {
-    return 'لم يبدأ السبرنت. $total $unit للإنجاز.';
+    return 'لم يبدأ السبرنت. $total ⁨$unit⁩ للإنجاز.';
   }
 
   @override
   String sprintChartSummary(int remaining, int total, String unit, int ideal) {
-    return 'بقي $remaining من $total $unit؛ وكانت الوتيرة المنتظمة ستترك $ideal.';
+    return 'بقي $remaining من $total ⁨$unit⁩؛ وكانت الوتيرة المنتظمة ستترك $ideal.';
   }
 
   @override
@@ -18783,7 +18783,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ganttScaleButton(String scale) {
-    return 'المقياس: $scale';
+    return 'المقياس: ⁨$scale⁩';
   }
 
   @override
@@ -18808,7 +18808,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ganttGroupButton(String group) {
-    return 'التجميع: $group';
+    return 'التجميع: ⁨$group⁩';
   }
 
   @override
@@ -18874,7 +18874,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ganttBarLabel(String title, String start, String end) {
-    return '$title، من $start إلى $end';
+    return '⁨$title⁩، من ⁨$start⁩ إلى ⁨$end⁩';
   }
 
   @override
@@ -18891,7 +18891,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مهمتان',
       one: 'مهمة واحدة',
     );
-    return '$label، $_temp0';
+    return '⁨$label⁩، $_temp0';
   }
 
   @override
@@ -18911,7 +18911,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ganttRescheduleTitle(String title) {
-    return 'إعادة جدولة $title';
+    return 'إعادة جدولة ⁨$title⁩';
   }
 
   @override
@@ -18937,17 +18937,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String ganttMoved(String title) {
-    return 'أُعيدت جدولة $title';
+    return 'أُعيدت جدولة ⁨$title⁩';
   }
 
   @override
   String ganttMovedConflict(String title, String blocker) {
-    return 'أُعيدت جدولة $title. وهي تتداخل الآن مع $blocker الذي تعتمد عليه.';
+    return 'أُعيدت جدولة ⁨$title⁩. وهي تتداخل الآن مع ⁨$blocker⁩ الذي تعتمد عليه.';
   }
 
   @override
   String ganttChangedElsewhere(String title) {
-    return 'تغيّرت $title في مكان آخر. لم يُنقل شيء.';
+    return 'تغيّرت ⁨$title⁩ في مكان آخر. لم يُنقل شيء.';
   }
 
   @override
@@ -19049,27 +19049,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String mmapNodeRoot(String title) {
-    return '$title، كل المهام';
+    return '⁨$title⁩، كل المهام';
   }
 
   @override
   String mmapNodeProject(String title) {
-    return 'المشروع $title';
+    return 'المشروع ⁨$title⁩';
   }
 
   @override
   String mmapNodeTask(String title) {
-    return 'المهمة $title';
+    return 'المهمة ⁨$title⁩';
   }
 
   @override
   String mmapNodeItem(String title) {
-    return 'عنصر القائمة $title';
+    return 'عنصر القائمة ⁨$title⁩';
   }
 
   @override
   String mmapNodeItemDone(String title) {
-    return 'عنصر القائمة $title، منجز';
+    return 'عنصر القائمة ⁨$title⁩، منجز';
   }
 
   @override
@@ -19126,7 +19126,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String mmapMoveTitle(String title) {
-    return 'نقل $title تحت';
+    return 'نقل ⁨$title⁩ تحت';
   }
 
   @override
@@ -19146,12 +19146,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String mmapMoved(String title) {
-    return 'نُقلت $title';
+    return 'نُقلت ⁨$title⁩';
   }
 
   @override
   String mmapCycleRefused(String title) {
-    return 'لا يمكن وضع $title هناك: ستصبح تحت نفسها.';
+    return 'لا يمكن وضع ⁨$title⁩ هناك: ستصبح تحت نفسها.';
   }
 
   @override
@@ -19181,7 +19181,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String depgProjectButton(String name) {
-    return 'المشروع: $name';
+    return 'المشروع: ⁨$name⁩';
   }
 
   @override
@@ -19284,7 +19284,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String depgNodeLabel(String title, String status) {
-    return '$title، $status';
+    return '⁨$title⁩، ⁨$status⁩';
   }
 
   @override
@@ -19350,7 +19350,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String depgRemoveLabel(String title) {
-    return 'إزالة التبعية على $title';
+    return 'إزالة التبعية على ⁨$title⁩';
   }
 
   @override
@@ -19361,7 +19361,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String depgPickBlocker(String title) {
-    return 'ماذا تنتظر $title؟';
+    return 'ماذا تنتظر ⁨$title⁩؟';
   }
 
   @override
@@ -19375,17 +19375,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String depgAdded(String blocked, String blocker) {
-    return '$blocked تنتظر الآن $blocker.';
+    return '⁨$blocked⁩ تنتظر الآن ⁨$blocker⁩.';
   }
 
   @override
   String depgRemoved(String blocked, String blocker) {
-    return '$blocked لم تعد تنتظر $blocker.';
+    return '⁨$blocked⁩ لم تعد تنتظر ⁨$blocker⁩.';
   }
 
   @override
   String depgCycleRefused(String blocked, String blocker) {
-    return 'لا يمكن أن تنتظر $blocked المهمة $blocker: فـ$blocker تنتظرها بالفعل، مباشرة أو عبر مهام أخرى.';
+    return 'لا يمكن أن تنتظر ⁨$blocked⁩ المهمة ⁨$blocker⁩: فـ⁨$blocker⁩ تنتظرها بالفعل، مباشرة أو عبر مهام أخرى.';
   }
 
   @override
@@ -19423,7 +19423,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbEdited(String date) {
-    return 'عُدّلت $date';
+    return 'عُدّلت ⁨$date⁩';
   }
 
   @override
@@ -19605,7 +19605,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbEditTitle(String kind) {
-    return 'تعديل $kind';
+    return 'تعديل ⁨$kind⁩';
   }
 
   @override
@@ -19613,7 +19613,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wbConnectTitle(String from) {
-    return 'وصل $from بـ';
+    return 'وصل ⁨$from⁩ بـ';
   }
 
   @override
@@ -19715,7 +19715,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'رابطان',
       one: 'رابط واحد',
     );
-    return 'الملاحظة $title، $_temp0';
+    return 'الملاحظة ⁨$title⁩، $_temp0';
   }
 
   @override
@@ -19729,7 +19729,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'رابطان',
       one: 'رابط واحد',
     );
-    return 'المهمة $title، $_temp0';
+    return 'المهمة ⁨$title⁩، $_temp0';
   }
 
   @override
@@ -19746,7 +19746,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kgrClusterButton(String cluster) {
-    return 'التجميع: $cluster';
+    return 'التجميع: ⁨$cluster⁩';
   }
 
   @override
@@ -19915,7 +19915,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlChartErrorTitle(String chart) {
-    return 'تعذّر تحميل $chart';
+    return 'تعذّر تحميل ⁨$chart⁩';
   }
 
   @override
@@ -19926,7 +19926,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlNotEnoughNeeds(String needs) {
-    return 'يحتاج هذا إلى $needs.';
+    return 'يحتاج هذا إلى ⁨$needs⁩.';
   }
 
   @override
@@ -20186,7 +20186,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlMonthlyTitle(String month) {
-    return 'التقرير الشهري: $month';
+    return 'التقرير الشهري: ⁨$month⁩';
   }
 
   @override
@@ -20241,7 +20241,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlNeedsMonthly(String month) {
-    return 'بعض النشاط في $month';
+    return 'بعض النشاط في ⁨$month⁩';
   }
 
   @override
@@ -20286,12 +20286,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlVelocitySummary(String average, int current) {
-    return 'متوسط $average مهمة في الأسبوع؛ و$current حتى الآن هذا الأسبوع.';
+    return 'متوسط ⁨$average⁩ مهمة في الأسبوع؛ و$current حتى الآن هذا الأسبوع.';
   }
 
   @override
   String anlStatusSummary(int total, String breakdown) {
-    return '$total مهمة: $breakdown.';
+    return '$total مهمة: ⁨$breakdown⁩.';
   }
 
   @override
@@ -20305,7 +20305,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مهمتان',
       one: 'مهمة واحدة',
     );
-    return '$average في المتوسط، $_temp0';
+    return '⁨$average⁩ في المتوسط، $_temp0';
   }
 
   @override
@@ -20320,7 +20320,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مهمتان',
       one: 'مهمة واحدة',
     );
-    return '$_temp0 لها تقدير: المخطط $estimated، والمستغرق $spent، والدقة $accuracy%.';
+    return '$_temp0 لها تقدير: المخطط ⁨$estimated⁩، والمستغرق ⁨$spent⁩، والدقة $accuracy%.';
   }
 
   @override
@@ -20331,17 +20331,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlEstimatesOver(String time) {
-    return 'زيادة $time';
+    return 'زيادة ⁨$time⁩';
   }
 
   @override
   String anlEstimatesUnder(String time) {
-    return 'نقص $time';
+    return 'نقص ⁨$time⁩';
   }
 
   @override
   String anlHeatSummary(int total, String day, String hour) {
-    return 'اكتملت $total مهمة. أكثرها يوم $day، نحو الساعة $hour.';
+    return 'اكتملت $total مهمة. أكثرها يوم ⁨$day⁩، نحو الساعة ⁨$hour⁩.';
   }
 
   @override
@@ -20374,7 +20374,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'يومين',
       one: 'يوم واحد',
     );
-    return '$total من التركيز في $_temp0 على مدى $_temp1، بمعدل $average للجلسة.';
+    return '⁨$total⁩ من التركيز في $_temp0 على مدى $_temp1، بمعدل ⁨$average⁩ للجلسة.';
   }
 
   @override
@@ -20434,7 +20434,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'يومين',
       one: 'يوم واحد',
     );
-    return '$strength (الارتباط $r) على مدى $_temp0.';
+    return '⁨$strength⁩ (الارتباط ⁨$r⁩) على مدى $_temp0.';
   }
 
   @override
@@ -20448,7 +20448,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مهمتان',
       one: 'مهمة واحدة',
     );
-    return 'المزاج $mood، الدرجة $productivity (تركيز $focus، $_temp0)';
+    return 'المزاج $mood، الدرجة $productivity (تركيز ⁨$focus⁩، $_temp0)';
   }
 
   @override
@@ -20459,7 +20459,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlGoalRow(int percent, String state) {
-    return '$percent%، $state';
+    return '$percent%، ⁨$state⁩';
   }
 
   @override
@@ -20496,7 +20496,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'جلستين',
       one: 'جلسة واحدة',
     );
-    return '$time في $_temp0';
+    return '⁨$time⁩ في $_temp0';
   }
 
   @override
@@ -20513,7 +20513,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'يومين',
       one: 'يوم واحد',
     );
-    return '$average على مدى $_temp0';
+    return '⁨$average⁩ على مدى $_temp0';
   }
 
   @override
@@ -20521,7 +20521,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlMonthlyCategory(String category) {
-    return 'الفئة: $category';
+    return 'الفئة: ⁨$category⁩';
   }
 
   @override
@@ -20531,18 +20531,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlSpokenFigure(String label, String value) {
-    return '$label: $value';
+    return '⁨$label⁩: ⁨$value⁩';
   }
 
   @override
   String anlSpokenFigureNote(String label, String value, String note) {
-    return '$label: $value. $note';
+    return '⁨$label⁩: ⁨$value⁩. ⁨$note⁩';
   }
 
   @override
   String anlSpokenScore(
       String title, String score, String parts, String compare) {
-    return '$title: $score. $parts. $compare';
+    return '⁨$title⁩: ⁨$score⁩. ⁨$parts⁩. ⁨$compare⁩';
   }
 
   @override
@@ -20611,7 +20611,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String actlogChipCount(String label, int count) {
-    return '$label ($count)';
+    return '⁨$label⁩ ($count)';
   }
 
   @override
@@ -20683,7 +20683,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String actlogRow(String action, String type) {
-    return '$action · $type';
+    return '⁨$action⁩ · ⁨$type⁩';
   }
 
   @override
@@ -20702,13 +20702,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String actlogSpoken(String action, String type, String name, String time) {
-    return '$action $type $name، $time';
+    return '⁨$action⁩ ⁨$type⁩ ⁨$name⁩، ⁨$time⁩';
   }
 
   @override
   String actlogSpokenGone(
       String action, String type, String name, String time) {
-    return '$action $type $name، $time. لم يعد موجودًا.';
+    return '⁨$action⁩ ⁨$type⁩ ⁨$name⁩، ⁨$time⁩. لم يعد موجودًا.';
   }
 
   @override
@@ -20914,7 +20914,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoDaysList(String days) {
-    return 'كل $days';
+    return 'كل ⁨$days⁩';
   }
 
   @override
@@ -20922,17 +20922,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoSumStatusFrom(String from) {
-    return 'عندما تتغير حالة مهمة من $from';
+    return 'عندما تتغير حالة مهمة من ⁨$from⁩';
   }
 
   @override
   String autoSumStatusTo(String to) {
-    return 'عندما تتغير حالة مهمة إلى $to';
+    return 'عندما تتغير حالة مهمة إلى ⁨$to⁩';
   }
 
   @override
   String autoSumStatusFromTo(String from, String to) {
-    return 'عندما تتغير حالة مهمة من $from إلى $to';
+    return 'عندما تتغير حالة مهمة من ⁨$from⁩ إلى ⁨$to⁩';
   }
 
   @override
@@ -20954,7 +20954,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoSumTime(String days, String time) {
-    return '$days في $time';
+    return '⁨$days⁩ في ⁨$time⁩';
   }
 
   @override
@@ -20965,42 +20965,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoCondIs(String field, String value) {
-    return '$field يساوي $value';
+    return '⁨$field⁩ يساوي ⁨$value⁩';
   }
 
   @override
   String autoCondIsNot(String field, String value) {
-    return '$field لا يساوي $value';
+    return '⁨$field⁩ لا يساوي ⁨$value⁩';
   }
 
   @override
   String autoCondContains(String field, String value) {
-    return '$field يحتوي على $value';
+    return '⁨$field⁩ يحتوي على ⁨$value⁩';
   }
 
   @override
   String autoCondBefore(String field, String value) {
-    return '$field قبل $value';
+    return '⁨$field⁩ قبل ⁨$value⁩';
   }
 
   @override
   String autoCondAfter(String field, String value) {
-    return '$field بعد $value';
+    return '⁨$field⁩ بعد ⁨$value⁩';
   }
 
   @override
   String autoCondEmpty(String field) {
-    return '$field فارغ';
+    return '⁨$field⁩ فارغ';
   }
 
   @override
   String autoCondSet(String field) {
-    return '$field محدد';
+    return '⁨$field⁩ محدد';
   }
 
   @override
   String autoCondTagsInclude(String value) {
-    return 'الوسوم تتضمن $value';
+    return 'الوسوم تتضمن ⁨$value⁩';
   }
 
   @override
@@ -21042,17 +21042,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoActPriority(String value) {
-    return 'تحديد الأولوية بـ$value';
+    return 'تحديد الأولوية بـ⁨$value⁩';
   }
 
   @override
   String autoActStatus(String value) {
-    return 'تحديد الحالة بـ$value';
+    return 'تحديد الحالة بـ⁨$value⁩';
   }
 
   @override
   String autoActTag(String tag) {
-    return 'إضافة الوسم \"$tag\"';
+    return 'إضافة الوسم \"⁨$tag⁩\"';
   }
 
   @override
@@ -21060,12 +21060,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoActNotifyMessage(String message) {
-    return 'إرسال إشعار نصه \"$message\"';
+    return 'إرسال إشعار نصه \"⁨$message⁩\"';
   }
 
   @override
   String autoActCreate(String title) {
-    return 'إنشاء المهمة \"$title\"';
+    return 'إنشاء المهمة \"⁨$title⁩\"';
   }
 
   @override
@@ -21079,7 +21079,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'بعد يومين',
       one: 'بعد يوم',
     );
-    return 'إنشاء المهمة \"$title\" مستحقة $_temp0';
+    return 'إنشاء المهمة \"⁨$title⁩\" مستحقة $_temp0';
   }
 
   @override
@@ -21093,12 +21093,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoSumRule(String trigger, String actions) {
-    return '$trigger، ثم $actions.';
+    return '⁨$trigger⁩، ثم ⁨$actions⁩.';
   }
 
   @override
   String autoSumRuleIf(String trigger, String conditions, String actions) {
-    return '$trigger، إذا $conditions، ثم $actions.';
+    return '⁨$trigger⁩، إذا ⁨$conditions⁩، ثم ⁨$actions⁩.';
   }
 
   @override
@@ -21106,7 +21106,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoJoinLast(String head, String last) {
-    return '$head و$last';
+    return '⁨$head⁩ و⁨$last⁩';
   }
 
   @override
@@ -21182,12 +21182,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoLoopSelf(String name) {
-    return 'يمكن لـ\"$name\" أن تُطلق نفسها: إجراؤها يسبّب الحدث الذي يبدأها. تعمل مرة واحدة وتُوقف في المرة الثانية، لكنها غالبًا لا تفعل ما تقصده.';
+    return 'يمكن لـ\"⁨$name⁩\" أن تُطلق نفسها: إجراؤها يسبّب الحدث الذي يبدأها. تعمل مرة واحدة وتُوقف في المرة الثانية، لكنها غالبًا لا تفعل ما تقصده.';
   }
 
   @override
   String autoLoopCycle(String names) {
-    return 'يمكن لهذه القواعد أن تُطلق بعضها في دائرة: $names. تعمل كل واحدة مرة واحدة وتُوقف السلسلة، لكن النتيجة تعتمد على أيها يعمل أولًا.';
+    return 'يمكن لهذه القواعد أن تُطلق بعضها في دائرة: ⁨$names⁩. تعمل كل واحدة مرة واحدة وتُوقف السلسلة، لكن النتيجة تعتمد على أيها يعمل أولًا.';
   }
 
   @override
@@ -21237,7 +21237,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoHealthLine(String health) {
-    return 'السلامة: $health';
+    return 'السلامة: ⁨$health⁩';
   }
 
   @override
@@ -21285,7 +21285,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoFailingTitle(String name) {
-    return '\"$name\" تفشل باستمرار';
+    return '\"⁨$name⁩\" تفشل باستمرار';
   }
 
   @override
@@ -21317,52 +21317,52 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
     final String timeString = timeDateFormat.format(time);
 
-    return '$dateString $timeString، $status';
+    return '$dateString $timeString، ⁨$status⁩';
   }
 
   @override
   String autoRunsLine(int count, String last) {
-    return 'التشغيلات: $count. آخر تشغيل: $last';
+    return 'التشغيلات: $count. آخر تشغيل: ⁨$last⁩';
   }
 
   @override
   String autoTestRule(String name) {
-    return 'اختبار $name';
+    return 'اختبار ⁨$name⁩';
   }
 
   @override
   String autoEditRule(String name) {
-    return 'تعديل $name';
+    return 'تعديل ⁨$name⁩';
   }
 
   @override
   String autoDuplicateRule(String name) {
-    return 'تكرار $name';
+    return 'تكرار ⁨$name⁩';
   }
 
   @override
   String autoMoveUp(String name) {
-    return 'نقل $name لأعلى';
+    return 'نقل ⁨$name⁩ لأعلى';
   }
 
   @override
   String autoMoveDown(String name) {
-    return 'نقل $name لأسفل';
+    return 'نقل ⁨$name⁩ لأسفل';
   }
 
   @override
   String autoLogsOf(String name) {
-    return 'سجل تشغيل $name';
+    return 'سجل تشغيل ⁨$name⁩';
   }
 
   @override
   String autoDeleteRule(String name) {
-    return 'حذف $name';
+    return 'حذف ⁨$name⁩';
   }
 
   @override
   String autoDeleteTitle(String name) {
-    return 'حذف \"$name\"؟';
+    return 'حذف \"⁨$name⁩\"؟';
   }
 
   @override
@@ -21374,12 +21374,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoDeleted(String name) {
-    return 'تم حذف \"$name\".';
+    return 'تم حذف \"⁨$name⁩\".';
   }
 
   @override
   String autoDuplicated(String name) {
-    return 'نُسخت \"$name\". النسخة متوقفة حتى تشغّلها.';
+    return 'نُسخت \"⁨$name⁩\". النسخة متوقفة حتى تشغّلها.';
   }
 
   @override
@@ -21433,7 +21433,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoStepLabel(int step, int total, String name) {
-    return 'الخطوة $step من $total: $name';
+    return 'الخطوة $step من $total: ⁨$name⁩';
   }
 
   @override
@@ -21592,7 +21592,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoSaved(String name) {
-    return 'تم حفظ \"$name\".';
+    return 'تم حفظ \"⁨$name⁩\".';
   }
 
   @override
@@ -21612,12 +21612,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoTestEvent(String trigger, String title) {
-    return 'حدث تجريبي: $trigger، للمهمة \"$title\".';
+    return 'حدث تجريبي: ⁨$trigger⁩، للمهمة \"⁨$title⁩\".';
   }
 
   @override
   String autoTestEventTime(String trigger, String day) {
-    return 'حدث تجريبي: $trigger$day.';
+    return 'حدث تجريبي: ⁨$trigger⁩⁨$day⁩.';
   }
 
   @override
@@ -21660,7 +21660,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoTestNotify(String text) {
-    return 'سترسل إشعارًا: $text';
+    return 'سترسل إشعارًا: ⁨$text⁩';
   }
 
   @override
@@ -21668,7 +21668,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoTestCreated(String title) {
-    return 'ستنشئ \"$title\"';
+    return 'ستنشئ \"⁨$title⁩\"';
   }
 
   @override
@@ -21706,27 +21706,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoLogNotified(String text) {
-    return 'أُرسل إشعار: $text';
+    return 'أُرسل إشعار: ⁨$text⁩';
   }
 
   @override
   String autoLogTagged(String tag) {
-    return 'أُضيف الوسم \"$tag\".';
+    return 'أُضيف الوسم \"⁨$tag⁩\".';
   }
 
   @override
   String autoLogCreated(String title) {
-    return 'أُنشئت المهمة \"$title\".';
+    return 'أُنشئت المهمة \"⁨$title⁩\".';
   }
 
   @override
   String autoLogPriority(String value) {
-    return 'تم تحديد الأولوية بـ$value.';
+    return 'تم تحديد الأولوية بـ⁨$value⁩.';
   }
 
   @override
   String autoLogStatus(String value) {
-    return 'تم تحديد الحالة بـ$value.';
+    return 'تم تحديد الحالة بـ⁨$value⁩.';
   }
 
   @override
@@ -21772,7 +21772,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoSchedWhen(String frequency, String time) {
-    return '$frequency في $time';
+    return '⁨$frequency⁩ في ⁨$time⁩';
   }
 
   @override
@@ -21796,22 +21796,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoSchedTest(String name) {
-    return 'اختبار $name الآن';
+    return 'اختبار ⁨$name⁩ الآن';
   }
 
   @override
   String autoSchedEdit(String name) {
-    return 'تعديل $name';
+    return 'تعديل ⁨$name⁩';
   }
 
   @override
   String autoSchedDelete(String name) {
-    return 'حذف $name';
+    return 'حذف ⁨$name⁩';
   }
 
   @override
   String autoSchedDeleteTitle(String name) {
-    return 'حذف \"$name\"؟';
+    return 'حذف \"⁨$name⁩\"؟';
   }
 
   @override
@@ -21820,7 +21820,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoSchedDeleted(String name) {
-    return 'تم حذف \"$name\".';
+    return 'تم حذف \"⁨$name⁩\".';
   }
 
   @override
@@ -21919,7 +21919,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String autoLogTask(String title) {
-    return 'المهمة: $title';
+    return 'المهمة: ⁨$title⁩';
   }
 
   @override
@@ -22061,7 +22061,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashwAddNamed(String name) {
-    return 'إضافة $name';
+    return 'إضافة ⁨$name⁩';
   }
 
   @override
@@ -22134,22 +22134,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashwMoveUp(String name) {
-    return 'نقل $name لأعلى';
+    return 'نقل ⁨$name⁩ لأعلى';
   }
 
   @override
   String dashwMoveDown(String name) {
-    return 'نقل $name لأسفل';
+    return 'نقل ⁨$name⁩ لأسفل';
   }
 
   @override
   String dashwConfigure(String name) {
-    return 'إعدادات $name';
+    return 'إعدادات ⁨$name⁩';
   }
 
   @override
   String dashwSizeOf(String name) {
-    return 'حجم $name';
+    return 'حجم ⁨$name⁩';
   }
 
   @override
@@ -22172,7 +22172,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashwHiddenRow(String name) {
-    return '$name (مخفية)';
+    return '⁨$name⁩ (مخفية)';
   }
 
   @override
@@ -22201,7 +22201,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashwRemoveTitle(String name) {
-    return 'إزالة $name؟';
+    return 'إزالة ⁨$name⁩؟';
   }
 
   @override
@@ -22222,12 +22222,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashwConfigTitle(String name) {
-    return 'الإعدادات: $name';
+    return 'الإعدادات: ⁨$name⁩';
   }
 
   @override
   String dashwConfigAddTitle(String name) {
-    return 'إضافة $name';
+    return 'إضافة ⁨$name⁩';
   }
 
   @override
@@ -22308,7 +22308,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashwNumberSemantics(int count, String caption) {
-    return '$count $caption';
+    return '$count ⁨$caption⁩';
   }
 
   @override
@@ -22321,7 +22321,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashwProgressSemantics(int percent, String summary) {
-    return '$percent بالمئة. $summary';
+    return '$percent بالمئة. ⁨$summary⁩';
   }
 
   @override
@@ -22453,7 +22453,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentGpaSemantics(String gpa, String max) {
-    return 'المعدل التراكمي الحالي $gpa من $max';
+    return 'المعدل التراكمي الحالي ⁨$gpa⁩ من ⁨$max⁩';
   }
 
   @override
@@ -22505,7 +22505,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentTrendValue(String semester, String cumulative) {
-    return '$semester (الإجمالي $cumulative)';
+    return '⁨$semester⁩ (الإجمالي ⁨$cumulative⁩)';
   }
 
   @override
@@ -22519,7 +22519,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentCreditsLine(String credits) {
-    return '$credits ساعات معتمدة';
+    return '⁨$credits⁩ ساعات معتمدة';
   }
 
   @override
@@ -22527,7 +22527,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentGradeSemantics(String letter, String percent) {
-    return 'الدرجة $letter، $percent';
+    return 'الدرجة ⁨$letter⁩، ⁨$percent⁩';
   }
 
   @override
@@ -22563,7 +22563,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentStudiedTotal(String time) {
-    return 'ذاكرت $time';
+    return 'ذاكرت ⁨$time⁩';
   }
 
   @override
@@ -22592,7 +22592,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentFilterLabel(String name, int count) {
-    return '$name $count';
+    return '⁨$name⁩ $count';
   }
 
   @override
@@ -22621,12 +22621,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentScoreOf(String percent) {
-    return 'الدرجة $percent';
+    return 'الدرجة ⁨$percent⁩';
   }
 
   @override
   String studentWeightOf(String percent) {
-    return 'الوزن $percent';
+    return 'الوزن ⁨$percent⁩';
   }
 
   @override
@@ -22681,7 +22681,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentExamLine(String subject, String title) {
-    return '$subject: $title';
+    return '⁨$subject⁩: ⁨$title⁩';
   }
 
   @override
@@ -22693,7 +22693,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentHeatmapSemantics(int weeks, String time) {
-    return 'الخريطة الحرارية للمذاكرة في آخر $weeks أسبوعًا، الإجمالي $time';
+    return 'الخريطة الحرارية للمذاكرة في آخر $weeks أسبوعًا، الإجمالي ⁨$time⁩';
   }
 
   @override
@@ -22837,27 +22837,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentAssignmentDeleted(String title) {
-    return 'تم حذف \"$title\".';
+    return 'تم حذف \"⁨$title⁩\".';
   }
 
   @override
   String studentExamDeleted(String name) {
-    return 'تم حذف الاختبار \"$name\".';
+    return 'تم حذف الاختبار \"⁨$name⁩\".';
   }
 
   @override
   String studentSubjectArchived(String name) {
-    return 'تمت أرشفة \"$name\".';
+    return 'تمت أرشفة \"⁨$name⁩\".';
   }
 
   @override
   String studentSubjectUnarchived(String name) {
-    return 'عادت \"$name\".';
+    return 'عادت \"⁨$name⁩\".';
   }
 
   @override
   String studentSubjectDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'حذف ⁨$name⁩؟';
   }
 
   @override
@@ -22869,7 +22869,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentSubjectBlockedTitle(String name) {
-    return 'في $name عمل';
+    return 'في ⁨$name⁩ عمل';
   }
 
   @override
@@ -22878,7 +22878,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studentSubjectDeleted(String name) {
-    return 'تم حذف \"$name\".';
+    return 'تم حذف \"⁨$name⁩\".';
   }
 
   @override
@@ -22886,11 +22886,11 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: 'سُجّلت $minutes دقيقة لـ$subject.',
-      many: 'سُجّلت $minutes دقيقة لـ$subject.',
-      few: 'سُجّلت $minutes دقائق لـ$subject.',
-      two: 'سُجّلت دقيقتان لـ$subject.',
-      one: 'سُجّلت دقيقة واحدة لـ$subject.',
+      other: 'سُجّلت $minutes دقيقة لـ⁨$subject⁩.',
+      many: 'سُجّلت $minutes دقيقة لـ⁨$subject⁩.',
+      few: 'سُجّلت $minutes دقائق لـ⁨$subject⁩.',
+      two: 'سُجّلت دقيقتان لـ⁨$subject⁩.',
+      one: 'سُجّلت دقيقة واحدة لـ⁨$subject⁩.',
     );
     return '$_temp0';
   }
@@ -22932,7 +22932,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsoundMix(String first, String second) {
-    return '$first و$second';
+    return '⁨$first⁩ و⁨$second⁩';
   }
 
   @override
@@ -22949,7 +22949,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsoundTimerLeft(String time) {
-    return 'بقي $time على مؤقت النوم';
+    return 'بقي ⁨$time⁩ على مؤقت النوم';
   }
 
   @override
@@ -23037,7 +23037,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsoundPresetLabel(String name, String note) {
-    return '$name. $note';
+    return '⁨$name⁩. ⁨$note⁩';
   }
 
   @override
@@ -23121,7 +23121,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cateditRenameTitle(String name) {
-    return 'إعادة تسمية $name';
+    return 'إعادة تسمية ⁨$name⁩';
   }
 
   @override
@@ -23149,7 +23149,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'مهمتين',
       one: 'مهمة واحدة',
     );
-    return '$name موجودة بالفعل مع $_temp0. ستنضم هذه المهام إليها.';
+    return '⁨$name⁩ موجودة بالفعل مع $_temp0. ستنضم هذه المهام إليها.';
   }
 
   @override
@@ -23162,7 +23162,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cateditRemoveTitle(String name) {
-    return 'إزالة $name؟';
+    return 'إزالة ⁨$name⁩؟';
   }
 
   @override
@@ -23200,11 +23200,11 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'أُعيدت تسمية $from إلى $to في $count مهمة.',
-      many: 'أُعيدت تسمية $from إلى $to في $count مهمة.',
-      few: 'أُعيدت تسمية $from إلى $to في $count مهام.',
-      two: 'أُعيدت تسمية $from إلى $to في مهمتين.',
-      one: 'أُعيدت تسمية $from إلى $to في مهمة واحدة.',
+      other: 'أُعيدت تسمية ⁨$from⁩ إلى ⁨$to⁩ في $count مهمة.',
+      many: 'أُعيدت تسمية ⁨$from⁩ إلى ⁨$to⁩ في $count مهمة.',
+      few: 'أُعيدت تسمية ⁨$from⁩ إلى ⁨$to⁩ في $count مهام.',
+      two: 'أُعيدت تسمية ⁨$from⁩ إلى ⁨$to⁩ في مهمتين.',
+      one: 'أُعيدت تسمية ⁨$from⁩ إلى ⁨$to⁩ في مهمة واحدة.',
     );
     return '$_temp0';
   }
@@ -23214,11 +23214,11 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'أُزيلت $name من $count مهمة.',
-      many: 'أُزيلت $name من $count مهمة.',
-      few: 'أُزيلت $name من $count مهام.',
-      two: 'أُزيلت $name من مهمتين.',
-      one: 'أُزيلت $name من مهمة واحدة.',
+      other: 'أُزيلت ⁨$name⁩ من $count مهمة.',
+      many: 'أُزيلت ⁨$name⁩ من $count مهمة.',
+      few: 'أُزيلت ⁨$name⁩ من $count مهام.',
+      two: 'أُزيلت ⁨$name⁩ من مهمتين.',
+      one: 'أُزيلت ⁨$name⁩ من مهمة واحدة.',
     );
     return '$_temp0';
   }
@@ -23228,11 +23228,11 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'نُقلت $count مهمة من $from إلى $to.',
-      many: 'نُقلت $count مهمة من $from إلى $to.',
-      few: 'نُقلت $count مهام من $from إلى $to.',
-      two: 'نُقلت مهمتان من $from إلى $to.',
-      one: 'نُقلت مهمة واحدة من $from إلى $to.',
+      other: 'نُقلت $count مهمة من ⁨$from⁩ إلى ⁨$to⁩.',
+      many: 'نُقلت $count مهمة من ⁨$from⁩ إلى ⁨$to⁩.',
+      few: 'نُقلت $count مهام من ⁨$from⁩ إلى ⁨$to⁩.',
+      two: 'نُقلت مهمتان من ⁨$from⁩ إلى ⁨$to⁩.',
+      one: 'نُقلت مهمة واحدة من ⁨$from⁩ إلى ⁨$to⁩.',
     );
     return '$_temp0';
   }
@@ -23317,12 +23317,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String blockerPermOpen(String name) {
-    return 'فتح إعدادات $name';
+    return 'فتح إعدادات ⁨$name⁩';
   }
 
   @override
   String blockerPermOpenFailed(String name) {
-    return 'تعذّر فتح صفحة الإعدادات. افتح إعدادات النظام وابحث عن $name.';
+    return 'تعذّر فتح صفحة الإعدادات. افتح إعدادات النظام وابحث عن ⁨$name⁩.';
   }
 
   @override
@@ -23360,7 +23360,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String blockerStatusPaused(String time) {
-    return 'متوقف مؤقتًا حتى $time.';
+    return 'متوقف مؤقتًا حتى ⁨$time⁩.';
   }
 
   @override
@@ -23465,12 +23465,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String blockerItemAllowed(String pattern) {
-    return '$pattern (مسموح)';
+    return '⁨$pattern⁩ (مسموح)';
   }
 
   @override
   String blockerItemRemove(String pattern) {
-    return 'إزالة $pattern';
+    return 'إزالة ⁨$pattern⁩';
   }
 
   @override
@@ -23503,7 +23503,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String blockerLogLine(String when, String choice) {
-    return '$when: $choice';
+    return '⁨$when⁩: ⁨$choice⁩';
   }
 
   @override
@@ -23552,7 +23552,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String voiceElapsed(String time) {
-    return '$time حتى الآن';
+    return '⁨$time⁩ حتى الآن';
   }
 
   @override
@@ -23710,7 +23710,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String printScriptWarning(String scripts) {
-    return 'حُفظ بقيد: تعذّر رسم $scripts وتظهر كعلامة ؟ في ملف PDF.';
+    return 'حُفظ بقيد: تعذّر رسم ⁨$scripts⁩ وتظهر كعلامة ؟ في ملف PDF.';
   }
 
   @override

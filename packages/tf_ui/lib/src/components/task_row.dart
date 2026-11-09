@@ -26,6 +26,7 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 
 import '../foundation/density_scope.dart';
+import '../foundation/text_direction.dart';
 import '../foundation/text_measure.dart';
 import '../tokens/colors.dart';
 import '../tokens/icons.dart';
@@ -308,7 +309,7 @@ final class TfTaskRowState extends State<TfTaskRow> {
     final meta = _metaItems(context, c, text);
 
     Widget content = Padding(
-      padding: EdgeInsets.fromLTRB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         TfSpacing.s3,
         verticalPad,
         touch ? 0 : TfSpacing.s3,
@@ -356,7 +357,7 @@ final class TfTaskRowState extends State<TfTaskRow> {
                           child: AnimatedDefaultTextStyle(
                             duration: motion.fast,
                             style: titleStyle,
-                            child: Text(
+                            child: TfBidiText(
                               w.title,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
@@ -435,8 +436,8 @@ final class TfTaskRowState extends State<TfTaskRow> {
       content = Stack(
         children: [
           content,
-          Positioned(
-            right: TfSpacing.s3,
+          PositionedDirectional(
+            end: TfSpacing.s3,
             top: verticalPad,
             // Hidden buttons stay focusable on purpose: Tab onto one makes the
             // row focus-within, which reveals them, so keyboard users never
@@ -490,14 +491,14 @@ final class TfTaskRowState extends State<TfTaskRow> {
         ),
       ),
       foregroundDecoration: BoxDecoration(
-        border: Border(
+        border: BorderDirectional(
           top: w.drop == TfTaskRowDrop.above
               ? BorderSide(color: c.focusRing, width: TfFocusRing.width)
               : BorderSide.none,
           bottom: w.drop == TfTaskRowDrop.below
               ? BorderSide(color: c.focusRing, width: TfFocusRing.width)
               : BorderSide.none,
-          left: focused
+          start: focused
               ? BorderSide(color: c.focusRing, width: TfFocusRing.width)
               : BorderSide.none,
         ),
@@ -816,8 +817,11 @@ final class TfTaskRowState extends State<TfTaskRow> {
             child: AnimatedDefaultTextStyle(
               duration: motion.fast,
               style: titleStyle,
-              child:
-                  Text(w.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: TfBidiText(
+                w.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
           if (items.isNotEmpty) ...[
@@ -1046,7 +1050,7 @@ final class TfTaskRowSkeleton extends StatelessWidget {
                     const SizedBox(height: TfSpacing.s3),
                     const FractionallySizedBox(
                       widthFactor: 0.4,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: TfSkeletonBlock(height: 10),
                     ),
                   ],

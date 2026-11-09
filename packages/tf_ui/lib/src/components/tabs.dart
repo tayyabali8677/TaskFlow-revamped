@@ -125,8 +125,8 @@ final class _TfTabsState extends State<TfTabs> {
                 child: Stack(
                   children: [
                     for (var i = 0; i < tabs.length; i++)
-                      Positioned(
-                        left: left[i],
+                      PositionedDirectional(
+                        start: left[i],
                         top: 0,
                         width: widths[i],
                         height: height,
@@ -140,11 +140,11 @@ final class _TfTabsState extends State<TfTabs> {
                         ),
                       ),
                     if (selectedIndex >= 0 && selectedIndex < tabs.length)
-                      AnimatedPositioned(
+                      AnimatedPositionedDirectional(
                         key: const ValueKey('tf-tab-indicator'),
                         duration: motion.base,
                         curve: motion.standard,
-                        left: left[selectedIndex],
+                        start: left[selectedIndex],
                         width: widths[selectedIndex],
                         bottom: 0,
                         height: _indicator,

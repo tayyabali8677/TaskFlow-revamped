@@ -246,7 +246,7 @@ class NoteTile extends ConsumerWidget {
               ),
               const SizedBox(width: TfSpacing.s3),
               Expanded(
-                child: Text(
+                child: TfBidiText(
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -255,7 +255,8 @@ class NoteTile extends ConsumerWidget {
               ),
               if (note.pinned)
                 Padding(
-                  padding: const EdgeInsets.only(left: TfSpacing.s2),
+                  padding:
+                      const EdgeInsetsDirectional.only(start: TfSpacing.s2),
                   child: Icon(
                     TfIcons.pin,
                     size: 16,

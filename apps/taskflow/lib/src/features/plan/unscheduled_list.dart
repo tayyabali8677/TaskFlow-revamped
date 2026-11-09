@@ -154,7 +154,8 @@ class _Row extends ConsumerWidget {
               children: [
                 if (!android)
                   const Padding(
-                    padding: EdgeInsets.only(top: 2, right: TfSpacing.s2),
+                    padding:
+                        EdgeInsetsDirectional.only(top: 2, end: TfSpacing.s2),
                     child: ExcludeSemantics(
                       child: Icon(TfIcons.dragHandle, size: 20),
                     ),

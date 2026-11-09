@@ -934,8 +934,8 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
                 _titleRow(context, task, completed),
                 if (number != null)
                   Padding(
-                    padding: const EdgeInsets.only(
-                      left: TfTouchTarget.desktop + TfSpacing.s3,
+                    padding: const EdgeInsetsDirectional.only(
+                      start: TfTouchTarget.desktop + TfSpacing.s3,
                       top: TfSpacing.s2,
                     ),
                     child: Text(

@@ -794,8 +794,8 @@ class _AssignmentRow extends ConsumerWidget {
               onChanged: (v) => actions.setDone(a, done: v ?? false),
             ),
             Padding(
-              padding: const EdgeInsets.only(
-                left: TfCheckbox.boxSize + TfSpacing.s3,
+              padding: const EdgeInsetsDirectional.only(
+                start: TfCheckbox.boxSize + TfSpacing.s3,
               ),
               child: Wrap(
                 spacing: TfSpacing.s4,
@@ -848,8 +848,8 @@ class _AssignmentRow extends ConsumerWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(
-                left: TfCheckbox.boxSize + TfSpacing.s3,
+              padding: const EdgeInsetsDirectional.only(
+                start: TfCheckbox.boxSize + TfSpacing.s3,
               ),
               child: Wrap(
                 spacing: TfSpacing.s2,
@@ -1119,7 +1119,7 @@ class _Heatmap extends StatelessWidget {
             children: [
               for (final col in columns)
                 Padding(
-                  padding: const EdgeInsets.only(right: gap),
+                  padding: const EdgeInsetsDirectional.only(end: gap),
                   child: Column(
                     children: [
                       for (final day in col)

@@ -646,9 +646,9 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
       // Energy zones, behind everything.
       for (final z in day.zones)
         if (z.endMinute > _rangeStart && z.startMinute < _rangeEnd)
-          Positioned(
-            left: 0,
-            right: 0,
+          PositionedDirectional(
+            start: 0,
+            end: 0,
             top: (math.max(z.startMinute, _rangeStart) - _rangeStart) * _ppm,
             height: (math.min(z.endMinute, _rangeEnd) -
                     math.max(z.startMinute, _rangeStart)) *
@@ -718,9 +718,9 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
               ),
       ),
       if (create != null && create.day == i)
-        Positioned(
-          left: 2,
-          right: 2,
+        PositionedDirectional(
+          start: 2,
+          end: 2,
           top: (math.min(create.anchor, create.end) - _rangeStart) * _ppm,
           height: math.max(
                 widget.snapMinutes,
@@ -743,9 +743,9 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
       if (day.nowMinute != null &&
           day.nowMinute! >= _rangeStart &&
           day.nowMinute! <= _rangeEnd)
-        Positioned(
-          left: 0,
-          right: 0,
+        PositionedDirectional(
+          start: 0,
+          end: 0,
           top: (day.nowMinute! - _rangeStart) * _ppm - TfNowLine.dot / 2,
           child: TfNowLine(label: day.nowLabel ?? ''),
         ),
@@ -896,8 +896,8 @@ final class _AllDayCell extends StatelessWidget {
                               colors.surface,
                             ),
                       borderRadius: BorderRadius.circular(TfRadius.sm),
-                      border: Border(
-                        left: BorderSide(
+                      border: BorderDirectional(
+                        start: BorderSide(
                           color: item.color ?? colors.borderStrong,
                           width: 3,
                         ),

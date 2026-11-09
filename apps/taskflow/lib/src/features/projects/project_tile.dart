@@ -139,7 +139,7 @@ class ProjectTile extends ConsumerWidget {
     final title = Row(
       children: [
         Flexible(
-          child: Text(
+          child: TfBidiText(
             project.name,
             style: text.titleMedium,
             maxLines: 2,
@@ -183,11 +183,11 @@ class ProjectTile extends ConsumerWidget {
           borderRadius: BorderRadius.circular(TfRadius.md),
           onTap: () => ProjectDetailRoute(project.id).go(context),
           child: Padding(
-            padding: const EdgeInsets.only(
-              left: TfSpacing.s4,
+            padding: const EdgeInsetsDirectional.only(
+              start: TfSpacing.s4,
               top: TfSpacing.s3,
               bottom: TfSpacing.s3,
-              right: TfSpacing.s2,
+              end: TfSpacing.s2,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,0 +1,23 @@
+# Places where a physical left/right is correct (P9-T04, D-12).
+# Format: <file or directory/**> <rule or *> <reason>
+# Rules: edge-insets, alignment, positioned, border, border-radius, text-align
+# Every entry must still match something: a stale entry fails the test.
+
+# Spatial canvases do not mirror (D-12): item positions are world coordinates.
+packages/tf_ui/lib/src/components/canvas_viewport.dart positioned canvas items are placed at world coordinates, not at a reading-order edge
+
+# Gantt: the plotted area is drawn by painters and hit-tested in physical x
+# (bars, dependency arcs, today line, drag deltas, header buckets). Mirroring
+# the time axis needs the painters and gestures made direction-aware together;
+# until then the chart keeps a left-to-right time axis in right-to-left
+# layouts, and its frozen label column stays on the left with it.
+apps/taskflow/lib/src/features/tasks/timeline/gantt_chart.dart * physical-coordinate chart; time axis stays left to right (see DECISIONS P9-R)
+
+# Overlay anchors: a Follower is placed by a CompositedTransformLink, so the
+# Positioned only pins the layer's origin at the top-left corner of the overlay
+# and carries no layout meaning.
+packages/tf_ui/lib/src/components/tooltip.dart positioned pins the follower layer origin, not a layout edge
+packages/tf_ui/lib/src/components/select.dart positioned pins the follower layer origin, not a layout edge
+
+# Safe-area insets (notch, system bars) are physical by definition.
+packages/tf_ui/lib/src/components/toast.dart edge-insets MediaQuery.padding.left/right are physical device insets

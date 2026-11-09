@@ -249,7 +249,7 @@ class _CelebrationCardState extends ConsumerState<_CelebrationCard>
                     ),
                   if (view != null)
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: TfButton.tertiary(
                         key: const ValueKey('rcel-view'),
                         label: l10n.rcelView,

@@ -347,13 +347,16 @@ final class TfSelectState<T> extends State<TfSelect<T>> {
     final motion = TfMotion.of(context);
     final rowHeight = TfDensityScope.controlHeight(this.context);
     final options = widget.options;
+    final direction = Directionality.of(this.context);
     return Positioned(
       left: 0,
       top: 0,
       child: CompositedTransformFollower(
         link: _link,
-        targetAnchor: Alignment.bottomLeft,
-        followerAnchor: Alignment.topLeft,
+        // The menu hangs from the field's start edge, which is its right edge
+        // in Urdu and Arabic.
+        targetAnchor: AlignmentDirectional.bottomStart.resolve(direction),
+        followerAnchor: AlignmentDirectional.topStart.resolve(direction),
         offset: const Offset(0, TfSpacing.s2),
         child: TapRegion(
           groupId: _tapGroup,
@@ -418,7 +421,7 @@ final class _EmptyRow extends StatelessWidget {
     final c = TfColorSet.of(context);
     return Container(
       height: height,
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s4),
       child: Text(
         message,

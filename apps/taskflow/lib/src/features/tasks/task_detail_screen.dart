@@ -66,7 +66,7 @@ class TaskDetailScreen extends ConsumerWidget {
         final width =
             ref.watch(detailWidthProvider).clamp(detailMinWidth, maxWidth);
         return Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: SizedBox(
             key: const ValueKey('detail-drawer'),
             width: width.toDouble(),
@@ -76,14 +76,15 @@ class TaskDetailScreen extends ConsumerWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: c.surface,
-                      border: Border(left: BorderSide(color: c.borderDivider)),
+                      border: BorderDirectional(
+                          start: BorderSide(color: c.borderDivider)),
                       boxShadow: TfElevation.medium,
                     ),
                     child: content,
                   ),
                 ),
-                Positioned(
-                  left: 0,
+                PositionedDirectional(
+                  start: 0,
                   top: 0,
                   bottom: 0,
                   width: 10,
@@ -131,9 +132,13 @@ class _ResizeHandleState extends State<_ResizeHandle> {
     if (!AppShortcutRegistry.detailResize.usesKey(k)) {
       return KeyEventResult.ignored;
     }
-    if (k == LogicalKeyboardKey.arrowLeft) {
+    // The handle is on the leading edge: widening is away from it.
+    final rtl = Directionality.of(node.context!) == TextDirection.rtl;
+    if (k ==
+        (rtl ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowLeft)) {
       widget.onChanged(widget.width + step);
-    } else if (k == LogicalKeyboardKey.arrowRight) {
+    } else if (k ==
+        (rtl ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight)) {
       widget.onChanged(widget.width - step);
     } else if (k == LogicalKeyboardKey.home) {
       widget.onChanged(detailMinWidth);
@@ -166,10 +171,13 @@ class _ResizeHandleState extends State<_ResizeHandle> {
               PointerDeviceKind.touch,
               PointerDeviceKind.stylus,
             },
-            onHorizontalDragUpdate: (d) =>
-                widget.onChanged(widget.width - d.delta.dx),
+            onHorizontalDragUpdate: (d) => widget.onChanged(
+              Directionality.of(context) == TextDirection.rtl
+                  ? widget.width + d.delta.dx
+                  : widget.width - d.delta.dx,
+            ),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Container(
                 width: 3,
                 color: _active ? c.borderStrong : Colors.transparent,

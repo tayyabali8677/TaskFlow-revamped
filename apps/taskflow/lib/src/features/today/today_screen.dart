@@ -493,8 +493,8 @@ class _TaskRowState extends ConsumerState<_TaskRow> {
                     Padding(
                       // Aligns the caption under the title, past the 20px box
                       // and its gap.
-                      padding: const EdgeInsets.only(
-                        left: TfCheckbox.boxSize + TfSpacing.s3,
+                      padding: const EdgeInsetsDirectional.only(
+                        start: TfCheckbox.boxSize + TfSpacing.s3,
                         bottom: TfSpacing.s2,
                       ),
                       child: Wrap(

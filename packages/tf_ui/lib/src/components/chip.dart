@@ -236,14 +236,15 @@ final class TfChip extends StatelessWidget {
                   minHeight: TfTouchTarget.android,
                 ),
                 child: Stack(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(right: TfSpacing.s2),
+                      padding:
+                          const EdgeInsetsDirectional.only(end: TfSpacing.s2),
                       child: removable,
                     ),
-                    Positioned(
-                      right: 0,
+                    PositionedDirectional(
+                      end: 0,
                       top: 0,
                       bottom: 0,
                       width: TfTouchTarget.android,

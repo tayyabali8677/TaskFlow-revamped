@@ -232,7 +232,7 @@ class _TemplateCardState extends ConsumerState<TemplateCard> {
             children: [
               if (t.emoji != null && t.emoji!.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(right: TfSpacing.s3),
+                  padding: const EdgeInsetsDirectional.only(end: TfSpacing.s3),
                   child: Text(t.emoji!, style: theme.textTheme.titleLarge),
                 ),
               Expanded(

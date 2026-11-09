@@ -497,7 +497,8 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
           width: _panelWidth,
           decoration: BoxDecoration(
             color: c.surface,
-            border: Border(left: BorderSide(color: c.borderDivider)),
+            border:
+                BorderDirectional(start: BorderSide(color: c.borderDivider)),
           ),
           child: current == null
               ? Padding(

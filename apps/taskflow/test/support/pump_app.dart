@@ -29,6 +29,12 @@ import 'package:tf_ui/tf_ui.dart';
 
 import 'seed.dart';
 
+/// The language every `pumpApp` mounts in, when a test does not pass `locale`.
+/// A test that runs whole harnesses (finance, calendar) in Urdu or Arabic sets
+/// this in a `setUp` and clears it in a `tearDown`; null means the platform
+/// default (English).
+Locale? testLocale;
+
 /// 09:00 local on 2026-11-01: when every write in a test "happens".
 final DateTime testNow = DateTime(2026, 11, 1, 9);
 
@@ -131,7 +137,9 @@ Future<AppHarness> pumpApp(
   Brightness brightness = Brightness.light,
   bool overlayScope = true,
   bool useApp = false,
+  Locale? locale,
 }) async {
+  locale ??= testLocale;
   assert(
     useApp
         ? home == null && router == null
@@ -196,10 +204,15 @@ Future<AppHarness> pumpApp(
     final media = MediaQuery.of(context)
         .copyWith(textScaler: TextScaler.linear(textScale));
     final content = child ?? const SizedBox.shrink();
-    return MediaQuery(
+    final scoped = MediaQuery(
       data: media,
       child: overlayScope ? TfOverlayScope(child: content) : content,
     );
+    // The app rebuilds the text theme for non-Latin scripts (P9-T02).
+    final active = Localizations.localeOf(context);
+    return TfScripts.of(active) == TfScript.latin
+        ? scoped
+        : Theme(data: TfTheme.localize(Theme.of(context), active), child: scoped);
   }
 
   final theme = TfTheme.light().copyWith(platform: themePlatform);
@@ -211,6 +224,7 @@ Future<AppHarness> pumpApp(
           ? const TaskFlowApp()
           : router != null
               ? MaterialApp.router(
+                  locale: locale,
                   routerConfig: router,
                   theme: theme,
                   darkTheme: darkTheme,
@@ -221,6 +235,7 @@ Future<AppHarness> pumpApp(
                   builder: scoped,
                 )
               : MaterialApp(
+                  locale: locale,
                   theme: theme,
                   darkTheme: darkTheme,
                   themeMode: ThemeMode.system,

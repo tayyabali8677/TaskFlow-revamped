@@ -66,7 +66,7 @@ class SeasonsSection extends ConsumerWidget {
               _ActiveHero(season: active),
             const SizedBox(height: TfSpacing.s4),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TfButton.tertiary(
                 key: const ValueKey('rseason-ranks'),
                 label: l10n.rseasonRankHelpOpen,
@@ -261,7 +261,7 @@ Future<void> _showSeason(BuildContext context, SeasonSummary s) {
               ),
             const SizedBox(height: TfSpacing.s5),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TfButton.secondary(
                 label: l10n.rseasonClose,
                 onPressed: () => Navigator.of(ctx).pop(),
@@ -310,7 +310,7 @@ Future<void> _showRanks(BuildContext context) {
             Text(l10n.rseasonRankFirstRule),
             const SizedBox(height: TfSpacing.s5),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TfButton.secondary(
                 label: l10n.rseasonClose,
                 onPressed: () => Navigator.of(ctx).pop(),

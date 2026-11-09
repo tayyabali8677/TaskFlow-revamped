@@ -56,10 +56,10 @@ class _PaletteFrame extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: Padding(
-        padding: EdgeInsets.only(
+        padding: EdgeInsetsDirectional.only(
           top: height > 600 ? 72 : TfSpacing.s5,
-          left: TfSpacing.s5,
-          right: TfSpacing.s5,
+          start: TfSpacing.s5,
+          end: TfSpacing.s5,
           bottom: TfSpacing.s5,
         ),
         child: ConstrainedBox(

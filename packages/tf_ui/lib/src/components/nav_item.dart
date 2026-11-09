@@ -226,7 +226,8 @@ final class TfNavItem extends StatelessWidget {
       height: height,
       width: collapsed ? height : null,
       padding: EdgeInsets.symmetric(horizontal: collapsed ? 0 : TfSpacing.s4),
-      alignment: collapsed ? Alignment.center : Alignment.centerLeft,
+      alignment:
+          collapsed ? Alignment.center : AlignmentDirectional.centerStart,
       decoration: BoxDecoration(
         color: _pill(c, state),
         borderRadius: BorderRadius.circular(TfRadius.md),
@@ -315,8 +316,8 @@ final class TfNavItem extends StatelessWidget {
                 children: [
                   _iconWidget(c, state),
                   if (showBadgeDot)
-                    Positioned(
-                      right: -2,
+                    PositionedDirectional(
+                      end: -2,
                       top: 0,
                       child: TfBadge.dot(semanticLabel: badgeSemanticLabel!),
                     ),

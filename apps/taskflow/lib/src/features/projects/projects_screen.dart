@@ -383,7 +383,7 @@ class _Group extends ConsumerWidget {
             const SizedBox(height: TfSpacing.s3),
             if (group.projects.isEmpty)
               Padding(
-                padding: const EdgeInsets.only(left: TfSpacing.s6),
+                padding: const EdgeInsetsDirectional.only(start: TfSpacing.s6),
                 child: Text(
                   group.total == 0
                       ? l10n.projectsGroupEmpty

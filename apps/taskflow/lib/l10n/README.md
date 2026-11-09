@@ -47,6 +47,11 @@ Never build a plural with "(s)" or by branching in Dart. Use ICU:
   not concatenate in Dart.
 * Dates and numbers: use the placeholder `format` (`DateTime`, `MMMd`) so the
   locale decides the shape.
+* **Right-to-left ARBs isolate every `String` placeholder** (P9-T04): in
+  `app_ur.arb` and `app_ar.arb` write `⁨{title}⁩` (first-strong
+  isolate, pop), so a Latin task title cannot reorder the Urdu or Arabic words
+  around it. English, Spanish and Chinese ARBs carry no control characters.
+  `test/rtl/arb_isolates_test.dart` fails on a bare `{name}`.
 
 ## What is not a user-facing string
 

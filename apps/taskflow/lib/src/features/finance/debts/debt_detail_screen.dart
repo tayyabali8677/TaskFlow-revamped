@@ -349,7 +349,7 @@ class _TableHead extends StatelessWidget {
           ),
         );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: const EdgeInsetsDirectional.fromSTEB(
         TfSpacing.s5,
         0,
         TfSpacing.s5 + 48,

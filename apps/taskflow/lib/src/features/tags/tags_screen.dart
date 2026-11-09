@@ -97,7 +97,7 @@ class _TagsScreenState extends ConsumerState<TagsScreen> {
         padding: EdgeInsets.fromLTRB(g, g, g, bottom),
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: IntrinsicWidth(
                 child: TfButton.tertiary(
               label: l10n.tagsBack,
@@ -310,7 +310,7 @@ class _CreateRowState extends ConsumerState<_CreateRow> {
           ),
           if (_clashWith != null)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: IntrinsicWidth(
                   child: TfButton.tertiary(
                 label: l10n.tagsUseExisting(_clashWith!.name),
@@ -642,7 +642,7 @@ class _RenameRowState extends ConsumerState<_RenameRow> {
             ),
             if (_clashWith != null)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: IntrinsicWidth(
                     child: TfButton.tertiary(
                   label: l10n.tagsMergeInstead(
