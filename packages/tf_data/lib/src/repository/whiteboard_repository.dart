@@ -516,6 +516,43 @@ final class WhiteboardRepository {
           {required String expectedHlc}) =>
       _tombstones.restore('whiteboard_elements', id, expectedHlc: expectedHlc);
 
+  /// Deletes [ids] and every live connector attached to them in ONE
+  /// transaction: all go or none do. Returns each deleted id with the
+  /// `deleteHlc` that undoes it.
+  Future<Map<String, String>> deleteElementsWithConnectors(Set<String> ids) {
+    return _db.transaction(() async {
+      final all = <String>{...ids};
+      for (final id in ids) {
+        for (final c in await connectorsOf(id)) {
+          all.add(c.id);
+        }
+      }
+      final hlcs = <String, String>{};
+      for (final id in all) {
+        hlcs[id] = (await deleteElement(id)).deleteHlc!;
+      }
+      return hlcs;
+    });
+  }
+
+  /// Undoes [deleteElementsWithConnectors]: every element comes back or none
+  /// does. [hlcs] is its result (id to delete hlc).
+  Future<void> restoreElements(Map<String, String> hlcs) {
+    return _db.transaction(() async {
+      for (final e in hlcs.entries) {
+        await restoreElement(e.key, expectedHlc: e.value);
+      }
+    });
+  }
+
+  /// Deletes [ids] (no connector discovery) in one transaction; returns each
+  /// id with its undo hlc.
+  Future<Map<String, String>> deleteElements(Iterable<String> ids) {
+    return _db.transaction(() async => {
+          for (final id in ids) id: (await deleteElement(id)).deleteHlc!,
+        });
+  }
+
   /// The live connectors with an end on [elementId].
   Future<List<WhiteboardElementRow>> connectorsOf(String elementId) =>
       (_db.select(_db.whiteboardElements)

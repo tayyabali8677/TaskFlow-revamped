@@ -233,6 +233,60 @@ void main() {
       expect((await items()).values.single.text, 'keep me');
     });
 
+    test('a later success does not clear an earlier failed write (P7-A1)',
+        () async {
+      final gone = await repo.deleteBoard(boardId);
+      expect(
+        await engine.add(
+          kind: 'sticky',
+          rect: const Rect.fromLTWH(0, 0, 100, 80),
+          text: 'keep me',
+        ),
+        isNull,
+      );
+      expect(engine.canRetry, isTrue);
+      await repo.restoreBoard(boardId, expectedHlc: gone.deleteHlc!);
+      // A different, later write succeeds.
+      await note('other');
+      expect(engine.canRetry, isTrue,
+          reason: 'the failed edit must still be retryable');
+      expect(engine.state, SaveState.failed,
+          reason: 'the screen must not say Saved while an edit is unsaved');
+      expect(await engine.retry(), isTrue);
+      expect(engine.canRetry, isFalse);
+      expect(engine.state, SaveState.saved);
+      expect((await items()).values.map((i) => i.text).toSet(),
+          {'keep me', 'other'});
+    });
+
+    test('a delete that fails half way deletes nothing (P7-A2)', () async {
+      final a = await note('a');
+      final b = await note('b');
+      // A write to b fails (a disk error, say) after a's delete went through.
+      await db.customStatement(
+          'CREATE TRIGGER boom BEFORE UPDATE ON whiteboard_elements '
+          "WHEN NEW.id = '${b.id}' BEGIN SELECT RAISE(ABORT, 'boom'); END");
+      expect(await engine.delete({a.id, b.id}), isFalse);
+      expect((await items()).keys, contains(a.id),
+          reason: 'the first delete must be rolled back with the second');
+    });
+
+    test('an undo of a delete that is refused half way restores nothing',
+        () async {
+      final a = await note('a');
+      final b = await note('b');
+      expect(await engine.delete({a.id, b.id}), isTrue);
+      // b is revived and deleted again elsewhere: its tombstone hlc moved on.
+      final rows = await (db.select(db.whiteboardElements)
+            ..where((r) => r.id.equals(b.id)))
+          .get();
+      await repo.restoreElement(b.id, expectedHlc: rows.single.hlc);
+      await repo.deleteElement(b.id);
+      expect(await engine.history.undo(), HistoryOutcome.refused);
+      expect((await items()).keys, isEmpty,
+          reason: 'a must not come back without b');
+    });
+
     test(
         'stacking: bring to front and send to back reorder with one write each',
         () async {
