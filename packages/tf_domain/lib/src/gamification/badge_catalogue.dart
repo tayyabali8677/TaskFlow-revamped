@@ -184,19 +184,23 @@ final class BadgeFacts {
         focusSessions: focusSessions ?? this.focusSessions,
         totalFocusMinutes: totalFocusMinutes ?? this.totalFocusMinutes,
         bestFocusDayMinutes: bestFocusDayMinutes ?? this.bestFocusDayMinutes,
-        longestFocusSessionMinutes: longestFocusSessionMinutes ?? this.longestFocusSessionMinutes,
+        longestFocusSessionMinutes:
+            longestFocusSessionMinutes ?? this.longestFocusSessionMinutes,
         longestStreak: longestStreak ?? this.longestStreak,
         maxTasksInDay: maxTasksInDay ?? this.maxTasksInDay,
         perfectWeeks: perfectWeeks ?? this.perfectWeeks,
         nightCompletions: nightCompletions ?? this.nightCompletions,
         earlyCompletions: earlyCompletions ?? this.earlyCompletions,
-        longestBreakResumedDays: longestBreakResumedDays ?? this.longestBreakResumedDays,
+        longestBreakResumedDays:
+            longestBreakResumedDays ?? this.longestBreakResumedDays,
         timeBlockingDays: timeBlockingDays ?? this.timeBlockingDays,
         inboxZeroDays: inboxZeroDays ?? this.inboxZeroDays,
         bestDailyGoalPercent: bestDailyGoalPercent ?? this.bestDailyGoalPercent,
-        weekendsWithCompletion: weekendsWithCompletion ?? this.weekendsWithCompletion,
+        weekendsWithCompletion:
+            weekendsWithCompletion ?? this.weekendsWithCompletion,
         projectsFullyDone: projectsFullyDone ?? this.projectsFullyDone,
-        veryHighTasksCompleted: veryHighTasksCompleted ?? this.veryHighTasksCompleted,
+        veryHighTasksCompleted:
+            veryHighTasksCompleted ?? this.veryHighTasksCompleted,
         distinctTagsUsed: distinctTagsUsed ?? this.distinctTagsUsed,
         sectionsCreated: sectionsCreated ?? this.sectionsCreated,
         templatesUsed: templatesUsed ?? this.templatesUsed,
@@ -204,11 +208,15 @@ final class BadgeFacts {
         moodDays: moodDays ?? this.moodDays,
         sleepDays: sleepDays ?? this.sleepDays,
         bestCombo: bestCombo ?? this.bestCombo,
-        weeklyChallengesCompleted: weeklyChallengesCompleted ?? this.weeklyChallengesCompleted,
-        monthlyChampionMonths: monthlyChampionMonths ?? this.monthlyChampionMonths,
-        habitChallengesCompleted: habitChallengesCompleted ?? this.habitChallengesCompleted,
+        weeklyChallengesCompleted:
+            weeklyChallengesCompleted ?? this.weeklyChallengesCompleted,
+        monthlyChampionMonths:
+            monthlyChampionMonths ?? this.monthlyChampionMonths,
+        habitChallengesCompleted:
+            habitChallengesCompleted ?? this.habitChallengesCompleted,
         perfectHabitDays: perfectHabitDays ?? this.perfectHabitDays,
-        longestPerfectHabitRun: longestPerfectHabitRun ?? this.longestPerfectHabitRun,
+        longestPerfectHabitRun:
+            longestPerfectHabitRun ?? this.longestPerfectHabitRun,
         shieldsUsed: shieldsUsed ?? this.shieldsUsed,
         automationsCreated: automationsCreated ?? this.automationsCreated,
         activeDays: activeDays ?? this.activeDays,
