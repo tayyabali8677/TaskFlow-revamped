@@ -24,6 +24,7 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../database.dart';
 import '../tables/tables_p7.dart';
+import 'live_read.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
 
@@ -61,6 +62,20 @@ final class ElementPatch {
 }
 
 /// Reads and writes `whiteboards` and `whiteboard_elements`.
+/// Thrown by a guarded element write when the element was edited since the
+/// caller last saw it (its `hlc` moved). Nothing was written.
+final class ElementChangedElsewhere implements Exception {
+  const ElementChangedElsewhere(this.id, this.expectedHlc, this.actualHlc);
+
+  final String id;
+  final String expectedHlc;
+  final String actualHlc;
+
+  @override
+  String toString() => 'ElementChangedElsewhere($id: expected $expectedHlc, '
+      'found $actualHlc)';
+}
+
 final class WhiteboardRepository {
   WhiteboardRepository(this._db, this._sync, this._tombstones);
 
@@ -267,6 +282,15 @@ final class WhiteboardRepository {
             ..where((e) => e.id.equals(id) & e.deletedAt.isNull()))
           .getSingleOrNull();
 
+  /// Live query: the boards, newest edit first.
+  Stream<List<WhiteboardRow>> watchBoards() =>
+      liveRead(_db, [_db.whiteboards], listBoards);
+
+  /// Live query: the elements of [boardId], back to front. Re-emits when any
+  /// element changes, including one that arrives from another device.
+  Stream<List<WhiteboardElementRow>> watchElements(String boardId) =>
+      liveRead(_db, [_db.whiteboardElements], () => elementsOf(boardId));
+
   /// The live elements of [boardId], back to front (ties by id).
   Future<List<WhiteboardElementRow>> elementsOf(String boardId) => (_db
           .select(_db.whiteboardElements)
@@ -290,11 +314,22 @@ final class WhiteboardRepository {
   /// Applies [patch] to one element, writing only the columns whose value
   /// differs, in one stamped write. Returns the element (unchanged and
   /// unstamped when nothing differs).
-  Future<WhiteboardElementRow> updateElement(String id, ElementPatch patch) {
+  ///
+  /// With [expectedHlc] (the element's `hlc` as the caller last saw it) an
+  /// element edited since throws [ElementChangedElsewhere] and nothing is
+  /// written: a drag or resize never lands a stale value over a newer one.
+  Future<WhiteboardElementRow> updateElement(
+    String id,
+    ElementPatch patch, {
+    String? expectedHlc,
+  }) {
     return _db.transaction(() async {
       final existing = await findElement(id);
       if (existing == null) {
         throw StateError('Element $id does not exist or is deleted.');
+      }
+      if (expectedHlc != null && existing.hlc != expectedHlc) {
+        throw ElementChangedElsewhere(id, expectedHlc, existing.hlc);
       }
       if (await _apply(existing, patch)) return (await findElement(id))!;
       return existing;
@@ -304,14 +339,23 @@ final class WhiteboardRepository {
   /// Moves several elements to new positions in one transaction (a group or a
   /// multi-select drag). Elements that do not exist are skipped; returns the
   /// ids it moved.
+  ///
+  /// With [expectedHlcs] each listed element must still have that `hlc`; one
+  /// that moved on throws [ElementChangedElsewhere] and the whole call is
+  /// rolled back (a group moves whole or not at all).
   Future<List<String>> moveElements(
-    Map<String, ({double x, double y})> positions,
-  ) {
+    Map<String, ({double x, double y})> positions, {
+    Map<String, String>? expectedHlcs,
+  }) {
     return _db.transaction(() async {
       final moved = <String>[];
       for (final id in positions.keys.toList()..sort()) {
         final existing = await findElement(id);
         if (existing == null) continue;
+        final expected = expectedHlcs?[id];
+        if (expected != null && existing.hlc != expected) {
+          throw ElementChangedElsewhere(id, expected, existing.hlc);
+        }
         final p = positions[id]!;
         if (await _apply(
           existing,

@@ -17,6 +17,7 @@ import 'package:drift/drift.dart';
 
 import '../database.dart';
 import '../tables/tables_p7.dart';
+import 'live_read.dart';
 import 'p7_ids.dart';
 import 'sync_context.dart';
 import 'tombstones.dart';
@@ -236,6 +237,30 @@ final class TaskRelationRepository {
       readsFrom: {_db.taskRelations, _db.tasks},
     ).get();
     return [for (final r in rows) _db.tasks.map(r.data)];
+  }
+
+  /// Live query: the edges of one relation [kind] between live tasks as
+  /// (from, to) pairs, sorted. For `blocked_by` the first is the blocked
+  /// task; for `parent_of` the first is the parent. Re-emits when a relation
+  /// or a task changes.
+  Stream<List<({String from, String to})>> watchEdges(String kind) {
+    Future<List<({String from, String to})>> read() async {
+      final rows = await _db.customSelect(
+        'SELECT r.from_task_id AS f, r.to_task_id AS t FROM task_relations r '
+        'JOIN tasks a ON a.id = r.from_task_id AND a.deleted_at IS NULL '
+        'JOIN tasks b ON b.id = r.to_task_id AND b.deleted_at IS NULL '
+        'WHERE r.kind = ? AND r.deleted_at IS NULL '
+        'ORDER BY r.from_task_id, r.to_task_id',
+        variables: [Variable<String>(kind)],
+        readsFrom: {_db.taskRelations, _db.tasks},
+      ).get();
+      return [
+        for (final r in rows)
+          (from: r.read<String>('f'), to: r.read<String>('t')),
+      ];
+    }
+
+    return liveRead(_db, [_db.taskRelations, _db.tasks], read);
   }
 
   /// Every live `blocked_by` edge between live tasks (from is blocked by to):
