@@ -50,6 +50,7 @@ Future<AppHarness> openScreen(
   Size size = const Size(1280, 900),
   TfPlatformKind platform = TfPlatformKind.desktop,
   double textScale = 1,
+  Brightness brightness = Brightness.light,
   List<Override> overrides = const [],
   Future<void> Function(AppHarness)? before,
 }) async {
@@ -59,6 +60,7 @@ Future<AppHarness> openScreen(
     size: size,
     platform: platform,
     textScale: textScale,
+    brightness: brightness,
     overrides: overrides,
   );
   if (before != null) {
@@ -158,6 +160,26 @@ void main() {
         expect(find.bySemanticsLabel('Delete Stage'), findsOneWidget);
         // The first field cannot move up, the last cannot move down.
         expect(app.container, isNotNull);
+      });
+
+      tw('dark theme at 360 px and 2x text keeps every action named',
+          (tester) async {
+        final handle = tester.ensureSemantics();
+        await openScreen(
+          tester,
+          platform: kind,
+          size: const Size(360, 780),
+          textScale: 2,
+          brightness: Brightness.dark,
+          before: (a) async {
+            await makeField(a, 'Client', CustomFieldKind.text);
+          },
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.bySemanticsLabel('Edit Client'), findsOneWidget);
+        expect(find.bySemanticsLabel('Delete Client'), findsOneWidget);
+        handle.dispose();
       });
 
       tw('reorder moves a field with the buttons', (tester) async {
@@ -293,11 +315,13 @@ void main() {
       TfPlatformKind platform = TfPlatformKind.desktop,
       Size size = const Size(1000, 900),
       double textScale = 1,
+      Brightness brightness = Brightness.light,
       List<Override> overrides = const [],
       Future<void> Function(AppHarness, TaskRow)? before,
       List<String> hlcs = const [],
+      ValueNotifier<String?>? shown,
     }) async {
-      final id = ValueNotifier<String?>(null);
+      final id = shown ?? ValueNotifier<String?>(null);
       addTearDown(id.dispose);
       final app = await pumpApp(
         tester,
@@ -318,6 +342,7 @@ void main() {
         size: size,
         platform: platform,
         textScale: textScale,
+        brightness: brightness,
         overrides: overrides,
       );
       final task = await app.write(() => app.seed.task('Plan the launch'));
@@ -378,6 +403,29 @@ void main() {
         expect(find.text('Enter a number.'), findsNothing);
       });
     }
+
+    tw('text typed and not yet committed is saved when the panel goes away (P7-A5)',
+        (tester) async {
+      late CustomFieldDefRow text;
+      final shown = ValueNotifier<String?>(null);
+      final (app, task) = await openPanel(
+        tester,
+        shown: shown,
+        before: (a, t) async {
+          text = await makeField(a, 'Client', CustomFieldKind.text);
+        },
+      );
+      await tester.enterText(find.byType(EditableText).first, 'Acme');
+      await tester.pump();
+      // The person leaves the task (the detail closes) with the cursor still
+      // in the field: no Enter, no tap elsewhere.
+      shown.value = null;
+      await tester.pump();
+      await app.settle();
+      final repo = app.container.read(customFieldRepositoryProvider);
+      final v = await app.write(() => repo.valueOf(task.id, text.id));
+      expect(v?.valueJson, '"Acme"', reason: 'the typed text was lost');
+    });
 
     tw('checkbox and rating toggle and clear', (tester) async {
       late CustomFieldDefRow box;

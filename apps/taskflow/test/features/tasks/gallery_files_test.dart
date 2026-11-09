@@ -56,6 +56,7 @@ Future<AppHarness> open(
   Size size = const Size(1280, 900),
   TfPlatformKind platform = TfPlatformKind.desktop,
   double textScale = 1,
+  Brightness brightness = Brightness.light,
   List<Override> overrides = const [],
   String? mode = 'Gallery',
 }) async {
@@ -68,6 +69,7 @@ Future<AppHarness> open(
     size: size,
     platform: platform,
     textScale: textScale,
+    brightness: brightness,
     overrides: overrides,
   );
   if (mode != null) {
@@ -297,6 +299,32 @@ void main() {
       ]);
       expect(find.text('Try again'), findsOneWidget);
       expect(find.byType(GalleryCard), findsNothing);
+    });
+
+    tw('dark theme at 360 px and 2x text: cards are named, no overflow',
+        (t) async {
+      final handle = t.ensureSemantics();
+      late TaskRow a;
+      await open(t,
+          size: const Size(360, 780),
+          textScale: 2,
+          brightness: Brightness.dark, seed: (s) async {
+        a = await s.task('Alpha with a longer name', dueInDays: 0, position: 1);
+      });
+      expect(t.takeException(), isNull);
+      await t.scrollUntilVisible(
+        card(a),
+        200,
+        scrollable: find
+            .descendant(
+                of: find.byKey(const ValueKey('task-gallery-page')),
+                matching: find.byType(Scrollable))
+            .first,
+      );
+      expect(card(a), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Alpha with a longer name')),
+          findsWidgets);
+      handle.dispose();
     });
 
     for (final kind in TfPlatformKind.values) {

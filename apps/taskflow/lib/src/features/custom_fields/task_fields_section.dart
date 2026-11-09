@@ -5,6 +5,7 @@
 /// of the detail still works.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/errors/error_boundary.dart';
+import '../../core/errors/error_reporter.dart';
 import '../../core/feedback/write_failed.dart';
 import '../../di/p7_providers.dart';
 import '../../di/providers.dart';
@@ -154,12 +156,18 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
   final TextEditingController _lng = TextEditingController();
   final FocusNode _focus = FocusNode();
   String? _error;
+  // Kept for dispose, where `ref` is no longer safe.
+  late final CustomFieldRepository _repo =
+      ref.read(customFieldRepositoryProvider);
+  late final ErrorReporter _reporter = ref.read(errorReporterProvider);
 
   CustomFieldKind get _kind => widget.field.kind!;
 
   @override
   void initState() {
     super.initState();
+    _repo;
+    _reporter;
     _sync();
     _focus.addListener(() {
       if (!_focus.hasFocus) _commitText();
@@ -174,11 +182,63 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
 
   @override
   void dispose() {
+    _flushOnDispose();
     _text.dispose();
     _lat.dispose();
     _lng.dispose();
     _focus.dispose();
     super.dispose();
+  }
+
+  /// Text typed and not yet committed (the detail closed with the cursor still
+  /// in the field) is written, not dropped. Uses only the repository: there is
+  /// no context left. An invalid entry is dropped (there is nowhere to say so).
+  void _flushOnDispose() {
+    final String? json;
+    switch (_kind) {
+      case CustomFieldKind.text:
+      case CustomFieldKind.url:
+      case CustomFieldKind.number:
+        final r = parseFieldInput(_kind, _text.text);
+        if (r is FieldOk) {
+          json = r.json;
+        } else if (r is FieldCleared && widget.stored != null) {
+          json = null;
+        } else {
+          return;
+        }
+      case CustomFieldKind.location:
+        final address = _text.text.trim();
+        if (address.isEmpty) return;
+        final lat = parseNumberInput(_lat.text)?.toDouble();
+        final lng = parseNumberInput(_lng.text)?.toDouble();
+        final hasPoint =
+            _lat.text.trim().isNotEmpty || _lng.text.trim().isNotEmpty;
+        if (hasPoint && (lat == null || lng == null)) return;
+        json = LocationValue(
+          address: address,
+          lat: hasPoint ? lat : null,
+          lng: hasPoint ? lng : null,
+        ).encode();
+      default:
+        return;
+    }
+    if (json == widget.stored) return;
+    final repo = _repo;
+    final taskId = widget.taskId;
+    final fieldId = widget.field.id;
+    final reporter = _reporter;
+    unawaited(() async {
+      try {
+        if (json == null) {
+          await repo.clearValue(taskId, fieldId);
+        } else {
+          await repo.setValue(taskId, fieldId, json);
+        }
+      } on Object catch (e, st) {
+        reporter.report(e, st, where: 'detail.field.set.dispose');
+      }
+    }());
   }
 
   void _sync() {

@@ -39,14 +39,17 @@ class WhiteboardEngine extends ChangeNotifier {
 
   SaveState _state = SaveState.idle;
   DateTime? _savedAt;
-  Future<void> Function()? _retry;
+
+  /// Writes that failed and can be retried, oldest first. A later success
+  /// never clears one of these.
+  final List<Future<void> Function()> _failed = [];
   WbWriteFailure? lastFailure;
   Object? lastError;
   bool _disposed = false;
 
   SaveState get state => _state;
   DateTime? get savedAt => _savedAt;
-  bool get canRetry => _retry != null;
+  bool get canRetry => _failed.isNotEmpty;
 
   /// Hlc after our own last write, by element id: what an undo expects to find.
   final Map<String, String> _mine = {};
@@ -68,29 +71,40 @@ class WhiteboardEngine extends ChangeNotifier {
     _set(SaveState.saving);
     try {
       await op();
-      _retry = null;
-      lastFailure = null;
       _savedAt = _clock();
-      _set(SaveState.saved);
+      if (_failed.isEmpty) {
+        lastFailure = null;
+        _set(SaveState.saved);
+      } else {
+        // Another edit is still unsaved: do not say Saved.
+        lastFailure = WbWriteFailure.error;
+        _set(SaveState.failed);
+      }
       return true;
     } on ElementChangedElsewhere catch (e) {
       lastFailure = WbWriteFailure.changedElsewhere;
       lastError = e;
-      _retry = null; // retrying would write the same stale value
       _set(SaveState.failed);
       return false;
     } on Object catch (e) {
       lastFailure = WbWriteFailure.error;
       lastError = e;
-      _retry = op;
+      _failed.add(op);
       _set(SaveState.failed);
       return false;
     }
   }
 
+  /// Runs every failed write again, oldest first; keeps the ones that fail.
   Future<bool> retry() async {
-    final op = _retry;
-    return op == null ? false : run(op);
+    if (_failed.isEmpty) return false;
+    final ops = [..._failed];
+    _failed.clear();
+    var all = true;
+    for (final op in ops) {
+      if (!await run(op)) all = false;
+    }
+    return all;
   }
 
   // ── creating ───────────────────────────────────────────────────────────
@@ -152,11 +166,14 @@ class WhiteboardEngine extends ChangeNotifier {
         if (seen[id] != null)
           id: (x: seen[id]!.rect.left, y: seen[id]!.rect.top),
     };
-    final guards = {for (final id in to.keys) id: seen[id]!.hlc};
+    final guards = {for (final id in to.keys) id: _guard(id, seen[id]!.hlc)};
     final ok = await run(() async {
       await _repo.moveElements(next, expectedHlcs: guards);
     });
     if (!ok) return false;
+    for (final e in guards.entries) {
+      _superseded.putIfAbsent(e.key, () => {}).add(e.value);
+    }
     await _remember(to.keys);
     history.push(_MoveCommand(this, before, next, label));
     return true;
@@ -176,9 +193,11 @@ class WhiteboardEngine extends ChangeNotifier {
       h: Value(to.height),
     );
     final ok = await run(() async {
-      await _repo.updateElement(seen.id, after, expectedHlc: seen.hlc);
+      await _repo.updateElement(seen.id, after,
+          expectedHlc: _guard(seen.id, seen.hlc));
     });
     if (!ok) return false;
+    _superseded.putIfAbsent(seen.id, () => {}).add(seen.hlc);
     await _remember([seen.id]);
     history.push(_PatchCommand(this, seen.id, before, after, label));
     return true;
@@ -189,9 +208,11 @@ class WhiteboardEngine extends ChangeNotifier {
     final before = ElementPatch(content: Value(seen.text));
     final after = ElementPatch(content: Value(text));
     final ok = await run(() async {
-      await _repo.updateElement(seen.id, after, expectedHlc: seen.hlc);
+      await _repo.updateElement(seen.id, after,
+          expectedHlc: _guard(seen.id, seen.hlc));
     });
     if (!ok) return false;
+    _superseded.putIfAbsent(seen.id, () => {}).add(seen.hlc);
     await _remember([seen.id]);
     history.push(_PatchCommand(this, seen.id, before, after, label));
     return true;
@@ -202,9 +223,11 @@ class WhiteboardEngine extends ChangeNotifier {
     final before = ElementPatch(styleJson: Value(wbStyleJson(seen.tone)));
     final after = ElementPatch(styleJson: Value(wbStyleJson(tone)));
     final ok = await run(() async {
-      await _repo.updateElement(seen.id, after, expectedHlc: seen.hlc);
+      await _repo.updateElement(seen.id, after,
+          expectedHlc: _guard(seen.id, seen.hlc));
     });
     if (!ok) return false;
+    _superseded.putIfAbsent(seen.id, () => {}).add(seen.hlc);
     await _remember([seen.id]);
     history.push(_PatchCommand(this, seen.id, before, after, label));
     return true;
@@ -220,18 +243,9 @@ class WhiteboardEngine extends ChangeNotifier {
 
   /// Deletes [ids] and the connectors attached to them, as one undoable step.
   Future<bool> delete(Set<String> ids, {String label = ''}) async {
-    final all = <String>{...ids};
-    final hlcs = <String, String>{};
+    var hlcs = <String, String>{};
     final ok = await run(() async {
-      for (final id in ids) {
-        for (final c in await _repo.connectorsOf(id)) {
-          all.add(c.id);
-        }
-      }
-      for (final id in all) {
-        final counts = await _repo.deleteElement(id);
-        hlcs[id] = counts.deleteHlc!;
-      }
+      hlcs = await _repo.deleteElementsWithConnectors(ids);
     });
     if (!ok) return false;
     history.push(_DeleteCommand(this, hlcs, label));
@@ -241,8 +255,25 @@ class WhiteboardEngine extends ChangeNotifier {
   Future<void> _remember(Iterable<String> ids) async {
     for (final id in ids) {
       final row = await _repo.findElement(id);
-      if (row != null) _mine[id] = row.hlc;
+      if (row == null) continue;
+      final old = _mine[id];
+      if (old != null && old != row.hlc) {
+        _superseded.putIfAbsent(id, () => {}).add(old);
+      }
+      _mine[id] = row.hlc;
     }
+  }
+
+  /// Hlcs that one of our own writes replaced, by element id.
+  final Map<String, Set<String>> _superseded = {};
+
+  /// The hlc to guard a write with: the one the screen drew, unless our own
+  /// later write already replaced it (the stream had not refreshed yet, a
+  /// second drag began). A change made elsewhere is neither, so it still
+  /// stops the write.
+  String _guard(String id, String seen) {
+    if (_superseded[id]?.contains(seen) ?? false) return _mine[id] ?? seen;
+    return seen;
   }
 
   // ── what history uses ──────────────────────────────────────────────────
@@ -356,9 +387,7 @@ final class _DeleteCommand implements HistoryCommand {
   @override
   Future<bool> undo() async {
     try {
-      for (final e in _hlcs.entries) {
-        await _e._repo.restoreElement(e.key, expectedHlc: e.value);
-      }
+      await _e._repo.restoreElements(_hlcs);
     } on Object {
       return false;
     }
@@ -368,16 +397,11 @@ final class _DeleteCommand implements HistoryCommand {
 
   @override
   Future<bool> redo() async {
-    final next = <String, String>{};
     try {
-      for (final id in _ids) {
-        final counts = await _e._repo.deleteElement(id);
-        next[id] = counts.deleteHlc!;
-      }
+      _hlcs = await _e._repo.deleteElements(_ids);
     } on Object {
       return false;
     }
-    _hlcs = next;
     return true;
   }
 }

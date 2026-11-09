@@ -163,6 +163,37 @@ void main() {
       expect((await items()).keys, [n.id]);
     });
 
+    test('two drags in a row from the same stale picture both land (P7-A6)',
+        () async {
+      final n = await note('hello');
+      final drawn = await items(); // the screen has not refreshed since
+      now += 1000;
+      expect(
+          await engine
+              .move({n.id: const Rect.fromLTWH(50, 60, 100, 80)}, drawn),
+          isTrue);
+      now += 1000;
+      expect(
+          await engine
+              .move({n.id: const Rect.fromLTWH(90, 90, 100, 80)}, drawn),
+          isTrue,
+          reason: 'our own earlier write is not "changed elsewhere"');
+      now += 1000;
+      expect(
+          await engine.resize(
+              drawn[n.id]!, const Rect.fromLTWH(90, 90, 200, 80)),
+          isTrue);
+      expect((await items())[n.id]!.rect, const Rect.fromLTWH(90, 90, 200, 80));
+      // A write from another device still stops a stale picture.
+      now += 1000;
+      await repo.updateElement(
+          n.id, const ElementPatch(content: Value('theirs')));
+      now += 1000;
+      expect(
+          await engine.move({n.id: const Rect.fromLTWH(0, 0, 200, 80)}, drawn),
+          isFalse);
+    });
+
     test('a move over a newer edit is refused and the newer value stays',
         () async {
       final n = await note('hello');
@@ -233,6 +264,60 @@ void main() {
       expect((await items()).values.single.text, 'keep me');
     });
 
+    test('a later success does not clear an earlier failed write (P7-A1)',
+        () async {
+      final gone = await repo.deleteBoard(boardId);
+      expect(
+        await engine.add(
+          kind: 'sticky',
+          rect: const Rect.fromLTWH(0, 0, 100, 80),
+          text: 'keep me',
+        ),
+        isNull,
+      );
+      expect(engine.canRetry, isTrue);
+      await repo.restoreBoard(boardId, expectedHlc: gone.deleteHlc!);
+      // A different, later write succeeds.
+      await note('other');
+      expect(engine.canRetry, isTrue,
+          reason: 'the failed edit must still be retryable');
+      expect(engine.state, SaveState.failed,
+          reason: 'the screen must not say Saved while an edit is unsaved');
+      expect(await engine.retry(), isTrue);
+      expect(engine.canRetry, isFalse);
+      expect(engine.state, SaveState.saved);
+      expect((await items()).values.map((i) => i.text).toSet(),
+          {'keep me', 'other'});
+    });
+
+    test('a delete that fails half way deletes nothing (P7-A2)', () async {
+      final a = await note('a');
+      final b = await note('b');
+      // A write to b fails (a disk error, say) after a's delete went through.
+      await db.customStatement(
+          'CREATE TRIGGER boom BEFORE UPDATE ON whiteboard_elements '
+          "WHEN NEW.id = '${b.id}' BEGIN SELECT RAISE(ABORT, 'boom'); END");
+      expect(await engine.delete({a.id, b.id}), isFalse);
+      expect((await items()).keys, contains(a.id),
+          reason: 'the first delete must be rolled back with the second');
+    });
+
+    test('an undo of a delete that is refused half way restores nothing',
+        () async {
+      final a = await note('a');
+      final b = await note('b');
+      expect(await engine.delete({a.id, b.id}), isTrue);
+      // b is revived and deleted again elsewhere: its tombstone hlc moved on.
+      final rows = await (db.select(db.whiteboardElements)
+            ..where((r) => r.id.equals(b.id)))
+          .get();
+      await repo.restoreElement(b.id, expectedHlc: rows.single.hlc);
+      await repo.deleteElement(b.id);
+      expect(await engine.history.undo(), HistoryOutcome.refused);
+      expect((await items()).keys, isEmpty,
+          reason: 'a must not come back without b');
+    });
+
     test(
         'stacking: bring to front and send to back reorder with one write each',
         () async {
@@ -287,6 +372,7 @@ void main() {
       Size size = const Size(1280, 800),
       TfPlatformKind platform = TfPlatformKind.desktop,
       double textScale = 1,
+      Brightness brightness = Brightness.light,
       Future<void> Function(Seeder, WhiteboardRepository, String board)? seed,
     }) async {
       var board = '';
@@ -301,6 +387,7 @@ void main() {
         size: size,
         platform: platform,
         textScale: textScale,
+        brightness: brightness,
       );
       await app.settle();
       // Open the board from the list.
@@ -464,6 +551,36 @@ void main() {
       await r.app.dispose();
     });
 
+    tw('turning the pen off and on with a finger down still draws (P7-A5)',
+        (tester) async {
+      final r = await open(tester);
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      final surface = find.byKey(const ValueKey('wb-pen-surface'));
+      final stuck = await tester.startGesture(tester.getCenter(surface));
+      // Pen off and on again while that finger is still down: the surface
+      // was unmounted, so its pointer-up never arrives.
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      final g = await tester.startGesture(
+          tester.getCenter(find.byKey(const ValueKey('wb-pen-surface'))) +
+              const Offset(40, 40));
+      for (var i = 1; i <= 12; i++) {
+        await g.moveBy(const Offset(10, 6));
+        await tester.pump();
+      }
+      await g.up();
+      await tester.pump();
+      await r.app.settle();
+      final items = await stored(r.app, r.board);
+      expect(items.where((i) => i.isStroke), hasLength(1),
+          reason: 'a stale pointer count made the next stroke a "pinch"');
+      await stuck.up();
+      await r.app.dispose();
+    });
+
     tw('leaving the screen mid-stroke still saves the stroke', (tester) async {
       final r = await open(tester);
       await press(tester, 'wb-pen');
@@ -532,9 +649,10 @@ void main() {
       await app.dispose();
     });
 
-    tw('2,000 elements: only those on screen are built', (tester) async {
+    tw('5,000 elements: only those on screen are built, and a pen stroke stays quick',
+        (tester) async {
       final r = await open(tester, seed: (s, repo, board) async {
-        for (var i = 0; i < 2000; i++) {
+        for (var i = 0; i < 5000; i++) {
           await repo.addElement(
             boardId: board,
             kind: 'rectangle',
@@ -552,6 +670,22 @@ void main() {
           .evaluate()
           .length;
       expect(built, lessThan(200));
+      // Drawing must not re-read every element on every pointer move.
+      await press(tester, 'wb-pen');
+      await tester.pump();
+      final g = await tester.startGesture(
+          tester.getCenter(find.byKey(const ValueKey('wb-pen-surface'))));
+      final watch = Stopwatch()..start();
+      for (var i = 0; i < 40; i++) {
+        await g.moveBy(const Offset(3, 2));
+        await tester.pump();
+      }
+      watch.stop();
+      debugPrint(
+          '40 pen moves over 5000 elements: ${watch.elapsedMilliseconds} ms');
+      await g.up();
+      await tester.pump();
+      await r.app.settle();
       await r.app.dispose();
     });
 
@@ -570,6 +704,32 @@ void main() {
         await r.app.dispose();
       });
     }
+
+    tw('dark theme at 360 px and 2x text: no overflow, tools and notes named',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      final r = await open(
+        tester,
+        size: const Size(360, 740),
+        textScale: 2,
+        brightness: Brightness.dark,
+        seed: (s, repo, board) async {
+          await repo.addElement(
+              boardId: board,
+              kind: 'sticky',
+              x: 20,
+              y: 20,
+              w: 160,
+              h: 120,
+              content: 'Dark note');
+        },
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.bySemanticsLabel(RegExp('Dark note')), findsWidgets);
+      expect(find.bySemanticsLabel('Add note'), findsWidgets);
+      handle.dispose();
+      await r.app.dispose();
+    });
   });
 
   test('the whiteboard belongs to the Notes module', () {

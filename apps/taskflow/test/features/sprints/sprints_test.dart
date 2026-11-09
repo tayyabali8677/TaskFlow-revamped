@@ -36,6 +36,7 @@ Future<AppHarness> open(
   Size size = const Size(1280, 1000),
   TfPlatformKind platform = TfPlatformKind.desktop,
   double textScale = 1,
+  Brightness brightness = Brightness.light,
 }) async {
   final app = await pumpApp(
     t,
@@ -44,6 +45,7 @@ Future<AppHarness> open(
     size: size,
     platform: platform,
     textScale: textScale,
+    brightness: brightness,
   );
   await app.settle();
   return app;
@@ -279,6 +281,26 @@ void main() {
       expect((await app.write(() => r.sprintOfTask(open.id)))!.id, a.id);
     });
 
+    tw('undoing a completion after another sprint started is refused (P7-U8)',
+        (t) async {
+      final (app, a, b, _, open) = await world(t);
+      await t.tap(find.byKey(const ValueKey('sprint-complete')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('sprint-complete-confirm')));
+      await t.pumpAndSettle();
+      await app.settle();
+      final r = repoOf(app);
+      await app.write(() => r.start(b.id));
+      await t.pumpAndSettle();
+      await tapToastAction(t, 'Undo');
+      await app.settle();
+      expect((await app.write(() => r.find(a.id)))!.status, 'completed');
+      expect((await app.write(() => r.find(b.id)))!.status, 'active');
+      expect(await app.write(() => r.list(status: 'active')), hasLength(1));
+      expect((await app.write(() => r.sprintOfTask(open.id)))!.id, b.id,
+          reason: 'the moved task stays where the completion put it');
+    });
+
     tw('backlog takes them out; leave keeps them', (t) async {
       final (app, a, _, _, open) = await world(t);
       await t.tap(find.byKey(const ValueKey('sprint-complete')));
@@ -449,6 +471,27 @@ void main() {
       expect(app.db, isNotNull);
     });
   }
+
+  tw('dark theme at 360 px and 2x text: list and detail, no overflow',
+      (t) async {
+    final handle = t.ensureSemantics();
+    late SprintRow a;
+    await open(
+      t,
+      size: const Size(360, 780),
+      textScale: 2,
+      brightness: Brightness.dark,
+      seed: (s) async {
+        a = await makeSprint(s, 'Alpha sprint', start: true);
+      },
+    );
+    expect(t.takeException(), isNull);
+    await t.tap(find.byKey(ValueKey('sprint-${a.id}')));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    expect(find.bySemanticsLabel(RegExp('Alpha sprint')), findsWidgets);
+    handle.dispose();
+  });
 
   tw('the system back button leaves the detail before the screen', (t) async {
     late SprintRow a;

@@ -10,6 +10,11 @@ import 'package:tf_domain/tf_domain.dart';
 /// Above this many nodes the screen draws only the neighbourhood of one node.
 const int knowledgeNodeCap = 2000;
 
+/// The most nodes a neighbourhood view lays out. The force layout is O(n^2)
+/// per round and runs on the UI thread, so a hub linked to thousands of notes
+/// is trimmed to the centre and its best-connected neighbours.
+const int knowledgeLocalCap = 400;
+
 /// The seed of the layout: the same data always draws the same picture.
 const int knowledgeSeed = 7;
 
@@ -106,6 +111,36 @@ List<String> searchNodes(KnowledgeGraph g, String query) {
   ];
 }
 
+/// The neighbourhood of [center] to [depth], trimmed to [knowledgeLocalCap]:
+/// the centre first, then nearer nodes before farther ones, and within one
+/// distance the better-connected first (ties: lowest id).
+Set<String> _capped(KnowledgeGraph g, String center, int depth) {
+  final all = neighbourhood(g.arcs, center, depth: depth);
+  if (all.length <= knowledgeLocalCap) return all.toSet();
+  final degree = <String, int>{};
+  for (final a in g.arcs) {
+    degree[a.from] = (degree[a.from] ?? 0) + 1;
+    degree[a.to] = (degree[a.to] ?? 0) + 1;
+  }
+  final out = <String>{center};
+  var reached = <String>{center};
+  for (var d = 1; d <= depth && out.length < knowledgeLocalCap; d++) {
+    final ring = neighbourhood(g.arcs, center, depth: d)
+        .where((id) => !reached.contains(id))
+        .toList()
+      ..sort((a, b) {
+        final byDegree = (degree[b] ?? 0).compareTo(degree[a] ?? 0);
+        return byDegree != 0 ? byDegree : a.compareTo(b);
+      });
+    for (final id in ring) {
+      if (out.length >= knowledgeLocalCap) break;
+      out.add(id);
+    }
+    reached = {...reached, ...ring};
+  }
+  return out;
+}
+
 /// The view: filters applied, then a neighbourhood if [center] is set or the
 /// graph is over the cap, then the layout.
 KnowledgeView buildKnowledgeView(
@@ -130,7 +165,7 @@ KnowledgeView buildKnowledgeView(
     local = true;
     shown = subgraphOf(
       shown,
-      neighbourhood(shown.arcs, around, depth: depth).toSet(),
+      _capped(shown, around, depth),
     );
   }
   final clusters = {
