@@ -27,6 +27,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart' show LocalDate;
 
+import '../l10n/l10n.dart';
+import 'automation_providers.dart';
 import 'providers.dart';
 
 TaskFlowDatabase _db(Ref ref) => ref.watch(databaseProvider).requireValue;
@@ -132,6 +134,15 @@ final automationRunnerProvider = Provider<AutomationRunner>(
     taskTags: ref.watch(taskTagRepositoryProvider),
     preferences: ref.watch(localPreferencesProvider),
     now: ref.watch(clockProvider),
+    // A "send notification" action goes through the notification scheduler;
+    // a refusal makes the action FAILED in the run log (never the write).
+    onNotification: (rule, message) =>
+        ref.read(automationNotifierProvider).notify(
+              title: rule,
+              body: message.trim().isEmpty
+                  ? deviceL10n().autoNotifyDefaultBody
+                  : message,
+            ),
   ),
 );
 

@@ -29968,6 +29968,3152 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lines show links in the text and to tasks, and notes that share a tag or a task. Dragging a node only moves it for now; the graph is drawn from your data.'**
   String get kgrLegend;
+
+  /// No description provided for @anlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get anlTitle;
+
+  /// No description provided for @anlSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights from your tasks, habits, focus time and goals.'**
+  String get anlSubtitle;
+
+  /// No description provided for @anlPeriodControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Time period'**
+  String get anlPeriodControl;
+
+  /// No description provided for @anlPeriod7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7D'**
+  String get anlPeriod7d;
+
+  /// No description provided for @anlPeriod30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30D'**
+  String get anlPeriod30d;
+
+  /// No description provided for @anlPeriod90d.
+  ///
+  /// In en, this message translates to:
+  /// **'90D'**
+  String get anlPeriod90d;
+
+  /// No description provided for @anlPeriod1y.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get anlPeriod1y;
+
+  /// No description provided for @anlPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get anlPeriodCustom;
+
+  /// A period as two dates, for example Oct 3, 2026 to Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String anlRange(DateTime start, DateTime end);
+
+  /// A period as two short dates, for example Oct 3 to Oct 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String anlRangeShort(DateTime start, DateTime end);
+
+  /// A short date without the year, for example Oct 3.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String anlDate(DateTime date);
+
+  /// The week that starts on a date, for example Week of Oct 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String anlWeekOf(DateTime date);
+
+  /// A month and year, for example November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String anlMonth(DateTime date);
+
+  /// No description provided for @anlMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String anlMinutes(int minutes);
+
+  /// No description provided for @anlHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String anlHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @anlHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}:00'**
+  String anlHour(int hour);
+
+  /// No description provided for @anlCountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ({percent}%)'**
+  String anlCountPercent(int count, int percent);
+
+  /// No description provided for @anlCustomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom period'**
+  String get anlCustomTitle;
+
+  /// No description provided for @anlCustomStart.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get anlCustomStart;
+
+  /// No description provided for @anlCustomEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get anlCustomEnd;
+
+  /// No description provided for @anlCustomApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get anlCustomApply;
+
+  /// No description provided for @anlCustomCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get anlCustomCancel;
+
+  /// No description provided for @anlCustomInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date is before the start date.'**
+  String get anlCustomInvalid;
+
+  /// No description provided for @anlChooseCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose charts'**
+  String get anlChooseCharts;
+
+  /// No description provided for @anlChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts to show'**
+  String get anlChooseTitle;
+
+  /// No description provided for @anlChooseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off the charts you do not need. The choice is kept on this device.'**
+  String get anlChooseBody;
+
+  /// No description provided for @anlChooseShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get anlChooseShowAll;
+
+  /// No description provided for @anlChooseDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get anlChooseDone;
+
+  /// No description provided for @anlAllHiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every chart is hidden'**
+  String get anlAllHiddenTitle;
+
+  /// No description provided for @anlAllHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the charts again to see your analytics.'**
+  String get anlAllHiddenBody;
+
+  /// No description provided for @anlChartErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{chart} could not be loaded'**
+  String anlChartErrorTitle(String chart);
+
+  /// No description provided for @anlChartErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The other charts are not affected. Try again.'**
+  String get anlChartErrorBody;
+
+  /// No description provided for @anlNotEnoughTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet'**
+  String get anlNotEnoughTitle;
+
+  /// No description provided for @anlNotEnoughNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs {needs}.'**
+  String anlNotEnoughNeeds(String needs);
+
+  /// No description provided for @anlShowNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the numbers'**
+  String get anlShowNumbers;
+
+  /// No description provided for @anlHideNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the numbers'**
+  String get anlHideNumbers;
+
+  /// No description provided for @anlScoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity score'**
+  String get anlScoreTitle;
+
+  /// No description provided for @anlScoreValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} out of 100'**
+  String anlScoreValue(int score);
+
+  /// No description provided for @anlScorePartCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion {percent}%'**
+  String anlScorePartCompletion(int percent);
+
+  /// No description provided for @anlScorePartOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time {percent}%'**
+  String anlScorePartOnTime(int percent);
+
+  /// No description provided for @anlScorePartFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus days {percent}%'**
+  String anlScorePartFocus(int percent);
+
+  /// No description provided for @anlScoreUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {points} points on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlScoreUp(int points, int days);
+
+  /// No description provided for @anlScoreDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {points} points on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlScoreDown(int points, int days);
+
+  /// No description provided for @anlScoreSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlScoreSame(int days);
+
+  /// No description provided for @anlScoreNoBase.
+  ///
+  /// In en, this message translates to:
+  /// **'No score for the previous {days, plural, =1{day} other{{days} days}} to compare with'**
+  String anlScoreNoBase(int days);
+
+  /// No description provided for @anlNeedsScore.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks created or completed, or focus sessions, in this period'**
+  String get anlNeedsScore;
+
+  /// No description provided for @anlDeltaUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {percent}% on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlDeltaUp(int percent, int days);
+
+  /// No description provided for @anlDeltaDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {percent}% on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlDeltaDown(int percent, int days);
+
+  /// No description provided for @anlDeltaSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlDeltaSame(int days);
+
+  /// No description provided for @anlDeltaNoBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the previous {days, plural, =1{day} other{{days} days}} to compare with'**
+  String anlDeltaNoBase(int days);
+
+  /// No description provided for @anlFigCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed'**
+  String get anlFigCompleted;
+
+  /// No description provided for @anlFigRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion rate'**
+  String get anlFigRate;
+
+  /// No description provided for @anlFigRateNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a task created in this period'**
+  String get anlFigRateNeeds;
+
+  /// No description provided for @anlFigFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get anlFigFocus;
+
+  /// No description provided for @anlFigHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit consistency'**
+  String get anlFigHabits;
+
+  /// No description provided for @anlFigHabitsNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a scheduled habit day in this period'**
+  String get anlFigHabitsNeeds;
+
+  /// No description provided for @anlFigStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Active streak'**
+  String get anlFigStreak;
+
+  /// No description provided for @anlFigNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get anlFigNone;
+
+  /// No description provided for @anlFigDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String anlFigDays(int days);
+
+  /// No description provided for @anlFigLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest {days, plural, =1{1 day} other{{days} days}}'**
+  String anlFigLongest(int days);
+
+  /// No description provided for @anlTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks created and completed'**
+  String get anlTrendTitle;
+
+  /// No description provided for @anlVelocityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly velocity'**
+  String get anlVelocityTitle;
+
+  /// No description provided for @anlVelocitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed per week, last 12 weeks'**
+  String get anlVelocitySubtitle;
+
+  /// No description provided for @anlStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks by status'**
+  String get anlStatusTitle;
+
+  /// No description provided for @anlPriorityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks by priority'**
+  String get anlPriorityTitle;
+
+  /// No description provided for @anlTimePriorityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per priority'**
+  String get anlTimePriorityTitle;
+
+  /// No description provided for @anlTimePrioritySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average time spent per task'**
+  String get anlTimePrioritySubtitle;
+
+  /// No description provided for @anlEstimatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates against time spent'**
+  String get anlEstimatesTitle;
+
+  /// No description provided for @anlHeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When you finish tasks'**
+  String get anlHeatTitle;
+
+  /// No description provided for @anlHeatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Completions by weekday and hour of the day'**
+  String get anlHeatSubtitle;
+
+  /// No description provided for @anlBurndownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get anlBurndownTitle;
+
+  /// No description provided for @anlBurndownSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks at the end of each day'**
+  String get anlBurndownSubtitle;
+
+  /// No description provided for @anlTimeProjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per project'**
+  String get anlTimeProjectTitle;
+
+  /// No description provided for @anlTimeAreaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per area'**
+  String get anlTimeAreaTitle;
+
+  /// No description provided for @anlFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get anlFocusTitle;
+
+  /// No description provided for @anlHabitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit completion'**
+  String get anlHabitsTitle;
+
+  /// No description provided for @anlMoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity'**
+  String get anlMoodTitle;
+
+  /// No description provided for @anlMoodSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One point per day with a mood log'**
+  String get anlMoodSubtitle;
+
+  /// No description provided for @anlGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal progress'**
+  String get anlGoalsTitle;
+
+  /// No description provided for @anlMonthlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report: {month}'**
+  String anlMonthlyTitle(String month);
+
+  /// No description provided for @anlMonthlyChooserName.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report'**
+  String get anlMonthlyChooserName;
+
+  /// No description provided for @anlNeedsTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks created or completed in at least two separate parts of this period'**
+  String get anlNeedsTrend;
+
+  /// No description provided for @anlNeedsVelocity.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one task completed in the last 12 weeks'**
+  String get anlNeedsVelocity;
+
+  /// No description provided for @anlNeedsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one task created, due or completed in this period'**
+  String get anlNeedsStatus;
+
+  /// No description provided for @anlNeedsPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one task with a priority in this period'**
+  String get anlNeedsPriority;
+
+  /// No description provided for @anlNeedsTimePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'time tracked on tasks that have a priority'**
+  String get anlNeedsTimePriority;
+
+  /// No description provided for @anlNeedsEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks with both an estimate and tracked time'**
+  String get anlNeedsEstimates;
+
+  /// No description provided for @anlNeedsHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'at least 5 completed tasks with a recorded time of day'**
+  String get anlNeedsHeat;
+
+  /// No description provided for @anlNeedsBurndown.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one open task in this period'**
+  String get anlNeedsBurndown;
+
+  /// No description provided for @anlNeedsTimeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'tracked time in this period that is assigned to a project'**
+  String get anlNeedsTimeProject;
+
+  /// No description provided for @anlNeedsTimeArea.
+  ///
+  /// In en, this message translates to:
+  /// **'tracked time in this period that is assigned to an area'**
+  String get anlNeedsTimeArea;
+
+  /// No description provided for @anlNeedsFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one finished focus session in this period'**
+  String get anlNeedsFocus;
+
+  /// No description provided for @anlNeedsHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one scheduled habit day in this period'**
+  String get anlNeedsHabits;
+
+  /// No description provided for @anlNeedsMood.
+  ///
+  /// In en, this message translates to:
+  /// **'at least 3 days with a mood log and either focus time or a completed task'**
+  String get anlNeedsMood;
+
+  /// No description provided for @anlNeedsGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'a goal with a key result, in a quarter that has started'**
+  String get anlNeedsGoals;
+
+  /// No description provided for @anlNeedsMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'some activity in {month}'**
+  String anlNeedsMonthly(String month);
+
+  /// No description provided for @anlLegendCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get anlLegendCreated;
+
+  /// No description provided for @anlLegendCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get anlLegendCompleted;
+
+  /// No description provided for @anlLegendRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get anlLegendRemaining;
+
+  /// No description provided for @anlLegendIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal pace'**
+  String get anlLegendIdeal;
+
+  /// No description provided for @anlLegendOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Took longer than estimated'**
+  String get anlLegendOver;
+
+  /// No description provided for @anlLegendOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'About as estimated'**
+  String get anlLegendOnTrack;
+
+  /// No description provided for @anlLegendUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster than estimated'**
+  String get anlLegendUnder;
+
+  /// No description provided for @anlNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get anlNoProject;
+
+  /// No description provided for @anlNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get anlNoArea;
+
+  /// No description provided for @anlHabitGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A deleted habit'**
+  String get anlHabitGone;
+
+  /// No description provided for @anlTrendSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {created} and completed {completed} tasks. Of the tasks created in this period, {rate}% are completed.'**
+  String anlTrendSummary(int created, int completed, int rate);
+
+  /// No description provided for @anlTrendRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{created} created, {completed} completed'**
+  String anlTrendRow(int created, int completed);
+
+  /// No description provided for @anlVelocitySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'An average of {average} tasks a week; {current} so far this week.'**
+  String anlVelocitySummary(String average, int current);
+
+  /// No description provided for @anlStatusSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} tasks: {breakdown}.'**
+  String anlStatusSummary(int total, String breakdown);
+
+  /// No description provided for @anlTimePriorityRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} on average, {count, plural, =1{1 task} other{{count} tasks}}'**
+  String anlTimePriorityRow(String average, int count);
+
+  /// No description provided for @anlEstimatesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{1 task} other{{total} tasks}} with an estimate: {estimated} planned, {spent} spent, accuracy {accuracy}%.'**
+  String anlEstimatesSummary(
+      int total, String estimated, String spent, int accuracy);
+
+  /// No description provided for @anlEstimatesVariance.
+  ///
+  /// In en, this message translates to:
+  /// **'Time spent against estimate'**
+  String get anlEstimatesVariance;
+
+  /// No description provided for @anlEstimatesNoVariance.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly as estimated'**
+  String get anlEstimatesNoVariance;
+
+  /// No description provided for @anlEstimatesOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} over'**
+  String anlEstimatesOver(String time);
+
+  /// No description provided for @anlEstimatesUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} under'**
+  String anlEstimatesUnder(String time);
+
+  /// No description provided for @anlHeatSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} tasks completed. Most on {day}, around {hour}.'**
+  String anlHeatSummary(int total, String day, String hour);
+
+  /// No description provided for @anlBurndownSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks went from {first} to {last} over the period.'**
+  String anlBurndownSummary(int first, int last);
+
+  /// No description provided for @anlBurndownRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} open, ideal {ideal}'**
+  String anlBurndownRow(int remaining, int ideal);
+
+  /// No description provided for @anlFocusSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} of focus in {sessions, plural, =1{1 session} other{{sessions} sessions}} over {days, plural, =1{1 day} other{{days} days}}, {average} per session.'**
+  String anlFocusSummary(String total, int sessions, int days, String average);
+
+  /// No description provided for @anlFocusTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total focus time'**
+  String get anlFocusTotal;
+
+  /// No description provided for @anlFocusSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get anlFocusSessions;
+
+  /// No description provided for @anlFocusActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with focus'**
+  String get anlFocusActiveDays;
+
+  /// No description provided for @anlFocusAverageDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Average on a day with focus'**
+  String get anlFocusAverageDay;
+
+  /// No description provided for @anlFocusBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get anlFocusBestDay;
+
+  /// No description provided for @anlFocusBestWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Best weekday'**
+  String get anlFocusBestWeekday;
+
+  /// No description provided for @anlHabitRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% ({done} of {eligible})'**
+  String anlHabitRow(int percent, int done, int eligible);
+
+  /// No description provided for @anlHabitsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of scheduled habit days done: {done} of {eligible}. Skipped days are left out.'**
+  String anlHabitsSummary(int percent, int done, int eligible);
+
+  /// No description provided for @anlMoodStrongPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity rise together strongly'**
+  String get anlMoodStrongPositive;
+
+  /// No description provided for @anlMoodModeratePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity tend to rise together'**
+  String get anlMoodModeratePositive;
+
+  /// No description provided for @anlMoodWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity show little link'**
+  String get anlMoodWeak;
+
+  /// No description provided for @anlMoodModerateNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity tends to be higher on lower-mood days'**
+  String get anlMoodModerateNegative;
+
+  /// No description provided for @anlMoodStrongNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity is strongly higher on lower-mood days'**
+  String get anlMoodStrongNegative;
+
+  /// No description provided for @anlMoodSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{strength} (correlation {r}) across {days, plural, =1{1 day} other{{days} days}}.'**
+  String anlMoodSummary(String strength, String r, int days);
+
+  /// No description provided for @anlMoodRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood {mood}, score {productivity} ({focus} focus, {tasks, plural, =1{1 task} other{{tasks} tasks}})'**
+  String anlMoodRow(int mood, int productivity, String focus, int tasks);
+
+  /// No description provided for @anlGoalOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'on track'**
+  String get anlGoalOnTrack;
+
+  /// No description provided for @anlGoalBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'behind'**
+  String get anlGoalBehind;
+
+  /// No description provided for @anlGoalRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%, {state}'**
+  String anlGoalRow(int percent, String state);
+
+  /// No description provided for @anlGoalDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress}% done, {time}% of the time used, heading for {projected}%, {days, plural, =1{1 day} other{{days} days}} left'**
+  String anlGoalDetail(int progress, int time, int projected, int days);
+
+  /// No description provided for @anlMonthlyCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks created'**
+  String get anlMonthlyCreated;
+
+  /// No description provided for @anlMonthlyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed'**
+  String get anlMonthlyCompleted;
+
+  /// No description provided for @anlMonthlyFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get anlMonthlyFocus;
+
+  /// No description provided for @anlMonthlyFocusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} in {sessions, plural, =1{1 session} other{{sessions} sessions}}'**
+  String anlMonthlyFocusValue(String time, int sessions);
+
+  /// No description provided for @anlMonthlyMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Average mood'**
+  String get anlMonthlyMood;
+
+  /// No description provided for @anlMonthlyMoodValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} over {days, plural, =1{1 day} other{{days} days}}'**
+  String anlMonthlyMoodValue(String average, int days);
+
+  /// No description provided for @anlMonthlyHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits done'**
+  String get anlMonthlyHabits;
+
+  /// No description provided for @anlMonthlyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {category}'**
+  String anlMonthlyCategory(String category);
+
+  /// No description provided for @anlMonthlySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} tasks completed and {created} created.'**
+  String anlMonthlySummary(int completed, int created);
+
+  /// No description provided for @anlSpokenFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String anlSpokenFigure(String label, String value);
+
+  /// No description provided for @anlSpokenFigureNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. {note}'**
+  String anlSpokenFigureNote(String label, String value, String note);
+
+  /// No description provided for @anlSpokenScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {score}. {parts}. {compare}'**
+  String anlSpokenScore(
+      String title, String score, String parts, String compare);
+
+  /// No description provided for @anlActivityLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get anlActivityLink;
+
+  /// No description provided for @anlPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get anlPaletteCommand;
+
+  /// No description provided for @actlogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get actlogTitle;
+
+  /// No description provided for @actlogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you created, completed, changed, deleted and restored on this device.'**
+  String get actlogSubtitle;
+
+  /// No description provided for @actlogCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get actlogCreated;
+
+  /// No description provided for @actlogCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get actlogCompleted;
+
+  /// No description provided for @actlogUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get actlogUpdated;
+
+  /// No description provided for @actlogDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get actlogDeleted;
+
+  /// No description provided for @actlogRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get actlogRestored;
+
+  /// No description provided for @actlogTypeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get actlogTypeTask;
+
+  /// No description provided for @actlogTypeHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit'**
+  String get actlogTypeHabit;
+
+  /// No description provided for @actlogTypeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get actlogTypeProject;
+
+  /// No description provided for @actlogTypeSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint'**
+  String get actlogTypeSprint;
+
+  /// No description provided for @actlogTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get actlogTypeOther;
+
+  /// No description provided for @actlogRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How far back'**
+  String get actlogRangeLabel;
+
+  /// No description provided for @actlogRange7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get actlogRange7;
+
+  /// No description provided for @actlogRange30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get actlogRange30;
+
+  /// No description provided for @actlogRange90.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get actlogRange90;
+
+  /// No description provided for @actlogRangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get actlogRangeAll;
+
+  /// No description provided for @actlogSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get actlogSearchHint;
+
+  /// No description provided for @actlogSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get actlogSearchClear;
+
+  /// No description provided for @actlogChipCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String actlogChipCount(String label, int count);
+
+  /// No description provided for @actlogTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =0{No entries} =1{1 entry} other{{total} entries}}'**
+  String actlogTotal(int total);
+
+  /// No description provided for @actlogEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity recorded'**
+  String get actlogEmptyTitle;
+
+  /// No description provided for @actlogEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create, complete, change or delete a task, a line appears here.'**
+  String get actlogEmptyBody;
+
+  /// No description provided for @actlogEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get actlogEmptyAction;
+
+  /// No description provided for @actlogNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries match'**
+  String get actlogNoMatchTitle;
+
+  /// No description provided for @actlogNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the filters or the search to see more.'**
+  String get actlogNoMatchBody;
+
+  /// No description provided for @actlogClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get actlogClearFilters;
+
+  /// No description provided for @actlogTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {limit} entries. Choose a shorter range to see the rest.'**
+  String actlogTruncated(int limit);
+
+  /// No description provided for @actlogToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get actlogToday;
+
+  /// No description provided for @actlogYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get actlogYesterday;
+
+  /// A day heading with the weekday, for example Mon, Nov 2, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String actlogDay(DateTime date);
+
+  /// No description provided for @actlogDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String actlogDayCount(int count);
+
+  /// No description provided for @actlogRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} · {type}'**
+  String actlogRow(String action, String type);
+
+  /// A time of day, for example 9:41 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String actlogTime(DateTime time);
+
+  /// No description provided for @actlogUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled'**
+  String get actlogUntitled;
+
+  /// No description provided for @actlogGone.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer exists'**
+  String get actlogGone;
+
+  /// No description provided for @actlogSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} {type} {name}, {time}'**
+  String actlogSpoken(String action, String type, String name, String time);
+
+  /// No description provided for @actlogSpokenGone.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} {type} {name}, {time}. No longer exists.'**
+  String actlogSpokenGone(String action, String type, String name, String time);
+
+  /// No description provided for @actlogClearOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear old entries'**
+  String get actlogClearOld;
+
+  /// No description provided for @actlogClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear old entries'**
+  String get actlogClearTitle;
+
+  /// No description provided for @actlogClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes entries from the log. The tasks, habits and projects they mention are not touched. This cannot be undone.'**
+  String get actlogClearBody;
+
+  /// No description provided for @actlogClearAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Older than'**
+  String get actlogClearAge;
+
+  /// No description provided for @actlogClearDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String actlogClearDays(int days);
+
+  /// The date is the cut-off day, for example Oct 3, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing is older than {date}.} =1{1 entry from before {date} will be removed.} other{{count} entries from before {date} will be removed.}}'**
+  String actlogClearCount(int count, DateTime date);
+
+  /// No description provided for @actlogClearNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no entries that old.'**
+  String get actlogClearNothing;
+
+  /// No description provided for @actlogClearCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actlogClearCancel;
+
+  /// No description provided for @actlogClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear entries'**
+  String get actlogClearConfirm;
+
+  /// No description provided for @actlogCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Cleared 1 entry.} other{Cleared {count} entries.}}'**
+  String actlogCleared(int count);
+
+  /// No description provided for @actlogPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get actlogPaletteCommand;
+
+  /// No description provided for @autoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automations'**
+  String get autoTitle;
+
+  /// No description provided for @autoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules that act on your tasks for you, and reminders that fire on a schedule.'**
+  String get autoSubtitle;
+
+  /// No description provided for @autoPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Automations'**
+  String get autoPaletteCommand;
+
+  /// No description provided for @autoTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation sections'**
+  String get autoTabsLabel;
+
+  /// No description provided for @autoTabRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get autoTabRules;
+
+  /// No description provided for @autoTabScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get autoTabScheduled;
+
+  /// No description provided for @autoTabLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Run log'**
+  String get autoTabLogs;
+
+  /// No description provided for @autoCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get autoCancel;
+
+  /// No description provided for @autoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get autoSave;
+
+  /// No description provided for @autoSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get autoSaving;
+
+  /// No description provided for @autoNoOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'No options'**
+  String get autoNoOptions;
+
+  /// No description provided for @autoUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed rule'**
+  String get autoUnnamed;
+
+  /// No description provided for @autoSampleTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample task'**
+  String get autoSampleTask;
+
+  /// No description provided for @autoNotifyDefaultBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An automation rule ran.'**
+  String get autoNotifyDefaultBody;
+
+  /// No description provided for @autoTrigStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'A task changes status'**
+  String get autoTrigStatus;
+
+  /// No description provided for @autoTrigDue.
+  ///
+  /// In en, this message translates to:
+  /// **'A due date arrives'**
+  String get autoTrigDue;
+
+  /// No description provided for @autoTrigDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Some days before a due date'**
+  String get autoTrigDaysBefore;
+
+  /// No description provided for @autoTrigTime.
+  ///
+  /// In en, this message translates to:
+  /// **'A time of day'**
+  String get autoTrigTime;
+
+  /// No description provided for @autoTrigCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'A task is completed'**
+  String get autoTrigCompleted;
+
+  /// No description provided for @autoTrigCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'A task is created'**
+  String get autoTrigCreated;
+
+  /// No description provided for @autoActKindPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the priority'**
+  String get autoActKindPriority;
+
+  /// No description provided for @autoActKindStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the status'**
+  String get autoActKindStatus;
+
+  /// No description provided for @autoActKindTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get autoActKindTag;
+
+  /// No description provided for @autoActKindNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a notification'**
+  String get autoActKindNotify;
+
+  /// No description provided for @autoActKindCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a task'**
+  String get autoActKindCreate;
+
+  /// No description provided for @autoActKindSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to a section'**
+  String get autoActKindSection;
+
+  /// No description provided for @autoActKindArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive the task'**
+  String get autoActKindArchive;
+
+  /// No description provided for @autoFieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'priority'**
+  String get autoFieldPriority;
+
+  /// No description provided for @autoFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'status'**
+  String get autoFieldStatus;
+
+  /// No description provided for @autoFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'category'**
+  String get autoFieldCategory;
+
+  /// No description provided for @autoFieldTags.
+  ///
+  /// In en, this message translates to:
+  /// **'tags'**
+  String get autoFieldTags;
+
+  /// No description provided for @autoFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'due date'**
+  String get autoFieldDue;
+
+  /// No description provided for @autoFieldProject.
+  ///
+  /// In en, this message translates to:
+  /// **'project'**
+  String get autoFieldProject;
+
+  /// No description provided for @autoFieldSection.
+  ///
+  /// In en, this message translates to:
+  /// **'section'**
+  String get autoFieldSection;
+
+  /// No description provided for @autoFieldAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'assignee'**
+  String get autoFieldAssignee;
+
+  /// No description provided for @autoOpIs.
+  ///
+  /// In en, this message translates to:
+  /// **'is'**
+  String get autoOpIs;
+
+  /// No description provided for @autoOpIsNot.
+  ///
+  /// In en, this message translates to:
+  /// **'is not'**
+  String get autoOpIsNot;
+
+  /// No description provided for @autoOpContains.
+  ///
+  /// In en, this message translates to:
+  /// **'contains'**
+  String get autoOpContains;
+
+  /// No description provided for @autoOpBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'is before'**
+  String get autoOpBefore;
+
+  /// No description provided for @autoOpAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'is after'**
+  String get autoOpAfter;
+
+  /// No description provided for @autoOpEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'is empty'**
+  String get autoOpEmpty;
+
+  /// No description provided for @autoOpNotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'is set'**
+  String get autoOpNotEmpty;
+
+  /// No description provided for @autoAnyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Any status'**
+  String get autoAnyStatus;
+
+  /// No description provided for @autoDaysEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get autoDaysEvery;
+
+  /// No description provided for @autoDaysWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every weekday'**
+  String get autoDaysWeekdays;
+
+  /// No description provided for @autoDaysWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Every weekend'**
+  String get autoDaysWeekend;
+
+  /// No description provided for @autoDaysList.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {days}'**
+  String autoDaysList(String days);
+
+  /// No description provided for @autoSumStatusAny.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task\'s status changes'**
+  String get autoSumStatusAny;
+
+  /// No description provided for @autoSumStatusFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task\'s status changes from {from}'**
+  String autoSumStatusFrom(String from);
+
+  /// No description provided for @autoSumStatusTo.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task\'s status changes to {to}'**
+  String autoSumStatusTo(String to);
+
+  /// No description provided for @autoSumStatusFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task\'s status changes from {from} to {to}'**
+  String autoSumStatusFromTo(String from, String to);
+
+  /// No description provided for @autoSumDue.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task\'s due date arrives'**
+  String get autoSumDue;
+
+  /// No description provided for @autoSumDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task is due in {days, plural, =1{1 day} other{{days} days}}'**
+  String autoSumDaysBefore(int days);
+
+  /// No description provided for @autoSumTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} at {time}'**
+  String autoSumTime(String days, String time);
+
+  /// No description provided for @autoSumCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task is completed'**
+  String get autoSumCompleted;
+
+  /// No description provided for @autoSumCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task is created'**
+  String get autoSumCreated;
+
+  /// No description provided for @autoCondIs.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is {value}'**
+  String autoCondIs(String field, String value);
+
+  /// No description provided for @autoCondIsNot.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is not {value}'**
+  String autoCondIsNot(String field, String value);
+
+  /// No description provided for @autoCondContains.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} contains {value}'**
+  String autoCondContains(String field, String value);
+
+  /// No description provided for @autoCondBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is before {value}'**
+  String autoCondBefore(String field, String value);
+
+  /// No description provided for @autoCondAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is after {value}'**
+  String autoCondAfter(String field, String value);
+
+  /// No description provided for @autoCondEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is empty'**
+  String autoCondEmpty(String field);
+
+  /// No description provided for @autoCondSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is set'**
+  String autoCondSet(String field);
+
+  /// No description provided for @autoCondTagsInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'tags include {value}'**
+  String autoCondTagsInclude(String value);
+
+  /// No description provided for @autoCondNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'there are no tags'**
+  String get autoCondNoTags;
+
+  /// No description provided for @autoCondHasTags.
+  ///
+  /// In en, this message translates to:
+  /// **'there are tags'**
+  String get autoCondHasTags;
+
+  /// No description provided for @autoValToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get autoValToday;
+
+  /// No description provided for @autoValInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{in 1 day} other{in {n} days}}'**
+  String autoValInDays(int n);
+
+  /// No description provided for @autoValDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String autoValDaysAgo(int n);
+
+  /// No description provided for @autoActPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'set the priority to {value}'**
+  String autoActPriority(String value);
+
+  /// No description provided for @autoActStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'set the status to {value}'**
+  String autoActStatus(String value);
+
+  /// No description provided for @autoActTag.
+  ///
+  /// In en, this message translates to:
+  /// **'add the tag \"{tag}\"'**
+  String autoActTag(String tag);
+
+  /// No description provided for @autoActNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'send a notification'**
+  String get autoActNotify;
+
+  /// No description provided for @autoActNotifyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'send a notification saying \"{message}\"'**
+  String autoActNotifyMessage(String message);
+
+  /// No description provided for @autoActCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'create the task \"{title}\"'**
+  String autoActCreate(String title);
+
+  /// No description provided for @autoActCreateDue.
+  ///
+  /// In en, this message translates to:
+  /// **'create the task \"{title}\" due in {days, plural, =1{1 day} other{{days} days}}'**
+  String autoActCreateDue(String title, int days);
+
+  /// No description provided for @autoActSection.
+  ///
+  /// In en, this message translates to:
+  /// **'move it to a section'**
+  String get autoActSection;
+
+  /// No description provided for @autoActArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'archive it'**
+  String get autoActArchive;
+
+  /// No description provided for @autoNoActionYet.
+  ///
+  /// In en, this message translates to:
+  /// **'(no action yet)'**
+  String get autoNoActionYet;
+
+  /// No description provided for @autoSumRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{trigger}, then {actions}.'**
+  String autoSumRule(String trigger, String actions);
+
+  /// No description provided for @autoSumRuleIf.
+  ///
+  /// In en, this message translates to:
+  /// **'{trigger}, if {conditions}, then {actions}.'**
+  String autoSumRuleIf(String trigger, String conditions, String actions);
+
+  /// No description provided for @autoAndJoin.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get autoAndJoin;
+
+  /// No description provided for @autoJoinLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{head} and {last}'**
+  String autoJoinLast(String head, String last);
+
+  /// No description provided for @autoIssueNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the rule a name.'**
+  String get autoIssueNameEmpty;
+
+  /// No description provided for @autoIssueNameLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the name to {max} characters.'**
+  String autoIssueNameLong(int max);
+
+  /// No description provided for @autoIssueNoActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one action.'**
+  String get autoIssueNoActions;
+
+  /// No description provided for @autoIssueTooManyActions.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule can have at most {max} actions.'**
+  String autoIssueTooManyActions(int max);
+
+  /// No description provided for @autoIssueTooManyConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule can have at most {max} conditions.'**
+  String autoIssueTooManyConditions(int max);
+
+  /// No description provided for @autoIssueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a number of days between 1 and 365.'**
+  String get autoIssueDays;
+
+  /// No description provided for @autoIssueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time of day.'**
+  String get autoIssueTime;
+
+  /// No description provided for @autoIssueWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays are Monday to Sunday.'**
+  String get autoIssueWeekday;
+
+  /// No description provided for @autoIssueSameStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'From and to are the same status, so this would never change.'**
+  String get autoIssueSameStatus;
+
+  /// No description provided for @autoIssueTimeNeedsTask.
+  ///
+  /// In en, this message translates to:
+  /// **'A time of day has no task, so it cannot change one. Use \"Create a task\" or \"Send a notification\".'**
+  String get autoIssueTimeNeedsTask;
+
+  /// No description provided for @autoIssueTimeConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'A time of day has no task to check, so it cannot have conditions.'**
+  String get autoIssueTimeConditions;
+
+  /// No description provided for @autoIssueOpNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'A condition uses a comparison that does not apply to its field.'**
+  String get autoIssueOpNotAllowed;
+
+  /// No description provided for @autoIssueValueMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value for the condition.'**
+  String get autoIssueValueMissing;
+
+  /// No description provided for @autoIssueValueInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'A condition has a value that is not valid for its field.'**
+  String get autoIssueValueInvalid;
+
+  /// No description provided for @autoIssueActionParam.
+  ///
+  /// In en, this message translates to:
+  /// **'An action is missing what it needs: a tag or a title.'**
+  String get autoIssueActionParam;
+
+  /// No description provided for @autoIssueDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'The same action appears twice.'**
+  String get autoIssueDuplicate;
+
+  /// No description provided for @autoIssueConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Two actions set the same field to different values. The last one wins.'**
+  String get autoIssueConflict;
+
+  /// No description provided for @autoLoopSelfShort.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule can set itself off.'**
+  String get autoLoopSelfShort;
+
+  /// No description provided for @autoLoopCycleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule can set off other rules that set it off again.'**
+  String get autoLoopCycleShort;
+
+  /// No description provided for @autoLoopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule could loop'**
+  String get autoLoopTitle;
+
+  /// No description provided for @autoLoopSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" can set itself off: its action causes the event that starts it. It runs once and is stopped the second time, but it probably does not do what you intend.'**
+  String autoLoopSelf(String name);
+
+  /// No description provided for @autoLoopCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules can set each other off in a circle: {names}. Each runs once and the chain is stopped, but the result depends on which runs first.'**
+  String autoLoopCycle(String names);
+
+  /// No description provided for @autoLoopAck.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand this rule can set itself off and want to save it anyway'**
+  String get autoLoopAck;
+
+  /// No description provided for @autoNeedAck.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick that you understand the loop warning to save.'**
+  String get autoNeedAck;
+
+  /// No description provided for @autoSkipDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'The rule is switched off.'**
+  String get autoSkipDisabled;
+
+  /// No description provided for @autoSkipConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'The task does not meet the conditions.'**
+  String get autoSkipConditions;
+
+  /// No description provided for @autoSkipDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: rules had already set each other off three times in a row.'**
+  String get autoSkipDepth;
+
+  /// No description provided for @autoSkipChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: this rule had already run in this chain, which is what a loop looks like.'**
+  String get autoSkipChain;
+
+  /// No description provided for @autoSkipEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule already ran for this event.'**
+  String get autoSkipEvent;
+
+  /// No description provided for @autoSkipRuleRate.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule has run too often in a short time.'**
+  String get autoSkipRuleRate;
+
+  /// No description provided for @autoSkipRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules have run too often in a short time.'**
+  String get autoSkipRate;
+
+  /// No description provided for @autoSkipNoTask.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has no task for the rule to act on.'**
+  String get autoSkipNoTask;
+
+  /// No description provided for @autoHealthUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No runs yet'**
+  String get autoHealthUnknown;
+
+  /// No description provided for @autoHealthHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get autoHealthHealthy;
+
+  /// No description provided for @autoHealthDegraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Some recent runs failed'**
+  String get autoHealthDegraded;
+
+  /// No description provided for @autoHealthFailing.
+  ///
+  /// In en, this message translates to:
+  /// **'Failing'**
+  String get autoHealthFailing;
+
+  /// No description provided for @autoHealthLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Health: {health}'**
+  String autoHealthLine(String health);
+
+  /// No description provided for @autoStatusSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get autoStatusSuccess;
+
+  /// No description provided for @autoStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get autoStatusFailed;
+
+  /// No description provided for @autoNewRule.
+  ///
+  /// In en, this message translates to:
+  /// **'New rule'**
+  String get autoNewRule;
+
+  /// No description provided for @autoEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules yet'**
+  String get autoEmptyTitle;
+
+  /// No description provided for @autoEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule watches for something in your tasks and does something about it, so you do not have to. For example, tag every completed task, or raise the priority of a task the day before it is due.'**
+  String get autoEmptyBody;
+
+  /// No description provided for @autoEmptyExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from an example'**
+  String get autoEmptyExamples;
+
+  /// No description provided for @autoRulesCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{active, plural, =1{1 rule on} other{{active} rules on}}, {failures, plural, =0{no failures in the last 7 days} =1{1 failure in the last 7 days} other{{failures} failures in the last 7 days}}'**
+  String autoRulesCounts(int active, int failures);
+
+  /// No description provided for @autoFailingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" keeps failing'**
+  String autoFailingTitle(String name);
+
+  /// No description provided for @autoFailingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its last three runs all failed. Look at the run log to see why, then fix or switch off the rule.'**
+  String get autoFailingBody;
+
+  /// No description provided for @autoViewLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'View the log'**
+  String get autoViewLogs;
+
+  /// No description provided for @autoColRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get autoColRule;
+
+  /// No description provided for @autoColRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs'**
+  String get autoColRuns;
+
+  /// No description provided for @autoColLastRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Last run'**
+  String get autoColLastRun;
+
+  /// No description provided for @autoColHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get autoColHealth;
+
+  /// No description provided for @autoNeverRan.
+  ///
+  /// In en, this message translates to:
+  /// **'Never run'**
+  String get autoNeverRan;
+
+  /// Date and time of the last run, for example Nov 2, 9:41 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} {time}, {status}'**
+  String autoLastRun(DateTime date, DateTime time, String status);
+
+  /// No description provided for @autoRunsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs: {count}. Last run: {last}'**
+  String autoRunsLine(int count, String last);
+
+  /// No description provided for @autoTestRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Test {name}'**
+  String autoTestRule(String name);
+
+  /// No description provided for @autoEditRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String autoEditRule(String name);
+
+  /// No description provided for @autoDuplicateRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate {name}'**
+  String autoDuplicateRule(String name);
+
+  /// No description provided for @autoMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String autoMoveUp(String name);
+
+  /// No description provided for @autoMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String autoMoveDown(String name);
+
+  /// No description provided for @autoLogsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Run log of {name}'**
+  String autoLogsOf(String name);
+
+  /// No description provided for @autoDeleteRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String autoDeleteRule(String name);
+
+  /// No description provided for @autoDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String autoDeleteTitle(String name);
+
+  /// No description provided for @autoDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The rule stops running. Its run log stays. You can undo this for a short while.'**
+  String get autoDeleteBody;
+
+  /// No description provided for @autoDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get autoDeleteConfirm;
+
+  /// No description provided for @autoDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\".'**
+  String autoDeleted(String name);
+
+  /// No description provided for @autoDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied \"{name}\". The copy is switched off until you turn it on.'**
+  String autoDuplicated(String name);
+
+  /// No description provided for @autoBuilderTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New rule'**
+  String get autoBuilderTitleNew;
+
+  /// No description provided for @autoBuilderTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit rule'**
+  String get autoBuilderTitleEdit;
+
+  /// No description provided for @autoBuilderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what starts the rule, what must be true, and what happens.'**
+  String get autoBuilderSubtitle;
+
+  /// No description provided for @autoBuilderGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule no longer exists'**
+  String get autoBuilderGoneTitle;
+
+  /// No description provided for @autoBuilderGoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was deleted, possibly on another device.'**
+  String get autoBuilderGoneBody;
+
+  /// No description provided for @autoBuilderBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to automations'**
+  String get autoBuilderBack;
+
+  /// No description provided for @autoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule name'**
+  String get autoName;
+
+  /// No description provided for @autoNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Tag finished tasks'**
+  String get autoNameHint;
+
+  /// No description provided for @autoEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get autoEnabled;
+
+  /// No description provided for @autoSecTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Trigger'**
+  String get autoSecTrigger;
+
+  /// No description provided for @autoSecTriggerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what event starts this rule.'**
+  String get autoSecTriggerHint;
+
+  /// No description provided for @autoSecConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get autoSecConditions;
+
+  /// No description provided for @autoSecConditionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only run when these are true. Optional.'**
+  String get autoSecConditionsHint;
+
+  /// No description provided for @autoSecActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get autoSecActions;
+
+  /// No description provided for @autoSecActionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what happens.'**
+  String get autoSecActionsHint;
+
+  /// No description provided for @autoSecReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get autoSecReview;
+
+  /// No description provided for @autoStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}: {name}'**
+  String autoStepLabel(int step, int total, String name);
+
+  /// No description provided for @autoStepBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get autoStepBack;
+
+  /// No description provided for @autoStepNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get autoStepNext;
+
+  /// No description provided for @autoTriggerEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get autoTriggerEvent;
+
+  /// No description provided for @autoTrigFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From status'**
+  String get autoTrigFrom;
+
+  /// No description provided for @autoTrigTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To status'**
+  String get autoTrigTo;
+
+  /// No description provided for @autoTrigDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days before the due date'**
+  String get autoTrigDays;
+
+  /// No description provided for @autoTrigAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get autoTrigAt;
+
+  /// No description provided for @autoTrigOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'On these days'**
+  String get autoTrigOnDays;
+
+  /// No description provided for @autoTrigDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No day chosen means every day.'**
+  String get autoTrigDaysHint;
+
+  /// No description provided for @autoTrigDueNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on the day a task\'s due date arrives, for tasks that are still open.'**
+  String get autoTrigDueNote;
+
+  /// No description provided for @autoTrigCompletedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs when a task is marked completed, wherever it was made.'**
+  String get autoTrigCompletedNote;
+
+  /// No description provided for @autoTrigCreatedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs when a task is created on this device.'**
+  String get autoTrigCreatedNote;
+
+  /// No description provided for @autoCondNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No conditions: the rule runs for every task the trigger finds.'**
+  String get autoCondNone;
+
+  /// No description provided for @autoCondTimeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A time of day has no task to check, so it cannot have conditions.'**
+  String get autoCondTimeNote;
+
+  /// No description provided for @autoCondAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a condition'**
+  String get autoCondAdd;
+
+  /// No description provided for @autoCondAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'AND'**
+  String get autoCondAnd;
+
+  /// No description provided for @autoCondField.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get autoCondField;
+
+  /// No description provided for @autoCondOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison'**
+  String get autoCondOperator;
+
+  /// No description provided for @autoCondValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get autoCondValue;
+
+  /// No description provided for @autoCondRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this condition'**
+  String get autoCondRemove;
+
+  /// No description provided for @autoChooseProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get autoChooseProject;
+
+  /// No description provided for @autoNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet'**
+  String get autoNoProjects;
+
+  /// No description provided for @autoValAheadOption.
+  ///
+  /// In en, this message translates to:
+  /// **'In some days'**
+  String get autoValAheadOption;
+
+  /// No description provided for @autoValBehindOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Some days ago'**
+  String get autoValBehindOption;
+
+  /// No description provided for @autoValDateOption.
+  ///
+  /// In en, this message translates to:
+  /// **'On a date'**
+  String get autoValDateOption;
+
+  /// No description provided for @autoValDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of days'**
+  String get autoValDays;
+
+  /// No description provided for @autoActAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an action'**
+  String get autoActAdd;
+
+  /// No description provided for @autoActKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get autoActKind;
+
+  /// No description provided for @autoActRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this action'**
+  String get autoActRemove;
+
+  /// No description provided for @autoActNoSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving to a section is not available: this version has no sections.'**
+  String get autoActNoSections;
+
+  /// No description provided for @autoActNeedsTask.
+  ///
+  /// In en, this message translates to:
+  /// **'A time of day has no task to change.'**
+  String get autoActNeedsTask;
+
+  /// No description provided for @autoParamPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get autoParamPriority;
+
+  /// No description provided for @autoParamStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get autoParamStatus;
+
+  /// No description provided for @autoParamTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get autoParamTag;
+
+  /// No description provided for @autoParamMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get autoParamMessage;
+
+  /// No description provided for @autoParamMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What the notification says'**
+  String get autoParamMessageHint;
+
+  /// No description provided for @autoParamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title of the new task'**
+  String get autoParamTitle;
+
+  /// No description provided for @autoParamDueIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in days'**
+  String get autoParamDueIn;
+
+  /// No description provided for @autoParamDueInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for no due date.'**
+  String get autoParamDueInHint;
+
+  /// No description provided for @autoSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule summary'**
+  String get autoSummaryTitle;
+
+  /// No description provided for @autoTestCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test and validate'**
+  String get autoTestCardTitle;
+
+  /// No description provided for @autoTestCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See how many tasks the rule would act on, and what it would do for a sample event. Nothing is changed.'**
+  String get autoTestCardBody;
+
+  /// No description provided for @autoPreviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{considered, plural, =1{1 task fits} other{{considered} tasks fit}} the trigger right now; the rule would act on {matching}.'**
+  String autoPreviewCount(int matching, int considered);
+
+  /// No description provided for @autoPreviewTime.
+  ///
+  /// In en, this message translates to:
+  /// **'A time of day has no task, so there is nothing to count.'**
+  String get autoPreviewTime;
+
+  /// No description provided for @autoTestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Test the rule'**
+  String get autoTestButton;
+
+  /// No description provided for @autoTestNeedsValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the problems with the rule first.'**
+  String get autoTestNeedsValid;
+
+  /// No description provided for @autoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved \"{name}\".'**
+  String autoSaved(String name);
+
+  /// No description provided for @autoSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rule could not be saved.'**
+  String get autoSaveFailed;
+
+  /// No description provided for @autoRecentRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent runs'**
+  String get autoRecentRuns;
+
+  /// No description provided for @autoRecentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule has not run yet.'**
+  String get autoRecentNone;
+
+  /// No description provided for @autoTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test result'**
+  String get autoTestTitle;
+
+  /// No description provided for @autoTestClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get autoTestClose;
+
+  /// No description provided for @autoTestEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Test event: {trigger}, for the task \"{title}\".'**
+  String autoTestEvent(String trigger, String title);
+
+  /// No description provided for @autoTestEventTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Test event: {trigger}{day}.'**
+  String autoTestEventTime(String trigger, String day);
+
+  /// A weekday and date, for example Mon, Nov 2.
+  ///
+  /// In en, this message translates to:
+  /// **' on {date}'**
+  String autoTestOnDay(DateTime date);
+
+  /// No description provided for @autoTestSynthetic.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no tasks, so a made-up sample task was used.'**
+  String get autoTestSynthetic;
+
+  /// No description provided for @autoTestWouldRun.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This event would run 1 action.} other{This event would run {count} actions.}}'**
+  String autoTestWouldRun(int count);
+
+  /// No description provided for @autoTestWouldNotRun.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule would not run for this event.'**
+  String get autoTestWouldNotRun;
+
+  /// No description provided for @autoTestThisRule.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule'**
+  String get autoTestThisRule;
+
+  /// No description provided for @autoTestChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'would change the task'**
+  String get autoTestChanged;
+
+  /// No description provided for @autoTestNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing to change'**
+  String get autoTestNoChange;
+
+  /// No description provided for @autoTestNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'would notify: {text}'**
+  String autoTestNotify(String text);
+
+  /// No description provided for @autoTestNotifyDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'would notify'**
+  String get autoTestNotifyDefault;
+
+  /// No description provided for @autoTestCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'would create \"{title}\"'**
+  String autoTestCreated(String title);
+
+  /// No description provided for @autoTestAlreadyCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'already created'**
+  String get autoTestAlreadyCreated;
+
+  /// No description provided for @autoTestLoopGuard.
+  ///
+  /// In en, this message translates to:
+  /// **'Some rules were stopped to prevent a loop: they had already run in this chain.'**
+  String get autoTestLoopGuard;
+
+  /// No description provided for @autoTestTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'The test stopped early because the chain of rules was very long.'**
+  String get autoTestTruncated;
+
+  /// No description provided for @autoTestNothingWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed or sent.'**
+  String get autoTestNothingWritten;
+
+  /// No description provided for @autoLogDryRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Test run'**
+  String get autoLogDryRun;
+
+  /// No description provided for @autoLogNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to change.'**
+  String get autoLogNothing;
+
+  /// No description provided for @autoLogAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already created.'**
+  String get autoLogAlready;
+
+  /// No description provided for @autoLogArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived the task.'**
+  String get autoLogArchived;
+
+  /// No description provided for @autoLogNotifyOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for TaskFlow, so the notification was not shown.'**
+  String get autoLogNotifyOff;
+
+  /// No description provided for @autoLogNoSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving to a section is not available in this version.'**
+  String get autoLogNoSections;
+
+  /// No description provided for @autoLogNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Notified: {text}'**
+  String autoLogNotified(String text);
+
+  /// No description provided for @autoLogTagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Added the tag \"{tag}\".'**
+  String autoLogTagged(String tag);
+
+  /// No description provided for @autoLogCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created the task \"{title}\".'**
+  String autoLogCreated(String title);
+
+  /// No description provided for @autoLogPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority set to {value}.'**
+  String autoLogPriority(String value);
+
+  /// No description provided for @autoLogStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status set to {value}.'**
+  String autoLogStatus(String value);
+
+  /// No description provided for @autoLogFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The action could not run.'**
+  String get autoLogFailed;
+
+  /// No description provided for @autoPrimaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where scheduled triggers and time rules run'**
+  String get autoPrimaryTitle;
+
+  /// No description provided for @autoPrimaryToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run them on this device'**
+  String get autoPrimaryToggle;
+
+  /// No description provided for @autoPrimaryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the automation device: it runs rules with a time, due dates, and scheduled triggers while TaskFlow is open. Only one of your devices should.'**
+  String get autoPrimaryOn;
+
+  /// No description provided for @autoPrimaryOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Another device runs rules with a time and scheduled triggers. They will not fire here.'**
+  String get autoPrimaryOff;
+
+  /// No description provided for @autoOpenOnlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'They fire only while TaskFlow is open on that device.'**
+  String get autoOpenOnlyNote;
+
+  /// No description provided for @autoNotifyOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off'**
+  String get autoNotifyOffTitle;
+
+  /// No description provided for @autoNotifyOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Triggers and notification actions cannot show anything until notifications are allowed for TaskFlow.'**
+  String get autoNotifyOffBody;
+
+  /// No description provided for @autoNotifyOffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get autoNotifyOffAction;
+
+  /// No description provided for @autoSchedNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New scheduled trigger'**
+  String get autoSchedNew;
+
+  /// No description provided for @autoSchedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No scheduled triggers'**
+  String get autoSchedEmptyTitle;
+
+  /// No description provided for @autoSchedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A scheduled trigger shows a message at a time you choose, every day or on the days you pick. For example, a review reminder at 17:00 on weekdays.'**
+  String get autoSchedEmptyBody;
+
+  /// No description provided for @autoSchedWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'{frequency} at {time}'**
+  String autoSchedWhen(String frequency, String time);
+
+  /// No description provided for @autoSchedNeverFired.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not fired on this device'**
+  String get autoSchedNeverFired;
+
+  /// A date, for example Nov 2, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Last fired on this device: {date}'**
+  String autoSchedLastFired(DateTime date);
+
+  /// No description provided for @autoSchedNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not fire on this device: another device runs scheduled triggers.'**
+  String get autoSchedNotHere;
+
+  /// No description provided for @autoSchedNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot show its message: notifications are turned off for TaskFlow.'**
+  String get autoSchedNoPermission;
+
+  /// No description provided for @autoSchedTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test {name} now'**
+  String autoSchedTest(String name);
+
+  /// No description provided for @autoSchedEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String autoSchedEdit(String name);
+
+  /// No description provided for @autoSchedDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String autoSchedDelete(String name);
+
+  /// No description provided for @autoSchedDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String autoSchedDeleteTitle(String name);
+
+  /// No description provided for @autoSchedDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It stops firing. You can undo this for a short while.'**
+  String get autoSchedDeleteBody;
+
+  /// No description provided for @autoSchedDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\".'**
+  String autoSchedDeleted(String name);
+
+  /// No description provided for @autoSchedTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification sent.'**
+  String get autoSchedTested;
+
+  /// No description provided for @autoSchedTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The notification could not be sent.'**
+  String get autoSchedTestFailed;
+
+  /// No description provided for @autoSchedFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New scheduled trigger'**
+  String get autoSchedFormNew;
+
+  /// No description provided for @autoSchedFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit scheduled trigger'**
+  String get autoSchedFormEdit;
+
+  /// No description provided for @autoSchedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get autoSchedTime;
+
+  /// No description provided for @autoSchedFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get autoSchedFrequency;
+
+  /// No description provided for @autoSchedChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'On chosen days'**
+  String get autoSchedChosen;
+
+  /// No description provided for @autoSchedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get autoSchedMessage;
+
+  /// No description provided for @autoSchedMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What the notification says'**
+  String get autoSchedMessageHint;
+
+  /// No description provided for @autoSchedNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the trigger a name.'**
+  String get autoSchedNameRequired;
+
+  /// No description provided for @autoSchedDaysRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get autoSchedDaysRequired;
+
+  /// No description provided for @autoLogsRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get autoLogsRule;
+
+  /// No description provided for @autoLogsAllRules.
+  ///
+  /// In en, this message translates to:
+  /// **'All rules'**
+  String get autoLogsAllRules;
+
+  /// No description provided for @autoLogsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get autoLogsStatus;
+
+  /// No description provided for @autoLogsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get autoLogsAll;
+
+  /// No description provided for @autoLogsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear old entries'**
+  String get autoLogsClear;
+
+  /// No description provided for @autoLogsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export log'**
+  String get autoLogsExport;
+
+  /// No description provided for @autoLogsExportName.
+  ///
+  /// In en, this message translates to:
+  /// **'automation-log.csv'**
+  String get autoLogsExportName;
+
+  /// No description provided for @autoLogsExportNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to export.'**
+  String get autoLogsExportNothing;
+
+  /// No description provided for @autoLogsExported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Exported 1 entry.} other{Exported {count} entries.}}'**
+  String autoLogsExported(int count);
+
+  /// No description provided for @autoLogsExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The log could not be exported.'**
+  String get autoLogsExportFailed;
+
+  /// No description provided for @autoLogsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No automation has run yet'**
+  String get autoLogsEmptyTitle;
+
+  /// No description provided for @autoLogsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a rule runs, what it did is listed here.'**
+  String get autoLogsEmptyBody;
+
+  /// No description provided for @autoLogsNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries match'**
+  String get autoLogsNoMatchTitle;
+
+  /// No description provided for @autoLogsNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the rule or the result to see more.'**
+  String get autoLogsNoMatchBody;
+
+  /// No description provided for @autoLogsClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get autoLogsClearFilters;
+
+  /// No description provided for @autoLogsTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {shown} of {total} entries. Choose a rule to see fewer.'**
+  String autoLogsTruncated(int shown, int total);
+
+  /// No description provided for @autoLogTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task: {title}'**
+  String autoLogTask(String title);
+
+  /// No description provided for @autoLogTaskGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The task no longer exists'**
+  String get autoLogTaskGone;
+
+  /// Date and time of a log entry, for example Nov 2, 9:41 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} {time}'**
+  String autoLogTime(DateTime date, DateTime time);
+
+  /// No description provided for @autoLogsClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear old entries'**
+  String get autoLogsClearTitle;
+
+  /// No description provided for @autoLogsClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes older entries from the run log. The last week is always kept, because rules read recent runs to avoid running twice. This cannot be undone.'**
+  String get autoLogsClearBody;
+
+  /// No description provided for @autoLogsClearAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Older than'**
+  String get autoLogsClearAge;
+
+  /// No description provided for @autoLogsClearDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String autoLogsClearDays(int days);
+
+  /// No description provided for @autoLogsClearCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No entries are that old.} =1{1 entry will be removed.} other{{count} entries will be removed.}}'**
+  String autoLogsClearCount(int count);
+
+  /// No description provided for @autoLogsClearNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no entries that old.'**
+  String get autoLogsClearNothing;
+
+  /// No description provided for @autoLogsClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear entries'**
+  String get autoLogsClearConfirm;
+
+  /// No description provided for @autoLogsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Cleared 1 entry.} other{Cleared {count} entries.}}'**
+  String autoLogsCleared(int count);
+
+  /// No description provided for @autoCsvTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get autoCsvTime;
+
+  /// No description provided for @autoCsvRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get autoCsvRule;
+
+  /// No description provided for @autoCsvStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get autoCsvStatus;
+
+  /// No description provided for @autoCsvMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get autoCsvMessage;
+
+  /// No description provided for @autoCsvTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task id'**
+  String get autoCsvTask;
+
+  /// No description provided for @autoTplTagDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag finished tasks'**
+  String get autoTplTagDoneTitle;
+
+  /// No description provided for @autoTplTagDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task is completed, add a tag to it.'**
+  String get autoTplTagDoneBody;
+
+  /// No description provided for @autoTplTagDoneTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get autoTplTagDoneTag;
+
+  /// No description provided for @autoTplDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the priority the day before'**
+  String get autoTplDueTitle;
+
+  /// No description provided for @autoTplDueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One day before a task is due, make it very high priority.'**
+  String get autoTplDueBody;
+
+  /// No description provided for @autoTplReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review reminder'**
+  String get autoTplReviewTitle;
+
+  /// No description provided for @autoTplReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On weekdays at 17:00, remind me to look over the day.'**
+  String get autoTplReviewBody;
+
+  /// No description provided for @autoTplReviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your day'**
+  String get autoTplReviewMessage;
+
+  /// No description provided for @autoTplFollowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up on completion'**
+  String get autoTplFollowTitle;
+
+  /// No description provided for @autoTplFollowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a task is completed, create a follow-up task due in a week.'**
+  String get autoTplFollowBody;
+
+  /// No description provided for @autoTplFollowTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up'**
+  String get autoTplFollowTask;
 }
 
 class _AppLocalizationsDelegate

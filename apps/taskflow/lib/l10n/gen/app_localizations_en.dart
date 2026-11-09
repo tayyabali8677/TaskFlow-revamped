@@ -19255,4 +19255,2175 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kgrLegend =>
       'Lines show links in the text and to tasks, and notes that share a tag or a task. Dragging a node only moves it for now; the graph is drawn from your data.';
+
+  @override
+  String get anlTitle => 'Analytics';
+
+  @override
+  String get anlSubtitle =>
+      'Insights from your tasks, habits, focus time and goals.';
+
+  @override
+  String get anlPeriodControl => 'Time period';
+
+  @override
+  String get anlPeriod7d => '7D';
+
+  @override
+  String get anlPeriod30d => '30D';
+
+  @override
+  String get anlPeriod90d => '90D';
+
+  @override
+  String get anlPeriod1y => '1Y';
+
+  @override
+  String get anlPeriodCustom => 'Custom';
+
+  @override
+  String anlRange(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String anlRangeShort(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String anlDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String anlWeekOf(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Week of $dateString';
+  }
+
+  @override
+  String anlMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String anlMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String anlHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String anlHour(int hour) {
+    return '$hour:00';
+  }
+
+  @override
+  String anlCountPercent(int count, int percent) {
+    return '$count ($percent%)';
+  }
+
+  @override
+  String get anlCustomTitle => 'Custom period';
+
+  @override
+  String get anlCustomStart => 'From';
+
+  @override
+  String get anlCustomEnd => 'To';
+
+  @override
+  String get anlCustomApply => 'Apply';
+
+  @override
+  String get anlCustomCancel => 'Cancel';
+
+  @override
+  String get anlCustomInvalid => 'The end date is before the start date.';
+
+  @override
+  String get anlChooseCharts => 'Choose charts';
+
+  @override
+  String get anlChooseTitle => 'Charts to show';
+
+  @override
+  String get anlChooseBody =>
+      'Switch off the charts you do not need. The choice is kept on this device.';
+
+  @override
+  String get anlChooseShowAll => 'Show all';
+
+  @override
+  String get anlChooseDone => 'Done';
+
+  @override
+  String get anlAllHiddenTitle => 'Every chart is hidden';
+
+  @override
+  String get anlAllHiddenBody => 'Show the charts again to see your analytics.';
+
+  @override
+  String anlChartErrorTitle(String chart) {
+    return '$chart could not be loaded';
+  }
+
+  @override
+  String get anlChartErrorBody =>
+      'The other charts are not affected. Try again.';
+
+  @override
+  String get anlNotEnoughTitle => 'Not enough data yet';
+
+  @override
+  String anlNotEnoughNeeds(String needs) {
+    return 'This needs $needs.';
+  }
+
+  @override
+  String get anlShowNumbers => 'Show the numbers';
+
+  @override
+  String get anlHideNumbers => 'Hide the numbers';
+
+  @override
+  String get anlScoreTitle => 'Productivity score';
+
+  @override
+  String anlScoreValue(int score) {
+    return '$score out of 100';
+  }
+
+  @override
+  String anlScorePartCompletion(int percent) {
+    return 'Completion $percent%';
+  }
+
+  @override
+  String anlScorePartOnTime(int percent) {
+    return 'On time $percent%';
+  }
+
+  @override
+  String anlScorePartFocus(int percent) {
+    return 'Focus days $percent%';
+  }
+
+  @override
+  String anlScoreUp(int points, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Up $points points on the previous $_temp0';
+  }
+
+  @override
+  String anlScoreDown(int points, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Down $points points on the previous $_temp0';
+  }
+
+  @override
+  String anlScoreSame(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'The same as the previous $_temp0';
+  }
+
+  @override
+  String anlScoreNoBase(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'No score for the previous $_temp0 to compare with';
+  }
+
+  @override
+  String get anlNeedsScore =>
+      'tasks created or completed, or focus sessions, in this period';
+
+  @override
+  String anlDeltaUp(int percent, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Up $percent% on the previous $_temp0';
+  }
+
+  @override
+  String anlDeltaDown(int percent, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Down $percent% on the previous $_temp0';
+  }
+
+  @override
+  String anlDeltaSame(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'The same as the previous $_temp0';
+  }
+
+  @override
+  String anlDeltaNoBase(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Nothing in the previous $_temp0 to compare with';
+  }
+
+  @override
+  String get anlFigCompleted => 'Tasks completed';
+
+  @override
+  String get anlFigRate => 'Completion rate';
+
+  @override
+  String get anlFigRateNeeds => 'Needs a task created in this period';
+
+  @override
+  String get anlFigFocus => 'Focus time';
+
+  @override
+  String get anlFigHabits => 'Habit consistency';
+
+  @override
+  String get anlFigHabitsNeeds => 'Needs a scheduled habit day in this period';
+
+  @override
+  String get anlFigStreak => 'Active streak';
+
+  @override
+  String get anlFigNone => 'None yet';
+
+  @override
+  String anlFigDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String anlFigLongest(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Longest $_temp0';
+  }
+
+  @override
+  String get anlTrendTitle => 'Tasks created and completed';
+
+  @override
+  String get anlVelocityTitle => 'Weekly velocity';
+
+  @override
+  String get anlVelocitySubtitle => 'Tasks completed per week, last 12 weeks';
+
+  @override
+  String get anlStatusTitle => 'Tasks by status';
+
+  @override
+  String get anlPriorityTitle => 'Tasks by priority';
+
+  @override
+  String get anlTimePriorityTitle => 'Time per priority';
+
+  @override
+  String get anlTimePrioritySubtitle => 'Average time spent per task';
+
+  @override
+  String get anlEstimatesTitle => 'Estimates against time spent';
+
+  @override
+  String get anlHeatTitle => 'When you finish tasks';
+
+  @override
+  String get anlHeatSubtitle => 'Completions by weekday and hour of the day';
+
+  @override
+  String get anlBurndownTitle => 'Open tasks';
+
+  @override
+  String get anlBurndownSubtitle => 'Open tasks at the end of each day';
+
+  @override
+  String get anlTimeProjectTitle => 'Time per project';
+
+  @override
+  String get anlTimeAreaTitle => 'Time per area';
+
+  @override
+  String get anlFocusTitle => 'Focus time';
+
+  @override
+  String get anlHabitsTitle => 'Habit completion';
+
+  @override
+  String get anlMoodTitle => 'Mood and productivity';
+
+  @override
+  String get anlMoodSubtitle => 'One point per day with a mood log';
+
+  @override
+  String get anlGoalsTitle => 'Goal progress';
+
+  @override
+  String anlMonthlyTitle(String month) {
+    return 'Monthly report: $month';
+  }
+
+  @override
+  String get anlMonthlyChooserName => 'Monthly report';
+
+  @override
+  String get anlNeedsTrend =>
+      'tasks created or completed in at least two separate parts of this period';
+
+  @override
+  String get anlNeedsVelocity =>
+      'at least one task completed in the last 12 weeks';
+
+  @override
+  String get anlNeedsStatus =>
+      'at least one task created, due or completed in this period';
+
+  @override
+  String get anlNeedsPriority =>
+      'at least one task with a priority in this period';
+
+  @override
+  String get anlNeedsTimePriority =>
+      'time tracked on tasks that have a priority';
+
+  @override
+  String get anlNeedsEstimates =>
+      'tasks with both an estimate and tracked time';
+
+  @override
+  String get anlNeedsHeat =>
+      'at least 5 completed tasks with a recorded time of day';
+
+  @override
+  String get anlNeedsBurndown => 'at least one open task in this period';
+
+  @override
+  String get anlNeedsTimeProject =>
+      'tracked time in this period that is assigned to a project';
+
+  @override
+  String get anlNeedsTimeArea =>
+      'tracked time in this period that is assigned to an area';
+
+  @override
+  String get anlNeedsFocus =>
+      'at least one finished focus session in this period';
+
+  @override
+  String get anlNeedsHabits =>
+      'at least one scheduled habit day in this period';
+
+  @override
+  String get anlNeedsMood =>
+      'at least 3 days with a mood log and either focus time or a completed task';
+
+  @override
+  String get anlNeedsGoals =>
+      'a goal with a key result, in a quarter that has started';
+
+  @override
+  String anlNeedsMonthly(String month) {
+    return 'some activity in $month';
+  }
+
+  @override
+  String get anlLegendCreated => 'Created';
+
+  @override
+  String get anlLegendCompleted => 'Completed';
+
+  @override
+  String get anlLegendRemaining => 'Open tasks';
+
+  @override
+  String get anlLegendIdeal => 'Ideal pace';
+
+  @override
+  String get anlLegendOver => 'Took longer than estimated';
+
+  @override
+  String get anlLegendOnTrack => 'About as estimated';
+
+  @override
+  String get anlLegendUnder => 'Faster than estimated';
+
+  @override
+  String get anlNoProject => 'No project';
+
+  @override
+  String get anlNoArea => 'No area';
+
+  @override
+  String get anlHabitGone => 'A deleted habit';
+
+  @override
+  String anlTrendSummary(int created, int completed, int rate) {
+    return 'Created $created and completed $completed tasks. Of the tasks created in this period, $rate% are completed.';
+  }
+
+  @override
+  String anlTrendRow(int created, int completed) {
+    return '$created created, $completed completed';
+  }
+
+  @override
+  String anlVelocitySummary(String average, int current) {
+    return 'An average of $average tasks a week; $current so far this week.';
+  }
+
+  @override
+  String anlStatusSummary(int total, String breakdown) {
+    return '$total tasks: $breakdown.';
+  }
+
+  @override
+  String anlTimePriorityRow(String average, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$average on average, $_temp0';
+  }
+
+  @override
+  String anlEstimatesSummary(
+      int total, String estimated, String spent, int accuracy) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total tasks',
+      one: '1 task',
+    );
+    return '$_temp0 with an estimate: $estimated planned, $spent spent, accuracy $accuracy%.';
+  }
+
+  @override
+  String get anlEstimatesVariance => 'Time spent against estimate';
+
+  @override
+  String get anlEstimatesNoVariance => 'Exactly as estimated';
+
+  @override
+  String anlEstimatesOver(String time) {
+    return '$time over';
+  }
+
+  @override
+  String anlEstimatesUnder(String time) {
+    return '$time under';
+  }
+
+  @override
+  String anlHeatSummary(int total, String day, String hour) {
+    return '$total tasks completed. Most on $day, around $hour.';
+  }
+
+  @override
+  String anlBurndownSummary(int first, int last) {
+    return 'Open tasks went from $first to $last over the period.';
+  }
+
+  @override
+  String anlBurndownRow(int remaining, int ideal) {
+    return '$remaining open, ideal $ideal';
+  }
+
+  @override
+  String anlFocusSummary(String total, int sessions, int days, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '1 session',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$total of focus in $_temp0 over $_temp1, $average per session.';
+  }
+
+  @override
+  String get anlFocusTotal => 'Total focus time';
+
+  @override
+  String get anlFocusSessions => 'Sessions';
+
+  @override
+  String get anlFocusActiveDays => 'Days with focus';
+
+  @override
+  String get anlFocusAverageDay => 'Average on a day with focus';
+
+  @override
+  String get anlFocusBestDay => 'Best day';
+
+  @override
+  String get anlFocusBestWeekday => 'Best weekday';
+
+  @override
+  String anlHabitRow(int percent, int done, int eligible) {
+    return '$percent% ($done of $eligible)';
+  }
+
+  @override
+  String anlHabitsSummary(int percent, int done, int eligible) {
+    return '$percent% of scheduled habit days done: $done of $eligible. Skipped days are left out.';
+  }
+
+  @override
+  String get anlMoodStrongPositive =>
+      'Mood and productivity rise together strongly';
+
+  @override
+  String get anlMoodModeratePositive =>
+      'Mood and productivity tend to rise together';
+
+  @override
+  String get anlMoodWeak => 'Mood and productivity show little link';
+
+  @override
+  String get anlMoodModerateNegative =>
+      'Productivity tends to be higher on lower-mood days';
+
+  @override
+  String get anlMoodStrongNegative =>
+      'Productivity is strongly higher on lower-mood days';
+
+  @override
+  String anlMoodSummary(String strength, String r, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$strength (correlation $r) across $_temp0.';
+  }
+
+  @override
+  String anlMoodRow(int mood, int productivity, String focus, int tasks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    return 'Mood $mood, score $productivity ($focus focus, $_temp0)';
+  }
+
+  @override
+  String get anlGoalOnTrack => 'on track';
+
+  @override
+  String get anlGoalBehind => 'behind';
+
+  @override
+  String anlGoalRow(int percent, String state) {
+    return '$percent%, $state';
+  }
+
+  @override
+  String anlGoalDetail(int progress, int time, int projected, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$progress% done, $time% of the time used, heading for $projected%, $_temp0 left';
+  }
+
+  @override
+  String get anlMonthlyCreated => 'Tasks created';
+
+  @override
+  String get anlMonthlyCompleted => 'Tasks completed';
+
+  @override
+  String get anlMonthlyFocus => 'Focus';
+
+  @override
+  String anlMonthlyFocusValue(String time, int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '1 session',
+    );
+    return '$time in $_temp0';
+  }
+
+  @override
+  String get anlMonthlyMood => 'Average mood';
+
+  @override
+  String anlMonthlyMoodValue(String average, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$average over $_temp0';
+  }
+
+  @override
+  String get anlMonthlyHabits => 'Habits done';
+
+  @override
+  String anlMonthlyCategory(String category) {
+    return 'Category: $category';
+  }
+
+  @override
+  String anlMonthlySummary(int completed, int created) {
+    return '$completed tasks completed and $created created.';
+  }
+
+  @override
+  String anlSpokenFigure(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String anlSpokenFigureNote(String label, String value, String note) {
+    return '$label: $value. $note';
+  }
+
+  @override
+  String anlSpokenScore(
+      String title, String score, String parts, String compare) {
+    return '$title: $score. $parts. $compare';
+  }
+
+  @override
+  String get anlActivityLink => 'Activity log';
+
+  @override
+  String get anlPaletteCommand => 'Analytics';
+
+  @override
+  String get actlogTitle => 'Activity log';
+
+  @override
+  String get actlogSubtitle =>
+      'What you created, completed, changed, deleted and restored on this device.';
+
+  @override
+  String get actlogCreated => 'Created';
+
+  @override
+  String get actlogCompleted => 'Completed';
+
+  @override
+  String get actlogUpdated => 'Updated';
+
+  @override
+  String get actlogDeleted => 'Deleted';
+
+  @override
+  String get actlogRestored => 'Restored';
+
+  @override
+  String get actlogTypeTask => 'Task';
+
+  @override
+  String get actlogTypeHabit => 'Habit';
+
+  @override
+  String get actlogTypeProject => 'Project';
+
+  @override
+  String get actlogTypeSprint => 'Sprint';
+
+  @override
+  String get actlogTypeOther => 'Item';
+
+  @override
+  String get actlogRangeLabel => 'How far back';
+
+  @override
+  String get actlogRange7 => '7 days';
+
+  @override
+  String get actlogRange30 => '30 days';
+
+  @override
+  String get actlogRange90 => '90 days';
+
+  @override
+  String get actlogRangeAll => 'All';
+
+  @override
+  String get actlogSearchHint => 'Search by name';
+
+  @override
+  String get actlogSearchClear => 'Clear search';
+
+  @override
+  String actlogChipCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String actlogTotal(int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total entries',
+      one: '1 entry',
+      zero: 'No entries',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actlogEmptyTitle => 'No activity recorded';
+
+  @override
+  String get actlogEmptyBody =>
+      'When you create, complete, change or delete a task, a line appears here.';
+
+  @override
+  String get actlogEmptyAction => 'Go to Tasks';
+
+  @override
+  String get actlogNoMatchTitle => 'No entries match';
+
+  @override
+  String get actlogNoMatchBody =>
+      'Change the filters or the search to see more.';
+
+  @override
+  String get actlogClearFilters => 'Clear filters';
+
+  @override
+  String actlogTruncated(int limit) {
+    return 'Showing the newest $limit entries. Choose a shorter range to see the rest.';
+  }
+
+  @override
+  String get actlogToday => 'Today';
+
+  @override
+  String get actlogYesterday => 'Yesterday';
+
+  @override
+  String actlogDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String actlogDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String actlogRow(String action, String type) {
+    return '$action · $type';
+  }
+
+  @override
+  String actlogTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get actlogUntitled => 'Untitled';
+
+  @override
+  String get actlogGone => 'No longer exists';
+
+  @override
+  String actlogSpoken(String action, String type, String name, String time) {
+    return '$action $type $name, $time';
+  }
+
+  @override
+  String actlogSpokenGone(
+      String action, String type, String name, String time) {
+    return '$action $type $name, $time. No longer exists.';
+  }
+
+  @override
+  String get actlogClearOld => 'Clear old entries';
+
+  @override
+  String get actlogClearTitle => 'Clear old entries';
+
+  @override
+  String get actlogClearBody =>
+      'Removes entries from the log. The tasks, habits and projects they mention are not touched. This cannot be undone.';
+
+  @override
+  String get actlogClearAge => 'Older than';
+
+  @override
+  String actlogClearDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String actlogClearCount(int count, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries from before $dateString will be removed.',
+      one: '1 entry from before $dateString will be removed.',
+      zero: 'Nothing is older than $dateString.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actlogClearNothing => 'There are no entries that old.';
+
+  @override
+  String get actlogClearCancel => 'Cancel';
+
+  @override
+  String get actlogClearConfirm => 'Clear entries';
+
+  @override
+  String actlogCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cleared $count entries.',
+      one: 'Cleared 1 entry.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actlogPaletteCommand => 'Activity log';
+
+  @override
+  String get autoTitle => 'Automations';
+
+  @override
+  String get autoSubtitle =>
+      'Rules that act on your tasks for you, and reminders that fire on a schedule.';
+
+  @override
+  String get autoPaletteCommand => 'Automations';
+
+  @override
+  String get autoTabsLabel => 'Automation sections';
+
+  @override
+  String get autoTabRules => 'Rules';
+
+  @override
+  String get autoTabScheduled => 'Scheduled';
+
+  @override
+  String get autoTabLogs => 'Run log';
+
+  @override
+  String get autoCancel => 'Cancel';
+
+  @override
+  String get autoSave => 'Save';
+
+  @override
+  String get autoSaving => 'Saving';
+
+  @override
+  String get autoNoOptions => 'No options';
+
+  @override
+  String get autoUnnamed => 'Unnamed rule';
+
+  @override
+  String get autoSampleTask => 'Sample task';
+
+  @override
+  String get autoNotifyDefaultBody => 'An automation rule ran.';
+
+  @override
+  String get autoTrigStatus => 'A task changes status';
+
+  @override
+  String get autoTrigDue => 'A due date arrives';
+
+  @override
+  String get autoTrigDaysBefore => 'Some days before a due date';
+
+  @override
+  String get autoTrigTime => 'A time of day';
+
+  @override
+  String get autoTrigCompleted => 'A task is completed';
+
+  @override
+  String get autoTrigCreated => 'A task is created';
+
+  @override
+  String get autoActKindPriority => 'Change the priority';
+
+  @override
+  String get autoActKindStatus => 'Change the status';
+
+  @override
+  String get autoActKindTag => 'Add a tag';
+
+  @override
+  String get autoActKindNotify => 'Send a notification';
+
+  @override
+  String get autoActKindCreate => 'Create a task';
+
+  @override
+  String get autoActKindSection => 'Move to a section';
+
+  @override
+  String get autoActKindArchive => 'Archive the task';
+
+  @override
+  String get autoFieldPriority => 'priority';
+
+  @override
+  String get autoFieldStatus => 'status';
+
+  @override
+  String get autoFieldCategory => 'category';
+
+  @override
+  String get autoFieldTags => 'tags';
+
+  @override
+  String get autoFieldDue => 'due date';
+
+  @override
+  String get autoFieldProject => 'project';
+
+  @override
+  String get autoFieldSection => 'section';
+
+  @override
+  String get autoFieldAssignee => 'assignee';
+
+  @override
+  String get autoOpIs => 'is';
+
+  @override
+  String get autoOpIsNot => 'is not';
+
+  @override
+  String get autoOpContains => 'contains';
+
+  @override
+  String get autoOpBefore => 'is before';
+
+  @override
+  String get autoOpAfter => 'is after';
+
+  @override
+  String get autoOpEmpty => 'is empty';
+
+  @override
+  String get autoOpNotEmpty => 'is set';
+
+  @override
+  String get autoAnyStatus => 'Any status';
+
+  @override
+  String get autoDaysEvery => 'Every day';
+
+  @override
+  String get autoDaysWeekdays => 'Every weekday';
+
+  @override
+  String get autoDaysWeekend => 'Every weekend';
+
+  @override
+  String autoDaysList(String days) {
+    return 'Every $days';
+  }
+
+  @override
+  String get autoSumStatusAny => 'When a task\'s status changes';
+
+  @override
+  String autoSumStatusFrom(String from) {
+    return 'When a task\'s status changes from $from';
+  }
+
+  @override
+  String autoSumStatusTo(String to) {
+    return 'When a task\'s status changes to $to';
+  }
+
+  @override
+  String autoSumStatusFromTo(String from, String to) {
+    return 'When a task\'s status changes from $from to $to';
+  }
+
+  @override
+  String get autoSumDue => 'When a task\'s due date arrives';
+
+  @override
+  String autoSumDaysBefore(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'When a task is due in $_temp0';
+  }
+
+  @override
+  String autoSumTime(String days, String time) {
+    return '$days at $time';
+  }
+
+  @override
+  String get autoSumCompleted => 'When a task is completed';
+
+  @override
+  String get autoSumCreated => 'When a task is created';
+
+  @override
+  String autoCondIs(String field, String value) {
+    return '$field is $value';
+  }
+
+  @override
+  String autoCondIsNot(String field, String value) {
+    return '$field is not $value';
+  }
+
+  @override
+  String autoCondContains(String field, String value) {
+    return '$field contains $value';
+  }
+
+  @override
+  String autoCondBefore(String field, String value) {
+    return '$field is before $value';
+  }
+
+  @override
+  String autoCondAfter(String field, String value) {
+    return '$field is after $value';
+  }
+
+  @override
+  String autoCondEmpty(String field) {
+    return '$field is empty';
+  }
+
+  @override
+  String autoCondSet(String field) {
+    return '$field is set';
+  }
+
+  @override
+  String autoCondTagsInclude(String value) {
+    return 'tags include $value';
+  }
+
+  @override
+  String get autoCondNoTags => 'there are no tags';
+
+  @override
+  String get autoCondHasTags => 'there are tags';
+
+  @override
+  String get autoValToday => 'today';
+
+  @override
+  String autoValInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'in $n days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoValDaysAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoActPriority(String value) {
+    return 'set the priority to $value';
+  }
+
+  @override
+  String autoActStatus(String value) {
+    return 'set the status to $value';
+  }
+
+  @override
+  String autoActTag(String tag) {
+    return 'add the tag \"$tag\"';
+  }
+
+  @override
+  String get autoActNotify => 'send a notification';
+
+  @override
+  String autoActNotifyMessage(String message) {
+    return 'send a notification saying \"$message\"';
+  }
+
+  @override
+  String autoActCreate(String title) {
+    return 'create the task \"$title\"';
+  }
+
+  @override
+  String autoActCreateDue(String title, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'create the task \"$title\" due in $_temp0';
+  }
+
+  @override
+  String get autoActSection => 'move it to a section';
+
+  @override
+  String get autoActArchive => 'archive it';
+
+  @override
+  String get autoNoActionYet => '(no action yet)';
+
+  @override
+  String autoSumRule(String trigger, String actions) {
+    return '$trigger, then $actions.';
+  }
+
+  @override
+  String autoSumRuleIf(String trigger, String conditions, String actions) {
+    return '$trigger, if $conditions, then $actions.';
+  }
+
+  @override
+  String get autoAndJoin => ' and ';
+
+  @override
+  String autoJoinLast(String head, String last) {
+    return '$head and $last';
+  }
+
+  @override
+  String get autoIssueNameEmpty => 'Give the rule a name.';
+
+  @override
+  String autoIssueNameLong(int max) {
+    return 'Keep the name to $max characters.';
+  }
+
+  @override
+  String get autoIssueNoActions => 'Add at least one action.';
+
+  @override
+  String autoIssueTooManyActions(int max) {
+    return 'A rule can have at most $max actions.';
+  }
+
+  @override
+  String autoIssueTooManyConditions(int max) {
+    return 'A rule can have at most $max conditions.';
+  }
+
+  @override
+  String get autoIssueDays => 'Choose a number of days between 1 and 365.';
+
+  @override
+  String get autoIssueTime => 'Choose a time of day.';
+
+  @override
+  String get autoIssueWeekday => 'Weekdays are Monday to Sunday.';
+
+  @override
+  String get autoIssueSameStatus =>
+      'From and to are the same status, so this would never change.';
+
+  @override
+  String get autoIssueTimeNeedsTask =>
+      'A time of day has no task, so it cannot change one. Use \"Create a task\" or \"Send a notification\".';
+
+  @override
+  String get autoIssueTimeConditions =>
+      'A time of day has no task to check, so it cannot have conditions.';
+
+  @override
+  String get autoIssueOpNotAllowed =>
+      'A condition uses a comparison that does not apply to its field.';
+
+  @override
+  String get autoIssueValueMissing => 'Enter a value for the condition.';
+
+  @override
+  String get autoIssueValueInvalid =>
+      'A condition has a value that is not valid for its field.';
+
+  @override
+  String get autoIssueActionParam =>
+      'An action is missing what it needs: a tag or a title.';
+
+  @override
+  String get autoIssueDuplicate => 'The same action appears twice.';
+
+  @override
+  String get autoIssueConflict =>
+      'Two actions set the same field to different values. The last one wins.';
+
+  @override
+  String get autoLoopSelfShort => 'This rule can set itself off.';
+
+  @override
+  String get autoLoopCycleShort =>
+      'This rule can set off other rules that set it off again.';
+
+  @override
+  String get autoLoopTitle => 'This rule could loop';
+
+  @override
+  String autoLoopSelf(String name) {
+    return '\"$name\" can set itself off: its action causes the event that starts it. It runs once and is stopped the second time, but it probably does not do what you intend.';
+  }
+
+  @override
+  String autoLoopCycle(String names) {
+    return 'These rules can set each other off in a circle: $names. Each runs once and the chain is stopped, but the result depends on which runs first.';
+  }
+
+  @override
+  String get autoLoopAck =>
+      'I understand this rule can set itself off and want to save it anyway';
+
+  @override
+  String get autoNeedAck =>
+      'Tick that you understand the loop warning to save.';
+
+  @override
+  String get autoSkipDisabled => 'The rule is switched off.';
+
+  @override
+  String get autoSkipConditions => 'The task does not meet the conditions.';
+
+  @override
+  String get autoSkipDepth =>
+      'Stopped: rules had already set each other off three times in a row.';
+
+  @override
+  String get autoSkipChain =>
+      'Stopped: this rule had already run in this chain, which is what a loop looks like.';
+
+  @override
+  String get autoSkipEvent => 'This rule already ran for this event.';
+
+  @override
+  String get autoSkipRuleRate => 'This rule has run too often in a short time.';
+
+  @override
+  String get autoSkipRate => 'Rules have run too often in a short time.';
+
+  @override
+  String get autoSkipNoTask => 'The event has no task for the rule to act on.';
+
+  @override
+  String get autoHealthUnknown => 'No runs yet';
+
+  @override
+  String get autoHealthHealthy => 'Healthy';
+
+  @override
+  String get autoHealthDegraded => 'Some recent runs failed';
+
+  @override
+  String get autoHealthFailing => 'Failing';
+
+  @override
+  String autoHealthLine(String health) {
+    return 'Health: $health';
+  }
+
+  @override
+  String get autoStatusSuccess => 'Success';
+
+  @override
+  String get autoStatusFailed => 'Failed';
+
+  @override
+  String get autoNewRule => 'New rule';
+
+  @override
+  String get autoEmptyTitle => 'No rules yet';
+
+  @override
+  String get autoEmptyBody =>
+      'A rule watches for something in your tasks and does something about it, so you do not have to. For example, tag every completed task, or raise the priority of a task the day before it is due.';
+
+  @override
+  String get autoEmptyExamples => 'Start from an example';
+
+  @override
+  String autoRulesCounts(int active, int failures) {
+    String _temp0 = intl.Intl.pluralLogic(
+      active,
+      locale: localeName,
+      other: '$active rules on',
+      one: '1 rule on',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      failures,
+      locale: localeName,
+      other: '$failures failures in the last 7 days',
+      one: '1 failure in the last 7 days',
+      zero: 'no failures in the last 7 days',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String autoFailingTitle(String name) {
+    return '\"$name\" keeps failing';
+  }
+
+  @override
+  String get autoFailingBody =>
+      'Its last three runs all failed. Look at the run log to see why, then fix or switch off the rule.';
+
+  @override
+  String get autoViewLogs => 'View the log';
+
+  @override
+  String get autoColRule => 'Rule';
+
+  @override
+  String get autoColRuns => 'Runs';
+
+  @override
+  String get autoColLastRun => 'Last run';
+
+  @override
+  String get autoColHealth => 'Health';
+
+  @override
+  String get autoNeverRan => 'Never run';
+
+  @override
+  String autoLastRun(DateTime date, DateTime time, String status) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString, $status';
+  }
+
+  @override
+  String autoRunsLine(int count, String last) {
+    return 'Runs: $count. Last run: $last';
+  }
+
+  @override
+  String autoTestRule(String name) {
+    return 'Test $name';
+  }
+
+  @override
+  String autoEditRule(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String autoDuplicateRule(String name) {
+    return 'Duplicate $name';
+  }
+
+  @override
+  String autoMoveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String autoMoveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String autoLogsOf(String name) {
+    return 'Run log of $name';
+  }
+
+  @override
+  String autoDeleteRule(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String autoDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get autoDeleteBody =>
+      'The rule stops running. Its run log stays. You can undo this for a short while.';
+
+  @override
+  String get autoDeleteConfirm => 'Delete';
+
+  @override
+  String autoDeleted(String name) {
+    return 'Deleted \"$name\".';
+  }
+
+  @override
+  String autoDuplicated(String name) {
+    return 'Copied \"$name\". The copy is switched off until you turn it on.';
+  }
+
+  @override
+  String get autoBuilderTitleNew => 'New rule';
+
+  @override
+  String get autoBuilderTitleEdit => 'Edit rule';
+
+  @override
+  String get autoBuilderSubtitle =>
+      'Choose what starts the rule, what must be true, and what happens.';
+
+  @override
+  String get autoBuilderGoneTitle => 'This rule no longer exists';
+
+  @override
+  String get autoBuilderGoneBody =>
+      'It was deleted, possibly on another device.';
+
+  @override
+  String get autoBuilderBack => 'Back to automations';
+
+  @override
+  String get autoName => 'Rule name';
+
+  @override
+  String get autoNameHint => 'For example: Tag finished tasks';
+
+  @override
+  String get autoEnabled => 'Enabled';
+
+  @override
+  String get autoSecTrigger => 'Trigger';
+
+  @override
+  String get autoSecTriggerHint => 'Choose what event starts this rule.';
+
+  @override
+  String get autoSecConditions => 'Conditions';
+
+  @override
+  String get autoSecConditionsHint => 'Only run when these are true. Optional.';
+
+  @override
+  String get autoSecActions => 'Actions';
+
+  @override
+  String get autoSecActionsHint => 'Choose what happens.';
+
+  @override
+  String get autoSecReview => 'Review';
+
+  @override
+  String autoStepLabel(int step, int total, String name) {
+    return 'Step $step of $total: $name';
+  }
+
+  @override
+  String get autoStepBack => 'Back';
+
+  @override
+  String get autoStepNext => 'Next';
+
+  @override
+  String get autoTriggerEvent => 'Event';
+
+  @override
+  String get autoTrigFrom => 'From status';
+
+  @override
+  String get autoTrigTo => 'To status';
+
+  @override
+  String get autoTrigDays => 'Days before the due date';
+
+  @override
+  String get autoTrigAt => 'Time';
+
+  @override
+  String get autoTrigOnDays => 'On these days';
+
+  @override
+  String get autoTrigDaysHint => 'No day chosen means every day.';
+
+  @override
+  String get autoTrigDueNote =>
+      'Runs on the day a task\'s due date arrives, for tasks that are still open.';
+
+  @override
+  String get autoTrigCompletedNote =>
+      'Runs when a task is marked completed, wherever it was made.';
+
+  @override
+  String get autoTrigCreatedNote =>
+      'Runs when a task is created on this device.';
+
+  @override
+  String get autoCondNone =>
+      'No conditions: the rule runs for every task the trigger finds.';
+
+  @override
+  String get autoCondTimeNote =>
+      'A time of day has no task to check, so it cannot have conditions.';
+
+  @override
+  String get autoCondAdd => 'Add a condition';
+
+  @override
+  String get autoCondAnd => 'AND';
+
+  @override
+  String get autoCondField => 'Field';
+
+  @override
+  String get autoCondOperator => 'Comparison';
+
+  @override
+  String get autoCondValue => 'Value';
+
+  @override
+  String get autoCondRemove => 'Remove this condition';
+
+  @override
+  String get autoChooseProject => 'Choose a project';
+
+  @override
+  String get autoNoProjects => 'No projects yet';
+
+  @override
+  String get autoValAheadOption => 'In some days';
+
+  @override
+  String get autoValBehindOption => 'Some days ago';
+
+  @override
+  String get autoValDateOption => 'On a date';
+
+  @override
+  String get autoValDays => 'Number of days';
+
+  @override
+  String get autoActAdd => 'Add an action';
+
+  @override
+  String get autoActKind => 'Action';
+
+  @override
+  String get autoActRemove => 'Remove this action';
+
+  @override
+  String get autoActNoSections =>
+      'Moving to a section is not available: this version has no sections.';
+
+  @override
+  String get autoActNeedsTask => 'A time of day has no task to change.';
+
+  @override
+  String get autoParamPriority => 'Priority';
+
+  @override
+  String get autoParamStatus => 'Status';
+
+  @override
+  String get autoParamTag => 'Tag';
+
+  @override
+  String get autoParamMessage => 'Message';
+
+  @override
+  String get autoParamMessageHint => 'What the notification says';
+
+  @override
+  String get autoParamTitle => 'Title of the new task';
+
+  @override
+  String get autoParamDueIn => 'Due in days';
+
+  @override
+  String get autoParamDueInHint => 'Leave empty for no due date.';
+
+  @override
+  String get autoSummaryTitle => 'Rule summary';
+
+  @override
+  String get autoTestCardTitle => 'Test and validate';
+
+  @override
+  String get autoTestCardBody =>
+      'See how many tasks the rule would act on, and what it would do for a sample event. Nothing is changed.';
+
+  @override
+  String autoPreviewCount(int matching, int considered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      considered,
+      locale: localeName,
+      other: '$considered tasks fit',
+      one: '1 task fits',
+    );
+    return '$_temp0 the trigger right now; the rule would act on $matching.';
+  }
+
+  @override
+  String get autoPreviewTime =>
+      'A time of day has no task, so there is nothing to count.';
+
+  @override
+  String get autoTestButton => 'Test the rule';
+
+  @override
+  String get autoTestNeedsValid => 'Fix the problems with the rule first.';
+
+  @override
+  String autoSaved(String name) {
+    return 'Saved \"$name\".';
+  }
+
+  @override
+  String get autoSaveFailed => 'The rule could not be saved.';
+
+  @override
+  String get autoRecentRuns => 'Recent runs';
+
+  @override
+  String get autoRecentNone => 'This rule has not run yet.';
+
+  @override
+  String get autoTestTitle => 'Test result';
+
+  @override
+  String get autoTestClose => 'Close';
+
+  @override
+  String autoTestEvent(String trigger, String title) {
+    return 'Test event: $trigger, for the task \"$title\".';
+  }
+
+  @override
+  String autoTestEventTime(String trigger, String day) {
+    return 'Test event: $trigger$day.';
+  }
+
+  @override
+  String autoTestOnDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return ' on $dateString';
+  }
+
+  @override
+  String get autoTestSynthetic =>
+      'You have no tasks, so a made-up sample task was used.';
+
+  @override
+  String autoTestWouldRun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This event would run $count actions.',
+      one: 'This event would run 1 action.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoTestWouldNotRun => 'This rule would not run for this event.';
+
+  @override
+  String get autoTestThisRule => 'This rule';
+
+  @override
+  String get autoTestChanged => 'would change the task';
+
+  @override
+  String get autoTestNoChange => 'nothing to change';
+
+  @override
+  String autoTestNotify(String text) {
+    return 'would notify: $text';
+  }
+
+  @override
+  String get autoTestNotifyDefault => 'would notify';
+
+  @override
+  String autoTestCreated(String title) {
+    return 'would create \"$title\"';
+  }
+
+  @override
+  String get autoTestAlreadyCreated => 'already created';
+
+  @override
+  String get autoTestLoopGuard =>
+      'Some rules were stopped to prevent a loop: they had already run in this chain.';
+
+  @override
+  String get autoTestTruncated =>
+      'The test stopped early because the chain of rules was very long.';
+
+  @override
+  String get autoTestNothingWritten => 'Nothing was changed or sent.';
+
+  @override
+  String get autoLogDryRun => 'Test run';
+
+  @override
+  String get autoLogNothing => 'Nothing to change.';
+
+  @override
+  String get autoLogAlready => 'Already created.';
+
+  @override
+  String get autoLogArchived => 'Archived the task.';
+
+  @override
+  String get autoLogNotifyOff =>
+      'Notifications are turned off for TaskFlow, so the notification was not shown.';
+
+  @override
+  String get autoLogNoSections =>
+      'Moving to a section is not available in this version.';
+
+  @override
+  String autoLogNotified(String text) {
+    return 'Notified: $text';
+  }
+
+  @override
+  String autoLogTagged(String tag) {
+    return 'Added the tag \"$tag\".';
+  }
+
+  @override
+  String autoLogCreated(String title) {
+    return 'Created the task \"$title\".';
+  }
+
+  @override
+  String autoLogPriority(String value) {
+    return 'Priority set to $value.';
+  }
+
+  @override
+  String autoLogStatus(String value) {
+    return 'Status set to $value.';
+  }
+
+  @override
+  String get autoLogFailed => 'The action could not run.';
+
+  @override
+  String get autoPrimaryTitle => 'Where scheduled triggers and time rules run';
+
+  @override
+  String get autoPrimaryToggle => 'Run them on this device';
+
+  @override
+  String get autoPrimaryOn =>
+      'This is the automation device: it runs rules with a time, due dates, and scheduled triggers while TaskFlow is open. Only one of your devices should.';
+
+  @override
+  String get autoPrimaryOff =>
+      'Another device runs rules with a time and scheduled triggers. They will not fire here.';
+
+  @override
+  String get autoOpenOnlyNote =>
+      'They fire only while TaskFlow is open on that device.';
+
+  @override
+  String get autoNotifyOffTitle => 'Notifications are turned off';
+
+  @override
+  String get autoNotifyOffBody =>
+      'Triggers and notification actions cannot show anything until notifications are allowed for TaskFlow.';
+
+  @override
+  String get autoNotifyOffAction => 'Notification settings';
+
+  @override
+  String get autoSchedNew => 'New scheduled trigger';
+
+  @override
+  String get autoSchedEmptyTitle => 'No scheduled triggers';
+
+  @override
+  String get autoSchedEmptyBody =>
+      'A scheduled trigger shows a message at a time you choose, every day or on the days you pick. For example, a review reminder at 17:00 on weekdays.';
+
+  @override
+  String autoSchedWhen(String frequency, String time) {
+    return '$frequency at $time';
+  }
+
+  @override
+  String get autoSchedNeverFired => 'Has not fired on this device';
+
+  @override
+  String autoSchedLastFired(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Last fired on this device: $dateString';
+  }
+
+  @override
+  String get autoSchedNotHere =>
+      'Does not fire on this device: another device runs scheduled triggers.';
+
+  @override
+  String get autoSchedNoPermission =>
+      'Cannot show its message: notifications are turned off for TaskFlow.';
+
+  @override
+  String autoSchedTest(String name) {
+    return 'Test $name now';
+  }
+
+  @override
+  String autoSchedEdit(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String autoSchedDelete(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String autoSchedDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get autoSchedDeleteBody =>
+      'It stops firing. You can undo this for a short while.';
+
+  @override
+  String autoSchedDeleted(String name) {
+    return 'Deleted \"$name\".';
+  }
+
+  @override
+  String get autoSchedTested => 'Test notification sent.';
+
+  @override
+  String get autoSchedTestFailed => 'The notification could not be sent.';
+
+  @override
+  String get autoSchedFormNew => 'New scheduled trigger';
+
+  @override
+  String get autoSchedFormEdit => 'Edit scheduled trigger';
+
+  @override
+  String get autoSchedTime => 'Time';
+
+  @override
+  String get autoSchedFrequency => 'Repeats';
+
+  @override
+  String get autoSchedChosen => 'On chosen days';
+
+  @override
+  String get autoSchedMessage => 'Message';
+
+  @override
+  String get autoSchedMessageHint => 'What the notification says';
+
+  @override
+  String get autoSchedNameRequired => 'Give the trigger a name.';
+
+  @override
+  String get autoSchedDaysRequired => 'Choose at least one day.';
+
+  @override
+  String get autoLogsRule => 'Rule';
+
+  @override
+  String get autoLogsAllRules => 'All rules';
+
+  @override
+  String get autoLogsStatus => 'Result';
+
+  @override
+  String get autoLogsAll => 'All';
+
+  @override
+  String get autoLogsClear => 'Clear old entries';
+
+  @override
+  String get autoLogsExport => 'Export log';
+
+  @override
+  String get autoLogsExportName => 'automation-log.csv';
+
+  @override
+  String get autoLogsExportNothing => 'There is nothing to export.';
+
+  @override
+  String autoLogsExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count entries.',
+      one: 'Exported 1 entry.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoLogsExportFailed => 'The log could not be exported.';
+
+  @override
+  String get autoLogsEmptyTitle => 'No automation has run yet';
+
+  @override
+  String get autoLogsEmptyBody =>
+      'When a rule runs, what it did is listed here.';
+
+  @override
+  String get autoLogsNoMatchTitle => 'No entries match';
+
+  @override
+  String get autoLogsNoMatchBody =>
+      'Change the rule or the result to see more.';
+
+  @override
+  String get autoLogsClearFilters => 'Clear filters';
+
+  @override
+  String autoLogsTruncated(int shown, int total) {
+    return 'Showing the newest $shown of $total entries. Choose a rule to see fewer.';
+  }
+
+  @override
+  String autoLogTask(String title) {
+    return 'Task: $title';
+  }
+
+  @override
+  String get autoLogTaskGone => 'The task no longer exists';
+
+  @override
+  String autoLogTime(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString $timeString';
+  }
+
+  @override
+  String get autoLogsClearTitle => 'Clear old entries';
+
+  @override
+  String get autoLogsClearBody =>
+      'Removes older entries from the run log. The last week is always kept, because rules read recent runs to avoid running twice. This cannot be undone.';
+
+  @override
+  String get autoLogsClearAge => 'Older than';
+
+  @override
+  String autoLogsClearDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String autoLogsClearCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries will be removed.',
+      one: '1 entry will be removed.',
+      zero: 'No entries are that old.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoLogsClearNothing => 'There are no entries that old.';
+
+  @override
+  String get autoLogsClearConfirm => 'Clear entries';
+
+  @override
+  String autoLogsCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cleared $count entries.',
+      one: 'Cleared 1 entry.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoCsvTime => 'Time';
+
+  @override
+  String get autoCsvRule => 'Rule';
+
+  @override
+  String get autoCsvStatus => 'Result';
+
+  @override
+  String get autoCsvMessage => 'What happened';
+
+  @override
+  String get autoCsvTask => 'Task id';
+
+  @override
+  String get autoTplTagDoneTitle => 'Tag finished tasks';
+
+  @override
+  String get autoTplTagDoneBody => 'When a task is completed, add a tag to it.';
+
+  @override
+  String get autoTplTagDoneTag => 'Done';
+
+  @override
+  String get autoTplDueTitle => 'Raise the priority the day before';
+
+  @override
+  String get autoTplDueBody =>
+      'One day before a task is due, make it very high priority.';
+
+  @override
+  String get autoTplReviewTitle => 'Review reminder';
+
+  @override
+  String get autoTplReviewBody =>
+      'On weekdays at 17:00, remind me to look over the day.';
+
+  @override
+  String get autoTplReviewMessage => 'Review your day';
+
+  @override
+  String get autoTplFollowTitle => 'Follow up on completion';
+
+  @override
+  String get autoTplFollowBody =>
+      'When a task is completed, create a follow-up task due in a week.';
+
+  @override
+  String get autoTplFollowTask => 'Follow up';
 }

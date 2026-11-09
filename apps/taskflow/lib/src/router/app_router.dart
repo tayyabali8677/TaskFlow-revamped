@@ -5,9 +5,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../di/health_providers.dart' show startLocationProvider;
+import '../features/activity/activity_screen.dart';
 import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
+import '../features/automations/rule_builder.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/custom_fields/custom_fields_screen.dart';
 import '../features/eisenhower/eisenhower_screen.dart';
@@ -204,6 +206,19 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           ),
         ],
       TfDestination.finance => financeChildren(),
+      TfDestination.automations => [
+          GoRoute(
+            path: 'rule/:$idParam',
+            name: 'automation-rule',
+            builder: (context, state) {
+              final route = RuleBuilderRoute.fromState(state);
+              return RuleBuilderScreen(
+                ruleId: route.id,
+                template: route.template,
+              );
+            },
+          ),
+        ],
       TfDestination.focus => [
           GoRoute(
             path: 'history',
@@ -287,6 +302,13 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             name: 'templates',
             builder: (context, state) =>
                 TemplatesScreen(link: TemplatesRoute.fromState(state)),
+          ),
+        ],
+      TfDestination.analytics => [
+          GoRoute(
+            path: activityPath,
+            name: 'activity',
+            builder: (context, state) => const ActivityScreen(),
           ),
         ],
       TfDestination.calendar => [

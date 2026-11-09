@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
+import '../../di/automation_providers.dart';
 import '../../di/providers.dart';
 import '../../di/rpg_providers.dart';
 import '../../l10n/l10n.dart';
@@ -150,6 +151,13 @@ class _ProgressionLifecycleState extends ConsumerState<ProgressionLifecycle>
       }
       _ticker ??= AutomationTicker(
         runner: ref.read(automationRunnerProvider),
+        scheduled: ref.read(scheduledTriggerRepositoryProvider),
+        onScheduledTrigger: (t) => ref.read(automationNotifierProvider).notify(
+              title: t.name,
+              body: t.message.trim().isEmpty
+                  ? deviceL10n().autoNotifyDefaultBody
+                  : t.message,
+            ),
         now: ref.read(clockProvider),
       );
       await _ticker!.step();

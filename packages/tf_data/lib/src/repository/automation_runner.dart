@@ -41,6 +41,12 @@ import 'task_repository.dart';
 import 'task_tag_repository.dart';
 import 'write_events.dart';
 
+/// The run-log message of a "send notification" action that the system would
+/// not show because notifications are turned off for the app. The app throws
+/// an [UnsupportedError] with this text; the log screen recognises it.
+const String automationNotificationsOffMessage =
+    'Notifications are turned off for TaskFlow.';
+
 /// Preference key of the device that runs time-based rules.
 const String automationPrimaryDeviceKey = 'automation.primary_device';
 
@@ -99,7 +105,13 @@ final class AutomationRunner implements TaskWriteListener {
 
   /// Called for a "send notification" action (rule name, message). The app
   /// posts the OS notification; this layer only says so.
-  final void Function(String ruleName, String message)? onNotification;
+  ///
+  /// It is awaited, and a failure is the action's failure: the run log then
+  /// shows the action as FAILED with the error's message when it is an
+  /// [UnsupportedError] (for example [automationNotificationsOffMessage]), so a
+  /// notification the system refused is never logged as sent.
+  final FutureOr<void> Function(String ruleName, String message)?
+      onNotification;
 
   final AutomationLimits limits;
 
@@ -370,8 +382,8 @@ final class AutomationRunner implements TaskWriteListener {
     switch (action) {
       case SendNotificationAction():
         final text = applied.notification ?? '';
+        await onNotification?.call(a.ruleName, text);
         notes.add(text);
-        onNotification?.call(a.ruleName, text);
         return 'Notified: $text';
       case CreateTaskAction():
         final created = applied.created;

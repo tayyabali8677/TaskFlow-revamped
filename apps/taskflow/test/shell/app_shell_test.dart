@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/app.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
+import 'package:taskflow/src/features/analytics/analytics_screen.dart';
+import 'package:taskflow/src/features/automations/automations_screen.dart';
 import 'package:taskflow/src/features/finance/finance_screen.dart';
 import 'package:taskflow/src/features/focus/focus_screen.dart';
 import 'package:taskflow/src/features/notes/notes_screen.dart';
@@ -110,6 +112,8 @@ void main() {
         TfDestination.focus => find.byType(FocusScreen),
         TfDestination.notes => find.byType(NotesScreen),
         TfDestination.finance => find.byType(FinanceScreen),
+        TfDestination.analytics => find.byType(AnalyticsScreen),
+        TfDestination.automations => find.byType(AutomationsScreen),
         _ => find.byKey(ValueKey(destination)),
       };
       expect(
