@@ -296,8 +296,9 @@ void main() {
       List<Override> overrides = const [],
       Future<void> Function(AppHarness, TaskRow)? before,
       List<String> hlcs = const [],
+      ValueNotifier<String?>? shown,
     }) async {
-      final id = ValueNotifier<String?>(null);
+      final id = shown ?? ValueNotifier<String?>(null);
       addTearDown(id.dispose);
       final app = await pumpApp(
         tester,
@@ -378,6 +379,29 @@ void main() {
         expect(find.text('Enter a number.'), findsNothing);
       });
     }
+
+    tw('text typed and not yet committed is saved when the panel goes away (P7-A5)',
+        (tester) async {
+      late CustomFieldDefRow text;
+      final shown = ValueNotifier<String?>(null);
+      final (app, task) = await openPanel(
+        tester,
+        shown: shown,
+        before: (a, t) async {
+          text = await makeField(a, 'Client', CustomFieldKind.text);
+        },
+      );
+      await tester.enterText(find.byType(EditableText).first, 'Acme');
+      await tester.pump();
+      // The person leaves the task (the detail closes) with the cursor still
+      // in the field: no Enter, no tap elsewhere.
+      shown.value = null;
+      await tester.pump();
+      await app.settle();
+      final repo = app.container.read(customFieldRepositoryProvider);
+      final v = await app.write(() => repo.valueOf(task.id, text.id));
+      expect(v?.valueJson, '"Acme"', reason: 'the typed text was lost');
+    });
 
     tw('checkbox and rating toggle and clear', (tester) async {
       late CustomFieldDefRow box;
