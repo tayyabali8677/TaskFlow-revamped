@@ -31588,6 +31588,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save a default first.'**
   String get fsoundNoDefault;
+
+  /// No description provided for @cateditRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get cateditRowTitle;
+
+  /// No description provided for @cateditRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename or merge the categories on your tasks'**
+  String get cateditRowBody;
+
+  /// No description provided for @cateditKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'categories category labels rename merge priorities statuses'**
+  String get cateditKeywords;
+
+  /// No description provided for @cateditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get cateditTitle;
+
+  /// No description provided for @cateditBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get cateditBack;
+
+  /// No description provided for @cateditListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories in use'**
+  String get cateditListTitle;
+
+  /// No description provided for @cateditListBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A category is the label on a task. Rename or merge one here and every task that has it changes.'**
+  String get cateditListBody;
+
+  /// No description provided for @cateditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No task has a category yet. Add #work to a task in quick capture and it appears here.'**
+  String get cateditEmpty;
+
+  /// No description provided for @cateditUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, one{1 task} other{{total} tasks}}, {open} open'**
+  String cateditUsage(int total, int open);
+
+  /// No description provided for @cateditRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get cateditRename;
+
+  /// No description provided for @cateditRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get cateditRemove;
+
+  /// No description provided for @cateditCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cateditCancel;
+
+  /// No description provided for @cateditSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get cateditSave;
+
+  /// No description provided for @cateditNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cateditNameLabel;
+
+  /// No description provided for @cateditRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename {name}'**
+  String cateditRenameTitle(String name);
+
+  /// No description provided for @cateditRenameCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task changes.} other{{count} tasks change.}}'**
+  String cateditRenameCount(int count);
+
+  /// No description provided for @cateditMergeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already exists with {count, plural, one{1 task} other{{count} tasks}}. These tasks will join it.'**
+  String cateditMergeNote(String name, int count);
+
+  /// No description provided for @cateditErrorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the category a name.'**
+  String get cateditErrorRequired;
+
+  /// No description provided for @cateditErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it to {max} characters or fewer.'**
+  String cateditErrorTooLong(int max);
+
+  /// No description provided for @cateditRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String cateditRemoveTitle(String name);
+
+  /// No description provided for @cateditRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task has this category.} other{{count} tasks have this category.}} The tasks stay; only the category changes.'**
+  String cateditRemoveMessage(int count);
+
+  /// No description provided for @cateditMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move these tasks to'**
+  String get cateditMoveTo;
+
+  /// No description provided for @cateditNoCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get cateditNoCategory;
+
+  /// No description provided for @cateditNoCategoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks with no category and no project go back to the Inbox.'**
+  String get cateditNoCategoryNote;
+
+  /// No description provided for @cateditRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove category'**
+  String get cateditRemoveConfirm;
+
+  /// No description provided for @cateditMergeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Move tasks'**
+  String get cateditMergeConfirm;
+
+  /// No description provided for @cateditRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Renamed {from} to {to} on 1 task.} other{Renamed {from} to {to} on {count} tasks.}}'**
+  String cateditRenamed(String from, String to, int count);
+
+  /// No description provided for @cateditRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Removed {name} from 1 task.} other{Removed {name} from {count} tasks.}}'**
+  String cateditRemoved(String name, int count);
+
+  /// No description provided for @cateditMerged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Moved 1 task from {from} to {to}.} other{Moved {count} tasks from {from} to {to}.}}'**
+  String cateditMerged(String from, String to, int count);
+
+  /// No description provided for @cateditWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. Nothing was changed.'**
+  String get cateditWriteFailed;
+
+  /// No description provided for @cateditFixedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities and statuses'**
+  String get cateditFixedTitle;
+
+  /// No description provided for @cateditFixedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These are built in and the same for every task.'**
+  String get cateditFixedBody;
+
+  /// No description provided for @cateditPriorities.
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities'**
+  String get cateditPriorities;
+
+  /// No description provided for @cateditStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'Statuses'**
+  String get cateditStatuses;
+
+  /// No description provided for @cateditFixedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom statuses and renaming priorities are not part of this version.'**
+  String get cateditFixedNote;
 }
 
 class _AppLocalizationsDelegate

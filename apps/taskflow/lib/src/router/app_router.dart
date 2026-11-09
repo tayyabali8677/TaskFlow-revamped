@@ -24,6 +24,7 @@ import '../features/inbox/inbox_screen.dart';
 import '../features/knowledge/knowledge_graph_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
 import '../features/people/people_screen.dart';
+import '../features/settings/categories/categories_screen.dart';
 import '../features/sprints/sprints_screen.dart';
 import '../features/student/student_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
@@ -91,6 +92,9 @@ const String customFieldsPath = 'custom-fields';
 
 /// Relative path (under `/settings`) of People (P7-T07).
 const String peoplePath = 'people';
+
+/// Relative path (under `/settings`) of Categories (S-86, P7-T36).
+const String categoriesPath = 'categories';
 
 /// Relative path (under `/settings`) of Modules and setup (S-92, P7-T41).
 const String modulesPath = 'modules';
@@ -174,6 +178,10 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: peoplePath,
             builder: (context, state) => const PeopleScreen(),
+          ),
+          GoRoute(
+            path: categoriesPath,
+            builder: (context, state) => const CategoriesScreen(),
           ),
           GoRoute(
             path: modulesPath,

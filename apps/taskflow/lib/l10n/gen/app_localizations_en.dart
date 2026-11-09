@@ -20260,4 +20260,178 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fsoundNoDefault => 'Save a default first.';
+
+  @override
+  String get cateditRowTitle => 'Categories';
+
+  @override
+  String get cateditRowBody => 'Rename or merge the categories on your tasks';
+
+  @override
+  String get cateditKeywords =>
+      'categories category labels rename merge priorities statuses';
+
+  @override
+  String get cateditTitle => 'Categories';
+
+  @override
+  String get cateditBack => 'Settings';
+
+  @override
+  String get cateditListTitle => 'Categories in use';
+
+  @override
+  String get cateditListBody =>
+      'A category is the label on a task. Rename or merge one here and every task that has it changes.';
+
+  @override
+  String get cateditEmpty =>
+      'No task has a category yet. Add #work to a task in quick capture and it appears here.';
+
+  @override
+  String cateditUsage(int total, int open) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total tasks',
+      one: '1 task',
+    );
+    return '$_temp0, $open open';
+  }
+
+  @override
+  String get cateditRename => 'Rename';
+
+  @override
+  String get cateditRemove => 'Remove';
+
+  @override
+  String get cateditCancel => 'Cancel';
+
+  @override
+  String get cateditSave => 'Save';
+
+  @override
+  String get cateditNameLabel => 'Name';
+
+  @override
+  String cateditRenameTitle(String name) {
+    return 'Rename $name';
+  }
+
+  @override
+  String cateditRenameCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks change.',
+      one: '1 task changes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cateditMergeNote(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$name already exists with $_temp0. These tasks will join it.';
+  }
+
+  @override
+  String get cateditErrorRequired => 'Give the category a name.';
+
+  @override
+  String cateditErrorTooLong(int max) {
+    return 'Keep it to $max characters or fewer.';
+  }
+
+  @override
+  String cateditRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String cateditRemoveMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks have this category.',
+      one: '1 task has this category.',
+    );
+    return '$_temp0 The tasks stay; only the category changes.';
+  }
+
+  @override
+  String get cateditMoveTo => 'Move these tasks to';
+
+  @override
+  String get cateditNoCategory => 'No category';
+
+  @override
+  String get cateditNoCategoryNote =>
+      'Tasks with no category and no project go back to the Inbox.';
+
+  @override
+  String get cateditRemoveConfirm => 'Remove category';
+
+  @override
+  String get cateditMergeConfirm => 'Move tasks';
+
+  @override
+  String cateditRenamed(String from, String to, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Renamed $from to $to on $count tasks.',
+      one: 'Renamed $from to $to on 1 task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cateditRemoved(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Removed $name from $count tasks.',
+      one: 'Removed $name from 1 task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cateditMerged(String from, String to, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Moved $count tasks from $from to $to.',
+      one: 'Moved 1 task from $from to $to.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cateditWriteFailed =>
+      'That change could not be saved. Nothing was changed.';
+
+  @override
+  String get cateditFixedTitle => 'Priorities and statuses';
+
+  @override
+  String get cateditFixedBody =>
+      'These are built in and the same for every task.';
+
+  @override
+  String get cateditPriorities => 'Priorities';
+
+  @override
+  String get cateditStatuses => 'Statuses';
+
+  @override
+  String get cateditFixedNote =>
+      'Custom statuses and renaming priorities are not part of this version.';
 }

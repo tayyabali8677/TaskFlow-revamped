@@ -136,6 +136,7 @@ const _prefixes = <String>{
   'dashw', // Today dashboard widgets and their editor (P7-T29)
   'student', // Student mode S-35 (P7-T31)
   'fsound', // Focus sound S-49 (P7-T32)
+  'catedit', // Categories S-86 (P7-T36)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
