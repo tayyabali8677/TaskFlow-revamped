@@ -26933,6 +26933,12 @@ abstract class AppLocalizations {
   /// **'Open task'**
   String get ganttOpenTask;
 
+  /// No description provided for @ganttOpenDependencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency graph'**
+  String get ganttOpenDependencies;
+
   /// No description provided for @ganttMoved.
   ///
   /// In en, this message translates to:
@@ -26950,6 +26956,594 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{title} was changed somewhere else. Nothing was moved.'**
   String ganttChangedElsewhere(String title);
+
+  /// No description provided for @cvsZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get cvsZoomIn;
+
+  /// No description provided for @cvsZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get cvsZoomOut;
+
+  /// No description provided for @cvsFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit everything on screen'**
+  String get cvsFit;
+
+  /// No description provided for @cvsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous item'**
+  String get cvsPrevious;
+
+  /// No description provided for @cvsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next item'**
+  String get cvsNext;
+
+  /// No description provided for @cvsZoomPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String cvsZoomPercent(int percent);
+
+  /// No description provided for @cvsMinimap.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview map. Tap to move the view.'**
+  String get cvsMinimap;
+
+  /// No description provided for @cvsMoveLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Move left'**
+  String get cvsMoveLeft;
+
+  /// No description provided for @cvsMoveRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Move right'**
+  String get cvsMoveRight;
+
+  /// No description provided for @cvsMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get cvsMoveUp;
+
+  /// No description provided for @cvsMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get cvsMoveDown;
+
+  /// No description provided for @cvsGrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Make bigger'**
+  String get cvsGrow;
+
+  /// No description provided for @cvsShrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Make smaller'**
+  String get cvsShrink;
+
+  /// No description provided for @cvsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get cvsOpen;
+
+  /// No description provided for @cvsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get cvsDelete;
+
+  /// No description provided for @cvsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get cvsLoading;
+
+  /// No description provided for @cvsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get cvsRetry;
+
+  /// No description provided for @mmapViewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind map'**
+  String get mmapViewName;
+
+  /// No description provided for @mmapCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind map of your tasks'**
+  String get mmapCanvasLabel;
+
+  /// No description provided for @mmapRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get mmapRoot;
+
+  /// No description provided for @mmapNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get mmapNoProject;
+
+  /// No description provided for @mmapEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to map'**
+  String get mmapEmptyTitle;
+
+  /// No description provided for @mmapEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks you add appear here as branches.'**
+  String get mmapEmptyMessage;
+
+  /// No description provided for @mmapErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The mind map did not load'**
+  String get mmapErrorTitle;
+
+  /// No description provided for @mmapSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes, plural, one{1 node} other{{nodes} nodes}}, {links, plural, one{1 link} other{{links} links}}'**
+  String mmapSummary(int nodes, int links);
+
+  /// No description provided for @mmapNodeRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, all tasks'**
+  String mmapNodeRoot(String title);
+
+  /// No description provided for @mmapNodeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project {title}'**
+  String mmapNodeProject(String title);
+
+  /// No description provided for @mmapNodeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task {title}'**
+  String mmapNodeTask(String title);
+
+  /// No description provided for @mmapNodeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist item {title}'**
+  String mmapNodeItem(String title);
+
+  /// No description provided for @mmapNodeItemDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist item {title}, done'**
+  String mmapNodeItemDone(String title);
+
+  /// No description provided for @mmapNodeExpanded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 child shown} other{{count} children shown}}'**
+  String mmapNodeExpanded(int count);
+
+  /// No description provided for @mmapNodeCollapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 child hidden} other{{count} children hidden}}'**
+  String mmapNodeCollapsed(int count);
+
+  /// No description provided for @mmapExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand'**
+  String get mmapExpand;
+
+  /// No description provided for @mmapCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse'**
+  String get mmapCollapse;
+
+  /// No description provided for @mmapAddChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add child'**
+  String get mmapAddChild;
+
+  /// No description provided for @mmapAddChildTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task here'**
+  String get mmapAddChildTitle;
+
+  /// No description provided for @mmapAddChildHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task name'**
+  String get mmapAddChildHint;
+
+  /// No description provided for @mmapCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mmapCancel;
+
+  /// No description provided for @mmapClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get mmapClear;
+
+  /// No description provided for @mmapMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to…'**
+  String get mmapMoveTo;
+
+  /// No description provided for @mmapMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {title} under'**
+  String mmapMoveTitle(String title);
+
+  /// No description provided for @mmapMoveSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get mmapMoveSearch;
+
+  /// No description provided for @mmapMoveNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No parent (top level)'**
+  String get mmapMoveNone;
+
+  /// No description provided for @mmapMoveNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get mmapMoveNoMatch;
+
+  /// No description provided for @mmapPickNodeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a node first.'**
+  String get mmapPickNodeFirst;
+
+  /// No description provided for @mmapPickTaskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a task first.'**
+  String get mmapPickTaskFirst;
+
+  /// No description provided for @mmapMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {title}'**
+  String mmapMoved(String title);
+
+  /// No description provided for @mmapCycleRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} cannot go there: it would sit under itself.'**
+  String mmapCycleRefused(String title);
+
+  /// No description provided for @mmapRelationsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent links could not be loaded. Tasks are shown without them.'**
+  String get mmapRelationsFailed;
+
+  /// No description provided for @mmapSaveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as image'**
+  String get mmapSaveImage;
+
+  /// No description provided for @mmapSaveImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the mind map as an image'**
+  String get mmapSaveImageTitle;
+
+  /// No description provided for @mmapImageName.
+  ///
+  /// In en, this message translates to:
+  /// **'mind-map.png'**
+  String get mmapImageName;
+
+  /// No description provided for @mmapImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved.'**
+  String get mmapImageSaved;
+
+  /// No description provided for @mmapImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be saved.'**
+  String get mmapImageFailed;
+
+  /// No description provided for @depgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependencies'**
+  String get depgTitle;
+
+  /// No description provided for @depgProjectsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get depgProjectsLink;
+
+  /// No description provided for @depgProjectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Project: {name}'**
+  String depgProjectButton(String name);
+
+  /// No description provided for @depgProjectMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get depgProjectMenu;
+
+  /// No description provided for @depgNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get depgNoProject;
+
+  /// No description provided for @depgNoTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks here'**
+  String get depgNoTasksTitle;
+
+  /// No description provided for @depgNoTasksMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tasks to this project, then say which ones wait for others.'**
+  String get depgNoTasksMessage;
+
+  /// No description provided for @depgEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No dependencies defined'**
+  String get depgEmptyTitle;
+
+  /// No description provided for @depgEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A dependency says one task cannot start before another is done. Add one to see the order and the critical path.'**
+  String get depgEmptyMessage;
+
+  /// No description provided for @depgAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dependency'**
+  String get depgAdd;
+
+  /// No description provided for @depgLinksFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency links could not be loaded.'**
+  String get depgLinksFailed;
+
+  /// No description provided for @depgCycleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circular dependency'**
+  String get depgCycleTitle;
+
+  /// No description provided for @depgCycleMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 loop of tasks wait for each other, so no order is possible:} other{{count} loops of tasks wait for each other, so no order is possible:}}'**
+  String depgCycleMessage(int count);
+
+  /// No description provided for @depgCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Show critical path'**
+  String get depgCritical;
+
+  /// No description provided for @depgCriticalSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest chain: {count, plural, one{1 task} other{{count} tasks}}, {days, plural, one{1 day} other{{days} days}}.'**
+  String depgCriticalSummary(int count, int days);
+
+  /// No description provided for @depgCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dependency graph'**
+  String get depgCanvasLabel;
+
+  /// No description provided for @depgErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The graph did not load'**
+  String get depgErrorTitle;
+
+  /// No description provided for @depgSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes, plural, one{1 task} other{{nodes} tasks}}, {links, plural, one{1 dependency} other{{links} dependencies}}'**
+  String depgSummary(int nodes, int links);
+
+  /// No description provided for @depgNodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {status}'**
+  String depgNodeLabel(String title, String status);
+
+  /// No description provided for @depgNodeBlockedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{waits for 1 task} other{waits for {count} tasks}}'**
+  String depgNodeBlockedBy(int count);
+
+  /// No description provided for @depgNodeBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{blocks 1 task} other{blocks {count} tasks}}'**
+  String depgNodeBlocks(int count);
+
+  /// No description provided for @depgNodeCyclic.
+  ///
+  /// In en, this message translates to:
+  /// **'part of a circular dependency'**
+  String get depgNodeCyclic;
+
+  /// No description provided for @depgNodeCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'on the critical path'**
+  String get depgNodeCritical;
+
+  /// No description provided for @depgStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get depgStatusCompleted;
+
+  /// No description provided for @depgStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get depgStatusInProgress;
+
+  /// No description provided for @depgStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get depgStatusPending;
+
+  /// No description provided for @depgStatusNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get depgStatusNotStarted;
+
+  /// No description provided for @depgStatusOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get depgStatusOnHold;
+
+  /// No description provided for @depgStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get depgStatusCancelled;
+
+  /// No description provided for @depgBlockedByHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for'**
+  String get depgBlockedByHeading;
+
+  /// No description provided for @depgBlocksHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks'**
+  String get depgBlocksHeading;
+
+  /// No description provided for @depgNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get depgNone;
+
+  /// No description provided for @depgRemoveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove dependency on {title}'**
+  String depgRemoveLabel(String title);
+
+  /// No description provided for @depgOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get depgOpenTask;
+
+  /// No description provided for @depgPickBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Which task has to wait?'**
+  String get depgPickBlocked;
+
+  /// No description provided for @depgPickBlocker.
+  ///
+  /// In en, this message translates to:
+  /// **'What does {title} wait for?'**
+  String depgPickBlocker(String title);
+
+  /// No description provided for @depgSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get depgSearch;
+
+  /// No description provided for @depgClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get depgClearSearch;
+
+  /// No description provided for @depgNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches.'**
+  String get depgNoMatch;
+
+  /// No description provided for @depgAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{blocked} now waits for {blocker}.'**
+  String depgAdded(String blocked, String blocker);
+
+  /// No description provided for @depgRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{blocked} no longer waits for {blocker}.'**
+  String depgRemoved(String blocked, String blocker);
+
+  /// No description provided for @depgCycleRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{blocked} cannot wait for {blocker}: {blocker} already waits for it, directly or through other tasks.'**
+  String depgCycleRefused(String blocked, String blocker);
+
+  /// No description provided for @depgSameTask.
+  ///
+  /// In en, this message translates to:
+  /// **'A task cannot wait for itself.'**
+  String get depgSameTask;
+
+  /// No description provided for @depgRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'That dependency could not be added.'**
+  String get depgRefused;
 }
 
 class _AppLocalizationsDelegate

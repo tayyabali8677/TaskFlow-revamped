@@ -122,6 +122,9 @@ const _prefixes = <String>{
   'rseason', // Seasons S-73 (P7-T22)
   'rrec', // Personal records and yearly wrapped S-76 (P7-T22)
   'gantt', // Timeline mode S-07 and Gantt roadmap S-33 (P7-T09)
+  'cvs', // words shared by the canvas screens (P7-T10)
+  'mmap', // Mind map mode of Tasks S-07 (P7-T10)
+  'depg', // Dependency graph S-32 (P7-T11)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

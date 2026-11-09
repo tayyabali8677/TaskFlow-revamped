@@ -149,6 +149,24 @@ void main() {
     );
   });
 
+  group('SubtaskRepository.listForTasks', () {
+    test('reads several tasks in one query, ordered, without deleted ones',
+        () async {
+      final subtasks = SubtaskRepository(db, f.sync, tombstones);
+      final a = await tasks.create(title: 'a');
+      final b = await tasks.create(title: 'b');
+      final c = await tasks.create(title: 'c');
+      await subtasks.create(taskId: a.id, title: 'a2', position: 2);
+      await subtasks.create(taskId: a.id, title: 'a1', position: 1);
+      final gone = await subtasks.create(taskId: b.id, title: 'gone');
+      await subtasks.delete(gone.id);
+      final map = await subtasks.listForTasks([a.id, b.id, c.id]);
+      expect(map.keys, [a.id]);
+      expect(map[a.id]!.map((s) => s.title), ['a1', 'a2']);
+      expect(await subtasks.listForTasks([]), isEmpty);
+    });
+  });
+
   group('NoteGraphReader', () {
     test('reads notes, tags, links in the text and explicit links', () async {
       final t1 = await tasks.create(title: 'Task one');

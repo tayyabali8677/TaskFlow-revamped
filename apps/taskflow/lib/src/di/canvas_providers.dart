@@ -68,27 +68,25 @@ final projectGraphTasksProvider =
 /// A family key for a set of task ids: sorted and joined, so the same set
 /// is the same provider (a `List` argument would be a new provider on every
 /// build).
-String taskIdsKey(Iterable<String> ids) => (ids.toSet().toList()..sort()).join(',');
+String taskIdsKey(Iterable<String> ids) =>
+    (ids.toSet().toList()..sort()).join(',');
 
 List<String> _idsOf(String key) => key.isEmpty ? const [] : key.split(',');
 
 /// Subtask progress (0..1) of the tasks in [key] (see [taskIdsKey]), for the
 /// fill of a bar.
-final subtaskFractionsProvider =
-    FutureProvider.autoDispose.family<Map<String, double>, String>(
-        (ref, key) async {
-  final progress = await ref
-      .watch(subtaskRepositoryProvider)
-      .progressForTasks(_idsOf(key));
+final subtaskFractionsProvider = FutureProvider.autoDispose
+    .family<Map<String, double>, String>((ref, key) async {
+  final progress =
+      await ref.watch(subtaskRepositoryProvider).progressForTasks(_idsOf(key));
   return {for (final e in progress.entries) e.key: e.value.fraction};
 });
 
 /// The checklist items of the tasks in [key], by task id, live enough: it
 /// re-reads when the key changes.
-final checklistsProvider =
-    FutureProvider.autoDispose.family<Map<String, List<SubtaskRow>>, String>(
-        (ref, key) =>
-            ref.watch(subtaskRepositoryProvider).listForTasks(_idsOf(key)));
+final checklistsProvider = FutureProvider.autoDispose
+    .family<Map<String, List<SubtaskRow>>, String>((ref, key) =>
+        ref.watch(subtaskRepositoryProvider).listForTasks(_idsOf(key)));
 
 /// The notes, tasks and links of the knowledge graph, live.
 final noteGraphSnapshotProvider = StreamProvider.autoDispose<NoteGraphSnapshot>(

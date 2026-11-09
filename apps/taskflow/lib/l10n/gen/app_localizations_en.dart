@@ -17277,6 +17277,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ganttOpenTask => 'Open task';
 
   @override
+  String get ganttOpenDependencies => 'Dependency graph';
+
+  @override
   String ganttMoved(String title) {
     return 'Rescheduled $title';
   }
@@ -17290,4 +17293,416 @@ class AppLocalizationsEn extends AppLocalizations {
   String ganttChangedElsewhere(String title) {
     return '$title was changed somewhere else. Nothing was moved.';
   }
+
+  @override
+  String get cvsZoomIn => 'Zoom in';
+
+  @override
+  String get cvsZoomOut => 'Zoom out';
+
+  @override
+  String get cvsFit => 'Fit everything on screen';
+
+  @override
+  String get cvsPrevious => 'Previous item';
+
+  @override
+  String get cvsNext => 'Next item';
+
+  @override
+  String cvsZoomPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get cvsMinimap => 'Overview map. Tap to move the view.';
+
+  @override
+  String get cvsMoveLeft => 'Move left';
+
+  @override
+  String get cvsMoveRight => 'Move right';
+
+  @override
+  String get cvsMoveUp => 'Move up';
+
+  @override
+  String get cvsMoveDown => 'Move down';
+
+  @override
+  String get cvsGrow => 'Make bigger';
+
+  @override
+  String get cvsShrink => 'Make smaller';
+
+  @override
+  String get cvsOpen => 'Open';
+
+  @override
+  String get cvsDelete => 'Delete';
+
+  @override
+  String get cvsLoading => 'Loading';
+
+  @override
+  String get cvsRetry => 'Try again';
+
+  @override
+  String get mmapViewName => 'Mind map';
+
+  @override
+  String get mmapCanvasLabel => 'Mind map of your tasks';
+
+  @override
+  String get mmapRoot => 'All tasks';
+
+  @override
+  String get mmapNoProject => 'No project';
+
+  @override
+  String get mmapEmptyTitle => 'Nothing to map';
+
+  @override
+  String get mmapEmptyMessage => 'Tasks you add appear here as branches.';
+
+  @override
+  String get mmapErrorTitle => 'The mind map did not load';
+
+  @override
+  String mmapSummary(int nodes, int links) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nodes,
+      locale: localeName,
+      other: '$nodes nodes',
+      one: '1 node',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      links,
+      locale: localeName,
+      other: '$links links',
+      one: '1 link',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String mmapNodeRoot(String title) {
+    return '$title, all tasks';
+  }
+
+  @override
+  String mmapNodeProject(String title) {
+    return 'Project $title';
+  }
+
+  @override
+  String mmapNodeTask(String title) {
+    return 'Task $title';
+  }
+
+  @override
+  String mmapNodeItem(String title) {
+    return 'Checklist item $title';
+  }
+
+  @override
+  String mmapNodeItemDone(String title) {
+    return 'Checklist item $title, done';
+  }
+
+  @override
+  String mmapNodeExpanded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count children shown',
+      one: '1 child shown',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mmapNodeCollapsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count children hidden',
+      one: '1 child hidden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mmapExpand => 'Expand';
+
+  @override
+  String get mmapCollapse => 'Collapse';
+
+  @override
+  String get mmapAddChild => 'Add child';
+
+  @override
+  String get mmapAddChildTitle => 'Add a task here';
+
+  @override
+  String get mmapAddChildHint => 'Task name';
+
+  @override
+  String get mmapCancel => 'Cancel';
+
+  @override
+  String get mmapClear => 'Clear search';
+
+  @override
+  String get mmapMoveTo => 'Move to…';
+
+  @override
+  String mmapMoveTitle(String title) {
+    return 'Move $title under';
+  }
+
+  @override
+  String get mmapMoveSearch => 'Search tasks';
+
+  @override
+  String get mmapMoveNone => 'No parent (top level)';
+
+  @override
+  String get mmapMoveNoMatch => 'No task matches.';
+
+  @override
+  String get mmapPickNodeFirst => 'Select a node first.';
+
+  @override
+  String get mmapPickTaskFirst => 'Select a task first.';
+
+  @override
+  String mmapMoved(String title) {
+    return 'Moved $title';
+  }
+
+  @override
+  String mmapCycleRefused(String title) {
+    return '$title cannot go there: it would sit under itself.';
+  }
+
+  @override
+  String get mmapRelationsFailed =>
+      'Parent links could not be loaded. Tasks are shown without them.';
+
+  @override
+  String get mmapSaveImage => 'Save as image';
+
+  @override
+  String get mmapSaveImageTitle => 'Save the mind map as an image';
+
+  @override
+  String get mmapImageName => 'mind-map.png';
+
+  @override
+  String get mmapImageSaved => 'Image saved.';
+
+  @override
+  String get mmapImageFailed => 'The image could not be saved.';
+
+  @override
+  String get depgTitle => 'Dependencies';
+
+  @override
+  String get depgProjectsLink => 'Projects';
+
+  @override
+  String depgProjectButton(String name) {
+    return 'Project: $name';
+  }
+
+  @override
+  String get depgProjectMenu => 'Choose a project';
+
+  @override
+  String get depgNoProject => 'No project';
+
+  @override
+  String get depgNoTasksTitle => 'No tasks here';
+
+  @override
+  String get depgNoTasksMessage =>
+      'Add tasks to this project, then say which ones wait for others.';
+
+  @override
+  String get depgEmptyTitle => 'No dependencies defined';
+
+  @override
+  String get depgEmptyMessage =>
+      'A dependency says one task cannot start before another is done. Add one to see the order and the critical path.';
+
+  @override
+  String get depgAdd => 'Add dependency';
+
+  @override
+  String get depgLinksFailed => 'Dependency links could not be loaded.';
+
+  @override
+  String get depgCycleTitle => 'Circular dependency';
+
+  @override
+  String depgCycleMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count loops of tasks wait for each other, so no order is possible:',
+      one: '1 loop of tasks wait for each other, so no order is possible:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depgCritical => 'Show critical path';
+
+  @override
+  String depgCriticalSummary(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Longest chain: $_temp0, $_temp1.';
+  }
+
+  @override
+  String get depgCanvasLabel => 'Dependency graph';
+
+  @override
+  String get depgErrorTitle => 'The graph did not load';
+
+  @override
+  String depgSummary(int nodes, int links) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nodes,
+      locale: localeName,
+      other: '$nodes tasks',
+      one: '1 task',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      links,
+      locale: localeName,
+      other: '$links dependencies',
+      one: '1 dependency',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String depgNodeLabel(String title, String status) {
+    return '$title, $status';
+  }
+
+  @override
+  String depgNodeBlockedBy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'waits for $count tasks',
+      one: 'waits for 1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depgNodeBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'blocks $count tasks',
+      one: 'blocks 1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depgNodeCyclic => 'part of a circular dependency';
+
+  @override
+  String get depgNodeCritical => 'on the critical path';
+
+  @override
+  String get depgStatusCompleted => 'Completed';
+
+  @override
+  String get depgStatusInProgress => 'In progress';
+
+  @override
+  String get depgStatusPending => 'Pending';
+
+  @override
+  String get depgStatusNotStarted => 'Not started';
+
+  @override
+  String get depgStatusOnHold => 'On hold';
+
+  @override
+  String get depgStatusCancelled => 'Cancelled';
+
+  @override
+  String get depgBlockedByHeading => 'Waits for';
+
+  @override
+  String get depgBlocksHeading => 'Blocks';
+
+  @override
+  String get depgNone => 'None';
+
+  @override
+  String depgRemoveLabel(String title) {
+    return 'Remove dependency on $title';
+  }
+
+  @override
+  String get depgOpenTask => 'Open task';
+
+  @override
+  String get depgPickBlocked => 'Which task has to wait?';
+
+  @override
+  String depgPickBlocker(String title) {
+    return 'What does $title wait for?';
+  }
+
+  @override
+  String get depgSearch => 'Search tasks';
+
+  @override
+  String get depgClearSearch => 'Clear search';
+
+  @override
+  String get depgNoMatch => 'No task matches.';
+
+  @override
+  String depgAdded(String blocked, String blocker) {
+    return '$blocked now waits for $blocker.';
+  }
+
+  @override
+  String depgRemoved(String blocked, String blocker) {
+    return '$blocked no longer waits for $blocker.';
+  }
+
+  @override
+  String depgCycleRefused(String blocked, String blocker) {
+    return '$blocked cannot wait for $blocker: $blocker already waits for it, directly or through other tasks.';
+  }
+
+  @override
+  String get depgSameTask => 'A task cannot wait for itself.';
+
+  @override
+  String get depgRefused => 'That dependency could not be added.';
 }

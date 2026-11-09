@@ -45,6 +45,27 @@ final class SubtaskRepository {
         ..where((s) => s.id.equals(id) & s.deletedAt.isNull()))
       .getSingleOrNull();
 
+  /// The live subtasks of several tasks in one query, by task id, each list
+  /// ordered by position. Tasks with none are absent.
+  Future<Map<String, List<SubtaskRow>>> listForTasks(
+    Iterable<String> taskIds,
+  ) async {
+    final ids = taskIds.toSet();
+    if (ids.isEmpty) return const {};
+    final rows = await (_db.select(_db.subtasks)
+          ..where((s) => s.taskId.isIn(ids) & s.deletedAt.isNull())
+          ..orderBy([
+            (s) => OrderingTerm.asc(s.position),
+            (s) => OrderingTerm.asc(s.id),
+          ]))
+        .get();
+    final out = <String, List<SubtaskRow>>{};
+    for (final r in rows) {
+      (out[r.taskId] ??= []).add(r);
+    }
+    return out;
+  }
+
   /// Every live subtask of [taskId], ordered by position. Unlike
   /// `TaskRepository.listForProject`, there is no "no task" case — a subtask
   /// without a task cannot exist, the column is `NOT NULL`.
