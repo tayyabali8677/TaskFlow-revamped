@@ -359,63 +359,62 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
     final c = TfColorSet.of(context);
     final stored = widget.stored;
     // A stored value that no longer fits is shown as empty, with a note.
-    final bad =
-        stored != null &&
+    final bad = stored != null &&
         _kind != CustomFieldKind.button &&
         validateFieldValue(_kind, stored, options: f.options) != null;
     final Widget body = switch (_kind) {
       CustomFieldKind.text ||
       CustomFieldKind.url ||
-      CustomFieldKind.number => TfTextField(
-        controller: _text,
-        focusNode: _focus,
-        semanticLabel: f.name,
-        hasError: _error != null,
-        reserveErrorSpace: false,
-        keyboardType: _kind == CustomFieldKind.number
-            ? TextInputType.number
-            : null,
-        onSubmitted: (_) => _commitText(),
-      ),
+      CustomFieldKind.number =>
+        TfTextField(
+          controller: _text,
+          focusNode: _focus,
+          semanticLabel: f.name,
+          hasError: _error != null,
+          reserveErrorSpace: false,
+          keyboardType:
+              _kind == CustomFieldKind.number ? TextInputType.number : null,
+          onSubmitted: (_) => _commitText(),
+        ),
       CustomFieldKind.checkbox => TfCheckbox(
-        value: stored == 'true',
-        label: f.name,
-        onChanged: (v) => _store(v == true ? 'true' : null),
-      ),
+          value: stored == 'true',
+          label: f.name,
+          onChanged: (v) => _store(v == true ? 'true' : null),
+        ),
       CustomFieldKind.select => TfSelect<String>(
-        semanticLabel: f.name,
-        sheetTitle: f.name,
-        emptyMessage: l10n.cfieldOptionsNone,
-        hintText: l10n.cfieldSelectHint,
-        value: bad ? null : (stored == null ? null : _plain(stored)),
-        options: [
-          for (final o in f.options) TfSelectOption(value: o, label: o),
-        ],
-        onChanged: (v) => _store(jsonEncode(v)),
-      ),
+          semanticLabel: f.name,
+          sheetTitle: f.name,
+          emptyMessage: l10n.cfieldOptionsNone,
+          hintText: l10n.cfieldSelectHint,
+          value: bad ? null : (stored == null ? null : _plain(stored)),
+          options: [
+            for (final o in f.options) TfSelectOption(value: o, label: o),
+          ],
+          onChanged: (v) => _store(jsonEncode(v)),
+        ),
       CustomFieldKind.rating => _Stars(
-        name: f.name,
-        value: bad ? 0 : int.tryParse(stored ?? '') ?? 0,
-        onChanged: (n) => _store(n == 0 ? null : '$n'),
-      ),
+          name: f.name,
+          value: bad ? 0 : int.tryParse(stored ?? '') ?? 0,
+          onChanged: (n) => _store(n == 0 ? null : '$n'),
+        ),
       CustomFieldKind.date => TfDateField(
-        value: bad || stored == null
-            ? null
-            : toTfDate(LocalDate.tryParse(_plain(stored))),
-        displayText: stored == null || bad
-            ? null
-            : dateText(context, LocalDate.parse(_plain(stored))),
-        hintText: l10n.taskFormDateHint,
-        semanticLabel: f.name,
-        labels: datePickerLabels(context),
-        today: tfToday(ref.watch(todayProvider)),
-        onChanged: (d) => _store(d == null ? null : '"${fromTfDate(d)}"'),
-      ),
+          value: bad || stored == null
+              ? null
+              : toTfDate(LocalDate.tryParse(_plain(stored))),
+          displayText: stored == null || bad
+              ? null
+              : dateText(context, LocalDate.parse(_plain(stored))),
+          hintText: l10n.taskFormDateHint,
+          semanticLabel: f.name,
+          labels: datePickerLabels(context),
+          today: tfToday(ref.watch(todayProvider)),
+          onChanged: (d) => _store(d == null ? null : '"${fromTfDate(d)}"'),
+        ),
       CustomFieldKind.worldClock => _ClockEditor(
-        field: f,
-        stored: bad ? null : stored,
-        onChanged: _store,
-      ),
+          field: f,
+          stored: bad ? null : stored,
+          onChanged: _store,
+        ),
       CustomFieldKind.location => _locationEditor(context, bad ? null : stored),
       CustomFieldKind.button => _buttonBody(context),
     };
@@ -521,13 +520,13 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
 }
 
 String problemText(AppLocalizations l10n, FieldProblem p) => switch (p) {
-  FieldProblem.notANumber => l10n.cfieldErrorNumber,
-  FieldProblem.notAUrl => l10n.cfieldErrorUrl,
-  FieldProblem.notADate => l10n.cfieldErrorDate,
-  FieldProblem.notAnOption => l10n.cfieldErrorOption,
-  FieldProblem.outOfRange => l10n.cfieldErrorRange,
-  FieldProblem.wrongShape => l10n.cfieldErrorShape,
-};
+      FieldProblem.notANumber => l10n.cfieldErrorNumber,
+      FieldProblem.notAUrl => l10n.cfieldErrorUrl,
+      FieldProblem.notADate => l10n.cfieldErrorDate,
+      FieldProblem.notAnOption => l10n.cfieldErrorOption,
+      FieldProblem.outOfRange => l10n.cfieldErrorRange,
+      FieldProblem.wrongShape => l10n.cfieldErrorShape,
+    };
 
 /// Five stars; tapping the current one clears the rating.
 class _Stars extends StatelessWidget {
@@ -589,8 +588,8 @@ class _ClockEditor extends ConsumerWidget {
       final amount = m == 0
           ? l10n.cfieldClockHours(h)
           : h == 0
-          ? l10n.cfieldClockMinutes(m)
-          : l10n.cfieldClockHoursMinutes(h, m);
+              ? l10n.cfieldClockMinutes(m)
+              : l10n.cfieldClockHoursMinutes(h, m);
       if (d.inMinutes == 0) return l10n.cfieldClockSame;
       return d.isNegative
           ? l10n.cfieldClockBehind(amount)
