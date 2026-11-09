@@ -105,10 +105,8 @@ class _Values extends ConsumerWidget {
       level: ErrorBoundaryLevel.component,
       reportAs: 'TaskFieldValues',
       onRetry: () => ref.invalidate(taskFieldValuesProvider(taskId)),
-      loading: (_) => TfSkeletonList(
-        semanticLabel: context.l10n.commonLoading,
-        rows: 2,
-      ),
+      loading: (_) =>
+          TfSkeletonList(semanticLabel: context.l10n.commonLoading, rows: 2),
       data: (context, map) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -265,8 +263,8 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
       if (widget.stored != null) await _store(null);
       return;
     }
-    final lat = double.tryParse(_lat.text.trim());
-    final lng = double.tryParse(_lng.text.trim());
+    final lat = parseNumberInput(_lat.text)?.toDouble();
+    final lng = parseNumberInput(_lng.text)?.toDouble();
     final hasPoint = _lat.text.trim().isNotEmpty || _lng.text.trim().isNotEmpty;
     if (address.isEmpty || (hasPoint && (lat == null || lng == null))) {
       setState(() => _error = l10n.cfieldErrorLocation);
@@ -316,10 +314,9 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
           where: 'detail.field.button',
           message: l10n.cfieldValueFailed,
           write: () => widget.ownWrite(() async {
-            final r = await tasks.bulkUpdate(
-              {id},
-              const TaskPatch(status: Value(TaskStatus.completed)),
-            );
+            final r = await tasks.bulkUpdate({
+              id,
+            }, const TaskPatch(status: Value(TaskStatus.completed)));
             if (!r.isComplete) throw StateError('complete refused');
             return r.hlcs[id];
           }),
@@ -362,64 +359,63 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
     final c = TfColorSet.of(context);
     final stored = widget.stored;
     // A stored value that no longer fits is shown as empty, with a note.
-    final bad = stored != null &&
+    final bad =
+        stored != null &&
         _kind != CustomFieldKind.button &&
         validateFieldValue(_kind, stored, options: f.options) != null;
     final Widget body = switch (_kind) {
       CustomFieldKind.text ||
       CustomFieldKind.url ||
-      CustomFieldKind.number =>
-        TfTextField(
-          controller: _text,
-          focusNode: _focus,
-          semanticLabel: f.name,
-          hasError: _error != null,
-          reserveErrorSpace: false,
-          keyboardType:
-              _kind == CustomFieldKind.number ? TextInputType.number : null,
-          onSubmitted: (_) => _commitText(),
-        ),
+      CustomFieldKind.number => TfTextField(
+        controller: _text,
+        focusNode: _focus,
+        semanticLabel: f.name,
+        hasError: _error != null,
+        reserveErrorSpace: false,
+        keyboardType: _kind == CustomFieldKind.number
+            ? TextInputType.number
+            : null,
+        onSubmitted: (_) => _commitText(),
+      ),
       CustomFieldKind.checkbox => TfCheckbox(
-          value: stored == 'true',
-          label: f.name,
-          onChanged: (v) => _store(v == true ? 'true' : null),
-        ),
+        value: stored == 'true',
+        label: f.name,
+        onChanged: (v) => _store(v == true ? 'true' : null),
+      ),
       CustomFieldKind.select => TfSelect<String>(
-          semanticLabel: f.name,
-          sheetTitle: f.name,
-          emptyMessage: l10n.cfieldOptionsNone,
-          hintText: l10n.cfieldSelectHint,
-          value: bad ? null : (stored == null ? null : _plain(stored)),
-          options: [
-            for (final o in f.options) TfSelectOption(value: o, label: o),
-          ],
-          onChanged: (v) => _store(jsonEncode(v)),
-        ),
+        semanticLabel: f.name,
+        sheetTitle: f.name,
+        emptyMessage: l10n.cfieldOptionsNone,
+        hintText: l10n.cfieldSelectHint,
+        value: bad ? null : (stored == null ? null : _plain(stored)),
+        options: [
+          for (final o in f.options) TfSelectOption(value: o, label: o),
+        ],
+        onChanged: (v) => _store(jsonEncode(v)),
+      ),
       CustomFieldKind.rating => _Stars(
-          name: f.name,
-          value: bad ? 0 : int.tryParse(stored ?? '') ?? 0,
-          onChanged: (n) => _store(n == 0 ? null : '$n'),
-        ),
+        name: f.name,
+        value: bad ? 0 : int.tryParse(stored ?? '') ?? 0,
+        onChanged: (n) => _store(n == 0 ? null : '$n'),
+      ),
       CustomFieldKind.date => TfDateField(
-          value: bad || stored == null
-              ? null
-              : toTfDate(LocalDate.tryParse(_plain(stored))),
-          displayText: stored == null || bad
-              ? null
-              : dateText(context, LocalDate.parse(_plain(stored))),
-          hintText: l10n.taskFormDateHint,
-          semanticLabel: f.name,
-          labels: datePickerLabels(context),
-          today: tfToday(ref.watch(todayProvider)),
-          onChanged: (d) => _store(
-            d == null ? null : '"${fromTfDate(d)}"',
-          ),
-        ),
+        value: bad || stored == null
+            ? null
+            : toTfDate(LocalDate.tryParse(_plain(stored))),
+        displayText: stored == null || bad
+            ? null
+            : dateText(context, LocalDate.parse(_plain(stored))),
+        hintText: l10n.taskFormDateHint,
+        semanticLabel: f.name,
+        labels: datePickerLabels(context),
+        today: tfToday(ref.watch(todayProvider)),
+        onChanged: (d) => _store(d == null ? null : '"${fromTfDate(d)}"'),
+      ),
       CustomFieldKind.worldClock => _ClockEditor(
-          field: f,
-          stored: bad ? null : stored,
-          onChanged: _store,
-        ),
+        field: f,
+        stored: bad ? null : stored,
+        onChanged: _store,
+      ),
       CustomFieldKind.location => _locationEditor(context, bad ? null : stored),
       CustomFieldKind.button => _buttonBody(context),
     };
@@ -457,10 +453,7 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
     return Row(
       children: [
         Flexible(
-          child: TfButton.secondary(
-            label: spec.label,
-            onPressed: _press,
-          ),
+          child: TfButton.secondary(label: spec.label, onPressed: _press),
         ),
         const SizedBox(width: TfSpacing.s3),
         Flexible(
@@ -528,13 +521,13 @@ class _FieldEditorState extends ConsumerState<FieldEditor> {
 }
 
 String problemText(AppLocalizations l10n, FieldProblem p) => switch (p) {
-      FieldProblem.notANumber => l10n.cfieldErrorNumber,
-      FieldProblem.notAUrl => l10n.cfieldErrorUrl,
-      FieldProblem.notADate => l10n.cfieldErrorDate,
-      FieldProblem.notAnOption => l10n.cfieldErrorOption,
-      FieldProblem.outOfRange => l10n.cfieldErrorRange,
-      FieldProblem.wrongShape => l10n.cfieldErrorShape,
-    };
+  FieldProblem.notANumber => l10n.cfieldErrorNumber,
+  FieldProblem.notAUrl => l10n.cfieldErrorUrl,
+  FieldProblem.notADate => l10n.cfieldErrorDate,
+  FieldProblem.notAnOption => l10n.cfieldErrorOption,
+  FieldProblem.outOfRange => l10n.cfieldErrorRange,
+  FieldProblem.wrongShape => l10n.cfieldErrorShape,
+};
 
 /// Five stars; tapping the current one clears the rating.
 class _Stars extends StatelessWidget {
@@ -596,8 +589,8 @@ class _ClockEditor extends ConsumerWidget {
       final amount = m == 0
           ? l10n.cfieldClockHours(h)
           : h == 0
-              ? l10n.cfieldClockMinutes(m)
-              : l10n.cfieldClockHoursMinutes(h, m);
+          ? l10n.cfieldClockMinutes(m)
+          : l10n.cfieldClockHoursMinutes(h, m);
       if (d.inMinutes == 0) return l10n.cfieldClockSame;
       return d.isNegative
           ? l10n.cfieldClockBehind(amount)
@@ -616,9 +609,8 @@ class _ClockEditor extends ConsumerWidget {
           options: [
             for (final z in zones) TfSelectOption(value: z, label: zoneCity(z)),
           ],
-          onChanged: (z) => onChanged(
-            WorldClockValue(zone: z, label: zoneCity(z)).encode(),
-          ),
+          onChanged: (z) =>
+              onChanged(WorldClockValue(zone: z, label: zoneCity(z)).encode()),
         ),
         if (value != null) ...[
           const SizedBox(height: TfSpacing.s2),
