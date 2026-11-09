@@ -70,6 +70,10 @@ abstract final class PaletteCommandIds {
   static const goNotes = 'go-notes';
   static const goReading = 'go-reading';
   static const goTemplates = 'go-templates';
+  static const goRoadmap = 'go-roadmap';
+  static const goDependencies = 'go-dependencies';
+  static const goWhiteboard = 'go-whiteboard';
+  static const goKnowledgeGraph = 'go-knowledge-graph';
 }
 
 PaletteCommand _go(
@@ -153,10 +157,48 @@ List<PaletteCommand> phase5PaletteCommands(AppLocalizations l10n) => [
       ),
     ];
 
+/// The canvas screens of phase 7: roadmap, dependency graph, whiteboard and
+/// knowledge graph.
+List<PaletteCommand> canvasPaletteCommands(AppLocalizations l10n) => [
+      PaletteCommand(
+        id: PaletteCommandIds.goRoadmap,
+        title: l10n.paletteCmdGoRoadmap,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.projects]!,
+        keywords: const ['gantt', 'timeline', 'schedule'],
+        run: (run) async => run.context.go(roadmapPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goDependencies,
+        title: l10n.paletteCmdGoDependencies,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.projects]!,
+        keywords: const ['blocked', 'critical path', 'graph'],
+        run: (run) async => run.context.go(dependenciesPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goWhiteboard,
+        title: l10n.paletteCmdGoWhiteboard,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.notes]!,
+        keywords: const ['board', 'draw', 'sticky', 'canvas'],
+        run: (run) async => run.context.go(whiteboardPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goKnowledgeGraph,
+        title: l10n.paletteCmdGoKnowledgeGraph,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.notes]!,
+        keywords: const ['links', 'backlinks', 'map', 'network'],
+        run: (run) async => run.context.go(knowledgeGraphPath),
+      ),
+    ];
+
 /// Builders of every registered command list. Append to extend.
 final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   phase1PaletteCommands,
   phase5PaletteCommands,
+  canvasPaletteCommands,
 ];
 
 final paletteCommandBuildersProvider = Provider<List<PaletteCommandBuilder>>(

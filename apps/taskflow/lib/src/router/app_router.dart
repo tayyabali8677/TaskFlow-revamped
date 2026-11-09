@@ -18,6 +18,7 @@ import '../features/goals/goals_screen.dart';
 import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
+import '../features/knowledge/knowledge_graph_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
@@ -238,6 +239,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: readingPath,
             name: 'reading',
             builder: (context, state) => const ReadingScreen(),
+          ),
+          GoRoute(
+            path: knowledgeGraphPath,
+            name: 'knowledge-graph',
+            builder: (context, state) => const KnowledgeGraphScreen(),
           ),
           GoRoute(
             path: whiteboardPath,
