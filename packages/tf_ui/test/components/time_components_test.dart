@@ -76,7 +76,9 @@ void main() {
               )
               .first,
         );
-        return ((box.decoration as BoxDecoration).border as BoxBorder).top.color;
+        return ((box.decoration as BoxDecoration).border as BoxBorder)
+            .top
+            .color;
       }
 
       const c = TfColorSet.light;

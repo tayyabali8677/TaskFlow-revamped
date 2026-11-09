@@ -212,7 +212,8 @@ Future<AppHarness> pumpApp(
     final active = Localizations.localeOf(context);
     return TfScripts.of(active) == TfScript.latin
         ? scoped
-        : Theme(data: TfTheme.localize(Theme.of(context), active), child: scoped);
+        : Theme(
+            data: TfTheme.localize(Theme.of(context), active), child: scoped);
   }
 
   final theme = TfTheme.light().copyWith(platform: themePlatform);
