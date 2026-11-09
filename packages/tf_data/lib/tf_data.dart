@@ -35,6 +35,7 @@ export 'src/tables/tables_p7.dart'
         whiteboardElementKinds;
 export 'src/repository/assignee_repository.dart';
 export 'src/repository/automation_repository.dart';
+export 'src/repository/analytics_reader.dart';
 export 'src/repository/badge_facts_reader.dart';
 export 'src/repository/automation_runner.dart';
 export 'src/repository/custom_field_repository.dart';

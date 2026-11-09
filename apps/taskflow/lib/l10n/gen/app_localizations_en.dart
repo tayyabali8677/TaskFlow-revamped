@@ -18273,4 +18273,717 @@ class AppLocalizationsEn extends AppLocalizations {
   String sprintChartSummary(int remaining, int total, String unit, int ideal) {
     return '$remaining of $total $unit remain; an even pace would leave $ideal.';
   }
+
+  @override
+  String get anlTitle => 'Analytics';
+
+  @override
+  String get anlSubtitle =>
+      'Insights from your tasks, habits, focus time and goals.';
+
+  @override
+  String get anlPeriodControl => 'Time period';
+
+  @override
+  String get anlPeriod7d => '7D';
+
+  @override
+  String get anlPeriod30d => '30D';
+
+  @override
+  String get anlPeriod90d => '90D';
+
+  @override
+  String get anlPeriod1y => '1Y';
+
+  @override
+  String get anlPeriodCustom => 'Custom';
+
+  @override
+  String anlRange(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String anlRangeShort(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString to $endString';
+  }
+
+  @override
+  String anlDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String anlWeekOf(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Week of $dateString';
+  }
+
+  @override
+  String anlMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String anlMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String anlHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String anlHour(int hour) {
+    return '$hour:00';
+  }
+
+  @override
+  String anlCountPercent(int count, int percent) {
+    return '$count ($percent%)';
+  }
+
+  @override
+  String get anlCustomTitle => 'Custom period';
+
+  @override
+  String get anlCustomStart => 'From';
+
+  @override
+  String get anlCustomEnd => 'To';
+
+  @override
+  String get anlCustomApply => 'Apply';
+
+  @override
+  String get anlCustomCancel => 'Cancel';
+
+  @override
+  String get anlCustomInvalid => 'The end date is before the start date.';
+
+  @override
+  String get anlChooseCharts => 'Choose charts';
+
+  @override
+  String get anlChooseTitle => 'Charts to show';
+
+  @override
+  String get anlChooseBody =>
+      'Switch off the charts you do not need. The choice is kept on this device.';
+
+  @override
+  String get anlChooseShowAll => 'Show all';
+
+  @override
+  String get anlChooseDone => 'Done';
+
+  @override
+  String get anlAllHiddenTitle => 'Every chart is hidden';
+
+  @override
+  String get anlAllHiddenBody => 'Show the charts again to see your analytics.';
+
+  @override
+  String anlChartErrorTitle(String chart) {
+    return '$chart could not be loaded';
+  }
+
+  @override
+  String get anlChartErrorBody =>
+      'The other charts are not affected. Try again.';
+
+  @override
+  String get anlNotEnoughTitle => 'Not enough data yet';
+
+  @override
+  String anlNotEnoughNeeds(String needs) {
+    return 'This needs $needs.';
+  }
+
+  @override
+  String get anlShowNumbers => 'Show the numbers';
+
+  @override
+  String get anlHideNumbers => 'Hide the numbers';
+
+  @override
+  String get anlScoreTitle => 'Productivity score';
+
+  @override
+  String anlScoreValue(int score) {
+    return '$score out of 100';
+  }
+
+  @override
+  String anlScorePartCompletion(int percent) {
+    return 'Completion $percent%';
+  }
+
+  @override
+  String anlScorePartOnTime(int percent) {
+    return 'On time $percent%';
+  }
+
+  @override
+  String anlScorePartFocus(int percent) {
+    return 'Focus days $percent%';
+  }
+
+  @override
+  String anlScoreUp(int points, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Up $points points on the previous $_temp0';
+  }
+
+  @override
+  String anlScoreDown(int points, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Down $points points on the previous $_temp0';
+  }
+
+  @override
+  String anlScoreSame(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'The same as the previous $_temp0';
+  }
+
+  @override
+  String anlScoreNoBase(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'No score for the previous $_temp0 to compare with';
+  }
+
+  @override
+  String get anlNeedsScore =>
+      'tasks created or completed, or focus sessions, in this period';
+
+  @override
+  String anlDeltaUp(int percent, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Up $percent% on the previous $_temp0';
+  }
+
+  @override
+  String anlDeltaDown(int percent, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Down $percent% on the previous $_temp0';
+  }
+
+  @override
+  String anlDeltaSame(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'The same as the previous $_temp0';
+  }
+
+  @override
+  String anlDeltaNoBase(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Nothing in the previous $_temp0 to compare with';
+  }
+
+  @override
+  String get anlFigCompleted => 'Tasks completed';
+
+  @override
+  String get anlFigRate => 'Completion rate';
+
+  @override
+  String get anlFigRateNeeds => 'Needs a task created in this period';
+
+  @override
+  String get anlFigFocus => 'Focus time';
+
+  @override
+  String get anlFigHabits => 'Habit consistency';
+
+  @override
+  String get anlFigHabitsNeeds => 'Needs a scheduled habit day in this period';
+
+  @override
+  String get anlFigStreak => 'Active streak';
+
+  @override
+  String get anlFigNone => 'None yet';
+
+  @override
+  String anlFigDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String anlFigLongest(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Longest $_temp0';
+  }
+
+  @override
+  String get anlTrendTitle => 'Tasks created and completed';
+
+  @override
+  String get anlVelocityTitle => 'Weekly velocity';
+
+  @override
+  String get anlVelocitySubtitle => 'Tasks completed per week, last 12 weeks';
+
+  @override
+  String get anlStatusTitle => 'Tasks by status';
+
+  @override
+  String get anlPriorityTitle => 'Tasks by priority';
+
+  @override
+  String get anlTimePriorityTitle => 'Time per priority';
+
+  @override
+  String get anlTimePrioritySubtitle => 'Average time spent per task';
+
+  @override
+  String get anlEstimatesTitle => 'Estimates against time spent';
+
+  @override
+  String get anlHeatTitle => 'When you finish tasks';
+
+  @override
+  String get anlHeatSubtitle => 'Completions by weekday and hour of the day';
+
+  @override
+  String get anlBurndownTitle => 'Open tasks';
+
+  @override
+  String get anlBurndownSubtitle => 'Open tasks at the end of each day';
+
+  @override
+  String get anlTimeProjectTitle => 'Time per project';
+
+  @override
+  String get anlTimeAreaTitle => 'Time per area';
+
+  @override
+  String get anlFocusTitle => 'Focus time';
+
+  @override
+  String get anlHabitsTitle => 'Habit completion';
+
+  @override
+  String get anlMoodTitle => 'Mood and productivity';
+
+  @override
+  String get anlMoodSubtitle => 'One point per day with a mood log';
+
+  @override
+  String get anlGoalsTitle => 'Goal progress';
+
+  @override
+  String anlMonthlyTitle(String month) {
+    return 'Monthly report: $month';
+  }
+
+  @override
+  String get anlMonthlyChooserName => 'Monthly report';
+
+  @override
+  String get anlNeedsTrend =>
+      'tasks created or completed in at least two separate parts of this period';
+
+  @override
+  String get anlNeedsVelocity =>
+      'at least one task completed in the last 12 weeks';
+
+  @override
+  String get anlNeedsStatus =>
+      'at least one task created, due or completed in this period';
+
+  @override
+  String get anlNeedsPriority =>
+      'at least one task with a priority in this period';
+
+  @override
+  String get anlNeedsTimePriority =>
+      'time tracked on tasks that have a priority';
+
+  @override
+  String get anlNeedsEstimates =>
+      'tasks with both an estimate and tracked time';
+
+  @override
+  String get anlNeedsHeat =>
+      'at least 5 completed tasks with a recorded time of day';
+
+  @override
+  String get anlNeedsBurndown => 'at least one open task in this period';
+
+  @override
+  String get anlNeedsTimeProject =>
+      'tracked time in this period that is assigned to a project';
+
+  @override
+  String get anlNeedsTimeArea =>
+      'tracked time in this period that is assigned to an area';
+
+  @override
+  String get anlNeedsFocus =>
+      'at least one finished focus session in this period';
+
+  @override
+  String get anlNeedsHabits =>
+      'at least one scheduled habit day in this period';
+
+  @override
+  String get anlNeedsMood =>
+      'at least 3 days with a mood log and either focus time or a completed task';
+
+  @override
+  String get anlNeedsGoals =>
+      'a goal with a key result, in a quarter that has started';
+
+  @override
+  String anlNeedsMonthly(String month) {
+    return 'some activity in $month';
+  }
+
+  @override
+  String get anlLegendCreated => 'Created';
+
+  @override
+  String get anlLegendCompleted => 'Completed';
+
+  @override
+  String get anlLegendRemaining => 'Open tasks';
+
+  @override
+  String get anlLegendIdeal => 'Ideal pace';
+
+  @override
+  String get anlLegendOver => 'Took longer than estimated';
+
+  @override
+  String get anlLegendOnTrack => 'About as estimated';
+
+  @override
+  String get anlLegendUnder => 'Faster than estimated';
+
+  @override
+  String get anlNoProject => 'No project';
+
+  @override
+  String get anlNoArea => 'No area';
+
+  @override
+  String get anlHabitGone => 'A deleted habit';
+
+  @override
+  String anlTrendSummary(int created, int completed, int rate) {
+    return 'Created $created and completed $completed tasks. Of the tasks created in this period, $rate% are completed.';
+  }
+
+  @override
+  String anlTrendRow(int created, int completed) {
+    return '$created created, $completed completed';
+  }
+
+  @override
+  String anlVelocitySummary(String average, int current) {
+    return 'An average of $average tasks a week; $current so far this week.';
+  }
+
+  @override
+  String anlStatusSummary(int total, String breakdown) {
+    return '$total tasks: $breakdown.';
+  }
+
+  @override
+  String anlTimePriorityRow(String average, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$average on average, $_temp0';
+  }
+
+  @override
+  String anlEstimatesSummary(
+      int total, String estimated, String spent, int accuracy) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total tasks',
+      one: '1 task',
+    );
+    return '$_temp0 with an estimate: $estimated planned, $spent spent, accuracy $accuracy%.';
+  }
+
+  @override
+  String get anlEstimatesVariance => 'Time spent against estimate';
+
+  @override
+  String get anlEstimatesNoVariance => 'Exactly as estimated';
+
+  @override
+  String anlEstimatesOver(String time) {
+    return '$time over';
+  }
+
+  @override
+  String anlEstimatesUnder(String time) {
+    return '$time under';
+  }
+
+  @override
+  String anlHeatSummary(int total, String day, String hour) {
+    return '$total tasks completed. Most on $day, around $hour.';
+  }
+
+  @override
+  String anlBurndownSummary(int first, int last) {
+    return 'Open tasks went from $first to $last over the period.';
+  }
+
+  @override
+  String anlBurndownRow(int remaining, int ideal) {
+    return '$remaining open, ideal $ideal';
+  }
+
+  @override
+  String anlFocusSummary(String total, int sessions, int days, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '1 session',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$total of focus in $_temp0 over $_temp1, $average per session.';
+  }
+
+  @override
+  String get anlFocusTotal => 'Total focus time';
+
+  @override
+  String get anlFocusSessions => 'Sessions';
+
+  @override
+  String get anlFocusActiveDays => 'Days with focus';
+
+  @override
+  String get anlFocusAverageDay => 'Average on a day with focus';
+
+  @override
+  String get anlFocusBestDay => 'Best day';
+
+  @override
+  String get anlFocusBestWeekday => 'Best weekday';
+
+  @override
+  String anlHabitRow(int percent, int done, int eligible) {
+    return '$percent% ($done of $eligible)';
+  }
+
+  @override
+  String anlHabitsSummary(int percent, int done, int eligible) {
+    return '$percent% of scheduled habit days done: $done of $eligible. Skipped days are left out.';
+  }
+
+  @override
+  String get anlMoodStrongPositive =>
+      'Mood and productivity rise together strongly';
+
+  @override
+  String get anlMoodModeratePositive =>
+      'Mood and productivity tend to rise together';
+
+  @override
+  String get anlMoodWeak => 'Mood and productivity show little link';
+
+  @override
+  String get anlMoodModerateNegative =>
+      'Productivity tends to be higher on lower-mood days';
+
+  @override
+  String get anlMoodStrongNegative =>
+      'Productivity is strongly higher on lower-mood days';
+
+  @override
+  String anlMoodSummary(String strength, String r, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$strength (correlation $r) across $_temp0.';
+  }
+
+  @override
+  String anlMoodRow(int mood, int productivity, String focus, int tasks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    return 'Mood $mood, score $productivity ($focus focus, $_temp0)';
+  }
+
+  @override
+  String get anlGoalOnTrack => 'on track';
+
+  @override
+  String get anlGoalBehind => 'behind';
+
+  @override
+  String anlGoalRow(int percent, String state) {
+    return '$percent%, $state';
+  }
+
+  @override
+  String anlGoalDetail(int progress, int time, int projected, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$progress% done, $time% of the time used, heading for $projected%, $_temp0 left';
+  }
+
+  @override
+  String get anlMonthlyCreated => 'Tasks created';
+
+  @override
+  String get anlMonthlyCompleted => 'Tasks completed';
+
+  @override
+  String get anlMonthlyFocus => 'Focus';
+
+  @override
+  String anlMonthlyFocusValue(String time, int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '1 session',
+    );
+    return '$time in $_temp0';
+  }
+
+  @override
+  String get anlMonthlyMood => 'Average mood';
+
+  @override
+  String anlMonthlyMoodValue(String average, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$average over $_temp0';
+  }
+
+  @override
+  String get anlMonthlyHabits => 'Habits done';
+
+  @override
+  String anlMonthlyCategory(String category) {
+    return 'Category: $category';
+  }
+
+  @override
+  String anlMonthlySummary(int completed, int created) {
+    return '$completed tasks completed and $created created.';
+  }
+
+  @override
+  String anlSpokenFigure(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String anlSpokenFigureNote(String label, String value, String note) {
+    return '$label: $value. $note';
+  }
+
+  @override
+  String anlSpokenScore(
+      String title, String score, String parts, String compare) {
+    return '$title: $score. $parts. $compare';
+  }
 }

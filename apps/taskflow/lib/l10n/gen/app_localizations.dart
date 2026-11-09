@@ -28468,6 +28468,914 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{remaining} of {total} {unit} remain; an even pace would leave {ideal}.'**
   String sprintChartSummary(int remaining, int total, String unit, int ideal);
+
+  /// No description provided for @anlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get anlTitle;
+
+  /// No description provided for @anlSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights from your tasks, habits, focus time and goals.'**
+  String get anlSubtitle;
+
+  /// No description provided for @anlPeriodControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Time period'**
+  String get anlPeriodControl;
+
+  /// No description provided for @anlPeriod7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7D'**
+  String get anlPeriod7d;
+
+  /// No description provided for @anlPeriod30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30D'**
+  String get anlPeriod30d;
+
+  /// No description provided for @anlPeriod90d.
+  ///
+  /// In en, this message translates to:
+  /// **'90D'**
+  String get anlPeriod90d;
+
+  /// No description provided for @anlPeriod1y.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get anlPeriod1y;
+
+  /// No description provided for @anlPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get anlPeriodCustom;
+
+  /// A period as two dates, for example Oct 3, 2026 to Nov 1, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String anlRange(DateTime start, DateTime end);
+
+  /// A period as two short dates, for example Oct 3 to Oct 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String anlRangeShort(DateTime start, DateTime end);
+
+  /// A short date without the year, for example Oct 3.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String anlDate(DateTime date);
+
+  /// The week that starts on a date, for example Week of Oct 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String anlWeekOf(DateTime date);
+
+  /// A month and year, for example November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String anlMonth(DateTime date);
+
+  /// No description provided for @anlMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String anlMinutes(int minutes);
+
+  /// No description provided for @anlHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String anlHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @anlHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}:00'**
+  String anlHour(int hour);
+
+  /// No description provided for @anlCountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ({percent}%)'**
+  String anlCountPercent(int count, int percent);
+
+  /// No description provided for @anlCustomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom period'**
+  String get anlCustomTitle;
+
+  /// No description provided for @anlCustomStart.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get anlCustomStart;
+
+  /// No description provided for @anlCustomEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get anlCustomEnd;
+
+  /// No description provided for @anlCustomApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get anlCustomApply;
+
+  /// No description provided for @anlCustomCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get anlCustomCancel;
+
+  /// No description provided for @anlCustomInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date is before the start date.'**
+  String get anlCustomInvalid;
+
+  /// No description provided for @anlChooseCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose charts'**
+  String get anlChooseCharts;
+
+  /// No description provided for @anlChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts to show'**
+  String get anlChooseTitle;
+
+  /// No description provided for @anlChooseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off the charts you do not need. The choice is kept on this device.'**
+  String get anlChooseBody;
+
+  /// No description provided for @anlChooseShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get anlChooseShowAll;
+
+  /// No description provided for @anlChooseDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get anlChooseDone;
+
+  /// No description provided for @anlAllHiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every chart is hidden'**
+  String get anlAllHiddenTitle;
+
+  /// No description provided for @anlAllHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the charts again to see your analytics.'**
+  String get anlAllHiddenBody;
+
+  /// No description provided for @anlChartErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{chart} could not be loaded'**
+  String anlChartErrorTitle(String chart);
+
+  /// No description provided for @anlChartErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The other charts are not affected. Try again.'**
+  String get anlChartErrorBody;
+
+  /// No description provided for @anlNotEnoughTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet'**
+  String get anlNotEnoughTitle;
+
+  /// No description provided for @anlNotEnoughNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs {needs}.'**
+  String anlNotEnoughNeeds(String needs);
+
+  /// No description provided for @anlShowNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the numbers'**
+  String get anlShowNumbers;
+
+  /// No description provided for @anlHideNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the numbers'**
+  String get anlHideNumbers;
+
+  /// No description provided for @anlScoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity score'**
+  String get anlScoreTitle;
+
+  /// No description provided for @anlScoreValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} out of 100'**
+  String anlScoreValue(int score);
+
+  /// No description provided for @anlScorePartCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion {percent}%'**
+  String anlScorePartCompletion(int percent);
+
+  /// No description provided for @anlScorePartOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time {percent}%'**
+  String anlScorePartOnTime(int percent);
+
+  /// No description provided for @anlScorePartFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus days {percent}%'**
+  String anlScorePartFocus(int percent);
+
+  /// No description provided for @anlScoreUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {points} points on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlScoreUp(int points, int days);
+
+  /// No description provided for @anlScoreDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {points} points on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlScoreDown(int points, int days);
+
+  /// No description provided for @anlScoreSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlScoreSame(int days);
+
+  /// No description provided for @anlScoreNoBase.
+  ///
+  /// In en, this message translates to:
+  /// **'No score for the previous {days, plural, =1{day} other{{days} days}} to compare with'**
+  String anlScoreNoBase(int days);
+
+  /// No description provided for @anlNeedsScore.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks created or completed, or focus sessions, in this period'**
+  String get anlNeedsScore;
+
+  /// No description provided for @anlDeltaUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {percent}% on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlDeltaUp(int percent, int days);
+
+  /// No description provided for @anlDeltaDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {percent}% on the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlDeltaDown(int percent, int days);
+
+  /// No description provided for @anlDeltaSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as the previous {days, plural, =1{day} other{{days} days}}'**
+  String anlDeltaSame(int days);
+
+  /// No description provided for @anlDeltaNoBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the previous {days, plural, =1{day} other{{days} days}} to compare with'**
+  String anlDeltaNoBase(int days);
+
+  /// No description provided for @anlFigCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed'**
+  String get anlFigCompleted;
+
+  /// No description provided for @anlFigRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion rate'**
+  String get anlFigRate;
+
+  /// No description provided for @anlFigRateNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a task created in this period'**
+  String get anlFigRateNeeds;
+
+  /// No description provided for @anlFigFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get anlFigFocus;
+
+  /// No description provided for @anlFigHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit consistency'**
+  String get anlFigHabits;
+
+  /// No description provided for @anlFigHabitsNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a scheduled habit day in this period'**
+  String get anlFigHabitsNeeds;
+
+  /// No description provided for @anlFigStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Active streak'**
+  String get anlFigStreak;
+
+  /// No description provided for @anlFigNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get anlFigNone;
+
+  /// No description provided for @anlFigDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String anlFigDays(int days);
+
+  /// No description provided for @anlFigLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest {days, plural, =1{1 day} other{{days} days}}'**
+  String anlFigLongest(int days);
+
+  /// No description provided for @anlTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks created and completed'**
+  String get anlTrendTitle;
+
+  /// No description provided for @anlVelocityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly velocity'**
+  String get anlVelocityTitle;
+
+  /// No description provided for @anlVelocitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed per week, last 12 weeks'**
+  String get anlVelocitySubtitle;
+
+  /// No description provided for @anlStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks by status'**
+  String get anlStatusTitle;
+
+  /// No description provided for @anlPriorityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks by priority'**
+  String get anlPriorityTitle;
+
+  /// No description provided for @anlTimePriorityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per priority'**
+  String get anlTimePriorityTitle;
+
+  /// No description provided for @anlTimePrioritySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average time spent per task'**
+  String get anlTimePrioritySubtitle;
+
+  /// No description provided for @anlEstimatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates against time spent'**
+  String get anlEstimatesTitle;
+
+  /// No description provided for @anlHeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When you finish tasks'**
+  String get anlHeatTitle;
+
+  /// No description provided for @anlHeatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Completions by weekday and hour of the day'**
+  String get anlHeatSubtitle;
+
+  /// No description provided for @anlBurndownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get anlBurndownTitle;
+
+  /// No description provided for @anlBurndownSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks at the end of each day'**
+  String get anlBurndownSubtitle;
+
+  /// No description provided for @anlTimeProjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per project'**
+  String get anlTimeProjectTitle;
+
+  /// No description provided for @anlTimeAreaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per area'**
+  String get anlTimeAreaTitle;
+
+  /// No description provided for @anlFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get anlFocusTitle;
+
+  /// No description provided for @anlHabitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit completion'**
+  String get anlHabitsTitle;
+
+  /// No description provided for @anlMoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity'**
+  String get anlMoodTitle;
+
+  /// No description provided for @anlMoodSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One point per day with a mood log'**
+  String get anlMoodSubtitle;
+
+  /// No description provided for @anlGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal progress'**
+  String get anlGoalsTitle;
+
+  /// No description provided for @anlMonthlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report: {month}'**
+  String anlMonthlyTitle(String month);
+
+  /// No description provided for @anlMonthlyChooserName.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report'**
+  String get anlMonthlyChooserName;
+
+  /// No description provided for @anlNeedsTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks created or completed in at least two separate parts of this period'**
+  String get anlNeedsTrend;
+
+  /// No description provided for @anlNeedsVelocity.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one task completed in the last 12 weeks'**
+  String get anlNeedsVelocity;
+
+  /// No description provided for @anlNeedsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one task created, due or completed in this period'**
+  String get anlNeedsStatus;
+
+  /// No description provided for @anlNeedsPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one task with a priority in this period'**
+  String get anlNeedsPriority;
+
+  /// No description provided for @anlNeedsTimePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'time tracked on tasks that have a priority'**
+  String get anlNeedsTimePriority;
+
+  /// No description provided for @anlNeedsEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks with both an estimate and tracked time'**
+  String get anlNeedsEstimates;
+
+  /// No description provided for @anlNeedsHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'at least 5 completed tasks with a recorded time of day'**
+  String get anlNeedsHeat;
+
+  /// No description provided for @anlNeedsBurndown.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one open task in this period'**
+  String get anlNeedsBurndown;
+
+  /// No description provided for @anlNeedsTimeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'tracked time in this period that is assigned to a project'**
+  String get anlNeedsTimeProject;
+
+  /// No description provided for @anlNeedsTimeArea.
+  ///
+  /// In en, this message translates to:
+  /// **'tracked time in this period that is assigned to an area'**
+  String get anlNeedsTimeArea;
+
+  /// No description provided for @anlNeedsFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one finished focus session in this period'**
+  String get anlNeedsFocus;
+
+  /// No description provided for @anlNeedsHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one scheduled habit day in this period'**
+  String get anlNeedsHabits;
+
+  /// No description provided for @anlNeedsMood.
+  ///
+  /// In en, this message translates to:
+  /// **'at least 3 days with a mood log and either focus time or a completed task'**
+  String get anlNeedsMood;
+
+  /// No description provided for @anlNeedsGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'a goal with a key result, in a quarter that has started'**
+  String get anlNeedsGoals;
+
+  /// No description provided for @anlNeedsMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'some activity in {month}'**
+  String anlNeedsMonthly(String month);
+
+  /// No description provided for @anlLegendCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get anlLegendCreated;
+
+  /// No description provided for @anlLegendCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get anlLegendCompleted;
+
+  /// No description provided for @anlLegendRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get anlLegendRemaining;
+
+  /// No description provided for @anlLegendIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal pace'**
+  String get anlLegendIdeal;
+
+  /// No description provided for @anlLegendOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Took longer than estimated'**
+  String get anlLegendOver;
+
+  /// No description provided for @anlLegendOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'About as estimated'**
+  String get anlLegendOnTrack;
+
+  /// No description provided for @anlLegendUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster than estimated'**
+  String get anlLegendUnder;
+
+  /// No description provided for @anlNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get anlNoProject;
+
+  /// No description provided for @anlNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get anlNoArea;
+
+  /// No description provided for @anlHabitGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A deleted habit'**
+  String get anlHabitGone;
+
+  /// No description provided for @anlTrendSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {created} and completed {completed} tasks. Of the tasks created in this period, {rate}% are completed.'**
+  String anlTrendSummary(int created, int completed, int rate);
+
+  /// No description provided for @anlTrendRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{created} created, {completed} completed'**
+  String anlTrendRow(int created, int completed);
+
+  /// No description provided for @anlVelocitySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'An average of {average} tasks a week; {current} so far this week.'**
+  String anlVelocitySummary(String average, int current);
+
+  /// No description provided for @anlStatusSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} tasks: {breakdown}.'**
+  String anlStatusSummary(int total, String breakdown);
+
+  /// No description provided for @anlTimePriorityRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} on average, {count, plural, =1{1 task} other{{count} tasks}}'**
+  String anlTimePriorityRow(String average, int count);
+
+  /// No description provided for @anlEstimatesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{1 task} other{{total} tasks}} with an estimate: {estimated} planned, {spent} spent, accuracy {accuracy}%.'**
+  String anlEstimatesSummary(
+      int total, String estimated, String spent, int accuracy);
+
+  /// No description provided for @anlEstimatesVariance.
+  ///
+  /// In en, this message translates to:
+  /// **'Time spent against estimate'**
+  String get anlEstimatesVariance;
+
+  /// No description provided for @anlEstimatesNoVariance.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly as estimated'**
+  String get anlEstimatesNoVariance;
+
+  /// No description provided for @anlEstimatesOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} over'**
+  String anlEstimatesOver(String time);
+
+  /// No description provided for @anlEstimatesUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} under'**
+  String anlEstimatesUnder(String time);
+
+  /// No description provided for @anlHeatSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} tasks completed. Most on {day}, around {hour}.'**
+  String anlHeatSummary(int total, String day, String hour);
+
+  /// No description provided for @anlBurndownSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks went from {first} to {last} over the period.'**
+  String anlBurndownSummary(int first, int last);
+
+  /// No description provided for @anlBurndownRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} open, ideal {ideal}'**
+  String anlBurndownRow(int remaining, int ideal);
+
+  /// No description provided for @anlFocusSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} of focus in {sessions, plural, =1{1 session} other{{sessions} sessions}} over {days, plural, =1{1 day} other{{days} days}}, {average} per session.'**
+  String anlFocusSummary(String total, int sessions, int days, String average);
+
+  /// No description provided for @anlFocusTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total focus time'**
+  String get anlFocusTotal;
+
+  /// No description provided for @anlFocusSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get anlFocusSessions;
+
+  /// No description provided for @anlFocusActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with focus'**
+  String get anlFocusActiveDays;
+
+  /// No description provided for @anlFocusAverageDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Average on a day with focus'**
+  String get anlFocusAverageDay;
+
+  /// No description provided for @anlFocusBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get anlFocusBestDay;
+
+  /// No description provided for @anlFocusBestWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Best weekday'**
+  String get anlFocusBestWeekday;
+
+  /// No description provided for @anlHabitRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% ({done} of {eligible})'**
+  String anlHabitRow(int percent, int done, int eligible);
+
+  /// No description provided for @anlHabitsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of scheduled habit days done: {done} of {eligible}. Skipped days are left out.'**
+  String anlHabitsSummary(int percent, int done, int eligible);
+
+  /// No description provided for @anlMoodStrongPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity rise together strongly'**
+  String get anlMoodStrongPositive;
+
+  /// No description provided for @anlMoodModeratePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity tend to rise together'**
+  String get anlMoodModeratePositive;
+
+  /// No description provided for @anlMoodWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and productivity show little link'**
+  String get anlMoodWeak;
+
+  /// No description provided for @anlMoodModerateNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity tends to be higher on lower-mood days'**
+  String get anlMoodModerateNegative;
+
+  /// No description provided for @anlMoodStrongNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity is strongly higher on lower-mood days'**
+  String get anlMoodStrongNegative;
+
+  /// No description provided for @anlMoodSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{strength} (correlation {r}) across {days, plural, =1{1 day} other{{days} days}}.'**
+  String anlMoodSummary(String strength, String r, int days);
+
+  /// No description provided for @anlMoodRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood {mood}, score {productivity} ({focus} focus, {tasks, plural, =1{1 task} other{{tasks} tasks}})'**
+  String anlMoodRow(int mood, int productivity, String focus, int tasks);
+
+  /// No description provided for @anlGoalOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'on track'**
+  String get anlGoalOnTrack;
+
+  /// No description provided for @anlGoalBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'behind'**
+  String get anlGoalBehind;
+
+  /// No description provided for @anlGoalRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%, {state}'**
+  String anlGoalRow(int percent, String state);
+
+  /// No description provided for @anlGoalDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress}% done, {time}% of the time used, heading for {projected}%, {days, plural, =1{1 day} other{{days} days}} left'**
+  String anlGoalDetail(int progress, int time, int projected, int days);
+
+  /// No description provided for @anlMonthlyCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks created'**
+  String get anlMonthlyCreated;
+
+  /// No description provided for @anlMonthlyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks completed'**
+  String get anlMonthlyCompleted;
+
+  /// No description provided for @anlMonthlyFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get anlMonthlyFocus;
+
+  /// No description provided for @anlMonthlyFocusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} in {sessions, plural, =1{1 session} other{{sessions} sessions}}'**
+  String anlMonthlyFocusValue(String time, int sessions);
+
+  /// No description provided for @anlMonthlyMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Average mood'**
+  String get anlMonthlyMood;
+
+  /// No description provided for @anlMonthlyMoodValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} over {days, plural, =1{1 day} other{{days} days}}'**
+  String anlMonthlyMoodValue(String average, int days);
+
+  /// No description provided for @anlMonthlyHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits done'**
+  String get anlMonthlyHabits;
+
+  /// No description provided for @anlMonthlyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {category}'**
+  String anlMonthlyCategory(String category);
+
+  /// No description provided for @anlMonthlySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} tasks completed and {created} created.'**
+  String anlMonthlySummary(int completed, int created);
+
+  /// No description provided for @anlSpokenFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String anlSpokenFigure(String label, String value);
+
+  /// No description provided for @anlSpokenFigureNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. {note}'**
+  String anlSpokenFigureNote(String label, String value, String note);
+
+  /// No description provided for @anlSpokenScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {score}. {parts}. {compare}'**
+  String anlSpokenScore(
+      String title, String score, String parts, String compare);
 }
 
 class _AppLocalizationsDelegate
