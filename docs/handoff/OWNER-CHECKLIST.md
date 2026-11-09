@@ -617,3 +617,33 @@ Nothing here could run in the headless container. The widget tests use a fake fi
    - [ ] It is blocked with the message and the "record it anyway" checkbox; nothing is written until you tick it. Result: `______`
 5. On the dashboard, switch the month back and forth and the currency (needs a second currency).
    - [ ] Every card follows; a month with no records says so; no card shows a bare zero where it could not compute. Result: `______`
+
+## R. Dashboard, Student mode, Focus sound and Categories on devices (P7-T29, T31, T32, T36)
+
+### R1. Focus sound (Windows and Android). Nothing here can be heard by a test.
+
+1. Open Focus, then Sound. Choose Rain and press Play.
+   - [ ] Rain is audible and loops without a click or gap. Result: `______`
+2. Add Deep Focus (binaural) with stereo headphones on, then take one ear off.
+   - [ ] Two steady tones, one per ear; with one ear off only one tone is heard. Result: `______`
+3. Move the ambient volume slider while it plays.
+   - [ ] The volume follows at once and does not jump. Result: `______`
+4. Set the sleep timer to 15 minutes and let it run.
+   - [ ] The sound stops by itself and the screen says the timer stopped it. Result: `______`
+5. Start a sound, then switch to another app on the phone for two minutes, and play music or take a call in between.
+   - [ ] Note what happens: background playback, ducking and pausing for a call are not implemented in this version (P7-V5). Result: `______`
+6. Put the phone on silent.
+   - [ ] Note whether the sound still plays (silent mode is not handled). Result: `______`
+7. On a Windows install, play and stop several times in a row and close the app while playing.
+   - [ ] No sound is left playing after the window closes. Result: `______`
+8. Build the Android app and run `tool/check_no_gms.sh` without `SKIP_GRADLE`.
+   - [ ] The Gradle layer is clean with `audioplayers` 6.8.1. Result: `______`
+
+### R2. Today dashboard and Student mode (layout and keyboard)
+
+1. On the phone at the largest system font, open Today, press Customise, add a Number, a Progress, a Countdown, a Note and a Link, then Done.
+   - [ ] Nothing is cut off, no page scrolls sideways, every button can be reached. Result: `______`
+2. On Windows with only the keyboard: Tab to Customise, press Enter, move a widget with the arrow buttons, hide one, add one, press Done.
+   - [ ] It all works without the mouse and the focus ring is visible. Result: `______`
+3. Open Student mode from Projects. Add two subjects with credits and a final grade each, an assignment due yesterday and one due next week, an exam, and log 45 minutes.
+   - [ ] The GPA, credits, Overdue and Upcoming counts, exam countdown and heat map match what you entered. Result: `______`

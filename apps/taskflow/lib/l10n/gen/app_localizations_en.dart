@@ -21426,4 +21426,1183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoTplFollowTask => 'Follow up';
+
+  @override
+  String get dashwCustomise => 'Customise';
+
+  @override
+  String get dashwDone => 'Done';
+
+  @override
+  String get dashwEditHint =>
+      'Arrange the widgets on Today. Hidden widgets stay here so you can show them again.';
+
+  @override
+  String get dashwNothingTitle => 'Every widget is hidden';
+
+  @override
+  String get dashwNothingBody =>
+      'Choose Customise to show them again or to add one.';
+
+  @override
+  String get dashwAdd => 'Add widget';
+
+  @override
+  String get dashwAddTitle => 'Add a widget';
+
+  @override
+  String dashwAddNamed(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get dashwPanelClose => 'Close';
+
+  @override
+  String get dashwPanelResize => 'Resize the panel';
+
+  @override
+  String get dashwKindQuickAdd => 'Quick add';
+
+  @override
+  String get dashwKindRoutine => 'Routine';
+
+  @override
+  String get dashwKindTasks => 'Tasks due';
+
+  @override
+  String get dashwKindRituals => 'Daily rituals';
+
+  @override
+  String get dashwKindNumber => 'Number';
+
+  @override
+  String get dashwKindProgress => 'Progress';
+
+  @override
+  String get dashwKindCountdown => 'Countdown';
+
+  @override
+  String get dashwKindNote => 'Note';
+
+  @override
+  String get dashwKindUrl => 'Link';
+
+  @override
+  String get dashwKindFocus => 'Focus today';
+
+  @override
+  String get dashwDescQuickAdd => 'One field that adds a task due today.';
+
+  @override
+  String get dashwDescRoutine => 'Today\'s routine items with their checks.';
+
+  @override
+  String get dashwDescTasks =>
+      'Overdue tasks, tasks due today and repeating tasks.';
+
+  @override
+  String get dashwDescRituals =>
+      'Links to the morning, evening and weekly rituals.';
+
+  @override
+  String get dashwDescNumber =>
+      'One figure: open, overdue, due today or done today.';
+
+  @override
+  String get dashwDescProgress =>
+      'How much of today\'s work is done, as a bar or a ring.';
+
+  @override
+  String get dashwDescCountdown => 'Days left until a date you choose.';
+
+  @override
+  String get dashwDescNote => 'A short note that stays on Today.';
+
+  @override
+  String get dashwDescUrl =>
+      'A link card that opens a web address outside the app.';
+
+  @override
+  String get dashwDescFocus =>
+      'Minutes of focus so far today, against your goal.';
+
+  @override
+  String dashwMoveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String dashwMoveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String dashwConfigure(String name) {
+    return 'Settings for $name';
+  }
+
+  @override
+  String dashwSizeOf(String name) {
+    return 'Size of $name';
+  }
+
+  @override
+  String get dashwSizeSmall => 'Small';
+
+  @override
+  String get dashwSizeMedium => 'Medium';
+
+  @override
+  String get dashwSizeLarge => 'Large';
+
+  @override
+  String get dashwHide => 'Hide';
+
+  @override
+  String get dashwShow => 'Show';
+
+  @override
+  String get dashwRemove => 'Remove';
+
+  @override
+  String dashwHiddenRow(String name) {
+    return '$name (hidden)';
+  }
+
+  @override
+  String get dashwHidden => 'Widget hidden.';
+
+  @override
+  String get dashwShown => 'Widget shown.';
+
+  @override
+  String get dashwMoved => 'Widget moved.';
+
+  @override
+  String get dashwResized => 'Size changed.';
+
+  @override
+  String get dashwSaved => 'Widget settings saved.';
+
+  @override
+  String get dashwAdded => 'Widget added.';
+
+  @override
+  String get dashwRemoved => 'Widget removed.';
+
+  @override
+  String get dashwWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String dashwRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get dashwRemoveMessage =>
+      'The widget leaves Today on all your devices. You can undo this for a few seconds.';
+
+  @override
+  String get dashwRemoveConfirm => 'Remove widget';
+
+  @override
+  String get dashwCancel => 'Cancel';
+
+  @override
+  String get dashwSave => 'Save';
+
+  @override
+  String get dashwAddConfirm => 'Add';
+
+  @override
+  String dashwConfigTitle(String name) {
+    return 'Settings: $name';
+  }
+
+  @override
+  String dashwConfigAddTitle(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get dashwFieldTitle => 'Title';
+
+  @override
+  String get dashwOptional => 'Optional';
+
+  @override
+  String get dashwFieldSource => 'Count';
+
+  @override
+  String get dashwSourceOpen => 'Open tasks (overdue and due today)';
+
+  @override
+  String get dashwSourceOverdue => 'Overdue tasks';
+
+  @override
+  String get dashwSourceDue => 'Due today';
+
+  @override
+  String get dashwSourceDone => 'Done today';
+
+  @override
+  String get dashwFieldStyle => 'Style';
+
+  @override
+  String get dashwStyleBar => 'Bar';
+
+  @override
+  String get dashwStyleRing => 'Ring';
+
+  @override
+  String get dashwFieldDate => 'Date';
+
+  @override
+  String get dashwDateHint => 'Choose a date';
+
+  @override
+  String get dashwFieldText => 'Text';
+
+  @override
+  String get dashwFieldUrl => 'Web address';
+
+  @override
+  String get dashwErrTitle => 'Give the countdown a title.';
+
+  @override
+  String dashwErrTitleLong(int max) {
+    return 'Keep the title to $max characters or fewer.';
+  }
+
+  @override
+  String get dashwErrDate => 'Choose the date to count to.';
+
+  @override
+  String get dashwErrText => 'Write something for the note.';
+
+  @override
+  String dashwErrTextLong(int max) {
+    return 'Keep the note to $max characters or fewer.';
+  }
+
+  @override
+  String get dashwErrUrl =>
+      'Enter a web address that starts with http or https.';
+
+  @override
+  String get dashwNumberOpen => 'Open tasks';
+
+  @override
+  String get dashwNumberOverdue => 'Overdue';
+
+  @override
+  String get dashwNumberDue => 'Due today';
+
+  @override
+  String get dashwNumberDone => 'Done today';
+
+  @override
+  String dashwNumberSemantics(int count, String caption) {
+    return '$count $caption';
+  }
+
+  @override
+  String get dashwProgressTitle => 'Today\'s progress';
+
+  @override
+  String dashwProgressSummary(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String dashwProgressSemantics(int percent, String summary) {
+    return '$percent percent. $summary';
+  }
+
+  @override
+  String get dashwProgressNone => 'Nothing is due today.';
+
+  @override
+  String get dashwCountdownToday => 'Today';
+
+  @override
+  String dashwCountdownDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'days to go',
+      one: 'day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashwCountdownPast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'days ago',
+      one: 'day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashwCountdownUnset => 'Choose a date in the widget settings.';
+
+  @override
+  String get dashwNoteEmpty => 'Write a note in the widget settings.';
+
+  @override
+  String get dashwUrlOpen => 'Open link';
+
+  @override
+  String get dashwUrlInvalid =>
+      'This address cannot be opened. Check the widget settings.';
+
+  @override
+  String get dashwUrlFailed => 'The link could not be opened.';
+
+  @override
+  String dashwFocusMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'minutes of focus',
+      one: 'minute of focus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashwFocusOfGoal(int goal) {
+    return 'minutes of a $goal minute goal';
+  }
+
+  @override
+  String get studentTitle => 'Student mode';
+
+  @override
+  String get studentLink => 'Student mode';
+
+  @override
+  String get studentPaletteCommand => 'Open Student mode';
+
+  @override
+  String get studentCancel => 'Cancel';
+
+  @override
+  String get studentSave => 'Save';
+
+  @override
+  String get studentSaving => 'Saving';
+
+  @override
+  String get studentSaveFailed =>
+      'That could not be saved. Nothing was changed.';
+
+  @override
+  String get studentOptional => 'Optional';
+
+  @override
+  String get studentNone => 'None';
+
+  @override
+  String get studentSetupTitle => 'Student mode is not set up yet';
+
+  @override
+  String get studentSetupMessage =>
+      'Add your subjects to keep assignments, exams and study time in one place, and to see your GPA and projected grade.';
+
+  @override
+  String get studentSetupAction => 'Add your first subject';
+
+  @override
+  String get studentStudyLog => 'Log study time';
+
+  @override
+  String get studentAddSubject => 'Add subject';
+
+  @override
+  String get studentAddAssignment => 'Add assignment';
+
+  @override
+  String get studentAddExam => 'Add exam';
+
+  @override
+  String get studentGpaTitle => 'GPA';
+
+  @override
+  String get studentGpaCurrent => 'Current GPA';
+
+  @override
+  String get studentGpaNone =>
+      'No grades yet. Set a subject\'s final grade to see your GPA.';
+
+  @override
+  String studentGpaSemantics(String gpa, String max) {
+    return 'Current GPA $gpa out of $max';
+  }
+
+  @override
+  String get studentGpaProjected => 'Projected GPA';
+
+  @override
+  String get studentCreditsCompleted => 'Credits completed';
+
+  @override
+  String get studentNextExam => 'Next exam';
+
+  @override
+  String get studentExamToday => 'Today';
+
+  @override
+  String studentExamInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String studentExamDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentTrendTitle => 'GPA by semester';
+
+  @override
+  String get studentTrendEmpty =>
+      'Give subjects a semester and a final grade to see how your GPA moves.';
+
+  @override
+  String studentTrendValue(String semester, String cumulative) {
+    return '$semester (overall $cumulative)';
+  }
+
+  @override
+  String get studentSubjectsTitle => 'Subjects';
+
+  @override
+  String get studentShowArchived => 'Show archived';
+
+  @override
+  String get studentSubjectsEmpty => 'No subjects to show.';
+
+  @override
+  String studentCreditsLine(String credits) {
+    return '$credits credits';
+  }
+
+  @override
+  String get studentArchivedNote => 'Archived';
+
+  @override
+  String studentGradeSemantics(String letter, String percent) {
+    return 'Grade $letter, $percent';
+  }
+
+  @override
+  String studentUpcomingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count upcoming assignments',
+      one: '1 upcoming assignment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentNoOverdue => 'No overdue items';
+
+  @override
+  String studentOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue',
+      one: '1 overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String studentStudiedTotal(String time) {
+    return 'Studied $time';
+  }
+
+  @override
+  String get studentEdit => 'Edit';
+
+  @override
+  String get studentArchive => 'Archive';
+
+  @override
+  String get studentUnarchive => 'Show again';
+
+  @override
+  String get studentDelete => 'Delete';
+
+  @override
+  String get studentAssignmentsTitle => 'Assignments';
+
+  @override
+  String get studentFilterAll => 'All';
+
+  @override
+  String get studentFilterOverdue => 'Overdue';
+
+  @override
+  String get studentFilterUpcoming => 'Upcoming';
+
+  @override
+  String studentFilterLabel(String name, int count) {
+    return '$name $count';
+  }
+
+  @override
+  String get studentAllSubjects => 'All subjects';
+
+  @override
+  String get studentFieldSubject => 'Subject';
+
+  @override
+  String get studentAssignmentsEmpty =>
+      'No assignments yet. Add the first one to see what is due.';
+
+  @override
+  String get studentAssignmentsNone => 'No assignments match this filter.';
+
+  @override
+  String get studentUnknownSubject => 'Unknown subject';
+
+  @override
+  String studentDueOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Due $dateString';
+  }
+
+  @override
+  String studentScoreOf(String percent) {
+    return 'Score $percent';
+  }
+
+  @override
+  String studentWeightOf(String percent) {
+    return 'Weight $percent';
+  }
+
+  @override
+  String get studentCreateTask => 'Create task';
+
+  @override
+  String get studentOpenTask => 'Open task';
+
+  @override
+  String get studentStandingDone => 'Done';
+
+  @override
+  String studentDaysOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: '1 day overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentDueToday => 'Due today';
+
+  @override
+  String studentDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentNoDueDate => 'No due date';
+
+  @override
+  String get studentExamsTitle => 'Exams';
+
+  @override
+  String get studentExamsEmpty => 'No exams yet. Add one to count down to it.';
+
+  @override
+  String studentExamLine(String subject, String title) {
+    return '$subject: $title';
+  }
+
+  @override
+  String get studentStudyTitle => 'Study time';
+
+  @override
+  String get studentStudyEmpty =>
+      'No study time logged yet. Log a session to start the heat map.';
+
+  @override
+  String studentHeatmapSemantics(int weeks, String time) {
+    return 'Study heat map for the last $weeks weeks, $time in total';
+  }
+
+  @override
+  String studentMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String studentHoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String studentHoursMinutesShort(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get studentTypeHomework => 'Homework';
+
+  @override
+  String get studentTypeQuiz => 'Quiz';
+
+  @override
+  String get studentTypeExam => 'Exam';
+
+  @override
+  String get studentTypeProject => 'Project';
+
+  @override
+  String get studentTypeLab => 'Lab';
+
+  @override
+  String get studentSubjectNewTitle => 'New subject';
+
+  @override
+  String get studentSubjectEditTitle => 'Edit subject';
+
+  @override
+  String get studentAssignmentNewTitle => 'New assignment';
+
+  @override
+  String get studentAssignmentEditTitle => 'Edit assignment';
+
+  @override
+  String get studentExamNewTitle => 'New exam';
+
+  @override
+  String get studentExamEditTitle => 'Edit exam';
+
+  @override
+  String get studentFieldName => 'Name';
+
+  @override
+  String get studentFieldTeacher => 'Teacher';
+
+  @override
+  String get studentFieldCredits => 'Credits';
+
+  @override
+  String get studentFieldSemester => 'Semester';
+
+  @override
+  String get studentFieldGrade => 'Final grade';
+
+  @override
+  String get studentFieldTarget => 'Target grade';
+
+  @override
+  String get studentNoGrade => 'Not graded';
+
+  @override
+  String get studentFieldTitle => 'Title';
+
+  @override
+  String get studentFieldType => 'Type';
+
+  @override
+  String get studentFieldDue => 'Due date';
+
+  @override
+  String get studentFieldWeight => 'Weight, percent of the course';
+
+  @override
+  String get studentFieldScore => 'Score, percent';
+
+  @override
+  String get studentFieldExamDate => 'Exam date';
+
+  @override
+  String get studentFieldMinutes => 'Minutes studied';
+
+  @override
+  String get studentFieldStudyDate => 'Date';
+
+  @override
+  String get studentDateHint => 'Choose a date';
+
+  @override
+  String get studentNoSubjects => 'Add a subject first.';
+
+  @override
+  String get studentChooseSubject => 'Choose a subject';
+
+  @override
+  String get studentErrNameRequired => 'Give the subject a name.';
+
+  @override
+  String studentErrNameLong(int max) {
+    return 'Keep it to $max characters or fewer.';
+  }
+
+  @override
+  String get studentErrCredits =>
+      'Enter credits as a number with at most one decimal, such as 3 or 3.5.';
+
+  @override
+  String get studentErrSubject => 'Choose a subject.';
+
+  @override
+  String get studentErrTitleRequired => 'Give the assignment a title.';
+
+  @override
+  String get studentErrWeight => 'Enter a weight from 0 to 100.';
+
+  @override
+  String get studentErrGrade =>
+      'Enter a score as a number, such as 87 or 87.5.';
+
+  @override
+  String get studentErrExamDate => 'Choose the exam date.';
+
+  @override
+  String get studentErrMinutes => 'Enter whole minutes from 1 to 1440.';
+
+  @override
+  String get studentErrStudyDate => 'Choose the date you studied.';
+
+  @override
+  String get studentWriteFailed =>
+      'That change could not be saved. It was put back.';
+
+  @override
+  String studentAssignmentDeleted(String title) {
+    return 'Deleted \"$title\".';
+  }
+
+  @override
+  String studentExamDeleted(String name) {
+    return 'Deleted the exam \"$name\".';
+  }
+
+  @override
+  String studentSubjectArchived(String name) {
+    return '\"$name\" archived.';
+  }
+
+  @override
+  String studentSubjectUnarchived(String name) {
+    return '\"$name\" is back.';
+  }
+
+  @override
+  String studentSubjectDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get studentSubjectDeleteMessage =>
+      'A subject with no assignments, exams or study time is deleted. If it has any, you will be offered to archive it instead.';
+
+  @override
+  String get studentSubjectDeleteConfirm => 'Delete subject';
+
+  @override
+  String studentSubjectBlockedTitle(String name) {
+    return '$name has work in it';
+  }
+
+  @override
+  String get studentSubjectBlockedMessage =>
+      'Assignments, exams or study time belong to this subject, so it cannot be deleted. Archive it to hide it and keep its history.';
+
+  @override
+  String studentSubjectDeleted(String name) {
+    return 'Deleted \"$name\".';
+  }
+
+  @override
+  String studentStudyLogged(int minutes, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Logged $minutes minutes for $subject.',
+      one: 'Logged 1 minute for $subject.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fsoundTitle => 'Focus sound';
+
+  @override
+  String get fsoundSubtitle => 'Ambient sound for deeper concentration.';
+
+  @override
+  String get fsoundLink => 'Sound';
+
+  @override
+  String get fsoundPaletteCommand => 'Open Focus sound';
+
+  @override
+  String get fsoundUnavailableTitle => 'Sound is not available on this build';
+
+  @override
+  String get fsoundUnavailableBody =>
+      'You can still choose your sounds here and they are remembered. Your focus timer works as usual.';
+
+  @override
+  String get fsoundProblemTitle => 'The sound could not be played';
+
+  @override
+  String get fsoundProblemBody =>
+      'Your focus timer is not affected. Try again, or choose another sound.';
+
+  @override
+  String get fsoundDismiss => 'Dismiss';
+
+  @override
+  String get fsoundNowPlaying => 'Sound';
+
+  @override
+  String get fsoundNothing => 'Nothing selected';
+
+  @override
+  String fsoundMix(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get fsoundPlay => 'Play';
+
+  @override
+  String get fsoundStop => 'Stop';
+
+  @override
+  String get fsoundPlayNothing => 'Choose a sound first.';
+
+  @override
+  String get fsoundPlayUnavailable => 'Sound is not available on this build.';
+
+  @override
+  String fsoundTimerLeft(String time) {
+    return '$time left on the sleep timer';
+  }
+
+  @override
+  String get fsoundTimerEnded => 'The sleep timer stopped the sound.';
+
+  @override
+  String get fsoundVolumeAmbient => 'Ambient volume';
+
+  @override
+  String get fsoundVolumeBinaural => 'Binaural volume';
+
+  @override
+  String fsoundVolumeValue(int percent) {
+    return '$percent percent';
+  }
+
+  @override
+  String get fsoundAmbientTitle => 'Ambient sounds';
+
+  @override
+  String get fsoundAmbientHint =>
+      'Choose a sound to focus. Choose it again to turn it off.';
+
+  @override
+  String get fsoundRain => 'Rain';
+
+  @override
+  String get fsoundCafe => 'Café';
+
+  @override
+  String get fsoundForest => 'Forest';
+
+  @override
+  String get fsoundBrown => 'Brown noise';
+
+  @override
+  String get fsoundWhite => 'White noise';
+
+  @override
+  String get fsoundOcean => 'Ocean';
+
+  @override
+  String get fsoundBinauralTitle => 'Binaural focus (optional)';
+
+  @override
+  String get fsoundBinauralIntro =>
+      'Two slightly different tones, one in each ear. Optional, and not a medical treatment.';
+
+  @override
+  String get fsoundHeadphones =>
+      'Use stereo headphones. Binaural tones do not work through speakers.';
+
+  @override
+  String get fsoundBinauralOff => 'Off';
+
+  @override
+  String get fsoundPresetDeepFocus => 'Deep Focus';
+
+  @override
+  String get fsoundPresetFlowState => 'Flow State';
+
+  @override
+  String get fsoundPresetCalmFocus => 'Calm Focus';
+
+  @override
+  String get fsoundPresetDeepRelax => 'Deep Relax';
+
+  @override
+  String get fsoundPresetDeepSleep => 'Deep Sleep';
+
+  @override
+  String get fsoundNoteDeepFocus => 'Beta waves, 14 Hz. Active thinking.';
+
+  @override
+  String get fsoundNoteFlowState => 'Gamma waves, 40 Hz. Peak performance.';
+
+  @override
+  String get fsoundNoteCalmFocus => 'Alpha waves, 8 Hz. Relaxed focus.';
+
+  @override
+  String get fsoundNoteDeepRelax => 'Theta waves, 5 Hz. Meditation.';
+
+  @override
+  String get fsoundNoteDeepSleep => 'Delta waves, 2 Hz. Sleep.';
+
+  @override
+  String fsoundPresetLabel(String name, String note) {
+    return '$name. $note';
+  }
+
+  @override
+  String get fsoundTimerTitle => 'Sleep timer and default';
+
+  @override
+  String get fsoundTimerLabel => 'Stop the sound after';
+
+  @override
+  String get fsoundTimerOff => 'Off';
+
+  @override
+  String fsoundTimerMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get fsoundSaveDefault => 'Save as my default';
+
+  @override
+  String get fsoundUseDefault => 'Use my default';
+
+  @override
+  String get fsoundNoDefault => 'Save a default first.';
+
+  @override
+  String get cateditRowTitle => 'Categories';
+
+  @override
+  String get cateditRowBody => 'Rename or merge the categories on your tasks';
+
+  @override
+  String get cateditKeywords =>
+      'categories category labels rename merge priorities statuses';
+
+  @override
+  String get cateditTitle => 'Categories';
+
+  @override
+  String get cateditBack => 'Settings';
+
+  @override
+  String get cateditListTitle => 'Categories in use';
+
+  @override
+  String get cateditListBody =>
+      'A category is the label on a task. Rename or merge one here and every task that has it changes.';
+
+  @override
+  String get cateditEmpty =>
+      'No task has a category yet. Add #work to a task in quick capture and it appears here.';
+
+  @override
+  String cateditUsage(int total, int open) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total tasks',
+      one: '1 task',
+    );
+    return '$_temp0, $open open';
+  }
+
+  @override
+  String get cateditRename => 'Rename';
+
+  @override
+  String get cateditRemove => 'Remove';
+
+  @override
+  String get cateditCancel => 'Cancel';
+
+  @override
+  String get cateditSave => 'Save';
+
+  @override
+  String get cateditNameLabel => 'Name';
+
+  @override
+  String cateditRenameTitle(String name) {
+    return 'Rename $name';
+  }
+
+  @override
+  String cateditRenameCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks change.',
+      one: '1 task changes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cateditMergeNote(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$name already exists with $_temp0. These tasks will join it.';
+  }
+
+  @override
+  String get cateditErrorRequired => 'Give the category a name.';
+
+  @override
+  String cateditErrorTooLong(int max) {
+    return 'Keep it to $max characters or fewer.';
+  }
+
+  @override
+  String cateditRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String cateditRemoveMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks have this category.',
+      one: '1 task has this category.',
+    );
+    return '$_temp0 The tasks stay; only the category changes.';
+  }
+
+  @override
+  String get cateditMoveTo => 'Move these tasks to';
+
+  @override
+  String get cateditNoCategory => 'No category';
+
+  @override
+  String get cateditNoCategoryNote =>
+      'Tasks with no category and no project go back to the Inbox.';
+
+  @override
+  String get cateditRemoveConfirm => 'Remove category';
+
+  @override
+  String get cateditMergeConfirm => 'Move tasks';
+
+  @override
+  String cateditRenamed(String from, String to, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Renamed $from to $to on $count tasks.',
+      one: 'Renamed $from to $to on 1 task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cateditRemoved(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Removed $name from $count tasks.',
+      one: 'Removed $name from 1 task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cateditMerged(String from, String to, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Moved $count tasks from $from to $to.',
+      one: 'Moved 1 task from $from to $to.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cateditWriteFailed =>
+      'That change could not be saved. Nothing was changed.';
+
+  @override
+  String get cateditFixedTitle => 'Priorities and statuses';
+
+  @override
+  String get cateditFixedBody =>
+      'These are built in and the same for every task.';
+
+  @override
+  String get cateditPriorities => 'Priorities';
+
+  @override
+  String get cateditStatuses => 'Statuses';
+
+  @override
+  String get cateditFixedNote =>
+      'Custom statuses and renaming priorities are not part of this version.';
 }

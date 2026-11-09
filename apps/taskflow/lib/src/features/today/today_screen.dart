@@ -17,6 +17,8 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../../shell/page_column.dart';
+import '../dashboard/dashboard_board.dart';
+import '../dashboard/dashboard_model.dart';
 import '../onboarding/demo_banner.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
@@ -40,12 +42,6 @@ class TodayScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
-    final data = ref.watch(todayDataProvider);
-    // Occurrences of repeating tasks share the page; the page is loading until
-    // both are known, so it never flashes a false "nothing due".
-    final occurrences = ref.watch(occurrenceListProvider(SmartView.today));
-    final hasSeries =
-        ref.watch(recurrenceSeriesProvider).value?.isNotEmpty ?? false;
 
     final bottom = width < 600
         ? _fabClearance + MediaQuery.paddingOf(context).bottom
@@ -59,27 +55,57 @@ class TodayScreen extends ConsumerWidget {
           const _Header(),
           const SizedBox(height: TfSpacing.s5),
           const DemoDataBanner(),
-          const _QuickAdd(),
-          const SizedBox(height: TfSpacing.s5),
-          const RoutineMiniWidget(),
-          data.when(
-            skipLoadingOnReload: true,
-            loading: () => const _Loading(),
-            error: (error, _) => const _LoadError(),
-            data: (today) => !occurrences.hasValue && !occurrences.hasError
-                ? const _Loading()
-                : _Body(
-                    data: today,
-                    occurrences: occurrences.value ?? OccurrenceList.none,
-                    hasSeries: hasSeries,
-                  ),
-          ),
-          // Last, so it never pushes the day's tasks down (see the layout
-          // tests at 360 px and 2x text).
-          const SizedBox(height: TfSpacing.s6),
-          const RitualTodayCard(),
+          // The panels, and any widget the person added, in the order they
+          // chose (P7-T29). Until they customise, this is the order below.
+          const DashboardBoard(builtin: _panel),
         ],
       ),
+    );
+  }
+
+  /// The panels Today always had.
+  static Widget _panel(BuildContext context, DashboardKind kind) =>
+      switch (kind) {
+        DashboardKind.quickAdd => const Padding(
+            padding: EdgeInsets.only(bottom: TfSpacing.s5),
+            child: _QuickAdd(),
+          ),
+        DashboardKind.routine => const RoutineMiniWidget(),
+        DashboardKind.tasks => const _TasksPanel(),
+        // Last, so it never pushes the day's tasks down (see the layout
+        // tests at 360 px and 2x text).
+        DashboardKind.rituals => const Padding(
+            padding: EdgeInsets.only(top: TfSpacing.s6),
+            child: RitualTodayCard(),
+          ),
+        _ => const SizedBox.shrink(),
+      };
+}
+
+/// The day's tasks: overdue, due today and the occurrences of repeating
+/// tasks, or the right empty state.
+class _TasksPanel extends ConsumerWidget {
+  const _TasksPanel();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final data = ref.watch(todayDataProvider);
+    // Occurrences of repeating tasks share the page; the page is loading until
+    // both are known, so it never flashes a false "nothing due".
+    final occurrences = ref.watch(occurrenceListProvider(SmartView.today));
+    final hasSeries =
+        ref.watch(recurrenceSeriesProvider).value?.isNotEmpty ?? false;
+    return data.when(
+      skipLoadingOnReload: true,
+      loading: () => const _Loading(),
+      error: (error, _) => const _LoadError(),
+      data: (today) => !occurrences.hasValue && !occurrences.hasError
+          ? const _Loading()
+          : _Body(
+              data: today,
+              occurrences: occurrences.value ?? OccurrenceList.none,
+              hasSeries: hasSeries,
+            ),
     );
   }
 }
@@ -128,6 +154,7 @@ class _Header extends ConsumerWidget {
             ),
           ],
         ),
+        const DashboardEditToggle(),
       ],
     );
   }

@@ -72,6 +72,8 @@ abstract final class PaletteCommandIds {
   static const goTemplates = 'go-templates';
   static const goEisenhower = 'go-eisenhower';
   static const goSprints = 'go-sprints';
+  static const goStudent = 'go-student';
+  static const goFocusSound = 'go-focus-sound';
   static const goRoadmap = 'go-roadmap';
   static const goDependencies = 'go-dependencies';
   static const goWhiteboard = 'go-whiteboard';
@@ -163,7 +165,7 @@ List<PaletteCommand> phase5PaletteCommands(AppLocalizations l10n) => [
     ];
 
 /// The commands of phase 7: the Eisenhower matrix (a lens on Tasks) and
-/// Sprints (a section of Projects, hidden with it).
+/// Sprints and Student mode (sections of Projects, hidden with it).
 List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
       PaletteCommand(
         id: PaletteCommandIds.goEisenhower,
@@ -198,6 +200,37 @@ List<PaletteCommand> phase7PaletteCommands(AppLocalizations l10n) => [
         icon: TfIcons.destination[TfDestination.analytics]!,
         keywords: const ['history', 'log', 'changes', 'recent'],
         run: (run) async => run.context.go(activityPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goStudent,
+        title: l10n.studentPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.projects]!,
+        keywords: const [
+          'student',
+          'study',
+          'gpa',
+          'grades',
+          'exam',
+          'assignment',
+          'course',
+        ],
+        run: (run) async => run.context.go(studentPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goFocusSound,
+        title: l10n.fsoundPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.focus]!,
+        keywords: const [
+          'sound',
+          'audio',
+          'rain',
+          'noise',
+          'binaural',
+          'music'
+        ],
+        run: (run) async => run.context.go(focusSoundPath),
       ),
     ];
 

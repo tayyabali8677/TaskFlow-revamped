@@ -33114,6 +33114,1836 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow up'**
   String get autoTplFollowTask;
+
+  /// No description provided for @dashwCustomise.
+  ///
+  /// In en, this message translates to:
+  /// **'Customise'**
+  String get dashwCustomise;
+
+  /// No description provided for @dashwDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get dashwDone;
+
+  /// No description provided for @dashwEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange the widgets on Today. Hidden widgets stay here so you can show them again.'**
+  String get dashwEditHint;
+
+  /// No description provided for @dashwNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every widget is hidden'**
+  String get dashwNothingTitle;
+
+  /// No description provided for @dashwNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Customise to show them again or to add one.'**
+  String get dashwNothingBody;
+
+  /// No description provided for @dashwAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add widget'**
+  String get dashwAdd;
+
+  /// No description provided for @dashwAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a widget'**
+  String get dashwAddTitle;
+
+  /// No description provided for @dashwAddNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String dashwAddNamed(String name);
+
+  /// No description provided for @dashwPanelClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get dashwPanelClose;
+
+  /// No description provided for @dashwPanelResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize the panel'**
+  String get dashwPanelResize;
+
+  /// No description provided for @dashwKindQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get dashwKindQuickAdd;
+
+  /// No description provided for @dashwKindRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get dashwKindRoutine;
+
+  /// No description provided for @dashwKindTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks due'**
+  String get dashwKindTasks;
+
+  /// No description provided for @dashwKindRituals.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily rituals'**
+  String get dashwKindRituals;
+
+  /// No description provided for @dashwKindNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get dashwKindNumber;
+
+  /// No description provided for @dashwKindProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get dashwKindProgress;
+
+  /// No description provided for @dashwKindCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get dashwKindCountdown;
+
+  /// No description provided for @dashwKindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get dashwKindNote;
+
+  /// No description provided for @dashwKindUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get dashwKindUrl;
+
+  /// No description provided for @dashwKindFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus today'**
+  String get dashwKindFocus;
+
+  /// No description provided for @dashwDescQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'One field that adds a task due today.'**
+  String get dashwDescQuickAdd;
+
+  /// No description provided for @dashwDescRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s routine items with their checks.'**
+  String get dashwDescRoutine;
+
+  /// No description provided for @dashwDescTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue tasks, tasks due today and repeating tasks.'**
+  String get dashwDescTasks;
+
+  /// No description provided for @dashwDescRituals.
+  ///
+  /// In en, this message translates to:
+  /// **'Links to the morning, evening and weekly rituals.'**
+  String get dashwDescRituals;
+
+  /// No description provided for @dashwDescNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'One figure: open, overdue, due today or done today.'**
+  String get dashwDescNumber;
+
+  /// No description provided for @dashwDescProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of today\'s work is done, as a bar or a ring.'**
+  String get dashwDescProgress;
+
+  /// No description provided for @dashwDescCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left until a date you choose.'**
+  String get dashwDescCountdown;
+
+  /// No description provided for @dashwDescNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A short note that stays on Today.'**
+  String get dashwDescNote;
+
+  /// No description provided for @dashwDescUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'A link card that opens a web address outside the app.'**
+  String get dashwDescUrl;
+
+  /// No description provided for @dashwDescFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes of focus so far today, against your goal.'**
+  String get dashwDescFocus;
+
+  /// No description provided for @dashwMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String dashwMoveUp(String name);
+
+  /// No description provided for @dashwMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String dashwMoveDown(String name);
+
+  /// No description provided for @dashwConfigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings for {name}'**
+  String dashwConfigure(String name);
+
+  /// No description provided for @dashwSizeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of {name}'**
+  String dashwSizeOf(String name);
+
+  /// No description provided for @dashwSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get dashwSizeSmall;
+
+  /// No description provided for @dashwSizeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get dashwSizeMedium;
+
+  /// No description provided for @dashwSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get dashwSizeLarge;
+
+  /// No description provided for @dashwHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get dashwHide;
+
+  /// No description provided for @dashwShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get dashwShow;
+
+  /// No description provided for @dashwRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get dashwRemove;
+
+  /// No description provided for @dashwHiddenRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (hidden)'**
+  String dashwHiddenRow(String name);
+
+  /// No description provided for @dashwHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget hidden.'**
+  String get dashwHidden;
+
+  /// No description provided for @dashwShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget shown.'**
+  String get dashwShown;
+
+  /// No description provided for @dashwMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget moved.'**
+  String get dashwMoved;
+
+  /// No description provided for @dashwResized.
+  ///
+  /// In en, this message translates to:
+  /// **'Size changed.'**
+  String get dashwResized;
+
+  /// No description provided for @dashwSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget settings saved.'**
+  String get dashwSaved;
+
+  /// No description provided for @dashwAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget added.'**
+  String get dashwAdded;
+
+  /// No description provided for @dashwRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget removed.'**
+  String get dashwRemoved;
+
+  /// No description provided for @dashwWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get dashwWriteFailed;
+
+  /// No description provided for @dashwRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String dashwRemoveTitle(String name);
+
+  /// No description provided for @dashwRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The widget leaves Today on all your devices. You can undo this for a few seconds.'**
+  String get dashwRemoveMessage;
+
+  /// No description provided for @dashwRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove widget'**
+  String get dashwRemoveConfirm;
+
+  /// No description provided for @dashwCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dashwCancel;
+
+  /// No description provided for @dashwSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get dashwSave;
+
+  /// No description provided for @dashwAddConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get dashwAddConfirm;
+
+  /// No description provided for @dashwConfigTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings: {name}'**
+  String dashwConfigTitle(String name);
+
+  /// No description provided for @dashwConfigAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String dashwConfigAddTitle(String name);
+
+  /// No description provided for @dashwFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get dashwFieldTitle;
+
+  /// No description provided for @dashwOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get dashwOptional;
+
+  /// No description provided for @dashwFieldSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get dashwFieldSource;
+
+  /// No description provided for @dashwSourceOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks (overdue and due today)'**
+  String get dashwSourceOpen;
+
+  /// No description provided for @dashwSourceOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue tasks'**
+  String get dashwSourceOverdue;
+
+  /// No description provided for @dashwSourceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dashwSourceDue;
+
+  /// No description provided for @dashwSourceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get dashwSourceDone;
+
+  /// No description provided for @dashwFieldStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get dashwFieldStyle;
+
+  /// No description provided for @dashwStyleBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar'**
+  String get dashwStyleBar;
+
+  /// No description provided for @dashwStyleRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring'**
+  String get dashwStyleRing;
+
+  /// No description provided for @dashwFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dashwFieldDate;
+
+  /// No description provided for @dashwDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get dashwDateHint;
+
+  /// No description provided for @dashwFieldText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get dashwFieldText;
+
+  /// No description provided for @dashwFieldUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get dashwFieldUrl;
+
+  /// No description provided for @dashwErrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the countdown a title.'**
+  String get dashwErrTitle;
+
+  /// No description provided for @dashwErrTitleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the title to {max} characters or fewer.'**
+  String dashwErrTitleLong(int max);
+
+  /// No description provided for @dashwErrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date to count to.'**
+  String get dashwErrDate;
+
+  /// No description provided for @dashwErrText.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something for the note.'**
+  String get dashwErrText;
+
+  /// No description provided for @dashwErrTextLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the note to {max} characters or fewer.'**
+  String dashwErrTextLong(int max);
+
+  /// No description provided for @dashwErrUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address that starts with http or https.'**
+  String get dashwErrUrl;
+
+  /// No description provided for @dashwNumberOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get dashwNumberOpen;
+
+  /// No description provided for @dashwNumberOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get dashwNumberOverdue;
+
+  /// No description provided for @dashwNumberDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dashwNumberDue;
+
+  /// No description provided for @dashwNumberDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get dashwNumberDone;
+
+  /// No description provided for @dashwNumberSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {caption}'**
+  String dashwNumberSemantics(int count, String caption);
+
+  /// No description provided for @dashwProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s progress'**
+  String get dashwProgressTitle;
+
+  /// No description provided for @dashwProgressSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String dashwProgressSummary(int done, int total);
+
+  /// No description provided for @dashwProgressSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent. {summary}'**
+  String dashwProgressSemantics(int percent, String summary);
+
+  /// No description provided for @dashwProgressNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due today.'**
+  String get dashwProgressNone;
+
+  /// No description provided for @dashwCountdownToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dashwCountdownToday;
+
+  /// No description provided for @dashwCountdownDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{day to go} other{days to go}}'**
+  String dashwCountdownDays(int days);
+
+  /// No description provided for @dashwCountdownPast.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{day ago} other{days ago}}'**
+  String dashwCountdownPast(int days);
+
+  /// No description provided for @dashwCountdownUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date in the widget settings.'**
+  String get dashwCountdownUnset;
+
+  /// No description provided for @dashwNoteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note in the widget settings.'**
+  String get dashwNoteEmpty;
+
+  /// No description provided for @dashwUrlOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open link'**
+  String get dashwUrlOpen;
+
+  /// No description provided for @dashwUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This address cannot be opened. Check the widget settings.'**
+  String get dashwUrlInvalid;
+
+  /// No description provided for @dashwUrlFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get dashwUrlFailed;
+
+  /// No description provided for @dashwFocusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{minute of focus} other{minutes of focus}}'**
+  String dashwFocusMinutes(int minutes);
+
+  /// No description provided for @dashwFocusOfGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes of a {goal} minute goal'**
+  String dashwFocusOfGoal(int goal);
+
+  /// No description provided for @studentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student mode'**
+  String get studentTitle;
+
+  /// No description provided for @studentLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Student mode'**
+  String get studentLink;
+
+  /// No description provided for @studentPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Student mode'**
+  String get studentPaletteCommand;
+
+  /// No description provided for @studentCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get studentCancel;
+
+  /// No description provided for @studentSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get studentSave;
+
+  /// No description provided for @studentSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get studentSaving;
+
+  /// No description provided for @studentSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. Nothing was changed.'**
+  String get studentSaveFailed;
+
+  /// No description provided for @studentOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get studentOptional;
+
+  /// No description provided for @studentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get studentNone;
+
+  /// No description provided for @studentSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student mode is not set up yet'**
+  String get studentSetupTitle;
+
+  /// No description provided for @studentSetupMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your subjects to keep assignments, exams and study time in one place, and to see your GPA and projected grade.'**
+  String get studentSetupMessage;
+
+  /// No description provided for @studentSetupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first subject'**
+  String get studentSetupAction;
+
+  /// No description provided for @studentStudyLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log study time'**
+  String get studentStudyLog;
+
+  /// No description provided for @studentAddSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subject'**
+  String get studentAddSubject;
+
+  /// No description provided for @studentAddAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add assignment'**
+  String get studentAddAssignment;
+
+  /// No description provided for @studentAddExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exam'**
+  String get studentAddExam;
+
+  /// No description provided for @studentGpaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GPA'**
+  String get studentGpaTitle;
+
+  /// No description provided for @studentGpaCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current GPA'**
+  String get studentGpaCurrent;
+
+  /// No description provided for @studentGpaNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grades yet. Set a subject\'s final grade to see your GPA.'**
+  String get studentGpaNone;
+
+  /// No description provided for @studentGpaSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Current GPA {gpa} out of {max}'**
+  String studentGpaSemantics(String gpa, String max);
+
+  /// No description provided for @studentGpaProjected.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected GPA'**
+  String get studentGpaProjected;
+
+  /// No description provided for @studentCreditsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits completed'**
+  String get studentCreditsCompleted;
+
+  /// No description provided for @studentNextExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Next exam'**
+  String get studentNextExam;
+
+  /// No description provided for @studentExamToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get studentExamToday;
+
+  /// No description provided for @studentExamInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{in 1 day} other{in {days} days}}'**
+  String studentExamInDays(int days);
+
+  /// No description provided for @studentExamDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day ago} other{{days} days ago}}'**
+  String studentExamDaysAgo(int days);
+
+  /// No description provided for @studentTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GPA by semester'**
+  String get studentTrendTitle;
+
+  /// No description provided for @studentTrendEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give subjects a semester and a final grade to see how your GPA moves.'**
+  String get studentTrendEmpty;
+
+  /// No description provided for @studentTrendValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{semester} (overall {cumulative})'**
+  String studentTrendValue(String semester, String cumulative);
+
+  /// No description provided for @studentSubjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get studentSubjectsTitle;
+
+  /// No description provided for @studentShowArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived'**
+  String get studentShowArchived;
+
+  /// No description provided for @studentSubjectsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No subjects to show.'**
+  String get studentSubjectsEmpty;
+
+  /// No description provided for @studentCreditsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{credits} credits'**
+  String studentCreditsLine(String credits);
+
+  /// No description provided for @studentArchivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get studentArchivedNote;
+
+  /// No description provided for @studentGradeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade {letter}, {percent}'**
+  String studentGradeSemantics(String letter, String percent);
+
+  /// No description provided for @studentUpcomingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 upcoming assignment} other{{count} upcoming assignments}}'**
+  String studentUpcomingCount(int count);
+
+  /// No description provided for @studentNoOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'No overdue items'**
+  String get studentNoOverdue;
+
+  /// No description provided for @studentOverdueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 overdue} other{{count} overdue}}'**
+  String studentOverdueCount(int count);
+
+  /// No description provided for @studentStudiedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Studied {time}'**
+  String studentStudiedTotal(String time);
+
+  /// No description provided for @studentEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get studentEdit;
+
+  /// No description provided for @studentArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get studentArchive;
+
+  /// No description provided for @studentUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get studentUnarchive;
+
+  /// No description provided for @studentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get studentDelete;
+
+  /// No description provided for @studentAssignmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignments'**
+  String get studentAssignmentsTitle;
+
+  /// No description provided for @studentFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get studentFilterAll;
+
+  /// No description provided for @studentFilterOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get studentFilterOverdue;
+
+  /// No description provided for @studentFilterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get studentFilterUpcoming;
+
+  /// No description provided for @studentFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {count}'**
+  String studentFilterLabel(String name, int count);
+
+  /// No description provided for @studentAllSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All subjects'**
+  String get studentAllSubjects;
+
+  /// No description provided for @studentFieldSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get studentFieldSubject;
+
+  /// No description provided for @studentAssignmentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No assignments yet. Add the first one to see what is due.'**
+  String get studentAssignmentsEmpty;
+
+  /// No description provided for @studentAssignmentsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No assignments match this filter.'**
+  String get studentAssignmentsNone;
+
+  /// No description provided for @studentUnknownSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown subject'**
+  String get studentUnknownSubject;
+
+  /// A due date such as Nov 12.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String studentDueOn(DateTime date);
+
+  /// No description provided for @studentScoreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {percent}'**
+  String studentScoreOf(String percent);
+
+  /// No description provided for @studentWeightOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {percent}'**
+  String studentWeightOf(String percent);
+
+  /// No description provided for @studentCreateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task'**
+  String get studentCreateTask;
+
+  /// No description provided for @studentOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get studentOpenTask;
+
+  /// No description provided for @studentStandingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get studentStandingDone;
+
+  /// No description provided for @studentDaysOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day overdue} other{{days} days overdue}}'**
+  String studentDaysOverdue(int days);
+
+  /// No description provided for @studentDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get studentDueToday;
+
+  /// No description provided for @studentDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day left} other{{days} days left}}'**
+  String studentDaysLeft(int days);
+
+  /// No description provided for @studentNoDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get studentNoDueDate;
+
+  /// No description provided for @studentExamsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams'**
+  String get studentExamsTitle;
+
+  /// No description provided for @studentExamsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exams yet. Add one to count down to it.'**
+  String get studentExamsEmpty;
+
+  /// No description provided for @studentExamLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}: {title}'**
+  String studentExamLine(String subject, String title);
+
+  /// No description provided for @studentStudyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study time'**
+  String get studentStudyTitle;
+
+  /// No description provided for @studentStudyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No study time logged yet. Log a session to start the heat map.'**
+  String get studentStudyEmpty;
+
+  /// No description provided for @studentHeatmapSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Study heat map for the last {weeks} weeks, {time} in total'**
+  String studentHeatmapSemantics(int weeks, String time);
+
+  /// No description provided for @studentMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String studentMinutesShort(int minutes);
+
+  /// No description provided for @studentHoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String studentHoursShort(int hours);
+
+  /// No description provided for @studentHoursMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String studentHoursMinutesShort(int hours, int minutes);
+
+  /// No description provided for @studentTypeHomework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework'**
+  String get studentTypeHomework;
+
+  /// No description provided for @studentTypeQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get studentTypeQuiz;
+
+  /// No description provided for @studentTypeExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get studentTypeExam;
+
+  /// No description provided for @studentTypeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get studentTypeProject;
+
+  /// No description provided for @studentTypeLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab'**
+  String get studentTypeLab;
+
+  /// No description provided for @studentSubjectNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New subject'**
+  String get studentSubjectNewTitle;
+
+  /// No description provided for @studentSubjectEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit subject'**
+  String get studentSubjectEditTitle;
+
+  /// No description provided for @studentAssignmentNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New assignment'**
+  String get studentAssignmentNewTitle;
+
+  /// No description provided for @studentAssignmentEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit assignment'**
+  String get studentAssignmentEditTitle;
+
+  /// No description provided for @studentExamNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New exam'**
+  String get studentExamNewTitle;
+
+  /// No description provided for @studentExamEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit exam'**
+  String get studentExamEditTitle;
+
+  /// No description provided for @studentFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get studentFieldName;
+
+  /// No description provided for @studentFieldTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get studentFieldTeacher;
+
+  /// No description provided for @studentFieldCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get studentFieldCredits;
+
+  /// No description provided for @studentFieldSemester.
+  ///
+  /// In en, this message translates to:
+  /// **'Semester'**
+  String get studentFieldSemester;
+
+  /// No description provided for @studentFieldGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Final grade'**
+  String get studentFieldGrade;
+
+  /// No description provided for @studentFieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target grade'**
+  String get studentFieldTarget;
+
+  /// No description provided for @studentNoGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Not graded'**
+  String get studentNoGrade;
+
+  /// No description provided for @studentFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get studentFieldTitle;
+
+  /// No description provided for @studentFieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get studentFieldType;
+
+  /// No description provided for @studentFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get studentFieldDue;
+
+  /// No description provided for @studentFieldWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight, percent of the course'**
+  String get studentFieldWeight;
+
+  /// No description provided for @studentFieldScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score, percent'**
+  String get studentFieldScore;
+
+  /// No description provided for @studentFieldExamDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam date'**
+  String get studentFieldExamDate;
+
+  /// No description provided for @studentFieldMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes studied'**
+  String get studentFieldMinutes;
+
+  /// No description provided for @studentFieldStudyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get studentFieldStudyDate;
+
+  /// No description provided for @studentDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get studentDateHint;
+
+  /// No description provided for @studentNoSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subject first.'**
+  String get studentNoSubjects;
+
+  /// No description provided for @studentChooseSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subject'**
+  String get studentChooseSubject;
+
+  /// No description provided for @studentErrNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the subject a name.'**
+  String get studentErrNameRequired;
+
+  /// No description provided for @studentErrNameLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it to {max} characters or fewer.'**
+  String studentErrNameLong(int max);
+
+  /// No description provided for @studentErrCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter credits as a number with at most one decimal, such as 3 or 3.5.'**
+  String get studentErrCredits;
+
+  /// No description provided for @studentErrSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subject.'**
+  String get studentErrSubject;
+
+  /// No description provided for @studentErrTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the assignment a title.'**
+  String get studentErrTitleRequired;
+
+  /// No description provided for @studentErrWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight from 0 to 100.'**
+  String get studentErrWeight;
+
+  /// No description provided for @studentErrGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a score as a number, such as 87 or 87.5.'**
+  String get studentErrGrade;
+
+  /// No description provided for @studentErrExamDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the exam date.'**
+  String get studentErrExamDate;
+
+  /// No description provided for @studentErrMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole minutes from 1 to 1440.'**
+  String get studentErrMinutes;
+
+  /// No description provided for @studentErrStudyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date you studied.'**
+  String get studentErrStudyDate;
+
+  /// No description provided for @studentWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. It was put back.'**
+  String get studentWriteFailed;
+
+  /// No description provided for @studentAssignmentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{title}\".'**
+  String studentAssignmentDeleted(String title);
+
+  /// No description provided for @studentExamDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted the exam \"{name}\".'**
+  String studentExamDeleted(String name);
+
+  /// No description provided for @studentSubjectArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" archived.'**
+  String studentSubjectArchived(String name);
+
+  /// No description provided for @studentSubjectUnarchived.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is back.'**
+  String studentSubjectUnarchived(String name);
+
+  /// No description provided for @studentSubjectDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String studentSubjectDeleteTitle(String name);
+
+  /// No description provided for @studentSubjectDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A subject with no assignments, exams or study time is deleted. If it has any, you will be offered to archive it instead.'**
+  String get studentSubjectDeleteMessage;
+
+  /// No description provided for @studentSubjectDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete subject'**
+  String get studentSubjectDeleteConfirm;
+
+  /// No description provided for @studentSubjectBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has work in it'**
+  String studentSubjectBlockedTitle(String name);
+
+  /// No description provided for @studentSubjectBlockedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignments, exams or study time belong to this subject, so it cannot be deleted. Archive it to hide it and keep its history.'**
+  String get studentSubjectBlockedMessage;
+
+  /// No description provided for @studentSubjectDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\".'**
+  String studentSubjectDeleted(String name);
+
+  /// No description provided for @studentStudyLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Logged 1 minute for {subject}.} other{Logged {minutes} minutes for {subject}.}}'**
+  String studentStudyLogged(int minutes, String subject);
+
+  /// No description provided for @fsoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sound'**
+  String get fsoundTitle;
+
+  /// No description provided for @fsoundSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient sound for deeper concentration.'**
+  String get fsoundSubtitle;
+
+  /// No description provided for @fsoundLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get fsoundLink;
+
+  /// No description provided for @fsoundPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Focus sound'**
+  String get fsoundPaletteCommand;
+
+  /// No description provided for @fsoundUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound is not available on this build'**
+  String get fsoundUnavailableTitle;
+
+  /// No description provided for @fsoundUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still choose your sounds here and they are remembered. Your focus timer works as usual.'**
+  String get fsoundUnavailableBody;
+
+  /// No description provided for @fsoundProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The sound could not be played'**
+  String get fsoundProblemTitle;
+
+  /// No description provided for @fsoundProblemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus timer is not affected. Try again, or choose another sound.'**
+  String get fsoundProblemBody;
+
+  /// No description provided for @fsoundDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get fsoundDismiss;
+
+  /// No description provided for @fsoundNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get fsoundNowPlaying;
+
+  /// No description provided for @fsoundNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected'**
+  String get fsoundNothing;
+
+  /// No description provided for @fsoundMix.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String fsoundMix(String first, String second);
+
+  /// No description provided for @fsoundPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get fsoundPlay;
+
+  /// No description provided for @fsoundStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get fsoundStop;
+
+  /// No description provided for @fsoundPlayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sound first.'**
+  String get fsoundPlayNothing;
+
+  /// No description provided for @fsoundPlayUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound is not available on this build.'**
+  String get fsoundPlayUnavailable;
+
+  /// No description provided for @fsoundTimerLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left on the sleep timer'**
+  String fsoundTimerLeft(String time);
+
+  /// No description provided for @fsoundTimerEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The sleep timer stopped the sound.'**
+  String get fsoundTimerEnded;
+
+  /// No description provided for @fsoundVolumeAmbient.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient volume'**
+  String get fsoundVolumeAmbient;
+
+  /// No description provided for @fsoundVolumeBinaural.
+  ///
+  /// In en, this message translates to:
+  /// **'Binaural volume'**
+  String get fsoundVolumeBinaural;
+
+  /// No description provided for @fsoundVolumeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent'**
+  String fsoundVolumeValue(int percent);
+
+  /// No description provided for @fsoundAmbientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient sounds'**
+  String get fsoundAmbientTitle;
+
+  /// No description provided for @fsoundAmbientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sound to focus. Choose it again to turn it off.'**
+  String get fsoundAmbientHint;
+
+  /// No description provided for @fsoundRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get fsoundRain;
+
+  /// No description provided for @fsoundCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Café'**
+  String get fsoundCafe;
+
+  /// No description provided for @fsoundForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get fsoundForest;
+
+  /// No description provided for @fsoundBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown noise'**
+  String get fsoundBrown;
+
+  /// No description provided for @fsoundWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White noise'**
+  String get fsoundWhite;
+
+  /// No description provided for @fsoundOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get fsoundOcean;
+
+  /// No description provided for @fsoundBinauralTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Binaural focus (optional)'**
+  String get fsoundBinauralTitle;
+
+  /// No description provided for @fsoundBinauralIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Two slightly different tones, one in each ear. Optional, and not a medical treatment.'**
+  String get fsoundBinauralIntro;
+
+  /// No description provided for @fsoundHeadphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Use stereo headphones. Binaural tones do not work through speakers.'**
+  String get fsoundHeadphones;
+
+  /// No description provided for @fsoundBinauralOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get fsoundBinauralOff;
+
+  /// No description provided for @fsoundPresetDeepFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Focus'**
+  String get fsoundPresetDeepFocus;
+
+  /// No description provided for @fsoundPresetFlowState.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow State'**
+  String get fsoundPresetFlowState;
+
+  /// No description provided for @fsoundPresetCalmFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm Focus'**
+  String get fsoundPresetCalmFocus;
+
+  /// No description provided for @fsoundPresetDeepRelax.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Relax'**
+  String get fsoundPresetDeepRelax;
+
+  /// No description provided for @fsoundPresetDeepSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Sleep'**
+  String get fsoundPresetDeepSleep;
+
+  /// No description provided for @fsoundNoteDeepFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta waves, 14 Hz. Active thinking.'**
+  String get fsoundNoteDeepFocus;
+
+  /// No description provided for @fsoundNoteFlowState.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamma waves, 40 Hz. Peak performance.'**
+  String get fsoundNoteFlowState;
+
+  /// No description provided for @fsoundNoteCalmFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Alpha waves, 8 Hz. Relaxed focus.'**
+  String get fsoundNoteCalmFocus;
+
+  /// No description provided for @fsoundNoteDeepRelax.
+  ///
+  /// In en, this message translates to:
+  /// **'Theta waves, 5 Hz. Meditation.'**
+  String get fsoundNoteDeepRelax;
+
+  /// No description provided for @fsoundNoteDeepSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Delta waves, 2 Hz. Sleep.'**
+  String get fsoundNoteDeepSleep;
+
+  /// No description provided for @fsoundPresetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. {note}'**
+  String fsoundPresetLabel(String name, String note);
+
+  /// No description provided for @fsoundTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer and default'**
+  String get fsoundTimerTitle;
+
+  /// No description provided for @fsoundTimerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the sound after'**
+  String get fsoundTimerLabel;
+
+  /// No description provided for @fsoundTimerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get fsoundTimerOff;
+
+  /// No description provided for @fsoundTimerMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String fsoundTimerMinutes(int minutes);
+
+  /// No description provided for @fsoundSaveDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as my default'**
+  String get fsoundSaveDefault;
+
+  /// No description provided for @fsoundUseDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my default'**
+  String get fsoundUseDefault;
+
+  /// No description provided for @fsoundNoDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a default first.'**
+  String get fsoundNoDefault;
+
+  /// No description provided for @cateditRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get cateditRowTitle;
+
+  /// No description provided for @cateditRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename or merge the categories on your tasks'**
+  String get cateditRowBody;
+
+  /// No description provided for @cateditKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'categories category labels rename merge priorities statuses'**
+  String get cateditKeywords;
+
+  /// No description provided for @cateditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get cateditTitle;
+
+  /// No description provided for @cateditBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get cateditBack;
+
+  /// No description provided for @cateditListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories in use'**
+  String get cateditListTitle;
+
+  /// No description provided for @cateditListBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A category is the label on a task. Rename or merge one here and every task that has it changes.'**
+  String get cateditListBody;
+
+  /// No description provided for @cateditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No task has a category yet. Add #work to a task in quick capture and it appears here.'**
+  String get cateditEmpty;
+
+  /// No description provided for @cateditUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, one{1 task} other{{total} tasks}}, {open} open'**
+  String cateditUsage(int total, int open);
+
+  /// No description provided for @cateditRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get cateditRename;
+
+  /// No description provided for @cateditRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get cateditRemove;
+
+  /// No description provided for @cateditCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cateditCancel;
+
+  /// No description provided for @cateditSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get cateditSave;
+
+  /// No description provided for @cateditNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cateditNameLabel;
+
+  /// No description provided for @cateditRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename {name}'**
+  String cateditRenameTitle(String name);
+
+  /// No description provided for @cateditRenameCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task changes.} other{{count} tasks change.}}'**
+  String cateditRenameCount(int count);
+
+  /// No description provided for @cateditMergeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already exists with {count, plural, one{1 task} other{{count} tasks}}. These tasks will join it.'**
+  String cateditMergeNote(String name, int count);
+
+  /// No description provided for @cateditErrorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the category a name.'**
+  String get cateditErrorRequired;
+
+  /// No description provided for @cateditErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it to {max} characters or fewer.'**
+  String cateditErrorTooLong(int max);
+
+  /// No description provided for @cateditRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String cateditRemoveTitle(String name);
+
+  /// No description provided for @cateditRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task has this category.} other{{count} tasks have this category.}} The tasks stay; only the category changes.'**
+  String cateditRemoveMessage(int count);
+
+  /// No description provided for @cateditMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move these tasks to'**
+  String get cateditMoveTo;
+
+  /// No description provided for @cateditNoCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get cateditNoCategory;
+
+  /// No description provided for @cateditNoCategoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks with no category and no project go back to the Inbox.'**
+  String get cateditNoCategoryNote;
+
+  /// No description provided for @cateditRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove category'**
+  String get cateditRemoveConfirm;
+
+  /// No description provided for @cateditMergeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Move tasks'**
+  String get cateditMergeConfirm;
+
+  /// No description provided for @cateditRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Renamed {from} to {to} on 1 task.} other{Renamed {from} to {to} on {count} tasks.}}'**
+  String cateditRenamed(String from, String to, int count);
+
+  /// No description provided for @cateditRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Removed {name} from 1 task.} other{Removed {name} from {count} tasks.}}'**
+  String cateditRemoved(String name, int count);
+
+  /// No description provided for @cateditMerged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Moved 1 task from {from} to {to}.} other{Moved {count} tasks from {from} to {to}.}}'**
+  String cateditMerged(String from, String to, int count);
+
+  /// No description provided for @cateditWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. Nothing was changed.'**
+  String get cateditWriteFailed;
+
+  /// No description provided for @cateditFixedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities and statuses'**
+  String get cateditFixedTitle;
+
+  /// No description provided for @cateditFixedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These are built in and the same for every task.'**
+  String get cateditFixedBody;
+
+  /// No description provided for @cateditPriorities.
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities'**
+  String get cateditPriorities;
+
+  /// No description provided for @cateditStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'Statuses'**
+  String get cateditStatuses;
+
+  /// No description provided for @cateditFixedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom statuses and renaming priorities are not part of this version.'**
+  String get cateditFixedNote;
 }
 
 class _AppLocalizationsDelegate

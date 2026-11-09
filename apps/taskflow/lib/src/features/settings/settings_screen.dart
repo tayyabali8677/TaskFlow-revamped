@@ -211,6 +211,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           keywords: l10n.peopleKeywords,
           onTap: () => _open(context, peoplePath),
         ),
+        _Entry(
+          title: l10n.cateditRowTitle,
+          body: l10n.cateditRowBody,
+          keywords: l10n.cateditKeywords,
+          onTap: () => _open(context, categoriesPath),
+        ),
       ]),
       _Group(l10n.modulesSectionTitle, [
         _Entry(

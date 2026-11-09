@@ -18,6 +18,7 @@ import '../features/finance/finance_routes.dart';
 import '../features/finance/finance_screen.dart';
 import '../features/focus/focus_history_screen.dart';
 import '../features/focus/focus_screen.dart';
+import '../features/focus/sound/focus_sound_screen.dart';
 import '../features/goals/goals_screen.dart';
 import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
@@ -25,7 +26,9 @@ import '../features/inbox/inbox_screen.dart';
 import '../features/knowledge/knowledge_graph_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
 import '../features/people/people_screen.dart';
+import '../features/settings/categories/categories_screen.dart';
 import '../features/sprints/sprints_screen.dart';
+import '../features/student/student_screen.dart';
 import '../features/notes/editor/note_editor_screen.dart';
 import '../features/notes/notes_screen.dart';
 import '../features/reading/reading_screen.dart';
@@ -91,6 +94,9 @@ const String customFieldsPath = 'custom-fields';
 
 /// Relative path (under `/settings`) of People (P7-T07).
 const String peoplePath = 'people';
+
+/// Relative path (under `/settings`) of Categories (S-86, P7-T36).
+const String categoriesPath = 'categories';
 
 /// Relative path (under `/settings`) of Modules and setup (S-92, P7-T41).
 const String modulesPath = 'modules';
@@ -176,6 +182,10 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             builder: (context, state) => const PeopleScreen(),
           ),
           GoRoute(
+            path: categoriesPath,
+            builder: (context, state) => const CategoriesScreen(),
+          ),
+          GoRoute(
             path: modulesPath,
             builder: (context, state) => const ModulesSettingsScreen(),
           ),
@@ -224,6 +234,11 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             path: 'history',
             name: 'focus-history',
             builder: (context, state) => const FocusHistoryScreen(),
+          ),
+          GoRoute(
+            path: 'sound',
+            name: 'focus-sound',
+            builder: (context, state) => const FocusSoundScreen(),
           ),
         ],
       TfDestination.tasks => [
@@ -439,6 +454,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: sprintsPath,
             name: 'sprints',
             builder: (context, state) => const SprintsScreen(),
+          ),
+          GoRoute(
+            path: studentPath,
+            name: 'student',
+            builder: (context, state) => const StudentScreen(),
           ),
         ],
       _ => const [],

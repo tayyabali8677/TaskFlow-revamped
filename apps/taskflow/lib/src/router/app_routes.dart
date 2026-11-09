@@ -16,6 +16,7 @@
 /// | `/sprints`          | [SprintsRoute]       | Projects     |
 /// | `/activity`         | [ActivityRoute]      | Analytics    |
 /// | `/automations`, `/automations/rule/:id` | [AutomationsRoute], [RuleBuilderRoute] | Automations |
+/// | `/student`          | [StudentRoute]       | Projects     |
 /// | `/habits/:id`       | [HabitDetailRoute]   | Habits       |
 /// | `/routine`          | [RoutineRoute]       | Habits       |
 /// | `/goals`           | [GoalsRoute]         | Habits       |
@@ -28,6 +29,7 @@
 /// | `/plan/energy`      | [EnergyZonesRoute]   | Calendar     |
 /// | `/focus?task`       | [FocusRoute]         | Focus        |
 /// | `/focus/history`   | [FocusHistoryRoute]  | Focus        |
+/// | `/focus/sound`     | [FocusSoundRoute]    | Focus        |
 /// | `/inbox`            | [InboxRoute]         | Inbox        |
 /// | `/projects`         | [ProjectsRoute]      | Projects     |
 /// | `/projects/:id`     | [ProjectDetailRoute] | Projects     |
@@ -71,6 +73,7 @@ const String eisenhowerPath = '/eisenhower';
 const String sprintsPath = '/sprints';
 const String activityPath = '/activity';
 const String automationsPath = '/automations';
+const String studentPath = '/student';
 const String calendarPath = '/calendar';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
@@ -78,6 +81,7 @@ const String habitsPath = '/habits';
 const String routinePath = '/routine';
 const String focusPath = '/focus';
 const String focusHistoryPath = '/focus/history';
+const String focusSoundPath = '/focus/sound';
 const String wellnessPath = '/wellness';
 const String goalsPath = '/goals';
 const String milestonesPath = '/milestones';
@@ -486,6 +490,14 @@ final class RuleBuilderRoute extends AppRoute {
   }
 }
 
+/// Student mode (S-35), a drill-down from Projects.
+final class StudentRoute extends AppRoute {
+  const StudentRoute();
+
+  @override
+  String get location => studentPath;
+}
+
 /// Which calendar view is open.
 enum CalendarView { week, month }
 
@@ -580,6 +592,14 @@ final class FocusHistoryRoute extends AppRoute {
 
   @override
   String get location => focusHistoryPath;
+}
+
+/// Focus sound (S-49), under the Focus hub.
+final class FocusSoundRoute extends AppRoute {
+  const FocusSoundRoute();
+
+  @override
+  String get location => focusSoundPath;
 }
 
 /// The full results screen of the command palette (S-83): the Android search

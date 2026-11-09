@@ -137,6 +137,11 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                   onPressed: () => const FocusHistoryRoute().go(context),
                 ),
                 TfButton.secondary(
+                  key: const ValueKey('focus-open-sound'),
+                  label: l10n.fsoundLink,
+                  onPressed: () => const FocusSoundRoute().go(context),
+                ),
+                TfButton.secondary(
                   key: const ValueKey('focus-open-settings'),
                   label: l10n.focusSettings,
                   onPressed: focus.value == null

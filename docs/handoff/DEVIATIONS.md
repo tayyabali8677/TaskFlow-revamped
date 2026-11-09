@@ -415,3 +415,10 @@ the list afterwards. The restore itself uses bytes already read into memory.
 - **S-95 repair orphans, diagnostics export.** Not built (see P7-S8). The check reports; it does not change data.
 - **ST-04 progress.** The launch screen has an indeterminate bar, not a step count: opening a database reports no steps, and a count would need a hook in `database.dart`, which another agent is changing.
 - **ST-07 blocking notice.** A persistent banner at the top of every screen, not a modal, so backing up and freeing space stay possible.
+
+## P7-T29 / T31 / T32 / T36 deviations (apps/taskflow, 2026-11-09)
+
+- **T29 dashboard.** No free drag reorder or resize (buttons instead, P7-V2); no Chart or Timeline widget kinds; "Focus score" is minutes against the goal; the configure UI is a dialog on both platforms (the plan asks for a sheet on Android); the layout is shared as order, size and settings, the column count comes from the width.
+- **T31 student mode.** Entry is a link on Projects and a palette command, hidden with Projects (no module slot of its own). Study time is not fed from focus sessions. The percent grade scale is not configurable on screen (the domain supports it).
+- **T32 focus sound.** Not the inline selector of S-49's desktop note and not an Android sheet: one route under Focus. No foreground-service type, ducking or silent-mode handling, and no sound that starts with a focus session. The plan's "Table: presets in settings JSON" is device preferences. The synthesis lives in `tf_domain` as WAV builders; the plan's `ToneSynth` name and FFT tests are replaced by exact zero-crossing counts, because the tones are whole-Hz sines.
+- **T36 categories, priorities, statuses.** Schema step F is not built (P7-D2): statuses and priorities keep their enums, so there is no status editor, no per-project statuses, no reset to defaults and no priority rename or recolour; categories are managed over the existing `tasks.category` column (rename, merge, remove) with no category table, order or colour. The plan's acceptance "migration preserves every task's status" does not apply (no migration).

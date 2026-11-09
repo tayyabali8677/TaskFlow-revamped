@@ -136,6 +136,10 @@ const _prefixes = <String>{
   'anl', // Analytics S-77 (P7-T24)
   'actlog', // Activity log S-78 (P7-T25)
   'auto', // Automations, rule builder, scheduled triggers, logs S-79..S-82 (P7-T28)
+  'dashw', // Today dashboard widgets and their editor (P7-T29)
+  'student', // Student mode S-35 (P7-T31)
+  'fsound', // Focus sound S-49 (P7-T32)
+  'catedit', // Categories S-86 (P7-T36)
 };
 
 /// Keys read only through generated code that this scan cannot see, or
