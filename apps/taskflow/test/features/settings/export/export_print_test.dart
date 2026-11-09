@@ -86,7 +86,14 @@ Future<void> settle(AppHarness h) async {
 }
 
 Future<void> reveal(AppHarness h, Finder finder) async {
-  final scroll = find.byType(Scrollable).first;
+  // The export page's own list (the first Scrollable on screen is the
+  // sidebar's).
+  final scroll = find
+      .descendant(
+        of: find.byType(ExportScreen),
+        matching: find.byType(Scrollable),
+      )
+      .first;
   // The page is a lazy list: look downwards, then back up.
   for (var i = 0; i < 80 && finder.evaluate().isEmpty; i++) {
     await h.tester.drag(scroll, Offset(0, i < 40 ? -300 : 300));
@@ -200,15 +207,15 @@ void main() {
       );
       await tapRow(h, PrintExportIds.taskPdf, 'Save PDF');
       await reveal(h, find.byKey(const ValueKey('export-progress')));
-      expect(find.text('Cancel'), findsOneWidget);
-      await t.tap(find.text('Cancel'));
+      expect(find.text('Cancel export'), findsOneWidget);
+      await t.tap(find.text('Cancel export'));
       await t.pump();
       gate.complete();
       await settle(h);
       expect(gateway.saved, isEmpty);
       await reveal(h, find.byKey(const ValueKey('export-notice')));
-      expect(find.text('The export was cancelled and no file was written.'),
-          findsOneWidget);
+      expect(
+          find.text('Export cancelled. No file was written.'), findsOneWidget);
     });
   });
 
