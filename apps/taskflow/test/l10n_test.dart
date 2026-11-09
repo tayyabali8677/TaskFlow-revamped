@@ -51,6 +51,34 @@ void main() {
       ),
     );
     expect(name, 'TaskFlow');
-    expect(AppLocalizations.supportedLocales, const [Locale('en')]);
+    expect(
+      AppLocalizations.supportedLocales,
+      const [Locale('en'), Locale('ur')],
+    );
+  });
+
+  testWidgets('Urdu resolves, reads right to left and keeps product names',
+      (tester) async {
+    late String today;
+    late String app;
+    late TextDirection direction;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ur'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) {
+            today = context.l10n.destToday;
+            app = context.l10n.appName;
+            direction = Directionality.of(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(today, 'آج');
+    expect(app, 'TaskFlow');
+    expect(direction, TextDirection.rtl);
   });
 }

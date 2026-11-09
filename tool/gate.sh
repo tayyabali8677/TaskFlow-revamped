@@ -25,6 +25,8 @@ for pkg in tf_domain tf_sync tf_data tf_import; do
   TZ="$zone" dart test
 done
 
+step "l10n translations"; dart "$root/tool/l10n_check.dart"
+
 step "tf_ui"
 cd "$root/packages/tf_ui"
 flutter pub get >/dev/null

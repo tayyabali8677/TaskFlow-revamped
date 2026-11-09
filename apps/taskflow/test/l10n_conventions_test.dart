@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/l10n/gen/app_localizations_en.dart';
+import 'package:taskflow/l10n/gen/app_localizations_ur.dart';
 
 import 'support/source_scan.dart';
 
@@ -338,14 +339,15 @@ void main() {
         reason: 'run `flutter gen-l10n`: ${missing.join(', ')}');
   });
 
-  test('the template ARB is the only locale for now', () {
+  test('the ARBs present are the English template and Urdu (P9-T03a)', () {
     final arbs = Directory('lib/l10n')
         .listSync()
         .whereType<File>()
         .where((f) => f.path.endsWith('.arb'))
         .map((f) => f.uri.pathSegments.last);
-    expect(arbs, ['app_en.arb']);
+    expect(arbs.toList()..sort(), ['app_en.arb', 'app_ur.arb']);
     expect(AppLocalizationsEn().localeName, 'en');
+    expect(AppLocalizationsUr().localeName, 'ur');
     expect(const Locale('en'), isNotNull);
   });
 }

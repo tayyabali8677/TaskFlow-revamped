@@ -12,10 +12,10 @@ void main() {
     );
   });
 
-  test('the selector lists only locales with an ARB (English today)', () {
+  test('the selector lists only locales with an ARB (English and Urdu)', () {
     expect(
       selectableLocales().map((i) => i.locale.languageCode),
-      ['en'],
+      ['en', 'ur'],
     );
   });
 
@@ -31,6 +31,15 @@ void main() {
           .map((i) => i.nativeName),
       ['English', '简体中文'],
     );
+  });
+
+  test('Urdu is selectable by its own name and reads right to left', () {
+    final ur = selectableLocales().singleWhere(
+      (i) => i.locale.languageCode == 'ur',
+    );
+    expect(ur.nativeName, 'اردو');
+    expect(ur.isRtl, isTrue);
+    expect(isRtlLocale(const Locale('ur', 'PK')), isTrue);
   });
 
   test('direction matches the formatting layer in tf_domain', () {
