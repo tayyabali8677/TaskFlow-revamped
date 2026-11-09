@@ -381,7 +381,7 @@ final class RoutineRepository {
   /// [day] as a live stream.
   Stream<RoutineDay> watchDay(LocalDate date) => _db
       .customSelect(
-        'SELECT 1',
+        'SELECT 1 AS watch_routine_day',
         readsFrom: {_db.routineItems, _db.routineLogs},
       )
       .watch()

@@ -239,7 +239,8 @@ final class ProjectRepository {
   /// final group with a null area for unassigned projects when there are any.
   /// Archived projects are included; the screen filters by status.
   Stream<List<ProjectGroup>> watchGroupedByArea() => _db
-      .customSelect('SELECT 1', readsFrom: {_db.areas, _db.projects})
+      .customSelect('SELECT 1 AS watch_projects_by_area',
+          readsFrom: {_db.areas, _db.projects})
       .watch()
       .asyncMap((_) => groupedByArea());
 

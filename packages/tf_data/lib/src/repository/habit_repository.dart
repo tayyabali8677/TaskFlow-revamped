@@ -571,7 +571,7 @@ final class HabitRepository {
   Stream<List<HabitToday>> watchWithToday(LocalDate today) {
     return _db
         .customSelect(
-          'SELECT 1',
+          'SELECT 1 AS watch_habits_today',
           readsFrom: {_db.habits, _db.habitCompletions, _db.habitSkips},
         )
         .watch()

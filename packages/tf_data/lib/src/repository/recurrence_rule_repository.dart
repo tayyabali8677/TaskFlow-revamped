@@ -459,9 +459,14 @@ final class RecurrenceRuleRepository {
   }
 
   /// Live [listSeries]: re-emits on any write to rules, overrides or tasks.
+  ///
+  /// Drift shares one stream per SQL text and ignores `readsFrom` for the
+  /// later of two matching streams, so every constant-SQL watch needs its own
+  /// text (the alias): two sharing `SELECT 1` made one follow the other's
+  /// tables.
   Stream<List<RecurrenceSeries>> watchSeries() => _db
       .customSelect(
-        'SELECT 1',
+        'SELECT 1 AS watch_recurrence_series',
         readsFrom: {_db.recurrenceRules, _db.recurrenceOverrides, _db.tasks},
       )
       .watch()

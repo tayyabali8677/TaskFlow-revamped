@@ -470,7 +470,7 @@ final class SchedulingRepository {
   ) =>
       _db
           .customSelect(
-            'SELECT 1',
+            'SELECT 1 AS watch_scheduling',
             readsFrom: {
               _db.tasks,
               _db.recurrenceRules,

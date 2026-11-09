@@ -403,6 +403,31 @@ void main() {
       expect(emissions.last.single.overrides, hasLength(1));
     });
 
+    test('watchSeries is not starved by another live watch listening first',
+        () async {
+      // Drift shares one stream per SQL text; two constant-SQL watches with
+      // different tables must not follow each other's tables.
+      final routine = RoutineRepository(
+        fixture.db,
+        fixture.sync,
+        tombstones,
+      );
+      final a = await rules.createWithTemplate(title: 'A', rule: daily());
+      final other = routine.watchDay(LocalDate(2026, 1, 5)).listen((_) {});
+      final emissions = <List<RecurrenceSeries>>[];
+      final sub = rules.watchSeries().listen(emissions.add);
+      await pumpEventQueue();
+      await overrides.apply(
+        a.id,
+        LocalDate(2026, 1, 5),
+        (c) => c.copyWith(status: const Value(TaskStatus.completed)),
+      );
+      await pumpEventQueue();
+      await sub.cancel();
+      await other.cancel();
+      expect(emissions.last.single.overrides, hasLength(1));
+    });
+
     test(
         'deleting the template task tombstones rule and overrides in one '
         'subtree and the counts match', () async {
