@@ -138,6 +138,13 @@ final class _BoxState extends State<_Box> {
         expanded: f.open,
         label: f.semanticLabel,
         value: f.text ?? f.semanticValue ?? f.hintText,
+        // One node for the control: the label, the value, tap and focus. The
+        // inner interactive layer would otherwise surface a second, unnamed
+        // tap target (labeledTapTargetGuideline, P9-T07).
+        focusable: widget.enabled,
+        onTap: widget.enabled ? _open : null,
+        onFocus: widget.enabled ? _node.requestFocus : null,
+        excludeSemantics: true,
         child: TfInteractive(
           focusNode: _node,
           onActivate: widget.enabled ? _open : null,

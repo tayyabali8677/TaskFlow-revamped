@@ -256,8 +256,17 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             pageBuilder: (context, state) => CustomTransitionPage<void>(
               key: state.pageKey,
               opaque: !taskDetailIsDrawer(MediaQuery.sizeOf(context).width),
+              // Reduced motion (a11y audit): no fade, no wait.
+              transitionDuration: TfMotion.of(context).reduced
+                  ? Duration.zero
+                  : const Duration(milliseconds: 300),
+              reverseTransitionDuration: TfMotion.of(context).reduced
+                  ? Duration.zero
+                  : const Duration(milliseconds: 300),
               transitionsBuilder: (context, animation, _, child) =>
-                  FadeTransition(opacity: animation, child: child),
+                  TfMotion.of(context).reduced
+                      ? child
+                      : FadeTransition(opacity: animation, child: child),
               child: TaskDetailScreen(
                 taskId: TaskDetailRoute.fromState(state).id,
               ),

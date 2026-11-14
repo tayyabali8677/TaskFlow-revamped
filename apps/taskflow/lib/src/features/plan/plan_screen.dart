@@ -210,8 +210,14 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final minute = now.hour * 60 + now.minute;
     if (!_scroll.hasClients) return;
     final offset = (minute - 60 - _range.start) * _ppm;
+    final target = offset.clamp(0.0, _scroll.position.maxScrollExtent);
+    // Reduced motion (a11y audit): jump instead of gliding.
+    if (TfMotion.of(context).reduced) {
+      _scroll.jumpTo(target.toDouble());
+      return;
+    }
     _scroll.animateTo(
-      offset.clamp(0.0, _scroll.position.maxScrollExtent).toDouble(),
+      target.toDouble(),
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOut,
     );

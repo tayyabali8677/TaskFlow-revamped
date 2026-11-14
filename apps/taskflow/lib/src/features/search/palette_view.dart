@@ -649,12 +649,17 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
       button: true,
       selected: selected,
       explicitChildNodes: true,
+      // The row speaks as one named button; its action buttons stay their own
+      // nodes (P9-T07: no unnamed tap target).
+      label: [title, if (subtitle != null && subtitle.isNotEmpty) subtitle]
+          .join(', '),
       onTap: () => unawaited(_activate(entry)),
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         onHover: (_) => _c.select(index),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
           onTap: () => unawaited(_activate(entry)),
           child: Container(
             key: key,
@@ -668,7 +673,8 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
             child: LayoutBuilder(
               builder: (context, box) {
                 final wide = box.maxWidth >= 520;
-                final labels = Column(
+                final labels = ExcludeSemantics(
+                    child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
@@ -688,7 +694,7 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
                         style: text.bodySmall?.copyWith(color: c.textMuted),
                       ),
                   ],
-                );
+                ));
                 final head = Row(
                   children: [
                     Icon(icon, size: TfIcons.dense, color: c.textSecondary),

@@ -512,6 +512,9 @@ final class TfTaskRowState extends State<TfTaskRow> {
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
+        // The row's Semantics below already carries tap and long press with
+        // the spoken label; a second, unnamed tap node would be a duplicate.
+        excludeFromSemantics: true,
         onTap: w.onOpen == null ? null : _tap,
         onLongPress: w.onLongPress,
         child: row,

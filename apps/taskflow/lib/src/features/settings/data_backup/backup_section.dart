@@ -157,9 +157,9 @@ class BackupSection extends ConsumerWidget {
         SubHeading(l10n.backupListTitle),
         const SizedBox(height: TfSpacing.s3),
         entries.when(
-          loading: () => const SizedBox(
+          loading: () => SizedBox(
             height: 4,
-            child: LinearProgressIndicator(),
+            child: LinearProgressIndicator(semanticsLabel: l10n.commonLoading),
           ),
           error: (_, __) => Text(
             l10n.backupLoadError,

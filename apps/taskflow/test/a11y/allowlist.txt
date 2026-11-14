@@ -1,0 +1,2 @@
+# Intentional accessibility exceptions (P9-T07).
+# route | guideline (contrast, tap-target, label or *) | text the failure line contains | reason

@@ -150,6 +150,22 @@ class _WeekViewState extends ConsumerState<WeekView> {
     );
   }
 
+  /// Seven day buttons need 7 x 48 dp (the touch target minimum); on a 360 px
+  /// phone the page padding leaves 328, so the strip bleeds into the padding.
+  Widget _bleedToSevenTargets(Widget strip) => LayoutBuilder(
+        builder: (context, box) {
+          const need = 7 * 48.0;
+          if (box.maxWidth >= need || !box.hasBoundedWidth) return strip;
+          return IntrinsicHeight(
+            child: OverflowBox(
+              minWidth: need,
+              maxWidth: need,
+              child: strip,
+            ),
+          );
+        },
+      );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -222,7 +238,7 @@ class _WeekViewState extends ConsumerState<WeekView> {
         if (widget.columns == 1)
           Padding(
             padding: const EdgeInsets.only(bottom: TfSpacing.s3),
-            child: TfWeekStrip(
+            child: _bleedToSevenTargets(TfWeekStrip(
               label: l10n.calStripLabel,
               selectedIndex: strip.indexOf(view.anchor).clamp(0, 6),
               onSelect: (i) =>
@@ -241,7 +257,7 @@ class _WeekViewState extends ConsumerState<WeekView> {
                     contentCount: totalsOf(byDay[d] ?? const []).count,
                   ),
               ],
-            ),
+            )),
           ),
         if (loading)
           Padding(
