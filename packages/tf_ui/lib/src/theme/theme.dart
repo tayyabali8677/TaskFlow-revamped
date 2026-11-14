@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../tokens/colors.dart';
+import 'page_transitions.dart';
 import 'scripts.dart';
 
 /// Builds the app's light and dark themes.
@@ -47,6 +48,13 @@ abstract final class TfTheme {
       ),
       textTheme: textTheme,
       focusColor: colors.focusRing,
+      // Section 17.3: one page transition for every platform.
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          for (final p in TargetPlatform.values)
+            p: const TfPageTransitionsBuilder(),
+        },
+      ),
       extensions: [TfColors(colors)],
     );
   }

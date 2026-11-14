@@ -95,7 +95,14 @@ class AndroidShell extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const _TopBar(),
-            Expanded(child: navigationShell),
+            // Sibling destinations fade and shift a little when the bar
+            // switches (a shared-axis feel); the branches keep their state.
+            Expanded(
+              child: TfSiblingTransition(
+                index: currentIndex,
+                child: navigationShell,
+              ),
+            ),
           ],
         ),
         // The scaffold's button slot sits above the bottom bar, never over
@@ -208,37 +215,84 @@ class _TopBar extends ConsumerWidget {
   }
 }
 
-class _AddButton extends StatelessWidget {
+class _AddButton extends StatefulWidget {
   const _AddButton({required this.label, required this.onPressed});
 
   final String label;
   final VoidCallback onPressed;
 
   @override
+  State<_AddButton> createState() => _AddButtonState();
+}
+
+class _AddButtonState extends State<_AddButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _appear;
+  bool _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Appears once with the shell: a scale from 0.9 and a fade (`base`).
+    _appear = AnimationController(vsync: this, value: 1);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    final motion = TfMotion.of(context);
+    if (motion.reduced) return;
+    _appear.duration = motion.base;
+    _appear.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _appear.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
     final motion = TfMotion.of(context);
-    return Semantics(
-      button: true,
-      label: label,
-      child: TfInteractive(
-        onActivate: onPressed,
-        builder: (context, state) => AnimatedContainer(
-          key: const ValueKey('shell-fab'),
-          duration: motion.fast,
-          curve: motion.standard,
-          width: androidFabSize,
-          height: androidFabSize,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: c.copperFill,
-            shape: BoxShape.circle,
-            boxShadow: [
-              ...TfElevation.medium,
-              ...?tfFocusRing(c, focused: state.focused),
-            ],
+    final curved = CurvedAnimation(parent: _appear, curve: motion.enter);
+    return FadeTransition(
+      opacity: curved,
+      child: ScaleTransition(
+        scale: Tween<double>(begin: 0.9, end: 1).animate(curved),
+        child: Semantics(
+          button: true,
+          label: widget.label,
+          child: TfInteractive(
+            onActivate: widget.onPressed,
+            builder: (context, state) => TfPressScale(
+              pressed: state.pressed,
+              child: AnimatedContainer(
+                key: const ValueKey('shell-fab'),
+                duration: motion.fast,
+                curve: motion.standard,
+                width: androidFabSize,
+                height: androidFabSize,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: c.copperFill,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    ...TfElevation.medium,
+                    ...?tfFocusRing(c, focused: state.focused),
+                  ],
+                ),
+                child: Icon(
+                  TfIcons.add,
+                  size: TfIcons.standard,
+                  color: c.onCopper,
+                ),
+              ),
+            ),
           ),
-          child: Icon(TfIcons.add, size: TfIcons.standard, color: c.onCopper),
         ),
       ),
     );

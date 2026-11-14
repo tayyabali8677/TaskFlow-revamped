@@ -121,6 +121,95 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
 
   bool get _canReorder => widget.sort.field == TaskSortField.manual;
 
+  /// Row keys (`section/id`) that were inserted by the latest update, with
+  /// their position among the inserted rows (the stagger). Only these rows play
+  /// the enter animation, and only on the update that inserted them: a row that
+  /// is merely scrolled into view, or present on the first paint, never does
+  /// (TOKENS 17.4).
+  final Map<String, int> _entering = {};
+
+  /// Rows that left the list in the latest update, kept for the length of
+  /// their exit (collapse and fade) at the position they had. Per section key.
+  final Map<String, List<_Ghost>> _ghosts = {};
+
+  /// A single user action inserts or removes a few rows; more than this is a
+  /// filter, sort or bulk change, which is not animated.
+  static const int _maxAnimatedInserts = 8;
+  static const int _maxAnimatedRemovals = 3;
+
+  @override
+  void didUpdateWidget(TaskListView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _entering.clear();
+    _diff(oldWidget);
+  }
+
+  /// Works out which rows entered and which left between [old] and the current
+  /// sections. Lists over [tfAnimatedListLimit] rows, a changed sort or
+  /// grouping, the first load and reduced motion animate nothing.
+  void _diff(TaskListView old) {
+    final fresh = widget.sections;
+    int count(List<TaskSection> list) =>
+        list.fold<int>(0, (a, s) => a + s.tasks.length);
+    final oldCount = count(old.sections);
+    final newCount = count(fresh);
+    if (TfMotion.of(context).reduced ||
+        oldCount == 0 ||
+        oldCount > tfAnimatedListLimit ||
+        newCount > tfAnimatedListLimit ||
+        old.sort != widget.sort ||
+        old.density != widget.density ||
+        old.sections.length != fresh.length ||
+        old.sections.firstOrNull?.by != fresh.firstOrNull?.by) {
+      _ghosts.clear();
+      return;
+    }
+    final oldKeys = <String, ({String section, int index, TaskRow row})>{
+      for (final s in old.sections)
+        for (var i = 0; i < s.tasks.length; i++)
+          '${s.key}/${s.tasks[i].id}': (
+            section: s.key,
+            index: i,
+            row: s.tasks[i],
+          ),
+    };
+    final newKeys = {
+      for (final s in fresh)
+        for (final t in s.tasks) '${s.key}/${t.id}',
+    };
+    final inserted = [
+      for (final k in newKeys)
+        if (!oldKeys.containsKey(k)) k
+    ];
+    final removed = [
+      for (final e in oldKeys.entries)
+        if (!newKeys.contains(e.key)) e,
+    ];
+    // A row that came back stops leaving.
+    for (final list in _ghosts.values) {
+      list.removeWhere((g) => newKeys.contains(g.key));
+    }
+    if (inserted.length <= _maxAnimatedInserts) {
+      for (var i = 0; i < inserted.length; i++) {
+        _entering[inserted[i]] = i;
+      }
+    }
+    if (removed.length <= _maxAnimatedRemovals) {
+      for (final e in removed) {
+        (_ghosts[e.value.section] ??= []).add(
+          _Ghost(key: e.key, index: e.value.index, row: e.value.row),
+        );
+      }
+    }
+  }
+
+  void _ghostDone(String sectionKey, String key) {
+    if (!mounted) return;
+    setState(() {
+      _ghosts[sectionKey]?.removeWhere((g) => g.key == key);
+    });
+  }
+
   @override
   void dispose() {
     for (final n in _nodes.values) {
@@ -329,29 +418,87 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
         );
       }
       if (_collapsed.contains(section.key)) continue;
-      Widget rowAt(int i) {
+      // Rows that just left stay in place, collapsing, at the index they had.
+      final ghosts = [...?_ghosts[section.key]]
+        ..sort((a, b) => a.index.compareTo(b.index));
+      final slots = <Object>[]; // a task index (int) or a _Ghost
+      {
+        var t = 0;
+        var g = 0;
+        while (t < section.tasks.length || g < ghosts.length) {
+          if (g < ghosts.length && ghosts[g].index <= slots.length) {
+            slots.add(ghosts[g++]);
+          } else if (t < section.tasks.length) {
+            slots.add(t++);
+          } else {
+            slots.add(ghosts[g++]);
+          }
+        }
+      }
+      int taskIndexOf(int display) {
+        var skipped = 0;
+        for (var i = 0; i < display && i < slots.length; i++) {
+          if (slots[i] is _Ghost) skipped++;
+        }
+        return display - skipped;
+      }
+
+      Widget rowAt(int display) {
+        final slot = slots[display];
+        if (slot is _Ghost) {
+          return KeyedSubtree(
+            key: ValueKey('ghost/${slot.key}'),
+            child: ExcludeFocus(
+              child: ExcludeSemantics(
+                child: IgnorePointer(
+                  child: TfCollapseOut(
+                    onDone: () => _ghostDone(section.key, slot.key),
+                    child: _Row(
+                      task: slot.row,
+                      index: display,
+                      section: section,
+                      focusNode: null,
+                      view: widget,
+                      canReorder: false,
+                      visibleIds: const [],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+        final i = slot as int;
         final task = section.tasks[i];
-        return _Row(
-          key: ValueKey('${section.key}/${task.id}'),
-          task: task,
-          index: i,
-          section: section,
-          focusNode: _node('${section.key}/${task.id}'),
-          view: widget,
-          canReorder: _canReorder,
-          visibleIds: _visibleIds,
+        final key = '${section.key}/${task.id}';
+        return TfAppear(
+          key: ValueKey(key),
+          animate: _entering.containsKey(key),
+          index: _entering[key] ?? 0,
+          child: _Row(
+            task: task,
+            index: display,
+            section: section,
+            focusNode: _node(key),
+            view: widget,
+            canReorder: _canReorder,
+            visibleIds: _visibleIds,
+          ),
         );
       }
 
       if (_canReorder && !grouped || _canReorder && section.tasks.length > 1) {
         slivers.add(
           SliverReorderableList(
-            itemCount: section.tasks.length,
+            itemCount: slots.length,
             itemBuilder: (_, i) => rowAt(i),
             onReorderItem: (from, to) {
-              final target = reorderTarget(section.tasks, from, to);
+              final f = taskIndexOf(from);
+              final tIdx = taskIndexOf(to);
+              if (slots[from] is _Ghost || f >= section.tasks.length) return;
+              final target = reorderTarget(section.tasks, f, tIdx);
               if (target != null) {
-                widget.actions.reorder(section.tasks[from].id, target);
+                widget.actions.reorder(section.tasks[f].id, target);
               }
             },
           ),
@@ -359,7 +506,7 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
       } else {
         slivers.add(
           SliverList.builder(
-            itemCount: section.tasks.length,
+            itemCount: slots.length,
             itemBuilder: (_, i) => rowAt(i),
           ),
         );
@@ -383,6 +530,15 @@ class _TaskListViewState extends ConsumerState<TaskListView> {
       ),
     );
   }
+}
+
+/// A row that left the list, shown collapsing for the length of its exit.
+class _Ghost {
+  const _Ghost({required this.key, required this.index, required this.row});
+
+  final String key;
+  final int index;
+  final TaskRow row;
 }
 
 class _SectionHeader extends StatelessWidget {
@@ -467,7 +623,6 @@ class _SectionHeader extends StatelessWidget {
 
 class _Row extends ConsumerWidget {
   const _Row({
-    super.key,
     required this.task,
     required this.index,
     required this.section,
@@ -480,7 +635,7 @@ class _Row extends ConsumerWidget {
   final TaskRow task;
   final int index;
   final TaskSection section;
-  final FocusNode focusNode;
+  final FocusNode? focusNode;
   final TaskListView view;
   final bool canReorder;
   final List<String> visibleIds;
@@ -685,6 +840,7 @@ class _Row extends ConsumerWidget {
   }
 
   void _toggle(BuildContext context, WidgetRef ref, bool complete) {
+    if (complete) tfLightHaptic(context);
     final map = {...view.pending.value, task.id: complete};
     view.pending.value = map;
     void clear() {

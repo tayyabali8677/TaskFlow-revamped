@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import '../foundation/density_scope.dart';
 import '../foundation/disabled_reason.dart';
 import '../foundation/interactive.dart';
+import '../foundation/motion_widgets.dart';
 import '../tokens/colors.dart';
 import '../tokens/icons.dart';
 import '../tokens/metrics.dart';
@@ -161,37 +162,40 @@ final class TfButtonState extends State<TfButton> {
             // IntrinsicHeight: a Container with an alignment fills any height
             // it is offered; this keeps it at its own (min 40) height.
             return IntrinsicHeight(
-                child: AnimatedContainer(
-              duration: motion.fast,
-              curve: motion.standard,
-              // 40 at normal text; grows with the label when it wraps at
-              // large text, so a second line never paints outside the pill.
-              constraints: const BoxConstraints(minHeight: TfSize.l),
-              padding: const EdgeInsets.symmetric(
-                horizontal: TfSpacing.s5,
-                vertical: TfSpacing.s3,
-              ),
-              decoration: BoxDecoration(
-                color: palette.fill,
-                borderRadius: BorderRadius.circular(TfRadius.md),
-                border: palette.border != null
-                    ? Border.all(color: palette.border!)
-                    : null,
-                boxShadow: tfFocusRing(tokens, focused: state.focused),
-              ),
-              // widthFactor 1: the pill is as wide as its label when it is
-              // offered loose space (a Wrap, an Align), and fills the width
-              // only when the parent makes it (an Expanded, a stretched
-              // Column). It used to fill any width offered, which turned a
-              // row of buttons in a Wrap into full-width bars.
-              child: Center(
-                widthFactor: 1,
-                child: Text(
-                  widget.label,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelMedium
-                      ?.copyWith(color: palette.label),
+                child: TfPressScale(
+              pressed: state.pressed,
+              child: AnimatedContainer(
+                duration: motion.fast,
+                curve: motion.standard,
+                // 40 at normal text; grows with the label when it wraps at
+                // large text, so a second line never paints outside the pill.
+                constraints: const BoxConstraints(minHeight: TfSize.l),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: TfSpacing.s5,
+                  vertical: TfSpacing.s3,
+                ),
+                decoration: BoxDecoration(
+                  color: palette.fill,
+                  borderRadius: BorderRadius.circular(TfRadius.md),
+                  border: palette.border != null
+                      ? Border.all(color: palette.border!)
+                      : null,
+                  boxShadow: tfFocusRing(tokens, focused: state.focused),
+                ),
+                // widthFactor 1: the pill is as wide as its label when it is
+                // offered loose space (a Wrap, an Align), and fills the width
+                // only when the parent makes it (an Expanded, a stretched
+                // Column). It used to fill any width offered, which turned a
+                // row of buttons in a Wrap into full-width bars.
+                child: Center(
+                  widthFactor: 1,
+                  child: Text(
+                    widget.label,
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelMedium
+                        ?.copyWith(color: palette.label),
+                  ),
                 ),
               ),
             ));
@@ -237,27 +241,29 @@ final class TfIconButton extends StatelessWidget {
       child: TfInteractive(
         onActivate: onPressed,
         cursor: disabled ? MouseCursor.defer : SystemMouseCursors.click,
-        builder: (context, state) => AnimatedContainer(
-          duration: motion.fast,
-          curve: motion.standard,
-          width: side,
-          height: side,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: state.pressed
-                ? tokens.surfaceSubtle
-                : state.hovered
-                    ? tokens.surfaceSubtle.withValues(alpha: 0.6)
-                    : null,
-            borderRadius: BorderRadius.circular(TfRadius.md),
-            boxShadow: tfFocusRing(tokens, focused: state.focused),
-          ),
-          child: Icon(
-            icon,
-            size: TfIcons.standard,
-            color: disabled ? tokens.textDisabled : tokens.textPrimary,
-          ),
-        ),
+        builder: (context, state) => TfPressScale(
+            pressed: state.pressed,
+            child: AnimatedContainer(
+              duration: motion.fast,
+              curve: motion.standard,
+              width: side,
+              height: side,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: state.pressed
+                    ? tokens.surfaceSubtle
+                    : state.hovered
+                        ? tokens.surfaceSubtle.withValues(alpha: 0.6)
+                        : null,
+                borderRadius: BorderRadius.circular(TfRadius.md),
+                boxShadow: tfFocusRing(tokens, focused: state.focused),
+              ),
+              child: Icon(
+                icon,
+                size: TfIcons.standard,
+                color: disabled ? tokens.textDisabled : tokens.textPrimary,
+              ),
+            )),
       ),
     );
     if (tooltip != null && !disabled) {

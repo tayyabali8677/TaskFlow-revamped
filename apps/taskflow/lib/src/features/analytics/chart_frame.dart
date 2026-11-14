@@ -330,9 +330,21 @@ class HBarList extends StatelessWidget {
                   child: Stack(
                     children: [
                       Container(height: 8, color: c.surfaceSubtle),
-                      FractionallySizedBox(
-                        widthFactor: i.fraction.clamp(0.0, 1.0),
-                        child: Container(height: 8, color: color),
+                      // Fills from the start edge once, on first paint; a new
+                      // value tweens from where the bar is. Reduced motion: no
+                      // tween.
+                      TweenAnimationBuilder<double>(
+                        tween: Tween<double>(
+                          begin: 0,
+                          end: i.fraction.clamp(0.0, 1.0),
+                        ),
+                        duration: TfMotion.of(context).base,
+                        curve: TfMotion.of(context).standard,
+                        builder: (context, v, _) => FractionallySizedBox(
+                          alignment: AlignmentDirectional.centerStart,
+                          widthFactor: v,
+                          child: Container(height: 8, color: color),
+                        ),
                       ),
                     ],
                   ),

@@ -26,6 +26,7 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 
 import '../foundation/density_scope.dart';
+import '../foundation/motion_widgets.dart';
 import '../foundation/text_direction.dart';
 import '../foundation/text_measure.dart';
 import '../tokens/colors.dart';
@@ -217,6 +218,7 @@ final class TfTaskRowState extends State<TfTaskRow> {
   FocusNode? _owned;
   bool _hovered = false;
   bool _pointerFocus = false;
+  bool _pressed = false;
 
   FocusNode get _node => widget.focusNode ?? (_owned ??= FocusNode());
 
@@ -269,6 +271,10 @@ final class TfTaskRowState extends State<TfTaskRow> {
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
+  }
+
+  void _setPressed(bool value) {
+    if (_pressed != value && mounted) setState(() => _pressed = value);
   }
 
   void _tap() {
@@ -516,8 +522,17 @@ final class TfTaskRowState extends State<TfTaskRow> {
         // the spoken label; a second, unnamed tap node would be a duplicate.
         excludeFromSemantics: true,
         onTap: w.onOpen == null ? null : _tap,
+        onTapDown: w.onOpen == null ? null : (_) => _setPressed(true),
+        onTapUp: w.onOpen == null ? null : (_) => _setPressed(false),
+        onTapCancel: w.onOpen == null ? null : () => _setPressed(false),
         onLongPress: w.onLongPress,
-        child: row,
+        // A full-width row shrinks by less than a button does (a 0.97 scale
+        // would move its edges by several pixels).
+        child: TfPressScale(
+          pressed: _pressed,
+          scale: tfPressedScaleRow,
+          child: row,
+        ),
       ),
     );
 

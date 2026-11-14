@@ -188,10 +188,27 @@ Future<void> _showPopover(
           ),
         ),
       ),
-      transitionBuilder: (ctx, animation, _, child) => FadeTransition(
-        opacity: CurvedAnimation(parent: animation, curve: motion.standard),
-        child: child,
-      ),
+      // Fade with a rise of a few pixels; reduced motion fades only.
+      transitionBuilder: (ctx, animation, _, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: motion.standard,
+          reverseCurve: motion.exit,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: motion.allowsMovement
+              ? AnimatedBuilder(
+                  animation: curved,
+                  child: child,
+                  builder: (context, child) => Transform.translate(
+                    offset: Offset(0, (1 - curved.value) * 6),
+                    child: child,
+                  ),
+                )
+              : child,
+        );
+      },
     ),
   );
   chosen?.onSelected?.call();

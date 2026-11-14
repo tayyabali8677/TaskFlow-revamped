@@ -364,6 +364,8 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.widgetWithText(TfButton, 'Delete').last);
       await app.settle();
+      // The row's exit (collapse) runs for `fast` before it is gone.
+      await t.pump(const Duration(milliseconds: 150));
       expect(find.text('Task A'), findsNothing);
 
       now = testNow.add(const Duration(minutes: 11));

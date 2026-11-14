@@ -256,17 +256,16 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             pageBuilder: (context, state) => CustomTransitionPage<void>(
               key: state.pageKey,
               opaque: !taskDetailIsDrawer(MediaQuery.sizeOf(context).width),
-              // Reduced motion (a11y audit): no fade, no wait.
-              transitionDuration: TfMotion.of(context).reduced
-                  ? Duration.zero
-                  : const Duration(milliseconds: 300),
+              // Section 17.3: `slow` in with the emphasized curve, a quicker
+              // exit; the drawer fades and slides a few pixels from the end
+              // side (RTL-aware). Reduced motion is a short crossfade with no
+              // movement (the Theme override on routes drops it to a swap).
+              transitionDuration: TfMotion.of(context).slow,
               reverseTransitionDuration: TfMotion.of(context).reduced
-                  ? Duration.zero
-                  : const Duration(milliseconds: 300),
+                  ? TfMotion.of(context).slow
+                  : TfMotion.of(context).base,
               transitionsBuilder: (context, animation, _, child) =>
-                  TfMotion.of(context).reduced
-                      ? child
-                      : FadeTransition(opacity: animation, child: child),
+                  TfPageTransition.drawer(context, animation, child),
               child: TaskDetailScreen(
                 taskId: TaskDetailRoute.fromState(state).id,
               ),

@@ -65,6 +65,12 @@ void main() {
           reason: '$platform page transition under reduce=$reduce',
         );
       }
+      if (!reduce) {
+        // Motion on: the token transition (TOKENS 17.3), not a hard-coded one.
+        for (final platform in TargetPlatform.values) {
+          expect(builders[platform], isA<TfPageTransitionsBuilder>());
+        }
+      }
       expect(MediaQuery.disableAnimationsOf(context), reduce);
       await h.dispose();
       await tester.pump(const Duration(seconds: 12));

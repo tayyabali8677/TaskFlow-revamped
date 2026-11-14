@@ -173,30 +173,32 @@ class ProjectTile extends ConsumerWidget {
 
     return Semantics(
       container: true,
-      child: Material(
-        color: c.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(TfRadius.md),
-          side: BorderSide(color: c.borderDivider),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(TfRadius.md),
-          onTap: () => ProjectDetailRoute(project.id).go(context),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: TfSpacing.s4,
-              top: TfSpacing.s3,
-              bottom: TfSpacing.s3,
-              end: TfSpacing.s2,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _IconTile(project: project),
-                const SizedBox(width: TfSpacing.s4),
-                Expanded(child: body),
-                ProjectMenuButton(project: project),
-              ],
+      child: TfPressTracker(
+        child: Material(
+          color: c.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(TfRadius.md),
+            side: BorderSide(color: c.borderDivider),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(TfRadius.md),
+            onTap: () => ProjectDetailRoute(project.id).go(context),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(
+                start: TfSpacing.s4,
+                top: TfSpacing.s3,
+                bottom: TfSpacing.s3,
+                end: TfSpacing.s2,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _IconTile(project: project),
+                  const SizedBox(width: TfSpacing.s4),
+                  Expanded(child: body),
+                  ProjectMenuButton(project: project),
+                ],
+              ),
             ),
           ),
         ),
