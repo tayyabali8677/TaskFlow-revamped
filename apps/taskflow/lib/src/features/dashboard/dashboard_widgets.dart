@@ -148,8 +148,10 @@ class _NumberBody extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  TfFormatScope.of(context).formatInt(value),
+                // Counts tween to a new value (not money: section 17.4).
+                TfAnimatedCount(
+                  value: value,
+                  format: TfFormatScope.of(context).formatInt,
                   style: text.headlineMedium,
                 ),
                 Text(
@@ -198,20 +200,26 @@ class _ProgressBody extends ConsumerWidget {
         final meter = style == ProgressStyle.ring
             ? SizedBox.square(
                 dimension: 56,
-                child: CircularProgressIndicator(
+                child: TfNumberTween(
                   value: value,
-                  strokeWidth: 6,
-                  color: c.primary,
-                  backgroundColor: c.surfaceSubtle,
+                  builder: (context, v) => CircularProgressIndicator(
+                    value: v,
+                    strokeWidth: 6,
+                    color: c.primary,
+                    backgroundColor: c.surfaceSubtle,
+                  ),
                 ),
               )
             : ClipRRect(
                 borderRadius: BorderRadius.circular(TfRadius.sm),
-                child: LinearProgressIndicator(
+                child: TfNumberTween(
                   value: value,
-                  minHeight: 8,
-                  color: c.primary,
-                  backgroundColor: c.surfaceSubtle,
+                  builder: (context, v) => LinearProgressIndicator(
+                    value: v,
+                    minHeight: 8,
+                    color: c.primary,
+                    backgroundColor: c.surfaceSubtle,
+                  ),
                 ),
               );
         return Semantics(
@@ -391,7 +399,11 @@ class _FocusBody extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$minutes', style: text.headlineMedium),
+                TfAnimatedCount(
+                  value: minutes,
+                  format: TfFormatScope.of(context).formatInt,
+                  style: text.headlineMedium,
+                ),
                 Text(
                   line,
                   style: text.bodySmall?.copyWith(color: c.textSecondary),

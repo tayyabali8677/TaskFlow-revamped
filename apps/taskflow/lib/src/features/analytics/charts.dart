@@ -81,28 +81,33 @@ class TrendChart extends ConsumerWidget {
       value: value,
       onRetry: () => ref.invalidate(analyticsTasksProvider),
       build: (context, points) {
-        final colors = chartSeriesColors(c);
+        final lead = chartLead(c);
+        final secondary = chartNeutral(c, 0);
         final created = points.fold<int>(0, (a, p) => a + p.created);
         final completed = points.fold<int>(0, (a, p) => a + p.completed);
         final cohort = points.fold<int>(0, (a, p) => a + p.cohortTotal);
         final cohortDone = points.fold<int>(0, (a, p) => a + p.cohortCompleted);
         return ChartBody(
           minWidth: points.length > 14 ? points.length * 22.0 : 0,
-          chart: CustomPaint(
-            painter: LinesPainter(
-              series: [
-                [for (final p in points) p.created.toDouble()],
-                [for (final p in points) p.completed.toDouble()],
-              ],
-              colors: [colors[0], colors[1]],
-              xLabels: [for (final p in points) dayText(l10n, p.bucket.start)],
-              style: axisStyle(context),
-              axis: c.borderStrong,
-            ),
-          ),
+          chart: ChartDrawIn(
+              builder: (context, progress) => CustomPaint(
+                    painter: LinesPainter(
+                      series: [
+                        [for (final p in points) p.created.toDouble()],
+                        [for (final p in points) p.completed.toDouble()],
+                      ],
+                      colors: [secondary, lead],
+                      xLabels: [
+                        for (final p in points) dayText(l10n, p.bucket.start)
+                      ],
+                      style: axisStyle(context),
+                      axis: c.borderStrong,
+                      progress: progress,
+                    ),
+                  )),
           legend: [
-            (label: l10n.anlLegendCreated, color: colors[0]),
-            (label: l10n.anlLegendCompleted, color: colors[1]),
+            (label: l10n.anlLegendCreated, color: secondary),
+            (label: l10n.anlLegendCompleted, color: lead),
           ],
           summary: l10n.anlTrendSummary(
             created,
@@ -153,18 +158,22 @@ class VelocityChart extends ConsumerWidget {
         final avg = TaskAnalytics.averageVelocity(weeks);
         return ChartBody(
           minWidth: 0,
-          chart: CustomPaint(
-            painter: BarsPainter(
-              series: [
-                [for (final w in weeks) w.count.toDouble()],
-              ],
-              colors: [chartSeriesColors(c)[0]],
-              xLabels: [for (final w in weeks) dayText(l10n, w.weekStart)],
-              style: axisStyle(context),
-              axis: c.borderStrong,
-              showValues: true,
-            ),
-          ),
+          chart: ChartDrawIn(
+              builder: (context, progress) => CustomPaint(
+                    painter: BarsPainter(
+                      series: [
+                        [for (final w in weeks) w.count.toDouble()],
+                      ],
+                      colors: [chartLead(c)],
+                      xLabels: [
+                        for (final w in weeks) dayText(l10n, w.weekStart)
+                      ],
+                      style: axisStyle(context),
+                      axis: c.borderStrong,
+                      showValues: true,
+                      progress: progress,
+                    ),
+                  )),
           summary: l10n.anlVelocitySummary(oneDecimal(avg), weeks.last.count),
           rows: [
             for (final w in weeks)
@@ -184,13 +193,15 @@ class VelocityChart extends ConsumerWidget {
 
 // ── status and priority ─────────────────────────────────────────────────────
 
+/// The status being tracked (completed) takes the lead accent; every other
+/// status is a neutral step. Status colour stays on dots and chips.
 Color _statusColor(TfColorSet c, TaskStatus s) => switch (s) {
-      TaskStatus.completed => c.successFill,
-      TaskStatus.inProgress => c.infoFill,
-      TaskStatus.pending => c.warningFill,
-      TaskStatus.notStarted => c.textMuted,
-      TaskStatus.onHold => c.copperFill,
-      TaskStatus.cancelled => c.dangerFill,
+      TaskStatus.completed => chartLead(c),
+      TaskStatus.inProgress => chartNeutral(c, 1),
+      TaskStatus.pending => chartNeutral(c, 3),
+      TaskStatus.notStarted => chartNeutral(c, 2),
+      TaskStatus.onHold => chartNeutral(c, 0),
+      TaskStatus.cancelled => chartNeutral(c, 1),
     };
 
 class StatusChart extends ConsumerWidget {
@@ -226,14 +237,18 @@ class StatusChart extends ConsumerWidget {
           chart: Stack(
             alignment: Alignment.center,
             children: [
-              CustomPaint(
-                size: const Size.square(150),
-                painter: DonutPainter(
-                  values: [for (final s in shares) s.count.toDouble()],
-                  colors: [for (final s in shares) _statusColor(c, s.key)],
-                  hole: c.surface,
-                ),
-              ),
+              ChartDrawIn(
+                  builder: (context, progress) => CustomPaint(
+                        size: const Size.square(150),
+                        painter: DonutPainter(
+                          values: [for (final s in shares) s.count.toDouble()],
+                          colors: [
+                            for (final s in shares) _statusColor(c, s.key)
+                          ],
+                          hole: c.surface,
+                          progress: progress,
+                        ),
+                      )),
               Text(
                 '$total',
                 style: Theme.of(context).textTheme.headlineSmall,
@@ -286,7 +301,7 @@ class PriorityChart extends ConsumerWidget {
         ];
         return ChartBody.flow(
           chart: HBarList(
-            color: chartSeriesColors(c)[1],
+            color: chartLead(c),
             items: [
               for (var i = 0; i < shares.length; i++)
                 (
@@ -339,7 +354,7 @@ class TimePerPriorityChart extends ConsumerWidget {
         ];
         return ChartBody.flow(
           chart: HBarList(
-            color: chartSeriesColors(c)[2],
+            color: chartLead(c),
             items: [
               for (var i = 0; i < list.length; i++)
                 (
@@ -379,16 +394,15 @@ class EstimatesChart extends ConsumerWidget {
       onRetry: () => ref.invalidate(analyticsTasksProvider),
       skeletonHeight: 140,
       build: (context, e) {
-        final colors = chartSeriesColors(c);
         final pairs = [
-          (label: l10n.anlLegendOver, n: e.over, color: colors[4]),
-          (label: l10n.anlLegendOnTrack, n: e.onTrack, color: colors[2]),
-          (label: l10n.anlLegendUnder, n: e.under, color: colors[0]),
+          (label: l10n.anlLegendOver, n: e.over),
+          (label: l10n.anlLegendOnTrack, n: e.onTrack),
+          (label: l10n.anlLegendUnder, n: e.under),
         ];
         final variance = e.varianceMinutes;
         return ChartBody.flow(
           chart: HBarList(
-            color: colors[1],
+            color: chartLead(c),
             items: [
               for (final p in pairs)
                 (
@@ -449,18 +463,20 @@ class HeatmapChart extends ConsumerWidget {
         return ChartBody(
           height: 170,
           minWidth: 460,
-          chart: CustomPaint(
-            painter: HeatPainter(
-              levels: [
-                for (var d = 1; d <= 7; d++)
-                  [for (var h = 0; h < 24; h++) heat.levelAt(d, h)],
-              ],
-              rowLabels: days,
-              base: c.copperFill,
-              empty: c.surfaceSubtle,
-              style: axisStyle(context),
-            ),
-          ),
+          chart: ChartDrawIn(
+              builder: (context, progress) => CustomPaint(
+                    painter: HeatPainter(
+                      levels: [
+                        for (var d = 1; d <= 7; d++)
+                          [for (var h = 0; h < 24; h++) heat.levelAt(d, h)],
+                      ],
+                      rowLabels: days,
+                      base: c.copperFill,
+                      empty: c.surfaceSubtle,
+                      style: axisStyle(context),
+                      progress: progress,
+                    ),
+                  )),
           summary: l10n.anlHeatSummary(
             heat.total,
             days[peakDay - 1],
@@ -501,7 +517,8 @@ class BurndownChart extends ConsumerWidget {
       value: value,
       onRetry: () => ref.invalidate(analyticsTasksProvider),
       build: (context, points) {
-        final colors = chartSeriesColors(c);
+        final lead = chartLead(c);
+        final ideal = chartNeutral(c, 0);
         final n = points.length;
         final sampled = n <= 31
             ? points
@@ -511,23 +528,25 @@ class BurndownChart extends ConsumerWidget {
               ];
         return ChartBody(
           minWidth: n > 31 ? n * 8.0 : (n > 14 ? n * 22.0 : 0),
-          chart: CustomPaint(
-            painter: LinesPainter(
-              series: [
-                [for (final p in points) p.remaining.toDouble()],
-                [for (final p in points) p.ideal.toDouble()],
-              ],
-              colors: [colors[1], colors[5]],
-              xLabels: [for (final p in points) dayText(l10n, p.date)],
-              style: axisStyle(context),
-              axis: c.borderStrong,
-              fillFirst: true,
-              dashedLast: true,
-            ),
-          ),
+          chart: ChartDrawIn(
+              builder: (context, progress) => CustomPaint(
+                    painter: LinesPainter(
+                      series: [
+                        [for (final p in points) p.remaining.toDouble()],
+                        [for (final p in points) p.ideal.toDouble()],
+                      ],
+                      colors: [lead, ideal],
+                      xLabels: [for (final p in points) dayText(l10n, p.date)],
+                      style: axisStyle(context),
+                      axis: c.borderStrong,
+                      fillFirst: true,
+                      dashedLast: true,
+                      progress: progress,
+                    ),
+                  )),
           legend: [
-            (label: l10n.anlLegendRemaining, color: colors[1]),
-            (label: l10n.anlLegendIdeal, color: colors[5]),
+            (label: l10n.anlLegendRemaining, color: lead),
+            (label: l10n.anlLegendIdeal, color: ideal),
           ],
           summary: l10n.anlBurndownSummary(
             points.first.remaining,
@@ -593,7 +612,7 @@ class TimeShareChart extends ConsumerWidget {
         ];
         return ChartBody.flow(
           chart: HBarList(
-            color: chartSeriesColors(c)[byArea ? 3 : 0],
+            color: chartLead(c),
             items: [
               for (var i = 0; i < shares.length; i++)
                 (
@@ -644,15 +663,19 @@ class FocusChart extends ConsumerWidget {
         final best = ActivityAnalytics.bestFocusWeekday(f);
         return ChartBody(
           minWidth: buckets.length > 14 ? buckets.length * 22.0 : 0,
-          chart: CustomPaint(
-            painter: BarsPainter(
-              series: [values],
-              colors: [chartSeriesColors(c)[2]],
-              xLabels: [for (final b in buckets) dayText(l10n, b.start)],
-              style: axisStyle(context),
-              axis: c.borderStrong,
-            ),
-          ),
+          chart: ChartDrawIn(
+              builder: (context, progress) => CustomPaint(
+                    painter: BarsPainter(
+                      series: [values],
+                      colors: [chartLead(c)],
+                      xLabels: [
+                        for (final b in buckets) dayText(l10n, b.start)
+                      ],
+                      style: axisStyle(context),
+                      axis: c.borderStrong,
+                      progress: progress,
+                    ),
+                  )),
           summary: l10n.anlFocusSummary(
             minutesText(l10n, f.totalMinutes),
             f.sessions,
@@ -726,7 +749,7 @@ class HabitsChart extends ConsumerWidget {
         ];
         return ChartBody.flow(
           chart: HBarList(
-            color: chartSeriesColors(c)[2],
+            color: chartLead(c),
             items: [
               for (var i = 0; i < rates.perHabit.length; i++)
                 (
@@ -793,17 +816,19 @@ class MoodChart extends ConsumerWidget {
       build: (context, m) {
         return ChartBody(
           height: 190,
-          chart: CustomPaint(
-            painter: ScatterPainter(
-              points: [
-                for (final p in m.points)
-                  Offset(p.mood.toDouble(), p.productivity.toDouble()),
-              ],
-              color: chartSeriesColors(c)[1],
-              style: axisStyle(context),
-              axis: c.borderStrong,
-            ),
-          ),
+          chart: ChartDrawIn(
+              builder: (context, progress) => CustomPaint(
+                    painter: ScatterPainter(
+                      points: [
+                        for (final p in m.points)
+                          Offset(p.mood.toDouble(), p.productivity.toDouble()),
+                      ],
+                      color: chartLead(c),
+                      style: axisStyle(context),
+                      axis: c.borderStrong,
+                      progress: progress,
+                    ),
+                  )),
           summary: l10n.anlMoodSummary(
             strengthText(l10n, m.strength),
             m.r.toStringAsFixed(2),
@@ -872,7 +897,7 @@ class GoalsChart extends ConsumerWidget {
         ];
         return ChartBody.flow(
           chart: HBarList(
-            color: chartSeriesColors(c)[2],
+            color: chartLead(c),
             items: [
               for (var i = 0; i < lines.length; i++)
                 (

@@ -27,12 +27,16 @@ import 'package:flutter/material.dart';
 import '../foundation/density_scope.dart';
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
+import '../foundation/overlay_route.dart';
 import '../tokens/motion.dart';
 import 'button.dart';
 import 'overlay_scope.dart';
 import 'skeleton.dart';
 import 'text_field.dart';
 import 'validation_message.dart';
+
+/// How far a dialog rises while it fades in.
+const double tfDialogRise = 8;
 
 /// Wraps [builder]'s content so it keeps the theme and density of [context]
 /// even though the route sits under the navigator, and animates it in as a
@@ -48,7 +52,8 @@ Route<T> tfDialogRoute<T>(
   final density = TfDensityScope.of(context);
   final motion = TfMotion.of(context);
   final colors = TfColorSet.of(context);
-  return RawDialogRoute<T>(
+  return TfOverlayRoute<T>(
+    reverseDuration: motion.base,
     barrierDismissible: barrierDismissible,
     barrierLabel: barrierLabel,
     barrierColor: colors.scrim,
@@ -65,15 +70,18 @@ Route<T> tfDialogRoute<T>(
         curve: motion.emphasized,
         reverseCurve: motion.exit,
       );
+      // A fade with a short rise (a few pixels, never a slide across the
+      // screen); reduced motion keeps the fade only.
       return FadeTransition(
         opacity: curved,
         child: motion.allowsMovement
-            ? SlideTransition(
-                position: Tween<Offset>(
-                  begin: const Offset(0, 0.02),
-                  end: Offset.zero,
-                ).animate(curved),
+            ? AnimatedBuilder(
+                animation: curved,
                 child: child,
+                builder: (context, child) => Transform.translate(
+                  offset: Offset(0, (1 - curved.value) * tfDialogRise),
+                  child: child,
+                ),
               )
             : child,
       );

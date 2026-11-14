@@ -12,16 +12,80 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:tf_ui/tf_ui.dart';
 
-/// Series colours from the theme tokens, in a fixed order. Distinguished by
-/// hue and lightness, and always paired with a legend entry or a label.
+/// The one lead accent of every chart (the accent token), for the series the
+/// chart is about.
+Color chartLead(TfColorSet c) => c.copperFill;
+
+/// How far each neutral step moves from the text colour toward the surface.
+/// The steps skip the middle of the range, where a grey would sit next to the
+/// accent in lightness.
+const List<double> _neutralMix = [0.50, 0.15, 0.65, 0.33];
+
+/// A neutral step for every series that is not the lead: derived from the text
+/// and surface tokens, so it follows both themes and any later palette.
+Color chartNeutral(TfColorSet c, int step) => Color.lerp(
+      c.textPrimary,
+      c.surface,
+      _neutralMix[step % _neutralMix.length],
+    )!;
+
+/// The lead accent first, then the neutral steps. A chart picks the lead for
+/// the series it is about and neutral steps for the rest; each series is also
+/// named by a legend entry, a label or the numbers table, so colour never
+/// carries it alone.
 List<Color> chartSeriesColors(TfColorSet c) => [
-      c.infoFill,
-      c.copperFill,
-      c.successFill,
-      c.warningFill,
-      c.dangerFill,
-      c.textMuted,
+      chartLead(c),
+      for (var i = 0; i < _neutralMix.length; i++) chartNeutral(c, i),
     ];
+
+/// A draw-in for a chart: runs once, on first paint, over `deliberate` with the
+/// standard curve, and not at all under reduced motion. [builder] gets the
+/// progress from 0 to 1 for the painter.
+class ChartDrawIn extends StatefulWidget {
+  const ChartDrawIn({super.key, required this.builder});
+
+  final Widget Function(BuildContext context, double progress) builder;
+
+  @override
+  State<ChartDrawIn> createState() => _ChartDrawInState();
+}
+
+class _ChartDrawInState extends State<ChartDrawIn>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _controller;
+  Animation<double>? _curve;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_controller != null) return;
+    final motion = TfMotion.of(context);
+    if (motion.reduced) return;
+    final controller = AnimationController(
+      vsync: this,
+      duration: motion.deliberate,
+    );
+    _controller = controller;
+    _curve = CurvedAnimation(parent: controller, curve: motion.standard);
+    controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final curve = _curve;
+    if (curve == null) return widget.builder(context, 1);
+    return AnimatedBuilder(
+      animation: curve,
+      builder: (context, _) => widget.builder(context, curve.value),
+    );
+  }
+}
 
 TextPainter _text(String s, TextStyle style, {double? maxWidth}) {
   final p = TextPainter(
@@ -99,6 +163,7 @@ class BarsPainter extends CustomPainter {
     required this.style,
     required this.axis,
     this.showValues = false,
+    this.progress = 1,
   });
 
   final List<List<double>> series;
@@ -107,6 +172,9 @@ class BarsPainter extends CustomPainter {
   final TextStyle style;
   final Color axis;
   final bool showValues;
+
+  /// Draw-in progress from 0 to 1; the bars grow from the baseline.
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -123,7 +191,7 @@ class BarsPainter extends CustomPainter {
       final x0 = r.left + slot * i + (slot - group) / 2;
       for (var s = 0; s < series.length; s++) {
         final v = series[s][i];
-        final h = r.height * (v / maxY);
+        final h = r.height * (v / maxY) * progress;
         if (h <= 0) continue;
         final rect = Rect.fromLTWH(x0 + bar * s, r.bottom - h, bar - 1, h);
         canvas.drawRRect(
@@ -134,7 +202,7 @@ class BarsPainter extends CustomPainter {
           ),
           Paint()..color = colors[s % colors.length],
         );
-        if (showValues && bar >= 14) {
+        if (showValues && bar >= 14 && progress >= 1) {
           final t = _text(_short(v), style);
           t.paint(canvas, Offset(rect.center.dx - t.width / 2, rect.top - 12));
         }
@@ -145,7 +213,10 @@ class BarsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(BarsPainter old) =>
-      old.series != series || old.colors != colors || old.xLabels != xLabels;
+      old.series != series ||
+      old.colors != colors ||
+      old.xLabels != xLabels ||
+      old.progress != progress;
 }
 
 /// One or more lines over the same x positions.
@@ -158,6 +229,7 @@ class LinesPainter extends CustomPainter {
     required this.axis,
     this.fillFirst = false,
     this.dashedLast = false,
+    this.progress = 1,
   });
 
   final List<List<double>> series;
@@ -169,6 +241,10 @@ class LinesPainter extends CustomPainter {
 
   /// Draws the last series dashed (an ideal pace).
   final bool dashedLast;
+
+  /// Draw-in progress from 0 to 1; each line is drawn up to this share of its
+  /// length.
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -192,7 +268,10 @@ class LinesPainter extends CustomPainter {
           ..lineTo(xAt(n - 1), r.bottom)
           ..lineTo(xAt(0), r.bottom)
           ..close();
-        canvas.drawPath(area, Paint()..color = color.withAlpha(36));
+        canvas.drawPath(
+          area,
+          Paint()..color = color.withAlpha((36 * progress).round()),
+        );
       }
       final paint = Paint()
         ..color = color
@@ -207,10 +286,14 @@ class LinesPainter extends CustomPainter {
             d += 11;
           }
         }
-      } else {
+      } else if (progress >= 1) {
         canvas.drawPath(path, paint);
+      } else {
+        for (final m in path.computeMetrics()) {
+          canvas.drawPath(m.extractPath(0, m.length * progress), paint);
+        }
       }
-      if (n <= 31) {
+      if (n <= 31 && progress >= 1) {
         for (var i = 0; i < n; i++) {
           canvas.drawCircle(
             Offset(xAt(i), yAt(series[s][i])),
@@ -225,13 +308,23 @@ class LinesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(LinesPainter old) =>
-      old.series != series || old.colors != colors || old.xLabels != xLabels;
+      old.series != series ||
+      old.colors != colors ||
+      old.xLabels != xLabels ||
+      old.progress != progress;
 }
 
 /// A ring split by [values].
 class DonutPainter extends CustomPainter {
-  DonutPainter(
-      {required this.values, required this.colors, required this.hole});
+  DonutPainter({
+    required this.values,
+    required this.colors,
+    required this.hole,
+    this.progress = 1,
+  });
+
+  /// Draw-in progress from 0 to 1; the ring sweeps round from the top.
+  final double progress;
 
   final List<double> values;
   final List<Color> colors;
@@ -251,7 +344,7 @@ class DonutPainter extends CustomPainter {
     );
     var start = -math.pi / 2;
     for (var i = 0; i < values.length; i++) {
-      final sweep = 2 * math.pi * values[i] / total;
+      final sweep = 2 * math.pi * progress * values[i] / total;
       if (sweep <= 0) continue;
       canvas.drawArc(
         rect,
@@ -274,13 +367,13 @@ class DonutPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = side * 0.2,
       );
-      start += sweep;
+      start += 2 * math.pi * progress * values[i] / total;
     }
   }
 
   @override
   bool shouldRepaint(DonutPainter old) =>
-      old.values != values || old.colors != colors;
+      old.values != values || old.colors != colors || old.progress != progress;
 }
 
 /// Points on a plane, x from 1 to [xMax].
@@ -291,7 +384,11 @@ class ScatterPainter extends CustomPainter {
     required this.style,
     required this.axis,
     this.xMax = 5,
+    this.progress = 1,
   });
+
+  /// Draw-in progress from 0 to 1; the points grow to full size.
+  final double progress;
 
   final List<Offset> points;
   final Color color;
@@ -311,7 +408,7 @@ class ScatterPainter extends CustomPainter {
     for (final p in points) {
       canvas.drawCircle(
         Offset(xAt(p.dx.round() - 1), r.bottom - r.height * (p.dy / maxY)),
-        5,
+        5 * progress,
         Paint()..color = color.withAlpha(190),
       );
     }
@@ -328,7 +425,8 @@ class ScatterPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(ScatterPainter old) => old.points != points;
+  bool shouldRepaint(ScatterPainter old) =>
+      old.points != points || old.progress != progress;
 }
 
 /// Cells of a 7 x 24 grid, [levels] from 0 (none) to 4 (most), with a short
@@ -340,7 +438,11 @@ class HeatPainter extends CustomPainter {
     required this.base,
     required this.empty,
     required this.style,
+    this.progress = 1,
   });
+
+  /// Draw-in progress from 0 to 1; the cells fade in.
+  final double progress;
 
   final List<List<int>> levels;
   final List<String> rowLabels;
@@ -368,7 +470,9 @@ class HeatPainter extends CustomPainter {
         final level = levels[r][c];
         final color = level == 0
             ? empty
-            : base.withAlpha(60 + (level * 48).clamp(0, 195));
+            : base.withAlpha(
+                ((60 + (level * 48).clamp(0, 195)) * progress).round(),
+              );
         canvas.drawRRect(
           RRect.fromRectAndRadius(
             Rect.fromLTWH(gutter + c * (cw + gap), r * (ch + gap), cw, ch),
@@ -393,5 +497,6 @@ class HeatPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(HeatPainter old) => old.levels != levels;
+  bool shouldRepaint(HeatPainter old) =>
+      old.levels != levels || old.progress != progress;
 }

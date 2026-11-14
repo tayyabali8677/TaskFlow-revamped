@@ -19,6 +19,7 @@ import '../foundation/density_scope.dart';
 import '../foundation/interactive.dart';
 import '../tokens/colors.dart';
 import '../tokens/metrics.dart';
+import '../foundation/overlay_route.dart';
 import '../tokens/motion.dart';
 import 'overlay_scope.dart';
 
@@ -255,7 +256,8 @@ Route<T> tfSheetRoute<T>(
   final density = TfDensityScope.of(context);
   final motion = TfMotion.of(context);
   final colors = TfColorSet.of(context);
-  return RawDialogRoute<T>(
+  return TfOverlayRoute<T>(
+    reverseDuration: motion.base,
     barrierDismissible: dismissible,
     barrierLabel: dismissLabel,
     barrierColor: colors.scrim,
@@ -275,12 +277,25 @@ Route<T> tfSheetRoute<T>(
       if (!motion.allowsMovement) {
         return FadeTransition(opacity: curved, child: child);
       }
-      return SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0, 1),
-          end: Offset.zero,
-        ).animate(curved),
-        child: child,
+      // Rises from the bottom edge, where the trigger bar sits, growing
+      // slightly from its bottom centre as it fades in.
+      return FadeTransition(
+        opacity: CurvedAnimation(
+          parent: animation,
+          curve: const Interval(0, 0.6),
+          reverseCurve: const Interval(0.4, 1),
+        ),
+        child: ScaleTransition(
+          alignment: Alignment.bottomCenter,
+          scale: Tween<double>(begin: 0.96, end: 1).animate(curved),
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 1),
+              end: Offset.zero,
+            ).animate(curved),
+            child: child,
+          ),
+        ),
       );
     },
   );

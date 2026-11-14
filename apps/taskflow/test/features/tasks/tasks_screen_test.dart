@@ -139,6 +139,8 @@ void main() {
     final row = (await app.write(() => app.tasks.listForProject(null)))
         .firstWhere((t) => t.title == 'Brand new');
     await app.write(() => app.tasks.complete(row.id));
+    // The row's exit (collapse) runs for `fast` before it is gone.
+    await tester.pump(const Duration(milliseconds: 150));
     expect(find.text('Brand new'), findsNothing);
   });
 
@@ -186,6 +188,8 @@ void main() {
       final app = await open(tester);
       await tester.tap(find.bySemanticsLabel('Complete Send invoice'));
       await app.settle();
+      // The row's exit (collapse) runs for `fast` before it is gone.
+      await tester.pump(const Duration(milliseconds: 150));
       expect(find.text('Send invoice'), findsNothing);
       expectToast('Task completed.', action: 'Undo');
       await tapToastAction(tester, 'Undo');
@@ -198,6 +202,8 @@ void main() {
       await focusRow(tester, 'Send invoice');
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
       await app.settle();
+      // The row's exit (collapse) runs for `fast` before it is gone.
+      await tester.pump(const Duration(milliseconds: 150));
       expect(find.text('Send invoice'), findsNothing);
     });
   });

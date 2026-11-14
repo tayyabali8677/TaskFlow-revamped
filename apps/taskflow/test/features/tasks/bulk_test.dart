@@ -167,6 +167,8 @@ void main() {
       await tapTitle(t, 'Task B');
       await t.tap(find.widgetWithText(TfButton, 'Complete'));
       await app.settle();
+      // The row's exit (collapse) runs for `fast` before it is gone.
+      await t.pump(const Duration(milliseconds: 150));
       expect(find.text('Task A'), findsNothing);
       expect(find.text('Task C'), findsOneWidget);
       expectToast('2 tasks completed.', action: 'Undo');
@@ -226,6 +228,8 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.widgetWithText(TfButton, 'Delete').last);
       await app.settle();
+      // The row's exit (collapse) runs for `fast` before it is gone.
+      await t.pump(const Duration(milliseconds: 150));
       expect(find.text('Task A'), findsNothing);
       // Another device edits the tombstone: its stamp no longer matches.
       await app.write(() => app.db.customStatement(
@@ -334,6 +338,8 @@ void main() {
       expect(find.text('Complete'), findsOneWidget);
       await t.tap(find.text('Complete'));
       await app.settle();
+      // The row's exit (collapse) runs for `fast` before it is gone.
+      await t.pump(const Duration(milliseconds: 150));
       expect(find.text('Task A'), findsNothing);
     });
   });

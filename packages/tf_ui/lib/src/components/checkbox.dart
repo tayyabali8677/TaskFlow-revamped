@@ -5,7 +5,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../foundation/density_scope.dart';
 import '../foundation/disabled_reason.dart';
@@ -131,19 +130,69 @@ final class TfCheckboxBox extends StatelessWidget {
         border: Border.all(color: border),
         boxShadow: tfFocusRing(c, focused: state.focused),
       ),
-      child: AnimatedOpacity(
-        opacity: on ? 1 : 0,
+      // The check is drawn in, not faded: a stroke that grows over `fast`.
+      child: TweenAnimationBuilder<double>(
+        tween: Tween<double>(end: on ? 1 : 0),
         duration: motion.fast,
         curve: motion.standard,
-        child: Icon(
-          value == null ? Symbols.remove : Symbols.check,
-          size: 16,
-          weight: 600,
-          color: disabled ? c.textDisabled : c.onPrimary,
+        builder: (context, progress, _) => CustomPaint(
+          painter: _CheckPainter(
+            progress: progress,
+            dash: value == null,
+            colour: disabled ? c.textDisabled : c.onPrimary,
+          ),
         ),
       ),
     );
   }
+}
+
+/// Draws the tick (or the indeterminate dash) as a stroke trimmed to
+/// [progress], so it appears to be written by hand.
+final class _CheckPainter extends CustomPainter {
+  const _CheckPainter({
+    required this.progress,
+    required this.dash,
+    required this.colour,
+  });
+
+  final double progress;
+  final bool dash;
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    final w = size.width;
+    final h = size.height;
+    final path = Path();
+    if (dash) {
+      path
+        ..moveTo(w * 0.27, h * 0.5)
+        ..lineTo(w * 0.73, h * 0.5);
+    } else {
+      path
+        ..moveTo(w * 0.24, h * 0.52)
+        ..lineTo(w * 0.43, h * 0.7)
+        ..lineTo(w * 0.77, h * 0.3);
+    }
+    final paint = Paint()
+      ..color = colour
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    for (final metric in path.computeMetrics()) {
+      canvas.drawPath(
+        metric.extractPath(0, metric.length * progress.clamp(0.0, 1.0)),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CheckPainter old) =>
+      old.progress != progress || old.dash != dash || old.colour != colour;
 }
 
 /// A checkbox with no visible label, for rows whose own text names it. The

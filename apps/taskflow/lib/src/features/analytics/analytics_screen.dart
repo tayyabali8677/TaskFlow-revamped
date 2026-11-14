@@ -487,10 +487,13 @@ class _LeadTile extends ConsumerWidget {
                 children: [
                   Text(l10n.anlScoreTitle, style: theme.textTheme.titleMedium),
                   const SizedBox(height: TfSpacing.s2),
-                  Text(
-                    l10n.anlScoreValue(now.score),
-                    key: const ValueKey('analytics-score'),
-                    style: theme.textTheme.displaySmall,
+                  TfNumberTween(
+                    value: now.score.toDouble(),
+                    builder: (context, v) => Text(
+                      l10n.anlScoreValue(v.round()),
+                      key: const ValueKey('analytics-score'),
+                      style: tfTabular(theme.textTheme.displaySmall),
+                    ),
                   ),
                   Text(parts.join(' · '), style: theme.textTheme.bodyMedium),
                   Text(
