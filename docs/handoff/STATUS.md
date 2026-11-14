@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-09. P0 to P7 are built, audited and gated on `main`. P9 is paused by the owner (see the table). A debug-signed release APK of `main` at e3c42d4 was built: arm64 36 MB, armeabi-v7a 35 MB, x86_64 38 MB. GMS-free and permission checks pass (10 permissions). Update this file at the end of every working session.
+Updated 2026-11-14. P0 to P7 and P9 are built, audited and gated on `main`. What is left is owner-only: translation review, signing keys, GitHub Actions billing, device checks and golden approval (see `OWNER-CHECKLIST.md`, section "Before v1"). Update this file at the end of every working session.
 
 ## Where we are
 
@@ -14,7 +14,7 @@ Updated 2026-11-09. P0 to P7 are built, audited and gated on `main`. P9 is pause
 | P5 Notes, reading list, templates | Done and audited (13 bugs fixed). Editor uses flutter_quill 11.5.1. Not run on a device: Android IME, Windows shortcuts, FTS5 trigram search on both platforms (see OWNER-CHECKLIST section P). |
 | P6 Money | Done and audited: accounts, transactions, transfers, dashboard, budgets, savings, debts, receipts (schema v8). 11 bugs fixed in the data audit. Receipts and ledger rules need real-device checks. |
 | P7 Extended | Screens, engines and data on `main` (schema v9): custom fields, people and votes, Eisenhower, sprints, Gantt, mind map, dependencies, whiteboard, knowledge graph, analytics, automations, RPG progression, dashboard, student mode, onboarding modules, export and print outputs. Game and automation audit done. Canvas and graph audit running. Census gaps S-04, S-12, S-14, S-20, S-23, S-68, S-69, ST-11 go to the owner list as T45-a to T45-h. |
-| P9 Ship-ready | Paused by the owner (2026-11-09). On `main`: l10n checker and pseudo-locales, locale formatters, Noto Naskh font and PDF embedding, release pipelines (never run in CI), GMS-free and permission gates, release tool, pre-update backup, four translations (ur, zh, ar, es; machine, unreviewed), RTL layout pass (Gantt axis not mirrored, see P9-R2), Chinese and Arabic search folding, text collator, large-data budgets, schema v10. Not done: T06 text-scale and pseudo-locale sweep, T07 accessibility audit, T08 golden candidates, T14 ship docs, last cross-phase audit, language selector. |
+| P9 Ship-ready | Built and gated, except owner items. Five languages (en, ur, zh-Hans, ar, es; the four translations are machine, unreviewed) with a Language and Number format setting, RTL layout pass (Gantt axis not mirrored, P9-R2), folded search for Arabic, Urdu, Chinese and Spanish (schema v10), locale collation and formats, large-data budgets, accessibility audit and fixes (docs/a11y), text-size and long-string sweep (docs/i18n/truncations.md), release pipelines for Windows and Android (never run in CI), pre-update backup, final cross-phase audit (docs/handoff/P9-final-audit.md; money entry now refuses ambiguous `5.000`), docs (README, docs/user-guide.md, docs/handoff/P9-ship-report.md). Not built: golden screenshot tests (need the owner approval flow), the T45 gap features (Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics), notification text in the chosen language (P9-N1), Gantt RTL mirroring. |
 | P8 Old app retirement | Dropped. The old app has no real data. |
 
 ### What each finished phase contains
