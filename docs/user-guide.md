@@ -1,0 +1,92 @@
+# TaskFlow user guide
+
+A short guide to what the app does today. Everything here is built and tested headless; anything that needs a real device to confirm is marked. What is not built is listed at the end.
+
+All data stays on your device. There is no account and no server. Sync (below) is optional and goes only between your own devices.
+
+## Getting around
+
+- **Windows:** a sidebar with twelve destinations: Today, Inbox, Tasks, Calendar, Projects, Habits, Focus, Notes, Finance, Analytics, Automations, Settings. It can be collapsed.
+- **Android:** a bottom bar with Today, Tasks, Calendar, Focus and More. More opens a sheet with the other destinations.
+- **Search and commands:** Ctrl+K opens the command palette on Windows. On Android use the search route from the app.
+
+## Capture
+
+Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add button on Android. The line is read as you type and shown as chips you can correct:
+
+- `#category`, `@tag`, `+project`, `!priority` or `p1` to `p5`, dates (including ISO dates), durations like `30m`, and English words such as "tomorrow" or "friday".
+- Capture parsing is English first. Words like "mañana" or "明天" are not understood as dates and stay in the title. The structured symbols work next to text in any language.
+- Voice capture exists as a flow; no recognition engine is built, so it needs a device check.
+
+New tasks without a project go to the **Inbox**, where you triage them (assign, schedule, or delete).
+
+## Today
+
+Today shows what is due or planned for today, overdue items, habits and the routine card, and a dashboard of widgets you can configure. Student mode, if enabled in onboarding or settings, adds subjects, assignments and exams.
+
+## Projects, areas and tags
+
+Projects group tasks and can belong to an area (a long-running part of life such as Health or Work). Tags cut across both. Each has its own list screen. Deleting offers an undo that refuses to run if anything changed since, so it cannot restore something into a deleted parent.
+
+## Tasks and their views
+
+The Tasks screen has smart views (such as Inbox, Today, Upcoming, Someday), filters, grouping, sorting and bulk actions. It can be shown as:
+
+- List, Board (columns by status), Table, Gallery, Files, Timeline (Gantt), and Mind map.
+
+The last view, smart view and sort are remembered per device. A task has subtasks, tags, priority, status, dates, estimates, reminders, recurrence, dependencies on other tasks, custom fields, people and votes, and attached files. Related screens: Eisenhower matrix, Sprints, Dependencies, Roadmap, Knowledge graph and Whiteboard.
+
+Recurrence and reminders: repeating tasks show their occurrences in lists. Tasks with a due date but no time remind at 09:00 by default. Quiet hours and a test notification are in Settings, Notifications. Whether a reminder fires with the app closed on Windows and Android has **not been verified on devices**.
+
+Calendar has week and month views. Daily plan lets you place tasks into time blocks, and Energy zones mark when you work best.
+
+## Focus
+
+The Focus hub runs a timer tied to a task. It has history and statistics, a floating bar that stays visible, ambient sound, and a distraction blocker (a focus lock and honest screen; the operating system is not forced to block apps). On Android a running session uses a foreground service, which has never run on a device.
+
+## Habits, routine and wellness
+
+Habits track completions with streaks, challenges, skip days and backfill, and a year heatmap per habit. Routine is a list of daily steps. Wellness has mood, sleep, gratitude, water and steps, and a weekly report. Goals have key results, Milestones mark dates, and the Daily ritual and Weekly review are guided flows.
+
+## Notes
+
+Notes have a rich-text editor, folders, tags, version history, links between notes and tasks, and full-text search that works across the five languages (accents and Arabic marks are ignored when matching). The Reading list and Templates live alongside. Not yet checked on a device: the Android keyboard in the editor, Windows editor shortcuts, and search on both platforms.
+
+## Money
+
+Accounts, transactions, transfers, budgets, savings goals, debts and receipts, with a dashboard. Amounts are stored as whole minor units (cents, paisa), never as decimals. You do not edit a posted transaction: you correct it, reverse it or void it, and the history stays visible. Currencies include USD, PKR and CNY.
+
+## Sync between devices
+
+Settings, Sync. One device starts a group and shows a **pairing code**; the others join with it. Data is encrypted with a key derived from that code.
+
+- **Windows:** a shared folder you pick, or the same Wi-Fi network.
+- **Android:** the same Wi-Fi network only.
+
+Merging works per field, so edits to different fields of one task on two devices both survive. This is proven by simulation and by tests on real SQLite files, **not yet on real devices**; a three-device run is on the owner's list.
+
+## Backup and restore
+
+Settings, Data and backup. "Back up now" writes a file you choose; the app also backs up automatically every 7 days. "Restore from file" makes a safety backup first and refuses damaged files or files from a newer version of the app. Before an app update the app also copies your data. Export has JSON, CSV and ICS formats, and print outputs as PDF (task list, weekly planner, dashboard) and a standup text. PDFs draw Latin, Arabic and Urdu; Chinese and other scripts show as `?` (the Export screen says so).
+
+## Languages and number format
+
+Settings, Language and number format. Choose System default, English, Urdu, Chinese (Simplified), Arabic or Spanish; the app changes at once, no restart. System default follows your device: Chinese variants map to Simplified, and a language the app does not have (for example French) uses English.
+
+**Number format** is a separate choice: Western digits (1,234.56) or native digits. Native digits exist only for Arabic and Urdu. Resetting appearance never changes the language. Dates, money and the first day of the week follow the language. Lists sorted by title use the language's alphabet (Spanish ñ after n, Arabic and Urdu letter order); some lists (table, board, project and tag lists) still use plain lower-case sorting.
+
+The Urdu, Chinese, Arabic and Spanish text is machine translated and not yet reviewed by native speakers. Notification text still follows the device language rather than the chosen one.
+
+## Accessibility
+
+Controls are single named elements for screen readers, tap targets are 48 dp, motion can be reduced (page transitions are removed), errors without an action stay on screen until dismissed, and the layout was tested at 360 px width and 2x text. Right-to-left layout is used for Arabic and Urdu. Known gap: the whiteboard has no text alternative. TalkBack and Narrator have not been used by a person on the app yet.
+
+## Keyboard shortcuts
+
+On Windows press Ctrl+/ for the full list, grouped by context (global, list, editor, timer). It is also under Settings, Help. A few: Ctrl+K palette, Ctrl+N capture, Ctrl+Z undo.
+
+## What is not built
+
+- Logbook (completed tasks by day), Daily note, Saved views, a Schedule screen of upcoming occurrences, a calendar-wide heatmap, monthly account Statements, and Finance trend analytics (items T45-a to T45-g in `docs/handoff/P7-census.md`).
+- Importing the old app's data is available but the old app has no real data, and no further work goes into it.
+- Custom shortcut bindings, pinyin sorting for Chinese, translated capture words, and a web version.
