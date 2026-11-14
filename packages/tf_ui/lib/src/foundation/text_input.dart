@@ -191,16 +191,36 @@ final class _TfTextInputState extends State<TfTextInput> {
       keyboardType:
           widget.multiline ? TextInputType.multiline : widget.keyboardType,
       textInputAction: widget.textInputAction,
+      textAlignVertical: TextAlignVertical.center,
       minLines: widget.multiline ? 3 : 1,
       maxLines: widget.multiline ? null : 1,
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
       style: style,
       cursorColor: c.textPrimary,
-      decoration: InputDecoration.collapsed(
-        hintText: widget.hintText,
-        hintStyle: hintStyle,
-      ),
+      // A single line fills the shell's height, so the field's own semantics
+      // node is as tall as the visible control (the 48 dp touch target of the
+      // Android guideline, P9-T07), not just the text line.
+      decoration: widget.multiline
+          ? InputDecoration.collapsed(
+              hintText: widget.hintText,
+              hintStyle: hintStyle,
+            )
+          : InputDecoration(
+              isCollapsed: true,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              focusedErrorBorder: InputBorder.none,
+              filled: false,
+              hintText: widget.hintText,
+              hintStyle: hintStyle,
+              constraints: BoxConstraints(
+                minHeight: TfDensityScope.controlHeight(context),
+              ),
+            ),
     );
   }
 

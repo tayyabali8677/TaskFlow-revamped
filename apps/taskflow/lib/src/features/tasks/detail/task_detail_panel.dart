@@ -351,7 +351,8 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
         message: message,
         dismissLabel: _strings.commonDismiss,
         kind: TfToastKind.warning,
-        duration: const Duration(seconds: 12),
+        // A draft that can be restored is not offered for a few seconds only.
+        persistent: true,
         actionLabel: router == null ? null : _strings.taskdetailDraftRestore,
         onAction: router == null
             ? null
@@ -1076,8 +1077,13 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: TfTouchTarget.desktop,
-          height: TfTouchTarget.desktop,
+          // 48 on touch (the checkbox's own target), 32 on desktop.
+          width: tfIsTouchPlatform(context)
+              ? TfTouchTarget.android
+              : TfTouchTarget.desktop,
+          height: tfIsTouchPlatform(context)
+              ? TfTouchTarget.android
+              : TfTouchTarget.desktop,
           child: Center(
             child: TfCheckboxBare(
               key: const ValueKey('detail-complete'),

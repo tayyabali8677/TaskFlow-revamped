@@ -86,6 +86,42 @@ void main() {
       expect(find.text('Task deleted'), findsNothing);
     });
 
+    // P9-T07 (spec 03 section 8, "time limits"): what the person must read or
+    // act on does not vanish on a timer.
+    testWidgets('errors and plain warnings stay until dismissed', (
+      tester,
+    ) async {
+      final overlays = await _pump(tester);
+      overlays.showToast(_toast('Could not save', kind: TfToastKind.error));
+      overlays.showToast(_toast('Sprint blocked', kind: TfToastKind.warning));
+      overlays.showToast(
+        _toast('Retry later',
+            kind: TfToastKind.error, action: 'Retry', onAction: () {}),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(minutes: 2));
+      expect(find.text('Could not save'), findsOneWidget);
+      expect(find.text('Sprint blocked'), findsOneWidget);
+      expect(find.text('Retry later'), findsOneWidget);
+      await tester.tap(find.byType(TfIconButton).first);
+      await tester.pumpAndSettle();
+      expect(find.byType(TfIconButton), findsNWidgets(2));
+    });
+
+    testWidgets('only news and undo windows leave on a timer', (tester) async {
+      final overlays = await _pump(tester);
+      overlays.showToast(_toast('Saved', kind: TfToastKind.success));
+      overlays.showToast(
+        _toast('Deleted',
+            kind: TfToastKind.warning, action: 'Undo', onAction: () {}),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+      expect(find.text('Saved'), findsNothing);
+      expect(find.text('Deleted'), findsNothing);
+    });
+
     testWidgets('the close button and the handle dismiss it', (tester) async {
       final overlays = await _pump(tester);
       overlays.showToast(_toast('One'));

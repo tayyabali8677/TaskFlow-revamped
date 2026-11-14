@@ -69,12 +69,22 @@ final class TfToastData {
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  /// How long it stays. Null picks the default: 5s, or 8s with an action or
-  /// for an error.
+  /// How long it stays. Null picks the default: 5s for info and success, 8s
+  /// with an action; errors, and warnings without an action, carry what the person
+  /// must read or act on, so with no [duration] they stay until dismissed (WCAG 2.2.1,
+  /// spec 03 section 8 "time limits").
   final Duration? duration;
 
   /// Never closes by itself. Used with [progress].
   final bool persistent;
+
+  /// Whether this toast stays until the person closes it.
+  bool get staysUntilDismissed =>
+      persistent ||
+      (duration == null &&
+          (kind == TfToastKind.error ||
+              // A warning with an action is an undo window: it stays timed.
+              (kind == TfToastKind.warning && actionLabel == null)));
 
   /// With-progress variant: 0..1, or null (not given) for no bar. Update it by
   /// notifying the listenable.
@@ -147,7 +157,7 @@ final class TfToastController extends ChangeNotifier {
 
   Duration _durationFor(TfToastData d) =>
       d.duration ??
-      (d.actionLabel != null || d.kind == TfToastKind.error
+      (d.actionLabel != null
           ? const Duration(seconds: 8)
           : const Duration(seconds: 5));
 
@@ -158,7 +168,7 @@ final class TfToastController extends ChangeNotifier {
       if (e._state == _EntryState.queued) {
         e._state = _EntryState.visible;
         visible++;
-        if (!e.data.persistent) {
+        if (!e.data.staysUntilDismissed) {
           e._duration = _durationFor(e.data);
           _arm(e);
         }
@@ -190,7 +200,7 @@ final class TfToastController extends ChangeNotifier {
   }
 
   void _syncTimer(TfToastEntry e) {
-    if (e._state != _EntryState.visible || e.data.persistent) return;
+    if (e._state != _EntryState.visible || e.data.staysUntilDismissed) return;
     if (e._hovered || e._focused) {
       e._timer?.cancel();
       e._timer = null;

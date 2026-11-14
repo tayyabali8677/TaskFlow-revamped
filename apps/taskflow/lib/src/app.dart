@@ -5,6 +5,7 @@ import 'package:tf_ui/tf_ui.dart';
 import 'core/errors/storage_full_notice.dart';
 import 'core/shortcuts/app_shortcuts.dart';
 import 'core/theme/appearance.dart';
+import 'core/theme/reduced_motion_routes.dart';
 import 'core/theme/theme_mode_controller.dart';
 import 'di/appearance_providers.dart';
 import 'di/platform.dart';
@@ -69,7 +70,9 @@ class TaskFlowApp extends ConsumerWidget {
                           child: CelebrationHost(
                             onView: (tab) => router.go(RpgRoute(tab).location),
                             child: StorageFullNotice(
-                              child: child ?? const SizedBox.shrink(),
+                              child: ReducedMotionRoutes(
+                                child: child ?? const SizedBox.shrink(),
+                              ),
                             ),
                           ),
                         ),

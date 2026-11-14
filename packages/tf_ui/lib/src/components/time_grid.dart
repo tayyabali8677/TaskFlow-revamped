@@ -272,8 +272,10 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
   int _snap(num minutes) =>
       (minutes / widget.snapMinutes).round() * widget.snapMinutes;
 
-  int _minuteAt(double dy) => (_rangeStart + _snap(dy / _ppm))
-      .clamp(_rangeStart, _rangeEnd - widget.snapMinutes);
+  int _minuteAt(double dy) => (_rangeStart + _snap(dy / _ppm)).clamp(
+        _rangeStart,
+        _rangeEnd - widget.snapMinutes,
+      );
 
   // ---- block gestures --------------------------------------------------
 
@@ -457,7 +459,9 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
             children: [
               SizedBox(width: gutter),
               for (final d in days)
-                Expanded(child: _DayHeader(day: d, colors: c)),
+                Expanded(
+                  child: _DayHeader(day: d, colors: c),
+                ),
             ],
           );
 
@@ -592,8 +596,9 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
                   child: FocusTraversalGroup(
                     child: box.maxHeight.isFinite
                         ? ConstrainedBox(
-                            constraints:
-                                BoxConstraints(maxHeight: box.maxHeight * 0.6),
+                            constraints: BoxConstraints(
+                              maxHeight: box.maxHeight * 0.6,
+                            ),
                             child: SingleChildScrollView(child: top),
                           )
                         : top,
@@ -682,6 +687,10 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
               )
             : GestureDetector(
                 behavior: HitTestBehavior.opaque,
+                // A pointer-only surface (tap or drag on empty time to make a
+                // block): an unnamed tap node would only confuse a screen
+                // reader, which has the Plan this day and New buttons instead.
+                excludeFromSemantics: true,
                 onTapUp: widget.onSlotTap == null
                     ? null
                     : (d) =>
@@ -689,10 +698,8 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
                 dragStartBehavior: DragStartBehavior.down,
                 onVerticalDragStart: canCreate
                     ? (d) => setState(
-                          () => _create = _Create(
-                            i,
-                            _minuteAt(d.localPosition.dy),
-                          ),
+                          () => _create =
+                              _Create(i, _minuteAt(d.localPosition.dy)),
                         )
                     : null,
                 onVerticalDragUpdate: canCreate
@@ -722,11 +729,9 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
           start: 2,
           end: 2,
           top: (math.min(create.anchor, create.end) - _rangeStart) * _ppm,
-          height: math.max(
-                widget.snapMinutes,
-                (create.end - create.anchor).abs(),
-              ) *
-              _ppm,
+          height:
+              math.max(widget.snapMinutes, (create.end - create.anchor).abs()) *
+                  _ppm,
           child: IgnorePointer(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -879,15 +884,18 @@ final class _AllDayCell extends StatelessWidget {
           for (final item in shown)
             Padding(
               padding: const EdgeInsets.only(bottom: TfSpacing.s1),
-              child: TfInteractive(
-                onActivate: onTap == null ? null : () => onTap!(item.id),
-                expandHitArea: false,
-                builder: (context, state) => Semantics(
-                  container: true,
-                  button: true,
-                  label: item.semanticLabel,
-                  excludeSemantics: true,
-                  child: DecoratedBox(
+              // One named node carrying tap and focus; the interactive layer
+              // inside it would otherwise add an unnamed second target.
+              child: Semantics(
+                container: true,
+                button: true,
+                label: item.semanticLabel,
+                focusable: onTap != null,
+                onTap: onTap == null ? null : () => onTap!(item.id),
+                excludeSemantics: true,
+                child: TfInteractive(
+                  onActivate: onTap == null ? null : () => onTap!(item.id),
+                  builder: (context, state) => DecoratedBox(
                     decoration: BoxDecoration(
                       color: item.color == null
                           ? colors.surfaceSubtle
@@ -947,15 +955,17 @@ final class _Slot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TfInteractive(
-      onActivate: onPlace,
-      expandHitArea: false,
-      builder: (context, state) => Semantics(
-        container: true,
-        button: true,
-        label: label,
-        excludeSemantics: true,
-        child: DecoratedBox(
+    return Semantics(
+      container: true,
+      button: true,
+      label: label,
+      focusable: onPlace != null,
+      onTap: onPlace,
+      excludeSemantics: true,
+      child: TfInteractive(
+        onActivate: onPlace,
+        expandHitArea: false,
+        builder: (context, state) => DecoratedBox(
           decoration: BoxDecoration(
             color: state.hovered || state.focused
                 ? colors.primary.withValues(alpha: 0.10)

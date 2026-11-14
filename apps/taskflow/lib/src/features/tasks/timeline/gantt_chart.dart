@@ -304,6 +304,7 @@ class _GanttChartState extends State<GanttChart> {
               expanded: !row.collapsed,
               label: l10n.ganttGroupLabel(row.count, row.label),
               onTap: () => widget.onToggleGroup(row.key),
+              excludeSemantics: true,
               child: InkWell(
                 key: ValueKey('gantt-group-${row.key}'),
                 onTap: () => widget.onToggleGroup(row.key),
@@ -389,6 +390,7 @@ class _GanttChartState extends State<GanttChart> {
               label: l10n.ganttReschedule,
               value: bar.title,
               onTap: () => widget.onLabelTap(bar),
+              excludeSemantics: true,
               child: InkWell(
                 key: ValueKey('gantt-label-${bar.id}'),
                 onTap: () => widget.onLabelTap(bar),
@@ -578,6 +580,9 @@ class _BarViewState extends State<_BarView> {
             Positioned.fill(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
+                // The bar's own Semantics carries label, tap and the custom
+                // actions; a second unnamed tap/scroll node would duplicate it.
+                excludeFromSemantics: true,
                 // Count the drag from the touch, not from where the slop
                 // ended: at week scale the slop alone is a whole day.
                 dragStartBehavior: DragStartBehavior.down,

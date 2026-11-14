@@ -329,7 +329,7 @@ class _Group extends ConsumerWidget {
                     children: [
                       AnimatedRotation(
                         turns: collapsed ? -0.25 : 0,
-                        duration: const Duration(milliseconds: 120),
+                        duration: TfMotion.of(context).fast,
                         child:
                             const Icon(TfIcons.expandMore, size: TfIcons.dense),
                       ),

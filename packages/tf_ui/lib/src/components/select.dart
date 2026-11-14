@@ -270,6 +270,11 @@ final class TfSelectState<T> extends State<TfSelect<T>> {
             expanded: _open,
             label: widget.semanticLabel,
             value: label,
+            // One node for the control (see picker_field.dart).
+            focusable: _enabled,
+            onTap: _enabled ? _activate : null,
+            onFocus: _enabled ? _node.requestFocus : null,
+            excludeSemantics: true,
             child: TfInteractive(
               focusNode: _node,
               onActivate: _enabled ? _activate : null,
