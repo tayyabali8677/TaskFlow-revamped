@@ -672,7 +672,10 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
             ),
             child: LayoutBuilder(
               builder: (context, box) {
-                final wide = box.maxWidth >= 520;
+                // The actions sit beside the text only when there is room for them at
+                // the current text scale.
+                final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+                final wide = box.maxWidth >= 520 * (scale < 1 ? 1 : scale);
                 final labels = ExcludeSemantics(
                     child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

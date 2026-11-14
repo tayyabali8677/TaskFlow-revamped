@@ -31,6 +31,7 @@ import 'transactions_model.dart';
 import 'transactions_providers.dart';
 import 'transactions_table.dart';
 import 'tx_labels.dart';
+import 'package:taskflow/src/core/layout/capped_header.dart';
 
 class TransactionsScreen extends ConsumerStatefulWidget {
   const TransactionsScreen({super.key, this.link});
@@ -352,7 +353,10 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
       body: wide
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [top, Expanded(child: content(top: null))],
+              children: [
+                CappedHeader(child: top),
+                Expanded(child: content(top: null)),
+              ],
             )
           // On a narrow window the controls scroll away with the list: at a
           // large text size they would otherwise leave no room for it.

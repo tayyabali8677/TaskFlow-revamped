@@ -13,6 +13,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../di/platform.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
+import 'package:taskflow/src/core/layout/capped_header.dart';
 
 /// The finance screens that exist. Later tasks add budgets, savings and so on.
 enum FinanceSection {
@@ -93,7 +94,8 @@ class FinanceScaffold extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Wrap(
+              CappedHeader(
+                  child: Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: TfSpacing.s4,
@@ -128,7 +130,7 @@ class FinanceScaffold extends ConsumerWidget {
                       children: actions,
                     ),
                 ],
-              ),
+              )),
               if (tabs) ...[
                 const SizedBox(height: TfSpacing.s4),
                 TfTabs(

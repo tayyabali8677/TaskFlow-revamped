@@ -194,42 +194,47 @@ final class TfSkeletonList extends StatelessWidget {
     return TfSkeleton(
       semanticLabel: semanticLabel,
       animate: animate,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < rows; i++)
-            SizedBox(
-              height: rowHeight,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s4),
-                child: Row(
-                  children: [
-                    const TfSkeletonBlock(width: 20, height: 20),
-                    const SizedBox(width: TfSpacing.s4),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          FractionallySizedBox(
-                            widthFactor: i.isEven ? 0.62 : 0.48,
-                            child: const TfSkeletonBlock(height: 12),
-                          ),
-                          if (twoLines) ...[
-                            const SizedBox(height: TfSpacing.s3),
-                            const FractionallySizedBox(
-                              widthFactor: 0.3,
-                              child: TfSkeletonBlock(height: 10),
+      // A skeleton in a short area (a big text scale, a split view) is cut off
+      // at the bottom, never an overflow; it does not scroll.
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < rows; i++)
+              SizedBox(
+                height: rowHeight,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s4),
+                  child: Row(
+                    children: [
+                      const TfSkeletonBlock(width: 20, height: 20),
+                      const SizedBox(width: TfSpacing.s4),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            FractionallySizedBox(
+                              widthFactor: i.isEven ? 0.62 : 0.48,
+                              child: const TfSkeletonBlock(height: 12),
                             ),
+                            if (twoLines) ...[
+                              const SizedBox(height: TfSpacing.s3),
+                              const FractionallySizedBox(
+                                widthFactor: 0.3,
+                                child: TfSkeletonBlock(height: 10),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -270,11 +275,7 @@ final class TfLoadingValue extends StatelessWidget {
 /// 8px tall, `radius.sm`, quiet: copper fill on a subtle track. The label is
 /// for assistive technology; show the count and percentage as text beside it.
 final class TfProgressBar extends StatefulWidget {
-  const TfProgressBar({
-    required this.semanticLabel,
-    this.value,
-    super.key,
-  });
+  const TfProgressBar({required this.semanticLabel, this.value, super.key});
 
   final double? value;
   final String semanticLabel;

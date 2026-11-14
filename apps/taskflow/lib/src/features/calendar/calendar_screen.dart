@@ -189,9 +189,13 @@ class CalendarHeader extends ConsumerWidget {
                   onPressed: previous,
                 ),
                 const SizedBox(width: TfSpacing.s2),
-                TfButton.secondary(
-                  label: l10n.calToday,
-                  onPressed: () => notifier.goTo(today),
+                Flexible(
+                  child: IntrinsicWidth(
+                    child: TfButton.secondary(
+                      label: l10n.calToday,
+                      onPressed: () => notifier.goTo(today),
+                    ),
+                  ),
                 ),
                 const SizedBox(width: TfSpacing.s2),
                 TfIconButton(

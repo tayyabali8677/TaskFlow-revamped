@@ -21,6 +21,7 @@ import 'goal_actions.dart';
 import 'savings_goal_card.dart';
 import 'savings_model.dart';
 import 'savings_providers.dart';
+import 'package:taskflow/src/core/layout/capped_header.dart';
 
 class SavingsScreen extends ConsumerStatefulWidget {
   const SavingsScreen({super.key});
@@ -88,7 +89,8 @@ class _SavingsScreenState extends ConsumerState<SavingsScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Align(
+          CappedHeader(
+              child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: TfSegmentedControl<GoalFilter>(
               semanticLabel: l10n.fsavFilterLabel,
@@ -107,7 +109,7 @@ class _SavingsScreenState extends ConsumerState<SavingsScreen> {
               ],
               onChanged: (f) => ref.read(goalFilterProvider.notifier).set(f),
             ),
-          ),
+          )),
           const SizedBox(height: TfSpacing.s4),
           Expanded(
             child: goals.when(

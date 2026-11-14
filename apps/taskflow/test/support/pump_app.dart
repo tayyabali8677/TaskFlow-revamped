@@ -138,6 +138,10 @@ Future<AppHarness> pumpApp(
   bool overlayScope = true,
   bool useApp = false,
   Locale? locale,
+
+  /// Replaces the localisation delegates (the pseudo-locale sweep serves
+  /// `pseudo_l10n.dart` strings this way).
+  List<LocalizationsDelegate<dynamic>>? delegates,
 }) async {
   locale ??= testLocale;
   assert(
@@ -231,7 +235,7 @@ Future<AppHarness> pumpApp(
                   darkTheme: darkTheme,
                   themeMode: ThemeMode.system,
                   localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                      delegates ?? AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
                   builder: scoped,
                 )
@@ -241,7 +245,7 @@ Future<AppHarness> pumpApp(
                   darkTheme: darkTheme,
                   themeMode: ThemeMode.system,
                   localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                      delegates ?? AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
                   builder: scoped,
                   home: home is Scaffold ? home : Scaffold(body: home),

@@ -255,6 +255,9 @@ void main() {
       expect(find.byKey(const ValueKey('kgr-local-note')), findsOneWidget);
       expect(find.text('Showing 2 of 4 nodes around the chosen one.'),
           findsOneWidget);
+      // The controls scroll inside 45% of the window.
+      await tester.ensureVisible(find.byKey(const ValueKey('kgr-all')));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('kgr-all')));
       await tester.pump();
       expect(find.byKey(const ValueKey('kgr-local-note')), findsNothing);

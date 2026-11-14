@@ -5,3 +5,11 @@
 # `flutter test` run (and CI) never touches the PNGs.
 tags:
   screenshot:
+  sweep:
+    timeout: 10m
+
+# `sweep`: the full overflow matrix of P9-T06 (7 languages x 3 text scales x 2
+# widths over every route, about 15 minutes). The merge gate skips it
+# (`flutter test -x sweep`); run it with
+#   flutter test -t sweep test/hardening/overflow_sweep_test.dart
+# or `tool/gate.sh --sweep`.
