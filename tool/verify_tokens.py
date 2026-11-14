@@ -1,33 +1,47 @@
 #!/usr/bin/env python3
 """
-Verify every colour token in docs/design/TOKENS.md meets its contrast requirement.
+Verify the colour tokens meet their contrast requirements, in light AND dark.
 
 Run:  python3 tool/verify_tokens.py
-Exit: 0 if every token passes, 1 if any fails.
+Exit: 0 if every pair passes, 1 if any fails.
 
-The token table below must be kept in step with TOKENS.md. If you change a
-colour there, change it here and re-run. A token that is not in this file is
-a token nobody has checked.
+The values are READ from packages/tf_ui/lib/src/tokens/colors.dart (the
+`TfColorSet.light` / `.dark`, `TfSidebarSet.light` / `.dark`, `TfStatusTone`
+and `TfPriorityLevel` blocks), so this script tests what the app ships and
+cannot drift from it. docs/design/TOKENS.md must still be kept in step by
+hand; packages/tf_ui/test/tokens/colors_test.dart pins the values.
 
-Requirements applied (WCAG 2.2):
+Every foreground/background pair the app really draws is listed below, per
+theme. Requirements (WCAG 2.2):
   1.4.3  Text                     4.5:1   (3:1 for >=24px or >=19px bold)
   1.4.11 Non-text UI + states     3:1
-  1.4.3  Disabled controls        exempt, but we still want it visible
-         Purely decorative parts  exempt (dividers that carry no meaning)
+  1.4.3  Disabled controls        exempt, recorded
+         Purely decorative parts  exempt (dividers that carry no meaning),
+                                  but separation targets below still apply
 """
 
+import os
+import re
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+COLORS_DART = os.path.join(HERE, "..", "packages", "tf_ui", "lib", "src", "tokens", "colors.dart")
+
 # ── colour maths ──────────────────────────────────────────────────────────
+
 
 def _lin(c):
     c = c / 255.0
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
 
-def luminance(hex_colour):
+def _rgb(hex_colour):
     h = hex_colour.lstrip("#")
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def luminance(hex_colour):
+    r, g, b = _rgb(hex_colour)
     return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
 
 
@@ -37,177 +51,219 @@ def contrast(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
-# ── backgrounds ───────────────────────────────────────────────────────────
-# Light text is checked against the CANVAS, not the white surface. The canvas
-# is the darker of the two, so it is the harder test. Passing there passes
-# everywhere.
+def mix(fg, bg, alpha):
+    """fg at `alpha` opacity over opaque bg."""
+    f, b = _rgb(fg), _rgb(bg)
+    return "#%02X%02X%02X" % tuple(round(f[i] * alpha + b[i] * (1 - alpha)) for i in range(3))
 
-LIGHT_CANVAS = "#FAF8F3"
-LIGHT_SURFACE = "#FFFFFF"
-DARK_CANVAS = "#0B1220"
-DARK_SURFACE = "#111B2E"
+
+def lerp(a, b, t):
+    """Flutter's Color.lerp(a, b, t) for opaque colours."""
+    return mix(b, a, t)
+
+
+# ── read the tokens from colors.dart ──────────────────────────────────────
+
+_SRC = open(COLORS_DART, encoding="utf-8").read()
+_COLOR = re.compile(r"Color\(0x([0-9A-Fa-f]{8})\)")
+
+
+def _hex(argb):
+    assert argb[:2].upper() == "FF", "tokens checked here must be opaque: " + argb
+    return "#" + argb[2:].upper()
+
+
+def _block(start_marker):
+    i = _SRC.index(start_marker)
+    j = _SRC.index("\n  );", i)
+    return _SRC[i:j]
+
+
+def _fields(block):
+    out = {}
+    for m in re.finditer(r"^\s+(\w+): Color\(0x([0-9A-Fa-f]{8})\),", block, re.M):
+        out[m.group(1)] = _hex(m.group(2))
+    chart = re.search(r"chart: \[(.*?)\]", block, re.S)
+    if chart:
+        out["chart"] = [_hex(x) for x in _COLOR.findall(chart.group(1))]
+    return out
+
+
+def _enum_pairs(name):
+    i = _SRC.index("enum %s {" % name)
+    j = _SRC.index(";", i)
+    rows = {}
+    for m in re.finditer(r"(\w+)\(Color\(0x(\w{8})\), Color\(0x(\w{8})\)\)", _SRC[i:j]):
+        rows[m.group(1)] = (_hex(m.group(2)), _hex(m.group(3)))
+    return rows
+
+
+LIGHT = _fields(_block("static const TfColorSet light"))
+DARK = _fields(_block("static const TfColorSet dark"))
+SIDE_L = _fields(_block("static const TfSidebarSet light"))
+SIDE_D = _fields(_block("static const TfSidebarSet dark"))
+STATUS = _enum_pairs("TfStatusTone")
+PRIORITY = _enum_pairs("TfPriorityLevel")
+
+TOOLTIP = _hex(re.search(r"static const Color tooltip = Color\(0x(\w{8})\)", _SRC).group(1))
+ON_TOOLTIP = _hex(re.search(r"static const Color onTooltip = Color\(0x(\w{8})\)", _SRC).group(1))
 
 TEXT = 4.5      # 1.4.3
 UI = 3.0        # 1.4.11
 EXEMPT = 0.0    # decorative or disabled: recorded, never enforced
 
-# ── the tokens ────────────────────────────────────────────────────────────
-# (name, value, background, minimum, note)
+CHECKS = []  # (name, fg, bg, minimum, note)
 
-CHECKS = [
-    # ---- light: text ----
-    ("text.primary",        "#0F2747", LIGHT_CANVAS, TEXT,   ""),
-    ("text.secondary",      "#4A5B72", LIGHT_CANVAS, TEXT,   ""),
-    ("text.muted",          "#617083", LIGHT_CANVAS, TEXT,   "timestamps, counts, metadata"),
-    ("text.disabled",       "#84909D", LIGHT_CANVAS, EXEMPT, "1.4.3 exempts disabled controls"),
 
-    # ---- light: accent, text vs fill ----
-    ("copper.text",         "#A0642C", LIGHT_CANVAS, TEXT,   ""),
-    ("copper.fill",         "#B87333", LIGHT_CANVAS, UI,     "bars, dots, icons, borders"),
-    ("success.text",        "#12843C", LIGHT_CANVAS, TEXT,   ""),
-    ("success.fill",        "#16A34A", LIGHT_CANVAS, UI,     ""),
-    ("warning.text",        "#9D6507", LIGHT_CANVAS, TEXT,   ""),
-    ("warning.fill",        "#C68009", LIGHT_CANVAS, UI,     ""),
-    ("danger.text",         "#DC2626", LIGHT_CANVAS, TEXT,   ""),
-    ("danger.fill",         "#DC2626", LIGHT_CANVAS, UI,     ""),
-    ("info.text",           "#2563EB", LIGHT_CANVAS, TEXT,   ""),
-    ("info.fill",           "#2563EB", LIGHT_CANVAS, UI,     ""),
+def add(name, fg, bg, need, note=""):
+    CHECKS.append((name, fg, bg, need, note))
 
-    # ---- light: structure ----
-    ("border.divider",      "#E6E1D8", LIGHT_CANVAS, EXEMPT, "decorative only, carries no state"),
-    ("border.interactive",  "#84909D", LIGHT_CANVAS, UI,     "input and control outlines"),
-    ("border.strong",       "#617083", LIGHT_CANVAS, UI,     ""),
-    ("focus.ring",          "#3B82F6", LIGHT_CANVAS, UI,     ""),
 
-    # ---- light: status (the six real statuses) ----
-    ("status.completed",    "#16A34A", LIGHT_CANVAS, UI,     ""),
-    ("status.inProgress",   "#2563EB", LIGHT_CANVAS, UI,     ""),
-    ("status.pending",      "#C68009", LIGHT_CANVAS, UI,     ""),
-    ("status.notStarted",   "#84909D", LIGHT_CANVAS, UI,     ""),
-    ("status.onHold",       "#7A5AA8", LIGHT_CANVAS, UI,     ""),
-    ("status.cancelled",    "#DC2626", LIGHT_CANVAS, UI,     ""),
+def theme_checks(tag, t, side, dark):
+    """Every pair one theme draws. `t` is the TfColorSet map."""
+    p = lambda s: "%s %s" % (tag, s)
 
-    # ---- light: priority (5 levels, each also needs a distinct glyph) ----
-    ("priority.veryHigh",   "#B3261E", LIGHT_CANVAS, TEXT,   ""),
-    ("priority.high",       "#A85410", LIGHT_CANVAS, TEXT,   ""),
-    ("priority.medium",     "#6B5E16", LIGHT_CANVAS, TEXT,   ""),
-    ("priority.low",        "#2F5E7A", LIGHT_CANVAS, TEXT,   ""),
-    ("priority.veryLow",    "#617083", LIGHT_CANVAS, TEXT,   ""),
+    canvas, surface, subtle, raised = t["background"], t["surface"], t["surfaceSubtle"], t["surfaceRaised"]
+    selected, accent_subtle = t["selected"], t["copperSubtle"]
+    backgrounds = [
+        ("canvas", canvas), ("surface", surface), ("raised", raised),
+        ("subtle", subtle), ("selected row", selected),
+    ]
 
-    # ---- dark: text ----
-    ("dark.text.primary",   "#E8EDF7", DARK_SURFACE, TEXT,   ""),
-    ("dark.text.secondary", "#B2B8C5", DARK_SURFACE, TEXT,   ""),
-    ("dark.text.muted",     "#9DA4B1", DARK_SURFACE, TEXT,   ""),
-    ("dark.text.disabled",  "#727988", DARK_SURFACE, EXEMPT, ""),
+    # ---- text roles on every neutral background ----
+    for role, key in (("text.primary", "textPrimary"), ("text.secondary", "textSecondary"),
+                      ("text.muted", "textMuted")):
+        for bgname, bg in backgrounds:
+            add(p("%s on %s" % (role, bgname)), t[key], bg, TEXT)
+        add(p("%s on accent.subtle" % role), t[key], accent_subtle, TEXT, "chip, tinted tile")
+    add(p("text.disabled on canvas"), t["textDisabled"], canvas, EXEMPT, "1.4.3 exempts disabled controls")
 
-    # ---- dark: accent ----
-    ("dark.copper",         "#D28B57", DARK_SURFACE, TEXT,   ""),
-    ("dark.success",        "#22C55E", DARK_SURFACE, TEXT,   ""),
-    ("dark.warning",        "#FBBF24", DARK_SURFACE, TEXT,   ""),
-    ("dark.danger",         "#EF4444", DARK_SURFACE, TEXT,   ""),
-    ("dark.info",           "#3B82F6", DARK_SURFACE, TEXT,   ""),
+    # ---- the accent: words, marks, and labels on a filled control ----
+    for bgname, bg in backgrounds + [("accent.subtle", accent_subtle)]:
+        add(p("accent.text on %s" % bgname), t["copperText"], bg, TEXT, "due-today label, links, empty-state icon")
+    add(p("primary (checkbox, tab underline) on canvas"), t["primary"], canvas, UI)
+    add(p("primary on surface"), t["primary"], surface, UI)
+    add(p("accent.fill on canvas"), t["copperFill"], canvas, UI, "bars, dots, icons")
+    add(p("accent.fill on surface"), t["copperFill"], surface, UI)
+    add(p("accent.fill on subtle (progress track)"), t["copperFill"], subtle, UI, "TfProgressBar")
+    add(p("onPrimary on primary"), t["onPrimary"], t["primary"], TEXT, "primary button label")
+    add(p("onPrimary on primary hover"), t["onPrimary"], t["primaryHover"], TEXT, "label on hover fill")
+    add(p("onPrimary on primary pressed"), t["onPrimary"], t["primaryPressed"], TEXT, "label on pressed fill")
+    add(p("onCopper icon on accent.fill"), t["onCopper"], t["copperFill"], UI, "FAB glyph, icon only")
+    # Selected chip: primary at 12% over the surface, label text.primary.
+    chip = mix(t["primary"], surface, 0.12)
+    add(p("text.primary on selected chip"), t["textPrimary"], chip, TEXT, "primary 12% over surface")
+    for tint, a in (("data-table/month-grid tint", 0.10),):
+        add(p("text.primary on primary %d%% tint" % round(a * 100)), t["textPrimary"],
+            mix(t["primary"], surface, a), TEXT, tint)
 
-    # ---- dark: structure ----
-    ("dark.border.divider",     "#2B3446", DARK_SURFACE, EXEMPT, "decorative only"),
-    ("dark.border.interactive", "#727988", DARK_SURFACE, UI,     ""),
-    ("dark.focus.ring",         "#60A5FA", DARK_SURFACE, UI,     ""),
+    # ---- semantic families ----
+    for fam in ("success", "warning", "danger", "info"):
+        text, fill, soft = t[fam + "Text"], t[fam + "Fill"], t[fam + "Soft"]
+        add(p("%s.text on canvas" % fam), text, canvas, TEXT)
+        add(p("%s.text on surface" % fam), text, surface, TEXT)
+        add(p("%s.text on %s.soft" % (fam, fam)), text, soft, TEXT, "semantic text on its soft background")
+        add(p("%s.fill on canvas" % fam), fill, canvas, UI)
+        add(p("%s.fill on surface" % fam), fill, surface, UI)
+        add(p("%s.text icon on %s.soft" % (fam, fam)), text, soft, UI, "banner and error card icon")
+        add(p("text.primary on %s.soft" % fam), t["textPrimary"], soft, TEXT, "banner text")
+        add(p("text.secondary on %s.soft" % fam), t["textSecondary"], soft, TEXT, "error card message")
+        add(p("text.muted on %s.soft" % fam), t["textMuted"], soft, TEXT, "banner meta")
+    add(p("onDanger on danger.text"), t["onDanger"], t["dangerText"], TEXT, "destructive button")
+    add(p("onDanger on danger hover"), t["onDanger"], lerp(t["dangerText"], t["textPrimary"], 0.08), TEXT,
+        "TfButton.destructive hover")
+    add(p("onDanger on danger pressed"), t["onDanger"], lerp(t["dangerText"], t["textPrimary"], 0.16), TEXT,
+        "TfButton.destructive pressed")
 
-    # ---- labels sitting ON a filled control ----
-    # A filled button's own label is text and needs 4.5:1 against the fill it
-    # sits on, which is a different test from the fill against the canvas.
-    # The bright fills fail this: white on copper #B87333 is only 3.79:1.
-    # So a white-label button uses the family's TEXT value as its fill.
-    ("white on navy",           "#FFFFFF", "#0F2747", TEXT, "primary button"),
-    ("white on copper.text",    "#FFFFFF", "#A0642C", TEXT, "copper button fill"),
-    ("white on success.text",   "#FFFFFF", "#12843C", TEXT, ""),
-    ("white on warning.text",   "#FFFFFF", "#9D6507", TEXT, ""),
-    ("white on danger",         "#FFFFFF", "#DC2626", TEXT, "destructive button"),
-    ("white on info",           "#FFFFFF", "#2563EB", TEXT, ""),
-    ("white on copper.fill",    "#FFFFFF", "#B87333", UI,   "icon only, never a label"),
-    ("white on tooltip",        "#FFFFFF", "#0F2747", TEXT, ""),
-    ("onCopper dark icon",      "#0B1220", "#D28B57", UI,   "icon on dark copper.fill (TfColorSet.onCopper)"),
+    # ---- structure ----
+    for bgname, bg in (("canvas", canvas), ("surface", surface), ("raised", raised)):
+        add(p("border.interactive on %s" % bgname), t["borderInteractive"], bg, UI, "input and control outlines")
+    add(p("border.strong on canvas"), t["borderStrong"], canvas, UI)
+    add(p("border.strong on surface"), t["borderStrong"], surface, UI)
+    for bgname, bg in (("canvas", canvas), ("surface", surface), ("subtle", subtle), ("selected row", selected)):
+        add(p("focus.ring on %s" % bgname), t["focusRing"], bg, UI)
+    add(p("border.divider on canvas"), t["borderDivider"], canvas, EXEMPT, "decorative only, carries no state")
+    # Separation targets (not WCAG: a card must read as a card).
+    if dark:
+        add(p("separation: canvas to surface"), surface, canvas, 1.15, "audit finding 6/7: was 1.09")
+        add(p("separation: surface to raised"), raised, surface, 1.10)
+        add(p("separation: divider on surface"), t["borderDivider"], surface, 1.4, "hairline replaces shadow")
+    else:
+        add(p("separation: divider on surface"), t["borderDivider"], surface, 1.2, "hairline")
+    add(p("skeleton block on canvas"), subtle, canvas, EXEMPT, "placeholder, carries no meaning")
 
-    # ---- desktop sidebar: fixed navy in both themes (TOKENS section 19) ----
-    ("sidebar.text",            "#E8EDF7", "#0F2747", TEXT, "idle label and icon"),
-    ("sidebar.textActive",      "#E0B08A", "#0F2747", TEXT, "active label and icon"),
-    ("sidebar.textActive pill", "#E0B08A", "#1B3A63", TEXT, "active on its pill"),
-    ("sidebar.text on pill",    "#E8EDF7", "#1B3A63", TEXT, "pressed row"),
-    ("sidebar.text on hover",   "#E8EDF7", "#16314F", TEXT, "hovered row"),
-    ("sidebar.wordmark",        "#FFFFFF", "#0F2747", TEXT, ""),
-    ("sidebar.focusRing",       "#60A5FA", "#0F2747", UI,   ""),
-    ("sidebar.textMuted",       "#B2B8C5", "#0F2747", TEXT, "counts on the rail"),
-    ("sidebar.textMuted pill",  "#B2B8C5", "#1B3A63", TEXT, "counts on the active pill"),
-    ("sidebar.textDisabled",    "#8798B0", "#0F2747", EXEMPT, "kept visible anyway, 5.1:1"),
-    ("sidebar.divider",         "#2B4468", "#0F2747", EXEMPT, "decorative only"),
+    # ---- status (dot or glyph) and priority (glyph and text) ----
+    idx = 1 if dark else 0
+    for name, pair in STATUS.items():
+        add(p("status.%s on canvas" % name), pair[idx], canvas, UI)
+        add(p("status.%s on surface" % name), pair[idx], surface, UI)
+    for name, pair in PRIORITY.items():
+        add(p("priority.%s on canvas" % name), pair[idx], canvas, TEXT, "glyph and label")
+        add(p("priority.%s on surface" % name), pair[idx], surface, TEXT)
+        add(p("priority.%s on selected row" % name), pair[idx], selected, TEXT)
 
-    # ---- destructive button states and dark priority glyphs (tf_ui) ----
-    ("dark label on danger",    "#0B1220", "#EF4444", TEXT, "dark destructive button (onDanger)"),
-    ("light destructive hover label", "#FFFFFF", "#CC2629", TEXT, "light button label on hover fill"),
-    ("light destructive pressed label", "#FFFFFF", "#BB262B", TEXT, "light button label on pressed fill"),
-    ("dark destructive hover label", "#0B1220", "#EE5252", TEXT, "dark button label on hover fill"),
-    ("dark destructive pressed label", "#0B1220", "#EE5F61", TEXT, "dark button label on pressed fill"),
-    ("dark priority veryHigh", "#F0746C", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
-    ("dark priority high", "#E39052", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
-    ("dark priority medium", "#CDB84C", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
-    ("dark priority low", "#6AA6C8", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
-    ("dark priority veryLow", "#617083", DARK_SURFACE, UI, "glyph; TfPriorityLevel.darkColor"),
+    # ---- chart marks: lead accent plus neutral steps ----
+    for i, col in enumerate(t["chart"]):
+        add(p("chart %s on surface" % ("lead" if i == 0 else "step %d" % i)), col, surface, UI)
+        add(p("chart %s on raised" % ("lead" if i == 0 else "step %d" % i)), col, raised, UI)
 
-    # ---- overlays and states (tf_ui wave A: banner, error card, progress) ----
-    # Soft backgrounds carry text.primary (and text.secondary for the error
-    # card's message); the family's TEXT value draws the icon on top of them.
-    # Dark soft fills are the family fill at 16% over the dark surface.
-    ("light text.primary on info.soft",    "#0F2747", "#E8EDFB", TEXT, "banner text"),
-    ("light text.primary on warning.soft", "#0F2747", "#FAF0DE", TEXT, "banner text"),
-    ("light text.primary on danger.soft",  "#0F2747", "#FBE9E7", TEXT, "banner and error card text"),
-    ("light text.secondary on danger.soft", "#4A5B72", "#FBE9E7", TEXT, "error card message"),
-    ("light info.text icon on info.soft",       "#2563EB", "#E8EDFB", UI, "banner icon"),
-    ("light warning.text icon on warning.soft", "#9D6507", "#FAF0DE", UI, "banner icon"),
-    ("light danger.text icon on danger.soft",   "#DC2626", "#FBE9E7", UI, "banner and error card icon"),
-    ("dark text.primary on info.soft",    "#E8EDF7", "#182B4E", TEXT, "banner text (info 16% on surface)"),
-    ("dark text.primary on warning.soft", "#E8EDF7", "#36352C", TEXT, "banner text (warning 16% on surface)"),
-    ("dark text.primary on danger.soft",  "#E8EDF7", "#352232", TEXT, "banner and error card text (danger 16% on surface)"),
-    ("dark text.secondary on danger.soft", "#B2B8C5", "#352232", TEXT, "error card message"),
-    ("dark info.text icon on info.soft",       "#3B82F6", "#182B4E", UI, "banner icon"),
-    ("dark warning.text icon on warning.soft", "#FBBF24", "#36352C", UI, "banner icon"),
-    ("dark danger.text icon on danger.soft",   "#EF4444", "#352232", UI, "banner and error card icon"),
-    ("light text.primary on surface.subtle",   "#0F2747", "#F1EDE6", TEXT, "consequence list, details text"),
-    ("dark text.primary on surface.subtle",    "#E8EDF7", "#1B263B", TEXT, "consequence list"),
-    ("light text.secondary on surface.subtle", "#4A5B72", "#F1EDE6", TEXT, "error details text"),
-    ("dark text.secondary on surface.subtle",  "#B2B8C5", "#1B263B", TEXT, "error details text"),
-    ("light progress fill on track",  "#B87333", "#F1EDE6", UI, "TfProgressBar: copper.fill on surface.subtle"),
-    ("dark progress fill on track",   "#D28B57", "#1B263B", UI, "TfProgressBar: copper.fill on surface.subtle"),
-    ("light skeleton block on canvas", "#F1EDE6", LIGHT_CANVAS, EXEMPT, "placeholder, carries no meaning"),
-    ("dark skeleton block on canvas",  "#1B263B", DARK_CANVAS, EXEMPT, "placeholder, carries no meaning"),
-]
+    # ---- sidebar ----
+    sb = side["background"]
+    add(p("sidebar.text on sidebar"), side["text"], sb, TEXT, "idle label and icon")
+    add(p("sidebar.textActive on sidebar"), side["textActive"], sb, TEXT)
+    add(p("sidebar.textActive on active pill"), side["textActive"], side["pillActive"], TEXT)
+    add(p("sidebar.text on active pill"), side["text"], side["pillActive"], TEXT, "pressed row")
+    add(p("sidebar.text on hover"), side["text"], side["pillHover"], TEXT, "hovered row")
+    add(p("sidebar.textMuted on sidebar"), side["textMuted"], sb, TEXT, "counts on the rail")
+    add(p("sidebar.textMuted on active pill"), side["textMuted"], side["pillActive"], TEXT)
+    add(p("sidebar.textMuted on hover"), side["textMuted"], side["pillHover"], TEXT)
+    add(p("sidebar.wordmark on sidebar"), side["wordmark"], sb, TEXT)
+    add(p("sidebar.focusRing on sidebar"), side["focusRing"], sb, UI)
+    add(p("sidebar.focusRing on active pill"), side["focusRing"], side["pillActive"], UI)
+    add(p("sidebar.textDisabled on sidebar"), side["textDisabled"], sb, EXEMPT, "kept visible anyway")
+    add(p("sidebar.divider on sidebar"), side["divider"], sb, EXEMPT, "decorative only")
+    if dark:
+        # Depth must not invert: the rail is darker than the page.
+        add(p("sidebar darker than canvas"), canvas, sb, 1.02, "luminance ratio canvas:sidebar")
+
+
+theme_checks("light", LIGHT, SIDE_L, dark=False)
+theme_checks("dark", DARK, SIDE_D, dark=True)
+
+# ---- tooltip (same in both themes) ----
+add("tooltip text on tooltip", ON_TOOLTIP, TOOLTIP, TEXT)
+add("tooltip hint (white 70%) on tooltip", mix(ON_TOOLTIP, TOOLTIP, 0.7), TOOLTIP, TEXT, "shortcut hint")
 
 
 def main():
     failures = []
-    print(f"{'token':26} {'value':9} {'on':9} {'ratio':>7}  {'need':>6}  result")
-    print("-" * 78)
+    width = max(len(c[0]) for c in CHECKS) + 2
+    print(f"{'pair':{width}} {'fg':9} {'bg':9} {'ratio':>7}  {'need':>5}  result")
+    print("-" * (width + 46))
 
-    for name, value, bg, need, note in CHECKS:
-        ratio = contrast(value, bg)
+    for name, fg, bg, need, note in CHECKS:
+        ratio = contrast(fg, bg)
         if need == EXEMPT:
             result = "exempt"
         elif ratio >= need:
             result = "pass"
         else:
             result = "FAIL"
-            failures.append((name, value, bg, ratio, need))
-        need_str = "-" if need == EXEMPT else f"{need:.1f}"
-        print(f"{name:26} {value:9} {bg:9} {ratio:6.2f}:1  {need_str:>6}  {result}"
+            failures.append((name, fg, bg, ratio, need))
+        need_str = "-" if need == EXEMPT else f"{need:.2f}".rstrip("0").rstrip(".")
+        print(f"{name:{width}} {fg:9} {bg:9} {ratio:6.2f}:1  {need_str:>5}  {result}"
               + (f"   ({note})" if note else ""))
 
-    print("-" * 78)
+    print("-" * (width + 46))
     if failures:
-        print(f"\n{len(failures)} token(s) FAILED:\n")
-        for name, value, bg, ratio, need in failures:
-            print(f"  {name} = {value} on {bg}: {ratio:.2f}:1, needs {need:.1f}:1")
+        print(f"\n{len(failures)} pair(s) FAILED:\n")
+        for name, fg, bg, ratio, need in failures:
+            print(f"  {name}: {fg} on {bg} = {ratio:.2f}:1, needs {need:g}:1")
         print("\nDarken the foreground or lighten the background until it passes.")
         return 1
 
-    print(f"\nAll {len(CHECKS)} tokens pass.")
+    enforced = sum(1 for c in CHECKS if c[3] != EXEMPT)
+    print(f"\nAll {len(CHECKS)} pairs pass ({enforced} enforced, {len(CHECKS) - enforced} exempt).")
     return 0
 
 

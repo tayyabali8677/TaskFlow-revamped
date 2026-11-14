@@ -1,5 +1,5 @@
 /// Tooltip, F-02 item 19. `docs/design/TOKENS.md` section 16: a dark
-/// `#0F2747` surface in both themes, white text, `radius.sm`, 8px horizontal
+/// `#0F231E` surface in both themes, white text, `radius.sm`, 8px horizontal
 /// padding. Desktop shows it on hover; Android on long-press. Motion is
 /// "fast in, instant out" (section 17.3).
 library;
@@ -107,7 +107,7 @@ final class _TfTooltipState extends State<TfTooltip> {
     final textStyle = Theme.of(context)
         .textTheme
         .labelLarge
-        ?.copyWith(color: Colors.white, fontSize: 12, height: 1.3);
+        ?.copyWith(color: TfColorSet.onTooltip, fontSize: 12, height: 1.3);
     final hint = widget.shortcutHint;
     return Positioned(
       left: 0,
@@ -127,8 +127,8 @@ final class _TfTooltipState extends State<TfTooltip> {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: TfColorSet.tooltip,
-                  // A hairline keeps it visible over the navy sidebar.
-                  border: Border.all(color: const Color(0x33FFFFFF)),
+                  // A hairline keeps it visible over the dark sidebar.
+                  border: Border.all(color: TfColorSet.tooltipHairline),
                   borderRadius: BorderRadius.circular(TfRadius.sm),
                 ),
                 child: Padding(
@@ -147,7 +147,7 @@ final class _TfTooltipState extends State<TfTooltip> {
                           Text(
                             hint,
                             style: textStyle?.copyWith(
-                              color: Colors.white.withValues(alpha: 0.7),
+                              color: TfColorSet.onTooltipMuted,
                             ),
                           ),
                         ],

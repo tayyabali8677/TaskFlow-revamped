@@ -54,7 +54,7 @@ enum TfNavTone {
   /// The theme's own surfaces.
   standard,
 
-  /// The fixed navy sidebar (`TfSidebarColors`). A [TfNavItem.sidebar.count]
+  /// The sidebar rail (`TfColorSet.sidebar`). A [TfNavItem.sidebar.count]
   /// is not supported on navy.
   onNavy,
 }
@@ -172,10 +172,10 @@ final class TfNavItem extends StatelessWidget {
   Widget _iconWidget(TfColorSet c, TfInteractionState state) {
     final color = _navy
         ? (state.disabled
-            ? TfSidebarColors.textDisabled
+            ? c.sidebar.textDisabled
             : selected
-                ? TfSidebarColors.textActive
-                : TfSidebarColors.text)
+                ? c.sidebar.textActive
+                : c.sidebar.text)
         : state.disabled
             ? c.textDisabled
             : selected
@@ -192,8 +192,8 @@ final class TfNavItem extends StatelessWidget {
 
   Color _pill(TfColorSet c, TfInteractionState state) {
     if (_navy) {
-      if (selected || state.pressed) return TfSidebarColors.pillActive;
-      if (state.hovered) return TfSidebarColors.pillHover;
+      if (selected || state.pressed) return c.sidebar.pillActive;
+      if (state.hovered) return c.sidebar.pillHover;
       return Colors.transparent;
     }
     if (selected) return c.surfaceSubtle;
@@ -204,10 +204,10 @@ final class TfNavItem extends StatelessWidget {
 
   Color _textColor(TfColorSet c, TfInteractionState state) => _navy
       ? (state.disabled
-          ? TfSidebarColors.textDisabled
+          ? c.sidebar.textDisabled
           : selected
-              ? TfSidebarColors.textActive
-              : TfSidebarColors.text)
+              ? c.sidebar.textActive
+              : c.sidebar.text)
       : state.disabled
           ? c.textDisabled
           : selected
@@ -233,9 +233,9 @@ final class TfNavItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(TfRadius.md),
         boxShadow: _navy
             ? (state.focused
-                ? const [
+                ? [
                     BoxShadow(
-                      color: TfSidebarColors.focusRing,
+                      color: c.sidebar.focusRing,
                       spreadRadius: TfFocusRing.width,
                     ),
                   ]
@@ -261,7 +261,7 @@ final class TfNavItem extends StatelessWidget {
                   TfCount(
                     count: count!,
                     semanticLabel: countSemanticLabel,
-                    color: _navy ? TfSidebarColors.textMuted : null,
+                    color: _navy ? c.sidebar.textMuted : null,
                   ),
                 ],
               ],

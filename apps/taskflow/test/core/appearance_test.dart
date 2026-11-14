@@ -100,13 +100,16 @@ void main() {
           isTrue);
     });
 
-    test('a different accent replaces only the copper family', () {
+    test('a different accent replaces only the accent family', () {
       final set = applyAccent(TfColorSet.light, 'blue');
       expect(set.copperFill, isNot(TfColorSet.light.copperFill));
       expect(set.copperText, isNot(TfColorSet.light.copperText));
       expect(set.background, TfColorSet.light.background);
       expect(set.dangerText, TfColorSet.light.dangerText);
-      expect(set.focusRing, TfColorSet.light.focusRing);
+      // The primary button and the focus ring follow the accent.
+      expect(set.primary, set.copperText);
+      expect(set.focusRing, set.copperText);
+      expect(set.sidebar, TfColorSet.light.sidebar);
     });
 
     test('adjusted says whether the colour moved', () {
@@ -116,13 +119,32 @@ void main() {
           isFalse);
     });
 
+    test('primary button label keeps 4.5:1 in every state, every accent', () {
+      for (final base in [TfColorSet.light, TfColorSet.dark]) {
+        for (final id in [...curatedAccents.map((a) => a.id), '#FFFF00']) {
+          final set = applyAccent(base, id);
+          for (final fill in [
+            set.primary,
+            set.primaryHover,
+            set.primaryPressed,
+          ]) {
+            expect(
+              contrastRatio(set.onPrimary, fill),
+              greaterThanOrEqualTo(4.5),
+              reason: '$id in ${base.brightness.name}',
+            );
+          }
+        }
+      }
+    });
+
     test('the label colour on an accent fill is the more readable of two', () {
       for (final base in [TfColorSet.light, TfColorSet.dark]) {
         for (final a in curatedAccents.skip(1)) {
           final set = applyAccent(base, a.id);
           final onFill = contrastRatio(set.onCopper, set.copperFill);
-          const white = Color(0xFFFFFFFF);
-          const ink = Color(0xFF0B1220);
+          final white = TfColorSet.light.surface;
+          final ink = TfColorSet.dark.onPrimary;
           final best = contrastRatio(white, set.copperFill) >
                   contrastRatio(ink, set.copperFill)
               ? contrastRatio(white, set.copperFill)

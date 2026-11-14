@@ -6,22 +6,76 @@ import 'package:tf_ui/tf_ui.dart';
 
 void main() {
   test('light background matches TOKENS.md section 1', () {
-    expect(TfColorSet.light.background, const Color(0xFFFAF8F3));
+    expect(TfColorSet.light.background, const Color(0xFFF5F9F7));
   });
 
   test('dark background matches TOKENS.md section 2', () {
-    expect(TfColorSet.dark.background, const Color(0xFF0B1220));
+    expect(TfColorSet.dark.background, const Color(0xFF08100E));
   });
 
   test('copper text and fill differ, per TOKENS.md section 3', () {
-    expect(TfColorSet.light.copperText, const Color(0xFFA0642C));
-    expect(TfColorSet.light.copperFill, const Color(0xFFB87333));
+    expect(TfColorSet.light.copperText, const Color(0xFF0B7A71));
+    expect(TfColorSet.light.copperFill, const Color(0xFF0E9488));
     expect(TfColorSet.light.copperText, isNot(TfColorSet.light.copperFill));
   });
 
-  test('danger text and fill are the same value, per TOKENS.md section 4', () {
-    expect(TfColorSet.light.dangerText, TfColorSet.light.dangerFill);
-    expect(TfColorSet.light.dangerText, const Color(0xFFDC2626));
+  test(
+      'danger text is the darker value, fill the brighter, per TOKENS.md '
+      'section 4', () {
+    expect(TfColorSet.light.dangerFill, const Color(0xFFD23A3A));
+    expect(TfColorSet.light.dangerText, const Color(0xFFC42B2B));
+  });
+
+  test('primary is the accent text value in both themes', () {
+    for (final c in [TfColorSet.light, TfColorSet.dark]) {
+      expect(c.primary, c.copperText);
+      expect(_contrastRatio(c.onPrimary, c.primary), greaterThanOrEqualTo(4.5));
+      expect(
+        _contrastRatio(c.onPrimary, c.primaryHover),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        _contrastRatio(c.onPrimary, c.primaryPressed),
+        greaterThanOrEqualTo(4.5),
+      );
+    }
+  });
+
+  test('dark has its own character, not an inversion of light', () {
+    const d = TfColorSet.dark;
+    const l = TfColorSet.light;
+    // Layers separate by lightness: canvas, surface, raised step up.
+    expect(_contrastRatio(d.surface, d.background), greaterThanOrEqualTo(1.15));
+    expect(
+      _contrastRatio(d.surfaceRaised, d.surface),
+      greaterThanOrEqualTo(1.10),
+    );
+    // Depth does not invert: the sidebar is darker than the page.
+    expect(
+      _relativeLuminance(d.sidebar.background),
+      lessThan(_relativeLuminance(d.background)),
+    );
+    // Light mode has a light rail, not a navy slab.
+    expect(
+      _relativeLuminance(l.sidebar.background),
+      greaterThan(0.5),
+    );
+    // Status and semantic colours are dark-specific values.
+    for (final tone in TfStatusTone.values) {
+      expect(tone.darkColor, isNot(tone.color));
+    }
+    expect(d.dangerText, isNot(l.dangerText));
+    expect(d.successText, isNot(l.successText));
+  });
+
+  test('chart ramp is the lead accent plus four neutral steps', () {
+    for (final c in [TfColorSet.light, TfColorSet.dark]) {
+      expect(c.chart, hasLength(5));
+      expect(c.chart.first, c.copperFill);
+      for (final mark in c.chart) {
+        expect(_contrastRatio(mark, c.surface), greaterThanOrEqualTo(3.0));
+      }
+    }
   });
 
   test('text.muted clears 4.5:1, the value section 5 says failed before', () {

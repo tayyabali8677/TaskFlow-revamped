@@ -143,7 +143,10 @@ void main() {
         );
         await tester.pumpAndSettle();
         final style = tester.widget<Text>(find.text('6')).style!;
-        expect(style.color, TfSidebarColors.textMuted);
+        final set = brightness == Brightness.dark
+            ? TfColorSet.dark.sidebar
+            : TfColorSet.light.sidebar;
+        expect(style.color, set.textMuted);
       }
     });
 

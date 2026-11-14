@@ -308,7 +308,7 @@ class NoteTile extends ConsumerWidget {
       container: true,
       selected: selected,
       child: Material(
-        color: selected ? c.surfaceSubtle : Colors.transparent,
+        color: selected ? c.selected : Colors.transparent,
         shape: card
             ? RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(TfRadius.lg),

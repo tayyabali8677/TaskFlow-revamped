@@ -6059,6 +6059,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get appearAccentBody => _p(super.appearAccentBody);
   @override
+  String get appearAccentTeal => _p(super.appearAccentTeal);
+  @override
   String get appearAccentCopper => _p(super.appearAccentCopper);
   @override
   String get appearAccentNavy => _p(super.appearAccentNavy);

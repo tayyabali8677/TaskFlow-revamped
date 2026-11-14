@@ -510,7 +510,7 @@ class _RowShell extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: TfSize.m),
               child: Material(
-                color: selected ? c.surfaceSubtle : Colors.transparent,
+                color: selected ? c.selected : Colors.transparent,
                 borderRadius: BorderRadius.circular(TfRadius.md),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(TfRadius.md),

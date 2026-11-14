@@ -176,10 +176,10 @@ void main() {
           expect(fillOf(tester), colors.primary);
           final gesture = await hover(tester, find.byType(TfButton));
           await tester.pumpAndSettle();
-          expect(fillOf(tester), colors.primary.withValues(alpha: 0.92));
+          expect(fillOf(tester), colors.primaryHover);
           await gesture.down(tester.getCenter(find.byType(TfButton)));
           await tester.pumpAndSettle();
-          expect(fillOf(tester), colors.primary.withValues(alpha: 0.85));
+          expect(fillOf(tester), colors.primaryPressed);
           await gesture.up();
         });
 

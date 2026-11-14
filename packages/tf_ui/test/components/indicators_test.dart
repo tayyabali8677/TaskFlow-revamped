@@ -355,15 +355,24 @@ void main() {
         tester,
       ) async {
         const hex = {
-          TfStatusTone.completed: 0xFF16A34A,
-          TfStatusTone.inProgress: 0xFF2563EB,
-          TfStatusTone.pending: 0xFFC68009,
-          TfStatusTone.notStarted: 0xFF84909D,
+          TfStatusTone.completed: 0xFF3E9B47,
+          TfStatusTone.inProgress: 0xFF2B7BD0,
+          TfStatusTone.pending: 0xFFC58100,
+          TfStatusTone.notStarted: 0xFF6F8A81,
           TfStatusTone.onHold: 0xFF7A5AA8,
-          TfStatusTone.cancelled: 0xFFDC2626,
+          TfStatusTone.cancelled: 0xFFD23A3A,
+        };
+        const darkHex = {
+          TfStatusTone.completed: 0xFF6FCB7A,
+          TfStatusTone.inProgress: 0xFF6DB4EE,
+          TfStatusTone.pending: 0xFFE8B04A,
+          TfStatusTone.notStarted: 0xFF93ABA3,
+          TfStatusTone.onHold: 0xFFB096DA,
+          TfStatusTone.cancelled: 0xFFF27A72,
         };
         for (final tone in TfStatusTone.values) {
           expect(tone.color, Color(hex[tone]!));
+          expect(tone.darkColor, Color(darkHex[tone]!));
           final shown = tone.colorFor(entry.value);
           await tester.pumpWidget(
             tfHarness(

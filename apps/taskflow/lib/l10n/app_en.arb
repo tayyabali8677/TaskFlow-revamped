@@ -4759,6 +4759,7 @@
   "@appearTextPercent": {"placeholders": {"percent": {"type": "int"}}},
   "appearAccentTitle": "Accent colour",
   "appearAccentBody": "Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.",
+  "appearAccentTeal": "Teal",
   "appearAccentCopper": "Copper",
   "appearAccentNavy": "Navy",
   "appearAccentBlue": "Blue",

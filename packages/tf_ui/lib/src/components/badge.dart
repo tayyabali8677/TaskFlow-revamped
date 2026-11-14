@@ -125,7 +125,7 @@ final class TfCount extends StatelessWidget {
   final String? semanticLabel;
 
   /// Overrides the muted text colour, for surfaces that are not the page
-  /// canvas (the navy sidebar passes `TfSidebarColors.textMuted`).
+  /// canvas (the sidebar passes its own `textMuted`).
   final Color? color;
 
   @override

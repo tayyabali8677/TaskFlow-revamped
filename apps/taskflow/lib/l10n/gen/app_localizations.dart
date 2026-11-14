@@ -22970,6 +22970,12 @@ abstract class AppLocalizations {
   /// **'Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.'**
   String get appearAccentBody;
 
+  /// No description provided for @appearAccentTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get appearAccentTeal;
+
   /// No description provided for @appearAccentCopper.
   ///
   /// In en, this message translates to:

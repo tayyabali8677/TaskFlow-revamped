@@ -3810,6 +3810,7 @@
   "appearTextPercent": "{percent}%",
   "appearAccentTitle": "强调色",
   "appearAccentBody": "用于按钮、高亮和进度。必要时会调整颜色，以确保其上的文字清晰可读。",
+  "appearAccentTeal": "青绿色",
   "appearAccentCopper": "铜色",
   "appearAccentNavy": "藏青色",
   "appearAccentBlue": "蓝色",

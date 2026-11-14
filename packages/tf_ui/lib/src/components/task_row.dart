@@ -475,7 +475,7 @@ final class TfTaskRowState extends State<TfTaskRow> {
     final Color? fill = w.dragging
         ? c.surface
         : w.selected
-            ? c.surfaceSubtle
+            ? c.selected
             : _hovered
                 ? c.surfaceSubtle.withValues(alpha: 0.6)
                 : null;
