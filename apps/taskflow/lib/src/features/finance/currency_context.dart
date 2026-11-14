@@ -18,6 +18,7 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../../di/data_providers.dart' show preferenceStoreProvider;
 import '../../di/providers.dart';
+import '../../l10n/format_scope.dart';
 
 /// The currency every new account starts in until the person says otherwise.
 const Currency defaultFinanceCurrency = Currency.pkr;
@@ -85,8 +86,23 @@ final selectedMonthProvider =
 );
 
 /// The text of [money] for [compact] or exact display.
-String moneyLabel(Money money, {bool compact = false}) =>
-    compact ? money.formatCompact() : money.format();
+///
+/// Without [format] (or in English with Western digits, where `Money.format`
+/// already reads right) this is the domain's own text; otherwise the exact
+/// figure follows the language's separators, symbol position and digits
+/// (`TfLocaleFormat.formatMoney`, P9-L4) and the compact one takes its digits.
+String moneyLabel(
+  Money money, {
+  bool compact = false,
+  TfLocaleFormat? format,
+}) {
+  final plain = format == null ||
+      (format.locale.lang == TfLang.en && !format.nativeDigits);
+  if (plain) return compact ? money.formatCompact() : money.format();
+  return compact
+      ? format.digits(money.formatCompact())
+      : format.formatMoney(money);
+}
 
 /// An amount as text: tabular figures, the exact figure spoken, and a tooltip
 /// free layout that never wraps mid-figure.
@@ -118,10 +134,11 @@ class MoneyText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = style ?? Theme.of(context).textTheme.bodyMedium!;
-    final shown = moneyLabel(money, compact: compact);
+    final format = TfFormatScope.of(context);
+    final shown = moneyLabel(money, compact: compact, format: format);
     final text = signed && money.isPositive ? '+$shown' : shown;
     return Semantics(
-      label: money.format(),
+      label: moneyLabel(money, format: format),
       excludeSemantics: true,
       child: Text(
         text,

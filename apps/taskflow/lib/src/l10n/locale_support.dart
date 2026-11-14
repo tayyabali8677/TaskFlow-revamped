@@ -69,3 +69,53 @@ List<TfLocaleInfo> selectableLocales([Iterable<Locale>? complete]) {
 bool isRtlLocale(Locale locale) => declaredLocales.any(
       (i) => i.locale.languageCode == locale.languageCode && i.isRtl,
     );
+
+/// The stored form of a language choice: the BCP 47 tag (`en`, `zh-Hans`),
+/// or null for "follow the system".
+String? languageTagOf(Locale? locale) => locale?.toLanguageTag();
+
+/// The selectable locale a stored [tag] names, or null (system) for a
+/// missing, unknown or not-selectable value, so a damaged or stale preference
+/// never leaves the app in a language it has no strings for.
+Locale? declaredLocaleForTag(String? tag, [Iterable<Locale>? complete]) {
+  if (tag == null) return null;
+  for (final info in selectableLocales(complete)) {
+    if (info.locale.toLanguageTag() == tag) return info.locale;
+  }
+  return null;
+}
+
+/// The language the app uses when the person has not chosen one (P9-L3): the
+/// first of the device's preferred [device] locales that a selectable
+/// language covers, else English. `zh_CN`, `zh-Hans`, `zh-SG` and also
+/// `zh-Hant` resolve to Simplified Chinese (the only Chinese shipped, D-01);
+/// `ar_EG` to Arabic; `es_MX` to Spanish; `ur_PK` to Urdu; anything else to
+/// English.
+Locale resolveSystemLocale(
+  Iterable<Locale>? device, [
+  Iterable<Locale>? complete,
+]) {
+  final selectable = selectableLocales(complete);
+  for (final wanted in device ?? const <Locale>[]) {
+    for (final info in selectable) {
+      if (info.locale.languageCode == wanted.languageCode) return info.locale;
+    }
+  }
+  return const Locale('en');
+}
+
+/// The name of [locale] in itself, for the selector; the language code when it
+/// is not a declared one.
+String nativeNameOf(Locale locale) {
+  for (final info in declaredLocales) {
+    if (info.locale.languageCode == locale.languageCode) {
+      return info.nativeName;
+    }
+  }
+  return locale.languageCode;
+}
+
+/// Whether [locale] has numerals of its own for the Number format setting
+/// (Arabic and Urdu); the other languages always draw Western digits.
+bool hasNativeDigits(Locale locale) =>
+    locale.languageCode == 'ar' || locale.languageCode == 'ur';

@@ -13,25 +13,42 @@ import 'package:tf_data/tf_data.dart' show AssignmentRow;
 import 'package:tf_domain/tf_domain.dart';
 
 /// Grade points written to two places, rounded half up: `36400` is `3.64`.
-String formatGradePoints(int points) {
+/// With [format] the point and the digits follow the language and the Number
+/// format setting (`3,64`, `٣٫٦٤`); without it the text is plain ASCII, which
+/// is also what an editable field shows.
+String formatGradePoints(int points, {TfLocaleFormat? format}) {
   final hundredths = (points + 50) ~/ 100;
+  if (format != null) return format.formatFixed(hundredths, 2);
   final whole = hundredths ~/ 100;
   final frac = (hundredths % 100).toString().padLeft(2, '0');
   return '$whole.$frac';
 }
 
 /// Credits in tenths: `35` is `3.5`, `40` is `4`.
-String formatTenths(int tenths) {
+String formatTenths(int tenths, {TfLocaleFormat? format}) {
   final whole = tenths ~/ 10;
   final frac = tenths % 10;
+  if (format != null) {
+    return frac == 0
+        ? format.formatFixed(whole, 0)
+        : format.formatFixed(tenths, 1);
+  }
   return frac == 0 ? '$whole' : '$whole.$frac';
 }
 
 /// A percent held in hundredths: `8700` is `87%`, `8750` is `87.5%`, `8735`
-/// is `87.35%`.
-String formatPercentBp(int bp) {
+/// is `87.35%`. With [format] the point and digits follow the language.
+String formatPercentBp(int bp, {TfLocaleFormat? format}) {
   final whole = bp ~/ 100;
   final frac = bp % 100;
+  if (format != null) {
+    final number = frac == 0
+        ? format.formatFixed(whole, 0)
+        : frac % 10 == 0
+            ? format.formatFixed(bp ~/ 10, 1)
+            : format.formatFixed(bp, 2);
+    return '$number%';
+  }
   if (frac == 0) return '$whole%';
   final digits = frac.toString().padLeft(2, '0');
   final trimmed = digits.endsWith('0') ? digits.substring(0, 1) : digits;

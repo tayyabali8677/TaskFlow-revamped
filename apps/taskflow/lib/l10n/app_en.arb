@@ -7369,5 +7369,27 @@
   "printLblDoingToday": "Doing today",
   "printLblBlockers": "Blockers",
   "printLblNone": "None",
-  "printLblDoneMark": "x"
+  "printLblDoneMark": "x",
+
+  "langHubTitle": "Language and number format",
+  "langHubBody": "Language: {language}. Numbers: {numbers}.",
+  "@langHubBody": {"description": "Summary line under the language row in the settings hub. language is the language name in itself (for example Español) or the system-default label; numbers is the number-format name.", "placeholders": {"language": {"type": "String"}, "numbers": {"type": "String"}}},
+  "langKeywords": "language locale translation english urdu chinese arabic spanish espanol number format digits numerals arabic indic decimal separator",
+  "langTitle": "App language",
+  "langBody": "Choose the language TaskFlow is shown in. A change shows at once.",
+  "langLabel": "App language",
+  "langSheetTitle": "Choose a language",
+  "langEmpty": "No languages are available.",
+  "langSystem": "Follow the system",
+  "langSystemNamed": "Follow the system ({language})",
+  "@langSystemNamed": {"description": "The option that follows the device language. language is the name, in that language, of the one the device resolves to (for example English).", "placeholders": {"language": {"type": "String"}}},
+  "langNumTitle": "Number format",
+  "langNumBody": "How figures are written on Today, in Student mode and in money amounts.",
+  "langNumLabel": "Number format",
+  "langNumWestern": "Western digits (1,234.56)",
+  "langNumNative": "Arabic-Indic digits (١٬٢٣٤٫٥٦)",
+  "@langNumNative": {"description": "Example digits are written in Arabic-Indic numerals on purpose."},
+  "langNumShortWestern": "Western digits",
+  "langNumShortNative": "Arabic-Indic digits",
+  "langNumNote": "Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits."
 }

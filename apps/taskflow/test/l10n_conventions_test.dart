@@ -107,6 +107,7 @@ const _prefixes = <String>{
   'fdash', // Finance dashboard S-58 (P6-T13)
   'shub', // Settings hub rows, search and keywords (P7-T35)
   'appear', // Appearance S-85 (P7-T35)
+  'lang', // Language and number format, S-84 (P9-T03)
   'kbd', // Keyboard shortcuts reference S-94 (P7-T42)
   'help', // Help S-93 (P7-T42)
   'dbh', // Database health S-95 (P7-T43)

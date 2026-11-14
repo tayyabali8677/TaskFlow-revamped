@@ -23799,4 +23799,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printLblDoneMark => 'x';
+
+  @override
+  String get langHubTitle => 'اللغة وتنسيق الأرقام';
+
+  @override
+  String langHubBody(String language, String numbers) {
+    return 'اللغة: ⁨$language⁩. الأرقام: ⁨$numbers⁩.';
+  }
+
+  @override
+  String get langKeywords =>
+      'اللغة لغة الترجمة الإنجليزية الأردية الصينية العربية الإسبانية تنسيق الأرقام الأرقام أرقام هندية عشري فاصل language locale number format digits';
+
+  @override
+  String get langTitle => 'لغة التطبيق';
+
+  @override
+  String get langBody =>
+      'اختر اللغة التي يظهر بها TaskFlow. يظهر التغيير فورًا.';
+
+  @override
+  String get langLabel => 'لغة التطبيق';
+
+  @override
+  String get langSheetTitle => 'اختر لغة';
+
+  @override
+  String get langEmpty => 'لا توجد لغات متاحة.';
+
+  @override
+  String get langSystem => 'اتباع النظام';
+
+  @override
+  String langSystemNamed(String language) {
+    return 'اتباع النظام (⁨$language⁩)';
+  }
+
+  @override
+  String get langNumTitle => 'تنسيق الأرقام';
+
+  @override
+  String get langNumBody =>
+      'كيف تُكتب الأرقام في «اليوم» ووضع الطالب والمبالغ المالية.';
+
+  @override
+  String get langNumLabel => 'تنسيق الأرقام';
+
+  @override
+  String get langNumWestern => 'الأرقام الغربية (1,234.56)';
+
+  @override
+  String get langNumNative => 'الأرقام الهندية (١٬٢٣٤٫٥٦)';
+
+  @override
+  String get langNumShortWestern => 'الأرقام الغربية';
+
+  @override
+  String get langNumShortNative => 'الأرقام الهندية';
+
+  @override
+  String get langNumNote =>
+      'تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية.';
 }

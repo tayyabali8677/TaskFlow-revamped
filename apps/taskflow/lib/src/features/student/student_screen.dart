@@ -22,6 +22,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/errors/error_boundary.dart';
 import '../../di/providers.dart';
+import '../../l10n/format_scope.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../projects/entity_style.dart';
@@ -322,8 +323,10 @@ class _SummarySection extends ConsumerWidget {
                 label: gpa == null
                     ? l10n.studentGpaNone
                     : l10n.studentGpaSemantics(
-                        formatGradePoints(gpa),
-                        formatGradePoints(_scaleMax),
+                        formatGradePoints(gpa,
+                            format: TfFormatScope.of(context)),
+                        formatGradePoints(_scaleMax,
+                            format: TfFormatScope.of(context)),
                       ),
                 child: ExcludeSemantics(
                   child: Column(
@@ -339,11 +342,13 @@ class _SummarySection extends ConsumerWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: formatGradePoints(gpa),
+                                text: formatGradePoints(gpa,
+                                    format: TfFormatScope.of(context)),
                                 style: text.headlineMedium,
                               ),
                               TextSpan(
-                                text: ' / ${formatGradePoints(_scaleMax)}',
+                                text:
+                                    ' / ${formatGradePoints(_scaleMax, format: TfFormatScope.of(context))}',
                                 style: text.bodyMedium
                                     ?.copyWith(color: c.textSecondary),
                               ),
@@ -359,12 +364,14 @@ class _SummarySection extends ConsumerWidget {
                 label: l10n.studentGpaProjected,
                 value: s.projectedGpa == null
                     ? l10n.studentNone
-                    : formatGradePoints(s.projectedGpa!),
+                    : formatGradePoints(s.projectedGpa!,
+                        format: TfFormatScope.of(context)),
                 valueKey: const ValueKey('student-projected'),
               ),
               _StatRow(
                 label: l10n.studentCreditsCompleted,
-                value: formatTenths(s.creditsCompletedTenths),
+                value: formatTenths(s.creditsCompletedTenths,
+                    format: TfFormatScope.of(context)),
                 valueKey: const ValueKey('student-credits'),
               ),
               _StatRow(
@@ -386,8 +393,10 @@ class _SummarySection extends ConsumerWidget {
                   _StatRow(
                     label: p.semester,
                     value: l10n.studentTrendValue(
-                      formatGradePoints(p.semesterGpa),
-                      formatGradePoints(p.cumulativeGpa),
+                      formatGradePoints(p.semesterGpa,
+                          format: TfFormatScope.of(context)),
+                      formatGradePoints(p.cumulativeGpa,
+                          format: TfFormatScope.of(context)),
                     ),
                   ),
             ],
@@ -504,7 +513,8 @@ class _SubjectCard extends ConsumerWidget {
     final actions = StudentActions(context, ref);
     final facts = <String>[
       if (s.teacher != null) s.teacher!,
-      l10n.studentCreditsLine(formatTenths(s.creditsTenths)),
+      l10n.studentCreditsLine(
+          formatTenths(s.creditsTenths, format: TfFormatScope.of(context))),
       if (s.semester != null) s.semester!,
     ];
     return DecoratedBox(
@@ -546,7 +556,8 @@ class _SubjectCard extends ConsumerWidget {
                       s.letterGrade ?? l10n.studentNone,
                       view.percentBp == null
                           ? l10n.studentNone
-                          : formatPercentBp(view.percentBp!),
+                          : formatPercentBp(view.percentBp!,
+                              format: TfFormatScope.of(context)),
                     ),
                     child: ExcludeSemantics(
                       child: Column(
@@ -556,7 +567,8 @@ class _SubjectCard extends ConsumerWidget {
                             Text(s.letterGrade!, style: text.headlineSmall),
                           if (view.percentBp != null)
                             Text(
-                              formatPercentBp(view.percentBp!),
+                              formatPercentBp(view.percentBp!,
+                                  format: TfFormatScope.of(context)),
                               style: text.bodySmall
                                   ?.copyWith(color: c.textSecondary),
                             ),
@@ -841,7 +853,8 @@ class _AssignmentRow extends ConsumerWidget {
                   ),
                   if (a.gradeBp != null)
                     Text(
-                      l10n.studentScoreOf(formatPercentBp(a.gradeBp!)),
+                      l10n.studentScoreOf(formatPercentBp(a.gradeBp!,
+                          format: TfFormatScope.of(context))),
                       style: text.bodySmall,
                     ),
                 ],
@@ -977,15 +990,15 @@ class _ExamsSection extends ConsumerWidget {
                             ),
                             if (e.weightBp > 0)
                               Text(
-                                l10n.studentWeightOf(
-                                    formatPercentBp(e.weightBp)),
+                                l10n.studentWeightOf(formatPercentBp(e.weightBp,
+                                    format: TfFormatScope.of(context))),
                                 style: text.bodySmall
                                     ?.copyWith(color: c.textSecondary),
                               ),
                             if (e.gradeBp != null)
                               Text(
-                                l10n.studentScoreOf(
-                                    formatPercentBp(e.gradeBp!)),
+                                l10n.studentScoreOf(formatPercentBp(e.gradeBp!,
+                                    format: TfFormatScope.of(context))),
                                 style: text.bodySmall,
                               ),
                           ],

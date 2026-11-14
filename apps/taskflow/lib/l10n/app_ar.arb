@@ -5967,5 +5967,24 @@
   "printLblDoingToday": "يُنجز اليوم",
   "printLblBlockers": "العوائق",
   "printLblNone": "لا شيء",
-  "printLblDoneMark": "x"
+  "printLblDoneMark": "x",
+
+  "langHubTitle": "اللغة وتنسيق الأرقام",
+  "langHubBody": "اللغة: \u2068{language}\u2069. الأرقام: \u2068{numbers}\u2069.",
+  "langKeywords": "اللغة لغة الترجمة الإنجليزية الأردية الصينية العربية الإسبانية تنسيق الأرقام الأرقام أرقام هندية عشري فاصل language locale number format digits",
+  "langTitle": "لغة التطبيق",
+  "langBody": "اختر اللغة التي يظهر بها TaskFlow. يظهر التغيير فورًا.",
+  "langLabel": "لغة التطبيق",
+  "langSheetTitle": "اختر لغة",
+  "langEmpty": "لا توجد لغات متاحة.",
+  "langSystem": "اتباع النظام",
+  "langSystemNamed": "اتباع النظام (\u2068{language}\u2069)",
+  "langNumTitle": "تنسيق الأرقام",
+  "langNumBody": "كيف تُكتب الأرقام في «اليوم» ووضع الطالب والمبالغ المالية.",
+  "langNumLabel": "تنسيق الأرقام",
+  "langNumWestern": "الأرقام الغربية (1,234.56)",
+  "langNumNative": "الأرقام الهندية (١٬٢٣٤٫٥٦)",
+  "langNumShortWestern": "الأرقام الغربية",
+  "langNumShortNative": "الأرقام الهندية",
+  "langNumNote": "تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية."
 }

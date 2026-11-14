@@ -5967,5 +5967,24 @@
   "printLblDoingToday": "Doing today",
   "printLblBlockers": "Blockers",
   "printLblNone": "None",
-  "printLblDoneMark": "x"
+  "printLblDoneMark": "x",
+
+  "langHubTitle": "语言和数字格式",
+  "langHubBody": "语言：{language}。数字：{numbers}。",
+  "langKeywords": "语言 本地化 翻译 英语 乌尔都语 中文 阿拉伯语 西班牙语 数字格式 数字 阿拉伯数字 小数 分隔符 language locale number format digits",
+  "langTitle": "应用语言",
+  "langBody": "选择 TaskFlow 的显示语言。更改会立即生效。",
+  "langLabel": "应用语言",
+  "langSheetTitle": "选择语言",
+  "langEmpty": "没有可用的语言。",
+  "langSystem": "跟随系统",
+  "langSystemNamed": "跟随系统（{language}）",
+  "langNumTitle": "数字格式",
+  "langNumBody": "“今天”页、学生模式和金额中数字的写法。",
+  "langNumLabel": "数字格式",
+  "langNumWestern": "西方数字（1,234.56）",
+  "langNumNative": "阿拉伯-印度数字（١٬٢٣٤٫٥٦）",
+  "langNumShortWestern": "西方数字",
+  "langNumShortNative": "阿拉伯-印度数字",
+  "langNumNote": "阿拉伯-印度数字仅用于阿拉伯语和乌尔都语，其他语言仍使用西方数字。"
 }

@@ -23155,4 +23155,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printLblDoneMark => 'x';
+
+  @override
+  String get langHubTitle => 'Language and number format';
+
+  @override
+  String langHubBody(String language, String numbers) {
+    return 'Language: $language. Numbers: $numbers.';
+  }
+
+  @override
+  String get langKeywords =>
+      'language locale translation english urdu chinese arabic spanish espanol number format digits numerals arabic indic decimal separator';
+
+  @override
+  String get langTitle => 'App language';
+
+  @override
+  String get langBody =>
+      'Choose the language TaskFlow is shown in. A change shows at once.';
+
+  @override
+  String get langLabel => 'App language';
+
+  @override
+  String get langSheetTitle => 'Choose a language';
+
+  @override
+  String get langEmpty => 'No languages are available.';
+
+  @override
+  String get langSystem => 'Follow the system';
+
+  @override
+  String langSystemNamed(String language) {
+    return 'Follow the system ($language)';
+  }
+
+  @override
+  String get langNumTitle => 'Number format';
+
+  @override
+  String get langNumBody =>
+      'How figures are written on Today, in Student mode and in money amounts.';
+
+  @override
+  String get langNumLabel => 'Number format';
+
+  @override
+  String get langNumWestern => 'Western digits (1,234.56)';
+
+  @override
+  String get langNumNative => 'Arabic-Indic digits (١٬٢٣٤٫٥٦)';
+
+  @override
+  String get langNumShortWestern => 'Western digits';
+
+  @override
+  String get langNumShortNative => 'Arabic-Indic digits';
+
+  @override
+  String get langNumNote =>
+      'Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits.';
 }

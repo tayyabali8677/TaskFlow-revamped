@@ -13,6 +13,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../core/errors/error_boundary.dart';
 import '../../di/providers.dart';
 import '../../di/url_opener.dart';
+import '../../l10n/format_scope.dart';
 import '../../l10n/l10n.dart';
 import '../focus/focus_stats_providers.dart';
 import '../today/today_providers.dart';
@@ -147,7 +148,10 @@ class _NumberBody extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$value', style: text.headlineMedium),
+                Text(
+                  TfFormatScope.of(context).formatInt(value),
+                  style: text.headlineMedium,
+                ),
                 Text(
                   caption,
                   style: text.bodySmall?.copyWith(

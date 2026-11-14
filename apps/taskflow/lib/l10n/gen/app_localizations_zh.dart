@@ -22273,4 +22273,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get printLblDoneMark => 'x';
+
+  @override
+  String get langHubTitle => '语言和数字格式';
+
+  @override
+  String langHubBody(String language, String numbers) {
+    return '语言：$language。数字：$numbers。';
+  }
+
+  @override
+  String get langKeywords =>
+      '语言 本地化 翻译 英语 乌尔都语 中文 阿拉伯语 西班牙语 数字格式 数字 阿拉伯数字 小数 分隔符 language locale number format digits';
+
+  @override
+  String get langTitle => '应用语言';
+
+  @override
+  String get langBody => '选择 TaskFlow 的显示语言。更改会立即生效。';
+
+  @override
+  String get langLabel => '应用语言';
+
+  @override
+  String get langSheetTitle => '选择语言';
+
+  @override
+  String get langEmpty => '没有可用的语言。';
+
+  @override
+  String get langSystem => '跟随系统';
+
+  @override
+  String langSystemNamed(String language) {
+    return '跟随系统（$language）';
+  }
+
+  @override
+  String get langNumTitle => '数字格式';
+
+  @override
+  String get langNumBody => '“今天”页、学生模式和金额中数字的写法。';
+
+  @override
+  String get langNumLabel => '数字格式';
+
+  @override
+  String get langNumWestern => '西方数字（1,234.56）';
+
+  @override
+  String get langNumNative => '阿拉伯-印度数字（١٬٢٣٤٫٥٦）';
+
+  @override
+  String get langNumShortWestern => '西方数字';
+
+  @override
+  String get langNumShortNative => '阿拉伯-印度数字';
+
+  @override
+  String get langNumNote => '阿拉伯-印度数字仅用于阿拉伯语和乌尔都语，其他语言仍使用西方数字。';
 }

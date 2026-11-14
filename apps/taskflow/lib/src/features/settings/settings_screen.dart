@@ -5,9 +5,11 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../di/appearance_providers.dart';
+import '../../di/locale_providers.dart';
 import '../../di/platform.dart';
 import '../../di/sync_providers.dart';
 import '../../l10n/l10n.dart';
+import '../../l10n/locale_support.dart';
 import '../../router/app_router.dart';
 import '../../router/app_routes.dart' show EnergyZonesRoute;
 import 'data_backup/backup_controller.dart';
@@ -112,6 +114,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ThemeMode.dark => l10n.appearThemeDark,
       ThemeMode.system => l10n.appearThemeSystem,
     };
+    final language = ref.watch(languageProvider);
+    final languageLabel = language.followsSystem
+        ? l10n.langSystem
+        : nativeNameOf(language.locale!);
+    final numbersLabel = language.numberFormat == NumberFormatChoice.native
+        ? l10n.langNumShortNative
+        : l10n.langNumShortWestern;
     final densityLabel = switch (appearance.density) {
       TfDensity.comfortable => l10n.appearDensityComfortable,
       TfDensity.compact => l10n.appearDensityCompact,
@@ -126,6 +135,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             (appearance.textScale * 100).round(),
           ),
           keywords: l10n.shubKeywordsAppearance,
+          onTap: () => _open(context, appearancePath),
+        ),
+        // Language lives with the appearance choices (S-84): same screen.
+        _Entry(
+          title: l10n.langHubTitle,
+          body: l10n.langHubBody(languageLabel, numbersLabel),
+          keywords: l10n.langKeywords,
           onTap: () => _open(context, appearancePath),
         ),
       ]),

@@ -23155,4 +23155,66 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get printLblDoneMark => 'x';
+
+  @override
+  String get langHubTitle => 'زبان اور اعداد کی شکل';
+
+  @override
+  String langHubBody(String language, String numbers) {
+    return 'زبان: ⁨$language⁩۔ اعداد: ⁨$numbers⁩۔';
+  }
+
+  @override
+  String get langKeywords =>
+      'زبان ترجمہ انگریزی اردو چینی عربی ہسپانوی اعداد کی شکل ہندسے اعشاریہ language locale number format digits';
+
+  @override
+  String get langTitle => 'ایپ کی زبان';
+
+  @override
+  String get langBody =>
+      'وہ زبان منتخب کریں جس میں TaskFlow دکھایا جائے۔ تبدیلی فوراً نظر آتی ہے۔';
+
+  @override
+  String get langLabel => 'ایپ کی زبان';
+
+  @override
+  String get langSheetTitle => 'زبان منتخب کریں';
+
+  @override
+  String get langEmpty => 'کوئی زبان دستیاب نہیں۔';
+
+  @override
+  String get langSystem => 'سسٹم کی پیروی کریں';
+
+  @override
+  String langSystemNamed(String language) {
+    return 'سسٹم کی پیروی کریں (⁨$language⁩)';
+  }
+
+  @override
+  String get langNumTitle => 'اعداد کی شکل';
+
+  @override
+  String get langNumBody =>
+      'آج، طالب علم موڈ اور رقوم میں اعداد کیسے لکھے جائیں۔';
+
+  @override
+  String get langNumLabel => 'اعداد کی شکل';
+
+  @override
+  String get langNumWestern => 'مغربی ہندسے (1,234.56)';
+
+  @override
+  String get langNumNative => 'عربی-ہندی ہندسے (۱٬۲۳۴٫۵۶)';
+
+  @override
+  String get langNumShortWestern => 'مغربی ہندسے';
+
+  @override
+  String get langNumShortNative => 'عربی-ہندی ہندسے';
+
+  @override
+  String get langNumNote =>
+      'عربی-ہندی ہندسے عربی اور اردو میں لاگو ہوتے ہیں۔ دوسری زبانیں مغربی ہندسے ہی رکھتی ہیں۔';
 }

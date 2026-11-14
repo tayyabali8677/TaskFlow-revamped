@@ -22,6 +22,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import 'database_connection.dart';
+import 'locale_providers.dart';
 import 'platform.dart';
 import 'rpg_providers.dart';
 
@@ -86,6 +87,8 @@ TaskRepository taskRepository(Ref ref) => TaskRepository(
       // throwing member is undone and recorded, never the write (rpg_providers).
       listener: ref.watch(taskWriteListenerProvider),
       guard: ref.watch(listenerGuardProvider),
+      // By-title sorts follow the language in use (P9-S5).
+      collator: ref.watch(textCollatorProvider),
     );
 
 @Riverpod(keepAlive: true)

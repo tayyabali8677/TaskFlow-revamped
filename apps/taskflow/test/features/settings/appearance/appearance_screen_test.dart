@@ -275,7 +275,7 @@ void main() {
           expect(tester.takeException(), isNull);
           // Scroll the whole page; nothing may overflow on the way.
           final list = find.byKey(const ValueKey('appearance-screen'));
-          for (var i = 0; i < 12; i++) {
+          for (var i = 0; i < 24; i++) {
             await tester.drag(list, const Offset(0, -300));
             await tester.pump();
           }

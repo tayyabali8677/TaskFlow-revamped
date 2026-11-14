@@ -23302,4 +23302,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get printLblDoneMark => 'x';
+
+  @override
+  String get langHubTitle => 'Idioma y formato numérico';
+
+  @override
+  String langHubBody(String language, String numbers) {
+    return 'Idioma: $language. Números: $numbers.';
+  }
+
+  @override
+  String get langKeywords =>
+      'idioma lengua traducción inglés urdu chino árabe español formato numérico dígitos cifras arábigo índicos decimal separador language locale number format digits';
+
+  @override
+  String get langTitle => 'Idioma de la aplicación';
+
+  @override
+  String get langBody =>
+      'Elige el idioma en el que se muestra TaskFlow. El cambio se ve al instante.';
+
+  @override
+  String get langLabel => 'Idioma de la aplicación';
+
+  @override
+  String get langSheetTitle => 'Elige un idioma';
+
+  @override
+  String get langEmpty => 'No hay idiomas disponibles.';
+
+  @override
+  String get langSystem => 'Seguir el sistema';
+
+  @override
+  String langSystemNamed(String language) {
+    return 'Seguir el sistema ($language)';
+  }
+
+  @override
+  String get langNumTitle => 'Formato numérico';
+
+  @override
+  String get langNumBody =>
+      'Cómo se escriben las cifras en Hoy, en el modo Estudiante y en los importes de dinero.';
+
+  @override
+  String get langNumLabel => 'Formato numérico';
+
+  @override
+  String get langNumWestern => 'Dígitos occidentales (1.234,56)';
+
+  @override
+  String get langNumNative => 'Dígitos arábigo-índicos (١٬٢٣٤٫٥٦)';
+
+  @override
+  String get langNumShortWestern => 'Dígitos occidentales';
+
+  @override
+  String get langNumShortNative => 'Dígitos arábigo-índicos';
+
+  @override
+  String get langNumNote =>
+      'Los dígitos arábigo-índicos se aplican en árabe y urdu. Los demás idiomas mantienen los dígitos occidentales.';
 }

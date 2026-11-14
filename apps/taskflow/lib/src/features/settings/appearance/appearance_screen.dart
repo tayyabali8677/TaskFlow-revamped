@@ -14,7 +14,9 @@ import '../../../core/feedback/write_failed.dart';
 import '../../../core/theme/appearance.dart';
 import '../../../di/appearance_providers.dart';
 import '../../../di/data_providers.dart' show preferenceStoreProvider;
+import '../../../di/locale_providers.dart';
 import '../../../l10n/l10n.dart';
+import '../../../l10n/locale_support.dart';
 import '../settings_page.dart';
 
 class AppearanceScreen extends ConsumerStatefulWidget {
@@ -224,6 +226,7 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
             ],
           ),
         ),
+        const _LanguageBlocks(),
         SettingsBlock(
           title: l10n.appearPreviewTitle,
           child: const _Preview(),
@@ -411,6 +414,109 @@ class _Preview extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Which languages the selector lists: the system default first, then every
+/// language whose ARB exists, each in its own name.
+const String _systemChoice = 'system';
+
+/// Language and Number format (S-84, P9-T03). Both apply the moment they are
+/// chosen and are stored per device.
+class _LanguageBlocks extends ConsumerWidget {
+  const _LanguageBlocks();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final settings = ref.watch(languageProvider);
+    final active = ref.watch(activeLocaleProvider);
+    final languages = selectableLocales();
+    final systemName = nativeNameOf(
+      resolveSystemLocale(ref.watch(systemLocalesProvider)),
+    );
+
+    Future<void> run(Future<void> Function() write) =>
+        runWrite(context, ref, write: write, where: 'language');
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SettingsBlock(
+          title: l10n.langTitle,
+          body: l10n.langBody,
+          child: TfSelect<String>(
+            key: const ValueKey('language-select'),
+            semanticLabel: l10n.langLabel,
+            sheetTitle: l10n.langSheetTitle,
+            emptyMessage: l10n.langEmpty,
+            reserveErrorSpace: false,
+            value: settings.followsSystem
+                ? _systemChoice
+                : settings.locale!.toLanguageTag(),
+            options: [
+              TfSelectOption(
+                value: _systemChoice,
+                label: l10n.langSystemNamed(systemName),
+              ),
+              for (final info in languages)
+                TfSelectOption(
+                  value: info.locale.toLanguageTag(),
+                  label: info.nativeName,
+                ),
+            ],
+            onChanged: (tag) => run(
+              () => ref.read(languageProvider.notifier).setLocale(
+                    tag == _systemChoice ? null : declaredLocaleForTag(tag),
+                  ),
+            ),
+          ),
+        ),
+        SettingsBlock(
+          title: l10n.langNumTitle,
+          body: l10n.langNumBody,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TfSelect<NumberFormatChoice>(
+                key: const ValueKey('number-format-select'),
+                semanticLabel: l10n.langNumLabel,
+                sheetTitle: l10n.langNumTitle,
+                emptyMessage: l10n.langEmpty,
+                reserveErrorSpace: false,
+                value: settings.numberFormat,
+                options: [
+                  TfSelectOption(
+                    value: NumberFormatChoice.western,
+                    label: l10n.langNumWestern,
+                  ),
+                  TfSelectOption(
+                    value: NumberFormatChoice.native,
+                    label: l10n.langNumNative,
+                  ),
+                ],
+                onChanged: (choice) => run(
+                  () => ref
+                      .read(languageProvider.notifier)
+                      .setNumberFormat(choice),
+                ),
+              ),
+              if (settings.numberFormat == NumberFormatChoice.native &&
+                  !hasNativeDigits(active))
+                Padding(
+                  padding: const EdgeInsets.only(top: TfSpacing.s2),
+                  child: Text(
+                    l10n.langNumNote,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: TfColorSet.of(context).textSecondary,
+                        ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

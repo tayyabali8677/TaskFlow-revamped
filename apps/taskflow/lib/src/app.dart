@@ -7,8 +7,11 @@ import 'core/shortcuts/app_shortcuts.dart';
 import 'core/theme/appearance.dart';
 import 'core/theme/theme_mode_controller.dart';
 import 'di/appearance_providers.dart';
+import 'di/locale_providers.dart';
 import 'di/platform.dart';
+import 'l10n/format_scope.dart';
 import 'l10n/l10n.dart';
+import 'l10n/locale_support.dart';
 import 'features/focus/blocker/focus_lock.dart';
 import 'features/progression/celebration_host.dart';
 import 'features/progression/progression_lifecycle.dart';
@@ -32,6 +35,11 @@ class TaskFlowApp extends ConsumerWidget {
     // screen's loading and error states.
     ref.watch(appearanceLoadProvider);
     final appearance = ref.watch(appearanceProvider);
+    // The stored language loads in the background too; until it arrives the
+    // app follows the system language. A change applies live, no restart.
+    ref.watch(languageLoadProvider);
+    final chosen = ref.watch(languageProvider).locale;
+    final format = ref.watch(localeFormatProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
@@ -40,36 +48,45 @@ class TaskFlowApp extends ConsumerWidget {
       themeMode: ref.watch(themeModeProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      // null follows the system, resolved by resolveSystemLocale (zh_CN to
+      // Simplified Chinese, anything unknown to English).
+      locale: chosen,
+      localeListResolutionCallback: (device, supported) =>
+          resolveSystemLocale(device, supported),
       routerConfig: router,
       // The overlay scope sits above the navigator: it hosts the toast stack
       // (undo toasts included), which is not a route. It is mounted once, here.
-      builder: (context, child) => _LocaleTypography(
-        child: MediaQuery(
-          // The chosen text size sits on top of the system's.
-          data: MediaQuery.of(context).copyWith(
-            textScaler: composeTextScaler(
-              MediaQuery.textScalerOf(context),
-              appearance.textScale,
+      builder: (context, child) => TfFormatScope(
+        format: format,
+        child: _LocaleTypography(
+          child: MediaQuery(
+            // The chosen text size sits on top of the system's.
+            data: MediaQuery.of(context).copyWith(
+              textScaler: composeTextScaler(
+                MediaQuery.textScalerOf(context),
+                appearance.textScale,
+              ),
             ),
-          ),
-          child: TfDensityScope(
-            density: appearance.density,
-            child: AutoBackupLifecycle(
-              child: SyncLifecycle(
-                child: ProgressionLifecycle(
-                  child: NotificationActivationListener(
-                    router: router,
-                    child: AppShortcuts(
-                      child: FocusLockHost(
-                        child: TfOverlayScope(
-                          toastBottomInset:
-                              android ? androidToastBottomInset : 0,
-                          // The celebration overlay sits above the whole app and
-                          // takes no pointer events outside its card.
-                          child: CelebrationHost(
-                            onView: (tab) => router.go(RpgRoute(tab).location),
-                            child: StorageFullNotice(
-                              child: child ?? const SizedBox.shrink(),
+            child: TfDensityScope(
+              density: appearance.density,
+              child: AutoBackupLifecycle(
+                child: SyncLifecycle(
+                  child: ProgressionLifecycle(
+                    child: NotificationActivationListener(
+                      router: router,
+                      child: AppShortcuts(
+                        child: FocusLockHost(
+                          child: TfOverlayScope(
+                            toastBottomInset:
+                                android ? androidToastBottomInset : 0,
+                            // The celebration overlay sits above the whole app and
+                            // takes no pointer events outside its card.
+                            child: CelebrationHost(
+                              onView: (tab) =>
+                                  router.go(RpgRoute(tab).location),
+                              child: StorageFullNotice(
+                                child: child ?? const SizedBox.shrink(),
+                              ),
                             ),
                           ),
                         ),

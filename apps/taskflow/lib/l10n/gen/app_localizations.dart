@@ -35920,6 +35920,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'x'**
   String get printLblDoneMark;
+
+  /// No description provided for @langHubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and number format'**
+  String get langHubTitle;
+
+  /// Summary line under the language row in the settings hub. language is the language name in itself (for example Español) or the system-default label; numbers is the number-format name.
+  ///
+  /// In en, this message translates to:
+  /// **'Language: {language}. Numbers: {numbers}.'**
+  String langHubBody(String language, String numbers);
+
+  /// No description provided for @langKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'language locale translation english urdu chinese arabic spanish espanol number format digits numerals arabic indic decimal separator'**
+  String get langKeywords;
+
+  /// No description provided for @langTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get langTitle;
+
+  /// No description provided for @langBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language TaskFlow is shown in. A change shows at once.'**
+  String get langBody;
+
+  /// No description provided for @langLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get langLabel;
+
+  /// No description provided for @langSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a language'**
+  String get langSheetTitle;
+
+  /// No description provided for @langEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No languages are available.'**
+  String get langEmpty;
+
+  /// No description provided for @langSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the system'**
+  String get langSystem;
+
+  /// The option that follows the device language. language is the name, in that language, of the one the device resolves to (for example English).
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the system ({language})'**
+  String langSystemNamed(String language);
+
+  /// No description provided for @langNumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number format'**
+  String get langNumTitle;
+
+  /// No description provided for @langNumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How figures are written on Today, in Student mode and in money amounts.'**
+  String get langNumBody;
+
+  /// No description provided for @langNumLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number format'**
+  String get langNumLabel;
+
+  /// No description provided for @langNumWestern.
+  ///
+  /// In en, this message translates to:
+  /// **'Western digits (1,234.56)'**
+  String get langNumWestern;
+
+  /// Example digits are written in Arabic-Indic numerals on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic-Indic digits (١٬٢٣٤٫٥٦)'**
+  String get langNumNative;
+
+  /// No description provided for @langNumShortWestern.
+  ///
+  /// In en, this message translates to:
+  /// **'Western digits'**
+  String get langNumShortWestern;
+
+  /// No description provided for @langNumShortNative.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic-Indic digits'**
+  String get langNumShortNative;
+
+  /// No description provided for @langNumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits.'**
+  String get langNumNote;
 }
 
 class _AppLocalizationsDelegate
