@@ -4951,6 +4951,11 @@
   "wbResizeUndo": "Cambiar tamaño",
   "wbEditUndo": "Editar texto",
   "wbDuplicateUndo": "Duplicar",
+  "wbElementsList": "Lista de elementos",
+  "wbElementsListTitle": "Elementos de esta pizarra",
+  "wbElementsListEmpty": "Aún no hay elementos en esta pizarra.",
+  "wbElementPlace": "{name}, en {x}, {y}, tamaño {w} por {h}",
+  "wbConnectorLine": "Conector de {from} a {to}",
   "kgrTitle": "Grafo de conocimiento",
   "kgrNotesLink": "Notas",
   "kgrEmptyTitle": "Aún no hay notas que conectar",
@@ -5986,10 +5991,5 @@
   "langNumNative": "Dígitos arábigo-índicos (١٬٢٣٤٫٥٦)",
   "langNumShortWestern": "Dígitos occidentales",
   "langNumShortNative": "Dígitos arábigo-índicos",
-  "langNumNote": "Los dígitos arábigo-índicos se aplican en árabe y urdu. Los demás idiomas mantienen los dígitos occidentales.",
-  "wbElementsList": "Lista de elementos",
-  "wbElementsListTitle": "Elementos de esta pizarra",
-  "wbElementsListEmpty": "Aún no hay elementos en esta pizarra.",
-  "wbElementPlace": "{name}, en {x}, {y}, tamaño {w} por {h}",
-  "wbConnectorLine": "Conector de {from} a {to}"
+  "langNumNote": "Los dígitos arábigo-índicos se aplican en árabe y urdu. Los demás idiomas mantienen los dígitos occidentales."
 }

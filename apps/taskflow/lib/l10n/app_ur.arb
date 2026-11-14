@@ -4951,6 +4951,11 @@
   "wbResizeUndo": "سائز بدلیں",
   "wbEditUndo": "متن میں ترمیم",
   "wbDuplicateUndo": "نقل بنائیں",
+  "wbElementsList": "عناصر کی فہرست",
+  "wbElementsListTitle": "اس بورڈ کے عناصر",
+  "wbElementsListEmpty": "اس بورڈ پر ابھی کوئی عنصر نہیں۔",
+  "wbElementPlace": "⁨{name}⁩، مقام ⁨{x}⁩، ⁨{y}⁩، سائز ⁨{w}⁩ × ⁨{h}⁩",
+  "wbConnectorLine": "⁨{from}⁩ سے ⁨{to}⁩ تک کنیکٹر",
   "kgrTitle": "علمی گراف",
   "kgrNotesLink": "نوٹس",
   "kgrEmptyTitle": "ابھی جوڑنے کے لیے کوئی نوٹ نہیں",
@@ -5986,10 +5991,5 @@
   "langNumNative": "عربی-ہندی ہندسے (۱٬۲۳۴٫۵۶)",
   "langNumShortWestern": "مغربی ہندسے",
   "langNumShortNative": "عربی-ہندی ہندسے",
-  "langNumNote": "عربی-ہندی ہندسے عربی اور اردو میں لاگو ہوتے ہیں۔ دوسری زبانیں مغربی ہندسے ہی رکھتی ہیں۔",
-  "wbElementsList": "عناصر کی فہرست",
-  "wbElementsListTitle": "اس بورڈ کے عناصر",
-  "wbElementsListEmpty": "اس بورڈ پر ابھی کوئی عنصر نہیں۔",
-  "wbElementPlace": "⁨{name}⁩، مقام ⁨{x}⁩، ⁨{y}⁩، سائز ⁨{w}⁩ × ⁨{h}⁩",
-  "wbConnectorLine": "⁨{from}⁩ سے ⁨{to}⁩ تک کنیکٹر"
+  "langNumNote": "عربی-ہندی ہندسے عربی اور اردو میں لاگو ہوتے ہیں۔ دوسری زبانیں مغربی ہندسے ہی رکھتی ہیں۔"
 }

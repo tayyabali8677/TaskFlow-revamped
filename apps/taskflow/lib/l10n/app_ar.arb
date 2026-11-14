@@ -4951,6 +4951,11 @@
   "wbResizeUndo": "تغيير الحجم",
   "wbEditUndo": "تعديل النص",
   "wbDuplicateUndo": "تكرار",
+  "wbElementsList": "قائمة العناصر",
+  "wbElementsListTitle": "عناصر هذه اللوحة",
+  "wbElementsListEmpty": "لا توجد عناصر على هذه اللوحة بعد.",
+  "wbElementPlace": "⁨{name}⁩، عند ⁨{x}⁩، ⁨{y}⁩، الحجم ⁨{w}⁩ × ⁨{h}⁩",
+  "wbConnectorLine": "رابط من ⁨{from}⁩ إلى ⁨{to}⁩",
   "kgrTitle": "مخطط المعرفة",
   "kgrNotesLink": "الملاحظات",
   "kgrEmptyTitle": "لا ملاحظات للربط بعد",
@@ -5986,10 +5991,5 @@
   "langNumNative": "الأرقام الهندية (١٬٢٣٤٫٥٦)",
   "langNumShortWestern": "الأرقام الغربية",
   "langNumShortNative": "الأرقام الهندية",
-  "langNumNote": "تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية.",
-  "wbElementsList": "قائمة العناصر",
-  "wbElementsListTitle": "عناصر هذه اللوحة",
-  "wbElementsListEmpty": "لا توجد عناصر على هذه اللوحة بعد.",
-  "wbElementPlace": "⁨{name}⁩، عند ⁨{x}⁩، ⁨{y}⁩، الحجم ⁨{w}⁩ × ⁨{h}⁩",
-  "wbConnectorLine": "رابط من ⁨{from}⁩ إلى ⁨{to}⁩"
+  "langNumNote": "تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية."
 }
