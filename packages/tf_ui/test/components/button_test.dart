@@ -35,6 +35,46 @@ void main() {
       expect(size.height, TfSize.l);
     });
 
+    testWidgets(
+        'is as wide as its label in loose space, full width when '
+        'stretched', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: TfTheme.light(),
+          home: Scaffold(
+            body: SizedBox(
+              width: 600,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Wrap(
+                    children: [
+                      TfButton.tertiary(
+                        key: const ValueKey('wrapped'),
+                        label: 'Wellness',
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                  TfButton.primary(
+                    key: const ValueKey('stretched'),
+                    label: 'Wellness',
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('wrapped'))).width,
+        lessThan(200),
+      );
+      expect(
+          tester.getSize(find.byKey(const ValueKey('stretched'))).width, 600);
+    });
+
     testWidgets('disabled has a null callback', (tester) async {
       await tester.pumpWidget(
         _wrap(const TfButton.primary(label: 'Create Task', onPressed: null)),

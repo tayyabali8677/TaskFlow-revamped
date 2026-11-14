@@ -27,6 +27,8 @@ import '../../support/overlay_helpers.dart';
 import '../../support/pump_app.dart';
 import '../../support/seed.dart';
 
+import 'tasks_mode_support.dart';
+
 GoRouter _router() => GoRouter(
       initialLocation: '/tasks',
       routes: [
@@ -73,9 +75,7 @@ Future<AppHarness> open(
     overrides: overrides,
   );
   if (mode != null) {
-    await t.ensureVisible(find.text(mode));
-    await t.pump();
-    await t.tap(find.text(mode));
+    await chooseTasksMode(t, mode);
     await t.pump();
     await app.settle();
   }

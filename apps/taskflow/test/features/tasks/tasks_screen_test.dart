@@ -356,4 +356,53 @@ void main() {
       }
     }
   });
+
+  group('phone header', () {
+    tw('one Filters button and an overflow menu replace the chip rows', (
+      tester,
+    ) async {
+      final app = await open(
+        tester,
+        size: const Size(412, 915),
+        platform: TfPlatformKind.android,
+      );
+      await app.settle();
+      expect(
+          find.byKey(const ValueKey('tasks-filters-button')), findsOneWidget);
+      expect(find.byKey(const ValueKey('tasks-more')), findsOneWidget);
+      // No chip row, no link buttons, no seven-way view switch.
+      expect(find.text('Priority'), findsNothing);
+      expect(find.byType(TfSegmentedControl<Object?>), findsNothing);
+      expect(find.byKey(const ValueKey('tasks-repeating-link')), findsNothing);
+      // The first task starts in the top half of the screen.
+      final firstRow = tester.getTopLeft(find.byType(TfTaskRow).first).dy;
+      expect(firstRow, lessThan(915 * 0.42));
+    });
+
+    tw('the Filters sheet offers project, tag, priority, status, sort, group',
+        (tester) async {
+      final app = await open(
+        tester,
+        size: const Size(412, 915),
+        platform: TfPlatformKind.android,
+      );
+      await app.settle();
+      await tester.tap(find.byKey(const ValueKey('tasks-filters-button')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      for (final label in ['Project', 'Tag', 'Priority', 'Status']) {
+        expect(find.text(label), findsWidgets, reason: label);
+      }
+      expect(find.textContaining('Sort:'), findsOneWidget);
+      expect(find.textContaining('Group:'), findsOneWidget);
+    });
+
+    tw('a computer keeps the chip row and the view switch', (tester) async {
+      final app = await open(tester);
+      await app.settle();
+      expect(find.byKey(const ValueKey('tasks-filters-button')), findsNothing);
+      expect(
+          find.byKey(const ValueKey('tasks-repeating-link')), findsOneWidget);
+    });
+  });
 }

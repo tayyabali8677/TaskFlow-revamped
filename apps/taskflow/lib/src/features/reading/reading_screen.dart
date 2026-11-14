@@ -289,6 +289,7 @@ class _Items extends ConsumerWidget {
           return SingleChildScrollView(
             child: (total ?? 0) == 0 && !view.hasFilter
                 ? TfEmptyState.firstUse(
+                    icon: TfIcons.projectIcons['menu_book']!,
                     key: const ValueKey('reading-empty'),
                     title: l10n.readingEmptyTitle,
                     message: l10n.readingEmptyBody,

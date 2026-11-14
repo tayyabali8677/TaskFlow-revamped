@@ -128,6 +128,7 @@ class _SavingsScreenState extends ConsumerState<SavingsScreen> {
                 if (all.isEmpty) {
                   return Center(
                     child: TfEmptyState.firstUse(
+                      icon: TfIcons.projectIcons['savings']!,
                       title: l10n.fsavEmptyTitle,
                       message: l10n.fsavEmptyBody,
                       actionLabel: l10n.fsavAdd,

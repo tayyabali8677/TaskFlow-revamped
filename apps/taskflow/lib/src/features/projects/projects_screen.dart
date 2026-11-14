@@ -132,6 +132,7 @@ class _Body extends ConsumerWidget {
       return Padding(
         padding: const EdgeInsets.only(top: TfSpacing.s6),
         child: TfEmptyState.firstUse(
+          icon: TfIcons.project,
           title: l10n.projectsEmptyTitle,
           message: l10n.projectsEmptyBody,
           actionLabel: l10n.projectsAdd,

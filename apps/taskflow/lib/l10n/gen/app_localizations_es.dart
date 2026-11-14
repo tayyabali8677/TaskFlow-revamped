@@ -1109,6 +1109,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tasklistFilterClearAll => 'Borrar filtros';
 
   @override
+  String get tasklistFilters => 'Filtros';
+
+  @override
+  String tasklistFiltersCount(int count) {
+    return 'Filtros ($count)';
+  }
+
+  @override
+  String get tasklistMoreMenu => 'Más opciones de tareas';
+
+  @override
   String get tasklistNoProject => 'Sin proyecto';
 
   @override

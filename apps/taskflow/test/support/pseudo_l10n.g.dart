@@ -468,6 +468,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get tasklistFilterClearAll => _p(super.tasklistFilterClearAll);
   @override
+  String get tasklistFilters => _p(super.tasklistFilters);
+  @override
+  String get tasklistMoreMenu => _p(super.tasklistMoreMenu);
+  @override
   String get tasklistNoProject => _p(super.tasklistNoProject);
   @override
   String get tasklistNoTag => _p(super.tasklistNoTag);
@@ -9677,6 +9681,9 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String tasklistFilterRemove(String filter) =>
       _p(super.tasklistFilterRemove(filter));
+  @override
+  String tasklistFiltersCount(int count) =>
+      _p(super.tasklistFiltersCount(count));
   @override
   String tasklistSortBy(String name) => _p(super.tasklistSortBy(name));
   @override

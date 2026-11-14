@@ -153,6 +153,7 @@ class _AreaListState extends ConsumerState<_AreaList> {
                 return _editing == _creating
                     ? const SizedBox.shrink()
                     : TfEmptyState.firstUse(
+                        icon: TfIcons.projectIcons['category']!,
                         title: l10n.areasEmptyTitle,
                         message: l10n.areasEmptyBody,
                         actionLabel: l10n.areasAdd,

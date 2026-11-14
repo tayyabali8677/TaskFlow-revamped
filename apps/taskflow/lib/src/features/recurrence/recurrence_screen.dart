@@ -76,6 +76,7 @@ class RecurrenceScreen extends ConsumerWidget {
             data: (context, all) {
               if (all.isEmpty) {
                 return TfEmptyState.firstUse(
+                  icon: TfIcons.recurring,
                   title: l10n.rruleListEmptyTitle,
                   message: l10n.rruleListEmpty,
                   actionLabel: l10n.rruleListNew,

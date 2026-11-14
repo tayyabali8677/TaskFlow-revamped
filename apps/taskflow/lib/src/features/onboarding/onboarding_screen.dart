@@ -142,6 +142,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final c = TfColorSet.of(context);
     final android = ref.watch(platformKindProvider) == TfPlatformKind.android;
     final last = _step == onboardingSteps - 1;
+    // A computer window gets two columns: the choices, and a quiet preview of
+    // the Today screen they lead to. A phone and a narrow window keep one.
+    final wide = !android && MediaQuery.sizeOf(context).width >= 960;
 
     final Widget body = switch (_step) {
       0 => _FocusStep(focus: _focus, onChanged: _toggleFocus),
@@ -160,6 +163,34 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         ),
     };
 
+    final controlsRow = Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: TfSpacing.s3,
+      runSpacing: TfSpacing.s3,
+      children: [
+        if (_step == 0)
+          TfButton.tertiary(
+            label: l10n.onboardRestore,
+            onPressed: () => unawaited(_restore()),
+          )
+        else
+          TfButton.secondary(
+            label: l10n.onboardBack,
+            onPressed: _busy ? null : () => setState(() => _step--),
+          ),
+        TfButton.primary(
+          label: last ? l10n.onboardFinish : l10n.onboardNext,
+          onPressed: _busy
+              ? null
+              : last
+                  ? () => unawaited(_finish())
+                  : () => setState(() => _step++),
+          disabledReason: _busy ? l10n.onboardWorking : null,
+        ),
+      ],
+    );
+
     return Scaffold(
       key: const ValueKey('onboarding-screen'),
       backgroundColor: c.background,
@@ -167,7 +198,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: Align(
           alignment: android ? Alignment.topCenter : Alignment.center,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: android ? 720 : 640),
+            constraints: BoxConstraints(
+              maxWidth: wide
+                  ? 1040
+                  : android
+                      ? 720
+                      : 640,
+            ),
             child: Padding(
               padding: const EdgeInsets.all(TfSpacing.s6),
               child: Column(
@@ -219,41 +256,48 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ),
                   ),
                   const SizedBox(height: TfSpacing.s6),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      key: ValueKey('onboarding-step-$_step'),
-                      child: body,
-                    ),
-                  ),
-                  const SizedBox(height: TfSpacing.s4),
-                  Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: TfSpacing.s3,
-                    runSpacing: TfSpacing.s3,
-                    children: [
-                      if (_step == 0)
-                        TfButton.tertiary(
-                          label: l10n.onboardRestore,
-                          onPressed: () => unawaited(_restore()),
-                        )
-                      else
-                        TfButton.secondary(
-                          label: l10n.onboardBack,
-                          onPressed:
-                              _busy ? null : () => setState(() => _step--),
-                        ),
-                      TfButton.primary(
-                        label: last ? l10n.onboardFinish : l10n.onboardNext,
-                        onPressed: _busy
-                            ? null
-                            : last
-                                ? () => unawaited(_finish())
-                                : () => setState(() => _step++),
-                        disabledReason: _busy ? l10n.onboardWorking : null,
+                  if (wide)
+                    Expanded(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(
+                                  child: SingleChildScrollView(
+                                    key: ValueKey('onboarding-step-$_step'),
+                                    child: body,
+                                  ),
+                                ),
+                                const SizedBox(height: TfSpacing.s4),
+                                controlsRow,
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: TfSpacing.s8),
+                          const Expanded(
+                            flex: 4,
+                            child: Align(
+                              alignment: Alignment.topCenter,
+                              child: _TodayPreview(),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    )
+                  else ...[
+                    Expanded(
+                      child: SingleChildScrollView(
+                        key: ValueKey('onboarding-step-$_step'),
+                        child: body,
+                      ),
+                    ),
+                    const SizedBox(height: TfSpacing.s4),
+                    controlsRow,
+                  ],
                 ],
               ),
             ),
@@ -438,6 +482,83 @@ class _ReadyStep extends StatelessWidget {
           InlineNotice(isError: true, text: l10n.onboardFailed),
         ],
       ],
+    );
+  }
+}
+
+/// A still picture of Today made of the real components and the sample tasks'
+/// own words, so the first screen shows where the choices lead. Not
+/// interactive and hidden from assistive technology: it is decoration.
+class _TodayPreview extends StatelessWidget {
+  const _TodayPreview();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final c = TfColorSet.of(context);
+    final tasks = [
+      l10n.onboardSampleTask1,
+      l10n.onboardSampleTask2,
+      l10n.onboardSampleTask3,
+      l10n.onboardSampleTask4,
+    ];
+    return ExcludeSemantics(
+      child: IgnorePointer(
+        child: ConstrainedBox(
+          key: const ValueKey('onboarding-preview'),
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.surface,
+              border: Border.all(color: c.borderDivider),
+              borderRadius: BorderRadius.circular(TfRadius.lg),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(TfSpacing.s5),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 24,
+                        height: 2,
+                        color: c.copperFill,
+                      ),
+                      const SizedBox(width: TfSpacing.s3),
+                      Text(
+                        l10n.todayTitle,
+                        style: theme.textTheme.headlineMedium,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: TfSpacing.s4),
+                  for (final t in tasks)
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          top: BorderSide(color: c.borderDivider),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: TfSpacing.s3,
+                        ),
+                        child: TfCheckbox(
+                          value: false,
+                          label: t,
+                          onChanged: (_) {},
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

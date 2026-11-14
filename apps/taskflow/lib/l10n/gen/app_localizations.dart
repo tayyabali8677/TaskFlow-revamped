@@ -1754,6 +1754,24 @@ abstract class AppLocalizations {
   /// **'Clear filters'**
   String get tasklistFilterClearAll;
 
+  /// Button on a phone that opens the sheet of task filters, sort and grouping.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get tasklistFilters;
+
+  /// The same button while some filters are on; the count is how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String tasklistFiltersCount(int count);
+
+  /// Label of the overflow menu beside the Tasks title on a phone (links, view and density).
+  ///
+  /// In en, this message translates to:
+  /// **'More task options'**
+  String get tasklistMoreMenu;
+
   /// No description provided for @tasklistNoProject.
   ///
   /// In en, this message translates to:

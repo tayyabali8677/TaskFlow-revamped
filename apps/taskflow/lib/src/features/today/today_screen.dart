@@ -48,6 +48,7 @@ class TodayScreen extends ConsumerWidget {
         : TfSpacing.s7;
 
     return PageColumn(
+      maxWidth: dashboardColumnMaxWidth,
       child: ListView(
         key: const ValueKey(TfDestination.today),
         padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, bottom),
@@ -57,7 +58,7 @@ class TodayScreen extends ConsumerWidget {
           const DemoDataBanner(),
           // The panels, and any widget the person added, in the order they
           // chose (P7-T29). Until they customise, this is the order below.
-          const DashboardBoard(builtin: _panel),
+          const DashboardBoard(builtin: _panel, twoPane: true),
         ],
       ),
     );
@@ -120,8 +121,10 @@ class _Header extends ConsumerWidget {
     final c = TfColorSet.of(context);
     final theme = Theme.of(context);
     final date = DateTime(today.year, today.month, today.day);
+    // The one true display moment: a wide window gets the large serif title.
+    final wide = MediaQuery.sizeOf(context).width >= 960;
 
-    return Wrap(
+    final titleAndDate = Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: TfSpacing.s5,
       runSpacing: TfSpacing.s2,
@@ -130,7 +133,9 @@ class _Header extends ConsumerWidget {
           header: true,
           child: Text(
             context.l10n.todayTitle,
-            style: theme.textTheme.headlineLarge,
+            style: wide
+                ? theme.textTheme.displayLarge
+                : theme.textTheme.headlineLarge,
           ),
         ),
         Row(
@@ -154,6 +159,16 @@ class _Header extends ConsumerWidget {
             ),
           ],
         ),
+      ],
+    );
+    // "Customise" sits at the far end of the row, not after the date.
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: TfSpacing.s5,
+      runSpacing: TfSpacing.s2,
+      children: [
+        titleAndDate,
         const DashboardEditToggle(),
       ],
     );
@@ -390,7 +405,11 @@ class _Section extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: TfSpacing.s3,
             children: [
-              Text(title, style: theme.textTheme.labelLarge),
+              Text(
+                title,
+                style: theme.textTheme.labelLarge
+                    ?.copyWith(color: c.textSecondary),
+              ),
               Text(
                 context.l10n.todayTaskCount(tasks.length),
                 style: theme.textTheme.bodySmall,
@@ -510,6 +529,7 @@ class _TaskRowState extends ConsumerState<_TaskRow> {
             Padding(
               padding: const EdgeInsets.only(top: TfSpacing.s4),
               child: TfPriorityIndicator(
+                size: TfIcons.dense,
                 level: _level(task.priority),
                 semanticLabel:
                     l10n.priorityLabel(_levelName(l10n, task.priority)),

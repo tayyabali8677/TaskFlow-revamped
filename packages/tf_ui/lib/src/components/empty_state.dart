@@ -160,78 +160,246 @@ final class TfEmptyState extends StatelessWidget {
         ? TfButton.tertiary(label: secondaryLabel!, onPressed: onSecondary)
         : null;
 
-    final content = ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 360),
-      child: Padding(
-        padding: const EdgeInsets.all(TfSpacing.s6),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    final glyph = ExcludeSemantics(
+      child: illustration ??
+          Icon(
+            icon ?? _defaultIcon(kind),
+            size:
+                kind == TfEmptyKind.noResults || kind == TfEmptyKind.unavailable
+                    ? TfIcons.standard
+                    : TfIcons.feature,
+            fill: kind == TfEmptyKind.allDone ? TfIcons.activeFill : 0,
+            color: switch (kind) {
+              TfEmptyKind.firstUse || TfEmptyKind.notConfigured => c.copperText,
+              TfEmptyKind.allDone => c.successText,
+              _ => tone,
+            },
+          ),
+    );
+    // A rounded square behind the glyph for the two kinds that invite an
+    // action; the others stay a bare glyph.
+    Widget tile() => DecoratedBox(
+          decoration: BoxDecoration(
+            color: c.surfaceSubtle,
+            borderRadius: BorderRadius.circular(TfRadius.lg),
+          ),
+          child: SizedBox.square(
+            dimension: TfSize.xxl,
+            child: Center(child: glyph),
+          ),
+        );
+    final messageText = Text(
+      message,
+      style: theme.textTheme.bodyMedium?.copyWith(color: c.textSecondary),
+    );
+    final detailText =
+        detail == null ? null : Text(detail!, style: theme.textTheme.bodySmall);
+    Widget titleText(TextAlign align) => Semantics(
+          header: true,
+          child: Text(title, textAlign: align, style: titleStyle),
+        );
+    Widget actions(WrapAlignment align) => Wrap(
+          alignment: align,
+          spacing: TfSpacing.s3,
+          runSpacing: TfSpacing.s3,
           children: [
-            ExcludeSemantics(
-              child: illustration ??
-                  Icon(
-                    icon ?? _defaultIcon(kind),
-                    size: TfIcons.feature,
-                    fill: kind == TfEmptyKind.allDone ? TfIcons.activeFill : 0,
-                    color: tone,
-                  ),
-            ),
-            const SizedBox(height: TfSpacing.s5),
-            Semantics(
-              header: true,
-              child:
-                  Text(title, textAlign: TextAlign.center, style: titleStyle),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: c.textSecondary,
-              ),
-            ),
-            if (detail != null) ...[
+            if (action != null) IntrinsicWidth(child: action),
+            if (secondary != null) IntrinsicWidth(child: secondary),
+          ],
+        );
+    final hasActions = action != null || secondary != null;
+
+    // Each kind has its own composition, not one layout with another glyph.
+    final (double maxWidth, Widget content) = switch (kind) {
+      // Teaching: a tile, the reason, one primary action, centred.
+      TfEmptyKind.firstUse => (
+          360,
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              tile(),
+              const SizedBox(height: TfSpacing.s5),
+              titleText(TextAlign.center),
               const SizedBox(height: TfSpacing.s3),
               Text(
-                detail!,
+                message,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: c.textSecondary),
+              ),
+              if (hasActions) ...[
+                const SizedBox(height: TfSpacing.s6),
+                actions(WrapAlignment.center),
+              ],
+            ],
+          ),
+        ),
+      // Earned and quiet: the filled check beside one line, nothing to do.
+      TfEmptyKind.allDone => (
+          480,
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              glyph,
+              const SizedBox(height: TfSpacing.s3),
+              titleText(TextAlign.center),
+              const SizedBox(height: TfSpacing.s2),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: c.textSecondary),
+              ),
+              if (detailText != null) ...[
+                const SizedBox(height: TfSpacing.s2),
+                detailText,
+              ],
+              if (hasActions) ...[
+                const SizedBox(height: TfSpacing.s4),
+                actions(WrapAlignment.center),
+              ],
+            ],
+          ),
+        ),
+      // A filter answer: a compact start-aligned row, the way out below it.
+      TfEmptyKind.noResults => (
+          560,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  end: TfSpacing.s4,
+                  top: TfSpacing.s1,
+                ),
+                child: glyph,
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    titleText(TextAlign.start),
+                    const SizedBox(height: TfSpacing.s2),
+                    messageText,
+                    if (detailText != null) ...[
+                      const SizedBox(height: TfSpacing.s2),
+                      detailText,
+                    ],
+                    if (hasActions) ...[
+                      const SizedBox(height: TfSpacing.s4),
+                      actions(WrapAlignment.start),
+                    ],
+                  ],
+                ),
               ),
             ],
-            if (action != null || secondary != null) ...[
-              const SizedBox(height: TfSpacing.s6),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: TfSpacing.s3,
-                runSpacing: TfSpacing.s3,
+          ),
+        ),
+      // A missing prerequisite: a framed card with the tile at its start and
+      // the action beside the words.
+      TfEmptyKind.notConfigured => (
+          560,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.surface,
+              border: Border.all(color: c.borderDivider),
+              borderRadius: BorderRadius.circular(TfRadius.lg),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(TfSpacing.s5),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (action != null) IntrinsicWidth(child: action),
-                  if (secondary != null) IntrinsicWidth(child: secondary),
+                  tile(),
+                  const SizedBox(width: TfSpacing.s5),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        titleText(TextAlign.start),
+                        const SizedBox(height: TfSpacing.s2),
+                        messageText,
+                        if (hasActions) ...[
+                          const SizedBox(height: TfSpacing.s4),
+                          actions(WrapAlignment.start),
+                        ],
+                      ],
+                    ),
+                  ),
                 ],
               ),
-            ],
-          ],
-        ),
-      ),
-    );
-
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight:
-                constraints.maxHeight.isFinite ? constraints.maxHeight : 0,
-            minWidth: constraints.maxWidth.isFinite ? constraints.maxWidth : 0,
-          ),
-          child: Center(
-            child: Semantics(
-              container: true,
-              explicitChildNodes: true,
-              child: content,
             ),
           ),
         ),
-      ),
+      // Honest and plain: the glyph and the reason, a text link if any.
+      TfEmptyKind.unavailable => (
+          560,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  end: TfSpacing.s4,
+                  top: TfSpacing.s1,
+                ),
+                child: glyph,
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    titleText(TextAlign.start),
+                    const SizedBox(height: TfSpacing.s2),
+                    messageText,
+                    if (hasActions) ...[
+                      const SizedBox(height: TfSpacing.s3),
+                      actions(WrapAlignment.start),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+    };
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Sits about 12 percent down, not dead centre, so the first thing on
+        // a tall page is the reason and the action, not a void above them.
+        final top = constraints.maxHeight.isFinite
+            ? (constraints.maxHeight * 0.12).clamp(TfSpacing.s6, 120.0)
+            : TfSpacing.s6;
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight:
+                  constraints.maxHeight.isFinite ? constraints.maxHeight : 0,
+              minWidth:
+                  constraints.maxWidth.isFinite ? constraints.maxWidth : 0,
+            ),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Semantics(
+                container: true,
+                explicitChildNodes: true,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: maxWidth),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      TfSpacing.s6,
+                      top,
+                      TfSpacing.s6,
+                      TfSpacing.s6,
+                    ),
+                    child: content,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

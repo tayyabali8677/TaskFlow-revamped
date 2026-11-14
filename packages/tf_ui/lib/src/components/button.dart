@@ -171,7 +171,6 @@ final class TfButtonState extends State<TfButton> {
                 horizontal: TfSpacing.s5,
                 vertical: TfSpacing.s3,
               ),
-              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: palette.fill,
                 borderRadius: BorderRadius.circular(TfRadius.md),
@@ -180,12 +179,20 @@ final class TfButtonState extends State<TfButton> {
                     : null,
                 boxShadow: tfFocusRing(tokens, focused: state.focused),
               ),
-              child: Text(
-                widget.label,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelMedium
-                    ?.copyWith(color: palette.label),
+              // widthFactor 1: the pill is as wide as its label when it is
+              // offered loose space (a Wrap, an Align), and fills the width
+              // only when the parent makes it (an Expanded, a stretched
+              // Column). It used to fill any width offered, which turned a
+              // row of buttons in a Wrap into full-width bars.
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  widget.label,
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelMedium
+                      ?.copyWith(color: palette.label),
+                ),
               ),
             ));
           },

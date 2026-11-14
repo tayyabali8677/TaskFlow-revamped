@@ -145,6 +145,7 @@ class _Empty extends ConsumerWidget {
     }
     if (total == 0) {
       return TfEmptyState.firstUse(
+        icon: TfIcons.destination[TfDestination.notes]!,
         key: const ValueKey('notes-empty-all'),
         title: l10n.notesEmptyTitle,
         message: l10n.notesEmptyBody,

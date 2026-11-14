@@ -436,6 +436,7 @@ class _EmptyNoLimits extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TfEmptyState.firstUse(
+          icon: TfIcons.projectIcons['list_alt']!,
           title: l10n.fbudEmptyTitle,
           message: data.suggestions.isEmpty
               ? l10n.fbudEmptyBodyNoHistory

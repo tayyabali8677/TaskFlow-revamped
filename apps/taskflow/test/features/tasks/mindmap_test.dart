@@ -20,6 +20,8 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../support/overlay_helpers.dart';
 import '../../support/pump_app.dart';
 
+import 'tasks_mode_support.dart';
+
 typedef Pair = ({String from, String to});
 
 void main() {
@@ -197,9 +199,7 @@ void main() {
         brightness: brightness,
       );
       await app.settle();
-      await tester.ensureVisible(find.text('Mind map'));
-      await tester.pump();
-      await tester.tap(find.text('Mind map'));
+      await chooseTasksMode(tester, 'Mind map');
       await tester.pump();
       await app.settle();
       await tester.ensureVisible(find.textContaining('All').first);

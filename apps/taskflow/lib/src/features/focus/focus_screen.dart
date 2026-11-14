@@ -123,37 +123,47 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
             key: const ValueKey('focus-hub'),
             padding: EdgeInsets.all(gutter),
             children: [
-              Semantics(
-                header: true,
-                child:
-                    Text(l10n.focusTitle, style: theme.textTheme.headlineLarge),
-              ),
-              const SizedBox(height: TfSpacing.s3),
+              // Title at the start; the sibling pages as quiet links at the end.
               Wrap(
-                spacing: TfSpacing.s3,
-                runSpacing: TfSpacing.s2,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: TfSpacing.s4,
+                runSpacing: TfSpacing.s3,
                 children: [
-                  TfButton.secondary(
-                    key: const ValueKey('focus-open-history'),
-                    label: l10n.focusHistory,
-                    onPressed: () => const FocusHistoryRoute().go(context),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.focusTitle,
+                      style: theme.textTheme.headlineLarge,
+                    ),
                   ),
-                  TfButton.secondary(
-                    key: const ValueKey('focus-open-sound'),
-                    label: l10n.fsoundLink,
-                    onPressed: () => const FocusSoundRoute().go(context),
-                  ),
-                  TfButton.secondary(
-                    key: const ValueKey('focus-open-blocker'),
-                    label: l10n.blockerLink,
-                    onPressed: () => const FocusBlockerRoute().go(context),
-                  ),
-                  TfButton.secondary(
-                    key: const ValueKey('focus-open-settings'),
-                    label: l10n.focusSettings,
-                    onPressed: focus.value == null
-                        ? null
-                        : () => _openSettings(focus.value!),
+                  Wrap(
+                    spacing: TfSpacing.s2,
+                    runSpacing: TfSpacing.s2,
+                    children: [
+                      TfButton.tertiary(
+                        key: const ValueKey('focus-open-history'),
+                        label: l10n.focusHistory,
+                        onPressed: () => const FocusHistoryRoute().go(context),
+                      ),
+                      TfButton.tertiary(
+                        key: const ValueKey('focus-open-sound'),
+                        label: l10n.fsoundLink,
+                        onPressed: () => const FocusSoundRoute().go(context),
+                      ),
+                      TfButton.tertiary(
+                        key: const ValueKey('focus-open-blocker'),
+                        label: l10n.blockerLink,
+                        onPressed: () => const FocusBlockerRoute().go(context),
+                      ),
+                      TfButton.tertiary(
+                        key: const ValueKey('focus-open-settings'),
+                        label: l10n.focusSettings,
+                        onPressed: focus.value == null
+                            ? null
+                            : () => _openSettings(focus.value!),
+                      ),
+                    ],
                   ),
                 ],
               ),
