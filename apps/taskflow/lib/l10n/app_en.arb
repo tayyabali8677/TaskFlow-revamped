@@ -7391,5 +7391,12 @@
   "@langNumNative": {"description": "Example digits are written in Arabic-Indic numerals on purpose."},
   "langNumShortWestern": "Western digits",
   "langNumShortNative": "Arabic-Indic digits",
-  "langNumNote": "Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits."
+  "langNumNote": "Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits.",
+  "wbElementsList": "Element list",
+  "wbElementsListTitle": "Elements on this board",
+  "wbElementsListEmpty": "No elements on this board yet.",
+  "wbElementPlace": "{name}, at {x}, {y}, size {w} by {h}",
+  "@wbElementPlace": {"placeholders": {"name": {"type": "String"}, "x": {"type": "String"}, "y": {"type": "String"}, "w": {"type": "String"}, "h": {"type": "String"}}},
+  "wbConnectorLine": "Connector from {from} to {to}",
+  "@wbConnectorLine": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}}
 }

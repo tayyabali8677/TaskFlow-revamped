@@ -511,6 +511,106 @@ void main() {
       await r.app.dispose();
     });
 
+    tw(
+        'a screen reader can list every element, off-screen ones too, and '
+        'reach one without the canvas', (tester) async {
+      final handle = tester.ensureSemantics();
+      late String near, far, link;
+      final r = await open(tester, seed: (s, repo, board) async {
+        near = (await repo.addElement(
+                boardId: board,
+                kind: 'sticky',
+                x: 40,
+                y: 60,
+                w: 168,
+                h: 128,
+                content: 'Buy milk'))
+            .id;
+        far = (await repo.addElement(
+                boardId: board,
+                kind: 'ellipse',
+                x: 9000,
+                y: 7000,
+                w: 100,
+                h: 80,
+                content: 'Far away'))
+            .id;
+        link = (await repo.addElement(
+                boardId: board,
+                kind: 'connector',
+                x: 0,
+                y: 0,
+                w: 0,
+                h: 0,
+                fromElementId: near,
+                toElementId: far))
+            .id;
+      });
+      // The canvas node names type, words and where it is.
+      expect(
+          find.bySemanticsLabel('Note, Buy milk, at 40, 60, size 168 by 128'),
+          findsWidgets);
+      // The far element is culled from the canvas, so only the list reaches it.
+      expect(find.byKey(ValueKey('tf-canvas-item-$far')), findsNothing);
+      expect(find.byKey(const ValueKey('wb-elements')), findsOneWidget);
+      await press(tester, 'wb-elements');
+      await sheet(tester);
+      expect(find.text('Elements on this board'), findsOneWidget);
+      expect(find.byKey(ValueKey('wb-pick-$near')), findsOneWidget);
+      expect(find.byKey(ValueKey('wb-pick-$far')), findsOneWidget);
+      expect(find.byKey(ValueKey('wb-pick-$link')), findsOneWidget);
+      expect(find.text('Ellipse, Far away, at 9000, 7000, size 100 by 80'),
+          findsOneWidget);
+      expect(find.text('Connector from Note, Buy milk to Ellipse, Far away'),
+          findsOneWidget);
+      // Choosing one selects it on the canvas and brings it into view.
+      await tester.tap(find.byKey(ValueKey('wb-pick-$far')));
+      await sheet(tester);
+      await r.app.settle();
+      final canvas = tester
+          .widget<TfCanvasViewport>(find.byKey(const ValueKey('wb-canvas')));
+      expect(canvas.controller.focusedId, far);
+      expect(canvas.controller.selection, {far});
+      expect(find.byKey(ValueKey('tf-canvas-item-$far')), findsOneWidget);
+      handle.dispose();
+      await r.app.dispose();
+    });
+
+    tw('an element can be edited from the list', (tester) async {
+      late String note;
+      final r = await open(tester, seed: (s, repo, board) async {
+        note = (await repo.addElement(
+                boardId: board,
+                kind: 'sticky',
+                x: 0,
+                y: 0,
+                w: 100,
+                h: 80,
+                content: 'Old'))
+            .id;
+      });
+      await press(tester, 'wb-elements');
+      await sheet(tester);
+      await tester.tap(find.byKey(ValueKey('wb-edit-$note')));
+      await sheet(tester);
+      await tester.enterText(
+          find.byKey(const ValueKey('wb-text-field')), 'New');
+      await tester.tap(find.byKey(const ValueKey('wb-text-save')));
+      await sheet(tester);
+      await r.app.settle();
+      final items = await stored(r.app, r.board);
+      expect(items.single.text, 'New');
+      await r.app.dispose();
+    });
+
+    tw('an empty board says so in the list', (tester) async {
+      final r = await open(tester);
+      await press(tester, 'wb-elements');
+      await sheet(tester);
+      expect(find.text('No elements on this board yet.'), findsOneWidget);
+      await r.app.dispose();
+    });
+
     tw('a card linked to a task shows its live title', (tester) async {
       final r = await open(tester);
       final task =

@@ -22332,4 +22332,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get langNumNote => '阿拉伯-印度数字仅用于阿拉伯语和乌尔都语，其他语言仍使用西方数字。';
+
+  @override
+  String get wbElementsList => '元素列表';
+
+  @override
+  String get wbElementsListTitle => '此白板上的元素';
+
+  @override
+  String get wbElementsListEmpty => '此白板上还没有元素。';
+
+  @override
+  String wbElementPlace(String name, String x, String y, String w, String h) {
+    return '$name，位置 $x、$y，大小 $w × $h';
+  }
+
+  @override
+  String wbConnectorLine(String from, String to) {
+    return '从 $from 到 $to 的连接线';
+  }
 }

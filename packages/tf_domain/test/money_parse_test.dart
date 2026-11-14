@@ -167,12 +167,19 @@ void main() {
       rejects('1.2345', MoneyParseError.tooManyDecimals, kwd);
     });
 
-    test('extra trailing zeros are harmless', () {
-      expect(minor('12.500'), 1250);
-      expect(minor('12.000'), 1200);
+    test(
+        'extra trailing zeros are harmless, except three that look like a '
+        'thousands group', () {
+      // "12.500" and "5.000" are 12,500 and 5,000 in Spanish: refuse rather
+      // than store a thousandth of what the person meant (final audit).
+      rejects('12.500', MoneyParseError.invalidGrouping);
+      rejects('12.000', MoneyParseError.invalidGrouping);
+      rejects('5.000', MoneyParseError.invalidGrouping, jpy);
       expect(minor('12.0', jpy), 12);
       expect(minor('12.00', jpy), 12);
       expect(minor('1.2500', kwd), 1250);
+      expect(minor('12.5000'), 1250);
+      expect(minor('1.000', kwd), 1000, reason: 'KWD has three decimals');
     });
 
     test('more than one decimal point', () {

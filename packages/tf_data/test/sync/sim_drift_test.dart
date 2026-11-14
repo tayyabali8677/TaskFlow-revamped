@@ -3088,6 +3088,111 @@ void main() {
     });
 
     test(
+        'a delete undone on one device while another edits and a third '
+        'deletes a subtask: one live task, its subtasks, same everywhere',
+        () async {
+      final w = await named([
+        _task(0, 't1'),
+        _subtask(0, 's1', 't1'),
+        _subtask(0, 's2', 't1'),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'reminder-add', {'task': 't1', 'offset': 10}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'task-undo-delete', {'task': 't1'}),
+        const AdvanceOp(3600000),
+        const EditOp(1, 'tasks', 't1', {'title': 'edited elsewhere'}),
+        const DeleteOp(2, 'subtasks', 's1'),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        expect(
+            await column(at(w, i),
+                'SELECT title FROM tasks WHERE deleted_at IS NULL', 'title'),
+            ['edited elsewhere'],
+            reason: 'device $i');
+        expect(
+            await at(w, i).count('SELECT COUNT(*) AS n FROM subtasks '
+                'WHERE deleted_at IS NULL'),
+            1,
+            reason: 'the subtask deleted on device 2 stays deleted ($i)');
+        expect(
+            await at(w, i).count('SELECT COUNT(*) AS n FROM reminders '
+                'WHERE deleted_at IS NULL'),
+            1,
+            reason: 'the undo brought the reminder back ($i)');
+      }
+      expect(await checkAllInvariants(w), isEmpty);
+    });
+
+    test(
+        'occurrence overrides: the same day edited on two devices, cleared and '
+        'revived, converge to one row on every device', () async {
+      final w = await named([
+        _task(0, 't1'),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'rule-set', {'task': 't1', 'freq': 'daily'}),
+        ...settleAll,
+        ...settleAll,
+        const ExtOp(0, 'occ-set', {'task': 't1', 'day': 3, 'skip': true}),
+        const ExtOp(1, 'occ-set', {'task': 't1', 'day': 3, 'notes': 'moved'}),
+        const ExtOp(2, 'occ-set', {'task': 't1', 'day': 4, 'skip': true}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        expect(
+            await at(w, i)
+                .count('SELECT COUNT(*) AS n FROM recurrence_overrides '
+                    'WHERE deleted_at IS NULL'),
+            2,
+            reason: 'one row per (rule, day) on device $i');
+      }
+      // Cleared on one device while another edits it: converges, no error.
+      await w.run([
+        const ExtOp(0, 'occ-clear', {'task': 't1', 'day': 4}),
+        const ExtOp(1, 'occ-set', {'task': 't1', 'day': 4, 'notes': 'again'}),
+        const ExtOp(2, 'occ-clear', {'task': 't1', 'day': 3}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      expect(await w.settle(), greaterThan(0));
+      final shapes = <String>{};
+      for (var i = 0; i < 3; i++) {
+        shapes.add(
+          '${await column(at(w, i), 'SELECT id, status, notes, deleted_at '
+              'FROM recurrence_overrides ORDER BY id', 'id')}'
+          '${await column(at(w, i), 'SELECT status FROM recurrence_overrides '
+              'ORDER BY id', 'status')}'
+          '${await column(at(w, i), 'SELECT notes FROM recurrence_overrides '
+              'ORDER BY id', 'notes')}'
+          '${await column(at(w, i), 'SELECT deleted_at FROM recurrence_overrides '
+              'ORDER BY id', 'deleted_at')}',
+        );
+      }
+      expect(shapes, hasLength(1), reason: '$shapes');
+      // The rule is deleted with its overrides while one is being edited.
+      await w.run([
+        const DeleteOp(0, 'tasks', 't1'),
+        const ExtOp(1, 'occ-set', {'task': 't1', 'day': 5, 'skip': true}),
+        ...settleAll,
+        ...settleAll,
+      ]);
+      for (var i = 0; i < 3; i++) {
+        expect(
+            await at(w, i)
+                .count('SELECT COUNT(*) AS n FROM recurrence_overrides '
+                    'WHERE deleted_at IS NULL'),
+            0,
+            reason: 'no live override of a deleted rule on device $i');
+      }
+      expect(await checkAllInvariants(w), isEmpty);
+    });
+
+    test(
         'reminders added on two devices both survive; a task delete takes '
         'them with it', () async {
       final w = await named([
@@ -3506,7 +3611,7 @@ void main() {
         ...settleAll,
         ...settleAll,
         const ExtOp(0, 'routine-set', {'item': 'ri1', 'day': 2, 'value': 3}),
-        const AdvanceOp(50),
+        const AdvanceOp(3600000),
         const ExtOp(1, 'routine-set', {'item': 'ri1', 'day': 2, 'value': 5}),
         ...settleAll,
         ...settleAll,

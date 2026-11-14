@@ -28,6 +28,7 @@ import '../../core/export/boundary_png.dart';
 import '../../core/shortcuts/shortcut_registry.dart';
 import '../../di/canvas_providers.dart';
 import '../../di/providers.dart' show taskRepositoryProvider, todayProvider;
+import '../../l10n/format_scope.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../canvas/canvas_labels.dart';
@@ -218,6 +219,61 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
     return i.text.trim().isEmpty ? kind : '$kind, ${i.text.trim()}';
   }
 
+  /// What a screen reader says for [i]: its kind, its words and where it is
+  /// on the board (top left corner and size, in scene units).
+  String _describe(AppLocalizations l10n, TfLocaleFormat fmt, WbItem i) {
+    String n(double v) => fmt.digits(v.round().toString());
+    return l10n.wbElementPlace(
+      _nameOf(l10n, i),
+      n(i.rect.left),
+      n(i.rect.top),
+      n(i.rect.width),
+      n(i.rect.height),
+    );
+  }
+
+  /// The list of every element and connector, for a person who cannot see or
+  /// reach the canvas. Choosing a row selects that element, brings it into
+  /// view and leaves it focused on the canvas; Edit changes its words.
+  Future<void> _showElements() async {
+    final l10n = context.l10n;
+    final fmt = TfFormatScope.of(context);
+    final rows = [
+      for (final i in _items)
+        _ElementRow(
+          item: i,
+          text: i.isConnector
+              ? l10n.wbConnectorLine(
+                  _byId[i.fromId] == null
+                      ? l10n.wbKindConnector
+                      : _nameOf(l10n, _byId[i.fromId]!),
+                  _byId[i.toId] == null
+                      ? l10n.wbKindConnector
+                      : _nameOf(l10n, _byId[i.toId]!),
+                )
+              : _describe(l10n, fmt, i),
+          editLabel:
+              i.hasText ? l10n.wbEditTitle(_kindName(l10n, i.kind)) : null,
+        ),
+    ];
+    final picked = await showTfSheet<_ElementPick>(
+      context,
+      title: l10n.wbElementsListTitle,
+      dismissLabel: l10n.commonClose,
+      builder: (ctx) =>
+          _ElementList(rows: rows, emptyText: l10n.wbElementsListEmpty),
+    );
+    if (picked == null || !mounted) return;
+    // A connector has no box: choosing it selects the element it starts at.
+    final target = picked.item.isConnector
+        ? _byId[picked.item.fromId]
+        : _byId[picked.item.id];
+    if (target == null) return;
+    _controller.select({target.id}, focus: target.id);
+    _controller.centerOn(target.rect.center);
+    if (picked.edit && target.hasText) unawaited(_editText(target));
+  }
+
   Future<void> _editText(WbItem item) async {
     final l10n = context.l10n;
     final field = TextEditingController(text: item.text);
@@ -384,7 +440,7 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
             movable: true,
             resizable: !i.isStroke,
             minSize: i.isStroke ? const Size(8, 8) : const Size(48, 28),
-            semanticLabel: _nameOf(l10n, i),
+            semanticLabel: _describe(l10n, TfFormatScope.of(context), i),
             child: _Face(item: i),
           ),
     ];
@@ -438,6 +494,11 @@ class _WhiteboardPanelState extends ConsumerState<WhiteboardPanel>
           key: const ValueKey('wb-text'),
           label: l10n.wbAddText,
           onPressed: () => unawaited(_addAtMiddle('text')),
+        ),
+        TfButton.secondary(
+          key: const ValueKey('wb-elements'),
+          label: l10n.wbElementsList,
+          onPressed: () => unawaited(_showElements()),
         ),
         Builder(
           builder: (ctx) => TfButton.secondary(
@@ -980,6 +1041,71 @@ class _CardFace extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// One row of the element list.
+class _ElementRow {
+  const _ElementRow({
+    required this.item,
+    required this.text,
+    required this.editLabel,
+  });
+
+  final WbItem item;
+  final String text;
+
+  /// The name of the Edit button, null when the element has no words.
+  final String? editLabel;
+}
+
+/// What the element list returns: the chosen element and whether to edit it.
+class _ElementPick {
+  const _ElementPick(this.item, {this.edit = false});
+
+  final WbItem item;
+  final bool edit;
+}
+
+class _ElementList extends StatelessWidget {
+  const _ElementList({required this.rows, required this.emptyText});
+
+  final List<_ElementRow> rows;
+  final String emptyText;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.all(TfSpacing.s5),
+        child: rows.isEmpty
+            ? Text(emptyText)
+            : ListView.builder(
+                shrinkWrap: true,
+                itemCount: rows.length,
+                itemBuilder: (context, i) {
+                  final row = rows[i];
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: ListTile(
+                          key: ValueKey('wb-pick-${row.item.id}'),
+                          title: Text(row.text),
+                          onTap: () =>
+                              Navigator.of(context).pop(_ElementPick(row.item)),
+                        ),
+                      ),
+                      if (row.editLabel != null)
+                        TfIconButton(
+                          key: ValueKey('wb-edit-${row.item.id}'),
+                          icon: Icons.edit_outlined,
+                          semanticLabel: row.editLabel!,
+                          tooltip: row.editLabel,
+                          onPressed: () => Navigator.of(context)
+                              .pop(_ElementPick(row.item, edit: true)),
+                        ),
+                    ],
+                  );
+                },
+              ),
+      );
 }
 
 class _ItemPicker extends StatelessWidget {

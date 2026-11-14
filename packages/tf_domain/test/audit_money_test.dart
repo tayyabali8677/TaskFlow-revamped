@@ -161,9 +161,11 @@ void main() {
     });
 
     test('extra fraction digits: only trailing zeros are harmless', () {
-      expect(Money.parse('12.500', pkr), Money(1250, pkr));
+      expect(Money.parse('12.5000', pkr), Money(1250, pkr));
+      expect(Money.tryParse('12.500', pkr), isNull,
+          reason: 'Spanish for 12,500: refused, never read as 12.50');
       expect(Money.tryParse('12.505', pkr), isNull);
-      expect(Money.parse('5.000', Currency.jpy), Money(5, Currency.jpy));
+      expect(Money.tryParse('5.000', Currency.jpy), isNull);
       expect(Money.tryParse('5.5', Currency.jpy), isNull);
     });
   });

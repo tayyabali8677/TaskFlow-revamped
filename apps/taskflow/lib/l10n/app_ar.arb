@@ -5986,5 +5986,10 @@
   "langNumNative": "الأرقام الهندية (١٬٢٣٤٫٥٦)",
   "langNumShortWestern": "الأرقام الغربية",
   "langNumShortNative": "الأرقام الهندية",
-  "langNumNote": "تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية."
+  "langNumNote": "تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية.",
+  "wbElementsList": "قائمة العناصر",
+  "wbElementsListTitle": "عناصر هذه اللوحة",
+  "wbElementsListEmpty": "لا توجد عناصر على هذه اللوحة بعد.",
+  "wbElementPlace": "⁨{name}⁩، عند ⁨{x}⁩، ⁨{y}⁩، الحجم ⁨{w}⁩ × ⁨{h}⁩",
+  "wbConnectorLine": "رابط من ⁨{from}⁩ إلى ⁨{to}⁩"
 }

@@ -48,6 +48,15 @@ final Map<int, String> _latin = {
 /// rune's string when it is unchanged.
 String? _foldLowered(int rune) {
   if (rune < 0x80) return String.fromCharCode(rune);
+  // Combining marks of decomposed (NFD) text, as macOS and iOS paste it.
+  if (rune >= 0x0300 && rune <= 0x036F) return null;
+  // Full-width forms a Chinese input method types, and the ideographic space.
+  if (rune >= 0xFF01 && rune <= 0xFF5E) {
+    final ascii = rune - 0xFEE0;
+    return String.fromCharCode(
+        ascii >= 0x41 && ascii <= 0x5A ? ascii + 32 : ascii);
+  }
+  if (rune == 0x3000) return ' ';
   if ((rune >= 0x064B && rune <= 0x065F) ||
       rune == 0x0670 ||
       rune == 0x0640 ||

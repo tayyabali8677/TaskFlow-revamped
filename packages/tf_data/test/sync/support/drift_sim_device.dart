@@ -333,6 +333,37 @@ final class DriftSimDevice implements SimNode {
           await peer.rules.update(live.first.read<String>('id'), rule);
         }
         return true;
+      case 'task-undo-delete':
+        // The Today / Tasks "Undo": a delete, then the guarded restore of
+        // what that delete took (the task, its subtasks, rules, reminders).
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        final r = await peer.tasks.bulkDelete({task!});
+        await peer.tasks.restoreDeleted(r.deleteHlcs);
+        return true;
+      case 'occ-set':
+      case 'occ-clear':
+        final task = _real(op.params['task']);
+        if (!await _live('tasks', task)) return false;
+        final rule = await peer.db.customSelect(
+          'SELECT id FROM recurrence_rules WHERE task_id = ? '
+          'AND deleted_at IS NULL',
+          variables: [Variable<String>(task!)],
+        ).get();
+        if (rule.isEmpty) return false;
+        final id = rule.first.read<String>('id');
+        final day = _simDay(op.params['day']! as int);
+        if (op.kind == 'occ-clear') {
+          await peer.overrides.clear(id, day);
+        } else {
+          await peer.overrides.upsert(
+            id,
+            day,
+            status: op.params['skip'] == true ? TaskStatus.cancelled : null,
+            notes: op.params['notes'] as String?,
+          );
+        }
+        return true;
       case 'reminder-add':
         final task = _real(op.params['task']);
         if (!await _live('tasks', task)) return false;
