@@ -288,16 +288,27 @@ class _TaskFiltersBarState extends ConsumerState<TaskFiltersBar> {
     );
 
     if (widget.compact) {
+      // At a big text size the button no longer fits beside the search field:
+      // it goes under it, at the end edge.
+      final big = MediaQuery.textScalerOf(context).scale(16) / 16 > 1.3;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(child: searchField),
-              const SizedBox(width: TfSpacing.s3),
-              filtersButton(),
-            ],
-          ),
+          if (big) ...[
+            searchField,
+            const SizedBox(height: TfSpacing.s2),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: filtersButton(),
+            ),
+          ] else
+            Row(
+              children: [
+                Expanded(child: searchField),
+                const SizedBox(width: TfSpacing.s3),
+                filtersButton(),
+              ],
+            ),
           if (active.isNotEmpty) ...[
             const SizedBox(height: TfSpacing.s3),
             Wrap(

@@ -278,12 +278,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             ),
                           ),
                           const SizedBox(width: TfSpacing.s8),
-                          const Expanded(
+                          Expanded(
                             flex: 4,
-                            child: Align(
-                              alignment: Alignment.topCenter,
-                              child: _TodayPreview(),
-                            ),
+                            // A picture only: at a big text size it would
+                            // overflow the window and costs room the choices
+                            // need, so it stays out.
+                            child: MediaQuery.textScalerOf(context).scale(16) /
+                                        16 >
+                                    1.3
+                                ? const SizedBox.shrink()
+                                : const Align(
+                                    alignment: Alignment.topCenter,
+                                    child: _TodayPreview(),
+                                  ),
                           ),
                         ],
                       ),
