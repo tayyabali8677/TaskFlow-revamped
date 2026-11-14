@@ -396,6 +396,17 @@ In Flutter, read `MediaQuery.of(context).disableAnimations`. When it is true:
 
 ---
 
+### 17.7 Motion additions (2026-11-14, owner request: better animations)
+
+- **Page transitions:** a push fades over the first 75% of the run and slides 24 px from the end side (RTL aware); the page below shifts 12 px the other way. 280 ms in, 200 ms back; `emphasized` curve in, `exit` out. Android bottom-bar tab switches use a fade plus a 16 px shift and keep each branch's state. Desktop sidebar navigation stays instant.
+- **List rows:** an inserted row fades and rises 8 px, staggered 30 ms over the first 8 rows. A removed row collapses in place over `fast` (120 ms) with the `exit` curve, shorter than the enter. At most 8 inserts and 3 removals animate per update. Nothing animates on first paint, on a sort, density or grouping change, when a section appears or disappears, in lists over 100 rows, or under reduced motion.
+- **Complete:** the checkbox draws its tick as a stroke over `fast`; a light haptic fires on Android.
+- **Overlays:** dialogs fade and rise 8 px, menus fade and rise 6 px, bottom sheets fade, scale from 0.96 at the bottom centre and slide. They leave over `base` (200 ms). The FAB scales from 0.9 and fades in once.
+- **Press feedback:** buttons, icon buttons, cards and the FAB scale to 0.97 while pressed; full-width rows scale to 0.985.
+- **Number tweens:** dashboard counts, focus minutes, progress ring and bar, and the analytics score tween to a new value with tabular figures. The first build never animates. **Money totals stay static** (17.4).
+- **Charts:** draw in once on first paint over `deliberate` (lines extend, bars grow, donut sweeps). One lead accent plus neutral steps; no chart uses a status hue.
+- **Reduced motion** (17.5) turns every item above into an instant change. Page transitions under reduced motion are a plain swap, not a crossfade.
+
 ## 18. Iconography
 
 Also decided here rather than extracted. The boards show icons in context and imply a rounded line style, but no board is an icon-by-icon reference.
