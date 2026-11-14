@@ -7907,6 +7907,12 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get wbDuplicateUndo => _p(super.wbDuplicateUndo);
   @override
+  String get wbElementsList => _p(super.wbElementsList);
+  @override
+  String get wbElementsListTitle => _p(super.wbElementsListTitle);
+  @override
+  String get wbElementsListEmpty => _p(super.wbElementsListEmpty);
+  @override
   String get kgrTitle => _p(super.kgrTitle);
   @override
   String get kgrNotesLink => _p(super.kgrNotesLink);
@@ -12059,6 +12065,12 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String wbEditTitle(String kind) => _p(super.wbEditTitle(kind));
   @override
   String wbConnectTitle(String from) => _p(super.wbConnectTitle(from));
+  @override
+  String wbElementPlace(String name, String x, String y, String w, String h) =>
+      _p(super.wbElementPlace(name, x, y, w, h));
+  @override
+  String wbConnectorLine(String from, String to) =>
+      _p(super.wbConnectorLine(from, to));
   @override
   String kgrSummary(int nodes, int links, int orphans) =>
       _p(super.kgrSummary(nodes, links, orphans));
