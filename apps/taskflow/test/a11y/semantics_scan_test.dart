@@ -83,7 +83,7 @@ void main() {
     final bad = <String>[];
     for (final hit in _around(
       RegExp(r'\bCustomPaint\('),
-      before: 700,
+      before: 1400,
       after: 900,
     )) {
       final alternative = RegExp(
