@@ -14,6 +14,7 @@ import 'package:taskflow/src/di/platform.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../features/focus/focus_harness.dart';
+import '../features/tasks/tasks_mode_support.dart';
 import 'hardening_support.dart';
 
 /// One screen of the matrix: where to open it and what to do once it is up.
@@ -42,9 +43,7 @@ class _Screen {
 }
 
 Future<void> _tapSegment(WidgetTester tester, FocusEnv e, String label) async {
-  await tester.ensureVisible(find.text(label));
-  await tester.pump();
-  await tester.tap(find.text(label));
+  await chooseTasksMode(tester, label);
   await settleScreen(tester, e);
 }
 
