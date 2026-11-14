@@ -109,10 +109,11 @@ final class TfButtonState extends State<TfButton> {
     }
     switch (widget._variant) {
       case _TfButtonVariant.primary:
+        // Opaque steps (TOKENS 3): the label keeps 4.5:1 in every state.
         final fill = pressed
-            ? c.primary.withValues(alpha: 0.85)
+            ? c.primaryPressed
             : hovered
-                ? c.primary.withValues(alpha: 0.92)
+                ? c.primaryHover
                 : c.primary;
         return (fill: fill, border: null, label: c.onPrimary);
       case _TfButtonVariant.secondary:

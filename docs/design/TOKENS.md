@@ -4,6 +4,21 @@
 >
 > This is the **exact-value layer** in the chain of authority described in `README.md`: reference images set direction, this file sets numbers, `tf_ui` implements this file. Where a token below is inferred rather than read directly off a board, it is marked **(inferred)** — verify it in Phase 0 rather than trusting it blindly.
 
+> ### Palette revision, 2026-11-14 (Tidewater)
+>
+> Owner request: the navy and copper palette read as dull, so every colour token was replaced in both themes. Source: `docs/handoff/P9-design-audit.md`, section (g), option A "Tidewater" (fresh teal on mint-tinted white, a light sidebar in light mode, its own dark set). Token NAMES are stable; only values changed, plus these additions: `color.surfaceRaised`, `color.accent.pressed`, `color.selected` and `color.chart.*` (section 6b). The Dart field names keep the old spelling (`copperText`, `copperFill`, `copperSubtle`, `onCopper`): in this file the copper family is now the **accent** family (section 3).
+>
+> Deviations from the audit's hex table, all made so the audit's own targets hold (each re-verified by `tool/verify_tokens.py`):
+>
+> - **Dark layers.** The audit's dark canvas to surface step was 1.09:1, the same as the old palette (audit finding 6 and 7). Dark is now canvas `#08100E`, surface `#15251F` (1.21:1), raised `#1C3029`, subtle `#22392F`, divider `#2E453B` (1.54:1 on surface), and the dark sidebar `#060C0B` is darker than the canvas.
+> - Light `color.selected` `#E2F3EE` (audit `#DDF0EA` left accent text at 4.39:1 on a selected row). Dark selected `#183832`. Dark `border.interactive` `#65807A`, dark chart steps 2 to 4 and dark accent subtle `#163B35` retuned to the new dark surfaces.
+> - Light `warning.fill` `#C58100` (audit `#C98400` was 2.93:1 on the canvas; this is the same value as the pending status dot). Dark on-danger `#0A1311`.
+> - `color.primary` (the primary button fill) is now the accent text value in both themes, so the primary action and the accent are one colour. In dark it is a light teal with a dark label.
+>
+> The ten contrast pairs the audit found untested (finding 5) are fixed by value and now tested: `text.muted` on `surfaceSubtle` and on a selected row, the label on the accent hover and pressed fills (hover now steps darker in light, so the white label rises from 2.92:1 to 7.33:1), semantic text on its own soft background, and dark info and danger text on their soft backgrounds. `tool/verify_tokens.py` now reads the values from `tf_ui` and tests every pair the app draws, in both themes (279 pairs).
+
+---
+
 ---
 
 > ### Contrast revision, 2026-09-17
@@ -21,95 +36,109 @@
 
 | Token | Value | Use |
 |---|---|---|
-| `color.background` | `#FAF8F3` | App canvas, ivory base |
+| `color.background` | `#F5F9F7` | App canvas, mint-tinted white |
 | `color.surface` | `#FFFFFF` | Cards, sheets, elevated panels |
-| `color.surfaceSubtle` | `#F1EDE6` | Muted surface, secondary panels |
-| `color.primary` (Navy 900) | `#0F2747` | Structural elements, sidebar, high-emphasis fills |
-| `color.copper` (Copper 600) | `#B87333` | Accent fill — buttons, active states, brand moments |
+| `color.surfaceSubtle` | `#E9F1ED` | Muted surface, secondary panels, progress track |
+| `color.surfaceRaised` | `#FFFFFF` | A layer above `surface` (same as surface in light; shadow separates it) |
+| `color.primary` | `#0B7A71` | Primary button fill and accent marks (checked boxes, tab underline). Equal to `accent.text` |
+| `color.primary.hover` | `#096159` | Hover on a primary fill (7.33:1 with the white label) |
+| `color.primary.pressed` | `#074A44` | Pressed (10.14:1) |
+| `color.onPrimary` | `#FFFFFF` | Label on a primary fill (5.20:1) |
+| `color.selected` | `#E2F3EE` | Selected row or list item |
 
-Surfaces are unchanged from the board extraction. Text, border and semantic values are in §4 to §6.
+Text, border and semantic values are in §4 to §6. Canvas to surface is 1.06:1 and the hairline on a card is 1.28:1; cards rely on that hairline (or the low elevation shadow). If cards look washed out, raise the divider one step, not the canvas.
 
 ## 2. Colour — dark theme
 
-| Token | Value | Contrast on surface |
+Dark has its own character: surface steps and hairlines instead of shadows, an accent that is lighter and less saturated, its own semantic, status and priority values, and a sidebar darker than the page.
+
+| Token | Value | Contrast |
 |---|---|---|
-| `color.background` | `#0B1220` | App canvas |
-| `color.surface` | `#111B2E` | Cards, sheets |
-| `color.surfaceSubtle` | `#1B263B` | Muted surface |
-| `color.copper` | `#D28B57` | 6.21:1 |
-| `color.success` | `#22C55E` | 7.55:1 |
-| `color.danger` | `#EF4444` | 4.57:1 |
-| `color.warning` | `#FBBF24` | 10.31:1 |
-| `color.info` | `#3B82F6` | 4.68:1 |
+| `color.background` | `#08100E` | App canvas (green-black) |
+| `color.surface` | `#15251F` | Cards, sheets. 1.21:1 over the canvas |
+| `color.surfaceRaised` | `#1C3029` | Popovers, raised cards. 1.14:1 over the surface |
+| `color.surfaceSubtle` | `#22392F` | Muted surface, progress track |
+| `color.primary` / `accent.text` | `#3CC9B5` | 7.76:1 on surface |
+| `color.primary.hover` | `#62D8C7` | Lighter on hover (9.88:1 with the label) |
+| `color.primary.pressed` | `#2BAE9C` | Deeper on press (6.20:1) |
+| `color.onPrimary` | `#06201C` | Label on a primary fill (8.30:1) |
+| `color.selected` | `#183832` | Selected row |
+| `color.success` | `#6FCB7A` | 7.98:1 |
+| `color.danger` | `#F27A72` | 5.93:1 |
+| `color.warning` | `#E8B04A` | 8.16:1 |
+| `color.info` | `#6DB4EE` | 7.15:1 |
 
-Dark accents all clear 4.5:1 on `color.surface` as generated, so they need no text/fill split.
+Dark accents all clear 4.5:1 on `color.surface`, so they need no text/fill split. Dark on-danger (the label on a destructive fill) is `#0A1311` (7.00:1).
 
-## 3. Copper accent ramp
+## 3. Accent ramp (Tidewater teal; was the copper ramp)
 
-| Step | Value | Contrast | Use |
+| Step | Light | Dark | Use |
 |---|---|---|---|
-| Copper text | `#A0642C` | 4.54:1 | Copper used as **text**: links, emphasis, active labels |
-| Copper 600 (fill) | `#B87333` | 3.57:1 | Default accent fill: buttons, indicators, icons, active bars |
-| Copper 500 | `#C98954` | — | Hover state on a copper fill |
-| Copper 400 | `#E0B08A` | — | Subtle fills, badge and chip backgrounds |
+| Accent text (`accent.text`) | `#0B7A71` (4.90:1 on canvas) | `#3CC9B5` | Accent used as **text**: links, due-today, active labels. Also `color.primary` |
+| Accent fill (`accent.fill`) | `#0E9488` (3.53:1 on canvas) | `#3CC9B5` | Bars, indicators, icons, active marks, the lead chart series |
+| Accent hover (`primary.hover`) | `#096159` | `#62D8C7` | Hover on a primary fill |
+| Accent pressed (`accent.pressed`) | `#074A44` | `#2BAE9C` | Pressed |
+| Accent subtle (`accent.subtle`) | `#E2F4F0` | `#163B35` | Chip and tile backgrounds. Accent text on it: 4.57:1 light, 6.4:1 dark |
+| `onAccent` (icon on `accent.fill`) | `#FFFFFF` (3.74:1) | `#06201C` | Icons only (FAB glyph), never labels |
 
-Copper 500 and 400 are background and hover values. Never set text in them.
+Hover darkens in light mode and lightens in dark mode, so the label contrast always rises. The subtle step is a background; never set body text in a ramp step other than accent text.
+
+**Custom accent** (Settings > Appearance): a chosen colour is moved along its lightness until the fill is 3:1 on the surface and the text 4.5:1 on the canvas and surface; `primary`, hover, pressed, `onPrimary`, `selected`, the focus ring and the chart lead follow it. The default (`teal`) returns the tokens untouched. Curated choices: teal (default), copper, navy, blue, green, purple, slate.
 
 ## 4. Semantic colours — text and fill
 
-Each family carries two values. **Text** clears 4.5:1 and is for words. **Fill** clears 3:1 and is for bars, dots, icons, borders and indicators. Using a fill value for small text is the failure this revision fixes.
+Each family carries two values. **Text** clears 4.5:1 and is for words. **Fill** clears 3:1 and is for bars, dots, icons, borders and indicators. Using a fill value for small text is the failure the 2026-09-17 revision fixed. Success is a warm, yellow-leaning green so it stays distinct from the teal accent; every status also carries an icon.
 
-| Family | Text (4.5:1) | Fill (3:1) | Soft background |
-|---|---|---|---|
-| Success | `#12843C` (4.51) | `#16A34A` (3.11) | `#E7F3EA` |
-| Warning | `#9D6507` (4.60) | `#C68009` (3.05) | `#FAF0DE` |
-| Danger | `#DC2626` (4.55) | `#DC2626` (4.55) | `#FBE9E7` |
-| Info | `#2563EB` (4.87) | `#2563EB` (4.87) | `#E8EDFB` |
+| Family | Light text | Light fill | Light soft | Dark text and fill | Dark soft |
+|---|---|---|---|---|---|
+| Success | `#2B7A33` (5.03) | `#3E9B47` (3.30) | `#E6F3E4` | `#6FCB7A` (7.98) | `#15301C` |
+| Warning | `#8A5A00` (5.58) | `#C58100` (3.04) | `#FBF0D6` | `#E8B04A` (8.16) | `#33290F` |
+| Danger | `#C42B2B` (5.31) | `#D23A3A` (4.49) | `#FCE9E6` | `#F27A72` (5.93) | `#3A1E1D` |
+| Info | `#1A62B0` (5.79) | `#2B7BD0` (4.08) | `#E4EFFA` | `#6DB4EE` (7.15) | `#14283B` |
 
-Danger and info clear both bars at a single value, so they need no split. Success and warning do.
+Ratios are on the canvas (light) and the surface (dark). Semantic text on its own soft background is tested and passes in both themes (light 4.65 to 5.27, dark 5.6 to 7.3); `text.primary`, `text.secondary` and `text.muted` on every soft background pass 4.5:1.
 
-**A filled control carrying a white label uses the family's *text* value as its fill.** This is a third, separate test: a button's own label is text sitting on the fill, not on the canvas, and the bright fills fail it. White on copper `#B87333` measures **3.79:1**, white on success `#16A34A` 3.30:1, white on warning `#C68009` 3.23:1.
-
-Conveniently the text values already clear it, so no new colours are needed:
-
-| Filled button | Fill | White label |
-|---|---|---|
-| Primary | `#0F2747` navy | 14.98:1 |
-| Copper | `#A0642C` | 4.82:1 |
-| Success | `#12843C` | 4.78:1 |
-| Warning | `#9D6507` | 4.89:1 |
-| Destructive | `#DC2626` | 4.83:1 |
-| Info | `#2563EB` | 5.17:1 |
-
-The bright fill values stay correct for bars, dots, icons and indicators, where 3:1 applies and no text sits on top. A white **icon** on `#B87333` is fine at 3.79:1; a white **label** is not.
+**A filled control carrying a label uses the family's *text* value as its fill**, with `onPrimary` (white in light, ink in dark) as the label: primary 5.20:1, destructive (`#C42B2B` fill, white label) 5.63:1 light and (`#F27A72` fill, `#0A1311` label) 7.00:1 dark. Destructive hover and pressed step toward `text.primary` by 8 and 16 percent, which only raises the label contrast. A white **icon** on a bright fill is fine at 3:1; a white **label** is not.
 
 ## 5. Text colour
 
-Derived from `color.primary` toward the canvas, so every step shares the navy hue.
+Tinted from the Tidewater green-black, so every step shares the accent's hue family.
 
-| Token | Light | Contrast | Dark | Contrast |
+| Token | Light | Contrast (canvas) | Dark | Contrast (surface) |
 |---|---|---|---|---|
-| `color.text.primary` | `#0F2747` | 14.12:1 | `#E8EDF7` | 14.66:1 |
-| `color.text.secondary` | `#4A5B72` | 6.53:1 | `#B2B8C5` | 8.65:1 |
-| `color.text.muted` | `#617083` | 4.76:1 | `#9DA4B1` | 6.87:1 |
-| `color.text.disabled` | `#84909D` | 3.06:1 | `#727988` | 3.94:1 |
+| `color.text.primary` | `#0F231E` | 15.46:1 | `#E5F1ED` | 13.78:1 |
+| `color.text.secondary` | `#3B544D` | 7.72:1 | `#B3C7C0` | 9.00:1 |
+| `color.text.muted` | `#4F685F` | 5.69:1 | `#93ABA3` | 6.53:1 |
+| `color.text.disabled` | `#8CA39A` | 2.53:1 | `#62796F` | 3.41:1 |
 
-`text.muted` carries timestamps, counts and metadata at 14px, so it is normal text and must hold 4.5:1. It is the token that failed before.
+`text.muted` carries timestamps, counts and metadata at 14px, so it is normal text and must hold 4.5:1 on **every** neutral background it sits on: canvas, surface, raised, `surfaceSubtle` (light 5.25:1, dark 5.0:1) and the selected row. The old muted value failed on `surfaceSubtle` (4.33:1); that pair is now tested.
 
-`text.disabled` is exempt: WCAG 1.4.3 places no contrast requirement on an inactive control. The values above still stay visible rather than vanishing, because an invisible disabled control teaches the user nothing.
-
-Dark text is no longer inferred by inversion. It is a measured ramp from `#E8EDF7` toward `color.surface`, and the previously suggested `#64748B` muted is dropped: it measured 3.62:1 and would have failed.
+`text.disabled` is exempt: WCAG 1.4.3 places no contrast requirement on an inactive control. The values stay visible rather than vanishing, because an invisible disabled control teaches the user nothing.
 
 ## 6. Border colour
 
 | Token | Light | Dark | Requirement |
 |---|---|---|---|
-| `color.border.divider` | `#E6E1D8` | `#2B3446` | Exempt. Decorative rules only |
-| `color.border.interactive` | `#84909D` | `#727988` | 3:1. Input and control outlines |
-| `color.border.strong` | `#617083` | `#9DA4B1` | 3:1. Emphasised and selected outlines |
-| `color.border.focus` | `#3B82F6` | `#60A5FA` | 3:1. Focus ring, see §11 |
+| `color.border.divider` | `#D9E6E0` | `#2E453B` | Exempt, decorative rules only. Targets: 1.28:1 light, 1.54:1 dark on surface (a hairline replaces the shadow in dark) |
+| `color.border.interactive` | `#6F8A81` | `#65807A` | 3:1. Input and control outlines (3.51:1 canvas light, 3.74:1 surface dark) |
+| `color.border.strong` | `#51695F` | `#8FA89F` | 3:1. Emphasised and selected outlines |
+| `color.border.focus` | `#0E8A80` | `#5FD8C8` | 3:1. Focus ring, see §11 (3.98:1 light, 11.13:1 dark on canvas) |
 
-The split matters. A rule that merely separates two rows carries no meaning, so WCAG 1.4.11 does not apply and it may stay light. A border that shows a control's boundary or its state does carry meaning and must hold 3:1. The old single `#E2E8F0` at 1.16:1 was doing both jobs.
+The split matters. A rule that merely separates two rows carries no meaning, so WCAG 1.4.11 does not apply and it may stay light. A border that shows a control's boundary or its state does carry meaning and must hold 3:1.
+
+### 6b. Chart colours (new)
+
+One accent per chart: the lead series is the accent fill, every other series is a neutral step, so six hues per chart are gone. A sixth series reuses step 4. Status colour stays on dots and chips, not on chart marks. Every step holds 3:1 on `surface` and `surfaceRaised`.
+
+| Token | Light | Dark |
+|---|---|---|
+| `color.chart.lead` | `#0E9488` | `#3CC9B5` |
+| `color.chart.step1` | `#4C6A61` | `#A5BDB5` |
+| `color.chart.step2` | `#6A877D` | `#8CA79E` |
+| `color.chart.step3` | `#6D897F` | `#71897F` |
+| `color.chart.step4` | `#7A968C` | `#68827A` |
+
+In Dart: `TfColorSet.chart` (index 0 is the lead). `chartSeriesColors` in the analytics chart painters still returns the old six-hue list; switching it to `c.chart` is a one-line change left for after the chart-animation work lands.
 
 ---
 
@@ -196,8 +225,8 @@ Base unit is 8px with 2px and 4px half-steps for tight spots (icon-to-label gaps
 |---|---|
 | `focusRing.width` | 2px |
 | `focusRing.offset` | 2px |
-| `focusRing.color` (light) | `#3B82F6` |
-| `focusRing.color` (dark) | `#60A5FA` |
+| `focusRing.color` (light) | `#0E8A80` |
+| `focusRing.color` (dark) | `#5FD8C8` |
 
 Applies to every interactive element per `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §8 (accessibility requirements) — keyboard-navigable focus must be visible on buttons, inputs, checkboxes, tabs, chips and nav items without exception.
 
@@ -205,11 +234,11 @@ Applies to every interactive element per `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §
 
 | State | Width | Colour | Contrast |
 |---|---|---|---|
-| Default (control outline) | 1px | `#84909D` | 3.06:1 |
-| Hover | 1px | `#617083` | 4.76:1 |
-| Focus | 2px | `#3B82F6` | 3.47:1 |
-| Strong / selected | 1px | `#617083` | 4.76:1 |
-| Divider (decorative) | 1px | `#E6E1D8` | exempt |
+| Default (control outline) | 1px | `#6F8A81` | 3.51:1 |
+| Hover | 1px | `#51695F` | 5.59:1 |
+| Focus | 2px | `#0E8A80` | 3.98:1 |
+| Strong / selected | 1px | `#51695F` | 5.59:1 |
+| Divider (decorative) | 1px | `#D9E6E0` | exempt |
 
 A control's own outline is a state indicator under WCAG 1.4.11, so it holds 3:1. Only the decorative divider is exempt. Pulling both from §6.
 
@@ -265,10 +294,10 @@ These are read off the component board's states, not separately labelled with pi
 | Toggle | 24px track height | — | full-round | Off/hover/on/disabled |
 | Select / dropdown | 40px | 12px | `radius.md` | Open state shows options list with `elevation.medium` |
 | Tabs | 40px | 16px | none (underline indicator) | Default/hover/active(underlined)/disabled |
-| Segmented control | 36px | 4px (outer), 12px (segment) | `radius.md` | Selected segment gets `color.primary` fill |
+| Segmented control | 36px | 4px (outer), 12px (segment) | `radius.md` | Selected segment gets `color.primary` fill (hover and pressed use `primary.hover` / `primary.pressed`) |
 | Chip / tag | 28px | 12px | full-round | Default, selected (tinted), removable (with × ), dashed "Add" variant |
-| Nav item (top/sidebar/bottom) | 40px (row), 56px (bottom-nav item) | 12px | `radius.md` (sidebar row) | Active state = `color.copper` icon + label, or filled pill on sidebar |
-| Tooltip | auto | 8px | `radius.sm` | Dark surface regardless of theme (`#0F2747` fill, white text). Desktop only; Android uses long-press |
+| Nav item (top/sidebar/bottom) | 40px (row), 56px (bottom-nav item) | 12px | `radius.md` (sidebar row) | Active state = `accent` icon + label, or filled pill on sidebar |
+| Tooltip | auto | 8px | `radius.sm` | Dark surface regardless of theme (`#0F231E` fill, white text, 16:1). Desktop only; Android uses long-press |
 | Badge | 20px | 6px | full-round | Default (neutral), accent (info-blue), success (green) variants |
 | Validation message | auto | 0 (inline, no padding box) | — | Icon + `color.danger`/`color.info` text, 14px |
 | Status indicator | 8px dot + label | — | full-round dot | **Six** states, see §16.1. Never "on track" / "at risk" / "blocked" |
@@ -278,16 +307,16 @@ These are read off the component board's states, not separately labelled with pi
 
 ### 16.1 Status colours
 
-TaskFlow has exactly **six** task statuses. They come from the original app's `TaskStatus` type and are frozen. The component board generated a generic project-management vocabulary ("on track", "at risk", "blocked") that does not exist in this product; it is replaced here.
+TaskFlow has exactly **six** task statuses. They come from the original app's `TaskStatus` type and are frozen. The component board generated a generic project-management vocabulary ("on track", "at risk", "blocked") that does not exist in this product; it is replaced here. Dark has its own values (`TfStatusTone.darkColor`), lighter and less saturated, not copies of the light ones.
 
-| Status | Dot | Contrast |
-|---|---|---|
-| Completed | `#16A34A` | 3.11:1 |
-| In progress | `#2563EB` | 4.87:1 |
-| Pending | `#C68009` | 3.05:1 |
-| Not started | `#84909D` | 3.06:1 |
-| On hold | `#7A5AA8` | 5.13:1 |
-| Cancelled | `#DC2626` | 4.55:1 |
+| Status | Light dot | On canvas | Dark dot | On surface |
+|---|---|---|---|---|
+| Completed | `#3E9B47` | 3.30:1 | `#6FCB7A` | 7.98:1 |
+| In progress | `#2B7BD0` | 4.08:1 | `#6DB4EE` | 7.15:1 |
+| Pending | `#C58100` | 3.04:1 | `#E8B04A` | 8.16:1 |
+| Not started | `#6F8A81` | 3.51:1 | `#93ABA3` | 6.53:1 |
+| On hold | `#7A5AA8` | 5.13:1 | `#B096DA` | 6.25:1 |
+| Cancelled | `#D23A3A` | 4.49:1 | `#F27A72` | 5.93:1 |
 
 Statuses are user-editable (`01-SCREEN-INVENTORY.md` S-86), so `tf_ui` reads them from the database rather than hard-coding this list. These six are the seeded defaults.
 
@@ -295,15 +324,15 @@ Statuses are user-editable (`01-SCREEN-INVENTORY.md` S-86), so `tf_ui` reads the
 
 Five levels, and **each needs a distinct glyph as well as its colour**. `03-OVERLAYS-RESPONSIVE-PLATFORM.md` §8 forbids colour as the only signal, and priority is the most common place that rule gets broken.
 
-| Priority | Colour | Contrast |
-|---|---|---|
-| Very high | `#B3261E` | 6.16:1 |
-| High | `#A85410` | 5.02:1 |
-| Medium | `#6B5E16` | 6.11:1 |
-| Low | `#2F5E7A` | 6.59:1 |
-| Very low | `#617083` | 4.76:1 |
+| Priority | Light | On canvas | Dark | On surface |
+|---|---|---|---|---|
+| Very high | `#B3261E` | 6.16:1 | `#F27A72` | 5.93:1 |
+| High | `#A4500C` | 5.30:1 | `#E69452` | 6.63:1 |
+| Medium | `#6E5A00` | 6.33:1 | `#D0BC4E` | 8.35:1 |
+| Low | `#1F6283` | 6.31:1 | `#6FB0D2` | 6.70:1 |
+| Very low | `#51695F` | 5.59:1 | `#93ABA3` | 6.53:1 |
 
-These clear the 4.5:1 text bar, not merely 3:1, because priority commonly renders as a text label rather than only a glyph.
+These clear the 4.5:1 text bar, not merely 3:1, because priority commonly renders as a text label rather than only a glyph. Priority also holds 4.5:1 on the selected row.
 
 ---
 
@@ -583,7 +612,7 @@ Arrows are used deliberately: direction survives greyscale, low vision and colou
 `directions_run`, `directions_walk`, `local_fire_department`, `savings`,
 `account_balance_wallet`. All are already concepts above; no emoji grid in P1.
 
-**Swatch palette** (colour picker; no new colours): copper fill (3), info blue,
+**Swatch palette** (colour picker; a stored-data palette, so it keeps its pre-Tidewater values on purpose: saved entity colours must keep matching their swatch; revised 2026-11-14): copper fill (3), info blue,
 completed green, pending amber, on-hold purple, danger red (16.1), priority low
 slate and medium olive (16.2), not-started grey (16.1), primary navy (1). A
 swatch is drawn with a 1px interactive border so navy stays visible on the dark
@@ -648,23 +677,21 @@ Motion and iconography are **decisions, not measurements**, and are the two sect
 - If a screen reference image (`screens/`, `boards/`, `canvas/`) shows a value that conflicts with this file, **this file wins** — file a note here rather than trusting the pixel, per the direction-not-contract rule in `README.md`.
 
 
-## 19. Sidebar colours (added 2026-11-01, derived for the navy sidebar)
+## 19. Sidebar colours (revised 2026-11-14: per theme, no longer fixed navy)
 
-The desktop sidebar is `color.primary` navy (section 1). In the dark theme
-`primary` is near white, so the sidebar uses a fixed navy `#0F2747` in both
-themes, as the tooltip does. Copper appears only on the active item.
+The desktop sidebar is a per-theme set carried by `TfColorSet.sidebar` (`TfSidebarSet`). Light mode uses a light mint rail, which removes the old navy slab (17 percent of every desktop screen). Dark mode uses a rail **darker than the canvas** (`#060C0B` against `#08100E`), so depth does not invert. The accent appears on the active item only. (The original section, added 2026-11-01, fixed the sidebar to navy `#0F2747` in both themes.)
 
-| Token | Value | On `#0F2747` | Use |
-|---|---|---|---|
-| `sidebar.background` | `#0F2747` | | Sidebar fill |
-| `sidebar.text` | `#E8EDF7` | 12.76:1 | Idle label and icon |
-| `sidebar.textActive` | `#E0B08A` | 7.67:1 | Active label and icon (copper family, lighter step) |
-| `sidebar.pillActive` | `#1B3A63` | | Active and pressed row (text 9.76:1, active 5.87:1) |
-| `sidebar.pillHover` | `#16314F` | | Hovered row (text 11.28:1) |
-| `sidebar.wordmark` | `#FFFFFF` | 14.98:1 | Wordmark |
-| `sidebar.focusRing` | `#60A5FA` | 5.89:1 | Focus ring (needs 3:1) |
-| `sidebar.textMuted` | `#B2B8C5` | 7.4:1 (5.8:1 on the active pill) | Quiet counts on the rail (added 2026-11-01: the light-theme `text.muted` is about 3:1 on navy) |
-| `sidebar.textDisabled` | `#8798B0` | 5.10:1 | Disabled row |
-| `sidebar.divider` | `#2B4468` | decorative | Rules |
+| Token | Light | Contrast (light) | Dark | Contrast (dark) | Use |
+|---|---|---|---|---|---|
+| `sidebar.background` | `#EBF3EF` | | `#060C0B` | | Sidebar fill |
+| `sidebar.text` | `#1C3A33` | 10.93:1 | `#C7D9D3` | 13.42:1 | Idle label and icon |
+| `sidebar.textActive` | `#085F57` | 6.68:1 (5.86:1 on the pill) | `#6BE0D0` | 12.39:1 (8.87:1 on the pill) | Active label and icon |
+| `sidebar.pillActive` | `#D0E8E1` | text 9.58:1 | `#14302B` | text 9.61:1 | Active and pressed row |
+| `sidebar.pillHover` | `#DDEEE8` | text 10.26:1 | `#0D1E1B` | text 11.73:1 | Hovered row (midpoint of background and pill) |
+| `sidebar.wordmark` | `#0F231E` | 14.54:1 | `#E5F1ED` | 17.03:1 | Wordmark |
+| `sidebar.focusRing` | `#0E8A80` | 3.75:1 (needs 3:1) | `#5FD8C8` | 11.40:1 | Focus ring |
+| `sidebar.textMuted` | `#4B665E` | 5.53:1 | `#93ABA3` | 8.07:1 | Quiet counts on the rail |
+| `sidebar.textDisabled` | `#7A9188` | 2.98:1, exempt | `#62796F` | 4.21:1 | Disabled row |
+| `sidebar.divider` | `#D3E1DB` | decorative | `#1E302B` | decorative | Rules |
 
-`onCopper` (an icon on `copper.fill`): `#FFFFFF` light (3.79:1), `#0B1220` dark (6.75:1). Icons only, never labels.
+`onAccent` (an icon on `accent.fill`): `#FFFFFF` light (3.74:1), `#06201C` dark (8.30:1). Icons only, never labels.

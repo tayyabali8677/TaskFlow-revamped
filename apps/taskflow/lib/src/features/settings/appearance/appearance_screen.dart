@@ -244,6 +244,7 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
 }
 
 String _accentName(AppLocalizations l10n, String id) => switch (id) {
+      defaultAccentId => l10n.appearAccentTeal,
       'copper' => l10n.appearAccentCopper,
       'navy' => l10n.appearAccentNavy,
       'blue' => l10n.appearAccentBlue,
@@ -298,10 +299,7 @@ class _Swatch extends StatelessWidget {
                   ? Icon(
                       TfIcons.check,
                       size: 16,
-                      color: contrastRatio(color, const Color(0xFFFFFFFF)) >
-                              contrastRatio(color, const Color(0xFF0B1220))
-                          ? const Color(0xFFFFFFFF)
-                          : const Color(0xFF0B1220),
+                      color: onColourFor(color),
                     )
                   : null,
             ),

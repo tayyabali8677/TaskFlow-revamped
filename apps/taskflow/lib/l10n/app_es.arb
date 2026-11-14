@@ -3810,6 +3810,7 @@
   "appearTextPercent": "{percent}%",
   "appearAccentTitle": "Color de acento",
   "appearAccentBody": "Se usa en botones, resaltados y progreso. Un color se ajusta cuando hace falta para que el texto encima se lea bien.",
+  "appearAccentTeal": "Verde azulado",
   "appearAccentCopper": "Cobre",
   "appearAccentNavy": "Azul marino",
   "appearAccentBlue": "Azul",

@@ -83,7 +83,7 @@ void main() {
       expect(find.text(label), findsWidgets, reason: label);
     }
     // The swatches carry their names as spoken labels.
-    expect(find.bySemanticsLabel('Copper, selected'), findsOneWidget);
+    expect(find.bySemanticsLabel('Teal, selected'), findsOneWidget);
     expect(_settings(h.app), AppearanceSettings.defaults);
   });
 
@@ -327,13 +327,16 @@ void main() {
           ?.key;
       // Walk the tab order to the first swatch.
       for (var i = 0;
-          i < 14 && focusedSwatch() != const ValueKey('accent-copper');
+          i < 14 && focusedSwatch() != const ValueKey('accent-teal');
           i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
       }
-      expect(focusedSwatch(), const ValueKey('accent-copper'),
+      expect(focusedSwatch(), const ValueKey('accent-teal'),
           reason: 'the swatches are reachable by Tab');
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focusedSwatch(), const ValueKey('accent-copper'));
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
       expect(focusedSwatch(), const ValueKey('accent-navy'));

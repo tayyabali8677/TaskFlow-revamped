@@ -276,9 +276,9 @@ void main() {
     });
   });
 
-  group('navy sidebar', () {
+  group('sidebar', () {
     for (final brightness in Brightness.values) {
-      testWidgets('is the fixed navy in the ${brightness.name} theme', (
+      testWidgets('uses the ${brightness.name} sidebar set', (
         tester,
       ) async {
         await _pump(tester, brightness: brightness);
@@ -290,12 +290,14 @@ void main() {
               )
               .last,
         );
-        expect(
-            (box.decoration! as BoxDecoration).color, const Color(0xFF0F2747));
+        final set = brightness == Brightness.dark
+            ? TfColorSet.dark.sidebar
+            : TfColorSet.light.sidebar;
+        expect((box.decoration! as BoxDecoration).color, set.background);
       });
     }
 
-    testWidgets('only the active row is copper', (tester) async {
+    testWidgets('only the active row is accent', (tester) async {
       await _pump(tester);
       Color? labelColour(TfDestination d) => tester
           .widget<Text>(
@@ -303,8 +305,9 @@ void main() {
           )
           .style
           ?.color;
-      expect(labelColour(TfDestination.today), TfSidebarColors.textActive);
-      expect(labelColour(TfDestination.inbox), TfSidebarColors.text);
+      final side = TfColorSet.light.sidebar;
+      expect(labelColour(TfDestination.today), side.textActive);
+      expect(labelColour(TfDestination.inbox), side.text);
     });
   });
 

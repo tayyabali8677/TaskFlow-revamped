@@ -14854,6 +14854,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se usa en botones, resaltados y progreso. Un color se ajusta cuando hace falta para que el texto encima se lea bien.';
 
   @override
+  String get appearAccentTeal => 'Verde azulado';
+
+  @override
   String get appearAccentCopper => 'Cobre';
 
   @override

@@ -25,7 +25,9 @@ import '../tokens/metrics.dart';
 import 'adaptive_picker.dart';
 
 /// The palette. Order is the display order, `key` is the stable id an app
-/// stores, and the hex values are TOKENS.md values.
+/// stores. These are a data palette (entity colours stored by hex), not theme
+/// chrome: they keep their values across theme revisions so saved colours
+/// still match.
 enum TfPaletteColour {
   /// Copper fill, section 3.
   copper('copper', Color(0xFFB87333)),
@@ -135,11 +137,11 @@ final class TfColourPicker extends StatelessWidget {
             ),
           ),
           child: selected
-              ? const Icon(
+              ? Icon(
                   Symbols.check,
                   size: TfIcons.inline,
                   weight: 600,
-                  color: Colors.white,
+                  color: TfColorSet.light.surface,
                 )
               : null,
         ),

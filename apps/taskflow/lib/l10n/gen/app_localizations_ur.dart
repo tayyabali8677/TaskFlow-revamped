@@ -14778,6 +14778,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'بٹنوں، نمایاں چیزوں اور پیش رفت کے لیے استعمال ہوتا ہے۔ ضرورت پڑنے پر رنگ ایڈجسٹ ہوتا ہے تاکہ اس پر متن پڑھنے کے قابل رہے۔';
 
   @override
+  String get appearAccentTeal => 'ٹیل';
+
+  @override
   String get appearAccentCopper => 'تانبا';
 
   @override

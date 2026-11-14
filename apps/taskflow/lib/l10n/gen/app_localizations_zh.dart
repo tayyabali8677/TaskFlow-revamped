@@ -14247,6 +14247,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appearAccentBody => '用于按钮、高亮和进度。必要时会调整颜色，以确保其上的文字清晰可读。';
 
   @override
+  String get appearAccentTeal => '青绿色';
+
+  @override
   String get appearAccentCopper => '铜色';
 
   @override

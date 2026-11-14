@@ -470,9 +470,7 @@ final class _TfDataTableState extends State<TfDataTable> {
     final cols = widget.columns;
     final id = widget.rowId(r);
     final selected = widget.selectedRowIds.contains(id);
-    final rowColor = selected
-        ? Color.alphaBlend(c.primary.withValues(alpha: 0.08), c.surface)
-        : c.surface;
+    final rowColor = selected ? c.selected : c.surface;
 
     Widget cell(int ci) {
       final col = cols[ci];

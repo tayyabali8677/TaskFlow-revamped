@@ -3810,6 +3810,7 @@
   "appearTextPercent": "{percent}%",
   "appearAccentTitle": "اللون المميز",
   "appearAccentBody": "يُستخدم للأزرار والتمييز والتقدم. يُعدَّل اللون عند الحاجة ليبقى النص عليه مقروءًا.",
+  "appearAccentTeal": "أخضر مزرق",
   "appearAccentCopper": "نحاسي",
   "appearAccentNavy": "كحلي",
   "appearAccentBlue": "أزرق",

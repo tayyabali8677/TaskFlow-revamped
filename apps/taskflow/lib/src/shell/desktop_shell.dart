@@ -150,6 +150,7 @@ class _Sidebar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final sidebar = TfColorSet.of(context).sidebar;
     // Watching the count keeps the always-mounted counts stream alive for as
     // long as the sidebar is on screen. Null (not yet loaded) shows nothing,
     // never a false zero.
@@ -171,9 +172,7 @@ class _Sidebar extends ConsumerWidget {
     // (TOKENS section 17.3).
     return Container(
       width: expanded ? desktopSidebarWidth : desktopRailWidth,
-      decoration: const BoxDecoration(
-        color: TfSidebarColors.background,
-      ),
+      decoration: BoxDecoration(color: sidebar.background),
       child: Semantics(
         container: true,
         label: l10n.navPrimaryLabel,
@@ -196,7 +195,7 @@ class _Sidebar extends ConsumerWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleLarge?.copyWith(
-                              color: TfSidebarColors.wordmark,
+                              color: sidebar.wordmark,
                             ),
                           ),
                         ),
@@ -243,10 +242,10 @@ class _Sidebar extends ConsumerWidget {
                 ),
               ),
               if (canToggle) ...[
-                const Divider(
+                Divider(
                   height: 1,
                   thickness: 1,
-                  color: TfSidebarColors.divider,
+                  color: sidebar.divider,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(

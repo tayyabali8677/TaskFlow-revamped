@@ -15124,6 +15124,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'يُستخدم للأزرار والتمييز والتقدم. يُعدَّل اللون عند الحاجة ليبقى النص عليه مقروءًا.';
 
   @override
+  String get appearAccentTeal => 'أخضر مزرق';
+
+  @override
   String get appearAccentCopper => 'نحاسي';
 
   @override
