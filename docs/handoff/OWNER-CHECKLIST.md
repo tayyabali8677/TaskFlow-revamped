@@ -717,3 +717,21 @@ Full list: `docs/release/CHECKLIST.md` section 0. Nothing publishes until these 
 - [ ] Decide where updates are hosted (D-18); set repository variable `RELEASE_BASE_URL` if not GitHub Releases.
 - [ ] First dry run: Actions, "Release Windows" and "Release Android", Run workflow on a branch; report any failing step.
 - [ ] Review `docs/release/PRIVACY.md` and fill in contact and date.
+
+---
+
+## Before v1
+
+Owner-only items. Nothing here can be done by an agent. Evidence for the rest is in `docs/handoff/P9-ship-report.md`.
+
+- [ ] **Native-speaker review** of Urdu, Chinese, Arabic and Spanish (all machine translated, 5,986 keys each): `docs/i18n/review-ur.md`, `review-zh.md`, `review-ar.md`, `review-es.md`, with the glossaries beside them.
+- [ ] **Android keystore.** Create it yourself, back it up in two places, add secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+- [ ] **Windows certificate** (or signing service) and secrets `MSIX_PFX_BASE64`, `MSIX_PFX_PASSWORD`, `MSIX_PUBLISHER` (equal to the certificate subject; decide it once).
+- [ ] **GitHub Actions billing.** Jobs fail in 2 seconds with no runner. Until it is fixed no workflow (CI, nightly sync, release) has ever run.
+- [ ] **Golden test approval.** Goldens are not built: decide the approval flow, then generate and approve the candidates.
+- [ ] **Narrator and TalkBack manual passes** with `docs/a11y/manual-checklist.md` (on the accessibility branch).
+- [ ] **Real-device sync across 3 devices** (section on P2 sync above), including the 3 sync decisions in STATUS.
+- [ ] **Install and update runs:** install the MSIX and the APK, then update over the previous release (App Installer offers the update; the pre-update backup appears).
+- [ ] **Device checks still open:** reminders with the app closed, Android foreground service, Chinese fonts, Arabic and Urdu mark clipping (section U), FTS search, notes editor on Android.
+- [ ] **Release dry run** (Actions, "Release Windows" and "Release Android"), then fill in `docs/release/PRIVACY.md` and decide where updates are hosted (D-18).
+- [ ] **Tell me which census gaps you want** before v1: Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics (T45-a to T45-g).
