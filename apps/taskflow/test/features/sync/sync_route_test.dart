@@ -34,6 +34,18 @@ void main() {
         size: const Size(360, 3000),
         textScale: 2,
       );
+      // The settings hub is a lazy list that grows with every setting:
+      // scroll to the row instead of assuming a window tall enough.
+      await tester.scrollUntilVisible(
+        find.text('Sync between devices'),
+        300,
+        scrollable: find
+            .ancestor(
+              of: find.text('Search settings'),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(find.text('Sync between devices'), findsOneWidget);
       expect(
         find.text('Keep your tasks the same on your PC and your phone'),
