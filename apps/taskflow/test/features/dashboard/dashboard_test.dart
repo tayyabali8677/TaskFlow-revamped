@@ -705,7 +705,7 @@ void main() {
       expect(b.dx, greaterThan(a.dx));
     });
 
-    tw('three columns in the wide column: three small cards in a row',
+    tw('a wide window stacks the cards in the side pane beside the tasks',
         (t) async {
       await open(t, size: const Size(1280, 900), seed: (s) async {
         await seedLayout(s, [
@@ -715,6 +715,28 @@ void main() {
         ]);
       });
       final x = await lefts(t);
+      expect(find.byKey(const ValueKey('dash-two-pane')), findsOneWidget);
+      // One column on the right, one card under another.
+      expect(x[0], x[1]);
+      expect(x[1], x[2]);
+      final ys = [
+        for (final n in ['One', 'Two', 'Three']) t.getTopLeft(find.text(n)).dy,
+      ];
+      expect(ys[0], lessThan(ys[1]));
+      expect(ys[1], lessThan(ys[2]));
+    });
+
+    tw('three columns below the two-pane width: three small cards in a row',
+        (t) async {
+      await open(t, size: const Size(800, 900), seed: (s) async {
+        await seedLayout(s, [
+          card('number', config: '{"title":"One"}'),
+          card('number', config: '{"title":"Two"}'),
+          card('number', config: '{"title":"Three"}'),
+        ]);
+      });
+      final x = await lefts(t);
+      expect(find.byKey(const ValueKey('dash-two-pane')), findsNothing);
       expect(x[0], lessThan(x[1]));
       expect(x[1], lessThan(x[2]));
       final ys = {

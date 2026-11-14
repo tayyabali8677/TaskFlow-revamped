@@ -269,6 +269,7 @@ class _Empty extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TfEmptyState.firstUse(
+          icon: TfIcons.priorityFlag,
           title: l10n.goalsEmptyTitle(quarterLabel(l10n, board.quarter)),
           message: l10n.goalsEmptyBody,
           actionLabel: l10n.goalsEmptyAction,

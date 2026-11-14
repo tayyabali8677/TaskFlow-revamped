@@ -252,6 +252,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
         ? TasksViewMode.list
         : prefs.mode;
     final touch = tfIsTouchPlatform(context);
+    // A phone: one slim header, filters in a sheet, view and links in a menu.
+    final compact = narrow && touch;
     final gutter = narrow ? TfSpacing.s5 : TfSpacing.s6;
     final selection = ref.watch(selectionControllerProvider(_selectionScope));
     final tasks = ref.watch(taskListTasksProvider);
@@ -318,41 +320,44 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
         final header = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: TfSpacing.s4,
-              runSpacing: TfSpacing.s2,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.tasklistTitle,
-                    style: Theme.of(context).textTheme.headlineLarge,
+            if (compact)
+              _CompactTitleRow(prefs: prefs, onModeChanged: selection.clear)
+            else
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: TfSpacing.s4,
+                runSpacing: TfSpacing.s2,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.tasklistTitle,
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
                   ),
-                ),
-                Wrap(
-                  spacing: TfSpacing.s2,
-                  children: [
-                    // The only in-app way to the list of repeating tasks.
-                    IntrinsicWidth(
-                      child: TfButton.tertiary(
-                        key: const ValueKey('tasks-repeating-link'),
-                        label: l10n.recurrenceTitle,
-                        onPressed: () => const RecurrenceRoute().go(context),
+                  Wrap(
+                    spacing: TfSpacing.s2,
+                    children: [
+                      // The only in-app way to the list of repeating tasks.
+                      IntrinsicWidth(
+                        child: TfButton.tertiary(
+                          key: const ValueKey('tasks-repeating-link'),
+                          label: l10n.recurrenceTitle,
+                          onPressed: () => const RecurrenceRoute().go(context),
+                        ),
                       ),
-                    ),
-                    IntrinsicWidth(
-                      child: TfButton.tertiary(
-                        key: const ValueKey('tasks-eisenhower-link'),
-                        label: l10n.eisenLink,
-                        onPressed: () => const EisenhowerRoute().go(context),
+                      IntrinsicWidth(
+                        child: TfButton.tertiary(
+                          key: const ValueKey('tasks-eisenhower-link'),
+                          label: l10n.eisenLink,
+                          onPressed: () => const EisenhowerRoute().go(context),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+                    ],
+                  ),
+                ],
+              ),
             const SizedBox(height: TfSpacing.s4),
             SmartViewTabs(
               selected: prefs.view,
@@ -363,51 +368,53 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                 if (scroll.hasClients) scroll.jumpTo(0);
               },
             ),
-            const SizedBox(height: TfSpacing.s3),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: TfSegmentedControl<TasksViewMode>(
-                  semanticLabel: l10n.viewmodeLabel,
-                  value: prefs.mode,
-                  onChanged: (m) {
-                    ref.read(taskListPrefsProvider.notifier).setMode(m);
-                    selection.clear();
-                  },
-                  segments: [
-                    TfSegment(
-                      value: TasksViewMode.list,
-                      label: l10n.viewmodeList,
-                    ),
-                    TfSegment(
-                      value: TasksViewMode.board,
-                      label: l10n.viewmodeBoard,
-                    ),
-                    TfSegment(
-                      value: TasksViewMode.table,
-                      label: l10n.tasktableViewName,
-                    ),
-                    TfSegment(
-                      value: TasksViewMode.gallery,
-                      label: l10n.galleryViewName,
-                    ),
-                    TfSegment(
-                      value: TasksViewMode.files,
-                      label: l10n.tfilesViewName,
-                    ),
-                    TfSegment(
-                      value: TasksViewMode.timeline,
-                      label: l10n.ganttViewName,
-                    ),
-                    TfSegment(
-                      value: TasksViewMode.mindmap,
-                      label: l10n.mmapViewName,
-                    ),
-                  ],
+            if (!compact) ...[
+              const SizedBox(height: TfSpacing.s3),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: TfSegmentedControl<TasksViewMode>(
+                    semanticLabel: l10n.viewmodeLabel,
+                    value: prefs.mode,
+                    onChanged: (m) {
+                      ref.read(taskListPrefsProvider.notifier).setMode(m);
+                      selection.clear();
+                    },
+                    segments: [
+                      TfSegment(
+                        value: TasksViewMode.list,
+                        label: l10n.viewmodeList,
+                      ),
+                      TfSegment(
+                        value: TasksViewMode.board,
+                        label: l10n.viewmodeBoard,
+                      ),
+                      TfSegment(
+                        value: TasksViewMode.table,
+                        label: l10n.tasktableViewName,
+                      ),
+                      TfSegment(
+                        value: TasksViewMode.gallery,
+                        label: l10n.galleryViewName,
+                      ),
+                      TfSegment(
+                        value: TasksViewMode.files,
+                        label: l10n.tfilesViewName,
+                      ),
+                      TfSegment(
+                        value: TasksViewMode.timeline,
+                        label: l10n.ganttViewName,
+                      ),
+                      TfSegment(
+                        value: TasksViewMode.mindmap,
+                        label: l10n.mmapViewName,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
             if (prefs.mode == TasksViewMode.table &&
                 mode != TasksViewMode.table) ...[
               const SizedBox(height: TfSpacing.s3),
@@ -417,7 +424,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
               ),
             ],
             const SizedBox(height: TfSpacing.s4),
-            TaskFiltersBar(prefs: prefs),
+            TaskFiltersBar(prefs: prefs, compact: compact),
             const PeopleFilterRow(),
             const SizedBox(height: TfSpacing.s3),
             InlineAdd(
@@ -883,5 +890,93 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       SmartView.all => (l10n.tasklistEmptyAllTitle, l10n.tasklistEmptyAll),
     };
     return wrap(TfEmptyState.allDone(title: title, message: message));
+  }
+}
+
+/// The phone's title row: the title, and one overflow menu holding what used
+/// to be two link buttons and a seven-segment view switch (about 150px of
+/// header the list had to scroll past).
+class _CompactTitleRow extends ConsumerWidget {
+  const _CompactTitleRow({required this.prefs, required this.onModeChanged});
+
+  final TaskListPrefs prefs;
+  final VoidCallback onModeChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final prefsCtl = ref.read(taskListPrefsProvider.notifier);
+
+    String modeName(TasksViewMode m) => switch (m) {
+          TasksViewMode.list => l10n.viewmodeList,
+          TasksViewMode.board => l10n.viewmodeBoard,
+          TasksViewMode.table => l10n.tasktableViewName,
+          TasksViewMode.gallery => l10n.galleryViewName,
+          TasksViewMode.files => l10n.tfilesViewName,
+          TasksViewMode.timeline => l10n.ganttViewName,
+          TasksViewMode.mindmap => l10n.mmapViewName,
+        };
+
+    return Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              l10n.tasklistTitle,
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
+          ),
+        ),
+        Builder(
+          builder: (anchor) => TfIconButton(
+            key: const ValueKey('tasks-more'),
+            icon: TfIcons.more,
+            semanticLabel: l10n.tasklistMoreMenu,
+            onPressed: () => showTfMenu(
+              context,
+              anchor: anchor,
+              semanticLabel: l10n.tasklistMoreMenu,
+              entries: [
+                TfMenuItem(
+                  label: l10n.recurrenceTitle,
+                  icon: TfIcons.recurring,
+                  onSelected: () => const RecurrenceRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.eisenLink,
+                  icon: TfIcons.priorityFlag,
+                  onSelected: () => const EisenhowerRoute().go(context),
+                ),
+                const TfMenuDivider(),
+                for (final m in TasksViewMode.values)
+                  TfMenuItem(
+                    label: modeName(m),
+                    checked: prefs.mode == m,
+                    onSelected: () {
+                      prefsCtl.setMode(m);
+                      onModeChanged();
+                    },
+                  ),
+                const TfMenuDivider(),
+                TfMenuItem(
+                  label: prefs.density == TfDensity.compact
+                      ? l10n.tasklistDensityComfortable
+                      : l10n.tasklistDensityCompact,
+                  icon: prefs.density == TfDensity.compact
+                      ? TfIcons.densityComfortable
+                      : TfIcons.densityCompact,
+                  onSelected: () => prefsCtl.setDensity(
+                    prefs.density == TfDensity.compact
+                        ? TfDensity.comfortable
+                        : TfDensity.compact,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }

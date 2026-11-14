@@ -69,6 +69,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
         data: (rows) => rows.isEmpty
             ? Center(
                 child: TfEmptyState.firstUse(
+                  icon: TfIcons.destination[TfDestination.finance]!,
                   title: l10n.finOverviewEmptyTitle,
                   message: l10n.finOverviewEmptyBody,
                   actionLabel: l10n.finOverviewEmptyAction,

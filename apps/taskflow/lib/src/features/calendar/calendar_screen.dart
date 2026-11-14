@@ -172,60 +172,84 @@ class CalendarHeader extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
+          alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: TfSpacing.s5,
           runSpacing: TfSpacing.s3,
           children: [
-            Semantics(
-              header: true,
-              child: Text(title, style: theme.textTheme.headlineLarge),
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: TfSpacing.s5,
+              runSpacing: TfSpacing.s3,
               children: [
-                TfIconButton(
-                  icon: TfIcons.previous,
-                  semanticLabel: previousLabel,
-                  onPressed: previous,
+                Semantics(
+                  header: true,
+                  child: Text(title, style: theme.textTheme.headlineLarge),
                 ),
-                const SizedBox(width: TfSpacing.s2),
-                Flexible(
-                  child: IntrinsicWidth(
-                    child: TfButton.secondary(
-                      label: l10n.calToday,
-                      onPressed: () => notifier.goTo(today),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TfIconButton(
+                      icon: TfIcons.previous,
+                      semanticLabel: previousLabel,
+                      onPressed: previous,
                     ),
+                    const SizedBox(width: TfSpacing.s2),
+                    Flexible(
+                      child: IntrinsicWidth(
+                        child: TfButton.secondary(
+                          label: l10n.calToday,
+                          onPressed: () => notifier.goTo(today),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: TfSpacing.s2),
+                    TfIconButton(
+                      icon: TfIcons.next,
+                      semanticLabel: nextLabel,
+                      onPressed: next,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: TfSpacing.s3,
+              runSpacing: TfSpacing.s3,
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 240),
+                  child: TfSegmentedControl<CalendarView>(
+                    semanticLabel: l10n.calModeLabel,
+                    value: view.mode,
+                    onChanged: notifier.setMode,
+                    segments: [
+                      TfSegment(
+                        value: CalendarView.week,
+                        label: l10n.calModeWeek,
+                      ),
+                      TfSegment(
+                        value: CalendarView.month,
+                        label: l10n.calModeMonth,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: TfSpacing.s2),
-                TfIconButton(
-                  icon: TfIcons.next,
-                  semanticLabel: nextLabel,
-                  onPressed: next,
+                TfButton.tertiary(
+                  label: l10n.planFromCalendar,
+                  onPressed: () => PlanRoute(date: view.anchor).go(context),
                 ),
+                if (!android)
+                  TfButton.primary(
+                    label: l10n.calAddTask,
+                    onPressed: () => showTaskForm(
+                      context,
+                      initial: TaskFormInitial(dueDate: view.anchor),
+                    ),
+                  ),
               ],
             ),
-            TfSegmentedControl<CalendarView>(
-              semanticLabel: l10n.calModeLabel,
-              value: view.mode,
-              onChanged: notifier.setMode,
-              segments: [
-                TfSegment(value: CalendarView.week, label: l10n.calModeWeek),
-                TfSegment(value: CalendarView.month, label: l10n.calModeMonth),
-              ],
-            ),
-            TfButton.secondary(
-              label: l10n.planFromCalendar,
-              onPressed: () => PlanRoute(date: view.anchor).go(context),
-            ),
-            if (!android)
-              TfButton.primary(
-                label: l10n.calAddTask,
-                onPressed: () => showTaskForm(
-                  context,
-                  initial: TaskFormInitial(dueDate: view.anchor),
-                ),
-              ),
           ],
         ),
         if (!month) ...[

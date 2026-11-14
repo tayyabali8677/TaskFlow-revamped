@@ -25,6 +25,8 @@ import '../../support/overlay_helpers.dart';
 import '../../support/pump_app.dart';
 import '../../support/seed.dart';
 
+import 'tasks_mode_support.dart';
+
 GoRouter _router() => GoRouter(
       initialLocation: '/tasks',
       routes: [
@@ -63,9 +65,7 @@ Future<AppHarness> open(
   );
   if (table) {
     // At large text the switch scrolls sideways on a narrow screen.
-    await tester.ensureVisible(find.text('Table'));
-    await tester.pump();
-    await tester.tap(find.text('Table'));
+    await chooseTasksMode(tester, 'Table');
     await tester.pump();
     await app.settle();
     await tab(tester, 'All');

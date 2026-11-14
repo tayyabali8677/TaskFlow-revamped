@@ -620,6 +620,7 @@ class _Empty extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TfEmptyState.firstUse(
+          icon: TfIcons.timeOfDay,
           title: l10n.routineEmptyTitle,
           message: l10n.routineEmptyBody,
           actionLabel: l10n.routineEmptyAction,

@@ -1142,6 +1142,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tasklistFilterClearAll => 'مسح عوامل التصفية';
 
   @override
+  String get tasklistFilters => 'عوامل التصفية';
+
+  @override
+  String tasklistFiltersCount(int count) {
+    return 'عوامل التصفية ($count)';
+  }
+
+  @override
+  String get tasklistMoreMenu => 'المزيد من خيارات المهام';
+
+  @override
   String get tasklistNoProject => 'بلا مشروع';
 
   @override

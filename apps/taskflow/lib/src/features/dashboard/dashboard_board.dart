@@ -62,9 +62,18 @@ class DashboardEditToggle extends ConsumerWidget {
 }
 
 class DashboardBoard extends ConsumerWidget {
-  const DashboardBoard({super.key, required this.builtin});
+  const DashboardBoard({
+    super.key,
+    required this.builtin,
+    this.twoPane = false,
+  });
 
   final BuiltinPanelBuilder builtin;
+
+  /// Wide windows split the board: the task panels take about two thirds on
+  /// the left, every other panel and widget stacks in the third on the right.
+  /// Narrow widths, and arranging, keep the single flow.
+  final bool twoPane;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -81,7 +90,99 @@ class DashboardBoard extends ConsumerWidget {
     if (visible.isEmpty) {
       return const _NothingShown();
     }
+    // Only when the task panels are there to be the main pane.
+    if (twoPane && visible.any((i) => _isMain(i.kind))) {
+      return LayoutBuilder(
+        builder: (context, box) => box.maxWidth >= dashboardTwoPaneWidth
+            ? _TwoPane(
+                items: [
+                  ...visible,
+                  // Until the person customises, the side pane also shows
+                  // today's focus time (the Focus widget, offered but not
+                  // stored), so it is never just the rituals.
+                  if (!layout.stored && modules.isEnabled(AppModule.focus))
+                    const DashboardItem(
+                      id: 'default:focus',
+                      kind: DashboardKind.focus,
+                      config: DashboardConfig.empty,
+                      size: DashboardSize.small,
+                      enabled: true,
+                      hlc: '',
+                    ),
+                ],
+                builtin: builtin,
+              )
+            : _Grid(items: visible, builtin: builtin),
+      );
+    }
     return _Grid(items: visible, builtin: builtin);
+  }
+}
+
+/// Content width from which the board splits into a main and a side pane.
+const double dashboardTwoPaneWidth = 840;
+
+/// The panels that make the main pane: capturing and doing tasks.
+bool _isMain(DashboardKind kind) =>
+    kind == DashboardKind.quickAdd || kind == DashboardKind.tasks;
+
+/// Main pane (flex 2) and side pane (flex 1) side by side. The side pane is
+/// set off by a hairline, not a card, because several of its panels draw
+/// nothing when they have nothing to show and an empty frame would be worse.
+class _TwoPane extends StatelessWidget {
+  const _TwoPane({required this.items, required this.builtin});
+
+  final List<DashboardItem> items;
+  final BuiltinPanelBuilder builtin;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TfColorSet.of(context);
+    final main = [
+      for (final i in items)
+        if (_isMain(i.kind)) i
+    ];
+    final side = [
+      for (final i in items)
+        if (!_isMain(i.kind)) i
+    ];
+    Widget column(List<DashboardItem> list) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final item in list)
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: item.kind.builtin ? 0 : TfSpacing.s3,
+                ),
+                child: KeyedSubtree(
+                  key: ValueKey('dash-${item.id}'),
+                  child: _content(context, item, builtin),
+                ),
+              ),
+          ],
+        );
+    if (side.isEmpty) return column(main);
+    return Row(
+      key: const ValueKey('dash-two-pane'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(flex: 2, child: column(main)),
+        const SizedBox(width: TfSpacing.s6),
+        Expanded(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: BorderDirectional(
+                start: BorderSide(color: c.borderDivider),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: TfSpacing.s6),
+              child: column(side),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 

@@ -121,6 +121,7 @@ class _TagsScreenState extends ConsumerState<TagsScreen> {
             data: (context, all) {
               if (all.isEmpty) {
                 return TfEmptyState.firstUse(
+                  icon: TfIcons.tag,
                   title: l10n.tagsEmptyTitle,
                   message: l10n.tagsEmptyBody,
                   actionLabel: l10n.tagsEmptyAction,

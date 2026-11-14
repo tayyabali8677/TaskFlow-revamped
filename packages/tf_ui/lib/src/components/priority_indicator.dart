@@ -15,6 +15,7 @@ final class TfPriorityIndicator extends StatelessWidget {
     required this.level,
     required this.semanticLabel,
     this.label,
+    this.size = TfIcons.inline,
     super.key,
   });
 
@@ -27,6 +28,9 @@ final class TfPriorityIndicator extends StatelessWidget {
   /// Visible text next to the glyph. Omit for a glyph-only indicator.
   final String? label;
 
+  /// The glyph size; 16 inline, 20 where the glyph is a row's only marker.
+  final double size;
+
   @override
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
@@ -38,7 +42,7 @@ final class TfPriorityIndicator extends StatelessWidget {
           children: [
             Icon(
               TfIcons.priority[level]!,
-              size: TfIcons.inline,
+              size: size,
               fill: TfIcons.activeFill,
               color: level.colorFor(c.brightness),
             ),

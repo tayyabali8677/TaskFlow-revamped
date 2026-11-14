@@ -22,6 +22,8 @@ import '../../support/overlay_helpers.dart';
 import '../../support/pump_app.dart';
 import '../../support/seed.dart';
 
+import 'tasks_mode_support.dart';
+
 GoRouter _router(String start) => GoRouter(
       initialLocation: start,
       routes: [
@@ -68,9 +70,7 @@ Future<AppHarness> open(
   );
   await app.settle();
   if (start == '/tasks') {
-    await tester.ensureVisible(find.text('Timeline'));
-    await tester.pump();
-    await tester.tap(find.text('Timeline'));
+    await chooseTasksMode(tester, 'Timeline');
     await tester.pump();
     await app.settle();
     await tester.tap(find.descendant(

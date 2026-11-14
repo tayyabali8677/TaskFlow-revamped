@@ -83,6 +83,45 @@ void main() {
       expect(icons.length, 5, reason: 'each kind has its own glyph');
     });
 
+    testWidgets('sits near the top and each kind has its own composition', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final tops = <String, double>{};
+      for (final e in _empties.entries) {
+        await tester.pumpWidget(_frame(e.value));
+        tops[e.key] = tester.getTopLeft(find.byType(Icon)).dy;
+        // Not dead centre (450): the reason and the action come first.
+        expect(tops[e.key], lessThan(250), reason: e.key);
+      }
+      // First use has the glyph tile; the quiet kinds do not.
+      await tester.pumpWidget(_frame(_empties['first-use']!));
+      expect(
+        find.ancestor(
+          of: find.byType(Icon),
+          matching: find.byType(DecoratedBox),
+        ),
+        findsWidgets,
+      );
+      // Not configured is a framed card holding the action.
+      await tester.pumpWidget(_frame(_empties['not-configured']!));
+      final card = find.ancestor(
+        of: find.byType(TfButton),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is DecoratedBox &&
+              w.decoration is BoxDecoration &&
+              (w.decoration as BoxDecoration).border != null,
+        ),
+      );
+      expect(card, findsOneWidget);
+      // Its text starts at the start edge, not the centre.
+      final title = tester.getTopLeft(find.text('No accounts yet')).dx;
+      expect(title, lessThan(400));
+    });
+
     testWidgets('first use teaches and offers one create action', (
       tester,
     ) async {

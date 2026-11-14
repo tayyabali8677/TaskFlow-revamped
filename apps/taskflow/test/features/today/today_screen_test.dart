@@ -16,6 +16,7 @@ import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/today/today_providers.dart';
 import 'package:taskflow/src/features/today/today_screen.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
+import 'package:taskflow/src/shell/page_column.dart';
 import 'package:taskflow/src/shell/android_shell.dart' show androidFabSize;
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -146,8 +147,32 @@ void main() {
     );
 
     final column = tester.getRect(find.byType(ListView));
-    expect(column.width, lessThanOrEqualTo(760));
+    expect(column.width, lessThanOrEqualTo(dashboardColumnMaxWidth));
     expect(column.center.dx, closeTo(720, 0.5));
+  });
+
+  testWidgets('a wide window puts the tasks left and the side panels right', (
+    tester,
+  ) async {
+    final h = _Harness(tester, db);
+    await h.start(
+      size: const Size(1440, 900),
+      seed: () async => seedMixed(h),
+    );
+    expect(find.byKey(const ValueKey('dash-two-pane')), findsOneWidget);
+    final tasks = tester.getTopLeft(find.text('Overdue')).dx;
+    final focus = tester.getTopLeft(find.text('Focus today')).dx;
+    expect(focus, greaterThan(tasks + 600));
+  });
+
+  testWidgets('a phone keeps one column', (tester) async {
+    final h = _Harness(tester, db);
+    await h.start(
+      size: const Size(412, 915),
+      androidChrome: true,
+      seed: () async => seedMixed(h),
+    );
+    expect(find.byKey(const ValueKey('dash-two-pane')), findsNothing);
   });
 
   testWidgets('the last row scrolls fully clear of the FAB on a phone', (

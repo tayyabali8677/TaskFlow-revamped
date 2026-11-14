@@ -1048,6 +1048,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tasklistFilterClearAll => '清除筛选';
 
   @override
+  String get tasklistFilters => '筛选';
+
+  @override
+  String tasklistFiltersCount(int count) {
+    return '筛选（$count）';
+  }
+
+  @override
+  String get tasklistMoreMenu => '更多任务选项';
+
+  @override
   String get tasklistNoProject => '无项目';
 
   @override

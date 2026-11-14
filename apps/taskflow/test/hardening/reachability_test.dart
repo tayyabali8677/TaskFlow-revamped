@@ -34,7 +34,14 @@ void main() {
       }
 
       await settle();
-      await tester.tap(find.byKey(const ValueKey('tasks-repeating-link')));
+      if (platform == TfPlatformKind.android) {
+        // A phone keeps the links in the overflow menu beside the title.
+        await tester.tap(find.byKey(const ValueKey('tasks-more')));
+        await settle();
+        await tester.tap(find.text('Recurring tasks'));
+      } else {
+        await tester.tap(find.byKey(const ValueKey('tasks-repeating-link')));
+      }
       await settle();
       expect(find.byType(RecurrenceScreen), findsOneWidget);
 

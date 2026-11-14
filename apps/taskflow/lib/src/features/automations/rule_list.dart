@@ -67,6 +67,7 @@ class _Empty extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TfEmptyState.firstUse(
+          icon: TfIcons.destination[TfDestination.automations]!,
           title: l10n.autoEmptyTitle,
           message: l10n.autoEmptyBody,
           actionLabel: l10n.autoNewRule,

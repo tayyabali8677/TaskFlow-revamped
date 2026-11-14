@@ -43,9 +43,14 @@ const List<TaskSort> offeredSorts = [
 ];
 
 class TaskFiltersBar extends ConsumerStatefulWidget {
-  const TaskFiltersBar({super.key, required this.prefs});
+  const TaskFiltersBar({super.key, required this.prefs, this.compact = false});
 
   final TaskListPrefs prefs;
+
+  /// A phone: the search field and one Filters button (a sheet holding
+  /// project, tag, priority, status, sort and grouping) instead of a row of
+  /// chips and menus.
+  final bool compact;
 
   @override
   ConsumerState<TaskFiltersBar> createState() => _TaskFiltersBarState();
@@ -151,6 +156,160 @@ class _TaskFiltersBarState extends ConsumerState<TaskFiltersBar> {
             ),
           ),
         );
+
+    Future<void> pickProjectFilter(BuildContext ctx) async {
+      final all = await ref.read(projectsAllProvider.future);
+      if (!ctx.mounted) return;
+      final r = await pickProject(
+        ctx,
+        projects: all,
+        current: filters.projectId,
+      );
+      if (r != null) _update((f) => f.copyWith(projectId: r.id));
+    }
+
+    Future<void> pickTagFilter(BuildContext ctx) async {
+      final all = await ref.read(taskListTagsProvider.future);
+      if (!ctx.mounted) return;
+      final id = await pickTag(ctx, tags: all, current: filters.tagId);
+      if (id != null) _update((f) => f.copyWith(tagId: id));
+    }
+
+    Future<void> pickPriorityFilter(BuildContext ctx) async {
+      final r = await pickPriorities(ctx, current: filters.priorities);
+      if (r != null) _update((f) => f.copyWith(priorities: r.values));
+    }
+
+    Future<void> pickStatusFilter(BuildContext ctx) async {
+      final r = await pickStatuses(ctx, current: filters.statuses);
+      if (r != null) _update((f) => f.copyWith(statuses: r.values));
+    }
+
+    final activeCount = active.length;
+
+    // The phone's one Filters button: a sheet of rows, each showing its current
+    // value, with sort and grouping as submenus of the same list.
+    Widget filtersButton() => Builder(
+          builder: (ctx) => IntrinsicWidth(
+            child: TfButton.secondary(
+              key: const ValueKey('tasks-filters-button'),
+              label: activeCount == 0
+                  ? l10n.tasklistFilters
+                  : l10n.tasklistFiltersCount(activeCount),
+              onPressed: () => showTfMenuSheet(
+                ctx,
+                title: l10n.tasklistFilters,
+                semanticLabel: l10n.tasklistFilters,
+                dismissLabel: l10n.commonClose,
+                entries: [
+                  TfMenuItem(
+                    label: projectName == null
+                        ? l10n.tasklistFilterProject
+                        : l10n.tasklistFilterProjectActive(projectName),
+                    checked: filters.projectId != null,
+                    onSelected: () => pickProjectFilter(ctx),
+                  ),
+                  TfMenuItem(
+                    label: tagName == null
+                        ? l10n.tasklistFilterTag
+                        : l10n.tasklistFilterTagActive(tagName),
+                    checked: filters.tagId != null,
+                    onSelected: () => pickTagFilter(ctx),
+                  ),
+                  TfMenuItem(
+                    label: filters.priorities.isEmpty
+                        ? l10n.tasklistFilterPriority
+                        : l10n.tasklistFilterPriorityActive(
+                            names<Priority>(
+                              filters.priorities,
+                              (p) => priorityName(l10n, p),
+                            ),
+                          ),
+                    checked: filters.priorities.isNotEmpty,
+                    onSelected: () => pickPriorityFilter(ctx),
+                  ),
+                  TfMenuItem(
+                    label: filters.statuses.isEmpty
+                        ? l10n.tasklistFilterStatus
+                        : l10n.tasklistFilterStatusActive(
+                            names<TaskStatus>(
+                              filters.statuses,
+                              (s) => statusName(l10n, s),
+                            ),
+                          ),
+                    checked: filters.statuses.isNotEmpty,
+                    onSelected: () => pickStatusFilter(ctx),
+                  ),
+                  const TfMenuDivider(),
+                  TfMenuItem(
+                    label: l10n.tasklistSortBy(sortName(l10n, prefs.sort)),
+                    submenu: [
+                      for (final s in offeredSorts)
+                        TfMenuItem(
+                          label: sortName(l10n, s),
+                          checked: prefs.sort == s,
+                          onSelected: () => prefsCtl.setSort(s),
+                        ),
+                    ],
+                  ),
+                  TfMenuItem(
+                    label: l10n.tasklistGroupBy(groupName(l10n, prefs.groupBy)),
+                    submenu: [
+                      for (final g in TaskGroupBy.values)
+                        TfMenuItem(
+                          label: groupName(l10n, g),
+                          checked: prefs.groupBy == g,
+                          onSelected: () => prefsCtl.setGroupBy(g),
+                        ),
+                    ],
+                  ),
+                  if (activeCount > 0) ...[
+                    const TfMenuDivider(),
+                    TfMenuItem(
+                      label: l10n.tasklistFilterClearAll,
+                      onSelected: () =>
+                          ref.read(taskListFiltersProvider.notifier).clear(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+
+    final searchField = TfSearchField(
+      controller: _text,
+      hintText: l10n.tasklistSearchHint,
+      semanticLabel: l10n.tasklistSearchLabel,
+      clearLabel: l10n.tasklistSearchClear,
+      onChanged: _setText,
+      onSubmitted: (v) => _update((f) => f.copyWith(text: v)),
+      onCleared: () => _update((f) => f.copyWith(text: '')),
+    );
+
+    if (widget.compact) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: searchField),
+              const SizedBox(width: TfSpacing.s3),
+              filtersButton(),
+            ],
+          ),
+          if (active.isNotEmpty) ...[
+            const SizedBox(height: TfSpacing.s3),
+            Wrap(
+              spacing: TfSpacing.s3,
+              runSpacing: TfSpacing.s2,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: active,
+            ),
+          ],
+        ],
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

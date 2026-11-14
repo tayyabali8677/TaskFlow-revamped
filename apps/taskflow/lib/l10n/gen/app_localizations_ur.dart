@@ -1102,6 +1102,17 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tasklistFilterClearAll => 'فلٹر صاف کریں';
 
   @override
+  String get tasklistFilters => 'فلٹر';
+
+  @override
+  String tasklistFiltersCount(int count) {
+    return 'فلٹر ($count)';
+  }
+
+  @override
+  String get tasklistMoreMenu => 'کاموں کے مزید اختیارات';
+
+  @override
   String get tasklistNoProject => 'کوئی منصوبہ نہیں';
 
   @override

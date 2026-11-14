@@ -23,6 +23,8 @@ import '../../support/overlay_helpers.dart';
 import '../../support/pump_app.dart';
 import '../../support/seed.dart';
 
+import 'tasks_mode_support.dart';
+
 GoRouter _router() => GoRouter(
       initialLocation: '/tasks',
       routes: [
@@ -60,7 +62,7 @@ Future<AppHarness> open(
     overrides: overrides,
   );
   if (board) {
-    await tester.tap(find.text('Board'));
+    await chooseTasksMode(tester, 'Board');
     await tester.pump();
     await app.settle();
     await tab(tester, 'All');
