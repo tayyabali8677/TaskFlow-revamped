@@ -50,6 +50,11 @@ final class Peer {
           context,
           TombstoneService(db, context),
         ),
+        overrides = RecurrenceOverrideRepository(
+          db,
+          context,
+          TombstoneService(db, context),
+        ),
         reminders =
             ReminderRepository(db, context, TombstoneService(db, context)),
         scheduling = SchedulingRepository(db, context),
@@ -237,6 +242,7 @@ final class Peer {
   final TagRepository tags;
   final TaskTagRepository taskTags;
   final RecurrenceRuleRepository rules;
+  final RecurrenceOverrideRepository overrides;
   final ReminderRepository reminders;
   final SchedulingRepository scheduling;
   final FocusSessionRepository focusSessions;

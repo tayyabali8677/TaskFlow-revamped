@@ -36028,6 +36028,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits.'**
   String get langNumNote;
+
+  /// No description provided for @wbElementsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Element list'**
+  String get wbElementsList;
+
+  /// No description provided for @wbElementsListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Elements on this board'**
+  String get wbElementsListTitle;
+
+  /// No description provided for @wbElementsListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No elements on this board yet.'**
+  String get wbElementsListEmpty;
+
+  /// No description provided for @wbElementPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, at {x}, {y}, size {w} by {h}'**
+  String wbElementPlace(String name, String x, String y, String w, String h);
+
+  /// No description provided for @wbConnectorLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Connector from {from} to {to}'**
+  String wbConnectorLine(String from, String to);
 }
 
 class _AppLocalizationsDelegate

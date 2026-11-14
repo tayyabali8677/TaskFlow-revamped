@@ -23364,4 +23364,23 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get langNumNote =>
       'Los dígitos arábigo-índicos se aplican en árabe y urdu. Los demás idiomas mantienen los dígitos occidentales.';
+
+  @override
+  String get wbElementsList => 'Lista de elementos';
+
+  @override
+  String get wbElementsListTitle => 'Elementos de esta pizarra';
+
+  @override
+  String get wbElementsListEmpty => 'Aún no hay elementos en esta pizarra.';
+
+  @override
+  String wbElementPlace(String name, String x, String y, String w, String h) {
+    return '$name, en $x, $y, tamaño $w por $h';
+  }
+
+  @override
+  String wbConnectorLine(String from, String to) {
+    return 'Conector de $from a $to';
+  }
 }

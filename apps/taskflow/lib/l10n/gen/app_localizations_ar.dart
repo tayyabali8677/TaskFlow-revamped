@@ -23861,4 +23861,23 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get langNumNote =>
       'تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية.';
+
+  @override
+  String get wbElementsList => 'قائمة العناصر';
+
+  @override
+  String get wbElementsListTitle => 'عناصر هذه اللوحة';
+
+  @override
+  String get wbElementsListEmpty => 'لا توجد عناصر على هذه اللوحة بعد.';
+
+  @override
+  String wbElementPlace(String name, String x, String y, String w, String h) {
+    return '⁨$name⁩، عند ⁨$x⁩، ⁨$y⁩، الحجم ⁨$w⁩ × ⁨$h⁩';
+  }
+
+  @override
+  String wbConnectorLine(String from, String to) {
+    return 'رابط من ⁨$from⁩ إلى ⁨$to⁩';
+  }
 }

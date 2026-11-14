@@ -23217,4 +23217,23 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get langNumNote =>
       'عربی-ہندی ہندسے عربی اور اردو میں لاگو ہوتے ہیں۔ دوسری زبانیں مغربی ہندسے ہی رکھتی ہیں۔';
+
+  @override
+  String get wbElementsList => 'عناصر کی فہرست';
+
+  @override
+  String get wbElementsListTitle => 'اس بورڈ کے عناصر';
+
+  @override
+  String get wbElementsListEmpty => 'اس بورڈ پر ابھی کوئی عنصر نہیں۔';
+
+  @override
+  String wbElementPlace(String name, String x, String y, String w, String h) {
+    return '⁨$name⁩، مقام ⁨$x⁩، ⁨$y⁩، سائز ⁨$w⁩ × ⁨$h⁩';
+  }
+
+  @override
+  String wbConnectorLine(String from, String to) {
+    return '⁨$from⁩ سے ⁨$to⁩ تک کنیکٹر';
+  }
 }

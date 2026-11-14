@@ -5986,5 +5986,10 @@
   "langNumNative": "عربی-ہندی ہندسے (۱٬۲۳۴٫۵۶)",
   "langNumShortWestern": "مغربی ہندسے",
   "langNumShortNative": "عربی-ہندی ہندسے",
-  "langNumNote": "عربی-ہندی ہندسے عربی اور اردو میں لاگو ہوتے ہیں۔ دوسری زبانیں مغربی ہندسے ہی رکھتی ہیں۔"
+  "langNumNote": "عربی-ہندی ہندسے عربی اور اردو میں لاگو ہوتے ہیں۔ دوسری زبانیں مغربی ہندسے ہی رکھتی ہیں۔",
+  "wbElementsList": "عناصر کی فہرست",
+  "wbElementsListTitle": "اس بورڈ کے عناصر",
+  "wbElementsListEmpty": "اس بورڈ پر ابھی کوئی عنصر نہیں۔",
+  "wbElementPlace": "⁨{name}⁩، مقام ⁨{x}⁩، ⁨{y}⁩، سائز ⁨{w}⁩ × ⁨{h}⁩",
+  "wbConnectorLine": "⁨{from}⁩ سے ⁨{to}⁩ تک کنیکٹر"
 }

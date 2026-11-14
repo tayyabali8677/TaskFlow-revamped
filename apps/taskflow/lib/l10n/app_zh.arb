@@ -5986,5 +5986,10 @@
   "langNumNative": "阿拉伯-印度数字（١٬٢٣٤٫٥٦）",
   "langNumShortWestern": "西方数字",
   "langNumShortNative": "阿拉伯-印度数字",
-  "langNumNote": "阿拉伯-印度数字仅用于阿拉伯语和乌尔都语，其他语言仍使用西方数字。"
+  "langNumNote": "阿拉伯-印度数字仅用于阿拉伯语和乌尔都语，其他语言仍使用西方数字。",
+  "wbElementsList": "元素列表",
+  "wbElementsListTitle": "此白板上的元素",
+  "wbElementsListEmpty": "此白板上还没有元素。",
+  "wbElementPlace": "{name}，位置 {x}、{y}，大小 {w} × {h}",
+  "wbConnectorLine": "从 {from} 到 {to} 的连接线"
 }

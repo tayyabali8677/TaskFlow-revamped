@@ -392,8 +392,10 @@ final class Money implements Comparable<Money> {
   ///   ignored.
   ///
   /// Decimals: more fractional digits than [Currency.decimals] is an error
-  /// (`12.345` in PKR), except that extra trailing zeros are harmless
-  /// (`12.500` is `12.50`). `.5` and `5.` are accepted.
+  /// (`12.345` in PKR), except that four or more digits ending in zeros are
+  /// harmless (`12.5000` is `12.50`). Exactly three (`12.500`, `5.000` yen)
+  /// is refused as a grouping error: it is a thousands group in Spanish and
+  /// other locales, and guessing would be off by a factor of 1000. `.5` and `5.` are accepted.
   ///
   /// The result is bounded by [maxMinorUnits] so it is exact on every
   /// platform, including ones whose integers are 53 bits wide.
@@ -701,6 +703,13 @@ Money _parseMoney(String input, Currency currency) {
     final extra = fraction.substring(currency.decimals);
     if (extra.replaceAll('0', '').isNotEmpty) {
       throw MoneyParseException(MoneyParseError.tooManyDecimals, input);
+    }
+    // Exactly three fraction digits (all zeros here) is how Spanish and many
+    // European locales write a thousands group: `5.000` is five thousand
+    // there. Reading it as five would store a thousandth of the amount, so it
+    // is refused and the person is asked to retype it.
+    if (fraction.length == 3) {
+      throw MoneyParseException(MoneyParseError.invalidGrouping, input);
     }
     fraction = fraction.substring(0, currency.decimals);
   }
