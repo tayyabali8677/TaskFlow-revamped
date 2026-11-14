@@ -12,22 +12,17 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:tf_ui/tf_ui.dart';
 
-/// The one lead accent of every chart (the accent token), for the series the
-/// chart is about.
-Color chartLead(TfColorSet c) => c.copperFill;
+/// The one lead accent of every chart, for the series the chart is about. It
+/// is the first of the theme's chart tokens (TOKENS section 6b).
+Color chartLead(TfColorSet c) => c.chart[0];
 
-/// How far each neutral step moves from the text colour toward the surface.
-/// The steps skip the middle of the range, where a grey would sit next to the
-/// accent in lightness.
-const List<double> _neutralMix = [0.50, 0.15, 0.65, 0.33];
-
-/// A neutral step for every series that is not the lead: derived from the text
-/// and surface tokens, so it follows both themes and any later palette.
-Color chartNeutral(TfColorSet c, int step) => Color.lerp(
-      c.textPrimary,
-      c.surface,
-      _neutralMix[step % _neutralMix.length],
-    )!;
+/// A neutral step for every series that is not the lead: the other chart
+/// tokens, tuned in each theme to sit apart from the accent and from each
+/// other. A step past the last one reuses the ramp.
+Color chartNeutral(TfColorSet c, int step) {
+  final neutrals = c.chart.length - 1;
+  return c.chart[1 + step % neutrals];
+}
 
 /// The lead accent first, then the neutral steps. A chart picks the lead for
 /// the series it is about and neutral steps for the rest; each series is also
@@ -35,7 +30,7 @@ Color chartNeutral(TfColorSet c, int step) => Color.lerp(
 /// carries it alone.
 List<Color> chartSeriesColors(TfColorSet c) => [
       chartLead(c),
-      for (var i = 0; i < _neutralMix.length; i++) chartNeutral(c, i),
+      for (var i = 0; i < c.chart.length - 1; i++) chartNeutral(c, i),
     ];
 
 /// A draw-in for a chart: runs once, on first paint, over `deliberate` with the

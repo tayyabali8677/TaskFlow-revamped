@@ -12,11 +12,12 @@ void main() {
   for (final set in [TfColorSet.light, TfColorSet.dark]) {
     final name = set.brightness.name;
 
-    test('the lead is the accent token and no series is a status hue ($name)',
-        () {
+    test(
+        'the lead is the first chart token and no series is a status hue '
+        '($name)', () {
       final colors = chartSeriesColors(set);
-      expect(colors.first, set.copperFill);
-      expect(chartLead(set), set.copperFill);
+      expect(colors.first, set.chart.first);
+      expect(chartLead(set), set.chart.first);
       final statusHues = {
         set.infoFill,
         set.successFill,
@@ -30,7 +31,7 @@ void main() {
       final neutrals = [for (var i = 0; i < 4; i++) chartNeutral(set, i)];
       expect(neutrals.toSet().length, 4);
       for (final n in neutrals) {
-        expect(n, isNot(set.copperFill));
+        expect(n, isNot(chartLead(set)));
       }
     });
   }
