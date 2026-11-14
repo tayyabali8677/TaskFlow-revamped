@@ -227,188 +227,193 @@ class _KnowledgeGraphScreenState extends ConsumerState<KnowledgeGraphScreen> {
 
     final orphans = shown.orphans.length;
     final clusterLabel = l10n.kgrClusterButton(_clusterName(l10n, _cluster));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        LayoutBuilder(
-          builder: (context, box) => ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: box.hasBoundedHeight ? box.maxHeight * 0.45 : 320,
-            ),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TfSearchField(
-                    key: const ValueKey('kgr-search'),
-                    controller: _search,
-                    clearLabel: l10n.kgrSearchClear,
-                    hintText: l10n.kgrSearchHint,
-                    semanticLabel: l10n.kgrSearchHint,
-                    onSubmitted: (_) => _find(view),
-                    onChanged: (_) {},
-                  ),
-                  const SizedBox(height: TfSpacing.s3),
-                  Wrap(
-                    spacing: TfSpacing.s3,
-                    runSpacing: TfSpacing.s2,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      TfButton.secondary(
-                        key: const ValueKey('kgr-find'),
-                        label: l10n.kgrFind,
-                        onPressed: () => _find(view),
-                      ),
-                      Builder(
-                        builder: (ctx) => TfButton.secondary(
-                          key: const ValueKey('kgr-cluster'),
-                          label: clusterLabel,
-                          onPressed: () => showTfMenu(
-                            ctx,
-                            semanticLabel: l10n.kgrClusterBy,
-                            entries: [
-                              for (final k in KnowledgeCluster.values)
-                                TfMenuItem(
-                                  label: _clusterName(l10n, k),
-                                  checked: k == _cluster,
-                                  onSelected: () => setState(() {
-                                    _cluster = k;
+    // The controls take at most 45% of the screen (the Column below gives
+    // them an unbounded height, so the share is read from out here).
+    return LayoutBuilder(
+        builder: (context, outer) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LayoutBuilder(
+                  builder: (context, box) => ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight:
+                          outer.hasBoundedHeight ? outer.maxHeight * 0.45 : 320,
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          TfSearchField(
+                            key: const ValueKey('kgr-search'),
+                            controller: _search,
+                            clearLabel: l10n.kgrSearchClear,
+                            hintText: l10n.kgrSearchHint,
+                            semanticLabel: l10n.kgrSearchHint,
+                            onSubmitted: (_) => _find(view),
+                            onChanged: (_) {},
+                          ),
+                          const SizedBox(height: TfSpacing.s3),
+                          Wrap(
+                            spacing: TfSpacing.s3,
+                            runSpacing: TfSpacing.s2,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              TfButton.secondary(
+                                key: const ValueKey('kgr-find'),
+                                label: l10n.kgrFind,
+                                onPressed: () => _find(view),
+                              ),
+                              Builder(
+                                builder: (ctx) => TfButton.secondary(
+                                  key: const ValueKey('kgr-cluster'),
+                                  label: clusterLabel,
+                                  onPressed: () => showTfMenu(
+                                    ctx,
+                                    semanticLabel: l10n.kgrClusterBy,
+                                    entries: [
+                                      for (final k in KnowledgeCluster.values)
+                                        TfMenuItem(
+                                          label: _clusterName(l10n, k),
+                                          checked: k == _cluster,
+                                          onSelected: () => setState(() {
+                                            _cluster = k;
+                                            _viewKey = null;
+                                          }),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 200,
+                                child: TfToggle(
+                                  key: const ValueKey('kgr-show-notes'),
+                                  value: _notes,
+                                  label: l10n.kgrShowNotes,
+                                  onChanged: (v) => setState(() {
+                                    _notes = v;
                                     _viewKey = null;
                                   }),
                                 ),
+                              ),
+                              SizedBox(
+                                width: 200,
+                                child: TfToggle(
+                                  key: const ValueKey('kgr-show-tasks'),
+                                  value: _tasks,
+                                  label: l10n.kgrShowTasks,
+                                  onChanged: (v) => setState(() {
+                                    _tasks = v;
+                                    _viewKey = null;
+                                  }),
+                                ),
+                              ),
                             ],
                           ),
-                        ),
-                      ),
-                      SizedBox(
-                        width: 200,
-                        child: TfToggle(
-                          key: const ValueKey('kgr-show-notes'),
-                          value: _notes,
-                          label: l10n.kgrShowNotes,
-                          onChanged: (v) => setState(() {
-                            _notes = v;
-                            _viewKey = null;
-                          }),
-                        ),
-                      ),
-                      SizedBox(
-                        width: 200,
-                        child: TfToggle(
-                          key: const ValueKey('kgr-show-tasks'),
-                          value: _tasks,
-                          label: l10n.kgrShowTasks,
-                          onChanged: (v) => setState(() {
-                            _tasks = v;
-                            _viewKey = null;
-                          }),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: TfSpacing.s3),
-                  ListenableBuilder(
-                    listenable: _controller,
-                    builder: (context, _) {
-                      final f = _controller.focusedId == null
-                          ? null
-                          : shown.node(_controller.focusedId!);
-                      return Wrap(
-                        spacing: TfSpacing.s3,
-                        runSpacing: TfSpacing.s2,
-                        children: [
-                          TfButton.primary(
-                            key: const ValueKey('kgr-open'),
-                            label: l10n.kgrOpen,
-                            disabledReason: l10n.kgrPickFirst,
-                            onPressed: f == null ? null : () => _open(f),
+                          const SizedBox(height: TfSpacing.s3),
+                          ListenableBuilder(
+                            listenable: _controller,
+                            builder: (context, _) {
+                              final f = _controller.focusedId == null
+                                  ? null
+                                  : shown.node(_controller.focusedId!);
+                              return Wrap(
+                                spacing: TfSpacing.s3,
+                                runSpacing: TfSpacing.s2,
+                                children: [
+                                  TfButton.primary(
+                                    key: const ValueKey('kgr-open'),
+                                    label: l10n.kgrOpen,
+                                    disabledReason: l10n.kgrPickFirst,
+                                    onPressed:
+                                        f == null ? null : () => _open(f),
+                                  ),
+                                  TfButton.secondary(
+                                    key: const ValueKey('kgr-neighbours'),
+                                    label: l10n.kgrNeighbours,
+                                    disabledReason: l10n.kgrPickFirst,
+                                    onPressed: f == null
+                                        ? null
+                                        : () => setState(() {
+                                              _center = f.id;
+                                              _viewKey = null;
+                                            }),
+                                  ),
+                                  if (view.local)
+                                    TfButton.secondary(
+                                      key: const ValueKey('kgr-all'),
+                                      label: l10n.kgrShowAll,
+                                      onPressed: () => setState(() {
+                                        _center = null;
+                                        _viewKey = null;
+                                      }),
+                                    ),
+                                ],
+                              );
+                            },
                           ),
-                          TfButton.secondary(
-                            key: const ValueKey('kgr-neighbours'),
-                            label: l10n.kgrNeighbours,
-                            disabledReason: l10n.kgrPickFirst,
-                            onPressed: f == null
-                                ? null
-                                : () => setState(() {
-                                      _center = f.id;
-                                      _viewKey = null;
-                                    }),
-                          ),
+                          const SizedBox(height: TfSpacing.s2),
                           if (view.local)
-                            TfButton.secondary(
-                              key: const ValueKey('kgr-all'),
-                              label: l10n.kgrShowAll,
-                              onPressed: () => setState(() {
-                                _center = null;
-                                _viewKey = null;
-                              }),
+                            Text(
+                              l10n.kgrLocalNote(shown.nodes.length, view.total),
+                              key: const ValueKey('kgr-local-note'),
+                              style: Theme.of(context).textTheme.bodySmall,
                             ),
+                          Text(
+                            l10n.kgrLegend,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          const SizedBox(height: TfSpacing.s3),
                         ],
-                      );
-                    },
-                  ),
-                  const SizedBox(height: TfSpacing.s2),
-                  if (view.local)
-                    Text(
-                      l10n.kgrLocalNote(shown.nodes.length, view.total),
-                      key: const ValueKey('kgr-local-note'),
-                      style: Theme.of(context).textTheme.bodySmall,
+                      ),
                     ),
-                  Text(
-                    l10n.kgrLegend,
-                    style: Theme.of(context).textTheme.bodySmall,
                   ),
-                  const SizedBox(height: TfSpacing.s3),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Expanded(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(color: c.borderDivider),
-              borderRadius: BorderRadius.circular(TfRadius.md),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(TfRadius.md),
-              child: TfCanvasViewport(
-                key: const ValueKey('kgr-canvas'),
-                items: items,
-                controller: _controller,
-                labels: canvasLabelsOf(
-                  l10n,
-                  canvasLabel: l10n.kgrCanvasLabel,
-                  emptyTitle: l10n.kgrNothingTitle,
-                  emptyMessage: l10n.kgrNothingMessage,
-                  errorTitle: l10n.kgrErrorTitle,
                 ),
-                summary:
-                    l10n.kgrSummary(items.length, shown.edges.length, orphans),
-                autoFit: true,
-                showGrid: false,
-                showMinimap: items.length > 15,
-                snapper: TfCanvasSnapper.none,
-                paintBackdrop: paintEdges,
-                onItemActivated: (id) {
-                  final n = shown.node(id);
-                  if (n != null) _open(n);
-                },
-                onItemsMoved: (moved) => setState(() {
-                  for (final e in moved.entries) {
-                    final base = view.layout.spots[e.key];
-                    if (base != null) {
-                      _nudged[e.key] =
-                          Offset(e.value.left - base.x, e.value.top - base.y);
-                    }
-                  }
-                }),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
+                Expanded(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: c.borderDivider),
+                      borderRadius: BorderRadius.circular(TfRadius.md),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(TfRadius.md),
+                      child: TfCanvasViewport(
+                        key: const ValueKey('kgr-canvas'),
+                        items: items,
+                        controller: _controller,
+                        labels: canvasLabelsOf(
+                          l10n,
+                          canvasLabel: l10n.kgrCanvasLabel,
+                          emptyTitle: l10n.kgrNothingTitle,
+                          emptyMessage: l10n.kgrNothingMessage,
+                          errorTitle: l10n.kgrErrorTitle,
+                        ),
+                        summary: l10n.kgrSummary(
+                            items.length, shown.edges.length, orphans),
+                        autoFit: true,
+                        showGrid: false,
+                        showMinimap: items.length > 15,
+                        snapper: TfCanvasSnapper.none,
+                        paintBackdrop: paintEdges,
+                        onItemActivated: (id) {
+                          final n = shown.node(id);
+                          if (n != null) _open(n);
+                        },
+                        onItemsMoved: (moved) => setState(() {
+                          for (final e in moved.entries) {
+                            final base = view.layout.spots[e.key];
+                            if (base != null) {
+                              _nudged[e.key] = Offset(
+                                  e.value.left - base.x, e.value.top - base.y);
+                            }
+                          }
+                        }),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ));
   }
 
   String _clusterName(AppLocalizations l10n, KnowledgeCluster k) => switch (k) {

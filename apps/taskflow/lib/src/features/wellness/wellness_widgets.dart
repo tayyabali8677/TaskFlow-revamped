@@ -287,6 +287,9 @@ class TrendLineChart extends StatelessWidget {
     final c = TfColorSet.of(context);
     final theme = Theme.of(context);
     final axis = theme.textTheme.labelSmall?.copyWith(color: c.textSecondary);
+    // The plot is at least two axis labels tall, whatever the text scale.
+    final labelsHeight =
+        2 * MediaQuery.textScalerOf(context).scale(axis?.fontSize ?? 12) * 2.2;
     return Semantics(
       container: true,
       image: true,
@@ -296,7 +299,7 @@ class TrendLineChart extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            height: height,
+            height: height < labelsHeight ? labelsHeight : height,
             child: Row(
               children: [
                 Column(

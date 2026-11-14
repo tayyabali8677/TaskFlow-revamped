@@ -173,25 +173,39 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            l10n.onboardStepOf(_step + 1, onboardingSteps),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: c.textSecondary,
-                            ),
-                          ),
-                        ),
-                      ),
-                      TfButton.tertiary(
-                        label: l10n.onboardSkip,
-                        onPressed: _busy ? null : () => unawaited(_skip()),
-                      ),
-                    ],
-                  ),
+                  LayoutBuilder(
+                      builder: (context, box) => Row(
+                            children: [
+                              Expanded(
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: Text(
+                                    l10n.onboardStepOf(
+                                        _step + 1, onboardingSteps),
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: c.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              // Wraps inside half the row (a long label at a big
+                              // text scale) instead of overflowing beside the step.
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: box.maxWidth * 0.5,
+                                ),
+                                // IntrinsicWidth: a button given a bounded width would
+                                // fill it, not size to its label.
+                                child: IntrinsicWidth(
+                                  child: TfButton.tertiary(
+                                    label: l10n.onboardSkip,
+                                    onPressed:
+                                        _busy ? null : () => unawaited(_skip()),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )),
                   const SizedBox(height: TfSpacing.s2),
                   ExcludeSemantics(
                     child: ClipRRect(

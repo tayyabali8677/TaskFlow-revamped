@@ -25,6 +25,7 @@ import '../projects/projects_providers.dart';
 import '../tasks/task_display.dart' show statusTone;
 import 'dependency_actions.dart';
 import 'dependency_model.dart';
+import 'package:taskflow/src/core/layout/capped_header.dart';
 
 const double _nodeW = 184;
 const double _nodeH = 60;
@@ -113,61 +114,67 @@ class _DependencyGraphScreenState extends ConsumerState<DependencyGraphScreen> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: TfSpacing.s4,
-                runSpacing: TfSpacing.s3,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.depgTitle,
-                      style: Theme.of(context).textTheme.headlineLarge,
-                    ),
-                  ),
-                  TfButton.tertiary(
-                    key: const ValueKey('depg-projects-link'),
-                    label: l10n.depgProjectsLink,
-                    onPressed: () => goBackOr(context, const ProjectsRoute()),
-                  ),
-                ],
-              ),
-              const SizedBox(height: TfSpacing.s3),
-              Builder(
-                builder: (ctx) => Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: IntrinsicWidth(
-                    child: TfButton.secondary(
-                      key: const ValueKey('depg-project'),
-                      label: l10n.depgProjectButton(name),
-                      onPressed: () => showTfMenu(
-                        ctx,
-                        semanticLabel: l10n.depgProjectMenu,
-                        entries: [
-                          for (final p in projects)
-                            TfMenuItem(
-                              label: p.name,
-                              checked: p.id == projectId,
-                              onSelected: () => setState(() {
-                                _picked = p.id;
-                                _controller.clearSelection();
-                              }),
-                            ),
-                          TfMenuItem(
-                            label: l10n.depgNoProject,
-                            checked: projectId == null,
-                            onSelected: () => setState(() {
-                              _picked = 'none';
-                              _controller.clearSelection();
-                            }),
+              CappedHeader(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: TfSpacing.s4,
+                      runSpacing: TfSpacing.s3,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            l10n.depgTitle,
+                            style: Theme.of(context).textTheme.headlineLarge,
                           ),
-                        ],
+                        ),
+                        TfButton.tertiary(
+                          key: const ValueKey('depg-projects-link'),
+                          label: l10n.depgProjectsLink,
+                          onPressed: () =>
+                              goBackOr(context, const ProjectsRoute()),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: TfSpacing.s3),
+                    Builder(
+                      builder: (ctx) => Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: IntrinsicWidth(
+                          child: TfButton.secondary(
+                            key: const ValueKey('depg-project'),
+                            label: l10n.depgProjectButton(name),
+                            onPressed: () => showTfMenu(
+                              ctx,
+                              semanticLabel: l10n.depgProjectMenu,
+                              entries: [
+                                for (final p in projects)
+                                  TfMenuItem(
+                                    label: p.name,
+                                    checked: p.id == projectId,
+                                    onSelected: () => setState(() {
+                                      _picked = p.id;
+                                      _controller.clearSelection();
+                                    }),
+                                  ),
+                                TfMenuItem(
+                                  label: l10n.depgNoProject,
+                                  checked: projectId == null,
+                                  onSelected: () => setState(() {
+                                    _picked = 'none';
+                                    _controller.clearSelection();
+                                  }),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ),
-              ),
+                  ])),
               const SizedBox(height: TfSpacing.s4),
               Expanded(
                 child: ErrorBoundary<List<TaskRow>>(

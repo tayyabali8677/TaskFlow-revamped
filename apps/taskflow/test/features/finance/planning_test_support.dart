@@ -33,11 +33,20 @@ Future<void> tapAndPump(
   Finder finder,
 ) async {
   // A lazy list has not built it yet: scroll the first vertical list down.
-  final list = find
+  // The biggest one is the page's list (a capped header scrolls too).
+  final lists = find
       .byWidgetPredicate(
         (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
       )
-      .first;
+      .evaluate()
+      .toList();
+  double area(Element e) {
+    final box = e.renderObject! as RenderBox;
+    return box.size.width * box.size.height;
+  }
+
+  lists.sort((a, b) => area(b).compareTo(area(a)));
+  final list = find.byWidget(lists.first.widget);
   bool present() {
     try {
       return finder.evaluate().isNotEmpty;

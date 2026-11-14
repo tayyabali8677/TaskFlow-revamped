@@ -973,63 +973,74 @@ class _TaskDetailPanelState extends ConsumerState<TaskDetailPanel>
         TfSpacing.s4,
         TfSpacing.s2,
       ),
-      child: Row(
-        children: [
-          if (!widget.embedded)
-            TfIconButton(
-              icon: TfIcons.back,
-              semanticLabel: l10n.taskdetailBack,
-              onPressed: () => unawaited(_close()),
-            ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: TfSpacing.s3),
-              child: Text(
-                project == null
-                    ? l10n.taskdetailBreadcrumb
-                    : l10n.taskdetailBreadcrumbIn(project.name),
-                key: const ValueKey('detail-breadcrumb'),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: text.bodySmall?.copyWith(color: c.textSecondary),
-              ),
-            ),
-          ),
-          TfButton.secondary(
-            key: const ValueKey('detail-edit'),
-            label: l10n.taskdetailEdit,
-            onPressed: () => unawaited(_edit(task)),
-          ),
-          const SizedBox(width: TfSpacing.s2),
-          Builder(
-            builder: (ctx) => TfIconButton(
-              icon: TfIcons.more,
-              semanticLabel: l10n.taskdetailMore,
-              onPressed: () => showTfMenu(
-                ctx,
-                semanticLabel: l10n.taskdetailMore,
-                entries: [
-                  TfMenuItem(
-                    label: l10n.taskdetailDuplicate,
-                    onSelected: () => _actions.duplicate(task.id),
+      child: LayoutBuilder(
+          builder: (context, box) => Row(
+                children: [
+                  if (!widget.embedded)
+                    TfIconButton(
+                      icon: TfIcons.back,
+                      semanticLabel: l10n.taskdetailBack,
+                      onPressed: () => unawaited(_close()),
+                    ),
+                  Expanded(
+                    child: Padding(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: TfSpacing.s3),
+                      child: Text(
+                        project == null
+                            ? l10n.taskdetailBreadcrumb
+                            : l10n.taskdetailBreadcrumbIn(project.name),
+                        key: const ValueKey('detail-breadcrumb'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodySmall?.copyWith(color: c.textSecondary),
+                      ),
+                    ),
                   ),
-                  TfMenuItem(
-                    label: l10n.taskdetailDelete,
-                    destructive: true,
-                    onSelected: () => unawaited(_delete(task)),
+                  // Wraps inside a third of the window at a big text scale instead of
+                  // pushing the more-menu off the bar.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: box.maxWidth / 3,
+                    ),
+                    child: IntrinsicWidth(
+                      child: TfButton.secondary(
+                        key: const ValueKey('detail-edit'),
+                        label: l10n.taskdetailEdit,
+                        onPressed: () => unawaited(_edit(task)),
+                      ),
+                    ),
                   ),
+                  const SizedBox(width: TfSpacing.s2),
+                  Builder(
+                    builder: (ctx) => TfIconButton(
+                      icon: TfIcons.more,
+                      semanticLabel: l10n.taskdetailMore,
+                      onPressed: () => showTfMenu(
+                        ctx,
+                        semanticLabel: l10n.taskdetailMore,
+                        entries: [
+                          TfMenuItem(
+                            label: l10n.taskdetailDuplicate,
+                            onSelected: () => _actions.duplicate(task.id),
+                          ),
+                          TfMenuItem(
+                            label: l10n.taskdetailDelete,
+                            destructive: true,
+                            onSelected: () => unawaited(_delete(task)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (widget.embedded)
+                    TfIconButton(
+                      icon: TfIcons.close,
+                      semanticLabel: l10n.taskdetailClose,
+                      onPressed: () => unawaited(_close()),
+                    ),
                 ],
-              ),
-            ),
-          ),
-          if (widget.embedded)
-            TfIconButton(
-              icon: TfIcons.close,
-              semanticLabel: l10n.taskdetailClose,
-              onPressed: () => unawaited(_close()),
-            ),
-        ],
-      ),
+              )),
     );
   }
 

@@ -107,7 +107,11 @@ final class TfBanner extends StatelessWidget {
         ),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final narrow = constraints.maxWidth < 480;
+            // The action drops below the text when the banner is narrow, and
+            // sooner at a big text scale (a long label would squeeze the text
+            // to nothing and overflow beside it).
+            final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+            final narrow = constraints.maxWidth < 480 * (scale < 1 ? 1 : scale);
             final action = actionLabel == null
                 ? null
                 : IntrinsicWidth(

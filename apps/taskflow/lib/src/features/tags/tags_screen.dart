@@ -302,9 +302,18 @@ class _CreateRowState extends ConsumerState<_CreateRow> {
                 ),
               ),
               const SizedBox(width: TfSpacing.s3),
-              TfButton.primary(
-                label: l10n.tagsAddButton,
-                onPressed: _busy ? null : _add,
+              // A long label (Spanish, big text) wraps inside at most 40% of
+              // the row instead of pushing the field off the screen.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+                ),
+                child: IntrinsicWidth(
+                  child: TfButton.primary(
+                    label: l10n.tagsAddButton,
+                    onPressed: _busy ? null : _add,
+                  ),
+                ),
               ),
             ],
           ),
@@ -479,10 +488,12 @@ class _TagRow extends ConsumerWidget {
             ),
           ),
           const SizedBox(width: TfSpacing.s3),
-          TfLoadingValue(
-            text: used == null ? null : l10n.tagsUsage(used!),
-            loadingLabel: l10n.commonLoading,
-            style: text.bodySmall?.copyWith(color: c.textSecondary),
+          Flexible(
+            child: TfLoadingValue(
+              text: used == null ? null : l10n.tagsUsage(used!),
+              loadingLabel: l10n.commonLoading,
+              style: text.bodySmall?.copyWith(color: c.textSecondary),
+            ),
           ),
           EntityMenuButton(
             label: l10n.tagsMenuLabel(tag.name),

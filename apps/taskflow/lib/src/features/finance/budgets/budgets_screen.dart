@@ -28,6 +28,7 @@ import 'budget_labels.dart';
 import 'budget_row.dart';
 import 'budgets_model.dart';
 import 'budgets_providers.dart';
+import 'package:taskflow/src/core/layout/capped_header.dart';
 
 /// Window width from which budget cards sit in two columns.
 const double budgetsTwoColumnWidth = 760;
@@ -97,7 +98,8 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
+          CappedHeader(
+              child: Wrap(
             spacing: TfSpacing.s4,
             runSpacing: TfSpacing.s3,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -109,7 +111,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
               ),
               CurrencySwitcher(semanticLabel: l10n.fbudCurrencyLabel),
             ],
-          ),
+          )),
           const SizedBox(height: TfSpacing.s4),
           Expanded(
             child: view.when(

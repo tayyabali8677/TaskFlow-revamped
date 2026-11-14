@@ -39,7 +39,11 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
   void initState() {
     super.initState();
     // Bring permission and registration status up to date on arrival.
-    unawaited(ref.read(reminderReconcilerProvider).reconcile());
+    // After this frame: the reconciler writes provider state, which Riverpod
+    // refuses while the tree is building.
+    unawaited(Future.microtask(() {
+      if (mounted) return ref.read(reminderReconcilerProvider).reconcile();
+    }));
   }
 
   Future<void> _cancel(ReminderRowData row) async {
