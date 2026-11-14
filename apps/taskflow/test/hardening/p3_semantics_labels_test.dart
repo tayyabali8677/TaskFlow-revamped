@@ -14,11 +14,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/platform.dart';
 
 import '../features/focus/focus_harness.dart';
+import '../features/tasks/tasks_mode_support.dart';
 import 'hardening_support.dart';
 
 Size _sizeOf(TfPlatformKind platform) => platform == TfPlatformKind.android
     ? const Size(412, 915)
     : const Size(1280, 800);
+
+/// A Tasks view mode: through the overflow menu on a phone, the segmented
+/// control elsewhere.
+Future<void> _chooseMode(WidgetTester tester, FocusEnv e, String label) async {
+  await chooseTasksMode(tester, label);
+  await settleScreen(tester, e);
+}
 
 Future<void> _tapText(WidgetTester tester, FocusEnv e, String text) async {
   await tester.ensureVisible(find.text(text));
@@ -45,8 +53,10 @@ final _cases = <_Case>[
   const _Case('calendar month', '/calendar?view=month'),
   const _Case('daily plan', '/plan?date=2026-11-02'),
   const _Case('energy zones', '/plan/energy'),
-  _Case('tasks board', '/tasks', after: (t, e, p) => _tapText(t, e, 'Board')),
-  _Case('tasks table', '/tasks', after: (t, e, p) => _tapText(t, e, 'Table')),
+  _Case('tasks board', '/tasks',
+      after: (t, e, p) => _chooseMode(t, e, 'Board')),
+  _Case('tasks table', '/tasks',
+      after: (t, e, p) => _chooseMode(t, e, 'Table')),
   const _Case('quick capture chips', '/tasks', after: openCaptureWithChips),
   const _Case('focus hub idle', '/focus'),
   const _Case('focus hub running', '/focus', running: true),
