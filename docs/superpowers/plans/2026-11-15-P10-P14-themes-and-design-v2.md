@@ -22,10 +22,11 @@ Everything below builds on what is already on `main` (P0 to P9, the Tidewater pa
 | **Alpine Ledger** | Cool, calm | Newsreader + Figtree | Slate and glacier blue, saffron for today. Safest, most proven pattern. |
 | **Velvet Graphite** | Quiet, premium | Newsreader + Figtree | Graphite and plum-grey, coral as a fill only. |
 | **Classic** (legacy) | Optional | Tinos + Inter | The first navy and copper look, kept for anyone who liked it. Decision D-2. |
+| **Tidewater (current)** | Calm teal | Tinos + Inter | The look built today (teal on mint, light mint sidebar). Kept as is. Decision D-3. |
 | **Mono** (new, from a friend's suggestion) | Least clutter | Newsreader + Figtree | Black and white minimalist: ink on paper in light, near-black with off-white in dark, pure neutrals, no accent hue. The signal colour is the only colour, kept tiny. Highest contrast, easiest on the eyes. |
 | **Hero** (stretch, P15 only) | Game feel | Inter + a display face | Dark navy, cyan and gold, from a friend's "Hero Command" mockup. Only as an optional theme plus the existing XP, level and badge widgets. No hero art, no "Commander" greeting, no mission wording by default. Primary must be cyan, not red (a red primary collides with danger, overdue and critical); gold only for XP and streaks. |
 
-Tidewater (teal on mint) becomes a seventh option only if the owner wants it (decision D-3); otherwise it is dropped.
+**Tidewater** (teal on mint, Tinos + Inter) is the current built look and STAYS as a selectable theme, named "Tidewater (current)" (decision D-3, owner request 2026-11-15). **Classic** (the original navy and copper) stays too: both cost almost nothing because they are only palette data and the fonts already ship.
 
 Every theme has: light and dark sets designed separately, a sidebar set for each, semantic colours, priority and status colours, chart lead plus neutral steps, a signal colour with a written budget, a focus ring, and verified WCAG contrast (4.5:1 text, 3:1 large text, icons, borders).
 
@@ -39,7 +40,7 @@ Users can still set a custom accent on top of any theme (existing contrast-check
 |---|---|---|
 | P10-T01 | `TfPalette` model in `tf_ui`: id, name, light `TfColorSet`, dark `TfColorSet`, sidebar sets, chart tokens, font set, signal rule. Registry of palettes. | One const file per palette; registry lists them; no hard-coded colours outside palettes. |
 | P10-T02 | Persisted theme preference `appearance.theme` (id), separate from light/dark/system and from Language. Live switch, no restart. Reset-to-defaults on Appearance does not change the theme. | Provider test (persist, failed write, live change); widget test in the real app. |
-| P10-T03 | Appearance screen: theme picker with live preview cards (mini Today in light and dark), names, a one-line character each, accessible labels. Accent picker keeps working per theme. | Layout tests at 360 px and 2x text; RTL; a11y sweep; new strings in all 5 locales. |
+| P10-T03 | Appearance screen: theme picker grouped as Recommended (Grove), Calm, Warm, Minimal (Mono), Previous looks (Tidewater current, Classic), with live preview cards (mini Today in light and dark), names, a one-line character each, accessible labels. Accent picker keeps working per theme. | Layout tests at 360 px and 2x text; RTL; a11y sweep; new strings in all 5 locales. |
 | P10-T04 | Port the current Tidewater values into the registry as the first palette (proves the engine); then add Grove and Classic. | Existing tests green with Grove as default. |
 | P10-T05 | `tool/verify_tokens.py` and a Dart test verify EVERY palette in light and dark (all text, accent, status, priority, chart, sidebar, focus pairs). | Exit 0 for all palettes; failing fixture proves it can fail. |
 | P10-T06 | TOKENS.md restructure: one section per palette with the full light and dark tables. | Doc matches the code (a test reads the values). |
@@ -115,9 +116,9 @@ Estimate: about 6 to 8 gates, roughly one long working day, plus fixes for whate
 
 | ID | Question | Default |
 |---|---|---|
-| D-1 | Default theme | **Grove** |
+| D-1 | Default theme (the most beautiful and liked: Grove, picked by the owner, GPT and a friend) | **Grove** |
 | D-2 | Keep the Classic navy and copper theme as an option | **Yes** |
-| D-3 | Keep Tidewater teal as an option | **No** |
+| D-3 | Keep Tidewater teal (the current built look) as an option | **Yes** |
 | D-4 | Grove light sidebar | **Paper rail** (green rail stays for dark) |
 | D-5 | Money totals animate | **No** (existing rule) |
 | D-6 | Theme names shown to users | **Grove, Ember Moss, Kiln, Alpine, Velvet** (translated or kept in English) |
