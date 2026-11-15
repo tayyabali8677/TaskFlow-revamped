@@ -14926,6 +14926,57 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get appearPaletteTitle => 'Tema de color';
+
+  @override
+  String get appearPaletteBody =>
+      'Colores y fuentes de toda la app. Claro u oscuro y el color de acento se aplican encima.';
+
+  @override
+  String get appearPaletteLabel => 'Tema de color';
+
+  @override
+  String get appearPaletteGroupRecommended => 'Recomendado';
+
+  @override
+  String get appearPaletteGroupCalm => 'Sereno';
+
+  @override
+  String get appearPaletteGroupWarm => 'Cálido';
+
+  @override
+  String get appearPaletteGroupMinimal => 'Minimalista';
+
+  @override
+  String get appearPaletteGroupPrevious => 'Aspectos anteriores';
+
+  @override
+  String get appearPaletteGroveLine =>
+      'Verde perenne sobre papel cálido, con una sola señal mandarina.';
+
+  @override
+  String get appearPaletteTidewaterLine =>
+      'Verde azulado sereno sobre menta, el aspecto actual.';
+
+  @override
+  String get appearPaletteClassicLine =>
+      'El primer aspecto azul marino y cobre.';
+
+  @override
+  String appearPaletteRowLabel(String name, String character) {
+    return '$name. $character';
+  }
+
+  @override
+  String get appearPaletteInUse => 'En uso';
+
+  @override
+  String get appearPaletteSampleTitle => 'Hoy';
+
+  @override
+  String get appearAccentThemeDefault => 'Predeterminado del tema';
+
+  @override
   String get kbdTitle => 'Atajos de teclado';
 
   @override

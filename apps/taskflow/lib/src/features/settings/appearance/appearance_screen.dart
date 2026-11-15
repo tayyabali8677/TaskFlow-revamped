@@ -1,5 +1,7 @@
-/// Settings > Appearance (S-85): theme, density, text size and accent, each
-/// applied the moment it is chosen, with a preview and a reset.
+/// Settings > Appearance (S-85): the colour theme (P10-T03), light or dark,
+/// density, text size and accent, each applied the moment it is chosen, with
+/// a preview and a reset. The reset leaves the colour theme and the language
+/// alone: they are their own choices.
 ///
 /// Stored per device (see `appearance_providers.dart`). The page never waits
 /// on storage to draw: the controls show the defaults while the saved value
@@ -15,9 +17,11 @@ import '../../../core/theme/appearance.dart';
 import '../../../di/appearance_providers.dart';
 import '../../../di/data_providers.dart' show preferenceStoreProvider;
 import '../../../di/locale_providers.dart';
+import '../../../di/theme_providers.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/locale_support.dart';
 import '../settings_page.dart';
+import 'theme_picker.dart';
 
 class AppearanceScreen extends ConsumerStatefulWidget {
   const AppearanceScreen({super.key});
@@ -81,13 +85,16 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
     final l10n = context.l10n;
     final settings = ref.watch(appearanceProvider);
     final load = ref.watch(appearanceLoadProvider);
+    final themeLoad = ref.watch(themeLoadProvider);
+    final paletteId = ref.watch(themeProvider);
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
 
     // A stored custom colour shows in the field once, when it first arrives.
     if (!_hexSeeded && load.hasValue) {
       _hexSeeded = true;
-      if (!curatedAccents.any((a) => a.id == settings.accent)) {
+      if (settings.accent != defaultAccentId &&
+          !curatedAccents.any((a) => a.id == settings.accent)) {
         _hex.text = settings.accent;
       }
     }
@@ -102,7 +109,7 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
           style: theme.textTheme.bodyLarge?.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: TfSpacing.s5),
-        if (load.isLoading)
+        if (load.isLoading || themeLoad.isLoading)
           TfSkeleton(
             semanticLabel: l10n.appearLoading,
             child: const Padding(
@@ -110,7 +117,7 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
               child: TfSkeletonBlock(height: 24),
             ),
           ),
-        if (load.hasError)
+        if (load.hasError || themeLoad.hasError)
           Padding(
             padding: const EdgeInsets.only(bottom: TfSpacing.s5),
             child: TfErrorState.component(
@@ -121,10 +128,21 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
                 // The store itself may be what failed to open.
                 ref
                   ..invalidate(preferenceStoreProvider)
-                  ..invalidate(appearanceLoadProvider);
+                  ..invalidate(appearanceLoadProvider)
+                  ..invalidate(themeLoadProvider);
               },
             ),
           ),
+        SettingsBlock(
+          title: l10n.appearPaletteTitle,
+          body: l10n.appearPaletteBody,
+          child: ThemePicker(
+            selectedId: paletteId,
+            onSelected: (p) => _run(
+              () => ref.read(themeProvider.notifier).setPalette(p.id),
+            ),
+          ),
+        ),
         SettingsBlock(
           title: l10n.appearThemeTitle,
           body: l10n.appearThemeBody,
@@ -190,6 +208,23 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
                 spacing: TfSpacing.s3,
                 runSpacing: TfSpacing.s3,
                 children: [
+                  _Swatch(
+                    id: defaultAccentId,
+                    color: c.brightness == Brightness.dark
+                        ? TfPaletteTheme.of(context).dark.copperFill
+                        : TfPaletteTheme.of(context).light.copperFill,
+                    name: l10n.appearAccentThemeDefault,
+                    selected: settings.accent == defaultAccentId,
+                    onTap: () {
+                      _hex.clear();
+                      setState(() => _hexError = null);
+                      _run(
+                        () => ref
+                            .read(appearanceProvider.notifier)
+                            .setAccent(defaultAccentId),
+                      );
+                    },
+                  ),
                   for (final a in curatedAccents)
                     _Swatch(
                       id: a.id,
@@ -244,7 +279,7 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
 }
 
 String _accentName(AppLocalizations l10n, String id) => switch (id) {
-      defaultAccentId => l10n.appearAccentTeal,
+      'teal-accent' => l10n.appearAccentTeal,
       'copper' => l10n.appearAccentCopper,
       'navy' => l10n.appearAccentNavy,
       'blue' => l10n.appearAccentBlue,
@@ -325,9 +360,9 @@ class _AdjustedNote extends StatelessWidget {
     if (curatedAccents.any((a) => a.id == accent)) {
       return const SizedBox.shrink();
     }
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final brightness = Theme.of(context).brightness;
     final r = resolveAccent(
-      dark ? TfColorSet.dark : TfColorSet.light,
+      TfPaletteTheme.of(context).colorsFor(brightness),
       requested,
     );
     if (!r.adjusted) return const SizedBox.shrink();

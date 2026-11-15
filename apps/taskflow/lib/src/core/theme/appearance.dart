@@ -6,14 +6,16 @@
 /// `device_preferences` (per device: a phone and a PC may want different text
 /// sizes), read and written by `appearance_providers.dart`.
 ///
-/// **Accent.** TOKENS section 3 defines one accent, teal (Tidewater). A person may pick
-/// another from a short list or type a hex value, but TOKENS' contrast rules
+/// **Accent.** Every theme (palette, TOKENS section 21) has its own accent;
+/// the default choice, "Theme default", keeps it. A person may override it
+/// with a colour from a short list or a typed hex value, on top of any
+/// theme, but TOKENS' contrast rules
 /// are not negotiable: the accent fill must reach 3:1 against the surface (it
 /// is drawn as icons, bars and indicators) and the accent text 4.5:1 on the
 /// page and surface colours. A chosen colour that fails is moved along its
 /// lightness until it passes, never refused for being pretty, and the screen
-/// says so ([AccentResolution.adjusted]). The default is the token set itself,
-/// untouched.
+/// says so ([AccentResolution.adjusted]). The default is the palette's token
+/// set itself, untouched.
 library;
 
 import 'dart:math' as math;
@@ -24,9 +26,15 @@ import 'package:tf_ui/tf_ui.dart';
 /// The text sizes offered, as a multiplier of the system text size.
 const List<double> appearanceTextScales = [0.9, 1.0, 1.15, 1.3, 1.5];
 
-/// The accent that is TOKENS' own teal. (Before the 2026-11-14 palette this id
-/// was `copper`; a stored `copper` is now the explicit copper choice below.)
-const String defaultAccentId = 'teal';
+/// "Theme default": the chosen theme's own accent, no override (P10).
+const String defaultAccentId = 'theme';
+
+/// The default accent id before P10, when Tidewater's teal was the only
+/// palette. A stored `teal` is read as [defaultAccentId], so nobody keeps an
+/// unwanted teal override on another theme; the explicit teal is
+/// `teal-accent`. (Before 2026-11-14 the default was `copper`; a stored
+/// `copper` is the explicit copper choice below.)
+const String legacyDefaultAccentId = 'teal';
 
 /// One accent a person can pick without typing a value.
 @immutable
@@ -40,11 +48,12 @@ final class AccentChoice {
   final Color color;
 }
 
-/// The curated accents. Red and amber are left out on purpose: they are the
-/// danger and warning colours, and an accent that looks like an error on
-/// every button teaches people to ignore errors.
+/// The curated overrides ("Theme default" is not one: it has no colour of its
+/// own). Red and amber are left out on purpose: they are the danger and
+/// warning colours, and an accent that looks like an error on every button
+/// teaches people to ignore errors.
 const List<AccentChoice> curatedAccents = [
-  AccentChoice(defaultAccentId, Color(0xFF0E9488)),
+  AccentChoice('teal-accent', Color(0xFF0E9488)),
   AccentChoice('copper', Color(0xFFB87333)),
   AccentChoice('navy', Color(0xFF1B3A63)),
   AccentChoice('blue', Color(0xFF2563EB)),
@@ -74,7 +83,8 @@ final class AppearanceSettings {
   /// Multiplier on the system text size; one of [appearanceTextScales].
   final double textScale;
 
-  /// A curated id (see [curatedAccents]) or a hex colour such as `#B8735A`.
+  /// [defaultAccentId], a curated id (see [curatedAccents]) or a hex colour
+  /// such as `#B8735A`.
   final String accent;
 
   AppearanceSettings copyWith({
@@ -126,8 +136,8 @@ String hexOf(Color color) {
   return '#${v.toRadixString(16).padLeft(6, '0').toUpperCase()}';
 }
 
-/// The stored accent as a colour, or null when it is neither a curated id nor
-/// a valid hex (a damaged value falls back to the default).
+/// The stored accent as a colour, or null for "Theme default" and for a value
+/// that is neither a curated id nor a valid hex.
 Color? accentColorOf(String accent) {
   for (final c in curatedAccents) {
     if (c.id == accent) return c.color;
@@ -135,9 +145,11 @@ Color? accentColorOf(String accent) {
   return parseHexColor(accent);
 }
 
-/// Cleans a stored accent: a known id, a normalised hex, or the default.
+/// Cleans a stored accent: a known id, a normalised hex, or the default (the
+/// pre-P10 default `teal` included).
 String normaliseAccent(String? raw) {
-  if (raw == null) return defaultAccentId;
+  if (raw == null || raw == legacyDefaultAccentId) return defaultAccentId;
+  if (raw == defaultAccentId) return raw;
   for (final c in curatedAccents) {
     if (c.id == raw) return raw;
   }
@@ -247,9 +259,9 @@ AccentResolution resolveAccent(TfColorSet base, Color requested) {
   );
 }
 
-/// [base] with the copper family replaced by [accent]. The default accent
+/// [base] with the copper family replaced by [accent]. "Theme default"
 /// returns [base] untouched, so a person who never opens this screen sees
-/// exactly the tokens.
+/// exactly the palette's tokens.
 TfColorSet applyAccent(TfColorSet base, String accent) {
   final requested = accentColorOf(accent);
   if (requested == null || accent == defaultAccentId) return base;
@@ -257,36 +269,33 @@ TfColorSet applyAccent(TfColorSet base, String accent) {
   final dark = base.brightness == Brightness.dark;
   final onFill = onColourFor(r.fill);
   final onText = onColourFor(r.text);
+  // The label must also read on the fill: step the text away from it (it
+  // only moves further from the page, so its 4.5:1 there holds).
+  final text = ensureContrast(r.text, [onText], 4.5, darken: !dark);
   // Hover and pressed of the primary button: steps toward the label's
   // opposite, re-checked so the label stays at 4.5:1 in every state.
   final towardInk = base.textPrimary;
   final hover = ensureContrast(
-    Color.lerp(r.text, towardInk, 0.18)!,
+    Color.lerp(text, towardInk, 0.18)!,
     [onText],
     4.5,
     darken: !dark,
   );
   final pressed = ensureContrast(
     dark
-        ? Color.lerp(r.text, base.onPrimary, 0.14)!
-        : Color.lerp(r.text, towardInk, 0.34)!,
+        ? Color.lerp(text, base.onPrimary, 0.14)!
+        : Color.lerp(text, towardInk, 0.34)!,
     [onText],
     4.5,
     darken: !dark,
   );
-  return TfColorSet(
-    brightness: base.brightness,
-    background: base.background,
-    surface: base.surface,
-    surfaceSubtle: base.surfaceSubtle,
-    surfaceRaised: base.surfaceRaised,
-    primary: r.text,
+  return base.copyWith(
+    primary: text,
     primaryHover: hover,
     primaryPressed: pressed,
     onPrimary: onText,
-    onDanger: base.onDanger,
     onCopper: onFill,
-    copperText: r.text,
+    copperText: text,
     copperFill: r.fill,
     copperSubtle: dark
         ? r.fill.withValues(alpha: 0.16)
@@ -295,48 +304,30 @@ TfColorSet applyAccent(TfColorSet base, String accent) {
       r.fill.withValues(alpha: dark ? 0.22 : 0.18),
       base.surface,
     ),
-    successText: base.successText,
-    successFill: base.successFill,
-    successSoft: base.successSoft,
-    warningText: base.warningText,
-    warningFill: base.warningFill,
-    warningSoft: base.warningSoft,
-    dangerText: base.dangerText,
-    dangerFill: base.dangerFill,
-    dangerSoft: base.dangerSoft,
-    infoText: base.infoText,
-    infoFill: base.infoFill,
-    infoSoft: base.infoSoft,
-    textPrimary: base.textPrimary,
-    textSecondary: base.textSecondary,
-    textMuted: base.textMuted,
-    textDisabled: base.textDisabled,
-    borderDivider: base.borderDivider,
-    borderInteractive: base.borderInteractive,
-    borderStrong: base.borderStrong,
-    focusRing: r.text,
+    focusRing: text,
     chart: [r.fill, ...base.chart.skip(1)],
-    sidebar: base.sidebar,
   );
 }
 
-/// White or ink, whichever reads better on [fill] (a label or an icon).
+/// White or ink, whichever reads better on [fill] (a label or an icon). The
+/// two are the default palette's light raised surface (white) and its dark
+/// on-primary ink.
 Color onColourFor(Color fill) {
-  final white = TfColorSet.light.surface;
+  final white = TfColorSet.light.surfaceRaised;
   final ink = TfColorSet.dark.onPrimary;
   return contrastRatio(white, fill) >= contrastRatio(ink, fill) ? white : ink;
 }
 
-/// The app's light or dark theme with the chosen accent applied.
-ThemeData appearanceTheme(Brightness brightness, String accent) {
-  final base = brightness == Brightness.dark ? TfTheme.dark() : TfTheme.light();
-  final set = base.extension<TfColors>()!.set;
-  final withAccent = applyAccent(set, accent);
-  if (identical(withAccent, set)) return base;
-  return base.copyWith(
-    colorScheme: base.colorScheme.copyWith(secondary: withAccent.copperFill),
-    extensions: [TfColors(withAccent)],
-  );
+/// The app's light or dark theme in [palette] (default: the default palette)
+/// with the chosen accent applied on top.
+ThemeData appearanceTheme(
+  Brightness brightness,
+  String accent, {
+  TfPalette? palette,
+}) {
+  final p = palette ?? TfPalettes.defaultPalette;
+  final set = p.colorsFor(brightness);
+  return TfTheme.build(p, applyAccent(set, accent));
 }
 
 /// The text scaler for the chosen size on top of the system's. 1.0 leaves the

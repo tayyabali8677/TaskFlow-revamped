@@ -10,6 +10,7 @@ import 'core/theme/theme_mode_controller.dart';
 import 'di/appearance_providers.dart';
 import 'di/locale_providers.dart';
 import 'di/platform.dart';
+import 'di/theme_providers.dart';
 import 'l10n/format_scope.dart';
 import 'l10n/l10n.dart';
 import 'l10n/locale_support.dart';
@@ -41,11 +42,23 @@ class TaskFlowApp extends ConsumerWidget {
     ref.watch(languageLoadProvider);
     final chosen = ref.watch(languageProvider).locale;
     final format = ref.watch(localeFormatProvider);
+    // The chosen theme (palette) loads in the background too; until it
+    // arrives the default palette is in use. A change applies live.
+    ref.watch(themeLoadProvider);
+    final palette = ref.watch(activePaletteProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
-      theme: appearanceTheme(Brightness.light, appearance.accent),
-      darkTheme: appearanceTheme(Brightness.dark, appearance.accent),
+      theme: appearanceTheme(
+        Brightness.light,
+        appearance.accent,
+        palette: palette,
+      ),
+      darkTheme: appearanceTheme(
+        Brightness.dark,
+        appearance.accent,
+        palette: palette,
+      ),
       themeMode: ref.watch(themeModeProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

@@ -14,8 +14,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/core/theme/appearance.dart';
 import 'package:taskflow/src/di/appearance_providers.dart';
 import 'package:taskflow/src/di/data_providers.dart';
+import 'package:taskflow/src/di/locale_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
+import 'package:taskflow/src/di/theme_providers.dart';
 import 'package:taskflow/src/features/settings/appearance/appearance_screen.dart';
+import 'package:taskflow/src/features/settings/appearance/theme_picker.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
@@ -31,6 +34,7 @@ Future<({AppHarness app, FlakyStore store})> _pump(
   Brightness brightness = Brightness.light,
   FlakyStore? store,
   Future<PreferenceStore> Function()? open,
+  Locale? locale,
 }) async {
   final prefs = store ?? FlakyStore();
   final app = await pumpApp(
@@ -40,6 +44,7 @@ Future<({AppHarness app, FlakyStore store})> _pump(
     size: size,
     textScale: textScale,
     brightness: brightness,
+    locale: locale,
     overrides: [
       preferenceStoreProvider.overrideWith(
         (ref) => open != null ? open() : Future.value(prefs),
@@ -62,6 +67,21 @@ Future<void> _tapText(WidgetTester tester, String text) async {
   await tester.pump(const Duration(milliseconds: 100));
 }
 
+/// Scrolls the page down until [finder] is built (the list is lazy).
+Future<void> _reveal(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byKey(const ValueKey('appearance-screen')),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await tester.pump();
+}
+
 void main() {
   testWidgets('shows every control with the defaults', (tester) async {
     final h = await _pump(tester);
@@ -80,10 +100,12 @@ void main() {
       '100%',
       'Reset to defaults',
     ]) {
+      await _reveal(tester, find.text(label).first);
       expect(find.text(label), findsWidgets, reason: label);
     }
     // The swatches carry their names as spoken labels.
-    expect(find.bySemanticsLabel('Teal, selected'), findsOneWidget);
+    expect(find.bySemanticsLabel('Theme default, selected'), findsOneWidget);
+    expect(find.bySemanticsLabel('Teal'), findsOneWidget);
     expect(_settings(h.app), AppearanceSettings.defaults);
   });
 
@@ -258,6 +280,185 @@ void main() {
     });
   });
 
+  group('theme picker (P10-T03)', () {
+    testWidgets('grouped, named, each with a light and a dark preview',
+        (tester) async {
+      await _pump(tester);
+      expect(find.text('Colour theme'), findsOneWidget);
+      expect(find.text('Recommended'), findsOneWidget);
+      expect(find.text('Previous looks'), findsOneWidget);
+      for (final p in TfPalettes.all) {
+        expect(find.text(p.name), findsOneWidget, reason: p.id);
+        for (final mode in ['light', 'dark']) {
+          expect(
+            find.byKey(ValueKey('theme-preview-${p.id}-$mode')),
+            findsOneWidget,
+          );
+        }
+      }
+      expect(find.text('Evergreen on warm paper, with one tangerine signal.'),
+          findsOneWidget);
+      // Recommended comes first, then Previous looks.
+      expect(
+        tester.getTopLeft(find.text('Grove')).dy,
+        lessThan(tester.getTopLeft(find.text('Previous looks')).dy),
+      );
+      expect(
+        tester.getTopLeft(find.text('Tidewater (current)')).dy,
+        lessThan(tester.getTopLeft(find.text('Classic')).dy),
+      );
+    });
+
+    testWidgets('the previews draw each palette\'s own tokens in both modes',
+        (tester) async {
+      await _pump(tester);
+      for (final p in TfPalettes.all) {
+        final light = tester.widget<MiniToday>(
+          find.byKey(ValueKey('theme-preview-${p.id}-light')),
+        );
+        final dark = tester.widget<MiniToday>(
+          find.byKey(ValueKey('theme-preview-${p.id}-dark')),
+        );
+        expect(light.colors, same(p.light));
+        expect(dark.colors, same(p.dark));
+        expect(light.fonts, same(p.fonts));
+        // The sidebar strip, the button and the chart lead are the
+        // palette's, not the screen's.
+        bool hasFill(String key, Color colour) => tester
+            .widgetList<Container>(find.descendant(
+              of: find.byKey(ValueKey(key)),
+              matching: find.byType(Container),
+            ))
+            .any((c) =>
+                c.color == colour ||
+                (c.decoration is BoxDecoration &&
+                    (c.decoration! as BoxDecoration).color == colour));
+        for (final (mode, set) in [('light', p.light), ('dark', p.dark)]) {
+          final key = 'theme-preview-${p.id}-$mode';
+          expect(hasFill(key, set.sidebar.background), isTrue, reason: key);
+          expect(hasFill(key, set.primary), isTrue, reason: key);
+          expect(hasFill(key, set.chart.first), isTrue, reason: key);
+        }
+      }
+    });
+
+    testWidgets('one label per card; the default is selected with a check',
+        (tester) async {
+      await _pump(tester);
+      final grove = find.bySemanticsLabel(
+          'Grove. Evergreen on warm paper, with one tangerine signal.');
+      expect(grove, findsOneWidget);
+      expect(
+        tester.getSemantics(grove),
+        isSemantics(isButton: true, isSelected: true),
+      );
+      final classic =
+          find.bySemanticsLabel('Classic. The first navy and copper look.');
+      expect(
+        tester.getSemantics(classic),
+        isSemantics(isButton: true, isSelected: false),
+      );
+      // Not colour alone: a check and a word on the chosen card only.
+      expect(find.byKey(const ValueKey('theme-check-grove')), findsOneWidget);
+      expect(find.byKey(const ValueKey('theme-check-classic')), findsNothing);
+      expect(find.text('In use'), findsOneWidget);
+    });
+
+    testWidgets('choosing a theme applies at once and is stored',
+        (tester) async {
+      final h = await _pump(tester);
+      final card = find.byKey(const ValueKey('theme-classic'));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(h.app.container.read(themeProvider), 'classic');
+      expect(h.store.values[ThemeKeys.theme], 'classic');
+      expect(find.byKey(const ValueKey('theme-check-classic')), findsOneWidget);
+      expect(find.byKey(const ValueKey('theme-check-grove')), findsNothing);
+    });
+
+    testWidgets('Enter or Space on a focused card chooses it', (tester) async {
+      final h = await _pump(tester);
+      // Back button, Grove, then Tidewater.
+      for (var i = 0; i < 3; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      }
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(h.app.container.read(themeProvider), 'tidewater');
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(h.app.container.read(themeProvider), 'classic');
+    });
+
+    testWidgets('reset keeps the theme and the language', (tester) async {
+      final store = FlakyStore()
+        ..values[ThemeKeys.theme] = 'classic'
+        ..values[LanguageKeys.language] = 'es';
+      final h = await _pump(tester, store: store, locale: const Locale('en'));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(h.app.container.read(themeProvider), 'classic');
+      await _tapText(tester, 'Dark');
+      await _tapText(tester, 'Reset to defaults');
+      expect(_settings(h.app), AppearanceSettings.defaults);
+      expect(h.app.container.read(themeProvider), 'classic');
+      expect(store.values, {
+        ThemeKeys.theme: 'classic',
+        LanguageKeys.language: 'es',
+      });
+      await tester.pump(const Duration(seconds: 10));
+    });
+
+    for (final (name, locale) in const [
+      ('Arabic', Locale('ar')),
+      ('Urdu', Locale('ur')),
+    ]) {
+      testWidgets('$name (RTL) at 360 px and 2x text: no overflow, mirrored',
+          (tester) async {
+        await _pump(
+          tester,
+          platform: TfPlatformKind.android,
+          size: const Size(360, 640),
+          textScale: 2,
+          locale: locale,
+        );
+        expect(tester.takeException(), isNull);
+        final card = find.byKey(const ValueKey('theme-grove'));
+        await _reveal(tester, card);
+        await tester.ensureVisible(card);
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+        final preview = find.byKey(const ValueKey('theme-preview-grove-light'));
+        final dark = find.byKey(const ValueKey('theme-preview-grove-dark'));
+        // The light preview leads, so in RTL it is on the right.
+        expect(tester.getCenter(preview).dx,
+            greaterThan(tester.getCenter(dark).dx));
+        expect(
+          Directionality.of(tester.element(preview)),
+          TextDirection.rtl,
+        );
+      });
+    }
+
+    testWidgets('desktop: preview and words side by side', (tester) async {
+      await _pump(tester, size: const Size(1280, 1600));
+      final preview = find.byKey(const ValueKey('theme-preview-grove-dark'));
+      final name = find.text('Grove');
+      expect(
+          tester.getTopRight(preview).dx, lessThan(tester.getTopLeft(name).dx));
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('layout', () {
     for (final platform in TfPlatformKind.values) {
       for (final dark in [false, true]) {
@@ -306,9 +507,11 @@ void main() {
   group('keyboard', () {
     testWidgets('the theme control works by keys alone', (tester) async {
       final h = await _pump(tester);
-      // Back button first, then the theme control (selected segment).
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      // Back button first, the three theme cards, then the light or dark
+      // control (selected segment).
+      for (var i = 0; i < 5; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      }
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       await tester.pump();
@@ -327,13 +530,16 @@ void main() {
           ?.key;
       // Walk the tab order to the first swatch.
       for (var i = 0;
-          i < 14 && focusedSwatch() != const ValueKey('accent-teal');
+          i < 24 && focusedSwatch() != const ValueKey('accent-theme');
           i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
       }
-      expect(focusedSwatch(), const ValueKey('accent-teal'),
-          reason: 'the swatches are reachable by Tab');
+      expect(focusedSwatch(), const ValueKey('accent-theme'),
+          reason: 'the swatches are reachable by Tab, Theme default first');
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focusedSwatch(), const ValueKey('accent-teal-accent'));
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
       expect(focusedSwatch(), const ValueKey('accent-copper'));
@@ -386,14 +592,37 @@ void main() {
       ).scale(10);
       expect(scale, closeTo(15, 0.01));
 
+      // The theme switches live, with no restart, under the dark mode.
+      final classic = find.byKey(const ValueKey('theme-classic'));
+      await tester.scrollUntilVisible(classic, -200,
+          scrollable: find
+              .descendant(
+                of: find.byKey(const ValueKey('appearance-screen')),
+                matching: find.byType(Scrollable),
+              )
+              .first);
+      await tester.tap(classic);
+      await h.settle();
+      expect(
+        TfColorSet.of(tester.element(find.byType(AppearanceScreen))),
+        same(classicDark),
+      );
+
+      // A custom accent applies on top of the chosen theme.
       final blue = find.bySemanticsLabel('Blue');
+      await _reveal(tester, blue);
       await tester.ensureVisible(blue);
       await tester.tap(blue);
       await h.settle();
-      expect(
-        TfColorSet.of(tester.element(find.byType(AppearanceScreen))).copperFill,
-        isNot(TfColorSet.dark.copperFill),
-      );
+      final element = tester.element(find.byType(AppearanceScreen));
+      expect(TfPaletteTheme.of(element), TfPalettes.classic);
+      final set = TfColorSet.of(element);
+      expect(set.background, classicDark.background);
+      expect(set.sidebar, same(classicDark.sidebar));
+      expect(set.copperFill, isNot(classicDark.copperFill),
+          reason: 'the blue accent stays on top of the new theme');
+      expect(Theme.of(element).scaffoldBackgroundColor, classicDark.background);
+      expect(store.values[ThemeKeys.theme], 'classic');
 
       await tester.pumpWidget(const SizedBox());
     });

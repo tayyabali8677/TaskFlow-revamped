@@ -23096,6 +23096,96 @@ abstract class AppLocalizations {
   /// **'Theme: {theme}. Density: {density}. Text: {percent}%.'**
   String appearSummary(String theme, String density, int percent);
 
+  /// No description provided for @appearPaletteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour theme'**
+  String get appearPaletteTitle;
+
+  /// No description provided for @appearPaletteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours and fonts for the whole app. Light or dark and the accent colour apply on top.'**
+  String get appearPaletteBody;
+
+  /// No description provided for @appearPaletteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour theme'**
+  String get appearPaletteLabel;
+
+  /// No description provided for @appearPaletteGroupRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get appearPaletteGroupRecommended;
+
+  /// No description provided for @appearPaletteGroupCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get appearPaletteGroupCalm;
+
+  /// No description provided for @appearPaletteGroupWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get appearPaletteGroupWarm;
+
+  /// No description provided for @appearPaletteGroupMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get appearPaletteGroupMinimal;
+
+  /// No description provided for @appearPaletteGroupPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous looks'**
+  String get appearPaletteGroupPrevious;
+
+  /// No description provided for @appearPaletteGroveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Evergreen on warm paper, with one tangerine signal.'**
+  String get appearPaletteGroveLine;
+
+  /// No description provided for @appearPaletteTidewaterLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm teal on mint, the look built so far.'**
+  String get appearPaletteTidewaterLine;
+
+  /// No description provided for @appearPaletteClassicLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The first navy and copper look.'**
+  String get appearPaletteClassicLine;
+
+  /// Spoken label of one theme in the picker: the theme name (a proper name, never translated) and its one-line character.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. {character}'**
+  String appearPaletteRowLabel(String name, String character);
+
+  /// No description provided for @appearPaletteInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get appearPaletteInUse;
+
+  /// Title drawn inside the small theme preview, a sample of the Today screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get appearPaletteSampleTitle;
+
+  /// No description provided for @appearAccentThemeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme default'**
+  String get appearAccentThemeDefault;
+
   /// No description provided for @kbdTitle.
   ///
   /// In en, this message translates to:

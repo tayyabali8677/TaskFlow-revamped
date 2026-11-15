@@ -15195,6 +15195,56 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get appearPaletteTitle => 'سمة الألوان';
+
+  @override
+  String get appearPaletteBody =>
+      'ألوان التطبيق كله وخطوطه. يُطبَّق الوضع الفاتح أو الداكن واللون المميز فوقها.';
+
+  @override
+  String get appearPaletteLabel => 'سمة الألوان';
+
+  @override
+  String get appearPaletteGroupRecommended => 'موصى بها';
+
+  @override
+  String get appearPaletteGroupCalm => 'هادئة';
+
+  @override
+  String get appearPaletteGroupWarm => 'دافئة';
+
+  @override
+  String get appearPaletteGroupMinimal => 'بسيطة';
+
+  @override
+  String get appearPaletteGroupPrevious => 'مظاهر سابقة';
+
+  @override
+  String get appearPaletteGroveLine =>
+      'أخضر دائم على ورق دافئ، مع إشارة برتقالية واحدة.';
+
+  @override
+  String get appearPaletteTidewaterLine =>
+      'أزرق مخضرّ هادئ على النعناعي، المظهر المبني حتى الآن.';
+
+  @override
+  String get appearPaletteClassicLine => 'مظهر الكحلي والنحاسي الأول.';
+
+  @override
+  String appearPaletteRowLabel(String name, String character) {
+    return '⁨$name⁩. ⁨$character⁩';
+  }
+
+  @override
+  String get appearPaletteInUse => 'قيد الاستخدام';
+
+  @override
+  String get appearPaletteSampleTitle => 'اليوم';
+
+  @override
+  String get appearAccentThemeDefault => 'افتراضي السمة';
+
+  @override
   String get kbdTitle => 'اختصارات لوحة المفاتيح';
 
   @override

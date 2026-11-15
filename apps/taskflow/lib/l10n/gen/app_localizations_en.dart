@@ -14832,6 +14832,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get appearPaletteTitle => 'Colour theme';
+
+  @override
+  String get appearPaletteBody =>
+      'Colours and fonts for the whole app. Light or dark and the accent colour apply on top.';
+
+  @override
+  String get appearPaletteLabel => 'Colour theme';
+
+  @override
+  String get appearPaletteGroupRecommended => 'Recommended';
+
+  @override
+  String get appearPaletteGroupCalm => 'Calm';
+
+  @override
+  String get appearPaletteGroupWarm => 'Warm';
+
+  @override
+  String get appearPaletteGroupMinimal => 'Minimal';
+
+  @override
+  String get appearPaletteGroupPrevious => 'Previous looks';
+
+  @override
+  String get appearPaletteGroveLine =>
+      'Evergreen on warm paper, with one tangerine signal.';
+
+  @override
+  String get appearPaletteTidewaterLine =>
+      'Calm teal on mint, the look built so far.';
+
+  @override
+  String get appearPaletteClassicLine => 'The first navy and copper look.';
+
+  @override
+  String appearPaletteRowLabel(String name, String character) {
+    return '$name. $character';
+  }
+
+  @override
+  String get appearPaletteInUse => 'In use';
+
+  @override
+  String get appearPaletteSampleTitle => 'Today';
+
+  @override
+  String get appearAccentThemeDefault => 'Theme default';
+
+  @override
   String get kbdTitle => 'Keyboard shortcuts';
 
   @override

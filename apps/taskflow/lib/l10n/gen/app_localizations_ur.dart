@@ -14848,6 +14848,56 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get appearPaletteTitle => 'رنگوں کا تھیم';
+
+  @override
+  String get appearPaletteBody =>
+      'پوری ایپ کے رنگ اور فونٹ۔ روشن یا تاریک اور نمایاں رنگ اس کے اوپر لاگو ہوتے ہیں۔';
+
+  @override
+  String get appearPaletteLabel => 'رنگوں کا تھیم';
+
+  @override
+  String get appearPaletteGroupRecommended => 'تجویز کردہ';
+
+  @override
+  String get appearPaletteGroupCalm => 'پرسکون';
+
+  @override
+  String get appearPaletteGroupWarm => 'گرم';
+
+  @override
+  String get appearPaletteGroupMinimal => 'سادہ';
+
+  @override
+  String get appearPaletteGroupPrevious => 'پچھلے انداز';
+
+  @override
+  String get appearPaletteGroveLine =>
+      'گرم کاغذ پر گہرا سبز، ایک نارنجی اشارے کے ساتھ۔';
+
+  @override
+  String get appearPaletteTidewaterLine =>
+      'پودینے پر پرسکون ٹیل، اب تک بنایا گیا انداز۔';
+
+  @override
+  String get appearPaletteClassicLine => 'پہلا نیوی اور تانبے کا انداز۔';
+
+  @override
+  String appearPaletteRowLabel(String name, String character) {
+    return '⁨$name⁩۔ ⁨$character⁩';
+  }
+
+  @override
+  String get appearPaletteInUse => 'زیرِ استعمال';
+
+  @override
+  String get appearPaletteSampleTitle => 'آج';
+
+  @override
+  String get appearAccentThemeDefault => 'تھیم کا طے شدہ';
+
+  @override
   String get kbdTitle => 'کی بورڈ شارٹ کٹ';
 
   @override

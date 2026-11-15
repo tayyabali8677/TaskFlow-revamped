@@ -6095,6 +6095,35 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get appearResetDone => _p(super.appearResetDone);
   @override
+  String get appearPaletteTitle => _p(super.appearPaletteTitle);
+  @override
+  String get appearPaletteBody => _p(super.appearPaletteBody);
+  @override
+  String get appearPaletteLabel => _p(super.appearPaletteLabel);
+  @override
+  String get appearPaletteGroupRecommended =>
+      _p(super.appearPaletteGroupRecommended);
+  @override
+  String get appearPaletteGroupCalm => _p(super.appearPaletteGroupCalm);
+  @override
+  String get appearPaletteGroupWarm => _p(super.appearPaletteGroupWarm);
+  @override
+  String get appearPaletteGroupMinimal => _p(super.appearPaletteGroupMinimal);
+  @override
+  String get appearPaletteGroupPrevious => _p(super.appearPaletteGroupPrevious);
+  @override
+  String get appearPaletteGroveLine => _p(super.appearPaletteGroveLine);
+  @override
+  String get appearPaletteTidewaterLine => _p(super.appearPaletteTidewaterLine);
+  @override
+  String get appearPaletteClassicLine => _p(super.appearPaletteClassicLine);
+  @override
+  String get appearPaletteInUse => _p(super.appearPaletteInUse);
+  @override
+  String get appearPaletteSampleTitle => _p(super.appearPaletteSampleTitle);
+  @override
+  String get appearAccentThemeDefault => _p(super.appearAccentThemeDefault);
+  @override
   String get kbdTitle => _p(super.kbdTitle);
   @override
   String get kbdRowTitle => _p(super.kbdRowTitle);
@@ -11561,6 +11590,9 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String appearSummary(String theme, String density, int percent) =>
       _p(super.appearSummary(theme, density, percent));
+  @override
+  String appearPaletteRowLabel(String name, String character) =>
+      _p(super.appearPaletteRowLabel(name, character));
   @override
   String kbdNoMatchTitle(String query) => _p(super.kbdNoMatchTitle(query));
   @override

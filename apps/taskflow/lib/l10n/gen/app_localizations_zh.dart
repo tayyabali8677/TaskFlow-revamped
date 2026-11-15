@@ -14316,6 +14316,53 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get appearPaletteTitle => '配色主题';
+
+  @override
+  String get appearPaletteBody => '整个应用的颜色和字体。浅色或深色模式和强调色在其上生效。';
+
+  @override
+  String get appearPaletteLabel => '配色主题';
+
+  @override
+  String get appearPaletteGroupRecommended => '推荐';
+
+  @override
+  String get appearPaletteGroupCalm => '沉静';
+
+  @override
+  String get appearPaletteGroupWarm => '温暖';
+
+  @override
+  String get appearPaletteGroupMinimal => '极简';
+
+  @override
+  String get appearPaletteGroupPrevious => '以前的外观';
+
+  @override
+  String get appearPaletteGroveLine => '暖色纸面上的常青绿，只有一处橘色提示。';
+
+  @override
+  String get appearPaletteTidewaterLine => '薄荷底上的沉静青绿，目前一直使用的外观。';
+
+  @override
+  String get appearPaletteClassicLine => '最初的藏青与铜色外观。';
+
+  @override
+  String appearPaletteRowLabel(String name, String character) {
+    return '$name。$character';
+  }
+
+  @override
+  String get appearPaletteInUse => '使用中';
+
+  @override
+  String get appearPaletteSampleTitle => '今天';
+
+  @override
+  String get appearAccentThemeDefault => '主题默认';
+
+  @override
   String get kbdTitle => '键盘快捷键';
 
   @override

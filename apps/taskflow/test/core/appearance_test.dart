@@ -61,6 +61,29 @@ void main() {
       expect(normaliseAccent('nonsense'), defaultAccentId);
       expect(normaliseAccent(null), defaultAccentId);
     });
+
+    test('"Theme default" is the default accent (P10-T02)', () {
+      expect(defaultAccentId, 'theme');
+      expect(AppearanceSettings.defaults.accent, defaultAccentId);
+      expect(normaliseAccent(defaultAccentId), defaultAccentId);
+      expect(accentColorOf(defaultAccentId), isNull);
+      expect(curatedAccents.map((a) => a.id), isNot(contains(defaultAccentId)));
+    });
+
+    test('the pre-P10 default teal is read as Theme default, not an override',
+        () {
+      expect(legacyDefaultAccentId, 'teal');
+      expect(normaliseAccent('teal'), defaultAccentId);
+      // The explicit teal override has its own id.
+      expect(normaliseAccent('teal-accent'), 'teal-accent');
+      expect(accentColorOf('teal-accent'), const Color(0xFF0E9488));
+    });
+
+    test('a stored teal loads as Theme default', () async {
+      final s = await loadAppearance((k) async =>
+          k == AppearanceKeys.accent ? legacyDefaultAccentId : null);
+      expect(s.accent, defaultAccentId);
+    });
   });
 
   group('accent resolution', () {
@@ -89,7 +112,15 @@ void main() {
       }
     }
 
-    test('the default accent returns the token set itself', () {
+    test('Theme default returns the token set itself, in every palette', () {
+      for (final p in TfPalettes.all) {
+        for (final set in [p.light, p.dark]) {
+          expect(identical(applyAccent(set, defaultAccentId), set), isTrue,
+              reason: p.id);
+          expect(identical(applyAccent(set, 'teal'), set), isTrue,
+              reason: 'the legacy default id is not a colour either');
+        }
+      }
       expect(
           identical(
               applyAccent(TfColorSet.light, defaultAccentId), TfColorSet.light),
@@ -140,10 +171,10 @@ void main() {
 
     test('the label colour on an accent fill is the more readable of two', () {
       for (final base in [TfColorSet.light, TfColorSet.dark]) {
-        for (final a in curatedAccents.skip(1)) {
+        for (final a in curatedAccents) {
           final set = applyAccent(base, a.id);
           final onFill = contrastRatio(set.onCopper, set.copperFill);
-          final white = TfColorSet.light.surface;
+          final white = TfColorSet.light.surfaceRaised;
           final ink = TfColorSet.dark.onPrimary;
           final best = contrastRatio(white, set.copperFill) >
                   contrastRatio(ink, set.copperFill)
@@ -155,7 +186,46 @@ void main() {
     });
   });
 
+  group('accents on every palette', () {
+    for (final p in TfPalettes.all) {
+      for (final base in [p.light, p.dark]) {
+        test(
+            '${p.id} ${base.brightness.name}: every curated override keeps '
+            'its contrast', () {
+          for (final a in curatedAccents) {
+            final set = applyAccent(base, a.id);
+            expect(contrastRatio(set.copperFill, set.surface),
+                greaterThanOrEqualTo(3),
+                reason: a.id);
+            expect(contrastRatio(set.copperText, set.background),
+                greaterThanOrEqualTo(4.5),
+                reason: a.id);
+            expect(contrastRatio(set.onPrimary, set.primary),
+                greaterThanOrEqualTo(4.5),
+                reason: a.id);
+            // Only the accent family moves; the palette's signal stays.
+            expect(set.signalText, base.signalText);
+            expect(set.sidebar, same(base.sidebar));
+          }
+        });
+      }
+    }
+  });
+
   group('appearanceTheme', () {
+    test('builds the chosen palette, with the accent on top', () {
+      final t = appearanceTheme(Brightness.dark, defaultAccentId,
+          palette: TfPalettes.classic);
+      expect(t.extension<TfColors>()!.set, same(classicDark));
+      expect(t.extension<TfPaletteTheme>()!.palette, TfPalettes.classic);
+      final blue =
+          appearanceTheme(Brightness.light, 'blue', palette: TfPalettes.grove);
+      expect(blue.extension<TfColors>()!.set.background, groveLight.background);
+      expect(blue.extension<TfColors>()!.set.copperFill,
+          isNot(groveLight.copperFill));
+      expect(blue.colorScheme.primary, blue.extension<TfColors>()!.set.primary);
+    });
+
     test('the default accent is the plain TfTheme', () {
       final t = appearanceTheme(Brightness.light, defaultAccentId);
       expect(t.extension<TfColors>()!.set, TfColorSet.light);
