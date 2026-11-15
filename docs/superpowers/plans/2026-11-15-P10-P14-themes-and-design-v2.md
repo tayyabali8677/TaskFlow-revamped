@@ -23,7 +23,7 @@ Everything below builds on what is already on `main` (P0 to P9, the Tidewater pa
 | **Velvet Graphite** | Quiet, premium | Newsreader + Figtree | Graphite and plum-grey, coral as a fill only. |
 | **Classic** (legacy) | Optional | Tinos + Inter | The first navy and copper look, kept for anyone who liked it. Decision D-2. |
 | **Mono** (new, from a friend's suggestion) | Least clutter | Newsreader + Figtree | Black and white minimalist: ink on paper in light, near-black with off-white in dark, pure neutrals, no accent hue. The signal colour is the only colour, kept tiny. Highest contrast, easiest on the eyes. |
-| **Hero** (stretch, P15 only) | Game feel | Inter + a display face | Dark navy, cyan and gold, from a friend's "Hero Command" mockup. Only as an optional theme plus the existing XP, level and badge widgets. No hero art, no "Commander" greeting, no mission wording by default. |
+| **Hero** (stretch, P15 only) | Game feel | Inter + a display face | Dark navy, cyan and gold, from a friend's "Hero Command" mockup. Only as an optional theme plus the existing XP, level and badge widgets. No hero art, no "Commander" greeting, no mission wording by default. Primary must be cyan, not red (a red primary collides with danger, overdue and critical); gold only for XP and streaks. |
 
 Tidewater (teal on mint) becomes a seventh option only if the owner wants it (decision D-3); otherwise it is dropped.
 
