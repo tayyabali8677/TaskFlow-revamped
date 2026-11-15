@@ -40,3 +40,33 @@ flutter:
         - asset: fonts/NotoNaskhArabic-Regular.ttf
         - asset: fonts/NotoNaskhArabic-Bold.ttf
           weight: 700
+    # P11: the theme fonts (SIL OFL, Latin subsets, tabular figures kept).
+    # Variable files: the theme sets the wght (and opsz) axes through
+    # FontVariation, see TfFontSet.variations. Fraunces ships with SOFT 60 and
+    # WONK 0 baked in.
+    - family: Newsreader
+      fonts:
+        - asset: fonts/Newsreader.ttf
+    - family: Figtree
+      fonts:
+        - asset: fonts/Figtree.ttf
+    - family: Fraunces
+      fonts:
+        - asset: fonts/Fraunces.ttf
+    - family: InstrumentSans
+      fonts:
+        - asset: fonts/InstrumentSans.ttf
+    - family: Sora
+      fonts:
+        - asset: fonts/Sora.ttf
+    # Static instance at weight 800 (the numerals role of Etch).
+    - family: BigShouldersDisplay
+      fonts:
+        - asset: fonts/BigShouldersDisplay.ttf
+          weight: 800
+    # Symbol fallback, first in every palette's fontFamilyFallback: the
+    # currency and arrow signs the theme fonts lack (U+20A8 rupee, U+20B9,
+    # U+20A6, U+20A9, U+2192, U+2713). A 6 KB subset of Inter.
+    - family: TfSymbols
+      fonts:
+        - asset: fonts/TfSymbols.ttf

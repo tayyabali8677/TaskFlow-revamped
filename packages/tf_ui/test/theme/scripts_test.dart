@@ -60,12 +60,18 @@ void main() {
       expect(naskh.missing(urdu), isEmpty);
     });
 
-    test('Latin text in an Arabic or Urdu UI falls back to Inter', () {
+    test('Latin text in an Arabic or Urdu UI falls back to the palette fonts',
+        () {
       // Naskh lacks Latin letters: the theme must name a Latin fallback.
       expect(naskh.covers('A'.codeUnitAt(0)), isFalse);
       final style = TfTheme.light(locale: const Locale('ur')).textTheme;
-      expect(style.bodyLarge!.fontFamilyFallback, contains('Inter'));
-      expect(style.titleLarge!.fontFamilyFallback, contains('Tinos'));
+      expect(style.bodyLarge!.fontFamilyFallback, contains('Figtree'));
+      expect(style.titleLarge!.fontFamilyFallback, contains('Newsreader'));
+      final classic =
+          TfTheme.light(palette: TfPalettes.classic, locale: const Locale('ur'))
+              .textTheme;
+      expect(classic.bodyLarge!.fontFamilyFallback, contains('Inter'));
+      expect(classic.titleLarge!.fontFamilyFallback, contains('Tinos'));
     });
 
     test('no CJK font is bundled, so Chinese depends on the system fallback',
@@ -75,7 +81,18 @@ void main() {
           .allMatches(pubspec)
           .map((m) => m.group(1))
           .toList();
-      expect(families, ['Inter', 'Tinos', 'NotoNaskhArabic']);
+      expect(families, [
+        'Inter',
+        'Tinos',
+        'NotoNaskhArabic',
+        'Newsreader',
+        'Figtree',
+        'Fraunces',
+        'InstrumentSans',
+        'Sora',
+        'BigShouldersDisplay',
+        'TfSymbols',
+      ]);
       for (final path in [
         'fonts/Inter.ttf',
         'fonts/NotoNaskhArabic-Regular.ttf'
@@ -94,11 +111,14 @@ void main() {
 
     test('the default (no locale) is the Latin scale of TOKENS section 7', () {
       final t = textOf(null);
-      expect(t.displayLarge!.fontFamily, 'Tinos');
-      expect(t.bodyLarge!.fontFamily, 'Inter');
+      expect(t.displayLarge!.fontFamily, 'Newsreader');
+      expect(t.bodyLarge!.fontFamily, 'Figtree');
       expect(t.bodyLarge!.height, 1.6);
       expect(t.labelMedium!.height, 1.0);
-      expect(t.displayLarge!.height, 1.1);
+      // Newsreader's small x-height gets 5 percent more air (P11-T03).
+      expect(t.displayLarge!.height, closeTo(1.1 * 1.05, 1e-9));
+      final classic = TfTheme.light(palette: TfPalettes.classic).textTheme;
+      expect(classic.displayLarge!.height, 1.1);
     });
 
     test('every style names the Naskh and CJK fallbacks in every locale', () {
@@ -143,12 +163,12 @@ void main() {
       expect(ur.bodyLarge!.height, greaterThan(ar.bodyLarge!.height!));
     });
 
-    test('Chinese keeps Inter and gets a modest scale', () {
+    test('Chinese keeps the palette fonts and gets a modest scale', () {
       final t = textOf(const Locale.fromSubtags(
         languageCode: 'zh',
         scriptCode: 'Hans',
       ));
-      expect(t.bodyLarge!.fontFamily, 'Inter');
+      expect(t.bodyLarge!.fontFamily, 'Figtree');
       expect(t.bodyLarge!.height, closeTo(1.6 * 1.1, 1e-9));
       expect(t.labelMedium!.height, 1.3);
     });

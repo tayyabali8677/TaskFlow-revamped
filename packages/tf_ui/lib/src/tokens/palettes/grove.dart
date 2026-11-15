@@ -6,11 +6,8 @@
 /// and dark role) and section 8 (the paper rail). Values the README does not
 /// give are derived and listed in `docs/design/TOKENS.md` section 21.1.
 ///
-/// Still to do (P11-T01): Grove's own fonts are Newsreader (headings, `opsz`
-/// axis) and Figtree (body and numerals), with the `TfSymbols` subset first
-/// in the fallback. Until P11 bundles them, Grove uses the shipped Tinos +
-/// Inter. [groveTargetFonts] records the target as data (this repo's
-/// analyzer turns to-do comments into warnings).
+/// Fonts: Newsreader (headings, `opsz` axis) and Figtree (body and numerals),
+/// with the `TfSymbols` subset first in the fallback (P11).
 library;
 
 import 'dart:ui' show Brightness, Color;
@@ -180,26 +177,19 @@ const TfColorSet groveDark = TfColorSet(
   sidebar: groveSidebarDark,
 );
 
-/// Grove's intended fonts, bundled by P11-T01. Not used yet: the families are
-/// not in `pubspec.yaml`, and the registry test only allows declared ones.
-const TfFontSet groveTargetFonts = TfFontSet(
-  heading: 'Newsreader',
-  body: 'Figtree',
-  fallback: ['TfSymbols'],
-  variableWeight: {'Newsreader', 'Figtree'},
-);
-
 const TfPalette grovePalette = TfPalette(
   id: 'grove',
   name: 'Grove',
   group: TfPaletteGroup.recommended,
   light: groveLight,
   dark: groveDark,
-  // Temporary (see above): the target is Newsreader + Figtree.
   fonts: TfFontSet(
-    heading: 'Tinos',
-    body: 'Inter',
-    variableWeight: {'Inter'},
+    heading: 'Newsreader',
+    body: 'Figtree',
+    fallback: ['TfSymbols'],
+    variableWeight: {'Newsreader', 'Figtree'},
+    opticalSize: {'Newsreader': (6, 72)},
+    lineHeightScale: {'Newsreader': 1.05},
   ),
   signal: TfSignalRule(
     allowed: {

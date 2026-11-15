@@ -21,20 +21,37 @@ void main() {
     final ids = TfPalettes.all.map((p) => p.id).toList();
     expect(ids.toSet(), hasLength(ids.length));
     for (final id in ids) {
-      expect(id, matches(RegExp(r'^[a-z][a-z0-9-]*$')));
+      expect(id, matches(RegExp(r'^[a-z][a-z0-9_-]*$')));
     }
     expect(ids, contains(TfPalettes.defaultId));
     expect(TfPalettes.defaultPalette.id, TfPalettes.defaultId);
     expect(TfPalettes.defaultId, 'grove', reason: 'decision D-1');
   });
 
-  test('the palettes of this phase, in picker order', () {
+  test('the eight palettes, in picker order', () {
     expect(
       TfPalettes.all.map((p) => p.id),
-      ['grove', 'tidewater', 'classic'],
+      [
+        'grove',
+        'alpine_ledger',
+        'velvet_graphite',
+        'ember_moss',
+        'kiln',
+        'etch',
+        'tidewater',
+        'classic',
+      ],
     );
     expect(TfPalettes.tidewater.name, 'Tidewater (current)');
+    expect(TfPalettes.alpineLedger.name, 'Alpine Ledger');
+    expect(TfPalettes.velvetGraphite.name, 'Velvet Graphite');
+    expect(TfPalettes.emberMoss.name, 'Ember Moss');
     expect(TfPalettes.grove.group, TfPaletteGroup.recommended);
+    expect(TfPalettes.alpineLedger.group, TfPaletteGroup.calm);
+    expect(TfPalettes.velvetGraphite.group, TfPaletteGroup.calm);
+    expect(TfPalettes.emberMoss.group, TfPaletteGroup.warm);
+    expect(TfPalettes.kiln.group, TfPaletteGroup.warm);
+    expect(TfPalettes.etch.group, TfPaletteGroup.minimal);
     expect(TfPalettes.tidewater.group, TfPaletteGroup.previous);
     expect(TfPalettes.classic.group, TfPaletteGroup.previous);
   });
@@ -50,10 +67,10 @@ void main() {
 
   test('groups list only groups with palettes, in screen order', () {
     final grouped = TfPalettes.grouped();
-    expect(grouped.map((g) => g.$1), [
-      TfPaletteGroup.recommended,
-      TfPaletteGroup.previous,
-    ]);
+    expect(grouped.map((g) => g.$1), TfPaletteGroup.values);
+    expect(grouped[1].$2, [TfPalettes.alpineLedger, TfPalettes.velvetGraphite]);
+    expect(grouped[2].$2, [TfPalettes.emberMoss, TfPalettes.kiln]);
+    expect(grouped[3].$2, [TfPalettes.etch]);
     expect(grouped.last.$2, [TfPalettes.tidewater, TfPalettes.classic]);
     final listed = grouped.expand((g) => g.$2).toList();
     expect(listed.toSet(), TfPalettes.all.toSet());
@@ -61,7 +78,21 @@ void main() {
 
   test('every font family a palette references is declared in pubspec', () {
     final declared = _declaredFamilies();
-    expect(declared, containsAll(['Inter', 'Tinos', TfScripts.naskh]));
+    expect(
+      declared,
+      containsAll([
+        'Inter',
+        'Tinos',
+        TfScripts.naskh,
+        'Newsreader',
+        'Figtree',
+        'Fraunces',
+        'InstrumentSans',
+        'Sora',
+        'BigShouldersDisplay',
+        'TfSymbols',
+      ]),
+    );
     for (final p in TfPalettes.all) {
       expect(declared, containsAll(p.fonts.families), reason: p.id);
       expect(
@@ -80,10 +111,45 @@ void main() {
     expect(own.families, {'A', 'B', 'C'});
   });
 
-  test('Grove records its target fonts for P11 (not yet bundled)', () {
-    expect(groveTargetFonts.heading, 'Newsreader');
-    expect(groveTargetFonts.body, 'Figtree');
-    expect(TfPalettes.grove.fonts.heading, 'Tinos');
+  test('the fonts of each palette (P11-T01)', () {
+    String roles(TfPalette p) =>
+        '${p.fonts.heading} + ${p.fonts.body} + ${p.fonts.numerals}';
+    expect(roles(TfPalettes.grove), 'Newsreader + Figtree + Figtree');
+    expect(roles(TfPalettes.alpineLedger), 'Newsreader + Figtree + Figtree');
+    expect(roles(TfPalettes.velvetGraphite), 'Newsreader + Figtree + Figtree');
+    expect(roles(TfPalettes.emberMoss), 'Fraunces + Inter + Inter');
+    expect(roles(TfPalettes.kiln), 'Fraunces + InstrumentSans + InstrumentSans');
+    expect(roles(TfPalettes.etch), 'Sora + Sora + BigShouldersDisplay');
+    expect(TfPalettes.etch.fonts.numeralsWeight, FontWeight.w800);
+    expect(roles(TfPalettes.tidewater), 'Tinos + Inter + Inter');
+    expect(roles(TfPalettes.classic), 'Tinos + Inter + Inter');
+  });
+
+  test('the symbol subset leads every palette fallback (P11-T02)', () {
+    for (final p in TfPalettes.all) {
+      expect(p.fonts.fallback.first, 'TfSymbols', reason: p.id);
+      for (final c in [p.light, p.dark]) {
+        final t = TfTheme.build(p, c).textTheme;
+        for (final s in [t.displayLarge, t.bodyLarge, t.labelSmall]) {
+          expect(s!.fontFamilyFallback!.first, 'TfSymbols', reason: p.id);
+        }
+      }
+    }
+  });
+
+  test('Kiln danger is a clearly different, cooler hue than the clay', () {
+    double hue(Color c) => HSVColor.fromColor(c).hue;
+    double gap(Color a, Color b) {
+      final d = (hue(a) - hue(b)).abs();
+      return d > 180 ? 360 - d : d;
+    }
+
+    for (final s in [TfPalettes.kiln.light, TfPalettes.kiln.dark]) {
+      expect(gap(s.dangerText, s.primary), greaterThanOrEqualTo(30));
+      expect(gap(s.dangerFill, s.copperFill), greaterThanOrEqualTo(30));
+      // Cool red: on the magenta side of red, never orange.
+      expect(hue(s.dangerText), greaterThan(300));
+    }
   });
 
   test('the signal rule names the signal tokens', () {

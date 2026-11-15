@@ -114,7 +114,8 @@ abstract final class TfTheme {
   }) {
     final script = TfScripts.of(locale);
     final naskhLeads = TfScripts.isRtl(script);
-    double line(double latin) => TfScripts.adjustHeight(latin, script);
+    double line(double latin, String family) =>
+        TfScripts.adjustHeight(latin * fonts.lineScale(family), script);
     List<String> fallback(String latinFamily) => naskhLeads
         ? [latinFamily, ...fonts.fallback, ...TfScripts.cjkFallback]
         : [...fonts.fallback, TfScripts.naskh, ...TfScripts.cjkFallback];
@@ -132,14 +133,13 @@ abstract final class TfTheme {
           fontFamilyFallback: fallback(family),
           fontSize: size,
           fontWeight: weight,
-          height: line(height),
+          height: line(height, family),
           color: color ?? colors.textPrimary,
           fontFeatures: features,
           // A variable family ships as one file; fontWeight alone does not
           // move its wght axis. Naskh is two static files and has none.
-          fontVariations: !naskhLeads && fonts.variableWeight.contains(family)
-              ? [FontVariation.weight(weight.value.toDouble())]
-              : null,
+          fontVariations:
+              naskhLeads ? null : fonts.variations(family, weight, size),
         );
 
     TextStyle heading({
@@ -190,11 +190,12 @@ abstract final class TfTheme {
       labelLarge: body(size: 14, weight: FontWeight.w500, height: 1.4),
       // Button Text: body 14/500, line-height 1.0.
       labelMedium: body(size: 14, weight: FontWeight.w500, height: 1.0),
-      // Numeric / Tabular: numerals 16/500, line-height 1.2, tabular figures.
+      // Numeric / Tabular: numerals 16/500, line-height 1.2, tabular figures
+      // (the weight is the palette's numerals weight).
       labelSmall: style(
         fonts.numerals,
         size: 16,
-        weight: FontWeight.w500,
+        weight: fonts.numeralsWeight,
         height: 1.2,
         features: const [FontFeature.tabularFigures()],
       ),

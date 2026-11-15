@@ -183,6 +183,7 @@ const TfPalette tidewaterPalette = TfPalette(
   fonts: TfFontSet(
     heading: 'Tinos',
     body: 'Inter',
+    fallback: ['TfSymbols'],
     variableWeight: {'Inter'},
   ),
   signal: TfSignalRule(

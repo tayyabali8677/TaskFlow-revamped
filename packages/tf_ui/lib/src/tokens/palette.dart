@@ -7,14 +7,19 @@
 /// `palettes/`; nothing else in the app writes a colour.
 library;
 
-import 'dart:ui' show Brightness, Color;
+import 'dart:ui' show Brightness, Color, FontVariation, FontWeight;
 
 import 'package:flutter/foundation.dart';
 
 import 'colors.dart';
+import 'palettes/alpine_ledger.dart';
 import 'palettes/classic.dart';
+import 'palettes/ember_moss.dart';
+import 'palettes/etch.dart';
 import 'palettes/grove.dart';
+import 'palettes/kiln.dart';
 import 'palettes/tidewater.dart';
+import 'palettes/velvet_graphite.dart';
 
 /// Where a palette is listed in the picker. The order here is the order of
 /// the groups on screen; a group with no palette is not shown.
@@ -22,13 +27,13 @@ enum TfPaletteGroup {
   /// The default and the most liked look.
   recommended,
 
-  /// Cool, quiet palettes (P11: Alpine Ledger, Velvet Graphite).
+  /// Cool, quiet palettes: Alpine Ledger, Velvet Graphite.
   calm,
 
-  /// Warm, earthy palettes (P11: Ember Moss, Kiln).
+  /// Warm, earthy palettes: Ember Moss, Kiln.
   warm,
 
-  /// Black and white minimal (P11: Etch).
+  /// Black and white minimal: Etch.
   minimal,
 
   /// Looks the app shipped before, kept for anyone who liked them.
@@ -43,8 +48,11 @@ final class TfFontSet {
     required this.heading,
     required this.body,
     String? numerals,
+    this.numeralsWeight = FontWeight.w500,
     this.fallback = const [],
     this.variableWeight = const {},
+    this.opticalSize = const {},
+    this.lineHeightScale = const {},
   }) : _numerals = numerals;
 
   /// Page and section headings, the wordmark.
@@ -58,14 +66,48 @@ final class TfFontSet {
   /// Tabular figures (money, counts, timers). Defaults to [body].
   String get numerals => _numerals ?? body;
 
+  /// The weight of the numerals role (a scoreboard face such as Etch's Big
+  /// Shoulders Display ships at 800 only).
+  final FontWeight numeralsWeight;
+
   /// Families tried, in order, after the role's own family and before the
-  /// script fallbacks (Naskh, CJK) of `TfScripts`. Empty until P11 adds the
-  /// symbol subset.
+  /// script fallbacks (Naskh, CJK) of `TfScripts`. Every palette lists
+  /// `TfSymbols` first (P11-T02), so a currency sign its fonts lack, the
+  /// Pakistani rupee sign above all, never draws as an empty box.
   final List<String> fallback;
 
   /// Families that ship as one variable file with a `wght` axis: their weight
   /// must be set through `FontVariation`, `fontWeight` alone does not move it.
   final Set<String> variableWeight;
+
+  /// Families with an optical size axis (`opsz`) and its range: the style sets
+  /// the axis to the font size, clamped to the range (Newsreader 6 to 72,
+  /// Fraunces 9 to 144).
+  final Map<String, (double, double)> opticalSize;
+
+  /// A per-family multiplier for the line heights of TOKENS section 7 (P11-T03).
+  /// The scale is Inter-based; a face with a small x-height or a wide, tall
+  /// set looks cramped or loose at the same ratio. Families not listed use 1.
+  /// The script rule of `TfScripts` is applied on top.
+  final Map<String, double> lineHeightScale;
+
+  /// The multiplier for [family].
+  double lineScale(String family) => lineHeightScale[family] ?? 1.0;
+
+  /// The `fontVariations` of a style in [family] at [weight] and [size]: the
+  /// `wght` axis for a variable family (`fontWeight` alone does not move it)
+  /// and `opsz` for a family with an optical size axis. Null for a static
+  /// family.
+  List<FontVariation>? variations(
+      String family, FontWeight weight, double size) {
+    final out = <FontVariation>[
+      if (variableWeight.contains(family))
+        FontVariation.weight(weight.value.toDouble()),
+      if (opticalSize[family] case (final lo, final hi))
+        FontVariation.opticalSize(size.clamp(lo, hi)),
+    ];
+    return out.isEmpty ? null : out;
+  }
 
   /// Every family this set names, for the registry test.
   Set<String> get families => {heading, body, numerals, ...fallback};
@@ -146,11 +188,27 @@ final class TfPalette {
 /// The palettes the app ships, in picker order.
 abstract final class TfPalettes {
   static const TfPalette grove = grovePalette;
+  static const TfPalette alpineLedger = alpineLedgerPalette;
+  static const TfPalette velvetGraphite = velvetGraphitePalette;
+  static const TfPalette emberMoss = emberMossPalette;
+  static const TfPalette kiln = kilnPalette;
+  static const TfPalette etch = etchPalette;
   static const TfPalette tidewater = tidewaterPalette;
   static const TfPalette classic = classicPalette;
 
-  /// Every palette, in the order the picker lists them within a group.
-  static const List<TfPalette> all = [grove, tidewater, classic];
+  /// Every palette, in the order the picker lists them within a group
+  /// (groups in [TfPaletteGroup] order: Recommended, Calm, Warm, Minimal,
+  /// Previous looks).
+  static const List<TfPalette> all = [
+    grove,
+    alpineLedger,
+    velvetGraphite,
+    emberMoss,
+    kiln,
+    etch,
+    tidewater,
+    classic,
+  ];
 
   /// The default (decision D-1).
   static const String defaultId = 'grove';
