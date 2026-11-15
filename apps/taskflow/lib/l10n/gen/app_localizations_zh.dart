@@ -21072,6 +21072,269 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get dashwKindSummary => '今日概览';
+
+  @override
+  String get dashwKindSchedule => '日程';
+
+  @override
+  String get dashwKindFocusTimer => '专注计时器';
+
+  @override
+  String get dashwKindCalendar => '月历';
+
+  @override
+  String get dashwKindHabits => '习惯';
+
+  @override
+  String get dashwKindProjects => '项目';
+
+  @override
+  String get dashwKindMoney => '本月收支';
+
+  @override
+  String get dashwKindLevel => '等级和经验值';
+
+  @override
+  String get dashwDescSummary => '当天的关键数字、进度环和几个简洁的计数。';
+
+  @override
+  String get dashwDescSchedule => '今天有时间的任务、计划时间块和专注时段，并标出当前时间。';
+
+  @override
+  String get dashwDescFocusTimer => '在今日页开始或暂停专注时段。';
+
+  @override
+  String get dashwDescCalendar => '本月日历，有待办的日子带标记。';
+
+  @override
+  String get dashwDescHabits => '今天的习惯，各附最近七天的记录。';
+
+  @override
+  String get dashwDescProjects => '进行中的项目及各自的完成度。';
+
+  @override
+  String get dashwDescMoney => '本月收入、支出、结余和预算使用情况。';
+
+  @override
+  String get dashwDescLevel => '你的等级和经验值，小而低调。只有添加后才显示。';
+
+  @override
+  String get tdashLayoutLabel => '今日布局';
+
+  @override
+  String tdashLayoutButton(String name) {
+    return '布局：$name';
+  }
+
+  @override
+  String get tdashLayoutSimple => '简洁';
+
+  @override
+  String get tdashLayoutBalanced => '均衡';
+
+  @override
+  String get tdashLayoutFull => '完整仪表板';
+
+  @override
+  String get tdashLayoutCustom => '自定义';
+
+  @override
+  String get tdashLayoutSimpleBody => '只看任务：当天数字、快速添加和任务列表。';
+
+  @override
+  String get tdashLayoutBalancedBody => '任务加几个侧边面板：日程、专注和习惯。';
+
+  @override
+  String get tdashLayoutFullBody => '所有面板：项目、月历、收支等。';
+
+  @override
+  String get tdashLayoutCustomBody => '你在“自定义”中的布置。';
+
+  @override
+  String get tdashLayoutSettingsBody => '今日页显示多少内容。试用预设不会覆盖你的自定义布局。';
+
+  @override
+  String tdashLayoutPresetNote(String name) {
+    return '正在显示“$name”布局。你的自定义布局已保留。';
+  }
+
+  @override
+  String get tdashLayoutBackToCustom => '返回自定义';
+
+  @override
+  String get tdashLayoutFailed => '无法保存布局。未做任何更改。';
+
+  @override
+  String tdashEditPresetNote(String name) {
+    return '今日页正在显示“$name”布局。在此处调整会修改你的自定义布局，今日页随后切换到它。';
+  }
+
+  @override
+  String tdashLeadLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '项今天待完成',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tdashLeadAllDone => '今天到期的事项已全部完成';
+
+  @override
+  String get tdashLeadClear => '今天没有到期任务';
+
+  @override
+  String tdashLeadNext(DateTime time, String title) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '下一项：$timeString，$title';
+  }
+
+  @override
+  String tdashLeadSemantics(int count, String caption) {
+    return '$count $caption';
+  }
+
+  @override
+  String tdashRingLabel(int done, int total) {
+    return '今天已完成 $done/$total';
+  }
+
+  @override
+  String get tdashChipsLabel => '今日计数';
+
+  @override
+  String tdashChipOverdue(int count) {
+    return '$count 项逾期';
+  }
+
+  @override
+  String tdashChipDone(int count) {
+    return '$count 项已完成';
+  }
+
+  @override
+  String tdashChipFocus(int minutes) {
+    return '专注 $minutes 分钟';
+  }
+
+  @override
+  String tdashChipPlanned(int count) {
+    return '$count 项已安排';
+  }
+
+  @override
+  String get tdashLeadUnavailable => '暂时无法显示今天的数字。';
+
+  @override
+  String get tdashPanelOpen => '打开';
+
+  @override
+  String tdashOpenNamed(String name) {
+    return '打开$name';
+  }
+
+  @override
+  String get tdashScheduleTitle => '今日日程';
+
+  @override
+  String get tdashScheduleEmpty => '今天没有安排在固定时间的事项。';
+
+  @override
+  String get tdashSchedulePlan => '规划今天';
+
+  @override
+  String tdashScheduleDueAt(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString 到期';
+  }
+
+  @override
+  String tdashScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '现在 $timeString';
+  }
+
+  @override
+  String get tdashScheduleDoneWord => '已完成';
+
+  @override
+  String tdashCalendarMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String tdashCalendarWeekday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat('EEEEE', localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get tdashFocusTitle => '专注';
+
+  @override
+  String get tdashHabitsEmpty => '今天没有要做的习惯。';
+
+  @override
+  String get tdashHabitsNone => '添加一个习惯，每天都会在这里显示。';
+
+  @override
+  String tdashHabitsMore(int count) {
+    return '还有 $count 项';
+  }
+
+  @override
+  String get tdashProjectsEmpty => '没有进行中的项目有未完成任务。';
+
+  @override
+  String tdashProjectLine(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String tdashProjectSemantics(String name, int done, int total, int percent) {
+    return '$name：已完成 $done/$total 项任务，$percent%';
+  }
+
+  @override
+  String get tdashMoneyIncome => '收入';
+
+  @override
+  String get tdashMoneySpent => '支出';
+
+  @override
+  String get tdashMoneyNet => '结余';
+
+  @override
+  String tdashMoneyBudget(int percent) {
+    return '已使用预算的 $percent%';
+  }
+
+  @override
+  String get tdashMoneyNoBudget => '本月未设置预算。';
+
+  @override
+  String get tdashMoneyEmpty => '本月尚无记录。';
+
+  @override
+  String tdashLevelSemantics(String level, String xp) {
+    return '$level。$xp';
+  }
+
+  @override
   String get studentTitle => '学生模式';
 
   @override

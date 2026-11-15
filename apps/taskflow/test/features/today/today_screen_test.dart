@@ -160,9 +160,13 @@ void main() {
       seed: () async => seedMixed(h),
     );
     expect(find.byKey(const ValueKey('dash-two-pane')), findsOneWidget);
+    // Balanced (the default, D-9): the lead and the tasks on the left, the
+    // schedule, focus and habits panels on the right.
     final tasks = tester.getTopLeft(find.text('Overdue')).dx;
-    final focus = tester.getTopLeft(find.text('Focus today')).dx;
-    expect(focus, greaterThan(tasks + 600));
+    final lead = tester.getTopLeft(find.byKey(const ValueKey('today-lead'))).dx;
+    final schedule = tester.getTopLeft(text("Today's schedule")).dx;
+    expect(lead, lessThanOrEqualTo(tasks));
+    expect(schedule, greaterThan(tasks + 600));
   });
 
   testWidgets('a phone keeps one column', (tester) async {
@@ -461,7 +465,13 @@ void main() {
       expect(text('Today could not be loaded'), findsOneWidget);
       // Never a raw exception message.
       expect(find.textContaining('boom'), findsNothing);
+      // One failure, one retry: the lead card only says its numbers are
+      // missing and leaves the retry to the task list.
       expect(text('Try again'), findsOneWidget);
+      expect(
+        text("The day's numbers are unavailable right now."),
+        findsOneWidget,
+      );
       // The header and quick add still work around the failure.
       expect(text('Today'), findsOneWidget);
 
@@ -470,6 +480,7 @@ void main() {
       await tester.tap(text('Try again'));
       await h.settle();
       expect(text('Today could not be loaded'), findsNothing);
+      expect(text("The day's numbers are unavailable right now."), findsNothing);
     });
   });
 
@@ -629,14 +640,21 @@ void main() {
     });
   });
 
-  testWidgets('has exactly one copper rule and no stat cards or quotes', (
+  testWidgets('has exactly one today rule, in the signal, and no quotes', (
     tester,
   ) async {
     final h = _Harness(tester, db);
     await h.start(seed: () async => seedMixed(h));
-    final copper = TfColorSet.light.copperFill;
+    // P12: the rule marks today, so it is the palette's signal fill (the
+    // default palette has its own signal hue, not the accent).
+    final signal = TfColorSet.light.signalFill;
+    final rule = tester.widget<Container>(
+      find.byKey(const ValueKey('today-rule')),
+    );
+    expect(rule.color, signal);
+    expect(signal, isNot(TfColorSet.light.copperFill));
     final rules = find.byWidgetPredicate(
-      (w) => w is Container && w.color == copper,
+      (w) => w is Container && w.color == signal && w.constraints != null,
     );
     expect(rules, findsOneWidget);
     expect(find.byIcon(Icons.auto_awesome), findsNothing);

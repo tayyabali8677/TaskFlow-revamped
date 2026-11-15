@@ -20,8 +20,13 @@ import '../../../di/locale_providers.dart';
 import '../../../di/theme_providers.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/locale_support.dart';
+import '../../dashboard/today_layout_block.dart';
 import '../settings_page.dart';
 import 'theme_picker.dart';
+
+/// Appearance's column: wide enough for a two-column theme grid
+/// ([themeGridTwoColumnWidth] of content plus the page padding).
+const double appearancePageMaxWidth = themeGridTwoColumnWidth + 2 * 24;
 
 class AppearanceScreen extends ConsumerStatefulWidget {
   const AppearanceScreen({super.key});
@@ -101,6 +106,8 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
 
     return SettingsPage(
       listKey: const ValueKey('appearance-screen'),
+      // Room for two theme cards a row on a wide window (P12-T06).
+      maxWidth: appearancePageMaxWidth,
       title: l10n.appearTitle,
       backLabel: l10n.appearBack,
       children: [
@@ -159,6 +166,8 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
             ),
           ),
         ),
+        // P12-T06: how much Today shows. Device-only, like the theme.
+        const TodayLayoutBlock(),
         SettingsBlock(
           title: l10n.appearDensityTitle,
           body: l10n.appearDensityBody,

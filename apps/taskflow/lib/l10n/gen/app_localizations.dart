@@ -33875,6 +33875,408 @@ abstract class AppLocalizations {
   /// **'minutes of a {goal} minute goal'**
   String dashwFocusOfGoal(int goal);
 
+  /// No description provided for @dashwKindSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Today at a glance'**
+  String get dashwKindSummary;
+
+  /// No description provided for @dashwKindSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get dashwKindSchedule;
+
+  /// No description provided for @dashwKindFocusTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get dashwKindFocusTimer;
+
+  /// No description provided for @dashwKindCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get dashwKindCalendar;
+
+  /// No description provided for @dashwKindHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get dashwKindHabits;
+
+  /// No description provided for @dashwKindProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get dashwKindProjects;
+
+  /// No description provided for @dashwKindMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money this month'**
+  String get dashwKindMoney;
+
+  /// No description provided for @dashwKindLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level and XP'**
+  String get dashwKindLevel;
+
+  /// No description provided for @dashwDescSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'The day\'s one number, its progress ring and a few quiet counts.'**
+  String get dashwDescSummary;
+
+  /// No description provided for @dashwDescSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s timed tasks, planned blocks and focus sessions, with a now line.'**
+  String get dashwDescSchedule;
+
+  /// No description provided for @dashwDescFocusTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or pause a focus session from Today.'**
+  String get dashwDescFocusTimer;
+
+  /// No description provided for @dashwDescCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'This month, with a mark on each day that has something due.'**
+  String get dashwDescCalendar;
+
+  /// No description provided for @dashwDescHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s habits, each with its last seven days.'**
+  String get dashwDescHabits;
+
+  /// No description provided for @dashwDescProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Active projects with how much of each is done.'**
+  String get dashwDescProjects;
+
+  /// No description provided for @dashwDescMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Income, spending, the net and budget used this month.'**
+  String get dashwDescMoney;
+
+  /// No description provided for @dashwDescLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your level and XP, small and quiet. Only there if you add it.'**
+  String get dashwDescLevel;
+
+  /// No description provided for @tdashLayoutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today layout'**
+  String get tdashLayoutLabel;
+
+  /// No description provided for @tdashLayoutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout: {name}'**
+  String tdashLayoutButton(String name);
+
+  /// No description provided for @tdashLayoutSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple'**
+  String get tdashLayoutSimple;
+
+  /// No description provided for @tdashLayoutBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get tdashLayoutBalanced;
+
+  /// No description provided for @tdashLayoutFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full dashboard'**
+  String get tdashLayoutFull;
+
+  /// No description provided for @tdashLayoutCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get tdashLayoutCustom;
+
+  /// No description provided for @tdashLayoutSimpleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks only: the day\'s number, quick add and your list.'**
+  String get tdashLayoutSimpleBody;
+
+  /// No description provided for @tdashLayoutBalancedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks with a few side panels: schedule, focus and habits.'**
+  String get tdashLayoutBalancedBody;
+
+  /// No description provided for @tdashLayoutFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every panel: projects, the month, money and more.'**
+  String get tdashLayoutFullBody;
+
+  /// No description provided for @tdashLayoutCustomBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own arrangement from Customise.'**
+  String get tdashLayoutCustomBody;
+
+  /// No description provided for @tdashLayoutSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How much Today shows. Trying a preset keeps your custom layout.'**
+  String get tdashLayoutSettingsBody;
+
+  /// No description provided for @tdashLayoutPresetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the {name} layout. Your custom layout is kept.'**
+  String tdashLayoutPresetNote(String name);
+
+  /// No description provided for @tdashLayoutBackToCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Custom'**
+  String get tdashLayoutBackToCustom;
+
+  /// No description provided for @tdashLayoutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The layout could not be saved. Nothing was changed.'**
+  String get tdashLayoutFailed;
+
+  /// No description provided for @tdashEditPresetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is showing the {name} layout. Arranging here changes your Custom layout, and Today switches to it.'**
+  String tdashEditPresetNote(String name);
+
+  /// No description provided for @tdashLeadLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{task left today} other{tasks left today}}'**
+  String tdashLeadLeft(int count);
+
+  /// No description provided for @tdashLeadAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything due today is done'**
+  String get tdashLeadAllDone;
+
+  /// No description provided for @tdashLeadClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today'**
+  String get tdashLeadClear;
+
+  /// The next timed entry of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {time}, {title}'**
+  String tdashLeadNext(DateTime time, String title);
+
+  /// No description provided for @tdashLeadSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {caption}'**
+  String tdashLeadSemantics(int count, String caption);
+
+  /// No description provided for @tdashRingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done today'**
+  String tdashRingLabel(int done, int total);
+
+  /// No description provided for @tdashChipsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s counts'**
+  String get tdashChipsLabel;
+
+  /// No description provided for @tdashChipOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String tdashChipOverdue(int count);
+
+  /// No description provided for @tdashChipDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} done'**
+  String tdashChipDone(int count);
+
+  /// No description provided for @tdashChipFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min focus'**
+  String tdashChipFocus(int minutes);
+
+  /// No description provided for @tdashChipPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planned'**
+  String tdashChipPlanned(int count);
+
+  /// No description provided for @tdashLeadUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The day\'s numbers are unavailable right now.'**
+  String get tdashLeadUnavailable;
+
+  /// No description provided for @tdashPanelOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tdashPanelOpen;
+
+  /// No description provided for @tdashOpenNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String tdashOpenNamed(String name);
+
+  /// No description provided for @tdashScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s schedule'**
+  String get tdashScheduleTitle;
+
+  /// No description provided for @tdashScheduleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned at a set time today.'**
+  String get tdashScheduleEmpty;
+
+  /// No description provided for @tdashSchedulePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the day'**
+  String get tdashSchedulePlan;
+
+  /// No description provided for @tdashScheduleDueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Due at {time}'**
+  String tdashScheduleDueAt(DateTime time);
+
+  /// The now line on the Today timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Now, {time}'**
+  String tdashScheduleNow(DateTime time);
+
+  /// No description provided for @tdashScheduleDoneWord.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get tdashScheduleDoneWord;
+
+  /// The month shown in the mini calendar, for example November 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String tdashCalendarMonth(DateTime date);
+
+  /// A column heading of the mini calendar: the narrow weekday name.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String tdashCalendarWeekday(DateTime date);
+
+  /// No description provided for @tdashFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get tdashFocusTitle;
+
+  /// No description provided for @tdashHabitsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits are due today.'**
+  String get tdashHabitsEmpty;
+
+  /// No description provided for @tdashHabitsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a habit to see it here each day.'**
+  String get tdashHabitsNone;
+
+  /// No description provided for @tdashHabitsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String tdashHabitsMore(int count);
+
+  /// No description provided for @tdashProjectsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No active project has open tasks.'**
+  String get tdashProjectsEmpty;
+
+  /// No description provided for @tdashProjectLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String tdashProjectLine(int done, int total);
+
+  /// No description provided for @tdashProjectSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {done} of {total} tasks done, {percent} percent'**
+  String tdashProjectSemantics(String name, int done, int total, int percent);
+
+  /// No description provided for @tdashMoneyIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get tdashMoneyIncome;
+
+  /// No description provided for @tdashMoneySpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get tdashMoneySpent;
+
+  /// No description provided for @tdashMoneyNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get tdashMoneyNet;
+
+  /// No description provided for @tdashMoneyBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the budget used'**
+  String tdashMoneyBudget(int percent);
+
+  /// No description provided for @tdashMoneyNoBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget is set this month.'**
+  String get tdashMoneyNoBudget;
+
+  /// No description provided for @tdashMoneyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is recorded this month yet.'**
+  String get tdashMoneyEmpty;
+
+  /// No description provided for @tdashLevelSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}. {xp}'**
+  String tdashLevelSemantics(String level, String xp);
+
   /// No description provided for @studentTitle.
   ///
   /// In en, this message translates to:

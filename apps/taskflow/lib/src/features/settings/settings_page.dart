@@ -9,6 +9,9 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../router/app_router.dart';
 
+/// The reading column of a settings page.
+const double settingsPageMaxWidth = 720;
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({
     super.key,
@@ -16,7 +19,12 @@ class SettingsPage extends StatelessWidget {
     required this.title,
     required this.backLabel,
     required this.children,
+    this.maxWidth = settingsPageMaxWidth,
   });
+
+  /// Widest the page's column grows; Appearance passes more so the theme
+  /// cards can sit two to a row.
+  final double maxWidth;
 
   /// Identifies the list in tests.
   final Key listKey;
@@ -30,7 +38,7 @@ class SettingsPage extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
+        constraints: BoxConstraints(maxWidth: maxWidth),
         child: ListView(
           key: listKey,
           padding: const EdgeInsets.all(TfSpacing.s6),

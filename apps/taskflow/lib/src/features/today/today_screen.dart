@@ -1,10 +1,12 @@
 /// Today on real data (S-01, reduced; app scaffold spec section 6).
 ///
 /// Tasks due today or overdue, straight from the database and live: complete
-/// one and it leaves the list. Plain on purpose. No stat cards, no quote, no
-/// widget board (docs/design/README.md "Do not copy from the images"); the one
-/// signature detail is the short copper rule beside the date, used here and
-/// nowhere else.
+/// one and it leaves the list. No row of identical stat cards, no quote, no
+/// sparkle (docs/design/README.md "Do not copy from the images"): one lead
+/// card and quiet panels around the tasks (P12, Today v2), in the layout the
+/// person chose (Simple, Balanced, Full dashboard or Custom). The signature
+/// detail is the short rule beside the date, drawn in the palette's signal
+/// because it marks today.
 library;
 
 import 'package:flutter/material.dart';
@@ -32,9 +34,13 @@ import 'today_providers.dart';
 /// button: its size, the scaffold's 16px margin, and a further 16px of air.
 const double _fabClearance = androidFabSize + TfSpacing.s5 + TfSpacing.s5;
 
-/// The copper rule beside the date (docs/design/README.md signature detail).
+/// The today rule beside the date (docs/design/README.md signature detail).
 const double _copperRuleWidth = 24;
 const double _copperRuleHeight = 2;
+
+/// Window width from which a task row shows its priority as a pill with the
+/// level's word.
+const double _pillWidth = 600;
 
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -57,8 +63,10 @@ class TodayScreen extends ConsumerWidget {
           const _Header(),
           const SizedBox(height: TfSpacing.s5),
           const DemoDataBanner(),
-          // The panels, and any widget the person added, in the order they
-          // chose (P7-T29). Until they customise, this is the order below.
+          // A preset over a stored Custom layout offers the way back.
+          const TodayPresetNote(),
+          // The panels of the chosen layout (P12-T06), or the widgets the
+          // person arranged, in their order (P7-T29).
           const DashboardBoard(builtin: _panel, twoPane: true),
         ],
       ),
@@ -142,12 +150,14 @@ class _Header extends ConsumerWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // The signature detail: marks "today", and nothing else.
+            // The signature detail: marks "today", and nothing else, in the
+            // palette's signal (the today label use of TOKENS section 21).
             ExcludeSemantics(
               child: Container(
+                key: const ValueKey('today-rule'),
                 width: _copperRuleWidth,
                 height: _copperRuleHeight,
-                color: c.copperFill,
+                color: TfPaletteTheme.of(context).signal.fill(c),
               ),
             ),
             const SizedBox(width: TfSpacing.s3),
@@ -175,6 +185,7 @@ class _Header extends ConsumerWidget {
           spacing: TfSpacing.s2,
           children: [
             DailyNoteLink(),
+            TodayLayoutButton(),
             DashboardEditToggle(),
           ],
         ),
@@ -490,6 +501,11 @@ class _TaskRowState extends ConsumerState<_TaskRow> {
     final due = task.dueDate;
 
     final meta = <Widget>[
+      if (task.status == TaskStatus.inProgress)
+        TfStatusIndicator.pill(
+          tone: TfStatusTone.inProgress,
+          label: l10n.tasklistStatusInProgress,
+        ),
       if (projectName != null) Text(projectName, style: caption),
       if (widget.showDueDate && due != null)
         Text(
@@ -535,13 +551,23 @@ class _TaskRowState extends ConsumerState<_TaskRow> {
             ),
             const SizedBox(width: TfSpacing.s3),
             Padding(
-              padding: const EdgeInsets.only(top: TfSpacing.s4),
-              child: TfPriorityIndicator(
-                size: TfIcons.dense,
-                level: _level(task.priority),
-                semanticLabel:
-                    l10n.priorityLabel(_levelName(l10n, task.priority)),
-              ),
+              padding: const EdgeInsets.only(top: TfSpacing.s3),
+              // P12-T03: a bolder glyph with its word in a pill where the row
+              // has room; the 20 px glyph alone on a narrow one (its shape
+              // still carries the level).
+              child: MediaQuery.sizeOf(context).width >= _pillWidth
+                  ? TfPriorityIndicator.pill(
+                      level: _level(task.priority),
+                      label: _levelName(l10n, task.priority),
+                      semanticLabel:
+                          l10n.priorityLabel(_levelName(l10n, task.priority)),
+                    )
+                  : TfPriorityIndicator(
+                      size: TfIcons.dense,
+                      level: _level(task.priority),
+                      semanticLabel:
+                          l10n.priorityLabel(_levelName(l10n, task.priority)),
+                    ),
             ),
           ],
         ),

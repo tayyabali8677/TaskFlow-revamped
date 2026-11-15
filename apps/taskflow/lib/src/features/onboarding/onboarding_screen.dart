@@ -529,10 +529,11 @@ class _TodayPreview extends StatelessWidget {
                 children: [
                   Row(
                     children: [
+                      // The today rule, as on the real screen: the signal.
                       Container(
                         width: 24,
                         height: 2,
-                        color: c.copperFill,
+                        color: TfPaletteTheme.of(context).signal.fill(c),
                       ),
                       const SizedBox(width: TfSpacing.s3),
                       Text(

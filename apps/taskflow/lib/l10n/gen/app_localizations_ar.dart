@@ -22495,6 +22495,283 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get dashwKindSummary => 'اليوم في لمحة';
+
+  @override
+  String get dashwKindSchedule => 'الجدول';
+
+  @override
+  String get dashwKindFocusTimer => 'مؤقت التركيز';
+
+  @override
+  String get dashwKindCalendar => 'الشهر';
+
+  @override
+  String get dashwKindHabits => 'العادات';
+
+  @override
+  String get dashwKindProjects => 'المشاريع';
+
+  @override
+  String get dashwKindMoney => 'المال هذا الشهر';
+
+  @override
+  String get dashwKindLevel => 'المستوى ونقاط الخبرة';
+
+  @override
+  String get dashwDescSummary =>
+      'رقم اليوم الواحد وحلقة تقدّمه وبعض الأعداد الهادئة.';
+
+  @override
+  String get dashwDescSchedule =>
+      'مهام اليوم المحددة بوقت والفترات المخططة وجلسات التركيز، مع خط الآن.';
+
+  @override
+  String get dashwDescFocusTimer =>
+      'ابدأ جلسة تركيز أو أوقفها مؤقتًا من صفحة اليوم.';
+
+  @override
+  String get dashwDescCalendar =>
+      'هذا الشهر، مع علامة على كل يوم فيه شيء مستحق.';
+
+  @override
+  String get dashwDescHabits => 'عادات اليوم، كل منها مع أيامه السبعة الأخيرة.';
+
+  @override
+  String get dashwDescProjects => 'المشاريع النشطة ومقدار ما أُنجز من كل منها.';
+
+  @override
+  String get dashwDescMoney =>
+      'الدخل والإنفاق والصافي والميزانية المستخدمة هذا الشهر.';
+
+  @override
+  String get dashwDescLevel =>
+      'مستواك ونقاط خبرتك، صغيرة وهادئة. لا تظهر إلا إذا أضفتها.';
+
+  @override
+  String get tdashLayoutLabel => 'تخطيط اليوم';
+
+  @override
+  String tdashLayoutButton(String name) {
+    return 'التخطيط: ⁨$name⁩';
+  }
+
+  @override
+  String get tdashLayoutSimple => 'بسيط';
+
+  @override
+  String get tdashLayoutBalanced => 'متوازن';
+
+  @override
+  String get tdashLayoutFull => 'لوحة كاملة';
+
+  @override
+  String get tdashLayoutCustom => 'مخصص';
+
+  @override
+  String get tdashLayoutSimpleBody =>
+      'المهام فقط: رقم اليوم والإضافة السريعة وقائمتك.';
+
+  @override
+  String get tdashLayoutBalancedBody =>
+      'المهام مع بعض اللوحات الجانبية: الجدول والتركيز والعادات.';
+
+  @override
+  String get tdashLayoutFullBody =>
+      'كل اللوحات: المشاريع والشهر والمال والمزيد.';
+
+  @override
+  String get tdashLayoutCustomBody => 'ترتيبك الخاص من التخصيص.';
+
+  @override
+  String get tdashLayoutSettingsBody =>
+      'مقدار ما تعرضه صفحة اليوم. تجربة تخطيط جاهز تحتفظ بتخطيطك المخصص.';
+
+  @override
+  String tdashLayoutPresetNote(String name) {
+    return 'يُعرض تخطيط ⁨$name⁩. تخطيطك المخصص محفوظ.';
+  }
+
+  @override
+  String get tdashLayoutBackToCustom => 'العودة إلى المخصص';
+
+  @override
+  String get tdashLayoutFailed => 'تعذّر حفظ التخطيط. لم يتغيّر شيء.';
+
+  @override
+  String tdashEditPresetNote(String name) {
+    return 'صفحة اليوم تعرض تخطيط ⁨$name⁩. الترتيب هنا يغيّر تخطيطك المخصص، وتنتقل صفحة اليوم إليه.';
+  }
+
+  @override
+  String tdashLeadLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مهمة متبقية اليوم',
+      many: 'مهمة متبقية اليوم',
+      few: 'مهام متبقية اليوم',
+      two: 'مهمتان متبقيتان اليوم',
+      one: 'مهمة متبقية اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tdashLeadAllDone => 'أُنجز كل ما هو مستحق اليوم';
+
+  @override
+  String get tdashLeadClear => 'لا شيء مستحق اليوم';
+
+  @override
+  String tdashLeadNext(DateTime time, String title) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'التالي: $timeString، ⁨$title⁩';
+  }
+
+  @override
+  String tdashLeadSemantics(int count, String caption) {
+    return '$count ⁨$caption⁩';
+  }
+
+  @override
+  String tdashRingLabel(int done, int total) {
+    return 'أُنجز $done من $total اليوم';
+  }
+
+  @override
+  String get tdashChipsLabel => 'أعداد اليوم';
+
+  @override
+  String tdashChipOverdue(int count) {
+    return '$count متأخرة';
+  }
+
+  @override
+  String tdashChipDone(int count) {
+    return '$count منجزة';
+  }
+
+  @override
+  String tdashChipFocus(int minutes) {
+    return '$minutes دقيقة تركيز';
+  }
+
+  @override
+  String tdashChipPlanned(int count) {
+    return '$count مخططة';
+  }
+
+  @override
+  String get tdashLeadUnavailable => 'أرقام اليوم غير متاحة الآن.';
+
+  @override
+  String get tdashPanelOpen => 'فتح';
+
+  @override
+  String tdashOpenNamed(String name) {
+    return 'فتح ⁨$name⁩';
+  }
+
+  @override
+  String get tdashScheduleTitle => 'جدول اليوم';
+
+  @override
+  String get tdashScheduleEmpty => 'لا شيء مخطط في وقت محدد اليوم.';
+
+  @override
+  String get tdashSchedulePlan => 'خطّط لليوم';
+
+  @override
+  String tdashScheduleDueAt(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'مستحقة عند $timeString';
+  }
+
+  @override
+  String tdashScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'الآن، $timeString';
+  }
+
+  @override
+  String get tdashScheduleDoneWord => 'منجز';
+
+  @override
+  String tdashCalendarMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String tdashCalendarWeekday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat('EEEEE', localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get tdashFocusTitle => 'التركيز';
+
+  @override
+  String get tdashHabitsEmpty => 'لا عادات مستحقة اليوم.';
+
+  @override
+  String get tdashHabitsNone => 'أضف عادة لتراها هنا كل يوم.';
+
+  @override
+  String tdashHabitsMore(int count) {
+    return '+$count أخرى';
+  }
+
+  @override
+  String get tdashProjectsEmpty => 'لا يوجد مشروع نشط فيه مهام مفتوحة.';
+
+  @override
+  String tdashProjectLine(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String tdashProjectSemantics(String name, int done, int total, int percent) {
+    return '⁨$name⁩: أُنجز $done من $total مهام، $percent بالمئة';
+  }
+
+  @override
+  String get tdashMoneyIncome => 'الدخل';
+
+  @override
+  String get tdashMoneySpent => 'المُنفق';
+
+  @override
+  String get tdashMoneyNet => 'الصافي';
+
+  @override
+  String tdashMoneyBudget(int percent) {
+    return 'استُخدم $percent% من الميزانية';
+  }
+
+  @override
+  String get tdashMoneyNoBudget => 'لا ميزانية محددة هذا الشهر.';
+
+  @override
+  String get tdashMoneyEmpty => 'لم يُسجَّل شيء هذا الشهر بعد.';
+
+  @override
+  String tdashLevelSemantics(String level, String xp) {
+    return '⁨$level⁩. ⁨$xp⁩';
+  }
+
+  @override
   String get studentTitle => 'وضع الطالب';
 
   @override

@@ -23,6 +23,7 @@ import '../../l10n/l10n.dart';
 import '../onboarding/modules.dart';
 import '../projects/undo_toaster.dart';
 import 'dashboard_model.dart';
+import 'today_board_providers.dart';
 
 class DashboardActions {
   DashboardActions(this.context, this.ref);
@@ -41,10 +42,24 @@ class DashboardActions {
       ? builtinDashboardWidgetId(item.kind.name)
       : item.id;
 
-  /// Writes the default layout when [layout] is only the default.
+  /// Writes the default layout when [layout] is only the default, and makes
+  /// Today show the Custom layout from now on (P12-T06: arranging is choosing
+  /// Custom). The layout preference is a convenience: a failure to store it
+  /// never fails the arrangement itself.
   Future<void> _store(DashboardLayout layout) async {
+    await _useCustom();
     if (layout.stored) return;
     await _repo.seedDefaults([for (final k in defaultDashboardKinds) k.name]);
+  }
+
+  Future<void> _useCustom() async {
+    final notifier = ref.read(todayLayoutProvider.notifier);
+    if (ref.read(todayLayoutProvider).value == TodayLayout.custom) return;
+    try {
+      await notifier.set(TodayLayout.custom);
+    } on Object {
+      // Today keeps its current layout; the rows are still written.
+    }
   }
 
   /// Shows or hides [item].
@@ -254,7 +269,10 @@ class DashboardActions {
       ref,
       where: 'dashboard.remove',
       message: l10n.dashwWriteFailed,
-      write: () async => done = await repo.remove(item.id),
+      write: () async {
+        await _useCustom();
+        done = await repo.remove(item.id);
+      },
     );
     final hlc = done?.deleteHlc;
     if (!ok || hlc == null) return;

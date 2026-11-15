@@ -22025,6 +22025,287 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get dashwKindSummary => 'Hoy de un vistazo';
+
+  @override
+  String get dashwKindSchedule => 'Agenda';
+
+  @override
+  String get dashwKindFocusTimer => 'Temporizador de enfoque';
+
+  @override
+  String get dashwKindCalendar => 'Mes';
+
+  @override
+  String get dashwKindHabits => 'Hábitos';
+
+  @override
+  String get dashwKindProjects => 'Proyectos';
+
+  @override
+  String get dashwKindMoney => 'Dinero este mes';
+
+  @override
+  String get dashwKindLevel => 'Nivel y XP';
+
+  @override
+  String get dashwDescSummary =>
+      'El número del día, su anillo de progreso y algunos recuentos discretos.';
+
+  @override
+  String get dashwDescSchedule =>
+      'Las tareas con hora, los bloques planificados y las sesiones de enfoque de hoy, con una línea de ahora.';
+
+  @override
+  String get dashwDescFocusTimer =>
+      'Inicia o pausa una sesión de enfoque desde Hoy.';
+
+  @override
+  String get dashwDescCalendar =>
+      'Este mes, con una marca en cada día que tiene algo pendiente.';
+
+  @override
+  String get dashwDescHabits =>
+      'Los hábitos de hoy, cada uno con sus últimos siete días.';
+
+  @override
+  String get dashwDescProjects =>
+      'Proyectos activos con cuánto de cada uno está hecho.';
+
+  @override
+  String get dashwDescMoney =>
+      'Ingresos, gastos, el neto y el presupuesto usado este mes.';
+
+  @override
+  String get dashwDescLevel =>
+      'Tu nivel y XP, en pequeño y discreto. Solo aparece si lo añades.';
+
+  @override
+  String get tdashLayoutLabel => 'Diseño de Hoy';
+
+  @override
+  String tdashLayoutButton(String name) {
+    return 'Diseño: $name';
+  }
+
+  @override
+  String get tdashLayoutSimple => 'Sencillo';
+
+  @override
+  String get tdashLayoutBalanced => 'Equilibrado';
+
+  @override
+  String get tdashLayoutFull => 'Panel completo';
+
+  @override
+  String get tdashLayoutCustom => 'Personalizado';
+
+  @override
+  String get tdashLayoutSimpleBody =>
+      'Solo tareas: el número del día, la entrada rápida y tu lista.';
+
+  @override
+  String get tdashLayoutBalancedBody =>
+      'Tareas con algunos paneles laterales: agenda, enfoque y hábitos.';
+
+  @override
+  String get tdashLayoutFullBody =>
+      'Todos los paneles: proyectos, el mes, el dinero y más.';
+
+  @override
+  String get tdashLayoutCustomBody =>
+      'Tu propia disposición desde Personalizar.';
+
+  @override
+  String get tdashLayoutSettingsBody =>
+      'Cuánto muestra Hoy. Probar un diseño predefinido conserva tu diseño personalizado.';
+
+  @override
+  String tdashLayoutPresetNote(String name) {
+    return 'Se muestra el diseño $name. Tu diseño personalizado se conserva.';
+  }
+
+  @override
+  String get tdashLayoutBackToCustom => 'Volver a Personalizado';
+
+  @override
+  String get tdashLayoutFailed =>
+      'No se pudo guardar el diseño. No se cambió nada.';
+
+  @override
+  String tdashEditPresetNote(String name) {
+    return 'Hoy muestra el diseño $name. Lo que ordenes aquí cambia tu diseño Personalizado, y Hoy pasa a usarlo.';
+  }
+
+  @override
+  String tdashLeadLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tareas pendientes hoy',
+      one: 'tarea pendiente hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tdashLeadAllDone => 'Todo lo de hoy está hecho';
+
+  @override
+  String get tdashLeadClear => 'Nada pendiente hoy';
+
+  @override
+  String tdashLeadNext(DateTime time, String title) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Siguiente: $timeString, $title';
+  }
+
+  @override
+  String tdashLeadSemantics(int count, String caption) {
+    return '$count $caption';
+  }
+
+  @override
+  String tdashRingLabel(int done, int total) {
+    return '$done de $total hechas hoy';
+  }
+
+  @override
+  String get tdashChipsLabel => 'Recuentos de hoy';
+
+  @override
+  String tdashChipOverdue(int count) {
+    return '$count vencidas';
+  }
+
+  @override
+  String tdashChipDone(int count) {
+    return '$count hechas';
+  }
+
+  @override
+  String tdashChipFocus(int minutes) {
+    return '$minutes min de enfoque';
+  }
+
+  @override
+  String tdashChipPlanned(int count) {
+    return '$count planificadas';
+  }
+
+  @override
+  String get tdashLeadUnavailable =>
+      'Las cifras del día no están disponibles ahora.';
+
+  @override
+  String get tdashPanelOpen => 'Abrir';
+
+  @override
+  String tdashOpenNamed(String name) {
+    return 'Abrir $name';
+  }
+
+  @override
+  String get tdashScheduleTitle => 'Agenda de hoy';
+
+  @override
+  String get tdashScheduleEmpty =>
+      'Hoy no hay nada planificado a una hora fija.';
+
+  @override
+  String get tdashSchedulePlan => 'Planificar el día';
+
+  @override
+  String tdashScheduleDueAt(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Vence a las $timeString';
+  }
+
+  @override
+  String tdashScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Ahora, $timeString';
+  }
+
+  @override
+  String get tdashScheduleDoneWord => 'hecho';
+
+  @override
+  String tdashCalendarMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String tdashCalendarWeekday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat('EEEEE', localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get tdashFocusTitle => 'Enfoque';
+
+  @override
+  String get tdashHabitsEmpty => 'Hoy no toca ningún hábito.';
+
+  @override
+  String get tdashHabitsNone => 'Añade un hábito para verlo aquí cada día.';
+
+  @override
+  String tdashHabitsMore(int count) {
+    return '+$count más';
+  }
+
+  @override
+  String get tdashProjectsEmpty =>
+      'Ningún proyecto activo tiene tareas abiertas.';
+
+  @override
+  String tdashProjectLine(int done, int total) {
+    return '$done de $total';
+  }
+
+  @override
+  String tdashProjectSemantics(String name, int done, int total, int percent) {
+    return '$name: $done de $total tareas hechas, $percent por ciento';
+  }
+
+  @override
+  String get tdashMoneyIncome => 'Ingresos';
+
+  @override
+  String get tdashMoneySpent => 'Gastado';
+
+  @override
+  String get tdashMoneyNet => 'Neto';
+
+  @override
+  String tdashMoneyBudget(int percent) {
+    return '$percent % del presupuesto usado';
+  }
+
+  @override
+  String get tdashMoneyNoBudget => 'No hay presupuesto este mes.';
+
+  @override
+  String get tdashMoneyEmpty => 'Aún no hay nada registrado este mes.';
+
+  @override
+  String tdashLevelSemantics(String level, String xp) {
+    return '$level. $xp';
+  }
+
+  @override
   String get studentTitle => 'Modo estudiante';
 
   @override

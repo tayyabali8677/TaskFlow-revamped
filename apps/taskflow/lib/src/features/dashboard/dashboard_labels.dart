@@ -16,6 +16,14 @@ String dashboardKindName(AppLocalizations l10n, DashboardKind kind) =>
       DashboardKind.note => l10n.dashwKindNote,
       DashboardKind.url => l10n.dashwKindUrl,
       DashboardKind.focus => l10n.dashwKindFocus,
+      DashboardKind.summary => l10n.dashwKindSummary,
+      DashboardKind.schedule => l10n.dashwKindSchedule,
+      DashboardKind.focusTimer => l10n.dashwKindFocusTimer,
+      DashboardKind.calendar => l10n.dashwKindCalendar,
+      DashboardKind.habits => l10n.dashwKindHabits,
+      DashboardKind.projects => l10n.dashwKindProjects,
+      DashboardKind.money => l10n.dashwKindMoney,
+      DashboardKind.level => l10n.dashwKindLevel,
     };
 
 String dashboardKindDescription(AppLocalizations l10n, DashboardKind kind) =>
@@ -30,6 +38,32 @@ String dashboardKindDescription(AppLocalizations l10n, DashboardKind kind) =>
       DashboardKind.note => l10n.dashwDescNote,
       DashboardKind.url => l10n.dashwDescUrl,
       DashboardKind.focus => l10n.dashwDescFocus,
+      DashboardKind.summary => l10n.dashwDescSummary,
+      DashboardKind.schedule => l10n.dashwDescSchedule,
+      DashboardKind.focusTimer => l10n.dashwDescFocusTimer,
+      DashboardKind.calendar => l10n.dashwDescCalendar,
+      DashboardKind.habits => l10n.dashwDescHabits,
+      DashboardKind.projects => l10n.dashwDescProjects,
+      DashboardKind.money => l10n.dashwDescMoney,
+      DashboardKind.level => l10n.dashwDescLevel,
+    };
+
+/// The name of a Today layout, in the screen's language.
+String todayLayoutName(AppLocalizations l10n, TodayLayout layout) =>
+    switch (layout) {
+      TodayLayout.simple => l10n.tdashLayoutSimple,
+      TodayLayout.balanced => l10n.tdashLayoutBalanced,
+      TodayLayout.full => l10n.tdashLayoutFull,
+      TodayLayout.custom => l10n.tdashLayoutCustom,
+    };
+
+/// One line on what a Today layout shows.
+String todayLayoutDescription(AppLocalizations l10n, TodayLayout layout) =>
+    switch (layout) {
+      TodayLayout.simple => l10n.tdashLayoutSimpleBody,
+      TodayLayout.balanced => l10n.tdashLayoutBalancedBody,
+      TodayLayout.full => l10n.tdashLayoutFullBody,
+      TodayLayout.custom => l10n.tdashLayoutCustomBody,
     };
 
 String dashboardSizeName(AppLocalizations l10n, DashboardSize size) =>

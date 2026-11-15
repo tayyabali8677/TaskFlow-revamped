@@ -21885,6 +21885,284 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get dashwKindSummary => 'Today at a glance';
+
+  @override
+  String get dashwKindSchedule => 'Schedule';
+
+  @override
+  String get dashwKindFocusTimer => 'Focus timer';
+
+  @override
+  String get dashwKindCalendar => 'Month';
+
+  @override
+  String get dashwKindHabits => 'Habits';
+
+  @override
+  String get dashwKindProjects => 'Projects';
+
+  @override
+  String get dashwKindMoney => 'Money this month';
+
+  @override
+  String get dashwKindLevel => 'Level and XP';
+
+  @override
+  String get dashwDescSummary =>
+      'The day\'s one number, its progress ring and a few quiet counts.';
+
+  @override
+  String get dashwDescSchedule =>
+      'Today\'s timed tasks, planned blocks and focus sessions, with a now line.';
+
+  @override
+  String get dashwDescFocusTimer =>
+      'Start or pause a focus session from Today.';
+
+  @override
+  String get dashwDescCalendar =>
+      'This month, with a mark on each day that has something due.';
+
+  @override
+  String get dashwDescHabits =>
+      'Today\'s habits, each with its last seven days.';
+
+  @override
+  String get dashwDescProjects =>
+      'Active projects with how much of each is done.';
+
+  @override
+  String get dashwDescMoney =>
+      'Income, spending, the net and budget used this month.';
+
+  @override
+  String get dashwDescLevel =>
+      'Your level and XP, small and quiet. Only there if you add it.';
+
+  @override
+  String get tdashLayoutLabel => 'Today layout';
+
+  @override
+  String tdashLayoutButton(String name) {
+    return 'Layout: $name';
+  }
+
+  @override
+  String get tdashLayoutSimple => 'Simple';
+
+  @override
+  String get tdashLayoutBalanced => 'Balanced';
+
+  @override
+  String get tdashLayoutFull => 'Full dashboard';
+
+  @override
+  String get tdashLayoutCustom => 'Custom';
+
+  @override
+  String get tdashLayoutSimpleBody =>
+      'Tasks only: the day\'s number, quick add and your list.';
+
+  @override
+  String get tdashLayoutBalancedBody =>
+      'Tasks with a few side panels: schedule, focus and habits.';
+
+  @override
+  String get tdashLayoutFullBody =>
+      'Every panel: projects, the month, money and more.';
+
+  @override
+  String get tdashLayoutCustomBody => 'Your own arrangement from Customise.';
+
+  @override
+  String get tdashLayoutSettingsBody =>
+      'How much Today shows. Trying a preset keeps your custom layout.';
+
+  @override
+  String tdashLayoutPresetNote(String name) {
+    return 'Showing the $name layout. Your custom layout is kept.';
+  }
+
+  @override
+  String get tdashLayoutBackToCustom => 'Back to Custom';
+
+  @override
+  String get tdashLayoutFailed =>
+      'The layout could not be saved. Nothing was changed.';
+
+  @override
+  String tdashEditPresetNote(String name) {
+    return 'Today is showing the $name layout. Arranging here changes your Custom layout, and Today switches to it.';
+  }
+
+  @override
+  String tdashLeadLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tasks left today',
+      one: 'task left today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tdashLeadAllDone => 'Everything due today is done';
+
+  @override
+  String get tdashLeadClear => 'Nothing due today';
+
+  @override
+  String tdashLeadNext(DateTime time, String title) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Next: $timeString, $title';
+  }
+
+  @override
+  String tdashLeadSemantics(int count, String caption) {
+    return '$count $caption';
+  }
+
+  @override
+  String tdashRingLabel(int done, int total) {
+    return '$done of $total done today';
+  }
+
+  @override
+  String get tdashChipsLabel => 'Today\'s counts';
+
+  @override
+  String tdashChipOverdue(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String tdashChipDone(int count) {
+    return '$count done';
+  }
+
+  @override
+  String tdashChipFocus(int minutes) {
+    return '$minutes min focus';
+  }
+
+  @override
+  String tdashChipPlanned(int count) {
+    return '$count planned';
+  }
+
+  @override
+  String get tdashLeadUnavailable =>
+      'The day\'s numbers are unavailable right now.';
+
+  @override
+  String get tdashPanelOpen => 'Open';
+
+  @override
+  String tdashOpenNamed(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get tdashScheduleTitle => 'Today\'s schedule';
+
+  @override
+  String get tdashScheduleEmpty => 'Nothing is planned at a set time today.';
+
+  @override
+  String get tdashSchedulePlan => 'Plan the day';
+
+  @override
+  String tdashScheduleDueAt(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Due at $timeString';
+  }
+
+  @override
+  String tdashScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Now, $timeString';
+  }
+
+  @override
+  String get tdashScheduleDoneWord => 'done';
+
+  @override
+  String tdashCalendarMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String tdashCalendarWeekday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat('EEEEE', localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get tdashFocusTitle => 'Focus';
+
+  @override
+  String get tdashHabitsEmpty => 'No habits are due today.';
+
+  @override
+  String get tdashHabitsNone => 'Add a habit to see it here each day.';
+
+  @override
+  String tdashHabitsMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get tdashProjectsEmpty => 'No active project has open tasks.';
+
+  @override
+  String tdashProjectLine(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String tdashProjectSemantics(String name, int done, int total, int percent) {
+    return '$name: $done of $total tasks done, $percent percent';
+  }
+
+  @override
+  String get tdashMoneyIncome => 'Income';
+
+  @override
+  String get tdashMoneySpent => 'Spent';
+
+  @override
+  String get tdashMoneyNet => 'Net';
+
+  @override
+  String tdashMoneyBudget(int percent) {
+    return '$percent% of the budget used';
+  }
+
+  @override
+  String get tdashMoneyNoBudget => 'No budget is set this month.';
+
+  @override
+  String get tdashMoneyEmpty => 'Nothing is recorded this month yet.';
+
+  @override
+  String tdashLevelSemantics(String level, String xp) {
+    return '$level. $xp';
+  }
+
+  @override
   String get studentTitle => 'Student mode';
 
   @override

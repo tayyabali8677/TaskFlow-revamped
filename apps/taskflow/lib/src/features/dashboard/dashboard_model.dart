@@ -14,8 +14,9 @@ import 'package:tf_domain/tf_domain.dart';
 
 import '../onboarding/modules.dart';
 
-/// The kinds of widget. The first four are the existing Today panels; the rest
-/// are new. [name] is what is stored, so never rename a value.
+/// The kinds of widget. The first four are the existing Today panels; the
+/// next six are the P7 widgets; the last eight are the Today v2 panels (P12).
+/// [name] is what is stored, so never rename a value.
 enum DashboardKind {
   quickAdd(builtin: true),
   routine(builtin: true, module: AppModule.habits),
@@ -26,16 +27,59 @@ enum DashboardKind {
   countdown,
   note,
   url,
-  focus(module: AppModule.focus);
+  focus(module: AppModule.focus),
 
-  const DashboardKind({this.builtin = false, this.module});
+  /// The lead card (the day's one number and its ring) with the stat chips.
+  summary(panel: true),
+
+  /// Today's timeline: timed tasks, planned blocks and focus phases.
+  schedule(panel: true, module: AppModule.calendar),
+
+  /// The focus timer as a ring, with start and pause.
+  focusTimer(panel: true, module: AppModule.focus),
+
+  /// The month with a marker on each day that has something on it.
+  calendar(panel: true, module: AppModule.calendar),
+
+  /// Today's habits, each with its last seven days as dots.
+  habits(panel: true, module: AppModule.habits),
+
+  /// Active projects with a progress bar each.
+  projects(panel: true, module: AppModule.projects),
+
+  /// The month's money: income, spent, net and budget used.
+  money(panel: true, module: AppModule.finance),
+
+  /// Level and XP (P12-T07). Progress lives under Habits, so it follows that
+  /// module. Never part of a preset: the person adds it.
+  level(panel: true, module: AppModule.habits);
+
+  const DashboardKind({
+    this.builtin = false,
+    this.panel = false,
+    this.module,
+  });
 
   /// One of the panels Today always had: it takes the full width, cannot be
   /// deleted (only hidden) and has nothing to configure.
   final bool builtin;
 
+  /// One of the Today v2 panels: at most one of each, nothing to configure,
+  /// and (unlike a built-in) it can be removed and added again.
+  final bool panel;
+
   /// The module that owns it; the widget disappears with the module.
   final AppModule? module;
+
+  /// At most one of it on a layout.
+  bool get single => builtin || panel;
+
+  /// Whether it belongs to the main (wider) pane of the two-pane layout:
+  /// capturing and doing tasks, the day's lead and the projects.
+  bool get main => switch (this) {
+        quickAdd || tasks || summary || projects => true,
+        _ => false,
+      };
 
   /// Whether the person can change its settings.
   bool get configurable => switch (this) {
@@ -230,8 +274,8 @@ bool _moduleShown(DashboardKind kind, ModuleSelection modules) {
 }
 
 /// The kinds the add panel offers: the new kinds always (a second note is
-/// fine), a built-in only while it is missing from the layout, and none of a
-/// hidden module.
+/// fine), a built-in or a panel only while it is missing from the layout,
+/// and none of a hidden module.
 List<DashboardKind> addableKinds(
   DashboardLayout layout,
   ModuleSelection modules,
@@ -239,7 +283,7 @@ List<DashboardKind> addableKinds(
   final present = {for (final i in layout.items) i.kind};
   return [
     for (final k in DashboardKind.values)
-      if (_moduleShown(k, modules) && (!k.builtin || !present.contains(k))) k,
+      if (_moduleShown(k, modules) && (!k.single || !present.contains(k))) k,
   ];
 }
 
@@ -325,4 +369,156 @@ int? percentDone(int done, int open) {
   final total = done + open;
   if (total <= 0) return null;
   return (done * 100) ~/ total;
+}
+
+// ─── Today layouts (P12-T06) ──────────────────────────────────────────────
+
+/// The layouts Today offers: three presets and the person's own arrangement.
+/// [name] is what the device preference stores, so never rename a value.
+enum TodayLayout {
+  /// Tasks only: the lead number, quick add and the day's tasks.
+  simple,
+
+  /// Tasks plus a few side panels (the default, D-9).
+  balanced,
+
+  /// Every panel.
+  full,
+
+  /// The stored arrangement made in Customise.
+  custom;
+
+  static TodayLayout? fromName(String? name) {
+    for (final l in values) {
+      if (l.name == name) return l;
+    }
+    return null;
+  }
+
+  bool get isPreset => this != custom;
+}
+
+/// The layout Today shows. A stored choice wins; with none, a person who
+/// arranged Today before presets existed keeps their arrangement (Custom), and
+/// everyone else gets Balanced.
+TodayLayout resolveTodayLayout(TodayLayout? chosen, {required bool stored}) =>
+    chosen ?? (stored ? TodayLayout.custom : TodayLayout.balanced);
+
+/// The panels of a preset, in phone order (the main-pane ones first: the
+/// two-pane layout splits them by [DashboardKind.main]).
+List<DashboardKind> presetKinds(TodayLayout preset) => switch (preset) {
+      TodayLayout.simple => const [
+          DashboardKind.summary,
+          DashboardKind.quickAdd,
+          DashboardKind.tasks,
+        ],
+      TodayLayout.balanced => const [
+          DashboardKind.summary,
+          DashboardKind.quickAdd,
+          DashboardKind.tasks,
+          DashboardKind.schedule,
+          DashboardKind.focusTimer,
+          DashboardKind.habits,
+          DashboardKind.routine,
+          DashboardKind.rituals,
+        ],
+      TodayLayout.full => const [
+          DashboardKind.summary,
+          DashboardKind.quickAdd,
+          DashboardKind.tasks,
+          DashboardKind.projects,
+          DashboardKind.schedule,
+          DashboardKind.focusTimer,
+          DashboardKind.calendar,
+          DashboardKind.habits,
+          DashboardKind.money,
+          DashboardKind.routine,
+          DashboardKind.rituals,
+        ],
+      TodayLayout.custom => defaultDashboardKinds,
+    };
+
+/// The lead card of Simple shows the number and its ring, without the chips.
+const String summaryCompactKey = 'compact';
+
+/// A preset as a layout: not stored, nothing to arrange. Hidden modules are
+/// left out when it is drawn, as for any layout.
+DashboardLayout presetLayout(TodayLayout preset) => DashboardLayout(
+      items: [
+        for (final k in presetKinds(preset))
+          DashboardItem(
+            id: 'preset:${k.name}',
+            kind: k,
+            config: preset == TodayLayout.simple && k == DashboardKind.summary
+                ? const DashboardConfig({summaryCompactKey: true})
+                : DashboardConfig.empty,
+            size: DashboardSize.large,
+            enabled: true,
+            hlc: '',
+          ),
+      ],
+      stored: false,
+    );
+
+// ─── Lead card (P12-T01) ──────────────────────────────────────────────────
+
+/// What the lead card leads with.
+enum TodayLeadKind {
+  /// Nothing due and nothing done yet: the next timed item, or a plain line.
+  clear,
+
+  /// Work is left: how many items are still open today.
+  left,
+
+  /// Everything due today is done.
+  allDone,
+}
+
+/// The day's one number: open and done items (tasks due by today and today's
+/// open repeating occurrences), and the next timed entry.
+final class TodayLead {
+  const TodayLead({
+    required this.open,
+    required this.done,
+    required this.overdue,
+    this.nextStartMinute,
+    this.nextTitle,
+  });
+
+  /// Still to do today, overdue included.
+  final int open;
+
+  /// Finished today.
+  final int done;
+
+  /// Of [open], those due before today.
+  final int overdue;
+
+  /// The next timed entry that has not started yet, if any.
+  final int? nextStartMinute;
+  final String? nextTitle;
+
+  int get total => open + done;
+
+  TodayLeadKind get kind {
+    if (open > 0) return TodayLeadKind.left;
+    if (done > 0) return TodayLeadKind.allDone;
+    return TodayLeadKind.clear;
+  }
+}
+
+/// The next entry of [entries] that starts at or after [nowMinute], skipping
+/// done ones; null when nothing is left on the schedule.
+({int start, String? title})? nextScheduled(
+  Iterable<({int start, String? title, bool done})> entries,
+  int nowMinute,
+) {
+  ({int start, String? title})? best;
+  for (final e in entries) {
+    if (e.done || e.start < nowMinute) continue;
+    if (best == null || e.start < best.start) {
+      best = (start: e.start, title: e.title);
+    }
+  }
+  return best;
 }

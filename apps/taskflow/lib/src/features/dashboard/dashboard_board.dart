@@ -13,12 +13,19 @@
 /// and an Add widget button. Everything is a plain button, so the whole editor
 /// works from the keyboard and on a phone without dragging; no gesture is the
 /// only way to do anything. Every write has a guarded Undo.
+///
+/// **Layouts (P12-T06).** Today shows one of three presets (Simple, Balanced,
+/// Full dashboard) or the person's own stored arrangement (Custom). A preset is
+/// drawn from code and never written; the editor always arranges Custom, and
+/// the first change made there switches Today to it. Trying a preset never
+/// touches the stored rows, so "Back to Custom" returns to them unchanged.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../core/feedback/write_failed.dart';
 import '../../l10n/l10n.dart';
 import '../onboarding/modules.dart';
 import '../onboarding/onboarding_providers.dart';
@@ -28,6 +35,8 @@ import 'dashboard_labels.dart';
 import 'dashboard_model.dart';
 import 'dashboard_providers.dart';
 import 'dashboard_widgets.dart';
+import 'panels/today_panel.dart';
+import 'today_board_providers.dart';
 
 /// Draws a built-in panel; given by the Today screen, which owns them.
 typedef BuiltinPanelBuilder = Widget Function(
@@ -77,21 +86,26 @@ class DashboardBoard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final layout =
-        ref.watch(dashboardLayoutProvider).value ?? DashboardLayout.defaults();
+    final board = ref.watch(todayBoardProvider);
+    final layout = board.shown;
     final modules =
         ref.watch(moduleSelectionProvider).asData?.value ?? ModuleSelection.all;
     final editing = ref.watch(dashboardEditModeProvider);
 
     if (editing) {
-      return _Editor(layout: layout, modules: modules, builtin: builtin);
+      return _Editor(
+        layout: board.custom,
+        modules: modules,
+        builtin: builtin,
+        preset: board.layout.isPreset ? board.layout : null,
+      );
     }
     final visible = layout.visible(modules);
     if (visible.isEmpty) {
       return const _NothingShown();
     }
     // Only when the task panels are there to be the main pane.
-    if (twoPane && visible.any((i) => _isMain(i.kind))) {
+    if (twoPane && visible.any((i) => i.kind.main)) {
       return LayoutBuilder(
         builder: (context, box) => box.maxWidth >= dashboardTwoPaneWidth
             ? _TwoPane(
@@ -100,7 +114,9 @@ class DashboardBoard extends ConsumerWidget {
                   // Until the person customises, the side pane also shows
                   // today's focus time (the Focus widget, offered but not
                   // stored), so it is never just the rituals.
-                  if (!layout.stored && modules.isEnabled(AppModule.focus))
+                  if (board.layout == TodayLayout.custom &&
+                      !layout.stored &&
+                      modules.isEnabled(AppModule.focus))
                     const DashboardItem(
                       id: 'default:focus',
                       kind: DashboardKind.focus,
@@ -122,10 +138,6 @@ class DashboardBoard extends ConsumerWidget {
 /// Content width from which the board splits into a main and a side pane.
 const double dashboardTwoPaneWidth = 840;
 
-/// The panels that make the main pane: capturing and doing tasks.
-bool _isMain(DashboardKind kind) =>
-    kind == DashboardKind.quickAdd || kind == DashboardKind.tasks;
-
 /// Main pane (flex 2) and side pane (flex 1) side by side. The side pane is
 /// set off by a hairline, not a card, because several of its panels draw
 /// nothing when they have nothing to show and an empty frame would be worse.
@@ -140,12 +152,15 @@ class _TwoPane extends StatelessWidget {
     final c = TfColorSet.of(context);
     final main = [
       for (final i in items)
-        if (_isMain(i.kind)) i
+        if (i.kind.main) i
     ];
     final side = [
       for (final i in items)
-        if (!_isMain(i.kind)) i
+        if (!i.kind.main) i
     ];
+    // A hairline sets off a side pane of built-in panels (some draw nothing
+    // when empty); cards carry their own frame.
+    final hairline = side.every((i) => i.kind.builtin);
     Widget column(List<DashboardItem> list) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -169,17 +184,20 @@ class _TwoPane extends StatelessWidget {
         Expanded(flex: 2, child: column(main)),
         const SizedBox(width: TfSpacing.s6),
         Expanded(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: BorderDirectional(
-                start: BorderSide(color: c.borderDivider),
-              ),
-            ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(start: TfSpacing.s6),
-              child: column(side),
-            ),
-          ),
+          child: hairline
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: BorderDirectional(
+                      start: BorderSide(color: c.borderDivider),
+                    ),
+                  ),
+                  child: Padding(
+                    padding:
+                        const EdgeInsetsDirectional.only(start: TfSpacing.s6),
+                    child: column(side),
+                  ),
+                )
+              : column(side),
         ),
       ],
     );
@@ -193,7 +211,9 @@ Widget _content(
 ) =>
     item.kind.builtin
         ? builtin(context, item.kind)
-        : DashboardWidgetBody(item: item);
+        : item.kind.panel
+            ? TodayPanel(item: item)
+            : DashboardWidgetBody(item: item);
 
 class _NothingShown extends StatelessWidget {
   const _NothingShown();
@@ -327,11 +347,15 @@ class _Editor extends ConsumerWidget {
     required this.layout,
     required this.modules,
     required this.builtin,
+    this.preset,
   });
 
   final DashboardLayout layout;
   final ModuleSelection modules;
   final BuiltinPanelBuilder builtin;
+
+  /// The preset Today shows while the person arranges Custom, if any.
+  final TodayLayout? preset;
 
   Future<void> _add(BuildContext context, WidgetRef ref) async {
     final kind = await showTfPanel<DashboardKind>(
@@ -369,6 +393,14 @@ class _Editor extends ConsumerWidget {
       key: const ValueKey('dash-editor'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (preset case final p?) ...[
+          TfBanner(
+            key: const ValueKey('dash-preset-note'),
+            kind: TfBannerKind.info,
+            message: l10n.tdashEditPresetNote(todayLayoutName(l10n, p)),
+          ),
+          const SizedBox(height: TfSpacing.s4),
+        ],
         Text(
           l10n.dashwEditHint,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -658,6 +690,99 @@ class _AddPanel extends StatelessWidget {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Layout choice (P12-T06) ────────────────────────────────────────────
+
+/// Switches Today to [layout]. A failed write says so and changes nothing.
+Future<void> chooseTodayLayout(
+  BuildContext context,
+  WidgetRef ref,
+  TodayLayout layout,
+) async {
+  await runWrite(
+    context,
+    ref,
+    where: 'today.layout',
+    message: context.l10n.tdashLayoutFailed,
+    write: () => ref.read(todayLayoutProvider.notifier).set(layout),
+  );
+}
+
+/// "Layout: Balanced": a menu of the three presets and Custom, the current
+/// one checked. On Today beside Customise.
+class TodayLayoutButton extends ConsumerWidget {
+  const TodayLayoutButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final current = ref.watch(todayBoardProvider).layout;
+    return Builder(
+      builder: (anchor) => IntrinsicWidth(
+        child: TfButton.tertiary(
+          key: const ValueKey('dash-layout'),
+          label: l10n.tdashLayoutButton(todayLayoutName(l10n, current)),
+          onPressed: () => showTfMenu(
+            context,
+            anchor: anchor,
+            semanticLabel: l10n.tdashLayoutLabel,
+            entries: [
+              for (final l in TodayLayout.values)
+                TfMenuItem(
+                  label: todayLayoutName(l10n, l),
+                  checked: l == current,
+                  onSelected: () => chooseTodayLayout(context, ref, l),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// While a preset shows over a stored Custom layout: a quiet line that says
+/// the custom layout is kept, and the way back to it.
+class TodayPresetNote extends ConsumerWidget {
+  const TodayPresetNote({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final board = ref.watch(todayBoardProvider);
+    if (!board.layout.isPreset || !board.custom.stored) {
+      return const SizedBox.shrink();
+    }
+    if (ref.watch(dashboardEditModeProvider)) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final c = TfColorSet.of(context);
+    return Padding(
+      key: const ValueKey('dash-preset-offer'),
+      padding: const EdgeInsets.only(bottom: TfSpacing.s4),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: TfSpacing.s3,
+        runSpacing: TfSpacing.s1,
+        children: [
+          Text(
+            l10n.tdashLayoutPresetNote(todayLayoutName(l10n, board.layout)),
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium
+                ?.copyWith(color: c.textSecondary),
+          ),
+          IntrinsicWidth(
+            child: TfButton.tertiary(
+              key: const ValueKey('dash-back-custom'),
+              label: l10n.tdashLayoutBackToCustom,
+              onPressed: () =>
+                  chooseTodayLayout(context, ref, TodayLayout.custom),
+            ),
+          ),
         ],
       ),
     );

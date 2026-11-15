@@ -38,6 +38,10 @@ String paletteCharacter(AppLocalizations l10n, TfPalette p) => switch (p.id) {
       _ => '',
     };
 
+/// Content width from which the theme cards sit two to a row (P12-T06: the
+/// Appearance page is long).
+const double themeGridTwoColumnWidth = 840;
+
 class ThemePicker extends StatelessWidget {
   const ThemePicker({
     required this.selectedId,
@@ -77,15 +81,54 @@ class ThemePicker extends StatelessWidget {
                   ),
                 ),
               ),
-              for (final p in palettes)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: TfSpacing.s3),
-                  child: ThemeCard(
-                    palette: p,
-                    selected: p.id == selectedId,
-                    onTap: () => onSelected(p),
-                  ),
-                ),
+              LayoutBuilder(
+                builder: (context, box) {
+                  final cards = [
+                    for (final p in palettes)
+                      ThemeCard(
+                        palette: p,
+                        selected: p.id == selectedId,
+                        onTap: () => onSelected(p),
+                      ),
+                  ];
+                  if (box.maxWidth < themeGridTwoColumnWidth) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final card in cards)
+                          Padding(
+                            padding:
+                                const EdgeInsets.only(bottom: TfSpacing.s3),
+                            child: card,
+                          ),
+                      ],
+                    );
+                  }
+                  // Two to a row, in reading order; an odd one out keeps
+                  // half the width.
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < cards.length; i += 2)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: TfSpacing.s3),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(child: cards[i]),
+                              const SizedBox(width: TfSpacing.s3),
+                              Expanded(
+                                child: i + 1 < cards.length
+                                    ? cards[i + 1]
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
             ],
           ],
         ),
