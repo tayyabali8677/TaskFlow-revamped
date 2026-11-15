@@ -301,6 +301,10 @@ AppModule? paletteCommandModule(String commandId) => switch (commandId) {
       PaletteCommandIds.goActivity =>
         AppModule.analytics,
       PaletteCommandIds.goAutomations => AppModule.automations,
+      PaletteCommandIds.goHeatmap => AppModule.calendar,
+      PaletteCommandIds.goStatements ||
+      PaletteCommandIds.goFinanceAnalytics =>
+        AppModule.finance,
       _ => null,
     };
 

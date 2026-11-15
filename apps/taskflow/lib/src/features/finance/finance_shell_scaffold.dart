@@ -24,7 +24,9 @@ enum FinanceSection {
   budgets,
   savings,
   debts,
-  receipts;
+  receipts,
+  statements,
+  analytics;
 
   AppRoute get route => switch (this) {
         FinanceSection.overview => const FinanceRoute(),
@@ -35,6 +37,8 @@ enum FinanceSection {
         FinanceSection.savings => const FinanceSavingsRoute(),
         FinanceSection.debts => const FinanceDebtsRoute(),
         FinanceSection.receipts => const FinanceReceiptsRoute(),
+        FinanceSection.statements => const FinanceStatementsRoute(),
+        FinanceSection.analytics => const FinanceAnalyticsRoute(),
       };
 }
 
@@ -50,6 +54,8 @@ String financeSectionLabel(BuildContext context, FinanceSection section) {
     FinanceSection.savings => l10n.fsavTitle,
     FinanceSection.debts => l10n.fdebtTitle,
     FinanceSection.receipts => l10n.frcptTitle,
+    FinanceSection.statements => l10n.stmtTitle,
+    FinanceSection.analytics => l10n.fanlTitle,
   };
 }
 

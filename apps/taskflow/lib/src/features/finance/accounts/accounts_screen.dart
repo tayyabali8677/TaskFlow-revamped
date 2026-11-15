@@ -153,6 +153,8 @@ class _Body extends ConsumerWidget {
                 onTransactions: () =>
                     FinanceTransactionsRoute(accountId: active[i].id)
                         .go(context),
+                onStatement: () =>
+                    FinanceStatementsRoute(accountId: active[i].id).go(context),
               ),
           ],
         ),
@@ -193,6 +195,8 @@ class _Body extends ConsumerWidget {
                   onReconcile: () => actions.reconcile(a),
                   onTransactions: () =>
                       FinanceTransactionsRoute(accountId: a.id).go(context),
+                  onStatement: () =>
+                      FinanceStatementsRoute(accountId: a.id).go(context),
                 ),
             ],
           ),
@@ -218,6 +222,11 @@ class _Body extends ConsumerWidget {
         label: l10n.facctViewTransactions,
         icon: TfIcons.chevronRight,
         onSelected: () => FinanceTransactionsRoute(accountId: a.id).go(context),
+      ),
+      TfMenuItem(
+        label: l10n.stmtOpenForAccount,
+        icon: TfIcons.chevronRight,
+        onSelected: () => FinanceStatementsRoute(accountId: a.id).go(context),
       ),
     ];
   }
@@ -302,6 +311,7 @@ class _AccountCard extends StatelessWidget {
     required this.menu,
     required this.onReconcile,
     required this.onTransactions,
+    required this.onStatement,
     this.archived = false,
   });
 
@@ -311,6 +321,7 @@ class _AccountCard extends StatelessWidget {
   final List<TfMenuEntry> menu;
   final VoidCallback onReconcile;
   final VoidCallback onTransactions;
+  final VoidCallback onStatement;
   final bool archived;
 
   @override
@@ -408,6 +419,11 @@ class _AccountCard extends StatelessWidget {
                   TfButton.tertiary(
                     label: l10n.facctMenuReconcile,
                     onPressed: onReconcile,
+                  ),
+                  TfButton.tertiary(
+                    key: ValueKey('account-statement-${account.id}'),
+                    label: l10n.stmtOpenForAccount,
+                    onPressed: onStatement,
                   ),
                 ],
               ),

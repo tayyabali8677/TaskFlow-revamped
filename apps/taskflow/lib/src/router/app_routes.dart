@@ -49,6 +49,9 @@
 /// | `/finance/debts` | [FinanceDebtsRoute] | Finance         |
 /// | `/finance/debts/:id` | [FinanceDebtRoute] | Finance       |
 /// | `/finance/receipts` | [FinanceReceiptsRoute] | Finance    |
+/// | `/finance/statements?account&month` | [FinanceStatementsRoute] | Finance |
+/// | `/finance/analytics` | [FinanceAnalyticsRoute] | Finance   |
+/// | `/calendar/heatmap` | [CalendarHeatmapRoute] | Calendar     |
 /// | `/search?q=`        | [SearchRoute]        | none (full screen) |
 ///
 /// Areas and tags organise projects and tasks but are not among the twelve
@@ -76,6 +79,7 @@ const String activityPath = '/activity';
 const String automationsPath = '/automations';
 const String studentPath = '/student';
 const String calendarPath = '/calendar';
+const String calendarHeatmapPath = '/calendar/heatmap';
 const String planPath = '/plan';
 const String energyZonesPath = '/plan/energy';
 const String habitsPath = '/habits';
@@ -94,6 +98,8 @@ const String notesPath = '/notes';
 const String readingPath = '/reading';
 const String templatesPath = '/templates';
 const String financePath = '/finance';
+const String financeStatementsPath = '/finance/statements';
+const String financeAnalyticsPath = '/finance/analytics';
 const String rpgPath = '/rpg';
 const String roadmapPath = '/roadmap';
 const String dependenciesPath = '/dependencies';
@@ -108,6 +114,11 @@ const String financeBudgetsSegment = 'budgets';
 const String financeSavingsSegment = 'goals';
 const String financeDebtsSegment = 'debts';
 const String financeReceiptsSegment = 'receipts';
+const String financeStatementsSegment = 'statements';
+const String financeAnalyticsSegment = 'analytics';
+
+/// Relative path (under [calendarPath]) of the year heatmap.
+const String calendarHeatmapSegment = 'heatmap';
 
 /// Relative paths (under [wellnessPath]) of the wellness sub-sections.
 const String moodSegment = 'mood';
@@ -540,6 +551,14 @@ final class CalendarRoute extends AppRoute {
   }
 }
 
+/// The year heatmap of completions (S-23), a drill-down from the Calendar.
+final class CalendarHeatmapRoute extends AppRoute {
+  const CalendarHeatmapRoute();
+
+  @override
+  String get location => calendarHeatmapPath;
+}
+
 /// The daily plan (S-06), optionally opened on a day. A bare `/plan` keeps the
 /// day last planned.
 final class PlanRoute extends AppRoute {
@@ -684,6 +703,45 @@ final class FinanceTransactionsRoute extends AppRoute {
         path: '$financePath/$financeTransactionsSegment',
         queryParameters: accountId == null ? null : {'account': accountId!},
       ).toString();
+}
+
+/// Monthly statements (S-68). [accountId] and [month] open one statement (the
+/// deep link of an account row); both are optional and a malformed value is
+/// ignored, never an error.
+final class FinanceStatementsRoute extends AppRoute {
+  const FinanceStatementsRoute({this.accountId, this.month});
+
+  factory FinanceStatementsRoute.fromState(GoRouterState state) {
+    final query = state.uri.queryParameters;
+    final raw = query['month'];
+    return FinanceStatementsRoute(
+      accountId: _nonBlank(query['account']),
+      month: raw == null ? null : LocalMonth.tryParse(raw),
+    );
+  }
+
+  final String? accountId;
+  final LocalMonth? month;
+
+  @override
+  String get location {
+    final query = <String, String>{
+      if (accountId != null) 'account': accountId!,
+      if (month != null) 'month': month.toString(),
+    };
+    return Uri(
+      path: financeStatementsPath,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+}
+
+/// Finance analytics: net worth, category trends and cash flow (S-69).
+final class FinanceAnalyticsRoute extends AppRoute {
+  const FinanceAnalyticsRoute();
+
+  @override
+  String get location => financeAnalyticsPath;
 }
 
 /// Accounts (S-61).

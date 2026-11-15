@@ -21,8 +21,6 @@ const Set<String> knownGaps = {
   'S-04', // daily note
   'S-12', // saved views
   'S-14', // logbook
-  'S-68', // finance statements
-  'S-69', // finance analytics
   'ST-11', // very large data set: P9-T09
 };
 
@@ -39,7 +37,6 @@ const Set<String> knownPartials = {
   'F-10', // blocker: focus lock and honest screen, no OS enforcement
   'S-50', // same
   'S-20', // schedule: occurrences in lists, no dedicated screen
-  'S-23', // heatmap: habits only
 };
 
 final class Entry {

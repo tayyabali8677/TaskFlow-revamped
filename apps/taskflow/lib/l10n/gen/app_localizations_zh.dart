@@ -22412,4 +22412,472 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get langNumNote => '阿拉伯-印度数字仅用于阿拉伯语和乌尔都语，其他语言仍使用西方数字。';
+
+  @override
+  String get heatTitle => '年度热力图';
+
+  @override
+  String get heatSubtitle => '已完成的任务和已打卡的习惯，每天一个方格。';
+
+  @override
+  String get heatOpen => '年度视图';
+
+  @override
+  String get heatBack => '返回日历';
+
+  @override
+  String get heatPaletteCommand => '打开年度热力图';
+
+  @override
+  String get heatYearLabel => '年份';
+
+  @override
+  String get heatPreviousYear => '上一年';
+
+  @override
+  String get heatNextYear => '下一年';
+
+  @override
+  String get heatThisYear => '今年';
+
+  @override
+  String get heatMetricLabel => '统计内容';
+
+  @override
+  String get heatMetricAll => '任务和习惯';
+
+  @override
+  String get heatMetricTasks => '任务';
+
+  @override
+  String get heatMetricHabits => '习惯';
+
+  @override
+  String get heatTotal => '已完成';
+
+  @override
+  String get heatCurrentStreak => '当前连续天数';
+
+  @override
+  String get heatLongestStreak => '最长连续天数';
+
+  @override
+  String get heatBestDay => '最佳一天';
+
+  @override
+  String get heatActiveDays => '有完成记录的天数';
+
+  @override
+  String get heatNone => '暂无';
+
+  @override
+  String heatDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '完成 $count 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayValue(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '完成 $count 项',
+    );
+    return '$dateString，$_temp0';
+  }
+
+  @override
+  String heatDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '完成 $count 项',
+      zero: '没有完成任何事项',
+    );
+    return '$dateString：$_temp0';
+  }
+
+  @override
+  String heatDayBreakdown(int tasks, int habits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks 个任务',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      habits,
+      locale: localeName,
+      other: '$habits 个习惯打卡日',
+    );
+    return '$_temp0，$_temp1';
+  }
+
+  @override
+  String get heatSelectHint => '选择一天查看完成了什么。使用键盘时，可用方向键。';
+
+  @override
+  String heatGridLabel(String year, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '完成 $count 项',
+    );
+    return '$year 年热力图：$_temp0';
+  }
+
+  @override
+  String heatMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String heatMonthLong(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get heatLegendLess => '少';
+
+  @override
+  String get heatLegendMore => '多';
+
+  @override
+  String get heatShowTable => '以表格显示';
+
+  @override
+  String get heatShowGrid => '以方格显示';
+
+  @override
+  String get heatTableCaption => '按月份统计的完成数';
+
+  @override
+  String get heatTableMonth => '月份';
+
+  @override
+  String get heatTableTasks => '任务';
+
+  @override
+  String get heatTableHabits => '习惯';
+
+  @override
+  String get heatTableTotal => '合计';
+
+  @override
+  String heatEmptyTitle(String year) {
+    return '$year 年没有完成记录';
+  }
+
+  @override
+  String get heatEmptyBody => '完成一个任务或为习惯打卡，对应的日期就会在这里变色。';
+
+  @override
+  String get heatErrorTitle => '无法加载热力图';
+
+  @override
+  String get heatErrorBody => '你的任务和习惯是安全的，请重试。';
+
+  @override
+  String get stmtTitle => '对账单';
+
+  @override
+  String get stmtPaletteCommand => '打开月度对账单';
+
+  @override
+  String get stmtOpenForAccount => '对账单';
+
+  @override
+  String get stmtAccountLabel => '账户';
+
+  @override
+  String get stmtThisMonth => '本月';
+
+  @override
+  String get stmtOpening => '期初余额';
+
+  @override
+  String get stmtClosing => '期末余额';
+
+  @override
+  String get stmtMoneyIn => '收入';
+
+  @override
+  String get stmtMoneyOut => '支出';
+
+  @override
+  String get stmtLinesTitle => '本月明细';
+
+  @override
+  String get stmtColDate => '日期';
+
+  @override
+  String get stmtColDescription => '说明';
+
+  @override
+  String get stmtColCategory => '类别';
+
+  @override
+  String get stmtColChange => '变动';
+
+  @override
+  String get stmtColBalance => '余额';
+
+  @override
+  String stmtDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String stmtDateAndCategory(String date, String category) {
+    return '$date，$category';
+  }
+
+  @override
+  String stmtRowLabel(
+      String date, String description, String change, String balance) {
+    return '$date，$description，变动 $change，余额 $balance';
+  }
+
+  @override
+  String stmtBalanceRowLabel(String date, String description, String balance) {
+    return '$date，$description，余额 $balance';
+  }
+
+  @override
+  String get stmtUncategorised => '未分类';
+
+  @override
+  String get stmtKindTransfer => '转账';
+
+  @override
+  String get stmtKindContribution => '储蓄存入';
+
+  @override
+  String get stmtKindRepayment => '债务还款';
+
+  @override
+  String get stmtEdited => '已修改';
+
+  @override
+  String get stmtReversal => '冲正';
+
+  @override
+  String get stmtByCategory => '按类别的支出';
+
+  @override
+  String stmtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 条已作废或已被替换的记录不在此对账单中。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stmtAuditLink => '打开审计视图';
+
+  @override
+  String get stmtEmptyTitle => '本月没有交易';
+
+  @override
+  String get stmtEmptyBody => '该账户没有任何活动，期初和期末余额相同。';
+
+  @override
+  String get stmtNoAccountsTitle => '还没有账户';
+
+  @override
+  String get stmtNoAccountsBody => '添加账户后，它的每个月份会在这里显示为对账单。';
+
+  @override
+  String get stmtNoAccountsAction => '添加账户';
+
+  @override
+  String get stmtErrorTitle => '对账单不可用';
+
+  @override
+  String get stmtErrorBody => '无法读取账本，因此不显示任何余额。你的记录没有变化。';
+
+  @override
+  String get stmtExportPdf => '导出 PDF';
+
+  @override
+  String get stmtExportCsv => '导出 CSV';
+
+  @override
+  String get stmtExportSection => '月度对账单';
+
+  @override
+  String get stmtExportPdfTitle => '月度对账单（PDF）';
+
+  @override
+  String get stmtExportCsvTitle => '月度对账单（CSV）';
+
+  @override
+  String stmtExportBody(String account, String month) {
+    return '$account，$month。请在“对账单”页面选择账户和月份。';
+  }
+
+  @override
+  String get stmtExportNoAccount => '添加账户后才能打印对账单。';
+
+  @override
+  String get stmtExportChange => '选择账户和月份';
+
+  @override
+  String get stmtPrintTitle => '对账单';
+
+  @override
+  String get stmtPrintPeriod => '期间';
+
+  @override
+  String get fanlTitle => '趋势';
+
+  @override
+  String get fanlSubtitle => '你的资金随时间的变化。每张图表的数字都只需轻点一下即可查看。';
+
+  @override
+  String get fanlPaletteCommand => '打开财务趋势';
+
+  @override
+  String get fanlPeriodLabel => '时间范围';
+
+  @override
+  String fanlPeriodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个月',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fanlPeriodAll => '全部时间';
+
+  @override
+  String get fanlNoAccountsTitle => '还没有账户';
+
+  @override
+  String get fanlNoAccountsBody => '添加账户和几笔交易，就能看到资金如何变化。';
+
+  @override
+  String get fanlNoAccountsAction => '添加账户';
+
+  @override
+  String fanlMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get fanlUncategorised => '未分类';
+
+  @override
+  String get fanlNetWorthTitle => '净资产变化';
+
+  @override
+  String get fanlNetWorthSubtitle => '每个月末你拥有的全部资产';
+
+  @override
+  String get fanlNeedsNetWorth => '至少一个账户和两个可比较的月份';
+
+  @override
+  String fanlNetWorthSummary(String first, String firstMonth, String last,
+      String lastMonth, String change) {
+    return '净资产从 $firstMonth 的 $first 变为 $lastMonth 的 $last，变化 $change。';
+  }
+
+  @override
+  String get fanlCashFlowTitle => '按月收入与支出';
+
+  @override
+  String get fanlCashFlowSubtitle => '每个月的收入和支出';
+
+  @override
+  String get fanlNeedsCashFlow => '此期间至少有一笔收入或支出';
+
+  @override
+  String get fanlLegendIncome => '收入';
+
+  @override
+  String get fanlLegendExpense => '支出';
+
+  @override
+  String fanlCashFlowSummary(String income, String expense, String net) {
+    return '此期间收入 $income，支出 $expense，净额 $net。';
+  }
+
+  @override
+  String fanlCashFlowRow(String income, String expense, String net) {
+    return '收入 $income，支出 $expense，净额 $net';
+  }
+
+  @override
+  String get fanlCategoriesTitle => '支出最多的类别';
+
+  @override
+  String get fanlCategoriesSubtitle => '按此期间的净支出排序';
+
+  @override
+  String get fanlNeedsCategories => '此期间至少有一笔支出';
+
+  @override
+  String fanlShare(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String fanlCategoryValue(String amount, String share) {
+    return '$amount（$share）';
+  }
+
+  @override
+  String fanlCategoriesSummary(String category, String amount, String share) {
+    return '$category 最高，为 $amount，占全部支出的 $share。';
+  }
+
+  @override
+  String get fanlTrendTitle => '各类别按月支出';
+
+  @override
+  String get fanlTrendSubtitle => '三个最大的类别，逐月显示';
+
+  @override
+  String get fanlNeedsTrend => '至少两个月有支出';
+
+  @override
+  String fanlTrendSummary(String category, String first, String last) {
+    return '三个最大类别的每月支出，$category 居首，从 $first 到 $last。';
+  }
 }

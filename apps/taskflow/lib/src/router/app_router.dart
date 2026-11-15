@@ -11,6 +11,7 @@ import '../features/areas/areas_screen.dart';
 import '../features/automations/automations_screen.dart';
 import '../features/automations/rule_builder.dart';
 import '../features/calendar/calendar_screen.dart';
+import '../features/calendar/heatmap/heatmap_screen.dart';
 import '../features/custom_fields/custom_fields_screen.dart';
 import '../features/eisenhower/eisenhower_screen.dart';
 import '../features/dependencies/dependency_graph_screen.dart';
@@ -279,6 +280,13 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
             builder: (context, state) => ProjectDetailScreen(
               projectId: ProjectDetailRoute.fromState(state).id,
             ),
+          ),
+        ],
+      TfDestination.calendar => [
+          GoRoute(
+            path: calendarHeatmapSegment,
+            name: 'calendar-heatmap',
+            builder: (context, state) => const CalendarHeatmapScreen(),
           ),
         ],
       TfDestination.habits => [

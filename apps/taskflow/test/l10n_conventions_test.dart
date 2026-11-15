@@ -145,6 +145,9 @@ const _prefixes = <String>{
   'blocker', // Distraction blocker S-50 and the focus lock (P7-T33)
   'voice', // Voice capture ST-12 (P7-T34)
   'print', // Print outputs on the Export screen (P7-T39)
+  'heat', // Year heatmap of completions S-23 (P15-T05)
+  'stmt', // Monthly statements S-68 (P15-T06)
+  'fanl', // Finance analytics and trends S-69 (P15-T07)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

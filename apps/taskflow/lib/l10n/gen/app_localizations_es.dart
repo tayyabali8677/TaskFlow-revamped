@@ -23448,4 +23448,495 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get langNumNote =>
       'Los dígitos arábigo-índicos se aplican en árabe y urdu. Los demás idiomas mantienen los dígitos occidentales.';
+
+  @override
+  String get heatTitle => 'Mapa de calor del año';
+
+  @override
+  String get heatSubtitle =>
+      'Tareas terminadas y hábitos marcados, un cuadro por cada día.';
+
+  @override
+  String get heatOpen => 'Vista anual';
+
+  @override
+  String get heatBack => 'Volver al Calendario';
+
+  @override
+  String get heatPaletteCommand => 'Abrir el mapa de calor del año';
+
+  @override
+  String get heatYearLabel => 'Año';
+
+  @override
+  String get heatPreviousYear => 'Año anterior';
+
+  @override
+  String get heatNextYear => 'Año siguiente';
+
+  @override
+  String get heatThisYear => 'Este año';
+
+  @override
+  String get heatMetricLabel => 'Qué contar';
+
+  @override
+  String get heatMetricAll => 'Tareas y hábitos';
+
+  @override
+  String get heatMetricTasks => 'Tareas';
+
+  @override
+  String get heatMetricHabits => 'Hábitos';
+
+  @override
+  String get heatTotal => 'Completado';
+
+  @override
+  String get heatCurrentStreak => 'Racha actual';
+
+  @override
+  String get heatLongestStreak => 'Racha más larga';
+
+  @override
+  String get heatBestDay => 'Mejor día';
+
+  @override
+  String get heatActiveDays => 'Días con algo completado';
+
+  @override
+  String get heatNone => 'Ninguno todavía';
+
+  @override
+  String heatDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '$count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completados',
+      one: '$count completado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayValue(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completados',
+      one: '$count completado',
+    );
+    return '$dateString, $_temp0';
+  }
+
+  @override
+  String heatDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completados',
+      one: '$count completado',
+      zero: 'nada completado',
+    );
+    return '$dateString: $_temp0';
+  }
+
+  @override
+  String heatDayBreakdown(int tasks, int habits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tareas',
+      one: '$tasks tarea',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      habits,
+      locale: localeName,
+      other: '$habits días de hábito',
+      one: '$habits día de hábito',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get heatSelectHint =>
+      'Elige un día para ver qué se completó. Con el teclado, usa las flechas.';
+
+  @override
+  String heatGridLabel(String year, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completados',
+      one: '$count completado',
+    );
+    return 'Mapa de calor del año $year: $_temp0';
+  }
+
+  @override
+  String heatMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String heatMonthLong(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get heatLegendLess => 'Menos';
+
+  @override
+  String get heatLegendMore => 'Más';
+
+  @override
+  String get heatShowTable => 'Mostrar como tabla';
+
+  @override
+  String get heatShowGrid => 'Mostrar como cuadrícula';
+
+  @override
+  String get heatTableCaption => 'Completados por mes';
+
+  @override
+  String get heatTableMonth => 'Mes';
+
+  @override
+  String get heatTableTasks => 'Tareas';
+
+  @override
+  String get heatTableHabits => 'Hábitos';
+
+  @override
+  String get heatTableTotal => 'Total';
+
+  @override
+  String heatEmptyTitle(String year) {
+    return 'Nada completado en $year';
+  }
+
+  @override
+  String get heatEmptyBody =>
+      'Termina una tarea o marca un hábito y su día se rellenará aquí.';
+
+  @override
+  String get heatErrorTitle => 'No se pudo cargar el mapa de calor';
+
+  @override
+  String get heatErrorBody =>
+      'Tus tareas y hábitos están a salvo. Inténtalo de nuevo.';
+
+  @override
+  String get stmtTitle => 'Extractos';
+
+  @override
+  String get stmtPaletteCommand => 'Abrir los extractos mensuales';
+
+  @override
+  String get stmtOpenForAccount => 'Extracto';
+
+  @override
+  String get stmtAccountLabel => 'Cuenta';
+
+  @override
+  String get stmtThisMonth => 'Este mes';
+
+  @override
+  String get stmtOpening => 'Saldo inicial';
+
+  @override
+  String get stmtClosing => 'Saldo final';
+
+  @override
+  String get stmtMoneyIn => 'Entradas';
+
+  @override
+  String get stmtMoneyOut => 'Salidas';
+
+  @override
+  String get stmtLinesTitle => 'Movimientos del mes';
+
+  @override
+  String get stmtColDate => 'Fecha';
+
+  @override
+  String get stmtColDescription => 'Descripción';
+
+  @override
+  String get stmtColCategory => 'Categoría';
+
+  @override
+  String get stmtColChange => 'Cambio';
+
+  @override
+  String get stmtColBalance => 'Saldo';
+
+  @override
+  String stmtDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String stmtDateAndCategory(String date, String category) {
+    return '$date, $category';
+  }
+
+  @override
+  String stmtRowLabel(
+      String date, String description, String change, String balance) {
+    return '$date, $description, cambio $change, saldo $balance';
+  }
+
+  @override
+  String stmtBalanceRowLabel(String date, String description, String balance) {
+    return '$date, $description, saldo $balance';
+  }
+
+  @override
+  String get stmtUncategorised => 'Sin categoría';
+
+  @override
+  String get stmtKindTransfer => 'Transferencia';
+
+  @override
+  String get stmtKindContribution => 'Aportación al ahorro';
+
+  @override
+  String get stmtKindRepayment => 'Pago de deuda';
+
+  @override
+  String get stmtEdited => 'editado';
+
+  @override
+  String get stmtReversal => 'reverso';
+
+  @override
+  String get stmtByCategory => 'Gastos por categoría';
+
+  @override
+  String stmtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count movimientos anulados o sustituidos no están en este extracto.',
+      one: '$count movimiento anulado o sustituido no está en este extracto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stmtAuditLink => 'Abrir la vista de auditoría';
+
+  @override
+  String get stmtEmptyTitle => 'Sin movimientos este mes';
+
+  @override
+  String get stmtEmptyBody =>
+      'La cuenta no tuvo actividad. El saldo inicial y el final son iguales.';
+
+  @override
+  String get stmtNoAccountsTitle => 'Aún no hay cuentas';
+
+  @override
+  String get stmtNoAccountsBody =>
+      'Añade una cuenta y sus meses aparecerán aquí como extractos.';
+
+  @override
+  String get stmtNoAccountsAction => 'Añadir una cuenta';
+
+  @override
+  String get stmtErrorTitle => 'El extracto no está disponible';
+
+  @override
+  String get stmtErrorBody =>
+      'No se pudo leer el libro de cuentas, así que no se muestra ningún saldo. Tus registros no han cambiado.';
+
+  @override
+  String get stmtExportPdf => 'Exportar PDF';
+
+  @override
+  String get stmtExportCsv => 'Exportar CSV';
+
+  @override
+  String get stmtExportSection => 'Extracto mensual';
+
+  @override
+  String get stmtExportPdfTitle => 'Extracto mensual (PDF)';
+
+  @override
+  String get stmtExportCsvTitle => 'Extracto mensual (CSV)';
+
+  @override
+  String stmtExportBody(String account, String month) {
+    return '$account, $month. Elige la cuenta y el mes en la pantalla Extractos.';
+  }
+
+  @override
+  String get stmtExportNoAccount =>
+      'Añade una cuenta para imprimir un extracto.';
+
+  @override
+  String get stmtExportChange => 'Elegir cuenta y mes';
+
+  @override
+  String get stmtPrintTitle => 'Extracto';
+
+  @override
+  String get stmtPrintPeriod => 'Periodo';
+
+  @override
+  String get fanlTitle => 'Tendencias';
+
+  @override
+  String get fanlSubtitle =>
+      'Cómo se movió tu dinero con el tiempo. Cada gráfico tiene sus números a un toque.';
+
+  @override
+  String get fanlPaletteCommand => 'Abrir las tendencias financieras';
+
+  @override
+  String get fanlPeriodLabel => 'Periodo';
+
+  @override
+  String fanlPeriodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meses',
+      one: '$count mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fanlPeriodAll => 'Todo el tiempo';
+
+  @override
+  String get fanlNoAccountsTitle => 'Aún no hay cuentas';
+
+  @override
+  String get fanlNoAccountsBody =>
+      'Añade una cuenta y algunos movimientos para ver cómo se mueve tu dinero.';
+
+  @override
+  String get fanlNoAccountsAction => 'Añadir una cuenta';
+
+  @override
+  String fanlMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get fanlUncategorised => 'Sin categoría';
+
+  @override
+  String get fanlNetWorthTitle => 'Patrimonio neto en el tiempo';
+
+  @override
+  String get fanlNetWorthSubtitle => 'Todo lo que tienes, al final de cada mes';
+
+  @override
+  String get fanlNeedsNetWorth =>
+      'al menos una cuenta y dos meses que comparar';
+
+  @override
+  String fanlNetWorthSummary(String first, String firstMonth, String last,
+      String lastMonth, String change) {
+    return 'El patrimonio neto pasó de $first en $firstMonth a $last en $lastMonth, una variación de $change.';
+  }
+
+  @override
+  String get fanlCashFlowTitle => 'Ingresos y gastos por mes';
+
+  @override
+  String get fanlCashFlowSubtitle => 'Lo que entró y lo que salió cada mes';
+
+  @override
+  String get fanlNeedsCashFlow =>
+      'al menos un ingreso o un gasto en este periodo';
+
+  @override
+  String get fanlLegendIncome => 'Ingresos';
+
+  @override
+  String get fanlLegendExpense => 'Gastos';
+
+  @override
+  String fanlCashFlowSummary(String income, String expense, String net) {
+    return 'Ingresos $income, gastos $expense, neto $net en este periodo.';
+  }
+
+  @override
+  String fanlCashFlowRow(String income, String expense, String net) {
+    return 'Ingresos $income, gastos $expense, neto $net';
+  }
+
+  @override
+  String get fanlCategoriesTitle => 'Categorías con más gasto';
+
+  @override
+  String get fanlCategoriesSubtitle =>
+      'Ordenadas por gasto neto en este periodo';
+
+  @override
+  String get fanlNeedsCategories => 'al menos un gasto en este periodo';
+
+  @override
+  String fanlShare(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String fanlCategoryValue(String amount, String share) {
+    return '$amount ($share)';
+  }
+
+  @override
+  String fanlCategoriesSummary(String category, String amount, String share) {
+    return '$category es la mayor con $amount, el $share de todo el gasto.';
+  }
+
+  @override
+  String get fanlTrendTitle => 'Gasto por categoría y mes';
+
+  @override
+  String get fanlTrendSubtitle => 'Las tres categorías mayores, mes a mes';
+
+  @override
+  String get fanlNeedsTrend => 'gasto en al menos dos meses';
+
+  @override
+  String fanlTrendSummary(String category, String first, String last) {
+    return 'Gasto mensual de las tres categorías mayores, encabezadas por $category, de $first a $last.';
+  }
 }

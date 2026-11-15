@@ -36172,6 +36172,716 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits.'**
   String get langNumNote;
+
+  /// No description provided for @heatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Year heatmap'**
+  String get heatTitle;
+
+  /// No description provided for @heatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks finished and habits ticked, one square for every day.'**
+  String get heatSubtitle;
+
+  /// Button on the Calendar that opens the year heatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Year view'**
+  String get heatOpen;
+
+  /// No description provided for @heatBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Calendar'**
+  String get heatBack;
+
+  /// No description provided for @heatPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the year heatmap'**
+  String get heatPaletteCommand;
+
+  /// No description provided for @heatYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get heatYearLabel;
+
+  /// No description provided for @heatPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get heatPreviousYear;
+
+  /// No description provided for @heatNextYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Next year'**
+  String get heatNextYear;
+
+  /// No description provided for @heatThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get heatThisYear;
+
+  /// No description provided for @heatMetricLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What to count'**
+  String get heatMetricLabel;
+
+  /// No description provided for @heatMetricAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and habits'**
+  String get heatMetricAll;
+
+  /// No description provided for @heatMetricTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get heatMetricTasks;
+
+  /// No description provided for @heatMetricHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get heatMetricHabits;
+
+  /// No description provided for @heatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get heatTotal;
+
+  /// No description provided for @heatCurrentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get heatCurrentStreak;
+
+  /// No description provided for @heatLongestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get heatLongestStreak;
+
+  /// No description provided for @heatBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get heatBestDay;
+
+  /// No description provided for @heatActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with a completion'**
+  String get heatActiveDays;
+
+  /// No description provided for @heatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get heatNone;
+
+  /// A number of days, for example a streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String heatDays(int count);
+
+  /// How many tasks and habit days were completed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} completion} other{{count} completions}}'**
+  String heatCount(int count);
+
+  /// The busiest day of the year with its count, for example Mar 4, 12 completions.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {count, plural, one{{count} completion} other{{count} completions}}'**
+  String heatBestDayValue(DateTime date, int count);
+
+  /// Spoken name of one square of the year heatmap: the date and its count, for example Wed, Mar 4, 2026: 3 completions.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count, plural, =0{nothing completed} one{{count} completion} other{{count} completions}}'**
+  String heatDayLabel(DateTime date, int count);
+
+  /// What a selected day holds: tasks completed and habit days logged.
+  ///
+  /// In en, this message translates to:
+  /// **'{tasks, plural, one{{tasks} task} other{{tasks} tasks}}, {habits, plural, one{{habits} habit day} other{{habits} habit days}}'**
+  String heatDayBreakdown(int tasks, int habits);
+
+  /// No description provided for @heatSelectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a day to see what was completed. With the keyboard, use the arrow keys.'**
+  String get heatSelectHint;
+
+  /// Spoken name of the whole year grid. year is the year already written in the reader's digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Year heatmap {year}: {count, plural, one{{count} completion} other{{count} completions}}'**
+  String heatGridLabel(String year, int count);
+
+  /// Short month name above a column of the year heatmap, for example Mar.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String heatMonthShort(DateTime date);
+
+  /// Month name in the month table, for example March.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String heatMonthLong(DateTime date);
+
+  /// No description provided for @heatLegendLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get heatLegendLess;
+
+  /// No description provided for @heatLegendMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get heatLegendMore;
+
+  /// No description provided for @heatShowTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as table'**
+  String get heatShowTable;
+
+  /// No description provided for @heatShowGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as grid'**
+  String get heatShowGrid;
+
+  /// No description provided for @heatTableCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Completions by month'**
+  String get heatTableCaption;
+
+  /// No description provided for @heatTableMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get heatTableMonth;
+
+  /// No description provided for @heatTableTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get heatTableTasks;
+
+  /// No description provided for @heatTableHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get heatTableHabits;
+
+  /// No description provided for @heatTableTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get heatTableTotal;
+
+  /// Title under an empty year heatmap. year is already written in the reader's digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing completed in {year}'**
+  String heatEmptyTitle(String year);
+
+  /// No description provided for @heatEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a task or tick a habit and its day fills in here.'**
+  String get heatEmptyBody;
+
+  /// No description provided for @heatErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The heatmap could not be loaded'**
+  String get heatErrorTitle;
+
+  /// No description provided for @heatErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks and habits are safe. Try again.'**
+  String get heatErrorBody;
+
+  /// No description provided for @stmtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statements'**
+  String get stmtTitle;
+
+  /// No description provided for @stmtPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open monthly statements'**
+  String get stmtPaletteCommand;
+
+  /// Button and menu item on an account that opens its monthly statement.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get stmtOpenForAccount;
+
+  /// No description provided for @stmtAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get stmtAccountLabel;
+
+  /// No description provided for @stmtThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get stmtThisMonth;
+
+  /// No description provided for @stmtOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get stmtOpening;
+
+  /// No description provided for @stmtClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get stmtClosing;
+
+  /// No description provided for @stmtMoneyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get stmtMoneyIn;
+
+  /// No description provided for @stmtMoneyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get stmtMoneyOut;
+
+  /// No description provided for @stmtLinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows this month'**
+  String get stmtLinesTitle;
+
+  /// No description provided for @stmtColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get stmtColDate;
+
+  /// No description provided for @stmtColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get stmtColDescription;
+
+  /// No description provided for @stmtColCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get stmtColCategory;
+
+  /// No description provided for @stmtColChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get stmtColChange;
+
+  /// No description provided for @stmtColBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get stmtColBalance;
+
+  /// Date of a statement row, for example Mar 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String stmtDate(DateTime date);
+
+  /// Second line of a statement row on a phone: the date and the category name.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {category}'**
+  String stmtDateAndCategory(String date, String category);
+
+  /// Spoken name of one statement row. Every value is already written text.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {description}, change {change}, balance {balance}'**
+  String stmtRowLabel(
+      String date, String description, String change, String balance);
+
+  /// Spoken name of the opening or closing row of a statement.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {description}, balance {balance}'**
+  String stmtBalanceRowLabel(String date, String description, String balance);
+
+  /// No description provided for @stmtUncategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorised'**
+  String get stmtUncategorised;
+
+  /// No description provided for @stmtKindTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get stmtKindTransfer;
+
+  /// No description provided for @stmtKindContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings contribution'**
+  String get stmtKindContribution;
+
+  /// No description provided for @stmtKindRepayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt repayment'**
+  String get stmtKindRepayment;
+
+  /// No description provided for @stmtEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'edited'**
+  String get stmtEdited;
+
+  /// No description provided for @stmtReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'reversal'**
+  String get stmtReversal;
+
+  /// No description provided for @stmtByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get stmtByCategory;
+
+  /// Note under a statement: rows that were voided or replaced by a correction are left out of the lines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} voided or replaced row is not on this statement.} other{{count} voided or replaced rows are not on this statement.}}'**
+  String stmtLeftOut(int count);
+
+  /// No description provided for @stmtAuditLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the audit view'**
+  String get stmtAuditLink;
+
+  /// No description provided for @stmtEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions this month'**
+  String get stmtEmptyTitle;
+
+  /// No description provided for @stmtEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The account had no activity. The opening and closing balance are the same.'**
+  String get stmtEmptyBody;
+
+  /// No description provided for @stmtNoAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get stmtNoAccountsTitle;
+
+  /// No description provided for @stmtNoAccountsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account and its months show up here as statements.'**
+  String get stmtNoAccountsBody;
+
+  /// No description provided for @stmtNoAccountsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get stmtNoAccountsAction;
+
+  /// No description provided for @stmtErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The statement is unavailable'**
+  String get stmtErrorTitle;
+
+  /// No description provided for @stmtErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The ledger could not be read, so no balance is shown. Your records are unchanged.'**
+  String get stmtErrorBody;
+
+  /// No description provided for @stmtExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get stmtExportPdf;
+
+  /// No description provided for @stmtExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get stmtExportCsv;
+
+  /// No description provided for @stmtExportSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statement'**
+  String get stmtExportSection;
+
+  /// No description provided for @stmtExportPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statement (PDF)'**
+  String get stmtExportPdfTitle;
+
+  /// No description provided for @stmtExportCsvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statement (CSV)'**
+  String get stmtExportCsvTitle;
+
+  /// Line under a statement row on the Export screen: which account and month will be printed.
+  ///
+  /// In en, this message translates to:
+  /// **'{account}, {month}. Choose the account and month on the Statements screen.'**
+  String stmtExportBody(String account, String month);
+
+  /// No description provided for @stmtExportNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account to print a statement.'**
+  String get stmtExportNoAccount;
+
+  /// No description provided for @stmtExportChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose account and month'**
+  String get stmtExportChange;
+
+  /// Title of the printed statement, before the account name.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get stmtPrintTitle;
+
+  /// No description provided for @stmtPrintPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get stmtPrintPeriod;
+
+  /// No description provided for @fanlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trends'**
+  String get fanlTitle;
+
+  /// No description provided for @fanlSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How your money moved over time. Every chart has its numbers one tap away.'**
+  String get fanlSubtitle;
+
+  /// No description provided for @fanlPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open finance trends'**
+  String get fanlPaletteCommand;
+
+  /// No description provided for @fanlPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get fanlPeriodLabel;
+
+  /// A period length in months, in the period selector.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
+  String fanlPeriodMonths(int count);
+
+  /// No description provided for @fanlPeriodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get fanlPeriodAll;
+
+  /// No description provided for @fanlNoAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get fanlNoAccountsTitle;
+
+  /// No description provided for @fanlNoAccountsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account and a few transactions to see how your money moves.'**
+  String get fanlNoAccountsBody;
+
+  /// No description provided for @fanlNoAccountsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get fanlNoAccountsAction;
+
+  /// A month on a chart axis or in a numbers table, for example Nov 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String fanlMonthShort(DateTime date);
+
+  /// No description provided for @fanlUncategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorised'**
+  String get fanlUncategorised;
+
+  /// No description provided for @fanlNetWorthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth over time'**
+  String get fanlNetWorthTitle;
+
+  /// No description provided for @fanlNetWorthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you hold, at the end of each month'**
+  String get fanlNetWorthSubtitle;
+
+  /// No description provided for @fanlNeedsNetWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one account and two months to compare'**
+  String get fanlNeedsNetWorth;
+
+  /// Spoken summary of the net worth chart. Every value is already written text.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth went from {first} in {firstMonth} to {last} in {lastMonth}, a change of {change}.'**
+  String fanlNetWorthSummary(String first, String firstMonth, String last,
+      String lastMonth, String change);
+
+  /// No description provided for @fanlCashFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses by month'**
+  String get fanlCashFlowTitle;
+
+  /// No description provided for @fanlCashFlowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What came in and what went out each month'**
+  String get fanlCashFlowSubtitle;
+
+  /// No description provided for @fanlNeedsCashFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one income or expense in this period'**
+  String get fanlNeedsCashFlow;
+
+  /// No description provided for @fanlLegendIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get fanlLegendIncome;
+
+  /// No description provided for @fanlLegendExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get fanlLegendExpense;
+
+  /// Spoken summary of the cash flow chart. Every value is already written money.
+  ///
+  /// In en, this message translates to:
+  /// **'Income {income}, expenses {expense}, net {net} over this period.'**
+  String fanlCashFlowSummary(String income, String expense, String net);
+
+  /// One month in the cash flow numbers table.
+  ///
+  /// In en, this message translates to:
+  /// **'Income {income}, expenses {expense}, net {net}'**
+  String fanlCashFlowRow(String income, String expense, String net);
+
+  /// No description provided for @fanlCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top spending categories'**
+  String get fanlCategoriesTitle;
+
+  /// No description provided for @fanlCategoriesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by net spending in this period'**
+  String get fanlCategoriesSubtitle;
+
+  /// No description provided for @fanlNeedsCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one expense in this period'**
+  String get fanlNeedsCategories;
+
+  /// A share of total spending as a whole percent, for example 42%.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String fanlShare(int percent);
+
+  /// Amount and share of spending beside a category in the ranked list.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ({share})'**
+  String fanlCategoryValue(String amount, String share);
+
+  /// Spoken summary of the ranked categories.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} is the biggest at {amount}, {share} of all spending.'**
+  String fanlCategoriesSummary(String category, String amount, String share);
+
+  /// No description provided for @fanlTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Category spending by month'**
+  String get fanlTrendTitle;
+
+  /// No description provided for @fanlTrendSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The three biggest categories, month by month'**
+  String get fanlTrendSubtitle;
+
+  /// No description provided for @fanlNeedsTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'spending in at least two months'**
+  String get fanlNeedsTrend;
+
+  /// Spoken summary of the category trend chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly spending in the three biggest categories, led by {category}, from {first} to {last}.'**
+  String fanlTrendSummary(String category, String first, String last);
 }
 
 class _AppLocalizationsDelegate
