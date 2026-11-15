@@ -24,7 +24,7 @@ Everything below builds on what is already on `main` (P0 to P9, the Tidewater pa
 | **Velvet Graphite** | Quiet, premium | Newsreader + Figtree | Graphite and plum-grey, coral as a fill only. |
 | **Classic** (legacy) | Optional | Tinos + Inter | The first navy and copper look, kept for anyone who liked it. Decision D-2. |
 | **Tidewater (current)** | Calm teal | Tinos + Inter | The look built today (teal on mint, light mint sidebar). Kept as is. Decision D-3. |
-| **Mono** (new, from a friend's suggestion) | Least clutter | Newsreader + Figtree | Black and white minimalist: ink on paper in light, near-black with off-white in dark, pure neutrals, no accent hue. The signal colour is the only colour, kept tiny. Highest contrast, easiest on the eyes. |
+| **Etch** (new, from the owner's Etch app; also serves as the black and white minimal option a friend asked for) | Minimal, gritty, warm | Sora + Big Shoulders Display (numerals) | Warm graphite neutrals, ink buttons, ONE ember accent (`#C2410C` light, `#FF7A3D` dark). All pairs already pass WCAG. Tokens in `docs/design/references-2026-11-15/etch/ETCH-THEME.md`. |
 | **Hero** (stretch, P16 only) | Game feel | Inter + a display face | Dark navy, cyan and gold, from a friend's "Hero Command" mockup. Only as an optional theme plus the existing XP, level and badge widgets. No hero art, no "Commander" greeting, no mission wording by default. Primary must be teal, cyan or navy, not red (a red primary collides with danger, overdue and critical); gold only for XP and streaks. The mockup's mask resembles a Marvel character: use an original emblem or none (trademark risk). Lavender-grey light background from the owner's light-mode mockup is a good base. |
 
 **Tidewater** (teal on mint, Tinos + Inter) is the current built look and STAYS as a selectable theme, named "Tidewater (current)" (decision D-3, owner request 2026-11-15). **Classic** (the original navy and copper) stays too: both cost almost nothing because they are only palette data and the fonts already ship.
@@ -39,7 +39,7 @@ Users can still set a custom accent on top of any theme (existing contrast-check
 
 | Task | What | Acceptance |
 |---|---|---|
-| P10-T01 | `TfPalette` model in `tf_ui`: id, name, light `TfColorSet`, dark `TfColorSet`, sidebar sets, chart tokens, font set, signal rule. Registry of palettes. | One const file per palette; registry lists them; no hard-coded colours outside palettes. |
+| P10-T01 | `TfPalette` model in `tf_ui`: id, name, light `TfColorSet`, dark `TfColorSet`, sidebar sets, chart tokens, font set (three roles: heading, body, numerals), signal rule. Registry of palettes. | One const file per palette; registry lists them; no hard-coded colours outside palettes. |
 | P10-T02 | Persisted theme preference `appearance.theme` (id), separate from light/dark/system and from Language. Live switch, no restart. Reset-to-defaults on Appearance does not change the theme. | Provider test (persist, failed write, live change); widget test in the real app. |
 | P10-T03 | Appearance screen: theme picker grouped as Recommended (Grove), Calm, Warm, Minimal (Mono), Previous looks (Tidewater current, Classic), with live preview cards (mini Today in light and dark), names, a one-line character each, accessible labels. Accent picker keeps working per theme. | Layout tests at 360 px and 2x text; RTL; a11y sweep; new strings in all 5 locales. |
 | P10-T04 | Port the current Tidewater values into the registry as the first palette (proves the engine); then add Grove and Classic. | Existing tests green with Grove as default. |
@@ -50,10 +50,10 @@ Users can still set a custom accent on top of any theme (existing contrast-check
 
 | Task | What | Acceptance |
 |---|---|---|
-| P11-T01 | Bundle fonts: Newsreader, Figtree, Fraunces, Instrument Sans (Inter and Tinos already exist). Latin subsets, weights 400, 500, 600, tabular figures kept. Remove unused Tinos only if Classic is dropped. Licences in `fonts/LICENSES.md`. | Added size under about 1.5 MB (prototype: Newsreader + Figtree 502 KB, 267 KB subset). Font load test. |
+| P11-T01 | Bundle fonts: Newsreader, Figtree, Fraunces, Instrument Sans, Sora, Big Shoulders Display (TTFs from the Google Fonts repo; Etch ships woff2 which Flutter cannot load) (Inter and Tinos already exist). Latin subsets, weights 400, 500, 600, tabular figures kept. Remove unused Tinos only if Classic is dropped. Licences in `fonts/LICENSES.md`. | Added size under about 1.5 MB (prototype: Newsreader + Figtree 502 KB, 267 KB subset). Font load test. |
 | P11-T02 | Rupee-sign and symbol fallback: a small Inter subset (`TfSymbols`, 6 KB) placed first in `fontFamilyFallback` for every theme, so the Pakistani rupee sign never shows an empty box. | Glyph test for the currency signs on every font. |
 | P11-T03 | Type scale per theme, locale line heights kept (Arabic, Urdu, Chinese rules from P9). Arabic and Urdu stay on Noto Naskh, Chinese on system fonts. | Locale typography tests; overflow sweep. |
-| P11-T04 | Add Ember Moss, Kiln, Alpine Ledger, Velvet Graphite palettes (light and dark, sidebars, semantics, chart, signal). Use the values in `docs/design/options-2026-11-15/README.md` and the GPT boards as the starting point; fix every pair that fails. | verify_tokens passes for all; swatch sheets rendered. |
+| P11-T04 | Add Ember Moss, Kiln, Alpine Ledger, Velvet Graphite and Etch palettes (light and dark, sidebars, semantics, chart, signal). Use the values in `docs/design/options-2026-11-15/README.md` and the GPT boards as the starting point; fix every pair that fails. | verify_tokens passes for all; swatch sheets rendered. |
 | P11-T05 | Signal colour system: a `signal` token and a written list of where it may appear (today label, now line, in-progress, high priority, one bright moment per screen). Signal as TEXT uses a darker text variant; fills use the fill value. | Source scan test: signal only referenced from the allowed widgets. |
 | P11-T06 | Sidebar treatments: light paper rail (Grove), deep rail, dark rail lighter than canvas. Wordmark in the heading font. | Contrast tests; render check. |
 
@@ -67,6 +67,7 @@ Users can still set a custom accent on top of any theme (existing contrast-check
 | P12-T04 | Finance dashboard and Analytics restructure: one lead card and ranked lists instead of repeated tiles (audit finding). | Existing finance and analytics tests updated deliberately. |
 | P12-T05 | Empty states and onboarding visuals use the signal colour as the one bright moment, per theme. | Render check. |
 | P12-T06 | **Today layout presets** (friend: "least clutter, simplified"): Simple (tasks only, quick add, one lead number), Balanced (tasks plus a few side panels), Full dashboard (everything). One switch in Settings, Appearance and on the Today Customise menu; the choice is remembered. Default: Balanced. | Preset tests; 360 px and 2x text; RTL; module hidden cases. |
+| P12-T08 | **Scoreboard numerals and segmented ring** (Etch signature): the numerals font role for big figures on Today, money and the focus timer; a segmented progress ring for Today (one segment per item). Used by every theme that defines a numerals font; others fall back to the body font. | Tabular figures test; RTL numerals stay left to right; reduced motion. |
 | P12-T07 | Optional **Level and XP** Today widget (compact, off by default unless the game module is on). Reuses the existing game data; never a headline tile. | Widget test; hidden when the game is off. |
 | Not included | Greeting headlines, sparkles, trophies, XP as a headline tile, rainbow dots, glows, decorative blobs, leaf or mountain art (all slop per the README). | Review checklist. |
 
@@ -143,14 +144,14 @@ Estimate: about 10 gates, roughly one and a half to two long working days, plus 
 
 | ID | Question | Default |
 |---|---|---|
-| D-1 | Default theme (the most beautiful and liked: Grove, picked by the owner, GPT and a friend) | **Grove** |
+| D-1 | Default theme (the most beautiful and liked: Grove, picked by the owner, GPT and a friend; Etch is the alternative if the owner prefers it) | **Grove** |
 | D-2 | Keep the Classic navy and copper theme as an option | **Yes** |
 | D-3 | Keep Tidewater teal (the current built look) as an option | **Yes** |
 | D-4 | Grove light sidebar | **Paper rail** (green rail stays for dark) |
 | D-5 | Money totals animate | **No** (existing rule) |
 | D-6 | Theme names shown to users | **Grove, Ember Moss, Kiln, Alpine, Velvet** (translated or kept in English) |
 | D-7 | Include a Today schedule panel | **Yes** |
-| D-8 | Add the Mono (black and white, least clutter) theme | **Yes** |
+| D-8 | Black and white minimal option | **Etch** (replaces a separate Mono theme) |
 | D-9 | Today default layout | **Balanced** (Simple and Full one tap away) |
 | D-10 | Hero (game skin) theme | **Later (P16 stretch, after P15)** |
 | D-11 | Saved views sync to other devices | **Device only first**, synced later if wanted |
