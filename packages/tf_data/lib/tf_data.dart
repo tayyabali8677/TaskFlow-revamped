@@ -83,6 +83,7 @@ export 'src/repository/template_repository.dart';
 export 'src/repository/task_repository.dart';
 export 'src/repository/task_tag_repository.dart';
 export 'src/repository/time_ids.dart';
+export 'src/repository/today_board_reader.dart';
 export 'src/repository/tombstones.dart';
 export 'src/repository/wellness_repository.dart';
 export 'src/sync/drift_replica_store.dart';

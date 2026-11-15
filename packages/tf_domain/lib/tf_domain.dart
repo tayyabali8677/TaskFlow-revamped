@@ -111,3 +111,4 @@ export 'src/export/csv_writer.dart';
 export 'src/export/export_framework.dart';
 export 'src/export/ics_writer.dart';
 export 'src/export/print_layout.dart';
+export 'src/finance/money_glance.dart';
