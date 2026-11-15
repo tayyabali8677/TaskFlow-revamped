@@ -14868,6 +14868,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearPaletteClassicLine => 'The first navy and copper look.';
 
   @override
+  String get appearPaletteAlpineLedgerLine =>
+      'Cool slate and glacier blue, with a saffron mark for today.';
+
+  @override
+  String get appearPaletteVelvetGraphiteLine =>
+      'Graphite and plum-grey, soft and premium, with a coral touch.';
+
+  @override
+  String get appearPaletteEmberMossLine =>
+      'Moss green on warm stone, with one copper ember.';
+
+  @override
+  String get appearPaletteKilnLine =>
+      'Terracotta clay on sand, with sage for what is done.';
+
+  @override
+  String get appearPaletteEtchLine =>
+      'Warm graphite and ink, with a single ember accent.';
+
+  @override
   String appearPaletteRowLabel(String name, String character) {
     return '$name. $character';
   }
@@ -15632,7 +15652,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutCredits =>
-      'Fonts: Inter and Tinos, under the SIL Open Font License 1.1.';
+      'Fonts: Inter, Tinos, Newsreader, Figtree, Fraunces, Instrument Sans, Sora, Big Shoulders Display, Noto Naskh Arabic, under the SIL Open Font License 1.1.';
 
   @override
   String get aboutDiagTitle => 'Diagnostics';

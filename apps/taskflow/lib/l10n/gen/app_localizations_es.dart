@@ -14963,6 +14963,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'El primer aspecto azul marino y cobre.';
 
   @override
+  String get appearPaletteAlpineLedgerLine =>
+      'Pizarra fría y azul glaciar, con una marca azafrán para hoy.';
+
+  @override
+  String get appearPaletteVelvetGraphiteLine =>
+      'Grafito y gris ciruela, suave y elegante, con un toque coral.';
+
+  @override
+  String get appearPaletteEmberMossLine =>
+      'Verde musgo sobre piedra cálida, con una brasa de cobre.';
+
+  @override
+  String get appearPaletteKilnLine =>
+      'Arcilla terracota sobre arena, con salvia para lo hecho.';
+
+  @override
+  String get appearPaletteEtchLine =>
+      'Grafito cálido y tinta, con un único acento de brasa.';
+
+  @override
   String appearPaletteRowLabel(String name, String character) {
     return '$name. $character';
   }
@@ -15735,7 +15755,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutCredits =>
-      'Fuentes: Inter y Tinos, bajo la licencia SIL Open Font License 1.1.';
+      'Fuentes: Inter, Tinos, Newsreader, Figtree, Fraunces, Instrument Sans, Sora, Big Shoulders Display, Noto Naskh Arabic, bajo la licencia SIL Open Font License 1.1.';
 
   @override
   String get aboutDiagTitle => 'Diagnóstico';

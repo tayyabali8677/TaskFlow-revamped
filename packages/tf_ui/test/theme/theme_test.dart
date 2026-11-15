@@ -41,24 +41,52 @@ void main() {
     expect(TfColorSet.of(capturedContext), TfColorSet.dark);
   });
 
-  test('display heading uses Tinos at 48/400, per TOKENS.md section 7', () {
+  test('display heading uses Newsreader at 48/400 (Grove, section 7)', () {
     final theme = TfTheme.light();
     final style = theme.textTheme.displayLarge!;
-    expect(style.fontFamily, 'Tinos');
+    expect(style.fontFamily, 'Newsreader');
     expect(style.fontSize, 48);
     expect(style.fontWeight, FontWeight.w400);
   });
 
-  test('labels use Inter 500 and set the variable wght axis to match', () {
+  test('labels use Figtree 500 and set the variable wght axis to match', () {
     final style = TfTheme.light().textTheme.labelMedium!;
     expect(style.fontWeight, FontWeight.w500);
     expect(style.fontVariations, [const FontVariation.weight(500)]);
   });
 
-  test('body text uses Inter at 16/400, per TOKENS.md section 7', () {
+  test('headings set the optical size axis to the font size, clamped', () {
+    final t = TfTheme.light().textTheme; // Grove: Newsreader, opsz 6 to 72
+    expect(
+      t.displayLarge!.fontVariations,
+      [const FontVariation.weight(400), const FontVariation.opticalSize(48)],
+    );
+    final fraunces = TfTheme.light(palette: TfPalettes.kiln).textTheme;
+    expect(
+      fraunces.displayLarge!.fontVariations,
+      [const FontVariation.weight(400), const FontVariation.opticalSize(48)],
+    );
+    // 144 is Fraunces' top, 6 Newsreader's bottom.
+    const fonts = TfFontSet(
+      heading: 'Fraunces',
+      body: 'Inter',
+      opticalSize: {'Fraunces': (9, 144)},
+    );
+    expect(
+      fonts.variations('Fraunces', FontWeight.w400, 200),
+      [const FontVariation.opticalSize(144)],
+    );
+    expect(
+      fonts.variations('Fraunces', FontWeight.w400, 4),
+      [const FontVariation.opticalSize(9)],
+    );
+    expect(fonts.variations('Inter', FontWeight.w400, 14), isNull);
+  });
+
+  test('body text uses Figtree at 16/400 (Grove, section 7)', () {
     final theme = TfTheme.light();
     final style = theme.textTheme.bodyLarge!;
-    expect(style.fontFamily, 'Inter');
+    expect(style.fontFamily, 'Figtree');
     expect(style.fontSize, 16);
     expect(style.fontWeight, FontWeight.w400);
   });
@@ -122,6 +150,7 @@ void main() {
       expect(ar.extension<TfPaletteTheme>()!.palette, TfPalettes.classic);
       expect(ar.textTheme.bodyLarge!.fontFamily, TfScripts.naskh);
       expect(ar.textTheme.bodyLarge!.fontFamilyFallback!.first, 'Inter');
+      expect(ar.textTheme.bodyLarge!.fontFamilyFallback![1], 'TfSymbols');
       final zh = TfTheme.localize(base, const Locale('zh'));
       expect(zh.textTheme.displayLarge!.fontFamily, 'Tinos');
       expect(
@@ -178,7 +207,11 @@ void main() {
         };
         for (final MapEntry(:key, :value) in slots.entries) {
           expect(value, isNotNull, reason: key);
-          expect(['Inter', 'Tinos'], contains(value!.fontFamily), reason: key);
+          expect(
+            ['Newsreader', 'Figtree'],
+            contains(value!.fontFamily),
+            reason: key,
+          );
           expect(value.color, isNotNull, reason: key);
           expect(value.fontSize, isNotNull, reason: key);
           expect(value.height, isNotNull, reason: key);

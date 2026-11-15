@@ -7,7 +7,8 @@
 /// tests and CI never produces files.
 ///
 /// Fonts: widget tests draw every glyph as a block unless fonts are loaded, so
-/// [loadTfFonts] registers the bundled Inter and Tinos files and the Material
+/// [loadTfFonts] registers the bundled theme fonts (Inter, Tinos, Newsreader, Figtree, Fraunces,
+/// Instrument Sans, Sora, Big Shoulders Display, the symbol subset) and the Material
 /// Symbols icon font with `FontLoader`.
 library;
 
@@ -44,6 +45,19 @@ Future<void> loadTfFonts() async {
     ..addFont(bytes('fonts/Tinos-Regular.ttf'))
     ..addFont(bytes('fonts/Tinos-Bold.ttf'));
   await tinos.load();
+  // P11: the theme fonts and the symbol fallback.
+  for (final family in [
+    'Newsreader',
+    'Figtree',
+    'Fraunces',
+    'InstrumentSans',
+    'Sora',
+    'BigShouldersDisplay',
+    'TfSymbols',
+  ]) {
+    final loader = FontLoader(family)..addFont(bytes('fonts/$family.ttf'));
+    await loader.load();
+  }
 
   final symbols = await _symbolsFontPath();
   if (symbols != null) {

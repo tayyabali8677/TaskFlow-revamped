@@ -13,6 +13,13 @@ copy of the database on first launch; say so).
 
 ## [Unreleased]
 
+### Added
+- Five more colour themes: Alpine Ledger, Velvet Graphite (Calm), Ember Moss, Kiln (Warm) and Etch (Minimal), each with its own light and dark set, sidebar and fonts. They join Grove, Tidewater (current) and Classic in Settings, Appearance.
+- Bundled theme fonts (SIL Open Font License): Newsreader, Figtree, Fraunces, Instrument Sans, Sora and Big Shoulders Display, plus a 6 KB symbol fallback so the Pakistani rupee sign and other currency signs never show as empty boxes in any theme.
+
+### Changed
+- Grove, the default theme, now uses Newsreader (headings) and Figtree (text).
+
 ## [0.1.0] - 2026-11-09
 
 ### Added

@@ -174,6 +174,7 @@ const TfPalette classicPalette = TfPalette(
   fonts: TfFontSet(
     heading: 'Tinos',
     body: 'Inter',
+    fallback: ['TfSymbols'],
     variableWeight: {'Inter'},
   ),
   signal: TfSignalRule(

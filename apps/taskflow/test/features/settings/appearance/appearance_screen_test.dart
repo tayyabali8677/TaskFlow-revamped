@@ -29,7 +29,9 @@ import '../../../support/pump_app.dart';
 Future<({AppHarness app, FlakyStore store})> _pump(
   WidgetTester tester, {
   TfPlatformKind platform = TfPlatformKind.desktop,
-  Size size = const Size(1280, 1600),
+  // Tall enough that the lazy list builds the whole page: eight theme cards
+  // (P11) push the accent and reset controls well below the fold.
+  Size size = const Size(1280, 4200),
   double textScale = 1,
   Brightness brightness = Brightness.light,
   FlakyStore? store,
@@ -59,6 +61,10 @@ AppearanceSettings _settings(AppHarness app) =>
 
 Future<void> _tapText(WidgetTester tester, String text) async {
   final finder = find.text(text).first;
+  // The page is a lazy list: scroll down to build the control first.
+  if (find.text(text).evaluate().isEmpty) {
+    await _reveal(tester, find.text(text));
+  }
   await tester.ensureVisible(finder);
   await tester.pump();
   await tester.tap(finder);
@@ -381,8 +387,9 @@ void main() {
 
     testWidgets('Enter or Space on a focused card chooses it', (tester) async {
       final h = await _pump(tester);
-      // Back button, Grove, then Tidewater.
-      for (var i = 0; i < 3; i++) {
+      // Back button, then the eight cards in picker order: Grove, Alpine
+      // Ledger, Velvet Graphite, Ember Moss, Kiln, Etch, Tidewater.
+      for (var i = 0; i < 8; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       }
       await tester.pump();
@@ -450,7 +457,7 @@ void main() {
     }
 
     testWidgets('desktop: preview and words side by side', (tester) async {
-      await _pump(tester, size: const Size(1280, 1600));
+      await _pump(tester);
       final preview = find.byKey(const ValueKey('theme-preview-grove-dark'));
       final name = find.text('Grove');
       expect(
@@ -476,12 +483,12 @@ void main() {
           expect(tester.takeException(), isNull);
           // Scroll the whole page; nothing may overflow on the way.
           final list = find.byKey(const ValueKey('appearance-screen'));
-          for (var i = 0; i < 24; i++) {
+          final reset = find.text('Reset to defaults');
+          for (var i = 0; i < 80 && reset.evaluate().isEmpty; i++) {
             await tester.drag(list, const Offset(0, -300));
             await tester.pump();
           }
           expect(tester.takeException(), isNull);
-          final reset = find.text('Reset to defaults');
           expect(reset, findsOneWidget);
           final box = tester.getSize(
             find.ancestor(of: reset, matching: find.byType(TfButton)),
@@ -507,9 +514,9 @@ void main() {
   group('keyboard', () {
     testWidgets('the theme control works by keys alone', (tester) async {
       final h = await _pump(tester);
-      // Back button first, the three theme cards, then the light or dark
+      // Back button first, the eight theme cards, then the light or dark
       // control (selected segment).
-      for (var i = 0; i < 5; i++) {
+      for (var i = 0; i < 10; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       }
       await tester.pump();
