@@ -6,11 +6,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../router/app_routes.dart';
 import 'accounts/accounts_screen.dart';
+import 'analytics/finance_analytics_screen.dart';
 import 'budgets/budgets_screen.dart';
 import 'debts/debt_detail_screen.dart';
 import 'debts/debts_screen.dart';
 import 'receipts/receipt_vault_screen.dart';
 import 'savings/savings_screen.dart';
+import 'statements/statements_screen.dart';
 import 'transactions/transactions_screen.dart';
 import 'transfers/transfers_screen.dart';
 
@@ -56,6 +58,18 @@ List<RouteBase> financeChildren() => <RouteBase>[
         path: financeReceiptsSegment,
         name: 'finance-receipts',
         builder: (context, state) => const ReceiptVaultScreen(),
+      ),
+      GoRoute(
+        path: financeStatementsSegment,
+        name: 'finance-statements',
+        builder: (context, state) => StatementsScreen(
+          link: FinanceStatementsRoute.fromState(state),
+        ),
+      ),
+      GoRoute(
+        path: financeAnalyticsSegment,
+        name: 'finance-analytics',
+        builder: (context, state) => const FinanceAnalyticsScreen(),
       ),
       GoRoute(
         path: financeAccountsSegment,

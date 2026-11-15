@@ -12,8 +12,33 @@ import 'package:flutter/material.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
-const double _cell = 14;
-const double _gap = 3;
+/// Side of one day cell and the gap between cells, shared with the
+/// calendar-wide completion heatmap (S-23).
+const double kHeatmapCell = 14;
+const double kHeatmapGap = 3;
+
+/// The columns of a year grid: [items] (one per day, oldest first) laid out in
+/// weeks that start on ISO weekday [firstWeekday] (1 Monday .. 7 Sunday), the
+/// first and last column padded with nulls. A column is one week, a row one
+/// weekday in the locale's order.
+List<List<T?>> heatmapWeeks<T>(
+  Iterable<T> items,
+  LocalDate Function(T item) dateOf, {
+  int firstWeekday = 1,
+}) {
+  final weeks = <List<T?>>[];
+  var week = List<T?>.filled(7, null);
+  for (final item in items) {
+    final row = (dateOf(item).weekday - firstWeekday) % 7;
+    week[row] = item;
+    if (row == 6) {
+      weeks.add(week);
+      week = List<T?>.filled(7, null);
+    }
+  }
+  if (week.any((c) => c != null)) weeks.add(week);
+  return weeks;
+}
 
 class YearHeatmap extends StatefulWidget {
   const YearHeatmap({
@@ -52,20 +77,8 @@ class _YearHeatmapState extends State<YearHeatmap> {
 
   /// Columns of the grid: each a Monday-first week, the first and last
   /// padded with nulls.
-  List<List<HabitDayCell?>> _weeks() {
-    final cells = widget.cells;
-    final weeks = <List<HabitDayCell?>>[];
-    var week = List<HabitDayCell?>.filled(7, null);
-    for (final cell in cells) {
-      week[cell.date.weekday - 1] = cell;
-      if (cell.date.weekday == 7) {
-        weeks.add(week);
-        week = List<HabitDayCell?>.filled(7, null);
-      }
-    }
-    if (week.any((c) => c != null)) weeks.add(week);
-    return weeks;
-  }
+  List<List<HabitDayCell?>> _weeks() =>
+      heatmapWeeks<HabitDayCell>(widget.cells, (c) => c.date);
 
   @override
   void didUpdateWidget(YearHeatmap old) {
@@ -86,7 +99,8 @@ class _YearHeatmapState extends State<YearHeatmap> {
             (w) => w.any((cell) => cell?.date == widget.today),
           )
         : 0;
-    final initial = (currentWeek * (_cell + _gap) - 120).clamp(0, 1e6);
+    final initial =
+        (currentWeek * (kHeatmapCell + kHeatmapGap) - 120).clamp(0, 1e6);
 
     Color? fillOf(HabitDayState s) => switch (s) {
           HabitDayState.done => c.successFill,
@@ -111,7 +125,7 @@ class _YearHeatmapState extends State<YearHeatmap> {
       label: widget.summary,
       excludeSemantics: true,
       child: SizedBox(
-        height: 7 * _cell + 6 * _gap + 2,
+        height: 7 * kHeatmapCell + 6 * kHeatmapGap + 2,
         child: SingleChildScrollView(
           key: const ValueKey('year-heatmap'),
           controller: _scroll,
@@ -124,9 +138,9 @@ class _YearHeatmapState extends State<YearHeatmap> {
                     Column(
                       children: [
                         for (var i = 0; i < 7; i++) ...[
-                          if (i > 0) const SizedBox(height: _gap),
-                          _Cell(
-                            cell: week[i],
+                          if (i > 0) const SizedBox(height: kHeatmapGap),
+                          HeatmapCell(
+                            present: week[i] != null,
                             fill:
                                 week[i] == null ? null : fillOf(week[i]!.state),
                             outline: week[i]?.state == HabitDayState.future
@@ -142,7 +156,7 @@ class _YearHeatmapState extends State<YearHeatmap> {
                         ],
                       ],
                     ),
-                    const SizedBox(width: _gap),
+                    const SizedBox(width: kHeatmapGap),
                   ],
                 ],
               );
@@ -154,47 +168,76 @@ class _YearHeatmapState extends State<YearHeatmap> {
   }
 }
 
-class _Cell extends StatelessWidget {
-  const _Cell({
-    required this.cell,
+/// One day of a heatmap: a small rounded square, outlined when it is today or
+/// selected. [fill] null leaves it empty (a future day shows only [outline]).
+///
+/// With a [semanticLabel] the cell is one labelled node (no tap action, so it
+/// is not a 14 px tap target); the tap still works for a pointer. Without one
+/// the cell is drawn only, and the surrounding region carries the summary.
+class HeatmapCell extends StatelessWidget {
+  const HeatmapCell({
+    super.key,
+    required this.present,
     required this.fill,
     required this.outline,
     required this.isToday,
     required this.todayColour,
     required this.onTap,
+    this.selected = false,
+    this.selectedColour,
+    this.size = kHeatmapCell,
+    this.semanticLabel,
   });
 
-  final HabitDayCell? cell;
+  /// False for the padding before the first and after the last day.
+  final bool present;
   final Color? fill;
   final Color? outline;
   final bool isToday;
   final Color todayColour;
   final VoidCallback? onTap;
+  final bool selected;
+  final Color? selectedColour;
+  final double size;
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
-    if (cell == null) return const SizedBox(width: _cell, height: _cell);
+    if (!present) return SizedBox(width: size, height: size);
     final box = Container(
-      width: _cell,
-      height: _cell,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(3),
-        border: isToday
-            ? Border.all(color: todayColour, width: 2)
-            : outline == null
-                ? null
-                : Border.all(color: outline!),
+        border: selected
+            ? Border.all(color: selectedColour ?? todayColour, width: 2)
+            : isToday
+                ? Border.all(color: todayColour, width: 2)
+                : outline == null
+                    ? null
+                    : Border.all(color: outline!),
       ),
     );
-    if (onTap == null) return box;
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: box,
-      ),
+    Widget cell = box;
+    if (onTap != null) {
+      cell = MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: box,
+        ),
+      );
+    }
+    final label = semanticLabel;
+    if (label == null) return cell;
+    return Semantics(
+      container: true,
+      label: label,
+      selected: selected,
+      excludeSemantics: true,
+      child: cell,
     );
   }
 }

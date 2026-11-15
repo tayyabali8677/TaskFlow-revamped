@@ -36,6 +36,9 @@ Budgets are ceilings at least ten times the measurement, except the migration (a
 | analytics: reader plus six calculators over a year | 232 ms | 20 s |
 | finance: ledger snapshot (20,000 rows) | 267 ms | 15 s |
 | finance: month figures (both currencies) | 41 ms | 10 s |
+| finance trends: net worth, cash flow, categories for every period and both currencies (P15-T07) | 268 ms | 5 s |
+| finance trends: snapshot plus the all-time window, as the screen runs it | 306 ms | 5 s |
+| year heatmap: completion days for one year and for five years (P15-T05) | 46 ms | 2 s |
 | Tasks screen, first frames on 10k tasks | 2.7 s | 30 s |
 | Notes screen on 2k notes | 0.4 s | 20 s |
 | Transactions table / grouped list on 20k rows | 2.6 s / 1.2 s | 60 s each |

@@ -9699,6 +9699,194 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get schedPaletteCommand => _p(super.schedPaletteCommand);
   @override
+  String get heatTitle => _p(super.heatTitle);
+  @override
+  String get heatSubtitle => _p(super.heatSubtitle);
+  @override
+  String get heatOpen => _p(super.heatOpen);
+  @override
+  String get heatBack => _p(super.heatBack);
+  @override
+  String get heatPaletteCommand => _p(super.heatPaletteCommand);
+  @override
+  String get heatYearLabel => _p(super.heatYearLabel);
+  @override
+  String get heatPreviousYear => _p(super.heatPreviousYear);
+  @override
+  String get heatNextYear => _p(super.heatNextYear);
+  @override
+  String get heatThisYear => _p(super.heatThisYear);
+  @override
+  String get heatMetricLabel => _p(super.heatMetricLabel);
+  @override
+  String get heatMetricAll => _p(super.heatMetricAll);
+  @override
+  String get heatMetricTasks => _p(super.heatMetricTasks);
+  @override
+  String get heatMetricHabits => _p(super.heatMetricHabits);
+  @override
+  String get heatTotal => _p(super.heatTotal);
+  @override
+  String get heatCurrentStreak => _p(super.heatCurrentStreak);
+  @override
+  String get heatLongestStreak => _p(super.heatLongestStreak);
+  @override
+  String get heatBestDay => _p(super.heatBestDay);
+  @override
+  String get heatActiveDays => _p(super.heatActiveDays);
+  @override
+  String get heatNone => _p(super.heatNone);
+  @override
+  String get heatSelectHint => _p(super.heatSelectHint);
+  @override
+  String get heatLegendLess => _p(super.heatLegendLess);
+  @override
+  String get heatLegendMore => _p(super.heatLegendMore);
+  @override
+  String get heatShowTable => _p(super.heatShowTable);
+  @override
+  String get heatShowGrid => _p(super.heatShowGrid);
+  @override
+  String get heatTableCaption => _p(super.heatTableCaption);
+  @override
+  String get heatTableMonth => _p(super.heatTableMonth);
+  @override
+  String get heatTableTasks => _p(super.heatTableTasks);
+  @override
+  String get heatTableHabits => _p(super.heatTableHabits);
+  @override
+  String get heatTableTotal => _p(super.heatTableTotal);
+  @override
+  String get heatEmptyBody => _p(super.heatEmptyBody);
+  @override
+  String get heatErrorTitle => _p(super.heatErrorTitle);
+  @override
+  String get heatErrorBody => _p(super.heatErrorBody);
+  @override
+  String get stmtTitle => _p(super.stmtTitle);
+  @override
+  String get stmtPaletteCommand => _p(super.stmtPaletteCommand);
+  @override
+  String get stmtOpenForAccount => _p(super.stmtOpenForAccount);
+  @override
+  String get stmtAccountLabel => _p(super.stmtAccountLabel);
+  @override
+  String get stmtThisMonth => _p(super.stmtThisMonth);
+  @override
+  String get stmtOpening => _p(super.stmtOpening);
+  @override
+  String get stmtClosing => _p(super.stmtClosing);
+  @override
+  String get stmtMoneyIn => _p(super.stmtMoneyIn);
+  @override
+  String get stmtMoneyOut => _p(super.stmtMoneyOut);
+  @override
+  String get stmtLinesTitle => _p(super.stmtLinesTitle);
+  @override
+  String get stmtColDate => _p(super.stmtColDate);
+  @override
+  String get stmtColDescription => _p(super.stmtColDescription);
+  @override
+  String get stmtColCategory => _p(super.stmtColCategory);
+  @override
+  String get stmtColChange => _p(super.stmtColChange);
+  @override
+  String get stmtColBalance => _p(super.stmtColBalance);
+  @override
+  String get stmtUncategorised => _p(super.stmtUncategorised);
+  @override
+  String get stmtKindTransfer => _p(super.stmtKindTransfer);
+  @override
+  String get stmtKindContribution => _p(super.stmtKindContribution);
+  @override
+  String get stmtKindRepayment => _p(super.stmtKindRepayment);
+  @override
+  String get stmtEdited => _p(super.stmtEdited);
+  @override
+  String get stmtReversal => _p(super.stmtReversal);
+  @override
+  String get stmtByCategory => _p(super.stmtByCategory);
+  @override
+  String get stmtAuditLink => _p(super.stmtAuditLink);
+  @override
+  String get stmtEmptyTitle => _p(super.stmtEmptyTitle);
+  @override
+  String get stmtEmptyBody => _p(super.stmtEmptyBody);
+  @override
+  String get stmtNoAccountsTitle => _p(super.stmtNoAccountsTitle);
+  @override
+  String get stmtNoAccountsBody => _p(super.stmtNoAccountsBody);
+  @override
+  String get stmtNoAccountsAction => _p(super.stmtNoAccountsAction);
+  @override
+  String get stmtErrorTitle => _p(super.stmtErrorTitle);
+  @override
+  String get stmtErrorBody => _p(super.stmtErrorBody);
+  @override
+  String get stmtExportPdf => _p(super.stmtExportPdf);
+  @override
+  String get stmtExportCsv => _p(super.stmtExportCsv);
+  @override
+  String get stmtExportSection => _p(super.stmtExportSection);
+  @override
+  String get stmtExportPdfTitle => _p(super.stmtExportPdfTitle);
+  @override
+  String get stmtExportCsvTitle => _p(super.stmtExportCsvTitle);
+  @override
+  String get stmtExportNoAccount => _p(super.stmtExportNoAccount);
+  @override
+  String get stmtExportChange => _p(super.stmtExportChange);
+  @override
+  String get stmtPrintTitle => _p(super.stmtPrintTitle);
+  @override
+  String get stmtPrintPeriod => _p(super.stmtPrintPeriod);
+  @override
+  String get fanlTitle => _p(super.fanlTitle);
+  @override
+  String get fanlSubtitle => _p(super.fanlSubtitle);
+  @override
+  String get fanlPaletteCommand => _p(super.fanlPaletteCommand);
+  @override
+  String get fanlPeriodLabel => _p(super.fanlPeriodLabel);
+  @override
+  String get fanlPeriodAll => _p(super.fanlPeriodAll);
+  @override
+  String get fanlNoAccountsTitle => _p(super.fanlNoAccountsTitle);
+  @override
+  String get fanlNoAccountsBody => _p(super.fanlNoAccountsBody);
+  @override
+  String get fanlNoAccountsAction => _p(super.fanlNoAccountsAction);
+  @override
+  String get fanlUncategorised => _p(super.fanlUncategorised);
+  @override
+  String get fanlNetWorthTitle => _p(super.fanlNetWorthTitle);
+  @override
+  String get fanlNetWorthSubtitle => _p(super.fanlNetWorthSubtitle);
+  @override
+  String get fanlNeedsNetWorth => _p(super.fanlNeedsNetWorth);
+  @override
+  String get fanlCashFlowTitle => _p(super.fanlCashFlowTitle);
+  @override
+  String get fanlCashFlowSubtitle => _p(super.fanlCashFlowSubtitle);
+  @override
+  String get fanlNeedsCashFlow => _p(super.fanlNeedsCashFlow);
+  @override
+  String get fanlLegendIncome => _p(super.fanlLegendIncome);
+  @override
+  String get fanlLegendExpense => _p(super.fanlLegendExpense);
+  @override
+  String get fanlCategoriesTitle => _p(super.fanlCategoriesTitle);
+  @override
+  String get fanlCategoriesSubtitle => _p(super.fanlCategoriesSubtitle);
+  @override
+  String get fanlNeedsCategories => _p(super.fanlNeedsCategories);
+  @override
+  String get fanlTrendTitle => _p(super.fanlTrendTitle);
+  @override
+  String get fanlTrendSubtitle => _p(super.fanlTrendSubtitle);
+  @override
+  String get fanlNeedsTrend => _p(super.fanlNeedsTrend);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -12799,4 +12987,68 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String schedEmptyWindow(int days) => _p(super.schedEmptyWindow(days));
   @override
   String schedDayCount(int count) => _p(super.schedDayCount(count));
+  @override
+  String heatDays(int count) => _p(super.heatDays(count));
+  @override
+  String heatCount(int count) => _p(super.heatCount(count));
+  @override
+  String heatBestDayValue(DateTime date, int count) =>
+      _p(super.heatBestDayValue(date, count));
+  @override
+  String heatDayLabel(DateTime date, int count) =>
+      _p(super.heatDayLabel(date, count));
+  @override
+  String heatDayBreakdown(int tasks, int habits) =>
+      _p(super.heatDayBreakdown(tasks, habits));
+  @override
+  String heatGridLabel(String year, int count) =>
+      _p(super.heatGridLabel(year, count));
+  @override
+  String heatMonthShort(DateTime date) => _p(super.heatMonthShort(date));
+  @override
+  String heatMonthLong(DateTime date) => _p(super.heatMonthLong(date));
+  @override
+  String heatEmptyTitle(String year) => _p(super.heatEmptyTitle(year));
+  @override
+  String stmtDate(DateTime date) => _p(super.stmtDate(date));
+  @override
+  String stmtDateAndCategory(String date, String category) =>
+      _p(super.stmtDateAndCategory(date, category));
+  @override
+  String stmtRowLabel(
+          String date, String description, String change, String balance) =>
+      _p(super.stmtRowLabel(date, description, change, balance));
+  @override
+  String stmtBalanceRowLabel(String date, String description, String balance) =>
+      _p(super.stmtBalanceRowLabel(date, description, balance));
+  @override
+  String stmtLeftOut(int count) => _p(super.stmtLeftOut(count));
+  @override
+  String stmtExportBody(String account, String month) =>
+      _p(super.stmtExportBody(account, month));
+  @override
+  String fanlPeriodMonths(int count) => _p(super.fanlPeriodMonths(count));
+  @override
+  String fanlMonthShort(DateTime date) => _p(super.fanlMonthShort(date));
+  @override
+  String fanlNetWorthSummary(String first, String firstMonth, String last,
+          String lastMonth, String change) =>
+      _p(super.fanlNetWorthSummary(first, firstMonth, last, lastMonth, change));
+  @override
+  String fanlCashFlowSummary(String income, String expense, String net) =>
+      _p(super.fanlCashFlowSummary(income, expense, net));
+  @override
+  String fanlCashFlowRow(String income, String expense, String net) =>
+      _p(super.fanlCashFlowRow(income, expense, net));
+  @override
+  String fanlShare(int percent) => _p(super.fanlShare(percent));
+  @override
+  String fanlCategoryValue(String amount, String share) =>
+      _p(super.fanlCategoryValue(amount, share));
+  @override
+  String fanlCategoriesSummary(String category, String amount, String share) =>
+      _p(super.fanlCategoriesSummary(category, amount, share));
+  @override
+  String fanlTrendSummary(String category, String first, String last) =>
+      _p(super.fanlTrendSummary(category, first, last));
 }

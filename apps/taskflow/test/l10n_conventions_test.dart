@@ -149,6 +149,9 @@ const _prefixes = <String>{
   'dnote', // Daily note S-04 (P15-T02)
   'sview', // Saved views S-12 (P15-T03)
   'sched', // Schedule S-20 (P15-T04)
+  'heat', // Year heatmap of completions S-23 (P15-T05)
+  'stmt', // Monthly statements S-68 (P15-T06)
+  'fanl', // Finance analytics and trends S-69 (P15-T07)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

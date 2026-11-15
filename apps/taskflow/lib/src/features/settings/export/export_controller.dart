@@ -141,13 +141,17 @@ class ExportController extends Notifier<ExportRunState> {
   /// Builds exporter [id] and offers the file. [dueLabel] is the word for
   /// "Due" written into calendar events.
   ///
-  /// [printLabels] are the words of the print outputs. With [copy] the text
+  /// [printLabels] are the words of the print outputs. The statement outputs
+  /// (S-68) take the account and month to print and their words. With [copy] the text
   /// of a text output goes to the clipboard instead of a file.
   Future<void> run(
     String id, {
     required String dialogTitle,
     required String dueLabel,
     PrintLabels? printLabels,
+    String? statementAccountId,
+    LocalMonth? statementMonth,
+    StatementLabels? statementLabels,
     bool copy = false,
   }) async {
     final busy = ref.read(dataBusyProvider.notifier);
@@ -170,6 +174,9 @@ class ExportController extends Notifier<ExportRunState> {
             csvUtf8Bom: choices.csvUtf8Bom,
             dueLabel: dueLabel,
             printLabels: printLabels,
+            statementAccountId: statementAccountId,
+            statementMonth: statementMonth,
+            statementLabels: statementLabels,
           ),
           onProgress: (p) {
             if (state.runningId == id) {

@@ -257,6 +257,90 @@ void main() {
     });
   });
 
+  group('finance trends and the year heatmap (P15-T05, T07)', () {
+    test('trends over five years of transactions, every period', () async {
+      final snap = await LedgerReadModel(db).snapshot();
+      await within(
+        'finance trends: net worth, cash flow, categories (all periods)',
+        const Duration(seconds: 5),
+        () async {
+          for (final cur in [Currency.pkr, Currency.usd]) {
+            for (final period in FinanceTrendPeriod.values) {
+              final t = FinanceAnalytics.trends(
+                snap.ledger,
+                currency: cur,
+                period: period,
+                today: today,
+              );
+              expect(t.cashFlow.length, t.months.length);
+              expect(t.netWorth.length, t.months.length);
+              if (period == FinanceTrendPeriod.all) {
+                // five years of months, from the first record
+                expect(t.months.length, greaterThan(55));
+                expect(t.hasRecords, isTrue);
+              }
+            }
+          }
+        },
+      );
+    });
+
+    test('the reader plus trends, as the screen runs them', () async {
+      await within(
+        'finance trends: snapshot + all-time window',
+        const Duration(seconds: 5),
+        () async {
+          final snap = await LedgerReadModel(db).snapshot();
+          FinanceAnalytics.trends(
+            snap.ledger,
+            currency: Currency.pkr,
+            period: FinanceTrendPeriod.all,
+            today: today,
+          );
+        },
+      );
+    });
+
+    test('the net worth series ends at the ledger net worth', () async {
+      final snap = await LedgerReadModel(db).snapshot();
+      final t = FinanceAnalytics.trends(
+        snap.ledger,
+        currency: Currency.pkr,
+        period: FinanceTrendPeriod.all,
+        today: today,
+      );
+      expect(
+        t.netWorth.last.netWorth,
+        snap.ledger.netWorthByCurrency()[Currency.pkr],
+        reason: 'no record is dated after this month in the generated data',
+      );
+    });
+
+    test('completions per day over a year and over five years', () async {
+      final reader = AnalyticsReader(db);
+      await within(
+        'heatmap: completion days (year, then five years)',
+        const Duration(seconds: 2),
+        () async {
+          final year = await reader.completionDays(
+            today.addDays(-364),
+            today,
+          );
+          final five = await reader.completionDays(
+            today.addDays(-365 * 5),
+            today,
+          );
+          expect(year.tasks, isNotEmpty);
+          expect(year.habits, isNotEmpty);
+          expect(
+            five.tasks.values.fold<int>(0, (a, b) => a + b),
+            greaterThan(year.tasks.values.fold<int>(0, (a, b) => a + b)),
+          );
+        },
+      );
+    });
+  });
+
   test('the fixed generator is deterministic', () async {
     Future<String> fingerprint(DatabaseConnectionUser d) async {
       final r = await d

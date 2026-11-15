@@ -18,6 +18,7 @@ import '../value_objects/local_date.dart';
 import '../value_objects/local_month.dart';
 import '../value_objects/money.dart';
 import 'category_flow.dart';
+import 'ledger.dart';
 import 'ledger_record.dart';
 
 final class MonthFlow {
@@ -153,7 +154,190 @@ final class AnalyticsReadiness {
   final bool canProject;
 }
 
+/// How far back the trends screen looks (S-69).
+enum FinanceTrendPeriod {
+  months3(3),
+  months6(6),
+  months12(12),
+
+  /// From the first month with any record to this month.
+  all(null);
+
+  const FinanceTrendPeriod(this.months);
+
+  /// The number of months ending this month, or null for [all].
+  final int? months;
+}
+
+/// Net worth at the end of one month.
+final class NetWorthPoint {
+  const NetWorthPoint({required this.month, required this.netWorth});
+
+  final LocalMonth month;
+  final Money netWorth;
+}
+
+/// One category's spending in each month of a [FinanceTrends] window.
+final class CategoryTrend {
+  const CategoryTrend({
+    required this.categoryId,
+    required this.perMonth,
+    required this.total,
+    required this.shareBasisPoints,
+  });
+
+  /// The category id, or the empty string for uncategorised.
+  final String categoryId;
+
+  /// Aligned with [FinanceTrends.months].
+  final List<Money> perMonth;
+  final Money total;
+
+  /// This category's share of all positive category spending in the window.
+  final int shareBasisPoints;
+}
+
+/// Everything the trends screen draws, computed once from one ledger so the
+/// charts and the numbers beside them cannot disagree.
+final class FinanceTrends {
+  const FinanceTrends({
+    required this.currency,
+    required this.months,
+    required this.netWorth,
+    required this.cashFlow,
+    required this.categories,
+    required this.hasRecords,
+  });
+
+  final Currency currency;
+
+  /// Oldest first, ending this month.
+  final List<LocalMonth> months;
+
+  /// Net worth at each month end, aligned with [months].
+  final List<NetWorthPoint> netWorth;
+
+  /// Income and expense of each month, aligned with [months].
+  final List<MonthFlow> cashFlow;
+
+  /// The categories with the most spending in the window, largest first.
+  final List<CategoryTrend> categories;
+
+  /// Whether the ledger has any live record in [currency] at all.
+  final bool hasRecords;
+
+  Money get totalIncome => cashFlow.fold(
+      Money.zero(currency), (Money a, MonthFlow f) => a + f.income);
+  Money get totalExpense => cashFlow.fold(
+      Money.zero(currency), (Money a, MonthFlow f) => a + f.expense);
+}
+
 abstract final class FinanceAnalytics {
+  /// The months a trends window covers: the last [period] months ending at
+  /// [today]'s month, or for [FinanceTrendPeriod.all] from [earliest] (this
+  /// month when there is no record) to [today]'s month.
+  static List<LocalMonth> monthsFor(
+    FinanceTrendPeriod period, {
+    required LocalDate today,
+    LocalMonth? earliest,
+  }) {
+    final last = LocalMonth.of(today);
+    final count = period.months;
+    final first = count != null
+        ? last.plusMonths(1 - count)
+        : (earliest == null || earliest > last ? last : earliest);
+    return first.through(last);
+  }
+
+  /// Net worth in [currency] at the end of each of [months]: the sum over the
+  /// accounts of that currency of `opening + every live movement dated on or
+  /// before the month's last day`. Archived accounts count, as they do in
+  /// `Ledger.netWorthByCurrency`. Each account's movements are read once.
+  static List<NetWorthPoint> netWorthOverTime(
+    Ledger ledger, {
+    required Currency currency,
+    required List<LocalMonth> months,
+  }) {
+    final ends = [for (final m in months) m.end];
+    final totals = List<Money>.filled(months.length, Money.zero(currency));
+    for (final id in ledger.accountIds) {
+      final opening = ledger.openingOf(id)!;
+      if (opening.currency != currency) continue;
+      final moves = ledger.movementsOf(id)
+        ..sort((a, b) => a.date.compareTo(b.date));
+      var running = opening.openingBalance;
+      var i = 0;
+      for (var k = 0; k < ends.length; k++) {
+        while (i < moves.length && moves[i].date <= ends[k]) {
+          running += moves[i].change;
+          i++;
+        }
+        totals[k] += running;
+      }
+    }
+    return [
+      for (var k = 0; k < months.length; k++)
+        NetWorthPoint(month: months[k], netWorth: totals[k]),
+    ];
+  }
+
+  /// The trends screen's data for [period]: net worth, cash flow and the
+  /// [categoryLimit] biggest spending categories, all in [currency].
+  static FinanceTrends trends(
+    Ledger ledger, {
+    required Currency currency,
+    required FinanceTrendPeriod period,
+    required LocalDate today,
+    int categoryLimit = 5,
+  }) {
+    LocalDate? first;
+    void seen(LocalDate d, Currency c) {
+      if (c == currency && (first == null || d < first!)) first = d;
+    }
+
+    for (final e in ledger.liveEntries) {
+      seen(e.date, e.amount.currency);
+    }
+    for (final t in ledger.liveTransfers) {
+      seen(t.date, t.amount.currency);
+    }
+    final months = monthsFor(
+      period,
+      today: today,
+      earliest: first == null ? null : LocalMonth.of(first!),
+    );
+    final entries = ledger.liveEntries;
+    final flow = incomeVsExpense(entries, currency: currency, months: months);
+    final top = topCategories(
+      entries,
+      currency: currency,
+      from: months.first.start,
+      to: months.last.end,
+      limit: categoryLimit,
+    );
+    final series = spendByCategoryOverTime(
+      entries,
+      currency: currency,
+      months: months,
+    );
+    return FinanceTrends(
+      currency: currency,
+      months: months,
+      netWorth: netWorthOverTime(ledger, currency: currency, months: months),
+      cashFlow: flow,
+      categories: [
+        for (final t in top)
+          CategoryTrend(
+            categoryId: t.categoryId,
+            perMonth: series[t.categoryId]!,
+            total: t.total,
+            shareBasisPoints: t.shareBasisPoints,
+          ),
+      ],
+      hasRecords: first != null,
+    );
+  }
+
   static const int minEntriesToSummarise = 3;
   static const int minDaysToSummarise = 2;
   static const int minDaysElapsedToProject = 2;

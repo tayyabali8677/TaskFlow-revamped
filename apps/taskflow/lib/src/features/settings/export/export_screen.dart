@@ -11,13 +11,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tf_data/tf_data.dart'
-    show ExportIds, ExportOverview, PrintExportIds;
+    show ExportIds, ExportOverview, PrintExportIds, StatementExportIds;
+import 'package:tf_domain/tf_domain.dart' show statementMonthTitle;
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../di/data_busy.dart';
 import '../../../di/export_providers.dart';
 import '../../../l10n/l10n.dart';
+import '../../../l10n/format_scope.dart';
 import '../../../router/app_router.dart';
+import '../../../router/app_routes.dart' show FinanceStatementsRoute;
+import '../../finance/statements/statement_labels.dart';
+import '../../finance/statements/statement_providers.dart';
+import '../../onboarding/modules.dart';
+import '../../onboarding/onboarding_providers.dart';
 import '../data_backup/shared_widgets.dart';
 import 'export_controller.dart';
 import 'print_labels.dart';
@@ -72,11 +79,11 @@ class ExportScreen extends ConsumerWidget {
             ],
             const SizedBox(height: TfSpacing.s6),
             if (run.isRunning) ...[
-              _RunBlock(run: run),
+              ExportRunBlock(run: run),
               const SizedBox(height: TfSpacing.s5),
             ],
             if (run.notice != null) ...[
-              _NoticeView(notice: run.notice!),
+              ExportNoticeView(notice: run.notice!),
               const SizedBox(height: TfSpacing.s5),
             ],
             overview.when(
@@ -143,11 +150,79 @@ class _Sections extends ConsumerWidget {
     );
   }
 
+  /// Runs a statement output for the account and month chosen on the
+  /// Statements screen.
+  void _runStatement(
+    WidgetRef ref,
+    BuildContext context,
+    String id,
+    String title,
+  ) {
+    final l10n = context.l10n;
+    final selection = ref.read(statementSelectionProvider);
+    unawaited(
+      ref.read(exportControllerProvider.notifier).run(
+            id,
+            dialogTitle: title,
+            dueLabel: l10n.exportIcsDueWord,
+            statementAccountId: ref.read(statementAccountIdProvider),
+            statementMonth: selection.month,
+            statementLabels:
+                buildStatementLabels(l10n, TfFormatScope.of(context)),
+          ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final choices = ref.watch(exportChoicesProvider);
     final notifier = ref.read(exportChoicesProvider.notifier);
+    final financeOn = (ref.watch(moduleSelectionProvider).asData?.value ??
+            ModuleSelection.all)
+        .isEnabled(AppModule.finance);
+    final statement = ref.watch(statementProvider).asData?.value;
+    final statementLines = statement?.statement.lines.length ?? 0;
+    final statementBody = statement == null
+        ? l10n.stmtExportNoAccount
+        : l10n.stmtExportBody(
+            statement.account.name,
+            statementMonthTitle(
+              statement.statement.month,
+              TfFormatScope.of(context),
+            ),
+          );
+
+    Widget statementRow(String id, String name, String buttonLabel) {
+      final disabled = blocked
+          ? l10n.exportBusyReason
+          : statementLines == 0
+              ? l10n.exportNothingReason
+              : null;
+      return _ExportRow(
+        key: ValueKey('export-$id'),
+        title: name,
+        body: statementBody,
+        buttonLabel: buttonLabel,
+        disabledReason: disabled,
+        onPressed: disabled != null
+            ? null
+            : () => _runStatement(ref, context, id, name),
+        extra: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: IntrinsicWidth(
+            child: TfButton.tertiary(
+              key: ValueKey('export-$id-change'),
+              label: l10n.stmtExportChange,
+              onPressed: () => FinanceStatementsRoute(
+                accountId: ref.read(statementAccountIdProvider),
+                month: ref.read(statementSelectionProvider).month,
+              ).go(context),
+            ),
+          ),
+        ),
+      );
+    }
 
     Widget csvRow(String id, String name, int count) => _ExportRow(
           key: ValueKey('export-$id'),
@@ -321,6 +396,22 @@ class _Sections extends ConsumerWidget {
           1,
           copyLabel: l10n.printButtonCopy,
         ),
+        if (financeOn) ...[
+          const GroupDivider(),
+          SubHeading(l10n.stmtExportSection),
+          const SizedBox(height: TfSpacing.s3),
+          statementRow(
+            StatementExportIds.pdf,
+            l10n.stmtExportPdfTitle,
+            l10n.stmtExportPdf,
+          ),
+          const SizedBox(height: TfSpacing.s4),
+          statementRow(
+            StatementExportIds.csv,
+            l10n.stmtExportCsvTitle,
+            l10n.stmtExportCsv,
+          ),
+        ],
       ],
     );
   }
@@ -410,12 +501,14 @@ String _exporterName(AppLocalizations l10n, String id) => switch (id) {
       PrintExportIds.weekPdf => l10n.printWeekTitle,
       PrintExportIds.dashboardPdf => l10n.printDashboardTitle,
       PrintExportIds.standupText => l10n.printStandupTitle,
+      StatementExportIds.pdf => l10n.stmtExportPdfTitle,
+      StatementExportIds.csv => l10n.stmtExportCsvTitle,
       _ => id,
     };
 
 /// Real progress with a count and a Cancel, never an indeterminate spinner.
-class _RunBlock extends ConsumerWidget {
-  const _RunBlock({required this.run});
+class ExportRunBlock extends ConsumerWidget {
+  const ExportRunBlock({super.key, required this.run});
 
   final ExportRunState run;
 
@@ -442,8 +535,8 @@ class _RunBlock extends ConsumerWidget {
   }
 }
 
-class _NoticeView extends StatelessWidget {
-  const _NoticeView({required this.notice});
+class ExportNoticeView extends StatelessWidget {
+  const ExportNoticeView({super.key, required this.notice});
 
   final ExportNotice notice;
 

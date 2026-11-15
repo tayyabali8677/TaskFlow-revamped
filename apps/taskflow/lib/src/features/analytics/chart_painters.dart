@@ -107,17 +107,43 @@ String _short(double v) =>
 /// Axes shared by the bar and line charts: a baseline, a top gridline with its
 /// value, and a few x labels.
 class _Frame {
-  _Frame(this.size, this.style, this.axis, this.maxY, this.xLabels);
+  _Frame(
+    this.size,
+    this.style,
+    this.axis,
+    this.maxY,
+    this.xLabels, {
+    this.minY = 0,
+    this.left = 34,
+    this.label,
+  });
 
   final Size size;
   final TextStyle style;
   final Color axis;
   final double maxY;
+
+  /// The bottom of the value axis: zero, or below it for a series that goes
+  /// negative (net worth with debts).
+  final double minY;
   final List<String> xLabels;
 
-  static const double left = 34;
+  /// Width kept for the value labels on the left; money needs more than a
+  /// count does.
+  final double left;
+
+  /// Writes an axis value (a compact amount); null writes plain numbers.
+  final String Function(double value)? label;
+
   static const double bottom = 20;
   static const double top = 8;
+
+  double yAt(double v) {
+    final span = maxY - minY;
+    return span <= 0
+        ? plot.bottom
+        : plot.bottom - plot.height * ((v - minY) / span);
+  }
 
   Rect get plot =>
       Rect.fromLTRB(left, top, size.width - 4, size.height - bottom);
@@ -129,11 +155,20 @@ class _Frame {
     final r = plot;
     canvas.drawLine(r.bottomLeft, r.bottomRight, paint);
     canvas.drawLine(r.topLeft, r.topRight, paint..color = axis.withAlpha(90));
-    final top = _text(_short(maxY), style, maxWidth: left - 4);
+    String text(double v) =>
+        label != null ? label!(v) : (v == 0 ? '0' : _short(v));
+    final top = _text(text(maxY), style, maxWidth: left - 4);
     top.paint(canvas, Offset(left - 4 - top.width, r.top - top.height / 2));
-    final zero = _text('0', style);
-    zero.paint(
-        canvas, Offset(left - 4 - zero.width, r.bottom - zero.height / 2));
+    final low = _text(text(minY), style, maxWidth: left - 4);
+    low.paint(canvas, Offset(left - 4 - low.width, r.bottom - low.height / 2));
+    if (minY < 0 && maxY > 0) {
+      // The zero line of a series that crosses it.
+      final y = yAt(0);
+      canvas.drawLine(
+          Offset(r.left, y), Offset(r.right, y), paint..color = axis);
+      final zero = _text(text(0), style, maxWidth: left - 4);
+      zero.paint(canvas, Offset(left - 4 - zero.width, y - zero.height / 2));
+    }
   }
 
   void drawX(Canvas canvas, double Function(int i) xAt) {
@@ -159,6 +194,9 @@ class BarsPainter extends CustomPainter {
     required this.axis,
     this.showValues = false,
     this.progress = 1,
+    this.leftGutter = 34,
+    this.axisLabel,
+    this.mirror = false,
   });
 
   final List<List<double>> series;
@@ -168,6 +206,13 @@ class BarsPainter extends CustomPainter {
   final Color axis;
   final bool showValues;
 
+  /// Width of the value labels on the left, and how they are written.
+  final double leftGutter;
+  final String Function(double value)? axisLabel;
+
+  /// Draws the first x position at the right (a right-to-left layout).
+  final bool mirror;
+
   /// Draw-in progress from 0 to 1; the bars grow from the baseline.
   final double progress;
 
@@ -175,7 +220,9 @@ class BarsPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final all = series.expand((s) => s);
     final maxY = niceMax(all.isEmpty ? 1 : all.reduce(math.max));
-    final f = _Frame(size, style, axis, maxY, xLabels)..draw(canvas);
+    final f = _Frame(size, style, axis, maxY, xLabels,
+        left: leftGutter, label: axisLabel)
+      ..draw(canvas);
     final r = f.plot;
     final n = xLabels.length;
     if (n == 0) return;
@@ -183,7 +230,7 @@ class BarsPainter extends CustomPainter {
     final group = slot * 0.72;
     final bar = group / series.length;
     for (var i = 0; i < n; i++) {
-      final x0 = r.left + slot * i + (slot - group) / 2;
+      final x0 = r.left + slot * (mirror ? n - 1 - i : i) + (slot - group) / 2;
       for (var s = 0; s < series.length; s++) {
         final v = series[s][i];
         final h = r.height * (v / maxY) * progress;
@@ -203,7 +250,10 @@ class BarsPainter extends CustomPainter {
         }
       }
     }
-    f.drawX(canvas, (i) => r.left + slot * i + slot / 2);
+    f.drawX(
+      canvas,
+      (i) => r.left + slot * (mirror ? n - 1 - i : i) + slot / 2,
+    );
   }
 
   @override
@@ -211,7 +261,8 @@ class BarsPainter extends CustomPainter {
       old.series != series ||
       old.colors != colors ||
       old.xLabels != xLabels ||
-      old.progress != progress;
+      old.progress != progress ||
+      old.mirror != mirror;
 }
 
 /// One or more lines over the same x positions.
@@ -225,6 +276,10 @@ class LinesPainter extends CustomPainter {
     this.fillFirst = false,
     this.dashedLast = false,
     this.progress = 1,
+    this.leftGutter = 34,
+    this.axisLabel,
+    this.allowNegative = false,
+    this.mirror = false,
   });
 
   final List<List<double>> series;
@@ -233,6 +288,17 @@ class LinesPainter extends CustomPainter {
   final TextStyle style;
   final Color axis;
   final bool fillFirst;
+
+  /// Width of the value labels on the left, and how they are written.
+  final double leftGutter;
+  final String Function(double value)? axisLabel;
+
+  /// Lets the value axis go below zero (a net worth with debts); otherwise
+  /// the axis starts at zero.
+  final bool allowNegative;
+
+  /// Draws the first x position at the right (a right-to-left layout).
+  final bool mirror;
 
   /// Draws the last series dashed (an ideal pace).
   final bool dashedLast;
@@ -244,13 +310,23 @@ class LinesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final all = series.expand((s) => s);
-    final maxY = niceMax(all.isEmpty ? 1 : all.reduce(math.max));
-    final f = _Frame(size, style, axis, maxY, xLabels)..draw(canvas);
+    final top = all.isEmpty ? 0.0 : all.reduce(math.max);
+    final low = all.isEmpty ? 0.0 : all.reduce(math.min);
+    final negative = allowNegative && low < 0;
+    final maxY = negative ? (top <= 0 ? 0.0 : niceMax(top)) : niceMax(top);
+    final minY = negative ? -niceMax(-low) : 0.0;
+    final f = _Frame(size, style, axis, maxY, xLabels,
+        minY: minY, left: leftGutter, label: axisLabel)
+      ..draw(canvas);
     final r = f.plot;
     final n = xLabels.length;
     if (n == 0) return;
-    double xAt(int i) => n == 1 ? r.center.dx : r.left + r.width * i / (n - 1);
-    double yAt(double v) => r.bottom - r.height * (v / maxY);
+    double xAt(int i) {
+      final x = n == 1 ? r.center.dx : r.left + r.width * i / (n - 1);
+      return mirror ? r.left + r.right - x : x;
+    }
+
+    double yAt(double v) => f.yAt(v);
     for (var s = 0; s < series.length; s++) {
       final path = Path();
       for (var i = 0; i < n; i++) {
@@ -259,9 +335,10 @@ class LinesPainter extends CustomPainter {
       }
       final color = colors[s % colors.length];
       if (fillFirst && s == 0) {
+        final base = yAt(0.clamp(minY, maxY).toDouble());
         final area = Path.from(path)
-          ..lineTo(xAt(n - 1), r.bottom)
-          ..lineTo(xAt(0), r.bottom)
+          ..lineTo(xAt(n - 1), base)
+          ..lineTo(xAt(0), base)
           ..close();
         canvas.drawPath(
           area,
@@ -306,7 +383,8 @@ class LinesPainter extends CustomPainter {
       old.series != series ||
       old.colors != colors ||
       old.xLabels != xLabels ||
-      old.progress != progress;
+      old.progress != progress ||
+      old.mirror != mirror;
 }
 
 /// A ring split by [values].

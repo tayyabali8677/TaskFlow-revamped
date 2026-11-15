@@ -60,6 +60,8 @@ void main() {
         PrintExportIds.weekPdf,
         PrintExportIds.dashboardPdf,
         PrintExportIds.standupText,
+        StatementExportIds.pdf,
+        StatementExportIds.csv,
       ]);
       expect(registry.inGroup(ExportIds.groupSpreadsheet), hasLength(5));
       expect(registry[ExportIds.icsSchedule]!.format, ExportFormat.ics);

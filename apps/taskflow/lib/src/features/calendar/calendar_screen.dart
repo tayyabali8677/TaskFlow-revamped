@@ -240,6 +240,11 @@ class CalendarHeader extends ConsumerWidget {
                   label: l10n.planFromCalendar,
                   onPressed: () => PlanRoute(date: view.anchor).go(context),
                 ),
+                TfButton.tertiary(
+                  key: const ValueKey('calendar-heatmap-link'),
+                  label: l10n.heatOpen,
+                  onPressed: () => const CalendarHeatmapRoute().go(context),
+                ),
                 if (!android)
                   TfButton.primary(
                     label: l10n.calAddTask,
