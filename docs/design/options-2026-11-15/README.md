@@ -725,3 +725,38 @@ Fonts:
 What stays unchanged: layout, spacing, radii, motion, components, the user-selectable accents, Noto Naskh Arabic for Arabic and Urdu, the Chinese system fallback, tabular figures, weights 400 and 500, sentence case, the Today two-column layout, and all copy.
 
 Not covered here: the Today right column and the priority and status glyph shapes (items 3 and 5 of the brief). The mocks show a filled Focus block and a Next up row as a direction for the column; making the glyphs 18 px filled shapes is a component change that I have not tried. Colours alone will not fix them.
+
+## 8. Grove with the paper (light) sidebar
+
+Requested follow-up. Light only changes the rail; everything else (colours, Newsreader + Figtree, `TfSymbols` fallback, tangerine budget) is as in Grove, and dark is unchanged (rail `#14271E`, lighter than the canvas `#0F1511`). Previews are in `grove-paper/`:
+
+- `before-after-today-desktop-light.png`, `before-after-today-desktop-dark.png`, `before-after-tasks-android-light.png`, `before-after-tasks-android-dark.png`, `before-after-money-desktop-light.png`, `before-after-appearance-android-light.png`: left is the current Tidewater with Tinos and Inter (rendered fresh from the base commit), right is Grove with the paper sidebar.
+- `overall-original-current-grove-paper.png`: three columns, original navy and copper, current Tidewater, Grove paper rail. The navy and copper column is the existing audit render (`docs/screenshots/design-audit/palettes/baseline`), so its layout is the older one and not pixel-identical to the other two.
+- `swatches-light.png`, `swatches-dark.png`: every colour with its hex.
+
+| Role (light) | Hex |
+|---|---|
+| Rail background | `#EAE4D6` |
+| Idle text and wordmark (Newsreader) | `#1F3A2D` |
+| Muted text (counts) | `#475A50` |
+| Active text | `#144A36` |
+| Active pill | `#C6DAC6` |
+| Divider | `#D9D2C0` |
+| Hover pill | midpoint of rail and pill, about `#D8E1D0` |
+
+The rail is `#EAE4D6` against the canvas `#F5F2EA` (1.13:1), a visible but light step, and the active pill is a soft green `#C6DAC6` with the evergreen label `#144A36`. Contrast of every rail pair:
+
+| Pair | Need | Ratio |
+|---|---|---|
+| Idle text on rail | 4.5:1 | 9.74 |
+| Muted text on rail | 4.5:1 | 5.82 |
+| Idle text on active pill | 4.5:1 | 8.37 |
+| Active text on active pill | 4.5:1 | 6.91 |
+| Muted text on active pill | 4.5:1 | 5.00 |
+| Icons (idle text colour) on rail | 3:1 | 9.74 |
+| Focus ring on rail | 3:1 | 4.71 |
+| Focus ring on active pill | 3:1 | 4.05 |
+| Rail vs canvas (distinction, not a requirement) | 1:1 | 1.13 |
+| Active pill vs rail (distinction) | 1:1 | 1.16 |
+
+All text and icon pairs pass. Dark rail pairs are the Grove ones in section 3A. Apply it by using these six values in `TfSidebarSet.light` instead of the evergreen rail values; no other file changes.
