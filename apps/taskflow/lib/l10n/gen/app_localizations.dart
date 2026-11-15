@@ -36202,6 +36202,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits.'**
   String get langNumNote;
+
+  /// No description provided for @logbookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Logbook'**
+  String get logbookTitle;
+
+  /// No description provided for @logbookIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks you completed, newest first, grouped by the day you finished them.'**
+  String get logbookIntro;
+
+  /// No description provided for @logbookBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Tasks'**
+  String get logbookBack;
+
+  /// Heading of the logbook group for the current day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get logbookToday;
+
+  /// Heading of the logbook group for the day before today.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get logbookYesterday;
+
+  /// How many tasks were completed on one day, beside the day heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
+  String logbookDayCount(int count);
+
+  /// Under a completed task. time is a clock time such as 3:42 PM.
+  ///
+  /// In en, this message translates to:
+  /// **'Done at {time}'**
+  String logbookDoneAt(String time);
+
+  /// Under a completed task. time is a clock time such as 3:42 PM; project is the project name.
+  ///
+  /// In en, this message translates to:
+  /// **'Done at {time} in {project}'**
+  String logbookDoneAtIn(String time, String project);
+
+  /// Screen reader name of a logbook row: the task title, then when it was completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {title}. {detail}'**
+  String logbookRowLabel(String title, String detail);
+
+  /// No description provided for @logbookEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing completed yet'**
+  String get logbookEmptyTitle;
+
+  /// No description provided for @logbookEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks you finish appear here, newest first, so you can look back at what you got done.'**
+  String get logbookEmptyBody;
+
+  /// No description provided for @logbookEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Tasks'**
+  String get logbookEmptyAction;
+
+  /// No description provided for @logbookLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show earlier tasks'**
+  String get logbookLoadMore;
+
+  /// No description provided for @logbookPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Logbook'**
+  String get logbookPaletteCommand;
+
+  /// No description provided for @dnoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s note'**
+  String get dnoteTitle;
+
+  /// A quiet link on Today that opens the note for the current date.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s note'**
+  String get dnoteLink;
+
+  /// No description provided for @dnoteCreatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Created today\'s note.'**
+  String get dnoteCreatedToast;
+
+  /// No description provided for @dnoteErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s note could not be opened'**
+  String get dnoteErrorTitle;
+
+  /// No description provided for @dnoteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get dnoteError;
+
+  /// No description provided for @dnoteRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dnoteRetry;
+
+  /// No description provided for @dnotePaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open today\'s note'**
+  String get dnotePaletteCommand;
+
+  /// No description provided for @sviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved views'**
+  String get sviewTitle;
+
+  /// No description provided for @sviewEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved views yet'**
+  String get sviewEmptyTitle;
+
+  /// No description provided for @sviewEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the current view, filters, sort and grouping under a name and bring them back in one tap. Views stay on this device.'**
+  String get sviewEmptyBody;
+
+  /// No description provided for @sviewSaveCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Save current view'**
+  String get sviewSaveCurrent;
+
+  /// No description provided for @sviewSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this view'**
+  String get sviewSaveTitle;
+
+  /// No description provided for @sviewSaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the current view mode, filters, sort and grouping.'**
+  String get sviewSaveBody;
+
+  /// No description provided for @sviewNameField.
+  ///
+  /// In en, this message translates to:
+  /// **'View name'**
+  String get sviewNameField;
+
+  /// No description provided for @sviewSaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sviewSaveConfirm;
+
+  /// No description provided for @sviewRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename view'**
+  String get sviewRenameTitle;
+
+  /// No description provided for @sviewRenameConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get sviewRenameConfirm;
+
+  /// No description provided for @sviewCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sviewCancel;
+
+  /// No description provided for @sviewNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the view a name.'**
+  String get sviewNameRequired;
+
+  /// No description provided for @sviewNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String sviewNameTooLong(int max);
+
+  /// No description provided for @sviewNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'A view with that name already exists.'**
+  String get sviewNameTaken;
+
+  /// No description provided for @sviewFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to {max} saved views. Delete one to save another.'**
+  String sviewFull(int max);
+
+  /// No description provided for @sviewSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved view “{name}”.'**
+  String sviewSavedToast(String name);
+
+  /// No description provided for @sviewDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted view “{name}”.'**
+  String sviewDeletedToast(String name);
+
+  /// Screen reader name of a saved view row: its name, then what it holds in words.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply view {name}. {summary}'**
+  String sviewApplyLabel(String name, String summary);
+
+  /// No description provided for @sviewMoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for view {name}'**
+  String sviewMoreLabel(String name);
+
+  /// No description provided for @sviewRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get sviewRename;
+
+  /// No description provided for @sviewDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get sviewDelete;
+
+  /// Part of a saved view summary when the project it names no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Project: deleted'**
+  String get sviewProjectGone;
+
+  /// Part of a saved view summary when the tag it names no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag: deleted'**
+  String get sviewTagGone;
+
+  /// Part of a saved view summary: the search text it filters by.
+  ///
+  /// In en, this message translates to:
+  /// **'Text: {text}'**
+  String sviewSummaryText(String text);
+
+  /// No description provided for @sviewAppliedMissingProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied “{name}”. Its project no longer exists, so that filter was left out.'**
+  String sviewAppliedMissingProject(String name);
+
+  /// No description provided for @sviewAppliedMissingTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied “{name}”. Its tag no longer exists, so that filter was left out.'**
+  String sviewAppliedMissingTag(String name);
+
+  /// No description provided for @sviewAppliedMissingBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied “{name}”. Its project and tag no longer exist, so those filters were left out.'**
+  String sviewAppliedMissingBoth(String name);
+
+  /// No description provided for @sviewLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved views could not load'**
+  String get sviewLoadErrorTitle;
+
+  /// No description provided for @sviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks are not affected. Try again.'**
+  String get sviewLoadError;
+
+  /// No description provided for @sviewRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get sviewRetry;
+
+  /// No description provided for @sviewPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open saved views'**
+  String get sviewPaletteCommand;
+
+  /// No description provided for @schedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get schedTitle;
+
+  /// No description provided for @schedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Tasks'**
+  String get schedBack;
+
+  /// No description provided for @schedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What your repeating tasks will put on the next {days, plural, one{day} other{{days} days}}.'**
+  String schedIntro(int days);
+
+  /// No description provided for @schedEmptyNoRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No repeating tasks yet'**
+  String get schedEmptyNoRulesTitle;
+
+  /// No description provided for @schedEmptyNoRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a task repeat and its coming dates appear here, day by day.'**
+  String get schedEmptyNoRules;
+
+  /// No description provided for @schedEmptyWindowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled'**
+  String get schedEmptyWindowTitle;
+
+  /// No description provided for @schedEmptyWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'No repeating task lands in the next {days, plural, one{day} other{{days} days}}. Paused and ended ones are not listed.'**
+  String schedEmptyWindow(int days);
+
+  /// Heading of the schedule group for the current day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get schedToday;
+
+  /// Heading of the schedule group for the next day.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get schedTomorrow;
+
+  /// How many repeating-task occurrences land on one day, beside the day heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} task} other{{count} tasks}}'**
+  String schedDayCount(int count);
+
+  /// No description provided for @schedPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Schedule'**
+  String get schedPaletteCommand;
 }
 
 class _AppLocalizationsDelegate

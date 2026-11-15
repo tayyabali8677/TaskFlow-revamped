@@ -206,18 +206,49 @@ OccurrenceList occurrencesFor({
       if (dates.isNotEmpty) older[s.entry.id] = dates;
     }
   }
-  items.sort((a, b) {
-    final byDay = a.effectiveDate.compareTo(b.effectiveDate);
-    if (byDay != 0) return byDay;
-    final byTime =
-        (a.dueTimeMinute ?? 24 * 60).compareTo(b.dueTimeMinute ?? 24 * 60);
-    if (byTime != 0) return byTime;
-    return a.title.toLowerCase().compareTo(b.title.toLowerCase());
-  });
+  _sortItems(items);
   if (filter.isEmpty) {
     return OccurrenceList(items: items, older: OlderOverdue(older));
   }
   return OccurrenceList(items: items.where(filter.accepts).toList());
+}
+
+void _sortItems(List<OccurrenceItem> items) => items.sort((a, b) {
+      final byDay = a.effectiveDate.compareTo(b.effectiveDate);
+      if (byDay != 0) return byDay;
+      final byTime =
+          (a.dueTimeMinute ?? 24 * 60).compareTo(b.dueTimeMinute ?? 24 * 60);
+      if (byTime != 0) return byTime;
+      return a.title.toLowerCase().compareTo(b.title.toLowerCase());
+    });
+
+/// The open occurrences of every active rule whose effective date lies in
+/// [from]..[to] (both included), in list order. The Schedule screen (S-20)
+/// asks for the next 30 days with this; it is the same projector call and
+/// ordering the Tasks lists use, so the two can never disagree.
+List<OccurrenceItem> occurrencesBetween({
+  required List<RecurrenceSeries> series,
+  required LocalDate from,
+  required LocalDate to,
+  required LocalDate today,
+}) {
+  final items = <OccurrenceItem>[];
+  for (final s in series) {
+    if (s.entry.isPaused) continue;
+    for (final p in OccurrenceProjector.project(
+      binding: s.binding,
+      template: s.snapshot,
+      from: from,
+      to: to,
+      overrides: s.overrides,
+      today: today,
+      openOnly: true,
+    )) {
+      items.add(_itemOf(s, p));
+    }
+  }
+  _sortItems(items);
+  return items;
 }
 
 /// Scheduled dates of [s]'s occurrences that are still open and landed before

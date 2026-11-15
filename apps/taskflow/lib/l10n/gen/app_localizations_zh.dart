@@ -22428,4 +22428,247 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get langNumNote => '阿拉伯-印度数字仅用于阿拉伯语和乌尔都语，其他语言仍使用西方数字。';
+
+  @override
+  String get logbookTitle => '完成日志';
+
+  @override
+  String get logbookIntro => '你已完成的任务，按完成日期分组，最新的在前。';
+
+  @override
+  String get logbookBack => '返回任务';
+
+  @override
+  String get logbookToday => '今天';
+
+  @override
+  String get logbookYesterday => '昨天';
+
+  @override
+  String logbookDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个任务',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String logbookDoneAt(String time) {
+    return '完成于 $time';
+  }
+
+  @override
+  String logbookDoneAtIn(String time, String project) {
+    return '$time 完成，所属项目：$project';
+  }
+
+  @override
+  String logbookRowLabel(String title, String detail) {
+    return '打开 $title。$detail';
+  }
+
+  @override
+  String get logbookEmptyTitle => '还没有完成的任务';
+
+  @override
+  String get logbookEmptyBody => '你完成的任务会显示在这里，最新的在前，方便回顾你完成了什么。';
+
+  @override
+  String get logbookEmptyAction => '前往任务';
+
+  @override
+  String get logbookLoadMore => '显示更早的任务';
+
+  @override
+  String get logbookPaletteCommand => '前往完成日志';
+
+  @override
+  String get dnoteTitle => '今日笔记';
+
+  @override
+  String get dnoteLink => '今日笔记';
+
+  @override
+  String get dnoteCreatedToast => '已创建今日笔记。';
+
+  @override
+  String get dnoteErrorTitle => '无法打开今日笔记';
+
+  @override
+  String get dnoteError => '没有任何更改。请重试。';
+
+  @override
+  String get dnoteRetry => '重试';
+
+  @override
+  String get dnotePaletteCommand => '打开今日笔记';
+
+  @override
+  String get sviewTitle => '已保存的视图';
+
+  @override
+  String get sviewEmptyTitle => '还没有已保存的视图';
+
+  @override
+  String get sviewEmptyBody => '把当前的视图、筛选、排序和分组存成一个名称，之后一键恢复。视图只保存在这台设备上。';
+
+  @override
+  String get sviewSaveCurrent => '保存当前视图';
+
+  @override
+  String get sviewSaveTitle => '保存此视图';
+
+  @override
+  String get sviewSaveBody => '保留当前的视图模式、筛选、排序和分组。';
+
+  @override
+  String get sviewNameField => '视图名称';
+
+  @override
+  String get sviewSaveConfirm => '保存';
+
+  @override
+  String get sviewRenameTitle => '重命名视图';
+
+  @override
+  String get sviewRenameConfirm => '重命名';
+
+  @override
+  String get sviewCancel => '取消';
+
+  @override
+  String get sviewNameRequired => '请为视图输入名称。';
+
+  @override
+  String sviewNameTooLong(int max) {
+    return '最多 $max 个字符。';
+  }
+
+  @override
+  String get sviewNameTaken => '已有同名视图。';
+
+  @override
+  String sviewFull(int max) {
+    return '最多可保存 $max 个视图。删除一个后才能再保存。';
+  }
+
+  @override
+  String sviewSavedToast(String name) {
+    return '已保存视图“$name”。';
+  }
+
+  @override
+  String sviewDeletedToast(String name) {
+    return '已删除视图“$name”。';
+  }
+
+  @override
+  String sviewApplyLabel(String name, String summary) {
+    return '应用视图 $name。$summary';
+  }
+
+  @override
+  String sviewMoreLabel(String name) {
+    return '视图 $name 的操作';
+  }
+
+  @override
+  String get sviewRename => '重命名';
+
+  @override
+  String get sviewDelete => '删除';
+
+  @override
+  String get sviewProjectGone => '项目：已删除';
+
+  @override
+  String get sviewTagGone => '标签：已删除';
+
+  @override
+  String sviewSummaryText(String text) {
+    return '文字：$text';
+  }
+
+  @override
+  String sviewAppliedMissingProject(String name) {
+    return '已应用“$name”。它所用的项目已不存在，因此未使用该筛选。';
+  }
+
+  @override
+  String sviewAppliedMissingTag(String name) {
+    return '已应用“$name”。它所用的标签已不存在，因此未使用该筛选。';
+  }
+
+  @override
+  String sviewAppliedMissingBoth(String name) {
+    return '已应用“$name”。它所用的项目和标签已不存在，因此未使用这些筛选。';
+  }
+
+  @override
+  String get sviewLoadErrorTitle => '无法加载已保存的视图';
+
+  @override
+  String get sviewLoadError => '你的任务不受影响。请重试。';
+
+  @override
+  String get sviewRetry => '重试';
+
+  @override
+  String get sviewPaletteCommand => '打开已保存的视图';
+
+  @override
+  String get schedTitle => '日程';
+
+  @override
+  String get schedBack => '返回任务';
+
+  @override
+  String schedIntro(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '接下来 $days 天里重复任务的安排。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedEmptyNoRulesTitle => '还没有重复任务';
+
+  @override
+  String get schedEmptyNoRules => '让一个任务重复，它即将到来的日期会按天显示在这里。';
+
+  @override
+  String get schedEmptyWindowTitle => '没有安排';
+
+  @override
+  String schedEmptyWindow(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '接下来 $days 天没有重复任务。已暂停和已结束的不会列出。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedToday => '今天';
+
+  @override
+  String get schedTomorrow => '明天';
+
+  @override
+  String schedDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个任务',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedPaletteCommand => '前往日程';
 }

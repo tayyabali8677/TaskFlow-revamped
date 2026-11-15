@@ -52,6 +52,7 @@ import 'mindmap/mindmap_panel.dart';
 import 'timeline/gantt_panel.dart';
 import 'task_list_view.dart';
 import 'view_mode.dart';
+import 'views/saved_views_sheet.dart';
 
 const double _maxWidth = 1040;
 
@@ -352,6 +353,39 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                           key: const ValueKey('tasks-eisenhower-link'),
                           label: l10n.eisenLink,
                           onPressed: () => const EisenhowerRoute().go(context),
+                        ),
+                      ),
+                      // Schedule, Logbook and Saved views: one more stop in
+                      // the header, not three.
+                      Builder(
+                        builder: (anchor) => TfIconButton(
+                          key: const ValueKey('tasks-more-desktop'),
+                          icon: TfIcons.more,
+                          semanticLabel: l10n.tasklistMoreMenu,
+                          onPressed: () => showTfMenu(
+                            context,
+                            anchor: anchor,
+                            semanticLabel: l10n.tasklistMoreMenu,
+                            entries: [
+                              TfMenuItem(
+                                label: l10n.schedTitle,
+                                icon: TfIcons.dueDate,
+                                onSelected: () =>
+                                    const ScheduleRoute().go(context),
+                              ),
+                              TfMenuItem(
+                                label: l10n.logbookTitle,
+                                icon: TfIcons.dueDone,
+                                onSelected: () =>
+                                    const LogbookRoute().go(context),
+                              ),
+                              TfMenuItem(
+                                label: l10n.sviewTitle,
+                                icon: TfIcons.filter,
+                                onSelected: () => showSavedViewsSheet(context),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],
@@ -971,6 +1005,22 @@ class _CompactTitleRow extends ConsumerWidget {
                         ? TfDensity.comfortable
                         : TfDensity.compact,
                   ),
+                ),
+                const TfMenuDivider(),
+                TfMenuItem(
+                  label: l10n.schedTitle,
+                  icon: TfIcons.dueDate,
+                  onSelected: () => const ScheduleRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.logbookTitle,
+                  icon: TfIcons.dueDone,
+                  onSelected: () => const LogbookRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.sviewTitle,
+                  icon: TfIcons.filter,
+                  onSelected: () => showSavedViewsSheet(context),
                 ),
               ],
             ),

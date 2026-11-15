@@ -23320,4 +23320,256 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get langNumNote =>
       'Arabic-Indic digits apply in Arabic and Urdu. Other languages keep Western digits.';
+
+  @override
+  String get logbookTitle => 'Logbook';
+
+  @override
+  String get logbookIntro =>
+      'Tasks you completed, newest first, grouped by the day you finished them.';
+
+  @override
+  String get logbookBack => 'Back to Tasks';
+
+  @override
+  String get logbookToday => 'Today';
+
+  @override
+  String get logbookYesterday => 'Yesterday';
+
+  @override
+  String logbookDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String logbookDoneAt(String time) {
+    return 'Done at $time';
+  }
+
+  @override
+  String logbookDoneAtIn(String time, String project) {
+    return 'Done at $time in $project';
+  }
+
+  @override
+  String logbookRowLabel(String title, String detail) {
+    return 'Open $title. $detail';
+  }
+
+  @override
+  String get logbookEmptyTitle => 'Nothing completed yet';
+
+  @override
+  String get logbookEmptyBody =>
+      'Tasks you finish appear here, newest first, so you can look back at what you got done.';
+
+  @override
+  String get logbookEmptyAction => 'Go to Tasks';
+
+  @override
+  String get logbookLoadMore => 'Show earlier tasks';
+
+  @override
+  String get logbookPaletteCommand => 'Go to Logbook';
+
+  @override
+  String get dnoteTitle => 'Today\'s note';
+
+  @override
+  String get dnoteLink => 'Today\'s note';
+
+  @override
+  String get dnoteCreatedToast => 'Created today\'s note.';
+
+  @override
+  String get dnoteErrorTitle => 'Today\'s note could not be opened';
+
+  @override
+  String get dnoteError => 'Nothing was changed. Try again.';
+
+  @override
+  String get dnoteRetry => 'Try again';
+
+  @override
+  String get dnotePaletteCommand => 'Open today\'s note';
+
+  @override
+  String get sviewTitle => 'Saved views';
+
+  @override
+  String get sviewEmptyTitle => 'No saved views yet';
+
+  @override
+  String get sviewEmptyBody =>
+      'Save the current view, filters, sort and grouping under a name and bring them back in one tap. Views stay on this device.';
+
+  @override
+  String get sviewSaveCurrent => 'Save current view';
+
+  @override
+  String get sviewSaveTitle => 'Save this view';
+
+  @override
+  String get sviewSaveBody =>
+      'Keeps the current view mode, filters, sort and grouping.';
+
+  @override
+  String get sviewNameField => 'View name';
+
+  @override
+  String get sviewSaveConfirm => 'Save';
+
+  @override
+  String get sviewRenameTitle => 'Rename view';
+
+  @override
+  String get sviewRenameConfirm => 'Rename';
+
+  @override
+  String get sviewCancel => 'Cancel';
+
+  @override
+  String get sviewNameRequired => 'Give the view a name.';
+
+  @override
+  String sviewNameTooLong(int max) {
+    return 'Use $max characters or fewer.';
+  }
+
+  @override
+  String get sviewNameTaken => 'A view with that name already exists.';
+
+  @override
+  String sviewFull(int max) {
+    return 'You can keep up to $max saved views. Delete one to save another.';
+  }
+
+  @override
+  String sviewSavedToast(String name) {
+    return 'Saved view “$name”.';
+  }
+
+  @override
+  String sviewDeletedToast(String name) {
+    return 'Deleted view “$name”.';
+  }
+
+  @override
+  String sviewApplyLabel(String name, String summary) {
+    return 'Apply view $name. $summary';
+  }
+
+  @override
+  String sviewMoreLabel(String name) {
+    return 'Actions for view $name';
+  }
+
+  @override
+  String get sviewRename => 'Rename';
+
+  @override
+  String get sviewDelete => 'Delete';
+
+  @override
+  String get sviewProjectGone => 'Project: deleted';
+
+  @override
+  String get sviewTagGone => 'Tag: deleted';
+
+  @override
+  String sviewSummaryText(String text) {
+    return 'Text: $text';
+  }
+
+  @override
+  String sviewAppliedMissingProject(String name) {
+    return 'Applied “$name”. Its project no longer exists, so that filter was left out.';
+  }
+
+  @override
+  String sviewAppliedMissingTag(String name) {
+    return 'Applied “$name”. Its tag no longer exists, so that filter was left out.';
+  }
+
+  @override
+  String sviewAppliedMissingBoth(String name) {
+    return 'Applied “$name”. Its project and tag no longer exist, so those filters were left out.';
+  }
+
+  @override
+  String get sviewLoadErrorTitle => 'Saved views could not load';
+
+  @override
+  String get sviewLoadError => 'Your tasks are not affected. Try again.';
+
+  @override
+  String get sviewRetry => 'Try again';
+
+  @override
+  String get sviewPaletteCommand => 'Open saved views';
+
+  @override
+  String get schedTitle => 'Schedule';
+
+  @override
+  String get schedBack => 'Back to Tasks';
+
+  @override
+  String schedIntro(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'What your repeating tasks will put on the next $_temp0.';
+  }
+
+  @override
+  String get schedEmptyNoRulesTitle => 'No repeating tasks yet';
+
+  @override
+  String get schedEmptyNoRules =>
+      'Make a task repeat and its coming dates appear here, day by day.';
+
+  @override
+  String get schedEmptyWindowTitle => 'Nothing scheduled';
+
+  @override
+  String schedEmptyWindow(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'No repeating task lands in the next $_temp0. Paused and ended ones are not listed.';
+  }
+
+  @override
+  String get schedToday => 'Today';
+
+  @override
+  String get schedTomorrow => 'Tomorrow';
+
+  @override
+  String schedDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '$count task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedPaletteCommand => 'Go to Schedule';
 }

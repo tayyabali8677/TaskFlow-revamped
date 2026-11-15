@@ -17,6 +17,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../shell/android_shell.dart' show androidFabSize;
 import '../../shell/page_column.dart';
+import '../daily_note/daily_note_link.dart';
 import '../dashboard/dashboard_board.dart';
 import '../dashboard/dashboard_model.dart';
 import '../onboarding/demo_banner.dart';
@@ -169,7 +170,14 @@ class _Header extends ConsumerWidget {
       runSpacing: TfSpacing.s2,
       children: [
         titleAndDate,
-        const DashboardEditToggle(),
+        const Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: TfSpacing.s2,
+          children: [
+            DailyNoteLink(),
+            DashboardEditToggle(),
+          ],
+        ),
       ],
     );
   }

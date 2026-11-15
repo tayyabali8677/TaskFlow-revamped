@@ -138,6 +138,14 @@ void main() {
         () => find.byKey(const ValueKey('recurrence')),
         TfDestination.tasks
       ),
+      '/logbook': (
+        () => find.byKey(const ValueKey('logbook')),
+        TfDestination.tasks
+      ),
+      '/schedule': (
+        () => find.byKey(const ValueKey('schedule')),
+        TfDestination.tasks
+      ),
       '/milestones': (
         () => find.byType(MilestonesOverviewScreen),
         TfDestination.projects

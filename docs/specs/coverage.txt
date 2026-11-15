@@ -17,7 +17,7 @@
 S-01 | built | lib/src/features/today/today_screen.dart | test/features/today/today_screen_test.dart |
 S-02 | built | lib/src/features/capture/quick_capture.dart | test/features/capture/quick_capture_test.dart | voice entry is ST-12
 S-03 | built | lib/src/features/inbox/inbox_screen.dart | test/features/inbox/inbox_screen_test.dart |
-S-04 | gap | - | - | Daily note: no per-day note entry point yet; notes exist (S-51) but nothing opens "the note for this date"
+S-04 | built | lib/src/features/daily_note/daily_note_service.dart, lib/src/features/daily_note/daily_note_screen.dart | test/features/daily_note/daily_note_test.dart | "Today's note": the note titled with the ISO date in a Daily folder; the day-by-day navigation of the old app is not built (one entry point, for today)
 S-05 | built | lib/src/features/ritual/ritual_hub_screen.dart | test/features/ritual/ritual_hub_test.dart |
 S-06 | built | lib/src/features/plan/plan_screen.dart | test/features/plan/plan_screen_test.dart |
 S-07 | built | lib/src/features/tasks/tasks_screen.dart | test/features/tasks/tasks_screen_test.dart | list, board, table, timeline, mind map, gallery and files modes
@@ -25,15 +25,15 @@ S-08 | built | lib/src/features/tasks/task_detail_screen.dart | test/features/ta
 S-09 | built | lib/src/features/tasks/form/task_form.dart | test/features/tasks/task_form_test.dart |
 S-10 | built | lib/src/features/tasks/bulk/bulk_bar.dart | test/features/tasks/bulk_test.dart |
 S-11 | built | lib/src/features/tasks/task_filters_bar.dart | test/features/tasks/tasks_screen_test.dart |
-S-12 | gap | - | - | Saved views: filters are not stored under a name yet
+S-12 | built | lib/src/features/tasks/views/saved_view.dart, lib/src/features/tasks/views/saved_views_sheet.dart | test/features/tasks/saved_views_test.dart | device preference list (decision D-11); a sheet, not a route; reorder, icon and pin to navigation are not built
 S-13 | built | lib/src/features/tasks/smart_view_tabs.dart | test/features/tasks/tasks_screen_test.dart | Someday is a smart view of the task workspace
-S-14 | gap | - | - | Logbook: no list of completed tasks grouped by day
+S-14 | built | lib/src/features/logbook/logbook_screen.dart | test/features/logbook/logbook_test.dart | completed tasks by local day, newest first, paged; range selector, category filter, export and reopen are not built
 S-15 | built | lib/src/features/tags/tags_screen.dart | test/features/tags/tags_screen_test.dart |
 S-16 | built | lib/src/features/templates/templates_screen.dart | test/features/templates/templates_screen_test.dart |
 S-17 | built | lib/src/features/eisenhower/eisenhower_screen.dart | test/features/eisenhower/eisenhower_test.dart |
 S-18 | built | lib/src/features/recurrence/recurrence_screen.dart | test/features/recurrence/recurrence_screen_test.dart |
 S-19 | built | lib/src/features/recurrence/recurrence_form.dart | test/features/recurrence/recurrence_form_test.dart |
-S-20 | partial | lib/src/features/recurrence/occurrence_sheet.dart | test/features/recurrence/occurrences_in_lists_test.dart | occurrences show inside lists and a sheet; there is no dedicated schedule screen
+S-20 | built | lib/src/features/schedule/schedule_screen.dart | test/features/schedule/schedule_test.dart | next 30 days of open occurrences by day with the guarded complete, skip and move actions; the date range is fixed
 S-21 | built | lib/src/features/calendar/week_view.dart | test/features/calendar/week_view_test.dart |
 S-22 | built | lib/src/features/calendar/month_view.dart | test/features/calendar/month_view_test.dart |
 S-23 | partial | lib/src/features/habits/year_heatmap.dart | test/features/habits/habit_detail_screen_test.dart | the year heatmap exists for habits; a calendar-wide completion heatmap is not built

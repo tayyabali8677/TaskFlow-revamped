@@ -145,6 +145,10 @@ const _prefixes = <String>{
   'blocker', // Distraction blocker S-50 and the focus lock (P7-T33)
   'voice', // Voice capture ST-12 (P7-T34)
   'print', // Print outputs on the Export screen (P7-T39)
+  'logbook', // Logbook S-14 (P15-T01)
+  'dnote', // Daily note S-04 (P15-T02)
+  'sview', // Saved views S-12 (P15-T03)
+  'sched', // Schedule S-20 (P15-T04)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

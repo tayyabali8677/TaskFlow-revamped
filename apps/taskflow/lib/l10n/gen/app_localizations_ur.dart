@@ -23320,4 +23320,256 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get langNumNote =>
       'عربی-ہندی ہندسے عربی اور اردو میں لاگو ہوتے ہیں۔ دوسری زبانیں مغربی ہندسے ہی رکھتی ہیں۔';
+
+  @override
+  String get logbookTitle => 'مکمل کاموں کا لاگ';
+
+  @override
+  String get logbookIntro =>
+      'آپ کے مکمل کیے ہوئے کام، تازہ ترین پہلے، اس دن کے حساب سے گروپ کیے گئے جب آپ نے انہیں مکمل کیا۔';
+
+  @override
+  String get logbookBack => 'کاموں پر واپس جائیں';
+
+  @override
+  String get logbookToday => 'آج';
+
+  @override
+  String get logbookYesterday => 'گزشتہ کل';
+
+  @override
+  String logbookDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کام',
+      one: '$count کام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String logbookDoneAt(String time) {
+    return 'مکمل کیا گیا: ⁨$time⁩';
+  }
+
+  @override
+  String logbookDoneAtIn(String time, String project) {
+    return 'مکمل کیا گیا: ⁨$time⁩، منصوبہ: ⁨$project⁩';
+  }
+
+  @override
+  String logbookRowLabel(String title, String detail) {
+    return 'کھولیں ⁨$title⁩۔ ⁨$detail⁩';
+  }
+
+  @override
+  String get logbookEmptyTitle => 'ابھی تک کوئی کام مکمل نہیں ہوا';
+
+  @override
+  String get logbookEmptyBody =>
+      'جو کام آپ مکمل کریں گے وہ یہاں تازہ ترین پہلے نظر آئیں گے، تاکہ آپ پیچھے مڑ کر دیکھ سکیں کہ کیا مکمل ہوا۔';
+
+  @override
+  String get logbookEmptyAction => 'کاموں پر جائیں';
+
+  @override
+  String get logbookLoadMore => 'پرانے کام دکھائیں';
+
+  @override
+  String get logbookPaletteCommand => 'مکمل کاموں کے لاگ پر جائیں';
+
+  @override
+  String get dnoteTitle => 'آج کا نوٹ';
+
+  @override
+  String get dnoteLink => 'آج کا نوٹ';
+
+  @override
+  String get dnoteCreatedToast => 'آج کا نوٹ بنا دیا گیا۔';
+
+  @override
+  String get dnoteErrorTitle => 'آج کا نوٹ نہیں کھل سکا';
+
+  @override
+  String get dnoteError => 'کچھ تبدیل نہیں ہوا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get dnoteRetry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get dnotePaletteCommand => 'آج کا نوٹ کھولیں';
+
+  @override
+  String get sviewTitle => 'محفوظ شدہ منظر';
+
+  @override
+  String get sviewEmptyTitle => 'ابھی کوئی محفوظ منظر نہیں';
+
+  @override
+  String get sviewEmptyBody =>
+      'موجودہ منظر، فلٹر، ترتیب اور گروپ بندی کو نام سے محفوظ کریں اور ایک ٹیپ سے واپس لائیں۔ منظر اسی آلے پر رہتے ہیں۔';
+
+  @override
+  String get sviewSaveCurrent => 'موجودہ منظر محفوظ کریں';
+
+  @override
+  String get sviewSaveTitle => 'یہ منظر محفوظ کریں';
+
+  @override
+  String get sviewSaveBody =>
+      'موجودہ منظر کا انداز، فلٹر، ترتیب اور گروپ بندی محفوظ رکھتا ہے۔';
+
+  @override
+  String get sviewNameField => 'منظر کا نام';
+
+  @override
+  String get sviewSaveConfirm => 'محفوظ کریں';
+
+  @override
+  String get sviewRenameTitle => 'منظر کا نام بدلیں';
+
+  @override
+  String get sviewRenameConfirm => 'نام بدلیں';
+
+  @override
+  String get sviewCancel => 'منسوخ کریں';
+
+  @override
+  String get sviewNameRequired => 'منظر کو کوئی نام دیں۔';
+
+  @override
+  String sviewNameTooLong(int max) {
+    return '$max حروف یا اس سے کم استعمال کریں۔';
+  }
+
+  @override
+  String get sviewNameTaken => 'اس نام کا منظر پہلے سے موجود ہے۔';
+
+  @override
+  String sviewFull(int max) {
+    return 'آپ زیادہ سے زیادہ $max محفوظ منظر رکھ سکتے ہیں۔ نیا محفوظ کرنے کے لیے ایک حذف کریں۔';
+  }
+
+  @override
+  String sviewSavedToast(String name) {
+    return 'منظر «⁨$name⁩» محفوظ ہو گیا۔';
+  }
+
+  @override
+  String sviewDeletedToast(String name) {
+    return 'منظر «⁨$name⁩» حذف ہو گیا۔';
+  }
+
+  @override
+  String sviewApplyLabel(String name, String summary) {
+    return 'منظر ⁨$name⁩ لاگو کریں۔ ⁨$summary⁩';
+  }
+
+  @override
+  String sviewMoreLabel(String name) {
+    return 'منظر ⁨$name⁩ کے اعمال';
+  }
+
+  @override
+  String get sviewRename => 'نام بدلیں';
+
+  @override
+  String get sviewDelete => 'حذف کریں';
+
+  @override
+  String get sviewProjectGone => 'منصوبہ: حذف شدہ';
+
+  @override
+  String get sviewTagGone => 'ٹیگ: حذف شدہ';
+
+  @override
+  String sviewSummaryText(String text) {
+    return 'متن: ⁨$text⁩';
+  }
+
+  @override
+  String sviewAppliedMissingProject(String name) {
+    return '«⁨$name⁩» لاگو ہو گیا۔ اس کا منصوبہ اب موجود نہیں، اس لیے وہ فلٹر چھوڑ دیا گیا۔';
+  }
+
+  @override
+  String sviewAppliedMissingTag(String name) {
+    return '«⁨$name⁩» لاگو ہو گیا۔ اس کا ٹیگ اب موجود نہیں، اس لیے وہ فلٹر چھوڑ دیا گیا۔';
+  }
+
+  @override
+  String sviewAppliedMissingBoth(String name) {
+    return '«⁨$name⁩» لاگو ہو گیا۔ اس کا منصوبہ اور ٹیگ اب موجود نہیں، اس لیے وہ فلٹر چھوڑ دیے گئے۔';
+  }
+
+  @override
+  String get sviewLoadErrorTitle => 'محفوظ منظر لوڈ نہیں ہو سکے';
+
+  @override
+  String get sviewLoadError => 'آپ کے کام متاثر نہیں ہوئے۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get sviewRetry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get sviewPaletteCommand => 'محفوظ شدہ منظر کھولیں';
+
+  @override
+  String get schedTitle => 'شیڈول';
+
+  @override
+  String get schedBack => 'کاموں پر واپس جائیں';
+
+  @override
+  String schedIntro(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'اگلے $days دنوں',
+      one: 'اگلے دن',
+    );
+    return '$_temp0 میں آپ کے دہرائے جانے والے کام۔';
+  }
+
+  @override
+  String get schedEmptyNoRulesTitle => 'ابھی کوئی دہرایا جانے والا کام نہیں';
+
+  @override
+  String get schedEmptyNoRules =>
+      'کسی کام کو دہرائے جانے والا بنائیں تو اس کی آنے والی تاریخیں یہاں دن بہ دن نظر آئیں گی۔';
+
+  @override
+  String get schedEmptyWindowTitle => 'کچھ شیڈول نہیں';
+
+  @override
+  String schedEmptyWindow(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'اگلے $days دنوں',
+      one: 'اگلے دن',
+    );
+    return '$_temp0 میں کوئی دہرایا جانے والا کام نہیں۔ روکے گئے اور ختم شدہ کام شامل نہیں۔';
+  }
+
+  @override
+  String get schedToday => 'آج';
+
+  @override
+  String get schedTomorrow => 'آئندہ کل';
+
+  @override
+  String schedDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کام',
+      one: '$count کام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedPaletteCommand => 'شیڈول پر جائیں';
 }

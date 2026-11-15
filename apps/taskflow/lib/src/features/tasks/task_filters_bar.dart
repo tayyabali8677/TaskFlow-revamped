@@ -15,6 +15,7 @@ import '../projects/projects_providers.dart';
 import 'task_list_providers.dart';
 import 'task_list_state.dart';
 import 'task_pickers.dart';
+import 'views/saved_views_sheet.dart';
 
 String sortName(AppLocalizations l10n, TaskSort sort) => switch (sort.field) {
       TaskSortField.manual => l10n.tasklistSortManual,
@@ -202,6 +203,12 @@ class _TaskFiltersBarState extends ConsumerState<TaskFiltersBar> {
                 semanticLabel: l10n.tasklistFilters,
                 dismissLabel: l10n.commonClose,
                 entries: [
+                  TfMenuItem(
+                    label: l10n.sviewTitle,
+                    icon: TfIcons.filter,
+                    onSelected: () => showSavedViewsSheet(ctx),
+                  ),
+                  const TfMenuDivider(),
                   TfMenuItem(
                     label: projectName == null
                         ? l10n.tasklistFilterProject

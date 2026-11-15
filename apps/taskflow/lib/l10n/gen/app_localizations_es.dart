@@ -23468,4 +23468,258 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get langNumNote =>
       'Los dígitos arábigo-índicos se aplican en árabe y urdu. Los demás idiomas mantienen los dígitos occidentales.';
+
+  @override
+  String get logbookTitle => 'Bitácora';
+
+  @override
+  String get logbookIntro =>
+      'Las tareas que completaste, de la más reciente a la más antigua, agrupadas por el día en que las terminaste.';
+
+  @override
+  String get logbookBack => 'Volver a Tareas';
+
+  @override
+  String get logbookToday => 'Hoy';
+
+  @override
+  String get logbookYesterday => 'Ayer';
+
+  @override
+  String logbookDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tareas',
+      one: '$count tarea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String logbookDoneAt(String time) {
+    return 'Completada a las $time';
+  }
+
+  @override
+  String logbookDoneAtIn(String time, String project) {
+    return 'Completada a las $time en $project';
+  }
+
+  @override
+  String logbookRowLabel(String title, String detail) {
+    return 'Abrir $title. $detail';
+  }
+
+  @override
+  String get logbookEmptyTitle => 'Aún no has completado nada';
+
+  @override
+  String get logbookEmptyBody =>
+      'Las tareas que termines aparecerán aquí, la más reciente primero, para que veas lo que lograste.';
+
+  @override
+  String get logbookEmptyAction => 'Ir a Tareas';
+
+  @override
+  String get logbookLoadMore => 'Mostrar tareas anteriores';
+
+  @override
+  String get logbookPaletteCommand => 'Ir a la bitácora';
+
+  @override
+  String get dnoteTitle => 'Nota de hoy';
+
+  @override
+  String get dnoteLink => 'Nota de hoy';
+
+  @override
+  String get dnoteCreatedToast => 'Se creó la nota de hoy.';
+
+  @override
+  String get dnoteErrorTitle => 'No se pudo abrir la nota de hoy';
+
+  @override
+  String get dnoteError => 'No se cambió nada. Inténtalo de nuevo.';
+
+  @override
+  String get dnoteRetry => 'Reintentar';
+
+  @override
+  String get dnotePaletteCommand => 'Abrir la nota de hoy';
+
+  @override
+  String get sviewTitle => 'Vistas guardadas';
+
+  @override
+  String get sviewEmptyTitle => 'Aún no hay vistas guardadas';
+
+  @override
+  String get sviewEmptyBody =>
+      'Guarda la vista actual, los filtros, el orden y la agrupación con un nombre y recupéralos con un toque. Las vistas se quedan en este dispositivo.';
+
+  @override
+  String get sviewSaveCurrent => 'Guardar la vista actual';
+
+  @override
+  String get sviewSaveTitle => 'Guardar esta vista';
+
+  @override
+  String get sviewSaveBody =>
+      'Conserva el modo de vista, los filtros, el orden y la agrupación actuales.';
+
+  @override
+  String get sviewNameField => 'Nombre de la vista';
+
+  @override
+  String get sviewSaveConfirm => 'Guardar';
+
+  @override
+  String get sviewRenameTitle => 'Renombrar vista';
+
+  @override
+  String get sviewRenameConfirm => 'Renombrar';
+
+  @override
+  String get sviewCancel => 'Cancelar';
+
+  @override
+  String get sviewNameRequired => 'Escribe un nombre para la vista.';
+
+  @override
+  String sviewNameTooLong(int max) {
+    return 'Usa $max caracteres o menos.';
+  }
+
+  @override
+  String get sviewNameTaken => 'Ya existe una vista con ese nombre.';
+
+  @override
+  String sviewFull(int max) {
+    return 'Puedes tener hasta $max vistas guardadas. Elimina una para guardar otra.';
+  }
+
+  @override
+  String sviewSavedToast(String name) {
+    return 'Vista «$name» guardada.';
+  }
+
+  @override
+  String sviewDeletedToast(String name) {
+    return 'Vista «$name» eliminada.';
+  }
+
+  @override
+  String sviewApplyLabel(String name, String summary) {
+    return 'Aplicar la vista $name. $summary';
+  }
+
+  @override
+  String sviewMoreLabel(String name) {
+    return 'Acciones de la vista $name';
+  }
+
+  @override
+  String get sviewRename => 'Renombrar';
+
+  @override
+  String get sviewDelete => 'Eliminar';
+
+  @override
+  String get sviewProjectGone => 'Proyecto: eliminado';
+
+  @override
+  String get sviewTagGone => 'Etiqueta: eliminada';
+
+  @override
+  String sviewSummaryText(String text) {
+    return 'Texto: $text';
+  }
+
+  @override
+  String sviewAppliedMissingProject(String name) {
+    return 'Se aplicó «$name». Su proyecto ya no existe, así que ese filtro se omitió.';
+  }
+
+  @override
+  String sviewAppliedMissingTag(String name) {
+    return 'Se aplicó «$name». Su etiqueta ya no existe, así que ese filtro se omitió.';
+  }
+
+  @override
+  String sviewAppliedMissingBoth(String name) {
+    return 'Se aplicó «$name». Su proyecto y su etiqueta ya no existen, así que esos filtros se omitieron.';
+  }
+
+  @override
+  String get sviewLoadErrorTitle =>
+      'No se pudieron cargar las vistas guardadas';
+
+  @override
+  String get sviewLoadError =>
+      'Tus tareas no se ven afectadas. Inténtalo de nuevo.';
+
+  @override
+  String get sviewRetry => 'Reintentar';
+
+  @override
+  String get sviewPaletteCommand => 'Abrir vistas guardadas';
+
+  @override
+  String get schedTitle => 'Agenda';
+
+  @override
+  String get schedBack => 'Volver a Tareas';
+
+  @override
+  String schedIntro(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'los próximos $days días',
+      one: 'el próximo día',
+    );
+    return 'Lo que tus tareas repetidas pondrán en $_temp0.';
+  }
+
+  @override
+  String get schedEmptyNoRulesTitle => 'Aún no hay tareas repetidas';
+
+  @override
+  String get schedEmptyNoRules =>
+      'Haz que una tarea se repita y sus próximas fechas aparecerán aquí, día por día.';
+
+  @override
+  String get schedEmptyWindowTitle => 'Nada programado';
+
+  @override
+  String schedEmptyWindow(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'los próximos $days días',
+      one: 'el próximo día',
+    );
+    return 'Ninguna tarea repetida cae en $_temp0. Las pausadas y las terminadas no aparecen.';
+  }
+
+  @override
+  String get schedToday => 'Hoy';
+
+  @override
+  String get schedTomorrow => 'Mañana';
+
+  @override
+  String schedDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tareas',
+      one: '$count tarea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedPaletteCommand => 'Ir a la agenda';
 }

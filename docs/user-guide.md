@@ -38,6 +38,12 @@ The last view, smart view and sort are remembered per device. A task has subtask
 
 Recurrence and reminders: repeating tasks show their occurrences in lists. Tasks with a due date but no time remind at 09:00 by default. Quiet hours and a test notification are in Settings, Notifications. Whether a reminder fires with the app closed on Windows and Android has **not been verified on devices**.
 
+Logbook, Schedule and Saved views are reached from the Tasks screen (the three-dot menu in the header) and from the command palette (Ctrl+K):
+
+- **Logbook** lists the tasks you completed, newest first, grouped by the day you finished them (your local day). Archived and deleted tasks are not listed. Older tasks load a page at a time.
+- **Schedule** shows what your repeating tasks put on each of the next 30 days. You can complete, skip or move a single occurrence there, with Undo. Paused and finished repeating tasks are not listed.
+- **Saved views** keep the view mode, smart view, sort, grouping and filters (search text, project, tag, priority, status) under a name, up to 20 per device. Save from the Filters sheet or the menu, tap a view to apply it, and use its menu to rename or delete it (delete can be undone). If a saved view names a project or tag you have since deleted, it applies without that part and says so. Saved views stay on the device that made them: they are not backed up or synced.
+
 Calendar has week and month views. Daily plan lets you place tasks into time blocks, and Energy zones mark when you work best.
 
 ## Focus
@@ -50,7 +56,7 @@ Habits track completions with streaks, challenges, skip days and backfill, and a
 
 ## Notes
 
-Notes have a rich-text editor, folders, tags, version history, links between notes and tasks, and full-text search that works across the five languages (accents and Arabic marks are ignored when matching). The Reading list and Templates live alongside. Not yet checked on a device: the Android keyboard in the editor, Windows editor shortcuts, and search on both platforms.
+Today has a quiet "Today's note" link (and a palette command). It opens the note titled with today's date, like 2026-11-15, in a folder called Daily, and creates both the first time; asking again opens the same note. The link is hidden if you hide the Notes module. Notes have a rich-text editor, folders, tags, version history, links between notes and tasks, and full-text search that works across the five languages (accents and Arabic marks are ignored when matching). The Reading list and Templates live alongside. Not yet checked on a device: the Android keyboard in the editor, Windows editor shortcuts, and search on both platforms.
 
 ## Money
 
@@ -87,6 +93,6 @@ On Windows press Ctrl+/ for the full list, grouped by context (global, list, edi
 
 ## What is not built
 
-- Logbook (completed tasks by day), Daily note, Saved views, a Schedule screen of upcoming occurrences, a calendar-wide heatmap, monthly account Statements, and Finance trend analytics (items T45-a to T45-g in `docs/handoff/P7-census.md`).
+- A calendar-wide heatmap, monthly account Statements, and Finance trend analytics (items T45-e to T45-g in `docs/handoff/P7-census.md`).
 - Importing the old app's data is available but the old app has no real data, and no further work goes into it.
 - Custom shortcut bindings, pinyin sorting for Chinese, translated capture words, and a web version.

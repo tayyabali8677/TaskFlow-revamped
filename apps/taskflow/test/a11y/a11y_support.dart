@@ -19,6 +19,8 @@ typedef A11yRoute = ({String path, bool withData});
 /// Detail routes that need an id (task, project, habit, note, area, debt,
 /// whiteboard) are opened by the specific tests that seed one; `/onboarding`
 /// sits outside the shell and is listed because a first run starts there.
+/// `/daily` is not listed: it hands off to the note editor (`/notes/:id`),
+/// which is one of the detail routes above and is not swept.
 ///
 /// [withData] routes are also mounted with a little data (`seedTime`).
 const List<A11yRoute> a11yRoutes = [
@@ -27,6 +29,8 @@ const List<A11yRoute> a11yRoutes = [
   (path: '/tasks', withData: true),
   (path: '/recurrence', withData: true),
   (path: '/eisenhower', withData: true),
+  (path: '/logbook', withData: true),
+  (path: '/schedule', withData: true),
   (path: '/templates', withData: false),
   (path: '/calendar', withData: true),
   (path: '/plan', withData: true),
