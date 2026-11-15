@@ -14349,6 +14349,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appearPaletteClassicLine => '最初的藏青与铜色外观。';
 
   @override
+  String get appearPaletteAlpineLedgerLine => '冷调石板灰与冰川蓝，用藏红花色标出今天。';
+
+  @override
+  String get appearPaletteVelvetGraphiteLine => '石墨与梅灰，柔和高级，点缀珊瑚色。';
+
+  @override
+  String get appearPaletteEmberMossLine => '暖石上的苔藓绿，只有一抹铜色余烬。';
+
+  @override
+  String get appearPaletteKilnLine => '沙色上的陶土红，用鼠尾草绿表示已完成。';
+
+  @override
+  String get appearPaletteEtchLine => '暖石墨与墨色，只有一种余烬强调色。';
+
+  @override
   String appearPaletteRowLabel(String name, String character) {
     return '$name。$character';
   }
@@ -15087,7 +15102,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aboutLicencesOpen => '查看许可证';
 
   @override
-  String get aboutCredits => '字体：Inter 和 Tinos，采用 SIL 开放字体许可证 1.1。';
+  String get aboutCredits =>
+      '字体：Inter, Tinos, Newsreader, Figtree, Fraunces, Instrument Sans, Sora, Big Shoulders Display, Noto Naskh Arabic，采用 SIL 开放字体许可证 1.1。';
 
   @override
   String get aboutDiagTitle => '诊断信息';

@@ -6118,6 +6118,18 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get appearPaletteClassicLine => _p(super.appearPaletteClassicLine);
   @override
+  String get appearPaletteAlpineLedgerLine =>
+      _p(super.appearPaletteAlpineLedgerLine);
+  @override
+  String get appearPaletteVelvetGraphiteLine =>
+      _p(super.appearPaletteVelvetGraphiteLine);
+  @override
+  String get appearPaletteEmberMossLine => _p(super.appearPaletteEmberMossLine);
+  @override
+  String get appearPaletteKilnLine => _p(super.appearPaletteKilnLine);
+  @override
+  String get appearPaletteEtchLine => _p(super.appearPaletteEtchLine);
+  @override
   String get appearPaletteInUse => _p(super.appearPaletteInUse);
   @override
   String get appearPaletteSampleTitle => _p(super.appearPaletteSampleTitle);

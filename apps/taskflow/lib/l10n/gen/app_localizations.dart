@@ -23162,6 +23162,36 @@ abstract class AppLocalizations {
   /// **'The first navy and copper look.'**
   String get appearPaletteClassicLine;
 
+  /// No description provided for @appearPaletteAlpineLedgerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool slate and glacier blue, with a saffron mark for today.'**
+  String get appearPaletteAlpineLedgerLine;
+
+  /// No description provided for @appearPaletteVelvetGraphiteLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite and plum-grey, soft and premium, with a coral touch.'**
+  String get appearPaletteVelvetGraphiteLine;
+
+  /// No description provided for @appearPaletteEmberMossLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Moss green on warm stone, with one copper ember.'**
+  String get appearPaletteEmberMossLine;
+
+  /// No description provided for @appearPaletteKilnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Terracotta clay on sand, with sage for what is done.'**
+  String get appearPaletteKilnLine;
+
+  /// No description provided for @appearPaletteEtchLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm graphite and ink, with a single ember accent.'**
+  String get appearPaletteEtchLine;
+
   /// Spoken label of one theme in the picker: the theme name (a proper name, never translated) and its one-line character.
   ///
   /// In en, this message translates to:
@@ -24497,7 +24527,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutCredits.
   ///
   /// In en, this message translates to:
-  /// **'Fonts: Inter and Tinos, under the SIL Open Font License 1.1.'**
+  /// **'Fonts: Inter, Tinos, Newsreader, Figtree, Fraunces, Instrument Sans, Sora, Big Shoulders Display, Noto Naskh Arabic, under the SIL Open Font License 1.1.'**
   String get aboutCredits;
 
   /// No description provided for @aboutDiagTitle.

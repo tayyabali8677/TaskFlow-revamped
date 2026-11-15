@@ -15231,6 +15231,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearPaletteClassicLine => 'مظهر الكحلي والنحاسي الأول.';
 
   @override
+  String get appearPaletteAlpineLedgerLine =>
+      'أردوازي بارد وأزرق جليدي، مع علامة زعفرانية لليوم.';
+
+  @override
+  String get appearPaletteVelvetGraphiteLine =>
+      'رمادي فحمي وبنفسجي رمادي، ناعم وراقٍ، مع لمسة مرجانية.';
+
+  @override
+  String get appearPaletteEmberMossLine =>
+      'أخضر طحلبي على حجر دافئ، مع جمرة نحاسية واحدة.';
+
+  @override
+  String get appearPaletteKilnLine =>
+      'طين الطوب المحروق على الرمل، مع الأخضر المريمي لما أُنجز.';
+
+  @override
+  String get appearPaletteEtchLine => 'رمادي فحمي دافئ وحبر، مع لون جمري واحد.';
+
+  @override
   String appearPaletteRowLabel(String name, String character) {
     return '⁨$name⁩. ⁨$character⁩';
   }
@@ -16005,7 +16024,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutCredits =>
-      'الخطوط: Inter وTinos، بموجب رخصة SIL Open Font License 1.1.';
+      'الخطوط: Inter, Tinos, Newsreader, Figtree, Fraunces, Instrument Sans, Sora, Big Shoulders Display, Noto Naskh Arabic، بموجب رخصة SIL Open Font License 1.1.';
 
   @override
   String get aboutDiagTitle => 'التشخيص';

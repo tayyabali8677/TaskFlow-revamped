@@ -14884,6 +14884,26 @@ class AppLocalizationsUr extends AppLocalizations {
   String get appearPaletteClassicLine => 'پہلا نیوی اور تانبے کا انداز۔';
 
   @override
+  String get appearPaletteAlpineLedgerLine =>
+      'ٹھنڈا سلیٹی اور برفانی نیلا، آج کے لیے زعفرانی نشان کے ساتھ۔';
+
+  @override
+  String get appearPaletteVelvetGraphiteLine =>
+      'گریفائٹ اور آلوئی سرمئی، نرم اور شاندار، مرجانی رنگ کی جھلک کے ساتھ۔';
+
+  @override
+  String get appearPaletteEmberMossLine =>
+      'گرم پتھر پر کائی جیسا سبز، ایک تانبے کے انگارے کے ساتھ۔';
+
+  @override
+  String get appearPaletteKilnLine =>
+      'ریت پر پکی مٹی کا رنگ، مکمل کاموں کے لیے ہلکے سبز کے ساتھ۔';
+
+  @override
+  String get appearPaletteEtchLine =>
+      'گرم گریفائٹ اور سیاہی، ایک انگارے جیسے نمایاں رنگ کے ساتھ۔';
+
+  @override
   String appearPaletteRowLabel(String name, String character) {
     return '⁨$name⁩۔ ⁨$character⁩';
   }
@@ -15648,7 +15668,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutCredits =>
-      'فونٹ: Inter اور Tinos، SIL Open Font License 1.1 کے تحت۔';
+      'فونٹ: Inter, Tinos, Newsreader, Figtree, Fraunces, Instrument Sans, Sora, Big Shoulders Display, Noto Naskh Arabic، SIL Open Font License 1.1 کے تحت۔';
 
   @override
   String get aboutDiagTitle => 'تشخیص';

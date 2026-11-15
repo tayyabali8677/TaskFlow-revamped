@@ -28,6 +28,11 @@ String paletteGroupTitle(AppLocalizations l10n, TfPaletteGroup g) =>
 /// none rather than another palette's.
 String paletteCharacter(AppLocalizations l10n, TfPalette p) => switch (p.id) {
       'grove' => l10n.appearPaletteGroveLine,
+      'alpine_ledger' => l10n.appearPaletteAlpineLedgerLine,
+      'velvet_graphite' => l10n.appearPaletteVelvetGraphiteLine,
+      'ember_moss' => l10n.appearPaletteEmberMossLine,
+      'kiln' => l10n.appearPaletteKilnLine,
+      'etch' => l10n.appearPaletteEtchLine,
       'tidewater' => l10n.appearPaletteTidewaterLine,
       'classic' => l10n.appearPaletteClassicLine,
       _ => '',

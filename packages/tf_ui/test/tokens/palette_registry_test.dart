@@ -118,7 +118,8 @@ void main() {
     expect(roles(TfPalettes.alpineLedger), 'Newsreader + Figtree + Figtree');
     expect(roles(TfPalettes.velvetGraphite), 'Newsreader + Figtree + Figtree');
     expect(roles(TfPalettes.emberMoss), 'Fraunces + Inter + Inter');
-    expect(roles(TfPalettes.kiln), 'Fraunces + InstrumentSans + InstrumentSans');
+    expect(
+        roles(TfPalettes.kiln), 'Fraunces + InstrumentSans + InstrumentSans');
     expect(roles(TfPalettes.etch), 'Sora + Sora + BigShouldersDisplay');
     expect(TfPalettes.etch.fonts.numeralsWeight, FontWeight.w800);
     expect(roles(TfPalettes.tidewater), 'Tinos + Inter + Inter');
