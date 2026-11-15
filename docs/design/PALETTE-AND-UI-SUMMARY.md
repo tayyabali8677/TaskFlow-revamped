@@ -2,6 +2,8 @@
 
 Date: 2026-11-15. Source: the design audit (`docs/handoff/P9-design-audit.md`), the exact values in `docs/design/TOKENS.md`, and what is built on `main`.
 
+> **Update 2026-11-15 (P10, theme engine).** Tidewater is now one of three selectable themes, named "Tidewater (current)" under Previous looks, with its values unchanged. The default is **Grove** (decision D-1); **Classic** (the original navy and copper) is the third. Each theme's full light and dark tables are in `docs/design/TOKENS.md` section 21; `tool/verify_tokens.py` now checks every theme (888 pairs). The custom accent defaults to "Theme default".
+
 ## 1. The palette: Tidewater
 
 Fresh teal on mint-tinted white. One strong hue, calm neutrals that share its green-black tint, a light sidebar in light mode, and a separately designed dark set. Every text pair passes WCAG AA (4.5:1 text, 3:1 large text and icons). `tool/verify_tokens.py` checks 279 colour pairs and passes.
