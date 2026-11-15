@@ -10,6 +10,10 @@ Owner instruction: "Follow this strategy. I'm going to sleep now and I want the 
 4. When a gate fails: read `Failing tests`, fix on the work branch, run the failing files, commit, then re-run a snapshot gate. Typical causes: stale `test/support/pseudo_l10n.g.dart` (`dart tool/gen_pseudo_l10n.dart`), tests tapping the Tasks view switch on Android (use `chooseTasksMode` in `test/features/tasks/tasks_mode_support.dart`), a11y scan windows, l10n prefix blocks not contiguous, overflow at 2x text (the fast sweep), stale generated l10n, format after merge.
 5. Safety rules: plain commit messages, no AI attribution lines, no model names; never force-push; no PRs; one test process at a time per tree; remove merged clean worktrees (`git worktree unlock` then `git worktree remove`, no force) and build dirs when disk is under 5 GB; the owner allowed deleting `/tmp/dart_test.kernel.*` and `/tmp/flutter_tools.*` dirs older than 180 minutes only.
 
+
+## Gate watching policy (owner request, 2026-11-15)
+Never wait blindly for a gate. Start `tool/gate_watch.sh /tmp/claude-0/gateNN.log` in a Monitor (persistent: false, timeout 3600000) next to every gate: it reports each new failing test within 60 seconds, a progress line every 10 minutes, and DONE. On a `FAIL:` event: (1) note the test, (2) start fixing at once in the MAIN tree (a snapshot gate is unaffected; for a gate running IN the main tree do not edit, wait), (3) check the fix with the failing test files only, (4) if the running gate is under half done, kill it (kill the gate_snapshot.sh chain's PIDs only, never pkill) and restart a snapshot gate on the fixed commit; if it is over half done, let it finish to collect the other failures, then fix them all and re-run once. Prefer verifying fixes with targeted `flutter test <files>` before any full re-run.
+
 ## Lane queue (update STATE below as you go)
 | Lane | Scope | Plan section |
 |---|---|---|
