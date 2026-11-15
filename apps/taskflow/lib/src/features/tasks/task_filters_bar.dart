@@ -398,15 +398,6 @@ class _TaskFiltersBarState extends ConsumerState<TaskFiltersBar> {
               ],
               l10n.tasklistGroupMenu,
             ),
-            Builder(
-              builder: (ctx) => IntrinsicWidth(
-                child: TfButton.tertiary(
-                  key: const ValueKey('tasks-saved-views'),
-                  label: l10n.sviewTitle,
-                  onPressed: () => showSavedViewsSheet(ctx),
-                ),
-              ),
-            ),
             TfIconButton(
               icon: prefs.density == TfDensity.compact
                   ? TfIcons.densityCompact

@@ -355,18 +355,37 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                           onPressed: () => const EisenhowerRoute().go(context),
                         ),
                       ),
-                      IntrinsicWidth(
-                        child: TfButton.tertiary(
-                          key: const ValueKey('tasks-schedule-link'),
-                          label: l10n.schedTitle,
-                          onPressed: () => const ScheduleRoute().go(context),
-                        ),
-                      ),
-                      IntrinsicWidth(
-                        child: TfButton.tertiary(
-                          key: const ValueKey('tasks-logbook-link'),
-                          label: l10n.logbookTitle,
-                          onPressed: () => const LogbookRoute().go(context),
+                      // Schedule, Logbook and Saved views: one more stop in
+                      // the header, not three.
+                      Builder(
+                        builder: (anchor) => TfIconButton(
+                          key: const ValueKey('tasks-more-desktop'),
+                          icon: TfIcons.more,
+                          semanticLabel: l10n.tasklistMoreMenu,
+                          onPressed: () => showTfMenu(
+                            context,
+                            anchor: anchor,
+                            semanticLabel: l10n.tasklistMoreMenu,
+                            entries: [
+                              TfMenuItem(
+                                label: l10n.schedTitle,
+                                icon: TfIcons.dueDate,
+                                onSelected: () =>
+                                    const ScheduleRoute().go(context),
+                              ),
+                              TfMenuItem(
+                                label: l10n.logbookTitle,
+                                icon: TfIcons.dueDone,
+                                onSelected: () =>
+                                    const LogbookRoute().go(context),
+                              ),
+                              TfMenuItem(
+                                label: l10n.sviewTitle,
+                                icon: TfIcons.filter,
+                                onSelected: () => showSavedViewsSheet(context),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],
@@ -963,21 +982,6 @@ class _CompactTitleRow extends ConsumerWidget {
                   icon: TfIcons.priorityFlag,
                   onSelected: () => const EisenhowerRoute().go(context),
                 ),
-                TfMenuItem(
-                  label: l10n.schedTitle,
-                  icon: TfIcons.dueDate,
-                  onSelected: () => const ScheduleRoute().go(context),
-                ),
-                TfMenuItem(
-                  label: l10n.logbookTitle,
-                  icon: TfIcons.dueDone,
-                  onSelected: () => const LogbookRoute().go(context),
-                ),
-                TfMenuItem(
-                  label: l10n.sviewTitle,
-                  icon: TfIcons.filter,
-                  onSelected: () => showSavedViewsSheet(context),
-                ),
                 const TfMenuDivider(),
                 for (final m in TasksViewMode.values)
                   TfMenuItem(
@@ -1001,6 +1005,22 @@ class _CompactTitleRow extends ConsumerWidget {
                         ? TfDensity.comfortable
                         : TfDensity.compact,
                   ),
+                ),
+                const TfMenuDivider(),
+                TfMenuItem(
+                  label: l10n.schedTitle,
+                  icon: TfIcons.dueDate,
+                  onSelected: () => const ScheduleRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.logbookTitle,
+                  icon: TfIcons.dueDone,
+                  onSelected: () => const LogbookRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.sviewTitle,
+                  icon: TfIcons.filter,
+                  onSelected: () => showSavedViewsSheet(context),
                 ),
               ],
             ),

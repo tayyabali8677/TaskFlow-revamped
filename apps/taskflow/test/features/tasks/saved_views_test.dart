@@ -12,7 +12,6 @@ import 'package:taskflow/src/features/tasks/task_list_state.dart';
 import 'package:taskflow/src/features/tasks/view_mode.dart';
 import 'package:taskflow/src/features/tasks/views/saved_view.dart';
 import 'package:taskflow/src/features/tasks/views/saved_views_controller.dart';
-import 'package:taskflow/src/features/tasks/views/saved_views_sheet.dart';
 import 'package:taskflow/src/l10n/l10n.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:tf_data/tf_data.dart';
@@ -306,7 +305,8 @@ void main() {
       await letToastsExpire(tester);
       final json = jsonDecode((await stored(h))!) as Map<String, dynamic>;
       expect(json['v'], 1);
-      expect((json['views'] as List).single['name'], 'High ones');
+      final saved = SavedViews.decode(await stored(h)).views.single;
+      expect(saved.name, 'High ones');
 
       // Change everything, then apply.
       prefs
@@ -315,9 +315,7 @@ void main() {
         ..setGroupBy(TaskGroupBy.none);
       h.container.read(taskListFiltersProvider.notifier).clear();
       await tester.pump();
-      await tester.tap(find.byKey(
-        ValueKey('sview-${(json['views'] as List).single['id']}'),
-      ));
+      await tester.tap(find.byKey(ValueKey('sview-${saved.id}')));
       await tester.pumpAndSettle();
       await h.settle();
       final now = h.container.read(taskListPrefsProvider).requireValue;
@@ -497,9 +495,14 @@ void main() {
       expect(find.text('No saved views yet'), findsOneWidget);
     });
 
-    tw('on desktop the filter row has a Saved views button', (tester) async {
+    tw('on desktop the header menu reaches Saved views, Schedule and Logbook',
+        (tester) async {
       await openTasks(tester, android: false);
-      await tester.tap(find.byKey(const ValueKey('tasks-saved-views')));
+      await tester.tap(find.byKey(const ValueKey('tasks-more-desktop')));
+      await tester.pumpAndSettle();
+      expect(find.text('Schedule'), findsOneWidget);
+      expect(find.text('Logbook'), findsOneWidget);
+      await tester.tap(find.text('Saved views'));
       await tester.pumpAndSettle();
       expect(find.text('No saved views yet'), findsOneWidget);
     });

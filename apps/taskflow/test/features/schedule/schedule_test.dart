@@ -259,7 +259,7 @@ void main() {
       expect(find.text('Wed, Nov 4, 2026'), findsOneWidget);
       expect(find.text('2 tasks'), findsOneWidget); // Nov 4: both rules
       expect(
-        find.byKey(ValueKey('occ-row-${water.id}|${testToday}')),
+        find.byKey(ValueKey('occ-row-${water.id}|$testToday')),
         findsOneWidget,
       );
       expect(find.text('Review'), findsWidgets);
