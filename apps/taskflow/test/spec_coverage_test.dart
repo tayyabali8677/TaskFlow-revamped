@@ -223,6 +223,7 @@ const Set<String> _knownRoutePaths = {
   '/automations',
   '/student',
   '/calendar',
+  '/calendar/heatmap', // S-23 (P15-T05)
   '/plan',
   '/plan/energy',
   '/habits',
@@ -241,6 +242,8 @@ const Set<String> _knownRoutePaths = {
   '/reading',
   '/templates',
   '/finance',
+  '/finance/statements', // S-68 (P15-T06)
+  '/finance/analytics', // S-69 (P15-T07)
   '/rpg',
   '/roadmap',
   '/dependencies',

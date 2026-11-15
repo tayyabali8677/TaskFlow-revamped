@@ -11,9 +11,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:taskflow/src/di/finance_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
-import 'package:taskflow/src/features/finance/currency_context.dart';
 import 'package:taskflow/src/features/finance/finance_providers.dart';
 import 'package:taskflow/src/features/finance/statements/statement_providers.dart';
 import 'package:taskflow/src/features/finance/statements/statements_screen.dart';
@@ -155,7 +153,7 @@ void main() {
     final month = LocalMonth(2026, 11);
     expect(
       snapshot!.ledger.balanceAsOf(_bank.id, month.end),
-      Money(1356544, Currency.pkr),
+      const Money(1356544, Currency.pkr),
     );
     final view = h.container.read(statementProvider).requireValue;
     expect(view.statement.closing,
@@ -251,7 +249,7 @@ void main() {
         final typo = await s.expense(_bank, 5000, description: 'Lunch');
         await s.transactions.correct(
           typo.id,
-          amount: Money(6000, Currency.pkr),
+          amount: const Money(6000, Currency.pkr),
           description: 'Lunch with team',
         );
       },
@@ -442,6 +440,31 @@ void main() {
     expect(effectiveStatementAccount([a, b], 'gone'), 'b');
     expect(effectiveStatementAccount([a], null), 'a');
     expect(effectiveStatementAccount(const [], null), isNull);
+  });
+
+  group('accessibility guidelines with data', () {
+    for (final platform in TfPlatformKind.values) {
+      for (final brightness in Brightness.values) {
+        testWidgets('${platform.name}, ${brightness.name}', (tester) async {
+          final handle = tester.ensureSemantics();
+          await _open(
+            tester,
+            platform: platform,
+            brightness: brightness,
+            size: const Size(412, 900),
+          );
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          if (platform == TfPlatformKind.android) {
+            // Desktop controls are 40 px by design (density), a phone's 48.
+            await expectLater(
+                tester, meetsGuideline(androidTapTargetGuideline));
+          }
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+          handle.dispose();
+          await unmount(tester);
+        });
+      }
+    }
   });
 }
 

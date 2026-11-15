@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:taskflow/src/di/finance_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/analytics/chart_painters.dart';
 import 'package:taskflow/src/features/finance/analytics/finance_analytics_providers.dart';
@@ -262,7 +261,7 @@ void main() {
     await tester.pumpAndSettle();
     final trends = h.container.read(financeTrendsProvider).requireValue;
     expect(trends.currency, Currency.usd);
-    expect(trends.netWorth.last.netWorth, Money(150000, Currency.usd));
+    expect(trends.netWorth.last.netWorth, const Money(150000, Currency.usd));
     expect(find.byKey(const ValueKey('chart-category-trend-needs')),
         findsOneWidget,
         reason: 'no spending in dollars: the chart says what it needs');
@@ -416,6 +415,31 @@ void main() {
           );
           expect(tester.takeException(), isNull);
           expect(find.byKey(const ValueKey('chart-net-worth')), findsOneWidget);
+          handle.dispose();
+          await unmount(tester);
+        });
+      }
+    }
+  });
+
+  group('accessibility guidelines with data', () {
+    for (final platform in TfPlatformKind.values) {
+      for (final brightness in Brightness.values) {
+        testWidgets('${platform.name}, ${brightness.name}', (tester) async {
+          final handle = tester.ensureSemantics();
+          await _open(
+            tester,
+            platform: platform,
+            brightness: brightness,
+            size: const Size(412, 900),
+          );
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          if (platform == TfPlatformKind.android) {
+            // Desktop controls are 40 px by design (density), a phone's 48.
+            await expectLater(
+                tester, meetsGuideline(androidTapTargetGuideline));
+          }
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
           handle.dispose();
           await unmount(tester);
         });

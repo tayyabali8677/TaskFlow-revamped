@@ -364,4 +364,30 @@ void main() {
         .position;
     expect(position.maxScrollExtent, 0);
   });
+
+  group('accessibility guidelines with data', () {
+    for (final platform in TfPlatformKind.values) {
+      for (final brightness in Brightness.values) {
+        testWidgets('${platform.name}, ${brightness.name}', (tester) async {
+          final handle = tester.ensureSemantics();
+          await _open(
+            tester,
+            platform: platform,
+            brightness: brightness,
+            size: const Size(412, 900),
+          );
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          if (platform == TfPlatformKind.android) {
+            // Desktop controls are 40 px by design (density), a phone's 48.
+            await expectLater(
+                tester, meetsGuideline(androidTapTargetGuideline));
+          }
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+          handle.dispose();
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump(const Duration(seconds: 12));
+        });
+      }
+    }
+  });
 }

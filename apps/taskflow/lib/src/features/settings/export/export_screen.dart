@@ -403,13 +403,13 @@ class _Sections extends ConsumerWidget {
           statementRow(
             StatementExportIds.pdf,
             l10n.stmtExportPdfTitle,
-            l10n.printButtonPdf,
+            l10n.stmtExportPdf,
           ),
           const SizedBox(height: TfSpacing.s4),
           statementRow(
             StatementExportIds.csv,
             l10n.stmtExportCsvTitle,
-            l10n.exportButtonCsv(l10n.stmtExportCsvTitle),
+            l10n.stmtExportCsv,
           ),
         ],
       ],
