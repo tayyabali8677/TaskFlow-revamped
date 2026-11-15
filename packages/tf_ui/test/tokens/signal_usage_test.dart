@@ -36,21 +36,43 @@ const _allowed = <String, ({Set<String> tokens, String why})>{
     why: 'the mini Today preview draws the palette\'s own today label and '
         'now line',
   ),
-  // Reserved for the places the signal rule allows that draw it through
-  // other tokens today (the in-progress dot is status.inProgress, the high
-  // priority glyph is priority.high). Listed so the day they move to the
-  // signal tokens they need no new review of the rule, only of the code.
+  // P12-T03: the pills draw High and In progress in the signal where the
+  // palette's rule allows those uses (TfSignalRule.allowed); the glyph-only
+  // forms keep the priority and status tokens.
   'packages/tf_ui/lib/src/components/status_indicator.dart': (
     tokens: {'signalFill'},
-    why: 'in-progress status dot (a mark)',
+    why: 'in-progress status glyph in the pill (a mark, 3:1)',
   ),
   'packages/tf_ui/lib/src/components/priority_indicator.dart': (
-    tokens: {'signalText'},
-    why: 'high priority glyph and label (words)',
+    tokens: {'signalText', 'signalSoft'},
+    why: 'high priority pill: glyph, word and outline in the text variant '
+        'on the signal soft background (4.5:1)',
   ),
+  // P12-T05: the first-use and not-configured tile, where the palette allows
+  // a bright moment.
   'packages/tf_ui/lib/src/components/empty_state.dart': (
-    tokens: {'signalFill', 'signalSoft', 'onSignal'},
-    why: 'the one bright moment of a screen (P12-T05)',
+    tokens: {'signalText', 'signalSoft'},
+    why: 'the one bright moment of a screen: the empty-state tile, glyph in '
+        'the text variant on the soft background',
+  ),
+  // P12 Today v2 (apps).
+  'apps/taskflow/lib/src/features/today/today_screen.dart': (
+    tokens: {'signalFill'},
+    why: 'the short rule beside the date marks today (a mark)',
+  ),
+  'apps/taskflow/lib/src/features/onboarding/onboarding_screen.dart': (
+    tokens: {'signalFill'},
+    why: 'the Today preview draws the same today rule as the real screen',
+  ),
+  'apps/taskflow/lib/src/features/dashboard/panels/schedule_panel.dart': (
+    tokens: {'signalFill', 'signalText'},
+    why: 'the now line across the day\'s timeline (a mark) and its time '
+        '(words, the text variant)',
+  ),
+  'apps/taskflow/lib/src/features/dashboard/panels/calendar_panel.dart': (
+    tokens: {'signalText', 'signalSoft'},
+    why: 'today\'s date in the mini calendar (the today label: words on '
+        'the soft background)',
   ),
 };
 
@@ -122,10 +144,13 @@ void main() {
       expect(e.value.why, isNotEmpty);
       expect(e.value.tokens, isNotEmpty);
     }
-    // The files that use the signal today exist; reserved ones may not yet.
+    // Every tf_ui file on the list really uses the signal (no stale entries).
     for (final path in [
       'packages/tf_ui/lib/src/components/due_label.dart',
       'packages/tf_ui/lib/src/components/now_line.dart',
+      'packages/tf_ui/lib/src/components/priority_indicator.dart',
+      'packages/tf_ui/lib/src/components/status_indicator.dart',
+      'packages/tf_ui/lib/src/components/empty_state.dart',
     ]) {
       final text = File('${root.path}/$path').readAsStringSync();
       expect(_token.hasMatch(text), isTrue, reason: path);

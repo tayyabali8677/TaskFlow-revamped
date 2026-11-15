@@ -14,14 +14,21 @@
 ///
 /// Quiet on purpose: one muted glyph, no tinted circle, no illustration unless
 /// the caller passes one. All text comes from the caller.
+///
+/// The one bright moment (P12-T05): the first-use and not-configured tile is
+/// the screen's invitation, so in a palette whose signal rule allows a bright
+/// moment it is drawn in the signal (the text variant on the signal's soft
+/// background, 4.5:1). Elsewhere it stays the accent on the subtle surface.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../theme/theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/icons.dart';
 import '../tokens/metrics.dart';
+import '../tokens/palette.dart';
 import 'button.dart';
 
 enum TfEmptyKind { firstUse, noResults, allDone, notConfigured, unavailable }
@@ -137,6 +144,12 @@ final class TfEmptyState extends StatelessWidget {
     final c = TfColorSet.of(context);
     final theme = Theme.of(context);
     final tone = kind == TfEmptyKind.allDone ? c.successText : c.textMuted;
+    final bright =
+        (kind == TfEmptyKind.firstUse || kind == TfEmptyKind.notConfigured) &&
+            TfPaletteTheme.of(context)
+                .signal
+                .allowed
+                .contains(TfSignalUse.brightMoment);
     final titleStyle = theme.textTheme.bodyLarge!.copyWith(
       fontWeight: FontWeight.w600,
       fontVariations: const [FontVariation.weight(600)],
@@ -170,7 +183,9 @@ final class TfEmptyState extends StatelessWidget {
                     : TfIcons.feature,
             fill: kind == TfEmptyKind.allDone ? TfIcons.activeFill : 0,
             color: switch (kind) {
-              TfEmptyKind.firstUse || TfEmptyKind.notConfigured => c.copperText,
+              TfEmptyKind.firstUse ||
+              TfEmptyKind.notConfigured =>
+                bright ? c.signalText : c.copperText,
               TfEmptyKind.allDone => c.successText,
               _ => tone,
             },
@@ -180,7 +195,7 @@ final class TfEmptyState extends StatelessWidget {
     // action; the others stay a bare glyph.
     Widget tile() => DecoratedBox(
           decoration: BoxDecoration(
-            color: c.surfaceSubtle,
+            color: bright ? c.signalSoft : c.surfaceSubtle,
             borderRadius: BorderRadius.circular(TfRadius.lg),
           ),
           child: SizedBox.square(

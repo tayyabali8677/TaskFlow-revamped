@@ -76,6 +76,7 @@ export 'src/components/time_grid.dart';
 export 'src/components/month_grid.dart';
 export 'src/components/week_strip.dart';
 export 'src/components/timer_display.dart';
+export 'src/components/segmented_ring.dart';
 export 'src/components/parsed_token_chip.dart';
 export 'src/components/kanban_board.dart';
 export 'src/components/data_table.dart';

@@ -20,6 +20,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../theme/text_styles.dart';
 import '../tokens/colors.dart';
 import '../tokens/icons.dart';
 import '../tokens/metrics.dart';
@@ -107,15 +108,13 @@ final class TfTimerDisplay extends StatelessWidget {
     final tone = _tone(c);
     final large = variant == TfTimerVariant.large;
     final base = Theme.of(context).textTheme;
-    final digitStyle = TextStyle(
-      fontFamily: base.labelSmall!.fontFamily,
-      fontSize: large ? 56 : 20,
-      height: 1.1,
-      fontWeight: FontWeight.w500,
+    // The numerals role (P12-T08): the palette's scoreboard face where it has
+    // one (Etch), else its body face, always with tabular figures.
+    final digitStyle = TfTextStyles.numerals(
+      context,
+      size: large ? 56 : 20,
       color: state == TfTimerState.idle ? c.textSecondary : c.textPrimary,
-      fontFeatures: const [FontFeature.tabularFigures()],
-      fontVariations: const [FontVariation.weight(500)],
-    );
+    ).copyWith(height: 1.1);
 
     final phase = Row(
       mainAxisSize: MainAxisSize.min,
