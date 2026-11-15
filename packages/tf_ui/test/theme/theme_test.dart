@@ -63,6 +63,94 @@ void main() {
     expect(style.fontWeight, FontWeight.w400);
   });
 
+  group('palettes (P10-T01)', () {
+    test('the default theme is Grove', () {
+      final t = TfTheme.light();
+      expect(t.extension<TfColors>()!.set, same(groveLight));
+      expect(t.extension<TfPaletteTheme>()!.palette, TfPalettes.grove);
+      expect(TfTheme.dark().extension<TfColors>()!.set, same(groveDark));
+    });
+
+    for (final p in TfPalettes.all) {
+      test('${p.id}: light and dark carry the palette and its sets', () {
+        final light = TfTheme.light(palette: p);
+        final dark = TfTheme.dark(palette: p);
+        expect(light.extension<TfColors>()!.set, same(p.light));
+        expect(dark.extension<TfColors>()!.set, same(p.dark));
+        expect(light.scaffoldBackgroundColor, p.light.background);
+        expect(dark.colorScheme.primary, p.dark.primary);
+        expect(light.extension<TfPaletteTheme>()!.palette, p);
+        expect(light.textTheme.displayLarge!.fontFamily, p.fonts.heading);
+        expect(light.textTheme.bodyLarge!.fontFamily, p.fonts.body);
+        expect(light.textTheme.labelSmall!.fontFamily, p.fonts.numerals);
+      });
+    }
+
+    test('fonts come from the palette roles, numerals included', () {
+      const custom = TfPalette(
+        id: 'test',
+        name: 'Test',
+        group: TfPaletteGroup.calm,
+        light: tidewaterLight,
+        dark: tidewaterDark,
+        fonts: TfFontSet(
+          heading: 'Inter',
+          body: 'Tinos',
+          numerals: 'Inter',
+          fallback: ['Extra'],
+          variableWeight: {'Inter'},
+        ),
+        signal: TfSignalRule(allowed: {}),
+      );
+      final t = TfTheme.light(palette: custom).textTheme;
+      expect(t.displayLarge!.fontFamily, 'Inter');
+      expect(
+        t.displayLarge!.fontVariations,
+        [const FontVariation.weight(400)],
+      );
+      expect(t.bodyLarge!.fontFamily, 'Tinos');
+      expect(t.bodyLarge!.fontVariations, isNull, reason: 'Tinos is static');
+      expect(t.labelSmall!.fontFamily, 'Inter');
+      expect(t.bodyLarge!.fontFamilyFallback!.first, 'Extra');
+      expect(t.bodyLarge!.fontFamilyFallback, contains(TfScripts.naskh));
+    });
+
+    test('localize keeps the palette, its colours and its fonts', () {
+      final base = TfTheme.dark(palette: TfPalettes.classic);
+      final ar = TfTheme.localize(base, const Locale('ar'));
+      expect(ar.extension<TfColors>()!.set, same(classicDark));
+      expect(ar.extension<TfPaletteTheme>()!.palette, TfPalettes.classic);
+      expect(ar.textTheme.bodyLarge!.fontFamily, TfScripts.naskh);
+      expect(ar.textTheme.bodyLarge!.fontFamilyFallback!.first, 'Inter');
+      final zh = TfTheme.localize(base, const Locale('zh'));
+      expect(zh.textTheme.displayLarge!.fontFamily, 'Tinos');
+      expect(
+        zh.textTheme.bodyLarge!.height,
+        greaterThan(base.textTheme.bodyLarge!.height!),
+      );
+    });
+
+    testWidgets('TfPaletteTheme.of reads the palette, else the default',
+        (tester) async {
+      late TfPalette seen;
+      Widget probe() => Builder(
+            builder: (context) {
+              seen = TfPaletteTheme.of(context);
+              return const SizedBox();
+            },
+          );
+      await tester.pumpWidget(MaterialApp(
+        theme: TfTheme.light(palette: TfPalettes.tidewater),
+        home: probe(),
+      ));
+      expect(seen, TfPalettes.tidewater);
+      await tester.pumpWidget(
+        MaterialApp(key: const ValueKey(2), theme: ThemeData(), home: probe()),
+      );
+      expect(seen, TfPalettes.defaultPalette);
+    });
+  });
+
   for (final entry in {
     'light': TfTheme.light(),
     'dark': TfTheme.dark(),

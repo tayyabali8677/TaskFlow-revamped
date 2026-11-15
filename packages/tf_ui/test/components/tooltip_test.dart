@@ -57,7 +57,11 @@ void main() {
           ),
         );
         final decoration = box.decoration as BoxDecoration;
-        expect(decoration.color, TfColorSet.tooltip);
+        final set =
+            brightness == Brightness.dark ? TfColorSet.dark : TfColorSet.light;
+        expect(decoration.color, set.tooltip);
+        // A dark fill in both themes (TOKENS section 16).
+        expect(decoration.color!.computeLuminance(), lessThan(0.05));
         expect(decoration.borderRadius, BorderRadius.circular(TfRadius.sm));
         expect(
           tester.widget<Text>(find.text('Tip')).style?.color,

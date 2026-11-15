@@ -451,7 +451,7 @@ class _NodeFace extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
     final tone = statusTone(node.status);
-    final color = tone.colorFor(c.brightness);
+    final color = tone.colorIn(c);
     final hot = node.cyclic || (showCritical && node.critical);
     return DecoratedBox(
       decoration: BoxDecoration(

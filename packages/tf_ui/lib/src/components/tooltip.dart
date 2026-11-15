@@ -104,10 +104,11 @@ final class _TfTooltipState extends State<TfTooltip> {
 
   Widget _buildOverlay(BuildContext context) {
     final motion = TfMotion.of(context);
+    final c = TfColorSet.of(context);
     final textStyle = Theme.of(context)
         .textTheme
         .labelLarge
-        ?.copyWith(color: TfColorSet.onTooltip, fontSize: 12, height: 1.3);
+        ?.copyWith(color: c.onTooltip, fontSize: 12, height: 1.3);
     final hint = widget.shortcutHint;
     return Positioned(
       left: 0,
@@ -126,9 +127,9 @@ final class _TfTooltipState extends State<TfTooltip> {
               builder: (context, t, child) => Opacity(opacity: t, child: child),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: TfColorSet.tooltip,
+                  color: c.tooltip,
                   // A hairline keeps it visible over the dark sidebar.
-                  border: Border.all(color: TfColorSet.tooltipHairline),
+                  border: Border.all(color: c.tooltipHairline),
                   borderRadius: BorderRadius.circular(TfRadius.sm),
                 ),
                 child: Padding(
@@ -147,7 +148,7 @@ final class _TfTooltipState extends State<TfTooltip> {
                           Text(
                             hint,
                             style: textStyle?.copyWith(
-                              color: TfColorSet.onTooltipMuted,
+                              color: c.onTooltipMuted,
                             ),
                           ),
                         ],

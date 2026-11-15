@@ -528,7 +528,7 @@ void main() {
     const dark = TfColorSet.dark;
     test('every fill has at least 3:1 on dark surface and background', () {
       for (final t in TfStatusTone.values) {
-        final col = t.colorFor(Brightness.dark);
+        final col = t.colorIn(dark);
         expect(
           _contrast(col, dark.surface),
           greaterThanOrEqualTo(3),
@@ -541,7 +541,7 @@ void main() {
         );
       }
       for (final l in TfPriorityLevel.values) {
-        final col = l.colorFor(Brightness.dark);
+        final col = l.colorIn(dark);
         expect(
           _contrast(col, dark.surface),
           greaterThanOrEqualTo(3),
@@ -555,13 +555,13 @@ void main() {
       }
     });
 
-    test('light values are unchanged (TOKENS 16.1, 16.2)', () {
+    test('Tidewater light values are unchanged (TOKENS 21.2)', () {
       expect(
-        TfStatusTone.completed.colorFor(Brightness.light),
-        TfStatusTone.completed.color,
+        TfStatusTone.completed.colorIn(tidewaterLight),
+        const Color(0xFF3E9B47),
       );
       expect(
-        TfPriorityLevel.veryHigh.colorFor(Brightness.light),
+        TfPriorityLevel.veryHigh.colorIn(tidewaterLight),
         const Color(0xFFB3261E),
       );
     });

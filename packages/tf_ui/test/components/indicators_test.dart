@@ -371,9 +371,12 @@ void main() {
           TfStatusTone.cancelled: 0xFFF27A72,
         };
         for (final tone in TfStatusTone.values) {
-          expect(tone.color, Color(hex[tone]!));
-          expect(tone.darkColor, Color(darkHex[tone]!));
-          final shown = tone.colorFor(entry.value);
+          // Tidewater's values stay as built (TOKENS 21.2).
+          expect(tone.colorIn(tidewaterLight), Color(hex[tone]!));
+          expect(tone.colorIn(tidewaterDark), Color(darkHex[tone]!));
+          final shown = tone.colorIn(
+            entry.value == Brightness.dark ? TfColorSet.dark : TfColorSet.light,
+          );
           await tester.pumpWidget(
             tfHarness(
               TfStatusIndicator(tone: tone, label: 'Label'),
@@ -474,7 +477,14 @@ void main() {
           );
           final icon = tester.widget<Icon>(find.byType(Icon));
           expect(icon.icon, TfIcons.priority[level]);
-          expect(icon.color, level.colorFor(entry.value));
+          expect(
+            icon.color,
+            level.colorIn(
+              entry.value == Brightness.dark
+                  ? TfColorSet.dark
+                  : TfColorSet.light,
+            ),
+          );
           expect(icon.size, 16);
           expect(
             find.bySemanticsLabel('Priority: ${level.name}'),

@@ -1012,7 +1012,7 @@ class _CardFace extends ConsumerWidget {
         color: c.surface,
         borderRadius: BorderRadius.circular(TfRadius.md),
         border: Border.all(
-          color: tone?.colorFor(c.brightness) ?? c.borderStrong,
+          color: tone?.colorIn(c) ?? c.borderStrong,
           width: 1.5,
         ),
       ),
@@ -1024,7 +1024,7 @@ class _CardFace extends ConsumerWidget {
               Icon(
                 TfIcons.status[tone],
                 size: TfIcons.dense,
-                color: tone.colorFor(c.brightness),
+                color: tone.colorIn(c),
               ),
               const SizedBox(width: TfSpacing.s3),
             ],

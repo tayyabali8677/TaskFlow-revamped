@@ -61,7 +61,7 @@ final class TfDueLabel extends StatelessWidget {
 
   Color _colour(TfColorSet c) => switch (kind) {
         TfDueKind.overdue => c.dangerText,
-        TfDueKind.today => c.copperText,
+        TfDueKind.today => c.signalText,
         TfDueKind.tomorrow => c.textSecondary,
         TfDueKind.completedOnTime => c.successText,
         TfDueKind.completedLate => c.warningText,

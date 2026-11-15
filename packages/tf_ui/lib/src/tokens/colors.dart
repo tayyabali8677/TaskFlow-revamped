@@ -1,11 +1,14 @@
-/// Colour tokens, transcribed from `docs/design/TOKENS.md` sections 1 to 6,
-/// 16 and 19 (palette "Tidewater", revision 2026-11-14).
+/// Colour tokens: the shape of one theme's colours (`docs/design/TOKENS.md`
+/// sections 1 to 6, 16 and 19). The VALUES live in one const file per palette
+/// under `palettes/` (TOKENS section 21); nothing in this file is a colour.
 ///
 /// Dart field names keep their pre-Tidewater spelling (`copper*`, `onCopper`)
 /// so call sites stay stable; in TOKENS.md they are the `accent.*` family.
 library;
 
 import 'package:flutter/material.dart';
+
+import 'palettes/grove.dart';
 
 /// One complete set of colour tokens for a theme.
 @immutable
@@ -26,6 +29,10 @@ final class TfColorSet {
     required this.copperFill,
     required this.copperSubtle,
     required this.selected,
+    required this.signalText,
+    required this.signalFill,
+    required this.signalSoft,
+    required this.onSignal,
     required this.successText,
     required this.successFill,
     required this.successSoft,
@@ -46,7 +53,12 @@ final class TfColorSet {
     required this.borderInteractive,
     required this.borderStrong,
     required this.focusRing,
+    required this.tooltip,
+    required this.onTooltip,
+    required this.scrim,
     required this.chart,
+    required this.status,
+    required this.priority,
     required this.sidebar,
   });
 
@@ -62,11 +74,10 @@ final class TfColorSet {
   final Color surfaceRaised;
 
   /// The primary button fill and the accent drawn as a mark (checked boxes,
-  /// selected tab underline). The same value as [copperText].
+  /// selected tab underline).
   final Color primary;
 
-  /// [primary] hovered and pressed. Light steps darker, dark steps lighter on
-  /// hover and a little deeper on press, so [onPrimary] stays at 4.5:1.
+  /// [primary] hovered and pressed, each keeping [onPrimary] at 4.5:1.
   final Color primaryHover;
   final Color primaryPressed;
 
@@ -87,6 +98,16 @@ final class TfColorSet {
 
   /// Background of a selected row or list item.
   final Color selected;
+
+  /// The signal (TOKENS section 21, "signal rule"): the one colour that says
+  /// "today, now, this matters". [signalText] is for words (4.5:1),
+  /// [signalFill] for marks such as the now line (3:1), [signalSoft] a
+  /// background for [signalText], [onSignal] a label on [signalFill]. Where
+  /// it may appear is the palette's `TfSignalRule`.
+  final Color signalText;
+  final Color signalFill;
+  final Color signalSoft;
+  final Color onSignal;
 
   // §4: semantic families, each with text, fill and a soft background.
   final Color successText;
@@ -114,124 +135,40 @@ final class TfColorSet {
   final Color borderStrong;
   final Color focusRing;
 
+  /// Fill of a tooltip (§16): a dark surface in both themes.
+  final Color tooltip;
+
+  /// Text and icons on a [tooltip].
+  final Color onTooltip;
+
+  /// The hairline round a tooltip ([onTooltip] at 20%), and its secondary
+  /// text ([onTooltip] at 70%).
+  Color get tooltipHairline => onTooltip.withValues(alpha: 0.2);
+  Color get onTooltipMuted => onTooltip.withValues(alpha: 0.7);
+
+  /// The veil behind a modal dialog or sheet (translucent). Decorative: it
+  /// carries no text, so it has no contrast pair
+  /// (`docs/handoff/DEVIATIONS.md`, P1-T06).
+  final Color scrim;
+
   /// Chart marks: index 0 is the lead (the accent), 1 to 4 are neutral steps.
   /// A sixth series reuses step 4. One accent per chart (TOKENS section 6b).
   final List<Color> chart;
 
-  /// The desktop sidebar (TOKENS section 19): light in light mode, darker than
-  /// the canvas in dark mode.
+  /// The six seeded task statuses (§16.1) in this theme.
+  final TfStatusColors status;
+
+  /// The five priority levels (§16.2) in this theme.
+  final TfPriorityColors priority;
+
+  /// The desktop sidebar (TOKENS section 19).
   final TfSidebarSet sidebar;
 
-  /// Fill of a tooltip, in both themes (§16).
-  static const Color tooltip = Color(0xFF0F231E);
+  /// The default palette's light set (`TfPalettes.defaultPalette`).
+  static const TfColorSet light = groveLight;
 
-  /// Text and icons on a [tooltip].
-  static const Color onTooltip = Color(0xFFFFFFFF);
-
-  /// The hairline round a tooltip (white at 20%), and its secondary text
-  /// (white at 70%).
-  static const Color tooltipHairline = Color(0x33FFFFFF);
-  static const Color onTooltipMuted = Color(0xB3FFFFFF);
-
-  /// The veil behind a modal dialog or sheet. Ink at 40% in light, near-black
-  /// at 60% in dark, so the page behind stays legible but clearly inactive.
-  /// Decorative: it carries no text, so it has no contrast pair
-  /// (`docs/handoff/DEVIATIONS.md`, P1-T06).
-  Color get scrim => brightness == Brightness.dark
-      ? const Color(0x99030907)
-      : const Color(0x660F231E);
-
-  static const TfColorSet light = TfColorSet(
-    brightness: Brightness.light,
-    background: Color(0xFFF5F9F7),
-    surface: Color(0xFFFFFFFF),
-    surfaceSubtle: Color(0xFFE9F1ED),
-    surfaceRaised: Color(0xFFFFFFFF),
-    primary: Color(0xFF0B7A71),
-    primaryHover: Color(0xFF096159),
-    primaryPressed: Color(0xFF074A44),
-    onPrimary: Color(0xFFFFFFFF),
-    onDanger: Color(0xFFFFFFFF),
-    onCopper: Color(0xFFFFFFFF),
-    copperText: Color(0xFF0B7A71),
-    copperFill: Color(0xFF0E9488),
-    copperSubtle: Color(0xFFE2F4F0),
-    selected: Color(0xFFE2F3EE),
-    successText: Color(0xFF2B7A33),
-    successFill: Color(0xFF3E9B47),
-    successSoft: Color(0xFFE6F3E4),
-    warningText: Color(0xFF8A5A00),
-    warningFill: Color(0xFFC58100),
-    warningSoft: Color(0xFFFBF0D6),
-    dangerText: Color(0xFFC42B2B),
-    dangerFill: Color(0xFFD23A3A),
-    dangerSoft: Color(0xFFFCE9E6),
-    infoText: Color(0xFF1A62B0),
-    infoFill: Color(0xFF2B7BD0),
-    infoSoft: Color(0xFFE4EFFA),
-    textPrimary: Color(0xFF0F231E),
-    textSecondary: Color(0xFF3B544D),
-    textMuted: Color(0xFF4F685F),
-    textDisabled: Color(0xFF8CA39A),
-    borderDivider: Color(0xFFD9E6E0),
-    borderInteractive: Color(0xFF6F8A81),
-    borderStrong: Color(0xFF51695F),
-    focusRing: Color(0xFF0E8A80),
-    chart: [
-      Color(0xFF0E9488),
-      Color(0xFF4C6A61),
-      Color(0xFF6A877D),
-      Color(0xFF6D897F),
-      Color(0xFF7A968C),
-    ],
-    sidebar: TfSidebarSet.light,
-  );
-
-  static const TfColorSet dark = TfColorSet(
-    brightness: Brightness.dark,
-    background: Color(0xFF08100E),
-    surface: Color(0xFF15251F),
-    surfaceSubtle: Color(0xFF22392F),
-    surfaceRaised: Color(0xFF1C3029),
-    primary: Color(0xFF3CC9B5),
-    primaryHover: Color(0xFF62D8C7),
-    primaryPressed: Color(0xFF2BAE9C),
-    onPrimary: Color(0xFF06201C),
-    onDanger: Color(0xFF0A1311),
-    onCopper: Color(0xFF06201C),
-    copperText: Color(0xFF3CC9B5),
-    copperFill: Color(0xFF3CC9B5),
-    copperSubtle: Color(0xFF163B35),
-    selected: Color(0xFF183832),
-    successText: Color(0xFF6FCB7A),
-    successFill: Color(0xFF6FCB7A),
-    successSoft: Color(0xFF15301C),
-    warningText: Color(0xFFE8B04A),
-    warningFill: Color(0xFFE8B04A),
-    warningSoft: Color(0xFF33290F),
-    dangerText: Color(0xFFF27A72),
-    dangerFill: Color(0xFFF27A72),
-    dangerSoft: Color(0xFF3A1E1D),
-    infoText: Color(0xFF6DB4EE),
-    infoFill: Color(0xFF6DB4EE),
-    infoSoft: Color(0xFF14283B),
-    textPrimary: Color(0xFFE5F1ED),
-    textSecondary: Color(0xFFB3C7C0),
-    textMuted: Color(0xFF93ABA3),
-    textDisabled: Color(0xFF62796F),
-    borderDivider: Color(0xFF2E453B),
-    borderInteractive: Color(0xFF65807A),
-    borderStrong: Color(0xFF8FA89F),
-    focusRing: Color(0xFF5FD8C8),
-    chart: [
-      Color(0xFF3CC9B5),
-      Color(0xFFA5BDB5),
-      Color(0xFF8CA79E),
-      Color(0xFF71897F),
-      Color(0xFF68827A),
-    ],
-    sidebar: TfSidebarSet.dark,
-  );
+  /// The default palette's dark set.
+  static const TfColorSet dark = groveDark;
 
   /// The set carried by the nearest theme built by `TfTheme`.
   static TfColorSet of(BuildContext context) {
@@ -239,6 +176,70 @@ final class TfColorSet {
     return theme.extension<TfColors>()?.set ??
         (theme.brightness == Brightness.dark ? dark : light);
   }
+
+  /// This set with the given tokens replaced (a custom accent, a test).
+  TfColorSet copyWith({
+    Color? primary,
+    Color? primaryHover,
+    Color? primaryPressed,
+    Color? onPrimary,
+    Color? onCopper,
+    Color? copperText,
+    Color? copperFill,
+    Color? copperSubtle,
+    Color? selected,
+    Color? focusRing,
+    List<Color>? chart,
+    TfSidebarSet? sidebar,
+  }) =>
+      TfColorSet(
+        brightness: brightness,
+        background: background,
+        surface: surface,
+        surfaceSubtle: surfaceSubtle,
+        surfaceRaised: surfaceRaised,
+        primary: primary ?? this.primary,
+        primaryHover: primaryHover ?? this.primaryHover,
+        primaryPressed: primaryPressed ?? this.primaryPressed,
+        onPrimary: onPrimary ?? this.onPrimary,
+        onDanger: onDanger,
+        onCopper: onCopper ?? this.onCopper,
+        copperText: copperText ?? this.copperText,
+        copperFill: copperFill ?? this.copperFill,
+        copperSubtle: copperSubtle ?? this.copperSubtle,
+        selected: selected ?? this.selected,
+        signalText: signalText,
+        signalFill: signalFill,
+        signalSoft: signalSoft,
+        onSignal: onSignal,
+        successText: successText,
+        successFill: successFill,
+        successSoft: successSoft,
+        warningText: warningText,
+        warningFill: warningFill,
+        warningSoft: warningSoft,
+        dangerText: dangerText,
+        dangerFill: dangerFill,
+        dangerSoft: dangerSoft,
+        infoText: infoText,
+        infoFill: infoFill,
+        infoSoft: infoSoft,
+        textPrimary: textPrimary,
+        textSecondary: textSecondary,
+        textMuted: textMuted,
+        textDisabled: textDisabled,
+        borderDivider: borderDivider,
+        borderInteractive: borderInteractive,
+        borderStrong: borderStrong,
+        focusRing: focusRing ?? this.focusRing,
+        tooltip: tooltip,
+        onTooltip: onTooltip,
+        scrim: scrim,
+        chart: chart ?? this.chart,
+        status: status,
+        priority: priority,
+        sidebar: sidebar ?? this.sidebar,
+      );
 }
 
 /// Carries a [TfColorSet] through [ThemeData.extensions].
@@ -261,53 +262,90 @@ final class TfColors extends ThemeExtension<TfColors> {
 /// The six seeded task statuses as a visual tone (§16.1).
 ///
 /// A tone rather than the domain's `TaskStatus`, so this package stays free of
-/// business logic — the app maps one to the other.
+/// business logic — the app maps one to the other. The colour comes from the
+/// theme's [TfColorSet.status].
 enum TfStatusTone {
-  completed(Color(0xFF3E9B47), Color(0xFF6FCB7A)),
-  inProgress(Color(0xFF2B7BD0), Color(0xFF6DB4EE)),
-  pending(Color(0xFFC58100), Color(0xFFE8B04A)),
-  notStarted(Color(0xFF6F8A81), Color(0xFF93ABA3)),
-  onHold(Color(0xFF7A5AA8), Color(0xFFB096DA)),
-  cancelled(Color(0xFFD23A3A), Color(0xFFF27A72));
+  completed,
+  inProgress,
+  pending,
+  notStarted,
+  onHold,
+  cancelled;
 
-  const TfStatusTone(this.color, this.darkColor);
+  /// The colour to draw in [colors].
+  Color colorIn(TfColorSet colors) => colors.status.of(this);
+}
 
-  /// Light-theme values (TOKENS.md 16.1).
-  final Color color;
+/// The status colours of one theme (§16.1). Dark sets carry their own,
+/// lighter values, never copies of the light ones.
+@immutable
+final class TfStatusColors {
+  const TfStatusColors({
+    required this.completed,
+    required this.inProgress,
+    required this.pending,
+    required this.notStarted,
+    required this.onHold,
+    required this.cancelled,
+  });
 
-  /// Dark-theme values: lighter, slightly desaturated steps of the same hues,
-  /// not copies of the light ones.
-  final Color darkColor;
+  final Color completed;
+  final Color inProgress;
+  final Color pending;
+  final Color notStarted;
+  final Color onHold;
+  final Color cancelled;
 
-  /// The colour to draw in [brightness].
-  Color colorFor(Brightness brightness) =>
-      brightness == Brightness.dark ? darkColor : color;
+  Color of(TfStatusTone tone) => switch (tone) {
+        TfStatusTone.completed => completed,
+        TfStatusTone.inProgress => inProgress,
+        TfStatusTone.pending => pending,
+        TfStatusTone.notStarted => notStarted,
+        TfStatusTone.onHold => onHold,
+        TfStatusTone.cancelled => cancelled,
+      };
 }
 
 /// The five priority levels as a visual tone (§16.2).
 enum TfPriorityLevel {
-  veryHigh(Color(0xFFB3261E), Color(0xFFF27A72)),
-  high(Color(0xFFA4500C), Color(0xFFE69452)),
-  medium(Color(0xFF6E5A00), Color(0xFFD0BC4E)),
-  low(Color(0xFF1F6283), Color(0xFF6FB0D2)),
-  veryLow(Color(0xFF51695F), Color(0xFF93ABA3));
+  veryHigh,
+  high,
+  medium,
+  low,
+  veryLow;
 
-  const TfPriorityLevel(this.color, this.darkColor);
-
-  /// Light-theme values (TOKENS.md 16.2).
-  final Color color;
-
-  /// Dark-theme values: lighter steps of the same hues, each at least 3:1 on
-  /// both dark surfaces.
-  final Color darkColor;
-
-  Color colorFor(Brightness brightness) =>
-      brightness == Brightness.dark ? darkColor : color;
+  /// The colour to draw in [colors].
+  Color colorIn(TfColorSet colors) => colors.priority.of(this);
 }
 
-/// The desktop sidebar's colours for one theme (TOKENS section 19, revised
-/// 2026-11-14): a light mint rail in light mode, a rail darker than the canvas
-/// in dark mode.
+/// The priority colours of one theme (§16.2): 4.5:1 text on the canvas, the
+/// surface and the selected row, because priority often renders as a label.
+@immutable
+final class TfPriorityColors {
+  const TfPriorityColors({
+    required this.veryHigh,
+    required this.high,
+    required this.medium,
+    required this.low,
+    required this.veryLow,
+  });
+
+  final Color veryHigh;
+  final Color high;
+  final Color medium;
+  final Color low;
+  final Color veryLow;
+
+  Color of(TfPriorityLevel level) => switch (level) {
+        TfPriorityLevel.veryHigh => veryHigh,
+        TfPriorityLevel.high => high,
+        TfPriorityLevel.medium => medium,
+        TfPriorityLevel.low => low,
+        TfPriorityLevel.veryLow => veryLow,
+      };
+}
+
+/// The desktop sidebar's colours for one theme (TOKENS section 19).
 @immutable
 final class TfSidebarSet {
   const TfSidebarSet({
@@ -334,31 +372,11 @@ final class TfSidebarSet {
   final Color focusRing;
   final Color wordmark;
 
-  static const TfSidebarSet light = TfSidebarSet(
-    background: Color(0xFFEBF3EF),
-    text: Color(0xFF1C3A33),
-    textMuted: Color(0xFF4B665E),
-    textActive: Color(0xFF085F57),
-    textDisabled: Color(0xFF7A9188),
-    pillActive: Color(0xFFD0E8E1),
-    pillHover: Color(0xFFDDEEE8),
-    divider: Color(0xFFD3E1DB),
-    focusRing: Color(0xFF0E8A80),
-    wordmark: Color(0xFF0F231E),
-  );
+  /// The default palette's light rail.
+  static const TfSidebarSet light = groveSidebarLight;
 
-  static const TfSidebarSet dark = TfSidebarSet(
-    background: Color(0xFF060C0B),
-    text: Color(0xFFC7D9D3),
-    textMuted: Color(0xFF93ABA3),
-    textActive: Color(0xFF6BE0D0),
-    textDisabled: Color(0xFF62796F),
-    pillActive: Color(0xFF14302B),
-    pillHover: Color(0xFF0D1E1B),
-    divider: Color(0xFF1E302B),
-    focusRing: Color(0xFF5FD8C8),
-    wordmark: Color(0xFFE5F1ED),
-  );
+  /// The default palette's dark rail.
+  static const TfSidebarSet dark = groveSidebarDark;
 }
 
 /// The sidebar colours of the nearest theme.

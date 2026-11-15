@@ -385,7 +385,7 @@ class _NodeFace extends StatelessWidget {
     final theme = Theme.of(context);
     final isRoot = node.kind == MindKind.root;
     final tone = node.status == null ? null : statusTone(node.status!);
-    final color = tone?.colorFor(c.brightness);
+    final color = tone?.colorIn(c);
     final style = (isRoot || node.kind == MindKind.project
             ? theme.textTheme.labelLarge
             : theme.textTheme.bodyMedium)

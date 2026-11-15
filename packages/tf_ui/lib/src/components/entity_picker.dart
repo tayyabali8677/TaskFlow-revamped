@@ -391,8 +391,8 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
   }
 
   Color? _iconColour(TfColorSet c, Object? token) => switch (token) {
-        final TfPriorityLevel p => p.colorFor(c.brightness),
-        final TfStatusTone s => s.colorFor(c.brightness),
+        final TfPriorityLevel p => p.colorIn(c),
+        final TfStatusTone s => s.colorIn(c),
         final Color color => color,
         _ => null,
       };

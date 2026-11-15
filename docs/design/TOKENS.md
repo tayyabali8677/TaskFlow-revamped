@@ -4,6 +4,8 @@
 >
 > This is the **exact-value layer** in the chain of authority described in `README.md`: reference images set direction, this file sets numbers, `tf_ui` implements this file. Where a token below is inferred rather than read directly off a board, it is marked **(inferred)** — verify it in Phase 0 rather than trusting it blindly.
 
+> **Theme engine, 2026-11-15 (P10).** The colour values are now per palette: section 21 holds every palette's full light and dark tables (Grove, the default; Tidewater (current); Classic). The colour sections below (1 to 6b, 11, 12, 16.1, 16.2, 19) define the roles and keep Tidewater's measured values as the worked example. Fonts come from the palette's three roles (heading, body, numerals; section 7).
+
 > ### Palette revision, 2026-11-14 (Tidewater)
 >
 > Owner request: the navy and copper palette read as dull, so every colour token was replaced in both themes. Source: `docs/handoff/P9-design-audit.md`, section (g), option A "Tidewater" (fresh teal on mint-tinted white, a light sidebar in light mode, its own dark set). Token NAMES are stable; only values changed, plus these additions: `color.surfaceRaised`, `color.accent.pressed`, `color.selected` and `color.chart.*` (section 6b). The Dart field names keep the old spelling (`copperText`, `copperFill`, `copperSubtle`, `onCopper`): in this file the copper family is now the **accent** family (section 3).
@@ -83,7 +85,7 @@ Dark accents all clear 4.5:1 on `color.surface`, so they need no text/fill split
 
 Hover darkens in light mode and lightens in dark mode, so the label contrast always rises. The subtle step is a background; never set body text in a ramp step other than accent text.
 
-**Custom accent** (Settings > Appearance): a chosen colour is moved along its lightness until the fill is 3:1 on the surface and the text 4.5:1 on the canvas and surface; `primary`, hover, pressed, `onPrimary`, `selected`, the focus ring and the chart lead follow it. The default (`teal`) returns the tokens untouched. Curated choices: teal (default), copper, navy, blue, green, purple, slate.
+**Custom accent** (Settings > Appearance): a chosen colour is moved along its lightness until the fill is 3:1 on the surface and the text 4.5:1 on the canvas and surface; `primary`, hover, pressed, `onPrimary`, `selected`, the focus ring and the chart lead follow it. The default, **Theme default** (id `theme`), returns the palette's tokens untouched; a stored `teal`, the pre-P10 default id, is read as Theme default so nobody keeps an unwanted teal override. Curated overrides: teal (id `teal-accent`), copper, navy, blue, green, purple, slate. The accent applies on top of any palette (section 21).
 
 ## 4. Semantic colours — text and fill
 
@@ -145,6 +147,8 @@ In Dart: `TfColorSet.chart` (index 0 is the lead). `chartSeriesColors` in the an
 ## 7. Typography
 
 > **Weight revision, 2026-10-31 (owner approved).** Headings dropped from 700/600 to 400 and UI labels from 600 to 500. Hierarchy now comes from size and colour, not weight. Two reasons: heavy serif headings on every card made every widget title shout equally (visible in `SH-01`), and the bundled Tinos only ships Regular and Bold, so a 600 heading was silently rendering at 700 anyway. Inter is a variable font, so `tf_ui` sets its `wght` axis explicitly. Weight 600 is reserved for rare emphasis; 700 and above are not used.
+
+> **Palette roles, 2026-11-15 (P10).** The families now come from the palette's `TfFontSet` (section 21): `heading` for the Display, Page and Section headings, `body` for everything else, `numerals` (default: body) for the Numeric / Tabular style. Grove, Tidewater and Classic all use Tinos + Inter today; P11 bundles the other families. The table below names the Tinos + Inter set.
 
 Two families: **Tinos** (serif, headings — a Google-Fonts metric match for Times New Roman) and **Inter** (sans, everything else). Both are available via `google_fonts` in Flutter — pin exact versions when wiring up `tf_ui`.
 
@@ -695,3 +699,260 @@ The desktop sidebar is a per-theme set carried by `TfColorSet.sidebar` (`TfSideb
 | `sidebar.divider` | `#D3E1DB` | decorative | `#1E302B` | decorative | Rules |
 
 `onAccent` (an icon on `accent.fill`): `#FFFFFF` light (3.74:1), `#06201C` dark (8.30:1). Icons only, never labels.
+
+---
+
+## 21. Palettes (theme engine, P10, 2026-11-15)
+
+Every colour the app draws comes from a **palette**: a `TfPalette` in `packages/tf_ui/lib/src/tokens/palettes/<id>.dart` (one const file per palette, the only files in `tf_ui` that write a colour). A palette has:
+
+- an **id** (stored in `device_preferences` as `appearance.theme`, never shown, never renamed) and a **name** (a proper name, shown untranslated in every language);
+- a **group** for the picker (`TfPaletteGroup`: Recommended, Calm, Warm, Minimal, Previous looks; a group with no palette is not shown);
+- a **light** and a **dark** `TfColorSet`, each carrying every token of sections 1 to 6b plus the signal, tooltip, scrim, status (16.1), priority (16.2) and sidebar (19) tokens;
+- a **font set** (`TfFontSet`) with three roles, heading, body and numerals (numerals defaults to body), plus a fallback list tried before the script fallbacks of section 7 (Naskh, then the system CJK fonts). Every family must be declared in `packages/tf_ui/pubspec.yaml` (a test checks it);
+- a **signal rule** (`TfSignalRule`): the signal tokens are `signal.text` (words, 4.5:1) and `signal.fill` (marks, 3:1), with `signal.soft` behind signal text and `onSignal` on a signal fill. The rule lists where the signal may appear (today label, now line, in progress, high priority, the one bright moment); never on buttons, links, tabs, selection, charts or decoration. In this phase the signal draws the due-today label and the now line.
+
+`TfPalettes` is the ordered registry (`all`, `byId`, `resolve`, `grouped`); the default is **Grove** (decision D-1). An unknown or removed id falls back to the default. `TfColorSet.light` and `.dark` are the default palette's sets. The custom accent (section 3, Settings > Appearance) is applied on top of whichever palette is chosen; its default is **Theme default**, which leaves the palette untouched.
+
+**Verification.** `python3 tool/verify_tokens.py` reads every palette file and checks every pair the app draws, in light and dark (text 4.5:1; large text, icons, borders, marks, focus rings 3:1; the dark layer separation targets of section 2; the rail against the canvas), and checks that every hex in a palette file appears in that palette's subsection below (the `<!-- palette:id -->` markers). `packages/tf_ui/test/tokens/palette_contrast_test.dart` runs the same pairs in Dart, `palette_registry_test.dart` checks ids, the default and the fonts, and `verify_tokens_script_test.dart` proves the script fails on `tool/fixtures/verify_tokens/broken_palette.dart.txt`. Refresh a table below with `python3 tool/verify_tokens.py --tables <id>`.
+
+Sections 1 to 6b, 11, 12, 16.1, 16.2 and 19 above define the roles and keep Tidewater's measured ratios as the worked example. The values of each palette are here.
+
+<!-- palette:grove -->
+### 21.1 Grove (default, group Recommended)
+
+Deep evergreen on warm paper with one tangerine signal. Light uses the paper rail (decision D-4); dark keeps the forest rail, lighter than the canvas. Fonts: **Tinos + Inter for now**; the target is Newsreader (headings, `opsz` axis) + Figtree (body and numerals) with the `TfSymbols` subset first in the fallback, bundled by P11-T01 (`groveTargetFonts` records it). Signal: tangerine, its own hue, allowed on the today label, the now line, the in-progress dot, the high priority glyph and the one bright moment.
+
+Source: `docs/design/options-2026-11-15/README.md` section 3A (every light and dark role) and section 8 (the paper rail). Derived here (not in the README):
+
+- Dark canvas `#0B100D` (README `#0F1511`) and dark divider `#2E3A32` (README `#2A352E`): the README's canvas to surface step was 1.11:1 and the divider 1.31:1 on the surface, below the dark separation targets every palette meets (1.15:1 and 1.4:1, section 2). Every README text ratio on the canvas rises slightly.
+- `onDanger` `#FFFFFF` light, `#1F0C0F` dark; `onAccent` (icon on the accent fill) `#FFFFFF` light, `#0A2016` dark (the dark on-primary).
+- Tooltip `#17211C` light (the text primary), `#2A372F` dark (a step above the raised surface, so it reads as a layer), white text; scrim ink at 40 percent light, near-black at 60 percent dark.
+- Paper rail: disabled `#8C8A7C` (exempt), hover pill `#D8E1D0` (the README's midpoint), focus ring `#1B6B8A` (the light focus ring, 4.71:1 on the rail), wordmark `#1F3A2D` (the idle text). Dark rail: disabled `#6B8274`, hover `#1C382C` (midpoint of rail and pill), focus ring `#7CC4E8`, wordmark `#EDF0E6`.
+
+| Group | Token | Light | Dark |
+|---|---|---|---|
+| Surfaces | `color.background` | `#F5F2EA` | `#0B100D` |
+| Surfaces | `color.surface` | `#FCFAF5` | `#17201B` |
+| Surfaces | `color.surfaceSubtle` | `#ECE7DB` | `#212C26` |
+| Surfaces | `color.surfaceRaised` | `#FFFFFF` | `#1E2923` |
+| Surfaces | `color.selected` | `#E2EADF` | `#1B3126` |
+| Primary and accent | `color.primary` | `#1B5E45` | `#86D4A7` |
+| Primary and accent | `color.primary.hover` | `#144A36` | `#A3E2BC` |
+| Primary and accent | `color.primary.pressed` | `#0E3828` | `#6BC693` |
+| Primary and accent | `color.onPrimary` | `#FFFFFF` | `#0A2016` |
+| Primary and accent | `accent.text` | `#1B5E45` | `#86D4A7` |
+| Primary and accent | `accent.fill` | `#2A7A5A` | `#4DB07F` |
+| Primary and accent | `accent.subtle` | `#DFEBE2` | `#1A3328` |
+| Primary and accent | `onAccent (icon)` | `#FFFFFF` | `#0A2016` |
+| Signal | `signal.text` | `#B14510` | `#FF8F5E` |
+| Signal | `signal.fill` | `#E55D1F` | `#FF7B45` |
+| Signal | `signal.soft` | `#FBE6D6` | `#38200F` |
+| Signal | `onSignal` | `#1A0E07` | `#1F0C04` |
+| Semantic | `success.text` | `#1C7647` | `#6CCB98` |
+| Semantic | `success.fill` | `#2E9163` | `#6CCB98` |
+| Semantic | `success.soft` | `#E1F0E4` | `#15301F` |
+| Semantic | `warning.text` | `#85580A` | `#E8B64C` |
+| Semantic | `warning.fill` | `#B87D0A` | `#E8B64C` |
+| Semantic | `warning.soft` | `#F7EBCF` | `#33290F` |
+| Semantic | `danger.text` | `#B3213A` | `#F2808B` |
+| Semantic | `danger.fill` | `#C93047` | `#F2808B` |
+| Semantic | `danger.soft` | `#F8E1E3` | `#3A1E22` |
+| Semantic | `info.text` | `#285E94` | `#7DB5EC` |
+| Semantic | `info.fill` | `#3C78B5` | `#7DB5EC` |
+| Semantic | `info.soft` | `#E1EBF5` | `#16283B` |
+| Semantic | `color.onDanger` | `#FFFFFF` | `#1F0C0F` |
+| Text | `text.primary` | `#17211C` | `#EDF0E6` |
+| Text | `text.secondary` | `#414B44` | `#BAC3B5` |
+| Text | `text.muted` | `#5B655D` | `#98A394` |
+| Text | `text.disabled` | `#9AA195` | `#66705F` |
+| Borders | `border.divider` | `#E2DCCD` | `#2E3A32` |
+| Borders | `border.interactive` | `#85806F` | `#6B796F` |
+| Borders | `border.strong` | `#625D4E` | `#95A498` |
+| Borders | `border.focus (focus ring)` | `#1B6B8A` | `#7CC4E8` |
+| Tooltip and scrim | `tooltip` | `#17211C` | `#2A372F` |
+| Tooltip and scrim | `onTooltip` | `#FFFFFF` | `#FFFFFF` |
+| Tooltip and scrim | `scrim (ARGB)` | `#6617211C` | `#99060A08` |
+| Chart | `chart.lead` | `#2A7A5A` | `#4DB07F` |
+| Chart | `chart.step1` | `#4A524B` | `#B6C0B1` |
+| Chart | `chart.step2` | `#666D63` | `#98A394` |
+| Chart | `chart.step3` | `#7F867A` | `#7D8A7A` |
+| Chart | `chart.step4` | `#8A9185` | `#6B7868` |
+| Status (16.1) | `status.completed` | `#2E9163` | `#6CCB98` |
+| Status (16.1) | `status.inProgress` | `#E55D1F` | `#FF7B45` |
+| Status (16.1) | `status.pending` | `#B87D0A` | `#E8B64C` |
+| Status (16.1) | `status.notStarted` | `#85806F` | `#98A394` |
+| Status (16.1) | `status.onHold` | `#7A5AA8` | `#B096DA` |
+| Status (16.1) | `status.cancelled` | `#C93047` | `#F2808B` |
+| Priority (16.2) | `priority.veryHigh` | `#B3213A` | `#F2808B` |
+| Priority (16.2) | `priority.high` | `#B14510` | `#FF8F5E` |
+| Priority (16.2) | `priority.medium` | `#7B5C0E` | `#D8B04A` |
+| Priority (16.2) | `priority.low` | `#3F6B58` | `#7CBFA0` |
+| Priority (16.2) | `priority.veryLow` | `#5F685F` | `#98A394` |
+| Sidebar (19) | `sidebar.background` | `#EAE4D6` | `#14271E` |
+| Sidebar (19) | `sidebar.text` | `#1F3A2D` | `#D8E4D8` |
+| Sidebar (19) | `sidebar.textMuted` | `#475A50` | `#9DB3A4` |
+| Sidebar (19) | `sidebar.textActive` | `#144A36` | `#F0F6EE` |
+| Sidebar (19) | `sidebar.textDisabled` | `#8C8A7C` | `#6B8274` |
+| Sidebar (19) | `sidebar.pillActive` | `#C6DAC6` | `#24493A` |
+| Sidebar (19) | `sidebar.pillHover` | `#D8E1D0` | `#1C382C` |
+| Sidebar (19) | `sidebar.divider` | `#D9D2C0` | `#20382C` |
+| Sidebar (19) | `sidebar.focusRing` | `#1B6B8A` | `#7CC4E8` |
+| Sidebar (19) | `sidebar.wordmark` | `#1F3A2D` | `#EDF0E6` |
+
+<!-- palette:tidewater -->
+### 21.2 Tidewater (current) (group Previous looks)
+
+Teal on mint-tinted white, a light mint sidebar, its own dark set: the look built on 2026-11-14, kept unchanged as a selectable theme (decision D-3). Fonts: Tinos (headings) + Inter (body and numerals). Signal: no separate hue, the signal tokens repeat the accent, exactly as the due-today label and the now line drew before P10. New in P10 only: `onSignal` `#06201C` (unused by Tidewater's own screens).
+
+| Group | Token | Light | Dark |
+|---|---|---|---|
+| Surfaces | `color.background` | `#F5F9F7` | `#08100E` |
+| Surfaces | `color.surface` | `#FFFFFF` | `#15251F` |
+| Surfaces | `color.surfaceSubtle` | `#E9F1ED` | `#22392F` |
+| Surfaces | `color.surfaceRaised` | `#FFFFFF` | `#1C3029` |
+| Surfaces | `color.selected` | `#E2F3EE` | `#183832` |
+| Primary and accent | `color.primary` | `#0B7A71` | `#3CC9B5` |
+| Primary and accent | `color.primary.hover` | `#096159` | `#62D8C7` |
+| Primary and accent | `color.primary.pressed` | `#074A44` | `#2BAE9C` |
+| Primary and accent | `color.onPrimary` | `#FFFFFF` | `#06201C` |
+| Primary and accent | `accent.text` | `#0B7A71` | `#3CC9B5` |
+| Primary and accent | `accent.fill` | `#0E9488` | `#3CC9B5` |
+| Primary and accent | `accent.subtle` | `#E2F4F0` | `#163B35` |
+| Primary and accent | `onAccent (icon)` | `#FFFFFF` | `#06201C` |
+| Signal | `signal.text` | `#0B7A71` | `#3CC9B5` |
+| Signal | `signal.fill` | `#0E9488` | `#3CC9B5` |
+| Signal | `signal.soft` | `#E2F4F0` | `#163B35` |
+| Signal | `onSignal` | `#06201C` | `#06201C` |
+| Semantic | `success.text` | `#2B7A33` | `#6FCB7A` |
+| Semantic | `success.fill` | `#3E9B47` | `#6FCB7A` |
+| Semantic | `success.soft` | `#E6F3E4` | `#15301C` |
+| Semantic | `warning.text` | `#8A5A00` | `#E8B04A` |
+| Semantic | `warning.fill` | `#C58100` | `#E8B04A` |
+| Semantic | `warning.soft` | `#FBF0D6` | `#33290F` |
+| Semantic | `danger.text` | `#C42B2B` | `#F27A72` |
+| Semantic | `danger.fill` | `#D23A3A` | `#F27A72` |
+| Semantic | `danger.soft` | `#FCE9E6` | `#3A1E1D` |
+| Semantic | `info.text` | `#1A62B0` | `#6DB4EE` |
+| Semantic | `info.fill` | `#2B7BD0` | `#6DB4EE` |
+| Semantic | `info.soft` | `#E4EFFA` | `#14283B` |
+| Semantic | `color.onDanger` | `#FFFFFF` | `#0A1311` |
+| Text | `text.primary` | `#0F231E` | `#E5F1ED` |
+| Text | `text.secondary` | `#3B544D` | `#B3C7C0` |
+| Text | `text.muted` | `#4F685F` | `#93ABA3` |
+| Text | `text.disabled` | `#8CA39A` | `#62796F` |
+| Borders | `border.divider` | `#D9E6E0` | `#2E453B` |
+| Borders | `border.interactive` | `#6F8A81` | `#65807A` |
+| Borders | `border.strong` | `#51695F` | `#8FA89F` |
+| Borders | `border.focus (focus ring)` | `#0E8A80` | `#5FD8C8` |
+| Tooltip and scrim | `tooltip` | `#0F231E` | `#0F231E` |
+| Tooltip and scrim | `onTooltip` | `#FFFFFF` | `#FFFFFF` |
+| Tooltip and scrim | `scrim (ARGB)` | `#660F231E` | `#99030907` |
+| Chart | `chart.lead` | `#0E9488` | `#3CC9B5` |
+| Chart | `chart.step1` | `#4C6A61` | `#A5BDB5` |
+| Chart | `chart.step2` | `#6A877D` | `#8CA79E` |
+| Chart | `chart.step3` | `#6D897F` | `#71897F` |
+| Chart | `chart.step4` | `#7A968C` | `#68827A` |
+| Status (16.1) | `status.completed` | `#3E9B47` | `#6FCB7A` |
+| Status (16.1) | `status.inProgress` | `#2B7BD0` | `#6DB4EE` |
+| Status (16.1) | `status.pending` | `#C58100` | `#E8B04A` |
+| Status (16.1) | `status.notStarted` | `#6F8A81` | `#93ABA3` |
+| Status (16.1) | `status.onHold` | `#7A5AA8` | `#B096DA` |
+| Status (16.1) | `status.cancelled` | `#D23A3A` | `#F27A72` |
+| Priority (16.2) | `priority.veryHigh` | `#B3261E` | `#F27A72` |
+| Priority (16.2) | `priority.high` | `#A4500C` | `#E69452` |
+| Priority (16.2) | `priority.medium` | `#6E5A00` | `#D0BC4E` |
+| Priority (16.2) | `priority.low` | `#1F6283` | `#6FB0D2` |
+| Priority (16.2) | `priority.veryLow` | `#51695F` | `#93ABA3` |
+| Sidebar (19) | `sidebar.background` | `#EBF3EF` | `#060C0B` |
+| Sidebar (19) | `sidebar.text` | `#1C3A33` | `#C7D9D3` |
+| Sidebar (19) | `sidebar.textMuted` | `#4B665E` | `#93ABA3` |
+| Sidebar (19) | `sidebar.textActive` | `#085F57` | `#6BE0D0` |
+| Sidebar (19) | `sidebar.textDisabled` | `#7A9188` | `#62796F` |
+| Sidebar (19) | `sidebar.pillActive` | `#D0E8E1` | `#14302B` |
+| Sidebar (19) | `sidebar.pillHover` | `#DDEEE8` | `#0D1E1B` |
+| Sidebar (19) | `sidebar.divider` | `#D3E1DB` | `#1E302B` |
+| Sidebar (19) | `sidebar.focusRing` | `#0E8A80` | `#5FD8C8` |
+| Sidebar (19) | `sidebar.wordmark` | `#0F231E` | `#E5F1ED` |
+
+<!-- palette:classic -->
+### 21.3 Classic (group Previous looks)
+
+The original navy and copper: ivory canvas, a navy sidebar in both themes, copper accent (decision D-2). Fonts: Tinos + Inter. Signal: the copper accent.
+
+Source: `colors.dart` and this file before the Tidewater commit `ba21ab0` (`git show ba21ab0^:packages/tf_ui/lib/src/tokens/colors.dart`). The original set had no raised surface, hover and pressed steps, selected row, chart steps, signal or dark status values, its dark soft colours were translucent, and several pairs fail checks added since. Derived here:
+
+- Light: `text.muted` and very low priority `#5E6C7F` (was `#617083`, 4.33:1 on the subtle surface); accent and signal text `#965E29` (was `#A0642C`, 4.13:1 on the subtle surface); accent subtle `#F7ECE2` (was `#E0B08A`, which carried copper text at about 2.4:1); semantic text `#117D39`, `#986207`, `#D12222`, `#2361EB` (each failed on its own soft background); selected row `#F3EEE6`; primary hover `#1B3A63` (the old active pill) and pressed `#0A1B33`; `onSignal` `#0B1B32`; chart steps `#4A5B72`, `#5E6C7F`, `#717D8C`, `#838E9A`.
+- Dark: canvas `#060A12` (was `#0B1220`: the 1.09:1 canvas to surface step was the audit finding the Tidewater revision fixed); raised `#192538`; divider `#2D3649`; selected `#1E2A40`; primary hover `#FFFFFF`, pressed `#C9D3E6`; danger `#F16060` and info `#5392F7` (lighter steps of the original `#EF4444` and `#3B82F6`, which failed on their soft backgrounds); soft backgrounds flattened to opaque (the original 16 percent tints over the surface: `#302D35`, `#143636`, `#37352C`, `#352232`, `#182C4E`); real dark status values (`#22C55E`, `#5392F7`, `#FBBF24`, `#9DA4B1`, `#B096DA`, `#F16060`; the original reused the light ones); very low priority `#9DA4B1` (the original `#617083` was below 4.5:1); chart steps `#B2B8C5`, `#9DA4B1`, `#858D9C`, `#727988`.
+
+| Group | Token | Light | Dark |
+|---|---|---|---|
+| Surfaces | `color.background` | `#FAF8F3` | `#060A12` |
+| Surfaces | `color.surface` | `#FFFFFF` | `#111B2E` |
+| Surfaces | `color.surfaceSubtle` | `#F1EDE6` | `#1B263B` |
+| Surfaces | `color.surfaceRaised` | `#FFFFFF` | `#192538` |
+| Surfaces | `color.selected` | `#F3EEE6` | `#1E2A40` |
+| Primary and accent | `color.primary` | `#0F2747` | `#E8EDF7` |
+| Primary and accent | `color.primary.hover` | `#1B3A63` | `#FFFFFF` |
+| Primary and accent | `color.primary.pressed` | `#0A1B33` | `#C9D3E6` |
+| Primary and accent | `color.onPrimary` | `#FFFFFF` | `#0B1220` |
+| Primary and accent | `accent.text` | `#965E29` | `#D28B57` |
+| Primary and accent | `accent.fill` | `#B87333` | `#D28B57` |
+| Primary and accent | `accent.subtle` | `#F7ECE2` | `#302D35` |
+| Primary and accent | `onAccent (icon)` | `#FFFFFF` | `#0B1220` |
+| Signal | `signal.text` | `#965E29` | `#D28B57` |
+| Signal | `signal.fill` | `#B87333` | `#D28B57` |
+| Signal | `signal.soft` | `#F7ECE2` | `#302D35` |
+| Signal | `onSignal` | `#0B1B32` | `#0B1220` |
+| Semantic | `success.text` | `#117D39` | `#22C55E` |
+| Semantic | `success.fill` | `#16A34A` | `#22C55E` |
+| Semantic | `success.soft` | `#E7F3EA` | `#143636` |
+| Semantic | `warning.text` | `#986207` | `#FBBF24` |
+| Semantic | `warning.fill` | `#C68009` | `#FBBF24` |
+| Semantic | `warning.soft` | `#FAF0DE` | `#37352C` |
+| Semantic | `danger.text` | `#D12222` | `#F16060` |
+| Semantic | `danger.fill` | `#DC2626` | `#F16060` |
+| Semantic | `danger.soft` | `#FBE9E7` | `#352232` |
+| Semantic | `info.text` | `#2361EB` | `#5392F7` |
+| Semantic | `info.fill` | `#2563EB` | `#5392F7` |
+| Semantic | `info.soft` | `#E8EDFB` | `#182C4E` |
+| Semantic | `color.onDanger` | `#FFFFFF` | `#0B1220` |
+| Text | `text.primary` | `#0F2747` | `#E8EDF7` |
+| Text | `text.secondary` | `#4A5B72` | `#B2B8C5` |
+| Text | `text.muted` | `#5E6C7F` | `#9DA4B1` |
+| Text | `text.disabled` | `#84909D` | `#727988` |
+| Borders | `border.divider` | `#E6E1D8` | `#2D3649` |
+| Borders | `border.interactive` | `#84909D` | `#727988` |
+| Borders | `border.strong` | `#617083` | `#9DA4B1` |
+| Borders | `border.focus (focus ring)` | `#3B82F6` | `#60A5FA` |
+| Tooltip and scrim | `tooltip` | `#0F2747` | `#0F2747` |
+| Tooltip and scrim | `onTooltip` | `#FFFFFF` | `#FFFFFF` |
+| Tooltip and scrim | `scrim (ARGB)` | `#660F2747` | `#99050A14` |
+| Chart | `chart.lead` | `#B87333` | `#D28B57` |
+| Chart | `chart.step1` | `#4A5B72` | `#B2B8C5` |
+| Chart | `chart.step2` | `#5E6C7F` | `#9DA4B1` |
+| Chart | `chart.step3` | `#717D8C` | `#858D9C` |
+| Chart | `chart.step4` | `#838E9A` | `#727988` |
+| Status (16.1) | `status.completed` | `#16A34A` | `#22C55E` |
+| Status (16.1) | `status.inProgress` | `#2563EB` | `#5392F7` |
+| Status (16.1) | `status.pending` | `#C68009` | `#FBBF24` |
+| Status (16.1) | `status.notStarted` | `#84909D` | `#9DA4B1` |
+| Status (16.1) | `status.onHold` | `#7A5AA8` | `#B096DA` |
+| Status (16.1) | `status.cancelled` | `#DC2626` | `#F16060` |
+| Priority (16.2) | `priority.veryHigh` | `#B3261E` | `#F0746C` |
+| Priority (16.2) | `priority.high` | `#A85410` | `#E39052` |
+| Priority (16.2) | `priority.medium` | `#6B5E16` | `#CDB84C` |
+| Priority (16.2) | `priority.low` | `#2F5E7A` | `#6AA6C8` |
+| Priority (16.2) | `priority.veryLow` | `#5E6C7F` | `#9DA4B1` |
+| Sidebar (19) | `sidebar.background` | `#0F2747` | `#0F2747` |
+| Sidebar (19) | `sidebar.text` | `#E8EDF7` | `#E8EDF7` |
+| Sidebar (19) | `sidebar.textMuted` | `#B2B8C5` | `#B2B8C5` |
+| Sidebar (19) | `sidebar.textActive` | `#E0B08A` | `#E0B08A` |
+| Sidebar (19) | `sidebar.textDisabled` | `#8798B0` | `#8798B0` |
+| Sidebar (19) | `sidebar.pillActive` | `#1B3A63` | `#1B3A63` |
+| Sidebar (19) | `sidebar.pillHover` | `#16314F` | `#16314F` |
+| Sidebar (19) | `sidebar.divider` | `#2B4468` | `#2B4468` |
+| Sidebar (19) | `sidebar.focusRing` | `#60A5FA` | `#60A5FA` |
+| Sidebar (19) | `sidebar.wordmark` | `#FFFFFF` | `#FFFFFF` |
+
+<!-- /palettes -->

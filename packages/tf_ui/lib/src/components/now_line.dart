@@ -1,7 +1,7 @@
 /// The current-time line of the time grid (C-31).
 ///
-/// A short copper rule is the product's mark for "now" (`docs/design/README.md`,
-/// "Signature detail"), so this is the only place the grid uses copper. It is a
+/// A short rule in the signal colour is the mark for "now" (`docs/design/README.md`,
+/// "Signature detail"), the only place the grid uses the signal. It is a
 /// 2px line with a dot at its leading end. The position is decided by the
 /// caller (it passes the minute in `TfTimeGridDay.nowMinute`); the line never
 /// reads a clock.
@@ -33,10 +33,10 @@ final class TfNowLine extends StatelessWidget {
             child: Stack(
               alignment: AlignmentDirectional.centerStart,
               children: [
-                Container(height: thickness, color: c.copperFill),
+                Container(height: thickness, color: c.signalFill),
                 DecoratedBox(
                   decoration: BoxDecoration(
-                    color: c.copperFill,
+                    color: c.signalFill,
                     shape: BoxShape.circle,
                   ),
                   child: const SizedBox.square(dimension: dot),

@@ -344,7 +344,7 @@ class _GanttChartState extends State<GanttChart> {
         final span = spanOf[bar.id]!;
         final geo = axis.barOf(span);
         final tone = statusTone(bar.status);
-        final color = tone.colorFor(c.brightness);
+        final color = tone.colorIn(c);
         final critical = widget.model.critical.contains(bar.id);
         final dragging = _preview.containsKey(bar.id);
         final barLeft = _labelWidth + geo.left;

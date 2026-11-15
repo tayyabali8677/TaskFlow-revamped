@@ -44,7 +44,7 @@ final class TfPriorityIndicator extends StatelessWidget {
               TfIcons.priority[level]!,
               size: size,
               fill: TfIcons.activeFill,
-              color: level.colorFor(c.brightness),
+              color: level.colorIn(c),
             ),
             if (label != null) ...[
               const SizedBox(width: TfSpacing.s2),

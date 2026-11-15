@@ -626,7 +626,7 @@ final class TfTaskRowState extends State<TfTaskRow> {
   Color _priorityColour(TfColorSet c) {
     final level = widget.priority!;
     return level == TfPriorityLevel.veryHigh || level == TfPriorityLevel.high
-        ? level.colorFor(c.brightness)
+        ? level.colorIn(c)
         : c.textMuted;
   }
 

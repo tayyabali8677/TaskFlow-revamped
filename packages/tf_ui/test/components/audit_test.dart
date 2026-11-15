@@ -273,7 +273,7 @@ void main() {
         );
         final urgent =
             level == TfPriorityLevel.high || level == TfPriorityLevel.veryHigh;
-        expect(icon.color, urgent ? level.color : c.textMuted,
+        expect(icon.color, urgent ? level.colorIn(c) : c.textMuted,
             reason: level.name);
         expect(icon.color, isNot(c.copperFill));
         expect(icon.color, isNot(c.copperText));

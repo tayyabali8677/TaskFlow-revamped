@@ -6,6 +6,10 @@
 library;
 
 export 'src/tokens/colors.dart';
+export 'src/tokens/palette.dart';
+export 'src/tokens/palettes/classic.dart';
+export 'src/tokens/palettes/grove.dart';
+export 'src/tokens/palettes/tidewater.dart';
 export 'src/tokens/icons.dart';
 export 'src/tokens/metrics.dart';
 export 'src/tokens/motion.dart';
