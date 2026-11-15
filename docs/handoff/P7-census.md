@@ -14,7 +14,7 @@ so later tasks do not rebuild it.
 | States ST-01 to ST-12 | 12 |
 | Locked features (`00` section 2.1) | 20 |
 | Mapped to code and a test (`built`) | see the manifest; every one names a file that exists and a test file with tests |
-| Partly built | S-20, S-23, S-50 and F-10 (focus lock and honest screen, no OS enforcement), ST-12 and F-09 (flow built, no recognition engine) |
+| Partly built | S-23, S-50 and F-10 (focus lock and honest screen, no OS enforcement), ST-12 and F-09 (flow built, no recognition engine) |
 | Deliberately skipped | S-91 (old-app import), ST-03 (offline: not applicable) |
 
 The test fails when a screen, state or feature appears in or disappears from the
@@ -85,10 +85,10 @@ The sweep looked for gaps small enough to build without a schema change or a new
 
 | Id | Item | Do | Dep | Acceptance |
 |---|---|---|---|---|
-| T45-a | S-14 Logbook (S) | `/logbook` under the Tasks branch: tasks completed, newest first, grouped by completion day (local), lazy list, empty/loading/error states, a link from the Tasks screen and a palette command. Read-only query on `tasks.completed_at`; no schema. | none | grouped by local day in any `TZ`; archived and deleted rows excluded; 360 px at 2x on both platform kinds |
-| T45-b | S-04 Daily note (S) | "Today's note": find or create a note titled with the local date in a "Daily" folder, open the editor. Entry points: Today screen and palette. | notes repository | creating twice opens the same note; works with the Notes module hidden? (it must hide with it) |
-| T45-c | S-12 Saved views (M) | Store a named filter (view, project, tag, priority) as a device preference list first; promote to a synced table only if the owner wants it on both devices. | decision on sync | save, rename, delete, apply; a view naming a deleted project falls back to no filter and says so |
-| T45-d | S-20 Schedule (M) | A screen of upcoming occurrences of repeating tasks for the next 30 days, from the existing occurrence projector. | none | agrees with the projector tests; empty state for no rules |
+| T45-a (built in P15) | S-14 Logbook (S) | `/logbook` under the Tasks branch: tasks completed, newest first, grouped by completion day (local), lazy list, empty/loading/error states, a link from the Tasks screen and a palette command. Read-only query on `tasks.completed_at`; no schema. | none | grouped by local day in any `TZ`; archived and deleted rows excluded; 360 px at 2x on both platform kinds |
+| T45-b (built in P15) | S-04 Daily note (S) | "Today's note": find or create a note titled with the local date in a "Daily" folder, open the editor. Entry points: Today screen and palette. | notes repository | creating twice opens the same note; works with the Notes module hidden? (it must hide with it) |
+| T45-c (built in P15) | S-12 Saved views (M) | Store a named filter (view, project, tag, priority) as a device preference list first; promote to a synced table only if the owner wants it on both devices. | decision on sync | save, rename, delete, apply; a view naming a deleted project falls back to no filter and says so |
+| T45-d (built in P15) | S-20 Schedule (M) | A screen of upcoming occurrences of repeating tasks for the next 30 days, from the existing occurrence projector. | none | agrees with the projector tests; empty state for no rules |
 | T45-e | S-23 Heatmap (M) | A year heatmap of completions across all habits and tasks on Calendar, reusing `year_heatmap.dart`; full year on desktop, horizontal scroll on Android (`03` section 7.5). | none | counts equal the sum of completions per day |
 | T45-f | S-68 Statements (M) | Monthly statement per account from `StatementBuilder` (exists in tf_domain, `statement_builder_test`), as a screen and as a PDF/CSV print output through the export framework. | P7-T39 | closing balance equals the ledger |
 | T45-g | S-69 Finance analytics (L) | Trend screen: net worth over time, category trends, cash flow, from `finance_analytics` in tf_domain. | none | chart numbers equal the table beside them |

@@ -12,6 +12,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tf_data/tf_data.dart' show PreferenceStore;
 import 'package:tf_domain/tf_domain.dart';
 
 import '../../../di/data_providers.dart' show preferenceStoreProvider;
@@ -20,12 +21,14 @@ import 'saved_view.dart';
 
 class SavedViewsController extends AsyncNotifier<SavedViews> {
   Future<void> _queue = Future<void>.value();
+  PreferenceStore? _store;
 
   @override
   Future<SavedViews> build() async {
     try {
-      final prefs = await ref.watch(preferenceStoreProvider.future);
-      return SavedViews.decode(await prefs.get(savedViewsKey));
+      final store = await ref.watch(preferenceStoreProvider.future);
+      _store = store;
+      return SavedViews.decode(await store.get(savedViewsKey));
     } on Object {
       // A store that cannot be read means no views, never a broken Tasks list.
       return const SavedViews();
@@ -43,8 +46,9 @@ class SavedViewsController extends AsyncNotifier<SavedViews> {
     _queue = _queue.then((_) async {
       try {
         final (next, result) = change(await _current());
-        final prefs = await ref.read(preferenceStoreProvider.future);
-        await prefs.set(savedViewsKey, next.encode());
+        final PreferenceStore store =
+            _store ?? await ref.read(preferenceStoreProvider.future);
+        await store.set(savedViewsKey, next.encode());
         state = AsyncData(next);
         done.complete(result);
       } on Object catch (error, stack) {

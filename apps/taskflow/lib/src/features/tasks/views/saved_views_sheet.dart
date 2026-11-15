@@ -249,7 +249,8 @@ class SavedViewsPanel extends ConsumerWidget {
       check: current.checkName,
     );
     if (name == null || !context.mounted) return;
-    final prefs = await ref.read(taskListPrefsProvider.future);
+    final TaskListPrefs prefs = ref.read(taskListPrefsProvider).value ??
+        await ref.read(taskListPrefsProvider.future);
     final filters = ref.read(taskListFiltersProvider);
     if (!context.mounted) return;
     final l10n = context.l10n;

@@ -18,9 +18,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// each with its reason in the manifest. Keep sorted.
 const Set<String> knownGaps = {
   'F-20', // five languages: P9
-  'S-04', // daily note
-  'S-12', // saved views
-  'S-14', // logbook
   'S-68', // finance statements
   'S-69', // finance analytics
   'ST-11', // very large data set: P9-T09
@@ -38,7 +35,6 @@ const Set<String> knownPartials = {
   'ST-12', // same
   'F-10', // blocker: focus lock and honest screen, no OS enforcement
   'S-50', // same
-  'S-20', // schedule: occurrences in lists, no dedicated screen
   'S-23', // heatmap: habits only
 };
 
@@ -221,6 +217,9 @@ const Set<String> _knownRoutePaths = {
   '/tags',
   '/recurrence',
   '/eisenhower',
+  '/logbook',
+  '/schedule',
+  '/daily',
   '/sprints',
   '/activity',
   '/automations',
