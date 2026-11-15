@@ -1,4 +1,4 @@
-# TaskFlow plan: P10 to P14, multiple themes and design v2
+# TaskFlow plan: P10 to P15, themes, design v2 and the old-version gaps
 
 Date: 2026-11-15. Status: PLANNED, nothing started. Owner said: start tomorrow.
 
@@ -8,7 +8,8 @@ Date: 2026-11-15. Status: PLANNED, nothing started. Owner said: start tomorrow.
 2. Better colours, fonts, screens and animations, attractive and "unslopped".
 3. The richer Today dashboard (from the owner's three dashboard mockups, without the slop).
 4. A small UX-psychology pass (smart defaults, real progress, honest loss notices, anchoring, fewer choices).
-5. From friends: Grove/evergreen is the favourite; a black and white minimal option; a simpler, less cluttered Today; "just give different theme options in settings"; an optional game-style Hero look (later).
+5. Finish every feature from the old versions that is still missing (the 7 census gaps plus the smaller ones): phase P15.
+6. From friends: Grove/evergreen is the favourite; a black and white minimal option; a simpler, less cluttered Today; "just give different theme options in settings"; an optional game-style Hero look (later).
 
 Everything below builds on what is already on `main` (P0 to P9, the Tidewater palette, the motion work, five languages).
 
@@ -24,7 +25,7 @@ Everything below builds on what is already on `main` (P0 to P9, the Tidewater pa
 | **Classic** (legacy) | Optional | Tinos + Inter | The first navy and copper look, kept for anyone who liked it. Decision D-2. |
 | **Tidewater (current)** | Calm teal | Tinos + Inter | The look built today (teal on mint, light mint sidebar). Kept as is. Decision D-3. |
 | **Mono** (new, from a friend's suggestion) | Least clutter | Newsreader + Figtree | Black and white minimalist: ink on paper in light, near-black with off-white in dark, pure neutrals, no accent hue. The signal colour is the only colour, kept tiny. Highest contrast, easiest on the eyes. |
-| **Hero** (stretch, P15 only) | Game feel | Inter + a display face | Dark navy, cyan and gold, from a friend's "Hero Command" mockup. Only as an optional theme plus the existing XP, level and badge widgets. No hero art, no "Commander" greeting, no mission wording by default. Primary must be cyan, not red (a red primary collides with danger, overdue and critical); gold only for XP and streaks. |
+| **Hero** (stretch, P16 only) | Game feel | Inter + a display face | Dark navy, cyan and gold, from a friend's "Hero Command" mockup. Only as an optional theme plus the existing XP, level and badge widgets. No hero art, no "Commander" greeting, no mission wording by default. Primary must be cyan, not red (a red primary collides with danger, overdue and critical); gold only for XP and streaks. |
 
 **Tidewater** (teal on mint, Tinos + Inter) is the current built look and STAYS as a selectable theme, named "Tidewater (current)" (decision D-3, owner request 2026-11-15). **Classic** (the original navy and copper) stays too: both cost almost nothing because they are only palette data and the fonts already ship.
 
@@ -90,18 +91,41 @@ Users can still set a custom accent on top of any theme (existing contrast-check
 | P14-T03 | Docs: README, user guide (themes), DECISIONS (P10 to P14), STATUS, OWNER-CHECKLIST (device checks per theme). | Doc review. |
 | P14-T04 | Final APK, permission and GMS-free checks, size report, before and after images. | Checks pass; APK sent. |
 
+### P15 Old-version gaps (owner: "I want all those in")
+
+All screens follow the same rules: a route plus an entry point (the reachability test requires one), a palette command, module enablement (hidden with its module), loading, empty and error states, 360 px and 2x text, RTL, dark theme, a11y labels, new strings in all 5 locales, and the active theme.
+
+| Task | Feature (spec id) | Do | Acceptance |
+|---|---|---|---|
+| P15-T01 | **Logbook** (S-14, small) | `/logbook` under Tasks: completed tasks, newest first, grouped by local completion day, lazy list. Link from Tasks and a palette command. Read-only query on `tasks.completed_at`; no schema. | Grouped by local day in any `TZ`; archived and deleted rows excluded; 10,000-task budget holds. |
+| P15-T02 | **Daily note** (S-04, small) | "Today's note": find or create the note titled with the local date in a "Daily" folder and open the editor. Entry points: Today and the palette. | Creating twice opens the same note; hidden with the Notes module; guarded undo. |
+| P15-T03 | **Saved views** (S-12, medium) | Store a named filter (view, project, tag, priority, text) as a device preference list; save, rename, delete, apply from the Filters sheet and the sidebar; decide sync scope (D-11). | A view naming a deleted project falls back to no filter and says so; max count; persistence tests. |
+| P15-T04 | **Schedule** (S-20, medium) | A screen of upcoming occurrences of repeating tasks for the next 30 days from the existing occurrence projector, grouped by day, with skip and complete actions that reuse the guarded writes. | Agrees with the projector tests; empty state for no rules; time zone cases. |
+| P15-T05 | **Year heatmap** (S-23, medium) | A year heatmap of completions across habits and tasks on Calendar, reusing `year_heatmap.dart`; full year on desktop, horizontal scroll on Android; colours from the theme ramp, counts in a text table fallback. | Counts equal the sum of completions per day; colour-not-only; RTL month order. |
+| P15-T06 | **Monthly statements** (S-68, medium) | Monthly statement per account from `StatementBuilder`, as a screen and as PDF and CSV through the export framework (money in minor units, locale digits, Naskh embedded for ar and ur). | Closing balance equals the ledger; export cancel writes nothing; property test across locales. |
+| P15-T07 | **Finance analytics** (S-69, large) | Trend screen: net worth over time, category trends, cash flow, from `finance_analytics` in tf_domain. One lead chart, ranked lists, numbers table beside every chart. | Chart numbers equal the table; large-data budget (5 years of transactions); reduced motion. |
+| P15-T08 | **Guided tour replay** (S-93, C-53) | A replayable tour with spotlight and step bubbles that handles targets not on screen or hidden by a module; start from Help and from the first run. | Tour never traps focus; Escape exits; works at 2x text and in RTL. |
+| P15-T09 | **In-app update check** (S-96) | Replace the disabled button with a real check against a `version.json` (hosting decision D-12); show the result, never download silently; verify SHA256 and hand off to the system installer on Android. | Offline, bad JSON, same version and newer version cases; no network call without the user pressing the button. |
+| P15-T10 | **Voice capture** (ST-12) | Real offline speech-to-text capture on Android (decision D-13: sherpa_onnx, model downloaded on demand, not bundled), parsed by the existing capture parser; clear permission and model states. | Engine behind an interface with a fake; permission denied and no model cases; needs a real phone to prove. |
+| P15-T11 | **Distraction blocker** (S-50) | Android app blocking while a focus session runs (usage access plus overlay), with an allow-list, an override, and a visible state; Windows stays honest-unavailable. New permissions go through the permission audit (`tool/android_permissions_allowed.txt`). | Capability model tests; permission audit updated deliberately; needs a real phone to prove. |
+| P15-T12 | **Coverage and docs** | Update `docs/specs/coverage.txt` and the census manifest to mark these done; user guide; OWNER-CHECKLIST items for T09 to T11 device checks. | `spec_coverage_test` green; no "not built" left for these ids. |
+
+Skipped on purpose: the old-app import conflict screen (S-91; nobody uses the old app).
+
 ## 4. Order, lanes and gates
 
-1. **Housekeeping (first hour):** merge the options docs (`worktree-agent-ac7e8dd645347d590`) and the summary doc to `main`; remove merged worktrees.
-2. **Lane A:** P10 (theme engine). Gate 1.
-3. **Lane B (in parallel with A, separate worktree):** P12-T01/T02 data providers and layout using existing tokens only. Merge after Gate 1.
-4. **Lane C:** P11 fonts and the four palettes. Gate 2.
-5. **Lane D:** P12-T03 to T05 plus P13. Gate 3 and 4.
-6. **Lane E:** P14. Final gate and APK.
+P15 features are independent of the theme work, so two lanes can run side by side from the start. At most 2 agents at once, one gate at a time (about 50 minutes each), the coordinator merges and runs the gate.
 
-Rules kept from earlier: at most 2 agents at once, one gate at a time (about 50 minutes each), the coordinator merges and runs the gate, read before write, keep ARB blocks contiguous, regenerate gen files and pseudo-locales after ARB changes.
+1. **Housekeeping (first hour):** merge the options docs (`worktree-agent-ac7e8dd645347d590`) and the summary docs to `main`; remove merged worktrees.
+2. **Round 1:** Lane A = P10 (theme engine) and Lane B = P15-T01 to T04 (Logbook, Daily note, Saved views, Schedule). Gate 1 after A, Gate 2 after B.
+3. **Round 2:** Lane C = P11 (fonts and the other themes) and Lane D = P15-T05 to T07 (Heatmap, Statements, Finance analytics). Gates 3 and 4.
+4. **Round 3:** Lane E = P12 (Today v2 and screen polish) and Lane F = P15-T08 to T11 (tour, update check, voice, blocker). Gates 5 and 6.
+5. **Round 4:** Lane G = P13 (UX pass) and Lane H = P15-T12 plus the theme pass over the new P15 screens (each screen in every theme). Gates 7 and 8.
+6. **Round 5:** P14 verification (theme matrix, screenshot candidates, docs, final APK). Gates 9 and 10.
 
-Estimate: about 6 to 8 gates, roughly one long working day, plus fixes for whatever the gates find.
+Rules kept from earlier: read before write, keep ARB blocks contiguous, regenerate gen files and pseudo-locales after ARB changes, check `git status` for conflicts before a gate, update widget tests deliberately and never loosen them, remove merged worktrees and build dirs between gates.
+
+Estimate: about 10 gates, roughly one and a half to two long working days, plus fixes for whatever the gates find. P15-T09 to T11 are only fully proven on a real phone, so they stay on the owner checklist.
 
 ## 5. Risks
 
@@ -110,6 +134,9 @@ Estimate: about 6 to 8 gates, roughly one long working day, plus fixes for whate
 - **Contrast:** signal colours (tangerine, copper, coral, saffron) fail as text on light; text variants are required.
 - **Test churn:** many widget tests pin colours or layout; update deliberately, never loosen.
 - **Disk:** about 6 to 9 GB free; remove merged worktrees and build dirs between gates.
+- **Voice and blocker (P15-T10, T11)** can only be proven on a real Android phone. The speech engine adds native libraries (about 10 to 20 MB per ABI) and a downloadable model; the blocker adds permissions that must pass the permission audit and the GMS-free gate.
+- **Update check (P15-T09)** needs a hosted `version.json`; until the owner provides a host, it checks GitHub Releases and shows an honest error offline.
+- **Scope:** 12 new P15 tasks plus 5 theme phases is a lot of surface; every new screen must be checked in every theme, so the theme matrix in P14 is mandatory, not optional.
 - **GitHub Actions** still cannot run (billing), so the local gate is the only check.
 
 ## 6. Decisions needed from the owner (defaults in bold)
@@ -125,8 +152,12 @@ Estimate: about 6 to 8 gates, roughly one long working day, plus fixes for whate
 | D-7 | Include a Today schedule panel | **Yes** |
 | D-8 | Add the Mono (black and white, least clutter) theme | **Yes** |
 | D-9 | Today default layout | **Balanced** (Simple and Full one tap away) |
-| D-10 | Hero (game skin) theme | **Later, P15 stretch** |
+| D-10 | Hero (game skin) theme | **Later (P16 stretch, after P15)** |
+| D-11 | Saved views sync to other devices | **Device only first**, synced later if wanted |
+| D-12 | Where `version.json` for the update check is hosted | **GitHub Releases** (a mirror reachable from China can replace it) |
+| D-13 | Voice engine | **sherpa_onnx, model downloaded on demand, off by default** |
+| D-14 | Distraction blocker on Android | **Build it (usage access plus overlay), sideload only** |
 
 ## 7. Not in this plan
 
-The 7 small census features (Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics), golden screenshot approval, signing keys, real-device checks, native review of translations. They stay in the owner checklist.
+Golden screenshot approval (candidates are produced in P14), signing keys and certificates, GitHub Actions billing, real-device checks (sync across 3 devices, notifications with the app closed, foreground service, voice, blocker), native-speaker review of the translations. They stay in `docs/handoff/OWNER-CHECKLIST.md`.
