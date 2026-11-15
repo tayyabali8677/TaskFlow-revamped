@@ -38,7 +38,7 @@ The last view, smart view and sort are remembered per device. A task has subtask
 
 Recurrence and reminders: repeating tasks show their occurrences in lists. Tasks with a due date but no time remind at 09:00 by default. Quiet hours and a test notification are in Settings, Notifications. Whether a reminder fires with the app closed on Windows and Android has **not been verified on devices**.
 
-Logbook, Schedule and Saved views are reached from the Tasks screen (the three-dot menu on a phone, links in the header on a computer) and from the command palette (Ctrl+K):
+Logbook, Schedule and Saved views are reached from the Tasks screen (the three-dot menu in the header) and from the command palette (Ctrl+K):
 
 - **Logbook** lists the tasks you completed, newest first, grouped by the day you finished them (your local day). Archived and deleted tasks are not listed. Older tasks load a page at a time.
 - **Schedule** shows what your repeating tasks put on each of the next 30 days. You can complete, skip or move a single occurrence there, with Undo. Paused and finished repeating tasks are not listed.
