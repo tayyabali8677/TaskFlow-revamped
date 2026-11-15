@@ -21,6 +21,7 @@ import '../database.dart';
 import '../registry/table_registry.dart';
 import 'pdf_fonts.dart';
 import 'print_exporters.dart';
+import 'statement_exporters.dart';
 
 /// Stable exporter ids, as stored in tests and mapped to text by the screen.
 abstract final class ExportIds {
@@ -52,6 +53,8 @@ ExporterRegistry buildExporterRegistry(
 }) {
   final exporter = DataExporter(db);
   final print = PrintExporters(db, compress: compressPdf, fonts: pdfFonts);
+  final statements =
+      StatementExporters(db, compress: compressPdf, fonts: pdfFonts);
   return ExporterRegistry([
     ExporterSpec(
       id: ExportIds.jsonFull,
@@ -118,6 +121,18 @@ ExporterRegistry buildExporterRegistry(
       format: ExportFormat.text,
       group: PrintExportIds.groupPrint,
       build: print.standupText,
+    ),
+    ExporterSpec(
+      id: StatementExportIds.pdf,
+      format: ExportFormat.pdf,
+      group: StatementExportIds.group,
+      build: statements.pdf,
+    ),
+    ExporterSpec(
+      id: StatementExportIds.csv,
+      format: ExportFormat.csv,
+      group: StatementExportIds.group,
+      build: statements.csv,
     ),
   ]);
 }

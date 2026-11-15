@@ -113,6 +113,58 @@ final class AnalyticsReader {
     ];
   }
 
+  /// How many tasks were completed and how many habit days were logged on each
+  /// local day of [from]..[to] (the year heatmap, S-23).
+  ///
+  /// Tasks: live, non-template, status completed with a `completed_at`; the
+  /// local day is taken with [toLocal] exactly as in [tasks], so a completion
+  /// at 23:30 counts on its own day in any zone. The SQL window is widened by
+  /// two days on each side (no zone is further than 14 hours from UTC) and the
+  /// exact filter is made on the local day. Habits: every live completion of a
+  /// live habit (archived habits keep their history), counted on its stored
+  /// local date. Days with nothing are absent from the maps.
+  Future<({Map<LocalDate, int> tasks, Map<LocalDate, int> habits})>
+      completionDays(LocalDate from, LocalDate to) async {
+    const margin = 2 * Duration.millisecondsPerDay;
+    final lo =
+        DateTime.utc(from.year, from.month, from.day).millisecondsSinceEpoch -
+            margin;
+    final hi = DateTime.utc(to.year, to.month, to.day).millisecondsSinceEpoch +
+        Duration.millisecondsPerDay +
+        margin;
+    final taskRows = await _db.customSelect(
+      'SELECT completed_at FROM tasks WHERE deleted_at IS NULL '
+      "AND is_template = 0 AND status = 'completed' "
+      'AND completed_at IS NOT NULL AND completed_at >= ? '
+      'AND completed_at < ?',
+      variables: [Variable<int>(lo), Variable<int>(hi)],
+      readsFrom: {_db.tasks},
+    ).get();
+    final tasksByDay = <LocalDate, int>{};
+    for (final r in taskRows) {
+      final day = _dayOf(toLocal(r.read<int>('completed_at')));
+      if (day.isBefore(from) || day.isAfter(to)) continue;
+      tasksByDay[day] = (tasksByDay[day] ?? 0) + 1;
+    }
+    final habitRows = await _db.customSelect(
+      'SELECT c.date AS d, COUNT(*) AS n FROM habit_completions c '
+      'JOIN habits h ON h.id = c.habit_id '
+      'WHERE c.deleted_at IS NULL AND h.deleted_at IS NULL '
+      'AND c.date >= ? AND c.date <= ? GROUP BY c.date',
+      variables: [
+        Variable<String>(from.toString()),
+        Variable<String>(to.toString()),
+      ],
+      readsFrom: {_db.habitCompletions, _db.habits},
+    ).get();
+    final habitsByDay = <LocalDate, int>{};
+    for (final r in habitRows) {
+      final day = LocalDate.tryParse(r.read<String>('d'));
+      if (day != null) habitsByDay[day] = r.read<int>('n');
+    }
+    return (tasks: tasksByDay, habits: habitsByDay);
+  }
+
   /// Work phases with any time in them, read once.
   Future<FocusData> focus() async {
     final rows = await _db.customSelect(
