@@ -2,6 +2,8 @@
 
 Updated 2026-11-15. P0 to P7 and P9 are built, audited and gated on `main`. What is left is owner-only: translation review, signing keys, GitHub Actions billing, device checks and golden approval (see `OWNER-CHECKLIST.md`, section "Before v1"). Update this file at the end of every working session.
 
+> **Next (planned 2026-11-15, starts the next working day):** P10 to P14, multiple themes and design v2. Plan: `docs/superpowers/plans/2026-11-15-P10-P14-themes-and-design-v2.md`. Options and previews: `docs/design/options-2026-11-15/` (on branch `worktree-agent-ac7e8dd645347d590`, to be merged first), `docs/design/PALETTE-AND-UI-SUMMARY.md`.
+
 ## Where we are
 
 | Phase | State |
