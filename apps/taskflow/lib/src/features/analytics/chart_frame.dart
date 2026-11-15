@@ -235,10 +235,13 @@ class _ChartFrameState<T> extends ConsumerState<ChartFrame<T>> {
                               Text(r.label, style: theme.textTheme.bodySmall),
                         ),
                         const SizedBox(width: TfSpacing.s4),
-                        Text(
-                          r.value,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.w600,
+                        Flexible(
+                          child: Text(
+                            r.value,
+                            textAlign: TextAlign.end,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],

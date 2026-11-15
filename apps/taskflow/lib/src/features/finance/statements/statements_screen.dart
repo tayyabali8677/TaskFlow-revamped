@@ -237,7 +237,11 @@ class _Content extends ConsumerWidget {
             ],
             view.when(
               skipLoadingOnReload: true,
-              loading: () => const FinanceLoading(rows: 4),
+              loading: () => TfSkeletonList(
+                semanticLabel: l10n.commonLoading,
+                rows: 4,
+                twoLines: true,
+              ),
               error: (error, _) => TfErrorState.component(
                 title: l10n.stmtErrorTitle,
                 message: l10n.stmtErrorBody,
