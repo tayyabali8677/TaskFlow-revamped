@@ -52,6 +52,7 @@ import 'mindmap/mindmap_panel.dart';
 import 'timeline/gantt_panel.dart';
 import 'task_list_view.dart';
 import 'view_mode.dart';
+import 'views/saved_views_sheet.dart';
 
 const double _maxWidth = 1040;
 
@@ -352,6 +353,20 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                           key: const ValueKey('tasks-eisenhower-link'),
                           label: l10n.eisenLink,
                           onPressed: () => const EisenhowerRoute().go(context),
+                        ),
+                      ),
+                      IntrinsicWidth(
+                        child: TfButton.tertiary(
+                          key: const ValueKey('tasks-schedule-link'),
+                          label: l10n.schedTitle,
+                          onPressed: () => const ScheduleRoute().go(context),
+                        ),
+                      ),
+                      IntrinsicWidth(
+                        child: TfButton.tertiary(
+                          key: const ValueKey('tasks-logbook-link'),
+                          label: l10n.logbookTitle,
+                          onPressed: () => const LogbookRoute().go(context),
                         ),
                       ),
                     ],
@@ -947,6 +962,21 @@ class _CompactTitleRow extends ConsumerWidget {
                   label: l10n.eisenLink,
                   icon: TfIcons.priorityFlag,
                   onSelected: () => const EisenhowerRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.schedTitle,
+                  icon: TfIcons.dueDate,
+                  onSelected: () => const ScheduleRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.logbookTitle,
+                  icon: TfIcons.dueDone,
+                  onSelected: () => const LogbookRoute().go(context),
+                ),
+                TfMenuItem(
+                  label: l10n.sviewTitle,
+                  icon: TfIcons.filter,
+                  onSelected: () => showSavedViewsSheet(context),
                 ),
                 const TfMenuDivider(),
                 for (final m in TasksViewMode.values)

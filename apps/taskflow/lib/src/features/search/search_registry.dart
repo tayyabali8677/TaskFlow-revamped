@@ -294,6 +294,7 @@ AppModule? paletteCommandModule(String commandId) => switch (commandId) {
       PaletteCommandIds.goFocusSound => AppModule.focus,
       PaletteCommandIds.goNotes ||
       PaletteCommandIds.goReading ||
+      PaletteCommandIds.goDailyNote ||
       PaletteCommandIds.goWhiteboard ||
       PaletteCommandIds.goKnowledgeGraph =>
         AppModule.notes,

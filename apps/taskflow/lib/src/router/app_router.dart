@@ -12,6 +12,7 @@ import '../features/automations/automations_screen.dart';
 import '../features/automations/rule_builder.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/custom_fields/custom_fields_screen.dart';
+import '../features/daily_note/daily_note_screen.dart';
 import '../features/eisenhower/eisenhower_screen.dart';
 import '../features/dependencies/dependency_graph_screen.dart';
 import '../features/finance/finance_routes.dart';
@@ -25,6 +26,7 @@ import '../features/habits/habit_detail_screen.dart';
 import '../features/habits/habits_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/knowledge/knowledge_graph_screen.dart';
+import '../features/logbook/logbook_screen.dart';
 import '../features/milestones/milestones_overview_screen.dart';
 import '../features/people/people_screen.dart';
 import '../features/settings/categories/categories_screen.dart';
@@ -44,6 +46,7 @@ import '../features/routine/routine_screen.dart';
 import '../features/progression/progression_screen.dart';
 import '../features/projects/projects_screen.dart';
 import '../features/recurrence/recurrence_screen.dart';
+import '../features/schedule/schedule_screen.dart';
 import '../features/search/search_screen.dart';
 import '../features/whiteboard/whiteboard_screen.dart';
 import '../features/wellness/gratitude_screen.dart';
@@ -303,6 +306,11 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             builder: (context, state) => const ReadingScreen(),
           ),
           GoRoute(
+            path: dailyNotePath,
+            name: 'daily-note',
+            builder: (context, state) => const DailyNoteScreen(),
+          ),
+          GoRoute(
             path: knowledgeGraphPath,
             name: 'knowledge-graph',
             builder: (context, state) => const KnowledgeGraphScreen(),
@@ -325,6 +333,16 @@ List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
             path: eisenhowerPath,
             name: 'eisenhower',
             builder: (context, state) => const EisenhowerScreen(),
+          ),
+          GoRoute(
+            path: logbookPath,
+            name: 'logbook',
+            builder: (context, state) => const LogbookScreen(),
+          ),
+          GoRoute(
+            path: schedulePath,
+            name: 'schedule',
+            builder: (context, state) => const ScheduleScreen(),
           ),
           GoRoute(
             path: templatesPath,

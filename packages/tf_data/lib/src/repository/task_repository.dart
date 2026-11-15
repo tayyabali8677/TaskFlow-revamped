@@ -221,6 +221,28 @@ final class TaskRepository {
             ]))
           .get();
 
+  /// Live completed tasks, newest completion first, at most [limit]: the
+  /// logbook (S-14). Archived, deleted and template rows are not listed (the
+  /// same `_visible` rule as every other list), nor is a task closed as
+  /// cancelled. Read only: `completed_at` is the sole ordering key, ties
+  /// broken by id so two tasks completed in the same millisecond keep a
+  /// stable order between emissions.
+  Stream<List<TaskRow>> watchCompletedNewestFirst({int limit = 300}) {
+    final query = _db.select(_db.tasks)
+      ..where(
+        (t) =>
+            _visible(t) &
+            t.status.equalsValue(TaskStatus.completed) &
+            t.completedAt.isNotNull(),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.desc(t.completedAt),
+        (t) => OrderingTerm.asc(t.id),
+      ])
+      ..limit(limit);
+    return query.watch();
+  }
+
   /// Live, unfinished tasks whose due date or scheduled date falls on or
   /// before [to] and, when [from] is given, on or after it. A task qualifies
   /// by its scheduled date, or by its due date unless it has been scheduled

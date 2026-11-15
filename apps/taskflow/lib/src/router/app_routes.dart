@@ -13,6 +13,9 @@
 /// | `/tasks/:id`        | [TaskDetailRoute]    | Tasks        |
 /// | `/recurrence`       | [RecurrenceRoute]    | Tasks        |
 /// | `/eisenhower`       | [EisenhowerRoute]    | Tasks        |
+/// | `/logbook`          | [LogbookRoute]       | Tasks        |
+/// | `/schedule`         | [ScheduleRoute]      | Tasks        |
+/// | `/daily`            | [DailyNoteRoute]     | Notes        |
 /// | `/sprints`          | [SprintsRoute]       | Projects     |
 /// | `/activity`         | [ActivityRoute]      | Analytics    |
 /// | `/automations`, `/automations/rule/:id` | [AutomationsRoute], [RuleBuilderRoute] | Automations |
@@ -71,6 +74,9 @@ const String areasPath = '/areas';
 const String tagsPath = '/tags';
 const String recurrencePath = '/recurrence';
 const String eisenhowerPath = '/eisenhower';
+const String logbookPath = '/logbook';
+const String schedulePath = '/schedule';
+const String dailyNotePath = '/daily';
 const String sprintsPath = '/sprints';
 const String activityPath = '/activity';
 const String automationsPath = '/automations';
@@ -446,6 +452,31 @@ final class EisenhowerRoute extends AppRoute {
 
   @override
   String get location => eisenhowerPath;
+}
+
+/// The logbook (S-14): completed tasks by local day, newest first.
+final class LogbookRoute extends AppRoute {
+  const LogbookRoute();
+
+  @override
+  String get location => logbookPath;
+}
+
+/// The schedule (S-20): the next 30 days of repeating-task occurrences.
+final class ScheduleRoute extends AppRoute {
+  const ScheduleRoute();
+
+  @override
+  String get location => schedulePath;
+}
+
+/// Today's note (S-04): finds or creates the note for today's date and opens
+/// it in the editor. Hidden with the Notes module.
+final class DailyNoteRoute extends AppRoute {
+  const DailyNoteRoute();
+
+  @override
+  String get location => dailyNotePath;
 }
 
 /// Sprints (S-30), a section of the Projects module.

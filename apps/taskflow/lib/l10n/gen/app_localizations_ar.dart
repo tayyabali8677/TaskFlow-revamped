@@ -23894,4 +23894,268 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get langNumNote =>
       'تُطبَّق الأرقام الهندية في العربية والأردية. تحتفظ اللغات الأخرى بالأرقام الغربية.';
+
+  @override
+  String get logbookTitle => 'سجل المهام المنجزة';
+
+  @override
+  String get logbookIntro =>
+      'المهام التي أنجزتها، الأحدث أولاً، مجمّعة حسب اليوم الذي أنهيتها فيه.';
+
+  @override
+  String get logbookBack => 'العودة إلى المهام';
+
+  @override
+  String get logbookToday => 'اليوم';
+
+  @override
+  String get logbookYesterday => 'أمس';
+
+  @override
+  String logbookDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة',
+      many: '$count مهمة',
+      few: '$count مهام',
+      two: 'مهمتان',
+      one: 'مهمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String logbookDoneAt(String time) {
+    return 'أُنجزت في ⁨$time⁩';
+  }
+
+  @override
+  String logbookDoneAtIn(String time, String project) {
+    return 'أُنجزت في ⁨$time⁩ ضمن ⁨$project⁩';
+  }
+
+  @override
+  String logbookRowLabel(String title, String detail) {
+    return 'فتح ⁨$title⁩. ⁨$detail⁩';
+  }
+
+  @override
+  String get logbookEmptyTitle => 'لم تُنجز أي مهمة بعد';
+
+  @override
+  String get logbookEmptyBody =>
+      'ستظهر هنا المهام التي تنهيها، الأحدث أولاً، لتراجع ما أنجزته.';
+
+  @override
+  String get logbookEmptyAction => 'الانتقال إلى المهام';
+
+  @override
+  String get logbookLoadMore => 'عرض المهام الأقدم';
+
+  @override
+  String get logbookPaletteCommand => 'الانتقال إلى سجل المهام المنجزة';
+
+  @override
+  String get dnoteTitle => 'ملاحظة اليوم';
+
+  @override
+  String get dnoteLink => 'ملاحظة اليوم';
+
+  @override
+  String get dnoteCreatedToast => 'تم إنشاء ملاحظة اليوم.';
+
+  @override
+  String get dnoteErrorTitle => 'تعذّر فتح ملاحظة اليوم';
+
+  @override
+  String get dnoteError => 'لم يتغير شيء. حاول مرة أخرى.';
+
+  @override
+  String get dnoteRetry => 'إعادة المحاولة';
+
+  @override
+  String get dnotePaletteCommand => 'فتح ملاحظة اليوم';
+
+  @override
+  String get sviewTitle => 'العروض المحفوظة';
+
+  @override
+  String get sviewEmptyTitle => 'لا توجد عروض محفوظة بعد';
+
+  @override
+  String get sviewEmptyBody =>
+      'احفظ العرض الحالي والمرشّحات والترتيب والتجميع باسم، واستعدها بلمسة واحدة. تبقى العروض على هذا الجهاز.';
+
+  @override
+  String get sviewSaveCurrent => 'حفظ العرض الحالي';
+
+  @override
+  String get sviewSaveTitle => 'حفظ هذا العرض';
+
+  @override
+  String get sviewSaveBody =>
+      'يحتفظ بنمط العرض والمرشّحات والترتيب والتجميع الحالية.';
+
+  @override
+  String get sviewNameField => 'اسم العرض';
+
+  @override
+  String get sviewSaveConfirm => 'حفظ';
+
+  @override
+  String get sviewRenameTitle => 'إعادة تسمية العرض';
+
+  @override
+  String get sviewRenameConfirm => 'إعادة التسمية';
+
+  @override
+  String get sviewCancel => 'إلغاء';
+
+  @override
+  String get sviewNameRequired => 'أدخل اسماً للعرض.';
+
+  @override
+  String sviewNameTooLong(int max) {
+    return 'استخدم $max حرفاً أو أقل.';
+  }
+
+  @override
+  String get sviewNameTaken => 'يوجد عرض بهذا الاسم بالفعل.';
+
+  @override
+  String sviewFull(int max) {
+    return 'يمكنك الاحتفاظ بما يصل إلى $max عرضاً محفوظاً. احذف عرضاً لحفظ آخر.';
+  }
+
+  @override
+  String sviewSavedToast(String name) {
+    return 'تم حفظ العرض «⁨$name⁩».';
+  }
+
+  @override
+  String sviewDeletedToast(String name) {
+    return 'تم حذف العرض «⁨$name⁩».';
+  }
+
+  @override
+  String sviewApplyLabel(String name, String summary) {
+    return 'تطبيق العرض ⁨$name⁩. ⁨$summary⁩';
+  }
+
+  @override
+  String sviewMoreLabel(String name) {
+    return 'إجراءات العرض ⁨$name⁩';
+  }
+
+  @override
+  String get sviewRename => 'إعادة التسمية';
+
+  @override
+  String get sviewDelete => 'حذف';
+
+  @override
+  String get sviewProjectGone => 'المشروع: محذوف';
+
+  @override
+  String get sviewTagGone => 'الوسم: محذوف';
+
+  @override
+  String sviewSummaryText(String text) {
+    return 'النص: ⁨$text⁩';
+  }
+
+  @override
+  String sviewAppliedMissingProject(String name) {
+    return 'تم تطبيق «⁨$name⁩». المشروع الذي يستخدمه لم يعد موجوداً، لذا تُرك ذلك المرشّح.';
+  }
+
+  @override
+  String sviewAppliedMissingTag(String name) {
+    return 'تم تطبيق «⁨$name⁩». الوسم الذي يستخدمه لم يعد موجوداً، لذا تُرك ذلك المرشّح.';
+  }
+
+  @override
+  String sviewAppliedMissingBoth(String name) {
+    return 'تم تطبيق «⁨$name⁩». المشروع والوسم اللذان يستخدمهما لم يعودا موجودين، لذا تُركت تلك المرشّحات.';
+  }
+
+  @override
+  String get sviewLoadErrorTitle => 'تعذّر تحميل العروض المحفوظة';
+
+  @override
+  String get sviewLoadError => 'مهامك لم تتأثر. حاول مرة أخرى.';
+
+  @override
+  String get sviewRetry => 'إعادة المحاولة';
+
+  @override
+  String get sviewPaletteCommand => 'فتح العروض المحفوظة';
+
+  @override
+  String get schedTitle => 'الجدول';
+
+  @override
+  String get schedBack => 'العودة إلى المهام';
+
+  @override
+  String schedIntro(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'الأيام الـ $days التالية',
+      many: 'الأيام الـ $days التالية',
+      few: 'الأيام الـ $days التالية',
+      two: 'اليومين التاليين',
+      one: 'اليوم التالي',
+    );
+    return 'ما ستضعه مهامك المتكررة خلال $_temp0.';
+  }
+
+  @override
+  String get schedEmptyNoRulesTitle => 'لا توجد مهام متكررة بعد';
+
+  @override
+  String get schedEmptyNoRules =>
+      'اجعل مهمة تتكرر وستظهر مواعيدها القادمة هنا يوماً بيوم.';
+
+  @override
+  String get schedEmptyWindowTitle => 'لا شيء مجدول';
+
+  @override
+  String schedEmptyWindow(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'الأيام الـ $days التالية',
+      many: 'الأيام الـ $days التالية',
+      few: 'الأيام الـ $days التالية',
+      two: 'اليومين التاليين',
+      one: 'اليوم التالي',
+    );
+    return 'لا توجد مهمة متكررة خلال $_temp0. المهام الموقوفة والمنتهية غير مدرجة.';
+  }
+
+  @override
+  String get schedToday => 'اليوم';
+
+  @override
+  String get schedTomorrow => 'غداً';
+
+  @override
+  String schedDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة',
+      many: '$count مهمة',
+      few: '$count مهام',
+      two: 'مهمتان',
+      one: 'مهمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedPaletteCommand => 'الانتقال إلى الجدول';
 }

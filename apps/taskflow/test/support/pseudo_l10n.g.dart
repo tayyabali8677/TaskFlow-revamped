@@ -9566,6 +9566,98 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get langNumNote => _p(super.langNumNote);
   @override
+  String get logbookTitle => _p(super.logbookTitle);
+  @override
+  String get logbookIntro => _p(super.logbookIntro);
+  @override
+  String get logbookBack => _p(super.logbookBack);
+  @override
+  String get logbookToday => _p(super.logbookToday);
+  @override
+  String get logbookYesterday => _p(super.logbookYesterday);
+  @override
+  String get logbookEmptyTitle => _p(super.logbookEmptyTitle);
+  @override
+  String get logbookEmptyBody => _p(super.logbookEmptyBody);
+  @override
+  String get logbookEmptyAction => _p(super.logbookEmptyAction);
+  @override
+  String get logbookLoadMore => _p(super.logbookLoadMore);
+  @override
+  String get logbookPaletteCommand => _p(super.logbookPaletteCommand);
+  @override
+  String get dnoteTitle => _p(super.dnoteTitle);
+  @override
+  String get dnoteLink => _p(super.dnoteLink);
+  @override
+  String get dnoteCreatedToast => _p(super.dnoteCreatedToast);
+  @override
+  String get dnoteErrorTitle => _p(super.dnoteErrorTitle);
+  @override
+  String get dnoteError => _p(super.dnoteError);
+  @override
+  String get dnoteRetry => _p(super.dnoteRetry);
+  @override
+  String get dnotePaletteCommand => _p(super.dnotePaletteCommand);
+  @override
+  String get sviewTitle => _p(super.sviewTitle);
+  @override
+  String get sviewEmptyTitle => _p(super.sviewEmptyTitle);
+  @override
+  String get sviewEmptyBody => _p(super.sviewEmptyBody);
+  @override
+  String get sviewSaveCurrent => _p(super.sviewSaveCurrent);
+  @override
+  String get sviewSaveTitle => _p(super.sviewSaveTitle);
+  @override
+  String get sviewSaveBody => _p(super.sviewSaveBody);
+  @override
+  String get sviewNameField => _p(super.sviewNameField);
+  @override
+  String get sviewSaveConfirm => _p(super.sviewSaveConfirm);
+  @override
+  String get sviewRenameTitle => _p(super.sviewRenameTitle);
+  @override
+  String get sviewRenameConfirm => _p(super.sviewRenameConfirm);
+  @override
+  String get sviewCancel => _p(super.sviewCancel);
+  @override
+  String get sviewNameRequired => _p(super.sviewNameRequired);
+  @override
+  String get sviewNameTaken => _p(super.sviewNameTaken);
+  @override
+  String get sviewRename => _p(super.sviewRename);
+  @override
+  String get sviewDelete => _p(super.sviewDelete);
+  @override
+  String get sviewProjectGone => _p(super.sviewProjectGone);
+  @override
+  String get sviewTagGone => _p(super.sviewTagGone);
+  @override
+  String get sviewLoadErrorTitle => _p(super.sviewLoadErrorTitle);
+  @override
+  String get sviewLoadError => _p(super.sviewLoadError);
+  @override
+  String get sviewRetry => _p(super.sviewRetry);
+  @override
+  String get sviewPaletteCommand => _p(super.sviewPaletteCommand);
+  @override
+  String get schedTitle => _p(super.schedTitle);
+  @override
+  String get schedBack => _p(super.schedBack);
+  @override
+  String get schedEmptyNoRulesTitle => _p(super.schedEmptyNoRulesTitle);
+  @override
+  String get schedEmptyNoRules => _p(super.schedEmptyNoRules);
+  @override
+  String get schedEmptyWindowTitle => _p(super.schedEmptyWindowTitle);
+  @override
+  String get schedToday => _p(super.schedToday);
+  @override
+  String get schedTomorrow => _p(super.schedTomorrow);
+  @override
+  String get schedPaletteCommand => _p(super.schedPaletteCommand);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -12623,4 +12715,44 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String langSystemNamed(String language) =>
       _p(super.langSystemNamed(language));
+  @override
+  String logbookDayCount(int count) => _p(super.logbookDayCount(count));
+  @override
+  String logbookDoneAt(String time) => _p(super.logbookDoneAt(time));
+  @override
+  String logbookDoneAtIn(String time, String project) =>
+      _p(super.logbookDoneAtIn(time, project));
+  @override
+  String logbookRowLabel(String title, String detail) =>
+      _p(super.logbookRowLabel(title, detail));
+  @override
+  String sviewNameTooLong(int max) => _p(super.sviewNameTooLong(max));
+  @override
+  String sviewFull(int max) => _p(super.sviewFull(max));
+  @override
+  String sviewSavedToast(String name) => _p(super.sviewSavedToast(name));
+  @override
+  String sviewDeletedToast(String name) => _p(super.sviewDeletedToast(name));
+  @override
+  String sviewApplyLabel(String name, String summary) =>
+      _p(super.sviewApplyLabel(name, summary));
+  @override
+  String sviewMoreLabel(String name) => _p(super.sviewMoreLabel(name));
+  @override
+  String sviewSummaryText(String text) => _p(super.sviewSummaryText(text));
+  @override
+  String sviewAppliedMissingProject(String name) =>
+      _p(super.sviewAppliedMissingProject(name));
+  @override
+  String sviewAppliedMissingTag(String name) =>
+      _p(super.sviewAppliedMissingTag(name));
+  @override
+  String sviewAppliedMissingBoth(String name) =>
+      _p(super.sviewAppliedMissingBoth(name));
+  @override
+  String schedIntro(int days) => _p(super.schedIntro(days));
+  @override
+  String schedEmptyWindow(int days) => _p(super.schedEmptyWindow(days));
+  @override
+  String schedDayCount(int count) => _p(super.schedDayCount(count));
 }

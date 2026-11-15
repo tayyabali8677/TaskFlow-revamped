@@ -20,6 +20,7 @@ import '../../core/theme/theme_mode_controller.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
 import '../../router/app_routes.dart';
+import '../tasks/views/saved_views_sheet.dart';
 
 /// What a command gets when it runs: a live context (the one that opened the
 /// palette, or the root navigator's) and the provider container.
@@ -81,6 +82,10 @@ abstract final class PaletteCommandIds {
   static const goAnalytics = 'go-analytics';
   static const goActivity = 'go-activity';
   static const goAutomations = 'go-automations';
+  static const goLogbook = 'go-logbook';
+  static const goSchedule = 'go-schedule';
+  static const goDailyNote = 'go-daily-note';
+  static const openSavedViews = 'open-saved-views';
 }
 
 PaletteCommand _go(
@@ -271,12 +276,52 @@ List<PaletteCommand> canvasPaletteCommands(AppLocalizations l10n) => [
       ),
     ];
 
+/// The commands of the old-version gaps (P15): the logbook, the schedule,
+/// today's note and the saved views of the Tasks list.
+List<PaletteCommand> gapPaletteCommands(AppLocalizations l10n) => [
+      PaletteCommand(
+        id: PaletteCommandIds.goLogbook,
+        title: l10n.logbookPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.dueDone,
+        keywords: const ['completed', 'done', 'history', 'finished', 'log'],
+        run: (run) async => run.context.go(logbookPath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goSchedule,
+        title: l10n.schedPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.recurring,
+        keywords: const ['upcoming', 'repeating', 'recurring', 'occurrences'],
+        run: (run) async => run.context.go(schedulePath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goDailyNote,
+        title: l10n.dnotePaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.notes]!,
+        keywords: const ['daily', 'journal', 'diary', 'today', 'note'],
+        run: (run) async => run.context.go(dailyNotePath),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.openSavedViews,
+        title: l10n.sviewPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.filter,
+        keywords: const ['saved', 'views', 'filters', 'tasks'],
+        run: (run) async {
+          await showSavedViewsSheet(run.context);
+        },
+      ),
+    ];
+
 /// Builders of every registered command list. Append to extend.
 final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   phase1PaletteCommands,
   phase5PaletteCommands,
   phase7PaletteCommands,
   canvasPaletteCommands,
+  gapPaletteCommands,
 ];
 
 final paletteCommandBuildersProvider = Provider<List<PaletteCommandBuilder>>(
