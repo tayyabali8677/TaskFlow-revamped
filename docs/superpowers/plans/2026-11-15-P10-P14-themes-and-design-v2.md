@@ -8,6 +8,7 @@ Date: 2026-11-15. Status: PLANNED, nothing started. Owner said: start tomorrow.
 2. Better colours, fonts, screens and animations, attractive and "unslopped".
 3. The richer Today dashboard (from the owner's three dashboard mockups, without the slop).
 4. A small UX-psychology pass (smart defaults, real progress, honest loss notices, anchoring, fewer choices).
+5. From friends: Grove/evergreen is the favourite; a black and white minimal option; a simpler, less cluttered Today; "just give different theme options in settings"; an optional game-style Hero look (later).
 
 Everything below builds on what is already on `main` (P0 to P9, the Tidewater palette, the motion work, five languages).
 
@@ -21,6 +22,8 @@ Everything below builds on what is already on `main` (P0 to P9, the Tidewater pa
 | **Alpine Ledger** | Cool, calm | Newsreader + Figtree | Slate and glacier blue, saffron for today. Safest, most proven pattern. |
 | **Velvet Graphite** | Quiet, premium | Newsreader + Figtree | Graphite and plum-grey, coral as a fill only. |
 | **Classic** (legacy) | Optional | Tinos + Inter | The first navy and copper look, kept for anyone who liked it. Decision D-2. |
+| **Mono** (new, from a friend's suggestion) | Least clutter | Newsreader + Figtree | Black and white minimalist: ink on paper in light, near-black with off-white in dark, pure neutrals, no accent hue. The signal colour is the only colour, kept tiny. Highest contrast, easiest on the eyes. |
+| **Hero** (stretch, P15 only) | Game feel | Inter + a display face | Dark navy, cyan and gold, from a friend's "Hero Command" mockup. Only as an optional theme plus the existing XP, level and badge widgets. No hero art, no "Commander" greeting, no mission wording by default. |
 
 Tidewater (teal on mint) becomes a seventh option only if the owner wants it (decision D-3); otherwise it is dropped.
 
@@ -61,6 +64,8 @@ Users can still set a custom accent on top of any theme (existing contrast-check
 | P12-T03 | Priority and status glyphs bigger and clearer (icon plus label, not colour alone); chips and pills restyled per theme. | Colour-not-only tests; a11y sweep. |
 | P12-T04 | Finance dashboard and Analytics restructure: one lead card and ranked lists instead of repeated tiles (audit finding). | Existing finance and analytics tests updated deliberately. |
 | P12-T05 | Empty states and onboarding visuals use the signal colour as the one bright moment, per theme. | Render check. |
+| P12-T06 | **Today layout presets** (friend: "least clutter, simplified"): Simple (tasks only, quick add, one lead number), Balanced (tasks plus a few side panels), Full dashboard (everything). One switch in Settings, Appearance and on the Today Customise menu; the choice is remembered. Default: Balanced. | Preset tests; 360 px and 2x text; RTL; module hidden cases. |
+| P12-T07 | Optional **Level and XP** Today widget (compact, off by default unless the game module is on). Reuses the existing game data; never a headline tile. | Widget test; hidden when the game is off. |
 | Not included | Greeting headlines, sparkles, trophies, XP as a headline tile, rainbow dots, glows, decorative blobs, leaf or mountain art (all slop per the README). | Review checklist. |
 
 ### P13 UX psychology pass (honest versions only)
@@ -117,6 +122,9 @@ Estimate: about 6 to 8 gates, roughly one long working day, plus fixes for whate
 | D-5 | Money totals animate | **No** (existing rule) |
 | D-6 | Theme names shown to users | **Grove, Ember Moss, Kiln, Alpine, Velvet** (translated or kept in English) |
 | D-7 | Include a Today schedule panel | **Yes** |
+| D-8 | Add the Mono (black and white, least clutter) theme | **Yes** |
+| D-9 | Today default layout | **Balanced** (Simple and Full one tap away) |
+| D-10 | Hero (game skin) theme | **Later, P15 stretch** |
 
 ## 7. Not in this plan
 
