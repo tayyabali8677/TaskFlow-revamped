@@ -44,9 +44,22 @@ final class FakeBlockerPlatform implements BlockerPlatform {
     return canOpenSettings;
   }
 
+  /// What [launchableApps] answers.
+  List<LaunchableApp> apps = const [];
+
+  /// The words of the last start.
+  BlockScreenWords? words;
+
   @override
-  Future<bool> startEnforcing(Blocklist list) async {
+  Future<List<LaunchableApp>> launchableApps() async {
+    calls.add('apps');
+    return apps;
+  }
+
+  @override
+  Future<bool> startEnforcing(Blocklist list, {BlockScreenWords? words}) async {
     calls.add('start ${list.items.length}');
+    this.words = words;
     if (failStart) throw StateError('start failed');
     enforced = list;
     running = true;

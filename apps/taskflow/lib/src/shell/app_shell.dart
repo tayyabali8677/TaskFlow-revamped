@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../di/platform.dart';
+import '../features/settings/about/updates/update_section.dart';
+import '../features/tour/tour_layer.dart';
 import 'android_shell.dart';
 import 'desktop_shell.dart';
 
@@ -20,9 +22,17 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return switch (ref.watch(platformKindProvider)) {
-      TfPlatformKind.desktop => DesktopShell(navigationShell: navigationShell),
-      TfPlatformKind.android => AndroidShell(navigationShell: navigationShell),
-    };
+    // The guided tour (P15-T08) sits over the chrome and lets taps through;
+    // the weekly update check (P15-T09, off by default) runs once here.
+    return UpdateAutoCheck(
+      child: TourLayer(
+        child: switch (ref.watch(platformKindProvider)) {
+          TfPlatformKind.desktop =>
+            DesktopShell(navigationShell: navigationShell),
+          TfPlatformKind.android =>
+            AndroidShell(navigationShell: navigationShell),
+        },
+      ),
+    );
   }
 }

@@ -15644,17 +15644,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'ونڈوز کے لیے TaskFlow اپنے انسٹالر سے اپ ڈیٹ ہوتا ہے۔ ایپ کے اندر سے جانچنا ابھی دستیاب نہیں۔';
+      'Windows کے لیے TaskFlow اپنے انسٹالر پیکج سے انسٹال ہوتا ہے۔ جانچ ریلیز صفحے سے پوچھتی ہے کہ نیا ورژن ہے یا نہیں۔ جب تک آپ نہ چاہیں کچھ ڈاؤن لوڈ نہیں ہوتا۔';
 
   @override
   String get aboutUpdatesAndroid =>
-      'اینڈرائیڈ کے لیے TaskFlow اسی فائل یا اسٹور سے اپ ڈیٹ ہوتا ہے جس سے آپ نے اسے انسٹال کیا۔ ایپ کے اندر سے جانچنا ابھی دستیاب نہیں۔';
+      'Android کے لیے TaskFlow ایک APK فائل سے انسٹال ہوتا ہے۔ جانچ ریلیز صفحے سے پوچھتی ہے کہ نیا ورژن ہے یا نہیں۔ جب تک آپ نہ چاہیں کچھ ڈاؤن لوڈ نہیں ہوتا۔';
 
   @override
   String get aboutUpdatesCheck => 'اپ ڈیٹس کی جانچ کریں';
-
-  @override
-  String get aboutUpdatesDisabled => 'ابھی دستیاب نہیں';
 
   @override
   String get aboutLicencesTitle => 'لائسنس';
@@ -23004,11 +23001,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'آپ کی فہرست رکھی جاتی ہے، اور نیچے کا توجہ کا لاک پھر بھی کام کرتا ہے۔ جب یہ آلہ سپورٹ کرے گا تو بلاک کرنا یہاں نظر آئے گا۔';
+      'آپ کی فہرست محفوظ رہتی ہے، اور نیچے والا فوکس لاک کام کرتا رہتا ہے۔ Android پر ایپ بلاکنگ آن کی جا سکتی ہے؛ اس آلے پر کچھ بلاک نہیں ہو سکتا۔';
 
   @override
   String get blockerCapAppsOnly =>
-      'اس آلے کی ایپس۔ ویب سائٹس بلاک نہیں ہو سکتیں۔';
+      'آپ کی چنی ہوئی ایپس، جب فوکس سیشن چل رہا ہو۔ ویب سائٹس بلاک نہیں ہو سکتیں۔';
 
   @override
   String get blockerCapSitesOnly =>
@@ -23043,7 +23040,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get blockerPermDrawOverAppsWhy =>
-      'TaskFlow کو بلاک کی اسکرین دکھانے دیتا ہے۔';
+      'TaskFlow کو بلاک شدہ ایپ پر ایک نوٹس اور واپسی کا بٹن دکھانے دیتا ہے۔';
 
   @override
   String blockerPermOpen(String name) {
@@ -24333,4 +24330,410 @@ class AppLocalizationsUr extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'تین سب سے بڑے زمروں کا ماہانہ خرچ، ⁨$category⁩ سب سے آگے، ⁨$first⁩ سے ⁨$last⁩ تک۔';
   }
+
+  @override
+  String get tourWelcomeTitle => 'TaskFlow میں خوش آمدید';
+
+  @override
+  String get tourWelcomeBody =>
+      'ایک مختصر جائزہ کہ چیزیں کہاں ہیں۔ تقریباً ایک منٹ لگتا ہے، اور آپ کسی بھی قدم پر رک سکتے ہیں۔';
+
+  @override
+  String get tourNavTitle => 'ہر چیز کی اپنی جگہ ہے';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'سائیڈ بار میں آج، کام اور ہر وہ ماڈیول ہے جو آپ نے چنا۔ ترتیبات میں چھپائے گئے ماڈیول نظر نہیں آتے۔';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'نیچے کی بار میں آج، کام، کیلنڈر اور فوکس ہیں۔ مزید باقی سب کچھ کھولتا ہے۔';
+
+  @override
+  String get tourCaptureTitle => 'کچھ بھی جلدی شامل کریں';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'نیا فوری اندراج کھولتا ہے۔ تاریخ یا ٹیگ کے ساتھ کام لکھیں، جیسے \"کل سام کو فون #گھر\"۔ Ctrl+N کہیں سے بھی کام کرتا ہے۔';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'شامل کرنے کا بٹن فوری اندراج کھولتا ہے۔ تاریخ یا ٹیگ کے ساتھ کام لکھیں، جیسے \"کل سام کو فون #گھر\"۔';
+
+  @override
+  String get tourSearchTitle => 'تلاش کریں اور پہنچیں';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'تلاش کام، نوٹس اور اسکرینیں ڈھونڈتی ہے، اور کمانڈز چلاتی ہے۔ Ctrl+K اسے کہیں سے بھی کھولتا ہے۔';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'تلاش کام، نوٹس اور اسکرینیں ڈھونڈتی ہے، اور کمانڈز چلاتی ہے۔';
+
+  @override
+  String get tourFocusTitle => 'ایک کام پر توجہ دیں';
+
+  @override
+  String get tourFocusBody =>
+      'فوکس سامنے والے کام کے لیے ٹائمر چلاتا ہے اور آپ کے سیشنز کا ریکارڈ رکھتا ہے۔';
+
+  @override
+  String get tourReplayTitle => 'یہ تھا تعارفی دورہ';
+
+  @override
+  String get tourReplayBody =>
+      'آپ اسے کسی بھی وقت ترتیبات، مدد سے دوبارہ دیکھ سکتے ہیں۔';
+
+  @override
+  String get tourOfferLabel => 'رہنما دورے کی پیشکش';
+
+  @override
+  String get tourOfferTitle => 'نئے ہیں؟';
+
+  @override
+  String get tourOfferBody =>
+      'ایک منٹ کا دورہ کریں کہ چیزیں کہاں ہیں۔ آپ کسی بھی قدم پر رک سکتے ہیں۔';
+
+  @override
+  String get tourOfferStart => 'دورہ شروع کریں';
+
+  @override
+  String get tourOfferLater => 'ابھی نہیں';
+
+  @override
+  String get tourBubbleLabel => 'رہنما دورہ';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'قدم $current از $total';
+  }
+
+  @override
+  String get tourNotOnScreen =>
+      'یہ حصہ ابھی اسکرین پر نہیں ہے، اس لیے نمایاں نہیں کیا گیا۔';
+
+  @override
+  String get tourNext => 'اگلا';
+
+  @override
+  String get tourBack => 'پیچھے';
+
+  @override
+  String get tourDone => 'مکمل';
+
+  @override
+  String get tourSkip => 'دورہ چھوڑیں';
+
+  @override
+  String get tourHelpStart => 'رہنما دورہ کریں';
+
+  @override
+  String get tourPaletteCommand => 'رہنما دورہ کریں';
+
+  @override
+  String get updChecking => 'نیا ورژن تلاش ہو رہا ہے…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'آپ کے پاس تازہ ترین ورژن ہے، ⁨$version⁩ (بلڈ ⁨$build⁩)۔';
+  }
+
+  @override
+  String get updOffline =>
+      'ریلیز صفحے تک رسائی نہیں ہو سکی۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get updBadData =>
+      'ریلیز صفحے نے جواب دیا، لیکن ایسی ورژن معلومات نہیں جو TaskFlow پڑھ سکے۔ کچھ نہیں بدلا۔';
+
+  @override
+  String updServerError(int status) {
+    return 'ریلیز صفحے نے خرابی کے ساتھ جواب دیا ($status)۔ بعد میں کوشش کریں۔';
+  }
+
+  @override
+  String get updNoVersion =>
+      'انسٹال شدہ ورژن پڑھا نہیں جا سکا، اس لیے موازنہ نہیں ہو سکا۔';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow ⁨$version⁩ دستیاب ہے';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'جاری ہوا ⁨$date⁩';
+  }
+
+  @override
+  String get updNotesTitle => 'کیا بدلا';
+
+  @override
+  String get updNoNotes => 'اس ریلیز کے کوئی نوٹس نہیں۔';
+
+  @override
+  String get updNoAsset =>
+      'اس ریلیز میں اس آلے کے لیے فائل نہیں۔ ریلیز صفحہ دیکھیں۔';
+
+  @override
+  String updSize(String size) {
+    return 'ڈاؤن لوڈ کا حجم: ⁨$size⁩';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: ⁨$hash⁩';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '\"اپ ڈیٹ حاصل کریں\" فائل آپ کے براؤزر میں کھولتا ہے۔ ڈاؤن لوڈ ہونے پر اسے کھولیں، Android انسٹال کرنے سے پہلے پوچھے گا۔ اگر یقین کرنا چاہیں کہ فائل درست ہے تو اوپر والا SHA-256 ملائیں۔';
+
+  @override
+  String get updHowDesktop =>
+      '\"اپ ڈیٹ حاصل کریں\" انسٹالر آپ کے براؤزر میں کھولتا ہے۔ ڈاؤن لوڈ ہونے پر اسے چلائیں؛ آپ کا ڈیٹا اپنی جگہ رہتا ہے۔ اگر یقین کرنا چاہیں کہ فائل درست ہے تو اوپر والا SHA-256 ملائیں۔';
+
+  @override
+  String get updGet => 'اپ ڈیٹ حاصل کریں';
+
+  @override
+  String get updOpenPage => 'ریلیز صفحہ کھولیں';
+
+  @override
+  String get updOpenFailed => 'براؤزر نہیں کھل سکا۔ کچھ ڈاؤن لوڈ نہیں ہوا۔';
+
+  @override
+  String updLastChecked(String when) {
+    return 'آخری جانچ: ⁨$when⁩';
+  }
+
+  @override
+  String get updAutoLabel => 'ہفتے میں ایک بار اپ ڈیٹ دیکھیں';
+
+  @override
+  String get updPrivacy =>
+      'جانچ صرف ریلیز صفحے سے ایک چھوٹی ورژن فائل ڈاؤن لوڈ کرتی ہے۔ آپ، اس آلے یا آپ کے ڈیٹا کے بارے میں کچھ نہیں بھیجا جاتا۔ ہفتہ وار جانچ بند رہتی ہے جب تک آپ اسے آن نہ کریں۔';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow ⁨$version⁩ دستیاب ہے۔';
+  }
+
+  @override
+  String get updToastAction => 'دیکھیں';
+
+  @override
+  String get updPaletteCommand => 'اپ ڈیٹ دیکھیں';
+
+  @override
+  String get vmodelTitle => 'آواز سے اندراج';
+
+  @override
+  String get vmodelBack => 'ترتیبات پر واپس';
+
+  @override
+  String get vmodelRowTitle => 'آواز سے اندراج';
+
+  @override
+  String get vmodelRowBody =>
+      'فوری اندراج میں کام بول کر لکھیں، اسی آلے پر پہچانے جاتے ہیں';
+
+  @override
+  String get vmodelKeywords =>
+      'آواز بولنا مائیکروفون املا ماڈل ڈاؤن لوڈ آف لائن';
+
+  @override
+  String get vmodelUnsupportedTitle => 'اس آلے پر دستیاب نہیں';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'اس بلڈ میں آواز سے اندراج صرف Android پر کام کرتا ہے۔ ٹائپ کرنا ہمیشہ کی طرح کام کرتا ہے۔';
+
+  @override
+  String get vmodelSwitchTitle => 'آواز سے اندراج';
+
+  @override
+  String get vmodelSwitchBody =>
+      'جب تک آپ آن نہ کریں بند رہتا ہے۔ آن ہونے پر فوری اندراج میں بولیں سنتا ہے، اور استعمال سے پہلے آپ متن دیکھتے ہیں۔';
+
+  @override
+  String get vmodelSwitchLabel => 'آواز سے اندراج استعمال کریں';
+
+  @override
+  String get vmodelSaveFailed => 'یہ تبدیلی محفوظ نہیں ہو سکی۔ کچھ نہیں بدلا۔';
+
+  @override
+  String get vmodelNeedsModel =>
+      'آواز سے اندراج آن ہے، لیکن پہلے نیچے والا اسپیچ ماڈل چاہیے۔';
+
+  @override
+  String get vmodelModelTitle => 'اسپیچ ماڈل';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'آواز اسی آلے پر ⁨$size⁩ کے ایک ماڈل سے پہچانی جاتی ہے۔ یہ ایپ کا حصہ نہیں: آپ کے کہنے پر ایک بار Hugging Face سے (یا رسائی نہ ہو تو اس کے مرر سے) ڈاؤن لوڈ ہوتا ہے، اور استعمال سے پہلے جانچا جاتا ہے۔';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'ماڈل دیکھا جا رہا ہے…';
+
+  @override
+  String get vmodelStatusMissing => 'ڈاؤن لوڈ نہیں ہوا۔';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'ڈاؤن لوڈ ہو رہا ہے: ⁨$total⁩ میں سے ⁨$received⁩';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'ڈاؤن لوڈ اور جانچ مکمل (⁨$size⁩)۔ آواز سے اندراج کنکشن کے بغیر کام کرتا ہے۔';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'ڈاؤن لوڈ ماڈل کے سرور تک نہیں پہنچ سکا۔ کچھ محفوظ نہیں ہوا۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'ڈاؤن لوڈ شدہ فائل توقع کے مطابق نہیں تھی، اس لیے ہٹا دی گئی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get vmodelFailedStorage =>
+      'ماڈل اس آلے پر محفوظ نہیں ہو سکا۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get vmodelFailedCancelled =>
+      'ڈاؤن لوڈ منسوخ ہو گیا۔ کچھ محفوظ نہیں ہوا۔';
+
+  @override
+  String get vmodelProgressLabel => 'ڈاؤن لوڈ کی پیش رفت';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'ماڈل ڈاؤن لوڈ کریں (⁨$size⁩)';
+  }
+
+  @override
+  String get vmodelCancel => 'ڈاؤن لوڈ منسوخ کریں';
+
+  @override
+  String get vmodelDelete => 'ماڈل حذف کریں';
+
+  @override
+  String get vmodelLanguageNote =>
+      'یہ ماڈل صرف انگریزی سمجھتا ہے۔ دوسری زبانیں بعد میں آ سکتی ہیں۔';
+
+  @override
+  String get vmodelConsentTitle => 'اسپیچ ماڈل ڈاؤن لوڈ کریں؟';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow، Hugging Face سے ⁨$size⁩ ڈاؤن لوڈ کرے گا۔ اگر ڈیٹا محدود ہو تو Wi-Fi استعمال کریں۔ اس کے بعد آواز اسی آلے پر پہچانی جاتی ہے: آڈیو آلے سے باہر نہیں جاتی اور کبھی محفوظ نہیں ہوتی۔ مائیکروفون صرف تب مانگا جاتا ہے جب آپ بولیں دبائیں۔';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'ڈاؤن لوڈ کریں';
+
+  @override
+  String get vmodelConsentCancel => 'ابھی نہیں';
+
+  @override
+  String get vmodelDeleteTitle => 'اسپیچ ماڈل حذف کریں؟';
+
+  @override
+  String get vmodelDeleteBody =>
+      'ماڈل دوبارہ ڈاؤن لوڈ کرنے تک آواز سے اندراج کام نہیں کرے گا۔ آپ کے کاموں پر کوئی اثر نہیں۔';
+
+  @override
+  String get vmodelDeleteConfirm => 'حذف کریں';
+
+  @override
+  String get vmodelPrivacyTitle => 'آپ کی آواز کا کیا ہوتا ہے';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'آڈیو اسی آلے پر متن میں بدلی جاتی ہے اور پھر چھوڑ دی جاتی ہے۔ یہ کبھی محفوظ نہیں ہوتی، کہیں نہیں بھیجی جاتی، اور پس منظر میں کبھی کچھ ریکارڈ نہیں ہوتا۔ صرف وہ الفاظ رکھے جاتے ہیں جو آپ قبول کریں، کام کے متن کے طور پر۔';
+
+  @override
+  String get vmodelPanelOff =>
+      'آواز سے اندراج بند ہے۔ اسے ترتیبات، آواز سے اندراج میں آن کریں۔ ٹائپ کرنا ہمیشہ کی طرح کام کرتا ہے۔';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'آواز سے اندراج کو اسپیچ ماڈل چاہیے، جو ابھی ڈاؤن لوڈ نہیں ہوا۔ ٹائپ کرنا ہمیشہ کی طرح کام کرتا ہے۔';
+
+  @override
+  String get vmodelPanelOpenSettings => 'آواز کی ترتیبات کھولیں';
+
+  @override
+  String get vmodelPaletteCommand => 'آواز سے اندراج کی ترتیبات';
+
+  @override
+  String get appblockLimitsTitle => 'ایپ بلاکنگ کیا کر سکتی ہے اور کیا نہیں';
+
+  @override
+  String get appblockLimitsDoes =>
+      'فوکس سیشن کے دوران TaskFlow تقریباً ہر سیکنڈ دیکھتا ہے کہ کون سی ایپ کھلی ہے۔ اگر وہ آپ کی فہرست میں ہو تو ایک نوٹس اسے ڈھانپ دیتا ہے، TaskFlow پر واپسی کے بٹن کے ساتھ۔';
+
+  @override
+  String get appblockLimitsDelay =>
+      'نوٹس آنے سے پہلے بلاک شدہ ایپ ایک لمحے کے لیے نظر آ سکتی ہے۔';
+
+  @override
+  String get appblockLimitsProcess =>
+      'یہ تب تک کام کرتا ہے جب تک TaskFlow چل رہا ہو، جسے فوکس ٹائمر چلائے رکھتا ہے۔ اگر Android، TaskFlow کو بند کر دے تو بلاکنگ رک جاتی ہے۔';
+
+  @override
+  String get appblockLimitsSites =>
+      'کسی بھی براؤزر میں ویب سائٹس بلاک نہیں ہوتیں۔';
+
+  @override
+  String get appblockLimitsEscape =>
+      'یہ ایک یاد دہانی ہے، تالا نہیں: آپ ہمیشہ سیشن ختم کر سکتے ہیں، استثنا استعمال کر سکتے ہیں، یا سسٹم ترتیبات میں اجازتیں واپس لے سکتے ہیں۔';
+
+  @override
+  String get appblockChoose => 'ایپس چنیں';
+
+  @override
+  String get appblockPickerTitle => 'بلاک کرنے کے لیے ایپس چنیں';
+
+  @override
+  String get appblockPickerBody =>
+      'جو ایپس آپ آن کریں وہ بلاکنگ آن ہونے پر فوکس سیشنز کے دوران بلاک ہوتی ہیں۔ سیشن کے باہر کچھ بلاک نہیں ہوتا۔';
+
+  @override
+  String get appblockPickerSearch => 'ایپس تلاش کریں';
+
+  @override
+  String get appblockPickerClear => 'تلاش صاف کریں';
+
+  @override
+  String get appblockPickerLoading => 'ایپس لوڈ ہو رہی ہیں';
+
+  @override
+  String get appblockPickerFailed =>
+      'اس آلے کی ایپس کی فہرست نہیں بن سکی۔ آپ اب بھی فہرست میں پیکج کا نام لکھ سکتے ہیں۔';
+
+  @override
+  String get appblockPickerNoMatch => 'اس تلاش سے کوئی ایپ نہیں ملتی۔';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '⁨$label⁩ (⁨$package⁩)';
+  }
+
+  @override
+  String get appblockPickerDone => 'مکمل';
+
+  @override
+  String get appblockScreenTitle => 'فوکس کے دوران بلاک';
+
+  @override
+  String get appblockScreenBody =>
+      'فوکس سیشن کے دوران یہ ایپ آپ کی فہرست میں ہے۔ TaskFlow پر واپس جائیں، یا وہاں استثنا سے اسے کھولیں۔';
+
+  @override
+  String get appblockScreenBack => 'TaskFlow پر واپس';
 }

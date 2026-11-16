@@ -8,6 +8,8 @@ import '../features/capture/capture_launcher.dart';
 import '../features/inbox/inbox_providers.dart';
 import '../features/onboarding/onboarding_providers.dart';
 import '../features/search/command_palette_launcher.dart';
+import '../features/tour/tour_layer.dart';
+import '../features/tour/tour_steps.dart';
 import '../l10n/l10n.dart';
 import 'focus_overlay.dart';
 
@@ -170,108 +172,111 @@ class _Sidebar extends ConsumerWidget {
 
     // No width animation: sidebar navigation is deliberately instant
     // (TOKENS section 17.3).
-    return Container(
-      width: expanded ? desktopSidebarWidth : desktopRailWidth,
-      decoration: BoxDecoration(color: sidebar.background),
-      child: Semantics(
-        container: true,
-        label: l10n.navPrimaryLabel,
-        child: TfDensityScope(
-          density: density,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                height: desktopTopBarHeight,
-                child: expanded
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: TfSpacing.s6,
-                        ),
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Text(
-                            l10n.appName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleLarge?.copyWith(
-                              color: sidebar.wordmark,
+    return TourAnchor(
+      target: TourTarget.navigation,
+      child: Container(
+        width: expanded ? desktopSidebarWidth : desktopRailWidth,
+        decoration: BoxDecoration(color: sidebar.background),
+        child: Semantics(
+          container: true,
+          label: l10n.navPrimaryLabel,
+          child: TfDensityScope(
+            density: density,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: desktopTopBarHeight,
+                  child: expanded
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: TfSpacing.s6,
+                          ),
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              l10n.appName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                color: sidebar.wordmark,
+                              ),
                             ),
                           ),
-                        ),
-                      )
-                    : null,
-              ),
-              Expanded(
-                child: Focus(
-                  canRequestFocus: false,
-                  skipTraversal: true,
-                  onKeyEvent: (node, event) => roving.onKey(
-                    event,
-                    count: _count,
-                    enabled: shown,
-                    vertical: true,
+                        )
+                      : null,
+                ),
+                Expanded(
+                  child: Focus(
+                    canRequestFocus: false,
+                    skipTraversal: true,
+                    onKeyEvent: (node, event) => roving.onKey(
+                      event,
+                      count: _count,
+                      enabled: shown,
+                      vertical: true,
+                    ),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: TfSpacing.s4,
+                        vertical: TfSpacing.s2,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final (n, i) in [
+                            for (var i = 0; i < _count; i++)
+                              if (shown(i)) i,
+                          ].indexed) ...[
+                            if (n > 0) const SizedBox(height: TfSpacing.s1),
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: _item(
+                                context,
+                                i,
+                                TfDestination.values[i],
+                                tabStop,
+                                inboxCount,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
                   ),
-                  child: SingleChildScrollView(
+                ),
+                if (canToggle) ...[
+                  Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: sidebar.divider,
+                  ),
+                  Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: TfSpacing.s4,
-                      vertical: TfSpacing.s2,
+                      vertical: TfSpacing.s3,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final (n, i) in [
-                          for (var i = 0; i < _count; i++)
-                            if (shown(i)) i,
-                        ].indexed) ...[
-                          if (n > 0) const SizedBox(height: TfSpacing.s1),
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: _item(
-                              context,
-                              i,
-                              TfDestination.values[i],
-                              tabStop,
-                              inboxCount,
-                            ),
-                          ),
-                        ],
-                      ],
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TfNavItem.sidebar(
+                        key: const ValueKey('sidebar-toggle'),
+                        tone: TfNavTone.onNavy,
+                        icon: expanded
+                            ? TfIcons.collapseSidebar
+                            : TfIcons.expandSidebar,
+                        label: expanded
+                            ? l10n.navCollapseSidebar
+                            : l10n.navExpandSidebar,
+                        selected: false,
+                        collapsed: !expanded,
+                        onPressed: onToggle,
+                      ),
                     ),
                   ),
-                ),
-              ),
-              if (canToggle) ...[
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: sidebar.divider,
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: TfSpacing.s4,
-                    vertical: TfSpacing.s3,
-                  ),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TfNavItem.sidebar(
-                      key: const ValueKey('sidebar-toggle'),
-                      tone: TfNavTone.onNavy,
-                      icon: expanded
-                          ? TfIcons.collapseSidebar
-                          : TfIcons.expandSidebar,
-                      label: expanded
-                          ? l10n.navCollapseSidebar
-                          : l10n.navExpandSidebar,
-                      selected: false,
-                      collapsed: !expanded,
-                      onPressed: onToggle,
-                    ),
-                  ),
-                ),
-              ] else
-                const SizedBox(height: TfSpacing.s3),
-            ],
+                ] else
+                  const SizedBox(height: TfSpacing.s3),
+              ],
+            ),
           ),
         ),
       ),
@@ -286,7 +291,7 @@ class _Sidebar extends ConsumerWidget {
     int? inboxCount,
   ) {
     final count = destination == TfDestination.inbox ? inboxCount : null;
-    return TfNavItem.sidebar(
+    final item = TfNavItem.sidebar(
       count: count,
       countSemanticLabel:
           count == null ? null : context.l10n.navInboxCount(count),
@@ -300,6 +305,9 @@ class _Sidebar extends ConsumerWidget {
       skipTraversal: index != tabStop,
       onPressed: () => onSelect(index),
     );
+    return destination == TfDestination.focus
+        ? TourAnchor(target: TourTarget.focus, child: item)
+        : item;
   }
 }
 
@@ -333,22 +341,25 @@ class _TopBar extends StatelessWidget {
                 // palette, which opens on click (and on Ctrl+K from anywhere,
                 // the keyboard route, so the field itself stays out of the Tab
                 // order like the rest of the top bar's chrome).
-                child: Semantics(
-                  key: const ValueKey('shell-search'),
-                  button: true,
-                  label: l10n.shellSearchHint,
-                  excludeSemantics: true,
-                  onTap: onSearch,
-                  child: MouseRegion(
-                    cursor: SystemMouseCursors.text,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: onSearch,
-                      child: ExcludeFocus(
-                        child: IgnorePointer(
-                          child: TfSearchField(
-                            clearLabel: l10n.shellSearchClear,
-                            hintText: l10n.shellSearchHint,
+                child: TourAnchor(
+                  target: TourTarget.search,
+                  child: Semantics(
+                    key: const ValueKey('shell-search'),
+                    button: true,
+                    label: l10n.shellSearchHint,
+                    excludeSemantics: true,
+                    onTap: onSearch,
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.text,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: onSearch,
+                        child: ExcludeFocus(
+                          child: IgnorePointer(
+                            child: TfSearchField(
+                              clearLabel: l10n.shellSearchClear,
+                              hintText: l10n.shellSearchHint,
+                            ),
                           ),
                         ),
                       ),
@@ -359,7 +370,11 @@ class _TopBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: TfSpacing.s4),
-          TfButton.primary(label: l10n.shellNewAction, onPressed: onNew),
+          TourAnchor(
+            target: TourTarget.capture,
+            child:
+                TfButton.primary(label: l10n.shellNewAction, onPressed: onNew),
+          ),
         ],
       ),
     );

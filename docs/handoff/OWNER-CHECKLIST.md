@@ -654,34 +654,42 @@ This build ships the focus lock for real and an honest "not available in this bu
 
 ### S1. Distraction blocker and focus lock (Windows and Android)
 
-1. Open Focus, then Distraction blocker. Read the first panel.
-   - [ ] It says "Nothing. This build cannot block apps or websites." and the master switch and Strict mode are off and greyed with a reason. Result: `______`
-2. Add an app (`chrome`) and a site (`https://www.youtube.com/watch`). Close and reopen the app.
-   - [ ] The entries are still there, the site shows as `youtube.com`. Result: `______`
-3. Start a focus session, then press the Android back button on the Focus screen (phone) or close the window with the X (Windows).
-   - [ ] A dialog "Leave your focus session?" appears with Stay and Leave anyway. Stay keeps the app open. Result: `______`
-   - [ ] On Windows the close request really reaches the dialog on the installed MSIX build (it may not; note what happens). Result: `______`
-4. Turn the focus lock off on the blocker screen and repeat step 3.
-   - [ ] Nothing asks. Result: `______`
-5. Phone at the largest system font: open the blocker screen.
+Android now blocks apps with usage access and an overlay (P15-F8); none of it has run on a phone.
+
+1. Windows: open Focus, then Distraction blocker.
+   - [ ] It says "Nothing. This build cannot block apps or websites."; there is no limits panel and no Choose apps. Result: `______`
+2. Android: open the blocker. The limits panel is there and the switch is off. Press Choose apps.
+   - [ ] Your launcher apps are listed with their names; search works; switching two on adds them to the list. Result: `______`
+3. Turn blocking on. The Permissions panel names Usage access and Display over other apps; each button opens the right system page. Grant both, come back.
+   - [ ] The panel goes away (Check again if not). Result: `______`
+4. Start a focus session and open a blocked app.
+   - [ ] Within about a second a notice covers it ("Blocked during focus") in your app language; Back to TaskFlow returns to the app. An allowed or unlisted app is not covered. Result: `______`
+5. Override for 5 minutes, then Unlock once.
+   - [ ] The app opens during the 5 minutes; with Unlock once it opens once and is covered again after you leave it. Result: `______`
+6. End the session.
+   - [ ] Blocked apps open freely. Screen off for ten minutes during a session, then open a blocked app: still covered? (Some ROMs kill background work.) Result: `______`
+7. Focus lock (both platforms): start a session, press back on the Focus screen (phone) or close the window (Windows).
+   - [ ] "Leave your focus session?" with Stay and Leave anyway. With the focus lock off, nothing asks. Result: `______`
+8. Phone at the largest system font: the blocker screen and the app picker.
    - [ ] Nothing is cut off, every button can be reached. Result: `______`
-6. For the future enforcing build, record on your own phone: Settings, Special app access, "Usage access", "Accessibility" and "Display over other apps" exist and which of them your ROM lets a sideloaded app use.
-   - [ ] Result per permission: `______`. Does the ROM kill a background service after the screen is off for ten minutes? `______`
-7. On the Windows PC, record whether an MSIX-installed app can see the foreground window of another program (needs a harness, not this build). Skip if you do not want enforcement.
 
 ### S2. Voice capture (Windows and Android)
 
-This build has no speech recognition engine (decision P7-W1), so S2 checks the honest state and collects what a future engine needs.
+Voice input on Android uses sherpa-onnx with a model downloaded on request (P15-F5, F6). Nothing below has run on a phone yet.
 
-1. Open quick capture (Ctrl+N on Windows, the add button on the phone) and press Speak.
-   - [ ] A panel says "Voice input is not available" and "This build of TaskFlow has no speech recognition. Typing works as always." Result: `______`
-2. Press Type instead.
-   - [ ] The panel closes and the cursor is back in the capture field. Nothing was recorded (the phone shows no microphone indicator at any point). Result: `______`
-3. Phone at the largest system font, repeat step 1.
-   - [ ] The panel fits and Type instead can be reached. Result: `______`
-4. On the phone, note whether the system speech service exists: Settings, Languages, Voice input or Speech services. Note whether it works without a VPN and without Google services.
+1. Android, Settings, Voice input: the switch is off. Turn it on; the page says the model is needed. Press Download the model (41.6 MB): a question names the size and Hugging Face. Agree on Wi-Fi.
+   - [ ] Progress moves, Cancel works and leaves "Download cancelled. Nothing was kept."; a second download finishes with "Downloaded and checked". Result: `______`
+2. With the model, open quick capture and press Speak.
+   - [ ] Android asks for the microphone once. Refuse: the panel says the microphone is off and offers Ask again. Allow: Listening shows a moving level and the words as you speak. Result: `______`
+3. Say ten short English tasks ("call the dentist tomorrow at 10").
+   - [ ] Note how many come out right, and whether the screen stutters while listening (decoding runs on the UI thread). Result: `______`
+4. A phone call or another app taking the microphone during listening; background noise; 8 seconds of silence ("Nothing heard").
    - [ ] Result: `______`
-5. If you want voice capture, decide on the offline engine (decision P7-W1) and say which languages matter most (English, Chinese, Urdu, Arabic, Spanish). The follow-up task needs a 70 to 200 MB model and a device run of: permission prompt, refusal, "don't ask again", a phone call during listening, background noise, accuracy on ten sentences per language.
+5. Airplane mode: voice input still works. Delete the model: Speak then says the model is not downloaded.
+   - [ ] Result: `______`
+6. Windows: press Speak in quick capture.
+   - [ ] "Voice input is not available" and Type instead work; Settings has no Voice input row. Result: `______`
+7. Decide whether more languages are wanted (a model each; zh, ur, ar, es).
    - [ ] Decision: `______`
 
 ## T. Canvas, graph and task extensions on devices (P7 screens)
@@ -734,4 +742,5 @@ Owner-only items. Nothing here can be done by an agent. Evidence for the rest is
 - [ ] **Install and update runs:** install the MSIX and the APK, then update over the previous release (App Installer offers the update; the pre-update backup appears).
 - [ ] **Device checks still open:** reminders with the app closed, Android foreground service, Chinese fonts, Arabic and Urdu mark clipping (section U), FTS search, notes editor on Android.
 - [ ] **Release dry run** (Actions, "Release Windows" and "Release Android"), then fill in `docs/release/PRIVACY.md` and decide where updates are hosted (D-18).
+- [ ] **Publish `version.json` with each GitHub release** (P15-F3): an asset named exactly `version.json` with `version`, `build`, `notes`, `page`, and `android` / `windows` entries (https `url`, `sha256` from `sha256sum`, `size`). Then on a phone and a PC: About, Check for updates shows the new version; Get the update opens the file in the browser and installs over the old one; with Wi-Fi off it says the page could not be reached.
 - [ ] **Tell me which census gaps you want** before v1: Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics (T45-a to T45-g).

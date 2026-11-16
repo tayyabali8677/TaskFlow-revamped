@@ -24485,13 +24485,13 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUpdatesDesktop.
   ///
   /// In en, this message translates to:
-  /// **'TaskFlow for Windows is updated through its installer. Checking from inside the app is not available yet.'**
+  /// **'TaskFlow for Windows is installed from its installer package. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.'**
   String get aboutUpdatesDesktop;
 
   /// No description provided for @aboutUpdatesAndroid.
   ///
   /// In en, this message translates to:
-  /// **'TaskFlow for Android is updated through the file or store you installed it from. Checking from inside the app is not available yet.'**
+  /// **'TaskFlow for Android is installed from an APK file. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.'**
   String get aboutUpdatesAndroid;
 
   /// No description provided for @aboutUpdatesCheck.
@@ -24499,12 +24499,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check for updates'**
   String get aboutUpdatesCheck;
-
-  /// No description provided for @aboutUpdatesDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Not available yet'**
-  String get aboutUpdatesDisabled;
 
   /// No description provided for @aboutLicencesTitle.
   ///
@@ -35564,13 +35558,13 @@ abstract class AppLocalizations {
   /// No description provided for @blockerCapNoneBody.
   ///
   /// In en, this message translates to:
-  /// **'Your list is kept, and the focus lock below still works. Blocking will show up here when this device supports it.'**
+  /// **'Your list is kept, and the focus lock below still works. On Android, app blocking can be turned on; on this device nothing can be blocked.'**
   String get blockerCapNoneBody;
 
   /// No description provided for @blockerCapAppsOnly.
   ///
   /// In en, this message translates to:
-  /// **'Apps on this device. Websites cannot be blocked.'**
+  /// **'Apps you choose, while a focus session runs. Websites cannot be blocked.'**
   String get blockerCapAppsOnly;
 
   /// No description provided for @blockerCapSitesOnly.
@@ -35630,7 +35624,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockerPermDrawOverAppsWhy.
   ///
   /// In en, this message translates to:
-  /// **'Lets TaskFlow show the block screen.'**
+  /// **'Lets TaskFlow cover a blocked app with a notice and a button back.'**
   String get blockerPermDrawOverAppsWhy;
 
   /// No description provided for @blockerPermOpen.
@@ -37692,6 +37686,678 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly spending in the three biggest categories, led by {category}, from {first} to {last}.'**
   String fanlTrendSummary(String category, String first, String last);
+
+  /// No description provided for @tourWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to TaskFlow'**
+  String get tourWelcomeTitle;
+
+  /// No description provided for @tourWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A short look at where things are. It takes about a minute, and you can stop at any step.'**
+  String get tourWelcomeBody;
+
+  /// No description provided for @tourNavTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything has a place'**
+  String get tourNavTitle;
+
+  /// No description provided for @tourNavBodyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'The sidebar holds Today, Tasks and every module you chose. Modules you hid in Settings are not shown.'**
+  String get tourNavBodyDesktop;
+
+  /// No description provided for @tourNavBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar at the bottom holds Today, Tasks, Calendar and Focus. More opens everything else.'**
+  String get tourNavBodyAndroid;
+
+  /// No description provided for @tourCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anything fast'**
+  String get tourCaptureTitle;
+
+  /// No description provided for @tourCaptureBodyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'New opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\". Ctrl+N works from anywhere.'**
+  String get tourCaptureBodyDesktop;
+
+  /// No description provided for @tourCaptureBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'The add button opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\".'**
+  String get tourCaptureBodyAndroid;
+
+  /// No description provided for @tourSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and jump'**
+  String get tourSearchTitle;
+
+  /// No description provided for @tourSearchBodyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Search finds tasks, notes and screens, and runs commands. Ctrl+K opens it from anywhere.'**
+  String get tourSearchBodyDesktop;
+
+  /// No description provided for @tourSearchBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Search finds tasks, notes and screens, and runs commands.'**
+  String get tourSearchBodyAndroid;
+
+  /// No description provided for @tourFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus on one thing'**
+  String get tourFocusTitle;
+
+  /// No description provided for @tourFocusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus runs a timer for the task in front of you and keeps a record of your sessions.'**
+  String get tourFocusBody;
+
+  /// No description provided for @tourReplayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That is the tour'**
+  String get tourReplayTitle;
+
+  /// No description provided for @tourReplayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take it again any time from Settings, Help.'**
+  String get tourReplayBody;
+
+  /// No description provided for @tourOfferLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided tour offer'**
+  String get tourOfferLabel;
+
+  /// No description provided for @tourOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get tourOfferTitle;
+
+  /// No description provided for @tourOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a one-minute tour of where things are. You can stop at any step.'**
+  String get tourOfferBody;
+
+  /// No description provided for @tourOfferStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tour'**
+  String get tourOfferStart;
+
+  /// No description provided for @tourOfferLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get tourOfferLater;
+
+  /// No description provided for @tourBubbleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided tour'**
+  String get tourBubbleLabel;
+
+  /// Where the tour is, for example Step 2 of 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String tourStepCount(int current, int total);
+
+  /// No description provided for @tourNotOnScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'This part is not on screen right now, so it is not highlighted.'**
+  String get tourNotOnScreen;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tourBack;
+
+  /// No description provided for @tourDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tourDone;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip tour'**
+  String get tourSkip;
+
+  /// No description provided for @tourHelpStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the guided tour'**
+  String get tourHelpStart;
+
+  /// No description provided for @tourPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the guided tour'**
+  String get tourPaletteCommand;
+
+  /// No description provided for @updChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for a newer version…'**
+  String get updChecking;
+
+  /// After a check: the installed version is the newest.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the newest version, {version} (build {build}).'**
+  String updUpToDate(String version, String build);
+
+  /// No description provided for @updOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The release page could not be reached. Check your connection and try again.'**
+  String get updOffline;
+
+  /// No description provided for @updBadData.
+  ///
+  /// In en, this message translates to:
+  /// **'The release page answered, but not with version details TaskFlow can read. Nothing was changed.'**
+  String get updBadData;
+
+  /// An HTTP status code such as 404.
+  ///
+  /// In en, this message translates to:
+  /// **'The release page answered with an error ({status}). Try again later.'**
+  String updServerError(int status);
+
+  /// No description provided for @updNoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'The installed version could not be read, so nothing could be compared.'**
+  String get updNoVersion;
+
+  /// Heading when a newer release exists, for example TaskFlow 0.2.0 is available.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow {version} is available'**
+  String updAvailable(String version);
+
+  /// The release date as the release file writes it (ISO, 2026-11-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Released {date}'**
+  String updPublished(String date);
+
+  /// No description provided for @updNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What changed'**
+  String get updNotesTitle;
+
+  /// No description provided for @updNoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'This release has no notes.'**
+  String get updNoNotes;
+
+  /// No description provided for @updNoAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'This release has no file for this device. See the release page.'**
+  String get updNoAsset;
+
+  /// A file size already written, for example 31 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'Download size: {size}'**
+  String updSize(String size);
+
+  /// The file checksum, 64 hexadecimal digits, so the person can compare it.
+  ///
+  /// In en, this message translates to:
+  /// **'SHA-256: {hash}'**
+  String updChecksum(String hash);
+
+  /// No description provided for @updHowAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Get the update\" opens the file in your browser. When it has downloaded, open it and Android asks before installing. Compare the SHA-256 above if you want to be sure it is the right file.'**
+  String get updHowAndroid;
+
+  /// No description provided for @updHowDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Get the update\" opens the installer in your browser. Run it when it has downloaded; your data stays where it is. Compare the SHA-256 above if you want to be sure it is the right file.'**
+  String get updHowDesktop;
+
+  /// No description provided for @updGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the update'**
+  String get updGet;
+
+  /// No description provided for @updOpenPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the release page'**
+  String get updOpenPage;
+
+  /// No description provided for @updOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser could not be opened. Nothing was downloaded.'**
+  String get updOpenFailed;
+
+  /// Date and time of the last successful check, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked {when}'**
+  String updLastChecked(String when);
+
+  /// No description provided for @updAutoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates once a week'**
+  String get updAutoLabel;
+
+  /// No description provided for @updPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'A check only downloads a small version file from the release page. Nothing about you, this device or your data is sent. The weekly check is off unless you turn it on.'**
+  String get updPrivacy;
+
+  /// Toast after the weekly check found a newer release.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow {version} is available.'**
+  String updToast(String version);
+
+  /// No description provided for @updToastAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get updToastAction;
+
+  /// No description provided for @updPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updPaletteCommand;
+
+  /// No description provided for @vmodelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get vmodelTitle;
+
+  /// No description provided for @vmodelBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get vmodelBack;
+
+  /// No description provided for @vmodelRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get vmodelRowTitle;
+
+  /// No description provided for @vmodelRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak tasks into quick capture, recognised on this device'**
+  String get vmodelRowBody;
+
+  /// No description provided for @vmodelKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'voice speech microphone dictation speak model download offline'**
+  String get vmodelKeywords;
+
+  /// No description provided for @vmodelUnsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this device'**
+  String get vmodelUnsupportedTitle;
+
+  /// No description provided for @vmodelUnsupportedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In this build, voice input works on Android only. Typing works as always.'**
+  String get vmodelUnsupportedBody;
+
+  /// No description provided for @vmodelSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get vmodelSwitchTitle;
+
+  /// No description provided for @vmodelSwitchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Off until you turn it on. When it is on, Speak in quick capture listens, and you check the text before it is used.'**
+  String get vmodelSwitchBody;
+
+  /// No description provided for @vmodelSwitchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Use voice input'**
+  String get vmodelSwitchLabel;
+
+  /// No description provided for @vmodelSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. Nothing was changed.'**
+  String get vmodelSaveFailed;
+
+  /// No description provided for @vmodelNeedsModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is on, but it needs the speech model below first.'**
+  String get vmodelNeedsModel;
+
+  /// No description provided for @vmodelModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech model'**
+  String get vmodelModelTitle;
+
+  /// The model size, already written, for example 41.6 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech is recognised on this device by a model of {size}. It is not part of the app: it is downloaded once, when you ask, from Hugging Face (or its mirror if that cannot be reached), and checked before it is used.'**
+  String vmodelModelBody(String size);
+
+  /// No description provided for @vmodelStatusChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for the model…'**
+  String get vmodelStatusChecking;
+
+  /// No description provided for @vmodelStatusMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded.'**
+  String get vmodelStatusMissing;
+
+  /// Download progress with sizes already written.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading: {received} of {total}'**
+  String vmodelStatusDownloading(String received, String total);
+
+  /// The installed model size, already written.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded and checked ({size}). Voice input works without a connection.'**
+  String vmodelStatusInstalled(String size);
+
+  /// No description provided for @vmodelFailedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The download could not reach the model host. Nothing was kept. Check your connection and try again.'**
+  String get vmodelFailedOffline;
+
+  /// No description provided for @vmodelFailedChecksum.
+  ///
+  /// In en, this message translates to:
+  /// **'A downloaded file did not match what was expected, so it was thrown away. Try again.'**
+  String get vmodelFailedChecksum;
+
+  /// No description provided for @vmodelFailedStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'The model could not be stored on this device. Free some space and try again.'**
+  String get vmodelFailedStorage;
+
+  /// No description provided for @vmodelFailedCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Download cancelled. Nothing was kept.'**
+  String get vmodelFailedCancelled;
+
+  /// No description provided for @vmodelProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download progress'**
+  String get vmodelProgressLabel;
+
+  /// Button; the size is already written.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the model ({size})'**
+  String vmodelDownload(String size);
+
+  /// No description provided for @vmodelCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get vmodelCancel;
+
+  /// No description provided for @vmodelDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the model'**
+  String get vmodelDelete;
+
+  /// No description provided for @vmodelLanguageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This model understands English only. Other languages may come later.'**
+  String get vmodelLanguageNote;
+
+  /// No description provided for @vmodelConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the speech model?'**
+  String get vmodelConsentTitle;
+
+  /// Consent before the model download; the size is already written.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow will download {size} from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.'**
+  String vmodelConsentBody(String size);
+
+  /// No description provided for @vmodelConsentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get vmodelConsentConfirm;
+
+  /// No description provided for @vmodelConsentCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get vmodelConsentCancel;
+
+  /// No description provided for @vmodelDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the speech model?'**
+  String get vmodelDeleteTitle;
+
+  /// No description provided for @vmodelDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input stops working until you download the model again. Your tasks are not affected.'**
+  String get vmodelDeleteBody;
+
+  /// No description provided for @vmodelDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get vmodelDeleteConfirm;
+
+  /// No description provided for @vmodelPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to your voice'**
+  String get vmodelPrivacyTitle;
+
+  /// No description provided for @vmodelPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio is turned into text on this device and then dropped. It is never saved, never sent anywhere, and nothing is ever recorded in the background. Only the words you accept are kept, as the text of a task.'**
+  String get vmodelPrivacyBody;
+
+  /// No description provided for @vmodelPanelOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is off. Turn it on in Settings, Voice input. Typing works as always.'**
+  String get vmodelPanelOff;
+
+  /// No description provided for @vmodelPanelNoModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input needs its speech model, which is not downloaded yet. Typing works as always.'**
+  String get vmodelPanelNoModel;
+
+  /// No description provided for @vmodelPanelOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open voice settings'**
+  String get vmodelPanelOpenSettings;
+
+  /// No description provided for @vmodelPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input settings'**
+  String get vmodelPaletteCommand;
+
+  /// No description provided for @appblockLimitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What app blocking can and cannot do'**
+  String get appblockLimitsTitle;
+
+  /// No description provided for @appblockLimitsDoes.
+  ///
+  /// In en, this message translates to:
+  /// **'While a focus session runs, TaskFlow checks about once a second which app is open. If it is on your list, a notice covers it with a button back to TaskFlow.'**
+  String get appblockLimitsDoes;
+
+  /// No description provided for @appblockLimitsDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'A blocked app may show for a moment before the notice appears.'**
+  String get appblockLimitsDelay;
+
+  /// No description provided for @appblockLimitsProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'It works while TaskFlow is running, which the focus timer keeps it doing. If Android closes TaskFlow, blocking stops.'**
+  String get appblockLimitsProcess;
+
+  /// No description provided for @appblockLimitsSites.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites are not blocked, in any browser.'**
+  String get appblockLimitsSites;
+
+  /// No description provided for @appblockLimitsEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a nudge, not a lock: you can always end the session, use an override, or take the permissions away in system settings.'**
+  String get appblockLimitsEscape;
+
+  /// No description provided for @appblockChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps'**
+  String get appblockChoose;
+
+  /// No description provided for @appblockPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps to block'**
+  String get appblockPickerTitle;
+
+  /// No description provided for @appblockPickerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.'**
+  String get appblockPickerBody;
+
+  /// No description provided for @appblockPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search apps'**
+  String get appblockPickerSearch;
+
+  /// No description provided for @appblockPickerClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get appblockPickerClear;
+
+  /// No description provided for @appblockPickerLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading apps'**
+  String get appblockPickerLoading;
+
+  /// No description provided for @appblockPickerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The apps on this device could not be listed. You can still type a package name in the list.'**
+  String get appblockPickerFailed;
+
+  /// No description provided for @appblockPickerNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No app matches that search.'**
+  String get appblockPickerNoMatch;
+
+  /// An app in the picker: its name and its Android package.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({package})'**
+  String appblockPickerRow(String label, String package);
+
+  /// No description provided for @appblockPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get appblockPickerDone;
+
+  /// No description provided for @appblockScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked during focus'**
+  String get appblockScreenTitle;
+
+  /// No description provided for @appblockScreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.'**
+  String get appblockScreenBody;
+
+  /// No description provided for @appblockScreenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to TaskFlow'**
+  String get appblockScreenBack;
 }
 
 class _AppLocalizationsDelegate

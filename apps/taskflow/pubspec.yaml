@@ -47,6 +47,15 @@ dependencies:
   # Focus sound (P7-T32). Federated: audioplayers_android 5.3.0 and
   # audioplayers_windows 4.4.1 are the implementations this build uses.
   audioplayers: 6.8.1
+  # Voice input (P15-T10, decision D-13): offline speech recognition with a
+  # model downloaded on request, and the microphone as a PCM stream. Both are
+  # imported only by lib/src/platform/voice/sherpa_voice_engine.dart
+  # (architecture_test.dart); record merges RECORD_AUDIO into the manifest,
+  # asked for only when the person presses Speak.
+  sherpa_onnx: 2.0.1
+  record: 7.1.2
+  # SHA-256 of the downloaded model files (the same pin as tf_sync).
+  crypto: 3.0.8
 
 dev_dependencies:
   flutter_test:

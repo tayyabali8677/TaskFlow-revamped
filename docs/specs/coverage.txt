@@ -63,7 +63,7 @@ S-46 | built | lib/src/features/focus/focus_screen.dart | test/features/focus/fo
 S-47 | built | lib/src/shell/focus_overlay.dart | test/shell/focus_overlay_test.dart |
 S-48 | built | lib/src/features/focus/focus_history_screen.dart | test/features/focus/focus_history_screen_test.dart |
 S-49 | built | lib/src/features/focus/sound/focus_sound_screen.dart | test/features/focus/sound/focus_sound_test.dart | sound is synthesised; hearing it is a device check
-S-50 | partial | lib/src/features/focus/blocker/blocker_screen.dart, lib/src/platform/blocker/blocker_platform.dart | test/features/focus/blocker/blocker_test.dart | focus lock, blocklist and honest states are built; enforcement is not in this build (spike record), device-bound
+S-50 | built | lib/src/features/focus/blocker/blocker_screen.dart, lib/src/features/focus/blocker/app_picker.dart, lib/src/platform/blocker/blocker_platform.dart, lib/src/platform/blocker/android_blocker_platform.dart | test/features/focus/blocker/blocker_test.dart, test/features/focus/blocker/app_blocking_test.dart | P15-T11: Android app blocking with usage access and a draw-over-apps notice, apps chosen from the launcher list, bound to the focus session, off by default; websites and Windows stay honest-unavailable. Device-bound: BlockerChannel.kt has not been built or run on a phone (OWNER-CHECKLIST S1)
 S-51 | built | lib/src/features/notes/notes_screen.dart | test/features/notes/notes_screen_test.dart |
 S-52 | built | lib/src/features/notes/editor/note_editor_screen.dart | test/features/notes/note_editor_test.dart |
 S-53 | built | lib/src/features/notes/folder_tree_panel.dart | test/features/notes/notes_screen_test.dart |
@@ -106,10 +106,10 @@ S-89 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/f
 S-90 | built | lib/src/features/settings/export/export_screen.dart, lib/src/features/settings/data_backup/data_backup_screen.dart | test/features/settings/export/export_screen_test.dart | print outputs are F-15 to F-18 (section Print and share)
 S-91 | skipped | - | - | Import conflict resolution: import of old-app data is out of scope (docs/handoff/DECISIONS.md, scope change 2026-11-02)
 S-92 | built | lib/src/features/onboarding/onboarding_screen.dart | test/features/onboarding/onboarding_flow_test.dart |
-S-93 | built | lib/src/features/settings/help/help_screen.dart | test/features/settings/help/help_test.dart |
+S-93 | built | lib/src/features/settings/help/help_screen.dart, lib/src/features/tour/tour_layer.dart, lib/src/features/tour/tour_steps.dart | test/features/settings/help/help_test.dart, test/features/tour/tour_test.dart | the replayable guided tour (C-53) is built: first-run offer, Help and the palette start it (P15-T08)
 S-94 | built | lib/src/features/settings/settings_screen.dart | test/features/settings/shortcuts/shortcuts_reference_test.dart | reference lives in the shortcuts folder
 S-95 | built | lib/src/features/settings/health/health_screen.dart | test/features/settings/health/health_screen_test.dart |
-S-96 | built | lib/src/features/settings/about/about_screen.dart | test/features/settings/about/about_screen_test.dart |
+S-96 | built | lib/src/features/settings/about/about_screen.dart, lib/src/features/settings/about/updates/update_section.dart, lib/src/features/settings/about/updates/update_controller.dart, lib/src/platform/updates/update_feed_client.dart | test/features/settings/about/about_screen_test.dart, test/features/settings/about/update_check_test.dart | user-initiated update check against version.json on GitHub Releases, optional weekly check off by default, no in-app download (P15-T09); a real release file and the network call are device-bound
 
 ST-01 | built | lib/src/features/onboarding/onboarding_screen.dart | test/features/onboarding/onboarding_flow_test.dart |
 ST-02 | built | lib/src/features/onboarding/demo_banner.dart | test/features/onboarding/modules_test.dart |
@@ -122,7 +122,7 @@ ST-08 | built | lib/src/shell/focus_overlay.dart | test/shell/focus_overlay_test
 ST-09 | built | lib/src/features/tasks/bulk/bulk_bar.dart | test/features/tasks/bulk_test.dart |
 ST-10 | built | lib/src/shell/app_shell.dart | test/hardening/narrow_scale_test.dart |
 ST-11 | gap | - | - | Very large data set: lists are lazy, but no 10,000-task behaviour test exists (P9-T09)
-ST-12 | partial | lib/src/features/capture/voice/voice_panel.dart, lib/src/platform/voice/voice_engine.dart | test/features/capture/voice/voice_capture_test.dart | all nine states, permission paths and review-before-use are built and tested with a fake engine; this build has no recognition engine (spike record), device-bound
+ST-12 | built | lib/src/features/capture/voice/voice_panel.dart, lib/src/platform/voice/voice_engine.dart, lib/src/platform/voice/gated_voice_engine.dart, lib/src/platform/voice/sherpa_voice_engine.dart, lib/src/platform/voice/voice_model_store.dart, lib/src/features/capture/voice/voice_settings_screen.dart | test/features/capture/voice/voice_capture_test.dart, test/features/capture/voice/voice_model_test.dart | P15-T10: offline sherpa-onnx engine on Android behind an on switch (off by default) and a model downloaded on request with consent, checksums and delete; Windows shows the honest unavailable state. Device-bound: the native engine, the microphone and recognition accuracy are not proven on a phone (OWNER-CHECKLIST S2)
 
 F-01 | built | lib/src/features/people/people_screen.dart | test/features/people/people_test.dart | votes
 F-02 | built | lib/src/features/people/people_screen.dart | test/features/people/people_test.dart | assignees
@@ -132,8 +132,8 @@ F-05 | built | lib/src/features/knowledge/knowledge_graph_screen.dart | test/fea
 F-06 | built | lib/src/features/dependencies/dependency_graph_screen.dart | test/features/dependencies/dependency_graph_test.dart |
 F-07 | built | lib/src/features/roadmap/roadmap_screen.dart | test/features/tasks/gantt_view_test.dart |
 F-08 | built | lib/src/features/focus/sound/focus_sound_screen.dart | test/features/focus/sound/focus_sound_test.dart | binaural beats; audible output is a device check
-F-09 | partial | lib/src/features/capture/voice/voice_panel.dart | test/features/capture/voice/voice_capture_test.dart | see ST-12: the capture flow is built, real recognition is not in this build
-F-10 | partial | lib/src/features/focus/blocker/blocker_screen.dart | test/features/focus/blocker/blocker_test.dart | see S-50: no OS-level enforcement in this build
+F-09 | built | lib/src/features/capture/voice/voice_panel.dart, lib/src/platform/voice/sherpa_voice_engine.dart | test/features/capture/voice/voice_capture_test.dart, test/features/capture/voice/voice_model_test.dart | see ST-12: built with an offline engine on Android; device-bound, recognition not proven on a phone
+F-10 | built | lib/src/features/focus/blocker/blocker_screen.dart, lib/src/platform/blocker/android_blocker_platform.dart | test/features/focus/blocker/blocker_test.dart, test/features/focus/blocker/app_blocking_test.dart | see S-50: app blocking on Android; device-bound, the native side not proven on a phone
 F-11 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | world clock field type
 F-12 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | location field type
 F-13 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | button field type

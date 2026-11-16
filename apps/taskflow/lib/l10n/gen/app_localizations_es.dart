@@ -15731,17 +15731,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'TaskFlow para Windows se actualiza con su instalador. Buscar actualizaciones desde la app aún no está disponible.';
+      'TaskFlow para Windows se instala con su paquete instalador. Comprobar pregunta a la página de versiones si hay una versión más nueva. No se descarga nada a menos que tú lo elijas.';
 
   @override
   String get aboutUpdatesAndroid =>
-      'TaskFlow para Android se actualiza con el archivo o la tienda desde donde lo instalaste. Buscar actualizaciones desde la app aún no está disponible.';
+      'TaskFlow para Android se instala desde un archivo APK. Comprobar pregunta a la página de versiones si hay una versión más nueva. No se descarga nada a menos que tú lo elijas.';
 
   @override
   String get aboutUpdatesCheck => 'Buscar actualizaciones';
-
-  @override
-  String get aboutUpdatesDisabled => 'Aún no disponible';
 
   @override
   String get aboutLicencesTitle => 'Licencias';
@@ -23153,11 +23150,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'Tu lista se conserva y el bloqueo de enfoque de abajo sigue funcionando. El bloqueo aparecerá aquí cuando este dispositivo lo admita.';
+      'Tu lista se conserva y el bloqueo de enfoque de abajo sigue funcionando. En Android se puede activar el bloqueo de apps; en este dispositivo no se puede bloquear nada.';
 
   @override
   String get blockerCapAppsOnly =>
-      'Apps de este dispositivo. No se pueden bloquear sitios web.';
+      'Las apps que elijas, mientras dura una sesión de enfoque. Los sitios web no se pueden bloquear.';
 
   @override
   String get blockerCapSitesOnly =>
@@ -23192,7 +23189,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get blockerPermDrawOverAppsWhy =>
-      'Permite que TaskFlow muestre la pantalla de bloqueo.';
+      'Permite a TaskFlow cubrir una app bloqueada con un aviso y un botón para volver.';
 
   @override
   String blockerPermOpen(String name) {
@@ -24494,4 +24491,412 @@ class AppLocalizationsEs extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'Gasto mensual de las tres categorías mayores, encabezadas por $category, de $first a $last.';
   }
+
+  @override
+  String get tourWelcomeTitle => 'Te damos la bienvenida a TaskFlow';
+
+  @override
+  String get tourWelcomeBody =>
+      'Un vistazo rápido a dónde está cada cosa. Lleva un minuto y puedes parar en cualquier paso.';
+
+  @override
+  String get tourNavTitle => 'Todo tiene su sitio';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'La barra lateral reúne Hoy, Tareas y cada módulo que elegiste. Los módulos que ocultaste en Ajustes no aparecen.';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'La barra inferior reúne Hoy, Tareas, Calendario y Enfoque. Más abre todo lo demás.';
+
+  @override
+  String get tourCaptureTitle => 'Añade lo que sea, rápido';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'Nuevo abre la captura rápida. Escribe una tarea con fecha o etiqueta, como «llamar a Sam mañana #casa». Ctrl+N funciona desde cualquier lugar.';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'El botón de añadir abre la captura rápida. Escribe una tarea con fecha o etiqueta, como «llamar a Sam mañana #casa».';
+
+  @override
+  String get tourSearchTitle => 'Busca y salta';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'La búsqueda encuentra tareas, notas y pantallas, y ejecuta comandos. Ctrl+K la abre desde cualquier lugar.';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'La búsqueda encuentra tareas, notas y pantallas, y ejecuta comandos.';
+
+  @override
+  String get tourFocusTitle => 'Céntrate en una cosa';
+
+  @override
+  String get tourFocusBody =>
+      'Enfoque pone un temporizador para la tarea que tienes delante y guarda un registro de tus sesiones.';
+
+  @override
+  String get tourReplayTitle => 'Eso es todo';
+
+  @override
+  String get tourReplayBody =>
+      'Puedes repetirlo cuando quieras desde Ajustes, Ayuda.';
+
+  @override
+  String get tourOfferLabel => 'Oferta de visita guiada';
+
+  @override
+  String get tourOfferTitle => '¿Eres nuevo?';
+
+  @override
+  String get tourOfferBody =>
+      'Haz una visita de un minuto para ver dónde está cada cosa. Puedes parar en cualquier paso.';
+
+  @override
+  String get tourOfferStart => 'Hacer la visita';
+
+  @override
+  String get tourOfferLater => 'Ahora no';
+
+  @override
+  String get tourBubbleLabel => 'Visita guiada';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get tourNotOnScreen =>
+      'Esta parte no está en pantalla ahora, así que no se resalta.';
+
+  @override
+  String get tourNext => 'Siguiente';
+
+  @override
+  String get tourBack => 'Atrás';
+
+  @override
+  String get tourDone => 'Listo';
+
+  @override
+  String get tourSkip => 'Saltar la visita';
+
+  @override
+  String get tourHelpStart => 'Hacer la visita guiada';
+
+  @override
+  String get tourPaletteCommand => 'Hacer la visita guiada';
+
+  @override
+  String get updChecking => 'Buscando una versión más nueva…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'Tienes la versión más reciente, $version (compilación $build).';
+  }
+
+  @override
+  String get updOffline =>
+      'No se pudo acceder a la página de versiones. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get updBadData =>
+      'La página de versiones respondió, pero no con datos de versión que TaskFlow pueda leer. No se cambió nada.';
+
+  @override
+  String updServerError(int status) {
+    return 'La página de versiones respondió con un error ($status). Inténtalo más tarde.';
+  }
+
+  @override
+  String get updNoVersion =>
+      'No se pudo leer la versión instalada, así que no se pudo comparar nada.';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow $version está disponible';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'Publicada el $date';
+  }
+
+  @override
+  String get updNotesTitle => 'Novedades';
+
+  @override
+  String get updNoNotes => 'Esta versión no tiene notas.';
+
+  @override
+  String get updNoAsset =>
+      'Esta versión no tiene archivo para este dispositivo. Consulta la página de la versión.';
+
+  @override
+  String updSize(String size) {
+    return 'Tamaño de la descarga: $size';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: $hash';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '«Obtener la actualización» abre el archivo en tu navegador. Cuando se descargue, ábrelo y Android preguntará antes de instalar. Compara el SHA-256 de arriba si quieres asegurarte de que es el archivo correcto.';
+
+  @override
+  String get updHowDesktop =>
+      '«Obtener la actualización» abre el instalador en tu navegador. Ejecútalo cuando se descargue; tus datos se quedan donde están. Compara el SHA-256 de arriba si quieres asegurarte de que es el archivo correcto.';
+
+  @override
+  String get updGet => 'Obtener la actualización';
+
+  @override
+  String get updOpenPage => 'Abrir la página de la versión';
+
+  @override
+  String get updOpenFailed =>
+      'No se pudo abrir el navegador. No se descargó nada.';
+
+  @override
+  String updLastChecked(String when) {
+    return 'Última comprobación: $when';
+  }
+
+  @override
+  String get updAutoLabel => 'Buscar actualizaciones una vez por semana';
+
+  @override
+  String get updPrivacy =>
+      'Una comprobación solo descarga un pequeño archivo de versión de la página de versiones. No se envía nada sobre ti, este dispositivo ni tus datos. La comprobación semanal está desactivada salvo que la actives.';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow $version está disponible.';
+  }
+
+  @override
+  String get updToastAction => 'Ver';
+
+  @override
+  String get updPaletteCommand => 'Buscar actualizaciones';
+
+  @override
+  String get vmodelTitle => 'Entrada por voz';
+
+  @override
+  String get vmodelBack => 'Volver a Ajustes';
+
+  @override
+  String get vmodelRowTitle => 'Entrada por voz';
+
+  @override
+  String get vmodelRowBody =>
+      'Dicta tareas en la captura rápida, reconocidas en este dispositivo';
+
+  @override
+  String get vmodelKeywords =>
+      'voz habla micrófono dictado hablar modelo descarga sin conexión';
+
+  @override
+  String get vmodelUnsupportedTitle => 'No disponible en este dispositivo';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'En esta versión, la entrada por voz solo funciona en Android. Escribir funciona como siempre.';
+
+  @override
+  String get vmodelSwitchTitle => 'Entrada por voz';
+
+  @override
+  String get vmodelSwitchBody =>
+      'Desactivada hasta que la actives. Cuando está activada, Hablar en la captura rápida escucha y revisas el texto antes de usarlo.';
+
+  @override
+  String get vmodelSwitchLabel => 'Usar la entrada por voz';
+
+  @override
+  String get vmodelSaveFailed =>
+      'No se pudo guardar el cambio. No se cambió nada.';
+
+  @override
+  String get vmodelNeedsModel =>
+      'La entrada por voz está activada, pero primero necesita el modelo de voz de abajo.';
+
+  @override
+  String get vmodelModelTitle => 'Modelo de voz';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'La voz se reconoce en este dispositivo con un modelo de $size. No viene con la app: se descarga una vez, cuando lo pides, desde Hugging Face (o su réplica si no se puede acceder) y se comprueba antes de usarlo.';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'Buscando el modelo…';
+
+  @override
+  String get vmodelStatusMissing => 'No descargado.';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'Descargando: $received de $total';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'Descargado y comprobado ($size). La entrada por voz funciona sin conexión.';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'La descarga no pudo llegar al servidor del modelo. No se guardó nada. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'Un archivo descargado no coincidía con lo esperado, así que se descartó. Inténtalo de nuevo.';
+
+  @override
+  String get vmodelFailedStorage =>
+      'No se pudo guardar el modelo en este dispositivo. Libera espacio e inténtalo de nuevo.';
+
+  @override
+  String get vmodelFailedCancelled => 'Descarga cancelada. No se guardó nada.';
+
+  @override
+  String get vmodelProgressLabel => 'Progreso de la descarga';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'Descargar el modelo ($size)';
+  }
+
+  @override
+  String get vmodelCancel => 'Cancelar la descarga';
+
+  @override
+  String get vmodelDelete => 'Eliminar el modelo';
+
+  @override
+  String get vmodelLanguageNote =>
+      'Este modelo solo entiende inglés. Otros idiomas podrían llegar más adelante.';
+
+  @override
+  String get vmodelConsentTitle => '¿Descargar el modelo de voz?';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow descargará $size desde Hugging Face. Usa wifi si tus datos son limitados. Después, la voz se reconoce en este dispositivo: el audio nunca sale de él y nunca se guarda. El micrófono solo se pide cuando pulsas Hablar.';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'Descargar';
+
+  @override
+  String get vmodelConsentCancel => 'Ahora no';
+
+  @override
+  String get vmodelDeleteTitle => '¿Eliminar el modelo de voz?';
+
+  @override
+  String get vmodelDeleteBody =>
+      'La entrada por voz deja de funcionar hasta que vuelvas a descargar el modelo. Tus tareas no se ven afectadas.';
+
+  @override
+  String get vmodelDeleteConfirm => 'Eliminar';
+
+  @override
+  String get vmodelPrivacyTitle => 'Qué pasa con tu voz';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'El audio se convierte en texto en este dispositivo y luego se descarta. Nunca se guarda ni se envía a ningún sitio, y nunca se graba nada en segundo plano. Solo se conservan las palabras que aceptas, como texto de una tarea.';
+
+  @override
+  String get vmodelPanelOff =>
+      'La entrada por voz está desactivada. Actívala en Ajustes, Entrada por voz. Escribir funciona como siempre.';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'La entrada por voz necesita su modelo de voz, que aún no se ha descargado. Escribir funciona como siempre.';
+
+  @override
+  String get vmodelPanelOpenSettings => 'Abrir ajustes de voz';
+
+  @override
+  String get vmodelPaletteCommand => 'Ajustes de entrada por voz';
+
+  @override
+  String get appblockLimitsTitle =>
+      'Lo que el bloqueo de apps puede y no puede hacer';
+
+  @override
+  String get appblockLimitsDoes =>
+      'Mientras dura una sesión de enfoque, TaskFlow comprueba más o menos cada segundo qué app está abierta. Si está en tu lista, un aviso la cubre con un botón para volver a TaskFlow.';
+
+  @override
+  String get appblockLimitsDelay =>
+      'Una app bloqueada puede verse un momento antes de que aparezca el aviso.';
+
+  @override
+  String get appblockLimitsProcess =>
+      'Funciona mientras TaskFlow está en marcha, algo que el temporizador de enfoque mantiene. Si Android cierra TaskFlow, el bloqueo se detiene.';
+
+  @override
+  String get appblockLimitsSites =>
+      'Los sitios web no se bloquean, en ningún navegador.';
+
+  @override
+  String get appblockLimitsEscape =>
+      'Es un empujón, no un candado: siempre puedes terminar la sesión, usar una excepción o retirar los permisos en los ajustes del sistema.';
+
+  @override
+  String get appblockChoose => 'Elegir apps';
+
+  @override
+  String get appblockPickerTitle => 'Elige las apps que bloquear';
+
+  @override
+  String get appblockPickerBody =>
+      'Las apps que actives se bloquean durante las sesiones de enfoque mientras el bloqueo esté activado. Fuera de una sesión no se bloquea nada.';
+
+  @override
+  String get appblockPickerSearch => 'Buscar apps';
+
+  @override
+  String get appblockPickerClear => 'Borrar la búsqueda';
+
+  @override
+  String get appblockPickerLoading => 'Cargando apps';
+
+  @override
+  String get appblockPickerFailed =>
+      'No se pudieron listar las apps de este dispositivo. Aún puedes escribir el nombre de un paquete en la lista.';
+
+  @override
+  String get appblockPickerNoMatch => 'Ninguna app coincide con esa búsqueda.';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '$label ($package)';
+  }
+
+  @override
+  String get appblockPickerDone => 'Listo';
+
+  @override
+  String get appblockScreenTitle => 'Bloqueada durante el enfoque';
+
+  @override
+  String get appblockScreenBody =>
+      'Esta app está en tu lista mientras dura una sesión de enfoque. Vuelve a TaskFlow o ábrela allí con una excepción.';
+
+  @override
+  String get appblockScreenBack => 'Volver a TaskFlow';
 }

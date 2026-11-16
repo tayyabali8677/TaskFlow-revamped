@@ -28,12 +28,7 @@ const Set<String> knownSkips = {
 };
 
 /// Items built but not complete: the part that is missing is in the note.
-const Set<String> knownPartials = {
-  'F-09', // voice: the flow is built, no recognition engine in this build
-  'ST-12', // same
-  'F-10', // blocker: focus lock and honest screen, no OS enforcement
-  'S-50', // same
-};
+const Set<String> knownPartials = {};
 
 final class Entry {
   Entry(this.id, this.status, this.impl, this.tests, this.note);

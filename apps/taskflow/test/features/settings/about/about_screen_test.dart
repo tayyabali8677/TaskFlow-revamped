@@ -88,23 +88,22 @@ void main() {
 
   group('updates', () {
     testWidgets(
-        'on a computer: says how updates arrive and does not pretend '
-        'to check', (tester) async {
+        'on a computer: says how updates arrive, and the check is a real '
+        'button (P15-T09; the check itself is in update_check_test)',
+        (tester) async {
       final app = await _pump(tester);
-      expect(
-          find.textContaining('updated through its installer'), findsOneWidget);
+      expect(find.textContaining('installed from its installer package'),
+          findsOneWidget);
       final button = tester.widget<TfButton>(
         find.widgetWithText(TfButton, 'Check for updates'),
       );
-      expect(button.onPressed, isNull);
-      expect(button.disabledReason, 'Not available yet');
+      expect(button.onPressed, isNotNull);
       await app.dispose();
     });
 
-    testWidgets('on a phone: the store or file it came from', (tester) async {
+    testWidgets('on a phone: the APK file it came from', (tester) async {
       final app = await _pump(tester, platform: TfPlatformKind.android);
-      expect(find.textContaining('file or store you installed it from'),
-          findsOneWidget);
+      expect(find.textContaining('installed from an APK file'), findsOneWidget);
       await app.dispose();
     });
   });

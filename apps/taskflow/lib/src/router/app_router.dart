@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../di/health_providers.dart' show startLocationProvider;
+import '../features/capture/voice/voice_settings_screen.dart';
 import '../features/activity/activity_screen.dart';
 import '../features/analytics/analytics_screen.dart';
 import '../features/areas/areas_screen.dart';
@@ -126,6 +127,10 @@ const String helpPath = 'help';
 const String databaseHealthPath = 'database-health';
 const String aboutPath = 'about';
 
+/// Relative path (under `/settings`) of Voice input and its speech model
+/// (ST-12, P15-T10).
+const String voiceSettingsPath = 'voice';
+
 /// The destination whose path is [location] or lies under it, if any.
 TfDestination? destinationForLocation(String location) {
   for (final destination in TfDestination.values) {
@@ -164,6 +169,10 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
           GoRoute(
             path: aboutPath,
             builder: (context, state) => const AboutScreen(),
+          ),
+          GoRoute(
+            path: voiceSettingsPath,
+            builder: (context, state) => const VoiceSettingsScreen(),
           ),
           GoRoute(
             path: helpPath,

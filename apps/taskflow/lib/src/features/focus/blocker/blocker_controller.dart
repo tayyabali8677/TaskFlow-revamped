@@ -30,6 +30,7 @@ import '../../../di/data_providers.dart' show preferenceStoreProvider;
 import '../../../di/providers.dart' show clockProvider;
 import '../../../platform/blocker/blocker_platform.dart';
 import '../focus_controller.dart';
+import 'blocker_labels.dart';
 
 const String _kList = 'blocker.list';
 const String _kEnabled = 'blocker.enabled';
@@ -345,7 +346,10 @@ class BlockerController extends Notifier<BlockerState> {
     if (state.enforcing && _enforcedList == state.list) return;
     final list = state.list;
     try {
-      final ok = await _platform.startEnforcing(list);
+      final ok = await _platform.startEnforcing(
+        list,
+        words: ref.read(blockScreenWordsProvider),
+      );
       if (!ref.mounted) return;
       _enforcedList = ok ? list : null;
       state = state.copyWith(

@@ -6538,8 +6538,6 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get aboutUpdatesCheck => _p(super.aboutUpdatesCheck);
   @override
-  String get aboutUpdatesDisabled => _p(super.aboutUpdatesDisabled);
-  @override
   String get aboutLicencesTitle => _p(super.aboutLicencesTitle);
   @override
   String get aboutLicencesBody => _p(super.aboutLicencesBody);
@@ -9979,6 +9977,200 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get fanlNeedsTrend => _p(super.fanlNeedsTrend);
   @override
+  String get tourWelcomeTitle => _p(super.tourWelcomeTitle);
+  @override
+  String get tourWelcomeBody => _p(super.tourWelcomeBody);
+  @override
+  String get tourNavTitle => _p(super.tourNavTitle);
+  @override
+  String get tourNavBodyDesktop => _p(super.tourNavBodyDesktop);
+  @override
+  String get tourNavBodyAndroid => _p(super.tourNavBodyAndroid);
+  @override
+  String get tourCaptureTitle => _p(super.tourCaptureTitle);
+  @override
+  String get tourCaptureBodyDesktop => _p(super.tourCaptureBodyDesktop);
+  @override
+  String get tourCaptureBodyAndroid => _p(super.tourCaptureBodyAndroid);
+  @override
+  String get tourSearchTitle => _p(super.tourSearchTitle);
+  @override
+  String get tourSearchBodyDesktop => _p(super.tourSearchBodyDesktop);
+  @override
+  String get tourSearchBodyAndroid => _p(super.tourSearchBodyAndroid);
+  @override
+  String get tourFocusTitle => _p(super.tourFocusTitle);
+  @override
+  String get tourFocusBody => _p(super.tourFocusBody);
+  @override
+  String get tourReplayTitle => _p(super.tourReplayTitle);
+  @override
+  String get tourReplayBody => _p(super.tourReplayBody);
+  @override
+  String get tourOfferLabel => _p(super.tourOfferLabel);
+  @override
+  String get tourOfferTitle => _p(super.tourOfferTitle);
+  @override
+  String get tourOfferBody => _p(super.tourOfferBody);
+  @override
+  String get tourOfferStart => _p(super.tourOfferStart);
+  @override
+  String get tourOfferLater => _p(super.tourOfferLater);
+  @override
+  String get tourBubbleLabel => _p(super.tourBubbleLabel);
+  @override
+  String get tourNotOnScreen => _p(super.tourNotOnScreen);
+  @override
+  String get tourNext => _p(super.tourNext);
+  @override
+  String get tourBack => _p(super.tourBack);
+  @override
+  String get tourDone => _p(super.tourDone);
+  @override
+  String get tourSkip => _p(super.tourSkip);
+  @override
+  String get tourHelpStart => _p(super.tourHelpStart);
+  @override
+  String get tourPaletteCommand => _p(super.tourPaletteCommand);
+  @override
+  String get updChecking => _p(super.updChecking);
+  @override
+  String get updOffline => _p(super.updOffline);
+  @override
+  String get updBadData => _p(super.updBadData);
+  @override
+  String get updNoVersion => _p(super.updNoVersion);
+  @override
+  String get updNotesTitle => _p(super.updNotesTitle);
+  @override
+  String get updNoNotes => _p(super.updNoNotes);
+  @override
+  String get updNoAsset => _p(super.updNoAsset);
+  @override
+  String get updHowAndroid => _p(super.updHowAndroid);
+  @override
+  String get updHowDesktop => _p(super.updHowDesktop);
+  @override
+  String get updGet => _p(super.updGet);
+  @override
+  String get updOpenPage => _p(super.updOpenPage);
+  @override
+  String get updOpenFailed => _p(super.updOpenFailed);
+  @override
+  String get updAutoLabel => _p(super.updAutoLabel);
+  @override
+  String get updPrivacy => _p(super.updPrivacy);
+  @override
+  String get updToastAction => _p(super.updToastAction);
+  @override
+  String get updPaletteCommand => _p(super.updPaletteCommand);
+  @override
+  String get vmodelTitle => _p(super.vmodelTitle);
+  @override
+  String get vmodelBack => _p(super.vmodelBack);
+  @override
+  String get vmodelRowTitle => _p(super.vmodelRowTitle);
+  @override
+  String get vmodelRowBody => _p(super.vmodelRowBody);
+  @override
+  String get vmodelKeywords => _p(super.vmodelKeywords);
+  @override
+  String get vmodelUnsupportedTitle => _p(super.vmodelUnsupportedTitle);
+  @override
+  String get vmodelUnsupportedBody => _p(super.vmodelUnsupportedBody);
+  @override
+  String get vmodelSwitchTitle => _p(super.vmodelSwitchTitle);
+  @override
+  String get vmodelSwitchBody => _p(super.vmodelSwitchBody);
+  @override
+  String get vmodelSwitchLabel => _p(super.vmodelSwitchLabel);
+  @override
+  String get vmodelSaveFailed => _p(super.vmodelSaveFailed);
+  @override
+  String get vmodelNeedsModel => _p(super.vmodelNeedsModel);
+  @override
+  String get vmodelModelTitle => _p(super.vmodelModelTitle);
+  @override
+  String get vmodelStatusChecking => _p(super.vmodelStatusChecking);
+  @override
+  String get vmodelStatusMissing => _p(super.vmodelStatusMissing);
+  @override
+  String get vmodelFailedOffline => _p(super.vmodelFailedOffline);
+  @override
+  String get vmodelFailedChecksum => _p(super.vmodelFailedChecksum);
+  @override
+  String get vmodelFailedStorage => _p(super.vmodelFailedStorage);
+  @override
+  String get vmodelFailedCancelled => _p(super.vmodelFailedCancelled);
+  @override
+  String get vmodelProgressLabel => _p(super.vmodelProgressLabel);
+  @override
+  String get vmodelCancel => _p(super.vmodelCancel);
+  @override
+  String get vmodelDelete => _p(super.vmodelDelete);
+  @override
+  String get vmodelLanguageNote => _p(super.vmodelLanguageNote);
+  @override
+  String get vmodelConsentTitle => _p(super.vmodelConsentTitle);
+  @override
+  String get vmodelConsentConfirm => _p(super.vmodelConsentConfirm);
+  @override
+  String get vmodelConsentCancel => _p(super.vmodelConsentCancel);
+  @override
+  String get vmodelDeleteTitle => _p(super.vmodelDeleteTitle);
+  @override
+  String get vmodelDeleteBody => _p(super.vmodelDeleteBody);
+  @override
+  String get vmodelDeleteConfirm => _p(super.vmodelDeleteConfirm);
+  @override
+  String get vmodelPrivacyTitle => _p(super.vmodelPrivacyTitle);
+  @override
+  String get vmodelPrivacyBody => _p(super.vmodelPrivacyBody);
+  @override
+  String get vmodelPanelOff => _p(super.vmodelPanelOff);
+  @override
+  String get vmodelPanelNoModel => _p(super.vmodelPanelNoModel);
+  @override
+  String get vmodelPanelOpenSettings => _p(super.vmodelPanelOpenSettings);
+  @override
+  String get vmodelPaletteCommand => _p(super.vmodelPaletteCommand);
+  @override
+  String get appblockLimitsTitle => _p(super.appblockLimitsTitle);
+  @override
+  String get appblockLimitsDoes => _p(super.appblockLimitsDoes);
+  @override
+  String get appblockLimitsDelay => _p(super.appblockLimitsDelay);
+  @override
+  String get appblockLimitsProcess => _p(super.appblockLimitsProcess);
+  @override
+  String get appblockLimitsSites => _p(super.appblockLimitsSites);
+  @override
+  String get appblockLimitsEscape => _p(super.appblockLimitsEscape);
+  @override
+  String get appblockChoose => _p(super.appblockChoose);
+  @override
+  String get appblockPickerTitle => _p(super.appblockPickerTitle);
+  @override
+  String get appblockPickerBody => _p(super.appblockPickerBody);
+  @override
+  String get appblockPickerSearch => _p(super.appblockPickerSearch);
+  @override
+  String get appblockPickerClear => _p(super.appblockPickerClear);
+  @override
+  String get appblockPickerLoading => _p(super.appblockPickerLoading);
+  @override
+  String get appblockPickerFailed => _p(super.appblockPickerFailed);
+  @override
+  String get appblockPickerNoMatch => _p(super.appblockPickerNoMatch);
+  @override
+  String get appblockPickerDone => _p(super.appblockPickerDone);
+  @override
+  String get appblockScreenTitle => _p(super.appblockScreenTitle);
+  @override
+  String get appblockScreenBody => _p(super.appblockScreenBody);
+  @override
+  String get appblockScreenBack => _p(super.appblockScreenBack);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -13196,4 +13388,39 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String fanlTrendSummary(String category, String first, String last) =>
       _p(super.fanlTrendSummary(category, first, last));
+  @override
+  String tourStepCount(int current, int total) =>
+      _p(super.tourStepCount(current, total));
+  @override
+  String updUpToDate(String version, String build) =>
+      _p(super.updUpToDate(version, build));
+  @override
+  String updServerError(int status) => _p(super.updServerError(status));
+  @override
+  String updAvailable(String version) => _p(super.updAvailable(version));
+  @override
+  String updPublished(String date) => _p(super.updPublished(date));
+  @override
+  String updSize(String size) => _p(super.updSize(size));
+  @override
+  String updChecksum(String hash) => _p(super.updChecksum(hash));
+  @override
+  String updLastChecked(String when) => _p(super.updLastChecked(when));
+  @override
+  String updToast(String version) => _p(super.updToast(version));
+  @override
+  String vmodelModelBody(String size) => _p(super.vmodelModelBody(size));
+  @override
+  String vmodelStatusDownloading(String received, String total) =>
+      _p(super.vmodelStatusDownloading(received, total));
+  @override
+  String vmodelStatusInstalled(String size) =>
+      _p(super.vmodelStatusInstalled(size));
+  @override
+  String vmodelDownload(String size) => _p(super.vmodelDownload(size));
+  @override
+  String vmodelConsentBody(String size) => _p(super.vmodelConsentBody(size));
+  @override
+  String appblockPickerRow(String label, String package) =>
+      _p(super.appblockPickerRow(label, package));
 }

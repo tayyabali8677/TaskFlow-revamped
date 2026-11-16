@@ -16000,17 +16000,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'يُحدَّث TaskFlow لنظام Windows عبر مثبّته. التحقق من داخل التطبيق غير متاح بعد.';
+      'يُثبَّت TaskFlow لنظام Windows من حزمة التثبيت. يسأل الفحص صفحة الإصدارات عن وجود إصدار أحدث. لا يُنزَّل أي شيء إلا إذا اخترت ذلك.';
 
   @override
   String get aboutUpdatesAndroid =>
-      'يُحدَّث TaskFlow لنظام Android عبر الملف أو المتجر الذي ثبّتته منه. التحقق من داخل التطبيق غير متاح بعد.';
+      'يُثبَّت TaskFlow لنظام Android من ملف APK. يسأل الفحص صفحة الإصدارات عن وجود إصدار أحدث. لا يُنزَّل أي شيء إلا إذا اخترت ذلك.';
 
   @override
   String get aboutUpdatesCheck => 'التحقق من وجود تحديثات';
-
-  @override
-  String get aboutUpdatesDisabled => 'غير متاح بعد';
 
   @override
   String get aboutLicencesTitle => 'التراخيص';
@@ -23654,11 +23651,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'تُحفظ قائمتك، ويظل قفل التركيز أدناه يعمل. سيظهر الحجب هنا عندما يدعمه هذا الجهاز.';
+      'تُحفَظ قائمتك، ويظل قفل التركيز أدناه يعمل. على Android يمكن تشغيل حظر التطبيقات؛ أما على هذا الجهاز فلا يمكن حظر شيء.';
 
   @override
   String get blockerCapAppsOnly =>
-      'التطبيقات على هذا الجهاز. لا يمكن حجب المواقع.';
+      'التطبيقات التي تختارها، أثناء جلسة تركيز. لا يمكن حظر المواقع.';
 
   @override
   String get blockerCapSitesOnly =>
@@ -23692,7 +23689,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get blockerPermDrawOverApps => 'العرض فوق التطبيقات الأخرى';
 
   @override
-  String get blockerPermDrawOverAppsWhy => 'يتيح لـTaskFlow عرض شاشة الحجب.';
+  String get blockerPermDrawOverAppsWhy =>
+      'يسمح لـ TaskFlow بتغطية التطبيق المحظور بإشعار وزر للعودة.';
 
   @override
   String blockerPermOpen(String name) {
@@ -25013,4 +25011,406 @@ class AppLocalizationsAr extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'الإنفاق الشهري لأكبر ثلاث فئات، تتصدرها ⁨$category⁩، من ⁨$first⁩ إلى ⁨$last⁩.';
   }
+
+  @override
+  String get tourWelcomeTitle => 'مرحبًا بك في TaskFlow';
+
+  @override
+  String get tourWelcomeBody =>
+      'نظرة قصيرة على مكان كل شيء. تستغرق نحو دقيقة، ويمكنك التوقف عند أي خطوة.';
+
+  @override
+  String get tourNavTitle => 'لكل شيء مكانه';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'يضم الشريط الجانبي اليوم والمهام وكل وحدة اخترتها. الوحدات التي أخفيتها في الإعدادات لا تظهر.';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'يضم الشريط السفلي اليوم والمهام والتقويم والتركيز. يفتح «المزيد» كل ما عدا ذلك.';
+
+  @override
+  String get tourCaptureTitle => 'أضف أي شيء بسرعة';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'يفتح «جديد» الالتقاط السريع. اكتب مهمة بتاريخ أو وسم، مثل «اتصل بسام غدًا #البيت». يعمل Ctrl+N من أي مكان.';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'يفتح زر الإضافة الالتقاط السريع. اكتب مهمة بتاريخ أو وسم، مثل «اتصل بسام غدًا #البيت».';
+
+  @override
+  String get tourSearchTitle => 'ابحث وانتقل';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'يعثر البحث على المهام والملاحظات والشاشات، وينفّذ الأوامر. يفتحه Ctrl+K من أي مكان.';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'يعثر البحث على المهام والملاحظات والشاشات، وينفّذ الأوامر.';
+
+  @override
+  String get tourFocusTitle => 'ركّز على شيء واحد';
+
+  @override
+  String get tourFocusBody =>
+      'يشغّل التركيز مؤقتًا للمهمة التي أمامك ويحفظ سجلًا لجلساتك.';
+
+  @override
+  String get tourReplayTitle => 'انتهت الجولة';
+
+  @override
+  String get tourReplayBody =>
+      'يمكنك إعادتها في أي وقت من الإعدادات، المساعدة.';
+
+  @override
+  String get tourOfferLabel => 'عرض الجولة الإرشادية';
+
+  @override
+  String get tourOfferTitle => 'جديد هنا؟';
+
+  @override
+  String get tourOfferBody =>
+      'خذ جولة مدتها دقيقة لترى مكان كل شيء. يمكنك التوقف عند أي خطوة.';
+
+  @override
+  String get tourOfferStart => 'ابدأ الجولة';
+
+  @override
+  String get tourOfferLater => 'ليس الآن';
+
+  @override
+  String get tourBubbleLabel => 'جولة إرشادية';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get tourNotOnScreen => 'هذا الجزء ليس على الشاشة الآن، لذا لا يُبرَز.';
+
+  @override
+  String get tourNext => 'التالي';
+
+  @override
+  String get tourBack => 'السابق';
+
+  @override
+  String get tourDone => 'تم';
+
+  @override
+  String get tourSkip => 'تخطي الجولة';
+
+  @override
+  String get tourHelpStart => 'ابدأ الجولة الإرشادية';
+
+  @override
+  String get tourPaletteCommand => 'ابدأ الجولة الإرشادية';
+
+  @override
+  String get updChecking => 'جارٍ البحث عن إصدار أحدث…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'لديك أحدث إصدار، ⁨$version⁩ (البناء ⁨$build⁩).';
+  }
+
+  @override
+  String get updOffline =>
+      'تعذّر الوصول إلى صفحة الإصدارات. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get updBadData =>
+      'ردّت صفحة الإصدارات، لكن ليس ببيانات إصدار يستطيع TaskFlow قراءتها. لم يتغيّر شيء.';
+
+  @override
+  String updServerError(int status) {
+    return 'ردّت صفحة الإصدارات بخطأ ($status). حاول لاحقًا.';
+  }
+
+  @override
+  String get updNoVersion =>
+      'تعذّرت قراءة الإصدار المثبّت، لذا لم تمكن المقارنة.';
+
+  @override
+  String updAvailable(String version) {
+    return 'يتوفّر TaskFlow ⁨$version⁩';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'صدر في ⁨$date⁩';
+  }
+
+  @override
+  String get updNotesTitle => 'ما الجديد';
+
+  @override
+  String get updNoNotes => 'لا توجد ملاحظات لهذا الإصدار.';
+
+  @override
+  String get updNoAsset =>
+      'لا يحتوي هذا الإصدار على ملف لهذا الجهاز. راجع صفحة الإصدار.';
+
+  @override
+  String updSize(String size) {
+    return 'حجم التنزيل: ⁨$size⁩';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: ⁨$hash⁩';
+  }
+
+  @override
+  String get updHowAndroid =>
+      'يفتح «احصل على التحديث» الملف في متصفحك. بعد تنزيله افتحه وسيسأل Android قبل التثبيت. قارن SHA-256 أعلاه إن أردت التأكد من أنه الملف الصحيح.';
+
+  @override
+  String get updHowDesktop =>
+      'يفتح «احصل على التحديث» المثبّت في متصفحك. شغّله بعد تنزيله، وتبقى بياناتك في مكانها. قارن SHA-256 أعلاه إن أردت التأكد من أنه الملف الصحيح.';
+
+  @override
+  String get updGet => 'احصل على التحديث';
+
+  @override
+  String get updOpenPage => 'افتح صفحة الإصدار';
+
+  @override
+  String get updOpenFailed => 'تعذّر فتح المتصفح. لم يُنزَّل أي شيء.';
+
+  @override
+  String updLastChecked(String when) {
+    return 'آخر فحص: ⁨$when⁩';
+  }
+
+  @override
+  String get updAutoLabel => 'ابحث عن التحديثات مرة في الأسبوع';
+
+  @override
+  String get updPrivacy =>
+      'لا يُنزّل الفحص سوى ملف إصدار صغير من صفحة الإصدارات. لا يُرسَل أي شيء عنك أو عن هذا الجهاز أو عن بياناتك. الفحص الأسبوعي متوقّف ما لم تشغّله.';
+
+  @override
+  String updToast(String version) {
+    return 'يتوفّر TaskFlow ⁨$version⁩.';
+  }
+
+  @override
+  String get updToastAction => 'عرض';
+
+  @override
+  String get updPaletteCommand => 'ابحث عن تحديثات';
+
+  @override
+  String get vmodelTitle => 'الإدخال الصوتي';
+
+  @override
+  String get vmodelBack => 'العودة إلى الإعدادات';
+
+  @override
+  String get vmodelRowTitle => 'الإدخال الصوتي';
+
+  @override
+  String get vmodelRowBody =>
+      'انطق المهام في الالتقاط السريع، ويُتعرَّف عليها على هذا الجهاز';
+
+  @override
+  String get vmodelKeywords => 'صوت كلام ميكروفون إملاء نموذج تنزيل دون اتصال';
+
+  @override
+  String get vmodelUnsupportedTitle => 'غير متاح على هذا الجهاز';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'في هذا الإصدار، يعمل الإدخال الصوتي على Android فقط. الكتابة تعمل كالمعتاد.';
+
+  @override
+  String get vmodelSwitchTitle => 'الإدخال الصوتي';
+
+  @override
+  String get vmodelSwitchBody =>
+      'متوقف حتى تشغّله. عند تشغيله، يستمع زر «تحدّث» في الالتقاط السريع، وتراجع النص قبل استخدامه.';
+
+  @override
+  String get vmodelSwitchLabel => 'استخدام الإدخال الصوتي';
+
+  @override
+  String get vmodelSaveFailed => 'تعذّر حفظ هذا التغيير. لم يتغيّر شيء.';
+
+  @override
+  String get vmodelNeedsModel =>
+      'الإدخال الصوتي مُشغَّل، لكنه يحتاج أولًا إلى نموذج الكلام أدناه.';
+
+  @override
+  String get vmodelModelTitle => 'نموذج الكلام';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'يُتعرَّف على الكلام على هذا الجهاز بنموذج حجمه ⁨$size⁩. ليس جزءًا من التطبيق: يُنزَّل مرة واحدة عندما تطلب، من Hugging Face (أو من مرآته إن تعذّر الوصول)، ويُفحص قبل استخدامه.';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'جارٍ التحقق من النموذج…';
+
+  @override
+  String get vmodelStatusMissing => 'لم يُنزَّل.';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'جارٍ التنزيل: ⁨$received⁩ من ⁨$total⁩';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'نُزِّل وفُحص (⁨$size⁩). يعمل الإدخال الصوتي دون اتصال.';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'تعذّر على التنزيل الوصول إلى خادم النموذج. لم يُحفَظ شيء. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'لم يطابق ملف منزَّل ما كان متوقعًا، لذا حُذف. حاول مرة أخرى.';
+
+  @override
+  String get vmodelFailedStorage =>
+      'تعذّر تخزين النموذج على هذا الجهاز. وفّر بعض المساحة وحاول مرة أخرى.';
+
+  @override
+  String get vmodelFailedCancelled => 'أُلغي التنزيل. لم يُحفَظ شيء.';
+
+  @override
+  String get vmodelProgressLabel => 'تقدّم التنزيل';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'تنزيل النموذج (⁨$size⁩)';
+  }
+
+  @override
+  String get vmodelCancel => 'إلغاء التنزيل';
+
+  @override
+  String get vmodelDelete => 'حذف النموذج';
+
+  @override
+  String get vmodelLanguageNote =>
+      'يفهم هذا النموذج الإنجليزية فقط. قد تأتي لغات أخرى لاحقًا.';
+
+  @override
+  String get vmodelConsentTitle => 'تنزيل نموذج الكلام؟';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'سيُنزّل TaskFlow ⁨$size⁩ من Hugging Face. استخدم Wi-Fi إن كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت ولا يُحفَظ أبدًا. لا يُطلَب الميكروفون إلا عندما تضغط «تحدّث».';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'تنزيل';
+
+  @override
+  String get vmodelConsentCancel => 'ليس الآن';
+
+  @override
+  String get vmodelDeleteTitle => 'حذف نموذج الكلام؟';
+
+  @override
+  String get vmodelDeleteBody =>
+      'يتوقف الإدخال الصوتي حتى تُنزّل النموذج مجددًا. لا تتأثر مهامك.';
+
+  @override
+  String get vmodelDeleteConfirm => 'حذف';
+
+  @override
+  String get vmodelPrivacyTitle => 'ماذا يحدث لصوتك';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'يتحوّل الصوت إلى نص على هذا الجهاز ثم يُتجاهل. لا يُحفَظ ولا يُرسَل إلى أي مكان، ولا يُسجَّل شيء في الخلفية أبدًا. لا يُحتفظ إلا بالكلمات التي تقبلها، نصًّا لمهمة.';
+
+  @override
+  String get vmodelPanelOff =>
+      'الإدخال الصوتي متوقف. شغّله من الإعدادات، الإدخال الصوتي. الكتابة تعمل كالمعتاد.';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'يحتاج الإدخال الصوتي إلى نموذج الكلام، ولم يُنزَّل بعد. الكتابة تعمل كالمعتاد.';
+
+  @override
+  String get vmodelPanelOpenSettings => 'فتح إعدادات الصوت';
+
+  @override
+  String get vmodelPaletteCommand => 'إعدادات الإدخال الصوتي';
+
+  @override
+  String get appblockLimitsTitle => 'ما يستطيعه حظر التطبيقات وما لا يستطيعه';
+
+  @override
+  String get appblockLimitsDoes =>
+      'أثناء جلسة التركيز، يتحقق TaskFlow تقريبًا كل ثانية من التطبيق المفتوح. إن كان في قائمتك، يغطيه إشعار بزر للعودة إلى TaskFlow.';
+
+  @override
+  String get appblockLimitsDelay =>
+      'قد يظهر التطبيق المحظور لحظة قبل ظهور الإشعار.';
+
+  @override
+  String get appblockLimitsProcess =>
+      'يعمل ما دام TaskFlow قيد التشغيل، وهو ما يحافظ عليه مؤقت التركيز. إن أغلق Android تطبيق TaskFlow يتوقف الحظر.';
+
+  @override
+  String get appblockLimitsSites => 'لا تُحظَر المواقع في أي متصفح.';
+
+  @override
+  String get appblockLimitsEscape =>
+      'إنه تنبيه لا قفل: يمكنك دائمًا إنهاء الجلسة، أو استخدام استثناء، أو سحب الأذونات من إعدادات النظام.';
+
+  @override
+  String get appblockChoose => 'اختيار التطبيقات';
+
+  @override
+  String get appblockPickerTitle => 'اختر التطبيقات المراد حظرها';
+
+  @override
+  String get appblockPickerBody =>
+      'تُحظَر التطبيقات التي تشغّلها خلال جلسات التركيز ما دام الحظر مُشغَّلًا. لا يُحظَر شيء خارج الجلسة.';
+
+  @override
+  String get appblockPickerSearch => 'البحث في التطبيقات';
+
+  @override
+  String get appblockPickerClear => 'مسح البحث';
+
+  @override
+  String get appblockPickerLoading => 'جارٍ تحميل التطبيقات';
+
+  @override
+  String get appblockPickerFailed =>
+      'تعذّر سرد التطبيقات على هذا الجهاز. لا يزال بإمكانك كتابة اسم حزمة في القائمة.';
+
+  @override
+  String get appblockPickerNoMatch => 'لا يوجد تطبيق يطابق هذا البحث.';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '⁨$label⁩ (⁨$package⁩)';
+  }
+
+  @override
+  String get appblockPickerDone => 'تم';
+
+  @override
+  String get appblockScreenTitle => 'محظور أثناء التركيز';
+
+  @override
+  String get appblockScreenBody =>
+      'هذا التطبيق في قائمتك أثناء جلسة التركيز. عُد إلى TaskFlow، أو افتحه من هناك باستثناء.';
+
+  @override
+  String get appblockScreenBack => 'العودة إلى TaskFlow';
 }

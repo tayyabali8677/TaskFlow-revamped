@@ -15080,17 +15080,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'Windows 版 TaskFlow 通过其安装程序更新。暂不支持在应用内检查更新。';
+      'Windows 版 TaskFlow 通过安装包安装。检查会询问发布页面是否有更新的版本。除非你选择，否则不会下载任何内容。';
 
   @override
   String get aboutUpdatesAndroid =>
-      'Android 版 TaskFlow 通过你安装它时使用的文件或商店更新。暂不支持在应用内检查更新。';
+      'Android 版 TaskFlow 通过 APK 文件安装。检查会询问发布页面是否有更新的版本。除非你选择，否则不会下载任何内容。';
 
   @override
   String get aboutUpdatesCheck => '检查更新';
-
-  @override
-  String get aboutUpdatesDisabled => '暂不可用';
 
   @override
   String get aboutLicencesTitle => '许可证';
@@ -22141,10 +22138,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get blockerCapNone => '无。此版本无法拦截应用或网站。';
 
   @override
-  String get blockerCapNoneBody => '你的列表会保留，下方的专注锁定仍然有效。当此设备支持拦截时，它会显示在这里。';
+  String get blockerCapNoneBody =>
+      '你的列表会保留，下方的专注锁仍然有效。在 Android 上可以开启应用屏蔽；在本设备上无法屏蔽任何内容。';
 
   @override
-  String get blockerCapAppsOnly => '此设备上的应用。无法拦截网站。';
+  String get blockerCapAppsOnly => '你选择的应用，在专注时段进行期间。无法屏蔽网站。';
 
   @override
   String get blockerCapSitesOnly => '此设备上的网站。无法拦截应用。';
@@ -22174,7 +22172,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get blockerPermDrawOverApps => '显示在其他应用上层';
 
   @override
-  String get blockerPermDrawOverAppsWhy => '让 TaskFlow 能显示拦截界面。';
+  String get blockerPermDrawOverAppsWhy => '让 TaskFlow 用一条提示和返回按钮覆盖被屏蔽的应用。';
 
   @override
   String blockerPermOpen(String name) {
@@ -23402,4 +23400,382 @@ class AppLocalizationsZh extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return '三个最大类别的每月支出，$category 居首，从 $first 到 $last。';
   }
+
+  @override
+  String get tourWelcomeTitle => '欢迎使用 TaskFlow';
+
+  @override
+  String get tourWelcomeBody => '简单看看各项功能在哪里。大约一分钟，任何一步都可以停止。';
+
+  @override
+  String get tourNavTitle => '一切各有其位';
+
+  @override
+  String get tourNavBodyDesktop => '侧边栏包含“今天”“任务”以及你选择的每个模块。在设置中隐藏的模块不会显示。';
+
+  @override
+  String get tourNavBodyAndroid => '底部栏包含“今天”“任务”“日历”和“专注”。“更多”可打开其余全部内容。';
+
+  @override
+  String get tourCaptureTitle => '快速添加任何内容';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      '“新建”会打开快速记录。输入带日期或标签的任务，例如“明天给 Sam 打电话 #家”。在任何地方都可以按 Ctrl+N。';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      '添加按钮会打开快速记录。输入带日期或标签的任务，例如“明天给 Sam 打电话 #家”。';
+
+  @override
+  String get tourSearchTitle => '查找并跳转';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      '搜索可以查找任务、笔记和页面，也能执行命令。在任何地方按 Ctrl+K 即可打开。';
+
+  @override
+  String get tourSearchBodyAndroid => '搜索可以查找任务、笔记和页面，也能执行命令。';
+
+  @override
+  String get tourFocusTitle => '专注于一件事';
+
+  @override
+  String get tourFocusBody => '“专注”会为眼前的任务计时，并记录你的专注时段。';
+
+  @override
+  String get tourReplayTitle => '导览到此结束';
+
+  @override
+  String get tourReplayBody => '你可以随时在“设置”的“帮助”中再看一次。';
+
+  @override
+  String get tourOfferLabel => '导览邀请';
+
+  @override
+  String get tourOfferTitle => '第一次使用？';
+
+  @override
+  String get tourOfferBody => '用一分钟看看各项功能在哪里。任何一步都可以停止。';
+
+  @override
+  String get tourOfferStart => '开始导览';
+
+  @override
+  String get tourOfferLater => '以后再说';
+
+  @override
+  String get tourBubbleLabel => '导览';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get tourNotOnScreen => '这一部分目前不在屏幕上，因此没有高亮显示。';
+
+  @override
+  String get tourNext => '下一步';
+
+  @override
+  String get tourBack => '上一步';
+
+  @override
+  String get tourDone => '完成';
+
+  @override
+  String get tourSkip => '跳过导览';
+
+  @override
+  String get tourHelpStart => '开始导览';
+
+  @override
+  String get tourPaletteCommand => '开始导览';
+
+  @override
+  String get updChecking => '正在检查新版本…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return '你使用的是最新版本 $version（构建 $build）。';
+  }
+
+  @override
+  String get updOffline => '无法连接发布页面。请检查网络连接后重试。';
+
+  @override
+  String get updBadData => '发布页面有响应，但返回的不是 TaskFlow 能读取的版本信息。没有做任何更改。';
+
+  @override
+  String updServerError(int status) {
+    return '发布页面返回错误（$status）。请稍后再试。';
+  }
+
+  @override
+  String get updNoVersion => '无法读取已安装的版本，因此无法比较。';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow $version 已发布';
+  }
+
+  @override
+  String updPublished(String date) {
+    return '发布于 $date';
+  }
+
+  @override
+  String get updNotesTitle => '更新内容';
+
+  @override
+  String get updNoNotes => '此版本没有更新说明。';
+
+  @override
+  String get updNoAsset => '此版本没有适用于本设备的文件。请查看发布页面。';
+
+  @override
+  String updSize(String size) {
+    return '下载大小：$size';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256：$hash';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '“获取更新”会在浏览器中打开该文件。下载完成后打开它，Android 会在安装前询问你。如需确认文件无误，请对比上面的 SHA-256。';
+
+  @override
+  String get updHowDesktop =>
+      '“获取更新”会在浏览器中打开安装程序。下载完成后运行它，你的数据会保留原处。如需确认文件无误，请对比上面的 SHA-256。';
+
+  @override
+  String get updGet => '获取更新';
+
+  @override
+  String get updOpenPage => '打开发布页面';
+
+  @override
+  String get updOpenFailed => '无法打开浏览器。没有下载任何内容。';
+
+  @override
+  String updLastChecked(String when) {
+    return '上次检查：$when';
+  }
+
+  @override
+  String get updAutoLabel => '每周检查一次更新';
+
+  @override
+  String get updPrivacy =>
+      '检查只会从发布页面下载一个很小的版本文件。不会发送任何关于你、本设备或你的数据的信息。每周检查默认关闭，除非你开启。';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow $version 已发布。';
+  }
+
+  @override
+  String get updToastAction => '查看';
+
+  @override
+  String get updPaletteCommand => '检查更新';
+
+  @override
+  String get vmodelTitle => '语音输入';
+
+  @override
+  String get vmodelBack => '返回设置';
+
+  @override
+  String get vmodelRowTitle => '语音输入';
+
+  @override
+  String get vmodelRowBody => '在快速记录中说出任务，在本设备上识别';
+
+  @override
+  String get vmodelKeywords => '语音 说话 麦克风 听写 模型 下载 离线';
+
+  @override
+  String get vmodelUnsupportedTitle => '本设备不可用';
+
+  @override
+  String get vmodelUnsupportedBody => '在此版本中，语音输入仅适用于 Android。打字输入照常可用。';
+
+  @override
+  String get vmodelSwitchTitle => '语音输入';
+
+  @override
+  String get vmodelSwitchBody =>
+      '默认关闭，需要你手动开启。开启后，快速记录中的“说话”会开始聆听，你可以在使用前检查文字。';
+
+  @override
+  String get vmodelSwitchLabel => '使用语音输入';
+
+  @override
+  String get vmodelSaveFailed => '无法保存此更改。没有做任何更改。';
+
+  @override
+  String get vmodelNeedsModel => '语音输入已开启，但需要先下载下方的语音模型。';
+
+  @override
+  String get vmodelModelTitle => '语音模型';
+
+  @override
+  String vmodelModelBody(String size) {
+    return '语音由一个 $size 的模型在本设备上识别。它不包含在应用中：只有在你要求时才会从 Hugging Face（无法访问时使用其镜像）下载一次，并在使用前进行校验。';
+  }
+
+  @override
+  String get vmodelStatusChecking => '正在检查模型…';
+
+  @override
+  String get vmodelStatusMissing => '尚未下载。';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return '正在下载：$received / $total';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return '已下载并校验（$size）。语音输入无需联网即可使用。';
+  }
+
+  @override
+  String get vmodelFailedOffline => '下载无法连接模型服务器。没有保留任何文件。请检查网络连接后重试。';
+
+  @override
+  String get vmodelFailedChecksum => '下载的文件与预期不符，已被丢弃。请重试。';
+
+  @override
+  String get vmodelFailedStorage => '无法在本设备上存储模型。请释放一些空间后重试。';
+
+  @override
+  String get vmodelFailedCancelled => '下载已取消。没有保留任何文件。';
+
+  @override
+  String get vmodelProgressLabel => '下载进度';
+
+  @override
+  String vmodelDownload(String size) {
+    return '下载模型（$size）';
+  }
+
+  @override
+  String get vmodelCancel => '取消下载';
+
+  @override
+  String get vmodelDelete => '删除模型';
+
+  @override
+  String get vmodelLanguageNote => '此模型只能识别英语。以后可能会支持其他语言。';
+
+  @override
+  String get vmodelConsentTitle => '下载语音模型？';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow 将从 Hugging Face 下载 $size。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频不会离开设备，也不会被保存。只有在你按下“说话”时才会请求麦克风权限。';
+  }
+
+  @override
+  String get vmodelConsentConfirm => '下载';
+
+  @override
+  String get vmodelConsentCancel => '暂不';
+
+  @override
+  String get vmodelDeleteTitle => '删除语音模型？';
+
+  @override
+  String get vmodelDeleteBody => '在你重新下载模型之前，语音输入将无法使用。你的任务不受影响。';
+
+  @override
+  String get vmodelDeleteConfirm => '删除';
+
+  @override
+  String get vmodelPrivacyTitle => '你的语音如何处理';
+
+  @override
+  String get vmodelPrivacyBody =>
+      '音频在本设备上转成文字后即被丢弃。它不会被保存，不会被发送到任何地方，也不会在后台录音。只会保留你确认的文字，作为任务内容。';
+
+  @override
+  String get vmodelPanelOff => '语音输入已关闭。请在“设置”的“语音输入”中开启。打字输入照常可用。';
+
+  @override
+  String get vmodelPanelNoModel => '语音输入需要语音模型，但尚未下载。打字输入照常可用。';
+
+  @override
+  String get vmodelPanelOpenSettings => '打开语音设置';
+
+  @override
+  String get vmodelPaletteCommand => '语音输入设置';
+
+  @override
+  String get appblockLimitsTitle => '应用屏蔽能做什么、不能做什么';
+
+  @override
+  String get appblockLimitsDoes =>
+      '专注时段进行期间，TaskFlow 大约每秒检查一次当前打开的应用。如果它在你的列表中，会有一条提示覆盖它，并提供返回 TaskFlow 的按钮。';
+
+  @override
+  String get appblockLimitsDelay => '被屏蔽的应用可能会在提示出现前短暂显示。';
+
+  @override
+  String get appblockLimitsProcess =>
+      '它只在 TaskFlow 运行时有效，专注计时器会让它保持运行。如果 Android 关闭了 TaskFlow，屏蔽就会停止。';
+
+  @override
+  String get appblockLimitsSites => '任何浏览器中的网站都不会被屏蔽。';
+
+  @override
+  String get appblockLimitsEscape =>
+      '这只是提醒，而不是锁定：你随时可以结束专注时段、使用临时放行，或在系统设置中收回权限。';
+
+  @override
+  String get appblockChoose => '选择应用';
+
+  @override
+  String get appblockPickerTitle => '选择要屏蔽的应用';
+
+  @override
+  String get appblockPickerBody => '开启的应用会在屏蔽开启时的专注时段中被屏蔽。专注时段之外不会屏蔽任何内容。';
+
+  @override
+  String get appblockPickerSearch => '搜索应用';
+
+  @override
+  String get appblockPickerClear => '清除搜索';
+
+  @override
+  String get appblockPickerLoading => '正在加载应用';
+
+  @override
+  String get appblockPickerFailed => '无法列出本设备上的应用。你仍可以在列表中输入包名。';
+
+  @override
+  String get appblockPickerNoMatch => '没有匹配的应用。';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '$label（$package）';
+  }
+
+  @override
+  String get appblockPickerDone => '完成';
+
+  @override
+  String get appblockScreenTitle => '专注期间已屏蔽';
+
+  @override
+  String get appblockScreenBody =>
+      '专注时段进行期间，此应用在你的屏蔽列表中。请返回 TaskFlow，或在那里使用临时放行打开它。';
+
+  @override
+  String get appblockScreenBack => '返回 TaskFlow';
 }

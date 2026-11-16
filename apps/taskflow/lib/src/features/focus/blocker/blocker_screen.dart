@@ -16,6 +16,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../../di/providers.dart' show clockProvider;
 import '../../../l10n/l10n.dart';
 import '../../../shell/page_column.dart';
+import 'app_picker.dart';
 import 'blocker_controller.dart';
 import 'blocker_labels.dart';
 
@@ -82,6 +83,12 @@ class _BlockerScreenState extends ConsumerState<BlockerScreen> {
             ],
             _Capabilities(state: s),
             gap,
+            // What app blocking really does on Android (P15-T11); hidden
+            // where nothing can be blocked.
+            if (s.caps.appBlocking) ...[
+              const _Limits(),
+              gap,
+            ],
             if (s.permissionsMissing) ...[
               _Permissions(state: s, controller: c),
               gap,
@@ -190,6 +197,37 @@ class _Capabilities extends StatelessWidget {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Limits extends StatelessWidget {
+  const _Limits();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final secondary = TfColorSet.of(context).textSecondary;
+    Widget line(String key, String t) => Padding(
+          padding: const EdgeInsets.only(top: TfSpacing.s2),
+          child: Text(t,
+              key: ValueKey(key),
+              style: text.bodyMedium?.copyWith(color: secondary)),
+        );
+    return _Panel(
+      title: l10n.appblockLimitsTitle,
+      panelKey: const ValueKey('appblock-limits'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.appblockLimitsDoes, style: text.bodyMedium),
+          line('appblock-limit-delay', l10n.appblockLimitsDelay),
+          line('appblock-limit-process', l10n.appblockLimitsProcess),
+          line('appblock-limit-sites', l10n.appblockLimitsSites),
+          line('appblock-limit-escape', l10n.appblockLimitsEscape),
         ],
       ),
     );
@@ -441,6 +479,21 @@ class _ListPanelState extends State<_ListPanel> {
               key: const ValueKey('blocker-locked'),
               kind: TfBannerKind.info,
               message: l10n.blockerStrictLocked,
+            ),
+          ],
+          if (s.caps.appBlocking) ...[
+            const SizedBox(height: TfSpacing.s4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: IntrinsicWidth(
+                child: TfButton.primary(
+                  key: const ValueKey('appblock-choose'),
+                  label: l10n.appblockChoose,
+                  disabledReason: locked ? l10n.blockerStrictLocked : null,
+                  onPressed:
+                      locked ? null : () => showBlockerAppPicker(context),
+                ),
+              ),
             ),
           ],
           const SizedBox(height: TfSpacing.s4),

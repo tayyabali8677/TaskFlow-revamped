@@ -58,6 +58,13 @@ enum VoiceUnavailableReason {
 
   /// The engine failed while running.
   engineFailed,
+
+  /// An engine is part of this build, but voice input is switched off (it
+  /// is off until the person turns it on, P15-T10).
+  switchedOff,
+
+  /// Voice input is on, but the speech model has not been downloaded.
+  noModel,
 }
 
 /// What this build can do with speech.

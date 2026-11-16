@@ -38,6 +38,12 @@ List<String> findArchitectureViolations(String path, String source) {
         !path.endsWith('/audio/audioplayers_engine.dart')) {
       // The sound plugin sits behind FocusAudioEngine so tests inject a fake.
       violations.add('$at imports package:audioplayers outside its engine');
+    } else if ((uri.startsWith('package:sherpa_onnx/') ||
+            uri.startsWith('package:record/')) &&
+        !path.endsWith('/platform/voice/sherpa_voice_engine.dart')) {
+      // The speech engine and the microphone sit behind VoiceEngine
+      // (P15-T10) so tests inject a fake and nothing else opens the mic.
+      violations.add('$at imports $uri outside the voice engine');
     } else if (uri.startsWith('package:tf_data/src/') ||
         RegExp(r'tf_data/lib/src/').hasMatch(uri)) {
       violations.add('$at imports tf_data/src');
@@ -149,6 +155,21 @@ void main() {
           src,
         ),
         isEmpty,
+      );
+    });
+
+    test('sherpa_onnx and record are allowed only in the voice engine', () {
+      const imp = "import 'package:sherpa_onnx/sherpa_onnx.dart';\n"
+          "import 'package:record/record.dart';\n";
+      expect(
+        findArchitectureViolations(
+            'lib/src/platform/voice/sherpa_voice_engine.dart', imp),
+        isEmpty,
+      );
+      expect(
+        findArchitectureViolations(
+            'lib/src/features/capture/voice/voice_panel.dart', imp),
+        hasLength(2),
       );
     });
 

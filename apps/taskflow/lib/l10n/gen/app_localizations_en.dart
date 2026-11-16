@@ -15628,17 +15628,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'TaskFlow for Windows is updated through its installer. Checking from inside the app is not available yet.';
+      'TaskFlow for Windows is installed from its installer package. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.';
 
   @override
   String get aboutUpdatesAndroid =>
-      'TaskFlow for Android is updated through the file or store you installed it from. Checking from inside the app is not available yet.';
+      'TaskFlow for Android is installed from an APK file. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.';
 
   @override
   String get aboutUpdatesCheck => 'Check for updates';
-
-  @override
-  String get aboutUpdatesDisabled => 'Not available yet';
 
   @override
   String get aboutLicencesTitle => 'Licences';
@@ -23006,11 +23003,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'Your list is kept, and the focus lock below still works. Blocking will show up here when this device supports it.';
+      'Your list is kept, and the focus lock below still works. On Android, app blocking can be turned on; on this device nothing can be blocked.';
 
   @override
   String get blockerCapAppsOnly =>
-      'Apps on this device. Websites cannot be blocked.';
+      'Apps you choose, while a focus session runs. Websites cannot be blocked.';
 
   @override
   String get blockerCapSitesOnly =>
@@ -23045,7 +23042,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get blockerPermDrawOverAppsWhy =>
-      'Lets TaskFlow show the block screen.';
+      'Lets TaskFlow cover a blocked app with a notice and a button back.';
 
   @override
   String blockerPermOpen(String name) {
@@ -24340,4 +24337,410 @@ class AppLocalizationsEn extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'Monthly spending in the three biggest categories, led by $category, from $first to $last.';
   }
+
+  @override
+  String get tourWelcomeTitle => 'Welcome to TaskFlow';
+
+  @override
+  String get tourWelcomeBody =>
+      'A short look at where things are. It takes about a minute, and you can stop at any step.';
+
+  @override
+  String get tourNavTitle => 'Everything has a place';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'The sidebar holds Today, Tasks and every module you chose. Modules you hid in Settings are not shown.';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'The bar at the bottom holds Today, Tasks, Calendar and Focus. More opens everything else.';
+
+  @override
+  String get tourCaptureTitle => 'Add anything fast';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'New opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\". Ctrl+N works from anywhere.';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'The add button opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\".';
+
+  @override
+  String get tourSearchTitle => 'Find and jump';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'Search finds tasks, notes and screens, and runs commands. Ctrl+K opens it from anywhere.';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'Search finds tasks, notes and screens, and runs commands.';
+
+  @override
+  String get tourFocusTitle => 'Focus on one thing';
+
+  @override
+  String get tourFocusBody =>
+      'Focus runs a timer for the task in front of you and keeps a record of your sessions.';
+
+  @override
+  String get tourReplayTitle => 'That is the tour';
+
+  @override
+  String get tourReplayBody =>
+      'You can take it again any time from Settings, Help.';
+
+  @override
+  String get tourOfferLabel => 'Guided tour offer';
+
+  @override
+  String get tourOfferTitle => 'New here?';
+
+  @override
+  String get tourOfferBody =>
+      'Take a one-minute tour of where things are. You can stop at any step.';
+
+  @override
+  String get tourOfferStart => 'Take the tour';
+
+  @override
+  String get tourOfferLater => 'Not now';
+
+  @override
+  String get tourBubbleLabel => 'Guided tour';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get tourNotOnScreen =>
+      'This part is not on screen right now, so it is not highlighted.';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourBack => 'Back';
+
+  @override
+  String get tourDone => 'Done';
+
+  @override
+  String get tourSkip => 'Skip tour';
+
+  @override
+  String get tourHelpStart => 'Take the guided tour';
+
+  @override
+  String get tourPaletteCommand => 'Take the guided tour';
+
+  @override
+  String get updChecking => 'Checking for a newer version…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'You have the newest version, $version (build $build).';
+  }
+
+  @override
+  String get updOffline =>
+      'The release page could not be reached. Check your connection and try again.';
+
+  @override
+  String get updBadData =>
+      'The release page answered, but not with version details TaskFlow can read. Nothing was changed.';
+
+  @override
+  String updServerError(int status) {
+    return 'The release page answered with an error ($status). Try again later.';
+  }
+
+  @override
+  String get updNoVersion =>
+      'The installed version could not be read, so nothing could be compared.';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow $version is available';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'Released $date';
+  }
+
+  @override
+  String get updNotesTitle => 'What changed';
+
+  @override
+  String get updNoNotes => 'This release has no notes.';
+
+  @override
+  String get updNoAsset =>
+      'This release has no file for this device. See the release page.';
+
+  @override
+  String updSize(String size) {
+    return 'Download size: $size';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: $hash';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '\"Get the update\" opens the file in your browser. When it has downloaded, open it and Android asks before installing. Compare the SHA-256 above if you want to be sure it is the right file.';
+
+  @override
+  String get updHowDesktop =>
+      '\"Get the update\" opens the installer in your browser. Run it when it has downloaded; your data stays where it is. Compare the SHA-256 above if you want to be sure it is the right file.';
+
+  @override
+  String get updGet => 'Get the update';
+
+  @override
+  String get updOpenPage => 'Open the release page';
+
+  @override
+  String get updOpenFailed =>
+      'The browser could not be opened. Nothing was downloaded.';
+
+  @override
+  String updLastChecked(String when) {
+    return 'Last checked $when';
+  }
+
+  @override
+  String get updAutoLabel => 'Check for updates once a week';
+
+  @override
+  String get updPrivacy =>
+      'A check only downloads a small version file from the release page. Nothing about you, this device or your data is sent. The weekly check is off unless you turn it on.';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow $version is available.';
+  }
+
+  @override
+  String get updToastAction => 'See';
+
+  @override
+  String get updPaletteCommand => 'Check for updates';
+
+  @override
+  String get vmodelTitle => 'Voice input';
+
+  @override
+  String get vmodelBack => 'Back to Settings';
+
+  @override
+  String get vmodelRowTitle => 'Voice input';
+
+  @override
+  String get vmodelRowBody =>
+      'Speak tasks into quick capture, recognised on this device';
+
+  @override
+  String get vmodelKeywords =>
+      'voice speech microphone dictation speak model download offline';
+
+  @override
+  String get vmodelUnsupportedTitle => 'Not available on this device';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'In this build, voice input works on Android only. Typing works as always.';
+
+  @override
+  String get vmodelSwitchTitle => 'Voice input';
+
+  @override
+  String get vmodelSwitchBody =>
+      'Off until you turn it on. When it is on, Speak in quick capture listens, and you check the text before it is used.';
+
+  @override
+  String get vmodelSwitchLabel => 'Use voice input';
+
+  @override
+  String get vmodelSaveFailed =>
+      'That change could not be saved. Nothing was changed.';
+
+  @override
+  String get vmodelNeedsModel =>
+      'Voice input is on, but it needs the speech model below first.';
+
+  @override
+  String get vmodelModelTitle => 'Speech model';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'Speech is recognised on this device by a model of $size. It is not part of the app: it is downloaded once, when you ask, from Hugging Face (or its mirror if that cannot be reached), and checked before it is used.';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'Checking for the model…';
+
+  @override
+  String get vmodelStatusMissing => 'Not downloaded.';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'Downloading: $received of $total';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'Downloaded and checked ($size). Voice input works without a connection.';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'The download could not reach the model host. Nothing was kept. Check your connection and try again.';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'A downloaded file did not match what was expected, so it was thrown away. Try again.';
+
+  @override
+  String get vmodelFailedStorage =>
+      'The model could not be stored on this device. Free some space and try again.';
+
+  @override
+  String get vmodelFailedCancelled => 'Download cancelled. Nothing was kept.';
+
+  @override
+  String get vmodelProgressLabel => 'Download progress';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'Download the model ($size)';
+  }
+
+  @override
+  String get vmodelCancel => 'Cancel download';
+
+  @override
+  String get vmodelDelete => 'Delete the model';
+
+  @override
+  String get vmodelLanguageNote =>
+      'This model understands English only. Other languages may come later.';
+
+  @override
+  String get vmodelConsentTitle => 'Download the speech model?';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow will download $size from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'Download';
+
+  @override
+  String get vmodelConsentCancel => 'Not now';
+
+  @override
+  String get vmodelDeleteTitle => 'Delete the speech model?';
+
+  @override
+  String get vmodelDeleteBody =>
+      'Voice input stops working until you download the model again. Your tasks are not affected.';
+
+  @override
+  String get vmodelDeleteConfirm => 'Delete';
+
+  @override
+  String get vmodelPrivacyTitle => 'What happens to your voice';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'Audio is turned into text on this device and then dropped. It is never saved, never sent anywhere, and nothing is ever recorded in the background. Only the words you accept are kept, as the text of a task.';
+
+  @override
+  String get vmodelPanelOff =>
+      'Voice input is off. Turn it on in Settings, Voice input. Typing works as always.';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'Voice input needs its speech model, which is not downloaded yet. Typing works as always.';
+
+  @override
+  String get vmodelPanelOpenSettings => 'Open voice settings';
+
+  @override
+  String get vmodelPaletteCommand => 'Voice input settings';
+
+  @override
+  String get appblockLimitsTitle => 'What app blocking can and cannot do';
+
+  @override
+  String get appblockLimitsDoes =>
+      'While a focus session runs, TaskFlow checks about once a second which app is open. If it is on your list, a notice covers it with a button back to TaskFlow.';
+
+  @override
+  String get appblockLimitsDelay =>
+      'A blocked app may show for a moment before the notice appears.';
+
+  @override
+  String get appblockLimitsProcess =>
+      'It works while TaskFlow is running, which the focus timer keeps it doing. If Android closes TaskFlow, blocking stops.';
+
+  @override
+  String get appblockLimitsSites => 'Websites are not blocked, in any browser.';
+
+  @override
+  String get appblockLimitsEscape =>
+      'It is a nudge, not a lock: you can always end the session, use an override, or take the permissions away in system settings.';
+
+  @override
+  String get appblockChoose => 'Choose apps';
+
+  @override
+  String get appblockPickerTitle => 'Choose apps to block';
+
+  @override
+  String get appblockPickerBody =>
+      'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.';
+
+  @override
+  String get appblockPickerSearch => 'Search apps';
+
+  @override
+  String get appblockPickerClear => 'Clear search';
+
+  @override
+  String get appblockPickerLoading => 'Loading apps';
+
+  @override
+  String get appblockPickerFailed =>
+      'The apps on this device could not be listed. You can still type a package name in the list.';
+
+  @override
+  String get appblockPickerNoMatch => 'No app matches that search.';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '$label ($package)';
+  }
+
+  @override
+  String get appblockPickerDone => 'Done';
+
+  @override
+  String get appblockScreenTitle => 'Blocked during focus';
+
+  @override
+  String get appblockScreenBody =>
+      'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.';
+
+  @override
+  String get appblockScreenBack => 'Back to TaskFlow';
 }

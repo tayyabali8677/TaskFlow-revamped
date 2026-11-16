@@ -153,6 +153,10 @@ const _prefixes = <String>{
   'heat', // Year heatmap of completions S-23 (P15-T05)
   'stmt', // Monthly statements S-68 (P15-T06)
   'fanl', // Finance analytics and trends S-69 (P15-T07)
+  'tour', // Guided tour S-93, C-53 (P15-T08)
+  'upd', // Update check on About S-96 (P15-T09)
+  'vmodel', // Voice input settings and the speech model ST-12 (P15-T10)
+  'appblock', // App blocking on Android S-50 (P15-T11)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

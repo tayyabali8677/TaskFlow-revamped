@@ -6,24 +6,26 @@
 /// lives in the ARB, the keyboard reference is the one generated from the
 /// shortcut registry, and the version line reads the real package info.
 ///
-/// Not built here: the replayable guided tour (S-93, C-53). It points at
-/// screens the onboarding work (P7-T41) lays out; see DECISIONS.
+/// "Take the tour" replays the guided tour (S-93, C-53, P15-T08) over the
+/// shell; the first-run offer lives in `features/tour`.
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../router/app_router.dart';
+import '../../tour/tour_controller.dart';
 import '../shortcuts/shortcuts_reference.dart';
 import 'help_topics.dart';
 
 /// Window width from which the list and the topic sit side by side.
 const double helpTwoPaneWidth = 720;
 
-class HelpScreen extends StatefulWidget {
+class HelpScreen extends ConsumerStatefulWidget {
   const HelpScreen({super.key, this.topicId, this.packageInfo});
 
   /// The topic to show (`?topic=`); unknown or null shows the list.
@@ -33,10 +35,10 @@ class HelpScreen extends StatefulWidget {
   final Future<PackageInfo>? packageInfo;
 
   @override
-  State<HelpScreen> createState() => _HelpScreenState();
+  ConsumerState<HelpScreen> createState() => _HelpScreenState();
 }
 
-class _HelpScreenState extends State<HelpScreen> {
+class _HelpScreenState extends ConsumerState<HelpScreen> {
   final TextEditingController _search = TextEditingController();
   String _query = '';
   late final Future<PackageInfo> _info =
@@ -106,6 +108,18 @@ class _HelpScreenState extends State<HelpScreen> {
                 header: true,
                 child:
                     Text(l10n.helpTitle, style: theme.textTheme.headlineLarge),
+              ),
+              const SizedBox(height: TfSpacing.s3),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: IntrinsicWidth(
+                  child: TfButton.secondary(
+                    key: const ValueKey('help-tour'),
+                    label: l10n.tourHelpStart,
+                    onPressed: () =>
+                        ref.read(tourControllerProvider.notifier).start(),
+                  ),
+                ),
               ),
               const SizedBox(height: TfSpacing.s5),
             ];

@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Local reminders only: no FCM, no Google Play Services (ROADMAP section 4).
          See docs/spikes/P0-android-notification.md. -->
     <!-- API 33+: runtime permission to show any notification. -->
@@ -17,11 +18,30 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <!-- Sync over the local network (P2-T16): this app serves and calls paired
-         devices on the same Wi-Fi. No internet service is contacted. The
-         multicast permission is for the discovery beacons. -->
+         devices on the same Wi-Fi. The multicast permission is for the
+         discovery beacons. The only internet calls are the update check the
+         person presses (P15-T09) and the voice model they ask to download
+         (P15-T10). -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+    <!-- Voice input (P15-T10): offline recognition with sherpa-onnx. A runtime
+         permission, asked only when the person presses Speak with voice input
+         switched on and its model downloaded. Audio is held in memory, turned
+         into text on the device and dropped; it is never stored or sent. The
+         speech model itself is downloaded over INTERNET on request. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Distraction blocker (P15-T11, decision D-14, sideload only): while a
+         focus session is being blocked, TaskFlow looks about once a second at
+         which app is in front (usage access, granted by the person in system
+         settings) and covers an app on their list with a notice that has a
+         button back (display over other apps, also granted in settings).
+         Both are off until the person grants them; nothing is read or drawn
+         outside a blocked session. PACKAGE_USAGE_STATS is a special access
+         permission the person turns on; the lint is about Play listings. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <application
         android:label="TaskFlow"
         android:name="${applicationName}"
@@ -91,6 +111,13 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- The blocker's app picker (P15-T11) lists the apps the launcher
+             shows; this declares that visibility instead of the broad
+             QUERY_ALL_PACKAGES permission. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
         </intent>
     </queries>
 </manifest>

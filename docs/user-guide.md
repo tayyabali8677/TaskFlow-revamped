@@ -9,6 +9,7 @@ All data stays on your device. There is no account and no server. Sync (below) i
 - **Windows:** a sidebar with twelve destinations: Today, Inbox, Tasks, Calendar, Projects, Habits, Focus, Notes, Finance, Analytics, Automations, Settings. It can be collapsed.
 - **Android:** a bottom bar with Today, Tasks, Calendar, Focus and More. More opens a sheet with the other destinations.
 - **Search and commands:** Ctrl+K opens the command palette on Windows. On Android use the search route from the app.
+- **Guided tour:** after setup, a small card offers a one-minute tour of the sidebar or bottom bar, quick capture, search and Focus. It never blocks the app: taps go through, Skip or Escape end it at any step, and a hidden module's step is left out. Take it again from Settings, Help ("Take the guided tour") or the command palette.
 
 ## Capture
 
@@ -16,7 +17,7 @@ Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add b
 
 - `#category`, `@tag`, `+project`, `!priority` or `p1` to `p5`, dates (including ISO dates), durations like `30m`, and English words such as "tomorrow" or "friday".
 - Capture parsing is English first. Words like "mañana" or "明天" are not understood as dates and stay in the title. The structured symbols work next to text in any language.
-- Voice capture exists as a flow; no recognition engine is built, so it needs a device check.
+- **Voice input (Android):** off until you turn it on in Settings, Voice input. It needs a speech model of about 42 MB that is downloaded once, when you press Download and agree (from Hugging Face, or its mirror). After that it works offline: press Speak in quick capture, talk, check the text, then use it; the task is saved only when you press Add. The model understands English only. Audio stays on the phone and is never saved; the microphone is asked for only when you first press Speak. You can delete the model from the same page. On Windows voice input is not available in this build. Recognition has not yet been checked on a real phone.
 
 New tasks without a project go to the **Inbox**, where you triage them (assign, schedule, or delete).
 
@@ -59,7 +60,9 @@ Calendar has week and month views. Daily plan lets you place tasks into time blo
 
 ## Focus
 
-The Focus hub runs a timer tied to a task. It has history and statistics, a floating bar that stays visible, ambient sound, and a distraction blocker (a focus lock and honest screen; the operating system is not forced to block apps). On Android a running session uses a foreground service, which has never run on a device.
+The Focus hub runs a timer tied to a task. It has history and statistics, a floating bar that stays visible, ambient sound, and a distraction blocker. On Android a running session uses a foreground service, which has never run on a device.
+
+**Distraction blocker (Android).** Off until you turn it on. Choose apps from the list of apps on your phone (or type a package name), then allow two things in the system settings when the screen asks: Usage access (to see which app is open) and Display over other apps (to cover it). While a focus session runs, TaskFlow looks about once a second at the app in front; if it is on your list, a notice covers it with a button back to TaskFlow. What it cannot do, said on the screen too: a blocked app may show for a moment first; it only works while TaskFlow is running (the focus timer keeps it running); websites are not blocked; it is a nudge, so you can always end the session, use an override (5 or 15 minutes, or once) or take the permissions away. Strict mode locks the list and the overrides during a session. On Windows nothing is blocked and the screen says so; the focus lock (asking before you leave a session) works everywhere. App blocking has not yet been checked on a real phone.
 
 ## Habits, routine and wellness
 
@@ -103,6 +106,10 @@ The Urdu, Chinese, Arabic and Spanish text is machine translated and not yet rev
 ## Accessibility
 
 Controls are single named elements for screen readers, tap targets are 48 dp, motion can be reduced (page transitions are removed), errors without an action stay on screen until dismissed, and the layout was tested at 360 px width and 2x text. Right-to-left layout is used for Arabic and Urdu. Known gap: the whiteboard has no text alternative. TalkBack and Narrator have not been used by a person on the app yet.
+
+## Updates
+
+Settings, About, **Check for updates** asks the project's GitHub release page for a small file, `version.json`, and says one of: you have the newest version, a newer one is available (with its notes, download size and SHA-256 checksum), the page could not be reached, or it answered with something that is not a release file. Nothing is downloaded by the app: **Get the update** opens the file in your browser, and Windows or Android installs it after asking you. **Check for updates once a week** is off unless you turn it on; then the check runs at most once every seven days when the app opens and shows a small notice only when there is something new. The check sends nothing about you, this device or your data.
 
 ## Keyboard shortcuts
 
