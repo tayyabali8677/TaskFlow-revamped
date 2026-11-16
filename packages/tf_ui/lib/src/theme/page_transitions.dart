@@ -6,9 +6,14 @@
 /// back navigation plays the same animation in reverse, so it follows the
 /// same direction. Only opacity and transform change (section 17.6).
 /// Reduced motion is a short crossfade with no movement.
+///
+/// On Android the same transition is driven by the system back gesture
+/// ([TfAndroidPageTransitionsBuilder], P16-L3): the page follows the finger,
+/// shrinks a little and can be cancelled by swiping back to the edge.
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PredictiveBackEvent;
 
 import '../tokens/motion.dart';
 
@@ -41,6 +46,121 @@ final class TfPageTransitionsBuilder extends PageTransitionsBuilder {
     Widget child,
   ) =>
       TfPageTransition.push(context, animation, secondaryAnimation, child);
+}
+
+/// [TfPageTransitionsBuilder] plus Android's predictive back (API 34+, with
+/// `android:enableOnBackInvokedCallback` set in the manifest).
+///
+/// Pushing and a back button press play the ordinary transition. A back
+/// gesture hands the route's controller to the finger: the animation value is
+/// the gesture progress, so the page slides, fades and (only here) shrinks to
+/// 92 percent as it is dragged, a cancel brings it back, a commit finishes the
+/// pop. The route decides whether a pop is allowed (`PopScope`, a dismiss
+/// guard), so a page that blocks back is never dragged away.
+final class TfAndroidPageTransitionsBuilder extends TfPageTransitionsBuilder {
+  const TfAndroidPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) =>
+      TfBackGestureBridge(
+        route: route,
+        child: AnimatedBuilder(
+          animation: animation,
+          child: TfPageTransition.push(
+            context,
+            animation,
+            secondaryAnimation,
+            child,
+          ),
+          builder: (context, pushed) {
+            final motion = TfMotion.of(context);
+            if (!route.popGestureInProgress || !motion.allowsMovement) {
+              return pushed!;
+            }
+            return Transform.scale(
+              scale: 0.92 + 0.08 * animation.value.clamp(0.0, 1.0),
+              child: pushed,
+            );
+          },
+        ),
+      );
+}
+
+/// Forwards the platform's predictive back events to [route] while it is the
+/// current route and a pop gesture is allowed.
+class TfBackGestureBridge extends StatefulWidget {
+  const TfBackGestureBridge({
+    super.key,
+    required this.route,
+    required this.child,
+  });
+
+  final PageRoute<dynamic> route;
+  final Widget child;
+
+  @override
+  State<TfBackGestureBridge> createState() => _TfBackGestureBridgeState();
+}
+
+class _TfBackGestureBridgeState extends State<TfBackGestureBridge>
+    with WidgetsBindingObserver {
+  /// True between a start this bridge accepted and its commit or cancel.
+  bool _active = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  bool handleStartBackGesture(PredictiveBackEvent backEvent) {
+    final route = widget.route;
+    if (backEvent.isButtonEvent ||
+        !route.isCurrent ||
+        !route.popGestureEnabled) {
+      return false;
+    }
+    _active = true;
+    route.handleStartBackGesture(progress: 1 - backEvent.progress);
+    return true;
+  }
+
+  @override
+  void handleUpdateBackGestureProgress(PredictiveBackEvent backEvent) {
+    if (!_active) return;
+    widget.route
+        .handleUpdateBackGestureProgress(progress: 1 - backEvent.progress);
+  }
+
+  @override
+  void handleCancelBackGesture() {
+    if (!_active) return;
+    _active = false;
+    widget.route.handleCancelBackGesture();
+  }
+
+  @override
+  void handleCommitBackGesture() {
+    if (!_active) return;
+    _active = false;
+    widget.route.handleCommitBackGesture();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// The transition bodies, usable from a `CustomTransitionPage` too.

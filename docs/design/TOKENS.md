@@ -439,7 +439,7 @@ In Flutter, read `MediaQuery.of(context).disableAnimations`. When it is true:
 
 ### 17.6 Platform notes
 
-- **Android predictive back** (14+) drives the page transition from a gesture, so page transitions must be interruptible and progress-driven, not fire-and-forget. Build them as a driven animation from the start; retrofitting is painful.
+- **Android predictive back** (14+) drives the page transition from a gesture, so page transitions must be interruptible and progress-driven, not fire-and-forget. Build them as a driven animation from the start; retrofitting is painful. Implemented in P16-L3: the manifest opts in (`android:enableOnBackInvokedCallback="true"`), `TfAndroidPageTransitionsBuilder` (Android's entry in the theme) hands the route's controller to the finger during a system back gesture (the page follows it, slides and fades as in 17.7, and shrinks to 92 percent only while dragged; cancel restores it, commit finishes the pop). A route that blocks back (`PopScope` with `canPop: false`: discard confirm, focus lock, select mode, the shell's back to Today) is never dragged and falls back to the plain back the guard handles. Under reduced motion the route has no gesture visual (a plain swap). Routes built as a `CustomTransitionPage` (the task detail drawer) keep a plain back.
 - **Windows** has no system back gesture and no predictive back. Desktop navigation is instant per §17.3.
 - **Low-end Android** is the performance floor. Keep transitions to opacity and transform, which are cheap. Avoid animating layout, blur or shadow.
 

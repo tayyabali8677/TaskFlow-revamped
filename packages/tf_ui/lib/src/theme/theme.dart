@@ -89,11 +89,14 @@ abstract final class TfTheme {
       ),
       textTheme: textTheme,
       focusColor: colors.focusRing,
-      // Section 17.3: one page transition for every platform.
+      // Section 17.3: one page transition for every platform; on Android it
+      // also follows the system back gesture (17.6, P16-L3).
       pageTransitionsTheme: PageTransitionsTheme(
         builders: {
           for (final p in TargetPlatform.values)
-            p: const TfPageTransitionsBuilder(),
+            p: p == TargetPlatform.android
+                ? const TfAndroidPageTransitionsBuilder()
+                : const TfPageTransitionsBuilder(),
         },
       ),
       extensions: [TfColors(colors), TfPaletteTheme(palette)],
