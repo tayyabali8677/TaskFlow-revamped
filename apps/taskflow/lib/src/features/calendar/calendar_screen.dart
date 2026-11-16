@@ -168,6 +168,19 @@ class CalendarHeader extends ConsumerWidget {
           month ? view.anchor.addMonths(1) : view.anchor.addDays(step),
         );
 
+    if (MediaQuery.sizeOf(context).width < 600) {
+      return _CompactHeader(
+        title: title,
+        week: month ? null : week,
+        view: view,
+        previousLabel: previousLabel,
+        nextLabel: nextLabel,
+        onPrevious: previous,
+        onNext: next,
+        onToday: () => notifier.goTo(today),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -303,6 +316,203 @@ class _Filters extends ConsumerWidget {
           selected: filters.focus,
           onSelectedChanged: (v) =>
               notifier.setFilters(filters.copyWith(focus: v)),
+        ),
+      ],
+    );
+  }
+}
+
+/// The phone header: the title with the week number under it and the two
+/// arrows on one row; the view switch, Today and one "Filters and more" button
+/// on the next. What the wide header spreads over four rows (plan the day, the
+/// year view, the three filters) sits behind that button, so the timeline gets
+/// most of the screen.
+class _CompactHeader extends ConsumerWidget {
+  const _CompactHeader({
+    required this.title,
+    required this.week,
+    required this.view,
+    required this.previousLabel,
+    required this.nextLabel,
+    required this.onPrevious,
+    required this.onNext,
+    required this.onToday,
+  });
+
+  final String title;
+
+  /// The week number, null in the month view.
+  final int? week;
+  final CalendarViewState view;
+  final String previousLabel;
+  final String nextLabel;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
+  final VoidCallback onToday;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final c = TfColorSet.of(context);
+    final notifier = ref.read(calendarViewProvider.notifier);
+    final filters = view.filters;
+    final narrowed = !(filters.tasks && filters.recurring && filters.focus);
+
+    void toggle(CalendarFilters next) => notifier.setFilters(next);
+    void openMore() => showTfMenuSheet(
+          context,
+          title: l10n.calMoreLabel,
+          dismissLabel: l10n.commonClose,
+          semanticLabel: l10n.calMoreLabel,
+          entries: [
+            TfMenuItem(
+              label: l10n.calFilterTasks,
+              checked: filters.tasks,
+              onSelected: () => toggle(filters.copyWith(tasks: !filters.tasks)),
+            ),
+            TfMenuItem(
+              label: l10n.calFilterRepeating,
+              checked: filters.recurring,
+              onSelected: () =>
+                  toggle(filters.copyWith(recurring: !filters.recurring)),
+            ),
+            TfMenuItem(
+              label: l10n.calFilterFocus,
+              checked: filters.focus,
+              onSelected: () => toggle(filters.copyWith(focus: !filters.focus)),
+            ),
+            const TfMenuDivider(),
+            TfMenuItem(
+              label: l10n.planFromCalendar,
+              onSelected: () => PlanRoute(date: view.anchor).go(context),
+            ),
+            TfMenuItem(
+              label: l10n.heatOpen,
+              onSelected: () => const CalendarHeatmapRoute().go(context),
+            ),
+          ],
+        );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                  ),
+                  if (week != null)
+                    Text(
+                      l10n.calWeekNumber(week!),
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: c.textSecondary),
+                    ),
+                ],
+              ),
+            ),
+            TfIconButton(
+              icon: TfIcons.previous,
+              semanticLabel: previousLabel,
+              onPressed: onPrevious,
+            ),
+            TfIconButton(
+              icon: TfIcons.next,
+              semanticLabel: nextLabel,
+              onPressed: onNext,
+            ),
+          ],
+        ),
+        const SizedBox(height: TfSpacing.s2),
+        LayoutBuilder(
+          builder: (context, box) {
+            // The switch, Today and the button share one row while the text
+            // is at its normal size; larger text (or a longer language) puts
+            // the switch on a row of its own instead of overflowing.
+            final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+            final together = box.maxWidth >= 300 * scale;
+            final switcher = TfSegmentedControl<CalendarView>(
+              semanticLabel: l10n.calModeLabel,
+              value: view.mode,
+              onChanged: notifier.setMode,
+              segments: [
+                TfSegment(value: CalendarView.week, label: l10n.calModeWeek),
+                TfSegment(
+                  value: CalendarView.month,
+                  label: l10n.calModeMonth,
+                ),
+              ],
+            );
+            final today = IntrinsicWidth(
+              child: TfButton.secondary(
+                label: l10n.calToday,
+                onPressed: onToday,
+              ),
+            );
+            final more = Stack(
+              clipBehavior: Clip.none,
+              children: [
+                TfIconButton(
+                  key: const ValueKey('calendar-more'),
+                  icon: TfIcons.filter,
+                  semanticLabel: l10n.calMoreLabel,
+                  tooltip: l10n.calMoreLabel,
+                  onPressed: openMore,
+                ),
+                // Something is filtered out: say so on the button.
+                if (narrowed)
+                  PositionedDirectional(
+                    top: 8,
+                    end: 8,
+                    child: ExcludeSemantics(
+                      child: Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: c.primary,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+            if (together) {
+              return Row(
+                children: [
+                  Expanded(child: switcher),
+                  const SizedBox(width: TfSpacing.s2),
+                  today,
+                  const SizedBox(width: TfSpacing.s1),
+                  more,
+                ],
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                switcher,
+                const SizedBox(height: TfSpacing.s2),
+                Row(
+                  children: [
+                    Flexible(child: today),
+                    const Spacer(),
+                    more,
+                  ],
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

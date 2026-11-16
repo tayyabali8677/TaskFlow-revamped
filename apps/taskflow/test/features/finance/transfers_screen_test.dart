@@ -176,6 +176,15 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('none yet: no filters above the empty state (P17-P)',
+        (tester) async {
+      await _open(tester, seed: _seedAccounts, size: const Size(360, 800));
+      expect(find.text('No transfers yet'), findsOneWidget);
+      expect(find.text('Account'), findsNothing);
+      expect(find.text('To'), findsNothing);
+      await unmount(tester);
+    });
+
     testWidgets('loading is a skeleton, not an empty list', (tester) async {
       final never = Completer<List<TransferRow>>();
       await _open(

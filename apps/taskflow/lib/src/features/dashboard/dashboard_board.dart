@@ -46,7 +46,10 @@ typedef BuiltinPanelBuilder = Widget Function(
 
 /// "Customise" and "Done".
 class DashboardEditToggle extends ConsumerWidget {
-  const DashboardEditToggle({super.key});
+  const DashboardEditToggle({super.key, this.compact = false});
+
+  /// An icon button for a phone's one-row header ("Done" stays a button).
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,12 +63,21 @@ class DashboardEditToggle extends ConsumerWidget {
               onPressed: () =>
                   ref.read(dashboardEditModeProvider.notifier).set(false),
             )
-          : TfButton.tertiary(
-              key: const ValueKey('dash-customise'),
-              label: l10n.dashwCustomise,
-              onPressed: () =>
-                  ref.read(dashboardEditModeProvider.notifier).set(true),
-            ),
+          : compact
+              ? TfIconButton(
+                  key: const ValueKey('dash-customise'),
+                  icon: TfIcons.customise,
+                  semanticLabel: l10n.dashwCustomise,
+                  tooltip: l10n.dashwCustomise,
+                  onPressed: () =>
+                      ref.read(dashboardEditModeProvider.notifier).set(true),
+                )
+              : TfButton.tertiary(
+                  key: const ValueKey('dash-customise'),
+                  label: l10n.dashwCustomise,
+                  onPressed: () =>
+                      ref.read(dashboardEditModeProvider.notifier).set(true),
+                ),
     );
   }
 }
@@ -732,32 +744,45 @@ Future<void> chooseTodayLayout(
 /// "Layout: Balanced": a menu of the three presets and Custom, the current
 /// one checked. On Today beside Customise.
 class TodayLayoutButton extends ConsumerWidget {
-  const TodayLayoutButton({super.key});
+  const TodayLayoutButton({super.key, this.compact = false});
+
+  /// An icon button for a phone's one-row header.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final current = ref.watch(todayBoardProvider).layout;
+    final label = l10n.tdashLayoutButton(todayLayoutName(l10n, current));
+    void open(BuildContext anchor) => showTfMenu(
+          context,
+          anchor: anchor,
+          semanticLabel: l10n.tdashLayoutLabel,
+          entries: [
+            for (final l in TodayLayout.values)
+              TfMenuItem(
+                label: todayLayoutName(l10n, l),
+                checked: l == current,
+                onSelected: () => chooseTodayLayout(context, ref, l),
+              ),
+          ],
+        );
     return Builder(
-      builder: (anchor) => IntrinsicWidth(
-        child: TfButton.tertiary(
-          key: const ValueKey('dash-layout'),
-          label: l10n.tdashLayoutButton(todayLayoutName(l10n, current)),
-          onPressed: () => showTfMenu(
-            context,
-            anchor: anchor,
-            semanticLabel: l10n.tdashLayoutLabel,
-            entries: [
-              for (final l in TodayLayout.values)
-                TfMenuItem(
-                  label: todayLayoutName(l10n, l),
-                  checked: l == current,
-                  onSelected: () => chooseTodayLayout(context, ref, l),
-                ),
-            ],
-          ),
-        ),
-      ),
+      builder: (anchor) => compact
+          ? TfIconButton(
+              key: const ValueKey('dash-layout'),
+              icon: TfIcons.layout,
+              semanticLabel: label,
+              tooltip: label,
+              onPressed: () => open(anchor),
+            )
+          : IntrinsicWidth(
+              child: TfButton.tertiary(
+                key: const ValueKey('dash-layout'),
+                label: label,
+                onPressed: () => open(anchor),
+              ),
+            ),
     );
   }
 }

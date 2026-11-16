@@ -965,12 +965,12 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
         ],
         const SizedBox(height: TfSpacing.s5),
         ActionRow(
+          leading: TfButton.tertiary(
+            key: const ValueKey('capture-more'),
+            label: l10n.captureMore,
+            onPressed: _busy ? null : _more,
+          ),
           children: [
-            TfButton.tertiary(
-              key: const ValueKey('capture-more'),
-              label: l10n.captureMore,
-              onPressed: _busy ? null : _more,
-            ),
             TfButton.secondary(
               key: const ValueKey('capture-close'),
               label: l10n.captureClose,

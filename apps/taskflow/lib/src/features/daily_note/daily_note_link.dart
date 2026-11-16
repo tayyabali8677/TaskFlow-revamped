@@ -18,11 +18,24 @@ final notesModuleShownProvider = Provider<bool>((ref) {
 });
 
 class DailyNoteLink extends ConsumerWidget {
-  const DailyNoteLink({super.key});
+  const DailyNoteLink({super.key, this.compact = false});
+
+  /// An icon button (tooltip and spoken label say the words) for a phone's
+  /// one-row header.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!ref.watch(notesModuleShownProvider)) return const SizedBox.shrink();
+    if (compact) {
+      return TfIconButton(
+        key: const ValueKey('today-daily-note'),
+        icon: TfIcons.dailyNote,
+        semanticLabel: context.l10n.dnoteLink,
+        tooltip: context.l10n.dnoteLink,
+        onPressed: () => const DailyNoteRoute().go(context),
+      );
+    }
     return IntrinsicWidth(
       child: TfButton.tertiary(
         key: const ValueKey('today-daily-note'),

@@ -821,6 +821,42 @@ void main() {
     });
   });
 
+  group('the phone header (P17-P)', () {
+    tw('three icon buttons share one row with the title and keep their words',
+        (t) async {
+      await open(
+        t,
+        size: const Size(360, 800),
+        platform: TfPlatformKind.android,
+      );
+      final note = find.byKey(const ValueKey('today-daily-note'));
+      final layout = find.byKey(const ValueKey('dash-layout'));
+      final custom = find.byKey(const ValueKey('dash-customise'));
+      for (final f in [note, layout, custom]) {
+        expect(t.widget(f), isA<TfIconButton>());
+      }
+      expect(
+        t.widget<TfIconButton>(layout).semanticLabel,
+        'Layout: Balanced',
+      );
+      expect(t.widget<TfIconButton>(custom).semanticLabel, 'Customise');
+      expect(t.widget<TfIconButton>(note).semanticLabel, "Today's note");
+      expect(t.getTopLeft(note).dy, t.getTopLeft(layout).dy);
+      expect(t.getTopLeft(layout).dy, t.getTopLeft(custom).dy);
+      // One row: the title is on it too.
+      expect(t.getTopLeft(find.text('Today').first).dy,
+          lessThan(t.getBottomLeft(custom).dy));
+      await tapKey(t, 'dash-customise');
+      expect(find.byKey(const ValueKey('dash-editor')), findsOneWidget);
+    });
+
+    tw('a wide window keeps the words', (t) async {
+      await open(t);
+      expect(find.text('Customise'), findsOneWidget);
+      expect(find.text("Today's note"), findsOneWidget);
+    });
+  });
+
   group('phone size and large text', () {
     for (final platform in TfPlatformKind.values) {
       tw('360 px at 2x text on ${platform.name}: Today, the editor, the panel',

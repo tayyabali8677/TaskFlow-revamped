@@ -84,6 +84,7 @@ class _TransfersScreenState extends ConsumerState<TransfersScreen> {
     final filter = ref.watch(transferFilterProvider);
     final accounts = ref.watch(financeAccountsProvider).value ?? const [];
     final wide = MediaQuery.sizeOf(context).width >= tfPanelBreakpoint;
+    final noTransfersYet = list.asData?.value.total == 0 && !filter.isActive;
     final usable = [
       for (final a in accounts)
         if (!a.archived) a,
@@ -106,17 +107,22 @@ class _TransfersScreenState extends ConsumerState<TransfersScreen> {
           builder: (context, box) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ConstrainedBox(
-                      constraints:
-                          BoxConstraints(maxHeight: box.maxHeight * 0.4),
-                      child: SingleChildScrollView(
-                          child: Filters(
-                        filter: filter,
-                        accounts: accounts,
-                        today: ref.read(todayProvider),
-                        onChanged: _setFilter,
-                      ))),
-                  const SizedBox(height: TfSpacing.s4),
+                  // Filtering nothing is not offered: with no transfer yet the
+                  // filter block was only a capped, scrolling box above the
+                  // empty state, with the "To" date cut off.
+                  if (!noTransfersYet) ...[
+                    ConstrainedBox(
+                        constraints:
+                            BoxConstraints(maxHeight: box.maxHeight * 0.4),
+                        child: SingleChildScrollView(
+                            child: Filters(
+                          filter: filter,
+                          accounts: accounts,
+                          today: ref.read(todayProvider),
+                          onChanged: _setFilter,
+                        ))),
+                    const SizedBox(height: TfSpacing.s4),
+                  ],
                   Expanded(
                     child: list.when(
                       skipLoadingOnReload: true,

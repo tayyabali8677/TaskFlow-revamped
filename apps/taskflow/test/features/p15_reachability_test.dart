@@ -137,9 +137,17 @@ void main() {
       testWidgets('Calendar leads to the year view and back', (tester) async {
         final (h, router) = await _open(tester, '/calendar', platform: kind);
         final link = find.byKey(const ValueKey('calendar-heatmap-link'));
-        await tester.ensureVisible(link);
-        await tester.pumpAndSettle();
-        await tester.tap(link);
+        if (kind == TfPlatformKind.android) {
+          // A phone keeps the link behind the one Filters and more button.
+          expect(link, findsNothing);
+          await tester.tap(find.byKey(const ValueKey('calendar-more')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Year view'));
+        } else {
+          await tester.ensureVisible(link);
+          await tester.pumpAndSettle();
+          await tester.tap(link);
+        }
         await _settle(h, tester);
         expect(find.byType(CalendarHeatmapScreen), findsOneWidget);
         expect(_path(router), '/calendar/heatmap');

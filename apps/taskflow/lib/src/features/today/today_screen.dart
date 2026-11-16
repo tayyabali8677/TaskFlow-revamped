@@ -176,6 +176,54 @@ class _Header extends ConsumerWidget {
         ),
       ],
     );
+    // On a phone the three actions are icon buttons beside the title, so the
+    // header is one row. A wide window keeps the words, and so does large
+    // text, where the title and three icons no longer share a phone's width.
+    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    if (MediaQuery.sizeOf(context).width < 600 && scale <= 1.3) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    context.l10n.todayTitle,
+                    style: theme.textTheme.headlineLarge,
+                  ),
+                ),
+                Row(
+                  children: [
+                    ExcludeSemantics(
+                      child: Container(
+                        key: const ValueKey('today-rule'),
+                        width: _accentRuleWidth,
+                        height: _accentRuleHeight,
+                        color: TfPaletteTheme.of(context).signal.fill(c),
+                      ),
+                    ),
+                    const SizedBox(width: TfSpacing.s3),
+                    Flexible(
+                      child: Text(
+                        context.l10n.todayDate(date),
+                        style: theme.textTheme.bodyMedium
+                            ?.copyWith(color: c.textSecondary),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const DailyNoteLink(compact: true),
+          const TodayLayoutButton(compact: true),
+          const DashboardEditToggle(compact: true),
+        ],
+      );
+    }
     // "Customise" sits at the far end of the row, not after the date.
     return Wrap(
       alignment: WrapAlignment.spaceBetween,

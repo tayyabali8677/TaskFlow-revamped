@@ -153,6 +153,70 @@ void main() {
     }
   });
 
+  group('the phone header (P17-P)', () {
+    testWidgets('one row of controls; the rest sits behind one button',
+        (tester) async {
+      await pumpCalendar(
+        tester,
+        platform: TfPlatformKind.android,
+        size: const Size(360, 800),
+      );
+      // The view switch, Today and the button share a row.
+      final switcher = tester.getTopLeft(find.text('Week').first).dy;
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey('calendar-more'))).dy,
+        closeTo(switcher, 24),
+      );
+      // Plan this day, the year view and the chips are not drawn up front.
+      expect(find.text('Plan this day'), findsNothing);
+      expect(find.byKey(const ValueKey('calendar-heatmap-link')), findsNothing);
+      expect(find.text('Tasks'), findsNothing);
+      // The grid starts in the upper third of the phone.
+      expect(
+        tester.getTopLeft(find.byType(TfWeekStrip)).dy,
+        lessThan(200),
+      );
+      await tester.tap(find.byKey(const ValueKey('calendar-more')));
+      await tester.pumpAndSettle();
+      expect(find.text('Plan this day'), findsOneWidget);
+      expect(find.text('Year view'), findsOneWidget);
+      expect(find.text('Repeating'), findsOneWidget);
+      await _unmount(tester);
+    });
+
+    testWidgets('a filter chosen in the sheet hides its items and is marked',
+        (tester) async {
+      await pumpCalendar(
+        tester,
+        platform: TfPlatformKind.android,
+        size: const Size(360, 800),
+        seed: (s) async {
+          await s.series('Water plants');
+        },
+      );
+      expect(find.text('Water plants'), findsWidgets);
+      await tester.tap(find.byKey(const ValueKey('calendar-more')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Repeating'));
+      await tester.pumpAndSettle();
+      expect(find.text('Water plants'), findsNothing);
+      await _unmount(tester);
+    });
+
+    testWidgets('large text stacks the switch instead of overflowing',
+        (tester) async {
+      await pumpCalendar(
+        tester,
+        platform: TfPlatformKind.android,
+        size: const Size(360, 800),
+        textScale: 2,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('calendar-more')), findsOneWidget);
+      await _unmount(tester);
+    });
+  });
+
   group('navigation', () {
     testWidgets('previous, next and Today move the window', (tester) async {
       final h = await pumpCalendar(tester);
