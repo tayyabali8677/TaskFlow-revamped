@@ -22225,8 +22225,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tdashMoneyNet => 'خالص';
 
   @override
-  String tdashMoneyBudget(int percent) {
-    return 'بجٹ کا $percent% استعمال ہوا';
+  String tdashMoneyBudget(String spent, String budgeted, int percent) {
+    return '⁨$budgeted⁩ کے بجٹ میں سے ⁨$spent⁩ خرچ، $percent% استعمال ہوا';
   }
 
   @override

@@ -12975,7 +12975,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String tdashProjectSemantics(String name, int done, int total, int percent) =>
       _p(super.tdashProjectSemantics(name, done, total, percent));
   @override
-  String tdashMoneyBudget(int percent) => _p(super.tdashMoneyBudget(percent));
+  String tdashMoneyBudget(String spent, String budgeted, int percent) =>
+      _p(super.tdashMoneyBudget(spent, budgeted, percent));
   @override
   String tdashLevelSemantics(String level, String xp) =>
       _p(super.tdashLevelSemantics(level, xp));

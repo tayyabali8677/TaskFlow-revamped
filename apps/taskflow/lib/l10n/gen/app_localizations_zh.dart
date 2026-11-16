@@ -21398,8 +21398,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tdashMoneyNet => '结余';
 
   @override
-  String tdashMoneyBudget(int percent) {
-    return '已使用预算的 $percent%';
+  String tdashMoneyBudget(String spent, String budgeted, int percent) {
+    return '预算 $budgeted，已用 $spent，占 $percent%';
   }
 
   @override

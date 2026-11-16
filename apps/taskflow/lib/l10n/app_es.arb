@@ -5705,7 +5705,7 @@
   "tdashMoneyIncome": "Ingresos",
   "tdashMoneySpent": "Gastado",
   "tdashMoneyNet": "Neto",
-  "tdashMoneyBudget": "{percent} % del presupuesto usado",
+  "tdashMoneyBudget": "{spent} de {budgeted} presupuestados, {percent} % usado",
   "tdashMoneyNoBudget": "No hay presupuesto este mes.",
   "tdashMoneyEmpty": "Aún no hay nada registrado este mes.",
   "tdashLevelSemantics": "{level}. {xp}",

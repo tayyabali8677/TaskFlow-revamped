@@ -5705,7 +5705,7 @@
   "tdashMoneyIncome": "الدخل",
   "tdashMoneySpent": "المُنفق",
   "tdashMoneyNet": "الصافي",
-  "tdashMoneyBudget": "استُخدم {percent}% من الميزانية",
+  "tdashMoneyBudget": "\u2068{spent}\u2069 من ميزانية \u2068{budgeted}\u2069، استُخدم {percent}%",
   "tdashMoneyNoBudget": "لا ميزانية محددة هذا الشهر.",
   "tdashMoneyEmpty": "لم يُسجَّل شيء هذا الشهر بعد.",
   "tdashLevelSemantics": "\u2068{level}\u2069. \u2068{xp}\u2069",

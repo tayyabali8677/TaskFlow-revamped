@@ -5705,7 +5705,7 @@
   "tdashMoneyIncome": "收入",
   "tdashMoneySpent": "支出",
   "tdashMoneyNet": "结余",
-  "tdashMoneyBudget": "已使用预算的 {percent}%",
+  "tdashMoneyBudget": "预算 {budgeted}，已用 {spent}，占 {percent}%",
   "tdashMoneyNoBudget": "本月未设置预算。",
   "tdashMoneyEmpty": "本月尚无记录。",
   "tdashLevelSemantics": "{level}。{xp}",

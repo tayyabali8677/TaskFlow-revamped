@@ -22852,8 +22852,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tdashMoneyNet => 'الصافي';
 
   @override
-  String tdashMoneyBudget(int percent) {
-    return 'استُخدم $percent% من الميزانية';
+  String tdashMoneyBudget(String spent, String budgeted, int percent) {
+    return '⁨$spent⁩ من ميزانية ⁨$budgeted⁩، استُخدم $percent%';
   }
 
   @override

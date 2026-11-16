@@ -22373,8 +22373,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tdashMoneyNet => 'Neto';
 
   @override
-  String tdashMoneyBudget(int percent) {
-    return '$percent % del presupuesto usado';
+  String tdashMoneyBudget(String spent, String budgeted, int percent) {
+    return '$spent de $budgeted presupuestados, $percent % usado';
   }
 
   @override

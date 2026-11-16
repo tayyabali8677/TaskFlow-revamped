@@ -34343,11 +34343,11 @@ abstract class AppLocalizations {
   /// **'Net'**
   String get tdashMoneyNet;
 
-  /// No description provided for @tdashMoneyBudget.
+  /// Anchored (P13-T04): the amount spent against the amount budgeted, then the share.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% of the budget used'**
-  String tdashMoneyBudget(int percent);
+  /// **'{spent} of {budgeted} budgeted, {percent}% used'**
+  String tdashMoneyBudget(String spent, String budgeted, int percent);
 
   /// No description provided for @tdashMoneyNoBudget.
   ///
