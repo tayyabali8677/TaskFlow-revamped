@@ -24062,4 +24062,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'Monthly spending in the three biggest categories, led by $category, from $first to $last.';
   }
+
+  @override
+  String get tourWelcomeTitle => 'Welcome to TaskFlow';
+
+  @override
+  String get tourWelcomeBody =>
+      'A short look at where things are. It takes about a minute, and you can stop at any step.';
+
+  @override
+  String get tourNavTitle => 'Everything has a place';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'The sidebar holds Today, Tasks and every module you chose. Modules you hid in Settings are not shown.';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'The bar at the bottom holds Today, Tasks, Calendar and Focus. More opens everything else.';
+
+  @override
+  String get tourCaptureTitle => 'Add anything fast';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'New opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\". Ctrl+N works from anywhere.';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'The add button opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\".';
+
+  @override
+  String get tourSearchTitle => 'Find and jump';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'Search finds tasks, notes and screens, and runs commands. Ctrl+K opens it from anywhere.';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'Search finds tasks, notes and screens, and runs commands.';
+
+  @override
+  String get tourFocusTitle => 'Focus on one thing';
+
+  @override
+  String get tourFocusBody =>
+      'Focus runs a timer for the task in front of you and keeps a record of your sessions.';
+
+  @override
+  String get tourReplayTitle => 'That is the tour';
+
+  @override
+  String get tourReplayBody =>
+      'You can take it again any time from Settings, Help.';
+
+  @override
+  String get tourOfferLabel => 'Guided tour offer';
+
+  @override
+  String get tourOfferTitle => 'New here?';
+
+  @override
+  String get tourOfferBody =>
+      'Take a one-minute tour of where things are. You can stop at any step.';
+
+  @override
+  String get tourOfferStart => 'Take the tour';
+
+  @override
+  String get tourOfferLater => 'Not now';
+
+  @override
+  String get tourBubbleLabel => 'Guided tour';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get tourNotOnScreen =>
+      'This part is not on screen right now, so it is not highlighted.';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourBack => 'Back';
+
+  @override
+  String get tourDone => 'Done';
+
+  @override
+  String get tourSkip => 'Skip tour';
+
+  @override
+  String get tourHelpStart => 'Take the guided tour';
+
+  @override
+  String get tourPaletteCommand => 'Take the guided tour';
 }

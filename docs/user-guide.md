@@ -9,6 +9,7 @@ All data stays on your device. There is no account and no server. Sync (below) i
 - **Windows:** a sidebar with twelve destinations: Today, Inbox, Tasks, Calendar, Projects, Habits, Focus, Notes, Finance, Analytics, Automations, Settings. It can be collapsed.
 - **Android:** a bottom bar with Today, Tasks, Calendar, Focus and More. More opens a sheet with the other destinations.
 - **Search and commands:** Ctrl+K opens the command palette on Windows. On Android use the search route from the app.
+- **Guided tour:** after setup, a small card offers a one-minute tour of the sidebar or bottom bar, quick capture, search and Focus. It never blocks the app: taps go through, Skip or Escape end it at any step, and a hidden module's step is left out. Take it again from Settings, Help ("Take the guided tour") or the command palette.
 
 ## Capture
 

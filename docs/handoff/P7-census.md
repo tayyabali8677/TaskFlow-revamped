@@ -100,3 +100,9 @@ The sweep looked for gaps small enough to build without a schema change or a new
 | T45-f | S-68 Statements (M) | Monthly statement per account from `StatementBuilder` (exists in tf_domain, `statement_builder_test`), as a screen and as a PDF/CSV print output through the export framework. | P7-T39 | closing balance equals the ledger **Built in P15 (lane D).** |
 | T45-g | S-69 Finance analytics (L) | Trend screen: net worth over time, category trends, cash flow, from `finance_analytics` in tf_domain. | none | chart numbers equal the table beside them **Built in P15 (lane D).** |
 | T45-h | ST-11 Very large data (M) | A 10,000-task and 5-year-transaction behaviour test for the lists; fixes where a list is not lazy. | P9-T09 | scroll and filter stay under the P9-T09 budget |
+
+## P15 last lane (P15-T08 to T11, 2026-11-16)
+
+| Item | State after this lane |
+|---|---|
+| S-93 Help, guided tour (C-53) | built: first-run offer, Help button and palette command; overlay that lets taps through (P15-F1, F2) |

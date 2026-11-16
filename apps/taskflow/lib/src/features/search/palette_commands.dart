@@ -21,6 +21,7 @@ import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
 import '../../router/app_routes.dart';
 import '../tasks/views/saved_views_sheet.dart';
+import '../tour/tour_controller.dart';
 
 /// What a command gets when it runs: a live context (the one that opened the
 /// palette, or the root navigator's) and the provider container.
@@ -90,6 +91,8 @@ abstract final class PaletteCommandIds {
   static const goHeatmap = 'go-heatmap';
   static const goStatements = 'go-statements';
   static const goFinanceAnalytics = 'go-finance-analytics';
+
+  static const startTour = 'start-tour';
 }
 
 PaletteCommand _go(
@@ -351,6 +354,20 @@ List<PaletteCommand> p15PaletteCommands(AppLocalizations l10n) => [
       ),
     ];
 
+/// The last P15 lane: the guided tour (S-93), the update check (S-96),
+/// voice input (ST-12) and the app blocker (S-50).
+List<PaletteCommand> p15SystemPaletteCommands(AppLocalizations l10n) => [
+      PaletteCommand(
+        id: PaletteCommandIds.startTour,
+        title: l10n.tourPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.settings]!,
+        keywords: const ['tour', 'guide', 'help', 'walkthrough', 'intro'],
+        run: (run) async =>
+            run.container.read(tourControllerProvider.notifier).start(),
+      ),
+    ];
+
 /// Builders of every registered command list. Append to extend.
 final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   phase1PaletteCommands,
@@ -359,6 +376,7 @@ final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   canvasPaletteCommands,
   gapPaletteCommands,
   p15PaletteCommands,
+  p15SystemPaletteCommands,
 ];
 
 final paletteCommandBuildersProvider = Provider<List<PaletteCommandBuilder>>(

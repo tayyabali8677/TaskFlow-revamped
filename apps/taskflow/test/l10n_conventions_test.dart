@@ -152,6 +152,7 @@ const _prefixes = <String>{
   'heat', // Year heatmap of completions S-23 (P15-T05)
   'stmt', // Monthly statements S-68 (P15-T06)
   'fanl', // Finance analytics and trends S-69 (P15-T07)
+  'tour', // Guided tour S-93, C-53 (P15-T08)
 };
 
 /// Keys read only through generated code that this scan cannot see, or

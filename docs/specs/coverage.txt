@@ -106,7 +106,7 @@ S-89 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/f
 S-90 | built | lib/src/features/settings/export/export_screen.dart, lib/src/features/settings/data_backup/data_backup_screen.dart | test/features/settings/export/export_screen_test.dart | print outputs are F-15 to F-18 (section Print and share)
 S-91 | skipped | - | - | Import conflict resolution: import of old-app data is out of scope (docs/handoff/DECISIONS.md, scope change 2026-11-02)
 S-92 | built | lib/src/features/onboarding/onboarding_screen.dart | test/features/onboarding/onboarding_flow_test.dart |
-S-93 | built | lib/src/features/settings/help/help_screen.dart | test/features/settings/help/help_test.dart |
+S-93 | built | lib/src/features/settings/help/help_screen.dart, lib/src/features/tour/tour_layer.dart, lib/src/features/tour/tour_steps.dart | test/features/settings/help/help_test.dart, test/features/tour/tour_test.dart | the replayable guided tour (C-53) is built: first-run offer, Help and the palette start it (P15-T08)
 S-94 | built | lib/src/features/settings/settings_screen.dart | test/features/settings/shortcuts/shortcuts_reference_test.dart | reference lives in the shortcuts folder
 S-95 | built | lib/src/features/settings/health/health_screen.dart | test/features/settings/health/health_screen_test.dart |
 S-96 | built | lib/src/features/settings/about/about_screen.dart | test/features/settings/about/about_screen_test.dart |

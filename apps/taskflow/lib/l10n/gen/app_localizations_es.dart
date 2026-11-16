@@ -24213,4 +24213,104 @@ class AppLocalizationsEs extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'Gasto mensual de las tres categorías mayores, encabezadas por $category, de $first a $last.';
   }
+
+  @override
+  String get tourWelcomeTitle => 'Te damos la bienvenida a TaskFlow';
+
+  @override
+  String get tourWelcomeBody =>
+      'Un vistazo rápido a dónde está cada cosa. Lleva un minuto y puedes parar en cualquier paso.';
+
+  @override
+  String get tourNavTitle => 'Todo tiene su sitio';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'La barra lateral reúne Hoy, Tareas y cada módulo que elegiste. Los módulos que ocultaste en Ajustes no aparecen.';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'La barra inferior reúne Hoy, Tareas, Calendario y Enfoque. Más abre todo lo demás.';
+
+  @override
+  String get tourCaptureTitle => 'Añade lo que sea, rápido';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'Nuevo abre la captura rápida. Escribe una tarea con fecha o etiqueta, como «llamar a Sam mañana #casa». Ctrl+N funciona desde cualquier lugar.';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'El botón de añadir abre la captura rápida. Escribe una tarea con fecha o etiqueta, como «llamar a Sam mañana #casa».';
+
+  @override
+  String get tourSearchTitle => 'Busca y salta';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'La búsqueda encuentra tareas, notas y pantallas, y ejecuta comandos. Ctrl+K la abre desde cualquier lugar.';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'La búsqueda encuentra tareas, notas y pantallas, y ejecuta comandos.';
+
+  @override
+  String get tourFocusTitle => 'Céntrate en una cosa';
+
+  @override
+  String get tourFocusBody =>
+      'Enfoque pone un temporizador para la tarea que tienes delante y guarda un registro de tus sesiones.';
+
+  @override
+  String get tourReplayTitle => 'Eso es todo';
+
+  @override
+  String get tourReplayBody =>
+      'Puedes repetirlo cuando quieras desde Ajustes, Ayuda.';
+
+  @override
+  String get tourOfferLabel => 'Oferta de visita guiada';
+
+  @override
+  String get tourOfferTitle => '¿Eres nuevo?';
+
+  @override
+  String get tourOfferBody =>
+      'Haz una visita de un minuto para ver dónde está cada cosa. Puedes parar en cualquier paso.';
+
+  @override
+  String get tourOfferStart => 'Hacer la visita';
+
+  @override
+  String get tourOfferLater => 'Ahora no';
+
+  @override
+  String get tourBubbleLabel => 'Visita guiada';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get tourNotOnScreen =>
+      'Esta parte no está en pantalla ahora, así que no se resalta.';
+
+  @override
+  String get tourNext => 'Siguiente';
+
+  @override
+  String get tourBack => 'Atrás';
+
+  @override
+  String get tourDone => 'Listo';
+
+  @override
+  String get tourSkip => 'Saltar la visita';
+
+  @override
+  String get tourHelpStart => 'Hacer la visita guiada';
+
+  @override
+  String get tourPaletteCommand => 'Hacer la visita guiada';
 }

@@ -6,6 +6,8 @@ import 'package:tf_ui/tf_ui.dart';
 import '../features/capture/capture_launcher.dart';
 import '../features/onboarding/onboarding_providers.dart';
 import '../features/search/command_palette_launcher.dart';
+import '../features/tour/tour_layer.dart';
+import '../features/tour/tour_steps.dart';
 import '../l10n/l10n.dart';
 import 'focus_overlay.dart';
 
@@ -108,9 +110,12 @@ class AndroidShell extends ConsumerWidget {
         // The scaffold's button slot sits above the bottom bar, never over
         // it. A later focus-session control belongs in this same slot's
         // column so the two cannot collide (CI-INV C-39).
-        floatingActionButton: _AddButton(
-          label: l10n.shellCaptureTitle,
-          onPressed: () => launchCapture(context, ref, asSheet: true),
+        floatingActionButton: TourAnchor(
+          target: TourTarget.capture,
+          child: _AddButton(
+            label: l10n.shellCaptureTitle,
+            onPressed: () => launchCapture(context, ref, asSheet: true),
+          ),
         ),
         bottomNavigationBar: Column(
           mainAxisSize: MainAxisSize.min,
@@ -124,41 +129,48 @@ class AndroidShell extends ConsumerWidget {
                 navigationShell.shellRouteContext.routerState.uri.path,
               ),
             ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: c.surface,
-                border: Border(top: BorderSide(color: c.borderDivider)),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: TfSpacing.s3,
-                    vertical: TfSpacing.s2,
-                  ),
-                  child: Row(
-                    children: [
-                      for (final destination in androidPrimaryDestinations)
-                        if (visible.contains(destination))
-                          Expanded(
-                            child: TfNavItem.bottom(
-                              key: ValueKey('bottom-${destination.name}'),
-                              icon: TfNavDestinationIcon.iconOf(destination),
-                              label: destinationLabel(context, destination),
-                              selected: destination == current,
-                              onPressed: () => _goTo(destination),
+            TourAnchor(
+              target: TourTarget.navigation,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: c.surface,
+                  border: Border(top: BorderSide(color: c.borderDivider)),
+                ),
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: TfSpacing.s3,
+                      vertical: TfSpacing.s2,
+                    ),
+                    child: Row(
+                      children: [
+                        for (final destination in androidPrimaryDestinations)
+                          if (visible.contains(destination))
+                            Expanded(
+                              child: _anchored(
+                                destination,
+                                TfNavItem.bottom(
+                                  key: ValueKey('bottom-${destination.name}'),
+                                  icon:
+                                      TfNavDestinationIcon.iconOf(destination),
+                                  label: destinationLabel(context, destination),
+                                  selected: destination == current,
+                                  onPressed: () => _goTo(destination),
+                                ),
+                              ),
                             ),
+                        Expanded(
+                          child: TfNavItem.bottom(
+                            key: const ValueKey('bottom-more'),
+                            icon: TfIcons.more,
+                            label: l10n.navMore,
+                            selected: onMore,
+                            onPressed: () => _openMore(context, visible),
                           ),
-                      Expanded(
-                        child: TfNavItem.bottom(
-                          key: const ValueKey('bottom-more'),
-                          icon: TfIcons.more,
-                          label: l10n.navMore,
-                          selected: onMore,
-                          onPressed: () => _openMore(context, visible),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -168,6 +180,12 @@ class AndroidShell extends ConsumerWidget {
       ),
     );
   }
+
+  /// The Focus slot is what the tour's Focus step points at.
+  static Widget _anchored(TfDestination destination, Widget item) =>
+      destination == TfDestination.focus
+          ? TourAnchor(target: TourTarget.focus, child: item)
+          : item;
 }
 
 class _TopBar extends ConsumerWidget {
@@ -201,11 +219,14 @@ class _TopBar extends ConsumerWidget {
               ),
               // Opens the command palette overlay. There is no notification
               // bell: nothing stands behind it yet (D5).
-              TfIconButton(
-                icon: TfIcons.search,
-                semanticLabel: l10n.shellSearchHint,
-                onPressed: () =>
-                    launchCommandPalette(context, ref, asSheet: true),
+              TourAnchor(
+                target: TourTarget.search,
+                child: TfIconButton(
+                  icon: TfIcons.search,
+                  semanticLabel: l10n.shellSearchHint,
+                  onPressed: () =>
+                      launchCommandPalette(context, ref, asSheet: true),
+                ),
               ),
             ],
           ),

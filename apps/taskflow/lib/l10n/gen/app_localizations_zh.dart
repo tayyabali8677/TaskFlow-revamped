@@ -23139,4 +23139,96 @@ class AppLocalizationsZh extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return '三个最大类别的每月支出，$category 居首，从 $first 到 $last。';
   }
+
+  @override
+  String get tourWelcomeTitle => '欢迎使用 TaskFlow';
+
+  @override
+  String get tourWelcomeBody => '简单看看各项功能在哪里。大约一分钟，任何一步都可以停止。';
+
+  @override
+  String get tourNavTitle => '一切各有其位';
+
+  @override
+  String get tourNavBodyDesktop => '侧边栏包含“今天”“任务”以及你选择的每个模块。在设置中隐藏的模块不会显示。';
+
+  @override
+  String get tourNavBodyAndroid => '底部栏包含“今天”“任务”“日历”和“专注”。“更多”可打开其余全部内容。';
+
+  @override
+  String get tourCaptureTitle => '快速添加任何内容';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      '“新建”会打开快速记录。输入带日期或标签的任务，例如“明天给 Sam 打电话 #家”。在任何地方都可以按 Ctrl+N。';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      '添加按钮会打开快速记录。输入带日期或标签的任务，例如“明天给 Sam 打电话 #家”。';
+
+  @override
+  String get tourSearchTitle => '查找并跳转';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      '搜索可以查找任务、笔记和页面，也能执行命令。在任何地方按 Ctrl+K 即可打开。';
+
+  @override
+  String get tourSearchBodyAndroid => '搜索可以查找任务、笔记和页面，也能执行命令。';
+
+  @override
+  String get tourFocusTitle => '专注于一件事';
+
+  @override
+  String get tourFocusBody => '“专注”会为眼前的任务计时，并记录你的专注时段。';
+
+  @override
+  String get tourReplayTitle => '导览到此结束';
+
+  @override
+  String get tourReplayBody => '你可以随时在“设置”的“帮助”中再看一次。';
+
+  @override
+  String get tourOfferLabel => '导览邀请';
+
+  @override
+  String get tourOfferTitle => '第一次使用？';
+
+  @override
+  String get tourOfferBody => '用一分钟看看各项功能在哪里。任何一步都可以停止。';
+
+  @override
+  String get tourOfferStart => '开始导览';
+
+  @override
+  String get tourOfferLater => '以后再说';
+
+  @override
+  String get tourBubbleLabel => '导览';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get tourNotOnScreen => '这一部分目前不在屏幕上，因此没有高亮显示。';
+
+  @override
+  String get tourNext => '下一步';
+
+  @override
+  String get tourBack => '上一步';
+
+  @override
+  String get tourDone => '完成';
+
+  @override
+  String get tourSkip => '跳过导览';
+
+  @override
+  String get tourHelpStart => '开始导览';
+
+  @override
+  String get tourPaletteCommand => '开始导览';
 }

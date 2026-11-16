@@ -9887,6 +9887,62 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get fanlNeedsTrend => _p(super.fanlNeedsTrend);
   @override
+  String get tourWelcomeTitle => _p(super.tourWelcomeTitle);
+  @override
+  String get tourWelcomeBody => _p(super.tourWelcomeBody);
+  @override
+  String get tourNavTitle => _p(super.tourNavTitle);
+  @override
+  String get tourNavBodyDesktop => _p(super.tourNavBodyDesktop);
+  @override
+  String get tourNavBodyAndroid => _p(super.tourNavBodyAndroid);
+  @override
+  String get tourCaptureTitle => _p(super.tourCaptureTitle);
+  @override
+  String get tourCaptureBodyDesktop => _p(super.tourCaptureBodyDesktop);
+  @override
+  String get tourCaptureBodyAndroid => _p(super.tourCaptureBodyAndroid);
+  @override
+  String get tourSearchTitle => _p(super.tourSearchTitle);
+  @override
+  String get tourSearchBodyDesktop => _p(super.tourSearchBodyDesktop);
+  @override
+  String get tourSearchBodyAndroid => _p(super.tourSearchBodyAndroid);
+  @override
+  String get tourFocusTitle => _p(super.tourFocusTitle);
+  @override
+  String get tourFocusBody => _p(super.tourFocusBody);
+  @override
+  String get tourReplayTitle => _p(super.tourReplayTitle);
+  @override
+  String get tourReplayBody => _p(super.tourReplayBody);
+  @override
+  String get tourOfferLabel => _p(super.tourOfferLabel);
+  @override
+  String get tourOfferTitle => _p(super.tourOfferTitle);
+  @override
+  String get tourOfferBody => _p(super.tourOfferBody);
+  @override
+  String get tourOfferStart => _p(super.tourOfferStart);
+  @override
+  String get tourOfferLater => _p(super.tourOfferLater);
+  @override
+  String get tourBubbleLabel => _p(super.tourBubbleLabel);
+  @override
+  String get tourNotOnScreen => _p(super.tourNotOnScreen);
+  @override
+  String get tourNext => _p(super.tourNext);
+  @override
+  String get tourBack => _p(super.tourBack);
+  @override
+  String get tourDone => _p(super.tourDone);
+  @override
+  String get tourSkip => _p(super.tourSkip);
+  @override
+  String get tourHelpStart => _p(super.tourHelpStart);
+  @override
+  String get tourPaletteCommand => _p(super.tourPaletteCommand);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -13051,4 +13107,7 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String fanlTrendSummary(String category, String first, String last) =>
       _p(super.fanlTrendSummary(category, first, last));
+  @override
+  String tourStepCount(int current, int total) =>
+      _p(super.tourStepCount(current, total));
 }

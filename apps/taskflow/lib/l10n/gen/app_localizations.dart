@@ -37290,6 +37290,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly spending in the three biggest categories, led by {category}, from {first} to {last}.'**
   String fanlTrendSummary(String category, String first, String last);
+
+  /// No description provided for @tourWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to TaskFlow'**
+  String get tourWelcomeTitle;
+
+  /// No description provided for @tourWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A short look at where things are. It takes about a minute, and you can stop at any step.'**
+  String get tourWelcomeBody;
+
+  /// No description provided for @tourNavTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything has a place'**
+  String get tourNavTitle;
+
+  /// No description provided for @tourNavBodyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'The sidebar holds Today, Tasks and every module you chose. Modules you hid in Settings are not shown.'**
+  String get tourNavBodyDesktop;
+
+  /// No description provided for @tourNavBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar at the bottom holds Today, Tasks, Calendar and Focus. More opens everything else.'**
+  String get tourNavBodyAndroid;
+
+  /// No description provided for @tourCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anything fast'**
+  String get tourCaptureTitle;
+
+  /// No description provided for @tourCaptureBodyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'New opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\". Ctrl+N works from anywhere.'**
+  String get tourCaptureBodyDesktop;
+
+  /// No description provided for @tourCaptureBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'The add button opens quick capture. Type a task with a date or a tag, such as \"call Sam tomorrow #home\".'**
+  String get tourCaptureBodyAndroid;
+
+  /// No description provided for @tourSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and jump'**
+  String get tourSearchTitle;
+
+  /// No description provided for @tourSearchBodyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Search finds tasks, notes and screens, and runs commands. Ctrl+K opens it from anywhere.'**
+  String get tourSearchBodyDesktop;
+
+  /// No description provided for @tourSearchBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Search finds tasks, notes and screens, and runs commands.'**
+  String get tourSearchBodyAndroid;
+
+  /// No description provided for @tourFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus on one thing'**
+  String get tourFocusTitle;
+
+  /// No description provided for @tourFocusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus runs a timer for the task in front of you and keeps a record of your sessions.'**
+  String get tourFocusBody;
+
+  /// No description provided for @tourReplayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That is the tour'**
+  String get tourReplayTitle;
+
+  /// No description provided for @tourReplayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take it again any time from Settings, Help.'**
+  String get tourReplayBody;
+
+  /// No description provided for @tourOfferLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided tour offer'**
+  String get tourOfferLabel;
+
+  /// No description provided for @tourOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get tourOfferTitle;
+
+  /// No description provided for @tourOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a one-minute tour of where things are. You can stop at any step.'**
+  String get tourOfferBody;
+
+  /// No description provided for @tourOfferStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tour'**
+  String get tourOfferStart;
+
+  /// No description provided for @tourOfferLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get tourOfferLater;
+
+  /// No description provided for @tourBubbleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided tour'**
+  String get tourBubbleLabel;
+
+  /// Where the tour is, for example Step 2 of 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String tourStepCount(int current, int total);
+
+  /// No description provided for @tourNotOnScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'This part is not on screen right now, so it is not highlighted.'**
+  String get tourNotOnScreen;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tourBack;
+
+  /// No description provided for @tourDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tourDone;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip tour'**
+  String get tourSkip;
+
+  /// No description provided for @tourHelpStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the guided tour'**
+  String get tourHelpStart;
+
+  /// No description provided for @tourPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the guided tour'**
+  String get tourPaletteCommand;
 }
 
 class _AppLocalizationsDelegate

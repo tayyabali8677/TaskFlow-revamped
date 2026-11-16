@@ -24059,4 +24059,104 @@ class AppLocalizationsUr extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'تین سب سے بڑے زمروں کا ماہانہ خرچ، ⁨$category⁩ سب سے آگے، ⁨$first⁩ سے ⁨$last⁩ تک۔';
   }
+
+  @override
+  String get tourWelcomeTitle => 'TaskFlow میں خوش آمدید';
+
+  @override
+  String get tourWelcomeBody =>
+      'ایک مختصر جائزہ کہ چیزیں کہاں ہیں۔ تقریباً ایک منٹ لگتا ہے، اور آپ کسی بھی قدم پر رک سکتے ہیں۔';
+
+  @override
+  String get tourNavTitle => 'ہر چیز کی اپنی جگہ ہے';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'سائیڈ بار میں آج، کام اور ہر وہ ماڈیول ہے جو آپ نے چنا۔ ترتیبات میں چھپائے گئے ماڈیول نظر نہیں آتے۔';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'نیچے کی بار میں آج، کام، کیلنڈر اور فوکس ہیں۔ مزید باقی سب کچھ کھولتا ہے۔';
+
+  @override
+  String get tourCaptureTitle => 'کچھ بھی جلدی شامل کریں';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'نیا فوری اندراج کھولتا ہے۔ تاریخ یا ٹیگ کے ساتھ کام لکھیں، جیسے \"کل سام کو فون #گھر\"۔ Ctrl+N کہیں سے بھی کام کرتا ہے۔';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'شامل کرنے کا بٹن فوری اندراج کھولتا ہے۔ تاریخ یا ٹیگ کے ساتھ کام لکھیں، جیسے \"کل سام کو فون #گھر\"۔';
+
+  @override
+  String get tourSearchTitle => 'تلاش کریں اور پہنچیں';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'تلاش کام، نوٹس اور اسکرینیں ڈھونڈتی ہے، اور کمانڈز چلاتی ہے۔ Ctrl+K اسے کہیں سے بھی کھولتا ہے۔';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'تلاش کام، نوٹس اور اسکرینیں ڈھونڈتی ہے، اور کمانڈز چلاتی ہے۔';
+
+  @override
+  String get tourFocusTitle => 'ایک کام پر توجہ دیں';
+
+  @override
+  String get tourFocusBody =>
+      'فوکس سامنے والے کام کے لیے ٹائمر چلاتا ہے اور آپ کے سیشنز کا ریکارڈ رکھتا ہے۔';
+
+  @override
+  String get tourReplayTitle => 'یہ تھا تعارفی دورہ';
+
+  @override
+  String get tourReplayBody =>
+      'آپ اسے کسی بھی وقت ترتیبات، مدد سے دوبارہ دیکھ سکتے ہیں۔';
+
+  @override
+  String get tourOfferLabel => 'رہنما دورے کی پیشکش';
+
+  @override
+  String get tourOfferTitle => 'نئے ہیں؟';
+
+  @override
+  String get tourOfferBody =>
+      'ایک منٹ کا دورہ کریں کہ چیزیں کہاں ہیں۔ آپ کسی بھی قدم پر رک سکتے ہیں۔';
+
+  @override
+  String get tourOfferStart => 'دورہ شروع کریں';
+
+  @override
+  String get tourOfferLater => 'ابھی نہیں';
+
+  @override
+  String get tourBubbleLabel => 'رہنما دورہ';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'قدم $current از $total';
+  }
+
+  @override
+  String get tourNotOnScreen =>
+      'یہ حصہ ابھی اسکرین پر نہیں ہے، اس لیے نمایاں نہیں کیا گیا۔';
+
+  @override
+  String get tourNext => 'اگلا';
+
+  @override
+  String get tourBack => 'پیچھے';
+
+  @override
+  String get tourDone => 'مکمل';
+
+  @override
+  String get tourSkip => 'دورہ چھوڑیں';
+
+  @override
+  String get tourHelpStart => 'رہنما دورہ کریں';
+
+  @override
+  String get tourPaletteCommand => 'رہنما دورہ کریں';
 }

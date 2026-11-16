@@ -6,6 +6,7 @@ import 'src/bootstrap/bootstrap_gate.dart';
 import 'src/core/errors/error_reporter.dart';
 import 'src/features/onboarding/onboarding_providers.dart';
 import 'src/features/progression/progression_lifecycle.dart';
+import 'src/features/tour/tour_controller.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +24,8 @@ void main() {
         errorReporterProvider.overrideWithValue(reporter),
         // First run opens setup (skippable); tests leave this off.
         onboardingEnabledProvider.overrideWithValue(true),
+        // After setup, offer the guided tour once; tests leave this off.
+        tourOfferEnabledProvider.overrideWithValue(true),
         // Daily login, hard-mode sweep, season end and the automation ticker.
         progressionLifecycleEnabledProvider.overrideWithValue(true),
       ],

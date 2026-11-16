@@ -24736,4 +24736,103 @@ class AppLocalizationsAr extends AppLocalizations {
   String fanlTrendSummary(String category, String first, String last) {
     return 'الإنفاق الشهري لأكبر ثلاث فئات، تتصدرها ⁨$category⁩، من ⁨$first⁩ إلى ⁨$last⁩.';
   }
+
+  @override
+  String get tourWelcomeTitle => 'مرحبًا بك في TaskFlow';
+
+  @override
+  String get tourWelcomeBody =>
+      'نظرة قصيرة على مكان كل شيء. تستغرق نحو دقيقة، ويمكنك التوقف عند أي خطوة.';
+
+  @override
+  String get tourNavTitle => 'لكل شيء مكانه';
+
+  @override
+  String get tourNavBodyDesktop =>
+      'يضم الشريط الجانبي اليوم والمهام وكل وحدة اخترتها. الوحدات التي أخفيتها في الإعدادات لا تظهر.';
+
+  @override
+  String get tourNavBodyAndroid =>
+      'يضم الشريط السفلي اليوم والمهام والتقويم والتركيز. يفتح «المزيد» كل ما عدا ذلك.';
+
+  @override
+  String get tourCaptureTitle => 'أضف أي شيء بسرعة';
+
+  @override
+  String get tourCaptureBodyDesktop =>
+      'يفتح «جديد» الالتقاط السريع. اكتب مهمة بتاريخ أو وسم، مثل «اتصل بسام غدًا #البيت». يعمل Ctrl+N من أي مكان.';
+
+  @override
+  String get tourCaptureBodyAndroid =>
+      'يفتح زر الإضافة الالتقاط السريع. اكتب مهمة بتاريخ أو وسم، مثل «اتصل بسام غدًا #البيت».';
+
+  @override
+  String get tourSearchTitle => 'ابحث وانتقل';
+
+  @override
+  String get tourSearchBodyDesktop =>
+      'يعثر البحث على المهام والملاحظات والشاشات، وينفّذ الأوامر. يفتحه Ctrl+K من أي مكان.';
+
+  @override
+  String get tourSearchBodyAndroid =>
+      'يعثر البحث على المهام والملاحظات والشاشات، وينفّذ الأوامر.';
+
+  @override
+  String get tourFocusTitle => 'ركّز على شيء واحد';
+
+  @override
+  String get tourFocusBody =>
+      'يشغّل التركيز مؤقتًا للمهمة التي أمامك ويحفظ سجلًا لجلساتك.';
+
+  @override
+  String get tourReplayTitle => 'انتهت الجولة';
+
+  @override
+  String get tourReplayBody =>
+      'يمكنك إعادتها في أي وقت من الإعدادات، المساعدة.';
+
+  @override
+  String get tourOfferLabel => 'عرض الجولة الإرشادية';
+
+  @override
+  String get tourOfferTitle => 'جديد هنا؟';
+
+  @override
+  String get tourOfferBody =>
+      'خذ جولة مدتها دقيقة لترى مكان كل شيء. يمكنك التوقف عند أي خطوة.';
+
+  @override
+  String get tourOfferStart => 'ابدأ الجولة';
+
+  @override
+  String get tourOfferLater => 'ليس الآن';
+
+  @override
+  String get tourBubbleLabel => 'جولة إرشادية';
+
+  @override
+  String tourStepCount(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get tourNotOnScreen => 'هذا الجزء ليس على الشاشة الآن، لذا لا يُبرَز.';
+
+  @override
+  String get tourNext => 'التالي';
+
+  @override
+  String get tourBack => 'السابق';
+
+  @override
+  String get tourDone => 'تم';
+
+  @override
+  String get tourSkip => 'تخطي الجولة';
+
+  @override
+  String get tourHelpStart => 'ابدأ الجولة الإرشادية';
+
+  @override
+  String get tourPaletteCommand => 'ابدأ الجولة الإرشادية';
 }
