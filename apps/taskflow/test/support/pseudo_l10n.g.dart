@@ -678,6 +678,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get tasklistEmptyFirst => _p(super.tasklistEmptyFirst);
   @override
+  String get tasklistEmptyFirstTouch => _p(super.tasklistEmptyFirstTouch);
+  @override
   String get tasklistEmptyFirstAction => _p(super.tasklistEmptyFirstAction);
   @override
   String get tasklistEmptyNoResultsTitle =>

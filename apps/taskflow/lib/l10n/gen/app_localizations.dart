@@ -749,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataBackupBackToSettings.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
+  /// **'Back to Settings'**
   String get dataBackupBackToSettings;
 
   /// No description provided for @dataBackupTitle.
@@ -2593,6 +2593,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your first task above, or capture one with Ctrl+N.'**
   String get tasklistEmptyFirst;
+
+  /// No description provided for @tasklistEmptyFirstTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first task above, or tap the capture button.'**
+  String get tasklistEmptyFirstTouch;
 
   /// No description provided for @tasklistEmptyFirstAction.
   ///
@@ -7578,7 +7584,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncBack.
   ///
   /// In en, this message translates to:
-  /// **'Back to settings'**
+  /// **'Back to Settings'**
   String get syncBack;
 
   /// No description provided for @syncTitle.
@@ -27084,7 +27090,7 @@ abstract class AppLocalizations {
   /// No description provided for @cfieldBack.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
+  /// **'Back to Settings'**
   String get cfieldBack;
 
   /// No description provided for @cfieldIntro.
@@ -27642,7 +27648,7 @@ abstract class AppLocalizations {
   /// No description provided for @peopleBack.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
+  /// **'Back to Settings'**
   String get peopleBack;
 
   /// No description provided for @peopleIntro.
@@ -28932,7 +28938,7 @@ abstract class AppLocalizations {
   /// No description provided for @ganttLegend.
   ///
   /// In en, this message translates to:
-  /// **'Bar colour shows status. The filled part shows progress. The copper line is today.'**
+  /// **'Bar colour shows status. The filled part shows progress. The vertical line is today.'**
   String get ganttLegend;
 
   /// No description provided for @ganttArrowsFailed.
@@ -35534,7 +35540,7 @@ abstract class AppLocalizations {
   /// No description provided for @cateditBack.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
+  /// **'Back to Settings'**
   String get cateditBack;
 
   /// No description provided for @cateditListTitle.

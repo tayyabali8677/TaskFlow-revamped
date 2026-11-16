@@ -372,7 +372,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDataRowBackupFailed => '上次自动备份未完成。打开查看详情。';
 
   @override
-  String get dataBackupBackToSettings => '设置';
+  String get dataBackupBackToSettings => '返回设置';
 
   @override
   String get dataBackupTitle => '数据与备份';
@@ -1626,6 +1626,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tasklistEmptyFirst => '在上方添加你的第一个任务，或按 Ctrl+N 快速捕捉。';
+
+  @override
+  String get tasklistEmptyFirstTouch => '在上方添加你的第一个任务，或点按捕捉按钮。';
 
   @override
   String get tasklistEmptyFirstAction => '捕捉任务';
@@ -16749,7 +16752,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cfieldTitle => '自定义字段';
 
   @override
-  String get cfieldBack => '设置';
+  String get cfieldBack => '返回设置';
 
   @override
   String get cfieldIntro => '字段会显示在每个任务的详情中。删除字段会从所有任务中移除它的值。';
@@ -17096,7 +17099,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get peopleTitle => '人员';
 
   @override
-  String get peopleBack => '设置';
+  String get peopleBack => '返回设置';
 
   @override
   String get peopleIntro => '可以从此列表中把任务分配给某人。删除某人会保留其任务，并使其变为未分配。';
@@ -17900,7 +17903,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ganttCriticalPath => '显示关键路径';
 
   @override
-  String get ganttLegend => '条的颜色表示状态，填充部分表示进度，铜色线表示今天。';
+  String get ganttLegend => '条的颜色表示状态，填充部分表示进度，竖线表示今天。';
 
   @override
   String get ganttArrowsFailed => '无法加载依赖关系箭头。条形图仍然显示。';
@@ -22123,7 +22126,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cateditTitle => '分类';
 
   @override
-  String get cateditBack => '设置';
+  String get cateditBack => '返回设置';
 
   @override
   String get cateditListTitle => '正在使用的分类';

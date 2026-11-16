@@ -389,7 +389,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'La última copia automática no terminó. Ábrela para ver los detalles.';
 
   @override
-  String get dataBackupBackToSettings => 'Ajustes';
+  String get dataBackupBackToSettings => 'Volver a Ajustes';
 
   @override
   String get dataBackupTitle => 'Datos y copias de seguridad';
@@ -1711,6 +1711,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tasklistEmptyFirst =>
       'Agrega tu primera tarea arriba o captura una con Ctrl+N.';
+
+  @override
+  String get tasklistEmptyFirstTouch =>
+      'Agrega tu primera tarea arriba o toca el botón de captura.';
 
   @override
   String get tasklistEmptyFirstAction => 'Capturar una tarea';
@@ -4749,7 +4753,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get syncRowBodyOn => 'Activada';
 
   @override
-  String get syncBack => 'Volver a ajustes';
+  String get syncBack => 'Volver a Ajustes';
 
   @override
   String get syncTitle => 'Sincronización';
@@ -17489,7 +17493,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cfieldTitle => 'Campos personalizados';
 
   @override
-  String get cfieldBack => 'Ajustes';
+  String get cfieldBack => 'Volver a Ajustes';
 
   @override
   String get cfieldIntro =>
@@ -17847,7 +17851,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get peopleTitle => 'Personas';
 
   @override
-  String get peopleBack => 'Ajustes';
+  String get peopleBack => 'Volver a Ajustes';
 
   @override
   String get peopleIntro =>
@@ -18692,7 +18696,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ganttLegend =>
-      'El color de la barra muestra el estado. La parte rellena muestra el progreso. La línea cobre es hoy.';
+      'El color de la barra muestra el estado. La parte rellena muestra el progreso. La línea vertical es hoy.';
 
   @override
   String get ganttArrowsFailed =>
@@ -23129,7 +23133,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cateditTitle => 'Categorías';
 
   @override
-  String get cateditBack => 'Ajustes';
+  String get cateditBack => 'Volver a Ajustes';
 
   @override
   String get cateditListTitle => 'Categorías en uso';

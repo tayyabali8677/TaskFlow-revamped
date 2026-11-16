@@ -387,7 +387,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'آخری خودکار بیک اپ مکمل نہیں ہوا۔ تفصیل کے لیے کھولیں۔';
 
   @override
-  String get dataBackupBackToSettings => 'ترتیبات';
+  String get dataBackupBackToSettings => 'ترتیبات پر واپس';
 
   @override
   String get dataBackupTitle => 'ڈیٹا اور بیک اپ';
@@ -1704,6 +1704,10 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get tasklistEmptyFirst =>
       'اوپر اپنا پہلا کام شامل کریں، یا Ctrl+N سے کام درج کریں۔';
+
+  @override
+  String get tasklistEmptyFirstTouch =>
+      'اوپر اپنا پہلا کام شامل کریں، یا شامل کرنے کا بٹن دبائیں۔';
 
   @override
   String get tasklistEmptyFirstAction => 'کام درج کریں';
@@ -17387,7 +17391,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cfieldTitle => 'حسب ضرورت خانے';
 
   @override
-  String get cfieldBack => 'ترتیبات';
+  String get cfieldBack => 'ترتیبات پر واپس';
 
   @override
   String get cfieldIntro =>
@@ -17741,7 +17745,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get peopleTitle => 'لوگ';
 
   @override
-  String get peopleBack => 'ترتیبات';
+  String get peopleBack => 'ترتیبات پر واپس';
 
   @override
   String get peopleIntro =>
@@ -18580,7 +18584,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get ganttLegend =>
-      'پٹی کا رنگ حالت بتاتا ہے۔ بھرا ہوا حصہ پیش رفت بتاتا ہے۔ تانبے کی لکیر آج ہے۔';
+      'پٹی کا رنگ حالت بتاتا ہے۔ بھرا ہوا حصہ پیش رفت بتاتا ہے۔ عمودی لکیر آج ہے۔';
 
   @override
   String get ganttArrowsFailed =>
@@ -22977,7 +22981,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cateditTitle => 'زمرے';
 
   @override
-  String get cateditBack => 'ترتیبات';
+  String get cateditBack => 'ترتیبات پر واپس';
 
   @override
   String get cateditListTitle => 'استعمال میں زمرے';

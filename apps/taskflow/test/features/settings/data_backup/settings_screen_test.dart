@@ -92,7 +92,7 @@ void main() {
       findsWidgets,
     );
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.text('Back to Settings'));
     await h.settle(4);
     expect(find.text('Backups and import'), findsOneWidget);
   });

@@ -165,6 +165,12 @@ final class _PanelPageState extends State<_PanelPage> {
 
   Widget _header(BuildContext context, {required IconData closeIcon}) {
     final c = TfColorSet.of(context);
+    final closeButton = TfIconButton(
+      icon: closeIcon,
+      semanticLabel: widget.closeLabel,
+      tooltip: widget.closeLabel,
+      onPressed: () => Navigator.of(context).maybePop(),
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.borderDivider)),
@@ -176,6 +182,9 @@ final class _PanelPageState extends State<_PanelPage> {
         ),
         child: Row(
           children: [
+            // A back arrow (the full-screen form on a phone) leads, where
+            // back is expected; the drawer's close button trails.
+            if (closeIcon == Symbols.arrow_back) closeButton,
             Expanded(
               child: Semantics(
                 header: true,
@@ -187,12 +196,7 @@ final class _PanelPageState extends State<_PanelPage> {
                 ),
               ),
             ),
-            TfIconButton(
-              icon: closeIcon,
-              semanticLabel: widget.closeLabel,
-              tooltip: widget.closeLabel,
-              onPressed: () => Navigator.of(context).maybePop(),
-            ),
+            if (closeIcon != Symbols.arrow_back) closeButton,
           ],
         ),
       ),

@@ -193,7 +193,8 @@ class _Capabilities extends StatelessWidget {
           Text(
             capabilitiesLine(l10n, caps),
             key: const ValueKey('blocker-caps-line'),
-            style: text.headlineSmall,
+            // A sentence, not a heading: the card's own title is the heading.
+            style: text.bodyLarge,
           ),
           if (!caps.canEnforce) ...[
             const SizedBox(height: TfSpacing.s2),

@@ -387,7 +387,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The last automatic backup did not finish. Open to see details.';
 
   @override
-  String get dataBackupBackToSettings => 'Settings';
+  String get dataBackupBackToSettings => 'Back to Settings';
 
   @override
   String get dataBackupTitle => 'Data and backup';
@@ -1705,6 +1705,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tasklistEmptyFirst =>
       'Add your first task above, or capture one with Ctrl+N.';
+
+  @override
+  String get tasklistEmptyFirstTouch =>
+      'Add your first task above, or tap the capture button.';
 
   @override
   String get tasklistEmptyFirstAction => 'Capture a task';
@@ -4723,7 +4727,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncRowBodyOn => 'On';
 
   @override
-  String get syncBack => 'Back to settings';
+  String get syncBack => 'Back to Settings';
 
   @override
   String get syncTitle => 'Sync';
@@ -17371,7 +17375,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cfieldTitle => 'Custom fields';
 
   @override
-  String get cfieldBack => 'Settings';
+  String get cfieldBack => 'Back to Settings';
 
   @override
   String get cfieldIntro =>
@@ -17728,7 +17732,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get peopleTitle => 'People';
 
   @override
-  String get peopleBack => 'Settings';
+  String get peopleBack => 'Back to Settings';
 
   @override
   String get peopleIntro =>
@@ -18567,7 +18571,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ganttLegend =>
-      'Bar colour shows status. The filled part shows progress. The copper line is today.';
+      'Bar colour shows status. The filled part shows progress. The vertical line is today.';
 
   @override
   String get ganttArrowsFailed =>
@@ -22976,7 +22980,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cateditTitle => 'Categories';
 
   @override
-  String get cateditBack => 'Settings';
+  String get cateditBack => 'Back to Settings';
 
   @override
   String get cateditListTitle => 'Categories in use';

@@ -215,7 +215,11 @@ class _SleepEntryState extends ConsumerState<SleepEntry> {
                 minutes == null
                     ? l10n.sleepDurationUnknown
                     : l10n.sleepDuration(durationText(l10n, minutes)),
-                style: theme.textTheme.headlineSmall,
+                // The hint to choose both times is a sentence, the result a
+                // figure.
+                style: minutes == null
+                    ? theme.textTheme.bodyLarge
+                    : theme.textTheme.headlineSmall,
               ),
               if (minutes != null) ...[
                 if (crosses)

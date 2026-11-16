@@ -390,7 +390,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يكتمل آخر نسخ احتياطي تلقائي. افتح لرؤية التفاصيل.';
 
   @override
-  String get dataBackupBackToSettings => 'الإعدادات';
+  String get dataBackupBackToSettings => 'الرجوع إلى الإعدادات';
 
   @override
   String get dataBackupTitle => 'البيانات والنسخ الاحتياطي';
@@ -1796,6 +1796,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tasklistEmptyFirst =>
       'أضف مهمتك الأولى في الأعلى، أو أنشئ واحدة بالضغط على Ctrl+N.';
+
+  @override
+  String get tasklistEmptyFirstTouch =>
+      'أضف مهمتك الأولى في الأعلى، أو اضغط زر الإضافة لإنشاء واحدة.';
 
   @override
   String get tasklistEmptyFirstAction => 'إضافة مهمة';
@@ -17826,7 +17830,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cfieldTitle => 'الحقول المخصصة';
 
   @override
-  String get cfieldBack => 'الإعدادات';
+  String get cfieldBack => 'الرجوع إلى الإعدادات';
 
   @override
   String get cfieldIntro =>
@@ -18193,7 +18197,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get peopleTitle => 'الأشخاص';
 
   @override
-  String get peopleBack => 'الإعدادات';
+  String get peopleBack => 'الرجوع إلى الإعدادات';
 
   @override
   String get peopleIntro =>
@@ -19056,7 +19060,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ganttLegend =>
-      'يدل لون الشريط على الحالة. ويدل الجزء الممتلئ على التقدم. والخط النحاسي هو اليوم.';
+      'يدل لون الشريط على الحالة. ويدل الجزء الممتلئ على التقدم. والخط العمودي هو اليوم.';
 
   @override
   String get ganttArrowsFailed =>
@@ -23626,7 +23630,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cateditTitle => 'الفئات';
 
   @override
-  String get cateditBack => 'الإعدادات';
+  String get cateditBack => 'الرجوع إلى الإعدادات';
 
   @override
   String get cateditListTitle => 'الفئات المستخدمة';
