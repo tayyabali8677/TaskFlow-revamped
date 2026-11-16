@@ -333,7 +333,7 @@ final class _TfProgressBarState extends State<TfProgressBar>
                         duration: TfMotion.of(context).base,
                         curve: TfMotion.of(context).standard,
                         width: w * value,
-                        color: c.copperFill,
+                        color: c.accentFill,
                       ),
                     );
                   }
@@ -343,7 +343,7 @@ final class _TfProgressBarState extends State<TfProgressBar>
                     // moving.
                     return Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: Container(width: segment, color: c.copperFill),
+                      child: Container(width: segment, color: c.accentFill),
                     );
                   }
                   return AnimatedBuilder(
@@ -355,7 +355,7 @@ final class _TfProgressBarState extends State<TfProgressBar>
                           width: segment,
                           top: 0,
                           bottom: 0,
-                          child: ColoredBox(color: c.copperFill),
+                          child: ColoredBox(color: c.accentFill),
                         ),
                       ],
                     ),

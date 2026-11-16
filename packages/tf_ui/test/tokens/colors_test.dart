@@ -19,7 +19,7 @@ void main() {
       expect(g.surface, const Color(0xFFFCFAF5));
       expect(g.textPrimary, const Color(0xFF17211C));
       expect(g.primary, const Color(0xFF1B5E45));
-      expect(g.copperFill, const Color(0xFF2A7A5A));
+      expect(g.accentFill, const Color(0xFF2A7A5A));
       expect(g.signalText, const Color(0xFFB14510));
       expect(g.signalFill, const Color(0xFFE55D1F));
       expect(g.dangerText, const Color(0xFFB3213A));
@@ -54,8 +54,8 @@ void main() {
     test('canvas, accent and danger, per TOKENS.md section 21.2', () {
       expect(l.background, const Color(0xFFF5F9F7));
       expect(d.background, const Color(0xFF08100E));
-      expect(l.copperText, const Color(0xFF0B7A71));
-      expect(l.copperFill, const Color(0xFF0E9488));
+      expect(l.accentText, const Color(0xFF0B7A71));
+      expect(l.accentFill, const Color(0xFF0E9488));
       expect(l.dangerFill, const Color(0xFFD23A3A));
       expect(l.dangerText, const Color(0xFFC42B2B));
       expect(l.sidebar.background, const Color(0xFFEBF3EF));
@@ -65,14 +65,14 @@ void main() {
 
     test('primary is the accent text value in both themes', () {
       for (final c in [l, d]) {
-        expect(c.primary, c.copperText);
+        expect(c.primary, c.accentText);
       }
     });
 
     test('the signal repeats the accent, as the today label drew before', () {
-      expect(l.signalText, l.copperText);
-      expect(l.signalFill, l.copperFill);
-      expect(d.signalText, d.copperText);
+      expect(l.signalText, l.accentText);
+      expect(l.signalFill, l.accentFill);
+      expect(d.signalText, d.accentText);
       expect(TfPalettes.tidewater.signal.sharesAccent, isTrue);
     });
 
@@ -90,11 +90,11 @@ void main() {
       const l = classicLight;
       expect(l.background, const Color(0xFFFAF8F3));
       expect(l.primary, const Color(0xFF0F2747));
-      expect(l.copperFill, const Color(0xFFB87333));
+      expect(l.accentFill, const Color(0xFFB87333));
       expect(l.sidebar.background, const Color(0xFF0F2747));
       expect(classicDark.sidebar.background, const Color(0xFF0F2747));
       expect(classicDark.surface, const Color(0xFF111B2E));
-      expect(classicDark.copperFill, const Color(0xFFD28B57));
+      expect(classicDark.accentFill, const Color(0xFFD28B57));
     });
   });
 
@@ -124,7 +124,7 @@ void main() {
       test('chart ramp is the lead accent plus four neutral steps', () {
         for (final c in [palette.light, palette.dark]) {
           expect(c.chart, hasLength(5));
-          expect(c.chart.first, c.copperFill);
+          expect(c.chart.first, c.accentFill);
           for (final mark in c.chart) {
             expect(contrastRatio(mark, c.surface), greaterThanOrEqualTo(3.0));
           }
@@ -166,9 +166,9 @@ void main() {
 
   test('TfColorSet.copyWith replaces only what it is given', () {
     const base = tidewaterLight;
-    final next = base.copyWith(copperFill: const Color(0xFF123456));
-    expect(next.copperFill, const Color(0xFF123456));
-    expect(next.copperText, base.copperText);
+    final next = base.copyWith(accentFill: const Color(0xFF123456));
+    expect(next.accentFill, const Color(0xFF123456));
+    expect(next.accentText, base.accentText);
     expect(next.status, same(base.status));
     expect(next.sidebar, same(base.sidebar));
     expect(next.tooltip, base.tooltip);

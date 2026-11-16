@@ -72,11 +72,11 @@ void main() {
         await tester.pumpAndSettle();
         expect(_pill(tester).color, c.surfaceSubtle);
         final icon = tester.widget<Icon>(find.byType(Icon));
-        expect(icon.color, c.copperFill);
+        expect(icon.color, c.accentFill);
         expect(icon.fill, TfIcons.activeFill);
         expect(
           tester.widget<Text>(find.text('Tasks')).style!.color,
-          c.copperText,
+          c.accentText,
         );
       });
     }
@@ -218,7 +218,7 @@ void main() {
       expect(find.text('Home'), findsOneWidget);
       expect(
         tester.widget<Text>(find.text('Home')).style!.color,
-        TfColorSet.light.copperText,
+        TfColorSet.light.accentText,
       );
     });
   });
@@ -264,10 +264,10 @@ void main() {
         await tester.pumpAndSettle();
         final icon = tester.widget<Icon>(find.byType(Icon));
         expect(icon.fill, 1);
-        expect(icon.color, c.copperFill);
+        expect(icon.color, c.accentFill);
         expect(
           tester.widget<Text>(find.text('Home')).style!.color,
-          c.copperText,
+          c.accentText,
         );
         expect(
           tester.getSize(find.byKey(const ValueKey('tf-nav-indicator'))).width,

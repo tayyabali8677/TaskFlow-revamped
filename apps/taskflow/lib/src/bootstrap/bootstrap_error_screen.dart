@@ -142,7 +142,7 @@ class _RecoveryState extends ConsumerState<_Recovery> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         LinearProgressIndicator(
-                          color: c.copperFill,
+                          color: c.accentFill,
                           backgroundColor: c.surfaceSubtle,
                         ),
                         const SizedBox(height: TfSpacing.s2),

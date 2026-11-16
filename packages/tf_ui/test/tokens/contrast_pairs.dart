@@ -51,10 +51,10 @@ Map<String, Color> tokensOf(TfColorSet c) => {
       'primaryPressed': c.primaryPressed,
       'onPrimary': c.onPrimary,
       'onDanger': c.onDanger,
-      'onCopper': c.onCopper,
-      'copperText': c.copperText,
-      'copperFill': c.copperFill,
-      'copperSubtle': c.copperSubtle,
+      'onAccent': c.onAccent,
+      'accentText': c.accentText,
+      'accentFill': c.accentFill,
+      'accentSubtle': c.accentSubtle,
       'selected': c.selected,
       'signalText': c.signalText,
       'signalFill': c.signalFill,
@@ -119,20 +119,20 @@ List<Pair> pairsOf(TfColorSet t) {
     for (final b in backgrounds.entries) {
       add('$role on ${b.key}', colour, b.value, text);
     }
-    add('$role on accent.subtle', colour, t.copperSubtle, text);
+    add('$role on accent.subtle', colour, t.accentSubtle, text);
   }
-  for (final b in {...backgrounds, 'accent.subtle': t.copperSubtle}.entries) {
-    add('accent.text on ${b.key}', t.copperText, b.value, text);
+  for (final b in {...backgrounds, 'accent.subtle': t.accentSubtle}.entries) {
+    add('accent.text on ${b.key}', t.accentText, b.value, text);
   }
   add('primary on canvas', t.primary, t.background, ui);
   add('primary on surface', t.primary, t.surface, ui);
-  add('accent.fill on canvas', t.copperFill, t.background, ui);
-  add('accent.fill on surface', t.copperFill, t.surface, ui);
-  add('accent.fill on subtle', t.copperFill, t.surfaceSubtle, ui);
+  add('accent.fill on canvas', t.accentFill, t.background, ui);
+  add('accent.fill on surface', t.accentFill, t.surface, ui);
+  add('accent.fill on subtle', t.accentFill, t.surfaceSubtle, ui);
   add('onPrimary on primary', t.onPrimary, t.primary, text);
   add('onPrimary on hover', t.onPrimary, t.primaryHover, text);
   add('onPrimary on pressed', t.onPrimary, t.primaryPressed, text);
-  add('onCopper on accent.fill', t.onCopper, t.copperFill, ui);
+  add('onAccent on accent.fill', t.onAccent, t.accentFill, ui);
   add('text.primary on selected chip', t.textPrimary,
       mix(t.primary, t.surface, 0.12), text);
   add('text.primary on primary 10% tint', t.textPrimary,

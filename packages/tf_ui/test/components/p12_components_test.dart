@@ -124,7 +124,7 @@ void main() {
               .whereType<SegmentedRingPainter>()
               .single;
           final set = p.colorsFor(b);
-          expect(painter.doneColor, set.copperFill);
+          expect(painter.doneColor, set.accentFill);
           expect(painter.todoColor, set.borderDivider);
           expect(tester.takeException(), isNull);
         });
@@ -214,7 +214,7 @@ void main() {
         ));
         final icon = tester.widget<Icon>(find.byType(Icon).first);
         final bright = p.signal.allowed.contains(TfSignalUse.brightMoment);
-        expect(icon.color, bright ? p.light.signalText : p.light.copperText,
+        expect(icon.color, bright ? p.light.signalText : p.light.accentText,
             reason: p.id);
       });
     }

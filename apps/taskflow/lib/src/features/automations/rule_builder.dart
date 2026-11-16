@@ -617,13 +617,13 @@ class _Section extends StatelessWidget {
                 height: 28,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: c.copperSubtle,
+                  color: c.accentSubtle,
                   shape: BoxShape.circle,
                 ),
                 child: Text(
                   '$number',
                   style:
-                      theme.textTheme.labelLarge?.copyWith(color: c.copperText),
+                      theme.textTheme.labelLarge?.copyWith(color: c.accentText),
                 ),
               ),
               const SizedBox(width: TfSpacing.s4),
@@ -668,7 +668,7 @@ class _SummaryCard extends StatelessWidget {
       key: const ValueKey('rule-summary'),
       padding: const EdgeInsets.all(TfSpacing.s5),
       decoration: BoxDecoration(
-        color: c.copperSubtle,
+        color: c.accentSubtle,
         border: Border.all(color: c.borderDivider),
         borderRadius: BorderRadius.circular(TfRadius.lg),
       ),

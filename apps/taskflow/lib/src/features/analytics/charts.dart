@@ -471,7 +471,7 @@ class HeatmapChart extends ConsumerWidget {
                           [for (var h = 0; h < 24; h++) heat.levelAt(d, h)],
                       ],
                       rowLabels: days,
-                      base: c.copperFill,
+                      base: c.accentFill,
                       empty: c.surfaceSubtle,
                       style: axisStyle(context),
                       progress: progress,

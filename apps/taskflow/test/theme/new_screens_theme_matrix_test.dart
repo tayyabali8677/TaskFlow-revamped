@@ -171,8 +171,8 @@ void main() {
       group: grove.group,
       light: grove.light.copyWith(
         primary: paper,
-        copperText: paper,
-        copperFill: paper,
+        accentText: paper,
+        accentFill: paper,
       ),
       dark: grove.dark,
       fonts: grove.fonts,

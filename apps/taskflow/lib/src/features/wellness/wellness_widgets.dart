@@ -192,7 +192,7 @@ class LevelSelector extends StatelessWidget {
                   final on = o.value == selected;
                   return DecoratedBox(
                     decoration: BoxDecoration(
-                      color: on ? c.copperSubtle : c.surface,
+                      color: on ? c.accentSubtle : c.surface,
                       border: Border.all(
                         color: on ? c.primary : c.borderInteractive,
                         width: on ? 2 : 1,
@@ -218,13 +218,13 @@ class LevelSelector extends StatelessWidget {
                               Icon(
                                 o.icon,
                                 size: TfIcons.feature,
-                                color: on ? c.copperText : c.textSecondary,
+                                color: on ? c.accentText : c.textSecondary,
                               ),
                             Text(
                               o.label,
                               textAlign: TextAlign.center,
                               style: theme.textTheme.labelMedium?.copyWith(
-                                color: on ? c.copperText : c.textPrimary,
+                                color: on ? c.accentText : c.textPrimary,
                                 fontWeight: on ? FontWeight.w600 : null,
                               ),
                             ),
@@ -317,7 +317,7 @@ class TrendLineChart extends StatelessWidget {
                       values: values,
                       min: min,
                       max: max,
-                      line: color ?? c.copperFill,
+                      line: color ?? c.accentFill,
                       grid: c.borderDivider,
                     ),
                     size: Size.infinite,

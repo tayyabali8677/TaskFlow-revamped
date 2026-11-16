@@ -152,7 +152,7 @@ this task name `docs/handoff/DEVIATIONS.md`, which is what exists.
     the active item, rows 32px (40px for enlarged text) with a 2px gap, no
     tagline, avatar, bell or count badges. The collapse toggle is an on-navy
     nav row. `TfTooltip` gained a hairline border so it shows over the navy.
-    `TfColorSet.onCopper` added for the Android add button icon.
+    `TfColorSet.onAccent` added for the Android add button icon.
 12. **Sidebar is one roving Tab stop** (Up/Down/Home/End move focus, Enter or
     Space activates), not 12 Tab stops. `TfNavItem` gained `skipTraversal`;
     `tf_ui` now exports `TfRovingFocus`. The shell body uses

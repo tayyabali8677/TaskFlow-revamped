@@ -175,7 +175,7 @@ class _KnowledgeGraphScreenState extends ConsumerState<KnowledgeGraphScreen> {
       ..sort();
 
     Color tone(KnowledgeNode n) {
-      if (n.kind == KnowledgeNodeKind.task) return c.copperFill;
+      if (n.kind == KnowledgeNodeKind.task) return c.accentFill;
       final i = n.cluster == null ? -1 : clusterKeys.indexOf(n.cluster!);
       if (i < 0) return c.borderStrong;
       final palette = [c.infoFill, c.successFill, c.warningFill, c.dangerFill];
@@ -435,7 +435,7 @@ class _NodeFace extends StatelessWidget {
     final isTask = node.kind == KnowledgeNodeKind.task;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: isTask ? c.copperSubtle : c.surface,
+        color: isTask ? c.accentSubtle : c.surface,
         borderRadius: BorderRadius.circular(isTask ? TfRadius.lg : TfRadius.md),
         border: Border.all(color: color, width: 1.5),
       ),

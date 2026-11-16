@@ -286,7 +286,7 @@ class _Body extends ConsumerWidget {
               value: board.completion,
               size: 48,
               stroke: 5,
-              color: c.copperFill,
+              color: c.accentFill,
             ),
             const SizedBox(width: TfSpacing.s4),
             Expanded(

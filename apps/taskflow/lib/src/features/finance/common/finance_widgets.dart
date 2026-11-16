@@ -156,7 +156,7 @@ class StatusBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
     final fill = switch (tone) {
-      StatusTone.neutral => c.copperFill,
+      StatusTone.neutral => c.accentFill,
       StatusTone.good => c.successFill,
       StatusTone.warning => c.warningFill,
       StatusTone.danger => c.dangerFill,

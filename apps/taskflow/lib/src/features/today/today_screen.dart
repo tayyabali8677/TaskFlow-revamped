@@ -36,8 +36,8 @@ import 'today_providers.dart';
 const double _fabClearance = androidFabSize + TfSpacing.s5 + TfSpacing.s5;
 
 /// The today rule beside the date (docs/design/README.md signature detail).
-const double _copperRuleWidth = 24;
-const double _copperRuleHeight = 2;
+const double _accentRuleWidth = 24;
+const double _accentRuleHeight = 2;
 
 /// Window width from which a task row shows its priority as a pill with the
 /// level's word.
@@ -159,8 +159,8 @@ class _Header extends ConsumerWidget {
             ExcludeSemantics(
               child: Container(
                 key: const ValueKey('today-rule'),
-                width: _copperRuleWidth,
-                height: _copperRuleHeight,
+                width: _accentRuleWidth,
+                height: _accentRuleHeight,
                 color: TfPaletteTheme.of(context).signal.fill(c),
               ),
             ),

@@ -418,7 +418,7 @@ final class _Cell extends StatelessWidget {
                                     ? Container(
                                         width: 14,
                                         height: 2,
-                                        color: c.copperFill,
+                                        color: c.accentFill,
                                       )
                                     : const SizedBox.shrink(),
                               ),

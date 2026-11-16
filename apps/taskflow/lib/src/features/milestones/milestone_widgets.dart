@@ -333,7 +333,7 @@ class _Node extends StatelessWidget {
           c.dangerText,
           Icons.priority_high
         ),
-      MilestoneState.inProgress => (c.copperSubtle, c.primary, null),
+      MilestoneState.inProgress => (c.accentSubtle, c.primary, null),
       MilestoneState.upcoming => (c.surface, c.borderInteractive, null),
     };
     return Container(

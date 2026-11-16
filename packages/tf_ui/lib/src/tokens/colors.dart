@@ -2,7 +2,7 @@
 /// sections 1 to 6, 16 and 19). The VALUES live in one const file per palette
 /// under `palettes/` (TOKENS section 21); nothing in this file is a colour.
 ///
-/// Dart field names keep their pre-Tidewater spelling (`copper*`, `onCopper`)
+/// Dart field names keep their pre-Tidewater spelling (`copper*`, `onAccent`)
 /// so call sites stay stable; in TOKENS.md they are the `accent.*` family.
 library;
 
@@ -24,10 +24,10 @@ final class TfColorSet {
     required this.primaryPressed,
     required this.onPrimary,
     required this.onDanger,
-    required this.onCopper,
-    required this.copperText,
-    required this.copperFill,
-    required this.copperSubtle,
+    required this.onAccent,
+    required this.accentText,
+    required this.accentFill,
+    required this.accentSubtle,
     required this.selected,
     required this.signalText,
     required this.signalFill,
@@ -87,14 +87,14 @@ final class TfColorSet {
   /// Label colour on a [dangerText] fill (destructive button).
   final Color onDanger;
 
-  /// An icon drawn on `copperFill` (the FAB glyph). Icons only: the fill is
+  /// An icon drawn on `accentFill` (the FAB glyph). Icons only: the fill is
   /// tuned for 3:1, not text contrast.
-  final Color onCopper;
+  final Color onAccent;
 
   // §3: the accent. Text for words; fill for bars, icons and indicators.
-  final Color copperText;
-  final Color copperFill;
-  final Color copperSubtle;
+  final Color accentText;
+  final Color accentFill;
+  final Color accentSubtle;
 
   /// Background of a selected row or list item.
   final Color selected;
@@ -183,10 +183,10 @@ final class TfColorSet {
     Color? primaryHover,
     Color? primaryPressed,
     Color? onPrimary,
-    Color? onCopper,
-    Color? copperText,
-    Color? copperFill,
-    Color? copperSubtle,
+    Color? onAccent,
+    Color? accentText,
+    Color? accentFill,
+    Color? accentSubtle,
     Color? selected,
     Color? focusRing,
     List<Color>? chart,
@@ -203,10 +203,10 @@ final class TfColorSet {
         primaryPressed: primaryPressed ?? this.primaryPressed,
         onPrimary: onPrimary ?? this.onPrimary,
         onDanger: onDanger,
-        onCopper: onCopper ?? this.onCopper,
-        copperText: copperText ?? this.copperText,
-        copperFill: copperFill ?? this.copperFill,
-        copperSubtle: copperSubtle ?? this.copperSubtle,
+        onAccent: onAccent ?? this.onAccent,
+        accentText: accentText ?? this.accentText,
+        accentFill: accentFill ?? this.accentFill,
+        accentSubtle: accentSubtle ?? this.accentSubtle,
         selected: selected ?? this.selected,
         signalText: signalText,
         signalFill: signalFill,

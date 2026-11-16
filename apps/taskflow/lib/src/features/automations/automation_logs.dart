@@ -311,7 +311,7 @@ class _EntryRow extends StatelessWidget {
                   child: Text(
                     l10n.autoLogTask(taskTitle!),
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: c.copperText,
+                      color: c.accentText,
                       decoration: TextDecoration.underline,
                     ),
                   ),

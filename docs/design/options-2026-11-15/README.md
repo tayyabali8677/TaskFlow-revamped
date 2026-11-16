@@ -708,7 +708,7 @@ Focus ring: see the table (3:1 or more against canvas and surface in both themes
 Colours (`docs/design/TOKENS.md` sections 1 to 6b, 11, 12, 16, 19 must be updated with the values above):
 
 1. `packages/tf_ui/lib/src/tokens/colors.dart`: replace the values in `TfColorSet.light` and `.dark` (hexes in section 3A), the `chart` lists, `TfSidebarSet.light` and `.dark`, the `TfStatusTone` and `TfPriorityLevel` enums, and `TfColors`. Add a signal trio to `TfColorSet`: `signalText`, `signalFill`, `signalSoft` (plus `onSignal`).
-2. Use the signal trio in exactly two places: `packages/tf_ui/lib/src/components/due_label.dart` (`TfDueKind.today`, currently `copperText`) and `packages/tf_ui/lib/src/components/now_line.dart` (currently `copperFill`). These are the same two edits the previews use. Priority and status already come from the enums.
+2. Use the signal trio in exactly two places: `packages/tf_ui/lib/src/components/due_label.dart` (`TfDueKind.today`, currently `accentText`) and `packages/tf_ui/lib/src/components/now_line.dart` (currently `accentFill`). These are the same two edits the previews use. Priority and status already come from the enums.
 3. `apps/taskflow/lib/src/core/theme/appearance.dart`: the default accent changes from teal to evergreen; the curated accents stay, each re-checked against the new canvas by `tool/verify_tokens.py` (update that script's pairs, including the new signal and sidebar pairs).
 4. The mock Focus block needs a small change in `apps/taskflow/lib/src/features/today/today_screen.dart`; it was only drawn here.
 5. Rename `copper*` to `accent*` while in there (already on the not-done list in `PALETTE-AND-UI-SUMMARY.md`).

@@ -135,7 +135,7 @@ class _Ring extends StatelessWidget {
               segments: 1,
               filled: progress,
               strokeWidth: 8,
-              doneColor: c.copperFill,
+              doneColor: c.accentFill,
               todoColor: c.borderDivider,
             ),
           ),

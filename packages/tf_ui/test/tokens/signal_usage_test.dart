@@ -189,8 +189,8 @@ void main() {
     }
     // Palettes with their own signal hue never reuse the accent for it.
     for (final p in TfPalettes.all.where((p) => !p.signal.sharesAccent)) {
-      expect(p.light.signalFill, isNot(p.light.copperFill), reason: p.id);
-      expect(p.dark.signalFill, isNot(p.dark.copperFill), reason: p.id);
+      expect(p.light.signalFill, isNot(p.light.accentFill), reason: p.id);
+      expect(p.dark.signalFill, isNot(p.dark.accentFill), reason: p.id);
     }
   });
 }

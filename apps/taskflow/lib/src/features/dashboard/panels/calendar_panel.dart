@@ -304,7 +304,7 @@ class _Day extends StatelessWidget {
                   ? Container(
                       width: marker!.hasHigh ? 10 : 4,
                       decoration: BoxDecoration(
-                        color: c.copperFill,
+                        color: c.accentFill,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     )

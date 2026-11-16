@@ -271,7 +271,7 @@ class _EntryRow extends StatelessWidget {
     };
     final title = entry.title ?? l10n.calFocusUntitled;
     final dot = switch (entry.kind) {
-      TodayScheduleKind.block => c.copperFill,
+      TodayScheduleKind.block => c.accentFill,
       TodayScheduleKind.dueAt => c.borderStrong,
       TodayScheduleKind.focus => c.textMuted,
     };
@@ -316,7 +316,7 @@ class _LiveRow extends StatelessWidget {
     return KeyedSubtree(
       key: const ValueKey('today-schedule-live-focus'),
       child: _Row(
-        dot: c.copperFill,
+        dot: c.accentFill,
         last: last,
         spoken: '$time, $title',
         time: time,

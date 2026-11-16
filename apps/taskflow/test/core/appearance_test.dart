@@ -133,13 +133,13 @@ void main() {
 
     test('a different accent replaces only the accent family', () {
       final set = applyAccent(TfColorSet.light, 'blue');
-      expect(set.copperFill, isNot(TfColorSet.light.copperFill));
-      expect(set.copperText, isNot(TfColorSet.light.copperText));
+      expect(set.accentFill, isNot(TfColorSet.light.accentFill));
+      expect(set.accentText, isNot(TfColorSet.light.accentText));
       expect(set.background, TfColorSet.light.background);
       expect(set.dangerText, TfColorSet.light.dangerText);
       // The primary button and the focus ring follow the accent.
-      expect(set.primary, set.copperText);
-      expect(set.focusRing, set.copperText);
+      expect(set.primary, set.accentText);
+      expect(set.focusRing, set.accentText);
       expect(set.sidebar, TfColorSet.light.sidebar);
     });
 
@@ -173,13 +173,13 @@ void main() {
       for (final base in [TfColorSet.light, TfColorSet.dark]) {
         for (final a in curatedAccents) {
           final set = applyAccent(base, a.id);
-          final onFill = contrastRatio(set.onCopper, set.copperFill);
+          final onFill = contrastRatio(set.onAccent, set.accentFill);
           final white = TfColorSet.light.surfaceRaised;
           final ink = TfColorSet.dark.onPrimary;
-          final best = contrastRatio(white, set.copperFill) >
-                  contrastRatio(ink, set.copperFill)
-              ? contrastRatio(white, set.copperFill)
-              : contrastRatio(ink, set.copperFill);
+          final best = contrastRatio(white, set.accentFill) >
+                  contrastRatio(ink, set.accentFill)
+              ? contrastRatio(white, set.accentFill)
+              : contrastRatio(ink, set.accentFill);
           expect(onFill, closeTo(best, 0.001));
         }
       }
@@ -194,10 +194,10 @@ void main() {
             'its contrast', () {
           for (final a in curatedAccents) {
             final set = applyAccent(base, a.id);
-            expect(contrastRatio(set.copperFill, set.surface),
+            expect(contrastRatio(set.accentFill, set.surface),
                 greaterThanOrEqualTo(3),
                 reason: a.id);
-            expect(contrastRatio(set.copperText, set.background),
+            expect(contrastRatio(set.accentText, set.background),
                 greaterThanOrEqualTo(4.5),
                 reason: a.id);
             expect(contrastRatio(set.onPrimary, set.primary),
@@ -221,8 +221,8 @@ void main() {
       final blue =
           appearanceTheme(Brightness.light, 'blue', palette: TfPalettes.grove);
       expect(blue.extension<TfColors>()!.set.background, groveLight.background);
-      expect(blue.extension<TfColors>()!.set.copperFill,
-          isNot(groveLight.copperFill));
+      expect(blue.extension<TfColors>()!.set.accentFill,
+          isNot(groveLight.accentFill));
       expect(blue.colorScheme.primary, blue.extension<TfColors>()!.set.primary);
     });
 
@@ -233,9 +233,9 @@ void main() {
 
     test('another accent changes what TfColorSet.of reads', () {
       final t = appearanceTheme(Brightness.dark, 'green');
-      expect(t.extension<TfColors>()!.set.copperFill,
-          isNot(TfColorSet.dark.copperFill));
-      expect(t.colorScheme.secondary, t.extension<TfColors>()!.set.copperFill);
+      expect(t.extension<TfColors>()!.set.accentFill,
+          isNot(TfColorSet.dark.accentFill));
+      expect(t.colorScheme.secondary, t.extension<TfColors>()!.set.accentFill);
       expect(t.brightness, Brightness.dark);
     });
   });

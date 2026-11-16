@@ -657,7 +657,7 @@ void main() {
       final set = TfColorSet.of(element);
       expect(set.background, classicDark.background);
       expect(set.sidebar, same(classicDark.sidebar));
-      expect(set.copperFill, isNot(classicDark.copperFill),
+      expect(set.accentFill, isNot(classicDark.accentFill),
           reason: 'the blue accent stays on top of the new theme');
       expect(Theme.of(element).scaffoldBackgroundColor, classicDark.background);
       expect(store.values[ThemeKeys.theme], 'classic');

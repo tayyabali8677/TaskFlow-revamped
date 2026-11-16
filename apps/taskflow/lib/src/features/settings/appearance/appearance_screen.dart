@@ -220,8 +220,8 @@ class _AppearanceScreenState extends ConsumerState<AppearanceScreen> {
                   _Swatch(
                     id: defaultAccentId,
                     color: c.brightness == Brightness.dark
-                        ? TfPaletteTheme.of(context).dark.copperFill
-                        : TfPaletteTheme.of(context).light.copperFill,
+                        ? TfPaletteTheme.of(context).dark.accentFill
+                        : TfPaletteTheme.of(context).light.accentFill,
                     name: l10n.appearAccentThemeDefault,
                     selected: settings.accent == defaultAccentId,
                     onTap: () {
@@ -424,7 +424,7 @@ class _Preview extends StatelessWidget {
                       Icon(
                         TfIcons.check,
                         size: TfIcons.standard,
-                        color: c.copperFill,
+                        color: c.accentFill,
                       ),
                       const SizedBox(width: TfSpacing.s3),
                       Expanded(

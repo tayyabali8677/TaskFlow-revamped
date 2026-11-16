@@ -261,9 +261,9 @@ void main() {
   });
 
   test('copper text and fill differ, per TOKENS.md section 3', () {
-    expect(TfColorSet.light.copperText, const Color(0xFFA0642C));
-    expect(TfColorSet.light.copperFill, const Color(0xFFB87333));
-    expect(TfColorSet.light.copperText, isNot(TfColorSet.light.copperFill));
+    expect(TfColorSet.light.accentText, const Color(0xFFA0642C));
+    expect(TfColorSet.light.accentFill, const Color(0xFFB87333));
+    expect(TfColorSet.light.accentText, isNot(TfColorSet.light.accentFill));
   });
 
   test('danger text and fill are the same value, per TOKENS.md section 4',
@@ -339,9 +339,9 @@ final class TfColorSet {
     required this.surfaceSubtle,
     required this.primary,
     required this.onPrimary,
-    required this.copperText,
-    required this.copperFill,
-    required this.copperSubtle,
+    required this.accentText,
+    required this.accentFill,
+    required this.accentSubtle,
     required this.successText,
     required this.successFill,
     required this.successSoft,
@@ -376,9 +376,9 @@ final class TfColorSet {
   final Color onPrimary;
 
   // §3: copper. Text for words; fill for bars, icons and indicators.
-  final Color copperText;
-  final Color copperFill;
-  final Color copperSubtle;
+  final Color accentText;
+  final Color accentFill;
+  final Color accentSubtle;
 
   // §4: semantic families, each with text, fill and a soft background.
   final Color successText;
@@ -416,9 +416,9 @@ final class TfColorSet {
     surfaceSubtle: Color(0xFFF1EDE6),
     primary: Color(0xFF0F2747),
     onPrimary: Color(0xFFFFFFFF),
-    copperText: Color(0xFFA0642C),
-    copperFill: Color(0xFFB87333),
-    copperSubtle: Color(0xFFE0B08A),
+    accentText: Color(0xFFA0642C),
+    accentFill: Color(0xFFB87333),
+    accentSubtle: Color(0xFFE0B08A),
     successText: Color(0xFF12843C),
     successFill: Color(0xFF16A34A),
     successSoft: Color(0xFFE7F3EA),
@@ -448,9 +448,9 @@ final class TfColorSet {
     surfaceSubtle: Color(0xFF1B263B),
     primary: Color(0xFFE8EDF7),
     onPrimary: Color(0xFF0B1220),
-    copperText: Color(0xFFD28B57),
-    copperFill: Color(0xFFD28B57),
-    copperSubtle: Color(0x29D28B57),
+    accentText: Color(0xFFD28B57),
+    accentFill: Color(0xFFD28B57),
+    accentSubtle: Color(0x29D28B57),
     successText: Color(0xFF22C55E),
     successFill: Color(0xFF22C55E),
     successSoft: Color(0x2922C55E),
@@ -1101,7 +1101,7 @@ abstract final class TfTheme {
         brightness: colors.brightness,
         primary: colors.primary,
         onPrimary: colors.onPrimary,
-        secondary: colors.copperFill,
+        secondary: colors.accentFill,
         onSecondary: colors.onPrimary,
         error: colors.dangerFill,
         onError: Colors.white,

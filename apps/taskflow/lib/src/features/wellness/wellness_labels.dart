@@ -50,7 +50,7 @@ String groupedNumber(BuildContext context, int value) =>
 /// The colour a metric draws in. Kept to the token families; the meaning is
 /// always also in text, never in the hue alone.
 Color metricColour(TfColorSet c, WellnessMetric metric) => switch (metric) {
-      WellnessMetric.mood => c.copperFill,
+      WellnessMetric.mood => c.accentFill,
       WellnessMetric.sleep => c.infoFill,
       WellnessMetric.water => c.infoFill,
       WellnessMetric.steps => c.successFill,

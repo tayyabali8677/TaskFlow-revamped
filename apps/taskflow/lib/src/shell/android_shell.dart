@@ -389,7 +389,7 @@ class _AddButtonState extends State<_AddButton>
                 height: androidFabSize,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: c.copperFill,
+                  color: c.accentFill,
                   shape: BoxShape.circle,
                   boxShadow: [
                     ...TfElevation.medium,
@@ -399,7 +399,7 @@ class _AddButtonState extends State<_AddButton>
                 child: Icon(
                   TfIcons.add,
                   size: TfIcons.standard,
-                  color: c.onCopper,
+                  color: c.onAccent,
                 ),
               ),
             ),

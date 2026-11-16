@@ -294,7 +294,7 @@ class _CheckBlock extends ConsumerWidget {
                 children: [
                   LinearProgressIndicator(
                     value: total == 0 ? null : view.stepsDone / total,
-                    color: c.copperFill,
+                    color: c.accentFill,
                     backgroundColor: c.surfaceSubtle,
                   ),
                   const SizedBox(height: TfSpacing.s2),
@@ -439,7 +439,7 @@ class _CompactBlock extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     LinearProgressIndicator(
-                      color: c.copperFill,
+                      color: c.accentFill,
                       backgroundColor: c.surfaceSubtle,
                     ),
                     const SizedBox(height: TfSpacing.s2),

@@ -191,14 +191,14 @@ class ThemeCard extends StatelessWidget {
                       TfIcons.check,
                       key: ValueKey('theme-check-${palette.id}'),
                       size: TfIcons.inline,
-                      color: c.copperText,
+                      color: c.accentText,
                     ),
                     const SizedBox(width: TfSpacing.s1),
                     Flexible(
                       child: Text(
                         l10n.appearPaletteInUse,
                         style: theme.textTheme.bodyMedium
-                            ?.copyWith(color: c.copperText),
+                            ?.copyWith(color: c.accentText),
                       ),
                     ),
                   ],

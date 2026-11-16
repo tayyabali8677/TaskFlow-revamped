@@ -185,7 +185,7 @@ final class TfEmptyState extends StatelessWidget {
             color: switch (kind) {
               TfEmptyKind.firstUse ||
               TfEmptyKind.notConfigured =>
-                bright ? c.signalText : c.copperText,
+                bright ? c.signalText : c.accentText,
               TfEmptyKind.allDone => c.successText,
               _ => tone,
             },

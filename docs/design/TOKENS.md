@@ -8,7 +8,7 @@
 
 > ### Palette revision, 2026-11-14 (Tidewater)
 >
-> Owner request: the navy and copper palette read as dull, so every colour token was replaced in both themes. Source: `docs/handoff/P9-design-audit.md`, section (g), option A "Tidewater" (fresh teal on mint-tinted white, a light sidebar in light mode, its own dark set). Token NAMES are stable; only values changed, plus these additions: `color.surfaceRaised`, `color.accent.pressed`, `color.selected` and `color.chart.*` (section 6b). The Dart field names keep the old spelling (`copperText`, `copperFill`, `copperSubtle`, `onCopper`): in this file the copper family is now the **accent** family (section 3).
+> Owner request: the navy and copper palette read as dull, so every colour token was replaced in both themes. Source: `docs/handoff/P9-design-audit.md`, section (g), option A "Tidewater" (fresh teal on mint-tinted white, a light sidebar in light mode, its own dark set). Token NAMES are stable; only values changed, plus these additions: `color.surfaceRaised`, `color.accent.pressed`, `color.selected` and `color.chart.*` (section 6b). The Dart field names keep the old spelling (`accentText`, `accentFill`, `accentSubtle`, `onAccent`): in this file the copper family is now the **accent** family (section 3).
 >
 > Deviations from the audit's hex table, all made so the audit's own targets hold (each re-verified by `tool/verify_tokens.py`):
 >

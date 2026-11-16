@@ -152,7 +152,7 @@ void main() {
 
     for (final s in [TfPalettes.kiln.light, TfPalettes.kiln.dark]) {
       expect(gap(s.dangerText, s.primary), greaterThanOrEqualTo(30));
-      expect(gap(s.dangerFill, s.copperFill), greaterThanOrEqualTo(30));
+      expect(gap(s.dangerFill, s.accentFill), greaterThanOrEqualTo(30));
       // Cool red: on the magenta side of red, never orange.
       expect(hue(s.dangerText), greaterThan(300));
     }
@@ -166,10 +166,10 @@ void main() {
     for (final s in [hero.light, hero.dark]) {
       // Blue, not the red of the friend mockups.
       expect(hue(s.primary), inInclusiveRange(200, 250), reason: 'primary');
-      expect(hue(s.copperFill), inInclusiveRange(200, 250), reason: 'accent');
+      expect(hue(s.accentFill), inInclusiveRange(200, 250), reason: 'accent');
       // Cyan signal, clearly apart from the primary.
       expect(hue(s.signalFill), inInclusiveRange(180, 200), reason: 'signal');
-      expect(s.signalFill, isNot(s.copperFill));
+      expect(s.signalFill, isNot(s.accentFill));
       expect((hue(s.signalFill) - hue(s.primary)).abs(), greaterThan(20));
     }
   });
@@ -186,7 +186,7 @@ void main() {
     expect(TfPalettes.grove.signal.sharesAccent, isFalse);
     expect(
       TfPalettes.grove.light.signalFill,
-      isNot(TfPalettes.grove.light.copperFill),
+      isNot(TfPalettes.grove.light.accentFill),
     );
   });
 

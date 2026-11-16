@@ -294,10 +294,10 @@ TfColorSet applyAccent(TfColorSet base, String accent) {
     primaryHover: hover,
     primaryPressed: pressed,
     onPrimary: onText,
-    onCopper: onFill,
-    copperText: text,
-    copperFill: r.fill,
-    copperSubtle: dark
+    onAccent: onFill,
+    accentText: text,
+    accentFill: r.fill,
+    accentSubtle: dark
         ? r.fill.withValues(alpha: 0.16)
         : Color.alphaBlend(r.fill.withValues(alpha: 0.14), base.surface),
     selected: Color.alphaBlend(

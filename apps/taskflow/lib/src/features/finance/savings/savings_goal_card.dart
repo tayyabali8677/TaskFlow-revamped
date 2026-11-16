@@ -66,7 +66,7 @@ class SavingsGoalCard extends StatelessWidget {
                     arcs: [
                       DonutArc(
                         basisPoints: p.barPercent * 100,
-                        color: p.isAchieved ? c.successFill : c.copperFill,
+                        color: p.isAchieved ? c.successFill : c.accentFill,
                       ),
                     ],
                   ),

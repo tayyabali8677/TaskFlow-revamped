@@ -163,7 +163,7 @@ New tokens needed: `color.surfaceRaised`, `color.accent.pressed`, `color.selecte
 | color.copper.fill -> color.accent.fill | 0E9488 | 3CC9B5 | D0623A | E8845A | 3366F0 | 7C9CFF |
 | accent hover (copper 500) | 096159 | 62D8C7 | 9C3715 | F19B76 | 1A40BC | 9BB4FF |
 | accent pressed (new) | 074A44 | 2BAE9C | 842D0F | D06E45 | 143397 | 6285F2 |
-| copperSubtle -> accent.subtle | E2F4F0 | 143530 | FCEBE2 | 3A2519 | E0E8FF | 1B2A52 |
+| accentSubtle -> accent.subtle | E2F4F0 | 143530 | FCEBE2 | 3A2519 | E0E8FF | 1B2A52 |
 | color.text.primary | 0F231E | E5F1ED | 2A1F17 | F3EBE2 | 101A33 | E7ECF7 |
 | color.text.secondary | 3B544D | B3C7C0 | 574638 | CDBFB0 | 3E4A66 | B6C0D8 |
 | color.text.muted | 4F685F | 93ABA3 | 6B5A4C | AE9F8F | 536079 | 96A1BC |

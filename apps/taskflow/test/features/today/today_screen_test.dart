@@ -653,7 +653,7 @@ void main() {
       find.byKey(const ValueKey('today-rule')),
     );
     expect(rule.color, signal);
-    expect(signal, isNot(TfColorSet.light.copperFill));
+    expect(signal, isNot(TfColorSet.light.accentFill));
     final rules = find.byWidgetPredicate(
       (w) => w is Container && w.color == signal && w.constraints != null,
     );

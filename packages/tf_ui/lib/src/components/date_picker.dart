@@ -535,7 +535,7 @@ final class _DayCellState extends State<_DayCell> {
                                         height: 2,
                                         color: w.isSelected
                                             ? c.onPrimary
-                                            : c.copperFill,
+                                            : c.accentFill,
                                       ),
                                     if (w.isToday && w.hasContent)
                                       const SizedBox(width: 3),

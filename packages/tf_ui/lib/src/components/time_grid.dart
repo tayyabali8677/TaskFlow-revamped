@@ -849,7 +849,7 @@ final class _DayHeader extends StatelessWidget {
                 margin: const EdgeInsets.only(top: TfSpacing.s2),
                 width: 24,
                 height: 2,
-                color: colors.copperFill,
+                color: colors.accentFill,
               ),
           ],
         ),

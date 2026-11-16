@@ -91,7 +91,7 @@ final class TfSegmentedRing extends StatelessWidget {
                     segments: fill.segments,
                     filled: filled,
                     strokeWidth: strokeWidth,
-                    doneColor: c.copperFill,
+                    doneColor: c.accentFill,
                     todoColor: c.borderDivider,
                     // Arcs run clockwise from the top in both directions:
                     // a clock face does not mirror in a right-to-left UI.

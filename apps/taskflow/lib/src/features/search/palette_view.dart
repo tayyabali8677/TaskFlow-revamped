@@ -667,7 +667,7 @@ class _PaletteViewState extends ConsumerState<PaletteView> {
             padding: const EdgeInsets.symmetric(
                 horizontal: TfSpacing.s3, vertical: TfSpacing.s3),
             decoration: BoxDecoration(
-              color: selected ? c.copperSubtle : null,
+              color: selected ? c.accentSubtle : null,
               borderRadius: BorderRadius.circular(TfRadius.md),
             ),
             child: LayoutBuilder(

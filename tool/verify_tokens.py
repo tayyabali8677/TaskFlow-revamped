@@ -174,7 +174,7 @@ def theme_checks(t):
     side = t["sidebar"]
 
     canvas, surface, subtle, raised = t["background"], t["surface"], t["surfaceSubtle"], t["surfaceRaised"]
-    selected, accent_subtle = t["selected"], t["copperSubtle"]
+    selected, accent_subtle = t["selected"], t["accentSubtle"]
     backgrounds = [
         ("canvas", canvas), ("surface", surface), ("raised", raised),
         ("subtle", subtle), ("selected row", selected),
@@ -190,16 +190,16 @@ def theme_checks(t):
 
     # ---- the accent: words, marks, and labels on a filled control ----
     for bgname, bg in backgrounds + [("accent.subtle", accent_subtle)]:
-        add("accent.text on %s" % bgname, t["copperText"], bg, TEXT, "links, active labels, empty-state icon")
+        add("accent.text on %s" % bgname, t["accentText"], bg, TEXT, "links, active labels, empty-state icon")
     add("primary (checkbox, tab underline) on canvas", t["primary"], canvas, UI)
     add("primary on surface", t["primary"], surface, UI)
-    add("accent.fill on canvas", t["copperFill"], canvas, UI, "bars, dots, icons")
-    add("accent.fill on surface", t["copperFill"], surface, UI)
-    add("accent.fill on subtle (progress track)", t["copperFill"], subtle, UI, "TfProgressBar")
+    add("accent.fill on canvas", t["accentFill"], canvas, UI, "bars, dots, icons")
+    add("accent.fill on surface", t["accentFill"], surface, UI)
+    add("accent.fill on subtle (progress track)", t["accentFill"], subtle, UI, "TfProgressBar")
     add("onPrimary on primary", t["onPrimary"], t["primary"], TEXT, "primary button label")
     add("onPrimary on primary hover", t["onPrimary"], t["primaryHover"], TEXT, "label on hover fill")
     add("onPrimary on primary pressed", t["onPrimary"], t["primaryPressed"], TEXT, "label on pressed fill")
-    add("onCopper icon on accent.fill", t["onCopper"], t["copperFill"], UI, "FAB glyph, icon only")
+    add("onAccent icon on accent.fill", t["onAccent"], t["accentFill"], UI, "FAB glyph, icon only")
     # Selected chip: primary at 12% over the surface, label text.primary.
     chip = mix(t["primary"], surface, 0.12)
     add("text.primary on selected chip", t["textPrimary"], chip, TEXT, "primary 12% over surface")
@@ -357,8 +357,8 @@ _ROWS = [
                   ("color.selected", "selected")]),
     ("Primary and accent", [("color.primary", "primary"), ("color.primary.hover", "primaryHover"),
                             ("color.primary.pressed", "primaryPressed"), ("color.onPrimary", "onPrimary"),
-                            ("accent.text", "copperText"), ("accent.fill", "copperFill"),
-                            ("accent.subtle", "copperSubtle"), ("onAccent (icon)", "onCopper")]),
+                            ("accent.text", "accentText"), ("accent.fill", "accentFill"),
+                            ("accent.subtle", "accentSubtle"), ("onAccent (icon)", "onAccent")]),
     ("Signal", [("signal.text", "signalText"), ("signal.fill", "signalFill"),
                 ("signal.soft", "signalSoft"), ("onSignal", "onSignal")]),
     ("Semantic", [("%s.%s" % (f, k), f + k.capitalize()) for f in ("success", "warning", "danger", "info")

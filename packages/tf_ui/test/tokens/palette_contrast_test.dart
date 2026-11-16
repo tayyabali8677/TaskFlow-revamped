@@ -26,7 +26,7 @@ void main() {
     });
 
     test('an accent fill below 3:1 fails as a mark', () {
-      final bad = groveLight.copyWith(copperFill: const Color(0xFFB8D8C8));
+      final bad = groveLight.copyWith(accentFill: const Color(0xFFB8D8C8));
       final names = failuresOf(bad).map((p) => p.name).toList();
       expect(names, contains('accent.fill on surface'));
       expect(names, contains('accent.fill on canvas'));
@@ -68,10 +68,10 @@ TfColorSet _withTextMuted(TfColorSet base, Color muted) => TfColorSet(
       primaryPressed: base.primaryPressed,
       onPrimary: base.onPrimary,
       onDanger: base.onDanger,
-      onCopper: base.onCopper,
-      copperText: base.copperText,
-      copperFill: base.copperFill,
-      copperSubtle: base.copperSubtle,
+      onAccent: base.onAccent,
+      accentText: base.accentText,
+      accentFill: base.accentFill,
+      accentSubtle: base.accentSubtle,
       selected: base.selected,
       signalText: base.signalText,
       signalFill: base.signalFill,

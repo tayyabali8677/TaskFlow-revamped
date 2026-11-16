@@ -285,7 +285,7 @@ class _Progress extends StatelessWidget {
                       widthFactor: fraction.clamp(0, 1).toDouble(),
                       child: ColoredBox(
                         key: const ValueKey('ritual-progress-bar'),
-                        color: c.copperFill,
+                        color: c.accentFill,
                       ),
                     ),
                   ],
@@ -327,15 +327,15 @@ class _Rail extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: i == current ? c.copperFill : null,
+                      color: i == current ? c.accentFill : null,
                       border: Border.all(
-                        color: i <= current ? c.copperFill : c.borderStrong,
+                        color: i <= current ? c.accentFill : c.borderStrong,
                       ),
                     ),
                     child: Text(
                       '${i + 1}',
                       style: theme.textTheme.labelMedium?.copyWith(
-                        color: i == current ? c.onCopper : c.textSecondary,
+                        color: i == current ? c.onAccent : c.textSecondary,
                       ),
                     ),
                   ),
@@ -353,7 +353,7 @@ class _Rail extends StatelessWidget {
                           Text(
                             steps[i].title,
                             style: theme.textTheme.titleSmall?.copyWith(
-                              color: i == current ? c.copperText : null,
+                              color: i == current ? c.accentText : null,
                             ),
                           ),
                           Text(

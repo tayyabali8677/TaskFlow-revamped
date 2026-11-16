@@ -199,7 +199,7 @@ final class _TfWeekStripState extends State<TfWeekStrip> {
                             Container(
                               width: 14,
                               height: 2,
-                              color: selected ? c.copperSubtle : c.copperFill,
+                              color: selected ? c.accentSubtle : c.accentFill,
                             )
                           else
                             for (var k = 0; k < d.contentCount.clamp(0, 3); k++)

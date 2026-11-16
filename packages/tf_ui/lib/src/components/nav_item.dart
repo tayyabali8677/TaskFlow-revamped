@@ -179,7 +179,7 @@ final class TfNavItem extends StatelessWidget {
         : state.disabled
             ? c.textDisabled
             : selected
-                ? c.copperFill
+                ? c.accentFill
                 : c.textSecondary;
     return Icon(
       icon,
@@ -211,7 +211,7 @@ final class TfNavItem extends StatelessWidget {
       : state.disabled
           ? c.textDisabled
           : selected
-              ? c.copperText
+              ? c.accentText
               : c.textPrimary;
 
   Widget _buildRow(BuildContext context, TfInteractionState state) {
@@ -303,7 +303,7 @@ final class TfNavItem extends StatelessWidget {
               width: selected ? 24 : 0,
               height: 2,
               decoration: BoxDecoration(
-                color: c.copperFill,
+                color: c.accentFill,
                 borderRadius: BorderRadius.circular(1),
               ),
             ),

@@ -153,7 +153,7 @@ class PanelBar extends StatelessWidget {
         child: LinearProgressIndicator(
           value: value.clamp(0.0, 1.0),
           minHeight: 6,
-          color: color ?? c.copperFill,
+          color: color ?? c.accentFill,
           backgroundColor: c.surfaceSubtle,
         ),
       ),

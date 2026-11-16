@@ -269,7 +269,7 @@ void main() {
     final rule = find.byWidgetPredicate(
       (w) =>
           w is Container &&
-          w.color == TfColorSet.light.copperFill &&
+          w.color == TfColorSet.light.accentFill &&
           w.constraints?.maxHeight == 2,
     );
     expect(rule, findsOneWidget);

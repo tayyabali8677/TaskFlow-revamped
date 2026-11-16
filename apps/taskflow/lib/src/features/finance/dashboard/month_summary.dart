@@ -105,7 +105,7 @@ class _Body extends StatelessWidget {
           ),
           bars: [
             BarSpec(percent: bars.income, color: c.successFill),
-            BarSpec(percent: bars.expense, color: c.copperFill),
+            BarSpec(percent: bars.expense, color: c.accentFill),
           ],
         ),
         const SizedBox(height: TfSpacing.s2),

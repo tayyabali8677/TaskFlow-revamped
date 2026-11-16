@@ -871,7 +871,7 @@ final class _BodyPainter extends CustomPainter {
         Offset(x, 0),
         Offset(x, size.height),
         Paint()
-          ..color = colors.copperFill
+          ..color = colors.accentFill
           ..strokeWidth = 2,
       );
     }

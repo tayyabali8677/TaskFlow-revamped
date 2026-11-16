@@ -48,7 +48,7 @@ class StartupLoadingScreen extends StatelessWidget {
                               liveRegion: true,
                               label: l10n.sysstMigratingLabel,
                               child: LinearProgressIndicator(
-                                color: c.copperFill,
+                                color: c.accentFill,
                                 backgroundColor: c.surfaceSubtle,
                               ),
                             ),

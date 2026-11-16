@@ -598,7 +598,7 @@ final class TfEntityPickerPanelState<T> extends State<TfEntityPickerPanel<T>> {
           i: k,
           leading: Padding(
             padding: const EdgeInsetsDirectional.only(end: TfSpacing.s3),
-            child: Icon(Symbols.add, size: TfIcons.dense, color: c.copperText),
+            child: Icon(Symbols.add, size: TfIcons.dense, color: c.accentText),
           ),
           label: labels.createLabel!(_q),
           selected: false,

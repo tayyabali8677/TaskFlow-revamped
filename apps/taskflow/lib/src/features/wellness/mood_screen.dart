@@ -212,7 +212,7 @@ class _HistoryRow extends StatelessWidget {
         onActivate: onOpen,
         builder: (context, state) => DecoratedBox(
           decoration: BoxDecoration(
-            color: selected ? c.copperSubtle : null,
+            color: selected ? c.accentSubtle : null,
             borderRadius: BorderRadius.circular(TfRadius.md),
             boxShadow: tfFocusRing(c, focused: state.focused),
           ),
