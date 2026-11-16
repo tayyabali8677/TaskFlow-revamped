@@ -309,9 +309,15 @@ void main() {
         tester.getTopLeft(find.text('Grove')).dy,
         lessThan(tester.getTopLeft(find.text('Previous looks')).dy),
       );
+      // Within a group the cards keep reading order: two to a row from
+      // 840 px of content (P12-T06), so Classic is beside Tidewater (to its
+      // right, left to right) or below it.
+      final tide = tester.getTopLeft(find.text('Tidewater (current)'));
+      final classic = tester.getTopLeft(find.text('Classic'));
       expect(
-        tester.getTopLeft(find.text('Tidewater (current)')).dy,
-        lessThan(tester.getTopLeft(find.text('Classic')).dy),
+        classic.dy > tide.dy || (classic.dy == tide.dy && classic.dx > tide.dx),
+        isTrue,
+        reason: 'Tidewater $tide, Classic $classic',
       );
     });
 
@@ -456,12 +462,35 @@ void main() {
       });
     }
 
-    testWidgets('desktop: preview and words side by side', (tester) async {
-      await _pump(tester);
+    testWidgets('desktop: preview and words side by side in one column',
+        (tester) async {
+      // Below 840 px of content the cards are one to a row, each wide enough
+      // for its preview beside its words.
+      await _pump(tester, size: const Size(860, 1600));
       final preview = find.byKey(const ValueKey('theme-preview-grove-dark'));
       final name = find.text('Grove');
       expect(
           tester.getTopRight(preview).dx, lessThan(tester.getTopLeft(name).dx));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a wide window: two cards to a row, each stacked',
+        (tester) async {
+      await _pump(tester, size: const Size(1280, 2400));
+      final grove =
+          tester.getTopLeft(find.byKey(const ValueKey('theme-grove')));
+      final tide =
+          tester.getTopLeft(find.byKey(const ValueKey('theme-tidewater')));
+      final classic =
+          tester.getTopLeft(find.byKey(const ValueKey('theme-classic')));
+      expect(classic.dy, tide.dy, reason: 'Previous looks share a row');
+      expect(classic.dx, greaterThan(tide.dx + 300));
+      expect(grove.dx, tide.dx);
+      final preview = find.byKey(const ValueKey('theme-preview-grove-dark'));
+      expect(
+        tester.getBottomLeft(preview).dy,
+        lessThanOrEqualTo(tester.getTopLeft(find.text('Grove')).dy),
+      );
       expect(tester.takeException(), isNull);
     });
   });
@@ -608,6 +637,8 @@ void main() {
                 matching: find.byType(Scrollable),
               )
               .first);
+      await tester.ensureVisible(classic);
+      await tester.pumpAndSettle();
       await tester.tap(classic);
       await h.settle();
       expect(
