@@ -143,19 +143,19 @@ Future<void> seedDay(Seeder s) async {
   final cash = await c.read(accountRepositoryProvider).create(
         name: 'Cash',
         kind: 'cash',
-        openingBalance: Money(0, Currency.pkr),
+        openingBalance: const Money(0, Currency.pkr),
       );
   final tx = c.read(transactionRepositoryProvider);
   await tx.create(
     accountId: cash.id,
     type: EntryType.income,
-    amount: Money(500000, Currency.pkr),
+    amount: const Money(500000, Currency.pkr),
     date: testToday,
   );
   await tx.create(
     accountId: cash.id,
     type: EntryType.expense,
-    amount: Money(120000, Currency.pkr),
+    amount: const Money(120000, Currency.pkr),
     date: testToday,
   );
 }
@@ -679,9 +679,9 @@ void main() {
       final sub = app.container.listen(todayMoneyProvider, (_, __) {});
       await app.settle();
       final g = sub.read().requireValue;
-      expect(g.income, Money(500000, Currency.pkr));
-      expect(g.spent, Money(120000, Currency.pkr));
-      expect(g.net, Money(380000, Currency.pkr));
+      expect(g.income, const Money(500000, Currency.pkr));
+      expect(g.spent, const Money(120000, Currency.pkr));
+      expect(g.net, const Money(380000, Currency.pkr));
       expect(g.budgetUsedPercent, isNull);
       sub.close();
     });

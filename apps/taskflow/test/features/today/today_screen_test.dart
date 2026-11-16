@@ -480,7 +480,8 @@ void main() {
       await tester.tap(text('Try again'));
       await h.settle();
       expect(text('Today could not be loaded'), findsNothing);
-      expect(text("The day's numbers are unavailable right now."), findsNothing);
+      expect(
+          text("The day's numbers are unavailable right now."), findsNothing);
     });
   });
 

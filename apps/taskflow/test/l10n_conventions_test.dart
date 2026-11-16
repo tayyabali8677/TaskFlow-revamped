@@ -139,6 +139,7 @@ const _prefixes = <String>{
   'actlog', // Activity log S-78 (P7-T25)
   'auto', // Automations, rule builder, scheduled triggers, logs S-79..S-82 (P7-T28)
   'dashw', // Today dashboard widgets and their editor (P7-T29)
+  'tdash', // Today v2 panels and layouts (P12)
   'student', // Student mode S-35 (P7-T31)
   'fsound', // Focus sound S-49 (P7-T32)
   'catedit', // Categories S-86 (P7-T36)

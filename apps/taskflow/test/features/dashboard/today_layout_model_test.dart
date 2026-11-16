@@ -78,7 +78,7 @@ void main() {
     });
 
     test('a panel is offered only while it is missing', () {
-      final layout = DashboardLayout(
+      const layout = DashboardLayout(
         items: [
           DashboardItem(
             id: 'a',

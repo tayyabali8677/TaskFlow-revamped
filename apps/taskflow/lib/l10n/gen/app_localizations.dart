@@ -34163,7 +34163,7 @@ abstract class AppLocalizations {
   /// **'Plan the day'**
   String get tdashSchedulePlan;
 
-  /// No description provided for @tdashScheduleDueAt.
+  /// A task due at a time on the Today timeline, for example Due at 4:00 PM.
   ///
   /// In en, this message translates to:
   /// **'Due at {time}'**

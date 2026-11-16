@@ -145,13 +145,17 @@ class PanelBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = TfColorSet.of(context);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(TfRadius.sm),
-      child: LinearProgressIndicator(
-        value: value.clamp(0.0, 1.0),
-        minHeight: 6,
-        color: color ?? c.copperFill,
-        backgroundColor: c.surfaceSubtle,
+    // Decoration: every bar sits beside (or inside a Semantics label with)
+    // the same figure in words.
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(TfRadius.sm),
+        child: LinearProgressIndicator(
+          value: value.clamp(0.0, 1.0),
+          minHeight: 6,
+          color: color ?? c.copperFill,
+          backgroundColor: c.surfaceSubtle,
+        ),
       ),
     );
   }

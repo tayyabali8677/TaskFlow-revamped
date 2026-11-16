@@ -7039,7 +7039,7 @@
   "tdashScheduleEmpty": "Nothing is planned at a set time today.",
   "tdashSchedulePlan": "Plan the day",
   "tdashScheduleDueAt": "Due at {time}",
-  "@tdashScheduleDueAt": {"placeholders": {"time": {"type": "DateTime", "format": "jm"}}},
+  "@tdashScheduleDueAt": {"description": "A task due at a time on the Today timeline, for example Due at 4:00 PM.", "placeholders":{"time": {"type": "DateTime", "format": "jm"}}},
   "tdashScheduleNow": "Now, {time}",
   "@tdashScheduleNow": {"description": "The now line on the Today timeline.", "placeholders": {"time": {"type": "DateTime", "format": "jm"}}},
   "tdashScheduleDoneWord": "done",
