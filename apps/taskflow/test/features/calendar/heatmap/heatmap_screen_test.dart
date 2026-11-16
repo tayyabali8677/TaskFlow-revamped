@@ -123,7 +123,12 @@ void main() {
     // Process zone is UTC in CI; the day of 20:00 UTC is then the 1st.
     final utc = DateTime.utc(2026, 11, 1, 20).toLocal().day;
     expect(
-      _day(utc == 1 ? r'Sun, Nov 1, 2026: 4 completions' : r'completions'),
+      _day(
+        utc == 1
+            ? r'Sun, Nov 1, 2026: 4 completions'
+            // The gate runs in Asia/Karachi: same result as the zoned test.
+            : r'Mon, Nov 2, 2026: 5 completions',
+      ),
       findsOneWidget,
     );
     handle.dispose();
