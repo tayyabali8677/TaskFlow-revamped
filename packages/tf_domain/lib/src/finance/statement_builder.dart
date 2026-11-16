@@ -34,6 +34,7 @@
 /// always reconcile.
 library;
 
+import '../sync/uuid.dart';
 import '../value_objects/local_date.dart';
 import '../value_objects/local_month.dart';
 import '../value_objects/money.dart';
@@ -168,6 +169,44 @@ final class Statement {
       lines.any((l) => l.correctedLater || l.voidedLater);
 }
 
+/// One account's month set against the month before it (S-68 "compare
+/// months"), on one basis. Both statements are built the same way, so every
+/// difference is the difference of two reconciled statements.
+final class StatementComparison {
+  const StatementComparison({required this.before, required this.after});
+
+  /// The month before [after].
+  final Statement before;
+  final Statement after;
+
+  Money get closingChange => after.closing - before.closing;
+  Money get moneyInChange => after.moneyIn - before.moneyIn;
+  Money get moneyOutChange => after.moneyOut - before.moneyOut;
+
+  /// Spending per category in both months, biggest change first (ties by
+  /// id); a category with spending in either month is listed.
+  List<({String categoryId, Money before, Money after})> get categories {
+    final zero = Money.zero(after.opening.currency);
+    final ids = {
+      ...before.expenseByCategory.keys,
+      ...after.expenseByCategory.keys,
+    };
+    final out = [
+      for (final id in ids)
+        (
+          categoryId: id,
+          before: before.expenseByCategory[id] ?? zero,
+          after: after.expenseByCategory[id] ?? zero,
+        ),
+    ]..sort((x, y) {
+        final byDelta =
+            (y.after - y.before).abs.compareTo((x.after - x.before).abs);
+        return byDelta != 0 ? byDelta : x.categoryId.compareTo(y.categoryId);
+      });
+    return out;
+  }
+}
+
 /// One account's month in brief, for the "totals by account" view.
 final class AccountMonthTotals {
   const AccountMonthTotals({
@@ -297,6 +336,51 @@ abstract final class StatementBuilder {
       audit: List.unmodifiable(audit),
       asOfRecorded: asOfRecorded,
     );
+  }
+
+  /// [month] of [accountId] set against the month before, on the current
+  /// basis, or, with [asOfRecorded], each month as recorded at the instant
+  /// that function gives for it (its own month end), with [recordedAt].
+  static StatementComparison compareWithPrevious(
+    Ledger ledger, {
+    required String accountId,
+    required LocalMonth month,
+    int Function(LocalMonth month)? asOfRecorded,
+    Map<String, int> recordedAt = const {},
+  }) {
+    Statement of(LocalMonth m) => build(
+          ledger,
+          accountId: accountId,
+          month: m,
+          asOfRecorded: asOfRecorded?.call(m),
+          recordedAt: recordedAt,
+        );
+    return StatementComparison(
+      before: of(month.plusMonths(-1)),
+      after: of(month),
+    );
+  }
+
+  /// The last millisecond of [month] on the device's clock: the instant the
+  /// as-recorded basis reads a month at (the statement as it stood when the
+  /// month closed, in the zone the device is in now).
+  static int monthEndMillis(LocalMonth month) =>
+      DateTime(month.year, month.month + 1).millisecondsSinceEpoch - 1;
+
+  /// When each record of [ledger] was recorded, for the as-recorded basis:
+  /// the millisecond in its time-ordered (v7) id. Ledger rows are append-only
+  /// and a correction is a new row with a new id, so the id's time is when
+  /// that version was entered. A row whose id is not v7 (imported from the
+  /// old app) is absent, which [build] reads as recorded from the beginning.
+  static Map<String, int> recordedAtFromIds(Ledger ledger) {
+    final out = <String, int>{};
+    for (final account in ledger.accountIds) {
+      for (final m in ledger.movementsOf(account, includeExcluded: true)) {
+        final at = Uuid.v7Millis(m.recordId);
+        if (at != null) out[m.recordId] = at;
+      }
+    }
+    return out;
   }
 
   /// Opening, closing and movement for every account in [month], on the

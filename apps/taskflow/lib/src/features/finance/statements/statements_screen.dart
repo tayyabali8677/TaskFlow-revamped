@@ -12,7 +12,16 @@
 ///   "edited"; rows that were voided or replaced are left out of the lines and
 ///   counted in a note beside a link to the audit view.
 /// * **Output.** PDF and CSV of what is on screen, through the export
-///   framework (progress, Cancel, one save at the end).
+///   framework (progress, Cancel, one save at the end). The PDF is the print
+///   layout: the basis, every line, the spending and the month against the
+///   month before, in the language's digits, Naskh for Arabic and Urdu, and
+///   the ISO code where the fonts have no currency sign.
+/// * **Basis (P16).** "As corrected" (today's view of the month) or "As
+///   recorded" (the month as it stood at its end: rows entered later left
+///   out, later corrections and voids not applied and marked). The choice is
+///   said in a sentence under it and in the summary's heading.
+/// * **Month comparison (P16).** Opening, money in and out, closing and the
+///   spending per category set against the month before, on the same basis.
 /// * **Phone and desktop.** One layout of rows that stacks the description
 ///   over the date and balance at phone width and lays the columns out in a
 ///   line from 720 px.
@@ -92,6 +101,10 @@ class _StatementsScreenState extends ConsumerState<StatementsScreen> {
             statementMonth: selection.month,
             statementLabels:
                 buildStatementLabels(l10n, TfFormatScope.of(context)),
+            statementAsRecorded:
+                ref.read(statementBasisProvider) == StatementBasis.asRecorded,
+            statementRecordedAt: ref.read(statementRecordedAtProvider),
+            statementMonthEnd: ref.read(statementMonthEndProvider),
           ),
     );
   }
@@ -184,6 +197,9 @@ class _Content extends ConsumerWidget {
     // The current month, for the "This month" shortcut.
     final now = ref.watch(statementCurrentMonthProvider);
     final isNow = selection.month == now;
+    final basis = ref.watch(statementBasisProvider);
+    final format = TfFormatScope.of(context);
+    final monthTitle = statementMonthTitle(selection.month, format);
 
     final controls = Wrap(
       spacing: TfSpacing.s4,
@@ -218,6 +234,44 @@ class _Content extends ConsumerWidget {
       ],
     );
 
+    final basisChoice = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: TfSegmentedControl<StatementBasis>(
+              key: const ValueKey('statement-basis'),
+              semanticLabel: l10n.stmtBasisLabel,
+              value: basis,
+              segments: [
+                TfSegment(
+                  value: StatementBasis.current,
+                  label: l10n.stmtBasisCurrent,
+                ),
+                TfSegment(
+                  value: StatementBasis.asRecorded,
+                  label: l10n.stmtBasisRecorded,
+                ),
+              ],
+              onChanged: ref.read(statementBasisProvider.notifier).set,
+            ),
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s2),
+        Text(
+          basis == StatementBasis.asRecorded
+              ? l10n.stmtBasisRecordedNote(monthTitle)
+              : l10n.stmtBasisCurrentNote,
+          key: const ValueKey('statement-basis-note'),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: TfColorSet.of(context).textSecondary,
+              ),
+        ),
+      ],
+    );
+
     return LayoutBuilder(
       builder: (context, box) {
         final wide = box.maxWidth >= statementWideWidth;
@@ -226,6 +280,8 @@ class _Content extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: TfSpacing.s8),
           children: [
             controls,
+            const SizedBox(height: TfSpacing.s4),
+            basisChoice,
             const SizedBox(height: TfSpacing.s4),
             if (run.isRunning) ...[
               ExportRunBlock(run: run),
@@ -309,18 +365,118 @@ class _Statement extends StatelessWidget {
         );
 
     final summary = FinanceCard(
-      child: Wrap(
-        key: const ValueKey('statement-summary'),
-        spacing: TfSpacing.s7,
-        runSpacing: TfSpacing.s4,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          figure(l10n.stmtClosing, s.closing, lead: true),
-          figure(l10n.stmtOpening, s.opening),
-          figure(l10n.stmtMoneyIn, s.moneyIn),
-          figure(l10n.stmtMoneyOut, s.moneyOut),
+          Text(
+            s.isAsRecorded ? l10n.stmtBasisRecorded : l10n.stmtBasisCurrent,
+            key: const ValueKey('statement-summary-basis'),
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: c.textSecondary,
+            ),
+          ),
+          const SizedBox(height: TfSpacing.s3),
+          Wrap(
+            key: const ValueKey('statement-summary'),
+            spacing: TfSpacing.s7,
+            runSpacing: TfSpacing.s4,
+            children: [
+              figure(l10n.stmtClosing, s.closing, lead: true),
+              figure(l10n.stmtOpening, s.opening),
+              figure(l10n.stmtMoneyIn, s.moneyIn),
+              figure(l10n.stmtMoneyOut, s.moneyOut),
+            ],
+          ),
         ],
       ),
     );
+
+    final cmp = view.comparison;
+    String money(Money m) => moneyLabel(m, format: format);
+    String signed(Money m) => m.isPositive ? '+${money(m)}' : money(m);
+    Widget compareRow(String key, String label, String value) => Padding(
+          key: ValueKey('statement-compare-$key'),
+          padding: const EdgeInsets.symmetric(vertical: TfSpacing.s2),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: TfBidiText(
+                  label,
+                  style: theme.textTheme.bodyMedium,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: TfSpacing.s4),
+              Expanded(
+                flex: 2,
+                child: Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ),
+            ],
+          ),
+        );
+    String row(Money after, Money before) => l10n.stmtCompareRow(
+        money(after), money(before), signed(after - before));
+    final comparison = Column(
+      key: const ValueKey('statement-compare'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.stmtCompareTitle(
+              statementMonthTitle(cmp.before.month, format),
+            ),
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s2),
+        compareRow(
+          'opening',
+          l10n.stmtOpening,
+          row(cmp.after.opening, cmp.before.opening),
+        ),
+        compareRow(
+          'in',
+          l10n.stmtMoneyIn,
+          row(cmp.after.moneyIn, cmp.before.moneyIn),
+        ),
+        compareRow(
+          'out',
+          l10n.stmtMoneyOut,
+          row(cmp.after.moneyOut, cmp.before.moneyOut),
+        ),
+        compareRow(
+          'closing',
+          l10n.stmtClosing,
+          row(cmp.after.closing, cmp.before.closing),
+        ),
+        if (cmp.categories.isNotEmpty) ...[
+          const SizedBox(height: TfSpacing.s3),
+          Text(
+            l10n.stmtCompareCategories,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: c.textSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          for (final x in cmp.categories)
+            compareRow(
+              'category-${x.categoryId}',
+              category(x.categoryId),
+              row(x.after, x.before),
+            ),
+        ],
+      ],
+    );
+    final voidedOrReplaced =
+        s.audit.where((a) => a.reason != AuditReason.recordedLater).length;
+    final enteredLater = s.audit.length - voidedOrReplaced;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -418,11 +574,23 @@ class _Statement extends StatelessWidget {
               ),
             ),
         ],
-        if (s.audit.isNotEmpty) ...[
+        const SizedBox(height: TfSpacing.s6),
+        comparison,
+        if (voidedOrReplaced > 0) ...[
           const SizedBox(height: TfSpacing.s5),
           Text(
-            l10n.stmtLeftOut(s.audit.length),
+            l10n.stmtLeftOut(voidedOrReplaced),
             key: const ValueKey('statement-left-out'),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: c.textSecondary,
+            ),
+          ),
+        ],
+        if (enteredLater > 0) ...[
+          const SizedBox(height: TfSpacing.s3),
+          Text(
+            l10n.stmtEnteredLater(enteredLater),
+            key: const ValueKey('statement-entered-later'),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: c.textSecondary,
             ),

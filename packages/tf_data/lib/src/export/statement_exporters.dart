@@ -10,6 +10,11 @@
 ///
 /// The build happens in memory in steps; the cancellation flag is checked
 /// between steps and inside the PDF writer, so a cancel writes nothing.
+///
+/// [ExportOptions.statementAsRecorded] builds both outputs as recorded at the
+/// month end (the recorded instant of a row is its v7 id's time), and the PDF
+/// prints that basis; the PDF also sets the month against the month before on
+/// the same basis (P16).
 library;
 
 import 'package:drift/drift.dart';
@@ -48,8 +53,13 @@ final class StatementExporters {
         recordCount: 0,
       );
 
-  Future<({Statement statement, String account, Map<String, String> cats})?>
-      _read(ExportContext ctx, int steps) async {
+  Future<
+      ({
+        Statement statement,
+        StatementComparison comparison,
+        String account,
+        Map<String, String> cats,
+      })?> _read(ExportContext ctx, int steps) async {
     final accountId = ctx.options.statementAccountId;
     final month = ctx.options.statementMonth;
     if (accountId == null || month == null) return null;
@@ -66,18 +76,31 @@ final class StatementExporters {
         .get();
     ctx.cancellation.throwIfCancelled();
     ctx.report(1, steps, 'build');
+    final asRecorded = ctx.options.statementAsRecorded;
+    final recordedAt = !asRecorded
+        ? const <String, int>{}
+        : ctx.options.statementRecordedAt ??
+            StatementBuilder.recordedAtFromIds(snapshot.ledger);
+    final comparison = StatementBuilder.compareWithPrevious(
+      snapshot.ledger,
+      accountId: accountId,
+      month: month,
+      asOfRecorded: asRecorded
+          ? ctx.options.statementMonthEnd ?? StatementBuilder.monthEndMillis
+          : null,
+      recordedAt: recordedAt,
+    );
     return (
-      statement: StatementBuilder.build(
-        snapshot.ledger,
-        accountId: accountId,
-        month: month,
-      ),
+      statement: comparison.after,
+      comparison: comparison,
       account: accounts.single.name,
       cats: {for (final c in categories) c.id: c.name},
     );
   }
 
-  String _kind(ExportContext ctx) => 'statement-${ctx.options.statementMonth}';
+  String _kind(ExportContext ctx) => ctx.options.statementAsRecorded
+      ? 'statement-${ctx.options.statementMonth}-as-recorded'
+      : 'statement-${ctx.options.statementMonth}';
 
   /// The statement as a PDF, in the language and number format the options
   /// carry. Arabic and Urdu text is drawn with the embedded Naskh when
@@ -93,6 +116,7 @@ final class StatementExporters {
       labels: labels,
       generatedOn: LocalDate(ctx.now.year, ctx.now.month, ctx.now.day),
       canDraw: fonts?.canDraw,
+      comparison: read.comparison,
     );
     ctx.cancellation.throwIfCancelled();
     ctx.report(2, 4, 'write');

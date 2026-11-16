@@ -22,6 +22,8 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../support/pump_app.dart';
+import 'package:taskflow/src/features/finance/currency_context.dart';
+
 import '../finance_harness.dart';
 
 final class _Gateway implements FileGateway {
@@ -402,6 +404,18 @@ void main() {
             },
           );
           expect(tester.takeException(), isNull);
+          // The basis choice and its sentence sit above the summary (P16).
+          await tester.scrollUntilVisible(
+            find.byKey(const ValueKey('statement-summary')),
+            200,
+            scrollable: find
+                .descendant(
+                  of: find.byKey(const ValueKey('statement-scroll')),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          );
+          expect(tester.takeException(), isNull);
           expect(
               find.byKey(const ValueKey('statement-summary')), findsOneWidget);
           handle.dispose();
@@ -465,6 +479,137 @@ void main() {
         });
       }
     }
+  });
+
+  group('P16: basis and month comparison', () {
+    late TransactionRow original;
+    late TransactionRow fixed;
+    late TransactionRow taxi;
+
+    // October: a 300.00 bill entered in time and corrected to 450.00 after
+    // the month ended, and a taxi typed in after the month ended.
+    Future<void> seed(FinanceSeed s) async {
+      await _seed(s);
+      original = await s.expense(_bank, 30000,
+          description: 'Electricity', daysAgo: 20); // 12 Oct
+      fixed = await s.transactions
+          .correct(original.id, amount: const Money(45000, Currency.pkr));
+      taxi = await s.expense(_bank, 4000, description: 'Taxi', daysAgo: 15);
+    }
+
+    final octoberEnd = DateTime.utc(2026, 11).millisecondsSinceEpoch - 1;
+
+    Future<AppHarness> openOctober(WidgetTester tester, {_Gateway? gateway}) =>
+        _open(
+          tester,
+          seed: seed,
+          gateway: gateway,
+          link: FinanceStatementsRoute(month: LocalMonth(2026, 10)),
+          overrides: [
+            // The recorded instants are pinned: the ids carry the test
+            // machine's real clock.
+            statementRecordedAtProvider.overrideWith(
+              (ref) => {
+                original.id: octoberEnd - 1000,
+                fixed.id: octoberEnd + 1000,
+                taxi.id: octoberEnd + 2000,
+              },
+            ),
+            statementMonthEndProvider.overrideWithValue(
+              (m) =>
+                  DateTime.utc(m.year, m.month + 1).millisecondsSinceEpoch - 1,
+            ),
+          ],
+        );
+
+    testWidgets('as corrected by default, said under the choice',
+        (tester) async {
+      await openOctober(tester);
+      expect(
+          find.byKey(const ValueKey('statement-basis-note')), findsOneWidget);
+      expect(find.textContaining('Balances as corrected: every correction'),
+          findsOneWidget);
+      expect(find.textContaining('Electricity (edited)'), findsOneWidget);
+      expect(find.textContaining('Taxi'), findsWidgets);
+      await unmount(tester);
+    });
+
+    testWidgets(
+        'as recorded: the original amount marked, late rows left out and '
+        'counted', (tester) async {
+      final h = await openOctober(tester);
+      await tester.tap(find.text('As recorded'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Balances as recorded at the end of October 2026: rows '
+            'entered later are left out, and rows corrected or voided since '
+            'are shown as they were, marked.'),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('statement-summary-basis')))
+            .data,
+        'As recorded',
+      );
+      expect(
+          find.textContaining('Electricity (corrected later)'), findsOneWidget);
+      expect(find.byKey(ValueKey('statement-row-${taxi.id}')), findsNothing);
+      expect(
+        find.text('2 rows for this month were entered after it ended and are '
+            'not on this statement.'),
+        findsOneWidget,
+      );
+      final view = h.container.read(statementProvider).requireValue;
+      expect(view.statement.isAsRecorded, isTrue);
+      final current = StatementBuilder.build(
+        h.container.read(ledgerSnapshotProvider).requireValue.ledger,
+        accountId: _bank.id,
+        month: LocalMonth(2026, 10),
+      );
+      expect(view.statement.closing - current.closing,
+          const Money(15000 + 4000, Currency.pkr),
+          reason: 'the correction and the taxi are not applied');
+      await unmount(tester);
+    });
+
+    testWidgets('the month against the month before, from the same object',
+        (tester) async {
+      final h = await openOctober(tester);
+      final cmp = h.container.read(statementProvider).requireValue.comparison;
+      expect(cmp.before.month, LocalMonth(2026, 9));
+      final closing = find.byKey(const ValueKey('statement-compare-closing'));
+      await tester.ensureVisible(closing);
+      String money(Money m) => moneyLabel(m);
+      final change = cmp.after.closing - cmp.before.closing;
+      expect(
+        find.descendant(
+          of: closing,
+          matching: find.text(
+            '${money(cmp.after.closing)}, against '
+            '${money(cmp.before.closing)} '
+            '(${change.isPositive ? '+' : ''}${money(change)})',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Against September 2026'), findsOneWidget);
+      expect(cmp.after.opening, cmp.before.closing);
+      await unmount(tester);
+    });
+
+    testWidgets('the PDF and CSV follow the basis', (tester) async {
+      final gateway = _Gateway();
+      final h = await openOctober(tester, gateway: gateway);
+      await tester.tap(find.text('As recorded'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('statement-stmt-csv')));
+      await _pause(h);
+      await tester.pumpAndSettle();
+      expect(gateway.saved.single.name,
+          matches(r'^taskflow-statement-2026-10-as-recorded-.*\.csv$'));
+      await unmount(tester);
+    });
   });
 }
 

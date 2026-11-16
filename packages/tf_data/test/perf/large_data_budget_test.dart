@@ -390,6 +390,30 @@ void main() {
       );
     });
 
+    test('statements as recorded with the month before, every account',
+        () async {
+      final snap = await LedgerReadModel(db).snapshot();
+      await within(
+        'statements: recorded instants + as-recorded comparison, 12 months',
+        const Duration(seconds: 5),
+        () async {
+          final recordedAt = StatementBuilder.recordedAtFromIds(snap.ledger);
+          for (final id in snap.ledger.accountIds) {
+            for (var k = 0; k < 12; k++) {
+              final c = StatementBuilder.compareWithPrevious(
+                snap.ledger,
+                accountId: id,
+                month: LocalMonth.of(today).plusMonths(-k),
+                asOfRecorded: StatementBuilder.monthEndMillis,
+                recordedAt: recordedAt,
+              );
+              expect(c.after.isAsRecorded, isTrue);
+            }
+          }
+        },
+      );
+    });
+
     test('the trends CSV of five years, through the exporter', () async {
       final registry = buildExporterRegistry(db);
       final artifact = await within(

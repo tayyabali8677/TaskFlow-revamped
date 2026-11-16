@@ -24383,6 +24383,70 @@ class AppLocalizationsUr extends AppLocalizations {
   String get stmtPrintPeriod => 'مدت';
 
   @override
+  String get stmtBasisLabel => 'بنیاد';
+
+  @override
+  String get stmtBasisCurrent => 'درستی کے بعد';
+
+  @override
+  String get stmtBasisRecorded => 'جیسا درج ہوا';
+
+  @override
+  String get stmtBasisCurrentNote =>
+      'درستی کے بعد کے بیلنس: اس کے بعد کی گئی ہر درستی اور منسوخی لاگو ہے، اس لیے اختتامی بیلنس آج کے حساب سے مہینے کے آخر کا بیلنس ہے۔';
+
+  @override
+  String stmtBasisRecordedNote(String month) {
+    return '⁨$month⁩ کے آخر میں جیسا درج تھا ویسے بیلنس: بعد میں درج کی گئی قطاریں شامل نہیں، اور بعد میں درست یا منسوخ کی گئی قطاریں نشان کے ساتھ ویسی ہی دکھائی گئی ہیں جیسی تھیں۔';
+  }
+
+  @override
+  String get stmtCorrectedLater => 'بعد میں درست کی گئی';
+
+  @override
+  String get stmtVoidedLater => 'بعد میں منسوخ کی گئی';
+
+  @override
+  String stmtEnteredLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'اس مہینے کی $count قطاریں اس کے ختم ہونے کے بعد درج ہوئیں اور اس اسٹیٹمنٹ میں نہیں ہیں۔',
+      one:
+          'اس مہینے کی $count قطار اس کے ختم ہونے کے بعد درج ہوئی اور اس اسٹیٹمنٹ میں نہیں ہے۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stmtCompareTitle(String month) {
+    return '⁨$month⁩ کے مقابلے میں';
+  }
+
+  @override
+  String stmtCompareRow(String amount, String previous, String change) {
+    return '⁨$amount⁩، مقابلے میں ⁨$previous⁩ (⁨$change⁩)';
+  }
+
+  @override
+  String get stmtCompareCategories => 'زمرے کے لحاظ سے خرچ، دونوں مہینے';
+
+  @override
+  String get stmtPrintBasisCurrent =>
+      'بنیاد: درستی کے بعد۔ بعد کی ہر درستی اور منسوخی لاگو ہے۔';
+
+  @override
+  String get stmtPrintBasisRecorded =>
+      'بنیاد: مہینے کے آخر میں جیسا درج تھا۔ بعد میں درج قطاریں شامل نہیں؛ بعد کی درستیاں اور منسوخیاں لاگو نہیں اور نشان زد ہیں۔';
+
+  @override
+  String get stmtPrintComparison => 'پچھلے مہینے کے مقابلے میں';
+
+  @override
+  String get stmtPrintDifference => 'فرق';
+
+  @override
   String get fanlTitle => 'رجحانات';
 
   @override

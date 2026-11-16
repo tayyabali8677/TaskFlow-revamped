@@ -37680,6 +37680,96 @@ abstract class AppLocalizations {
   /// **'Period'**
   String get stmtPrintPeriod;
 
+  /// Name of the choice between balances as corrected now and as recorded at the month end.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis'**
+  String get stmtBasisLabel;
+
+  /// No description provided for @stmtBasisCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'As corrected'**
+  String get stmtBasisCurrent;
+
+  /// No description provided for @stmtBasisRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'As recorded'**
+  String get stmtBasisRecorded;
+
+  /// No description provided for @stmtBasisCurrentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances as corrected: every correction and void made since is applied, so the closing balance is the account\'s balance at the month end today.'**
+  String get stmtBasisCurrentNote;
+
+  /// Explains the as-recorded basis under the basis choice. month is already written, for example October 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances as recorded at the end of {month}: rows entered later are left out, and rows corrected or voided since are shown as they were, marked.'**
+  String stmtBasisRecordedNote(String month);
+
+  /// No description provided for @stmtCorrectedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'corrected later'**
+  String get stmtCorrectedLater;
+
+  /// No description provided for @stmtVoidedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'voided later'**
+  String get stmtVoidedLater;
+
+  /// As-recorded basis: how many rows of the month were entered after it ended.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} row for this month was entered after it ended and is not on this statement.} other{{count} rows for this month were entered after it ended and are not on this statement.}}'**
+  String stmtEnteredLater(int count);
+
+  /// Heading of the comparison with the month before. month is already written.
+  ///
+  /// In en, this message translates to:
+  /// **'Against {month}'**
+  String stmtCompareTitle(String month);
+
+  /// One figure of the comparison: this month, the month before and the signed difference, all written money.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, against {previous} ({change})'**
+  String stmtCompareRow(String amount, String previous, String change);
+
+  /// No description provided for @stmtCompareCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category, both months'**
+  String get stmtCompareCategories;
+
+  /// No description provided for @stmtPrintBasisCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis: as corrected. Every later correction and void is applied.'**
+  String get stmtPrintBasisCurrent;
+
+  /// No description provided for @stmtPrintBasisRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis: as recorded at the end of the month. Rows entered later are left out; later corrections and voids are not applied and are marked.'**
+  String get stmtPrintBasisRecorded;
+
+  /// No description provided for @stmtPrintComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Against the month before'**
+  String get stmtPrintComparison;
+
+  /// No description provided for @stmtPrintDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference'**
+  String get stmtPrintDifference;
+
   /// No description provided for @fanlTitle.
   ///
   /// In en, this message translates to:

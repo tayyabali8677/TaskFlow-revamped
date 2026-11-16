@@ -88,6 +88,9 @@ final class ExportOptions {
     this.statementAccountId,
     this.statementMonth,
     this.statementLabels,
+    this.statementAsRecorded = false,
+    this.statementRecordedAt,
+    this.statementMonthEnd,
     this.trendCurrency,
     this.trendPeriod,
     this.trendCompareMonth,
@@ -113,6 +116,15 @@ final class ExportOptions {
   final LocalMonth? statementMonth;
   final StatementLabels? statementLabels;
 
+  /// Statement outputs only (P16): build the month as recorded at its end
+  /// (`StatementBuilder.monthEndMillis`) instead of as corrected now.
+  final bool statementAsRecorded;
+
+  /// The recorded instants and the month-end instant the screen used, so
+  /// the file reads exactly like the screen; null computes them from the
+  /// ledger's ids and the device clock.
+  final Map<String, int>? statementRecordedAt;
+  final int Function(LocalMonth month)? statementMonthEnd;
 
   /// Trends output only (S-69): the currency and period of the trends, and
   /// the month compared with the one before it, as on the Trends screen.

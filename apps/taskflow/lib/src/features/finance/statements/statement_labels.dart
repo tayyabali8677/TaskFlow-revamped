@@ -35,4 +35,11 @@ StatementLabels buildStatementLabels(
       noTransactions: l10n.stmtEmptyTitle,
       byCategory: l10n.stmtByCategory,
       leftOut: l10n.stmtLeftOut,
+      basisCurrent: l10n.stmtPrintBasisCurrent,
+      basisRecorded: l10n.stmtPrintBasisRecorded,
+      correctedLater: l10n.stmtCorrectedLater,
+      voidedLater: l10n.stmtVoidedLater,
+      comparison: l10n.stmtPrintComparison,
+      columnDifference: l10n.stmtPrintDifference,
+      enteredLater: l10n.stmtEnteredLater,
     );

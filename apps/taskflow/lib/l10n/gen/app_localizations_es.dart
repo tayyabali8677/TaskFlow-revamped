@@ -24545,6 +24545,70 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stmtPrintPeriod => 'Periodo';
 
   @override
+  String get stmtBasisLabel => 'Base';
+
+  @override
+  String get stmtBasisCurrent => 'Corregido';
+
+  @override
+  String get stmtBasisRecorded => 'Según se registró';
+
+  @override
+  String get stmtBasisCurrentNote =>
+      'Saldos corregidos: se aplica cada corrección y anulación hecha después, así que el saldo final es el saldo de la cuenta a fin de mes visto hoy.';
+
+  @override
+  String stmtBasisRecordedNote(String month) {
+    return 'Saldos según se registraron al final de $month: las filas introducidas después se omiten y las corregidas o anuladas después se muestran como estaban, marcadas.';
+  }
+
+  @override
+  String get stmtCorrectedLater => 'corregido después';
+
+  @override
+  String get stmtVoidedLater => 'anulado después';
+
+  @override
+  String stmtEnteredLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count filas de este mes se introdujeron después de que terminara y no están en este extracto.',
+      one:
+          '$count fila de este mes se introdujo después de que terminara y no está en este extracto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stmtCompareTitle(String month) {
+    return 'Frente a $month';
+  }
+
+  @override
+  String stmtCompareRow(String amount, String previous, String change) {
+    return '$amount, frente a $previous ($change)';
+  }
+
+  @override
+  String get stmtCompareCategories => 'Gasto por categoría en ambos meses';
+
+  @override
+  String get stmtPrintBasisCurrent =>
+      'Base: corregido. Se aplica cada corrección y anulación posterior.';
+
+  @override
+  String get stmtPrintBasisRecorded =>
+      'Base: según se registró al final del mes. Las filas introducidas después se omiten; las correcciones y anulaciones posteriores no se aplican y van marcadas.';
+
+  @override
+  String get stmtPrintComparison => 'Frente al mes anterior';
+
+  @override
+  String get stmtPrintDifference => 'Diferencia';
+
+  @override
   String get fanlTitle => 'Tendencias';
 
   @override

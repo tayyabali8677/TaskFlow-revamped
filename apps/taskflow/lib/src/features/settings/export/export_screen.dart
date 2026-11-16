@@ -174,6 +174,10 @@ class _Sections extends ConsumerWidget {
             statementMonth: selection.month,
             statementLabels:
                 buildStatementLabels(l10n, TfFormatScope.of(context)),
+            statementAsRecorded:
+                ref.read(statementBasisProvider) == StatementBasis.asRecorded,
+            statementRecordedAt: ref.read(statementRecordedAtProvider),
+            statementMonthEnd: ref.read(statementMonthEndProvider),
           ),
     );
   }

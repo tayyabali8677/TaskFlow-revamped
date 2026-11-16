@@ -81,7 +81,7 @@ S-64 | built | lib/src/features/finance/savings/savings_screen.dart | test/featu
 S-65 | built | lib/src/features/finance/debts/debts_screen.dart | test/features/finance/debts_screen_test.dart |
 S-66 | built | lib/src/features/finance/debts/debt_detail_screen.dart | test/features/finance/debts_screen_test.dart |
 S-67 | built | lib/src/features/finance/receipts/receipt_vault_screen.dart | test/features/finance/receipt_vault_test.dart |
-S-68 | built | lib/src/features/finance/statements/statements_screen.dart | test/features/finance/statements/statements_screen_test.dart | PDF and CSV through the export framework
+S-68 | built | lib/src/features/finance/statements/statements_screen.dart | test/features/finance/statements/statements_screen_test.dart | as corrected or as recorded at the month end, the month against the month before, PDF print layout and CSV through the export framework
 S-69 | built | lib/src/features/finance/analytics/finance_analytics_screen.dart | test/features/finance/analytics/finance_analytics_test.dart | net worth, cash flow, category trends, savings rate, projection, top payees, weekday pattern, month comparison, category drill-down, CSV export
 S-70 | built | lib/src/features/progression/character_screen.dart | test/features/progression/character_screen_test.dart |
 S-71 | built | lib/src/features/progression/collection_screen.dart | test/features/progression/collection_screen_test.dart |

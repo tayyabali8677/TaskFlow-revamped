@@ -23450,6 +23450,66 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stmtPrintPeriod => '期间';
 
   @override
+  String get stmtBasisLabel => '口径';
+
+  @override
+  String get stmtBasisCurrent => '按更正后';
+
+  @override
+  String get stmtBasisRecorded => '按记录时';
+
+  @override
+  String get stmtBasisCurrentNote =>
+      '按更正后的余额：之后所做的每次更正和作废都已计入，因此期末余额就是今天看来该账户在月底的余额。';
+
+  @override
+  String stmtBasisRecordedNote(String month) {
+    return '按 $month 月底记录时的余额：之后才录入的行不包括在内，之后更正或作废的行按原样显示并加标记。';
+  }
+
+  @override
+  String get stmtCorrectedLater => '后来已更正';
+
+  @override
+  String get stmtVoidedLater => '后来已作废';
+
+  @override
+  String stmtEnteredLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本月有 $count 行是在月份结束后才录入的，不在此对账单中。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stmtCompareTitle(String month) {
+    return '与 $month 对比';
+  }
+
+  @override
+  String stmtCompareRow(String amount, String previous, String change) {
+    return '$amount，上月 $previous（$change）';
+  }
+
+  @override
+  String get stmtCompareCategories => '两个月的分类支出';
+
+  @override
+  String get stmtPrintBasisCurrent => '口径：按更正后。之后的每次更正和作废都已计入。';
+
+  @override
+  String get stmtPrintBasisRecorded =>
+      '口径：按月底记录时。之后录入的行不包括在内；之后的更正和作废不计入，并加标记。';
+
+  @override
+  String get stmtPrintComparison => '与上月对比';
+
+  @override
+  String get stmtPrintDifference => '差额';
+
+  @override
   String get fanlTitle => '趋势';
 
   @override

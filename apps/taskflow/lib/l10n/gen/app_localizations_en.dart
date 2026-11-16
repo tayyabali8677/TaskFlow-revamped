@@ -24384,6 +24384,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stmtPrintPeriod => 'Period';
 
   @override
+  String get stmtBasisLabel => 'Basis';
+
+  @override
+  String get stmtBasisCurrent => 'As corrected';
+
+  @override
+  String get stmtBasisRecorded => 'As recorded';
+
+  @override
+  String get stmtBasisCurrentNote =>
+      'Balances as corrected: every correction and void made since is applied, so the closing balance is the account\'s balance at the month end today.';
+
+  @override
+  String stmtBasisRecordedNote(String month) {
+    return 'Balances as recorded at the end of $month: rows entered later are left out, and rows corrected or voided since are shown as they were, marked.';
+  }
+
+  @override
+  String get stmtCorrectedLater => 'corrected later';
+
+  @override
+  String get stmtVoidedLater => 'voided later';
+
+  @override
+  String stmtEnteredLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count rows for this month were entered after it ended and are not on this statement.',
+      one:
+          '$count row for this month was entered after it ended and is not on this statement.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stmtCompareTitle(String month) {
+    return 'Against $month';
+  }
+
+  @override
+  String stmtCompareRow(String amount, String previous, String change) {
+    return '$amount, against $previous ($change)';
+  }
+
+  @override
+  String get stmtCompareCategories => 'Spending by category, both months';
+
+  @override
+  String get stmtPrintBasisCurrent =>
+      'Basis: as corrected. Every later correction and void is applied.';
+
+  @override
+  String get stmtPrintBasisRecorded =>
+      'Basis: as recorded at the end of the month. Rows entered later are left out; later corrections and voids are not applied and are marked.';
+
+  @override
+  String get stmtPrintComparison => 'Against the month before';
+
+  @override
+  String get stmtPrintDifference => 'Difference';
+
+  @override
   String get fanlTitle => 'Trends';
 
   @override

@@ -263,4 +263,40 @@ void main() {
     await registry[StatementExportIds.csv]!.build(ctx());
     expect((await LedgerReadModel(db).snapshot()).balances(), before);
   });
+
+  test(
+      'as recorded at the month end: late rows left out, basis printed, '
+      'the month before compared (P16)', () async {
+    final snap = await LedgerReadModel(db).snapshot();
+    final march = snap.ledger
+        .movementsOf(bank.id)
+        .where((m) => _march.contains(m.date))
+        .toList();
+    final end = DateTime.utc(2026, 4).millisecondsSinceEpoch - 1;
+    // The salary was entered in March, the groceries only after it ended.
+    final salary = march.firstWhere((m) => m.note == 'Salary').recordId;
+    final groceries = march.firstWhere((m) => m.note == 'Groceries').recordId;
+    ExportContext recorded() => ExportContext(
+          now: _now,
+          options: ExportOptions(
+            statementAccountId: bank.id,
+            statementMonth: _march,
+            statementAsRecorded: true,
+            statementRecordedAt: {salary: end - 10, groceries: end + 10},
+            statementMonthEnd: (m) =>
+                DateTime.utc(m.year, m.month + 1).millisecondsSinceEpoch - 1,
+          ),
+        );
+    final csv = await registry[StatementExportIds.csv]!.build(recorded());
+    expect(
+        csv.fileName, 'taskflow-statement-2026-03-as-recorded-2026-04-02.csv');
+    expect(csv.recordCount, 1, reason: 'the groceries were entered later');
+    final pdf = await registry[StatementExportIds.pdf]!.build(recorded());
+    final text = _pdfText(pdf.bytes);
+    expect(text, contains('Basis: as recorded at the end of the month'));
+    expect(text, contains('Against the month before'));
+    expect(text, contains('February 2026'));
+    final current = await registry[StatementExportIds.pdf]!.build(ctx());
+    expect(_pdfText(current.bytes), contains('Basis: as corrected'));
+  });
 }

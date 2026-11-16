@@ -9969,6 +9969,28 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get stmtPrintPeriod => _p(super.stmtPrintPeriod);
   @override
+  String get stmtBasisLabel => _p(super.stmtBasisLabel);
+  @override
+  String get stmtBasisCurrent => _p(super.stmtBasisCurrent);
+  @override
+  String get stmtBasisRecorded => _p(super.stmtBasisRecorded);
+  @override
+  String get stmtBasisCurrentNote => _p(super.stmtBasisCurrentNote);
+  @override
+  String get stmtCorrectedLater => _p(super.stmtCorrectedLater);
+  @override
+  String get stmtVoidedLater => _p(super.stmtVoidedLater);
+  @override
+  String get stmtCompareCategories => _p(super.stmtCompareCategories);
+  @override
+  String get stmtPrintBasisCurrent => _p(super.stmtPrintBasisCurrent);
+  @override
+  String get stmtPrintBasisRecorded => _p(super.stmtPrintBasisRecorded);
+  @override
+  String get stmtPrintComparison => _p(super.stmtPrintComparison);
+  @override
+  String get stmtPrintDifference => _p(super.stmtPrintDifference);
+  @override
   String get fanlTitle => _p(super.fanlTitle);
   @override
   String get fanlSubtitle => _p(super.fanlSubtitle);
@@ -13477,6 +13499,16 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String stmtExportBody(String account, String month) =>
       _p(super.stmtExportBody(account, month));
+  @override
+  String stmtBasisRecordedNote(String month) =>
+      _p(super.stmtBasisRecordedNote(month));
+  @override
+  String stmtEnteredLater(int count) => _p(super.stmtEnteredLater(count));
+  @override
+  String stmtCompareTitle(String month) => _p(super.stmtCompareTitle(month));
+  @override
+  String stmtCompareRow(String amount, String previous, String change) =>
+      _p(super.stmtCompareRow(amount, previous, change));
   @override
   String fanlPeriodMonths(int count) => _p(super.fanlPeriodMonths(count));
   @override

@@ -43,6 +43,7 @@ Budgets are ceilings at least ten times the measurement, except the migration (a
 | finance trends with the P16 insights (savings rate, projection, payees, weekday pattern), every period and both currencies | 241 ms | 5 s |
 | finance trends: every month compared with the one before, five years (P16) | 103 ms | 5 s |
 | finance trends: the all-time CSV through the exporter (P16) | 305 ms | 5 s |
+| statements: recorded instants and the as-recorded month-against-month for every account, 12 months (P16) | 166 ms | 5 s |
 | Tasks screen, first frames on 10k tasks | 2.7 s | 30 s |
 | Notes screen on 2k notes | 0.4 s | 20 s |
 | Transactions table / grouped list on 20k rows | 2.6 s / 1.2 s | 60 s each |

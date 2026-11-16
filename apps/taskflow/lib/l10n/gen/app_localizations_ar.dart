@@ -25092,6 +25092,72 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stmtPrintPeriod => 'الفترة';
 
   @override
+  String get stmtBasisLabel => 'الأساس';
+
+  @override
+  String get stmtBasisCurrent => 'بعد التصحيح';
+
+  @override
+  String get stmtBasisRecorded => 'كما سُجّل';
+
+  @override
+  String get stmtBasisCurrentNote =>
+      'الأرصدة بعد التصحيح: كل تصحيح وإلغاء أُجري بعد ذلك مطبّق، فالرصيد الختامي هو رصيد الحساب في نهاية الشهر كما يبدو اليوم.';
+
+  @override
+  String stmtBasisRecordedNote(String month) {
+    return 'الأرصدة كما سُجّلت في نهاية ⁨$month⁩: الصفوف المُدخلة لاحقًا مستبعدة، والصفوف التي صُحّحت أو أُلغيت بعد ذلك تظهر كما كانت مع علامة.';
+  }
+
+  @override
+  String get stmtCorrectedLater => 'صُحّح لاحقًا';
+
+  @override
+  String get stmtVoidedLater => 'أُلغي لاحقًا';
+
+  @override
+  String stmtEnteredLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف لهذا الشهر أُدخلت بعد انتهائه وليست في هذا الكشف.',
+      many: '$count صفًا لهذا الشهر أُدخلت بعد انتهائه وليست في هذا الكشف.',
+      few: '$count صفوف لهذا الشهر أُدخلت بعد انتهائه وليست في هذا الكشف.',
+      two: 'صفان لهذا الشهر أُدخلا بعد انتهائه وليسا في هذا الكشف.',
+      one: 'صف واحد لهذا الشهر أُدخل بعد انتهائه وليس في هذا الكشف.',
+      zero: 'لا صفوف أُدخلت بعد انتهاء الشهر.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stmtCompareTitle(String month) {
+    return 'مقارنة بـ ⁨$month⁩';
+  }
+
+  @override
+  String stmtCompareRow(String amount, String previous, String change) {
+    return '⁨$amount⁩، مقابل ⁨$previous⁩ (⁨$change⁩)';
+  }
+
+  @override
+  String get stmtCompareCategories => 'الإنفاق حسب الفئة في الشهرين';
+
+  @override
+  String get stmtPrintBasisCurrent =>
+      'الأساس: بعد التصحيح. كل تصحيح وإلغاء لاحق مطبّق.';
+
+  @override
+  String get stmtPrintBasisRecorded =>
+      'الأساس: كما سُجّل في نهاية الشهر. الصفوف المُدخلة لاحقًا مستبعدة؛ التصحيحات والإلغاءات اللاحقة غير مطبّقة وعليها علامة.';
+
+  @override
+  String get stmtPrintComparison => 'مقارنة بالشهر السابق';
+
+  @override
+  String get stmtPrintDifference => 'الفرق';
+
+  @override
   String get fanlTitle => 'الاتجاهات';
 
   @override

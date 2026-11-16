@@ -44,6 +44,16 @@ final class StatementLabels {
     required this.noTransactions,
     required this.byCategory,
     required this.leftOut,
+    this.basisCurrent = 'Basis: as corrected. Every later correction and void '
+        'is applied.',
+    this.basisRecorded = 'Basis: as recorded at the end of the month. Rows '
+        'entered later are left out; later corrections and voids are not '
+        'applied and are marked.',
+    this.correctedLater = 'corrected later',
+    this.voidedLater = 'voided later',
+    this.comparison = 'Against the month before',
+    this.columnDifference = 'Difference',
+    this.enteredLater,
   });
 
   final TfLocaleFormat format;
@@ -71,6 +81,24 @@ final class StatementLabels {
 
   /// A sentence saying how many rows were left out (voided or replaced).
   final String Function(int count) leftOut;
+
+  /// The basis line under the period (P16): as corrected, or as recorded at
+  /// the end of the month.
+  final String basisCurrent;
+  final String basisRecorded;
+
+  /// Marks on an as-recorded line that was corrected or voided afterwards.
+  final String correctedLater;
+  final String voidedLater;
+
+  /// The heading of the comparison with the month before, and the name of
+  /// its last column.
+  final String comparison;
+  final String columnDifference;
+
+  /// A sentence saying how many rows were entered after the as-recorded
+  /// instant; null leaves the count out.
+  final String Function(int count)? enteredLater;
 
   /// English, Latin digits, for tests and as the fallback.
   static StatementLabels english = StatementLabels(
@@ -124,14 +152,18 @@ String statementLineText(StatementLine line, StatementLabels l) {
   final marks = [
     if (line.isCorrection) l.edited,
     if (line.isReversal) l.reversal,
+    if (line.correctedLater) l.correctedLater,
+    if (line.voidedLater) l.voidedLater,
   ];
   if (marks.isEmpty) return base;
   final suffix = '(${marks.join(', ')})';
   return base.isEmpty ? suffix : '$base $suffix';
 }
 
-/// The statement as a print document: summary, every line with its running
-/// balance between the opening and closing rows, and the spending by category.
+/// The statement as a print document: summary, the basis it was built on,
+/// every line with its running balance between the opening and closing rows,
+/// the spending by category and, with [comparison], the month set against the
+/// month before (P16).
 ///
 /// [categoryNames] maps a category id to its name; the empty id (and any id
 /// without a name) prints as [StatementLabels.uncategorised].
@@ -146,6 +178,7 @@ PrintDocument buildStatementDocument({
   required StatementLabels labels,
   required LocalDate generatedOn,
   bool Function(int rune)? canDraw,
+  StatementComparison? comparison,
 }) {
   final l = labels;
   final f = l.format;
@@ -163,6 +196,10 @@ PrintDocument buildStatementDocument({
     PrintLine('${l.period}: $month'),
     PrintLine(
       '${l.generated}: ${f.formatDate(generatedOn)}',
+      muted: true,
+    ),
+    PrintLine(
+      statement.isAsRecorded ? l.basisRecorded : l.basisCurrent,
       muted: true,
     ),
     PrintTable(
@@ -227,14 +264,55 @@ PrintDocument buildStatementDocument({
         ],
       ),
     ],
-    if (statement.audit.isNotEmpty)
-      PrintLine(f.digits(l.leftOut(statement.audit.length)), muted: true),
+    if (comparison != null) ...[
+      PrintHeading(l.comparison),
+      PrintTable(
+        headers: [
+          '',
+          statementMonthTitle(comparison.after.month, f),
+          statementMonthTitle(comparison.before.month, f),
+          l.columnDifference,
+        ],
+        flex: const [3, 3, 3, 3],
+        rows: [
+          for (final (label, after, before) in [
+            (l.opening, comparison.after.opening, comparison.before.opening),
+            (l.moneyIn, comparison.after.moneyIn, comparison.before.moneyIn),
+            (l.moneyOut, comparison.after.moneyOut, comparison.before.moneyOut),
+            (l.closing, comparison.after.closing, comparison.before.closing),
+          ])
+            [label, money(after), money(before), money(after - before)],
+          for (final c in comparison.categories)
+            [
+              category(c.categoryId),
+              money(c.after),
+              money(c.before),
+              money(c.after - c.before),
+            ],
+        ],
+      ),
+    ],
+    if (_leftOut(statement) > 0)
+      PrintLine(f.digits(l.leftOut(_leftOut(statement))), muted: true),
+    if (l.enteredLater != null && _enteredLater(statement) > 0)
+      PrintLine(
+        f.digits(l.enteredLater!(_enteredLater(statement))),
+        muted: true,
+      ),
   ];
   return PrintDocument(
     title: '${l.title}: $accountName, $month',
     blocks: blocks,
   );
 }
+
+/// Rows of the month left out because they were voided or replaced.
+int _leftOut(Statement s) =>
+    s.audit.where((a) => a.reason != AuditReason.recordedLater).length;
+
+/// Rows of the month entered after the as-recorded instant.
+int _enteredLater(Statement s) =>
+    s.audit.where((a) => a.reason == AuditReason.recordedLater).length;
 
 /// The CSV header of [buildStatementCsvRows].
 const List<String> statementCsvHeader = [

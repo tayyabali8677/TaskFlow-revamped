@@ -118,6 +118,18 @@ final class Uuid implements Comparable<Uuid> {
     return Uuid._(bytes);
   }
 
+  /// The Unix millisecond a v7 id in its text form was made at, or null when
+  /// [id] is not a well-formed v7 UUID (an imported id, a v4 or v5 id).
+  static int? v7Millis(String id) {
+    if (id.length != 36 || id[14] != '7' || !_v7Text.hasMatch(id)) return null;
+    return int.parse(id.substring(0, 8) + id.substring(9, 13), radix: 16);
+  }
+
+  static final RegExp _v7Text = RegExp(
+    r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-'
+    r'[0-9a-fA-F]{12}$',
+  );
+
   /// A deterministic v5 UUID: `sha1(namespace ++ utf8(name))`, truncated.
   ///
   /// The same [namespace] and [name] always produce the same id, on any device,

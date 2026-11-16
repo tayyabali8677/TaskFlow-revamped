@@ -47,6 +47,38 @@ final statementSelectionProvider =
   StatementSelectionNotifier.new,
 );
 
+/// Which balances a statement shows (P16): as corrected now, or as recorded
+/// at the end of its month.
+enum StatementBasis { current, asRecorded }
+
+/// The basis on show. Starts as corrected on every launch; shared with the
+/// Export screen's statement rows.
+class StatementBasisNotifier extends Notifier<StatementBasis> {
+  @override
+  StatementBasis build() => StatementBasis.current;
+
+  void set(StatementBasis basis) => state = basis;
+}
+
+final statementBasisProvider =
+    NotifierProvider<StatementBasisNotifier, StatementBasis>(
+  StatementBasisNotifier.new,
+);
+
+/// When each ledger record was entered (its v7 id's time), for the
+/// as-recorded basis. Empty until the ledger is read.
+final statementRecordedAtProvider =
+    Provider.autoDispose<Map<String, int>>((ref) {
+  final ledger = ref.watch(ledgerSnapshotProvider).value?.ledger;
+  return ledger == null ? const {} : StatementBuilder.recordedAtFromIds(ledger);
+});
+
+/// The instant a month is read at on the as-recorded basis: its last
+/// millisecond on the device's clock. Overridable so a test pins the zone.
+final statementMonthEndProvider = Provider<int Function(LocalMonth month)>(
+  (ref) => StatementBuilder.monthEndMillis,
+);
+
 /// The month that is "this month" now, for the shortcut back to it.
 final statementCurrentMonthProvider = Provider.autoDispose<LocalMonth>(
   (ref) => LocalMonth.of(ref.watch(todayProvider)),
@@ -81,9 +113,13 @@ final class StatementView {
     required this.statement,
     required this.account,
     required this.categoryNames,
+    required this.comparison,
   });
 
   final Statement statement;
+
+  /// The month set against the month before, on the same basis.
+  final StatementComparison comparison;
   final AccountRow account;
 
   /// Category id to name (empty id and unknown ids are uncategorised).
@@ -99,6 +135,12 @@ final statementProvider =
   final snapshot = ref.watch(ledgerSnapshotProvider);
   final categories = ref.watch(financeCategoriesProvider).value ?? const [];
   final selection = ref.watch(statementSelectionProvider);
+  final asRecorded =
+      ref.watch(statementBasisProvider) == StatementBasis.asRecorded;
+  final recordedAt = asRecorded
+      ? ref.watch(statementRecordedAtProvider)
+      : const <String, int>{};
+  final monthEnd = ref.watch(statementMonthEndProvider);
   if (accountsValue.hasError && !accountsValue.hasValue) {
     return AsyncError(
       accountsValue.error!,
@@ -118,15 +160,19 @@ final statementProvider =
     return const AsyncLoading();
   }
   try {
+    final comparison = StatementBuilder.compareWithPrevious(
+      ledger,
+      accountId: id,
+      month: selection.month,
+      asOfRecorded: asRecorded ? monthEnd : null,
+      recordedAt: recordedAt,
+    );
     return AsyncData(
       StatementView(
-        statement: StatementBuilder.build(
-          ledger,
-          accountId: id,
-          month: selection.month,
-        ),
+        statement: comparison.after,
         account: account,
         categoryNames: {for (final c in categories) c.id: c.name},
+        comparison: comparison,
       ),
     );
   } catch (error, stack) {
