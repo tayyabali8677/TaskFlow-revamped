@@ -16,10 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Items that are deliberately not built or only partly built in this phase,
 /// each with its reason in the manifest. Keep sorted.
-const Set<String> knownGaps = {
-  'F-20', // five languages: P9
-  'ST-11', // very large data set: P9-T09
-};
+const Set<String> knownGaps = {};
 
 /// Items that are out of scope on purpose.
 const Set<String> knownSkips = {
@@ -28,7 +25,9 @@ const Set<String> knownSkips = {
 };
 
 /// Items built but not complete: the part that is missing is in the note.
-const Set<String> knownPartials = {};
+const Set<String> knownPartials = {
+  'F-20', // five languages: four machine translations, not yet reviewed
+};
 
 final class Entry {
   Entry(this.id, this.status, this.impl, this.tests, this.note);

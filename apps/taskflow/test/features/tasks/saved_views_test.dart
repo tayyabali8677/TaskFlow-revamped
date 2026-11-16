@@ -278,6 +278,25 @@ void main() {
       expect(find.textContaining('stay on this device'), findsOneWidget);
     });
 
+    tw('the rows and the Save button line up with the sheet title',
+        (tester) async {
+      final h = await openTasks(tester);
+      await seedViews(
+          h,
+          SavedViews([
+            view('a', 'A long view name', text: 'a search that is long'),
+            view('b', 'Short'),
+          ]));
+      await openSheet(tester);
+      final title = tester.getTopLeft(find.text('Saved views').last).dx;
+      expect(title, greaterThan(0), reason: 'the sheet body is inset');
+      expect(tester.getTopLeft(find.byKey(const ValueKey('sview-save'))).dx,
+          title);
+      expect(tester.getTopLeft(find.text('A long view name')).dx, title);
+      expect(tester.getTopLeft(find.text('Short')).dx, title,
+          reason: 'a short row is not centred');
+    });
+
     tw('save, then apply restores the filters, sort and grouping',
         (tester) async {
       final h = await openTasks(tester);

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/router/app_router.dart';
+import 'package:tf_ui/tf_ui.dart' show TfPalette;
 
 import '../hardening/hardening_support.dart' show hardeningToday, seedTime;
 import '../support/pump_app.dart';
@@ -134,11 +135,14 @@ List<A11yException> loadAllowList() {
 
 /// Runs the three guidelines on the mounted screen and returns the failure
 /// lines that no allow-list entry excuses.
+///
+/// [only] limits the run to some of `contrast`, `tap-target` and `label`.
 Future<List<String>> guidelineFailures(
   WidgetTester tester,
   String route,
-  List<A11yException> allow,
-) async {
+  List<A11yException> allow, {
+  Set<String>? only,
+}) async {
   final checks = <String, AccessibilityGuideline>{
     'contrast': textContrastGuideline,
     'tap-target': androidTapTargetGuideline,
@@ -146,6 +150,7 @@ Future<List<String>> guidelineFailures(
   };
   final failures = <String>[];
   for (final entry in checks.entries) {
+    if (only != null && !only.contains(entry.key)) continue;
     final result = await entry.value.evaluate(tester);
     if (result.passed) continue;
     final flat = (result.reason ?? 'failed').replaceAll(RegExp(r'\s+'), ' ');
@@ -177,6 +182,7 @@ Future<AppHarness> openRoute(
   double textScale = 1,
   Brightness brightness = Brightness.light,
   bool withData = false,
+  TfPalette? palette,
 }) async {
   final router = buildAppRouter(initialLocation: path);
   addTearDown(router.dispose);
@@ -190,6 +196,7 @@ Future<AppHarness> openRoute(
     now: DateTime(2026, 11, 2, 9),
     today: hardeningToday,
     seed: withData ? seedTime : null,
+    palette: palette,
   );
   await settleRoute(tester, app);
   return app;

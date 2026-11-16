@@ -43,7 +43,17 @@ Future<void> showSavedViewsSheet(BuildContext context) {
     context,
     title: l10n.sviewTitle,
     dismissLabel: l10n.commonClose,
-    builder: (_) => const SavedViewsPanel(),
+    // The sheet body has no inset of its own: line the panel up with the
+    // sheet title.
+    builder: (_) => const Padding(
+      padding: EdgeInsets.fromLTRB(
+        TfSpacing.s5,
+        0,
+        TfSpacing.s5,
+        TfSpacing.s5,
+      ),
+      child: SavedViewsPanel(),
+    ),
   );
 }
 
@@ -468,8 +478,13 @@ class _ViewRow extends StatelessWidget {
                 button: true,
                 label: l10n.sviewApplyLabel(view.name, summary),
                 excludeSemantics: true,
+                // Full width: a short name and summary start at the row's
+                // start edge instead of being centred.
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 48),
+                  constraints: const BoxConstraints(
+                    minHeight: 48,
+                    minWidth: double.infinity,
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: TfSpacing.s3),
                     child: Column(

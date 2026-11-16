@@ -14,7 +14,8 @@ so later tasks do not rebuild it.
 | States ST-01 to ST-12 | 12 |
 | Locked features (`00` section 2.1) | 20 |
 | Mapped to code and a test (`built`) | see the manifest; every one names a file that exists and a test file with tests |
-| Partly built | none: S-50, F-10, ST-12 and F-09 became built (device-bound) in P15, see the end of this page |
+| Partly built | F-20 (five languages: the four translations are machine-made and unreviewed). S-50, F-10, ST-12 and F-09 became built (device-bound) in P15, see the end of this page |
+| Gaps | none since P15-T12 (2026-11-16): every P7-T45 item is built, see the end of this page |
 | Deliberately skipped | S-91 (old-app import), ST-03 (offline: not applicable) |
 
 The test fails when a screen, state or feature appears in or disappears from the
@@ -33,7 +34,7 @@ Closed in this phase (the first column became `built`, or `partial` where a devi
 | ST-12 Voice capture, F-09: partial (P7-W1) | P7-T34 |
 | F-15 Task PDF, F-16 Weekly print planner, F-17 Dashboard export, F-18 Standup export | P7-T39 |
 
-Still open at the end of this phase, with the reason in the manifest:
+Still open at the end of P7 (all closed since; see "State after P15" at the end of this page):
 
 | Item | What is missing | Size |
 |---|---|---|
@@ -83,23 +84,16 @@ package is chosen in P7-T39 (`pdf`, see `docs/superpowers/specs/`).
 
 The sweep looked for gaps small enough to build without a schema change or a new entry point. None qualified: each open item below needs a route and a way to reach it (the reachability test requires one), a table or a stored query, or a new screen with its own states, which is more than a sweep item. They are listed as tasks in the format of the plan, in the order the owner would want them.
 
-| Id | Item | Do | Dep | Acceptance |
-|---|---|---|---|---|
-| T45-a (built in P15) | S-14 Logbook (S) | `/logbook` under the Tasks branch: tasks completed, newest first, grouped by completion day (local), lazy list, empty/loading/error states, a link from the Tasks screen and a palette command. Read-only query on `tasks.completed_at`; no schema. | none | grouped by local day in any `TZ`; archived and deleted rows excluded; 360 px at 2x on both platform kinds |
-| T45-b (built in P15) | S-04 Daily note (S) | "Today's note": find or create a note titled with the local date in a "Daily" folder, open the editor. Entry points: Today screen and palette. | notes repository | creating twice opens the same note; works with the Notes module hidden? (it must hide with it) |
-| T45-c (built in P15) | S-12 Saved views (M) | Store a named filter (view, project, tag, priority) as a device preference list first; promote to a synced table only if the owner wants it on both devices. | decision on sync | save, rename, delete, apply; a view naming a deleted project falls back to no filter and says so |
-| T45-d (built in P15) | S-20 Schedule (M) | A screen of upcoming occurrences of repeating tasks for the next 30 days, from the existing occurrence projector. | none | agrees with the projector tests; empty state for no rules |
-| T45-e | S-23 Heatmap (M) | A year heatmap of completions across all habits and tasks on Calendar, reusing `year_heatmap.dart`; full year on desktop, horizontal scroll on Android (`03` section 7.5). | none | counts equal the sum of completions per day |
-| T45-f | S-68 Statements (M) | Monthly statement per account from `StatementBuilder` (exists in tf_domain, `statement_builder_test`), as a screen and as a PDF/CSV print output through the export framework. | P7-T39 | closing balance equals the ledger |
-| T45-g | S-69 Finance analytics (L) | Trend screen: net worth over time, category trends, cash flow, from `finance_analytics` in tf_domain. | none | chart numbers equal the table beside them |
-| T45-a | S-14 Logbook (S) | `/logbook` under the Tasks branch: tasks completed, newest first, grouped by completion day (local), lazy list, empty/loading/error states, a link from the Tasks screen and a palette command. Read-only query on `tasks.completed_at`; no schema. | none | grouped by local day in any `TZ`; archived and deleted rows excluded; 360 px at 2x on both platform kinds |
-| T45-b | S-04 Daily note (S) | "Today's note": find or create a note titled with the local date in a "Daily" folder, open the editor. Entry points: Today screen and palette. | notes repository | creating twice opens the same note; works with the Notes module hidden? (it must hide with it) |
-| T45-c | S-12 Saved views (M) | Store a named filter (view, project, tag, priority) as a device preference list first; promote to a synced table only if the owner wants it on both devices. | decision on sync | save, rename, delete, apply; a view naming a deleted project falls back to no filter and says so |
-| T45-d | S-20 Schedule (M) | A screen of upcoming occurrences of repeating tasks for the next 30 days, from the existing occurrence projector. | none | agrees with the projector tests; empty state for no rules |
-| T45-e | S-23 Heatmap (M) | A year heatmap of completions across all habits and tasks on Calendar, reusing `year_heatmap.dart`; full year on desktop, horizontal scroll on Android (`03` section 7.5). | none | counts equal the sum of completions per day **Built in P15 (lane D).** |
-| T45-f | S-68 Statements (M) | Monthly statement per account from `StatementBuilder` (exists in tf_domain, `statement_builder_test`), as a screen and as a PDF/CSV print output through the export framework. | P7-T39 | closing balance equals the ledger **Built in P15 (lane D).** |
-| T45-g | S-69 Finance analytics (L) | Trend screen: net worth over time, category trends, cash flow, from `finance_analytics` in tf_domain. | none | chart numbers equal the table beside them **Built in P15 (lane D).** |
-| T45-h | ST-11 Very large data (M) | A 10,000-task and 5-year-transaction behaviour test for the lists; fixes where a list is not lazy. | P9-T09 | scroll and filter stay under the P9-T09 budget |
+| Id | Item | Do | Dep | Acceptance | State |
+|---|---|---|---|---|---|
+| T45-a | S-14 Logbook (S) | `/logbook` under the Tasks branch: tasks completed, newest first, grouped by completion day (local), lazy list, empty/loading/error states, a link from the Tasks screen and a palette command. Read-only query on `tasks.completed_at`; no schema. | none | grouped by local day in any `TZ`; archived and deleted rows excluded; 360 px at 2x on both platform kinds | built (P15-T01) |
+| T45-b | S-04 Daily note (S) | "Today's note": find or create a note titled with the local date in a "Daily" folder, open the editor. Entry points: Today screen and palette. | notes repository | creating twice opens the same note; works with the Notes module hidden? (it must hide with it) | built (P15-T02) |
+| T45-c | S-12 Saved views (M) | Store a named filter (view, project, tag, priority) as a device preference list first; promote to a synced table only if the owner wants it on both devices. | decision on sync | save, rename, delete, apply; a view naming a deleted project falls back to no filter and says so | built (P15-T03) |
+| T45-d | S-20 Schedule (M) | A screen of upcoming occurrences of repeating tasks for the next 30 days, from the existing occurrence projector. | none | agrees with the projector tests; empty state for no rules | built (P15-T04) |
+| T45-e | S-23 Heatmap (M) | A year heatmap of completions across all habits and tasks on Calendar, reusing `year_heatmap.dart`; full year on desktop, horizontal scroll on Android (`03` section 7.5). | none | counts equal the sum of completions per day | built (P15-T05) |
+| T45-f | S-68 Statements (M) | Monthly statement per account from `StatementBuilder` (exists in tf_domain, `statement_builder_test`), as a screen and as a PDF/CSV print output through the export framework. | P7-T39 | closing balance equals the ledger | built (P15-T06) |
+| T45-g | S-69 Finance analytics (L) | Trend screen: net worth over time, category trends, cash flow, from `finance_analytics` in tf_domain. | none | chart numbers equal the table beside them | built (P15-T07) |
+| T45-h | ST-11 Very large data (M) | A 10,000-task and 5-year-transaction behaviour test for the lists; fixes where a list is not lazy. | P9-T09 | scroll and filter stay under the P9-T09 budget | built (P9-T09) |
 
 ## P15 last lane (P15-T08 to T11, 2026-11-16)
 
@@ -109,3 +103,27 @@ The sweep looked for gaps small enough to build without a schema change or a new
 | S-96 About, update check | built: user-initiated check of `version.json` on GitHub Releases, weekly check off by default, no in-app download (P15-F3, F4); a real release is device-bound |
 | ST-12 Voice capture, F-09 | built on Android with sherpa-onnx and a downloaded English model, off by default (P15-F5, F6); device-bound, recognition not proven on a phone (P15-F7) |
 | S-50 Distraction blocker, F-10 | built on Android with usage access and an overlay, off by default, bound to the focus session (P15-F8, F9); device-bound, the native side not built or run here (P15-F10) |
+
+## State after P15 (P15-T12, 2026-11-16)
+
+Every item of the P15 plan section is built; nothing in it is left as a gap. The manifest (`docs/specs/coverage.txt`) has no `gap` line; `knownGaps` in `spec_coverage_test.dart` is empty. Device-bound parts stay on `OWNER-CHECKLIST.md`.
+
+| Task | Item | State |
+|---|---|---|
+| P15-T01 | S-14 Logbook | built: `/logbook`, by local completion day, paged; range selector, category filter, export and reopen are not built (said in the manifest note) |
+| P15-T02 | S-04 Daily note | built: "Today's note" from Today and the palette; no day-by-day navigation |
+| P15-T03 | S-12 Saved views | built: device-only list (D-11), up to 20; reorder, icon and pinning to navigation are not built |
+| P15-T04 | S-20 Schedule | built: next 30 days of occurrences with complete, skip and move; fixed range |
+| P15-T05 | S-23 Year heatmap | built on Calendar |
+| P15-T06 | S-68 Monthly statements | built, with PDF and CSV export |
+| P15-T07 | S-69 Finance trends | built: net worth, cash flow, category trends; compare periods, top merchants and projections are not built |
+| P15-T08 | S-93 Guided tour (C-53) | built |
+| P15-T09 | S-96 Update check | built; needs a real `version.json` on GitHub Releases to be proven (owner) |
+| P15-T10 | ST-12 / F-09 Voice capture | built on Android; device-bound (owner checklist) |
+| P15-T11 | S-50 / F-10 Distraction blocker | built on Android; device-bound (owner checklist) |
+| (P9-T09) | ST-11 Very large data | built: it was still marked a gap here, but the large-data tests of P9-T09 cover it (`apps/taskflow/test/perf/large_lists_test.dart`, `packages/tf_data/test/perf/large_data_budget_test.dart`) |
+| (P9) | F-20 Five languages | partial: built in P9; the four translations are machine-made and wait for native review (owner) |
+| | S-91 Import conflict resolution | skipped on purpose |
+
+Theme pass (P14-T01, same date): every screen above is drawn in all eight themes, light and dark, at 360 px with 2x text, with framework errors, text contrast and labelled tap targets checked (`apps/taskflow/test/theme/`).
+

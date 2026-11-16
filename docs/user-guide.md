@@ -15,6 +15,18 @@ All data stays on your device. There is no account and no server. Sync (below) i
 
 Setup has four steps and can be skipped at any time: what you will use TaskFlow for (Work, Personal, Study), a look (one theme per character, applied the moment you pick it; every theme is in Settings, Appearance), which modules to show, and an optional sample project. The bar at the top counts the choices you have really made ("1 of 3 choices made"), not the steps you walked past; a theme or module choice already stored on the device, and a language you picked, count as made.
 
+## Themes and appearance
+
+Settings, Appearance changes how the app looks on this device. Every change shows at once, with no restart.
+
+- **Colour theme:** eight themes, each with its own light and dark colours and its own fonts. Grove is the default (evergreen on warm paper, with one tangerine mark for today). The others are grouped by character: Calm (Alpine Ledger: slate and glacier blue; Velvet Graphite: graphite and plum-grey), Warm (Ember Moss: moss green with a copper ember; Kiln: terracotta clay on sand), Minimal (Etch: warm graphite and ink, close to black and white, with one ember accent) and Previous looks (Tidewater, the teal look the app had before, and Classic, the first navy and copper look). Each card shows a small Today in light and dark. On a wide window the cards sit two to a row.
+- **Light, dark or System** (follow the device) is a separate choice and works with every theme.
+- **Accent colour:** "Theme default" keeps the theme's own colour. You can pick another accent or type a hex colour; it is adjusted when needed so text on it stays readable.
+- **Density** (row spacing on a computer; phones keep full-size touch targets), **Text size** (on top of the device's own size), and **Today layout** (Simple, Balanced, Full dashboard or Custom, see Today).
+- A **Preview** shows the result. **Reset to defaults** puts density, text size, accent and light or dark back; it does not change the colour theme or the language.
+
+Each theme has a signal colour (Grove's tangerine, Etch's ember) used only for a few marks: the today label, the line for now, a task in progress, high priority and one bright moment per screen. Buttons and links never use it. Every text and control colour of all eight themes, light and dark, is checked against the WCAG contrast rules, and the screens are tested in every theme at 360 px width with 2x text. The themes have not yet been looked at on a real phone or a Windows PC by a person.
+
 ## Capture
 
 Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add button on Android. The line is read as you type and shown as chips you can correct:
@@ -125,6 +137,8 @@ On Windows press Ctrl+/ for the full list, grouped by context (global, list, edi
 
 ## What is not built
 
-- Logbook (completed tasks by day), Daily note, Saved views, a Schedule screen of upcoming occurrences, (items T45-a to T45-d in `docs/handoff/P7-census.md`; the heatmap, statements and finance trends are built).
+- Parts of the newer screens: the Logbook has no date range, category filter, export or reopen; the daily note opens today's note only (no stepping through days); saved views cannot be reordered, given an icon or pinned to the navigation, and they are not synced or backed up; the Schedule always covers the next 30 days; Finance trends has no period comparison, top merchants or projections.
+- The optional game-style Hero theme (planned for later).
+- Voice input in any language other than English, and voice input on Windows. Website blocking, and app blocking on Windows.
 - Importing the old app's data is available but the old app has no real data, and no further work goes into it.
 - Custom shortcut bindings, pinyin sorting for Chinese, translated capture words, and a web version.

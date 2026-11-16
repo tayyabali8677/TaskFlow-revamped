@@ -702,7 +702,7 @@ Headless tests pass at 360 px, 2x text, light and dark. These need a real device
 4. Sprints: start, complete, then reopen a sprint while another is active. Reopen must be refused. Two devices can still both start a sprint (known gap, decision P7-U8).
 5. Custom fields: type text in a field and leave the task without tapping elsewhere. The text must be saved.
 6. Gallery and Files views: keyboard focus on Windows, TalkBack on Android.
-7. P7 census gaps, not built (T45-a to T45-h in `P7-census.md`): Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics. Tell me which ones you want.
+7. The P7 census gaps (T45-a to T45-h in `P7-census.md`: Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics, very large data) are all built since P15; check them on a device in section V.
 
 ## U. Arabic, Urdu and Chinese type, and PDF export (P9-T02)
 
@@ -728,6 +728,23 @@ Full list: `docs/release/CHECKLIST.md` section 0. Nothing publishes until these 
 
 ---
 
+## V. Themes and the P15 screens on devices (P14-T01, P15-T12)
+
+Headless: every screen built in P12, P13 and P15 is drawn in all eight themes, light and dark, at 360 px with 2x text, with no layout error and with text contrast and labelled tap targets checked (`apps/taskflow/test/theme/`); the five key routes also pass the three accessibility guidelines and the overflow check per theme. Rendered candidates: `docs/screenshots/p14/` (Grove, Etch and Tidewater, desktop and phone). Nobody has looked at a theme on a real screen yet.
+
+1. Settings, Appearance: pick each theme in turn (Grove, Alpine Ledger, Velvet Graphite, Ember Moss, Kiln, Etch, Tidewater, Classic), in light and in dark.
+   - [ ] The change is immediate; headings use the theme's font (Newsreader, Fraunces, Sora, Tinos); nothing looks broken. Note any theme you dislike. Result: `______`
+2. In each theme open Today (Balanced and Full dashboard), Tasks, Calendar, Finance and the Year heatmap.
+   - [ ] Text is readable in sunlight and at night; the signal colour (Grove tangerine, Etch ember) appears only on the today label, the now line, in-progress, high priority. Result: `______`
+3. Money in Rupees in Grove, Kiln and Etch (the rupee signs come from a small symbol font, `TfSymbols`).
+   - [ ] No empty boxes in amounts. Result: `______`
+4. Phone at the largest system font, Etch and Kiln (the widest fonts): Today, the Logbook, the Schedule, Statements, Saved views (Tasks, menu, Saved views), the onboarding look step.
+   - [ ] Nothing is cut off; every button can be reached. Result: `______`
+5. The guided tour (Settings, Help, Take the guided tour) on a phone and a PC in a dark theme.
+   - [ ] The highlight and the bubble are easy to see; taps still reach the app. Result: `______`
+6. Approve or reject the screenshot candidates in `docs/screenshots/p14/` (and P12's in `docs/screenshots/p12/`) so goldens can be made.
+   - [ ] Decision: `______`
+
 ## Before v1
 
 Owner-only items. Nothing here can be done by an agent. Evidence for the rest is in `docs/handoff/P9-ship-report.md`.
@@ -743,4 +760,8 @@ Owner-only items. Nothing here can be done by an agent. Evidence for the rest is
 - [ ] **Device checks still open:** reminders with the app closed, Android foreground service, Chinese fonts, Arabic and Urdu mark clipping (section U), FTS search, notes editor on Android.
 - [ ] **Release dry run** (Actions, "Release Windows" and "Release Android"), then fill in `docs/release/PRIVACY.md` and decide where updates are hosted (D-18).
 - [ ] **Publish `version.json` with each GitHub release** (P15-F3): an asset named exactly `version.json` with `version`, `build`, `notes`, `page`, and `android` / `windows` entries (https `url`, `sha256` from `sha256sum`, `size`). Then on a phone and a PC: About, Check for updates shows the new version; Get the update opens the file in the browser and installs over the old one; with Wi-Fi off it says the page could not be reached.
-- [ ] **Tell me which census gaps you want** before v1: Logbook, Daily note, Saved views, Schedule, Heatmap, Statements, Finance analytics (T45-a to T45-g).
+- [x] ~~Tell me which census gaps you want~~: you asked for all of them; all are built (P15, see `P7-census.md`, "State after P15").
+- [ ] **Voice capture on a real Android phone** (section S2): download the model, the microphone prompt, ten spoken tasks, airplane mode. Nothing of the native engine has run anywhere yet.
+- [ ] **Distraction blocker on a real Android phone** (section S1): the two permissions, a blocked app covered within a second, overrides, strict mode, screen off. The Kotlin side has not been built into an APK and run.
+- [ ] **Voice models for other languages:** the shipped model is English only. Decide whether you want Urdu, Chinese, Arabic or Spanish voice input; each needs its own sherpa-onnx model, a host and a checksum (section S2, step 7).
+- [ ] **Themes on devices** (section V): each of the eight themes on a phone and a PC, light and dark.
