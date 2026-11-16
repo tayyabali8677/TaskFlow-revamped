@@ -165,6 +165,51 @@ final class AnalyticsReader {
     return (tasks: tasksByDay, habits: habitsByDay);
   }
 
+  /// Minutes of focus on each local day of [from]..[to] (the heatmap's focus
+  /// metric, P16): live work phases with time in them, each rounded to whole
+  /// minutes exactly as [focus] does, so the heatmap and the Focus and
+  /// analytics screens agree on every day.
+  ///
+  /// The day is the session's stored `local_date` (D11: the day the phase
+  /// started on, stamped in the zone it ran in), as in [focus]. A stored day
+  /// that cannot be read falls back to the local day of `started_at` through
+  /// [toLocal]. Days with nothing are absent.
+  Future<Map<LocalDate, int>> focusMinutesByDay(
+    LocalDate from,
+    LocalDate to,
+  ) async {
+    const margin = 2 * Duration.millisecondsPerDay;
+    final lo =
+        DateTime.utc(from.year, from.month, from.day).millisecondsSinceEpoch -
+            margin;
+    final hi = DateTime.utc(to.year, to.month, to.day).millisecondsSinceEpoch +
+        Duration.millisecondsPerDay +
+        margin;
+    final rows = await _db.customSelect(
+      'SELECT local_date, actual_seconds, started_at FROM focus_sessions '
+      "WHERE deleted_at IS NULL AND kind = 'work' AND actual_seconds > 0 "
+      'AND ((local_date >= ? AND local_date <= ?) '
+      'OR (started_at >= ? AND started_at < ?))',
+      variables: [
+        Variable<String>(from.toString()),
+        Variable<String>(to.toString()),
+        Variable<int>(lo),
+        Variable<int>(hi),
+      ],
+      readsFrom: {_db.focusSessions},
+    ).get();
+    final out = <LocalDate, int>{};
+    for (final r in rows) {
+      final day = LocalDate.tryParse(r.read<String>('local_date')) ??
+          _dayOf(toLocal(r.read<int>('started_at')));
+      if (day.isBefore(from) || day.isAfter(to)) continue;
+      final minutes = (r.read<int>('actual_seconds') / 60).round();
+      if (minutes <= 0) continue;
+      out[day] = (out[day] ?? 0) + minutes;
+    }
+    return out;
+  }
+
   /// Work phases with any time in them, read once.
   Future<FocusData> focus() async {
     final rows = await _db.customSelect(

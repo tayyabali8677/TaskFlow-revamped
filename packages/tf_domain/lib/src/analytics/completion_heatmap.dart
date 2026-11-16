@@ -8,7 +8,10 @@
 /// ### Rules
 ///
 /// - A cell is one local day. Its count is the number of tasks completed that
-///   day plus the number of habit completions logged for that day.
+///   day plus the number of habit completions logged for that day, or, with
+///   [CompletionMetric.focus], the minutes of focus (work phases) on that day.
+///   Minutes never mix with completions: the focus metric counts only minutes
+///   and the other metrics never count minutes.
 /// - Only days inside `from..to` count; a completion outside is ignored.
 /// - The intensity [CompletionHeatmap.levelOf] is a step from 0 (nothing) to
 ///   [CompletionHeatmap.maxLevel], by the share of the busiest day, so a
@@ -21,23 +24,45 @@ library;
 
 import '../value_objects/local_date.dart';
 
+/// One month of [CompletionHeatmap.byMonth].
+typedef HeatmapMonth = ({
+  int year,
+  int month,
+  int tasks,
+  int habits,
+  int focus,
+});
+
 /// What was completed on one day.
 final class CompletionDay {
   const CompletionDay({
     required this.date,
     required this.tasks,
     required this.habits,
+    this.focusMinutes = 0,
   });
 
   final LocalDate date;
   final int tasks;
   final int habits;
 
-  int get total => tasks + habits;
+  /// Minutes of focus on this day; only non-zero under
+  /// [CompletionMetric.focus].
+  final int focusMinutes;
+
+  int get total => tasks + habits + focusMinutes;
 }
 
-/// Which completions a view counts.
-enum CompletionMetric { all, tasks, habits }
+/// What a view counts: completions (tasks, habits or both) or focus minutes.
+enum CompletionMetric {
+  all,
+  tasks,
+  habits,
+  focus;
+
+  /// Whether the counts are minutes rather than completions.
+  bool get isMinutes => this == CompletionMetric.focus;
+}
 
 final class CompletionHeatmap {
   CompletionHeatmap._({
@@ -49,19 +74,25 @@ final class CompletionHeatmap {
 
   /// Counts [tasks] and [habits] (day to count) over [from]..[to].
   ///
-  /// [tasks] and [habits] map a local day to how many completions fell on it.
+  /// [tasks] and [habits] map a local day to how many completions fell on it;
+  /// [focus] maps a local day to its minutes of focus.
   factory CompletionHeatmap.build({
     required LocalDate from,
     required LocalDate to,
     required Map<LocalDate, int> tasks,
     required Map<LocalDate, int> habits,
+    Map<LocalDate, int> focus = const {},
     CompletionMetric metric = CompletionMetric.all,
   }) {
     final days = <LocalDate, CompletionDay>{};
+    final minutes = metric == CompletionMetric.focus;
     for (var d = from; d <= to; d = d.addDays(1)) {
-      final t = metric == CompletionMetric.habits ? 0 : (tasks[d] ?? 0);
-      final h = metric == CompletionMetric.tasks ? 0 : (habits[d] ?? 0);
-      days[d] = CompletionDay(date: d, tasks: t, habits: h);
+      final t =
+          minutes || metric == CompletionMetric.habits ? 0 : (tasks[d] ?? 0);
+      final h =
+          minutes || metric == CompletionMetric.tasks ? 0 : (habits[d] ?? 0);
+      final f = minutes ? (focus[d] ?? 0) : 0;
+      days[d] = CompletionDay(date: d, tasks: t, habits: h, focusMinutes: f);
     }
     return CompletionHeatmap._(from: from, to: to, metric: metric, days: days);
   }
@@ -88,6 +119,8 @@ final class CompletionHeatmap {
 
   int get totalTasks => _days.values.fold(0, (a, d) => a + d.tasks);
   int get totalHabits => _days.values.fold(0, (a, d) => a + d.habits);
+  int get totalFocusMinutes =>
+      _days.values.fold(0, (a, d) => a + d.focusMinutes);
 
   /// Days with at least one completion.
   int get activeDays => _days.values.where((d) => d.total > 0).length;
@@ -134,26 +167,92 @@ final class CompletionHeatmap {
     return run;
   }
 
-  /// Completions per month of the range, in month order: `(year, month,
-  /// tasks, habits)` for every month that the range touches.
-  List<({int year, int month, int tasks, int habits})> get byMonth {
-    final out = <({int year, int month, int tasks, int habits})>[];
+  /// Counts per month of the range, in month order: `(year, month, tasks,
+  /// habits, focus)` for every month that the range touches (focus is
+  /// minutes, non-zero only under [CompletionMetric.focus]).
+  List<HeatmapMonth> get byMonth {
+    final out = <HeatmapMonth>[];
     var year = from.year;
     var month = from.month;
     var tasks = 0;
     var habits = 0;
+    var focus = 0;
+    void close() => out.add(
+          (
+            year: year,
+            month: month,
+            tasks: tasks,
+            habits: habits,
+            focus: focus,
+          ),
+        );
     for (final d in _days.values) {
       if (d.date.year != year || d.date.month != month) {
-        out.add((year: year, month: month, tasks: tasks, habits: habits));
+        close();
         year = d.date.year;
         month = d.date.month;
         tasks = 0;
         habits = 0;
+        focus = 0;
       }
       tasks += d.tasks;
       habits += d.habits;
+      focus += d.focusMinutes;
     }
-    out.add((year: year, month: month, tasks: tasks, habits: habits));
+    close();
     return out;
   }
+}
+
+/// The span a heatmap shows (S-23 "change the period").
+enum HeatmapPeriodKind {
+  /// The calendar year of today; moves on by itself on 1 January.
+  thisYear,
+
+  /// The twelve calendar months ending with this month, so a month is always
+  /// whole and the month table has twelve rows.
+  last12Months,
+
+  /// One chosen calendar year.
+  year,
+}
+
+/// A [HeatmapPeriodKind] and, for [HeatmapPeriodKind.year], the year.
+final class HeatmapPeriod {
+  const HeatmapPeriod.thisYear()
+      : kind = HeatmapPeriodKind.thisYear,
+        _year = null;
+  const HeatmapPeriod.last12Months()
+      : kind = HeatmapPeriodKind.last12Months,
+        _year = null;
+  const HeatmapPeriod.year(int year)
+      : kind = HeatmapPeriodKind.year,
+        _year = year;
+
+  final HeatmapPeriodKind kind;
+  final int? _year;
+
+  /// The calendar year shown, or null for the last twelve months.
+  int? yearOn(LocalDate today) => switch (kind) {
+        HeatmapPeriodKind.thisYear => today.year,
+        HeatmapPeriodKind.last12Months => null,
+        HeatmapPeriodKind.year => _year,
+      };
+
+  /// First and last day shown, both included.
+  ({LocalDate from, LocalDate to}) range(LocalDate today) {
+    final year = yearOn(today);
+    if (year != null) {
+      return (from: LocalDate(year, 1, 1), to: LocalDate(year, 12, 31));
+    }
+    final start = today.startOfMonth.addMonths(-11);
+    return (from: start, to: today.endOfMonth);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is HeatmapPeriod && other.kind == kind && other._year == _year;
+
+  @override
+  int get hashCode => Object.hash(kind, _year);
 }

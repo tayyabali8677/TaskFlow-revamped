@@ -23932,7 +23932,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heatSubtitle =>
-      'Tasks finished and habits ticked, one square for every day.';
+      'Tasks finished, habits ticked or minutes of focus, one square for every day.';
 
   @override
   String get heatOpen => 'Year view';
@@ -24125,6 +24125,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heatErrorBody => 'Your tasks and habits are safe. Try again.';
+
+  @override
+  String get heatPeriodLabel => 'Period';
+
+  @override
+  String get heatPeriodLast12 => 'Last 12 months';
+
+  @override
+  String get heatPeriodYear => 'Pick a year';
+
+  @override
+  String heatRangeLabel(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat.yMMM(localeName);
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat.yMMM(localeName);
+    final String toString = toDateFormat.format(to);
+
+    return '$fromString to $toString';
+  }
+
+  @override
+  String get heatMetricFocus => 'Focus minutes';
+
+  @override
+  String get heatFocusTotal => 'Focused';
+
+  @override
+  String heatMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayMinutes(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$dateString, $_temp0';
+  }
+
+  @override
+  String heatFocusDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes of focus',
+      one: '$count minute of focus',
+      zero: 'no focus time',
+    );
+    return '$dateString: $_temp0';
+  }
+
+  @override
+  String get heatFocusActiveDays => 'Days with focus time';
+
+  @override
+  String heatFocusGridLabel(String period, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return 'Focus heatmap $period: $_temp0';
+  }
+
+  @override
+  String get heatTableCaptionFocus => 'Focus minutes by month';
+
+  @override
+  String get heatEmptyRange => 'Nothing completed in the last 12 months';
+
+  @override
+  String heatFocusEmptyTitle(String year) {
+    return 'No focus time in $year';
+  }
+
+  @override
+  String get heatFocusEmptyRange => 'No focus time in the last 12 months';
+
+  @override
+  String get heatFocusEmptyBody =>
+      'Finish a focus session and its day fills in here.';
 
   @override
   String get stmtTitle => 'Statements';

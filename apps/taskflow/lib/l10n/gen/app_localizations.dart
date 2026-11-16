@@ -37076,7 +37076,7 @@ abstract class AppLocalizations {
   /// No description provided for @heatSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tasks finished and habits ticked, one square for every day.'**
+  /// **'Tasks finished, habits ticked or minutes of focus, one square for every day.'**
   String get heatSubtitle;
 
   /// Button on the Calendar that opens the year heatmap.
@@ -37312,6 +37312,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your tasks and habits are safe. Try again.'**
   String get heatErrorBody;
+
+  /// Name of the choice between this year, the last 12 months and a chosen year on the year heatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get heatPeriodLabel;
+
+  /// No description provided for @heatPeriodLast12.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get heatPeriodLast12;
+
+  /// Period choice that shows one calendar year the person steps to with the previous and next buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a year'**
+  String get heatPeriodYear;
+
+  /// The months the last-12-months heatmap covers, for example Dec 2025 to Nov 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String heatRangeLabel(DateTime from, DateTime to);
+
+  /// Heatmap metric and month-table column: minutes of focus sessions per day.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes'**
+  String get heatMetricFocus;
+
+  /// No description provided for @heatFocusTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused'**
+  String get heatFocusTotal;
+
+  /// A number of focus minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  String heatMinutes(int count);
+
+  /// The day with the most focus minutes, for example Mar 4, 90 minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {count, plural, one{{count} minute} other{{count} minutes}}'**
+  String heatBestDayMinutes(DateTime date, int count);
+
+  /// Spoken name of one square of the heatmap under the focus metric: the date and its focus minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count, plural, =0{no focus time} one{{count} minute of focus} other{{count} minutes of focus}}'**
+  String heatFocusDayLabel(DateTime date, int count);
+
+  /// No description provided for @heatFocusActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with focus time'**
+  String get heatFocusActiveDays;
+
+  /// Spoken name of the whole grid under the focus metric. period is the year or the range, already written in the reader's digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus heatmap {period}: {count, plural, one{{count} minute} other{{count} minutes}}'**
+  String heatFocusGridLabel(String period, int count);
+
+  /// No description provided for @heatTableCaptionFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes by month'**
+  String get heatTableCaptionFocus;
+
+  /// No description provided for @heatEmptyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing completed in the last 12 months'**
+  String get heatEmptyRange;
+
+  /// Title under an empty heatmap under the focus metric. year is already written in the reader's digits.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus time in {year}'**
+  String heatFocusEmptyTitle(String year);
+
+  /// No description provided for @heatFocusEmptyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus time in the last 12 months'**
+  String get heatFocusEmptyRange;
+
+  /// No description provided for @heatFocusEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a focus session and its day fills in here.'**
+  String get heatFocusEmptyBody;
 
   /// No description provided for @stmtTitle.
   ///

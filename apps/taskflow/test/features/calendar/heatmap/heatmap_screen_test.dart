@@ -14,6 +14,7 @@ import 'package:taskflow/src/di/analytics_providers.dart';
 import 'package:taskflow/src/di/life_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
+import 'package:taskflow/src/di/time_providers.dart';
 import 'package:taskflow/src/features/calendar/heatmap/heatmap_grid.dart';
 import 'package:taskflow/src/features/calendar/heatmap/heatmap_providers.dart';
 import 'package:taskflow/src/features/calendar/heatmap/heatmap_screen.dart';
@@ -52,6 +53,32 @@ Future<void> _seed(Seeder s) async {
       await habits.create(name: 'Read', startDate: LocalDate(2026, 10, 1));
   await habits.complete(run.id, LocalDate(2026, 11, 2));
   await habits.complete(read.id, LocalDate(2026, 11, 2));
+  // Focus: 25 and 20 minutes on the 2nd (stored local day), a break that
+  // does not count, and 50 minutes in December 2025.
+  final sessions = s.container.read(focusSessionRepositoryProvider);
+  for (final (day, utc, seconds, kind) in [
+    (LocalDate(2026, 11, 2), DateTime.utc(2026, 11, 1, 20), 1500, 'work'),
+    (LocalDate(2026, 11, 2), DateTime.utc(2026, 11, 2, 4), 1200, 'work'),
+    (LocalDate(2026, 11, 2), DateTime.utc(2026, 11, 2, 5), 300, 'short_break'),
+    (LocalDate(2025, 12, 10), DateTime.utc(2025, 12, 10, 4), 3000, 'work'),
+  ]) {
+    final start = utc.millisecondsSinceEpoch;
+    final phase = FocusPhase.tryFromDb(kind)!;
+    await sessions.append(
+      FocusRecord(
+        id: FocusRecord.idFor(start, null, phase),
+        kind: phase,
+        taskId: null,
+        taskTitle: null,
+        startedAtMs: start,
+        endedAtMs: start + seconds * 1000,
+        plannedSeconds: seconds,
+        actualSeconds: seconds,
+        completed: true,
+        localDate: day,
+      ),
+    );
+  }
 }
 
 Future<AppHarness> _open(
@@ -147,6 +174,81 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('focus minutes count per local day, in their own words',
+      (tester) async {
+    final handle = tester.ensureSemantics();
+    await _open(tester);
+    await tester.tap(find.text('Focus minutes').first);
+    await tester.pumpAndSettle();
+    // 25 + 20 minutes of work on the 2nd; the break does not count, and no
+    // task or habit is added to the minutes.
+    expect(_day(r'Mon, Nov 2, 2026: 45 minutes of focus'), findsOneWidget);
+    expect(_day(r'Sun, Nov 1, 2026: no focus time'), findsOneWidget);
+    final figures = find.byKey(const ValueKey('heatmap-figures'));
+    expect(find.descendant(of: figures, matching: find.text('Focused')),
+        findsOneWidget);
+    expect(find.descendant(of: figures, matching: find.text('45 minutes')),
+        findsOneWidget);
+    expect(
+        find.descendant(
+            of: figures, matching: find.text('Days with focus time')),
+        findsOneWidget);
+    // The readout says the minutes and nothing about tasks.
+    await tester.tap(_day(r'Mon, Nov 2, 2026'));
+    await tester.pumpAndSettle();
+    final readout = tester
+        .widget<Text>(find.byKey(const ValueKey('heatmap-readout')))
+        .data!;
+    expect(readout, 'Mon, Nov 2, 2026: 45 minutes of focus');
+    // The table has one figure column, in minutes.
+    await tester.tap(find.byKey(const ValueKey('heatmap-table-toggle')));
+    await tester.pumpAndSettle();
+    final table = find.byKey(const ValueKey('heatmap-table'));
+    expect(find.descendant(of: table, matching: find.text('Focus minutes')),
+        findsOneWidget);
+    expect(find.descendant(of: table, matching: find.text('Habits')),
+        findsNothing);
+    expect(
+        find.descendant(of: table, matching: find.text('45')), findsNWidgets(2),
+        reason: 'November and the total');
+    handle.dispose();
+  });
+
+  testWidgets('the period: last 12 months, a chosen year, back to this year',
+      (tester) async {
+    final handle = tester.ensureSemantics();
+    await _open(tester);
+    await tester.tap(find.text('Last 12 months'));
+    await tester.pumpAndSettle();
+    // Twelve whole months ending this month (today is 1 Nov 2026).
+    expect(find.text('Dec 2025 to Nov 2026'), findsOneWidget);
+    expect(find.byKey(const ValueKey('heatmap-year')), findsNothing);
+    expect(_day(r'^Mon, Dec 1, 2025'), findsOneWidget);
+    expect(_day(r'^Sun, Nov 30, 2025'), findsNothing);
+    expect(_day(r'Mon, Nov 2, 2026: 5 completions'), findsOneWidget);
+    // December 2025's focus is inside the window.
+    await tester.tap(find.text('Focus minutes').first);
+    await tester.pumpAndSettle();
+    expect(_day(r'Wed, Dec 10, 2025: 50 minutes of focus'), findsOneWidget);
+    // Pick a year starts on last year and steps with the arrows.
+    await tester.tap(find.text('Pick a year'));
+    await tester.pumpAndSettle();
+    expect(find.text('2025'), findsOneWidget);
+    expect(_day(r'Wed, Dec 10, 2025: 50 minutes of focus'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('heatmap-previous-year')));
+    await tester.pumpAndSettle();
+    expect(find.text('2024'), findsOneWidget);
+    expect(find.text('No focus time in 2024'), findsOneWidget);
+    // Stepping forward to the current year is "this year" again.
+    await tester.tap(find.byKey(const ValueKey('heatmap-next-year')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('heatmap-next-year')));
+    await tester.pumpAndSettle();
+    expect(find.text('2026'), findsOneWidget);
+    expect(find.byKey(const ValueKey('heatmap-this-year')), findsNothing);
+    handle.dispose();
+  });
+
   testWidgets('a tap and the arrow keys select a day and read it out',
       (tester) async {
     final handle = tester.ensureSemantics();
@@ -219,9 +321,7 @@ void main() {
       settle: false,
       overrides: [
         heatmapCountsProvider.overrideWith(
-          (ref, year) => StreamController<
-                  ({Map<LocalDate, int> tasks, Map<LocalDate, int> habits})>()
-              .stream,
+          (ref, range) => StreamController<HeatmapCounts>().stream,
         ),
       ],
     );
@@ -238,7 +338,7 @@ void main() {
       seed: null,
       overrides: [
         heatmapCountsProvider.overrideWith(
-          (ref, year) => Stream.error(StateError('disk')),
+          (ref, range) => Stream.error(StateError('disk')),
         ),
       ],
     );

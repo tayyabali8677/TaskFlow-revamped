@@ -36,7 +36,7 @@ S-19 | built | lib/src/features/recurrence/recurrence_form.dart | test/features/
 S-20 | built | lib/src/features/schedule/schedule_screen.dart | test/features/schedule/schedule_test.dart | next 30 days of open occurrences by day with the guarded complete, skip and move actions; the date range is fixed
 S-21 | built | lib/src/features/calendar/week_view.dart | test/features/calendar/week_view_test.dart |
 S-22 | built | lib/src/features/calendar/month_view.dart | test/features/calendar/month_view_test.dart |
-S-23 | built | lib/src/features/calendar/heatmap/heatmap_screen.dart | test/features/calendar/heatmap/heatmap_screen_test.dart | year heatmap of tasks and habits on Calendar (focus minutes are not a metric)
+S-23 | built | lib/src/features/calendar/heatmap/heatmap_screen.dart | test/features/calendar/heatmap/heatmap_screen_test.dart | year heatmap of tasks, habits or focus minutes on Calendar; this year, the last 12 months or a chosen year
 S-24 | built | lib/src/features/settings/notifications/reminders_screen.dart | test/features/settings/notifications/reminders_screen_test.dart |
 S-25 | built | lib/src/features/projects/projects_screen.dart | test/features/projects/projects_screen_test.dart |
 S-26 | built | lib/src/features/projects/project_detail_screen.dart | test/features/projects/projects_screen_test.dart |

@@ -23930,7 +23930,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get heatSubtitle =>
-      'مکمل کیے گئے کام اور نشان زد عادتیں، ہر دن کے لیے ایک خانہ۔';
+      'مکمل کیے گئے کام، نشان زد عادتیں یا توجہ کے منٹ، ہر دن کے لیے ایک خانہ۔';
 
   @override
   String get heatOpen => 'سال کا منظر';
@@ -24124,6 +24124,103 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get heatErrorBody =>
       'آپ کے کام اور عادتیں محفوظ ہیں۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get heatPeriodLabel => 'مدت';
+
+  @override
+  String get heatPeriodLast12 => 'پچھلے 12 مہینے';
+
+  @override
+  String get heatPeriodYear => 'سال چنیں';
+
+  @override
+  String heatRangeLabel(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat.yMMM(localeName);
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat.yMMM(localeName);
+    final String toString = toDateFormat.format(to);
+
+    return '$fromString سے $toString تک';
+  }
+
+  @override
+  String get heatMetricFocus => 'توجہ کے منٹ';
+
+  @override
+  String get heatFocusTotal => 'توجہ کا وقت';
+
+  @override
+  String heatMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منٹ',
+      one: '$count منٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayMinutes(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منٹ',
+      one: '$count منٹ',
+    );
+    return '$dateString، $_temp0';
+  }
+
+  @override
+  String heatFocusDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'توجہ کے $count منٹ',
+      one: 'توجہ کا $count منٹ',
+      zero: 'توجہ کا کوئی وقت نہیں',
+    );
+    return '$dateString: $_temp0';
+  }
+
+  @override
+  String get heatFocusActiveDays => 'وہ دن جن میں توجہ کا وقت تھا';
+
+  @override
+  String heatFocusGridLabel(String period, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منٹ',
+      one: '$count منٹ',
+    );
+    return '⁨$period⁩ کا توجہ ہیٹ میپ: $_temp0';
+  }
+
+  @override
+  String get heatTableCaptionFocus => 'مہینے کے لحاظ سے توجہ کے منٹ';
+
+  @override
+  String get heatEmptyRange => 'پچھلے 12 مہینوں میں کچھ مکمل نہیں ہوا';
+
+  @override
+  String heatFocusEmptyTitle(String year) {
+    return '⁨$year⁩ میں توجہ کا کوئی وقت نہیں';
+  }
+
+  @override
+  String get heatFocusEmptyRange => 'پچھلے 12 مہینوں میں توجہ کا کوئی وقت نہیں';
+
+  @override
+  String get heatFocusEmptyBody =>
+      'توجہ کا کوئی سیشن مکمل کریں تو اس کا دن یہاں بھر جائے گا۔';
 
   @override
   String get stmtTitle => 'اسٹیٹمنٹس';

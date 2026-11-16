@@ -9,7 +9,10 @@
 ///   lead accent in lightness steps. Every square is a labelled node with its
 ///   date and count; the readout under the grid and the month table give the
 ///   same numbers as text, so colour is never the only carrier.
-/// * **Year and metric**: previous and next year, and tasks, habits or both.
+/// * **Period and metric**: this year, the last twelve months or a chosen
+///   year (previous and next), and tasks, habits, both, or focus minutes.
+///   Minutes are never added to completions: the focus metric has its own
+///   words for every figure, square and table column.
 /// * **States**: a skeleton while the counts load, a retry card on a failed
 ///   read, and for a year with nothing in it the empty grid plus a sentence
 ///   saying what fills it.
@@ -48,6 +51,7 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
         CompletionMetric.all => l10n.heatMetricAll,
         CompletionMetric.tasks => l10n.heatMetricTasks,
         CompletionMetric.habits => l10n.heatMetricHabits,
+        CompletionMetric.focus => l10n.heatMetricFocus,
       };
 
   @override
@@ -57,13 +61,23 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
     final c = TfColorSet.of(context);
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
-    final year = ref.watch(heatmapYearProvider);
+    final period = ref.watch(heatmapPeriodProvider);
     final metric = ref.watch(heatmapMetricProvider);
     final today = ref.watch(todayProvider);
     final format = TfFormatScope.of(context);
     final desktop = ref.watch(platformKindProvider) == TfPlatformKind.desktop;
     final value = ref.watch(completionHeatmapProvider);
-    final yearText = format.digits('$year');
+    final year = period.yearOn(today);
+    final range = period.range(today);
+    final yearText = year == null ? null : format.digits('$year');
+    final rangeText = format.digits(
+      l10n.heatRangeLabel(dateTimeOf(range.from), dateTimeOf(range.to)),
+    );
+    final notifier = ref.read(heatmapPeriodProvider.notifier);
+    void change(void Function() action) {
+      setState(() => _selected = null);
+      action();
+    }
 
     return SingleChildScrollView(
       key: const ValueKey('heatmap-scroll'),
@@ -108,55 +122,85 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
                 runSpacing: TfSpacing.s3,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TfIconButton(
-                        key: const ValueKey('heatmap-previous-year'),
-                        icon: TfIcons.previous,
-                        semanticLabel: l10n.heatPreviousYear,
-                        onPressed: () {
-                          setState(() => _selected = null);
-                          ref.read(heatmapYearProvider.notifier).previous();
-                        },
+                  TfSegmentedControl<HeatmapPeriodKind>(
+                    key: const ValueKey('heatmap-period'),
+                    semanticLabel: l10n.heatPeriodLabel,
+                    value: period.kind,
+                    segments: [
+                      TfSegment(
+                        value: HeatmapPeriodKind.thisYear,
+                        label: l10n.heatThisYear,
                       ),
-                      Semantics(
-                        label: l10n.heatYearLabel,
-                        value: yearText,
-                        excludeSemantics: true,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: TfSpacing.s4,
-                          ),
-                          child: Text(
-                            yearText,
-                            key: const ValueKey('heatmap-year'),
-                            style: theme.textTheme.titleLarge,
-                          ),
-                        ),
+                      TfSegment(
+                        value: HeatmapPeriodKind.last12Months,
+                        label: l10n.heatPeriodLast12,
                       ),
-                      TfIconButton(
-                        key: const ValueKey('heatmap-next-year'),
-                        icon: TfIcons.next,
-                        semanticLabel: l10n.heatNextYear,
-                        onPressed: () {
-                          setState(() => _selected = null);
-                          ref.read(heatmapYearProvider.notifier).next();
-                        },
+                      TfSegment(
+                        value: HeatmapPeriodKind.year,
+                        label: l10n.heatPeriodYear,
                       ),
                     ],
+                    onChanged: (kind) => change(() {
+                      switch (kind) {
+                        case HeatmapPeriodKind.thisYear:
+                          notifier.set(const HeatmapPeriod.thisYear());
+                        case HeatmapPeriodKind.last12Months:
+                          notifier.set(const HeatmapPeriod.last12Months());
+                        case HeatmapPeriodKind.year:
+                          // Choosing "pick a year" starts on last year.
+                          if (period.kind != HeatmapPeriodKind.year) {
+                            notifier.set(HeatmapPeriod.year(today.year - 1));
+                          }
+                      }
+                    }),
                   ),
-                  if (year != today.year)
+                  if (yearText == null)
+                    Text(
+                      rangeText,
+                      key: const ValueKey('heatmap-range'),
+                      style: theme.textTheme.titleMedium,
+                    )
+                  else
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TfIconButton(
+                          key: const ValueKey('heatmap-previous-year'),
+                          icon: TfIcons.previous,
+                          semanticLabel: l10n.heatPreviousYear,
+                          onPressed: () => change(notifier.previous),
+                        ),
+                        Semantics(
+                          label: l10n.heatYearLabel,
+                          value: yearText,
+                          excludeSemantics: true,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: TfSpacing.s4,
+                            ),
+                            child: Text(
+                              yearText,
+                              key: const ValueKey('heatmap-year'),
+                              style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                        ),
+                        TfIconButton(
+                          key: const ValueKey('heatmap-next-year'),
+                          icon: TfIcons.next,
+                          semanticLabel: l10n.heatNextYear,
+                          onPressed: () => change(notifier.next),
+                        ),
+                      ],
+                    ),
+                  if (period.kind == HeatmapPeriodKind.year)
                     IntrinsicWidth(
                       child: TfButton.tertiary(
                         key: const ValueKey('heatmap-this-year'),
                         label: l10n.heatThisYear,
-                        onPressed: () {
-                          setState(() => _selected = null);
-                          ref
-                              .read(heatmapYearProvider.notifier)
-                              .set(today.year);
-                        },
+                        onPressed: () => change(
+                          () => notifier.set(const HeatmapPeriod.thisYear()),
+                        ),
                       ),
                     ),
                   TfSegmentedControl<CompletionMetric>(
@@ -184,8 +228,15 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
                   child: const TfSkeletonBlock(height: 180),
                 ),
                 data: (context, heatmap) => LayoutBuilder(
-                  builder: (context, box) =>
-                      _body(context, heatmap, today, desktop, box.maxWidth),
+                  builder: (context, box) => _body(
+                    context,
+                    heatmap,
+                    today,
+                    desktop,
+                    box.maxWidth,
+                    yearText ?? rangeText,
+                    lastTwelve: yearText == null,
+                  ),
                 ),
               ),
             ],
@@ -201,13 +252,15 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
     LocalDate today,
     bool desktop,
     double available,
-  ) {
+    String periodText, {
+    required bool lastTwelve,
+  }) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
     final format = TfFormatScope.of(context);
     final scaler = MediaQuery.textScalerOf(context);
-    final year = heatmap.from.year;
+    final minutes = heatmap.metric.isMinutes;
 
     var size = kHeatmapCell;
     final labelled = scaler.scale(10) + 4;
@@ -219,8 +272,9 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
       if (fit > size) size = fit.clamp(size, 22.0);
     }
 
-    String dayLabel(CompletionDay d) =>
-        l10n.heatDayLabel(dateTimeOf(d.date), d.total);
+    String dayLabel(CompletionDay d) => minutes
+        ? l10n.heatFocusDayLabel(dateTimeOf(d.date), d.total)
+        : l10n.heatDayLabel(dateTimeOf(d.date), d.total);
     final best = heatmap.bestDay;
     final selected = _selected == null ? null : heatmap.dayAt(_selected!);
 
@@ -250,16 +304,24 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
       spacing: TfSpacing.s7,
       runSpacing: TfSpacing.s4,
       children: [
-        figure(l10n.heatTotal, l10n.heatCount(heatmap.total)),
+        if (minutes)
+          figure(l10n.heatFocusTotal, l10n.heatMinutes(heatmap.total))
+        else
+          figure(l10n.heatTotal, l10n.heatCount(heatmap.total)),
         figure(l10n.heatCurrentStreak, l10n.heatDays(streak)),
         figure(l10n.heatLongestStreak, l10n.heatDays(heatmap.longestStreak)),
         figure(
           l10n.heatBestDay,
           best == null
               ? l10n.heatNone
-              : l10n.heatBestDayValue(dateTimeOf(best.date), best.total),
+              : minutes
+                  ? l10n.heatBestDayMinutes(dateTimeOf(best.date), best.total)
+                  : l10n.heatBestDayValue(dateTimeOf(best.date), best.total),
         ),
-        figure(l10n.heatActiveDays, format.formatInt(heatmap.activeDays)),
+        figure(
+          minutes ? l10n.heatFocusActiveDays : l10n.heatActiveDays,
+          format.formatInt(heatmap.activeDays),
+        ),
       ],
     );
 
@@ -269,8 +331,8 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
       child: Text(
         selected == null
             ? l10n.heatSelectHint
-            : '${l10n.heatDayLabel(dateTimeOf(selected.date), selected.total)}'
-                '${selected.total == 0 ? '' : ' (${l10n.heatDayBreakdown(selected.tasks, selected.habits)})'}',
+            : '${dayLabel(selected)}'
+                '${selected.total == 0 || minutes ? '' : ' (${l10n.heatDayBreakdown(selected.tasks, selected.habits)})'}',
         key: const ValueKey('heatmap-readout'),
         style: theme.textTheme.bodyMedium?.copyWith(color: c.textSecondary),
       ),
@@ -324,10 +386,9 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
                   dayLabel: dayLabel,
                   monthLabel: (d) => l10n.heatMonthShort(dateTimeOf(d)),
                   weekdayLabel: (w) => weekdayShort(context, w),
-                  summary: l10n.heatGridLabel(
-                    format.digits('$year'),
-                    heatmap.total,
-                  ),
+                  summary: minutes
+                      ? l10n.heatFocusGridLabel(periodText, heatmap.total)
+                      : l10n.heatGridLabel(periodText, heatmap.total),
                 ),
               const SizedBox(height: TfSpacing.s3),
               if (!_table) ...[
@@ -347,12 +408,17 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.heatEmptyTitle(format.digits('$year')),
+                  switch ((minutes, lastTwelve)) {
+                    (true, true) => l10n.heatFocusEmptyRange,
+                    (true, false) => l10n.heatFocusEmptyTitle(periodText),
+                    (false, true) => l10n.heatEmptyRange,
+                    (false, false) => l10n.heatEmptyTitle(periodText),
+                  },
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: TfSpacing.s2),
                 Text(
-                  l10n.heatEmptyBody,
+                  minutes ? l10n.heatFocusEmptyBody : l10n.heatEmptyBody,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: c.textSecondary,
                   ),
@@ -395,6 +461,7 @@ class _MonthTable extends StatelessWidget {
       fontWeight: FontWeight.w600,
     );
     final cell = theme.textTheme.bodyMedium;
+    final minutes = heatmap.metric.isMinutes;
 
     Widget pad(Widget w, {bool end = false}) => Padding(
           padding: const EdgeInsets.symmetric(vertical: TfSpacing.s2),
@@ -406,16 +473,24 @@ class _MonthTable extends StatelessWidget {
           ),
         );
 
+    List<Widget> row(String month, List<int> values, TextStyle? style) => [
+          pad(Text(month, style: style)),
+          for (final v in values)
+            pad(Text(format.formatInt(v), style: style), end: true),
+        ];
+
+    List<int> valuesOf(int tasks, int habits, int focus) =>
+        minutes ? [focus] : [tasks, habits, tasks + habits];
+
     return Semantics(
       container: true,
-      label: l10n.heatTableCaption,
+      label: minutes ? l10n.heatTableCaptionFocus : l10n.heatTableCaption,
       child: Table(
         key: const ValueKey('heatmap-table'),
-        columnWidths: const {
-          0: FlexColumnWidth(2),
-          1: FlexColumnWidth(1),
-          2: FlexColumnWidth(1),
-          3: FlexColumnWidth(1),
+        columnWidths: {
+          0: const FlexColumnWidth(2),
+          for (var i = 1; i <= (minutes ? 1 : 3); i++)
+            i: const FlexColumnWidth(1),
         },
         border: TableBorder(
           horizontalInside: BorderSide(color: c.borderDivider),
@@ -424,42 +499,33 @@ class _MonthTable extends StatelessWidget {
           TableRow(
             children: [
               pad(Text(l10n.heatTableMonth, style: head)),
-              pad(Text(l10n.heatTableTasks, style: head), end: true),
-              pad(Text(l10n.heatTableHabits, style: head), end: true),
-              pad(Text(l10n.heatTableTotal, style: head), end: true),
+              if (minutes)
+                pad(Text(l10n.heatMetricFocus, style: head), end: true)
+              else ...[
+                pad(Text(l10n.heatTableTasks, style: head), end: true),
+                pad(Text(l10n.heatTableHabits, style: head), end: true),
+                pad(Text(l10n.heatTableTotal, style: head), end: true),
+              ],
             ],
           ),
           for (final m in heatmap.byMonth)
             TableRow(
-              children: [
-                pad(Text(
-                  l10n.heatMonthLong(DateTime(m.year, m.month)),
-                  style: cell,
-                )),
-                pad(Text(format.formatInt(m.tasks), style: cell), end: true),
-                pad(Text(format.formatInt(m.habits), style: cell), end: true),
-                pad(
-                  Text(format.formatInt(m.tasks + m.habits), style: cell),
-                  end: true,
-                ),
-              ],
+              children: row(
+                l10n.heatMonthLong(DateTime(m.year, m.month)),
+                valuesOf(m.tasks, m.habits, m.focus),
+                cell,
+              ),
             ),
           TableRow(
-            children: [
-              pad(Text(l10n.heatTableTotal, style: head)),
-              pad(
-                Text(format.formatInt(heatmap.totalTasks), style: head),
-                end: true,
+            children: row(
+              l10n.heatTableTotal,
+              valuesOf(
+                heatmap.totalTasks,
+                heatmap.totalHabits,
+                heatmap.totalFocusMinutes,
               ),
-              pad(
-                Text(format.formatInt(heatmap.totalHabits), style: head),
-                end: true,
-              ),
-              pad(
-                Text(format.formatInt(heatmap.total), style: head),
-                end: true,
-              ),
-            ],
+              head,
+            ),
           ),
         ],
       ),

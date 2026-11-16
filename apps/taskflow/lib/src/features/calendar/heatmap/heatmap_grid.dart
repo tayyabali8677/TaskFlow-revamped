@@ -94,7 +94,7 @@ class _CompletionHeatmapGridState extends State<CompletionHeatmapGrid> {
   @override
   void didUpdateWidget(CompletionHeatmapGrid old) {
     super.didUpdateWidget(old);
-    if (old.heatmap.from.year != widget.heatmap.from.year) {
+    if (old.heatmap.from != widget.heatmap.from) {
       _placed = false;
       if (_scroll.hasClients) _scroll.jumpTo(0);
     }
@@ -167,9 +167,10 @@ class _CompletionHeatmapGridState extends State<CompletionHeatmapGrid> {
       }
     }
 
-    final currentWeek = widget.today.year == heatmap.from.year
-        ? weeks.indexWhere((w) => w.any((d) => d?.date == widget.today))
-        : 0;
+    final currentWeek =
+        widget.today >= heatmap.from && widget.today <= heatmap.to
+            ? weeks.indexWhere((w) => w.any((d) => d?.date == widget.today))
+            : 0;
     if (!_placed) {
       _placed = true;
       final initial = (currentWeek * extent - 120).clamp(0.0, 1e6);

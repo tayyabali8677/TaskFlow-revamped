@@ -9871,6 +9871,26 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get heatErrorBody => _p(super.heatErrorBody);
   @override
+  String get heatPeriodLabel => _p(super.heatPeriodLabel);
+  @override
+  String get heatPeriodLast12 => _p(super.heatPeriodLast12);
+  @override
+  String get heatPeriodYear => _p(super.heatPeriodYear);
+  @override
+  String get heatMetricFocus => _p(super.heatMetricFocus);
+  @override
+  String get heatFocusTotal => _p(super.heatFocusTotal);
+  @override
+  String get heatFocusActiveDays => _p(super.heatFocusActiveDays);
+  @override
+  String get heatTableCaptionFocus => _p(super.heatTableCaptionFocus);
+  @override
+  String get heatEmptyRange => _p(super.heatEmptyRange);
+  @override
+  String get heatFocusEmptyRange => _p(super.heatFocusEmptyRange);
+  @override
+  String get heatFocusEmptyBody => _p(super.heatFocusEmptyBody);
+  @override
   String get stmtTitle => _p(super.stmtTitle);
   @override
   String get stmtPaletteCommand => _p(super.stmtPaletteCommand);
@@ -13379,6 +13399,23 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String heatMonthLong(DateTime date) => _p(super.heatMonthLong(date));
   @override
   String heatEmptyTitle(String year) => _p(super.heatEmptyTitle(year));
+  @override
+  String heatRangeLabel(DateTime from, DateTime to) =>
+      _p(super.heatRangeLabel(from, to));
+  @override
+  String heatMinutes(int count) => _p(super.heatMinutes(count));
+  @override
+  String heatBestDayMinutes(DateTime date, int count) =>
+      _p(super.heatBestDayMinutes(date, count));
+  @override
+  String heatFocusDayLabel(DateTime date, int count) =>
+      _p(super.heatFocusDayLabel(date, count));
+  @override
+  String heatFocusGridLabel(String period, int count) =>
+      _p(super.heatFocusGridLabel(period, count));
+  @override
+  String heatFocusEmptyTitle(String year) =>
+      _p(super.heatFocusEmptyTitle(year));
   @override
   String stmtDate(DateTime date) => _p(super.stmtDate(date));
   @override

@@ -23016,7 +23016,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get heatTitle => '年度热力图';
 
   @override
-  String get heatSubtitle => '已完成的任务和已打卡的习惯，每天一个方格。';
+  String get heatSubtitle => '已完成的任务、已打卡的习惯或专注分钟数，每天一个方格。';
 
   @override
   String get heatOpen => '年度视图';
@@ -23200,6 +23200,98 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get heatErrorBody => '你的任务和习惯是安全的，请重试。';
+
+  @override
+  String get heatPeriodLabel => '时间范围';
+
+  @override
+  String get heatPeriodLast12 => '最近 12 个月';
+
+  @override
+  String get heatPeriodYear => '选择年份';
+
+  @override
+  String heatRangeLabel(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat.yMMM(localeName);
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat.yMMM(localeName);
+    final String toString = toDateFormat.format(to);
+
+    return '$fromString 至 $toString';
+  }
+
+  @override
+  String get heatMetricFocus => '专注分钟';
+
+  @override
+  String get heatFocusTotal => '专注时长';
+
+  @override
+  String heatMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayMinutes(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟',
+    );
+    return '$dateString，$_temp0';
+  }
+
+  @override
+  String heatFocusDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '专注 $count 分钟',
+      zero: '没有专注时间',
+    );
+    return '$dateString：$_temp0';
+  }
+
+  @override
+  String get heatFocusActiveDays => '有专注时间的天数';
+
+  @override
+  String heatFocusGridLabel(String period, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟',
+    );
+    return '$period 专注热力图：$_temp0';
+  }
+
+  @override
+  String get heatTableCaptionFocus => '按月份统计的专注分钟';
+
+  @override
+  String get heatEmptyRange => '最近 12 个月没有完成记录';
+
+  @override
+  String heatFocusEmptyTitle(String year) {
+    return '$year 年没有专注时间';
+  }
+
+  @override
+  String get heatFocusEmptyRange => '最近 12 个月没有专注时间';
+
+  @override
+  String get heatFocusEmptyBody => '完成一次专注，对应的日期就会在这里变色。';
 
   @override
   String get stmtTitle => '对账单';

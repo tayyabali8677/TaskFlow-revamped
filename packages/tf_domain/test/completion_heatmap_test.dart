@@ -119,4 +119,90 @@ void main() {
     );
     expect(h.days.length, 366);
   });
+
+  group('focus minutes (P16)', () {
+    final tasks = {d('2026-04-01'): 2};
+    final habits = {d('2026-04-01'): 1};
+    final focus = {d('2026-04-01'): 50, d('2026-04-02'): 25};
+
+    test('the focus metric counts minutes and only minutes', () {
+      final h = CompletionHeatmap.build(
+        from: from,
+        to: to,
+        tasks: tasks,
+        habits: habits,
+        focus: focus,
+        metric: CompletionMetric.focus,
+      );
+      expect(h.countOn(d('2026-04-01')), 50);
+      expect(h.dayAt(d('2026-04-01'))!.tasks, 0);
+      expect(h.dayAt(d('2026-04-01'))!.habits, 0);
+      expect(h.total, 75);
+      expect(h.totalFocusMinutes, 75);
+      expect(h.bestDay!.date, d('2026-04-01'));
+      expect(h.byMonth[3].focus, 75);
+      expect(h.byMonth.fold<int>(0, (a, m) => a + m.focus), h.total);
+      expect(CompletionMetric.focus.isMinutes, isTrue);
+    });
+
+    test('the completion metrics never count minutes', () {
+      for (final m in [
+        CompletionMetric.all,
+        CompletionMetric.tasks,
+        CompletionMetric.habits,
+      ]) {
+        final h = CompletionHeatmap.build(
+          from: from,
+          to: to,
+          tasks: tasks,
+          habits: habits,
+          focus: focus,
+          metric: m,
+        );
+        expect(h.totalFocusMinutes, 0, reason: m.name);
+        expect(m.isMinutes, isFalse);
+      }
+    });
+  });
+
+  group('period', () {
+    final today = d('2026-11-16');
+
+    test('this year and a chosen year are whole calendar years', () {
+      expect(const HeatmapPeriod.thisYear().range(today),
+          (from: d('2026-01-01'), to: d('2026-12-31')));
+      expect(const HeatmapPeriod.year(2024).range(today),
+          (from: d('2024-01-01'), to: d('2024-12-31')));
+      expect(const HeatmapPeriod.year(2024).yearOn(today), 2024);
+    });
+
+    test('the last 12 months are twelve whole months ending this month', () {
+      final r = const HeatmapPeriod.last12Months().range(today);
+      expect(r, (from: d('2025-12-01'), to: d('2026-11-30')));
+      expect(const HeatmapPeriod.last12Months().yearOn(today), isNull);
+      final h = CompletionHeatmap.build(
+        from: r.from,
+        to: r.to,
+        tasks: const {},
+        habits: const {},
+      );
+      expect(h.byMonth.length, 12);
+      expect(h.byMonth.first, (
+        year: 2025,
+        month: 12,
+        tasks: 0,
+        habits: 0,
+        focus: 0,
+      ));
+      // In January the window starts in February of the year before.
+      expect(const HeatmapPeriod.last12Months().range(d('2027-01-03')).from,
+          d('2026-02-01'));
+    });
+
+    test('periods compare by value', () {
+      expect(const HeatmapPeriod.year(2025), const HeatmapPeriod.year(2025));
+      expect(const HeatmapPeriod.year(2025) == const HeatmapPeriod.thisYear(),
+          isFalse);
+    });
+  });
 }

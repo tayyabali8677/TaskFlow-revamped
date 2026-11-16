@@ -24603,7 +24603,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get heatTitle => 'الخريطة الحرارية للسنة';
 
   @override
-  String get heatSubtitle => 'المهام المنجزة والعادات المسجلة، مربع لكل يوم.';
+  String get heatSubtitle =>
+      'المهام المنجزة والعادات المسجلة أو دقائق التركيز، مربع لكل يوم.';
 
   @override
   String get heatOpen => 'عرض السنة';
@@ -24816,6 +24817,117 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get heatErrorBody => 'مهامك وعاداتك بأمان. حاول مرة أخرى.';
+
+  @override
+  String get heatPeriodLabel => 'الفترة';
+
+  @override
+  String get heatPeriodLast12 => 'آخر 12 شهرًا';
+
+  @override
+  String get heatPeriodYear => 'اختر سنة';
+
+  @override
+  String heatRangeLabel(DateTime from, DateTime to) {
+    final intl.DateFormat fromDateFormat = intl.DateFormat.yMMM(localeName);
+    final String fromString = fromDateFormat.format(from);
+    final intl.DateFormat toDateFormat = intl.DateFormat.yMMM(localeName);
+    final String toString = toDateFormat.format(to);
+
+    return 'من $fromString إلى $toString';
+  }
+
+  @override
+  String get heatMetricFocus => 'دقائق التركيز';
+
+  @override
+  String get heatFocusTotal => 'وقت التركيز';
+
+  @override
+  String heatMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      many: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة واحدة',
+      zero: '$count دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayMinutes(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      many: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة واحدة',
+      zero: '$count دقيقة',
+    );
+    return '$dateString، $_temp0';
+  }
+
+  @override
+  String heatFocusDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة تركيز',
+      many: '$count دقيقة تركيز',
+      few: '$count دقائق تركيز',
+      two: 'دقيقتا تركيز',
+      one: 'دقيقة تركيز واحدة',
+      zero: 'لا وقت تركيز',
+    );
+    return '$dateString: $_temp0';
+  }
+
+  @override
+  String get heatFocusActiveDays => 'أيام فيها وقت تركيز';
+
+  @override
+  String heatFocusGridLabel(String period, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      many: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة واحدة',
+      zero: '$count دقيقة',
+    );
+    return 'خريطة التركيز الحرارية ⁨$period⁩: $_temp0';
+  }
+
+  @override
+  String get heatTableCaptionFocus => 'دقائق التركيز حسب الشهر';
+
+  @override
+  String get heatEmptyRange => 'لا إنجازات في آخر 12 شهرًا';
+
+  @override
+  String heatFocusEmptyTitle(String year) {
+    return 'لا وقت تركيز في ⁨$year⁩';
+  }
+
+  @override
+  String get heatFocusEmptyRange => 'لا وقت تركيز في آخر 12 شهرًا';
+
+  @override
+  String get heatFocusEmptyBody => 'أنهِ جلسة تركيز ويمتلئ يومها هنا.';
 
   @override
   String get stmtTitle => 'كشوف الحساب';

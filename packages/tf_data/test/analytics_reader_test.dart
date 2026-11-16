@@ -267,4 +267,67 @@ void main() {
           reason: '21:00 UTC is 02:00 the next day in Pakistan');
     });
   });
+
+  group('focus minutes per day (the heatmap focus metric, P16)', () {
+    DateTime pkt(int ms) => DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true)
+        .add(const Duration(hours: 5));
+
+    test('work phases count on their stored local day, rounded per session',
+        () async {
+      final sessions = FocusSessionRepository(db, fixture.sync, tombstones);
+      // Started 20:00 UTC on the 3rd: the device stamped the 4th (Pakistan).
+      await sessions.append(work('a',
+          on: LocalDate(2026, 3, 4),
+          at: DateTime.utc(2026, 3, 3, 20),
+          seconds: 1500));
+      // 89 seconds round to 1 minute, 29 to none (as on the Focus screen).
+      await sessions.append(work('b',
+          on: LocalDate(2026, 3, 4),
+          at: DateTime.utc(2026, 3, 4, 6),
+          seconds: 89));
+      await sessions.append(work('c',
+          on: LocalDate(2026, 3, 5),
+          at: DateTime.utc(2026, 3, 5, 6),
+          seconds: 29));
+      await sessions.append(work('brk',
+          on: LocalDate(2026, 3, 4),
+          at: DateTime.utc(2026, 3, 4, 7),
+          kind: FocusPhase.shortBreak));
+      await sessions.append(work('out',
+          on: LocalDate(2026, 4, 1), at: DateTime.utc(2026, 4, 1, 6)));
+      await sessions.append(work('gone',
+          on: LocalDate(2026, 3, 6), at: DateTime.utc(2026, 3, 6, 6)));
+      await db.customStatement(
+        "UPDATE focus_sessions SET deleted_at = 1, hlc = hlc || 'z' "
+        'WHERE started_at = ?',
+        [DateTime.utc(2026, 3, 6, 6).millisecondsSinceEpoch],
+      );
+      final reader = AnalyticsReader(db, toLocal: pkt);
+      final r = await reader.focusMinutesByDay(
+          LocalDate(2026, 3, 1), LocalDate(2026, 3, 31));
+      expect(r, {LocalDate(2026, 3, 4): 26});
+      // The same total as the analytics focus rows of that month.
+      final focus = await reader.focus();
+      expect(
+        focus.sessions
+            .where((s) => s.date.month == 3)
+            .fold<int>(0, (a, s) => a + s.minutes),
+        26,
+      );
+    });
+
+    test('an unreadable stored day falls back to the zone-pinned start',
+        () async {
+      final sessions = FocusSessionRepository(db, fixture.sync, tombstones);
+      await sessions.append(work('x',
+          on: LocalDate(2026, 3, 3), at: DateTime.utc(2026, 3, 3, 20)));
+      await db.customStatement(
+        "UPDATE focus_sessions SET local_date = 'bad', hlc = hlc || 'z'",
+      );
+      final r = await AnalyticsReader(db, toLocal: pkt)
+          .focusMinutesByDay(LocalDate(2026, 3, 1), LocalDate(2026, 3, 31));
+      expect(r, {LocalDate(2026, 3, 4): 25},
+          reason: '20:00 UTC is 01:00 the next day at +5');
+    });
+  });
 }
