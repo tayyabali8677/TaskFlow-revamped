@@ -94,6 +94,10 @@ The Urdu, Chinese, Arabic and Spanish text is machine translated and not yet rev
 
 Controls are single named elements for screen readers, tap targets are 48 dp, motion can be reduced (page transitions are removed), errors without an action stay on screen until dismissed, and the layout was tested at 360 px width and 2x text. Right-to-left layout is used for Arabic and Urdu. Known gap: the whiteboard has no text alternative. TalkBack and Narrator have not been used by a person on the app yet.
 
+## Updates
+
+Settings, About, **Check for updates** asks the project's GitHub release page for a small file, `version.json`, and says one of: you have the newest version, a newer one is available (with its notes, download size and SHA-256 checksum), the page could not be reached, or it answered with something that is not a release file. Nothing is downloaded by the app: **Get the update** opens the file in your browser, and Windows or Android installs it after asking you. **Check for updates once a week** is off unless you turn it on; then the check runs at most once every seven days when the app opens and shows a small notice only when there is something new. The check sends nothing about you, this device or your data.
+
 ## Keyboard shortcuts
 
 On Windows press Ctrl+/ for the full list, grouped by context (global, list, editor, timer). It is also under Settings, Help. A few: Ctrl+K palette, Ctrl+N capture, Ctrl+Z undo.

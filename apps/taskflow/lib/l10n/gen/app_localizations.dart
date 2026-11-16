@@ -24485,13 +24485,13 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUpdatesDesktop.
   ///
   /// In en, this message translates to:
-  /// **'TaskFlow for Windows is updated through its installer. Checking from inside the app is not available yet.'**
+  /// **'TaskFlow for Windows is installed from its installer package. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.'**
   String get aboutUpdatesDesktop;
 
   /// No description provided for @aboutUpdatesAndroid.
   ///
   /// In en, this message translates to:
-  /// **'TaskFlow for Android is updated through the file or store you installed it from. Checking from inside the app is not available yet.'**
+  /// **'TaskFlow for Android is installed from an APK file. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.'**
   String get aboutUpdatesAndroid;
 
   /// No description provided for @aboutUpdatesCheck.
@@ -24499,12 +24499,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check for updates'**
   String get aboutUpdatesCheck;
-
-  /// No description provided for @aboutUpdatesDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Not available yet'**
-  String get aboutUpdatesDisabled;
 
   /// No description provided for @aboutLicencesTitle.
   ///
@@ -37464,6 +37458,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take the guided tour'**
   String get tourPaletteCommand;
+
+  /// No description provided for @updChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for a newer version…'**
+  String get updChecking;
+
+  /// After a check: the installed version is the newest.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the newest version, {version} (build {build}).'**
+  String updUpToDate(String version, String build);
+
+  /// No description provided for @updOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The release page could not be reached. Check your connection and try again.'**
+  String get updOffline;
+
+  /// No description provided for @updBadData.
+  ///
+  /// In en, this message translates to:
+  /// **'The release page answered, but not with version details TaskFlow can read. Nothing was changed.'**
+  String get updBadData;
+
+  /// An HTTP status code such as 404.
+  ///
+  /// In en, this message translates to:
+  /// **'The release page answered with an error ({status}). Try again later.'**
+  String updServerError(int status);
+
+  /// No description provided for @updNoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'The installed version could not be read, so nothing could be compared.'**
+  String get updNoVersion;
+
+  /// Heading when a newer release exists, for example TaskFlow 0.2.0 is available.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow {version} is available'**
+  String updAvailable(String version);
+
+  /// The release date as the release file writes it (ISO, 2026-11-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Released {date}'**
+  String updPublished(String date);
+
+  /// No description provided for @updNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What changed'**
+  String get updNotesTitle;
+
+  /// No description provided for @updNoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'This release has no notes.'**
+  String get updNoNotes;
+
+  /// No description provided for @updNoAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'This release has no file for this device. See the release page.'**
+  String get updNoAsset;
+
+  /// A file size already written, for example 31 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'Download size: {size}'**
+  String updSize(String size);
+
+  /// The file checksum, 64 hexadecimal digits, so the person can compare it.
+  ///
+  /// In en, this message translates to:
+  /// **'SHA-256: {hash}'**
+  String updChecksum(String hash);
+
+  /// No description provided for @updHowAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Get the update\" opens the file in your browser. When it has downloaded, open it and Android asks before installing. Compare the SHA-256 above if you want to be sure it is the right file.'**
+  String get updHowAndroid;
+
+  /// No description provided for @updHowDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Get the update\" opens the installer in your browser. Run it when it has downloaded; your data stays where it is. Compare the SHA-256 above if you want to be sure it is the right file.'**
+  String get updHowDesktop;
+
+  /// No description provided for @updGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the update'**
+  String get updGet;
+
+  /// No description provided for @updOpenPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the release page'**
+  String get updOpenPage;
+
+  /// No description provided for @updOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser could not be opened. Nothing was downloaded.'**
+  String get updOpenFailed;
+
+  /// Date and time of the last successful check, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked {when}'**
+  String updLastChecked(String when);
+
+  /// No description provided for @updAutoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates once a week'**
+  String get updAutoLabel;
+
+  /// No description provided for @updPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'A check only downloads a small version file from the release page. Nothing about you, this device or your data is sent. The weekly check is off unless you turn it on.'**
+  String get updPrivacy;
+
+  /// Toast after the weekly check found a newer release.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow {version} is available.'**
+  String updToast(String version);
+
+  /// No description provided for @updToastAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get updToastAction;
+
+  /// No description provided for @updPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updPaletteCommand;
 }
 
 class _AppLocalizationsDelegate

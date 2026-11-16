@@ -15080,17 +15080,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'Windows 版 TaskFlow 通过其安装程序更新。暂不支持在应用内检查更新。';
+      'Windows 版 TaskFlow 通过安装包安装。检查会询问发布页面是否有更新的版本。除非你选择，否则不会下载任何内容。';
 
   @override
   String get aboutUpdatesAndroid =>
-      'Android 版 TaskFlow 通过你安装它时使用的文件或商店更新。暂不支持在应用内检查更新。';
+      'Android 版 TaskFlow 通过 APK 文件安装。检查会询问发布页面是否有更新的版本。除非你选择，否则不会下载任何内容。';
 
   @override
   String get aboutUpdatesCheck => '检查更新';
-
-  @override
-  String get aboutUpdatesDisabled => '暂不可用';
 
   @override
   String get aboutLicencesTitle => '许可证';
@@ -23231,4 +23228,95 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tourPaletteCommand => '开始导览';
+
+  @override
+  String get updChecking => '正在检查新版本…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return '你使用的是最新版本 $version（构建 $build）。';
+  }
+
+  @override
+  String get updOffline => '无法连接发布页面。请检查网络连接后重试。';
+
+  @override
+  String get updBadData => '发布页面有响应，但返回的不是 TaskFlow 能读取的版本信息。没有做任何更改。';
+
+  @override
+  String updServerError(int status) {
+    return '发布页面返回错误（$status）。请稍后再试。';
+  }
+
+  @override
+  String get updNoVersion => '无法读取已安装的版本，因此无法比较。';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow $version 已发布';
+  }
+
+  @override
+  String updPublished(String date) {
+    return '发布于 $date';
+  }
+
+  @override
+  String get updNotesTitle => '更新内容';
+
+  @override
+  String get updNoNotes => '此版本没有更新说明。';
+
+  @override
+  String get updNoAsset => '此版本没有适用于本设备的文件。请查看发布页面。';
+
+  @override
+  String updSize(String size) {
+    return '下载大小：$size';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256：$hash';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '“获取更新”会在浏览器中打开该文件。下载完成后打开它，Android 会在安装前询问你。如需确认文件无误，请对比上面的 SHA-256。';
+
+  @override
+  String get updHowDesktop =>
+      '“获取更新”会在浏览器中打开安装程序。下载完成后运行它，你的数据会保留原处。如需确认文件无误，请对比上面的 SHA-256。';
+
+  @override
+  String get updGet => '获取更新';
+
+  @override
+  String get updOpenPage => '打开发布页面';
+
+  @override
+  String get updOpenFailed => '无法打开浏览器。没有下载任何内容。';
+
+  @override
+  String updLastChecked(String when) {
+    return '上次检查：$when';
+  }
+
+  @override
+  String get updAutoLabel => '每周检查一次更新';
+
+  @override
+  String get updPrivacy =>
+      '检查只会从发布页面下载一个很小的版本文件。不会发送任何关于你、本设备或你的数据的信息。每周检查默认关闭，除非你开启。';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow $version 已发布。';
+  }
+
+  @override
+  String get updToastAction => '查看';
+
+  @override
+  String get updPaletteCommand => '检查更新';
 }

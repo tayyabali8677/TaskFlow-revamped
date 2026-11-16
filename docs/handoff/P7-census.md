@@ -106,3 +106,4 @@ The sweep looked for gaps small enough to build without a schema change or a new
 | Item | State after this lane |
 |---|---|
 | S-93 Help, guided tour (C-53) | built: first-run offer, Help button and palette command; overlay that lets taps through (P15-F1, F2) |
+| S-96 About, update check | built: user-initiated check of `version.json` on GitHub Releases, weekly check off by default, no in-app download (P15-F3, F4); a real release is device-bound |

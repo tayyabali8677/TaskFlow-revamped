@@ -93,6 +93,7 @@ abstract final class PaletteCommandIds {
   static const goFinanceAnalytics = 'go-finance-analytics';
 
   static const startTour = 'start-tour';
+  static const checkUpdates = 'check-updates';
 }
 
 PaletteCommand _go(
@@ -365,6 +366,15 @@ List<PaletteCommand> p15SystemPaletteCommands(AppLocalizations l10n) => [
         keywords: const ['tour', 'guide', 'help', 'walkthrough', 'intro'],
         run: (run) async =>
             run.container.read(tourControllerProvider.notifier).start(),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.checkUpdates,
+        title: l10n.updPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.settings]!,
+        keywords: const ['update', 'version', 'new', 'release', 'upgrade'],
+        run: (run) async => run.context
+            .go('${destinationPath(TfDestination.settings)}/$aboutPath'),
       ),
     ];
 

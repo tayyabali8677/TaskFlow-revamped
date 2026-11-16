@@ -16000,17 +16000,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'يُحدَّث TaskFlow لنظام Windows عبر مثبّته. التحقق من داخل التطبيق غير متاح بعد.';
+      'يُثبَّت TaskFlow لنظام Windows من حزمة التثبيت. يسأل الفحص صفحة الإصدارات عن وجود إصدار أحدث. لا يُنزَّل أي شيء إلا إذا اخترت ذلك.';
 
   @override
   String get aboutUpdatesAndroid =>
-      'يُحدَّث TaskFlow لنظام Android عبر الملف أو المتجر الذي ثبّتته منه. التحقق من داخل التطبيق غير متاح بعد.';
+      'يُثبَّت TaskFlow لنظام Android من ملف APK. يسأل الفحص صفحة الإصدارات عن وجود إصدار أحدث. لا يُنزَّل أي شيء إلا إذا اخترت ذلك.';
 
   @override
   String get aboutUpdatesCheck => 'التحقق من وجود تحديثات';
-
-  @override
-  String get aboutUpdatesDisabled => 'غير متاح بعد';
 
   @override
   String get aboutLicencesTitle => 'التراخيص';
@@ -24835,4 +24832,99 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourPaletteCommand => 'ابدأ الجولة الإرشادية';
+
+  @override
+  String get updChecking => 'جارٍ البحث عن إصدار أحدث…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'لديك أحدث إصدار، ⁨$version⁩ (البناء ⁨$build⁩).';
+  }
+
+  @override
+  String get updOffline =>
+      'تعذّر الوصول إلى صفحة الإصدارات. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get updBadData =>
+      'ردّت صفحة الإصدارات، لكن ليس ببيانات إصدار يستطيع TaskFlow قراءتها. لم يتغيّر شيء.';
+
+  @override
+  String updServerError(int status) {
+    return 'ردّت صفحة الإصدارات بخطأ ($status). حاول لاحقًا.';
+  }
+
+  @override
+  String get updNoVersion =>
+      'تعذّرت قراءة الإصدار المثبّت، لذا لم تمكن المقارنة.';
+
+  @override
+  String updAvailable(String version) {
+    return 'يتوفّر TaskFlow ⁨$version⁩';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'صدر في ⁨$date⁩';
+  }
+
+  @override
+  String get updNotesTitle => 'ما الجديد';
+
+  @override
+  String get updNoNotes => 'لا توجد ملاحظات لهذا الإصدار.';
+
+  @override
+  String get updNoAsset =>
+      'لا يحتوي هذا الإصدار على ملف لهذا الجهاز. راجع صفحة الإصدار.';
+
+  @override
+  String updSize(String size) {
+    return 'حجم التنزيل: ⁨$size⁩';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: ⁨$hash⁩';
+  }
+
+  @override
+  String get updHowAndroid =>
+      'يفتح «احصل على التحديث» الملف في متصفحك. بعد تنزيله افتحه وسيسأل Android قبل التثبيت. قارن SHA-256 أعلاه إن أردت التأكد من أنه الملف الصحيح.';
+
+  @override
+  String get updHowDesktop =>
+      'يفتح «احصل على التحديث» المثبّت في متصفحك. شغّله بعد تنزيله، وتبقى بياناتك في مكانها. قارن SHA-256 أعلاه إن أردت التأكد من أنه الملف الصحيح.';
+
+  @override
+  String get updGet => 'احصل على التحديث';
+
+  @override
+  String get updOpenPage => 'افتح صفحة الإصدار';
+
+  @override
+  String get updOpenFailed => 'تعذّر فتح المتصفح. لم يُنزَّل أي شيء.';
+
+  @override
+  String updLastChecked(String when) {
+    return 'آخر فحص: ⁨$when⁩';
+  }
+
+  @override
+  String get updAutoLabel => 'ابحث عن التحديثات مرة في الأسبوع';
+
+  @override
+  String get updPrivacy =>
+      'لا يُنزّل الفحص سوى ملف إصدار صغير من صفحة الإصدارات. لا يُرسَل أي شيء عنك أو عن هذا الجهاز أو عن بياناتك. الفحص الأسبوعي متوقّف ما لم تشغّله.';
+
+  @override
+  String updToast(String version) {
+    return 'يتوفّر TaskFlow ⁨$version⁩.';
+  }
+
+  @override
+  String get updToastAction => 'عرض';
+
+  @override
+  String get updPaletteCommand => 'ابحث عن تحديثات';
 }

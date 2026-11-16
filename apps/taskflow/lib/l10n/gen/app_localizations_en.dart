@@ -15628,17 +15628,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'TaskFlow for Windows is updated through its installer. Checking from inside the app is not available yet.';
+      'TaskFlow for Windows is installed from its installer package. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.';
 
   @override
   String get aboutUpdatesAndroid =>
-      'TaskFlow for Android is updated through the file or store you installed it from. Checking from inside the app is not available yet.';
+      'TaskFlow for Android is installed from an APK file. Checking asks the release page whether a newer version exists. Nothing is downloaded unless you choose to.';
 
   @override
   String get aboutUpdatesCheck => 'Check for updates';
-
-  @override
-  String get aboutUpdatesDisabled => 'Not available yet';
 
   @override
   String get aboutLicencesTitle => 'Licences';
@@ -24162,4 +24159,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourPaletteCommand => 'Take the guided tour';
+
+  @override
+  String get updChecking => 'Checking for a newer version…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'You have the newest version, $version (build $build).';
+  }
+
+  @override
+  String get updOffline =>
+      'The release page could not be reached. Check your connection and try again.';
+
+  @override
+  String get updBadData =>
+      'The release page answered, but not with version details TaskFlow can read. Nothing was changed.';
+
+  @override
+  String updServerError(int status) {
+    return 'The release page answered with an error ($status). Try again later.';
+  }
+
+  @override
+  String get updNoVersion =>
+      'The installed version could not be read, so nothing could be compared.';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow $version is available';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'Released $date';
+  }
+
+  @override
+  String get updNotesTitle => 'What changed';
+
+  @override
+  String get updNoNotes => 'This release has no notes.';
+
+  @override
+  String get updNoAsset =>
+      'This release has no file for this device. See the release page.';
+
+  @override
+  String updSize(String size) {
+    return 'Download size: $size';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: $hash';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '\"Get the update\" opens the file in your browser. When it has downloaded, open it and Android asks before installing. Compare the SHA-256 above if you want to be sure it is the right file.';
+
+  @override
+  String get updHowDesktop =>
+      '\"Get the update\" opens the installer in your browser. Run it when it has downloaded; your data stays where it is. Compare the SHA-256 above if you want to be sure it is the right file.';
+
+  @override
+  String get updGet => 'Get the update';
+
+  @override
+  String get updOpenPage => 'Open the release page';
+
+  @override
+  String get updOpenFailed =>
+      'The browser could not be opened. Nothing was downloaded.';
+
+  @override
+  String updLastChecked(String when) {
+    return 'Last checked $when';
+  }
+
+  @override
+  String get updAutoLabel => 'Check for updates once a week';
+
+  @override
+  String get updPrivacy =>
+      'A check only downloads a small version file from the release page. Nothing about you, this device or your data is sent. The weekly check is off unless you turn it on.';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow $version is available.';
+  }
+
+  @override
+  String get updToastAction => 'See';
+
+  @override
+  String get updPaletteCommand => 'Check for updates';
 }

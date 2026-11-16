@@ -15644,17 +15644,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'ونڈوز کے لیے TaskFlow اپنے انسٹالر سے اپ ڈیٹ ہوتا ہے۔ ایپ کے اندر سے جانچنا ابھی دستیاب نہیں۔';
+      'Windows کے لیے TaskFlow اپنے انسٹالر پیکج سے انسٹال ہوتا ہے۔ جانچ ریلیز صفحے سے پوچھتی ہے کہ نیا ورژن ہے یا نہیں۔ جب تک آپ نہ چاہیں کچھ ڈاؤن لوڈ نہیں ہوتا۔';
 
   @override
   String get aboutUpdatesAndroid =>
-      'اینڈرائیڈ کے لیے TaskFlow اسی فائل یا اسٹور سے اپ ڈیٹ ہوتا ہے جس سے آپ نے اسے انسٹال کیا۔ ایپ کے اندر سے جانچنا ابھی دستیاب نہیں۔';
+      'Android کے لیے TaskFlow ایک APK فائل سے انسٹال ہوتا ہے۔ جانچ ریلیز صفحے سے پوچھتی ہے کہ نیا ورژن ہے یا نہیں۔ جب تک آپ نہ چاہیں کچھ ڈاؤن لوڈ نہیں ہوتا۔';
 
   @override
   String get aboutUpdatesCheck => 'اپ ڈیٹس کی جانچ کریں';
-
-  @override
-  String get aboutUpdatesDisabled => 'ابھی دستیاب نہیں';
 
   @override
   String get aboutLicencesTitle => 'لائسنس';
@@ -24159,4 +24156,99 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get tourPaletteCommand => 'رہنما دورہ کریں';
+
+  @override
+  String get updChecking => 'نیا ورژن تلاش ہو رہا ہے…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'آپ کے پاس تازہ ترین ورژن ہے، ⁨$version⁩ (بلڈ ⁨$build⁩)۔';
+  }
+
+  @override
+  String get updOffline =>
+      'ریلیز صفحے تک رسائی نہیں ہو سکی۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get updBadData =>
+      'ریلیز صفحے نے جواب دیا، لیکن ایسی ورژن معلومات نہیں جو TaskFlow پڑھ سکے۔ کچھ نہیں بدلا۔';
+
+  @override
+  String updServerError(int status) {
+    return 'ریلیز صفحے نے خرابی کے ساتھ جواب دیا ($status)۔ بعد میں کوشش کریں۔';
+  }
+
+  @override
+  String get updNoVersion =>
+      'انسٹال شدہ ورژن پڑھا نہیں جا سکا، اس لیے موازنہ نہیں ہو سکا۔';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow ⁨$version⁩ دستیاب ہے';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'جاری ہوا ⁨$date⁩';
+  }
+
+  @override
+  String get updNotesTitle => 'کیا بدلا';
+
+  @override
+  String get updNoNotes => 'اس ریلیز کے کوئی نوٹس نہیں۔';
+
+  @override
+  String get updNoAsset =>
+      'اس ریلیز میں اس آلے کے لیے فائل نہیں۔ ریلیز صفحہ دیکھیں۔';
+
+  @override
+  String updSize(String size) {
+    return 'ڈاؤن لوڈ کا حجم: ⁨$size⁩';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: ⁨$hash⁩';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '\"اپ ڈیٹ حاصل کریں\" فائل آپ کے براؤزر میں کھولتا ہے۔ ڈاؤن لوڈ ہونے پر اسے کھولیں، Android انسٹال کرنے سے پہلے پوچھے گا۔ اگر یقین کرنا چاہیں کہ فائل درست ہے تو اوپر والا SHA-256 ملائیں۔';
+
+  @override
+  String get updHowDesktop =>
+      '\"اپ ڈیٹ حاصل کریں\" انسٹالر آپ کے براؤزر میں کھولتا ہے۔ ڈاؤن لوڈ ہونے پر اسے چلائیں؛ آپ کا ڈیٹا اپنی جگہ رہتا ہے۔ اگر یقین کرنا چاہیں کہ فائل درست ہے تو اوپر والا SHA-256 ملائیں۔';
+
+  @override
+  String get updGet => 'اپ ڈیٹ حاصل کریں';
+
+  @override
+  String get updOpenPage => 'ریلیز صفحہ کھولیں';
+
+  @override
+  String get updOpenFailed => 'براؤزر نہیں کھل سکا۔ کچھ ڈاؤن لوڈ نہیں ہوا۔';
+
+  @override
+  String updLastChecked(String when) {
+    return 'آخری جانچ: ⁨$when⁩';
+  }
+
+  @override
+  String get updAutoLabel => 'ہفتے میں ایک بار اپ ڈیٹ دیکھیں';
+
+  @override
+  String get updPrivacy =>
+      'جانچ صرف ریلیز صفحے سے ایک چھوٹی ورژن فائل ڈاؤن لوڈ کرتی ہے۔ آپ، اس آلے یا آپ کے ڈیٹا کے بارے میں کچھ نہیں بھیجا جاتا۔ ہفتہ وار جانچ بند رہتی ہے جب تک آپ اسے آن نہ کریں۔';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow ⁨$version⁩ دستیاب ہے۔';
+  }
+
+  @override
+  String get updToastAction => 'دیکھیں';
+
+  @override
+  String get updPaletteCommand => 'اپ ڈیٹ دیکھیں';
 }

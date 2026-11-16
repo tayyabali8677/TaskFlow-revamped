@@ -15731,17 +15731,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutUpdatesDesktop =>
-      'TaskFlow para Windows se actualiza con su instalador. Buscar actualizaciones desde la app aún no está disponible.';
+      'TaskFlow para Windows se instala con su paquete instalador. Comprobar pregunta a la página de versiones si hay una versión más nueva. No se descarga nada a menos que tú lo elijas.';
 
   @override
   String get aboutUpdatesAndroid =>
-      'TaskFlow para Android se actualiza con el archivo o la tienda desde donde lo instalaste. Buscar actualizaciones desde la app aún no está disponible.';
+      'TaskFlow para Android se instala desde un archivo APK. Comprobar pregunta a la página de versiones si hay una versión más nueva. No se descarga nada a menos que tú lo elijas.';
 
   @override
   String get aboutUpdatesCheck => 'Buscar actualizaciones';
-
-  @override
-  String get aboutUpdatesDisabled => 'Aún no disponible';
 
   @override
   String get aboutLicencesTitle => 'Licencias';
@@ -24313,4 +24310,100 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tourPaletteCommand => 'Hacer la visita guiada';
+
+  @override
+  String get updChecking => 'Buscando una versión más nueva…';
+
+  @override
+  String updUpToDate(String version, String build) {
+    return 'Tienes la versión más reciente, $version (compilación $build).';
+  }
+
+  @override
+  String get updOffline =>
+      'No se pudo acceder a la página de versiones. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get updBadData =>
+      'La página de versiones respondió, pero no con datos de versión que TaskFlow pueda leer. No se cambió nada.';
+
+  @override
+  String updServerError(int status) {
+    return 'La página de versiones respondió con un error ($status). Inténtalo más tarde.';
+  }
+
+  @override
+  String get updNoVersion =>
+      'No se pudo leer la versión instalada, así que no se pudo comparar nada.';
+
+  @override
+  String updAvailable(String version) {
+    return 'TaskFlow $version está disponible';
+  }
+
+  @override
+  String updPublished(String date) {
+    return 'Publicada el $date';
+  }
+
+  @override
+  String get updNotesTitle => 'Novedades';
+
+  @override
+  String get updNoNotes => 'Esta versión no tiene notas.';
+
+  @override
+  String get updNoAsset =>
+      'Esta versión no tiene archivo para este dispositivo. Consulta la página de la versión.';
+
+  @override
+  String updSize(String size) {
+    return 'Tamaño de la descarga: $size';
+  }
+
+  @override
+  String updChecksum(String hash) {
+    return 'SHA-256: $hash';
+  }
+
+  @override
+  String get updHowAndroid =>
+      '«Obtener la actualización» abre el archivo en tu navegador. Cuando se descargue, ábrelo y Android preguntará antes de instalar. Compara el SHA-256 de arriba si quieres asegurarte de que es el archivo correcto.';
+
+  @override
+  String get updHowDesktop =>
+      '«Obtener la actualización» abre el instalador en tu navegador. Ejecútalo cuando se descargue; tus datos se quedan donde están. Compara el SHA-256 de arriba si quieres asegurarte de que es el archivo correcto.';
+
+  @override
+  String get updGet => 'Obtener la actualización';
+
+  @override
+  String get updOpenPage => 'Abrir la página de la versión';
+
+  @override
+  String get updOpenFailed =>
+      'No se pudo abrir el navegador. No se descargó nada.';
+
+  @override
+  String updLastChecked(String when) {
+    return 'Última comprobación: $when';
+  }
+
+  @override
+  String get updAutoLabel => 'Buscar actualizaciones una vez por semana';
+
+  @override
+  String get updPrivacy =>
+      'Una comprobación solo descarga un pequeño archivo de versión de la página de versiones. No se envía nada sobre ti, este dispositivo ni tus datos. La comprobación semanal está desactivada salvo que la actives.';
+
+  @override
+  String updToast(String version) {
+    return 'TaskFlow $version está disponible.';
+  }
+
+  @override
+  String get updToastAction => 'Ver';
+
+  @override
+  String get updPaletteCommand => 'Buscar actualizaciones';
 }

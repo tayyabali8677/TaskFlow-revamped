@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'src/app.dart';
 import 'src/bootstrap/bootstrap_gate.dart';
 import 'src/core/errors/error_reporter.dart';
+import 'src/di/update_providers.dart';
 import 'src/features/onboarding/onboarding_providers.dart';
 import 'src/features/progression/progression_lifecycle.dart';
 import 'src/features/tour/tour_controller.dart';
+import 'src/platform/updates/update_feed_client.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,6 +28,8 @@ void main() {
         onboardingEnabledProvider.overrideWithValue(true),
         // After setup, offer the guided tour once; tests leave this off.
         tourOfferEnabledProvider.overrideWithValue(true),
+        // The update check's HTTPS GET (P15-T09); tests use a fake.
+        updateFeedClientProvider.overrideWithValue(const IoUpdateFeedClient()),
         // Daily login, hard-mode sweep, season end and the automation ticker.
         progressionLifecycleEnabledProvider.overrideWithValue(true),
       ],

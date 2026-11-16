@@ -2,10 +2,9 @@
 /// what updating means on this platform, the licence viewer, and a
 /// "copy diagnostics" that carries no personal data.
 ///
-/// Updates: Windows ships as an installer package and Android as a file or a
-/// store listing, so an in-app "check now" is later work (P9). Until then the
-/// page says so and the button is disabled with that reason; it never pretends
-/// to have checked.
+/// Updates: "Check for updates" reads the release file once (P15-T09, see
+/// `updates/`); a newer release is shown with its notes and checksum and is
+/// never downloaded by the app itself.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -17,10 +16,10 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../../di/data_providers.dart' show appVersionProvider;
 import '../../../di/health_providers.dart';
-import '../../../di/platform.dart';
 import '../../../l10n/l10n.dart';
 import '../data_backup/formatting.dart';
 import '../settings_page.dart';
+import 'updates/update_section.dart';
 
 /// Where the clipboard is written; a test replaces it.
 typedef ClipboardWriter = Future<void> Function(String text);
@@ -88,7 +87,6 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
-    final android = ref.watch(platformKindProvider) == TfPlatformKind.android;
     final schema = ref.watch(schemaVersionProvider);
     // Watched so it is loaded by the time diagnostics are copied.
     ref.watch(databaseFileSizeProvider);
@@ -147,18 +145,8 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
             );
           },
         ),
-        SettingsBlock(
-          title: l10n.aboutUpdatesTitle,
-          body: android ? l10n.aboutUpdatesAndroid : l10n.aboutUpdatesDesktop,
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TfButton.secondary(
-              label: l10n.aboutUpdatesCheck,
-              onPressed: null,
-              disabledReason: l10n.aboutUpdatesDisabled,
-            ),
-          ),
-        ),
+        // A real check against the release file (P15-T09), only when asked.
+        const UpdateSection(),
         SettingsBlock(
           title: l10n.aboutLicencesTitle,
           body: l10n.aboutLicencesBody,

@@ -6538,8 +6538,6 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get aboutUpdatesCheck => _p(super.aboutUpdatesCheck);
   @override
-  String get aboutUpdatesDisabled => _p(super.aboutUpdatesDisabled);
-  @override
   String get aboutLicencesTitle => _p(super.aboutLicencesTitle);
   @override
   String get aboutLicencesBody => _p(super.aboutLicencesBody);
@@ -9943,6 +9941,38 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get tourPaletteCommand => _p(super.tourPaletteCommand);
   @override
+  String get updChecking => _p(super.updChecking);
+  @override
+  String get updOffline => _p(super.updOffline);
+  @override
+  String get updBadData => _p(super.updBadData);
+  @override
+  String get updNoVersion => _p(super.updNoVersion);
+  @override
+  String get updNotesTitle => _p(super.updNotesTitle);
+  @override
+  String get updNoNotes => _p(super.updNoNotes);
+  @override
+  String get updNoAsset => _p(super.updNoAsset);
+  @override
+  String get updHowAndroid => _p(super.updHowAndroid);
+  @override
+  String get updHowDesktop => _p(super.updHowDesktop);
+  @override
+  String get updGet => _p(super.updGet);
+  @override
+  String get updOpenPage => _p(super.updOpenPage);
+  @override
+  String get updOpenFailed => _p(super.updOpenFailed);
+  @override
+  String get updAutoLabel => _p(super.updAutoLabel);
+  @override
+  String get updPrivacy => _p(super.updPrivacy);
+  @override
+  String get updToastAction => _p(super.updToastAction);
+  @override
+  String get updPaletteCommand => _p(super.updPaletteCommand);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -13110,4 +13140,21 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String tourStepCount(int current, int total) =>
       _p(super.tourStepCount(current, total));
+  @override
+  String updUpToDate(String version, String build) =>
+      _p(super.updUpToDate(version, build));
+  @override
+  String updServerError(int status) => _p(super.updServerError(status));
+  @override
+  String updAvailable(String version) => _p(super.updAvailable(version));
+  @override
+  String updPublished(String date) => _p(super.updPublished(date));
+  @override
+  String updSize(String size) => _p(super.updSize(size));
+  @override
+  String updChecksum(String hash) => _p(super.updChecksum(hash));
+  @override
+  String updLastChecked(String when) => _p(super.updLastChecked(when));
+  @override
+  String updToast(String version) => _p(super.updToast(version));
 }
