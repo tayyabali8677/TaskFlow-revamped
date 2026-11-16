@@ -85,6 +85,9 @@ class _GoalFormState extends ConsumerState<GoalForm> {
   String? _titleError;
   bool _saving = false;
 
+  /// Null until the person toggles More options.
+  bool? _more;
+
   @override
   void dispose() {
     _title.dispose();
@@ -157,6 +160,12 @@ class _GoalFormState extends ConsumerState<GoalForm> {
     final editing = widget.goal != null;
     final current = ref.watch(currentQuarterProvider);
     final quarters = quarterOptions(current, {_quarter, widget.quarter});
+    final g = widget.goal;
+    final more = _more ??
+        (g != null &&
+            ((g.description ?? '').isNotEmpty ||
+                g.icon != null ||
+                g.colour != null));
     return UnsavedGuard(
       dirty: _dirty && !_saving,
       onSave: _save,
@@ -180,22 +189,6 @@ class _GoalFormState extends ConsumerState<GoalForm> {
                   ),
                 ),
                 TfFormField(
-                  label: l10n.goalsFieldDescription,
-                  markerText: l10n.goalsOptional,
-                  child: TfTextArea(
-                    controller: _description,
-                    semanticLabel: l10n.goalsFieldDescription,
-                    hintText: l10n.goalsDescriptionHint,
-                    reserveErrorSpace: false,
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(
-                        goalDescriptionMaxLength,
-                      ),
-                    ],
-                    onChanged: (_) => setState(() {}),
-                  ),
-                ),
-                TfFormField(
                   label: l10n.goalsQuarterField,
                   child: TfSelect<String>(
                     options: [
@@ -210,34 +203,63 @@ class _GoalFormState extends ConsumerState<GoalForm> {
                     onChanged: (q) => setState(() => _quarter = q),
                   ),
                 ),
-                TfFormField(
-                  label: l10n.goalsFieldIcon,
-                  markerText: l10n.goalsOptional,
-                  child: TfIconField(
-                    value: _icon,
-                    semanticLabel: l10n.goalsFieldIcon,
-                    pickerLabel: l10n.goalsFieldIcon,
-                    closeLabel: l10n.commonClose,
-                    hintText: l10n.projectsIconNone,
-                    reserveErrorSpace: false,
-                    nameOf: (k) => habitIconName(l10n, k),
-                    onChanged: (k) => setState(() => _icon = k),
+                // Fewer choices up front (P13-T01): the title and the quarter;
+                // the rest one tap away, open when the goal uses them.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TfButton.tertiary(
+                    key: const ValueKey('goal-more'),
+                    label:
+                        more ? l10n.goalsFormMoreHide : l10n.goalsFormMoreShow,
+                    onPressed: () => setState(() => _more = !more),
                   ),
                 ),
-                TfFormField(
-                  label: l10n.goalsFieldColour,
-                  markerText: l10n.goalsOptional,
-                  child: TfColourField(
-                    value: entityColour(_colour),
-                    semanticLabel: l10n.goalsFieldColour,
-                    pickerLabel: l10n.goalsFieldColour,
-                    closeLabel: l10n.commonClose,
-                    hintText: l10n.projectsColourNone,
-                    reserveErrorSpace: false,
-                    nameOf: (c) => colourName(l10n, c),
-                    onChanged: (c) => setState(() => _colour = c.key),
+                if (more) ...[
+                  TfFormField(
+                    label: l10n.goalsFieldDescription,
+                    markerText: l10n.goalsOptional,
+                    child: TfTextArea(
+                      controller: _description,
+                      semanticLabel: l10n.goalsFieldDescription,
+                      hintText: l10n.goalsDescriptionHint,
+                      reserveErrorSpace: false,
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(
+                          goalDescriptionMaxLength,
+                        ),
+                      ],
+                      onChanged: (_) => setState(() {}),
+                    ),
                   ),
-                ),
+                  TfFormField(
+                    label: l10n.goalsFieldIcon,
+                    markerText: l10n.goalsOptional,
+                    child: TfIconField(
+                      value: _icon,
+                      semanticLabel: l10n.goalsFieldIcon,
+                      pickerLabel: l10n.goalsFieldIcon,
+                      closeLabel: l10n.commonClose,
+                      hintText: l10n.projectsIconNone,
+                      reserveErrorSpace: false,
+                      nameOf: (k) => habitIconName(l10n, k),
+                      onChanged: (k) => setState(() => _icon = k),
+                    ),
+                  ),
+                  TfFormField(
+                    label: l10n.goalsFieldColour,
+                    markerText: l10n.goalsOptional,
+                    child: TfColourField(
+                      value: entityColour(_colour),
+                      semanticLabel: l10n.goalsFieldColour,
+                      pickerLabel: l10n.goalsFieldColour,
+                      closeLabel: l10n.commonClose,
+                      hintText: l10n.projectsColourNone,
+                      reserveErrorSpace: false,
+                      nameOf: (c) => colourName(l10n, c),
+                      onChanged: (c) => setState(() => _colour = c.key),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

@@ -623,7 +623,7 @@ abstract class AppLocalizations {
   /// Shown by ErrorBoundary for any provider error. It never includes the exception text.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong'**
+  /// **'Could not load this screen'**
   String get errorGenericTitle;
 
   /// No description provided for @errorGenericBody.
@@ -787,6 +787,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No backup yet.'**
   String get backupNever;
+
+  /// Today notice (P13-T03) when sync is set up. A fact, no urgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup {days, plural, one{1 day} other{{days} days}} ago.'**
+  String backupNoticeAge(int days);
+
+  /// Today notice (P13-T03) when sync is not set up. A fact, no urgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup {days, plural, one{1 day} other{{days} days}} ago. Your data is only on this device.'**
+  String backupNoticeAgeLocal(int days);
+
+  /// No description provided for @backupNoticeNeverLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet. Your data is only on this device.'**
+  String get backupNoticeNeverLocal;
+
+  /// Hides the backup notice for a week.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get backupNoticeLater;
 
   /// No description provided for @backupAutoLabel.
   ///
@@ -9732,16 +9756,22 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 day} other{{count} days}}'**
   String habitsDays(int count);
 
+  /// The current streak as a day number. A streak starts at day 1; a streak that ended reads as ready for day 1, never as zero or broken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Ready for day 1} other{Day {count}}}'**
+  String habitsStreakDay(int count);
+
   /// No description provided for @habitsStreakLine.
   ///
   /// In en, this message translates to:
-  /// **'Streak {current}, best {best}'**
+  /// **'Streak: {current}, best {best}'**
   String habitsStreakLine(String current, String best);
 
   /// No description provided for @habitsStreakLineRest.
   ///
   /// In en, this message translates to:
-  /// **'Streak {current}, best {best}. Not due today.'**
+  /// **'Streak: {current}, best {best}. Not due today.'**
   String habitsStreakLineRest(String current, String best);
 
   /// No description provided for @habitsRateText.
@@ -9767,6 +9797,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At risk'**
   String get habitsAtRisk;
+
+  /// Habits screen notice (P13-T03): what checking off does, never a threat or a countdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due today. Checking it off makes it day {day} of its streak.'**
+  String habitsNudgeOne(String name, int day);
+
+  /// No description provided for @habitsNudgeMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 habit with a streak is due today.} other{{count} habits with a streak are due today.}} Checking them off keeps the streaks going.'**
+  String habitsNudgeMany(int count);
+
+  /// No description provided for @habitsNudgeHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for today'**
+  String get habitsNudgeHide;
 
   /// No description provided for @habitsChallengeBadge.
   ///
@@ -9891,7 +9939,7 @@ abstract class AppLocalizations {
   /// No description provided for @habitsEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Habits you repeat, counted for you'**
+  /// **'Track habits you repeat'**
   String get habitsEmptyTitle;
 
   /// No description provided for @habitsEmptyBody.
@@ -10103,6 +10151,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add habit'**
   String get habitsFormCreate;
+
+  /// No description provided for @habitsFormMoreShow.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get habitsFormMoreShow;
+
+  /// No description provided for @habitsFormMoreHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer options'**
+  String get habitsFormMoreHide;
 
   /// No description provided for @habitsFormSave.
   ///
@@ -10725,7 +10785,7 @@ abstract class AppLocalizations {
   /// No description provided for @routineStreakDays.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  /// **'{count, plural, =0{Ready for day 1} other{Day {count}}}'**
   String routineStreakDays(int count);
 
   /// No description provided for @routineTargetText.
@@ -11415,7 +11475,7 @@ abstract class AppLocalizations {
   /// No description provided for @focusStreak.
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, one{1 day streak} other{{days} day streak}}'**
+  /// **'{days, plural, =0{Focus streak: ready for day 1} other{Focus streak: day {days}}}'**
   String focusStreak(int days);
 
   /// No description provided for @focusSessionsCount.
@@ -13529,6 +13589,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create goal'**
   String get goalsFormCreate;
+
+  /// No description provided for @goalsFormMoreShow.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get goalsFormMoreShow;
+
+  /// No description provided for @goalsFormMoreHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer options'**
+  String get goalsFormMoreHide;
 
   /// No description provided for @goalsFormSave.
   ///
@@ -16029,7 +16101,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading your notes. Nothing was lost.'**
+  /// **'Your notes did not load. Nothing was lost.'**
   String get notesLoadError;
 
   /// No description provided for @notesPaneEmpty.
@@ -16077,7 +16149,7 @@ abstract class AppLocalizations {
   /// No description provided for @neditLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading the note. Nothing was changed.'**
+  /// **'This note did not load. Nothing was changed.'**
   String get neditLoadError;
 
   /// No description provided for @neditChipSaving.
@@ -16401,7 +16473,7 @@ abstract class AppLocalizations {
   /// No description provided for @neditRelatedError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading what this note is linked to.'**
+  /// **'What this note links to did not load.'**
   String get neditRelatedError;
 
   /// No description provided for @neditRelatedEmpty.
@@ -16455,7 +16527,7 @@ abstract class AppLocalizations {
   /// No description provided for @nverError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading the saved versions. Nothing was changed.'**
+  /// **'The saved versions did not load. Nothing was changed.'**
   String get nverError;
 
   /// No description provided for @nverEmptyTitle.
@@ -17043,7 +17115,7 @@ abstract class AppLocalizations {
   /// No description provided for @readingLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading your list. Nothing was lost.'**
+  /// **'Your reading list did not load. Nothing was lost.'**
   String get readingLoadError;
 
   /// No description provided for @templatesTitle.
@@ -17103,7 +17175,7 @@ abstract class AppLocalizations {
   /// No description provided for @templatesBuiltInError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while preparing them. Your own templates are not affected.'**
+  /// **'Your own templates are not affected.'**
   String get templatesBuiltInError;
 
   /// No description provided for @templatesLoadErrorTitle.
@@ -17115,7 +17187,7 @@ abstract class AppLocalizations {
   /// No description provided for @templatesLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading your templates. Nothing was lost.'**
+  /// **'Your templates did not load. Nothing was lost.'**
   String get templatesLoadError;
 
   /// No description provided for @templatesCustomEmptyTask.
@@ -17277,7 +17349,7 @@ abstract class AppLocalizations {
   /// No description provided for @templatesApplyFailed.
   ///
   /// In en, this message translates to:
-  /// **'Nothing was created. Something went wrong, and no task, milestone or project was added. Try again.'**
+  /// **'The template was not applied, so nothing was added. Try again.'**
   String get templatesApplyFailed;
 
   /// No description provided for @templatesApplyProjectName.
@@ -22499,13 +22571,13 @@ abstract class AppLocalizations {
   /// No description provided for @fdashChangeLess.
   ///
   /// In en, this message translates to:
-  /// **'Spending is {percent} percent less than last month.'**
+  /// **'Spending is down {percent}% on last month.'**
   String fdashChangeLess(int percent);
 
   /// No description provided for @fdashChangeMore.
   ///
   /// In en, this message translates to:
-  /// **'Spending is {percent} percent more than last month.'**
+  /// **'Spending is up {percent}% on last month.'**
   String fdashChangeMore(int percent);
 
   /// No description provided for @fdashChangeNone.
@@ -22661,7 +22733,7 @@ abstract class AppLocalizations {
   /// No description provided for @fdashRate.
   ///
   /// In en, this message translates to:
-  /// **'Savings rate: {percent} percent of income.'**
+  /// **'You saved {percent}% of income.'**
   String fdashRate(int percent);
 
   /// No description provided for @fdashRateNone.
@@ -22913,7 +22985,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearDensityBody.
   ///
   /// In en, this message translates to:
-  /// **'How much room rows and controls take on a computer. Phones keep full-size touch targets, and a task list you set yourself keeps its own choice.'**
+  /// **'Row and control spacing on a computer. Phones keep full-size touch targets. A task list you set up yourself keeps its own density.'**
   String get appearDensityBody;
 
   /// No description provided for @appearDensityLabel.
@@ -22967,7 +23039,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearAccentBody.
   ///
   /// In en, this message translates to:
-  /// **'Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.'**
+  /// **'Used for buttons, highlights and progress. We adjust it where needed so text stays readable.'**
   String get appearAccentBody;
 
   /// No description provided for @appearAccentTeal.
@@ -24570,7 +24642,7 @@ abstract class AppLocalizations {
   /// No description provided for @sysstMigratingBody.
   ///
   /// In en, this message translates to:
-  /// **'TaskFlow is opening your database. After an update this can take a moment. Please keep the app open.'**
+  /// **'TaskFlow is updating your data. This can take a minute. Keep the app open.'**
   String get sysstMigratingBody;
 
   /// No description provided for @sysstMigratingLabel.
@@ -24975,6 +25047,24 @@ abstract class AppLocalizations {
   /// **'Step {step} of {total}'**
   String onboardStepOf(int step, int total);
 
+  /// Under the step line of first-run setup. Counts only choices the person really made (or made earlier), never the steps passed.
+  ///
+  /// In en, this message translates to:
+  /// **'{made} of {total} choices made'**
+  String onboardChoicesMade(int made, int total);
+
+  /// No description provided for @onboardLookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look'**
+  String get onboardLookTitle;
+
+  /// No description provided for @onboardLookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow changes as soon as you pick one. Every theme is in Settings, under Appearance.'**
+  String get onboardLookBody;
+
   /// No description provided for @onboardSkip.
   ///
   /// In en, this message translates to:
@@ -25038,7 +25128,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardWelcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Tasks, time, habits, notes and money in one place that stays on your devices. Two quick choices make it fit you; both can be changed later.'**
+  /// **'Tasks, time, habits, notes and money in one app, stored on your devices. Three quick choices set it up; you can change them all later.'**
   String get onboardWelcomeBody;
 
   /// No description provided for @onboardFocusTitle.
@@ -26016,7 +26106,7 @@ abstract class AppLocalizations {
   /// No description provided for @rcardHintHeading.
   ///
   /// In en, this message translates to:
-  /// **'How to unlock'**
+  /// **'How to earn it'**
   String get rcardHintHeading;
 
   /// No description provided for @rcardNoMatchTitle.
@@ -30444,7 +30534,7 @@ abstract class AppLocalizations {
   /// No description provided for @anlDeltaNoBase.
   ///
   /// In en, this message translates to:
-  /// **'Nothing in the previous {days, plural, =1{day} other{{days} days}} to compare with'**
+  /// **'No data in the previous {days, plural, =1{day} other{{days} days}}'**
   String anlDeltaNoBase(int days);
 
   /// No description provided for @anlFigCompleted.
@@ -30480,7 +30570,7 @@ abstract class AppLocalizations {
   /// No description provided for @anlFigHabitsNeeds.
   ///
   /// In en, this message translates to:
-  /// **'Needs a scheduled habit day in this period'**
+  /// **'Schedule a habit day to see this'**
   String get anlFigHabitsNeeds;
 
   /// No description provided for @anlFigStreak.
@@ -34247,11 +34337,11 @@ abstract class AppLocalizations {
   /// **'Net'**
   String get tdashMoneyNet;
 
-  /// No description provided for @tdashMoneyBudget.
+  /// Anchored (P13-T04): the amount spent against the amount budgeted, then the share.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% of the budget used'**
-  String tdashMoneyBudget(int percent);
+  /// **'{spent} of {budgeted} budgeted, {percent}% used'**
+  String tdashMoneyBudget(String spent, String budgeted, int percent);
 
   /// No description provided for @tdashMoneyNoBudget.
   ///
@@ -35930,7 +36020,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockerOverrideOnce.
   ///
   /// In en, this message translates to:
-  /// **'Unlock once'**
+  /// **'Allow once'**
   String get blockerOverrideOnce;
 
   /// No description provided for @blockerOverrideNeedsBlocking.

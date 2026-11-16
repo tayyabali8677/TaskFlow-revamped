@@ -11,9 +11,10 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../core/errors/error_boundary.dart';
+import '../../../l10n/format_scope.dart';
 import '../../../l10n/l10n.dart';
 import '../../../router/app_routes.dart' show financePath;
-import '../../finance/currency_context.dart' show MoneyText;
+import '../../finance/currency_context.dart' show MoneyText, moneyLabel;
 import '../../finance/finance_providers.dart' show ledgerSnapshotProvider;
 import '../../finance/planning_providers.dart' show budgetRowsProvider;
 import '../today_board_providers.dart';
@@ -59,6 +60,7 @@ class MoneyGlanceView extends StatelessWidget {
     final c = TfColorSet.of(context);
     final text = Theme.of(context).textTheme;
     final used = glance.budgetUsedPercent;
+    final format = TfFormatScope.of(context);
     Widget figure(String label, Money money) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -111,7 +113,14 @@ class MoneyGlanceView extends StatelessWidget {
           ),
           const SizedBox(height: TfSpacing.s2),
           Text(
-            l10n.tdashMoneyBudget(used),
+            // Anchored (P13-T04): the amount against the budget, not a bare
+            // share, in the language's digits.
+            l10n.tdashMoneyBudget(
+              moneyLabel(glance.budgetSpent, format: format),
+              moneyLabel(glance.budgeted, format: format),
+              used,
+            ),
+            key: const ValueKey('today-money-budget'),
             style: text.bodySmall?.copyWith(
               color: used > 100 ? c.dangerText : c.textSecondary,
             ),

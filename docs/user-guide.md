@@ -11,6 +11,10 @@ All data stays on your device. There is no account and no server. Sync (below) i
 - **Search and commands:** Ctrl+K opens the command palette on Windows. On Android use the search route from the app.
 - **Guided tour:** after setup, a small card offers a one-minute tour of the sidebar or bottom bar, quick capture, search and Focus. It never blocks the app: taps go through, Skip or Escape end it at any step, and a hidden module's step is left out. Take it again from Settings, Help ("Take the guided tour") or the command palette.
 
+## First run
+
+Setup has four steps and can be skipped at any time: what you will use TaskFlow for (Work, Personal, Study), a look (one theme per character, applied the moment you pick it; every theme is in Settings, Appearance), which modules to show, and an optional sample project. The bar at the top counts the choices you have really made ("1 of 3 choices made"), not the steps you walked past; a theme or module choice already stored on the device, and a language you picked, count as made.
+
 ## Capture
 
 Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add button on Android. The line is read as you type and shown as chips you can correct:
@@ -19,13 +23,15 @@ Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add b
 - Capture parsing is English first. Words like "mañana" or "明天" are not understood as dates and stay in the title. The structured symbols work next to text in any language.
 - **Voice input (Android):** off until you turn it on in Settings, Voice input. It needs a speech model of about 42 MB that is downloaded once, when you press Download and agree (from Hugging Face, or its mirror). After that it works offline: press Speak in quick capture, talk, check the text, then use it; the task is saved only when you press Add. The model understands English only. Audio stays on the phone and is never saved; the microphone is asked for only when you first press Speak. You can delete the model from the same page. On Windows voice input is not available in this build. Recognition has not yet been checked on a real phone.
 
+The full task form starts a new task from the project and priority you used last (for this app session), unless the place you opened it from already chose them, such as a project page.
+
 New tasks without a project go to the **Inbox**, where you triage them (assign, schedule, or delete).
 
 ## Today
 
 Today shows what is due or planned for today, overdue items, habits and the routine card, and a dashboard of widgets you can configure. Student mode, if enabled in onboarding or settings, adds subjects, assignments and exams.
 
-At the top is one lead card: the number of tasks left today inside a ring with one segment per item (filled as you finish them), the next timed item, and a few quiet counts (overdue, done, focus minutes, planned). Around the task list sit panels: today's schedule (tasks with a due time, planned time blocks and focus sessions, with a line for now), a focus timer you can start and pause from Today (the same session as on the Focus screen), the month with a mark on each day that has something due, today's habits with their last seven days as dots, projects with a progress bar each, and this month's money (net, income, spending, budget used; only while the Money module is on). Panels of a module you hide disappear with it.
+At the top is one lead card: the number of tasks left today inside a ring with one segment per item (filled as you finish them), the next timed item, and a few quiet counts (overdue, done, focus minutes, planned). Around the task list sit panels: today's schedule (tasks with a due time, planned time blocks and focus sessions, with a line for now), a focus timer you can start and pause from Today (the same session as on the Focus screen), the month with a mark on each day that has something due, today's habits with their last seven days as dots, projects with a progress bar each, and this month's money (net, income, spending, and what was spent against the month's budget, for example "Rs 500.00 of Rs 4,000.00 budgeted, 12% used"; only while the Money module is on). Panels of a module you hide disappear with it.
 
 **Layouts.** Choose how much Today shows with **Layout** at the top of Today, or in Settings, Appearance, Today layout:
 
@@ -33,6 +39,8 @@ At the top is one lead card: the number of tasks left today inside a ring with o
 - **Balanced** (the default): tasks plus schedule, focus and habits on the side.
 - **Full dashboard**: every panel, including projects, the month and money.
 - **Custom**: your own arrangement from **Customise** (move, hide, size and add widgets, including the optional Level and XP card, which no preset shows).
+
+**Backup notice.** When the last backup is a week old or more (or there has been none since setup a week ago), Today says so plainly: "Last backup 12 days ago. Your data is only on this device." (the second sentence only when sync is not set up), with **Back up now** and **Not now**. Not now hides it for a week. There is no countdown and no warning colour.
 
 The choice is kept on this device only. Trying a preset never changes your Custom arrangement: while a preset shows, Today says your custom layout is kept and offers **Back to Custom**. Changing anything in Customise switches Today to Custom. If you arranged Today before layouts existed, it opens on Custom. On a wide window the panels sit in a column on the right; on a phone they follow the tasks in one column.
 
@@ -66,7 +74,7 @@ The Focus hub runs a timer tied to a task. It has history and statistics, a floa
 
 ## Habits, routine and wellness
 
-Habits track completions with streaks, challenges, skip days and backfill, and a year heatmap per habit. Routine is a list of daily steps. Wellness has mood, sleep, gratitude, water and steps, and a weekly report. Goals have key results, Milestones mark dates, and the Daily ritual and Weekly review are guided flows.
+Habits track completions with streaks, challenges, skip days and backfill, and a year heatmap per habit. A streak is counted as a day number from Day 1 ("Streak: Day 3, best 5 days"); a streak that ended reads "Ready for day 1" and keeps the best run, never "0 days". When a habit with a run going is due today and not done yet, the Habits screen says what checking it off does ("Read is due today. Checking it off makes it day 3 of its streak."); **Hide for today** hides that line. The habit form shows the name, the days and the reminder first; description, colour, icon, start date, shields and "Do this after" are under **More options** (open by itself when you edit a habit that uses them). The goal form likewise shows the title and the quarter first. Routine is a list of daily steps. Wellness has mood, sleep, gratitude, water and steps, and a weekly report. Goals have key results, Milestones mark dates, and the Daily ritual and Weekly review are guided flows.
 
 ## Notes
 
@@ -74,7 +82,7 @@ Today has a quiet "Today's note" link (and a palette command). It opens the note
 
 ## Money
 
-Accounts, transactions, transfers, budgets, savings goals, debts and receipts, with a dashboard. Amounts are stored as whole minor units (cents, paisa), never as decimals. You do not edit a posted transaction: you correct it, reverse it or void it, and the history stays visible. Currencies include USD, PKR and CNY.
+Accounts, transactions, transfers, budgets, savings goals, debts and receipts, with a dashboard. Amounts are stored as whole minor units (cents, paisa), never as decimals. A new transaction starts from the account and category you used last (for this app session), as long as they still exist; a form opened from an account, or as a copy, keeps its own. You do not edit a posted transaction: you correct it, reverse it or void it, and the history stays visible. Currencies include USD, PKR and CNY.
 
 ## Year heatmap, statements and trends
 

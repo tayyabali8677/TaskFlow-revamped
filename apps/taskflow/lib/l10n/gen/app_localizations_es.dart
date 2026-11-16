@@ -320,7 +320,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get commonDismiss => 'Descartar';
 
   @override
-  String get errorGenericTitle => 'Algo salió mal';
+  String get errorGenericTitle => 'No se pudo cargar esta pantalla';
 
   @override
   String get errorGenericBody =>
@@ -423,6 +423,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backupNever => 'Aún no hay copias.';
+
+  @override
+  String backupNoticeAge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return 'La última copia fue hace $_temp0.';
+  }
+
+  @override
+  String backupNoticeAgeLocal(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return 'La última copia fue hace $_temp0. Tus datos solo están en este dispositivo.';
+  }
+
+  @override
+  String get backupNoticeNeverLocal =>
+      'Aún no hay copias. Tus datos solo están en este dispositivo.';
+
+  @override
+  String get backupNoticeLater => 'Ahora no';
 
   @override
   String backupAutoLabel(int days) {
@@ -6276,13 +6305,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String habitsStreakDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Día $count',
+      one: 'Día $count',
+      zero: 'Listo para el día 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitsStreakLine(String current, String best) {
-    return 'Racha $current, mejor $best';
+    return 'Racha: $current, mejor $best';
   }
 
   @override
   String habitsStreakLineRest(String current, String best) {
-    return 'Racha $current, mejor $best. Hoy no toca.';
+    return 'Racha: $current, mejor $best. Hoy no toca.';
   }
 
   @override
@@ -6302,6 +6343,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get habitsAtRisk => 'En riesgo';
+
+  @override
+  String habitsNudgeOne(String name, int day) {
+    return '$name toca hoy. Al marcarlo llega al día $day de su racha.';
+  }
+
+  @override
+  String habitsNudgeMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hoy tocan $count hábitos con racha.',
+      one: 'Hoy toca 1 hábito con racha.',
+    );
+    return '$_temp0 Al marcarlos, las rachas siguen.';
+  }
+
+  @override
+  String get habitsNudgeHide => 'Ocultar por hoy';
 
   @override
   String habitsChallengeBadge(int done, int target) {
@@ -6376,7 +6436,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se perdió nada. Inténtalo de nuevo en un momento.';
 
   @override
-  String get habitsEmptyTitle => 'Hábitos que repites, contados por ti';
+  String get habitsEmptyTitle => 'Sigue los hábitos que repites';
 
   @override
   String get habitsEmptyBody =>
@@ -6518,6 +6578,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get habitsFormCreate => 'Agregar hábito';
+
+  @override
+  String get habitsFormMoreShow => 'Más opciones';
+
+  @override
+  String get habitsFormMoreHide => 'Menos opciones';
 
   @override
   String get habitsFormSave => 'Guardar';
@@ -6925,8 +6991,9 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count días',
-      one: '1 día',
+      other: 'Día $count',
+      one: 'Día $count',
+      zero: 'Listo para el día 1',
     );
     return '$_temp0';
   }
@@ -7372,8 +7439,9 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Racha de $days días',
-      one: 'Racha de 1 día',
+      other: 'Racha de concentración: día $days',
+      one: 'Racha de concentración: día $days',
+      zero: 'Racha de concentración: lista para el día 1',
     );
     return '$_temp0';
   }
@@ -8773,6 +8841,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goalsFormCreate => 'Crear meta';
+
+  @override
+  String get goalsFormMoreShow => 'Más opciones';
+
+  @override
+  String get goalsFormMoreHide => 'Menos opciones';
 
   @override
   String get goalsFormSave => 'Guardar';
@@ -10443,8 +10517,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notesLoadErrorTitle => 'No se pudieron cargar las notas';
 
   @override
-  String get notesLoadError =>
-      'Algo salió mal al leer tus notas. No se perdió nada.';
+  String get notesLoadError => 'Tus notas no se cargaron. No se perdió nada.';
 
   @override
   String get notesPaneEmpty => 'Selecciona una nota para leerla aquí.';
@@ -10468,8 +10541,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get neditLoadErrorTitle => 'No se pudo abrir esta nota';
 
   @override
-  String get neditLoadError =>
-      'Algo salió mal al leer la nota. No se cambió nada.';
+  String get neditLoadError => 'Esta nota no se cargó. No se cambió nada.';
 
   @override
   String get neditChipSaving => 'Guardando';
@@ -10650,7 +10722,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get neditRelatedError =>
-      'Algo salió mal al leer a qué está vinculada esta nota.';
+      'No se cargó lo que está vinculado a esta nota.';
 
   @override
   String get neditRelatedEmpty =>
@@ -10680,7 +10752,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nverError =>
-      'Algo salió mal al leer las versiones guardadas. No se cambió nada.';
+      'Las versiones guardadas no se cargaron. No se cambió nada.';
 
   @override
   String get nverEmptyTitle => 'Aún no hay versiones guardadas';
@@ -11045,7 +11117,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get readingLoadError =>
-      'Algo salió mal al leer tu lista. No se perdió nada.';
+      'Tu lista de lectura no se cargó. No se perdió nada.';
 
   @override
   String get templatesTitle => 'Plantillas';
@@ -11077,14 +11149,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get templatesBuiltInError =>
-      'Algo salió mal al prepararlas. Tus propias plantillas no se ven afectadas.';
+      'Tus propias plantillas no se ven afectadas.';
 
   @override
   String get templatesLoadErrorTitle => 'No se pudieron cargar las plantillas';
 
   @override
   String get templatesLoadError =>
-      'Algo salió mal al leer tus plantillas. No se perdió nada.';
+      'Tus plantillas no se cargaron. No se perdió nada.';
 
   @override
   String get templatesCustomEmptyTask =>
@@ -11224,7 +11296,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get templatesApplyFailed =>
-      'No se creó nada. Algo salió mal y no se agregó ninguna tarea, hito ni proyecto. Inténtalo de nuevo.';
+      'La plantilla no se aplicó, así que no se agregó nada. Inténtalo de nuevo.';
 
   @override
   String get templatesApplyProjectName => 'Nombre del proyecto';
@@ -14556,12 +14628,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String fdashChangeLess(int percent) {
-    return 'Los gastos son un $percent por ciento menores que el mes pasado.';
+    return 'El gasto bajó un $percent % respecto al mes pasado.';
   }
 
   @override
   String fdashChangeMore(int percent) {
-    return 'Los gastos son un $percent por ciento mayores que el mes pasado.';
+    return 'El gasto subió un $percent % respecto al mes pasado.';
   }
 
   @override
@@ -14676,7 +14748,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String fdashRate(int percent) {
-    return 'Tasa de ahorro: $percent por ciento de los ingresos.';
+    return 'Ahorraste el $percent % de tus ingresos.';
   }
 
   @override
@@ -14820,7 +14892,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearDensityBody =>
-      'Cuánto espacio ocupan las filas y los controles en una computadora. Los teléfonos mantienen áreas táctiles de tamaño completo, y una lista de tareas que configures tú mismo conserva su propia elección.';
+      'Espaciado de filas y controles en una computadora. Los teléfonos mantienen áreas táctiles de tamaño completo. Una lista de tareas que configures tú conserva su propia densidad.';
 
   @override
   String get appearDensityLabel => 'Densidad';
@@ -14851,7 +14923,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearAccentBody =>
-      'Se usa en botones, resaltados y progreso. Un color se ajusta cuando hace falta para que el texto encima se lea bien.';
+      'Se usa en botones, resaltados y progreso. Lo ajustamos cuando hace falta para que el texto se lea bien.';
 
   @override
   String get appearAccentTeal => 'Verde azulado';
@@ -15781,7 +15853,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sysstMigratingBody =>
-      'TaskFlow está abriendo tu base de datos. Después de una actualización, esto puede tardar un momento. Mantén la app abierta.';
+      'TaskFlow está actualizando tus datos. Esto puede tardar un minuto. Mantén la app abierta.';
 
   @override
   String get sysstMigratingLabel => 'Abriendo la base de datos';
@@ -16050,6 +16122,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String onboardChoicesMade(int made, int total) {
+    return '$made de $total elecciones hechas';
+  }
+
+  @override
+  String get onboardLookTitle => 'Elige un aspecto';
+
+  @override
+  String get onboardLookBody =>
+      'TaskFlow cambia en cuanto eliges uno. Todos los temas están en Ajustes, en Apariencia.';
+
+  @override
   String get onboardSkip => 'Omitir configuración';
 
   @override
@@ -16082,7 +16166,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardWelcomeBody =>
-      'Tareas, tiempo, hábitos, notas y dinero en un solo lugar que se queda en tus dispositivos. Dos elecciones rápidas lo adaptan a ti; ambas se pueden cambiar después.';
+      'Tareas, tiempo, hábitos, notas y dinero en una sola app, guardados en tus dispositivos. Tres elecciones rápidas la configuran; puedes cambiarlas todas después.';
 
   @override
   String get onboardFocusTitle => '¿Para qué lo vas a usar?';
@@ -16692,7 +16776,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get rcardHintHeading => 'Cómo desbloquearla';
+  String get rcardHintHeading => 'Cómo conseguirla';
 
   @override
   String get rcardNoMatchTitle => 'Ninguna carta coincide';
@@ -19742,7 +19826,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: 'los $days días anteriores',
       one: 'el día anterior',
     );
-    return 'No hay nada en $_temp0 con qué comparar';
+    return 'No hay datos en $_temp0';
   }
 
   @override
@@ -19761,8 +19845,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get anlFigHabits => 'Constancia de hábitos';
 
   @override
-  String get anlFigHabitsNeeds =>
-      'Necesita un día de hábito programado en este periodo';
+  String get anlFigHabitsNeeds => 'Programa un día de hábito para ver esto';
 
   @override
   String get anlFigStreak => 'Racha activa';
@@ -22287,8 +22370,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tdashMoneyNet => 'Neto';
 
   @override
-  String tdashMoneyBudget(int percent) {
-    return '$percent % del presupuesto usado';
+  String tdashMoneyBudget(String spent, String budgeted, int percent) {
+    return '$spent de $budgeted presupuestados, $percent % usado';
   }
 
   @override
@@ -23370,7 +23453,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get blockerOverride15 => 'Pausar 15 minutos';
 
   @override
-  String get blockerOverrideOnce => 'Desbloquear una vez';
+  String get blockerOverrideOnce => 'Permitir una vez';
 
   @override
   String get blockerOverrideNeedsBlocking =>

@@ -508,6 +508,40 @@ void main() {
       expect(find.text('No budget is set this month.'), findsOneWidget);
     });
 
+    tw('money: the budget is anchored, spent of budgeted (P13-T04)', (t) async {
+      await open(
+        t,
+        layout: TodayLayout.full,
+        seed: (s) async {
+          final c = s.container;
+          final cash = await c.read(accountRepositoryProvider).create(
+                name: 'Cash',
+                kind: 'cash',
+                openingBalance: const Money(0, Currency.pkr),
+              );
+          final food = await c
+              .read(financeCategoryRepositoryProvider)
+              .create(name: 'Groceries', kind: 'expense');
+          await c.read(budgetRepositoryProvider).setLimit(
+                categoryId: food.id,
+                month: LocalMonth(testToday.year, testToday.month),
+                limit: const Money(400000, Currency.pkr),
+              );
+          await c.read(transactionRepositoryProvider).create(
+                accountId: cash.id,
+                type: EntryType.expense,
+                amount: const Money(50000, Currency.pkr),
+                categoryId: food.id,
+                date: testToday,
+              );
+        },
+      );
+      expect(
+        t.widget<Text>(key('today-money-budget')).data,
+        '₨ 500.00 of ₨ 4,000.00 budgeted, 12% used',
+      );
+    });
+
     tw('money: an empty month says so instead of zeros', (t) async {
       await open(t, layout: TodayLayout.full);
       expect(find.text('Nothing is recorded this month yet.'), findsOneWidget);

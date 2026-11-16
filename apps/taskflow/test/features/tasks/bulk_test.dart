@@ -358,7 +358,7 @@ void main() {
           }),
         ],
       );
-      expect(find.text('Something went wrong'), findsOneWidget);
+      expect(find.text('Could not load this screen'), findsOneWidget);
       expect(find.textContaining('secret detail'), findsNothing);
       expect(find.text('Try again'), findsOneWidget);
       fail = false;

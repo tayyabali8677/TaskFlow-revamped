@@ -87,7 +87,7 @@ void main() {
     await tester.ensureVisible(find.byKey(ValueKey('rcard-${locked.key}')));
     await tester.tap(find.byKey(ValueKey('rcard-${locked.key}')));
     await tester.pumpAndSettle();
-    expect(find.text('How to unlock'), findsOneWidget);
+    expect(find.text('How to earn it'), findsOneWidget);
     expect(find.byKey(const ValueKey('rcard-detail-hint')), findsOneWidget);
     expect(find.text(locked.hint), findsOneWidget);
     await tester.tap(find.text('Close').last);
@@ -174,7 +174,7 @@ void main() {
     expect(onCard(), isTrue);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    expect(find.text('How to unlock'), findsOneWidget);
+    expect(find.text('How to earn it'), findsOneWidget);
     await _unmount(tester);
   });
 

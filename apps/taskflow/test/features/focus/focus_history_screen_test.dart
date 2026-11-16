@@ -151,7 +151,7 @@ void main() {
         tester
             .widget<Text>(find.byKey(const ValueKey('focus-history-streak')))
             .data,
-        '2 day streak',
+        'Focus streak: day 2',
       );
       final byTask = find.byKey(const ValueKey('focus-history-by-task'));
       expect(
@@ -228,7 +228,7 @@ void main() {
         await _session(e, _today, 9, taskId: 'a', title: 'Only one');
       });
       await e.settle();
-      expect(find.text('1 day streak'), findsOneWidget);
+      expect(find.text('Focus streak: day 1'), findsOneWidget);
 
       await tester.tap(_iconButton('Delete session Only one'));
       await tester.pump(const Duration(milliseconds: 50));
@@ -238,7 +238,7 @@ void main() {
       await tester.tap(find.text('Undo'));
       await tester.pump(const Duration(milliseconds: 50));
       await e.settle();
-      expect(find.text('1 day streak'), findsOneWidget);
+      expect(find.text('Focus streak: day 1'), findsOneWidget);
       await _end(e);
     });
   });

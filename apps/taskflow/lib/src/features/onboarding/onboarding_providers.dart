@@ -21,6 +21,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../di/data_providers.dart' show preferenceStoreProvider;
 import '../../di/providers.dart';
+import '../../di/theme_providers.dart' show ThemeKeys;
 import 'modules.dart';
 
 /// Device preference: ISO time setup was completed or skipped.
@@ -79,6 +80,23 @@ final visibleDestinationsProvider = Provider<Set<TfDestination>>((ref) {
   final selection =
       ref.watch(moduleSelectionProvider).asData?.value ?? ModuleSelection.all;
   return selection.visibleDestinations;
+});
+
+/// Choices this device already holds from before setup ran (P13-T02): a
+/// stored theme or module choice counts as a choice made, so a re-run from
+/// Settings does not start the progress at nothing. A store that cannot be
+/// read counts nothing (never invented progress).
+final onboardingEarlierChoicesProvider =
+    FutureProvider<({bool theme, bool modules})>((ref) async {
+  try {
+    final prefs = await ref.watch(preferenceStoreProvider.future);
+    return (
+      theme: await prefs.get(ThemeKeys.theme) != null,
+      modules: await prefs.get(modulesHiddenKey) != null,
+    );
+  } on Object {
+    return (theme: false, modules: false);
+  }
 });
 
 /// Reads the stored module choice and first-run marker once, for the

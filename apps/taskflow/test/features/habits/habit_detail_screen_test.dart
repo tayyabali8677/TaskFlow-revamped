@@ -115,12 +115,27 @@ void main() {
         await repo.skip(habit.id, _day(-3), reason: 'Travelling');
       });
       expect(find.text('Read'), findsWidgets);
-      expect(_fact('Current streak', '3 days'), findsOneWidget);
+      expect(_fact('Current streak', 'Day 3'), findsOneWidget);
       expect(_fact('Total completions', '5'), findsOneWidget);
       // The skipped day does not break a run: 6, 5 | skip 3 | 2, 1, 0.
       expect(_fact('Longest streak', '3 days'), findsOneWidget);
       expect(find.text('Skipped days'), findsOneWidget);
       expect(find.text('Travelling'), findsOneWidget);
+      await _unmount(tester);
+    });
+
+    testWidgets('a streak that ended reads as ready for day 1, never zero',
+        (tester) async {
+      // P13-T02: no "0 days" and no "broken" wording; the best run is kept.
+      await _open(tester, seed: (repo, habit) async {
+        for (final back in [3, 4]) {
+          await repo.complete(habit.id, _day(-back));
+        }
+      });
+      expect(_fact('Current streak', 'Ready for day 1'), findsOneWidget);
+      expect(_fact('Longest streak', '2 days'), findsOneWidget);
+      expect(_fact('Current streak', '0 days'), findsNothing);
+      expect(find.textContaining('broke'), findsNothing);
       await _unmount(tester);
     });
 
@@ -185,7 +200,7 @@ void main() {
         await repo.complete(habit.id, _day(-2));
       });
       final habit = await _habit(h);
-      expect(_fact('Current streak', '1 day'), findsOneWidget);
+      expect(_fact('Current streak', 'Day 1'), findsOneWidget);
       final cells = find.descendant(
         of: find.byKey(const ValueKey('year-heatmap')),
         matching: find.byType(GestureDetector),
@@ -201,11 +216,11 @@ void main() {
         () => _repo(h).completionsBetween(habit.id, _day(-5), _day(0)),
       );
       expect(rows.map((r) => r.date), contains(_day(-1)));
-      expect(_fact('Current streak', '3 days'), findsOneWidget);
+      expect(_fact('Current streak', 'Day 3'), findsOneWidget);
       expectToast('Marked Read done on Oct 31', action: 'Undo');
       await tapToastAction(tester, 'Undo');
       await h.settle();
-      expect(_fact('Current streak', '1 day'), findsOneWidget);
+      expect(_fact('Current streak', 'Day 1'), findsOneWidget);
       await _unmount(tester);
     });
 

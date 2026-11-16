@@ -17,6 +17,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../di/providers.dart' show todayProvider;
 import '../../l10n/l10n.dart';
 import '../projects/entity_menu.dart';
 import '../../router/app_routes.dart';
@@ -249,6 +250,7 @@ class _Body extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        _StreakNudge(board: board),
         _Summary(board: board),
         const SizedBox(height: TfSpacing.s5),
         if (board.active.isEmpty)
@@ -332,6 +334,61 @@ class _Body extends ConsumerWidget {
 
 /// One line of today's picture: how many due habits are done, how many
 /// streaks run, how many habits are archived. No stat cards.
+/// The day "Hide for today" was pressed. Not stored: tomorrow is a new day.
+class StreakNudgeHidden extends Notifier<LocalDate?> {
+  @override
+  LocalDate? build() => null;
+
+  void hide(LocalDate day) => state = day;
+}
+
+final streakNudgeHiddenProvider =
+    NotifierProvider<StreakNudgeHidden, LocalDate?>(StreakNudgeHidden.new);
+
+/// "Streak at risk", said as what checking it off does (P13-T03): the next
+/// day number, never a countdown, a threat or a lost-streak warning. Only for
+/// habits that are due today, not done or skipped, and have a run going.
+/// Hidden for the rest of the day with one button.
+class _StreakNudge extends ConsumerWidget {
+  const _StreakNudge({required this.board});
+
+  final HabitBoard board;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    if (ref.watch(streakNudgeHiddenProvider) == today) {
+      return const SizedBox.shrink();
+    }
+    final atRisk = [
+      for (final m in board.active)
+        if (m.atRisk) m,
+    ];
+    if (atRisk.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final message = atRisk.length == 1
+        ? l10n.habitsNudgeOne(
+            atRisk.single.habit.name,
+            atRisk.single.streak.current + 1,
+          )
+        : l10n.habitsNudgeMany(atRisk.length);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: TfSpacing.s4),
+      child: Semantics(
+        liveRegion: true,
+        container: true,
+        child: TfBanner(
+          key: const ValueKey('habits-streak-nudge'),
+          message: message,
+          onDismiss: () =>
+              ref.read(streakNudgeHiddenProvider.notifier).hide(today),
+          dismissLabel: l10n.habitsNudgeHide,
+        ),
+      ),
+    );
+  }
+}
+
 class _Summary extends StatelessWidget {
   const _Summary({required this.board});
 
@@ -458,8 +515,12 @@ class _Empty extends StatelessWidget {
           runSpacing: TfSpacing.s3,
           children: [
             for (final (name, icon) in starters)
+              // The row is already a button and the plus carries "add"
+              // (P13-T06); a screen reader still hears "Add <name>".
               TfButton.secondary(
-                label: l10n.habitsStarterAdd(name),
+                label: name,
+                icon: TfIcons.add,
+                semanticLabel: l10n.habitsStarterAdd(name),
                 onPressed: () => actions.addStarter(name, icon),
               ),
           ],

@@ -9,6 +9,19 @@ import 'package:tf_domain/tf_domain.dart';
 import '../../../di/finance_providers.dart';
 import '../../../di/providers.dart' show syncContextProvider;
 
+/// The account and the category (one per kind) of the last transaction
+/// entered with the form (P13-T01). In memory for the session. A new entry
+/// starts from them unless it was opened for an account or as a copy, and a
+/// remembered account or category that is gone is not used.
+final class MoneyFormMemory {
+  String? accountId;
+  final Map<EntryType, String> categoryByType = {};
+}
+
+final moneyFormMemoryProvider = Provider<MoneyFormMemory>(
+  (ref) => MoneyFormMemory(),
+);
+
 /// Most shortcuts the form shows.
 const int frequentCategoryCount = 5;
 

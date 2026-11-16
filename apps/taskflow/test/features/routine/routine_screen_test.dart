@@ -118,7 +118,8 @@ void main() {
       expect(find.text('Vitamins'), findsOneWidget);
       expect(find.text('Water'), findsOneWidget);
       expect(find.text('1 of 2 done'), findsOneWidget);
-      expect(find.text('3 days'), findsOneWidget);
+      // P13-T02: a streak is a day number, from Day 1.
+      expect(find.text('Day 3'), findsOneWidget);
       expect(find.text('8 a day'), findsOneWidget);
       await _unmount(tester);
     });
@@ -445,7 +446,11 @@ void main() {
       final h = await _open(tester);
       expect(find.text('A short checklist for every day'), findsOneWidget);
       expect(find.textContaining('no skipped days'), findsOneWidget);
-      await tester.tap(find.text('Add Drink water'));
+      // P13-T06: the starter shows the bare name with a plus; a screen
+      // reader still hears "Add Drink water".
+      expect(find.text('Add Drink water'), findsNothing);
+      expect(find.bySemanticsLabel('Add Drink water'), findsOneWidget);
+      await tester.tap(find.text('Drink water'));
       await tester.pumpAndSettle();
       await h.settle();
       expect((await h.write(() => _repo(h).listItems())).single.name,

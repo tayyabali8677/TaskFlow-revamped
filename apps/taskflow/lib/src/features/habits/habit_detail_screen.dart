@@ -322,7 +322,7 @@ class _Facts extends StatelessWidget {
     final l10n = context.l10n;
     final best = model.history.bestWeekday(model.today);
     final facts = <(String, String)>[
-      (l10n.habitdFactStreak, l10n.habitsDays(model.streak.current)),
+      (l10n.habitdFactStreak, l10n.habitsStreakDay(model.streak.current)),
       (l10n.habitdFactLongest, l10n.habitsDays(model.streak.longest)),
       (l10n.habitdFactTotal, '${model.history.totalCompletions}'),
       (

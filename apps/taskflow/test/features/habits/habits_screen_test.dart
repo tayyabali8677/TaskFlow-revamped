@@ -111,7 +111,10 @@ void main() {
         seed: (repo) => _seedRead(repo, done: [0, 1, 2, 4]),
       );
       expect(find.text('Read'), findsOneWidget);
-      expect(find.text('3 days'), findsWidgets); // current streak
+      // P13-T02: the current streak is a day number (it starts at Day 1);
+      // the best run stays a length.
+      expect(find.text('Day 3'), findsWidgets); // current streak
+      expect(find.text('3 days'), findsWidgets); // best
       expect(find.text('Habits'), findsWidgets);
       expect(find.text('1 of 1 due today are done'), findsOneWidget);
       expect(find.text('1 active streak'), findsOneWidget);
@@ -123,6 +126,36 @@ void main() {
       await _open(tester, seed: (repo) => _seedRead(repo, done: [1, 2]));
       expect(find.text('At risk'), findsOneWidget);
       expect(find.text('0 of 1 due today are done'), findsOneWidget);
+      await _unmount(tester);
+    });
+
+    testWidgets('the at-risk nudge says what checking off does, and hides',
+        (tester) async {
+      // P13-T03: the next day number, no countdown, no guilt.
+      await _open(tester, seed: (repo) => _seedRead(repo, done: [1, 2]));
+      const nudge =
+          'Read is due today. Checking it off makes it day 3 of its streak.';
+      expect(find.text(nudge), findsOneWidget);
+      for (final word in ['lose', 'break', 'hurry', 'left', '!']) {
+        expect(
+            find.descendant(
+              of: find.byKey(const ValueKey('habits-streak-nudge')),
+              matching: find.textContaining(word),
+            ),
+            findsNothing,
+            reason: word);
+      }
+      await tester.tap(find.bySemanticsLabel('Hide for today'));
+      await tester.pumpAndSettle();
+      expect(find.text(nudge), findsNothing);
+      expect(find.text('At risk'), findsOneWidget,
+          reason: 'the row badge stays');
+      await _unmount(tester);
+    });
+
+    testWidgets('no nudge without a run going', (tester) async {
+      await _open(tester, seed: (repo) => _seedRead(repo, done: [3, 4]));
+      expect(find.byKey(const ValueKey('habits-streak-nudge')), findsNothing);
       await _unmount(tester);
     });
 
@@ -376,7 +409,7 @@ void main() {
       await tester.pumpAndSettle();
       await h.settle();
       expect(await h.write(() => _repo(h).find(habit.id)), isNull);
-      expect(find.text('Habits you repeat, counted for you'), findsOneWidget);
+      expect(find.text('Track habits you repeat'), findsOneWidget);
       expectToast('Deleted Read', action: 'Undo');
       await tapToastAction(tester, 'Undo');
       await h.settle();
@@ -397,6 +430,31 @@ void main() {
   });
 
   group('the form', () {
+    testWidgets('shows the few fields first, the rest under More options',
+        (tester) async {
+      // P13-T01: nothing is removed, only the first view is simpler.
+      await _open(tester, seed: (repo) => _seedRead(repo));
+      await tester.tap(find.text('Add habit').first);
+      await tester.pumpAndSettle();
+      for (final shown in ['Name', 'Repeat on', 'Reminder time']) {
+        expect(find.textContaining(shown, findRichText: true), findsOneWidget,
+            reason: shown);
+      }
+      for (final later in ['Description', 'Colour', 'Icon', 'Shields']) {
+        expect(find.textContaining(later, findRichText: true), findsNothing,
+            reason: later);
+      }
+      await tester.ensureVisible(find.byKey(const ValueKey('habit-more')));
+      await tester.tap(find.byKey(const ValueKey('habit-more')));
+      await tester.pumpAndSettle();
+      for (final later in ['Description', 'Colour', 'Icon']) {
+        expect(find.textContaining(later, findRichText: true), findsOneWidget,
+            reason: later);
+      }
+      expect(find.text('Fewer options'), findsOneWidget);
+      await _unmount(tester);
+    });
+
     testWidgets('adds a habit from the header', (tester) async {
       final h = await _open(tester, seed: (repo) => _seedRead(repo));
       await tester.tap(find.text('Add habit').first);
@@ -462,8 +520,12 @@ void main() {
       // 900 px tall: the header grew by the Progress link and wraps, which
       // pushed the starters below the fold of an 800 px window.
       final h = await _open(tester, size: const Size(1280, 900));
-      expect(find.text('Habits you repeat, counted for you'), findsOneWidget);
-      await tester.tap(find.text('Add Read'));
+      expect(find.text('Track habits you repeat'), findsOneWidget);
+      // P13-T06: the starter shows the bare name with a plus; a screen
+      // reader still hears "Add Read".
+      expect(find.text('Add Read'), findsNothing);
+      expect(find.bySemanticsLabel('Add Read'), findsOneWidget);
+      await tester.tap(find.text('Read'));
       await tester.pumpAndSettle();
       await h.settle();
       final rows = await h.write(() => _repo(h).list());

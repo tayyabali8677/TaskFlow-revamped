@@ -89,6 +89,20 @@ class _HabitFormState extends ConsumerState<HabitForm> {
     _stack = h?.stackAfterHabitId ?? _noStack;
   }
 
+  /// Null until the person toggles it: then the habit decides.
+  bool? _more;
+
+  /// Whether the habit being edited uses a field under More options.
+  bool get _usesAdvanced {
+    final h = widget.habit;
+    if (h == null) return false;
+    return (h.description ?? '').isNotEmpty ||
+        h.colour != null ||
+        h.icon != null ||
+        h.shieldsAvailable > 0 ||
+        h.stackAfterHabitId != null;
+  }
+
   @override
   void dispose() {
     _name.dispose();
@@ -222,6 +236,7 @@ class _HabitFormState extends ConsumerState<HabitForm> {
         TfSelectOption<String>(value: h.id, label: h.name),
     ];
 
+    final more = _more ?? _usesAdvanced;
     return UnsavedGuard(
       dirty: _dirty && !_saving,
       onSave: _save,
@@ -242,16 +257,6 @@ class _HabitFormState extends ConsumerState<HabitForm> {
                     reserveErrorSpace: false,
                     textInputAction: TextInputAction.next,
                     onChanged: (_) => setState(() => _nameError = null),
-                  ),
-                ),
-                TfFormField(
-                  label: l10n.habitsFieldDescription,
-                  markerText: l10n.habitsFieldOptional,
-                  child: TfTextArea(
-                    controller: _description,
-                    semanticLabel: l10n.habitsFieldDescription,
-                    reserveErrorSpace: false,
-                    onChanged: (_) => setState(() {}),
                   ),
                 ),
                 TfFormField(
@@ -278,49 +283,6 @@ class _HabitFormState extends ConsumerState<HabitForm> {
                   ),
                 ),
                 TfFormField(
-                  label: l10n.habitsFieldColour,
-                  markerText: l10n.habitsFieldOptional,
-                  child: TfColourField(
-                    value: entityColour(_colour),
-                    semanticLabel: l10n.habitsFieldColour,
-                    pickerLabel: l10n.habitsFieldColour,
-                    closeLabel: l10n.commonClose,
-                    hintText: l10n.projectsColourNone,
-                    reserveErrorSpace: false,
-                    nameOf: (c) => colourName(l10n, c),
-                    onChanged: (c) => setState(() => _colour = c.key),
-                  ),
-                ),
-                TfFormField(
-                  label: l10n.habitsFieldIcon,
-                  markerText: l10n.habitsFieldOptional,
-                  child: TfIconField(
-                    value: _icon,
-                    semanticLabel: l10n.habitsFieldIcon,
-                    pickerLabel: l10n.habitsFieldIcon,
-                    closeLabel: l10n.commonClose,
-                    hintText: l10n.projectsIconNone,
-                    reserveErrorSpace: false,
-                    nameOf: (k) => habitIconName(l10n, k),
-                    onChanged: (k) => setState(() => _icon = k),
-                  ),
-                ),
-                TfFormField(
-                  label: l10n.habitsFieldStart,
-                  child: TfDateField(
-                    value: toTfDate(_start),
-                    displayText: dateText(context, _start),
-                    semanticLabel: l10n.habitsFieldStart,
-                    labels: datePickerLabels(context),
-                    today: tfToday(ref.read(todayProvider)),
-                    reserveErrorSpace: false,
-                    onChanged: (d) {
-                      final next = fromTfDate(d);
-                      if (next != null) setState(() => _start = next);
-                    },
-                  ),
-                ),
-                TfFormField(
                   label: l10n.habitsFieldReminder,
                   markerText: l10n.habitsFieldOptional,
                   child: TfTimeField(
@@ -333,41 +295,109 @@ class _HabitFormState extends ConsumerState<HabitForm> {
                     onChanged: (m) => setState(() => _reminder = m),
                   ),
                 ),
-                TfFormField(
-                  label: l10n.habitsFieldShields,
-                  helpText: l10n.habitsShieldsHelp,
-                  child: TfSelect<int>(
-                    options: [
-                      for (var i = 0; i <= habitMaxShields; i++)
-                        TfSelectOption<int>(value: i, label: '$i'),
-                    ],
-                    value: _shields,
-                    semanticLabel: l10n.habitsFieldShields,
-                    sheetTitle: l10n.habitsFieldShields,
-                    emptyMessage: l10n.habitsFieldShields,
-                    reserveErrorSpace: false,
-                    onChanged: (v) => setState(() => _shields = v),
+                // Fewer choices up front (P13-T01): name, days and reminder;
+                // the rest one tap away, and open when editing a habit that
+                // uses them.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TfButton.tertiary(
+                    key: const ValueKey('habit-more'),
+                    label: more
+                        ? l10n.habitsFormMoreHide
+                        : l10n.habitsFormMoreShow,
+                    onPressed: () => setState(() => _more = !more),
                   ),
                 ),
-                TfFormField(
-                  label: l10n.habitsFieldStack,
-                  errorText: _stackError,
-                  child: TfSelect<String>(
-                    options: stackOptions,
-                    value: stackOptions.any((o) => o.value == _stack)
-                        ? _stack
-                        : _noStack,
-                    semanticLabel: l10n.habitsFieldStack,
-                    sheetTitle: l10n.habitsFieldStack,
-                    emptyMessage: l10n.habitsStackNone,
-                    hasError: _stackError != null,
-                    reserveErrorSpace: false,
-                    onChanged: (v) => setState(() {
-                      _stack = v;
-                      _stackError = null;
-                    }),
+                if (more) ...[
+                  TfFormField(
+                    label: l10n.habitsFieldDescription,
+                    markerText: l10n.habitsFieldOptional,
+                    child: TfTextArea(
+                      controller: _description,
+                      semanticLabel: l10n.habitsFieldDescription,
+                      reserveErrorSpace: false,
+                      onChanged: (_) => setState(() {}),
+                    ),
                   ),
-                ),
+                  TfFormField(
+                    label: l10n.habitsFieldColour,
+                    markerText: l10n.habitsFieldOptional,
+                    child: TfColourField(
+                      value: entityColour(_colour),
+                      semanticLabel: l10n.habitsFieldColour,
+                      pickerLabel: l10n.habitsFieldColour,
+                      closeLabel: l10n.commonClose,
+                      hintText: l10n.projectsColourNone,
+                      reserveErrorSpace: false,
+                      nameOf: (c) => colourName(l10n, c),
+                      onChanged: (c) => setState(() => _colour = c.key),
+                    ),
+                  ),
+                  TfFormField(
+                    label: l10n.habitsFieldIcon,
+                    markerText: l10n.habitsFieldOptional,
+                    child: TfIconField(
+                      value: _icon,
+                      semanticLabel: l10n.habitsFieldIcon,
+                      pickerLabel: l10n.habitsFieldIcon,
+                      closeLabel: l10n.commonClose,
+                      hintText: l10n.projectsIconNone,
+                      reserveErrorSpace: false,
+                      nameOf: (k) => habitIconName(l10n, k),
+                      onChanged: (k) => setState(() => _icon = k),
+                    ),
+                  ),
+                  TfFormField(
+                    label: l10n.habitsFieldStart,
+                    child: TfDateField(
+                      value: toTfDate(_start),
+                      displayText: dateText(context, _start),
+                      semanticLabel: l10n.habitsFieldStart,
+                      labels: datePickerLabels(context),
+                      today: tfToday(ref.read(todayProvider)),
+                      reserveErrorSpace: false,
+                      onChanged: (d) {
+                        final next = fromTfDate(d);
+                        if (next != null) setState(() => _start = next);
+                      },
+                    ),
+                  ),
+                  TfFormField(
+                    label: l10n.habitsFieldShields,
+                    helpText: l10n.habitsShieldsHelp,
+                    child: TfSelect<int>(
+                      options: [
+                        for (var i = 0; i <= habitMaxShields; i++)
+                          TfSelectOption<int>(value: i, label: '$i'),
+                      ],
+                      value: _shields,
+                      semanticLabel: l10n.habitsFieldShields,
+                      sheetTitle: l10n.habitsFieldShields,
+                      emptyMessage: l10n.habitsFieldShields,
+                      reserveErrorSpace: false,
+                      onChanged: (v) => setState(() => _shields = v),
+                    ),
+                  ),
+                  TfFormField(
+                    label: l10n.habitsFieldStack,
+                    errorText: _stackError,
+                    child: TfSelect<String>(
+                      options: stackOptions,
+                      value: stackOptions.any((o) => o.value == _stack)
+                          ? _stack
+                          : _noStack,
+                      semanticLabel: l10n.habitsFieldStack,
+                      sheetTitle: l10n.habitsFieldStack,
+                      emptyMessage: l10n.habitsStackNone,
+                      hasError: _stackError != null,
+                      reserveErrorSpace: false,
+                      onChanged: (v) => setState(() {
+                        _stack = v;
+                        _stackError = null;
+                      }),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

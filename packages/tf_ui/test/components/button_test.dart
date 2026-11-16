@@ -134,6 +134,39 @@ void main() {
     });
   });
 
+  group('TfButton.secondary with an icon (P13-T06)', () {
+    testWidgets('shows the icon and the short label, says the long one',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      var taps = 0;
+      await tester.pumpWidget(
+        _wrap(TfButton.secondary(
+          label: 'Drink water',
+          icon: TfIcons.add,
+          semanticLabel: 'Add Drink water',
+          onPressed: () => taps++,
+        )),
+      );
+      expect(find.text('Drink water'), findsOneWidget);
+      expect(find.byIcon(TfIcons.add), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byType(TfButton)),
+        matchesSemantics(
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          isFocusable: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+          label: 'Add Drink water',
+        ),
+      );
+      await tester.tap(find.byType(TfButton));
+      expect(taps, 1);
+      handle.dispose();
+    });
+  });
+
   group('TfButton.destructive', () {
     testWidgets('uses the danger fill', (tester) async {
       await tester.pumpWidget(

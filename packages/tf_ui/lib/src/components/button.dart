@@ -33,13 +33,17 @@ final class TfButton extends StatefulWidget {
     this.disabledReason,
     this.autofocus = false,
     super.key,
-  }) : _variant = _TfButtonVariant.primary;
+  })  : _variant = _TfButtonVariant.primary,
+        icon = null,
+        semanticLabel = null;
 
   const TfButton.secondary({
     required this.label,
     required this.onPressed,
     this.disabledReason,
     this.autofocus = false,
+    this.icon,
+    this.semanticLabel,
     super.key,
   }) : _variant = _TfButtonVariant.secondary;
 
@@ -49,7 +53,9 @@ final class TfButton extends StatefulWidget {
     this.disabledReason,
     this.autofocus = false,
     super.key,
-  }) : _variant = _TfButtonVariant.tertiary;
+  })  : _variant = _TfButtonVariant.tertiary,
+        icon = null,
+        semanticLabel = null;
 
   const TfButton.destructive({
     required this.label,
@@ -57,7 +63,9 @@ final class TfButton extends StatefulWidget {
     this.disabledReason,
     this.autofocus = false,
     super.key,
-  }) : _variant = _TfButtonVariant.destructive;
+  })  : _variant = _TfButtonVariant.destructive,
+        icon = null,
+        semanticLabel = null;
 
   final _TfButtonVariant _variant;
   final String label;
@@ -71,6 +79,14 @@ final class TfButton extends StatefulWidget {
 
   /// Takes keyboard focus when first built (the default action of a dialog).
   final bool autofocus;
+
+  /// A leading icon (secondary only), drawn in the label colour.
+  final IconData? icon;
+
+  /// What a screen reader says instead of [label], for a button whose short
+  /// visible label leans on its icon ("Drink water" with a plus says "Add
+  /// Drink water").
+  final String? semanticLabel;
 
   @override
   State<TfButton> createState() => TfButtonState();
@@ -142,6 +158,34 @@ final class TfButtonState extends State<TfButton> {
     }
   }
 
+  Widget _content(BuildContext context, Color colour) {
+    final text = Text(
+      widget.label,
+      style: Theme.of(context).textTheme.labelMedium?.copyWith(color: colour),
+    );
+    final icon = widget.icon;
+    if (widget.semanticLabel != null) {
+      // The button node carries the spoken label; the visible words are not
+      // read a second time.
+      final spoken = ExcludeSemantics(child: text);
+      if (icon == null) return spoken;
+      return _row(icon, colour, spoken);
+    }
+    if (icon == null) return text;
+    return _row(icon, colour, text);
+  }
+
+  Widget _row(IconData icon, Color colour, Widget text) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: TfIcons.inline, color: colour),
+        const SizedBox(width: TfSpacing.s2),
+        Flexible(child: text),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final tokens = TfColorSet.of(context);
@@ -153,6 +197,7 @@ final class TfButtonState extends State<TfButton> {
       child: Semantics(
         button: true,
         enabled: !_disabled,
+        label: widget.semanticLabel,
         child: TfInteractive(
           focusNode: focusNode,
           autofocus: widget.autofocus,
@@ -190,13 +235,7 @@ final class TfButtonState extends State<TfButton> {
                 // row of buttons in a Wrap into full-width bars.
                 child: Center(
                   widthFactor: 1,
-                  child: Text(
-                    widget.label,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelMedium
-                        ?.copyWith(color: palette.label),
-                  ),
+                  child: _content(context, palette.label),
                 ),
               ),
             ));

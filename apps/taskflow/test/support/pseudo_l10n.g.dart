@@ -211,6 +211,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get backupNever => _p(super.backupNever);
   @override
+  String get backupNoticeNeverLocal => _p(super.backupNoticeNeverLocal);
+  @override
+  String get backupNoticeLater => _p(super.backupNoticeLater);
+  @override
   String get backupNowButton => _p(super.backupNowButton);
   @override
   String get backupExportButton => _p(super.backupExportButton);
@@ -2617,6 +2621,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get habitsAtRisk => _p(super.habitsAtRisk);
   @override
+  String get habitsNudgeHide => _p(super.habitsNudgeHide);
+  @override
   String get habitsStateDone => _p(super.habitsStateDone);
   @override
   String get habitsStateSkipped => _p(super.habitsStateSkipped);
@@ -2698,6 +2704,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get habitsFormResize => _p(super.habitsFormResize);
   @override
   String get habitsFormCreate => _p(super.habitsFormCreate);
+  @override
+  String get habitsFormMoreShow => _p(super.habitsFormMoreShow);
+  @override
+  String get habitsFormMoreHide => _p(super.habitsFormMoreHide);
   @override
   String get habitsFormSave => _p(super.habitsFormSave);
   @override
@@ -3546,6 +3556,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get goalsFormResize => _p(super.goalsFormResize);
   @override
   String get goalsFormCreate => _p(super.goalsFormCreate);
+  @override
+  String get goalsFormMoreShow => _p(super.goalsFormMoreShow);
+  @override
+  String get goalsFormMoreHide => _p(super.goalsFormMoreHide);
   @override
   String get goalsFormSave => _p(super.goalsFormSave);
   @override
@@ -6675,6 +6689,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get exportNothingNotice => _p(super.exportNothingNotice);
   @override
   String get exportFailedNotice => _p(super.exportFailedNotice);
+  @override
+  String get onboardLookTitle => _p(super.onboardLookTitle);
+  @override
+  String get onboardLookBody => _p(super.onboardLookBody);
   @override
   String get onboardSkip => _p(super.onboardSkip);
   @override
@@ -10206,6 +10224,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String backupLastBackup(DateTime date) => _p(super.backupLastBackup(date));
   @override
+  String backupNoticeAge(int days) => _p(super.backupNoticeAge(days));
+  @override
+  String backupNoticeAgeLocal(int days) => _p(super.backupNoticeAgeLocal(days));
+  @override
   String backupAutoLabel(int days) => _p(super.backupAutoLabel(days));
   @override
   String backupAutoFailed(DateTime date) => _p(super.backupAutoFailed(date));
@@ -10942,6 +10964,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String habitsDays(int count) => _p(super.habitsDays(count));
   @override
+  String habitsStreakDay(int count) => _p(super.habitsStreakDay(count));
+  @override
   String habitsStreakLine(String current, String best) =>
       _p(super.habitsStreakLine(current, best));
   @override
@@ -10954,6 +10978,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.habitsRateSemantics(percent, days));
   @override
   String habitsToggleLabel(String name) => _p(super.habitsToggleLabel(name));
+  @override
+  String habitsNudgeOne(String name, int day) =>
+      _p(super.habitsNudgeOne(name, day));
+  @override
+  String habitsNudgeMany(int count) => _p(super.habitsNudgeMany(count));
   @override
   String habitsChallengeBadge(int done, int target) =>
       _p(super.habitsChallengeBadge(done, target));
@@ -12224,6 +12253,9 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String onboardStepOf(int step, int total) =>
       _p(super.onboardStepOf(step, total));
   @override
+  String onboardChoicesMade(int made, int total) =>
+      _p(super.onboardChoicesMade(made, total));
+  @override
   String onboardReadySummary(int shown, int total) =>
       _p(super.onboardReadySummary(shown, total));
   @override
@@ -13135,7 +13167,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String tdashProjectSemantics(String name, int done, int total, int percent) =>
       _p(super.tdashProjectSemantics(name, done, total, percent));
   @override
-  String tdashMoneyBudget(int percent) => _p(super.tdashMoneyBudget(percent));
+  String tdashMoneyBudget(String spent, String budgeted, int percent) =>
+      _p(super.tdashMoneyBudget(spent, budgeted, percent));
   @override
   String tdashLevelSemantics(String level, String xp) =>
       _p(super.tdashLevelSemantics(level, xp));

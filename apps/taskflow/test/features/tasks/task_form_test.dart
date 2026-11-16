@@ -95,6 +95,60 @@ bool _saveEnabled(WidgetTester tester) {
 }
 
 void main() {
+  group('smart defaults (P13-T01)', () {
+    testWidgets('a new task starts from the last project and priority',
+        (tester) async {
+      late ProjectRow project;
+      final h = await _open(tester, seed: (s) async {
+        project = await s.project('Launch');
+        s.container.read(taskFormMemoryProvider)
+          ..projectId = project.id
+          ..priority = Priority.high;
+      });
+      await _type(tester, const ValueKey('task-title'), 'Next one');
+      await _save(h, tester);
+      expect(await _allTasks(h), isEmpty, reason: 'not left without one');
+      final saved =
+          (await h.write(() => h.tasks.listForProject(project.id))).single;
+      expect(saved.projectId, project.id);
+      expect(saved.priority, Priority.high);
+      await h.dispose();
+    });
+
+    testWidgets('what the opener chose wins over the memory', (tester) async {
+      late ProjectRow other;
+      final h = await _open(
+        tester,
+        initial: const TaskFormInitial(priority: Priority.low),
+        seed: (s) async {
+          final project = await s.project('Launch');
+          other = project;
+          s.container.read(taskFormMemoryProvider)
+            ..projectId = null
+            ..priority = Priority.high;
+        },
+      );
+      await _type(tester, const ValueKey('task-title'), 'Low on purpose');
+      await _save(h, tester);
+      final saved = (await _allTasks(h)).single;
+      expect(saved.priority, Priority.low);
+      expect(saved.projectId, isNull);
+      expect(other.id, isNotEmpty);
+      await h.dispose();
+    });
+
+    testWidgets('saving a new task is remembered', (tester) async {
+      final h = await _open(tester);
+      expect(h.container.read(taskFormMemoryProvider).priority, isNull);
+      await _type(tester, const ValueKey('task-title'), 'Plain');
+      await _save(h, tester);
+      final memory = h.container.read(taskFormMemoryProvider);
+      expect(memory.priority, Priority.medium);
+      expect(memory.projectId, isNull);
+      await h.dispose();
+    });
+  });
+
   group('create', () {
     testWidgets('saves a task with every field', (tester) async {
       late ProjectRow project;
