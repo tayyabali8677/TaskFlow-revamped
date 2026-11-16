@@ -33,7 +33,6 @@ class WellbeingReportScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final today = ref.watch(todayProvider);
     final thisWeek = WellbeingWeek.of(today);
     final week = WellbeingWeek.of(ref.watch(reportDayProvider) ?? today);
@@ -49,24 +48,10 @@ class WellbeingReportScreen extends ConsumerWidget {
           key: const ValueKey('wellbeing-report'),
           padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, TfSpacing.s8),
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: TfSpacing.s4,
-              runSpacing: TfSpacing.s3,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.wbrTitle,
-                    style: theme.textTheme.headlineLarge,
-                  ),
-                ),
-                TfButton.tertiary(
-                  label: l10n.wellTitle,
-                  onPressed: () => goBackOr(context, const WellnessRoute()),
-                ),
-              ],
+            TfPageHeader(
+              title: l10n.wbrTitle,
+              backLabel: l10n.wellTitle,
+              onBack: () => goBackOr(context, const WellnessRoute()),
             ),
             const SizedBox(height: TfSpacing.s4),
             _WeekNavigator(
@@ -118,10 +103,16 @@ class _WeekNavigator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final label = l10n.wbrWeekLabel(
-      dateTimeOf(week.monday),
-      dateTimeOf(week.sunday),
-    );
+    // A week of this year leaves the year out, so the whole range fits the
+    // field on a phone; any other week names its year.
+    final thisYear =
+        week.monday.year == today.year && week.sunday.year == today.year;
+    final label = thisYear
+        ? l10n.wbrWeekLabelThisYear(
+            dateTimeOf(week.monday),
+            dateTimeOf(week.sunday),
+          )
+        : l10n.wbrWeekLabel(dateTimeOf(week.monday), dateTimeOf(week.sunday));
     // The arrows stay beside the date field at any width: the field gives way
     // (up to 280) instead of pushing the next arrow onto a second line.
     return Wrap(
@@ -129,42 +120,45 @@ class _WeekNavigator extends StatelessWidget {
       spacing: TfSpacing.s2,
       runSpacing: TfSpacing.s2,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TfIconButton(
-              icon: TfIcons.previous,
-              semanticLabel: l10n.wbrPrevWeek,
-              onPressed: () => onChanged(week.previous.monday),
-            ),
-            const SizedBox(width: TfSpacing.s2),
-            Flexible(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 280),
-                child: TfDateField(
-                  value: toTfDate(week.monday),
-                  displayText: label,
-                  semanticLabel: l10n.wbrWeekField,
-                  labels: datePickerLabels(context),
-                  today: tfToday(today),
-                  maxDate: toTfDate(today),
-                  reserveErrorSpace: false,
-                  onChanged: (d) {
-                    final next = fromTfDate(d);
-                    if (next != null) onChanged(next);
-                  },
+        // The row takes the width it is offered (up to the field's 280 and
+        // the two arrows), so on a phone the field is as wide as it can be
+        // and the whole week, year included, stays readable.
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 280 + 2 * 48),
+          child: Row(
+            children: [
+              TfIconButton(
+                icon: TfIcons.previous,
+                semanticLabel: l10n.wbrPrevWeek,
+                onPressed: () => onChanged(week.previous.monday),
+              ),
+              Expanded(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 280),
+                  child: TfDateField(
+                    value: toTfDate(week.monday),
+                    displayText: label,
+                    semanticLabel: l10n.wbrWeekField,
+                    labels: datePickerLabels(context),
+                    today: tfToday(today),
+                    maxDate: toTfDate(today),
+                    reserveErrorSpace: false,
+                    onChanged: (d) {
+                      final next = fromTfDate(d);
+                      if (next != null) onChanged(next);
+                    },
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: TfSpacing.s2),
-            TfIconButton(
-              icon: TfIcons.next,
-              semanticLabel: l10n.wbrNextWeek,
-              onPressed: week.next.monday > today
-                  ? null
-                  : () => onChanged(week.next.monday),
-            ),
-          ],
+              TfIconButton(
+                icon: TfIcons.next,
+                semanticLabel: l10n.wbrNextWeek,
+                onPressed: week.next.monday > today
+                    ? null
+                    : () => onChanged(week.next.monday),
+              ),
+            ],
+          ),
         ),
         if (week != thisWeek)
           TfButton.tertiary(

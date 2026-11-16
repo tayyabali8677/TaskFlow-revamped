@@ -446,7 +446,7 @@ void main() {
         home: const WellbeingReportScreen(),
         seed: seedTwoWeeks,
       );
-      expect(find.text('Oct 26 to Nov 1, 2026'), findsOneWidget);
+      expect(find.text('Oct 26 – Nov 1'), findsOneWidget);
       expect(find.text('4.5 of 5'), findsOneWidget);
       expect(find.text('Up 1.0 on last week'), findsOneWidget);
       // Sleep: 7h 30m average, last week nothing.
@@ -498,12 +498,12 @@ void main() {
           tester.widget<TfIconButton>(_button('Next week')).onPressed, isNull);
       await tester.tap(_button('Previous week'));
       await tester.pumpAndSettle();
-      expect(find.text('Oct 19 to Oct 25, 2026'), findsOneWidget);
+      expect(find.text('Oct 19 – Oct 25'), findsOneWidget);
       expect(find.text('3.5 of 5'), findsOneWidget);
       expect(tester.widget<TfIconButton>(_button('Next week')).onPressed,
           isNotNull);
       await _tapText(tester, 'This week');
-      expect(find.text('Oct 26 to Nov 1, 2026'), findsOneWidget);
+      expect(find.text('Oct 26 – Nov 1'), findsOneWidget);
       await _unmount(tester);
     });
 
@@ -593,7 +593,7 @@ void main() {
       final field = tester.widget<TfDateField>(find.byType(TfDateField));
       field.onChanged!(const TfDate(2026, 10, 14));
       await tester.pumpAndSettle();
-      expect(find.text('Oct 12 to Oct 18, 2026'), findsOneWidget);
+      expect(find.text('Oct 12 – Oct 18'), findsOneWidget);
       await _unmount(tester);
     });
   });

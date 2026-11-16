@@ -274,10 +274,15 @@ class _DayDot extends StatelessWidget {
                 c.borderStrong,
                 Icon(TfIcons.skip, size: size * 0.58, color: c.textSecondary),
               ),
+            // A missed day is a quiet fact, not an alarm: a soft grey disc
+            // with a muted cross. The red strip a habit started a few days
+            // ago used to show (six days at once) was louder than the one
+            // thing that needs action, today's circle. "At risk" and the
+            // legend still use the danger colour.
             HabitDayState.missed => (
-                c.dangerSoft,
-                c.dangerText,
-                Icon(TfIcons.close, size: size * 0.58, color: c.dangerText),
+                c.surfaceSubtle,
+                Colors.transparent,
+                Icon(TfIcons.close, size: size * 0.52, color: c.textMuted),
               ),
             HabitDayState.notScheduled => (
                 null,
