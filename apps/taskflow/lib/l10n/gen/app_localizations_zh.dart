@@ -21875,10 +21875,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get blockerCapNone => '无。此版本无法拦截应用或网站。';
 
   @override
-  String get blockerCapNoneBody => '你的列表会保留，下方的专注锁定仍然有效。当此设备支持拦截时，它会显示在这里。';
+  String get blockerCapNoneBody =>
+      '你的列表会保留，下方的专注锁仍然有效。在 Android 上可以开启应用屏蔽；在本设备上无法屏蔽任何内容。';
 
   @override
-  String get blockerCapAppsOnly => '此设备上的应用。无法拦截网站。';
+  String get blockerCapAppsOnly => '你选择的应用，在专注时段进行期间。无法屏蔽网站。';
 
   @override
   String get blockerCapSitesOnly => '此设备上的网站。无法拦截应用。';
@@ -21908,7 +21909,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get blockerPermDrawOverApps => '显示在其他应用上层';
 
   @override
-  String get blockerPermDrawOverAppsWhy => '让 TaskFlow 能显示拦截界面。';
+  String get blockerPermDrawOverAppsWhy => '让 TaskFlow 用一条提示和返回按钮覆盖被屏蔽的应用。';
 
   @override
   String blockerPermOpen(String name) {
@@ -23451,4 +23452,67 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => '语音输入设置';
+
+  @override
+  String get appblockLimitsTitle => '应用屏蔽能做什么、不能做什么';
+
+  @override
+  String get appblockLimitsDoes =>
+      '专注时段进行期间，TaskFlow 大约每秒检查一次当前打开的应用。如果它在你的列表中，会有一条提示覆盖它，并提供返回 TaskFlow 的按钮。';
+
+  @override
+  String get appblockLimitsDelay => '被屏蔽的应用可能会在提示出现前短暂显示。';
+
+  @override
+  String get appblockLimitsProcess =>
+      '它只在 TaskFlow 运行时有效，专注计时器会让它保持运行。如果 Android 关闭了 TaskFlow，屏蔽就会停止。';
+
+  @override
+  String get appblockLimitsSites => '任何浏览器中的网站都不会被屏蔽。';
+
+  @override
+  String get appblockLimitsEscape =>
+      '这只是提醒，而不是锁定：你随时可以结束专注时段、使用临时放行，或在系统设置中收回权限。';
+
+  @override
+  String get appblockChoose => '选择应用';
+
+  @override
+  String get appblockPickerTitle => '选择要屏蔽的应用';
+
+  @override
+  String get appblockPickerBody => '开启的应用会在屏蔽开启时的专注时段中被屏蔽。专注时段之外不会屏蔽任何内容。';
+
+  @override
+  String get appblockPickerSearch => '搜索应用';
+
+  @override
+  String get appblockPickerClear => '清除搜索';
+
+  @override
+  String get appblockPickerLoading => '正在加载应用';
+
+  @override
+  String get appblockPickerFailed => '无法列出本设备上的应用。你仍可以在列表中输入包名。';
+
+  @override
+  String get appblockPickerNoMatch => '没有匹配的应用。';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '$label（$package）';
+  }
+
+  @override
+  String get appblockPickerDone => '完成';
+
+  @override
+  String get appblockScreenTitle => '专注期间已屏蔽';
+
+  @override
+  String get appblockScreenBody =>
+      '专注时段进行期间，此应用在你的屏蔽列表中。请返回 TaskFlow，或在那里使用临时放行打开它。';
+
+  @override
+  String get appblockScreenBack => '返回 TaskFlow';
 }

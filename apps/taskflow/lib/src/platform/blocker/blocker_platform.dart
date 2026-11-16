@@ -8,12 +8,37 @@
 /// other method is a harmless no-op. The screen reads that answer and shows
 /// "not available in this build"; it never offers a switch that does nothing.
 ///
-/// An enforcing implementation (Android accessibility service, a Windows
-/// foreground-window poller) is future work and needs a device to prove; see
-/// `docs/superpowers/specs/2026-11-09-blocker-spike.md`.
+/// On Android, `AndroidBlockerPlatform` (P15-T11, decision D-14) enforces
+/// app blocking with usage access and a draw-over-apps notice; Windows keeps
+/// the unavailable answer. See `docs/superpowers/specs/2026-11-09-blocker-spike.md`.
 library;
 
 import 'package:tf_domain/tf_domain.dart';
+
+/// An app the person can choose for the blocklist.
+final class LaunchableApp {
+  const LaunchableApp(this.package, this.label);
+
+  /// The Android package name, the blocklist pattern.
+  final String package;
+
+  /// What the launcher calls it.
+  final String label;
+}
+
+/// The words of the notice that covers a blocked app, in the person's
+/// language (the native side has no strings of its own).
+final class BlockScreenWords {
+  const BlockScreenWords({
+    required this.title,
+    required this.body,
+    required this.back,
+  });
+
+  final String title;
+  final String body;
+  final String back;
+}
 
 abstract interface class BlockerPlatform {
   /// What this build can enforce right now, including permissions still to
@@ -25,8 +50,13 @@ abstract interface class BlockerPlatform {
   /// could be opened.
   Future<bool> openPermissionSettings(BlockerPermission permission);
 
-  /// Starts enforcing [list]. True only when enforcement is really running.
-  Future<bool> startEnforcing(Blocklist list);
+  /// Starts enforcing [list], covering a blocked app with a notice in
+  /// [words]. True only when enforcement is really running.
+  Future<bool> startEnforcing(Blocklist list, {BlockScreenWords? words});
+
+  /// The apps a person can open from the launcher, for the app picker.
+  /// Empty where apps cannot be listed.
+  Future<List<LaunchableApp>> launchableApps();
 
   /// Lets blocked things through while [override] is open, or enforces again
   /// when null.
@@ -49,7 +79,12 @@ final class UnavailableBlockerPlatform implements BlockerPlatform {
       false;
 
   @override
-  Future<bool> startEnforcing(Blocklist list) async => false;
+  Future<bool> startEnforcing(Blocklist list,
+          {BlockScreenWords? words}) async =>
+      false;
+
+  @override
+  Future<List<LaunchableApp>> launchableApps() async => const [];
 
   @override
   Future<void> setOverride(BlockerOverride? override) async {}

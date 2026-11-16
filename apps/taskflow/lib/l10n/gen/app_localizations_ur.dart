@@ -22727,11 +22727,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'آپ کی فہرست رکھی جاتی ہے، اور نیچے کا توجہ کا لاک پھر بھی کام کرتا ہے۔ جب یہ آلہ سپورٹ کرے گا تو بلاک کرنا یہاں نظر آئے گا۔';
+      'آپ کی فہرست محفوظ رہتی ہے، اور نیچے والا فوکس لاک کام کرتا رہتا ہے۔ Android پر ایپ بلاکنگ آن کی جا سکتی ہے؛ اس آلے پر کچھ بلاک نہیں ہو سکتا۔';
 
   @override
   String get blockerCapAppsOnly =>
-      'اس آلے کی ایپس۔ ویب سائٹس بلاک نہیں ہو سکتیں۔';
+      'آپ کی چنی ہوئی ایپس، جب فوکس سیشن چل رہا ہو۔ ویب سائٹس بلاک نہیں ہو سکتیں۔';
 
   @override
   String get blockerCapSitesOnly =>
@@ -22766,7 +22766,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get blockerPermDrawOverAppsWhy =>
-      'TaskFlow کو بلاک کی اسکرین دکھانے دیتا ہے۔';
+      'TaskFlow کو بلاک شدہ ایپ پر ایک نوٹس اور واپسی کا بٹن دکھانے دیتا ہے۔';
 
   @override
   String blockerPermOpen(String name) {
@@ -24395,4 +24395,71 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'آواز سے اندراج کی ترتیبات';
+
+  @override
+  String get appblockLimitsTitle => 'ایپ بلاکنگ کیا کر سکتی ہے اور کیا نہیں';
+
+  @override
+  String get appblockLimitsDoes =>
+      'فوکس سیشن کے دوران TaskFlow تقریباً ہر سیکنڈ دیکھتا ہے کہ کون سی ایپ کھلی ہے۔ اگر وہ آپ کی فہرست میں ہو تو ایک نوٹس اسے ڈھانپ دیتا ہے، TaskFlow پر واپسی کے بٹن کے ساتھ۔';
+
+  @override
+  String get appblockLimitsDelay =>
+      'نوٹس آنے سے پہلے بلاک شدہ ایپ ایک لمحے کے لیے نظر آ سکتی ہے۔';
+
+  @override
+  String get appblockLimitsProcess =>
+      'یہ تب تک کام کرتا ہے جب تک TaskFlow چل رہا ہو، جسے فوکس ٹائمر چلائے رکھتا ہے۔ اگر Android، TaskFlow کو بند کر دے تو بلاکنگ رک جاتی ہے۔';
+
+  @override
+  String get appblockLimitsSites =>
+      'کسی بھی براؤزر میں ویب سائٹس بلاک نہیں ہوتیں۔';
+
+  @override
+  String get appblockLimitsEscape =>
+      'یہ ایک یاد دہانی ہے، تالا نہیں: آپ ہمیشہ سیشن ختم کر سکتے ہیں، استثنا استعمال کر سکتے ہیں، یا سسٹم ترتیبات میں اجازتیں واپس لے سکتے ہیں۔';
+
+  @override
+  String get appblockChoose => 'ایپس چنیں';
+
+  @override
+  String get appblockPickerTitle => 'بلاک کرنے کے لیے ایپس چنیں';
+
+  @override
+  String get appblockPickerBody =>
+      'جو ایپس آپ آن کریں وہ بلاکنگ آن ہونے پر فوکس سیشنز کے دوران بلاک ہوتی ہیں۔ سیشن کے باہر کچھ بلاک نہیں ہوتا۔';
+
+  @override
+  String get appblockPickerSearch => 'ایپس تلاش کریں';
+
+  @override
+  String get appblockPickerClear => 'تلاش صاف کریں';
+
+  @override
+  String get appblockPickerLoading => 'ایپس لوڈ ہو رہی ہیں';
+
+  @override
+  String get appblockPickerFailed =>
+      'اس آلے کی ایپس کی فہرست نہیں بن سکی۔ آپ اب بھی فہرست میں پیکج کا نام لکھ سکتے ہیں۔';
+
+  @override
+  String get appblockPickerNoMatch => 'اس تلاش سے کوئی ایپ نہیں ملتی۔';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '⁨$label⁩ (⁨$package⁩)';
+  }
+
+  @override
+  String get appblockPickerDone => 'مکمل';
+
+  @override
+  String get appblockScreenTitle => 'فوکس کے دوران بلاک';
+
+  @override
+  String get appblockScreenBody =>
+      'فوکس سیشن کے دوران یہ ایپ آپ کی فہرست میں ہے۔ TaskFlow پر واپس جائیں، یا وہاں استثنا سے اسے کھولیں۔';
+
+  @override
+  String get appblockScreenBack => 'TaskFlow پر واپس';
 }

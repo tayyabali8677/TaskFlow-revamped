@@ -23374,11 +23374,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'تُحفظ قائمتك، ويظل قفل التركيز أدناه يعمل. سيظهر الحجب هنا عندما يدعمه هذا الجهاز.';
+      'تُحفَظ قائمتك، ويظل قفل التركيز أدناه يعمل. على Android يمكن تشغيل حظر التطبيقات؛ أما على هذا الجهاز فلا يمكن حظر شيء.';
 
   @override
   String get blockerCapAppsOnly =>
-      'التطبيقات على هذا الجهاز. لا يمكن حجب المواقع.';
+      'التطبيقات التي تختارها، أثناء جلسة تركيز. لا يمكن حظر المواقع.';
 
   @override
   String get blockerCapSitesOnly =>
@@ -23412,7 +23412,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get blockerPermDrawOverApps => 'العرض فوق التطبيقات الأخرى';
 
   @override
-  String get blockerPermDrawOverAppsWhy => 'يتيح لـTaskFlow عرض شاشة الحجب.';
+  String get blockerPermDrawOverAppsWhy =>
+      'يسمح لـ TaskFlow بتغطية التطبيق المحظور بإشعار وزر للعودة.';
 
   @override
   String blockerPermOpen(String name) {
@@ -25069,4 +25070,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'إعدادات الإدخال الصوتي';
+
+  @override
+  String get appblockLimitsTitle => 'ما يستطيعه حظر التطبيقات وما لا يستطيعه';
+
+  @override
+  String get appblockLimitsDoes =>
+      'أثناء جلسة التركيز، يتحقق TaskFlow تقريبًا كل ثانية من التطبيق المفتوح. إن كان في قائمتك، يغطيه إشعار بزر للعودة إلى TaskFlow.';
+
+  @override
+  String get appblockLimitsDelay =>
+      'قد يظهر التطبيق المحظور لحظة قبل ظهور الإشعار.';
+
+  @override
+  String get appblockLimitsProcess =>
+      'يعمل ما دام TaskFlow قيد التشغيل، وهو ما يحافظ عليه مؤقت التركيز. إن أغلق Android تطبيق TaskFlow يتوقف الحظر.';
+
+  @override
+  String get appblockLimitsSites => 'لا تُحظَر المواقع في أي متصفح.';
+
+  @override
+  String get appblockLimitsEscape =>
+      'إنه تنبيه لا قفل: يمكنك دائمًا إنهاء الجلسة، أو استخدام استثناء، أو سحب الأذونات من إعدادات النظام.';
+
+  @override
+  String get appblockChoose => 'اختيار التطبيقات';
+
+  @override
+  String get appblockPickerTitle => 'اختر التطبيقات المراد حظرها';
+
+  @override
+  String get appblockPickerBody =>
+      'تُحظَر التطبيقات التي تشغّلها خلال جلسات التركيز ما دام الحظر مُشغَّلًا. لا يُحظَر شيء خارج الجلسة.';
+
+  @override
+  String get appblockPickerSearch => 'البحث في التطبيقات';
+
+  @override
+  String get appblockPickerClear => 'مسح البحث';
+
+  @override
+  String get appblockPickerLoading => 'جارٍ تحميل التطبيقات';
+
+  @override
+  String get appblockPickerFailed =>
+      'تعذّر سرد التطبيقات على هذا الجهاز. لا يزال بإمكانك كتابة اسم حزمة في القائمة.';
+
+  @override
+  String get appblockPickerNoMatch => 'لا يوجد تطبيق يطابق هذا البحث.';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '⁨$label⁩ (⁨$package⁩)';
+  }
+
+  @override
+  String get appblockPickerDone => 'تم';
+
+  @override
+  String get appblockScreenTitle => 'محظور أثناء التركيز';
+
+  @override
+  String get appblockScreenBody =>
+      'هذا التطبيق في قائمتك أثناء جلسة التركيز. عُد إلى TaskFlow، أو افتحه من هناك باستثناء.';
+
+  @override
+  String get appblockScreenBack => 'العودة إلى TaskFlow';
 }

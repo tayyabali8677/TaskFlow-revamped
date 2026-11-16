@@ -2,10 +2,37 @@
 /// the state so a sentence can never promise more than the build can do.
 library;
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_domain/tf_domain.dart';
 
+import '../../../di/blocker_providers.dart';
+import '../../../di/locale_providers.dart';
 import '../../../l10n/l10n.dart';
+import '../../../platform/blocker/blocker_platform.dart';
 import 'blocker_controller.dart';
+
+/// The words of the notice that covers a blocked app (P15-T11), in the
+/// language the app shows: the native side has no strings of its own.
+final blockScreenWordsProvider = Provider<BlockScreenWords>((ref) {
+  final chosen = ref.watch(languageProvider).locale;
+  AppLocalizations l10n;
+  try {
+    l10n = chosen == null ? deviceL10n() : lookupAppLocalizations(chosen);
+  } on Object {
+    l10n = deviceL10n();
+  }
+  return BlockScreenWords(
+    title: l10n.appblockScreenTitle,
+    body: l10n.appblockScreenBody,
+    back: l10n.appblockScreenBack,
+  );
+});
+
+/// The apps the picker offers, read once per opening.
+final blockerAppsProvider =
+    FutureProvider.autoDispose<List<LaunchableApp>>((ref) async {
+  return ref.read(blockerPlatformProvider).launchableApps();
+});
 
 /// What the build can block, in one sentence.
 String capabilitiesLine(AppLocalizations l10n, BlockerCapabilities caps) {

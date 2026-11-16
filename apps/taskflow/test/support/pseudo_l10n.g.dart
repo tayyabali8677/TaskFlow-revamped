@@ -10043,6 +10043,42 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get vmodelPaletteCommand => _p(super.vmodelPaletteCommand);
   @override
+  String get appblockLimitsTitle => _p(super.appblockLimitsTitle);
+  @override
+  String get appblockLimitsDoes => _p(super.appblockLimitsDoes);
+  @override
+  String get appblockLimitsDelay => _p(super.appblockLimitsDelay);
+  @override
+  String get appblockLimitsProcess => _p(super.appblockLimitsProcess);
+  @override
+  String get appblockLimitsSites => _p(super.appblockLimitsSites);
+  @override
+  String get appblockLimitsEscape => _p(super.appblockLimitsEscape);
+  @override
+  String get appblockChoose => _p(super.appblockChoose);
+  @override
+  String get appblockPickerTitle => _p(super.appblockPickerTitle);
+  @override
+  String get appblockPickerBody => _p(super.appblockPickerBody);
+  @override
+  String get appblockPickerSearch => _p(super.appblockPickerSearch);
+  @override
+  String get appblockPickerClear => _p(super.appblockPickerClear);
+  @override
+  String get appblockPickerLoading => _p(super.appblockPickerLoading);
+  @override
+  String get appblockPickerFailed => _p(super.appblockPickerFailed);
+  @override
+  String get appblockPickerNoMatch => _p(super.appblockPickerNoMatch);
+  @override
+  String get appblockPickerDone => _p(super.appblockPickerDone);
+  @override
+  String get appblockScreenTitle => _p(super.appblockScreenTitle);
+  @override
+  String get appblockScreenBody => _p(super.appblockScreenBody);
+  @override
+  String get appblockScreenBack => _p(super.appblockScreenBack);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -13239,4 +13275,7 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String vmodelDownload(String size) => _p(super.vmodelDownload(size));
   @override
   String vmodelConsentBody(String size) => _p(super.vmodelConsentBody(size));
+  @override
+  String appblockPickerRow(String label, String package) =>
+      _p(super.appblockPickerRow(label, package));
 }

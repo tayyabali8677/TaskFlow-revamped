@@ -35156,13 +35156,13 @@ abstract class AppLocalizations {
   /// No description provided for @blockerCapNoneBody.
   ///
   /// In en, this message translates to:
-  /// **'Your list is kept, and the focus lock below still works. Blocking will show up here when this device supports it.'**
+  /// **'Your list is kept, and the focus lock below still works. On Android, app blocking can be turned on; on this device nothing can be blocked.'**
   String get blockerCapNoneBody;
 
   /// No description provided for @blockerCapAppsOnly.
   ///
   /// In en, this message translates to:
-  /// **'Apps on this device. Websites cannot be blocked.'**
+  /// **'Apps you choose, while a focus session runs. Websites cannot be blocked.'**
   String get blockerCapAppsOnly;
 
   /// No description provided for @blockerCapSitesOnly.
@@ -35222,7 +35222,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockerPermDrawOverAppsWhy.
   ///
   /// In en, this message translates to:
-  /// **'Lets TaskFlow show the block screen.'**
+  /// **'Lets TaskFlow cover a blocked app with a notice and a button back.'**
   String get blockerPermDrawOverAppsWhy;
 
   /// No description provided for @blockerPermOpen.
@@ -37842,6 +37842,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Voice input settings'**
   String get vmodelPaletteCommand;
+
+  /// No description provided for @appblockLimitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What app blocking can and cannot do'**
+  String get appblockLimitsTitle;
+
+  /// No description provided for @appblockLimitsDoes.
+  ///
+  /// In en, this message translates to:
+  /// **'While a focus session runs, TaskFlow checks about once a second which app is open. If it is on your list, a notice covers it with a button back to TaskFlow.'**
+  String get appblockLimitsDoes;
+
+  /// No description provided for @appblockLimitsDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'A blocked app may show for a moment before the notice appears.'**
+  String get appblockLimitsDelay;
+
+  /// No description provided for @appblockLimitsProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'It works while TaskFlow is running, which the focus timer keeps it doing. If Android closes TaskFlow, blocking stops.'**
+  String get appblockLimitsProcess;
+
+  /// No description provided for @appblockLimitsSites.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites are not blocked, in any browser.'**
+  String get appblockLimitsSites;
+
+  /// No description provided for @appblockLimitsEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a nudge, not a lock: you can always end the session, use an override, or take the permissions away in system settings.'**
+  String get appblockLimitsEscape;
+
+  /// No description provided for @appblockChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps'**
+  String get appblockChoose;
+
+  /// No description provided for @appblockPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps to block'**
+  String get appblockPickerTitle;
+
+  /// No description provided for @appblockPickerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.'**
+  String get appblockPickerBody;
+
+  /// No description provided for @appblockPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search apps'**
+  String get appblockPickerSearch;
+
+  /// No description provided for @appblockPickerClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get appblockPickerClear;
+
+  /// No description provided for @appblockPickerLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading apps'**
+  String get appblockPickerLoading;
+
+  /// No description provided for @appblockPickerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The apps on this device could not be listed. You can still type a package name in the list.'**
+  String get appblockPickerFailed;
+
+  /// No description provided for @appblockPickerNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No app matches that search.'**
+  String get appblockPickerNoMatch;
+
+  /// An app in the picker: its name and its Android package.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({package})'**
+  String appblockPickerRow(String label, String package);
+
+  /// No description provided for @appblockPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get appblockPickerDone;
+
+  /// No description provided for @appblockScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked during focus'**
+  String get appblockScreenTitle;
+
+  /// No description provided for @appblockScreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.'**
+  String get appblockScreenBody;
+
+  /// No description provided for @appblockScreenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to TaskFlow'**
+  String get appblockScreenBack;
 }
 
 class _AppLocalizationsDelegate

@@ -63,7 +63,7 @@ S-46 | built | lib/src/features/focus/focus_screen.dart | test/features/focus/fo
 S-47 | built | lib/src/shell/focus_overlay.dart | test/shell/focus_overlay_test.dart |
 S-48 | built | lib/src/features/focus/focus_history_screen.dart | test/features/focus/focus_history_screen_test.dart |
 S-49 | built | lib/src/features/focus/sound/focus_sound_screen.dart | test/features/focus/sound/focus_sound_test.dart | sound is synthesised; hearing it is a device check
-S-50 | partial | lib/src/features/focus/blocker/blocker_screen.dart, lib/src/platform/blocker/blocker_platform.dart | test/features/focus/blocker/blocker_test.dart | focus lock, blocklist and honest states are built; enforcement is not in this build (spike record), device-bound
+S-50 | built | lib/src/features/focus/blocker/blocker_screen.dart, lib/src/features/focus/blocker/app_picker.dart, lib/src/platform/blocker/blocker_platform.dart, lib/src/platform/blocker/android_blocker_platform.dart | test/features/focus/blocker/blocker_test.dart, test/features/focus/blocker/app_blocking_test.dart | P15-T11: Android app blocking with usage access and a draw-over-apps notice, apps chosen from the launcher list, bound to the focus session, off by default; websites and Windows stay honest-unavailable. Device-bound: BlockerChannel.kt has not been built or run on a phone (OWNER-CHECKLIST S1)
 S-51 | built | lib/src/features/notes/notes_screen.dart | test/features/notes/notes_screen_test.dart |
 S-52 | built | lib/src/features/notes/editor/note_editor_screen.dart | test/features/notes/note_editor_test.dart |
 S-53 | built | lib/src/features/notes/folder_tree_panel.dart | test/features/notes/notes_screen_test.dart |
@@ -133,7 +133,7 @@ F-06 | built | lib/src/features/dependencies/dependency_graph_screen.dart | test
 F-07 | built | lib/src/features/roadmap/roadmap_screen.dart | test/features/tasks/gantt_view_test.dart |
 F-08 | built | lib/src/features/focus/sound/focus_sound_screen.dart | test/features/focus/sound/focus_sound_test.dart | binaural beats; audible output is a device check
 F-09 | built | lib/src/features/capture/voice/voice_panel.dart, lib/src/platform/voice/sherpa_voice_engine.dart | test/features/capture/voice/voice_capture_test.dart, test/features/capture/voice/voice_model_test.dart | see ST-12: built with an offline engine on Android; device-bound, recognition not proven on a phone
-F-10 | partial | lib/src/features/focus/blocker/blocker_screen.dart | test/features/focus/blocker/blocker_test.dart | see S-50: no OS-level enforcement in this build
+F-10 | built | lib/src/features/focus/blocker/blocker_screen.dart, lib/src/platform/blocker/android_blocker_platform.dart | test/features/focus/blocker/blocker_test.dart, test/features/focus/blocker/app_blocking_test.dart | see S-50: app blocking on Android; device-bound, the native side not proven on a phone
 F-11 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | world clock field type
 F-12 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | location field type
 F-13 | built | lib/src/features/custom_fields/custom_fields_screen.dart | test/features/custom_fields/custom_fields_test.dart | button field type

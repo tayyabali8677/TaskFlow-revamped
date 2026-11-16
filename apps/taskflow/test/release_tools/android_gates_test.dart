@@ -53,9 +53,9 @@ void main() {
     });
 
     test('FAILING FIXTURE: a new permission is reported', () {
-      final xml = _manifest([..._good, 'android.permission.RECORD_AUDIO']);
+      final xml = _manifest([..._good, 'android.permission.READ_CONTACTS']);
       expect(perms.unapprovedPermissions(xml, allowed), [
-        'android.permission.RECORD_AUDIO',
+        'android.permission.READ_CONTACTS',
       ]);
     });
 
@@ -68,7 +68,7 @@ void main() {
     test('CLI exits 1 on the failing fixture and 0 on the good one', () {
       final bad = File(p.join(tmp.path, 'bad.xml'))
         ..writeAsStringSync(
-          _manifest([..._good, 'android.permission.SYSTEM_ALERT_WINDOW']),
+          _manifest([..._good, 'android.permission.CAMERA']),
         );
       final good = File(p.join(tmp.path, 'good.xml'))
         ..writeAsStringSync(_manifest(_good));
@@ -80,7 +80,7 @@ void main() {
         list,
       ]);
       expect(failed.exitCode, 1);
-      expect(failed.stderr, contains('SYSTEM_ALERT_WINDOW'));
+      expect(failed.stderr, contains('CAMERA'));
       expect(
         _dart(['tool/check_android_permissions.dart', good.path, list])
             .exitCode,

@@ -8,8 +8,12 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var blocker: BlockerChannel? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // P15-T11: app blocking during a focus session (AndroidBlockerPlatform).
+        blocker = BlockerChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         // P15-T10: "Open system settings" when the microphone was refused
         // for good (SherpaVoiceEngine.openSettings).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "taskflow/system")
@@ -19,6 +23,12 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        blocker?.dispose()
+        blocker = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     private fun openAppSettings(): Boolean = try {

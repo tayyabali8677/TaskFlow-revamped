@@ -288,6 +288,10 @@ void main() {
       expect(find.byKey(const ValueKey('blocker-problem')), findsOneWidget);
       expect(find.text('That change could not be saved. Nothing was changed.'),
           findsOneWidget);
+      // The Android limits panel (P15-T11) makes the page longer: bring the
+      // notice back into view before dismissing it.
+      await t.ensureVisible(find.byKey(const ValueKey('blocker-problem')));
+      await t.pumpAndSettle();
       await t.tap(find.descendant(
         of: find.byKey(const ValueKey('blocker-problem')),
         matching: find.byType(TfIconButton),

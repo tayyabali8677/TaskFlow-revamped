@@ -22869,11 +22869,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'Tu lista se conserva y el bloqueo de enfoque de abajo sigue funcionando. El bloqueo aparecerá aquí cuando este dispositivo lo admita.';
+      'Tu lista se conserva y el bloqueo de enfoque de abajo sigue funcionando. En Android se puede activar el bloqueo de apps; en este dispositivo no se puede bloquear nada.';
 
   @override
   String get blockerCapAppsOnly =>
-      'Apps de este dispositivo. No se pueden bloquear sitios web.';
+      'Las apps que elijas, mientras dura una sesión de enfoque. Los sitios web no se pueden bloquear.';
 
   @override
   String get blockerCapSitesOnly =>
@@ -22908,7 +22908,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get blockerPermDrawOverAppsWhy =>
-      'Permite que TaskFlow muestre la pantalla de bloqueo.';
+      'Permite a TaskFlow cubrir una app bloqueada con un aviso y un botón para volver.';
 
   @override
   String blockerPermOpen(String name) {
@@ -24550,4 +24550,72 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'Ajustes de entrada por voz';
+
+  @override
+  String get appblockLimitsTitle =>
+      'Lo que el bloqueo de apps puede y no puede hacer';
+
+  @override
+  String get appblockLimitsDoes =>
+      'Mientras dura una sesión de enfoque, TaskFlow comprueba más o menos cada segundo qué app está abierta. Si está en tu lista, un aviso la cubre con un botón para volver a TaskFlow.';
+
+  @override
+  String get appblockLimitsDelay =>
+      'Una app bloqueada puede verse un momento antes de que aparezca el aviso.';
+
+  @override
+  String get appblockLimitsProcess =>
+      'Funciona mientras TaskFlow está en marcha, algo que el temporizador de enfoque mantiene. Si Android cierra TaskFlow, el bloqueo se detiene.';
+
+  @override
+  String get appblockLimitsSites =>
+      'Los sitios web no se bloquean, en ningún navegador.';
+
+  @override
+  String get appblockLimitsEscape =>
+      'Es un empujón, no un candado: siempre puedes terminar la sesión, usar una excepción o retirar los permisos en los ajustes del sistema.';
+
+  @override
+  String get appblockChoose => 'Elegir apps';
+
+  @override
+  String get appblockPickerTitle => 'Elige las apps que bloquear';
+
+  @override
+  String get appblockPickerBody =>
+      'Las apps que actives se bloquean durante las sesiones de enfoque mientras el bloqueo esté activado. Fuera de una sesión no se bloquea nada.';
+
+  @override
+  String get appblockPickerSearch => 'Buscar apps';
+
+  @override
+  String get appblockPickerClear => 'Borrar la búsqueda';
+
+  @override
+  String get appblockPickerLoading => 'Cargando apps';
+
+  @override
+  String get appblockPickerFailed =>
+      'No se pudieron listar las apps de este dispositivo. Aún puedes escribir el nombre de un paquete en la lista.';
+
+  @override
+  String get appblockPickerNoMatch => 'Ninguna app coincide con esa búsqueda.';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '$label ($package)';
+  }
+
+  @override
+  String get appblockPickerDone => 'Listo';
+
+  @override
+  String get appblockScreenTitle => 'Bloqueada durante el enfoque';
+
+  @override
+  String get appblockScreenBody =>
+      'Esta app está en tu lista mientras dura una sesión de enfoque. Vuelve a TaskFlow o ábrela allí con una excepción.';
+
+  @override
+  String get appblockScreenBack => 'Volver a TaskFlow';
 }

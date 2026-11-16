@@ -49,7 +49,9 @@ Calendar has week and month views. Daily plan lets you place tasks into time blo
 
 ## Focus
 
-The Focus hub runs a timer tied to a task. It has history and statistics, a floating bar that stays visible, ambient sound, and a distraction blocker (a focus lock and honest screen; the operating system is not forced to block apps). On Android a running session uses a foreground service, which has never run on a device.
+The Focus hub runs a timer tied to a task. It has history and statistics, a floating bar that stays visible, ambient sound, and a distraction blocker. On Android a running session uses a foreground service, which has never run on a device.
+
+**Distraction blocker (Android).** Off until you turn it on. Choose apps from the list of apps on your phone (or type a package name), then allow two things in the system settings when the screen asks: Usage access (to see which app is open) and Display over other apps (to cover it). While a focus session runs, TaskFlow looks about once a second at the app in front; if it is on your list, a notice covers it with a button back to TaskFlow. What it cannot do, said on the screen too: a blocked app may show for a moment first; it only works while TaskFlow is running (the focus timer keeps it running); websites are not blocked; it is a nudge, so you can always end the session, use an override (5 or 15 minutes, or once) or take the permissions away. Strict mode locks the list and the overrides during a session. On Windows nothing is blocked and the screen says so; the focus lock (asking before you leave a session) works everywhere. App blocking has not yet been checked on a real phone.
 
 ## Habits, routine and wellness
 

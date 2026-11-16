@@ -22725,11 +22725,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get blockerCapNoneBody =>
-      'Your list is kept, and the focus lock below still works. Blocking will show up here when this device supports it.';
+      'Your list is kept, and the focus lock below still works. On Android, app blocking can be turned on; on this device nothing can be blocked.';
 
   @override
   String get blockerCapAppsOnly =>
-      'Apps on this device. Websites cannot be blocked.';
+      'Apps you choose, while a focus session runs. Websites cannot be blocked.';
 
   @override
   String get blockerCapSitesOnly =>
@@ -22764,7 +22764,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get blockerPermDrawOverAppsWhy =>
-      'Lets TaskFlow show the block screen.';
+      'Lets TaskFlow cover a blocked app with a notice and a button back.';
 
   @override
   String blockerPermOpen(String name) {
@@ -24399,4 +24399,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'Voice input settings';
+
+  @override
+  String get appblockLimitsTitle => 'What app blocking can and cannot do';
+
+  @override
+  String get appblockLimitsDoes =>
+      'While a focus session runs, TaskFlow checks about once a second which app is open. If it is on your list, a notice covers it with a button back to TaskFlow.';
+
+  @override
+  String get appblockLimitsDelay =>
+      'A blocked app may show for a moment before the notice appears.';
+
+  @override
+  String get appblockLimitsProcess =>
+      'It works while TaskFlow is running, which the focus timer keeps it doing. If Android closes TaskFlow, blocking stops.';
+
+  @override
+  String get appblockLimitsSites => 'Websites are not blocked, in any browser.';
+
+  @override
+  String get appblockLimitsEscape =>
+      'It is a nudge, not a lock: you can always end the session, use an override, or take the permissions away in system settings.';
+
+  @override
+  String get appblockChoose => 'Choose apps';
+
+  @override
+  String get appblockPickerTitle => 'Choose apps to block';
+
+  @override
+  String get appblockPickerBody =>
+      'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.';
+
+  @override
+  String get appblockPickerSearch => 'Search apps';
+
+  @override
+  String get appblockPickerClear => 'Clear search';
+
+  @override
+  String get appblockPickerLoading => 'Loading apps';
+
+  @override
+  String get appblockPickerFailed =>
+      'The apps on this device could not be listed. You can still type a package name in the list.';
+
+  @override
+  String get appblockPickerNoMatch => 'No app matches that search.';
+
+  @override
+  String appblockPickerRow(String label, String package) {
+    return '$label ($package)';
+  }
+
+  @override
+  String get appblockPickerDone => 'Done';
+
+  @override
+  String get appblockScreenTitle => 'Blocked during focus';
+
+  @override
+  String get appblockScreenBody =>
+      'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.';
+
+  @override
+  String get appblockScreenBack => 'Back to TaskFlow';
 }
