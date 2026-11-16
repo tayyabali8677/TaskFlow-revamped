@@ -2886,6 +2886,27 @@ class AppLocalizationsUr extends AppLocalizations {
   String get projectsDueTomorrow => 'کل';
 
   @override
+  String get projectsStartersTitle => 'سانچے سے شروع کریں';
+
+  @override
+  String get projectsStartersBody =>
+      'سنگ میل اور تاریخ والے کاموں کے ساتھ تیار منصوبہ۔ کچھ بھی بننے سے پہلے آپ نام اور شروع کی تاریخ چنتے ہیں۔';
+
+  @override
+  String get projectsStarterUse => 'استعمال کریں';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return '⁨$name⁩ سانچہ استعمال کریں';
+  }
+
+  @override
+  String get projectsStartersAll => 'تمام سانچے دیکھیں';
+
+  @override
+  String get projectsStartersFromTemplate => 'اس کے بجائے سانچے سے شروع کریں';
+
+  @override
   String get areasTitle => 'شعبے';
 
   @override

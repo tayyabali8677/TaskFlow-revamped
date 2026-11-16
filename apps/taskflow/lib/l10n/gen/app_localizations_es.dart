@@ -2895,6 +2895,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsDueTomorrow => 'Mañana';
 
   @override
+  String get projectsStartersTitle => 'Empezar con una plantilla';
+
+  @override
+  String get projectsStartersBody =>
+      'Un plan listo con hitos y tareas con fecha. Eliges el nombre y la fecha de inicio antes de que se cree nada.';
+
+  @override
+  String get projectsStarterUse => 'Usar';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return 'Usar la plantilla $name';
+  }
+
+  @override
+  String get projectsStartersAll => 'Ver todas las plantillas';
+
+  @override
+  String get projectsStartersFromTemplate => 'Empezar con una plantilla';
+
+  @override
   String get areasTitle => 'Áreas';
 
   @override

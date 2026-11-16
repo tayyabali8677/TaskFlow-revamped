@@ -16,6 +16,7 @@ import 'project_form.dart';
 import 'project_tile.dart';
 import 'projects_providers.dart';
 import 'projects_view_state.dart';
+import 'starter_templates.dart';
 
 /// Widest the page grows; three card columns fit in it.
 const double _maxWidth = 1200;
@@ -131,14 +132,27 @@ class _Body extends ConsumerWidget {
     if (!hasAny) {
       return Padding(
         padding: const EdgeInsets.only(top: TfSpacing.s6),
-        child: TfEmptyState.firstUse(
-          icon: TfIcons.project,
-          title: l10n.projectsEmptyTitle,
-          message: l10n.projectsEmptyBody,
-          actionLabel: l10n.projectsAdd,
-          onAction: () => openProjectForm(context, ref),
-          secondaryLabel: l10n.projectsEmptySetUpAreas,
-          onSecondary: () => const AreasRoute().go(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TfEmptyState.firstUse(
+              icon: TfIcons.project,
+              title: l10n.projectsEmptyTitle,
+              message: l10n.projectsEmptyBody,
+              actionLabel: l10n.projectsAdd,
+              onAction: () => openProjectForm(context, ref),
+              secondaryLabel: l10n.projectsEmptySetUpAreas,
+              onSecondary: () => const AreasRoute().go(context),
+            ),
+            const SizedBox(height: TfSpacing.s6),
+            // P16-K4: or begin from a built-in project template.
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: const StarterTemplates(),
+              ),
+            ),
+          ],
         ),
       );
     }

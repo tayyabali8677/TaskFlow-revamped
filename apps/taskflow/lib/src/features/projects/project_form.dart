@@ -15,7 +15,9 @@ import '../../core/forms/unsaved_guard.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../areas/areas_providers.dart';
+import '../templates/templates_actions.dart';
 import 'entity_style.dart';
+import 'starter_templates.dart';
 
 /// Longest project name accepted.
 const int projectNameMaxLength = 120;
@@ -29,6 +31,7 @@ Future<ProjectRow?> openProjectForm(
   String? areaId,
 }) {
   final l10n = context.l10n;
+  final outer = context;
   return showTfPanel<ProjectRow>(
     context,
     title: project == null
@@ -37,15 +40,40 @@ Future<ProjectRow?> openProjectForm(
     closeLabel: l10n.commonClose,
     resizeLabel: l10n.projectsFormResize,
     compact: TfPanelCompact.fullRoute,
-    builder: (ctx) => ProjectForm(project: project, initialAreaId: areaId),
+    builder: (ctx) => ProjectForm(
+      project: project,
+      initialAreaId: areaId,
+      // P16-K4: a new project can begin from a built-in template instead.
+      // Offered only while nothing is typed, so closing the form loses
+      // nothing; the picker and the apply dialog then open over the screen
+      // that opened the form.
+      onStartFromTemplate: project != null
+          ? null
+          : () async {
+              await Navigator.of(ctx).maybePop();
+              if (!outer.mounted) return;
+              final chosen = await showStarterTemplatePicker(outer);
+              if (chosen == null || !outer.mounted) return;
+              await TemplatesActions(outer, ref).use(chosen);
+            },
+    ),
   );
 }
 
 class ProjectForm extends ConsumerStatefulWidget {
-  const ProjectForm({super.key, this.project, this.initialAreaId});
+  const ProjectForm({
+    super.key,
+    this.project,
+    this.initialAreaId,
+    this.onStartFromTemplate,
+  });
 
   final ProjectRow? project;
   final String? initialAreaId;
+
+  /// Shown on a new project until something is typed: closes the form and
+  /// offers the starter templates.
+  final VoidCallback? onStartFromTemplate;
 
   @override
   ConsumerState<ProjectForm> createState() => _ProjectFormState();
@@ -191,6 +219,17 @@ class _ProjectFormState extends ConsumerState<ProjectForm> {
             child: ListView(
               padding: const EdgeInsets.all(TfSpacing.s5),
               children: [
+                if (widget.onStartFromTemplate != null && !dirty) ...[
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TfButton.tertiary(
+                      key: const ValueKey('project-form-from-template'),
+                      label: l10n.projectsStartersFromTemplate,
+                      onPressed: widget.onStartFromTemplate,
+                    ),
+                  ),
+                  const SizedBox(height: TfSpacing.s3),
+                ],
                 TfFormField(
                   label: l10n.projectsFieldName,
                   errorText: _nameError,

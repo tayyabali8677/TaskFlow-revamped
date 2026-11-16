@@ -2881,6 +2881,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsDueTomorrow => 'Tomorrow';
 
   @override
+  String get projectsStartersTitle => 'Start from a template';
+
+  @override
+  String get projectsStartersBody =>
+      'A ready plan with milestones and dated tasks. You choose the name and the start date before anything is created.';
+
+  @override
+  String get projectsStarterUse => 'Use';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return 'Use the $name template';
+  }
+
+  @override
+  String get projectsStartersAll => 'See all templates';
+
+  @override
+  String get projectsStartersFromTemplate => 'Start from a template instead';
+
+  @override
   String get areasTitle => 'Areas';
 
   @override

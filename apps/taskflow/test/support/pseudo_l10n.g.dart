@@ -1265,6 +1265,17 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get projectsDueTomorrow => _p(super.projectsDueTomorrow);
   @override
+  String get projectsStartersTitle => _p(super.projectsStartersTitle);
+  @override
+  String get projectsStartersBody => _p(super.projectsStartersBody);
+  @override
+  String get projectsStarterUse => _p(super.projectsStarterUse);
+  @override
+  String get projectsStartersAll => _p(super.projectsStartersAll);
+  @override
+  String get projectsStartersFromTemplate =>
+      _p(super.projectsStartersFromTemplate);
+  @override
   String get areasTitle => _p(super.areasTitle);
   @override
   String get areasBack => _p(super.areasBack);
@@ -10521,6 +10532,9 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String projectsDetailCheckbox(String title) =>
       _p(super.projectsDetailCheckbox(title));
+  @override
+  String projectsStarterUseLabel(String name) =>
+      _p(super.projectsStarterUseLabel(name));
   @override
   String areasCountProjects(int count) => _p(super.areasCountProjects(count));
   @override

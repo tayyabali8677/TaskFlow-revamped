@@ -2765,6 +2765,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectsDueTomorrow => '明天';
 
   @override
+  String get projectsStartersTitle => '从模板开始';
+
+  @override
+  String get projectsStartersBody => '包含里程碑和带日期任务的现成计划。在创建任何内容之前，由你选择名称和开始日期。';
+
+  @override
+  String get projectsStarterUse => '使用';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return '使用模板：$name';
+  }
+
+  @override
+  String get projectsStartersAll => '查看全部模板';
+
+  @override
+  String get projectsStartersFromTemplate => '改为从模板开始';
+
+  @override
   String get areasTitle => '领域';
 
   @override

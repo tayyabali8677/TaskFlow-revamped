@@ -2989,6 +2989,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get projectsDueTomorrow => 'غدًا';
 
   @override
+  String get projectsStartersTitle => 'البدء من قالب';
+
+  @override
+  String get projectsStartersBody =>
+      'خطة جاهزة بمراحل ومهام مؤرخة. تختار الاسم وتاريخ البدء قبل إنشاء أي شيء.';
+
+  @override
+  String get projectsStarterUse => 'استخدام';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return 'استخدام قالب ⁨$name⁩';
+  }
+
+  @override
+  String get projectsStartersAll => 'عرض كل القوالب';
+
+  @override
+  String get projectsStartersFromTemplate => 'البدء من قالب بدلاً من ذلك';
+
+  @override
   String get areasTitle => 'المجالات';
 
   @override

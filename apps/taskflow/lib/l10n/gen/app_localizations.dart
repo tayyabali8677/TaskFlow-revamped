@@ -4587,6 +4587,42 @@ abstract class AppLocalizations {
   /// **'Tomorrow'**
   String get projectsDueTomorrow;
 
+  /// Heading of the built-in project templates offered on the empty Projects screen and from the new-project form.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get projectsStartersTitle;
+
+  /// No description provided for @projectsStartersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A ready plan with milestones and dated tasks. You choose the name and the start date before anything is created.'**
+  String get projectsStartersBody;
+
+  /// Button beside a starter project template: opens the dialog that asks for the name and the start date.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get projectsStarterUse;
+
+  /// Spoken name of the Use button. name is the template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the {name} template'**
+  String projectsStarterUseLabel(String name);
+
+  /// No description provided for @projectsStartersAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all templates'**
+  String get projectsStartersAll;
+
+  /// Link at the top of the new-project form, shown until something is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template instead'**
+  String get projectsStartersFromTemplate;
+
   /// No description provided for @areasTitle.
   ///
   /// In en, this message translates to:
