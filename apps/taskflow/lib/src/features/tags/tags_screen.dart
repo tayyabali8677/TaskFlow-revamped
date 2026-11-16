@@ -96,20 +96,10 @@ class _TagsScreenState extends ConsumerState<TagsScreen> {
       child: ListView(
         padding: EdgeInsets.fromLTRB(g, g, g, bottom),
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: IntrinsicWidth(
-                child: TfButton.tertiary(
-              label: l10n.tagsBack,
-              onPressed: () => goBackOr(context, const ProjectsRoute()),
-            )),
-          ),
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.tagsTitle,
-              style: Theme.of(context).textTheme.headlineLarge,
-            ),
+          TfPageHeader(
+            title: l10n.tagsTitle,
+            backLabel: l10n.tagsBack,
+            onBack: () => goBackOr(context, const ProjectsRoute()),
           ),
           const SizedBox(height: TfSpacing.s5),
           _CreateRow(focusNode: _createFocus),

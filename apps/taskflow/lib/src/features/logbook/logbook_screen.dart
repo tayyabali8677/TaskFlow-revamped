@@ -38,23 +38,10 @@ class LogbookScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: TfSpacing.s3,
-            children: [
-              TfIconButton(
-                icon: TfIcons.back,
-                semanticLabel: l10n.logbookBack,
-                onPressed: () => goBackOr(context, const TasksRoute()),
-              ),
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.logbookTitle,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-              ),
-            ],
+          TfPageHeader(
+            title: l10n.logbookTitle,
+            backLabel: l10n.logbookBack,
+            onBack: () => goBackOr(context, const TasksRoute()),
           ),
           const SizedBox(height: TfSpacing.s2),
           Text(

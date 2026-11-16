@@ -1,6 +1,7 @@
-/// The frame every Settings sub-page shares: a back button to the hub, the
-/// page title as a heading, and a readable column that scrolls as one list so
-/// a short window or a large text size never overflows.
+/// The frame every Settings sub-page shares: the shared page header (a back
+/// arrow to the hub and the page title as a heading) and a readable column
+/// that scrolls as one list so a short window or a large text size never
+/// overflows.
 library;
 
 import 'package:flutter/material.dart';
@@ -34,7 +35,6 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -43,18 +43,10 @@ class SettingsPage extends StatelessWidget {
           key: listKey,
           padding: const EdgeInsets.all(TfSpacing.s6),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TfButton.tertiary(
-                label: backLabel,
-                onPressed: () =>
-                    context.go(destinationPath(TfDestination.settings)),
-              ),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Semantics(
-              header: true,
-              child: Text(title, style: theme.textTheme.headlineLarge),
+            TfPageHeader(
+              title: title,
+              backLabel: backLabel,
+              onBack: () => context.go(destinationPath(TfDestination.settings)),
             ),
             const SizedBox(height: TfSpacing.s6),
             ...children,

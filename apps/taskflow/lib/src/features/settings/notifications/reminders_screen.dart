@@ -159,21 +159,10 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
           key: const ValueKey('reminders-screen'),
           padding: const EdgeInsets.all(TfSpacing.s6),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TfButton.tertiary(
-                label: l10n.notifsBack,
-                onPressed: () =>
-                    context.go(destinationPath(TfDestination.settings)),
-              ),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.notifsRemindersTitle,
-                style: theme.textTheme.headlineLarge,
-              ),
+            TfPageHeader(
+              title: l10n.notifsRemindersTitle,
+              backLabel: l10n.notifsBack,
+              onBack: () => context.go(destinationPath(TfDestination.settings)),
             ),
             const SizedBox(height: TfSpacing.s2),
             Text(

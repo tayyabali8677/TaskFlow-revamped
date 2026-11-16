@@ -67,12 +67,12 @@ class StudentScreen extends ConsumerWidget {
   }
 }
 
-Widget _title(BuildContext context) => Semantics(
-      header: true,
-      child: Text(
-        context.l10n.studentTitle,
-        style: Theme.of(context).textTheme.headlineLarge,
-      ),
+Widget _title(BuildContext context, {List<Widget> actions = const []}) =>
+    TfPageHeader(
+      title: context.l10n.studentTitle,
+      backLabel: context.l10n.commonBackToProjects,
+      onBack: () => goBackOr(context, const ProjectsRoute()),
+      actions: actions,
     );
 
 /// Subjects a new assignment, exam or study entry can go to (not archived).

@@ -106,15 +106,11 @@ class _DetailState extends ConsumerState<_Detail> {
       child: ListView(
         padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, bottom),
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: IntrinsicWidth(
-                child: TfButton.tertiary(
-              label: l10n.projectsDetailBack,
-              onPressed: () => goBackOr(context, const ProjectsRoute()),
-            )),
+          TfBackButton(
+            label: l10n.projectsDetailBack,
+            onPressed: () => goBackOr(context, const ProjectsRoute()),
           ),
-          const SizedBox(height: TfSpacing.s3),
+          const SizedBox(height: TfSpacing.s2),
           _Header(project: p),
           const SizedBox(height: TfSpacing.s6),
           MilestonesSection(projectId: p.id),

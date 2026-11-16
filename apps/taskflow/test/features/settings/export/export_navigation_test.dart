@@ -13,6 +13,7 @@ import 'package:taskflow/src/router/app_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../support/settings_hub.dart';
+import '../../../support/back_finder.dart';
 import '../../../support/pump_app.dart';
 
 Future<(GoRouter, AppHarness)> _open(
@@ -68,7 +69,7 @@ void main() {
     await tester.tap(find.widgetWithText(TfButton, 'Export your data'));
     await h.settle();
     expect(_path(router), '/settings/export');
-    await tester.tap(find.widgetWithText(TfButton, 'Back to Settings'));
+    await tester.tap(findBackArrow('Back to Settings'));
     await h.settle();
     expect(_path(router), '/settings');
   });

@@ -118,16 +118,11 @@ class _DetailState extends ConsumerState<_Detail> {
           key: const ValueKey('habit-detail'),
           padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, TfSpacing.s8),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: IntrinsicWidth(
-                child: TfButton.tertiary(
-                  label: l10n.habitdBack,
-                  onPressed: () => goBackOr(context, const HabitsRoute()),
-                ),
-              ),
+            TfBackButton(
+              label: l10n.habitdBack,
+              onPressed: () => goBackOr(context, const HabitsRoute()),
             ),
-            const SizedBox(height: TfSpacing.s3),
+            const SizedBox(height: TfSpacing.s2),
             Wrap(
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,

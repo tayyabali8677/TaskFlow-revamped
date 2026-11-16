@@ -34,12 +34,9 @@ class NoteEditorScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TfButton.tertiary(
-              label: l10n.neditBack,
-              onPressed: () => _back(context),
-            ),
+          TfBackButton(
+            label: l10n.neditBack,
+            onPressed: () => _back(context),
           ),
           Expanded(
             child: NoteEditorView(

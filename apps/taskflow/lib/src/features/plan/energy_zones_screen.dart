@@ -177,23 +177,10 @@ class _EnergyZonesScreenState extends ConsumerState<EnergyZonesScreen> {
           children: [
             FocusTraversalOrder(
               order: const NumericFocusOrder(0),
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: TfSpacing.s3,
-                children: [
-                  TfIconButton(
-                    icon: TfIcons.back,
-                    semanticLabel: l10n.energyBack,
-                    onPressed: () => goBackOr(context, const PlanRoute()),
-                  ),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.energyTitle,
-                      style: theme.textTheme.headlineLarge,
-                    ),
-                  ),
-                ],
+              child: TfPageHeader(
+                title: l10n.energyTitle,
+                backLabel: l10n.energyBack,
+                onBack: () => goBackOr(context, const PlanRoute()),
               ),
             ),
             const SizedBox(height: TfSpacing.s3),

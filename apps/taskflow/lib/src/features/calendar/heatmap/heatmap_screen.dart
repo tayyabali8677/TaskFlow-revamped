@@ -91,25 +91,11 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Wrap(
-                spacing: TfSpacing.s4,
-                runSpacing: TfSpacing.s3,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  TfIconButton(
-                    key: const ValueKey('heatmap-back'),
-                    icon: TfIcons.back,
-                    semanticLabel: l10n.heatBack,
-                    onPressed: () => const CalendarRoute().go(context),
-                  ),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.heatTitle,
-                      style: theme.textTheme.headlineLarge,
-                    ),
-                  ),
-                ],
+              TfPageHeader(
+                title: l10n.heatTitle,
+                backLabel: l10n.heatBack,
+                backKey: const ValueKey('heatmap-back'),
+                onBack: () => const CalendarRoute().go(context),
               ),
               const SizedBox(height: TfSpacing.s2),
               Text(

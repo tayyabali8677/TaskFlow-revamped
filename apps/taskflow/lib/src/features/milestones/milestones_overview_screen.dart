@@ -47,24 +47,10 @@ class _MilestonesOverviewScreenState
           key: const ValueKey('milestones'),
           padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, TfSpacing.s8),
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: TfSpacing.s4,
-              runSpacing: TfSpacing.s3,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.milesOverviewTitle,
-                    style: theme.textTheme.headlineLarge,
-                  ),
-                ),
-                TfButton.tertiary(
-                  label: l10n.milesProjectsLink,
-                  onPressed: () => goBackOr(context, const ProjectsRoute()),
-                ),
-              ],
+            TfPageHeader(
+              title: l10n.milesOverviewTitle,
+              backLabel: l10n.milesProjectsLink,
+              onBack: () => goBackOr(context, const ProjectsRoute()),
             ),
             const SizedBox(height: TfSpacing.s5),
             overview.when(

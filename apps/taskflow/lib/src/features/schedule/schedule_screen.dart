@@ -66,23 +66,10 @@ class ScheduleScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: TfSpacing.s3,
-            children: [
-              TfIconButton(
-                icon: TfIcons.back,
-                semanticLabel: l10n.schedBack,
-                onPressed: () => goBackOr(context, const TasksRoute()),
-              ),
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.schedTitle,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-              ),
-            ],
+          TfPageHeader(
+            title: l10n.schedTitle,
+            backLabel: l10n.schedBack,
+            onBack: () => goBackOr(context, const TasksRoute()),
           ),
           const SizedBox(height: TfSpacing.s2),
           Text(

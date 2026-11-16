@@ -99,26 +99,11 @@ class _AreaListState extends ConsumerState<_AreaList> {
       child: ListView(
         padding: EdgeInsets.fromLTRB(g, g, g, _bottom(context)),
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: IntrinsicWidth(
-                child: TfButton.tertiary(
-              label: l10n.areasBack,
-              onPressed: () => goBackOr(context, const ProjectsRoute()),
-            )),
-          ),
-          Wrap(
-            spacing: TfSpacing.s5,
-            runSpacing: TfSpacing.s3,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.areasTitle,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-              ),
+          TfPageHeader(
+            title: l10n.areasTitle,
+            backLabel: l10n.areasBack,
+            onBack: () => goBackOr(context, const ProjectsRoute()),
+            actions: [
               IntrinsicWidth(
                   child: TfButton.primary(
                 label: l10n.areasAdd,
@@ -431,13 +416,9 @@ class _AreaDetail extends ConsumerWidget {
       child: ListView(
         padding: EdgeInsets.fromLTRB(g, g, g, _bottom(context)),
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: IntrinsicWidth(
-                child: TfButton.tertiary(
-              label: l10n.areasBack,
-              onPressed: () => goBackOr(context, const AreasRoute()),
-            )),
+          TfBackButton(
+            label: l10n.areasBack,
+            onPressed: () => goBackOr(context, const AreasRoute()),
           ),
           Row(
             children: [

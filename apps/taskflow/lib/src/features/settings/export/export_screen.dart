@@ -55,21 +55,10 @@ class ExportScreen extends ConsumerWidget {
           key: const ValueKey('export-screen'),
           padding: const EdgeInsets.all(TfSpacing.s6),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TfButton.tertiary(
-                label: l10n.dataBackupBackToSettings,
-                onPressed: () =>
-                    context.go(destinationPath(TfDestination.settings)),
-              ),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.exportTitle,
-                style: theme.textTheme.headlineLarge,
-              ),
+            TfPageHeader(
+              title: l10n.exportTitle,
+              backLabel: l10n.dataBackupBackToSettings,
+              onBack: () => context.go(destinationPath(TfDestination.settings)),
             ),
             const SizedBox(height: TfSpacing.s3),
             Text(l10n.exportIntro, style: theme.textTheme.bodyLarge),

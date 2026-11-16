@@ -196,12 +196,10 @@ class _EisenhowerScreenState extends ConsumerState<EisenhowerScreen> {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.eisenTitle,
-            style: Theme.of(context).textTheme.headlineLarge,
-          ),
+        TfPageHeader(
+          title: l10n.eisenTitle,
+          backLabel: l10n.commonBackToTasks,
+          onBack: () => goBackOr(context, const TasksRoute()),
         ),
         const SizedBox(height: TfSpacing.s2),
         Text(l10n.eisenIntro, style: Theme.of(context).textTheme.bodyMedium),

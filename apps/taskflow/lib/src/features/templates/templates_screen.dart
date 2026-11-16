@@ -56,19 +56,18 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
             key: const ValueKey('templates-list'),
             padding: const EdgeInsets.only(bottom: TfSpacing.s8),
             children: [
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: TfSpacing.s4,
-                runSpacing: TfSpacing.s3,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.templatesTitle,
-                      style: theme.textTheme.headlineLarge,
-                    ),
-                  ),
+              TfPageHeader(
+                title: l10n.templatesTitle,
+                backLabel: kind == TemplateKind.project
+                    ? l10n.commonBackToProjects
+                    : l10n.commonBackToTasks,
+                onBack: () => goBackOr(
+                  context,
+                  kind == TemplateKind.project
+                      ? const ProjectsRoute()
+                      : const TasksRoute(),
+                ),
+                actions: [
                   TfButton.primary(
                     label: kind == TemplateKind.project
                         ? l10n.templatesNewProject

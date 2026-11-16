@@ -80,7 +80,6 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final requested = helpTopicById(widget.topicId);
     final ranked = rankHelpTopics(l10n, _query);
     final searching = _query.trim().isNotEmpty;
@@ -95,19 +94,11 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
             final selected =
                 requested ?? (ranked.isEmpty ? null : ranked.first);
             final header = [
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TfButton.tertiary(
-                  label: l10n.helpBack,
-                  onPressed: () =>
-                      context.go(destinationPath(TfDestination.settings)),
-                ),
-              ),
-              const SizedBox(height: TfSpacing.s3),
-              Semantics(
-                header: true,
-                child:
-                    Text(l10n.helpTitle, style: theme.textTheme.headlineLarge),
+              TfPageHeader(
+                title: l10n.helpTitle,
+                backLabel: l10n.helpBack,
+                onBack: () =>
+                    context.go(destinationPath(TfDestination.settings)),
               ),
               const SizedBox(height: TfSpacing.s3),
               Align(

@@ -11,6 +11,7 @@ import 'package:taskflow/src/notifications/notification_link.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/router/app_routes.dart';
 
+import '../../support/back_finder.dart';
 import '../../support/pump_app.dart';
 
 void main() {
@@ -66,7 +67,7 @@ void main() {
       }
       expect(find.byType(NoteEditorScreen), findsOneWidget);
       expect(find.byKey(const ValueKey('editor-title')), findsOneWidget);
-      await tester.tap(find.text('Back to notes'));
+      await tester.tap(findBackArrow('Back to notes'));
       for (var i = 0; i < 4; i++) {
         await h.settle();
         await tester.pumpAndSettle();

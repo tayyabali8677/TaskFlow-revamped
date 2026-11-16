@@ -82,19 +82,11 @@ class _SprintsScreenState extends ConsumerState<SprintsScreen> {
         final header = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: TfSpacing.s4,
-              runSpacing: TfSpacing.s2,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.sprintTitle,
-                    style: Theme.of(context).textTheme.headlineLarge,
-                  ),
-                ),
+            TfPageHeader(
+              title: l10n.sprintTitle,
+              backLabel: l10n.commonBackToProjects,
+              onBack: () => goBackOr(context, const ProjectsRoute()),
+              actions: [
                 if (all.isNotEmpty)
                   IntrinsicWidth(
                     child: TfButton.primary(

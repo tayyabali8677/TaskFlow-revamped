@@ -30,25 +30,11 @@ class RoadmapScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: TfSpacing.s4,
-            runSpacing: TfSpacing.s3,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.ganttTitle,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-              ),
-              TfButton.tertiary(
-                key: const ValueKey('roadmap-projects-link'),
-                label: l10n.ganttProjectsLink,
-                onPressed: () => goBackOr(context, const ProjectsRoute()),
-              ),
-            ],
+          TfPageHeader(
+            title: l10n.ganttTitle,
+            backLabel: l10n.ganttProjectsLink,
+            backKey: const ValueKey('roadmap-projects-link'),
+            onBack: () => goBackOr(context, const ProjectsRoute()),
           ),
           const SizedBox(height: TfSpacing.s4),
           Expanded(

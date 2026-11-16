@@ -84,7 +84,6 @@ class FinanceScaffold extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
     final tabs = ref.watch(platformKindProvider) == TfPlatformKind.desktop &&
@@ -101,41 +100,15 @@ class FinanceScaffold extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               CappedHeader(
-                  child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: TfSpacing.s4,
-                runSpacing: TfSpacing.s3,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (!tabs && section != FinanceSection.overview) ...[
-                        TfIconButton(
-                          icon: TfIcons.back,
-                          semanticLabel: l10n.finBackToOverview,
-                          onPressed: () => const FinanceRoute().go(context),
-                        ),
-                        const SizedBox(width: TfSpacing.s3),
-                      ],
-                      Flexible(
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            title,
-                            style: theme.textTheme.headlineLarge,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (actions.isNotEmpty)
-                    Wrap(
-                      spacing: TfSpacing.s3,
-                      runSpacing: TfSpacing.s3,
-                      children: actions,
-                    ),
-                ],
+                  child: TfPageHeader(
+                title: title,
+                backLabel: !tabs && section != FinanceSection.overview
+                    ? l10n.finBackToOverview
+                    : null,
+                onBack: !tabs && section != FinanceSection.overview
+                    ? () => const FinanceRoute().go(context)
+                    : null,
+                actions: actions,
               )),
               if (tabs) ...[
                 const SizedBox(height: TfSpacing.s4),

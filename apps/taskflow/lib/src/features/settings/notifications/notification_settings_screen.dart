@@ -122,21 +122,10 @@ class _NotificationSettingsScreenState
           key: const ValueKey('notification-settings-screen'),
           padding: const EdgeInsets.all(TfSpacing.s6),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TfButton.tertiary(
-                label: l10n.notifsBack,
-                onPressed: () =>
-                    context.go(destinationPath(TfDestination.settings)),
-              ),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.notifsSettingsTitle,
-                style: theme.textTheme.headlineLarge,
-              ),
+            TfPageHeader(
+              title: l10n.notifsSettingsTitle,
+              backLabel: l10n.notifsBack,
+              onBack: () => context.go(destinationPath(TfDestination.settings)),
             ),
             const SizedBox(height: TfSpacing.s2),
             Text(l10n.notifsSettingsIntro, style: theme.textTheme.bodyLarge),

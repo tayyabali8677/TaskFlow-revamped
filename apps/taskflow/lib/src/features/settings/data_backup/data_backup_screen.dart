@@ -17,7 +17,6 @@ class DataBackupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -26,21 +25,10 @@ class DataBackupScreen extends StatelessWidget {
           key: const ValueKey('data-backup-screen'),
           padding: const EdgeInsets.all(TfSpacing.s6),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TfButton.tertiary(
-                label: l10n.dataBackupBackToSettings,
-                onPressed: () =>
-                    context.go(destinationPath(TfDestination.settings)),
-              ),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.dataBackupTitle,
-                style: theme.textTheme.headlineLarge,
-              ),
+            TfPageHeader(
+              title: l10n.dataBackupTitle,
+              backLabel: l10n.dataBackupBackToSettings,
+              onBack: () => context.go(destinationPath(TfDestination.settings)),
             ),
             const SizedBox(height: TfSpacing.s6),
             Align(

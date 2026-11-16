@@ -28,25 +28,18 @@ class SyncScreen extends ConsumerWidget {
           key: const ValueKey('sync-screen'),
           padding: const EdgeInsets.all(TfSpacing.s6),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TfButton.tertiary(
-                label: l10n.syncBack,
-                onPressed: () =>
-                    context.go(destinationPath(TfDestination.settings)),
-              ),
-            ),
-            const SizedBox(height: TfSpacing.s3),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.syncTitle,
-                style: Theme.of(context).textTheme.headlineLarge,
-              ),
+            TfPageHeader(
+              title: l10n.syncTitle,
+              backLabel: l10n.syncBack,
+              onBack: () => context.go(destinationPath(TfDestination.settings)),
             ),
             const SizedBox(height: TfSpacing.s4),
             settings.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => Center(
+                child: CircularProgressIndicator(
+                  semanticsLabel: l10n.commonLoading,
+                ),
+              ),
               error: (_, __) => Text(l10n.syncLoadFailed),
               data: (s) =>
                   s.isSetUp ? SyncDashboard(settings: s) : const SyncSetup(),

@@ -12,6 +12,7 @@ import 'package:taskflow/src/features/settings/settings_screen.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:tf_data/tf_data.dart';
 
+import '../../../support/back_finder.dart';
 import 'harness.dart';
 
 void main() {
@@ -92,7 +93,7 @@ void main() {
       findsWidgets,
     );
 
-    await tester.tap(find.text('Back to Settings'));
+    await tester.tap(findBackArrow('Back to Settings'));
     await h.settle(4);
     expect(find.text('Backups and import'), findsOneWidget);
   });

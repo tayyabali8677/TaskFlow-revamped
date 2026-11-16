@@ -43,19 +43,11 @@ class RecurrenceScreen extends ConsumerWidget {
         key: const ValueKey('recurrence'),
         padding: EdgeInsets.fromLTRB(g, g, g, bottom),
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: TfSpacing.s4,
-            runSpacing: TfSpacing.s3,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.recurrenceTitle,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-              ),
+          TfPageHeader(
+            title: l10n.recurrenceTitle,
+            backLabel: l10n.commonBackToTasks,
+            onBack: () => goBackOr(context, const TasksRoute()),
+            actions: [
               IntrinsicWidth(
                 child: TfButton.primary(
                   key: const ValueKey('rules-new'),
