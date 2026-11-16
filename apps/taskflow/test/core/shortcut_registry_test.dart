@@ -27,6 +27,8 @@ const _notCommands = <String, String>{
   'features/calendar/heatmap/heatmap_grid.dart':
       'arrow, Home and End move the selected day inside the focused grid: '
           'cursor movement in a widget, not an app command',
+  'features/tour/tour_layer.dart':
+      'Escape dismisses the tour overlay, like any dialog: not an app command',
 };
 
 final _readsKeys = RegExp(
