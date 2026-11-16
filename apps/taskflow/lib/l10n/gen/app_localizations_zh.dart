@@ -407,6 +407,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupNever => '尚无备份。';
 
   @override
+  String backupNoticeAge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天',
+    );
+    return '上次备份是在 $_temp0前。';
+  }
+
+  @override
+  String backupNoticeAgeLocal(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天',
+    );
+    return '上次备份是在 $_temp0前。你的数据只在这台设备上。';
+  }
+
+  @override
+  String get backupNoticeNeverLocal => '尚无备份。你的数据只在这台设备上。';
+
+  @override
+  String get backupNoticeLater => '以后再说';
+
+  @override
   String backupAutoLabel(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -6036,6 +6062,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get habitsAtRisk => '有中断风险';
+
+  @override
+  String habitsNudgeOne(String name, int day) {
+    return '$name 今天要完成。完成后它的连续天数将到第 $day 天。';
+  }
+
+  @override
+  String habitsNudgeMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '今天有 $count 个正在连续的习惯要完成。',
+    );
+    return '$_temp0完成它们，连续就会继续。';
+  }
+
+  @override
+  String get habitsNudgeHide => '今天不再显示';
 
   @override
   String habitsChallengeBadge(int done, int target) {

@@ -429,6 +429,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupNever => 'لا توجد نسخة احتياطية بعد.';
 
   @override
+  String backupNoticeAge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+    );
+    return 'آخر نسخة احتياطية قبل $_temp0.';
+  }
+
+  @override
+  String backupNoticeAgeLocal(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+    );
+    return 'آخر نسخة احتياطية قبل $_temp0. بياناتك موجودة على هذا الجهاز فقط.';
+  }
+
+  @override
+  String get backupNoticeNeverLocal =>
+      'لا توجد نسخة احتياطية بعد. بياناتك موجودة على هذا الجهاز فقط.';
+
+  @override
+  String get backupNoticeLater => 'ليس الآن';
+
+  @override
   String backupAutoLabel(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -6447,6 +6482,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get habitsAtRisk => 'معرّضة للانقطاع';
+
+  @override
+  String habitsNudgeOne(String name, int day) {
+    return '⁨$name⁩ مستحقة اليوم. إتمامها يجعلها اليوم $day من سلسلتها.';
+  }
+
+  @override
+  String habitsNudgeMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عادة لها سلاسل مستحقة اليوم.',
+      many: '$count عادة لها سلاسل مستحقة اليوم.',
+      few: '$count عادات لها سلاسل مستحقة اليوم.',
+      two: 'عادتان لهما سلسلة مستحقتان اليوم.',
+      one: 'عادة واحدة لها سلسلة مستحقة اليوم.',
+    );
+    return '$_temp0 إتمامها يُبقي السلاسل مستمرة.';
+  }
+
+  @override
+  String get habitsNudgeHide => 'إخفاء لليوم';
 
   @override
   String habitsChallengeBadge(int done, int target) {

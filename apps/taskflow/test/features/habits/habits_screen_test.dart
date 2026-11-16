@@ -129,6 +129,36 @@ void main() {
       await _unmount(tester);
     });
 
+    testWidgets('the at-risk nudge says what checking off does, and hides',
+        (tester) async {
+      // P13-T03: the next day number, no countdown, no guilt.
+      await _open(tester, seed: (repo) => _seedRead(repo, done: [1, 2]));
+      const nudge =
+          'Read is due today. Checking it off makes it day 3 of its streak.';
+      expect(find.text(nudge), findsOneWidget);
+      for (final word in ['lose', 'break', 'hurry', 'left', '!']) {
+        expect(
+            find.descendant(
+              of: find.byKey(const ValueKey('habits-streak-nudge')),
+              matching: find.textContaining(word),
+            ),
+            findsNothing,
+            reason: word);
+      }
+      await tester.tap(find.bySemanticsLabel('Hide for today'));
+      await tester.pumpAndSettle();
+      expect(find.text(nudge), findsNothing);
+      expect(find.text('At risk'), findsOneWidget,
+          reason: 'the row badge stays');
+      await _unmount(tester);
+    });
+
+    testWidgets('no nudge without a run going', (tester) async {
+      await _open(tester, seed: (repo) => _seedRead(repo, done: [3, 4]));
+      expect(find.byKey(const ValueKey('habits-streak-nudge')), findsNothing);
+      await _unmount(tester);
+    });
+
     testWidgets(
         'the strip shows 14 days wide, 7 on a phone, 30 on a very wide'
         ' window', (tester) async {

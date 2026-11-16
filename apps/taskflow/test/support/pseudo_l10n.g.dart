@@ -211,6 +211,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get backupNever => _p(super.backupNever);
   @override
+  String get backupNoticeNeverLocal => _p(super.backupNoticeNeverLocal);
+  @override
+  String get backupNoticeLater => _p(super.backupNoticeLater);
+  @override
   String get backupNowButton => _p(super.backupNowButton);
   @override
   String get backupExportButton => _p(super.backupExportButton);
@@ -2616,6 +2620,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get habitsColRate => _p(super.habitsColRate);
   @override
   String get habitsAtRisk => _p(super.habitsAtRisk);
+  @override
+  String get habitsNudgeHide => _p(super.habitsNudgeHide);
   @override
   String get habitsStateDone => _p(super.habitsStateDone);
   @override
@@ -10018,6 +10024,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String backupLastBackup(DateTime date) => _p(super.backupLastBackup(date));
   @override
+  String backupNoticeAge(int days) => _p(super.backupNoticeAge(days));
+  @override
+  String backupNoticeAgeLocal(int days) => _p(super.backupNoticeAgeLocal(days));
+  @override
   String backupAutoLabel(int days) => _p(super.backupAutoLabel(days));
   @override
   String backupAutoFailed(DateTime date) => _p(super.backupAutoFailed(date));
@@ -10768,6 +10778,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.habitsRateSemantics(percent, days));
   @override
   String habitsToggleLabel(String name) => _p(super.habitsToggleLabel(name));
+  @override
+  String habitsNudgeOne(String name, int day) =>
+      _p(super.habitsNudgeOne(name, day));
+  @override
+  String habitsNudgeMany(int count) => _p(super.habitsNudgeMany(count));
   @override
   String habitsChallengeBadge(int done, int target) =>
       _p(super.habitsChallengeBadge(done, target));

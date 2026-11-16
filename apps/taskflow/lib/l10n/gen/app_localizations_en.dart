@@ -423,6 +423,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupNever => 'No backup yet.';
 
   @override
+  String backupNoticeAge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Last backup $_temp0 ago.';
+  }
+
+  @override
+  String backupNoticeAgeLocal(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Last backup $_temp0 ago. Your data is only on this device.';
+  }
+
+  @override
+  String get backupNoticeNeverLocal =>
+      'No backup yet. Your data is only on this device.';
+
+  @override
+  String get backupNoticeLater => 'Not now';
+
+  @override
   String backupAutoLabel(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -6272,6 +6301,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitsAtRisk => 'At risk';
+
+  @override
+  String habitsNudgeOne(String name, int day) {
+    return '$name is due today. Checking it off makes it day $day of its streak.';
+  }
+
+  @override
+  String habitsNudgeMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habits with a streak are due today.',
+      one: '1 habit with a streak is due today.',
+    );
+    return '$_temp0 Checking them off keeps the streaks going.';
+  }
+
+  @override
+  String get habitsNudgeHide => 'Hide for today';
 
   @override
   String habitsChallengeBadge(int done, int target) {

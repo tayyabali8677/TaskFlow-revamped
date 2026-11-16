@@ -423,6 +423,35 @@ class AppLocalizationsUr extends AppLocalizations {
   String get backupNever => 'ابھی تک کوئی بیک اپ نہیں۔';
 
   @override
+  String backupNoticeAge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دن',
+      one: '1 دن',
+    );
+    return 'آخری بیک اپ $_temp0 پہلے ہوا۔';
+  }
+
+  @override
+  String backupNoticeAgeLocal(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دن',
+      one: '1 دن',
+    );
+    return 'آخری بیک اپ $_temp0 پہلے ہوا۔ آپ کا ڈیٹا صرف اسی آلے پر ہے۔';
+  }
+
+  @override
+  String get backupNoticeNeverLocal =>
+      'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ڈیٹا صرف اسی آلے پر ہے۔';
+
+  @override
+  String get backupNoticeLater => 'ابھی نہیں';
+
+  @override
   String backupAutoLabel(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -6280,6 +6309,25 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get habitsAtRisk => 'خطرے میں';
+
+  @override
+  String habitsNudgeOne(String name, int day) {
+    return '⁨$name⁩ آج مقررہ ہے۔ اسے مکمل کرنے سے اس کا سلسلہ دن $day تک پہنچ جائے گا۔';
+  }
+
+  @override
+  String habitsNudgeMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سلسلے والی $count عادات آج مقررہ ہیں۔',
+      one: 'سلسلے والی 1 عادت آج مقررہ ہے۔',
+    );
+    return '$_temp0 انہیں مکمل کرنے سے سلسلے جاری رہیں گے۔';
+  }
+
+  @override
+  String get habitsNudgeHide => 'آج کے لیے چھپائیں';
 
   @override
   String habitsChallengeBadge(int done, int target) {

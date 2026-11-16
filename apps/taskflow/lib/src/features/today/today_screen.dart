@@ -23,6 +23,7 @@ import '../daily_note/daily_note_link.dart';
 import '../dashboard/dashboard_board.dart';
 import '../dashboard/dashboard_model.dart';
 import '../onboarding/demo_banner.dart';
+import '../settings/data_backup/backup_age_notice.dart';
 import '../recurrence/occurrence_model.dart';
 import '../recurrence/occurrence_providers.dart';
 import '../recurrence/occurrence_section.dart';
@@ -63,6 +64,9 @@ class TodayScreen extends ConsumerWidget {
           const _Header(),
           const SizedBox(height: TfSpacing.s5),
           const DemoDataBanner(),
+          // Says how old the last backup is, only when that is worth
+          // saying (P13-T03).
+          const BackupAgeBanner(),
           // A preset over a stored Custom layout offers the way back.
           const TodayPresetNote(),
           // The panels of the chosen layout (P12-T06), or the widgets the

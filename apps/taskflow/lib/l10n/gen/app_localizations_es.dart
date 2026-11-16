@@ -425,6 +425,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get backupNever => 'Aún no hay copias.';
 
   @override
+  String backupNoticeAge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return 'La última copia fue hace $_temp0.';
+  }
+
+  @override
+  String backupNoticeAgeLocal(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return 'La última copia fue hace $_temp0. Tus datos solo están en este dispositivo.';
+  }
+
+  @override
+  String get backupNoticeNeverLocal =>
+      'Aún no hay copias. Tus datos solo están en este dispositivo.';
+
+  @override
+  String get backupNoticeLater => 'Ahora no';
+
+  @override
   String backupAutoLabel(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -6314,6 +6343,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get habitsAtRisk => 'En riesgo';
+
+  @override
+  String habitsNudgeOne(String name, int day) {
+    return '$name toca hoy. Al marcarlo llega al día $day de su racha.';
+  }
+
+  @override
+  String habitsNudgeMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hoy tocan $count hábitos con racha.',
+      one: 'Hoy toca 1 hábito con racha.',
+    );
+    return '$_temp0 Al marcarlos, las rachas siguen.';
+  }
+
+  @override
+  String get habitsNudgeHide => 'Ocultar por hoy';
 
   @override
   String habitsChallengeBadge(int done, int target) {

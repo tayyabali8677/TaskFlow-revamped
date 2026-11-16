@@ -788,6 +788,30 @@ abstract class AppLocalizations {
   /// **'No backup yet.'**
   String get backupNever;
 
+  /// Today notice (P13-T03) when sync is set up. A fact, no urgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup {days, plural, one{1 day} other{{days} days}} ago.'**
+  String backupNoticeAge(int days);
+
+  /// Today notice (P13-T03) when sync is not set up. A fact, no urgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup {days, plural, one{1 day} other{{days} days}} ago. Your data is only on this device.'**
+  String backupNoticeAgeLocal(int days);
+
+  /// No description provided for @backupNoticeNeverLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet. Your data is only on this device.'**
+  String get backupNoticeNeverLocal;
+
+  /// Hides the backup notice for a week.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get backupNoticeLater;
+
   /// No description provided for @backupAutoLabel.
   ///
   /// In en, this message translates to:
@@ -9773,6 +9797,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At risk'**
   String get habitsAtRisk;
+
+  /// Habits screen notice (P13-T03): what checking off does, never a threat or a countdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due today. Checking it off makes it day {day} of its streak.'**
+  String habitsNudgeOne(String name, int day);
+
+  /// No description provided for @habitsNudgeMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 habit with a streak is due today.} other{{count} habits with a streak are due today.}} Checking them off keeps the streaks going.'**
+  String habitsNudgeMany(int count);
+
+  /// No description provided for @habitsNudgeHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for today'**
+  String get habitsNudgeHide;
 
   /// No description provided for @habitsChallengeBadge.
   ///
