@@ -15,6 +15,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
+import '../calendar/calendar_providers.dart' show weekStartProvider;
 import '../review/review_providers.dart';
 import 'evening_flow.dart';
 import 'morning_flow.dart';
@@ -63,7 +64,10 @@ class _RitualHubScreenState extends ConsumerState<RitualHubScreen> {
     final c = TfColorSet.of(context);
     final today = ref.watch(todayProvider);
     final kind = _current();
-    final week = WeekRange.containing(today);
+    final week = WeekRange.containing(
+      today,
+      weekStart: ref.watch(weekStartProvider),
+    );
     final morningDone = ref
             .watch(ritualRowProvider((kind: morningKind, date: today)))
             .value
@@ -75,7 +79,7 @@ class _RitualHubScreenState extends ConsumerState<RitualHubScreen> {
             ?.isComplete ??
         false;
     final weeklyDone =
-        ref.watch(reviewRowProvider(week.start)).value?.isComplete ?? false;
+        ref.watch(reviewRowProvider(week.key)).value?.isComplete ?? false;
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
 

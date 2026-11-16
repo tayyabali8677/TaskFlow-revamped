@@ -14,6 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/life_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
+import 'package:taskflow/src/features/calendar/calendar_providers.dart'
+    show weekStartProvider;
 import 'package:taskflow/src/features/review/draft_text_area.dart';
 import 'package:taskflow/src/features/review/review_model.dart';
 import 'package:taskflow/src/features/review/review_providers.dart';
@@ -50,6 +52,7 @@ Future<AppHarness> _open(
   Brightness brightness = Brightness.light,
   Future<void> Function(Seeder s)? seed,
   List<Override> overrides = const [],
+  WeekStart weekStart = WeekStart.monday,
 }) async {
   final h = await pumpApp(
     tester,
@@ -58,7 +61,10 @@ Future<AppHarness> _open(
     size: size,
     textScale: textScale,
     brightness: brightness,
-    overrides: overrides,
+    overrides: [
+      weekStartProvider.overrideWithValue(weekStart),
+      ...overrides,
+    ],
     seed: seed,
   );
   // Sections load on the real event loop; wait until none is a skeleton.
@@ -791,6 +797,94 @@ void main() {
       );
       final box = tester.getSize(find.byType(TfCheckbox).first);
       expect(box.height, greaterThanOrEqualTo(48));
+      await _unmount(tester);
+    });
+  });
+
+  // P17-N3: weeks start on the chosen first day; rows stay keyed by the
+  // Monday inside the week, so old rows are found with no migration.
+  group('first day of the week', () {
+    final cases = <WeekStart, String>{
+      WeekStart.monday: 'Oct 26 to Nov 1', // today is Sunday Nov 1
+      WeekStart.sunday: 'Nov 1 to Nov 7',
+      WeekStart.saturday: 'Oct 31 to Nov 6',
+    };
+    for (final entry in cases.entries) {
+      testWidgets('${entry.key.name}: the week reads ${entry.value}', (
+        tester,
+      ) async {
+        await _open(
+          tester,
+          weekStart: entry.key,
+        );
+        expect(find.text(entry.value), findsWidgets);
+        await _unmount(tester);
+      });
+    }
+
+    testWidgets('a review stored under a Monday is found in every setting', (
+      tester,
+    ) async {
+      // The week of Monday Nov 2, written long before the setting existed.
+      final stored = LocalDate(2026, 11, 2);
+      for (final ws in [WeekStart.sunday, WeekStart.saturday]) {
+        await _open(
+          tester,
+          weekStart: ws,
+          seed: (s) async {
+            final r = s.container.read(weeklyReviewRepositoryProvider);
+            await r.start(stored);
+            await r.saveDraft(stored, reflection: const Value('Old week.'));
+          },
+        );
+        // Today (Sun Nov 1) is in the week that holds Monday Nov 2 only
+        // when weeks start on Sunday or Saturday.
+        expect(find.byKey(const ValueKey('review-status')), findsOneWidget,
+            reason: '$ws');
+        expect(find.text('Old week.'), findsOneWidget, reason: '$ws');
+        await _unmount(tester);
+      }
+    });
+
+    testWidgets('a review written on Sunday weeks is found on Monday weeks', (
+      tester,
+    ) async {
+      // Under Sunday weeks the week of Sun Nov 8 is keyed Monday Nov 9; a
+      // device that shows Monday weeks sees the same row for Nov 9.
+      final key = LocalDate(2026, 11, 9);
+      final h = await _open(
+        tester,
+        home: WeeklyReviewScreen(link: WeeklyReviewRoute(week: key)),
+        seed: (s) async {
+          final r = s.container.read(weeklyReviewRepositoryProvider);
+          await r.start(key);
+          await r.saveDraft(key, reflection: const Value('Sunday week.'));
+        },
+      );
+      expect(find.text('Nov 9 to Nov 15'), findsWidgets);
+      expect(find.text('Sunday week.'), findsOneWidget);
+      expect(
+        (await _reviews(h).find(key))!.weekStart,
+        key,
+        reason: 'the stored key never changes',
+      );
+      await _unmount(tester);
+    });
+
+    testWidgets('writing under Sunday weeks stores the Monday key', (
+      tester,
+    ) async {
+      final h = await _open(
+        tester,
+        weekStart: WeekStart.sunday,
+      );
+      await tester.enterText(_reflectionField(), 'Written on a Sunday week.');
+      await tester.pump(const Duration(seconds: 2));
+      await h.settle();
+      final row = await _reviews(h).find(LocalDate(2026, 11, 2));
+      expect(row, isNotNull);
+      expect(row!.reflection, 'Written on a Sunday week.');
+      expect(row.weekStart.weekday, 1);
       await _unmount(tester);
     });
   });

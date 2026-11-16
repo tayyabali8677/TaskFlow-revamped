@@ -21,6 +21,7 @@ import '../../di/life_providers.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../calendar/calendar_labels.dart' show dateTimeOf;
+import '../calendar/calendar_providers.dart' show weekStartProvider;
 import '../projects/undo_toaster.dart';
 import 'review_model.dart';
 import 'review_providers.dart';
@@ -156,6 +157,7 @@ class ReviewActions {
     final container = ProviderScope.containerOf(context);
     final reviews = _reviews;
     final goals = ref.read(goalRepositoryProvider);
+    final weekStart = ref.read(weekStartProvider);
     final scope = TfOverlayScope.maybeOf(context);
     final ok = await runWrite(
       context,
@@ -166,7 +168,10 @@ class ReviewActions {
         // The goals are a snapshot of the week; if they cannot be read the
         // review still completes without one.
         try {
-          final list = await loadWeekGoals(goals, WeekRange(monday));
+          final list = await loadWeekGoals(
+            goals,
+            WeekRange.forKey(monday, weekStart: weekStart),
+          );
           await reviews.saveDraft(
             monday,
             goalsSnapshot: Value(goalsSnapshot(list)),

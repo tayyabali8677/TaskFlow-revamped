@@ -227,7 +227,7 @@ class WeekGlanceSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final monday = week.start;
+    final monday = week.key;
     return ReviewCard(
       title: l10n.reviewGlanceTitle,
       subtitle: weekLabel(l10n, week),
@@ -279,7 +279,7 @@ class HabitsFocusSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final monday = week.start;
+    final monday = week.key;
     final habits = ReviewSectionBody<WeekHabits>(
       value: ref.watch(weekHabitsProvider(monday)),
       onRetry: () => ref.invalidate(weekHabitsProvider(monday)),
@@ -362,7 +362,7 @@ class WellnessSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final monday = week.start;
+    final monday = week.key;
     return ReviewCard(
       title: l10n.reviewWellnessTitle,
       child: ReviewSectionBody<WeekWellness>(
@@ -429,7 +429,7 @@ class GoalsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final monday = week.start;
+    final monday = week.key;
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
     return ReviewCard(
@@ -486,7 +486,7 @@ class WinsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final monday = week.start;
+    final monday = week.key;
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
     return ReviewCard(
@@ -571,7 +571,7 @@ class _GapsSectionState extends ConsumerState<GapsSection> {
     if (chosen.isEmpty || _busy) return;
     setState(() => _busy = true);
     final ok = await widget.actions.carryForward(
-      widget.week.start,
+      widget.week.key,
       chosen,
       _target,
     );
@@ -585,7 +585,7 @@ class _GapsSectionState extends ConsumerState<GapsSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final monday = widget.week.start;
+    final monday = widget.week.key;
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
     return ReviewCard(
@@ -699,13 +699,13 @@ class ReflectionSection extends StatelessWidget {
       child: DraftTextArea(
         // One field per week: switching week rebuilds it, which flushes the
         // text typed for the week being left.
-        key: ValueKey('review-reflection-${week.start}'),
+        key: ValueKey('review-reflection-${week.key}'),
         stored: stored,
         epoch: epoch,
         label: l10n.reviewReflectionLabel,
         hint: l10n.reviewReflectionHint,
         onError: onError,
-        save: (text) => actions.saveReflection(week.start, text),
+        save: (text) => actions.saveReflection(week.key, text),
       ),
     );
   }
@@ -744,14 +744,14 @@ class _PrioritiesSectionState extends ConsumerState<PrioritiesSection> {
     final text = _field.text.trim();
     if (text.isEmpty || widget.stored.length >= maxPriorities) return;
     final ok = await widget.actions.savePriorities(
-      widget.week.start,
+      widget.week.key,
       [...widget.stored, text],
     );
     if (ok && mounted) _field.clear();
   }
 
   Future<void> _remove(int index) => widget.actions.savePriorities(
-        widget.week.start,
+        widget.week.key,
         [...widget.stored]..removeAt(index),
       );
 
@@ -786,7 +786,7 @@ class _PrioritiesSectionState extends ConsumerState<PrioritiesSection> {
       for (final p in widget.stored)
         if (!byTitle.containsKey(p)) p,
     ];
-    await widget.actions.savePriorities(widget.week.start, [
+    await widget.actions.savePriorities(widget.week.key, [
       ...typed,
       ...picked,
     ]);

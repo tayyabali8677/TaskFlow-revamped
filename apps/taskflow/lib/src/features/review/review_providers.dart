@@ -14,15 +14,19 @@ import 'package:tf_domain/tf_domain.dart';
 import '../../di/life_providers.dart';
 import '../../di/providers.dart';
 import '../../di/time_providers.dart';
+import '../calendar/calendar_providers.dart' show weekStartProvider;
 import 'review_model.dart';
 
-WeekRange _week(LocalDate monday) => WeekRange(monday);
+/// The week stored under [monday], laid out from the first day of the week
+/// the person chose (P17-N3): reviews stay keyed by the Monday inside it.
+WeekRange _week(Ref ref, LocalDate monday) =>
+    WeekRange.forKey(monday, weekStart: ref.watch(weekStartProvider));
 
 final weekTasksProvider =
     FutureProvider.autoDispose.family<WeekTasks, LocalDate>(
   (ref, monday) => loadWeekTasks(
     ref.watch(taskRepositoryProvider),
-    _week(monday),
+    _week(ref, monday),
   ),
 );
 
@@ -30,7 +34,7 @@ final carryCandidatesProvider =
     FutureProvider.autoDispose.family<List<TaskRow>, LocalDate>(
   (ref, monday) => loadCarryCandidates(
     ref.watch(taskRepositoryProvider),
-    _week(monday),
+    _week(ref, monday),
   ),
 );
 
@@ -38,7 +42,7 @@ final weekHabitsProvider =
     FutureProvider.autoDispose.family<WeekHabits, LocalDate>(
   (ref, monday) => loadWeekHabits(
     ref.watch(habitRepositoryProvider),
-    _week(monday),
+    _week(ref, monday),
     ref.watch(todayProvider),
   ),
 );
@@ -47,7 +51,7 @@ final weekFocusProvider =
     FutureProvider.autoDispose.family<WeekFocus, LocalDate>(
   (ref, monday) => loadWeekFocus(
     ref.watch(focusSessionRepositoryProvider),
-    _week(monday),
+    _week(ref, monday),
   ),
 );
 
@@ -56,7 +60,7 @@ final weekWellnessProvider =
   (ref, monday) => loadWeekWellness(
     ref.watch(moodRepositoryProvider),
     ref.watch(sleepRepositoryProvider),
-    _week(monday),
+    _week(ref, monday),
   ),
 );
 
@@ -64,7 +68,7 @@ final weekGoalsProvider =
     FutureProvider.autoDispose.family<List<WeekGoal>, LocalDate>(
   (ref, monday) => loadWeekGoals(
     ref.watch(goalRepositoryProvider),
-    _week(monday),
+    _week(ref, monday),
   ),
 );
 

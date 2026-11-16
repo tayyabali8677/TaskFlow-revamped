@@ -15,6 +15,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../support/monday_weeks.dart';
 import '../../support/pump_app.dart';
 import '../../support/seed.dart';
 
@@ -87,7 +88,7 @@ Future<AppHarness> openRitual(
     size: size,
     textScale: textScale,
     brightness: brightness,
-    overrides: overrides,
+    overrides: [mondayWeeks, ...overrides],
     now: now,
     db: db,
     seed: (s) async {

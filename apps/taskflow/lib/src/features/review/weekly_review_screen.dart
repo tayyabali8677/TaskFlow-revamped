@@ -22,6 +22,7 @@ import '../../core/errors/error_reporter.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
+import '../calendar/calendar_providers.dart' show weekStartProvider;
 import '../tasks/task_pickers.dart' show pickDueDate;
 import 'past_reviews_panel.dart';
 import 'review_actions.dart';
@@ -50,8 +51,15 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
   bool _showPast = false;
   int _epoch = 0;
 
+  /// The key (the Monday inside the week) of the week on screen; weeks
+  /// start on the first day the person chose (P17-N3).
   LocalDate _currentMonday(LocalDate today) =>
-      _monday ?? startOfWeek(widget.link?.week ?? today);
+      _monday ?? _keyOf(widget.link?.week ?? today);
+
+  LocalDate _keyOf(LocalDate date) => WeekRange.containing(
+        date,
+        weekStart: ref.read(weekStartProvider),
+      ).key;
 
   void _goTo(LocalDate monday) => setState(() => _monday = monday);
 
@@ -66,7 +74,7 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
     );
     final date = picked?.date;
     if (date == null || !mounted) return;
-    _goTo(startOfWeek(date));
+    _goTo(_keyOf(date));
   }
 
   Future<void> _discard(LocalDate monday) async {
@@ -82,11 +90,12 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
     final c = TfColorSet.of(context);
     final today = ref.watch(todayProvider);
     final monday = _currentMonday(today);
-    final week = WeekRange(monday);
+    final weekStart = ref.watch(weekStartProvider);
+    final week = WeekRange.forKey(monday, weekStart: weekStart);
     final row = ref.watch(reviewRowProvider(monday));
     final width = MediaQuery.sizeOf(context).width;
     final gutter = width < 600 ? TfSpacing.s5 : TfSpacing.s6;
-    final thisWeek = startOfWeek(today);
+    final thisWeek = _keyOf(today);
 
     return Align(
       alignment: Alignment.topCenter,
@@ -146,7 +155,7 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
                 TfIconButton(
                   icon: TfIcons.previous,
                   semanticLabel: l10n.reviewPrevWeek,
-                  onPressed: () => _goTo(week.previous.start),
+                  onPressed: () => _goTo(week.previous.key),
                 ),
                 Builder(
                   builder: (anchor) => TfButton.secondary(
@@ -157,7 +166,7 @@ class _WeeklyReviewScreenState extends ConsumerState<WeeklyReviewScreen> {
                 TfIconButton(
                   icon: TfIcons.next,
                   semanticLabel: l10n.reviewNextWeek,
-                  onPressed: () => _goTo(week.next.start),
+                  onPressed: () => _goTo(week.next.key),
                 ),
                 if (monday != thisWeek)
                   TfButton.tertiary(

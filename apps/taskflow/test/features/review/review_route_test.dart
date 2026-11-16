@@ -11,6 +11,7 @@ import 'package:taskflow/src/router/app_routes.dart';
 import 'package:taskflow/src/shell/app_shell.dart';
 import 'package:tf_domain/tf_domain.dart';
 
+import '../../support/monday_weeks.dart';
 import '../../support/pump_app.dart';
 
 GoRouterState _state(String location) => _FakeState(Uri.parse(location));
@@ -70,6 +71,7 @@ void main() {
         final h = await pumpApp(
           tester,
           router: router,
+          overrides: [mondayWeeks],
           platform: platform,
           size: platform == TfPlatformKind.desktop
               ? const Size(1280, 2400)
@@ -90,6 +92,7 @@ void main() {
       final h = await pumpApp(
         tester,
         router: router,
+        overrides: [mondayWeeks],
         size: const Size(1280, 2400),
       );
       await _settle(tester, h);
