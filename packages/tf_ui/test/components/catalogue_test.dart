@@ -286,6 +286,26 @@ List<_Case> _components() {
           ),
     ),
     (
+      name: 'pills and ring (P12)',
+      build: () => Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final l in TfPriorityLevel.values)
+                TfPriorityIndicator.pill(
+                    level: l, label: l.name, semanticLabel: l.name),
+              for (final t in TfStatusTone.values)
+                TfStatusIndicator.pill(tone: t, label: t.name),
+              const TfSegmentedRing(
+                done: 3,
+                total: 7,
+                semanticLabel: '3 of 7 done',
+                child: Text('4'),
+              ),
+            ],
+          ),
+    ),
+    (
       name: 'form field',
       build: () => const TfFormField(
             label: 'Title',
@@ -316,6 +336,8 @@ const _expectedComponentFiles = {
   'data_table', //
   // P7-T04, canvas foundation.
   'canvas_viewport', //
+  // P12-T08, Today v2: the segmented progress ring.
+  'segmented_ring', //
 };
 
 void main() {
