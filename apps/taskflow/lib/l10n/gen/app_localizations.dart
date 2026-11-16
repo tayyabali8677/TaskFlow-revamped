@@ -66,7 +66,7 @@ import 'app_localizations_zh.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -89,11 +89,11 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -101,7 +101,7 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('ur'),
-    Locale('zh')
+    Locale('zh'),
   ];
 
   /// The product name. Shown in the window title, the sidebar wordmark and the task switcher.
@@ -2833,7 +2833,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved {tasks} tasks, {subtasks} subtasks, {repeating} repeating tasks and {organisation} projects and areas. Import the file in the old app with Merge.'**
   String legacyExportSaved(
-      int tasks, int subtasks, int repeating, int organisation);
+    int tasks,
+    int subtasks,
+    int repeating,
+    int organisation,
+  );
 
   /// No description provided for @legacyExportEndConditions.
   ///
@@ -8744,7 +8748,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}{isToday, select, yes{, today} other{}}, {count, plural, =0{nothing planned} one{1 task} other{{count} tasks}}{density, select, none{} light{, light load} moderate{, moderate load} heavy{, heavy load} other{, very heavy load}}{overdue, select, yes{, overdue} other{}}'**
   String calMonthCellLabel(
-      DateTime date, String isToday, int count, String density, String overdue);
+    DateTime date,
+    String isToday,
+    int count,
+    String density,
+    String overdue,
+  );
 
   /// No description provided for @calMonthEmpty.
   ///
@@ -8949,7 +8958,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zones cannot overlap: {levelA}, {rangeA} and {levelB}, {rangeB}. Nothing was changed.'**
   String energyOverlap(
-      String levelA, String rangeA, String levelB, String rangeB);
+    String levelA,
+    String rangeA,
+    String levelB,
+    String rangeB,
+  );
 
   /// No description provided for @energyInvalidRange.
   ///
@@ -9592,7 +9605,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{type}, {value}, {state}. {hint}'**
   String capparseChipSemantic(
-      String type, String value, String state, String hint);
+    String type,
+    String value,
+    String state,
+    String hint,
+  );
 
   /// No description provided for @capparseRemove.
   ///
@@ -20339,7 +20356,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{month}: spent {spent} of {budgeted}. {state}.'**
   String fbudSummarySpoken(
-      String month, String spent, String budgeted, String state);
+    String month,
+    String spent,
+    String budgeted,
+    String state,
+  );
 
   /// No description provided for @fbudSummaryTitle.
   ///
@@ -21072,7 +21093,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved. {account} {accountChange}, {goal} {goalChange}.'**
   String fsavToastBoth(
-      String account, String accountChange, String goal, String goalChange);
+    String account,
+    String accountChange,
+    String goal,
+    String goalChange,
+  );
 
   /// No description provided for @fsavToastCorrected.
   ///
@@ -23210,6 +23235,12 @@ abstract class AppLocalizations {
   /// **'Minimal'**
   String get appearPaletteGroupMinimal;
 
+  /// No description provided for @appearPaletteGroupBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get appearPaletteGroupBold;
+
   /// No description provided for @appearPaletteGroupPrevious.
   ///
   /// In en, this message translates to:
@@ -23263,6 +23294,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Warm graphite and ink, with a single ember accent.'**
   String get appearPaletteEtchLine;
+
+  /// No description provided for @appearPaletteHeroLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Command-deck navy and royal blue, with one cyan reactor signal.'**
+  String get appearPaletteHeroLine;
 
   /// Spoken label of one theme in the picker: the theme name (a proper name, never translated) and its one-line character.
   ///
@@ -24630,8 +24667,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'TaskFlow {version} (build {build})\nPlatform: {platform}\nDatabase version: {schema}\nDatabase size: {size}'**
-  String aboutDiagText(String version, String build, String platform,
-      String schema, String size);
+  String aboutDiagText(
+    String version,
+    String build,
+    String platform,
+    String schema,
+    String size,
+  );
 
   /// No description provided for @sysstMigratingTitle.
   ///
@@ -30908,7 +30950,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{total, plural, =1{1 task} other{{total} tasks}} with an estimate: {estimated} planned, {spent} spent, accuracy {accuracy}%.'**
   String anlEstimatesSummary(
-      int total, String estimated, String spent, int accuracy);
+    int total,
+    String estimated,
+    String spent,
+    int accuracy,
+  );
 
   /// No description provided for @anlEstimatesVariance.
   ///
@@ -31143,7 +31189,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{title}: {score}. {parts}. {compare}'**
   String anlSpokenScore(
-      String title, String score, String parts, String compare);
+    String title,
+    String score,
+    String parts,
+    String compare,
+  );
 
   /// No description provided for @anlActivityLink.
   ///
@@ -37516,7 +37566,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}, {description}, change {change}, balance {balance}'**
   String stmtRowLabel(
-      String date, String description, String change, String balance);
+    String date,
+    String description,
+    String change,
+    String balance,
+  );
 
   /// Spoken name of the opening or closing row of a statement.
   ///
@@ -37858,8 +37912,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Net worth went from {first} in {firstMonth} to {last} in {lastMonth}, a change of {change}.'**
-  String fanlNetWorthSummary(String first, String firstMonth, String last,
-      String lastMonth, String change);
+  String fanlNetWorthSummary(
+    String first,
+    String firstMonth,
+    String last,
+    String lastMonth,
+    String change,
+  );
 
   /// No description provided for @fanlCashFlowTitle.
   ///
@@ -38141,8 +38200,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Spending in {after} was {spendAfter}, against {spendBefore} in {before}: {change}.'**
-  String fanlCompareSummary(String after, String spendAfter, String before,
-      String spendBefore, String change);
+  String fanlCompareSummary(
+    String after,
+    String spendAfter,
+    String before,
+    String spendBefore,
+    String change,
+  );
 
   /// Spending rose by an amount and a whole percent.
   ///
@@ -38928,8 +38992,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

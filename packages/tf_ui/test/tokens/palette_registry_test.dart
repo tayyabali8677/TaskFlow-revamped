@@ -28,7 +28,7 @@ void main() {
     expect(TfPalettes.defaultId, 'grove', reason: 'decision D-1');
   });
 
-  test('the eight palettes, in picker order', () {
+  test('the nine palettes, in picker order', () {
     expect(
       TfPalettes.all.map((p) => p.id),
       [
@@ -38,6 +38,7 @@ void main() {
         'ember_moss',
         'kiln',
         'etch',
+        'hero',
         'tidewater',
         'classic',
       ],
@@ -52,6 +53,7 @@ void main() {
     expect(TfPalettes.emberMoss.group, TfPaletteGroup.warm);
     expect(TfPalettes.kiln.group, TfPaletteGroup.warm);
     expect(TfPalettes.etch.group, TfPaletteGroup.minimal);
+    expect(TfPalettes.hero.group, TfPaletteGroup.bold);
     expect(TfPalettes.tidewater.group, TfPaletteGroup.previous);
     expect(TfPalettes.classic.group, TfPaletteGroup.previous);
   });
@@ -71,6 +73,7 @@ void main() {
     expect(grouped[1].$2, [TfPalettes.alpineLedger, TfPalettes.velvetGraphite]);
     expect(grouped[2].$2, [TfPalettes.emberMoss, TfPalettes.kiln]);
     expect(grouped[3].$2, [TfPalettes.etch]);
+    expect(grouped[4].$2, [TfPalettes.hero]);
     expect(grouped.last.$2, [TfPalettes.tidewater, TfPalettes.classic]);
     final listed = grouped.expand((g) => g.$2).toList();
     expect(listed.toSet(), TfPalettes.all.toSet());
@@ -122,6 +125,8 @@ void main() {
         roles(TfPalettes.kiln), 'Fraunces + InstrumentSans + InstrumentSans');
     expect(roles(TfPalettes.etch), 'Sora + Sora + BigShouldersDisplay');
     expect(TfPalettes.etch.fonts.numeralsWeight, FontWeight.w800);
+    expect(roles(TfPalettes.hero), 'Sora + Inter + Sora');
+    expect(TfPalettes.hero.fonts.numeralsWeight, FontWeight.w600);
     expect(roles(TfPalettes.tidewater), 'Tinos + Inter + Inter');
     expect(roles(TfPalettes.classic), 'Tinos + Inter + Inter');
   });
@@ -150,6 +155,22 @@ void main() {
       expect(gap(s.dangerFill, s.copperFill), greaterThanOrEqualTo(30));
       // Cool red: on the magenta side of red, never orange.
       expect(hue(s.dangerText), greaterThan(300));
+    }
+  });
+
+  test('Hero: blue primary (never red), a cyan signal of its own hue', () {
+    double hue(Color c) => HSVColor.fromColor(c).hue;
+    final hero = TfPalettes.hero;
+    expect(hero.name, 'Hero');
+    expect(hero.signal.sharesAccent, isFalse);
+    for (final s in [hero.light, hero.dark]) {
+      // Blue, not the red of the friend mockups.
+      expect(hue(s.primary), inInclusiveRange(200, 250), reason: 'primary');
+      expect(hue(s.copperFill), inInclusiveRange(200, 250), reason: 'accent');
+      // Cyan signal, clearly apart from the primary.
+      expect(hue(s.signalFill), inInclusiveRange(180, 200), reason: 'signal');
+      expect(s.signalFill, isNot(s.copperFill));
+      expect((hue(s.signalFill) - hue(s.primary)).abs(), greaterThan(20));
     }
   });
 

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -95,8 +96,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String todayDate(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -1762,7 +1764,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String legacyExportSaved(
-      int tasks, int subtasks, int repeating, int organisation) {
+    int tasks,
+    int subtasks,
+    int repeating,
+    int organisation,
+  ) {
     return '已保存 $tasks 个任务、$subtasks 个子任务、$repeating 个重复任务，以及 $organisation 个项目和领域。请在旧版应用中用“合并”导入此文件。';
   }
 
@@ -2215,8 +2221,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String taskFormDayName(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.yMMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -5022,8 +5029,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String calDayTitle(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.yMMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -5090,17 +5098,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String calDaySemantics(DateTime date, String isToday, int count) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
-    String _temp0 = intl.Intl.selectLogic(
-      isToday,
-      {
-        'yes': '，今天',
-        'other': '',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(isToday, {'yes': '，今天', 'other': ''});
     String _temp1 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5122,22 +5125,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String calBlockLabel(String kind, String title, String range) {
-    String _temp0 = intl.Intl.selectLogic(
-      kind,
-      {
-        'focus': '专注时段，$title，$range',
-        'repeat': '$title，重复，$range',
-        'done': '$title，已完成，$range',
-        'other': '$title，$range',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'focus': '专注时段，$title，$range',
+      'repeat': '$title，重复，$range',
+      'done': '$title，已完成，$range',
+      'other': '$title，$range',
+    });
     return '$_temp0';
   }
 
   @override
   String calGridLabel(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '自 $dateString 起的时间网格';
@@ -5343,42 +5344,36 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String calMonthCellLabel(DateTime date, String isToday, int count,
-      String density, String overdue) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+  String calMonthCellLabel(
+    DateTime date,
+    String isToday,
+    int count,
+    String density,
+    String overdue,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
-    String _temp0 = intl.Intl.selectLogic(
-      isToday,
-      {
-        'yes': '，今天',
-        'other': '',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(isToday, {'yes': '，今天', 'other': ''});
     String _temp1 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count 个任务',
       zero: '没有安排',
     );
-    String _temp2 = intl.Intl.selectLogic(
-      density,
-      {
-        'none': '',
-        'light': '，负荷较轻',
-        'moderate': '，负荷适中',
-        'heavy': '，负荷较重',
-        'other': '，负荷很重',
-      },
-    );
-    String _temp3 = intl.Intl.selectLogic(
-      overdue,
-      {
-        'yes': '，有逾期',
-        'other': '',
-      },
-    );
+    String _temp2 = intl.Intl.selectLogic(density, {
+      'none': '',
+      'light': '，负荷较轻',
+      'moderate': '，负荷适中',
+      'heavy': '，负荷较重',
+      'other': '，负荷很重',
+    });
+    String _temp3 = intl.Intl.selectLogic(overdue, {
+      'yes': '，有逾期',
+      'other': '',
+    });
     return '$dateString$_temp0，$_temp1$_temp2$_temp3';
   }
 
@@ -5392,8 +5387,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String calDetailTitle(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -5503,7 +5499,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String energyOverlap(
-      String levelA, String rangeA, String levelB, String rangeB) {
+    String levelA,
+    String rangeA,
+    String levelB,
+    String rangeB,
+  ) {
     return '时段不能重叠：$levelA，$rangeA 与 $levelB，$rangeB。未做任何更改。';
   }
 
@@ -5893,7 +5893,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String capparseChipSemantic(
-      String type, String value, String state, String hint) {
+    String type,
+    String value,
+    String state,
+    String hint,
+  ) {
     return '$type，$value，$state。$hint';
   }
 
@@ -9023,14 +9027,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String reviewChange(String direction, int value) {
-    String _temp0 = intl.Intl.selectLogic(
-      direction,
-      {
-        'up': '比上周增长 $value%',
-        'down': '比上周下降 $value%',
-        'other': '与上周持平',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'up': '比上周增长 $value%',
+      'down': '比上周下降 $value%',
+      'other': '与上周持平',
+    });
     return '$_temp0';
   }
 
@@ -9046,14 +9047,11 @@ class AppLocalizationsZh extends AppLocalizations {
       locale: localeName,
       other: '$value 个百分点',
     );
-    String _temp2 = intl.Intl.selectLogic(
-      direction,
-      {
-        'up': '比上周增加 $_temp0',
-        'down': '比上周减少 $_temp1',
-        'other': '与上周持平',
-      },
-    );
+    String _temp2 = intl.Intl.selectLogic(direction, {
+      'up': '比上周增加 $_temp0',
+      'down': '比上周减少 $_temp1',
+      'other': '与上周持平',
+    });
     return '$_temp2';
   }
 
@@ -9102,7 +9100,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String reviewMoodValue(double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPatternDigits(
-            locale: localeName, decimalDigits: 1);
+          locale: localeName,
+          decimalDigits: 1,
+        );
     final String valueString = valueNumberFormat.format(value);
 
     return '$valueString/5';
@@ -9112,17 +9112,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String reviewMoodChange(String direction, double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPatternDigits(
-            locale: localeName, decimalDigits: 1);
+          locale: localeName,
+          decimalDigits: 1,
+        );
     final String valueString = valueNumberFormat.format(value);
 
-    String _temp0 = intl.Intl.selectLogic(
-      direction,
-      {
-        'up': '比上周增加 $valueString',
-        'down': '比上周减少 $valueString',
-        'other': '与上周持平',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'up': '比上周增加 $valueString',
+      'down': '比上周减少 $valueString',
+      'other': '与上周持平',
+    });
     return '$_temp0';
   }
 
@@ -12670,7 +12669,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fbudSummarySpoken(
-      String month, String spent, String budgeted, String state) {
+    String month,
+    String spent,
+    String budgeted,
+    String state,
+  ) {
     return '$month：已花 $spent，预算 $budgeted。$state。';
   }
 
@@ -13132,7 +13135,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fsavToastBoth(
-      String account, String accountChange, String goal, String goalChange) {
+    String account,
+    String accountChange,
+    String goal,
+    String goalChange,
+  ) {
     return '已保存。$account $accountChange，$goal $goalChange。';
   }
 
@@ -13767,8 +13774,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String frcptExportFileName(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat('yyyy-MM-dd', localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'yyyy-MM-dd',
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return 'receipts-$dateString.zip';
@@ -14405,6 +14414,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appearPaletteGroupMinimal => '极简';
 
   @override
+  String get appearPaletteGroupBold => '醒目';
+
+  @override
   String get appearPaletteGroupPrevious => '以前的外观';
 
   @override
@@ -14430,6 +14442,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appearPaletteEtchLine => '暖石墨与墨色，只有一种余烬强调色。';
+
+  @override
+  String get appearPaletteHeroLine => '指挥台海军蓝与宝蓝，配一抹青色信号。';
 
   @override
   String appearPaletteRowLabel(String name, String character) {
@@ -15186,8 +15201,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aboutDiagFailed => '无法复制诊断信息。';
 
   @override
-  String aboutDiagText(String version, String build, String platform,
-      String schema, String size) {
+  String aboutDiagText(
+    String version,
+    String build,
+    String platform,
+    String schema,
+    String size,
+  ) {
     return 'TaskFlow $version（构建 $build）\n平台：$platform\n数据库版本：$schema\n数据库大小：$size';
   }
 
@@ -19209,7 +19229,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String anlEstimatesSummary(
-      int total, String estimated, String spent, int accuracy) {
+    int total,
+    String estimated,
+    String spent,
+    int accuracy,
+  ) {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
@@ -19405,7 +19429,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String anlSpokenScore(
-      String title, String score, String parts, String compare) {
+    String title,
+    String score,
+    String parts,
+    String compare,
+  ) {
     return '$title：$score。$parts。$compare';
   }
 
@@ -19561,7 +19589,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String actlogSpokenGone(
-      String action, String type, String name, String time) {
+    String action,
+    String type,
+    String name,
+    String time,
+  ) {
     return '$action$type $name，$time。已不存在。';
   }
 
@@ -23353,7 +23385,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stmtRowLabel(
-      String date, String description, String change, String balance) {
+    String date,
+    String description,
+    String change,
+    String balance,
+  ) {
     return '$date，$description，变动 $change，余额 $balance';
   }
 
@@ -23564,8 +23600,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fanlNeedsNetWorth => '至少一个账户和两个可比较的月份';
 
   @override
-  String fanlNetWorthSummary(String first, String firstMonth, String last,
-      String lastMonth, String change) {
+  String fanlNetWorthSummary(
+    String first,
+    String firstMonth,
+    String last,
+    String lastMonth,
+    String change,
+  ) {
     return '净资产从 $firstMonth 的 $first 变为 $lastMonth 的 $last，变化 $change。';
   }
 
@@ -23753,8 +23794,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fanlNeedsCompare => '本月或上月有支出';
 
   @override
-  String fanlCompareSummary(String after, String spendAfter, String before,
-      String spendBefore, String change) {
+  String fanlCompareSummary(
+    String after,
+    String spendAfter,
+    String before,
+    String spendBefore,
+    String change,
+  ) {
     return '$after 支出 $spendAfter，$before 为 $spendBefore：$change。';
   }
 

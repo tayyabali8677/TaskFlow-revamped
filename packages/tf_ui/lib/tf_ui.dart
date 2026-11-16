@@ -12,6 +12,7 @@ export 'src/tokens/palettes/classic.dart';
 export 'src/tokens/palettes/ember_moss.dart';
 export 'src/tokens/palettes/etch.dart';
 export 'src/tokens/palettes/grove.dart';
+export 'src/tokens/palettes/hero.dart';
 export 'src/tokens/palettes/kiln.dart';
 export 'src/tokens/palettes/tidewater.dart';
 export 'src/tokens/palettes/velvet_graphite.dart';

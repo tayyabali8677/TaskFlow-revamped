@@ -6124,6 +6124,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get appearPaletteGroupMinimal => _p(super.appearPaletteGroupMinimal);
   @override
+  String get appearPaletteGroupBold => _p(super.appearPaletteGroupBold);
+  @override
   String get appearPaletteGroupPrevious => _p(super.appearPaletteGroupPrevious);
   @override
   String get appearPaletteGroveLine => _p(super.appearPaletteGroveLine);
@@ -6143,6 +6145,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get appearPaletteKilnLine => _p(super.appearPaletteKilnLine);
   @override
   String get appearPaletteEtchLine => _p(super.appearPaletteEtchLine);
+  @override
+  String get appearPaletteHeroLine => _p(super.appearPaletteHeroLine);
   @override
   String get appearPaletteInUse => _p(super.appearPaletteInUse);
   @override
@@ -10501,8 +10505,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.tasklistUndoSkippedTitles(titles, count));
   @override
   String legacyExportSaved(
-          int tasks, int subtasks, int repeating, int organisation) =>
-      _p(super.legacyExportSaved(tasks, subtasks, repeating, organisation));
+    int tasks,
+    int subtasks,
+    int repeating,
+    int organisation,
+  ) => _p(super.legacyExportSaved(tasks, subtasks, repeating, organisation));
   @override
   String legacyExportEndConditions(int count) =>
       _p(super.legacyExportEndConditions(count));
@@ -10926,9 +10933,13 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String calMonthMore(int count) => _p(super.calMonthMore(count));
   @override
-  String calMonthCellLabel(DateTime date, String isToday, int count,
-          String density, String overdue) =>
-      _p(super.calMonthCellLabel(date, isToday, count, density, overdue));
+  String calMonthCellLabel(
+    DateTime date,
+    String isToday,
+    int count,
+    String density,
+    String overdue,
+  ) => _p(super.calMonthCellLabel(date, isToday, count, density, overdue));
   @override
   String calMonthSummary(String summary) => _p(super.calMonthSummary(summary));
   @override
@@ -10950,8 +10961,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String energyRemove(String range) => _p(super.energyRemove(range));
   @override
   String energyOverlap(
-          String levelA, String rangeA, String levelB, String rangeB) =>
-      _p(super.energyOverlap(levelA, rangeA, levelB, rangeB));
+    String levelA,
+    String rangeA,
+    String levelB,
+    String rangeB,
+  ) => _p(super.energyOverlap(levelA, rangeA, levelB, rangeB));
   @override
   String energyToastRemoved(String level, String range) =>
       _p(super.energyToastRemoved(level, range));
@@ -11018,8 +11032,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String tasktableCount(int count) => _p(super.tasktableCount(count));
   @override
   String capparseChipSemantic(
-          String type, String value, String state, String hint) =>
-      _p(super.capparseChipSemantic(type, value, state, hint));
+    String type,
+    String value,
+    String state,
+    String hint,
+  ) => _p(super.capparseChipSemantic(type, value, state, hint));
   @override
   String capparseRemove(String type) => _p(super.capparseRemove(type));
   @override
@@ -12004,8 +12021,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String fbudSuggestUse(String name) => _p(super.fbudSuggestUse(name));
   @override
   String fbudSummarySpoken(
-          String month, String spent, String budgeted, String state) =>
-      _p(super.fbudSummarySpoken(month, spent, budgeted, state));
+    String month,
+    String spent,
+    String budgeted,
+    String state,
+  ) => _p(super.fbudSummarySpoken(month, spent, budgeted, state));
   @override
   String fbudSummaryTitle(String month) => _p(super.fbudSummaryTitle(month));
   @override
@@ -12032,8 +12052,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String fsavCardActions(String name) => _p(super.fsavCardActions(name));
   @override
   String fsavCardSpoken(
-          String name, int percent, String saved, String target) =>
-      _p(super.fsavCardSpoken(name, percent, saved, target));
+    String name,
+    int percent,
+    String saved,
+    String target,
+  ) => _p(super.fsavCardSpoken(name, percent, saved, target));
   @override
   String fsavContribTitleAdd(String name) =>
       _p(super.fsavContribTitleAdd(name));
@@ -12100,9 +12123,12 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String fsavToastBelowZero(String account, String balance) =>
       _p(super.fsavToastBelowZero(account, balance));
   @override
-  String fsavToastBoth(String account, String accountChange, String goal,
-          String goalChange) =>
-      _p(super.fsavToastBoth(account, accountChange, goal, goalChange));
+  String fsavToastBoth(
+    String account,
+    String accountChange,
+    String goal,
+    String goalChange,
+  ) => _p(super.fsavToastBoth(account, accountChange, goal, goalChange));
   @override
   String fsavToastGoalOnly(String goal, String goalChange) =>
       _p(super.fsavToastGoalOnly(goal, goalChange));
@@ -12318,9 +12344,13 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String dbhCheckLinksIn(String groups) => _p(super.dbhCheckLinksIn(groups));
   @override
-  String aboutDiagText(String version, String build, String platform,
-          String schema, String size) =>
-      _p(super.aboutDiagText(version, build, platform, schema, size));
+  String aboutDiagText(
+    String version,
+    String build,
+    String platform,
+    String schema,
+    String size,
+  ) => _p(super.aboutDiagText(version, build, platform, schema, size));
   @override
   String sysstBackupsFound(int count) => _p(super.sysstBackupsFound(count));
   @override
@@ -12906,8 +12936,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.anlTimePriorityRow(average, count));
   @override
   String anlEstimatesSummary(
-          int total, String estimated, String spent, int accuracy) =>
-      _p(super.anlEstimatesSummary(total, estimated, spent, accuracy));
+    int total,
+    String estimated,
+    String spent,
+    int accuracy,
+  ) => _p(super.anlEstimatesSummary(total, estimated, spent, accuracy));
   @override
   String anlEstimatesOver(String time) => _p(super.anlEstimatesOver(time));
   @override
@@ -12923,8 +12956,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.anlBurndownRow(remaining, ideal));
   @override
   String anlFocusSummary(
-          String total, int sessions, int days, String average) =>
-      _p(super.anlFocusSummary(total, sessions, days, average));
+    String total,
+    int sessions,
+    int days,
+    String average,
+  ) => _p(super.anlFocusSummary(total, sessions, days, average));
   @override
   String anlHabitRow(int percent, int done, int eligible) =>
       _p(super.anlHabitRow(percent, done, eligible));
@@ -12963,8 +12999,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.anlSpokenFigureNote(label, value, note));
   @override
   String anlSpokenScore(
-          String title, String score, String parts, String compare) =>
-      _p(super.anlSpokenScore(title, score, parts, compare));
+    String title,
+    String score,
+    String parts,
+    String compare,
+  ) => _p(super.anlSpokenScore(title, score, parts, compare));
   @override
   String actlogChipCount(String label, int count) =>
       _p(super.actlogChipCount(label, count));
@@ -12986,8 +13025,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.actlogSpoken(action, type, name, time));
   @override
   String actlogSpokenGone(
-          String action, String type, String name, String time) =>
-      _p(super.actlogSpokenGone(action, type, name, time));
+    String action,
+    String type,
+    String name,
+    String time,
+  ) => _p(super.actlogSpokenGone(action, type, name, time));
   @override
   String actlogClearDays(int days) => _p(super.actlogClearDays(days));
   @override
@@ -13493,8 +13535,11 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.stmtDateAndCategory(date, category));
   @override
   String stmtRowLabel(
-          String date, String description, String change, String balance) =>
-      _p(super.stmtRowLabel(date, description, change, balance));
+    String date,
+    String description,
+    String change,
+    String balance,
+  ) => _p(super.stmtRowLabel(date, description, change, balance));
   @override
   String stmtBalanceRowLabel(String date, String description, String balance) =>
       _p(super.stmtBalanceRowLabel(date, description, balance));
@@ -13518,8 +13563,13 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String fanlMonthShort(DateTime date) => _p(super.fanlMonthShort(date));
   @override
-  String fanlNetWorthSummary(String first, String firstMonth, String last,
-          String lastMonth, String change) =>
+  String fanlNetWorthSummary(
+    String first,
+    String firstMonth,
+    String last,
+    String lastMonth,
+    String change,
+  ) =>
       _p(super.fanlNetWorthSummary(first, firstMonth, last, lastMonth, change));
   @override
   String fanlCashFlowSummary(String income, String expense, String net) =>
@@ -13569,10 +13619,15 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String fanlPatternRow(String average, String total, int days) =>
       _p(super.fanlPatternRow(average, total, days));
   @override
-  String fanlCompareSummary(String after, String spendAfter, String before,
-          String spendBefore, String change) =>
-      _p(super
-          .fanlCompareSummary(after, spendAfter, before, spendBefore, change));
+  String fanlCompareSummary(
+    String after,
+    String spendAfter,
+    String before,
+    String spendBefore,
+    String change,
+  ) => _p(
+    super.fanlCompareSummary(after, spendAfter, before, spendBefore, change),
+  );
   @override
   String fanlCompareMore(String amount, String percent) =>
       _p(super.fanlCompareMore(amount, percent));

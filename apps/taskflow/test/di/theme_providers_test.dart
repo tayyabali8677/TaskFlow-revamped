@@ -55,7 +55,7 @@ void main() {
   });
 
   test('an unknown or removed id falls back to the default', () async {
-    for (final junk in ['mono', '', 'GROVE', 'hero']) {
+    for (final junk in ['mono', '', 'GROVE', 'neon']) {
       final store = FlakyStore()..values[ThemeKeys.theme] = junk;
       final c = _container(store);
       await c.read(themeLoadProvider.future);

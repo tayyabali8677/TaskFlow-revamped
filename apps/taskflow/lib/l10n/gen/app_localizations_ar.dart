@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -99,8 +100,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String todayDate(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -1942,7 +1944,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String legacyExportSaved(
-      int tasks, int subtasks, int repeating, int organisation) {
+    int tasks,
+    int subtasks,
+    int repeating,
+    int organisation,
+  ) {
     return 'تم حفظ $tasks مهمة، و$subtasks مهمة فرعية، و$repeating مهمة متكررة، و$organisation من المشاريع والمجالات. استورد الملف في التطبيق القديم بخيار «دمج».';
   }
 
@@ -2427,8 +2433,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String taskFormDayName(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.yMMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -5388,8 +5395,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calDayTitle(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.yMMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -5456,17 +5464,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calDaySemantics(DateTime date, String isToday, int count) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
-    String _temp0 = intl.Intl.selectLogic(
-      isToday,
-      {
-        'yes': '، اليوم',
-        'other': '',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(isToday, {
+      'yes': '، اليوم',
+      'other': '',
+    });
     String _temp1 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5496,22 +5502,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calBlockLabel(String kind, String title, String range) {
-    String _temp0 = intl.Intl.selectLogic(
-      kind,
-      {
-        'focus': 'جلسة تركيز، ⁨$title⁩، ⁨$range⁩',
-        'repeat': '⁨$title⁩، متكررة، ⁨$range⁩',
-        'done': '⁨$title⁩، منجزة، ⁨$range⁩',
-        'other': '⁨$title⁩، ⁨$range⁩',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'focus': 'جلسة تركيز، ⁨$title⁩، ⁨$range⁩',
+      'repeat': '⁨$title⁩، متكررة، ⁨$range⁩',
+      'done': '⁨$title⁩، منجزة، ⁨$range⁩',
+      'other': '⁨$title⁩، ⁨$range⁩',
+    });
     return '$_temp0';
   }
 
   @override
   String calGridLabel(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return 'شبكة الوقت من $dateString';
@@ -5719,19 +5723,22 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String calMonthCellLabel(DateTime date, String isToday, int count,
-      String density, String overdue) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+  String calMonthCellLabel(
+    DateTime date,
+    String isToday,
+    int count,
+    String density,
+    String overdue,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
-    String _temp0 = intl.Intl.selectLogic(
-      isToday,
-      {
-        'yes': '، اليوم',
-        'other': '',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(isToday, {
+      'yes': '، اليوم',
+      'other': '',
+    });
     String _temp1 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5742,23 +5749,17 @@ class AppLocalizationsAr extends AppLocalizations {
       one: 'مهمة واحدة',
       zero: 'لا شيء مخطط',
     );
-    String _temp2 = intl.Intl.selectLogic(
-      density,
-      {
-        'none': '',
-        'light': '، حمل خفيف',
-        'moderate': '، حمل متوسط',
-        'heavy': '، حمل ثقيل',
-        'other': '، حمل ثقيل جدًا',
-      },
-    );
-    String _temp3 = intl.Intl.selectLogic(
-      overdue,
-      {
-        'yes': '، متأخرة',
-        'other': '',
-      },
-    );
+    String _temp2 = intl.Intl.selectLogic(density, {
+      'none': '',
+      'light': '، حمل خفيف',
+      'moderate': '، حمل متوسط',
+      'heavy': '، حمل ثقيل',
+      'other': '، حمل ثقيل جدًا',
+    });
+    String _temp3 = intl.Intl.selectLogic(overdue, {
+      'yes': '، متأخرة',
+      'other': '',
+    });
     return '$dateString$_temp0، $_temp1$_temp2$_temp3';
   }
 
@@ -5772,8 +5773,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calDetailTitle(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat.MMMMEEEEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -5885,7 +5887,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String energyOverlap(
-      String levelA, String rangeA, String levelB, String rangeB) {
+    String levelA,
+    String rangeA,
+    String levelB,
+    String rangeB,
+  ) {
     return 'لا يمكن أن تتداخل المناطق: ⁨$levelA⁩، ⁨$rangeA⁩ و⁨$levelB⁩، ⁨$rangeB⁩. لم يتغير شيء.';
   }
 
@@ -6291,7 +6297,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String capparseChipSemantic(
-      String type, String value, String state, String hint) {
+    String type,
+    String value,
+    String state,
+    String hint,
+  ) {
     return '⁨$type⁩، ⁨$value⁩، ⁨$state⁩. ⁨$hint⁩';
   }
 
@@ -9558,14 +9568,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reviewChange(String direction, int value) {
-    String _temp0 = intl.Intl.selectLogic(
-      direction,
-      {
-        'up': 'أعلى بنسبة $value% من الأسبوع الماضي',
-        'down': 'أقل بنسبة $value% من الأسبوع الماضي',
-        'other': 'مثل الأسبوع الماضي',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'up': 'أعلى بنسبة $value% من الأسبوع الماضي',
+      'down': 'أقل بنسبة $value% من الأسبوع الماضي',
+      'other': 'مثل الأسبوع الماضي',
+    });
     return '$_temp0';
   }
 
@@ -9589,14 +9596,11 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'نقطتين',
       one: 'نقطة',
     );
-    String _temp2 = intl.Intl.selectLogic(
-      direction,
-      {
-        'up': 'أعلى بمقدار $_temp0 من الأسبوع الماضي',
-        'down': 'أقل بمقدار $_temp1 من الأسبوع الماضي',
-        'other': 'مثل الأسبوع الماضي',
-      },
-    );
+    String _temp2 = intl.Intl.selectLogic(direction, {
+      'up': 'أعلى بمقدار $_temp0 من الأسبوع الماضي',
+      'down': 'أقل بمقدار $_temp1 من الأسبوع الماضي',
+      'other': 'مثل الأسبوع الماضي',
+    });
     return '$_temp2';
   }
 
@@ -9646,7 +9650,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String reviewMoodValue(double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPatternDigits(
-            locale: localeName, decimalDigits: 1);
+          locale: localeName,
+          decimalDigits: 1,
+        );
     final String valueString = valueNumberFormat.format(value);
 
     return '$valueString من 5';
@@ -9656,17 +9662,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String reviewMoodChange(String direction, double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPatternDigits(
-            locale: localeName, decimalDigits: 1);
+          locale: localeName,
+          decimalDigits: 1,
+        );
     final String valueString = valueNumberFormat.format(value);
 
-    String _temp0 = intl.Intl.selectLogic(
-      direction,
-      {
-        'up': 'أعلى بمقدار $valueString من الأسبوع الماضي',
-        'down': 'أقل بمقدار $valueString من الأسبوع الماضي',
-        'other': 'مثل الأسبوع الماضي',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'up': 'أعلى بمقدار $valueString من الأسبوع الماضي',
+      'down': 'أقل بمقدار $valueString من الأسبوع الماضي',
+      'other': 'مثل الأسبوع الماضي',
+    });
     return '$_temp0';
   }
 
@@ -13472,7 +13477,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fbudSummarySpoken(
-      String month, String spent, String budgeted, String state) {
+    String month,
+    String spent,
+    String budgeted,
+    String state,
+  ) {
     return '⁨$month⁩: أُنفق ⁨$spent⁩ من ⁨$budgeted⁩. ⁨$state⁩.';
   }
 
@@ -13959,7 +13968,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fsavToastBoth(
-      String account, String accountChange, String goal, String goalChange) {
+    String account,
+    String accountChange,
+    String goal,
+    String goalChange,
+  ) {
     return 'تم الحفظ. ⁨$account⁩ ⁨$accountChange⁩، و⁨$goal⁩ ⁨$goalChange⁩.';
   }
 
@@ -14618,8 +14631,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String frcptExportFileName(DateTime date) {
-    final intl.DateFormat dateDateFormat =
-        intl.DateFormat('yyyy-MM-dd', localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'yyyy-MM-dd',
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return 'receipts-$dateString.zip';
@@ -15301,6 +15316,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearPaletteGroupMinimal => 'بسيطة';
 
   @override
+  String get appearPaletteGroupBold => 'جريء';
+
+  @override
   String get appearPaletteGroupPrevious => 'مظاهر سابقة';
 
   @override
@@ -15332,6 +15350,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearPaletteEtchLine => 'رمادي فحمي دافئ وحبر، مع لون جمري واحد.';
+
+  @override
+  String get appearPaletteHeroLine =>
+      'كحلي لوحة القيادة وأزرق ملكي، مع إشارة سماوية واحدة.';
 
   @override
   String appearPaletteRowLabel(String name, String character) {
@@ -16124,8 +16146,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutDiagFailed => 'تعذّر نسخ التشخيص.';
 
   @override
-  String aboutDiagText(String version, String build, String platform,
-      String schema, String size) {
+  String aboutDiagText(
+    String version,
+    String build,
+    String platform,
+    String schema,
+    String size,
+  ) {
     return 'TaskFlow ⁨$version⁩ (البناء ⁨$build⁩)\nالمنصة: ⁨$platform⁩\nإصدار قاعدة البيانات: ⁨$schema⁩\nحجم قاعدة البيانات: ⁨$size⁩';
   }
 
@@ -20505,7 +20532,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlEstimatesSummary(
-      int total, String estimated, String spent, int accuracy) {
+    int total,
+    String estimated,
+    String spent,
+    int accuracy,
+  ) {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
@@ -20736,7 +20767,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String anlSpokenScore(
-      String title, String score, String parts, String compare) {
+    String title,
+    String score,
+    String parts,
+    String compare,
+  ) {
     return '⁨$title⁩: ⁨$score⁩. ⁨$parts⁩. ⁨$compare⁩';
   }
 
@@ -20902,7 +20937,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String actlogSpokenGone(
-      String action, String type, String name, String time) {
+    String action,
+    String type,
+    String name,
+    String time,
+  ) {
     return '⁨$action⁩ ⁨$type⁩ ⁨$name⁩، ⁨$time⁩. لم يعد موجودًا.';
   }
 
@@ -24989,7 +25028,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String stmtRowLabel(
-      String date, String description, String change, String balance) {
+    String date,
+    String description,
+    String change,
+    String balance,
+  ) {
     return '⁨$date⁩، ⁨$description⁩، التغيير ⁨$change⁩، الرصيد ⁨$balance⁩';
   }
 
@@ -25218,8 +25261,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fanlNeedsNetWorth => 'حساب واحد على الأقل وشهران للمقارنة';
 
   @override
-  String fanlNetWorthSummary(String first, String firstMonth, String last,
-      String lastMonth, String change) {
+  String fanlNetWorthSummary(
+    String first,
+    String firstMonth,
+    String last,
+    String lastMonth,
+    String change,
+  ) {
     return 'تغيّر صافي الثروة من ⁨$first⁩ في ⁨$firstMonth⁩ إلى ⁨$last⁩ في ⁨$lastMonth⁩، بفارق ⁨$change⁩.';
   }
 
@@ -25420,8 +25468,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fanlNeedsCompare => 'إنفاق في هذا الشهر أو الشهر السابق';
 
   @override
-  String fanlCompareSummary(String after, String spendAfter, String before,
-      String spendBefore, String change) {
+  String fanlCompareSummary(
+    String after,
+    String spendAfter,
+    String before,
+    String spendBefore,
+    String change,
+  ) {
     return 'بلغ الإنفاق في ⁨$after⁩ ⁨$spendAfter⁩، مقابل ⁨$spendBefore⁩ في ⁨$before⁩: ⁨$change⁩.';
   }
 
