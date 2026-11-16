@@ -55,7 +55,7 @@ void main() {
 
     testWidgets('an error never shows the exception text', (tester) async {
       await _pump(tester, _error(), onRetry: () {});
-      expect(find.text('Something went wrong'), findsOneWidget);
+      expect(find.text('Could not load this screen'), findsOneWidget);
       expect(find.textContaining('Sqlite'), findsNothing);
       expect(find.textContaining('secret'), findsNothing);
       expect(find.textContaining('Exception'), findsNothing);
@@ -175,7 +175,7 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(find.text('data 7'), findsOneWidget);
-      expect(find.text('Something went wrong'), findsNothing);
+      expect(find.text('Could not load this screen'), findsNothing);
     });
   });
 

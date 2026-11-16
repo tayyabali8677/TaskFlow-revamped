@@ -1,5 +1,5 @@
 /// P1-T25: loading and error states exist on every P1 list screen, at 360 px
-/// and 2x text. A failed load says "Something went wrong" with a retry and
+/// and 2x text. A failed load says "Could not load this screen" with a retry and
 /// never leaks the exception text; a pending load never shows the empty state.
 library;
 
@@ -72,7 +72,7 @@ void main() {
       addTearDown(never.close);
       await _open(tester, c, () => never.stream);
       expect(tester.takeException(), isNull);
-      expect(find.text('Something went wrong'), findsNothing);
+      expect(find.text('Could not load this screen'), findsNothing);
       expect(find.textContaining('No '), findsNothing,
           reason: 'loading must not read as "No ... yet"');
       await tester.pumpWidget(const SizedBox());

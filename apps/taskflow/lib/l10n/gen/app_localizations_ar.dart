@@ -323,7 +323,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonDismiss => 'إخفاء';
 
   @override
-  String get errorGenericTitle => 'حدث خطأ ما';
+  String get errorGenericTitle => 'تعذّر تحميل هذه الشاشة';
 
   @override
   String get errorGenericBody =>
@@ -6505,7 +6505,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get habitsLoadError => 'لم يضع شيء. حاول مرة أخرى بعد قليل.';
 
   @override
-  String get habitsEmptyTitle => 'عادات تكررها، ونحسبها لك';
+  String get habitsEmptyTitle => 'تتبّع العادات التي تكررها';
 
   @override
   String get habitsEmptyBody =>
@@ -10657,7 +10657,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesLoadErrorTitle => 'تعذّر تحميل الملاحظات';
 
   @override
-  String get notesLoadError => 'حدث خطأ أثناء قراءة ملاحظاتك. لم يضع شيء.';
+  String get notesLoadError => 'لم تُحمَّل ملاحظاتك. لم يضع شيء.';
 
   @override
   String get notesPaneEmpty => 'اختر ملاحظة لقراءتها هنا.';
@@ -10681,7 +10681,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get neditLoadErrorTitle => 'تعذّر فتح هذه الملاحظة';
 
   @override
-  String get neditLoadError => 'حدث خطأ أثناء قراءة الملاحظة. لم يتغير شيء.';
+  String get neditLoadError => 'لم تُحمَّل هذه الملاحظة. لم يتغير شيء.';
 
   @override
   String get neditChipSaving => 'جارٍ الحفظ';
@@ -10859,8 +10859,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get neditRelatedErrorTitle => 'تعذّر تحميل العناصر ذات الصلة';
 
   @override
-  String get neditRelatedError =>
-      'حدث خطأ أثناء قراءة ما ترتبط به هذه الملاحظة.';
+  String get neditRelatedError => 'لم يُحمَّل ما ترتبط به هذه الملاحظة.';
 
   @override
   String get neditRelatedEmpty =>
@@ -10888,7 +10887,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nverErrorTitle => 'تعذّر تحميل النسخ';
 
   @override
-  String get nverError => 'حدث خطأ أثناء قراءة النسخ المحفوظة. لم يتغير شيء.';
+  String get nverError => 'لم تُحمَّل النسخ المحفوظة. لم يتغير شيء.';
 
   @override
   String get nverEmptyTitle => 'لا نسخ محفوظة بعد';
@@ -11258,7 +11257,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get readingLoadErrorTitle => 'تعذّر تحميل قائمة القراءة';
 
   @override
-  String get readingLoadError => 'حدث خطأ أثناء قراءة قائمتك. لم يضع شيء.';
+  String get readingLoadError => 'لم تُحمَّل قائمة قراءتك. لم يضع شيء.';
 
   @override
   String get templatesTitle => 'القوالب';
@@ -11288,14 +11287,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesBuiltInErrorTitle => 'تعذّر إعداد القوالب المدمجة';
 
   @override
-  String get templatesBuiltInError =>
-      'حدث خطأ أثناء تجهيزها. قوالبك الخاصة لا تتأثر.';
+  String get templatesBuiltInError => 'قوالبك الخاصة لم تتأثر.';
 
   @override
   String get templatesLoadErrorTitle => 'تعذّر تحميل القوالب';
 
   @override
-  String get templatesLoadError => 'حدث خطأ أثناء قراءة قوالبك. لم يضع شيء.';
+  String get templatesLoadError => 'لم تُحمَّل قوالبك. لم يضع شيء.';
 
   @override
   String get templatesCustomEmptyTask =>
@@ -11453,7 +11451,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get templatesApplyFailed =>
-      'لم يُنشأ شيء. حدث خطأ ولم تُضف أي مهمة أو معلم أو مشروع. حاول مرة أخرى.';
+      'لم يُطبَّق القالب، لذا لم يُضف شيء. حاول مرة أخرى.';
 
   @override
   String get templatesApplyProjectName => 'اسم المشروع';
@@ -14827,12 +14825,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashChangeLess(int percent) {
-    return 'الإنفاق أقل بنسبة $percent بالمئة من الشهر الماضي.';
+    return 'الإنفاق أقل بنسبة $percent% من الشهر الماضي.';
   }
 
   @override
   String fdashChangeMore(int percent) {
-    return 'الإنفاق أكثر بنسبة $percent بالمئة من الشهر الماضي.';
+    return 'الإنفاق أعلى بنسبة $percent% من الشهر الماضي.';
   }
 
   @override
@@ -14950,7 +14948,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fdashRate(int percent) {
-    return 'معدل الادخار: $percent بالمئة من الدخل.';
+    return 'ادّخرت $percent% من دخلك.';
   }
 
   @override
@@ -15090,7 +15088,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearDensityBody =>
-      'مقدار المساحة التي تشغلها الصفوف وعناصر التحكم على الحاسوب. تحتفظ الهواتف بأهداف لمس بالحجم الكامل، وتحتفظ قائمة المهام التي ضبطتها بنفسك باختيارها.';
+      'تباعد الصفوف وعناصر التحكم على الحاسوب. تحتفظ الهواتف بأهداف لمس بالحجم الكامل. وتحتفظ قائمة المهام التي ضبطتها بنفسك بكثافتها.';
 
   @override
   String get appearDensityLabel => 'الكثافة';
@@ -15121,7 +15119,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearAccentBody =>
-      'يُستخدم للأزرار والتمييز والتقدم. يُعدَّل اللون عند الحاجة ليبقى النص عليه مقروءًا.';
+      'يُستخدم للأزرار والتمييز والتقدم. نعدّله عند الحاجة ليبقى النص مقروءًا.';
 
   @override
   String get appearAccentTeal => 'أخضر مزرق';
@@ -16053,7 +16051,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sysstMigratingBody =>
-      'يفتح TaskFlow قاعدة بياناتك. بعد التحديث قد يستغرق هذا لحظة. يُرجى إبقاء التطبيق مفتوحًا.';
+      'يحدّث TaskFlow بياناتك. قد يستغرق هذا دقيقة. أبقِ التطبيق مفتوحًا.';
 
   @override
   String get sysstMigratingLabel => 'جارٍ فتح قاعدة البيانات';
@@ -16981,7 +16979,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get rcardHintHeading => 'كيف تفتحها';
+  String get rcardHintHeading => 'كيف تحصل عليها';
 
   @override
   String get rcardNoMatchTitle => 'لا بطاقات مطابقة';
@@ -20173,7 +20171,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'اليومين السابقين',
       one: 'اليوم السابق',
     );
-    return 'لا شيء في $_temp0 للمقارنة';
+    return 'لا بيانات في $_temp0';
   }
 
   @override
@@ -20192,7 +20190,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get anlFigHabits => 'انتظام العادات';
 
   @override
-  String get anlFigHabitsNeeds => 'يحتاج إلى يوم عادة مجدول في هذه الفترة';
+  String get anlFigHabitsNeeds => 'جدول يوم عادة لترى هذا';
 
   @override
   String get anlFigStreak => 'السلسلة النشطة';
@@ -23866,7 +23864,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get blockerOverride15 => 'إيقاف مؤقت 15 دقيقة';
 
   @override
-  String get blockerOverrideOnce => 'فتح مرة واحدة';
+  String get blockerOverrideOnce => 'السماح مرة واحدة';
 
   @override
   String get blockerOverrideNeedsBlocking => 'متاح فقط أثناء حجب جلسة تركيز.';

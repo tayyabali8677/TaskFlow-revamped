@@ -173,9 +173,8 @@ void main() {
       expect(find.descendant(of: card, matching: spoken('₨ 3,000.00')),
           findsOneWidget);
       // Spending 2,000 against 400 last month: 400 percent more.
-      expect(find.text('Spending is 400 percent more than last month.'),
-          findsOneWidget);
-      expect(find.text('Savings rate: 60 percent of income.'), findsOneWidget);
+      expect(find.text('Spending is up 400% on last month.'), findsOneWidget);
+      expect(find.text('You saved 60% of income.'), findsOneWidget);
       expect(spoken('Income ₨ 5,000.00, spending ₨ 2,000.00'), findsOneWidget);
       await unmount(tester);
     });

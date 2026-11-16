@@ -458,8 +458,12 @@ class _Empty extends StatelessWidget {
           runSpacing: TfSpacing.s3,
           children: [
             for (final (name, icon) in starters)
+              // The row is already a button and the plus carries "add"
+              // (P13-T06); a screen reader still hears "Add <name>".
               TfButton.secondary(
-                label: l10n.habitsStarterAdd(name),
+                label: name,
+                icon: TfIcons.add,
+                semanticLabel: l10n.habitsStarterAdd(name),
                 onPressed: () => actions.addStarter(name, icon),
               ),
           ],

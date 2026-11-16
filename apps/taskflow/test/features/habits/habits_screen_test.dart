@@ -376,7 +376,7 @@ void main() {
       await tester.pumpAndSettle();
       await h.settle();
       expect(await h.write(() => _repo(h).find(habit.id)), isNull);
-      expect(find.text('Habits you repeat, counted for you'), findsOneWidget);
+      expect(find.text('Track habits you repeat'), findsOneWidget);
       expectToast('Deleted Read', action: 'Undo');
       await tapToastAction(tester, 'Undo');
       await h.settle();
@@ -462,8 +462,12 @@ void main() {
       // 900 px tall: the header grew by the Progress link and wraps, which
       // pushed the starters below the fold of an 800 px window.
       final h = await _open(tester, size: const Size(1280, 900));
-      expect(find.text('Habits you repeat, counted for you'), findsOneWidget);
-      await tester.tap(find.text('Add Read'));
+      expect(find.text('Track habits you repeat'), findsOneWidget);
+      // P13-T06: the starter shows the bare name with a plus; a screen
+      // reader still hears "Add Read".
+      expect(find.text('Add Read'), findsNothing);
+      expect(find.bySemanticsLabel('Add Read'), findsOneWidget);
+      await tester.tap(find.text('Read'));
       await tester.pumpAndSettle();
       await h.settle();
       final rows = await h.write(() => _repo(h).list());

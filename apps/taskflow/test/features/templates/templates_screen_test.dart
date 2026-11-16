@@ -358,7 +358,10 @@ void main() {
       await tester.tap(find.text('Create'));
       await tester.pumpAndSettle();
       await h.settle();
-      expect(find.textContaining('Nothing was created'), findsOneWidget);
+      expect(
+          find.text('The template was not applied, so nothing was added. '
+              'Try again.'),
+          findsOneWidget);
       expect(find.textContaining('disk is full'), findsNothing);
       final tasks = h.container.read(taskRepositoryProvider);
       expect(await h.write(() => tasks.search('Step')), isEmpty);

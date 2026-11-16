@@ -318,7 +318,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonDismiss => 'Dismiss';
 
   @override
-  String get errorGenericTitle => 'Something went wrong';
+  String get errorGenericTitle => 'Could not load this screen';
 
   @override
   String get errorGenericBody =>
@@ -6334,7 +6334,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitsLoadError => 'Nothing was lost. Try again in a moment.';
 
   @override
-  String get habitsEmptyTitle => 'Habits you repeat, counted for you';
+  String get habitsEmptyTitle => 'Track habits you repeat';
 
   @override
   String get habitsEmptyBody =>
@@ -10375,8 +10375,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesLoadErrorTitle => 'Notes could not be loaded';
 
   @override
-  String get notesLoadError =>
-      'Something went wrong while reading your notes. Nothing was lost.';
+  String get notesLoadError => 'Your notes did not load. Nothing was lost.';
 
   @override
   String get notesPaneEmpty => 'Select a note to read it here.';
@@ -10400,8 +10399,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get neditLoadErrorTitle => 'This note could not be opened';
 
   @override
-  String get neditLoadError =>
-      'Something went wrong while reading the note. Nothing was changed.';
+  String get neditLoadError => 'This note did not load. Nothing was changed.';
 
   @override
   String get neditChipSaving => 'Saving';
@@ -10580,8 +10578,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get neditRelatedErrorTitle => 'Related items could not be loaded';
 
   @override
-  String get neditRelatedError =>
-      'Something went wrong while reading what this note is linked to.';
+  String get neditRelatedError => 'What this note links to did not load.';
 
   @override
   String get neditRelatedEmpty =>
@@ -10610,7 +10607,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nverError =>
-      'Something went wrong while reading the saved versions. Nothing was changed.';
+      'The saved versions did not load. Nothing was changed.';
 
   @override
   String get nverEmptyTitle => 'No saved versions yet';
@@ -10973,7 +10970,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingLoadError =>
-      'Something went wrong while reading your list. Nothing was lost.';
+      'Your reading list did not load. Nothing was lost.';
 
   @override
   String get templatesTitle => 'Templates';
@@ -11004,15 +11001,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The built-in templates could not be set up';
 
   @override
-  String get templatesBuiltInError =>
-      'Something went wrong while preparing them. Your own templates are not affected.';
+  String get templatesBuiltInError => 'Your own templates are not affected.';
 
   @override
   String get templatesLoadErrorTitle => 'Templates could not be loaded';
 
   @override
   String get templatesLoadError =>
-      'Something went wrong while reading your templates. Nothing was lost.';
+      'Your templates did not load. Nothing was lost.';
 
   @override
   String get templatesCustomEmptyTask =>
@@ -11152,7 +11148,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templatesApplyFailed =>
-      'Nothing was created. Something went wrong, and no task, milestone or project was added. Try again.';
+      'The template was not applied, so nothing was added. Try again.';
 
   @override
   String get templatesApplyProjectName => 'Project name';
@@ -14472,12 +14468,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fdashChangeLess(int percent) {
-    return 'Spending is $percent percent less than last month.';
+    return 'Spending is down $percent% on last month.';
   }
 
   @override
   String fdashChangeMore(int percent) {
-    return 'Spending is $percent percent more than last month.';
+    return 'Spending is up $percent% on last month.';
   }
 
   @override
@@ -14590,7 +14586,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fdashRate(int percent) {
-    return 'Savings rate: $percent percent of income.';
+    return 'You saved $percent% of income.';
   }
 
   @override
@@ -14728,7 +14724,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearDensityBody =>
-      'How much room rows and controls take on a computer. Phones keep full-size touch targets, and a task list you set yourself keeps its own choice.';
+      'Row and control spacing on a computer. Phones keep full-size touch targets. A task list you set up yourself keeps its own density.';
 
   @override
   String get appearDensityLabel => 'Density';
@@ -14759,7 +14755,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearAccentBody =>
-      'Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.';
+      'Used for buttons, highlights and progress. We adjust it where needed so text stays readable.';
 
   @override
   String get appearAccentTeal => 'Teal';
@@ -15681,7 +15677,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sysstMigratingBody =>
-      'TaskFlow is opening your database. After an update this can take a moment. Please keep the app open.';
+      'TaskFlow is updating your data. This can take a minute. Keep the app open.';
 
   @override
   String get sysstMigratingLabel => 'Opening the database';
@@ -16586,7 +16582,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rcardHintHeading => 'How to unlock';
+  String get rcardHintHeading => 'How to earn it';
 
   @override
   String get rcardNoMatchTitle => 'No cards match';
@@ -19623,7 +19619,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$days days',
       one: 'day',
     );
-    return 'Nothing in the previous $_temp0 to compare with';
+    return 'No data in the previous $_temp0';
   }
 
   @override
@@ -19642,7 +19638,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get anlFigHabits => 'Habit consistency';
 
   @override
-  String get anlFigHabitsNeeds => 'Needs a scheduled habit day in this period';
+  String get anlFigHabitsNeeds => 'Schedule a habit day to see this';
 
   @override
   String get anlFigStreak => 'Active streak';
@@ -23222,7 +23218,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockerOverride15 => 'Pause 15 minutes';
 
   @override
-  String get blockerOverrideOnce => 'Unlock once';
+  String get blockerOverrideOnce => 'Allow once';
 
   @override
   String get blockerOverrideNeedsBlocking =>

@@ -445,7 +445,11 @@ void main() {
       final h = await _open(tester);
       expect(find.text('A short checklist for every day'), findsOneWidget);
       expect(find.textContaining('no skipped days'), findsOneWidget);
-      await tester.tap(find.text('Add Drink water'));
+      // P13-T06: the starter shows the bare name with a plus; a screen
+      // reader still hears "Add Drink water".
+      expect(find.text('Add Drink water'), findsNothing);
+      expect(find.bySemanticsLabel('Add Drink water'), findsOneWidget);
+      await tester.tap(find.text('Drink water'));
       await tester.pumpAndSettle();
       await h.settle();
       expect((await h.write(() => _repo(h).listItems())).single.name,

@@ -309,7 +309,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonDismiss => '关闭';
 
   @override
-  String get errorGenericTitle => '出错了';
+  String get errorGenericTitle => '无法加载此页面';
 
   @override
   String get errorGenericBody => '你的数据是安全的。请重试；如果问题持续出现，请重启 TaskFlow。';
@@ -6098,7 +6098,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get habitsLoadError => '没有丢失任何内容。请稍后重试。';
 
   @override
-  String get habitsEmptyTitle => '重复做的习惯，自动为你计数';
+  String get habitsEmptyTitle => '记录你重复做的习惯';
 
   @override
   String get habitsEmptyBody => '习惯是你在每周选定的日子里做的事。每天打卡，连续天数和完成率会根据你完成的日子自动计算。';
@@ -10033,7 +10033,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notesLoadErrorTitle => '无法加载笔记';
 
   @override
-  String get notesLoadError => '读取你的笔记时出错。没有丢失任何内容。';
+  String get notesLoadError => '你的笔记未能加载。没有丢失任何内容。';
 
   @override
   String get notesPaneEmpty => '选择一篇笔记即可在这里阅读。';
@@ -10057,7 +10057,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get neditLoadErrorTitle => '无法打开此笔记';
 
   @override
-  String get neditLoadError => '读取笔记时出错。未做任何更改。';
+  String get neditLoadError => '这条笔记未能加载。未做任何更改。';
 
   @override
   String get neditChipSaving => '正在保存';
@@ -10230,7 +10230,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get neditRelatedErrorTitle => '无法加载相关内容';
 
   @override
-  String get neditRelatedError => '读取此笔记的关联内容时出错。';
+  String get neditRelatedError => '这条笔记的关联内容未能加载。';
 
   @override
   String get neditRelatedEmpty => '此笔记还没有关联任何内容。可通过工具栏关联笔记或任务。';
@@ -10257,7 +10257,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nverErrorTitle => '无法加载版本';
 
   @override
-  String get nverError => '读取已保存的版本时出错。未做任何更改。';
+  String get nverError => '已保存的版本未能加载。未做任何更改。';
 
   @override
   String get nverEmptyTitle => '还没有已保存的版本';
@@ -10608,7 +10608,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readingLoadErrorTitle => '无法加载阅读清单';
 
   @override
-  String get readingLoadError => '读取你的清单时出错。没有丢失任何内容。';
+  String get readingLoadError => '你的阅读清单未能加载。没有丢失任何内容。';
 
   @override
   String get templatesTitle => '模板';
@@ -10638,13 +10638,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get templatesBuiltInErrorTitle => '无法设置内置模板';
 
   @override
-  String get templatesBuiltInError => '准备内置模板时出错。你自己的模板不受影响。';
+  String get templatesBuiltInError => '你自己的模板不受影响。';
 
   @override
   String get templatesLoadErrorTitle => '无法加载模板';
 
   @override
-  String get templatesLoadError => '读取你的模板时出错。没有丢失任何内容。';
+  String get templatesLoadError => '你的模板未能加载。没有丢失任何内容。';
 
   @override
   String get templatesCustomEmptyTask => '你还没有创建任务模板。可以复制一个内置模板，或新建一个。';
@@ -10774,7 +10774,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get templatesApplyBusy => '正在创建';
 
   @override
-  String get templatesApplyFailed => '未创建任何内容。出错了，没有添加任何任务、里程碑或项目。请重试。';
+  String get templatesApplyFailed => '模板未能应用，因此没有添加任何内容。请重试。';
 
   @override
   String get templatesApplyProjectName => '项目名称';
@@ -13964,12 +13964,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fdashChangeLess(int percent) {
-    return '支出比上月少 $percent%。';
+    return '支出比上月减少 $percent%。';
   }
 
   @override
   String fdashChangeMore(int percent) {
-    return '支出比上月多 $percent%。';
+    return '支出比上月增加 $percent%。';
   }
 
   @override
@@ -14079,7 +14079,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fdashRate(int percent) {
-    return '储蓄率：占收入的 $percent%。';
+    return '你存下了收入的 $percent%。';
   }
 
   @override
@@ -14214,8 +14214,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appearDensityTitle => '密度';
 
   @override
-  String get appearDensityBody =>
-      '在电脑上，行和控件占用多少空间。手机保留全尺寸触控区域，而你自己设置过的任务列表会保持它自己的选择。';
+  String get appearDensityBody => '电脑上行与控件的间距。手机保留全尺寸触控区域。你自己设置过的任务列表保留它自己的密度。';
 
   @override
   String get appearDensityLabel => '密度';
@@ -14244,7 +14243,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appearAccentTitle => '强调色';
 
   @override
-  String get appearAccentBody => '用于按钮、高亮和进度。必要时会调整颜色，以确保其上的文字清晰可读。';
+  String get appearAccentBody => '用于按钮、高亮和进度。必要时我们会调整它，让文字保持清晰可读。';
 
   @override
   String get appearAccentTeal => '青绿色';
@@ -15130,7 +15129,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sysstMigratingTitle => '正在准备你的数据';
 
   @override
-  String get sysstMigratingBody => 'TaskFlow 正在打开你的数据库。更新后这可能需要片刻。请保持应用打开。';
+  String get sysstMigratingBody => 'TaskFlow 正在更新你的数据。这可能需要一分钟。请保持应用打开。';
 
   @override
   String get sysstMigratingLabel => '正在打开数据库';
@@ -15986,7 +15985,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get rcardHintHeading => '如何解锁';
+  String get rcardHintHeading => '如何获得';
 
   @override
   String get rcardNoMatchTitle => '没有匹配的卡牌';
@@ -18912,7 +18911,7 @@ class AppLocalizationsZh extends AppLocalizations {
       locale: localeName,
       other: '$days 天',
     );
-    return '前 $_temp0没有内容可比较';
+    return '前 $_temp0没有数据';
   }
 
   @override
@@ -18931,7 +18930,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get anlFigHabits => '习惯坚持率';
 
   @override
-  String get anlFigHabitsNeeds => '需要本期内有安排的习惯日';
+  String get anlFigHabitsNeeds => '安排一个习惯日即可查看';
 
   @override
   String get anlFigStreak => '当前连续天数';
@@ -22338,7 +22337,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get blockerOverride15 => '暂停 15 分钟';
 
   @override
-  String get blockerOverrideOnce => '解锁一次';
+  String get blockerOverrideOnce => '允许一次';
 
   @override
   String get blockerOverrideNeedsBlocking => '仅在专注时段正在拦截时可用。';

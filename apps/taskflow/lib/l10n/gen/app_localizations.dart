@@ -623,7 +623,7 @@ abstract class AppLocalizations {
   /// Shown by ErrorBoundary for any provider error. It never includes the exception text.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong'**
+  /// **'Could not load this screen'**
   String get errorGenericTitle;
 
   /// No description provided for @errorGenericBody.
@@ -9891,7 +9891,7 @@ abstract class AppLocalizations {
   /// No description provided for @habitsEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Habits you repeat, counted for you'**
+  /// **'Track habits you repeat'**
   String get habitsEmptyTitle;
 
   /// No description provided for @habitsEmptyBody.
@@ -16029,7 +16029,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading your notes. Nothing was lost.'**
+  /// **'Your notes did not load. Nothing was lost.'**
   String get notesLoadError;
 
   /// No description provided for @notesPaneEmpty.
@@ -16077,7 +16077,7 @@ abstract class AppLocalizations {
   /// No description provided for @neditLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading the note. Nothing was changed.'**
+  /// **'This note did not load. Nothing was changed.'**
   String get neditLoadError;
 
   /// No description provided for @neditChipSaving.
@@ -16401,7 +16401,7 @@ abstract class AppLocalizations {
   /// No description provided for @neditRelatedError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading what this note is linked to.'**
+  /// **'What this note links to did not load.'**
   String get neditRelatedError;
 
   /// No description provided for @neditRelatedEmpty.
@@ -16455,7 +16455,7 @@ abstract class AppLocalizations {
   /// No description provided for @nverError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading the saved versions. Nothing was changed.'**
+  /// **'The saved versions did not load. Nothing was changed.'**
   String get nverError;
 
   /// No description provided for @nverEmptyTitle.
@@ -17043,7 +17043,7 @@ abstract class AppLocalizations {
   /// No description provided for @readingLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading your list. Nothing was lost.'**
+  /// **'Your reading list did not load. Nothing was lost.'**
   String get readingLoadError;
 
   /// No description provided for @templatesTitle.
@@ -17103,7 +17103,7 @@ abstract class AppLocalizations {
   /// No description provided for @templatesBuiltInError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while preparing them. Your own templates are not affected.'**
+  /// **'Your own templates are not affected.'**
   String get templatesBuiltInError;
 
   /// No description provided for @templatesLoadErrorTitle.
@@ -17115,7 +17115,7 @@ abstract class AppLocalizations {
   /// No description provided for @templatesLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while reading your templates. Nothing was lost.'**
+  /// **'Your templates did not load. Nothing was lost.'**
   String get templatesLoadError;
 
   /// No description provided for @templatesCustomEmptyTask.
@@ -17277,7 +17277,7 @@ abstract class AppLocalizations {
   /// No description provided for @templatesApplyFailed.
   ///
   /// In en, this message translates to:
-  /// **'Nothing was created. Something went wrong, and no task, milestone or project was added. Try again.'**
+  /// **'The template was not applied, so nothing was added. Try again.'**
   String get templatesApplyFailed;
 
   /// No description provided for @templatesApplyProjectName.
@@ -22499,13 +22499,13 @@ abstract class AppLocalizations {
   /// No description provided for @fdashChangeLess.
   ///
   /// In en, this message translates to:
-  /// **'Spending is {percent} percent less than last month.'**
+  /// **'Spending is down {percent}% on last month.'**
   String fdashChangeLess(int percent);
 
   /// No description provided for @fdashChangeMore.
   ///
   /// In en, this message translates to:
-  /// **'Spending is {percent} percent more than last month.'**
+  /// **'Spending is up {percent}% on last month.'**
   String fdashChangeMore(int percent);
 
   /// No description provided for @fdashChangeNone.
@@ -22661,7 +22661,7 @@ abstract class AppLocalizations {
   /// No description provided for @fdashRate.
   ///
   /// In en, this message translates to:
-  /// **'Savings rate: {percent} percent of income.'**
+  /// **'You saved {percent}% of income.'**
   String fdashRate(int percent);
 
   /// No description provided for @fdashRateNone.
@@ -22913,7 +22913,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearDensityBody.
   ///
   /// In en, this message translates to:
-  /// **'How much room rows and controls take on a computer. Phones keep full-size touch targets, and a task list you set yourself keeps its own choice.'**
+  /// **'Row and control spacing on a computer. Phones keep full-size touch targets. A task list you set up yourself keeps its own density.'**
   String get appearDensityBody;
 
   /// No description provided for @appearDensityLabel.
@@ -22967,7 +22967,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearAccentBody.
   ///
   /// In en, this message translates to:
-  /// **'Used for buttons, highlights and progress. A colour is adjusted when needed so text on it stays readable.'**
+  /// **'Used for buttons, highlights and progress. We adjust it where needed so text stays readable.'**
   String get appearAccentBody;
 
   /// No description provided for @appearAccentTeal.
@@ -24576,7 +24576,7 @@ abstract class AppLocalizations {
   /// No description provided for @sysstMigratingBody.
   ///
   /// In en, this message translates to:
-  /// **'TaskFlow is opening your database. After an update this can take a moment. Please keep the app open.'**
+  /// **'TaskFlow is updating your data. This can take a minute. Keep the app open.'**
   String get sysstMigratingBody;
 
   /// No description provided for @sysstMigratingLabel.
@@ -26022,7 +26022,7 @@ abstract class AppLocalizations {
   /// No description provided for @rcardHintHeading.
   ///
   /// In en, this message translates to:
-  /// **'How to unlock'**
+  /// **'How to earn it'**
   String get rcardHintHeading;
 
   /// No description provided for @rcardNoMatchTitle.
@@ -30450,7 +30450,7 @@ abstract class AppLocalizations {
   /// No description provided for @anlDeltaNoBase.
   ///
   /// In en, this message translates to:
-  /// **'Nothing in the previous {days, plural, =1{day} other{{days} days}} to compare with'**
+  /// **'No data in the previous {days, plural, =1{day} other{{days} days}}'**
   String anlDeltaNoBase(int days);
 
   /// No description provided for @anlFigCompleted.
@@ -30486,7 +30486,7 @@ abstract class AppLocalizations {
   /// No description provided for @anlFigHabitsNeeds.
   ///
   /// In en, this message translates to:
-  /// **'Needs a scheduled habit day in this period'**
+  /// **'Schedule a habit day to see this'**
   String get anlFigHabitsNeeds;
 
   /// No description provided for @anlFigStreak.
@@ -35936,7 +35936,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockerOverrideOnce.
   ///
   /// In en, this message translates to:
-  /// **'Unlock once'**
+  /// **'Allow once'**
   String get blockerOverrideOnce;
 
   /// No description provided for @blockerOverrideNeedsBlocking.
