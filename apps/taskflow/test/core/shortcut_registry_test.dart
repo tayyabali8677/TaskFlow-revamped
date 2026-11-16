@@ -24,6 +24,9 @@ const _notCommands = <String, String>{
   'shell/desktop_shell.dart':
       'Tab on an empty page moves focus to the sidebar: focus traversal, '
           'not a command',
+  'features/calendar/heatmap/heatmap_grid.dart':
+      'arrow, Home and End move the selected day inside the focused grid: '
+          'cursor movement in a widget, not an app command',
 };
 
 final _readsKeys = RegExp(
