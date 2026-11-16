@@ -111,7 +111,10 @@ void main() {
         seed: (repo) => _seedRead(repo, done: [0, 1, 2, 4]),
       );
       expect(find.text('Read'), findsOneWidget);
-      expect(find.text('3 days'), findsWidgets); // current streak
+      // P13-T02: the current streak is a day number (it starts at Day 1);
+      // the best run stays a length.
+      expect(find.text('Day 3'), findsWidgets); // current streak
+      expect(find.text('3 days'), findsWidgets); // best
       expect(find.text('Habits'), findsWidgets);
       expect(find.text('1 of 1 due today are done'), findsOneWidget);
       expect(find.text('1 active streak'), findsOneWidget);

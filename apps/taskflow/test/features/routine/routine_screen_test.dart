@@ -118,7 +118,8 @@ void main() {
       expect(find.text('Vitamins'), findsOneWidget);
       expect(find.text('Water'), findsOneWidget);
       expect(find.text('1 of 2 done'), findsOneWidget);
-      expect(find.text('3 days'), findsOneWidget);
+      // P13-T02: a streak is a day number, from Day 1.
+      expect(find.text('Day 3'), findsOneWidget);
       expect(find.text('8 a day'), findsOneWidget);
       await _unmount(tester);
     });

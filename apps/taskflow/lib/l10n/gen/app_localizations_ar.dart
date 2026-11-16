@@ -6406,13 +6406,28 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String habitsStreakDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اليوم $count',
+      many: 'اليوم $count',
+      few: 'اليوم $count',
+      two: 'اليوم $count',
+      one: 'اليوم $count',
+      zero: 'جاهز لليوم الأول',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitsStreakLine(String current, String best) {
-    return 'السلسلة ⁨$current⁩، الأفضل ⁨$best⁩';
+    return 'السلسلة: ⁨$current⁩، الأفضل ⁨$best⁩';
   }
 
   @override
   String habitsStreakLineRest(String current, String best) {
-    return 'السلسلة ⁨$current⁩، الأفضل ⁨$best⁩. غير مستحقة اليوم.';
+    return 'السلسلة: ⁨$current⁩، الأفضل ⁨$best⁩. غير مستحقة اليوم.';
   }
 
   @override
@@ -7056,11 +7071,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count يوم',
-      many: '$count يومًا',
-      few: '$count أيام',
-      two: 'يومان',
-      one: 'يوم واحد',
+      other: 'اليوم $count',
+      many: 'اليوم $count',
+      few: 'اليوم $count',
+      two: 'اليوم $count',
+      one: 'اليوم $count',
+      zero: 'جاهز لليوم الأول',
     );
     return '$_temp0';
   }
@@ -7514,11 +7530,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'سلسلة $days يوم',
-      many: 'سلسلة $days يومًا',
-      few: 'سلسلة $days أيام',
-      two: 'سلسلة يومين',
-      one: 'سلسلة يوم واحد',
+      other: 'سلسلة التركيز: اليوم $days',
+      many: 'سلسلة التركيز: اليوم $days',
+      few: 'سلسلة التركيز: اليوم $days',
+      two: 'سلسلة التركيز: اليوم $days',
+      one: 'سلسلة التركيز: اليوم $days',
+      zero: 'سلسلة التركيز: جاهزة لليوم الأول',
     );
     return '$_temp0';
   }
@@ -16329,6 +16346,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String onboardChoicesMade(int made, int total) {
+    return 'تم اتخاذ $made من $total خيارات';
+  }
+
+  @override
+  String get onboardLookTitle => 'اختر مظهرًا';
+
+  @override
+  String get onboardLookBody =>
+      'يتغير TaskFlow فور اختيارك. كل السمات موجودة في الإعدادات، تحت «المظهر».';
+
+  @override
   String get onboardSkip => 'تخطي الإعداد';
 
   @override
@@ -16361,7 +16390,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardWelcomeBody =>
-      'المهام والوقت والعادات والملاحظات والمال في مكان واحد يبقى على أجهزتك. خياران سريعان يجعلانه يناسبك؛ ويمكن تغييرهما لاحقًا.';
+      'المهام والوقت والعادات والملاحظات والمال في تطبيق واحد، محفوظة على أجهزتك. ثلاثة خيارات سريعة تضبطه؛ ويمكنك تغييرها كلها لاحقًا.';
 
   @override
   String get onboardFocusTitle => 'فيمَ ستستخدمه؟';

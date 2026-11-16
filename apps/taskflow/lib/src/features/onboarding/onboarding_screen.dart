@@ -1,10 +1,20 @@
-/// First-run setup (S-92, P7-T41): three steps, skippable at any time.
+/// First-run setup (S-92, P7-T41, P13-T02): four steps, skippable at any
+/// time.
 ///
 /// 1. What you will use it for (Work, Personal, Study), a starting point for
 ///    which modules to show.
-/// 2. Which modules to show. The app has nine optional ones; showing all of
+/// 2. A look: one theme per character, applied the moment it is picked (the
+///    whole screen changes, so the choice is seen, not described). The full
+///    list stays in Settings, Appearance.
+/// 3. Which modules to show. The app has nine optional ones; showing all of
 ///    them to a new person is the old app's biggest usability failure.
-/// 3. Ready: optional sample data, then finish.
+/// 4. Ready: optional sample data, then finish.
+///
+/// The bar under the step line counts real choices, not steps passed
+/// (P13-T02): use, look and modules, plus the language when one was chosen
+/// on this device. A choice counts when the person makes it here or when the
+/// device already holds it from earlier; walking past a step with Next does
+/// not fill the bar.
 ///
 /// Setup is all or nothing (see `onboarding_providers.dart`): a failure leaves
 /// nothing half done and the same screen offers another try. Skip changes
@@ -19,17 +29,50 @@ import 'package:go_router/go_router.dart';
 import 'package:tf_domain/tf_domain.dart' show Priority;
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../di/locale_providers.dart';
 import '../../di/platform.dart';
+import '../../di/theme_providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_router.dart';
 import '../settings/data_backup/confirm_dialog.dart';
+import '../settings/appearance/theme_picker.dart' show ThemeCard;
 import '../settings/data_backup/shared_widgets.dart';
 import 'module_chooser.dart';
 import 'modules.dart';
 import 'onboarding_providers.dart';
 
 /// The number of steps, for the rail.
-const int onboardingSteps = 3;
+const int onboardingSteps = 4;
+
+/// How many real choices are made, of how many (P13-T02). [language] counts
+/// only when a language was chosen on this device: it is then a choice made,
+/// never one still owed.
+({int made, int total}) onboardingChoices({
+  required bool language,
+  required bool focus,
+  required bool look,
+  required bool modules,
+}) {
+  var made = 0;
+  if (language) made++;
+  if (focus) made++;
+  if (look) made++;
+  if (modules) made++;
+  return (made: made, total: 3 + (language ? 1 : 0));
+}
+
+/// The themes the look step offers: the first of each group except the
+/// earlier looks (fewer choices up front), plus the one in use when it is
+/// not among them.
+List<TfPalette> onboardingLooks(String currentId) {
+  final looks = [
+    for (final (group, palettes) in TfPalettes.grouped())
+      if (group != TfPaletteGroup.previous) palettes.first,
+  ];
+  final current = TfPalettes.byId(currentId);
+  if (current != null && !looks.contains(current)) looks.add(current);
+  return looks;
+}
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -43,6 +86,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final Set<SetupFocus> _focus = {};
   ModuleSelection? _selection;
   bool _sample = false;
+  bool _lookPicked = false;
+  bool _modulesEdited = false;
   bool _busy = false;
   bool _failed = false;
   double? _progress;
@@ -145,13 +190,36 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     // A computer window gets two columns: the choices, and a quiet preview of
     // the Today screen they lead to. A phone and a narrow window keep one.
     final wide = !android && MediaQuery.sizeOf(context).width >= 960;
+    final earlier = ref.watch(onboardingEarlierChoicesProvider).asData?.value;
+    final choices = onboardingChoices(
+      language: !ref.watch(languageProvider).followsSystem,
+      focus: _focus.isNotEmpty,
+      look: _lookPicked || (earlier?.theme ?? false),
+      modules: _modulesEdited || (earlier?.modules ?? false),
+    );
 
     final Widget body = switch (_step) {
       0 => _FocusStep(focus: _focus, onChanged: _toggleFocus),
-      1 => _ModulesStep(
+      1 => _LookStep(
+          selectedId: ref.watch(themeProvider),
+          onPicked: (p) {
+            setState(() => _lookPicked = true);
+            // Applied at once, like Settings; a failed write puts the old
+            // theme back by itself.
+            unawaited(
+              ref
+                  .read(themeProvider.notifier)
+                  .setPalette(p.id)
+                  .catchError((Object _) {}),
+            );
+          },
+        ),
+      2 => _ModulesStep(
           selection: _current,
-          onChanged: (m, on) =>
-              setState(() => _selection = _current.withEnabled(m, on)),
+          onChanged: (m, on) => setState(() {
+            _modulesEdited = true;
+            _selection = _current.withEnabled(m, on);
+          }),
         ),
       _ => _ReadyStep(
           selection: _current,
@@ -243,12 +311,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               ),
                             ],
                           )),
+                  Text(
+                    l10n.onboardChoicesMade(choices.made, choices.total),
+                    key: const ValueKey('onboarding-choices'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: c.textSecondary,
+                    ),
+                  ),
                   const SizedBox(height: TfSpacing.s2),
                   ExcludeSemantics(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(TfRadius.sm),
                       child: LinearProgressIndicator(
-                        value: (_step + 1) / onboardingSteps,
+                        key: const ValueKey('onboarding-progress'),
+                        value: choices.made / choices.total,
                         minHeight: 4,
                         backgroundColor: c.surfaceSubtle,
                         color: c.primary,
@@ -378,6 +454,55 @@ class _FocusStep extends StatelessWidget {
               ],
             ),
           ),
+      ],
+    );
+  }
+}
+
+class _LookStep extends StatelessWidget {
+  const _LookStep({required this.selectedId, required this.onPicked});
+
+  final String selectedId;
+  final ValueChanged<TfPalette> onPicked;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.onboardLookTitle,
+            style: theme.textTheme.headlineLarge,
+          ),
+        ),
+        const SizedBox(height: TfSpacing.s3),
+        Text(l10n.onboardLookBody, style: theme.textTheme.bodyLarge),
+        const SizedBox(height: TfSpacing.s5),
+        Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: l10n.appearPaletteLabel,
+          child: FocusTraversalGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final p in onboardingLooks(selectedId))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: TfSpacing.s3),
+                    child: ThemeCard(
+                      palette: p,
+                      selected: p.id == selectedId,
+                      onTap: () => onPicked(p),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }

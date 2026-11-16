@@ -6242,13 +6242,25 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String habitsStreakDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دن $count',
+      one: 'دن $count',
+      zero: 'پہلے دن کے لیے تیار',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitsStreakLine(String current, String best) {
-    return 'سلسلہ ⁨$current⁩، بہترین ⁨$best⁩';
+    return 'سلسلہ: ⁨$current⁩، بہترین ⁨$best⁩';
   }
 
   @override
   String habitsStreakLineRest(String current, String best) {
-    return 'سلسلہ ⁨$current⁩، بہترین ⁨$best⁩۔ آج مقررہ نہیں۔';
+    return 'سلسلہ: ⁨$current⁩، بہترین ⁨$best⁩۔ آج مقررہ نہیں۔';
   }
 
   @override
@@ -6889,8 +6901,9 @@ class AppLocalizationsUr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count دن',
-      one: '1 دن',
+      other: 'دن $count',
+      one: 'دن $count',
+      zero: 'پہلے دن کے لیے تیار',
     );
     return '$_temp0';
   }
@@ -7333,8 +7346,9 @@ class AppLocalizationsUr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days دن کا سلسلہ',
-      one: '1 دن کا سلسلہ',
+      other: 'فوکس کا سلسلہ: دن $days',
+      one: 'فوکس کا سلسلہ: دن $days',
+      zero: 'فوکس کا سلسلہ: پہلے دن کے لیے تیار',
     );
     return '$_temp0';
   }
@@ -15960,6 +15974,18 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String onboardChoicesMade(int made, int total) {
+    return '$total میں سے $made انتخاب کیے گئے';
+  }
+
+  @override
+  String get onboardLookTitle => 'ایک انداز چنیں';
+
+  @override
+  String get onboardLookBody =>
+      'انتخاب کرتے ہی TaskFlow بدل جاتا ہے۔ تمام تھیمز ترتیبات میں \"ظاہری شکل\" کے تحت ہیں۔';
+
+  @override
   String get onboardSkip => 'سیٹ اپ چھوڑیں';
 
   @override
@@ -15992,7 +16018,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get onboardWelcomeBody =>
-      'کام، وقت، عادات، نوٹس اور پیسے ایک ہی جگہ پر جو آپ کے آلات پر رہتی ہے۔ دو مختصر انتخاب اسے آپ کے مطابق بناتے ہیں؛ دونوں بعد میں بدلے جا سکتے ہیں۔';
+      'کام، وقت، عادات، نوٹس اور پیسے ایک ایپ میں، آپ کے آلات پر محفوظ۔ تین مختصر انتخاب اسے ترتیب دیتے ہیں؛ آپ انہیں بعد میں بدل سکتے ہیں۔';
 
   @override
   String get onboardFocusTitle => 'آپ اسے کس لیے استعمال کریں گے؟';

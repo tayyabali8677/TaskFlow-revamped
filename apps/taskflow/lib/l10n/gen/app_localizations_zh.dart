@@ -5999,13 +5999,24 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String habitsStreakDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '第 $count 天',
+      zero: '准备开始第 1 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitsStreakLine(String current, String best) {
-    return '连续 $current 天，最佳 $best 天';
+    return '连续：$current，最佳 $best';
   }
 
   @override
   String habitsStreakLineRest(String current, String best) {
-    return '连续 $current 天，最佳 $best 天。今天无需完成。';
+    return '连续：$current，最佳 $best。今天无需完成。';
   }
 
   @override
@@ -6634,7 +6645,8 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 天',
+      other: '第 $count 天',
+      zero: '准备开始第 1 天',
     );
     return '$_temp0';
   }
@@ -7070,7 +7082,8 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '连续 $days 天',
+      other: '专注连续：第 $days 天',
+      zero: '专注连续：准备开始第 1 天',
     );
     return '$_temp0';
   }
@@ -15381,6 +15394,17 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String onboardChoicesMade(int made, int total) {
+    return '已做出 $made/$total 项选择';
+  }
+
+  @override
+  String get onboardLookTitle => '选择外观';
+
+  @override
+  String get onboardLookBody => '一选择，TaskFlow 就会立即改变。所有主题都在“设置”的“外观”中。';
+
+  @override
   String get onboardSkip => '跳过设置';
 
   @override
@@ -15412,7 +15436,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardWelcomeBody =>
-      '任务、时间、习惯、笔记和财务集中在一个只保存在你设备上的地方。两个简单的选择让它更适合你；之后都可以更改。';
+      '任务、时间、习惯、笔记和财务都在一个应用里，保存在你的设备上。三个简单的选择即可完成设置；之后都可以更改。';
 
   @override
   String get onboardFocusTitle => '你打算用它做什么？';

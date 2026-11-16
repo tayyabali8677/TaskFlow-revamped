@@ -6276,13 +6276,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String habitsStreakDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Día $count',
+      one: 'Día $count',
+      zero: 'Listo para el día 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitsStreakLine(String current, String best) {
-    return 'Racha $current, mejor $best';
+    return 'Racha: $current, mejor $best';
   }
 
   @override
   String habitsStreakLineRest(String current, String best) {
-    return 'Racha $current, mejor $best. Hoy no toca.';
+    return 'Racha: $current, mejor $best. Hoy no toca.';
   }
 
   @override
@@ -6925,8 +6937,9 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count días',
-      one: '1 día',
+      other: 'Día $count',
+      one: 'Día $count',
+      zero: 'Listo para el día 1',
     );
     return '$_temp0';
   }
@@ -7372,8 +7385,9 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Racha de $days días',
-      one: 'Racha de 1 día',
+      other: 'Racha de concentración: día $days',
+      one: 'Racha de concentración: día $days',
+      zero: 'Racha de concentración: lista para el día 1',
     );
     return '$_temp0';
   }
@@ -16051,6 +16065,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String onboardChoicesMade(int made, int total) {
+    return '$made de $total elecciones hechas';
+  }
+
+  @override
+  String get onboardLookTitle => 'Elige un aspecto';
+
+  @override
+  String get onboardLookBody =>
+      'TaskFlow cambia en cuanto eliges uno. Todos los temas están en Ajustes, en Apariencia.';
+
+  @override
   String get onboardSkip => 'Omitir configuración';
 
   @override
@@ -16083,7 +16109,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardWelcomeBody =>
-      'Tareas, tiempo, hábitos, notas y dinero en un solo lugar que se queda en tus dispositivos. Dos elecciones rápidas lo adaptan a ti; ambas se pueden cambiar después.';
+      'Tareas, tiempo, hábitos, notas y dinero en una sola app, guardados en tus dispositivos. Tres elecciones rápidas la configuran; puedes cambiarlas todas después.';
 
   @override
   String get onboardFocusTitle => '¿Para qué lo vas a usar?';

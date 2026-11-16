@@ -6678,6 +6678,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get exportFailedNotice => _p(super.exportFailedNotice);
   @override
+  String get onboardLookTitle => _p(super.onboardLookTitle);
+  @override
+  String get onboardLookBody => _p(super.onboardLookBody);
+  @override
   String get onboardSkip => _p(super.onboardSkip);
   @override
   String get onboardSkipTitle => _p(super.onboardSkipTitle);
@@ -10750,6 +10754,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String habitsDays(int count) => _p(super.habitsDays(count));
   @override
+  String habitsStreakDay(int count) => _p(super.habitsStreakDay(count));
+  @override
   String habitsStreakLine(String current, String best) =>
       _p(super.habitsStreakLine(current, best));
   @override
@@ -12031,6 +12037,9 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String onboardStepOf(int step, int total) =>
       _p(super.onboardStepOf(step, total));
+  @override
+  String onboardChoicesMade(int made, int total) =>
+      _p(super.onboardChoicesMade(made, total));
   @override
   String onboardReadySummary(int shown, int total) =>
       _p(super.onboardReadySummary(shown, total));

@@ -11,6 +11,8 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:taskflow/l10n/gen/app_localizations_en.dart';
 import 'package:taskflow/src/di/data_providers.dart';
+import 'package:taskflow/src/di/locale_providers.dart' show LanguageKeys;
+import 'package:taskflow/src/di/theme_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/onboarding/demo_banner.dart';
@@ -183,7 +185,7 @@ void main() {
       final h = await _app(tester, firstRun: true);
       expect(_path(h), onboardingPath);
       expect(find.byType(OnboardingScreen), findsOneWidget);
-      expect(find.text('Step 1 of 3'), findsOneWidget);
+      expect(find.text('Step 1 of 4'), findsOneWidget);
       expect(_nav('today'), findsNothing, reason: 'no navigation yet');
 
       _router(h).go('/finance');
@@ -200,11 +202,15 @@ void main() {
           reason: 'it can be run again by address');
     });
 
-    testWidgets('three steps: starting point, modules, ready', (tester) async {
+    testWidgets('four steps: starting point, look, modules, ready',
+        (tester) async {
       final h = await _app(tester, firstRun: true);
       await _tap(h, find.text('Work'));
       await _tap(h, find.text('Next'));
-      expect(find.text('Step 2 of 3'), findsOneWidget);
+      expect(find.text('Step 2 of 4'), findsOneWidget);
+      expect(find.text('Pick a look'), findsOneWidget);
+      await _tap(h, find.text('Next'));
+      expect(find.text('Step 3 of 4'), findsOneWidget);
       expect(find.text('Choose what to show'), findsOneWidget);
       expect(find.text('Today, Tasks and Settings are always shown.'),
           findsOneWidget);
@@ -213,11 +219,11 @@ void main() {
         expect(find.byKey(ValueKey('module-${m.name}')), findsOneWidget);
       }
       await _tap(h, find.text('Next'));
-      expect(find.text('Step 3 of 3'), findsOneWidget);
+      expect(find.text('Step 4 of 4'), findsOneWidget);
       expect(find.text('You are ready'), findsOneWidget);
       expect(find.text('7 of 9 modules are shown.'), findsOneWidget);
       await _tap(h, find.text('Back'));
-      expect(find.text('Step 2 of 3'), findsOneWidget);
+      expect(find.text('Step 3 of 4'), findsOneWidget);
       await _tap(h, find.text('Next'));
 
       await _tap(h, find.text('Finish'));
@@ -233,6 +239,7 @@ void main() {
     testWidgets('the module list can be edited by hand', (tester) async {
       final h = await _app(tester, firstRun: true);
       await _tap(h, find.text('Next'));
+      await _tap(h, find.text('Next'));
       await _tap(h, find.text('Finance'));
       await _tap(h, find.text('Automations'));
       await _tap(h, find.text('Next'));
@@ -246,6 +253,7 @@ void main() {
 
     testWidgets('Skip asks first, then changes nothing', (tester) async {
       final h = await _app(tester, firstRun: true);
+      await _tap(h, find.text('Next'));
       await _tap(h, find.text('Next'));
       await _tap(h, find.text('Finance'));
       await _tap(h, find.text('Skip setup'));
@@ -279,6 +287,7 @@ void main() {
       await _tap(h, find.text('Run setup again'));
       expect(find.byType(OnboardingScreen), findsOneWidget);
       await _tap(h, find.text('Next'));
+      await _tap(h, find.text('Next'));
       final finance = tester.widget<TfCheckbox>(
         find.descendant(
           of: find.byKey(const ValueKey('module-finance')),
@@ -307,22 +316,89 @@ void main() {
       expect(focused(), 'Next');
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await _settle(h);
-      expect(find.text('Step 2 of 3'), findsOneWidget);
+      expect(find.text('Step 2 of 4'), findsOneWidget);
     });
 
     testWidgets('the step line is announced', (tester) async {
       final handle = tester.ensureSemantics();
       final h = await _app(tester, firstRun: true);
-      final node = tester.getSemantics(find.text('Step 1 of 3'));
+      final node = tester.getSemantics(find.text('Step 1 of 4'));
       expect(node.flagsCollection.isLiveRegion, isTrue);
       await _tap(h, find.text('Next'));
-      expect(find.bySemanticsLabel('Step 2 of 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Step 2 of 4'), findsOneWidget);
       handle.dispose();
+    });
+  });
+
+  group('progress counts real choices (P13-T02)', () {
+    double bar(WidgetTester tester) => tester
+        .widget<LinearProgressIndicator>(
+            find.byKey(const ValueKey('onboarding-progress')))
+        .value!;
+
+    testWidgets('Next alone fills nothing; each real choice does',
+        (tester) async {
+      final h = await _app(tester, firstRun: true);
+      expect(find.text('0 of 3 choices made'), findsOneWidget);
+      expect(bar(tester), 0);
+      await _tap(h, find.text('Next'));
+      await _tap(h, find.text('Next'));
+      expect(find.text('Step 3 of 4'), findsOneWidget);
+      expect(find.text('0 of 3 choices made'), findsOneWidget,
+          reason: 'walking past two steps is not progress');
+      await _tap(h, find.text('Back'));
+      await _tap(h, find.text('Back'));
+      await _tap(h, find.text('Study'));
+      expect(find.text('1 of 3 choices made'), findsOneWidget);
+      await _tap(h, find.text('Next'));
+      await _tap(h, find.byKey(const ValueKey('theme-etch')));
+      expect(find.text('2 of 3 choices made'), findsOneWidget);
+      await _tap(h, find.text('Next'));
+      await _tap(h, find.text('Finance'));
+      expect(find.text('3 of 3 choices made'), findsOneWidget);
+      expect(bar(tester), 1);
+    });
+
+    testWidgets('the look applies at once and is stored', (tester) async {
+      final h = await _app(tester, firstRun: true);
+      await _tap(h, find.text('Next'));
+      // One theme per character, not the whole catalogue.
+      for (final id in ['grove', 'alpine_ledger', 'ember_moss', 'etch']) {
+        expect(find.byKey(ValueKey('theme-$id')), findsOneWidget);
+      }
+      expect(find.byKey(const ValueKey('theme-classic')), findsNothing);
+      await _tap(h, find.byKey(const ValueKey('theme-etch')));
+      expect(h.container.read(themeProvider), 'etch');
+      expect(await _pref(h, ThemeKeys.theme), 'etch');
+    });
+
+    testWidgets('a language and a theme chosen earlier count as made',
+        (tester) async {
+      final h = await _app(
+        tester,
+        firstRun: true,
+        prefs: {ThemeKeys.theme: 'tidewater', LanguageKeys.language: 'en'},
+      );
+      await _settle(h);
+      expect(find.text('2 of 4 choices made'), findsOneWidget);
+      await _tap(h, find.text('Next'));
+      // The look in use is offered even when it is an earlier one.
+      expect(find.byKey(const ValueKey('theme-tidewater')), findsOneWidget);
+    });
+
+    test('the count never exceeds the total', () {
+      final none = onboardingChoices(
+          language: false, focus: false, look: false, modules: false);
+      expect((none.made, none.total), (0, 3));
+      final all = onboardingChoices(
+          language: true, focus: true, look: true, modules: true);
+      expect((all.made, all.total), (4, 4));
     });
   });
 
   group('sample data', () {
     Future<void> finishWithSample(AppHarness h) async {
+      await _tap(h, find.text('Next'));
       await _tap(h, find.text('Next'));
       await _tap(h, find.text('Next'));
       await _tap(h, find.text('Add sample data'));
@@ -426,6 +502,7 @@ void main() {
       await _tap(h, find.text('Work'));
       await _tap(h, find.text('Next'));
       await _tap(h, find.text('Next'));
+      await _tap(h, find.text('Next'));
       await _tap(h, find.text('Add sample data'));
 
       _store.failKey = onboardingCompletedKey; // the very last write
@@ -467,6 +544,7 @@ void main() {
       );
       _router(h).go(onboardingPath);
       await _settle(h);
+      await _tap(h, find.text('Next'));
       await _tap(h, find.text('Next'));
       await _tap(h, find.text('Notes'));
       await _tap(h, find.text('Next'));
@@ -665,7 +743,7 @@ void main() {
       for (final brightness in Brightness.values) {
         final tag = '${platform.name} ${brightness.name}';
 
-        testWidgets('$tag: the three steps, with sample data and a failure',
+        testWidgets('$tag: the four steps, with sample data and a failure',
             (tester) async {
           final h = await _app(
             tester,
@@ -678,6 +756,8 @@ void main() {
           );
           expect(tester.takeException(), isNull, reason: 'step 1');
           await _tap(h, find.text('Work'));
+          await _tap(h, find.text('Next'));
+          expect(tester.takeException(), isNull, reason: 'look step');
           await _tap(h, find.text('Next'));
           expect(tester.takeException(), isNull, reason: 'step 2');
           // The whole module list scrolls.

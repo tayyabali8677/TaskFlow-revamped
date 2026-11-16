@@ -6235,13 +6235,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String habitsStreakDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Day $count',
+      zero: 'Ready for day 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String habitsStreakLine(String current, String best) {
-    return 'Streak $current, best $best';
+    return 'Streak: $current, best $best';
   }
 
   @override
   String habitsStreakLineRest(String current, String best) {
-    return 'Streak $current, best $best. Not due today.';
+    return 'Streak: $current, best $best. Not due today.';
   }
 
   @override
@@ -6882,8 +6893,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '1 day',
+      other: 'Day $count',
+      zero: 'Ready for day 1',
     );
     return '$_temp0';
   }
@@ -7326,8 +7337,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days day streak',
-      one: '1 day streak',
+      other: 'Focus streak: day $days',
+      zero: 'Focus streak: ready for day 1',
     );
     return '$_temp0';
   }
@@ -15943,6 +15954,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String onboardChoicesMade(int made, int total) {
+    return '$made of $total choices made';
+  }
+
+  @override
+  String get onboardLookTitle => 'Pick a look';
+
+  @override
+  String get onboardLookBody =>
+      'TaskFlow changes as soon as you pick one. Every theme is in Settings, under Appearance.';
+
+  @override
   String get onboardSkip => 'Skip setup';
 
   @override
@@ -15975,7 +15998,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardWelcomeBody =>
-      'Tasks, time, habits, notes and money in one place that stays on your devices. Two quick choices make it fit you; both can be changed later.';
+      'Tasks, time, habits, notes and money in one app, stored on your devices. Three quick choices set it up; you can change them all later.';
 
   @override
   String get onboardFocusTitle => 'What will you use it for?';

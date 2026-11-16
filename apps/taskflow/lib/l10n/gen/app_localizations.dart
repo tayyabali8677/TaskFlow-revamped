@@ -9732,16 +9732,22 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 day} other{{count} days}}'**
   String habitsDays(int count);
 
+  /// The current streak as a day number. A streak starts at day 1; a streak that ended reads as ready for day 1, never as zero or broken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Ready for day 1} other{Day {count}}}'**
+  String habitsStreakDay(int count);
+
   /// No description provided for @habitsStreakLine.
   ///
   /// In en, this message translates to:
-  /// **'Streak {current}, best {best}'**
+  /// **'Streak: {current}, best {best}'**
   String habitsStreakLine(String current, String best);
 
   /// No description provided for @habitsStreakLineRest.
   ///
   /// In en, this message translates to:
-  /// **'Streak {current}, best {best}. Not due today.'**
+  /// **'Streak: {current}, best {best}. Not due today.'**
   String habitsStreakLineRest(String current, String best);
 
   /// No description provided for @habitsRateText.
@@ -10725,7 +10731,7 @@ abstract class AppLocalizations {
   /// No description provided for @routineStreakDays.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  /// **'{count, plural, =0{Ready for day 1} other{Day {count}}}'**
   String routineStreakDays(int count);
 
   /// No description provided for @routineTargetText.
@@ -11415,7 +11421,7 @@ abstract class AppLocalizations {
   /// No description provided for @focusStreak.
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, one{1 day streak} other{{days} day streak}}'**
+  /// **'{days, plural, =0{Focus streak: ready for day 1} other{Focus streak: day {days}}}'**
   String focusStreak(int days);
 
   /// No description provided for @focusSessionsCount.
@@ -24981,6 +24987,24 @@ abstract class AppLocalizations {
   /// **'Step {step} of {total}'**
   String onboardStepOf(int step, int total);
 
+  /// Under the step line of first-run setup. Counts only choices the person really made (or made earlier), never the steps passed.
+  ///
+  /// In en, this message translates to:
+  /// **'{made} of {total} choices made'**
+  String onboardChoicesMade(int made, int total);
+
+  /// No description provided for @onboardLookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look'**
+  String get onboardLookTitle;
+
+  /// No description provided for @onboardLookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow changes as soon as you pick one. Every theme is in Settings, under Appearance.'**
+  String get onboardLookBody;
+
   /// No description provided for @onboardSkip.
   ///
   /// In en, this message translates to:
@@ -25044,7 +25068,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardWelcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Tasks, time, habits, notes and money in one place that stays on your devices. Two quick choices make it fit you; both can be changed later.'**
+  /// **'Tasks, time, habits, notes and money in one app, stored on your devices. Three quick choices set it up; you can change them all later.'**
   String get onboardWelcomeBody;
 
   /// No description provided for @onboardFocusTitle.

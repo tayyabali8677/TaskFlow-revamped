@@ -244,11 +244,11 @@ class HabitRowTile extends StatelessWidget {
             child: Text(
               model.scheduledToday
                   ? l10n.habitsStreakLine(
-                      l10n.habitsDays(model.streak.current),
+                      l10n.habitsStreakDay(model.streak.current),
                       l10n.habitsDays(model.streak.longest),
                     )
                   : l10n.habitsStreakLineRest(
-                      l10n.habitsDays(model.streak.current),
+                      l10n.habitsStreakDay(model.streak.current),
                       l10n.habitsDays(model.streak.longest),
                     ),
               style: theme.textTheme.bodySmall?.copyWith(
@@ -287,7 +287,7 @@ class HabitRowTile extends StatelessWidget {
         SizedBox(
           width: _wideStreakWidth,
           child: Text(
-            l10n.habitsDays(model.streak.current),
+            l10n.habitsStreakDay(model.streak.current),
             style: theme.textTheme.bodyMedium,
           ),
         ),
