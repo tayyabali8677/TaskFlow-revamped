@@ -160,7 +160,7 @@ void main() {
 
   test('Hero: blue primary (never red), a cyan signal of its own hue', () {
     double hue(Color c) => HSVColor.fromColor(c).hue;
-    final hero = TfPalettes.hero;
+    const hero = TfPalettes.hero;
     expect(hero.name, 'Hero');
     expect(hero.signal.sharesAccent, isFalse);
     for (final s in [hero.light, hero.dark]) {

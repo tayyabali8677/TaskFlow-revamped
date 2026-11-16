@@ -38,6 +38,7 @@ import 'checkbox.dart';
 import 'chip.dart';
 import 'due_label.dart';
 import 'skeleton.dart';
+import 'strike_sweep.dart';
 
 /// Where a dragged row would land.
 enum TfTaskRowDrop { none, above, below }
@@ -302,8 +303,6 @@ final class TfTaskRowState extends State<TfTaskRow> {
 
     final titleStyle = (compact ? text.bodyMedium : text.bodyLarge)!.copyWith(
       color: w.completed ? c.textMuted : c.textPrimary,
-      decoration: w.completed ? TextDecoration.lineThrough : null,
-      decorationColor: c.textMuted,
     );
     final checkSide = touch ? TfTouchTarget.android : TfTouchTarget.desktop;
     final lineHeight =
@@ -363,10 +362,14 @@ final class TfTaskRowState extends State<TfTaskRow> {
                           child: AnimatedDefaultTextStyle(
                             duration: motion.fast,
                             style: titleStyle,
-                            child: TfBidiText(
-                              w.title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                            child: TfStrikeSweep(
+                              struck: w.completed,
+                              color: c.textMuted,
+                              child: TfBidiText(
+                                w.title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                         ),
@@ -835,10 +838,14 @@ final class TfTaskRowState extends State<TfTaskRow> {
             child: AnimatedDefaultTextStyle(
               duration: motion.fast,
               style: titleStyle,
-              child: TfBidiText(
-                w.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              child: TfStrikeSweep(
+                struck: w.completed,
+                color: c.textMuted,
+                child: TfBidiText(
+                  w.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
           ),

@@ -70,6 +70,7 @@ export 'src/components/icon_picker.dart';
 export 'src/components/due_label.dart';
 export 'src/components/recurrence_summary.dart';
 export 'src/components/task_row.dart';
+export 'src/components/strike_sweep.dart';
 export 'src/components/now_line.dart';
 export 'src/components/energy_band.dart';
 export 'src/components/block_chip.dart';
