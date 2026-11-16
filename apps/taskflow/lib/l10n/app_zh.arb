@@ -6381,9 +6381,7 @@
   "vmodelDownload": "下载模型（{size}）",
   "vmodelCancel": "取消下载",
   "vmodelDelete": "删除模型",
-  "vmodelLanguageNote": "此模型只能识别英语。以后可能会支持其他语言。",
   "vmodelConsentTitle": "下载语音模型？",
-  "vmodelConsentBody": "TaskFlow 将从 Hugging Face 下载 {size}。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频不会离开设备，也不会被保存。只有在你按下“说话”时才会请求麦克风权限。",
   "vmodelConsentConfirm": "下载",
   "vmodelConsentCancel": "暂不",
   "vmodelDeleteTitle": "删除语音模型？",
@@ -6395,6 +6393,15 @@
   "vmodelPanelNoModel": "语音输入需要语音模型，但尚未下载。打字输入照常可用。",
   "vmodelPanelOpenSettings": "打开语音设置",
   "vmodelPaletteCommand": "语音输入设置",
+  "vmodelLanguageTitle": "你说的语言",
+  "vmodelLanguageBody": "每种语言都有自己的语音模型，在你需要时单独下载。",
+  "vmodelLanguageAuto": "与应用相同：{language}",
+  "vmodelLanguageAutoFallback": "与应用相同：{language} 没有语音模型，因此使用英语",
+  "vmodelLanguageNone": "{language} 没有语音模型：TaskFlow 使用的离线引擎 sherpa-onnx 目前还没有发布该语言的流式模型。请选择另一种说话语言，或直接输入。",
+  "vmodelLanguageLocked": "请先完成或取消下载，再选择其他语言。",
+  "vmodelUnderstandsOne": "此模型可识别{language}。",
+  "vmodelUnderstandsMulti": "此模型可识别阿拉伯语、中文、英语、印度尼西亚语、日语、俄语、泰语和越南语。它很大，因为包含了所有这些语言。",
+  "vmodelConsentFor": "TaskFlow 将从 {host} 下载{language}语音模型（{size}）；如果无法访问，则从 {mirror} 下载。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频从不离开设备，也从不保存。只有在你按下“说话”时才会请求麦克风权限。",
 
   "appblockLimitsTitle": "应用屏蔽能做什么、不能做什么",
   "appblockLimitsDoes": "专注时段进行期间，TaskFlow 大约每秒检查一次当前打开的应用。如果它在你的列表中，会有一条提示覆盖它，并提供返回 TaskFlow 的按钮。",
@@ -6427,6 +6434,5 @@
   "appblockScheduleNow": "时间表正在生效，直到 {time}。",
   "appblockScheduleNext": "下次按时间表屏蔽：{when}。",
   "appblockScheduleLimit": "按时间表屏蔽仅在 TaskFlow 运行时有效。在专注时段之外，没有任何机制让它保持运行，因此 Android 可能会关闭它，之后在你再次打开 TaskFlow 之前不会屏蔽任何内容。",
-  "appblockScheduleLocked": "时间表生效期间，严格模式会锁定它。",
-  "appblockScheduleSaveFailed": "无法保存时间表。没有任何更改。"
+  "appblockScheduleLocked": "时间表生效期间，严格模式会锁定它。"
 }

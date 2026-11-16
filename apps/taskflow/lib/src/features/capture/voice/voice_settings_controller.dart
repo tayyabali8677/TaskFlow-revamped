@@ -76,6 +76,11 @@ class VoiceSettingsController extends Notifier<VoiceSettingsState> {
   @override
   VoiceSettingsState build() {
     ref.onDispose(() => unawaited(_download?.cancel()));
+    // Another model (a choice, or the app's language changed): read its
+    // state; each model has its own folder (P16-K7).
+    ref.listen(voiceModelSpecProvider, (before, now) {
+      if (before?.id != now.id) unawaited(_refreshPhase());
+    });
     unawaited(_restore());
     return const VoiceSettingsState();
   }
@@ -93,6 +98,27 @@ class VoiceSettingsController extends Notifier<VoiceSettingsState> {
     final phase = await _installedPhase();
     if (!ref.mounted) return;
     state = state.copyWith(loaded: true, enabled: enabled, phase: phase);
+  }
+
+  Future<void> _refreshPhase() async {
+    if (state.phase == VoiceModelPhase.downloading) return;
+    state = state.copyWith(phase: VoiceModelPhase.unknown, clearProblem: true);
+    final phase = await _installedPhase();
+    if (ref.mounted && state.phase == VoiceModelPhase.unknown) {
+      state = state.copyWith(phase: phase);
+    }
+  }
+
+  /// Chooses the model by its id, or null for the app's language. Refused
+  /// while a download runs (cancel it first).
+  Future<void> chooseModel(String? id) async {
+    if (state.phase == VoiceModelPhase.downloading) return;
+    try {
+      await ref.read(voiceModelChoiceProvider.notifier).choose(id);
+      if (ref.mounted) state = state.copyWith(saveFailed: false);
+    } on Object {
+      if (ref.mounted) state = state.copyWith(saveFailed: true);
+    }
   }
 
   Future<VoiceModelPhase> _installedPhase() async {

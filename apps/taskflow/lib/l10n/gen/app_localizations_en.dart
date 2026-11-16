@@ -24775,16 +24775,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vmodelDelete => 'Delete the model';
 
   @override
-  String get vmodelLanguageNote =>
-      'This model understands English only. Other languages may come later.';
-
-  @override
   String get vmodelConsentTitle => 'Download the speech model?';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'TaskFlow will download $size from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.';
-  }
 
   @override
   String get vmodelConsentConfirm => 'Download';
@@ -24822,6 +24813,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'Voice input settings';
+
+  @override
+  String get vmodelLanguageTitle => 'Language you speak';
+
+  @override
+  String get vmodelLanguageBody =>
+      'Each language has its own speech model, downloaded separately when you ask.';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return 'Same as the app: $language';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return 'Same as the app: $language has no speech model, so English is used';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return 'There is no speech model for $language: sherpa-onnx, the offline engine TaskFlow uses, publishes no streaming model for it yet. Choose another language to speak, or type.';
+  }
+
+  @override
+  String get vmodelLanguageLocked =>
+      'Finish or cancel the download before you choose another language.';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return 'This model understands $language.';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      'This model understands Arabic, Chinese, English, Indonesian, Japanese, Russian, Thai and Vietnamese. It is large because it holds them all.';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'TaskFlow will download the $language speech model, $size, from $host (or from $mirror if that cannot be reached). Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.';
+  }
 
   @override
   String get appblockLimitsTitle => 'What app blocking can and cannot do';
@@ -24939,8 +24971,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appblockScheduleLocked =>
       'Strict mode holds the schedule while it blocks.';
-
-  @override
-  String get appblockScheduleSaveFailed =>
-      'The schedule could not be saved. Nothing was changed.';
 }

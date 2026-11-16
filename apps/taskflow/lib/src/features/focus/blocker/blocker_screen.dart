@@ -431,8 +431,8 @@ class _Schedule extends ConsumerWidget {
       if (end != null) {
         line = l10n.appblockScheduleNow(end);
       } else if (next != null) {
-        line = l10n
-            .appblockScheduleNext('${dayName(next.weekday)} ${clock(next)}');
+        final when = '${dayName(next.weekday)} ${clock(next)}';
+        line = l10n.appblockScheduleNext(when);
       }
     }
 

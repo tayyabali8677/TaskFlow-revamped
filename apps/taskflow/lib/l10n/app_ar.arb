@@ -6381,9 +6381,7 @@
   "vmodelDownload": "تنزيل النموذج (\u2068{size}\u2069)",
   "vmodelCancel": "إلغاء التنزيل",
   "vmodelDelete": "حذف النموذج",
-  "vmodelLanguageNote": "يفهم هذا النموذج الإنجليزية فقط. قد تأتي لغات أخرى لاحقًا.",
   "vmodelConsentTitle": "تنزيل نموذج الكلام؟",
-  "vmodelConsentBody": "سيُنزّل TaskFlow \u2068{size}\u2069 من Hugging Face. استخدم Wi-Fi إن كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت ولا يُحفَظ أبدًا. لا يُطلَب الميكروفون إلا عندما تضغط «تحدّث».",
   "vmodelConsentConfirm": "تنزيل",
   "vmodelConsentCancel": "ليس الآن",
   "vmodelDeleteTitle": "حذف نموذج الكلام؟",
@@ -6395,6 +6393,15 @@
   "vmodelPanelNoModel": "يحتاج الإدخال الصوتي إلى نموذج الكلام، ولم يُنزَّل بعد. الكتابة تعمل كالمعتاد.",
   "vmodelPanelOpenSettings": "فتح إعدادات الصوت",
   "vmodelPaletteCommand": "إعدادات الإدخال الصوتي",
+  "vmodelLanguageTitle": "اللغة التي تتحدث بها",
+  "vmodelLanguageBody": "لكل لغة نموذج كلام خاص بها، يُنزَّل بشكل منفصل عندما تطلب ذلك.",
+  "vmodelLanguageAuto": "مثل التطبيق: \u2068{language}\u2069",
+  "vmodelLanguageAutoFallback": "مثل التطبيق: لا يوجد نموذج كلام لـ \u2068{language}\u2069، لذا تُستخدم الإنجليزية",
+  "vmodelLanguageNone": "لا يوجد نموذج كلام لـ \u2068{language}\u2069: لم ينشر sherpa-onnx، المحرك غير المتصل الذي يستخدمه TaskFlow، نموذجاً متدفقاً لها بعد. اختر لغة أخرى للتحدث، أو اكتب.",
+  "vmodelLanguageLocked": "أكمل التنزيل أو ألغه قبل اختيار لغة أخرى.",
+  "vmodelUnderstandsOne": "يفهم هذا النموذج \u2068{language}\u2069.",
+  "vmodelUnderstandsMulti": "يفهم هذا النموذج العربية والصينية والإنجليزية والإندونيسية واليابانية والروسية والتايلاندية والفيتنامية. حجمه كبير لأنه يضمها كلها.",
+  "vmodelConsentFor": "سينزّل TaskFlow نموذج الكلام لـ \u2068{language}\u2069، بحجم \u2068{size}\u2069، من \u2068{host}\u2069 (أو من \u2068{mirror}\u2069 إذا تعذّر الوصول إليه). استخدم Wi-Fi إذا كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت أبداً ولا يُحفظ. لا يُطلب الميكروفون إلا عند الضغط على تحدّث.",
 
   "appblockLimitsTitle": "ما يستطيعه حظر التطبيقات وما لا يستطيعه",
   "appblockLimitsDoes": "أثناء جلسة التركيز، يتحقق TaskFlow تقريبًا كل ثانية من التطبيق المفتوح. إن كان في قائمتك، يغطيه إشعار بزر للعودة إلى TaskFlow.",
@@ -6427,6 +6434,5 @@
   "appblockScheduleNow": "الجدول يعمل الآن حتى {time}.",
   "appblockScheduleNext": "الحظر المجدول التالي: \u2068{when}\u2069.",
   "appblockScheduleLimit": "يعمل الحظر المجدول فقط أثناء تشغيل TaskFlow. خارج جلسة التركيز لا شيء يبقيه يعمل، لذا قد يغلقه Android، وعندها لا يُحظر شيء حتى تفتح TaskFlow مرة أخرى.",
-  "appblockScheduleLocked": "يقفل الوضع الصارم الجدول أثناء الحظر.",
-  "appblockScheduleSaveFailed": "تعذّر حفظ الجدول. لم يتغير شيء."
+  "appblockScheduleLocked": "يقفل الوضع الصارم الجدول أثناء الحظر."
 }

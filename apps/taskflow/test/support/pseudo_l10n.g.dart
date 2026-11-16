@@ -10148,8 +10148,6 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get vmodelDelete => _p(super.vmodelDelete);
   @override
-  String get vmodelLanguageNote => _p(super.vmodelLanguageNote);
-  @override
   String get vmodelConsentTitle => _p(super.vmodelConsentTitle);
   @override
   String get vmodelConsentConfirm => _p(super.vmodelConsentConfirm);
@@ -10173,6 +10171,14 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get vmodelPanelOpenSettings => _p(super.vmodelPanelOpenSettings);
   @override
   String get vmodelPaletteCommand => _p(super.vmodelPaletteCommand);
+  @override
+  String get vmodelLanguageTitle => _p(super.vmodelLanguageTitle);
+  @override
+  String get vmodelLanguageBody => _p(super.vmodelLanguageBody);
+  @override
+  String get vmodelLanguageLocked => _p(super.vmodelLanguageLocked);
+  @override
+  String get vmodelUnderstandsMulti => _p(super.vmodelUnderstandsMulti);
   @override
   String get appblockLimitsTitle => _p(super.appblockLimitsTitle);
   @override
@@ -10231,8 +10237,6 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get appblockScheduleLimit => _p(super.appblockScheduleLimit);
   @override
   String get appblockScheduleLocked => _p(super.appblockScheduleLocked);
-  @override
-  String get appblockScheduleSaveFailed => _p(super.appblockScheduleSaveFailed);
   @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
@@ -13511,7 +13515,21 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String vmodelDownload(String size) => _p(super.vmodelDownload(size));
   @override
-  String vmodelConsentBody(String size) => _p(super.vmodelConsentBody(size));
+  String vmodelLanguageAuto(String language) =>
+      _p(super.vmodelLanguageAuto(language));
+  @override
+  String vmodelLanguageAutoFallback(String language) =>
+      _p(super.vmodelLanguageAutoFallback(language));
+  @override
+  String vmodelLanguageNone(String language) =>
+      _p(super.vmodelLanguageNone(language));
+  @override
+  String vmodelUnderstandsOne(String language) =>
+      _p(super.vmodelUnderstandsOne(language));
+  @override
+  String vmodelConsentFor(
+          String language, String size, String host, String mirror) =>
+      _p(super.vmodelConsentFor(language, size, host, mirror));
   @override
   String appblockPickerRow(String label, String package) =>
       _p(super.appblockPickerRow(label, package));

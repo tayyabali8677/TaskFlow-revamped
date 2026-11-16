@@ -23814,15 +23814,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get vmodelDelete => '删除模型';
 
   @override
-  String get vmodelLanguageNote => '此模型只能识别英语。以后可能会支持其他语言。';
-
-  @override
   String get vmodelConsentTitle => '下载语音模型？';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'TaskFlow 将从 Hugging Face 下载 $size。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频不会离开设备，也不会被保存。只有在你按下“说话”时才会请求麦克风权限。';
-  }
 
   @override
   String get vmodelConsentConfirm => '下载';
@@ -23857,6 +23849,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => '语音输入设置';
+
+  @override
+  String get vmodelLanguageTitle => '你说的语言';
+
+  @override
+  String get vmodelLanguageBody => '每种语言都有自己的语音模型，在你需要时单独下载。';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return '与应用相同：$language';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return '与应用相同：$language 没有语音模型，因此使用英语';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return '$language 没有语音模型：TaskFlow 使用的离线引擎 sherpa-onnx 目前还没有发布该语言的流式模型。请选择另一种说话语言，或直接输入。';
+  }
+
+  @override
+  String get vmodelLanguageLocked => '请先完成或取消下载，再选择其他语言。';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return '此模型可识别$language。';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      '此模型可识别阿拉伯语、中文、英语、印度尼西亚语、日语、俄语、泰语和越南语。它很大，因为包含了所有这些语言。';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'TaskFlow 将从 $host 下载$language语音模型（$size）；如果无法访问，则从 $mirror 下载。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频从不离开设备，也从不保存。只有在你按下“说话”时才会请求麦克风权限。';
+  }
 
   @override
   String get appblockLimitsTitle => '应用屏蔽能做什么、不能做什么';
@@ -23967,7 +23998,4 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appblockScheduleLocked => '时间表生效期间，严格模式会锁定它。';
-
-  @override
-  String get appblockScheduleSaveFailed => '无法保存时间表。没有任何更改。';
 }

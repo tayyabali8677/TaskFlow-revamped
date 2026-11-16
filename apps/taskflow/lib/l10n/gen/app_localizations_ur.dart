@@ -24770,16 +24770,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vmodelDelete => 'ماڈل حذف کریں';
 
   @override
-  String get vmodelLanguageNote =>
-      'یہ ماڈل صرف انگریزی سمجھتا ہے۔ دوسری زبانیں بعد میں آ سکتی ہیں۔';
-
-  @override
   String get vmodelConsentTitle => 'اسپیچ ماڈل ڈاؤن لوڈ کریں؟';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'TaskFlow، Hugging Face سے ⁨$size⁩ ڈاؤن لوڈ کرے گا۔ اگر ڈیٹا محدود ہو تو Wi-Fi استعمال کریں۔ اس کے بعد آواز اسی آلے پر پہچانی جاتی ہے: آڈیو آلے سے باہر نہیں جاتی اور کبھی محفوظ نہیں ہوتی۔ مائیکروفون صرف تب مانگا جاتا ہے جب آپ بولیں دبائیں۔';
-  }
 
   @override
   String get vmodelConsentConfirm => 'ڈاؤن لوڈ کریں';
@@ -24817,6 +24808,47 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'آواز سے اندراج کی ترتیبات';
+
+  @override
+  String get vmodelLanguageTitle => 'وہ زبان جو آپ بولتے ہیں';
+
+  @override
+  String get vmodelLanguageBody =>
+      'ہر زبان کا اپنا اسپیچ ماڈل ہے، جو آپ کے کہنے پر الگ سے ڈاؤن لوڈ ہوتا ہے۔';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return 'ایپ کی طرح: ⁨$language⁩';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return 'ایپ کی طرح: ⁨$language⁩ کا کوئی اسپیچ ماڈل نہیں، اس لیے انگریزی استعمال ہوتی ہے';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return '⁨$language⁩ کے لیے کوئی اسپیچ ماڈل نہیں: sherpa-onnx، جو آف لائن انجن TaskFlow استعمال کرتا ہے، ابھی اس کا کوئی اسٹریمنگ ماڈل شائع نہیں کرتا۔ بولنے کے لیے دوسری زبان چنیں، یا ٹائپ کریں۔';
+  }
+
+  @override
+  String get vmodelLanguageLocked =>
+      'دوسری زبان چننے سے پہلے ڈاؤن لوڈ مکمل یا منسوخ کریں۔';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return 'یہ ماڈل ⁨$language⁩ سمجھتا ہے۔';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      'یہ ماڈل عربی، چینی، انگریزی، انڈونیشیائی، جاپانی، روسی، تھائی اور ویتنامی سمجھتا ہے۔ یہ بڑا ہے کیونکہ اس میں یہ سب شامل ہیں۔';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'TaskFlow ⁨$language⁩ کا اسپیچ ماڈل، ⁨$size⁩، ⁨$host⁩ سے ڈاؤن لوڈ کرے گا (یا ⁨$mirror⁩ سے اگر وہاں رسائی نہ ہو)۔ اگر ڈیٹا محدود ہو تو Wi-Fi استعمال کریں۔ اس کے بعد بولی اسی آلے پر پہچانی جاتی ہے: آڈیو کبھی آلے سے باہر نہیں جاتا اور کبھی محفوظ نہیں ہوتا۔ مائیکروفون صرف تب مانگا جاتا ہے جب آپ بولیں دبائیں۔';
+  }
 
   @override
   String get appblockLimitsTitle => 'ایپ بلاکنگ کیا کر سکتی ہے اور کیا نہیں';
@@ -24935,8 +24967,4 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get appblockScheduleLocked =>
       'سخت موڈ بلاک کے دوران شیڈول کو بند رکھتا ہے۔';
-
-  @override
-  String get appblockScheduleSaveFailed =>
-      'شیڈول محفوظ نہیں ہو سکا۔ کچھ تبدیل نہیں ہوا۔';
 }

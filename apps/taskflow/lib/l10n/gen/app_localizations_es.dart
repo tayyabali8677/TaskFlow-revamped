@@ -24935,16 +24935,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vmodelDelete => 'Eliminar el modelo';
 
   @override
-  String get vmodelLanguageNote =>
-      'Este modelo solo entiende inglés. Otros idiomas podrían llegar más adelante.';
-
-  @override
   String get vmodelConsentTitle => '¿Descargar el modelo de voz?';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'TaskFlow descargará $size desde Hugging Face. Usa wifi si tus datos son limitados. Después, la voz se reconoce en este dispositivo: el audio nunca sale de él y nunca se guarda. El micrófono solo se pide cuando pulsas Hablar.';
-  }
 
   @override
   String get vmodelConsentConfirm => 'Descargar';
@@ -24982,6 +24973,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'Ajustes de entrada por voz';
+
+  @override
+  String get vmodelLanguageTitle => 'Idioma en el que hablas';
+
+  @override
+  String get vmodelLanguageBody =>
+      'Cada idioma tiene su propio modelo de voz, que se descarga por separado cuando lo pides.';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return 'Igual que la app: $language';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return 'Igual que la app: $language no tiene modelo de voz, así que se usa el inglés';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return 'No hay modelo de voz para $language: sherpa-onnx, el motor sin conexión que usa TaskFlow, todavía no publica un modelo continuo para ese idioma. Elige otro idioma para hablar o escribe.';
+  }
+
+  @override
+  String get vmodelLanguageLocked =>
+      'Termina o cancela la descarga antes de elegir otro idioma.';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return 'Este modelo entiende $language.';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      'Este modelo entiende árabe, chino, inglés, indonesio, japonés, ruso, tailandés y vietnamita. Es grande porque los contiene todos.';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'TaskFlow descargará el modelo de voz de $language, $size, desde $host (o desde $mirror si no se puede acceder). Usa wifi si tus datos son limitados. Después, la voz se reconoce en este dispositivo: el audio nunca sale de él y nunca se guarda. El micrófono solo se pide cuando pulsas Hablar.';
+  }
 
   @override
   String get appblockLimitsTitle =>
@@ -25101,8 +25133,4 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get appblockScheduleLocked =>
       'El modo estricto bloquea el horario mientras está activo.';
-
-  @override
-  String get appblockScheduleSaveFailed =>
-      'No se pudo guardar el horario. No se cambió nada.';
 }

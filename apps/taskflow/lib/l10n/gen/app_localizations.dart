@@ -38341,23 +38341,11 @@ abstract class AppLocalizations {
   /// **'Delete the model'**
   String get vmodelDelete;
 
-  /// No description provided for @vmodelLanguageNote.
-  ///
-  /// In en, this message translates to:
-  /// **'This model understands English only. Other languages may come later.'**
-  String get vmodelLanguageNote;
-
   /// No description provided for @vmodelConsentTitle.
   ///
   /// In en, this message translates to:
   /// **'Download the speech model?'**
   String get vmodelConsentTitle;
-
-  /// Consent before the model download; the size is already written.
-  ///
-  /// In en, this message translates to:
-  /// **'TaskFlow will download {size} from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.'**
-  String vmodelConsentBody(String size);
 
   /// No description provided for @vmodelConsentConfirm.
   ///
@@ -38424,6 +38412,61 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Voice input settings'**
   String get vmodelPaletteCommand;
+
+  /// No description provided for @vmodelLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language you speak'**
+  String get vmodelLanguageTitle;
+
+  /// No description provided for @vmodelLanguageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each language has its own speech model, downloaded separately when you ask.'**
+  String get vmodelLanguageBody;
+
+  /// Option of the speech language picker that follows the app language. language is its name in that language.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app: {language}'**
+  String vmodelLanguageAuto(String language);
+
+  /// Option of the speech language picker when the app language has no model.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app: {language} has no speech model, so English is used'**
+  String vmodelLanguageAutoFallback(String language);
+
+  /// Plain statement shown for a language without a speech model (Urdu). language is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no speech model for {language}: sherpa-onnx, the offline engine TaskFlow uses, publishes no streaming model for it yet. Choose another language to speak, or type.'**
+  String vmodelLanguageNone(String language);
+
+  /// No description provided for @vmodelLanguageLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish or cancel the download before you choose another language.'**
+  String get vmodelLanguageLocked;
+
+  /// Under the speech model. language is the name of the language.
+  ///
+  /// In en, this message translates to:
+  /// **'This model understands {language}.'**
+  String vmodelUnderstandsOne(String language);
+
+  /// Under the Arabic speech model, which is multilingual.
+  ///
+  /// In en, this message translates to:
+  /// **'This model understands Arabic, Chinese, English, Indonesian, Japanese, Russian, Thai and Vietnamese. It is large because it holds them all.'**
+  String get vmodelUnderstandsMulti;
+
+  /// Body of the download consent dialog. language is the model language, size like 41.6 MB, host and mirror are web host names.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow will download the {language} speech model, {size}, from {host} (or from {mirror} if that cannot be reached). Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.'**
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror);
 
   /// No description provided for @appblockLimitsTitle.
   ///
@@ -38616,12 +38659,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Strict mode holds the schedule while it blocks.'**
   String get appblockScheduleLocked;
-
-  /// No description provided for @appblockScheduleSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The schedule could not be saved. Nothing was changed.'**
-  String get appblockScheduleSaveFailed;
 }
 
 class _AppLocalizationsDelegate

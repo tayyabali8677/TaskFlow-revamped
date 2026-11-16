@@ -411,12 +411,19 @@ void main() {
       expect(toggle.value, isFalse);
       expect(find.text('Not downloaded.'), findsOneWidget);
       expect(find.text('Download the model (41.6 MB)'), findsOneWidget);
-      expect(find.textContaining('English only'), findsOneWidget);
+      // The model's language is said (P16-K7: one model per language).
+      expect(find.text('This model understands English.'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('vmodel-download')));
       await tester.pumpAndSettle();
       expect(find.text('Download the speech model?'), findsOneWidget);
-      expect(find.textContaining('41.6 MB from Hugging Face'), findsOneWidget);
+      // The consent names the language, the size and the host (P16-K7).
+      expect(
+        find.textContaining(
+            'download the English speech model, 41.6 MB, from huggingface.co '
+            '(or from hf-mirror.com'),
+        findsOneWidget,
+      );
       expect(find.textContaining('never saved'), findsWidgets);
       // Not now: nothing is fetched.
       await tester.tap(find.text('Not now'));

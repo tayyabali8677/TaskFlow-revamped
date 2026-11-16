@@ -25466,16 +25466,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vmodelDelete => 'حذف النموذج';
 
   @override
-  String get vmodelLanguageNote =>
-      'يفهم هذا النموذج الإنجليزية فقط. قد تأتي لغات أخرى لاحقًا.';
-
-  @override
   String get vmodelConsentTitle => 'تنزيل نموذج الكلام؟';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'سيُنزّل TaskFlow ⁨$size⁩ من Hugging Face. استخدم Wi-Fi إن كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت ولا يُحفَظ أبدًا. لا يُطلَب الميكروفون إلا عندما تضغط «تحدّث».';
-  }
 
   @override
   String get vmodelConsentConfirm => 'تنزيل';
@@ -25513,6 +25504,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vmodelPaletteCommand => 'إعدادات الإدخال الصوتي';
+
+  @override
+  String get vmodelLanguageTitle => 'اللغة التي تتحدث بها';
+
+  @override
+  String get vmodelLanguageBody =>
+      'لكل لغة نموذج كلام خاص بها، يُنزَّل بشكل منفصل عندما تطلب ذلك.';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return 'مثل التطبيق: ⁨$language⁩';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return 'مثل التطبيق: لا يوجد نموذج كلام لـ ⁨$language⁩، لذا تُستخدم الإنجليزية';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return 'لا يوجد نموذج كلام لـ ⁨$language⁩: لم ينشر sherpa-onnx، المحرك غير المتصل الذي يستخدمه TaskFlow، نموذجاً متدفقاً لها بعد. اختر لغة أخرى للتحدث، أو اكتب.';
+  }
+
+  @override
+  String get vmodelLanguageLocked =>
+      'أكمل التنزيل أو ألغه قبل اختيار لغة أخرى.';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return 'يفهم هذا النموذج ⁨$language⁩.';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      'يفهم هذا النموذج العربية والصينية والإنجليزية والإندونيسية واليابانية والروسية والتايلاندية والفيتنامية. حجمه كبير لأنه يضمها كلها.';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'سينزّل TaskFlow نموذج الكلام لـ ⁨$language⁩، بحجم ⁨$size⁩، من ⁨$host⁩ (أو من ⁨$mirror⁩ إذا تعذّر الوصول إليه). استخدم Wi-Fi إذا كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت أبداً ولا يُحفظ. لا يُطلب الميكروفون إلا عند الضغط على تحدّث.';
+  }
 
   @override
   String get appblockLimitsTitle => 'ما يستطيعه حظر التطبيقات وما لا يستطيعه';
@@ -25629,7 +25661,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appblockScheduleLocked => 'يقفل الوضع الصارم الجدول أثناء الحظر.';
-
-  @override
-  String get appblockScheduleSaveFailed => 'تعذّر حفظ الجدول. لم يتغير شيء.';
 }

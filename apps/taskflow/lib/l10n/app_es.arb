@@ -6381,9 +6381,7 @@
   "vmodelDownload": "Descargar el modelo ({size})",
   "vmodelCancel": "Cancelar la descarga",
   "vmodelDelete": "Eliminar el modelo",
-  "vmodelLanguageNote": "Este modelo solo entiende inglés. Otros idiomas podrían llegar más adelante.",
   "vmodelConsentTitle": "¿Descargar el modelo de voz?",
-  "vmodelConsentBody": "TaskFlow descargará {size} desde Hugging Face. Usa wifi si tus datos son limitados. Después, la voz se reconoce en este dispositivo: el audio nunca sale de él y nunca se guarda. El micrófono solo se pide cuando pulsas Hablar.",
   "vmodelConsentConfirm": "Descargar",
   "vmodelConsentCancel": "Ahora no",
   "vmodelDeleteTitle": "¿Eliminar el modelo de voz?",
@@ -6395,6 +6393,15 @@
   "vmodelPanelNoModel": "La entrada por voz necesita su modelo de voz, que aún no se ha descargado. Escribir funciona como siempre.",
   "vmodelPanelOpenSettings": "Abrir ajustes de voz",
   "vmodelPaletteCommand": "Ajustes de entrada por voz",
+  "vmodelLanguageTitle": "Idioma en el que hablas",
+  "vmodelLanguageBody": "Cada idioma tiene su propio modelo de voz, que se descarga por separado cuando lo pides.",
+  "vmodelLanguageAuto": "Igual que la app: {language}",
+  "vmodelLanguageAutoFallback": "Igual que la app: {language} no tiene modelo de voz, así que se usa el inglés",
+  "vmodelLanguageNone": "No hay modelo de voz para {language}: sherpa-onnx, el motor sin conexión que usa TaskFlow, todavía no publica un modelo continuo para ese idioma. Elige otro idioma para hablar o escribe.",
+  "vmodelLanguageLocked": "Termina o cancela la descarga antes de elegir otro idioma.",
+  "vmodelUnderstandsOne": "Este modelo entiende {language}.",
+  "vmodelUnderstandsMulti": "Este modelo entiende árabe, chino, inglés, indonesio, japonés, ruso, tailandés y vietnamita. Es grande porque los contiene todos.",
+  "vmodelConsentFor": "TaskFlow descargará el modelo de voz de {language}, {size}, desde {host} (o desde {mirror} si no se puede acceder). Usa wifi si tus datos son limitados. Después, la voz se reconoce en este dispositivo: el audio nunca sale de él y nunca se guarda. El micrófono solo se pide cuando pulsas Hablar.",
 
   "appblockLimitsTitle": "Lo que el bloqueo de apps puede y no puede hacer",
   "appblockLimitsDoes": "Mientras dura una sesión de enfoque, TaskFlow comprueba más o menos cada segundo qué app está abierta. Si está en tu lista, un aviso la cubre con un botón para volver a TaskFlow.",
@@ -6427,6 +6434,5 @@
   "appblockScheduleNow": "El horario está activo ahora, hasta las {time}.",
   "appblockScheduleNext": "Próximo bloqueo programado: {when}.",
   "appblockScheduleLimit": "El bloqueo programado solo funciona mientras TaskFlow está en ejecución. Fuera de una sesión de enfoque nada lo mantiene activo, así que Android puede cerrarlo, y entonces no se bloquea nada hasta que vuelvas a abrir TaskFlow.",
-  "appblockScheduleLocked": "El modo estricto bloquea el horario mientras está activo.",
-  "appblockScheduleSaveFailed": "No se pudo guardar el horario. No se cambió nada."
+  "appblockScheduleLocked": "El modo estricto bloquea el horario mientras está activo."
 }
