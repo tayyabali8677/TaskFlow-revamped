@@ -229,6 +229,10 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
     _projectId =
         widget.request.projectId ?? (sticky.enabled ? sticky.projectId : null);
     _priority = sticky.enabled ? sticky.priority : null;
+    // A default of where capture was opened (Today: due today). The text and
+    // the chips can change it; it is not an edit (the guard asks only about
+    // typed words).
+    _due = widget.request.dueDate;
     final tag = widget.request.tagId;
     if (tag != null) _tagIds = {tag};
   }

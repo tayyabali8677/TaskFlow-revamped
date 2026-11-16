@@ -10,10 +10,14 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tf_domain/tf_domain.dart' show LocalDate;
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../core/forms/open_editors.dart';
+import '../../di/providers.dart' show todayProvider;
 import '../../l10n/l10n.dart';
+import '../../router/app_routes.dart' show projectsPath;
 import '../tasks/form/task_form.dart';
 import 'quick_capture.dart';
 
@@ -25,10 +29,16 @@ final class CaptureRequest {
     this.projectId,
     this.areaId,
     this.tagId,
+    this.dueDate,
   });
 
   /// A bottom sheet (Android) instead of a dialog (desktop).
   final bool asSheet;
+
+  /// Context default for the due date: capture opened from Today starts on
+  /// today (P16-K3). The person's own choice (a chip, or a date in the text)
+  /// wins, and a default is never an edit.
+  final LocalDate? dueDate;
 
   /// Context defaults: capture from a project view preselects it.
   final String? projectId;
@@ -115,7 +125,37 @@ final captureLauncherProvider = Provider<CaptureLauncher>(
   (ref) => const QuickCaptureLauncher(),
 );
 
-/// What the shells and shortcuts call.
+/// What capture starts with because of where it was opened (P16-K3): from
+/// Today, due today; from a project's page, in that project. Anywhere else,
+/// nothing.
+typedef CaptureContext = ({LocalDate? dueDate, String? projectId});
+
+/// The context defaults of the screen at [path].
+CaptureContext captureContextOf(String path, LocalDate today) {
+  final segments = Uri.parse(path).pathSegments;
+  if (segments.length == 1 && segments.first == TfDestination.today.name) {
+    return (dueDate: today, projectId: null);
+  }
+  final projects = Uri.parse(projectsPath).pathSegments.single;
+  if (segments.length == 2 && segments.first == projects) {
+    return (dueDate: null, projectId: segments[1]);
+  }
+  return (dueDate: null, projectId: null);
+}
+
+/// The context defaults of the screen showing under [context], if it is
+/// under the app's router.
+CaptureContext captureContextAt(BuildContext context, LocalDate today) {
+  final router = GoRouter.maybeOf(context);
+  if (router == null) return (dueDate: null, projectId: null);
+  return captureContextOf(
+    router.routerDelegate.currentConfiguration.uri.path,
+    today,
+  );
+}
+
+/// What the shells and shortcuts call. A project, area or tag the caller
+/// names wins over the screen's defaults.
 Future<void> launchCapture(
   BuildContext context,
   WidgetRef ref, {
@@ -127,13 +167,15 @@ Future<void> launchCapture(
   // One editor at a time: Ctrl+N inside capture or the task form must not
   // stack another on top of what is being written.
   if (ref.read(openEditorsProvider).isOpen) return Future<void>.value();
+  final here = captureContextAt(context, ref.read(todayProvider));
   return ref.read(captureLauncherProvider).open(
         context,
         CaptureRequest(
           asSheet: asSheet,
-          projectId: projectId,
+          projectId: projectId ?? here.projectId,
           areaId: areaId,
           tagId: tagId,
+          dueDate: here.dueDate,
         ),
       );
 }
