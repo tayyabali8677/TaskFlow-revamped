@@ -40,7 +40,7 @@ import '../theme/new_screens_theme_matrix_test.dart' show newScreenOverrides;
 ///
 /// Filters (comma lists): `P17_PALETTES` (default grove), `P17_MODES`
 /// (light,dark), `P17_FORMS` (phone,desktop), `P17_DATA` (seeded,empty),
-/// `P17_LOCALES` (en; also ur, ar), `P17_ROUTES` (substring of a step name),
+/// `P17_LOCALES` (en; also ur, ar), `P17_ROUTES` (comma list of substrings of a step name),
 /// `P17_INSET` (a bottom system inset in logical pixels, for example 48 for
 /// three-button navigation; the run is named `...-inset` and
 /// `tool/make_audit_sheets.py --inset 48` paints the bar).
@@ -125,7 +125,12 @@ void main() {
   final skip = !autoUpdateGoldenFiles || out == null
       ? 'screenshot tool: pass --update-goldens and P17_SHOT_DIR'
       : null;
-  final filter = Platform.environment['P17_ROUTES'];
+  final filters = (Platform.environment['P17_ROUTES'] ?? '')
+      .split(',')
+      .where((e) => e.isNotEmpty)
+      .toList();
+  bool wanted(String step) =>
+      filters.isEmpty || filters.any((f) => step.contains(f));
 
   setUpAll(() async {
     if (skip == null) await _loadFonts();
@@ -216,7 +221,7 @@ void main() {
                 var n = 0;
                 Future<void> shot(String step) async {
                   n++;
-                  if (filter != null && !step.contains(filter)) return;
+                  if (!wanted(step)) return;
                   final file = '${n.toString().padLeft(3, '0')}-${_slug(step)}';
                   await _shoot(tester, '$dir/$file.png');
                 }
@@ -225,6 +230,10 @@ void main() {
                     router.routerDelegate.navigatorKey.currentContext!;
 
                 for (final layout in TodayLayout.values) {
+                  if (!wanted('today ${layout.name}')) {
+                    n++;
+                    continue;
+                  }
                   await tester.runAsync(() => app.container
                       .read(todayLayoutProvider.notifier)
                       .set(layout));
@@ -233,6 +242,10 @@ void main() {
                   await shot('today ${layout.name}');
                 }
                 for (final route in sweepRoutes) {
+                  if (!wanted(route.name)) {
+                    n++;
+                    continue;
+                  }
                   route.before?.call(app.container);
                   router.go(route.path(ids));
                   await settle();
@@ -257,6 +270,10 @@ void main() {
                   if (form == 'phone') 'select sheet': () async {},
                 };
                 for (final e in extras.entries) {
+                  if (!wanted(e.key)) {
+                    n++;
+                    continue;
+                  }
                   if (e.key == 'more sheet') {
                     await tester.tap(find.text('More').last);
                   } else if (e.key == 'select sheet') {
