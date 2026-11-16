@@ -157,7 +157,7 @@ void main() {
         'text', (tester) async {
       await tester.pumpWidget(const StartupLoadingScreen());
       expect(find.text('Preparing your data'), findsOneWidget);
-      expect(find.textContaining('After an update'), findsOneWidget);
+      expect(find.textContaining('This can take a minute'), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       expect(find.bySemanticsLabel('Opening the database'), findsOneWidget);
     });
