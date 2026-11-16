@@ -183,7 +183,11 @@ class _BlockerAppPickerState extends ConsumerState<BlockerAppPicker> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.all(TfSpacing.s4),
+          // The sheet keeps clear of the top inset only, so the system
+          // navigation bar is added under the Done button.
+          padding: EdgeInsets.all(TfSpacing.s4).copyWith(
+            bottom: TfSpacing.s4 + MediaQuery.viewPaddingOf(context).bottom,
+          ),
           child: Align(
             alignment: AlignmentDirectional.centerEnd,
             child: IntrinsicWidth(

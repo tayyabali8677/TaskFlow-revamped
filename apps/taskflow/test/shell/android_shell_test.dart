@@ -151,6 +151,34 @@ void main() {
       }
     });
 
+    testWidgets('the last row can scroll clear of a system navigation bar', (
+      tester,
+    ) async {
+      // A three-button navigation bar: the sheet must leave room for it.
+      tester.view.viewPadding = const FakeViewPadding(bottom: 144);
+      tester.view.padding = const FakeViewPadding(bottom: 144);
+      addTearDown(tester.view.resetViewPadding);
+      addTearDown(tester.view.resetPadding);
+      await _pump(tester, size: const Size(411, 640));
+      await tester.tap(_bottom('more'));
+      await tester.pumpAndSettle();
+
+      final last = _more(_moreOrder.last);
+      await tester.scrollUntilVisible(
+        last,
+        100,
+        scrollable: find
+            .descendant(
+              of: find.byType(BottomSheet),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      final barTop = 640 - 144 / tester.view.devicePixelRatio;
+      expect(tester.getBottomLeft(last).dy, lessThanOrEqualTo(barTop));
+    });
+
     testWidgets('choosing Finance routes there and highlights More', (
       tester,
     ) async {

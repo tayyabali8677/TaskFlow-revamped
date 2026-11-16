@@ -429,11 +429,14 @@ class _MoreSheet extends StatelessWidget {
       label: l10n.navMoreSheetTitle,
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(
+        // A modal sheet only keeps clear of the top inset, so the system
+        // navigation bar (three-button mode) is added here, or the last row
+        // sits under it.
+        padding: EdgeInsets.fromLTRB(
           TfSpacing.s4,
           TfSpacing.s4,
           TfSpacing.s4,
-          TfSpacing.s5,
+          TfSpacing.s5 + MediaQuery.viewPaddingOf(context).bottom,
         ),
         children: [
           for (final destination in destinations)
