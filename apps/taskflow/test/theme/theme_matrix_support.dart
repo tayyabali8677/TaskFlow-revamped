@@ -169,6 +169,14 @@ Future<List<String>> runThemeMatrix(
   List<Override> overrides = const [],
   Set<String> guidelines = const {'contrast', 'label'},
   DateTime? now,
+
+  /// Called with each step's screen open, before its checks (the screenshot
+  /// sets of `test/screenshots/p16_theme_sheets_test.dart` draw it here).
+  Future<void> Function(ThemeStep step, ThemeRun run)? afterOpen,
+
+  /// False skips the guideline checks and the extra screenfuls (a run made
+  /// only to look at the screens).
+  bool checks = true,
 }) async {
   PackageInfo.setMockInitialValues(
     appName: 'TaskFlow',
@@ -211,13 +219,14 @@ Future<List<String>> runThemeMatrix(
       print('theme matrix: ${palette.id} ${brightness.name} ${step.name}');
     }
     await step.open(run);
+    await afterOpen?.call(step, run);
     final theme = Theme.of(tester.element(find.byType(Navigator).first));
     if (theme.extension<TfColors>()?.set != palette.colorsFor(brightness)) {
       failures.add('${step.name}: not drawn in ${palette.id} '
           '${brightness.name}');
     }
     final missing = {...step.seen.keys};
-    for (var page = 0; page < step.pages; page++) {
+    for (var page = 0; page < (checks ? step.pages : 1); page++) {
       if (page > 0) {
         await tester.dragFrom(
           Offset(size.width / 2, size.height * 0.85),
@@ -226,7 +235,7 @@ Future<List<String>> runThemeMatrix(
         await run.settle();
       }
       missing.removeWhere((k) => find.byKey(ValueKey(k)).evaluate().isNotEmpty);
-      if (step.a11y) {
+      if (step.a11y && checks) {
         for (final f in await guidelineFailures(
           tester,
           step.route ?? step.name,
