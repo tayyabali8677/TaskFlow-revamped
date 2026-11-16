@@ -671,17 +671,21 @@ This build ships the focus lock for real and an honest "not available in this bu
 
 ### S2. Voice capture (Windows and Android)
 
-This build has no speech recognition engine (decision P7-W1), so S2 checks the honest state and collects what a future engine needs.
+Voice input on Android uses sherpa-onnx with a model downloaded on request (P15-F5, F6). Nothing below has run on a phone yet.
 
-1. Open quick capture (Ctrl+N on Windows, the add button on the phone) and press Speak.
-   - [ ] A panel says "Voice input is not available" and "This build of TaskFlow has no speech recognition. Typing works as always." Result: `______`
-2. Press Type instead.
-   - [ ] The panel closes and the cursor is back in the capture field. Nothing was recorded (the phone shows no microphone indicator at any point). Result: `______`
-3. Phone at the largest system font, repeat step 1.
-   - [ ] The panel fits and Type instead can be reached. Result: `______`
-4. On the phone, note whether the system speech service exists: Settings, Languages, Voice input or Speech services. Note whether it works without a VPN and without Google services.
+1. Android, Settings, Voice input: the switch is off. Turn it on; the page says the model is needed. Press Download the model (41.6 MB): a question names the size and Hugging Face. Agree on Wi-Fi.
+   - [ ] Progress moves, Cancel works and leaves "Download cancelled. Nothing was kept."; a second download finishes with "Downloaded and checked". Result: `______`
+2. With the model, open quick capture and press Speak.
+   - [ ] Android asks for the microphone once. Refuse: the panel says the microphone is off and offers Ask again. Allow: Listening shows a moving level and the words as you speak. Result: `______`
+3. Say ten short English tasks ("call the dentist tomorrow at 10").
+   - [ ] Note how many come out right, and whether the screen stutters while listening (decoding runs on the UI thread). Result: `______`
+4. A phone call or another app taking the microphone during listening; background noise; 8 seconds of silence ("Nothing heard").
    - [ ] Result: `______`
-5. If you want voice capture, decide on the offline engine (decision P7-W1) and say which languages matter most (English, Chinese, Urdu, Arabic, Spanish). The follow-up task needs a 70 to 200 MB model and a device run of: permission prompt, refusal, "don't ask again", a phone call during listening, background noise, accuracy on ten sentences per language.
+5. Airplane mode: voice input still works. Delete the model: Speak then says the model is not downloaded.
+   - [ ] Result: `______`
+6. Windows: press Speak in quick capture.
+   - [ ] "Voice input is not available" and Type instead work; Settings has no Voice input row. Result: `______`
+7. Decide whether more languages are wanted (a model each; zh, ur, ar, es).
    - [ ] Decision: `______`
 
 ## T. Canvas, graph and task extensions on devices (P7 screens)

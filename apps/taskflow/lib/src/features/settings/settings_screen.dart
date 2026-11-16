@@ -7,6 +7,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../di/appearance_providers.dart';
 import '../../di/locale_providers.dart';
 import '../../di/platform.dart';
+import '../../di/voice_providers.dart';
 import '../../di/sync_providers.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/locale_support.dart';
@@ -234,6 +235,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           onTap: () => _open(context, categoriesPath),
         ),
       ]),
+      // Voice input and its downloadable model, where this build can hear
+      // speech (Android; P15-T10).
+      if (ref.watch(voiceSupportedProvider))
+        _Group(l10n.vmodelTitle, [
+          _Entry(
+            title: l10n.vmodelRowTitle,
+            body: l10n.vmodelRowBody,
+            keywords: l10n.vmodelKeywords,
+            onTap: () => _open(context, voiceSettingsPath),
+          ),
+        ]),
       _Group(l10n.modulesSectionTitle, [
         _Entry(
           title: l10n.modulesRowTitle,

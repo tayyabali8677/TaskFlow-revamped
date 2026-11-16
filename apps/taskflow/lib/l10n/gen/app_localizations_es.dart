@@ -24406,4 +24406,148 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updPaletteCommand => 'Buscar actualizaciones';
+
+  @override
+  String get vmodelTitle => 'Entrada por voz';
+
+  @override
+  String get vmodelBack => 'Volver a Ajustes';
+
+  @override
+  String get vmodelRowTitle => 'Entrada por voz';
+
+  @override
+  String get vmodelRowBody =>
+      'Dicta tareas en la captura rápida, reconocidas en este dispositivo';
+
+  @override
+  String get vmodelKeywords =>
+      'voz habla micrófono dictado hablar modelo descarga sin conexión';
+
+  @override
+  String get vmodelUnsupportedTitle => 'No disponible en este dispositivo';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'En esta versión, la entrada por voz solo funciona en Android. Escribir funciona como siempre.';
+
+  @override
+  String get vmodelSwitchTitle => 'Entrada por voz';
+
+  @override
+  String get vmodelSwitchBody =>
+      'Desactivada hasta que la actives. Cuando está activada, Hablar en la captura rápida escucha y revisas el texto antes de usarlo.';
+
+  @override
+  String get vmodelSwitchLabel => 'Usar la entrada por voz';
+
+  @override
+  String get vmodelSaveFailed =>
+      'No se pudo guardar el cambio. No se cambió nada.';
+
+  @override
+  String get vmodelNeedsModel =>
+      'La entrada por voz está activada, pero primero necesita el modelo de voz de abajo.';
+
+  @override
+  String get vmodelModelTitle => 'Modelo de voz';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'La voz se reconoce en este dispositivo con un modelo de $size. No viene con la app: se descarga una vez, cuando lo pides, desde Hugging Face (o su réplica si no se puede acceder) y se comprueba antes de usarlo.';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'Buscando el modelo…';
+
+  @override
+  String get vmodelStatusMissing => 'No descargado.';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'Descargando: $received de $total';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'Descargado y comprobado ($size). La entrada por voz funciona sin conexión.';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'La descarga no pudo llegar al servidor del modelo. No se guardó nada. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'Un archivo descargado no coincidía con lo esperado, así que se descartó. Inténtalo de nuevo.';
+
+  @override
+  String get vmodelFailedStorage =>
+      'No se pudo guardar el modelo en este dispositivo. Libera espacio e inténtalo de nuevo.';
+
+  @override
+  String get vmodelFailedCancelled => 'Descarga cancelada. No se guardó nada.';
+
+  @override
+  String get vmodelProgressLabel => 'Progreso de la descarga';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'Descargar el modelo ($size)';
+  }
+
+  @override
+  String get vmodelCancel => 'Cancelar la descarga';
+
+  @override
+  String get vmodelDelete => 'Eliminar el modelo';
+
+  @override
+  String get vmodelLanguageNote =>
+      'Este modelo solo entiende inglés. Otros idiomas podrían llegar más adelante.';
+
+  @override
+  String get vmodelConsentTitle => '¿Descargar el modelo de voz?';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow descargará $size desde Hugging Face. Usa wifi si tus datos son limitados. Después, la voz se reconoce en este dispositivo: el audio nunca sale de él y nunca se guarda. El micrófono solo se pide cuando pulsas Hablar.';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'Descargar';
+
+  @override
+  String get vmodelConsentCancel => 'Ahora no';
+
+  @override
+  String get vmodelDeleteTitle => '¿Eliminar el modelo de voz?';
+
+  @override
+  String get vmodelDeleteBody =>
+      'La entrada por voz deja de funcionar hasta que vuelvas a descargar el modelo. Tus tareas no se ven afectadas.';
+
+  @override
+  String get vmodelDeleteConfirm => 'Eliminar';
+
+  @override
+  String get vmodelPrivacyTitle => 'Qué pasa con tu voz';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'El audio se convierte en texto en este dispositivo y luego se descarta. Nunca se guarda ni se envía a ningún sitio, y nunca se graba nada en segundo plano. Solo se conservan las palabras que aceptas, como texto de una tarea.';
+
+  @override
+  String get vmodelPanelOff =>
+      'La entrada por voz está desactivada. Actívala en Ajustes, Entrada por voz. Escribir funciona como siempre.';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'La entrada por voz necesita su modelo de voz, que aún no se ha descargado. Escribir funciona como siempre.';
+
+  @override
+  String get vmodelPanelOpenSettings => 'Abrir ajustes de voz';
+
+  @override
+  String get vmodelPaletteCommand => 'Ajustes de entrada por voz';
 }

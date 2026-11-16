@@ -97,6 +97,7 @@ const List<A11yRoute> a11yRoutes = [
   (path: '/settings/database-health', withData: false),
   (path: '/settings/about', withData: false),
   (path: '/settings/help', withData: false),
+  (path: '/settings/voice', withData: false),
   (path: '/settings/notification-check', withData: false),
   (path: '/onboarding', withData: false),
 ];

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,6 +6,7 @@ import 'src/app.dart';
 import 'src/bootstrap/bootstrap_gate.dart';
 import 'src/core/errors/error_reporter.dart';
 import 'src/di/update_providers.dart';
+import 'src/di/voice_real.dart';
 import 'src/features/onboarding/onboarding_providers.dart';
 import 'src/features/progression/progression_lifecycle.dart';
 import 'src/features/tour/tour_controller.dart';
@@ -30,6 +32,10 @@ void main() {
         tourOfferEnabledProvider.overrideWithValue(true),
         // The update check's HTTPS GET (P15-T09); tests use a fake.
         updateFeedClientProvider.overrideWithValue(const IoUpdateFeedClient()),
+        // Offline voice input with a downloaded model (P15-T10), Android only;
+        // off until the person turns it on.
+        if (defaultTargetPlatform == TargetPlatform.android)
+          ...realVoiceOverrides(),
         // Daily login, hard-mode sweep, season end and the automation ticker.
         progressionLifecycleEnabledProvider.overrideWithValue(true),
       ],

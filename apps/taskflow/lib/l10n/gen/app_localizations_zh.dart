@@ -23319,4 +23319,136 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updPaletteCommand => '检查更新';
+
+  @override
+  String get vmodelTitle => '语音输入';
+
+  @override
+  String get vmodelBack => '返回设置';
+
+  @override
+  String get vmodelRowTitle => '语音输入';
+
+  @override
+  String get vmodelRowBody => '在快速记录中说出任务，在本设备上识别';
+
+  @override
+  String get vmodelKeywords => '语音 说话 麦克风 听写 模型 下载 离线';
+
+  @override
+  String get vmodelUnsupportedTitle => '本设备不可用';
+
+  @override
+  String get vmodelUnsupportedBody => '在此版本中，语音输入仅适用于 Android。打字输入照常可用。';
+
+  @override
+  String get vmodelSwitchTitle => '语音输入';
+
+  @override
+  String get vmodelSwitchBody =>
+      '默认关闭，需要你手动开启。开启后，快速记录中的“说话”会开始聆听，你可以在使用前检查文字。';
+
+  @override
+  String get vmodelSwitchLabel => '使用语音输入';
+
+  @override
+  String get vmodelSaveFailed => '无法保存此更改。没有做任何更改。';
+
+  @override
+  String get vmodelNeedsModel => '语音输入已开启，但需要先下载下方的语音模型。';
+
+  @override
+  String get vmodelModelTitle => '语音模型';
+
+  @override
+  String vmodelModelBody(String size) {
+    return '语音由一个 $size 的模型在本设备上识别。它不包含在应用中：只有在你要求时才会从 Hugging Face（无法访问时使用其镜像）下载一次，并在使用前进行校验。';
+  }
+
+  @override
+  String get vmodelStatusChecking => '正在检查模型…';
+
+  @override
+  String get vmodelStatusMissing => '尚未下载。';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return '正在下载：$received / $total';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return '已下载并校验（$size）。语音输入无需联网即可使用。';
+  }
+
+  @override
+  String get vmodelFailedOffline => '下载无法连接模型服务器。没有保留任何文件。请检查网络连接后重试。';
+
+  @override
+  String get vmodelFailedChecksum => '下载的文件与预期不符，已被丢弃。请重试。';
+
+  @override
+  String get vmodelFailedStorage => '无法在本设备上存储模型。请释放一些空间后重试。';
+
+  @override
+  String get vmodelFailedCancelled => '下载已取消。没有保留任何文件。';
+
+  @override
+  String get vmodelProgressLabel => '下载进度';
+
+  @override
+  String vmodelDownload(String size) {
+    return '下载模型（$size）';
+  }
+
+  @override
+  String get vmodelCancel => '取消下载';
+
+  @override
+  String get vmodelDelete => '删除模型';
+
+  @override
+  String get vmodelLanguageNote => '此模型只能识别英语。以后可能会支持其他语言。';
+
+  @override
+  String get vmodelConsentTitle => '下载语音模型？';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow 将从 Hugging Face 下载 $size。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频不会离开设备，也不会被保存。只有在你按下“说话”时才会请求麦克风权限。';
+  }
+
+  @override
+  String get vmodelConsentConfirm => '下载';
+
+  @override
+  String get vmodelConsentCancel => '暂不';
+
+  @override
+  String get vmodelDeleteTitle => '删除语音模型？';
+
+  @override
+  String get vmodelDeleteBody => '在你重新下载模型之前，语音输入将无法使用。你的任务不受影响。';
+
+  @override
+  String get vmodelDeleteConfirm => '删除';
+
+  @override
+  String get vmodelPrivacyTitle => '你的语音如何处理';
+
+  @override
+  String get vmodelPrivacyBody =>
+      '音频在本设备上转成文字后即被丢弃。它不会被保存，不会被发送到任何地方，也不会在后台录音。只会保留你确认的文字，作为任务内容。';
+
+  @override
+  String get vmodelPanelOff => '语音输入已关闭。请在“设置”的“语音输入”中开启。打字输入照常可用。';
+
+  @override
+  String get vmodelPanelNoModel => '语音输入需要语音模型，但尚未下载。打字输入照常可用。';
+
+  @override
+  String get vmodelPanelOpenSettings => '打开语音设置';
+
+  @override
+  String get vmodelPaletteCommand => '语音输入设置';
 }

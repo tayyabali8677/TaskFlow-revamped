@@ -9973,6 +9973,76 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get updPaletteCommand => _p(super.updPaletteCommand);
   @override
+  String get vmodelTitle => _p(super.vmodelTitle);
+  @override
+  String get vmodelBack => _p(super.vmodelBack);
+  @override
+  String get vmodelRowTitle => _p(super.vmodelRowTitle);
+  @override
+  String get vmodelRowBody => _p(super.vmodelRowBody);
+  @override
+  String get vmodelKeywords => _p(super.vmodelKeywords);
+  @override
+  String get vmodelUnsupportedTitle => _p(super.vmodelUnsupportedTitle);
+  @override
+  String get vmodelUnsupportedBody => _p(super.vmodelUnsupportedBody);
+  @override
+  String get vmodelSwitchTitle => _p(super.vmodelSwitchTitle);
+  @override
+  String get vmodelSwitchBody => _p(super.vmodelSwitchBody);
+  @override
+  String get vmodelSwitchLabel => _p(super.vmodelSwitchLabel);
+  @override
+  String get vmodelSaveFailed => _p(super.vmodelSaveFailed);
+  @override
+  String get vmodelNeedsModel => _p(super.vmodelNeedsModel);
+  @override
+  String get vmodelModelTitle => _p(super.vmodelModelTitle);
+  @override
+  String get vmodelStatusChecking => _p(super.vmodelStatusChecking);
+  @override
+  String get vmodelStatusMissing => _p(super.vmodelStatusMissing);
+  @override
+  String get vmodelFailedOffline => _p(super.vmodelFailedOffline);
+  @override
+  String get vmodelFailedChecksum => _p(super.vmodelFailedChecksum);
+  @override
+  String get vmodelFailedStorage => _p(super.vmodelFailedStorage);
+  @override
+  String get vmodelFailedCancelled => _p(super.vmodelFailedCancelled);
+  @override
+  String get vmodelProgressLabel => _p(super.vmodelProgressLabel);
+  @override
+  String get vmodelCancel => _p(super.vmodelCancel);
+  @override
+  String get vmodelDelete => _p(super.vmodelDelete);
+  @override
+  String get vmodelLanguageNote => _p(super.vmodelLanguageNote);
+  @override
+  String get vmodelConsentTitle => _p(super.vmodelConsentTitle);
+  @override
+  String get vmodelConsentConfirm => _p(super.vmodelConsentConfirm);
+  @override
+  String get vmodelConsentCancel => _p(super.vmodelConsentCancel);
+  @override
+  String get vmodelDeleteTitle => _p(super.vmodelDeleteTitle);
+  @override
+  String get vmodelDeleteBody => _p(super.vmodelDeleteBody);
+  @override
+  String get vmodelDeleteConfirm => _p(super.vmodelDeleteConfirm);
+  @override
+  String get vmodelPrivacyTitle => _p(super.vmodelPrivacyTitle);
+  @override
+  String get vmodelPrivacyBody => _p(super.vmodelPrivacyBody);
+  @override
+  String get vmodelPanelOff => _p(super.vmodelPanelOff);
+  @override
+  String get vmodelPanelNoModel => _p(super.vmodelPanelNoModel);
+  @override
+  String get vmodelPanelOpenSettings => _p(super.vmodelPanelOpenSettings);
+  @override
+  String get vmodelPaletteCommand => _p(super.vmodelPaletteCommand);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -13157,4 +13227,16 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String updLastChecked(String when) => _p(super.updLastChecked(when));
   @override
   String updToast(String version) => _p(super.updToast(version));
+  @override
+  String vmodelModelBody(String size) => _p(super.vmodelModelBody(size));
+  @override
+  String vmodelStatusDownloading(String received, String total) =>
+      _p(super.vmodelStatusDownloading(received, total));
+  @override
+  String vmodelStatusInstalled(String size) =>
+      _p(super.vmodelStatusInstalled(size));
+  @override
+  String vmodelDownload(String size) => _p(super.vmodelDownload(size));
+  @override
+  String vmodelConsentBody(String size) => _p(super.vmodelConsentBody(size));
 }

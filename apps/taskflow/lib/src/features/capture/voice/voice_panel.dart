@@ -23,6 +23,7 @@ class VoiceCapturePanel extends ConsumerStatefulWidget {
     required this.onUse,
     required this.onClose,
     this.language,
+    this.onOpenVoiceSettings,
   });
 
   /// Receives the confirmed text.
@@ -33,6 +34,10 @@ class VoiceCapturePanel extends ConsumerStatefulWidget {
 
   /// BCP 47 code of the app's language, for engines that take one.
   final String? language;
+
+  /// Opens Settings > Voice input, where voice is switched on and its model
+  /// downloaded. Null hides the button.
+  final VoidCallback? onOpenVoiceSettings;
 
   @override
   ConsumerState<VoiceCapturePanel> createState() => _VoiceCapturePanelState();
@@ -283,13 +288,26 @@ class _VoiceCapturePanelState extends ConsumerState<VoiceCapturePanel> {
                   l10n.voiceUnavailableNoMic,
                 VoiceUnavailableReason.engineFailed =>
                   l10n.voiceUnavailableFailed,
+                VoiceUnavailableReason.switchedOff => l10n.vmodelPanelOff,
+                VoiceUnavailableReason.noModel => l10n.vmodelPanelNoModel,
               },
               key: const ValueKey('voice-unavailable-body'),
               style: secondary,
             ),
             actions([
+              if (widget.onOpenVoiceSettings != null &&
+                  (s.reason == VoiceUnavailableReason.switchedOff ||
+                      s.reason == VoiceUnavailableReason.noModel))
+                button(
+                  'voice-open-voice-settings',
+                  l10n.vmodelPanelOpenSettings,
+                  widget.onOpenVoiceSettings,
+                  primary: true,
+                ),
               button('voice-close', l10n.voiceTypeInstead, widget.onClose,
-                  primary: true),
+                  primary: widget.onOpenVoiceSettings == null ||
+                      (s.reason != VoiceUnavailableReason.switchedOff &&
+                          s.reason != VoiceUnavailableReason.noModel)),
             ]),
           ],
         ),

@@ -17,7 +17,7 @@ Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add b
 
 - `#category`, `@tag`, `+project`, `!priority` or `p1` to `p5`, dates (including ISO dates), durations like `30m`, and English words such as "tomorrow" or "friday".
 - Capture parsing is English first. Words like "mañana" or "明天" are not understood as dates and stay in the title. The structured symbols work next to text in any language.
-- Voice capture exists as a flow; no recognition engine is built, so it needs a device check.
+- **Voice input (Android):** off until you turn it on in Settings, Voice input. It needs a speech model of about 42 MB that is downloaded once, when you press Download and agree (from Hugging Face, or its mirror). After that it works offline: press Speak in quick capture, talk, check the text, then use it; the task is saved only when you press Add. The model understands English only. Audio stays on the phone and is never saved; the microphone is asked for only when you first press Speak. You can delete the model from the same page. On Windows voice input is not available in this build. Recognition has not yet been checked on a real phone.
 
 New tasks without a project go to the **Inbox**, where you triage them (assign, schedule, or delete).
 

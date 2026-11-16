@@ -223,6 +223,7 @@ final List<SweepRoute> sweepRoutes = [
   _r('database health', '/settings/database-health'),
   _r('about', '/settings/about'),
   _r('help', '/settings/help'),
+  _r('voice input', '/settings/voice'),
   _r('data and backup', '/settings/data-backup'),
   _r('export', '/settings/export'),
   _r('custom fields', '/settings/custom-fields'),

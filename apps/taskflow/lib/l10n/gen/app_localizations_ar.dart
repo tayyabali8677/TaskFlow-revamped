@@ -24927,4 +24927,146 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updPaletteCommand => 'ابحث عن تحديثات';
+
+  @override
+  String get vmodelTitle => 'الإدخال الصوتي';
+
+  @override
+  String get vmodelBack => 'العودة إلى الإعدادات';
+
+  @override
+  String get vmodelRowTitle => 'الإدخال الصوتي';
+
+  @override
+  String get vmodelRowBody =>
+      'انطق المهام في الالتقاط السريع، ويُتعرَّف عليها على هذا الجهاز';
+
+  @override
+  String get vmodelKeywords => 'صوت كلام ميكروفون إملاء نموذج تنزيل دون اتصال';
+
+  @override
+  String get vmodelUnsupportedTitle => 'غير متاح على هذا الجهاز';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'في هذا الإصدار، يعمل الإدخال الصوتي على Android فقط. الكتابة تعمل كالمعتاد.';
+
+  @override
+  String get vmodelSwitchTitle => 'الإدخال الصوتي';
+
+  @override
+  String get vmodelSwitchBody =>
+      'متوقف حتى تشغّله. عند تشغيله، يستمع زر «تحدّث» في الالتقاط السريع، وتراجع النص قبل استخدامه.';
+
+  @override
+  String get vmodelSwitchLabel => 'استخدام الإدخال الصوتي';
+
+  @override
+  String get vmodelSaveFailed => 'تعذّر حفظ هذا التغيير. لم يتغيّر شيء.';
+
+  @override
+  String get vmodelNeedsModel =>
+      'الإدخال الصوتي مُشغَّل، لكنه يحتاج أولًا إلى نموذج الكلام أدناه.';
+
+  @override
+  String get vmodelModelTitle => 'نموذج الكلام';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'يُتعرَّف على الكلام على هذا الجهاز بنموذج حجمه ⁨$size⁩. ليس جزءًا من التطبيق: يُنزَّل مرة واحدة عندما تطلب، من Hugging Face (أو من مرآته إن تعذّر الوصول)، ويُفحص قبل استخدامه.';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'جارٍ التحقق من النموذج…';
+
+  @override
+  String get vmodelStatusMissing => 'لم يُنزَّل.';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'جارٍ التنزيل: ⁨$received⁩ من ⁨$total⁩';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'نُزِّل وفُحص (⁨$size⁩). يعمل الإدخال الصوتي دون اتصال.';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'تعذّر على التنزيل الوصول إلى خادم النموذج. لم يُحفَظ شيء. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'لم يطابق ملف منزَّل ما كان متوقعًا، لذا حُذف. حاول مرة أخرى.';
+
+  @override
+  String get vmodelFailedStorage =>
+      'تعذّر تخزين النموذج على هذا الجهاز. وفّر بعض المساحة وحاول مرة أخرى.';
+
+  @override
+  String get vmodelFailedCancelled => 'أُلغي التنزيل. لم يُحفَظ شيء.';
+
+  @override
+  String get vmodelProgressLabel => 'تقدّم التنزيل';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'تنزيل النموذج (⁨$size⁩)';
+  }
+
+  @override
+  String get vmodelCancel => 'إلغاء التنزيل';
+
+  @override
+  String get vmodelDelete => 'حذف النموذج';
+
+  @override
+  String get vmodelLanguageNote =>
+      'يفهم هذا النموذج الإنجليزية فقط. قد تأتي لغات أخرى لاحقًا.';
+
+  @override
+  String get vmodelConsentTitle => 'تنزيل نموذج الكلام؟';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'سيُنزّل TaskFlow ⁨$size⁩ من Hugging Face. استخدم Wi-Fi إن كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت ولا يُحفَظ أبدًا. لا يُطلَب الميكروفون إلا عندما تضغط «تحدّث».';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'تنزيل';
+
+  @override
+  String get vmodelConsentCancel => 'ليس الآن';
+
+  @override
+  String get vmodelDeleteTitle => 'حذف نموذج الكلام؟';
+
+  @override
+  String get vmodelDeleteBody =>
+      'يتوقف الإدخال الصوتي حتى تُنزّل النموذج مجددًا. لا تتأثر مهامك.';
+
+  @override
+  String get vmodelDeleteConfirm => 'حذف';
+
+  @override
+  String get vmodelPrivacyTitle => 'ماذا يحدث لصوتك';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'يتحوّل الصوت إلى نص على هذا الجهاز ثم يُتجاهل. لا يُحفَظ ولا يُرسَل إلى أي مكان، ولا يُسجَّل شيء في الخلفية أبدًا. لا يُحتفظ إلا بالكلمات التي تقبلها، نصًّا لمهمة.';
+
+  @override
+  String get vmodelPanelOff =>
+      'الإدخال الصوتي متوقف. شغّله من الإعدادات، الإدخال الصوتي. الكتابة تعمل كالمعتاد.';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'يحتاج الإدخال الصوتي إلى نموذج الكلام، ولم يُنزَّل بعد. الكتابة تعمل كالمعتاد.';
+
+  @override
+  String get vmodelPanelOpenSettings => 'فتح إعدادات الصوت';
+
+  @override
+  String get vmodelPaletteCommand => 'إعدادات الإدخال الصوتي';
 }

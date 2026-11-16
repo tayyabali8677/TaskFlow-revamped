@@ -24251,4 +24251,148 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get updPaletteCommand => 'اپ ڈیٹ دیکھیں';
+
+  @override
+  String get vmodelTitle => 'آواز سے اندراج';
+
+  @override
+  String get vmodelBack => 'ترتیبات پر واپس';
+
+  @override
+  String get vmodelRowTitle => 'آواز سے اندراج';
+
+  @override
+  String get vmodelRowBody =>
+      'فوری اندراج میں کام بول کر لکھیں، اسی آلے پر پہچانے جاتے ہیں';
+
+  @override
+  String get vmodelKeywords =>
+      'آواز بولنا مائیکروفون املا ماڈل ڈاؤن لوڈ آف لائن';
+
+  @override
+  String get vmodelUnsupportedTitle => 'اس آلے پر دستیاب نہیں';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'اس بلڈ میں آواز سے اندراج صرف Android پر کام کرتا ہے۔ ٹائپ کرنا ہمیشہ کی طرح کام کرتا ہے۔';
+
+  @override
+  String get vmodelSwitchTitle => 'آواز سے اندراج';
+
+  @override
+  String get vmodelSwitchBody =>
+      'جب تک آپ آن نہ کریں بند رہتا ہے۔ آن ہونے پر فوری اندراج میں بولیں سنتا ہے، اور استعمال سے پہلے آپ متن دیکھتے ہیں۔';
+
+  @override
+  String get vmodelSwitchLabel => 'آواز سے اندراج استعمال کریں';
+
+  @override
+  String get vmodelSaveFailed => 'یہ تبدیلی محفوظ نہیں ہو سکی۔ کچھ نہیں بدلا۔';
+
+  @override
+  String get vmodelNeedsModel =>
+      'آواز سے اندراج آن ہے، لیکن پہلے نیچے والا اسپیچ ماڈل چاہیے۔';
+
+  @override
+  String get vmodelModelTitle => 'اسپیچ ماڈل';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'آواز اسی آلے پر ⁨$size⁩ کے ایک ماڈل سے پہچانی جاتی ہے۔ یہ ایپ کا حصہ نہیں: آپ کے کہنے پر ایک بار Hugging Face سے (یا رسائی نہ ہو تو اس کے مرر سے) ڈاؤن لوڈ ہوتا ہے، اور استعمال سے پہلے جانچا جاتا ہے۔';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'ماڈل دیکھا جا رہا ہے…';
+
+  @override
+  String get vmodelStatusMissing => 'ڈاؤن لوڈ نہیں ہوا۔';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'ڈاؤن لوڈ ہو رہا ہے: ⁨$total⁩ میں سے ⁨$received⁩';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'ڈاؤن لوڈ اور جانچ مکمل (⁨$size⁩)۔ آواز سے اندراج کنکشن کے بغیر کام کرتا ہے۔';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'ڈاؤن لوڈ ماڈل کے سرور تک نہیں پہنچ سکا۔ کچھ محفوظ نہیں ہوا۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'ڈاؤن لوڈ شدہ فائل توقع کے مطابق نہیں تھی، اس لیے ہٹا دی گئی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get vmodelFailedStorage =>
+      'ماڈل اس آلے پر محفوظ نہیں ہو سکا۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get vmodelFailedCancelled =>
+      'ڈاؤن لوڈ منسوخ ہو گیا۔ کچھ محفوظ نہیں ہوا۔';
+
+  @override
+  String get vmodelProgressLabel => 'ڈاؤن لوڈ کی پیش رفت';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'ماڈل ڈاؤن لوڈ کریں (⁨$size⁩)';
+  }
+
+  @override
+  String get vmodelCancel => 'ڈاؤن لوڈ منسوخ کریں';
+
+  @override
+  String get vmodelDelete => 'ماڈل حذف کریں';
+
+  @override
+  String get vmodelLanguageNote =>
+      'یہ ماڈل صرف انگریزی سمجھتا ہے۔ دوسری زبانیں بعد میں آ سکتی ہیں۔';
+
+  @override
+  String get vmodelConsentTitle => 'اسپیچ ماڈل ڈاؤن لوڈ کریں؟';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow، Hugging Face سے ⁨$size⁩ ڈاؤن لوڈ کرے گا۔ اگر ڈیٹا محدود ہو تو Wi-Fi استعمال کریں۔ اس کے بعد آواز اسی آلے پر پہچانی جاتی ہے: آڈیو آلے سے باہر نہیں جاتی اور کبھی محفوظ نہیں ہوتی۔ مائیکروفون صرف تب مانگا جاتا ہے جب آپ بولیں دبائیں۔';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'ڈاؤن لوڈ کریں';
+
+  @override
+  String get vmodelConsentCancel => 'ابھی نہیں';
+
+  @override
+  String get vmodelDeleteTitle => 'اسپیچ ماڈل حذف کریں؟';
+
+  @override
+  String get vmodelDeleteBody =>
+      'ماڈل دوبارہ ڈاؤن لوڈ کرنے تک آواز سے اندراج کام نہیں کرے گا۔ آپ کے کاموں پر کوئی اثر نہیں۔';
+
+  @override
+  String get vmodelDeleteConfirm => 'حذف کریں';
+
+  @override
+  String get vmodelPrivacyTitle => 'آپ کی آواز کا کیا ہوتا ہے';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'آڈیو اسی آلے پر متن میں بدلی جاتی ہے اور پھر چھوڑ دی جاتی ہے۔ یہ کبھی محفوظ نہیں ہوتی، کہیں نہیں بھیجی جاتی، اور پس منظر میں کبھی کچھ ریکارڈ نہیں ہوتا۔ صرف وہ الفاظ رکھے جاتے ہیں جو آپ قبول کریں، کام کے متن کے طور پر۔';
+
+  @override
+  String get vmodelPanelOff =>
+      'آواز سے اندراج بند ہے۔ اسے ترتیبات، آواز سے اندراج میں آن کریں۔ ٹائپ کرنا ہمیشہ کی طرح کام کرتا ہے۔';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'آواز سے اندراج کو اسپیچ ماڈل چاہیے، جو ابھی ڈاؤن لوڈ نہیں ہوا۔ ٹائپ کرنا ہمیشہ کی طرح کام کرتا ہے۔';
+
+  @override
+  String get vmodelPanelOpenSettings => 'آواز کی ترتیبات کھولیں';
+
+  @override
+  String get vmodelPaletteCommand => 'آواز سے اندراج کی ترتیبات';
 }

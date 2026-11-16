@@ -37602,6 +37602,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check for updates'**
   String get updPaletteCommand;
+
+  /// No description provided for @vmodelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get vmodelTitle;
+
+  /// No description provided for @vmodelBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get vmodelBack;
+
+  /// No description provided for @vmodelRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get vmodelRowTitle;
+
+  /// No description provided for @vmodelRowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak tasks into quick capture, recognised on this device'**
+  String get vmodelRowBody;
+
+  /// No description provided for @vmodelKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'voice speech microphone dictation speak model download offline'**
+  String get vmodelKeywords;
+
+  /// No description provided for @vmodelUnsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this device'**
+  String get vmodelUnsupportedTitle;
+
+  /// No description provided for @vmodelUnsupportedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In this build, voice input works on Android only. Typing works as always.'**
+  String get vmodelUnsupportedBody;
+
+  /// No description provided for @vmodelSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get vmodelSwitchTitle;
+
+  /// No description provided for @vmodelSwitchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Off until you turn it on. When it is on, Speak in quick capture listens, and you check the text before it is used.'**
+  String get vmodelSwitchBody;
+
+  /// No description provided for @vmodelSwitchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Use voice input'**
+  String get vmodelSwitchLabel;
+
+  /// No description provided for @vmodelSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved. Nothing was changed.'**
+  String get vmodelSaveFailed;
+
+  /// No description provided for @vmodelNeedsModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is on, but it needs the speech model below first.'**
+  String get vmodelNeedsModel;
+
+  /// No description provided for @vmodelModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech model'**
+  String get vmodelModelTitle;
+
+  /// The model size, already written, for example 41.6 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech is recognised on this device by a model of {size}. It is not part of the app: it is downloaded once, when you ask, from Hugging Face (or its mirror if that cannot be reached), and checked before it is used.'**
+  String vmodelModelBody(String size);
+
+  /// No description provided for @vmodelStatusChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for the model…'**
+  String get vmodelStatusChecking;
+
+  /// No description provided for @vmodelStatusMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded.'**
+  String get vmodelStatusMissing;
+
+  /// Download progress with sizes already written.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading: {received} of {total}'**
+  String vmodelStatusDownloading(String received, String total);
+
+  /// The installed model size, already written.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded and checked ({size}). Voice input works without a connection.'**
+  String vmodelStatusInstalled(String size);
+
+  /// No description provided for @vmodelFailedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The download could not reach the model host. Nothing was kept. Check your connection and try again.'**
+  String get vmodelFailedOffline;
+
+  /// No description provided for @vmodelFailedChecksum.
+  ///
+  /// In en, this message translates to:
+  /// **'A downloaded file did not match what was expected, so it was thrown away. Try again.'**
+  String get vmodelFailedChecksum;
+
+  /// No description provided for @vmodelFailedStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'The model could not be stored on this device. Free some space and try again.'**
+  String get vmodelFailedStorage;
+
+  /// No description provided for @vmodelFailedCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Download cancelled. Nothing was kept.'**
+  String get vmodelFailedCancelled;
+
+  /// No description provided for @vmodelProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download progress'**
+  String get vmodelProgressLabel;
+
+  /// Button; the size is already written.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the model ({size})'**
+  String vmodelDownload(String size);
+
+  /// No description provided for @vmodelCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get vmodelCancel;
+
+  /// No description provided for @vmodelDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the model'**
+  String get vmodelDelete;
+
+  /// No description provided for @vmodelLanguageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This model understands English only. Other languages may come later.'**
+  String get vmodelLanguageNote;
+
+  /// No description provided for @vmodelConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the speech model?'**
+  String get vmodelConsentTitle;
+
+  /// Consent before the model download; the size is already written.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow will download {size} from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.'**
+  String vmodelConsentBody(String size);
+
+  /// No description provided for @vmodelConsentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get vmodelConsentConfirm;
+
+  /// No description provided for @vmodelConsentCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get vmodelConsentCancel;
+
+  /// No description provided for @vmodelDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the speech model?'**
+  String get vmodelDeleteTitle;
+
+  /// No description provided for @vmodelDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input stops working until you download the model again. Your tasks are not affected.'**
+  String get vmodelDeleteBody;
+
+  /// No description provided for @vmodelDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get vmodelDeleteConfirm;
+
+  /// No description provided for @vmodelPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to your voice'**
+  String get vmodelPrivacyTitle;
+
+  /// No description provided for @vmodelPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio is turned into text on this device and then dropped. It is never saved, never sent anywhere, and nothing is ever recorded in the background. Only the words you accept are kept, as the text of a task.'**
+  String get vmodelPrivacyBody;
+
+  /// No description provided for @vmodelPanelOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is off. Turn it on in Settings, Voice input. Typing works as always.'**
+  String get vmodelPanelOff;
+
+  /// No description provided for @vmodelPanelNoModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input needs its speech model, which is not downloaded yet. Typing works as always.'**
+  String get vmodelPanelNoModel;
+
+  /// No description provided for @vmodelPanelOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open voice settings'**
+  String get vmodelPanelOpenSettings;
+
+  /// No description provided for @vmodelPaletteCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input settings'**
+  String get vmodelPaletteCommand;
 }
 
 class _AppLocalizationsDelegate

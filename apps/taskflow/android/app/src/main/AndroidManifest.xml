@@ -17,11 +17,19 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <!-- Sync over the local network (P2-T16): this app serves and calls paired
-         devices on the same Wi-Fi. No internet service is contacted. The
-         multicast permission is for the discovery beacons. -->
+         devices on the same Wi-Fi. The multicast permission is for the
+         discovery beacons. The only internet calls are the update check the
+         person presses (P15-T09) and the voice model they ask to download
+         (P15-T10). -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+    <!-- Voice input (P15-T10): offline recognition with sherpa-onnx. A runtime
+         permission, asked only when the person presses Speak with voice input
+         switched on and its model downloaded. Audio is held in memory, turned
+         into text on the device and dropped; it is never stored or sent. The
+         speech model itself is downloaded over INTERNET on request. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="TaskFlow"
         android:name="${applicationName}"

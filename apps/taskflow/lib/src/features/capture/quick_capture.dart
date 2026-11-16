@@ -20,6 +20,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
@@ -31,6 +32,7 @@ import '../../core/forms/unsaved_guard.dart';
 import '../../core/undo/undo_service.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
+import '../../router/app_router.dart';
 import '../recurrence/recurrence_form.dart';
 import '../recurrence/rule_draft.dart';
 import '../recurrence/rule_text.dart';
@@ -309,6 +311,14 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
     if (!mounted) return;
     setState(() => _voiceOpen = false);
     _focus.requestFocus();
+  }
+
+  /// Closes capture and opens Settings > Voice input (P15-T10), where voice
+  /// is switched on and its model downloaded.
+  Future<void> _openVoiceSettings() async {
+    final router = GoRouter.maybeOf(context);
+    await Navigator.of(context).maybePop();
+    router?.go('${destinationPath(TfDestination.settings)}/$voiceSettingsPath');
   }
 
   /// The confirmed transcript joins what is typed. Nothing is saved: it is
@@ -922,6 +932,7 @@ class _QuickCaptureBodyState extends ConsumerState<QuickCaptureBody> {
             language: Localizations.localeOf(context).toLanguageTag(),
             onClose: _closeVoice,
             onUse: _useVoice,
+            onOpenVoiceSettings: _openVoiceSettings,
           ),
         ],
         const SizedBox(height: TfSpacing.s4),

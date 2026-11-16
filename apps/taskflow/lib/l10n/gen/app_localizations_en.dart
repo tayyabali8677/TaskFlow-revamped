@@ -24255,4 +24255,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updPaletteCommand => 'Check for updates';
+
+  @override
+  String get vmodelTitle => 'Voice input';
+
+  @override
+  String get vmodelBack => 'Back to Settings';
+
+  @override
+  String get vmodelRowTitle => 'Voice input';
+
+  @override
+  String get vmodelRowBody =>
+      'Speak tasks into quick capture, recognised on this device';
+
+  @override
+  String get vmodelKeywords =>
+      'voice speech microphone dictation speak model download offline';
+
+  @override
+  String get vmodelUnsupportedTitle => 'Not available on this device';
+
+  @override
+  String get vmodelUnsupportedBody =>
+      'In this build, voice input works on Android only. Typing works as always.';
+
+  @override
+  String get vmodelSwitchTitle => 'Voice input';
+
+  @override
+  String get vmodelSwitchBody =>
+      'Off until you turn it on. When it is on, Speak in quick capture listens, and you check the text before it is used.';
+
+  @override
+  String get vmodelSwitchLabel => 'Use voice input';
+
+  @override
+  String get vmodelSaveFailed =>
+      'That change could not be saved. Nothing was changed.';
+
+  @override
+  String get vmodelNeedsModel =>
+      'Voice input is on, but it needs the speech model below first.';
+
+  @override
+  String get vmodelModelTitle => 'Speech model';
+
+  @override
+  String vmodelModelBody(String size) {
+    return 'Speech is recognised on this device by a model of $size. It is not part of the app: it is downloaded once, when you ask, from Hugging Face (or its mirror if that cannot be reached), and checked before it is used.';
+  }
+
+  @override
+  String get vmodelStatusChecking => 'Checking for the model…';
+
+  @override
+  String get vmodelStatusMissing => 'Not downloaded.';
+
+  @override
+  String vmodelStatusDownloading(String received, String total) {
+    return 'Downloading: $received of $total';
+  }
+
+  @override
+  String vmodelStatusInstalled(String size) {
+    return 'Downloaded and checked ($size). Voice input works without a connection.';
+  }
+
+  @override
+  String get vmodelFailedOffline =>
+      'The download could not reach the model host. Nothing was kept. Check your connection and try again.';
+
+  @override
+  String get vmodelFailedChecksum =>
+      'A downloaded file did not match what was expected, so it was thrown away. Try again.';
+
+  @override
+  String get vmodelFailedStorage =>
+      'The model could not be stored on this device. Free some space and try again.';
+
+  @override
+  String get vmodelFailedCancelled => 'Download cancelled. Nothing was kept.';
+
+  @override
+  String get vmodelProgressLabel => 'Download progress';
+
+  @override
+  String vmodelDownload(String size) {
+    return 'Download the model ($size)';
+  }
+
+  @override
+  String get vmodelCancel => 'Cancel download';
+
+  @override
+  String get vmodelDelete => 'Delete the model';
+
+  @override
+  String get vmodelLanguageNote =>
+      'This model understands English only. Other languages may come later.';
+
+  @override
+  String get vmodelConsentTitle => 'Download the speech model?';
+
+  @override
+  String vmodelConsentBody(String size) {
+    return 'TaskFlow will download $size from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.';
+  }
+
+  @override
+  String get vmodelConsentConfirm => 'Download';
+
+  @override
+  String get vmodelConsentCancel => 'Not now';
+
+  @override
+  String get vmodelDeleteTitle => 'Delete the speech model?';
+
+  @override
+  String get vmodelDeleteBody =>
+      'Voice input stops working until you download the model again. Your tasks are not affected.';
+
+  @override
+  String get vmodelDeleteConfirm => 'Delete';
+
+  @override
+  String get vmodelPrivacyTitle => 'What happens to your voice';
+
+  @override
+  String get vmodelPrivacyBody =>
+      'Audio is turned into text on this device and then dropped. It is never saved, never sent anywhere, and nothing is ever recorded in the background. Only the words you accept are kept, as the text of a task.';
+
+  @override
+  String get vmodelPanelOff =>
+      'Voice input is off. Turn it on in Settings, Voice input. Typing works as always.';
+
+  @override
+  String get vmodelPanelNoModel =>
+      'Voice input needs its speech model, which is not downloaded yet. Typing works as always.';
+
+  @override
+  String get vmodelPanelOpenSettings => 'Open voice settings';
+
+  @override
+  String get vmodelPaletteCommand => 'Voice input settings';
 }

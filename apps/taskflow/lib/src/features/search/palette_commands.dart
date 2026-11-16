@@ -94,6 +94,7 @@ abstract final class PaletteCommandIds {
 
   static const startTour = 'start-tour';
   static const checkUpdates = 'check-updates';
+  static const goVoiceSettings = 'go-voice-settings';
 }
 
 PaletteCommand _go(
@@ -375,6 +376,15 @@ List<PaletteCommand> p15SystemPaletteCommands(AppLocalizations l10n) => [
         keywords: const ['update', 'version', 'new', 'release', 'upgrade'],
         run: (run) async => run.context
             .go('${destinationPath(TfDestination.settings)}/$aboutPath'),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goVoiceSettings,
+        title: l10n.vmodelPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.settings]!,
+        keywords: const ['voice', 'speech', 'microphone', 'dictation', 'model'],
+        run: (run) async => run.context.go(
+            '${destinationPath(TfDestination.settings)}/$voiceSettingsPath'),
       ),
     ];
 
