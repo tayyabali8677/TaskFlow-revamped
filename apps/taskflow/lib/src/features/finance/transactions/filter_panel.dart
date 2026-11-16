@@ -18,6 +18,9 @@ import 'transactions_model.dart';
 /// The "all" value of the account and category selects.
 const String _all = '';
 
+/// The select value of "No category" (never a real category id).
+const String _none = '-none-';
+
 class FilterPanel extends StatelessWidget {
   const FilterPanel({
     super.key,
@@ -103,16 +106,20 @@ class FilterPanel extends StatelessWidget {
           child: TfSelect<String>(
             options: [
               TfSelectOption(value: _all, label: l10n.ftxFilterAllCategories),
+              TfSelectOption(value: _none, label: l10n.ftxNoCategory),
               for (final c in categories)
                 TfSelectOption(value: c.id, label: c.name),
             ],
-            value: filter.categoryId ?? _all,
+            value: filter.uncategorised ? _none : filter.categoryId ?? _all,
             semanticLabel: l10n.ftxFilterCategory,
             sheetTitle: l10n.ftxFilterCategory,
             emptyMessage: l10n.ftxFilterAllCategories,
             reserveErrorSpace: false,
-            onChanged: (v) =>
-                onChanged(filter.withCategory(v == _all ? null : v)),
+            onChanged: (v) => onChanged(
+              v == _none
+                  ? filter.withUncategorised()
+                  : filter.withCategory(v == _all ? null : v),
+            ),
           ),
         ),
       ),

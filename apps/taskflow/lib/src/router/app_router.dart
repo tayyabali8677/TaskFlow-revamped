@@ -141,362 +141,378 @@ TfDestination? destinationForLocation(String location) {
 }
 
 Widget _screenFor(TfDestination destination) => switch (destination) {
-  TfDestination.today => const TodayScreen(),
-  TfDestination.inbox => const InboxScreen(),
-  TfDestination.tasks => const TasksScreen(),
-  TfDestination.calendar => const CalendarScreen(),
-  TfDestination.projects => const ProjectsScreen(),
-  TfDestination.habits => const HabitsScreen(),
-  TfDestination.focus => const FocusScreen(),
-  TfDestination.notes => const NotesScreen(),
-  TfDestination.finance => const FinanceScreen(),
-  TfDestination.analytics => const AnalyticsScreen(),
-  TfDestination.automations => const AutomationsScreen(),
-  TfDestination.settings => const SettingsScreen(),
-};
+      TfDestination.today => const TodayScreen(),
+      TfDestination.inbox => const InboxScreen(),
+      TfDestination.tasks => const TasksScreen(),
+      TfDestination.calendar => const CalendarScreen(),
+      TfDestination.projects => const ProjectsScreen(),
+      TfDestination.habits => const HabitsScreen(),
+      TfDestination.focus => const FocusScreen(),
+      TfDestination.notes => const NotesScreen(),
+      TfDestination.finance => const FinanceScreen(),
+      TfDestination.analytics => const AnalyticsScreen(),
+      TfDestination.automations => const AutomationsScreen(),
+      TfDestination.settings => const SettingsScreen(),
+    };
 
 /// Routes that hang off a destination's own path, as children.
 List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
-  TfDestination.settings => [
-    GoRoute(
-      path: appearancePath,
-      builder: (context, state) => const AppearanceScreen(),
-    ),
-    GoRoute(
-      path: databaseHealthPath,
-      builder: (context, state) => const HealthScreen(),
-    ),
-    GoRoute(path: aboutPath, builder: (context, state) => const AboutScreen()),
-    GoRoute(
-      path: voiceSettingsPath,
-      builder: (context, state) => const VoiceSettingsScreen(),
-    ),
-    GoRoute(
-      path: helpPath,
-      builder: (context, state) =>
-          HelpScreen(topicId: state.uri.queryParameters['topic']),
-    ),
-    GoRoute(
-      path: dataBackupPath,
-      builder: (context, state) => const DataBackupScreen(),
-    ),
-    GoRoute(
-      path: exportPath,
-      builder: (context, state) => const ExportScreen(),
-    ),
-    GoRoute(
-      path: customFieldsPath,
-      builder: (context, state) => const CustomFieldsScreen(),
-    ),
-    GoRoute(
-      path: peoplePath,
-      builder: (context, state) => const PeopleScreen(),
-    ),
-    GoRoute(
-      path: categoriesPath,
-      builder: (context, state) => const CategoriesScreen(),
-    ),
-    GoRoute(
-      path: modulesPath,
-      builder: (context, state) => const ModulesSettingsScreen(),
-    ),
-    GoRoute(path: syncPath, builder: (context, state) => const SyncScreen()),
-    GoRoute(
-      path: notificationSettingsPath,
-      builder: (context, state) => const NotificationSettingsScreen(),
-    ),
-    GoRoute(
-      path: remindersPath,
-      builder: (context, state) => const RemindersScreen(),
-    ),
-    GoRoute(
-      path: notificationSpikePath,
-      builder: (context, state) => const NotificationSpikeScreen(),
-    ),
-  ],
-  TfDestination.notes => [
-    GoRoute(
-      path: ':$idParam',
-      name: 'note-detail',
-      builder: (context, state) =>
-          NoteEditorScreen(noteId: NoteDetailRoute.fromState(state).id),
-    ),
-  ],
-  TfDestination.finance => financeChildren(),
-  TfDestination.automations => [
-    GoRoute(
-      path: 'rule/:$idParam',
-      name: 'automation-rule',
-      builder: (context, state) {
-        final route = RuleBuilderRoute.fromState(state);
-        return RuleBuilderScreen(ruleId: route.id, template: route.template);
-      },
-    ),
-  ],
-  TfDestination.focus => [
-    GoRoute(
-      path: 'history',
-      name: 'focus-history',
-      builder: (context, state) => const FocusHistoryScreen(),
-    ),
-    GoRoute(
-      path: 'sound',
-      name: 'focus-sound',
-      builder: (context, state) => const FocusSoundScreen(),
-    ),
-    GoRoute(
-      path: 'blocker',
-      name: 'focus-blocker',
-      builder: (context, state) => const BlockerScreen(),
-    ),
-  ],
-  TfDestination.tasks => [
-    GoRoute(
-      path: ':$idParam',
-      name: 'task-detail',
-      // At drawer width the page is transparent so the list stays
-      // visible beside the drawer; below it the page is a full route.
-      pageBuilder: (context, state) => CustomTransitionPage<void>(
-        key: state.pageKey,
-        opaque: !taskDetailIsDrawer(MediaQuery.sizeOf(context).width),
-        // Section 17.3: `slow` in with the emphasized curve, a quicker
-        // exit; the drawer fades and slides a few pixels from the end
-        // side (RTL-aware). Reduced motion is a short crossfade with no
-        // movement (the Theme override on routes drops it to a swap).
-        transitionDuration: TfMotion.of(context).slow,
-        reverseTransitionDuration: TfMotion.of(context).reduced
-            ? TfMotion.of(context).slow
-            : TfMotion.of(context).base,
-        transitionsBuilder: (context, animation, _, child) =>
-            TfPageTransition.drawerWithBackGesture(context, animation, child),
-        child: TaskDetailScreen(taskId: TaskDetailRoute.fromState(state).id),
-      ),
-    ),
-  ],
-  TfDestination.projects => [
-    GoRoute(
-      path: ':$idParam',
-      name: 'project-detail',
-      builder: (context, state) => ProjectDetailScreen(
-        projectId: ProjectDetailRoute.fromState(state).id,
-      ),
-    ),
-  ],
-  TfDestination.calendar => [
-    GoRoute(
-      path: calendarHeatmapSegment,
-      name: 'calendar-heatmap',
-      builder: (context, state) => const CalendarHeatmapScreen(),
-    ),
-  ],
-  TfDestination.habits => [
-    GoRoute(
-      path: ':$idParam',
-      name: 'habit-detail',
-      builder: (context, state) =>
-          HabitDetailScreen(habitId: HabitDetailRoute.fromState(state).id),
-    ),
-  ],
-  _ => const [],
-};
+      TfDestination.settings => [
+          GoRoute(
+            path: appearancePath,
+            builder: (context, state) => const AppearanceScreen(),
+          ),
+          GoRoute(
+            path: databaseHealthPath,
+            builder: (context, state) => const HealthScreen(),
+          ),
+          GoRoute(
+            path: aboutPath,
+            builder: (context, state) => const AboutScreen(),
+          ),
+          GoRoute(
+            path: voiceSettingsPath,
+            builder: (context, state) => const VoiceSettingsScreen(),
+          ),
+          GoRoute(
+            path: helpPath,
+            builder: (context, state) =>
+                HelpScreen(topicId: state.uri.queryParameters['topic']),
+          ),
+          GoRoute(
+            path: dataBackupPath,
+            builder: (context, state) => const DataBackupScreen(),
+          ),
+          GoRoute(
+            path: exportPath,
+            builder: (context, state) => const ExportScreen(),
+          ),
+          GoRoute(
+            path: customFieldsPath,
+            builder: (context, state) => const CustomFieldsScreen(),
+          ),
+          GoRoute(
+            path: peoplePath,
+            builder: (context, state) => const PeopleScreen(),
+          ),
+          GoRoute(
+            path: categoriesPath,
+            builder: (context, state) => const CategoriesScreen(),
+          ),
+          GoRoute(
+            path: modulesPath,
+            builder: (context, state) => const ModulesSettingsScreen(),
+          ),
+          GoRoute(
+            path: syncPath,
+            builder: (context, state) => const SyncScreen(),
+          ),
+          GoRoute(
+            path: notificationSettingsPath,
+            builder: (context, state) => const NotificationSettingsScreen(),
+          ),
+          GoRoute(
+            path: remindersPath,
+            builder: (context, state) => const RemindersScreen(),
+          ),
+          GoRoute(
+            path: notificationSpikePath,
+            builder: (context, state) => const NotificationSpikeScreen(),
+          ),
+        ],
+      TfDestination.notes => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'note-detail',
+            builder: (context, state) => NoteEditorScreen(
+              noteId: NoteDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
+      TfDestination.finance => financeChildren(),
+      TfDestination.automations => [
+          GoRoute(
+            path: 'rule/:$idParam',
+            name: 'automation-rule',
+            builder: (context, state) {
+              final route = RuleBuilderRoute.fromState(state);
+              return RuleBuilderScreen(
+                ruleId: route.id,
+                template: route.template,
+              );
+            },
+          ),
+        ],
+      TfDestination.focus => [
+          GoRoute(
+            path: 'history',
+            name: 'focus-history',
+            builder: (context, state) => const FocusHistoryScreen(),
+          ),
+          GoRoute(
+            path: 'sound',
+            name: 'focus-sound',
+            builder: (context, state) => const FocusSoundScreen(),
+          ),
+          GoRoute(
+            path: 'blocker',
+            name: 'focus-blocker',
+            builder: (context, state) => const BlockerScreen(),
+          ),
+        ],
+      TfDestination.tasks => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'task-detail',
+            // At drawer width the page is transparent so the list stays
+            // visible beside the drawer; below it the page is a full route.
+            pageBuilder: (context, state) => CustomTransitionPage<void>(
+              key: state.pageKey,
+              opaque: !taskDetailIsDrawer(MediaQuery.sizeOf(context).width),
+              // Section 17.3: `slow` in with the emphasized curve, a quicker
+              // exit; the drawer fades and slides a few pixels from the end
+              // side (RTL-aware). Reduced motion is a short crossfade with no
+              // movement (the Theme override on routes drops it to a swap).
+              transitionDuration: TfMotion.of(context).slow,
+              reverseTransitionDuration: TfMotion.of(context).reduced
+                  ? TfMotion.of(context).slow
+                  : TfMotion.of(context).base,
+              transitionsBuilder: (context, animation, _, child) =>
+                  TfPageTransition.drawerWithBackGesture(
+                      context, animation, child),
+              child: TaskDetailScreen(
+                taskId: TaskDetailRoute.fromState(state).id,
+              ),
+            ),
+          ),
+        ],
+      TfDestination.projects => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'project-detail',
+            builder: (context, state) => ProjectDetailScreen(
+              projectId: ProjectDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
+      TfDestination.calendar => [
+          GoRoute(
+            path: calendarHeatmapSegment,
+            name: 'calendar-heatmap',
+            builder: (context, state) => const CalendarHeatmapScreen(),
+          ),
+        ],
+      TfDestination.habits => [
+          GoRoute(
+            path: ':$idParam',
+            name: 'habit-detail',
+            builder: (context, state) => HabitDetailScreen(
+              habitId: HabitDetailRoute.fromState(state).id,
+            ),
+          ),
+        ],
+      _ => const [],
+    };
 
 /// Top-level routes that are not destinations but belong to a destination's
 /// branch, so they keep the shell and the branch's own back stack.
 List<RouteBase> _siblingsOf(TfDestination destination) => switch (destination) {
-  TfDestination.notes => [
-    GoRoute(
-      path: readingPath,
-      name: 'reading',
-      builder: (context, state) => const ReadingScreen(),
-    ),
-    GoRoute(
-      path: dailyNotePath,
-      name: 'daily-note',
-      builder: (context, state) => const DailyNoteScreen(),
-    ),
-    GoRoute(
-      path: knowledgeGraphPath,
-      name: 'knowledge-graph',
-      builder: (context, state) => const KnowledgeGraphScreen(),
-    ),
-    GoRoute(
-      path: whiteboardPath,
-      name: 'whiteboard',
-      builder: (context, state) =>
-          WhiteboardScreen(boardId: WhiteboardRoute.fromState(state).boardId),
-    ),
-  ],
-  TfDestination.tasks => [
-    GoRoute(
-      path: recurrencePath,
-      name: 'recurrence',
-      builder: (context, state) => const RecurrenceScreen(),
-    ),
-    GoRoute(
-      path: eisenhowerPath,
-      name: 'eisenhower',
-      builder: (context, state) => const EisenhowerScreen(),
-    ),
-    GoRoute(
-      path: logbookPath,
-      name: 'logbook',
-      builder: (context, state) => const LogbookScreen(),
-    ),
-    GoRoute(
-      path: schedulePath,
-      name: 'schedule',
-      builder: (context, state) => const ScheduleScreen(),
-    ),
-    GoRoute(
-      path: templatesPath,
-      name: 'templates',
-      builder: (context, state) =>
-          TemplatesScreen(link: TemplatesRoute.fromState(state)),
-    ),
-  ],
-  TfDestination.analytics => [
-    GoRoute(
-      path: activityPath,
-      name: 'activity',
-      builder: (context, state) => const ActivityScreen(),
-    ),
-  ],
-  TfDestination.calendar => [
-    GoRoute(
-      path: planPath,
-      name: 'plan',
-      builder: (context, state) => PlanScreen(link: PlanRoute.fromState(state)),
-    ),
-    GoRoute(
-      path: energyZonesPath,
-      name: 'energy-zones',
-      builder: (context, state) => const EnergyZonesScreen(),
-    ),
-  ],
-  TfDestination.today => [
-    GoRoute(
-      path: ritualPath,
-      name: 'ritual',
-      builder: (context, state) =>
-          RitualHubScreen(link: RitualRoute.fromState(state)),
-    ),
-    GoRoute(
-      path: weeklyReviewPath,
-      name: 'weekly-review',
-      builder: (context, state) =>
-          WeeklyReviewScreen(link: WeeklyReviewRoute.fromState(state)),
-    ),
-  ],
-  TfDestination.habits => [
-    GoRoute(
-      path: rpgPath,
-      name: 'rpg',
-      builder: (context, state) =>
-          const ProgressionScreen(tab: ProgressionTab.character),
-      routes: [
-        for (final tab in ProgressionTab.values)
-          if (tab != ProgressionTab.character)
-            GoRoute(
-              path: tab.segment,
-              name: 'rpg-${tab.segment}',
-              builder: (context, state) => ProgressionScreen(tab: tab),
+      TfDestination.notes => [
+          GoRoute(
+            path: readingPath,
+            name: 'reading',
+            builder: (context, state) => const ReadingScreen(),
+          ),
+          GoRoute(
+            path: dailyNotePath,
+            name: 'daily-note',
+            builder: (context, state) => const DailyNoteScreen(),
+          ),
+          GoRoute(
+            path: knowledgeGraphPath,
+            name: 'knowledge-graph',
+            builder: (context, state) => const KnowledgeGraphScreen(),
+          ),
+          GoRoute(
+            path: whiteboardPath,
+            name: 'whiteboard',
+            builder: (context, state) => WhiteboardScreen(
+              boardId: WhiteboardRoute.fromState(state).boardId,
             ),
-      ],
-    ),
-    GoRoute(
-      path: routinePath,
-      name: 'routine',
-      builder: (context, state) => const RoutineScreen(),
-    ),
-    GoRoute(
-      path: goalsPath,
-      name: 'goals',
-      builder: (context, state) => const GoalsScreen(),
-    ),
-    GoRoute(
-      path: wellnessPath,
-      name: 'wellness',
-      builder: (context, state) => const WellnessHubScreen(),
-      routes: [
-        GoRoute(
-          path: moodSegment,
-          name: 'mood',
-          builder: (context, state) => const MoodScreen(),
-        ),
-        GoRoute(
-          path: sleepSegment,
-          name: 'sleep',
-          builder: (context, state) => const SleepScreen(),
-        ),
-        GoRoute(
-          path: gratitudeSegment,
-          name: 'gratitude',
-          builder: (context, state) => const GratitudeScreen(),
-        ),
-        GoRoute(
-          path: waterSegment,
-          name: 'water-steps',
-          builder: (context, state) => const WaterStepsScreen(),
-        ),
-        GoRoute(
-          path: reportSegment,
-          name: 'wellbeing-report',
-          builder: (context, state) => const WellbeingReportScreen(),
-        ),
-      ],
-    ),
-  ],
-  TfDestination.projects => [
-    // go_router has no optional segment: `/areas` and `/areas/:id` are
-    // two routes for one screen.
-    GoRoute(
-      path: areasPath,
-      name: 'areas',
-      builder: (context, state) => const AreasScreen(),
-      routes: [
-        GoRoute(
-          path: ':$idParam',
-          name: 'area',
-          builder: (context, state) =>
-              AreasScreen(areaId: AreasRoute.fromState(state).id),
-        ),
-      ],
-    ),
-    GoRoute(
-      path: tagsPath,
-      name: 'tags',
-      builder: (context, state) => const TagsScreen(),
-    ),
-    GoRoute(
-      path: roadmapPath,
-      name: 'roadmap',
-      builder: (context, state) => const RoadmapScreen(),
-    ),
-    GoRoute(
-      path: dependenciesPath,
-      name: 'dependencies',
-      builder: (context, state) => DependencyGraphScreen(
-        projectId: DependenciesRoute.fromState(state).projectId,
-      ),
-    ),
-    GoRoute(
-      path: milestonesPath,
-      name: 'milestones',
-      builder: (context, state) => const MilestonesOverviewScreen(),
-    ),
-    GoRoute(
-      path: sprintsPath,
-      name: 'sprints',
-      builder: (context, state) => const SprintsScreen(),
-    ),
-    GoRoute(
-      path: studentPath,
-      name: 'student',
-      builder: (context, state) => const StudentScreen(),
-    ),
-  ],
-  _ => const [],
-};
+          ),
+        ],
+      TfDestination.tasks => [
+          GoRoute(
+            path: recurrencePath,
+            name: 'recurrence',
+            builder: (context, state) => const RecurrenceScreen(),
+          ),
+          GoRoute(
+            path: eisenhowerPath,
+            name: 'eisenhower',
+            builder: (context, state) => const EisenhowerScreen(),
+          ),
+          GoRoute(
+            path: logbookPath,
+            name: 'logbook',
+            builder: (context, state) => const LogbookScreen(),
+          ),
+          GoRoute(
+            path: schedulePath,
+            name: 'schedule',
+            builder: (context, state) => const ScheduleScreen(),
+          ),
+          GoRoute(
+            path: templatesPath,
+            name: 'templates',
+            builder: (context, state) =>
+                TemplatesScreen(link: TemplatesRoute.fromState(state)),
+          ),
+        ],
+      TfDestination.analytics => [
+          GoRoute(
+            path: activityPath,
+            name: 'activity',
+            builder: (context, state) => const ActivityScreen(),
+          ),
+        ],
+      TfDestination.calendar => [
+          GoRoute(
+            path: planPath,
+            name: 'plan',
+            builder: (context, state) =>
+                PlanScreen(link: PlanRoute.fromState(state)),
+          ),
+          GoRoute(
+            path: energyZonesPath,
+            name: 'energy-zones',
+            builder: (context, state) => const EnergyZonesScreen(),
+          ),
+        ],
+      TfDestination.today => [
+          GoRoute(
+            path: ritualPath,
+            name: 'ritual',
+            builder: (context, state) =>
+                RitualHubScreen(link: RitualRoute.fromState(state)),
+          ),
+          GoRoute(
+            path: weeklyReviewPath,
+            name: 'weekly-review',
+            builder: (context, state) =>
+                WeeklyReviewScreen(link: WeeklyReviewRoute.fromState(state)),
+          ),
+        ],
+      TfDestination.habits => [
+          GoRoute(
+            path: rpgPath,
+            name: 'rpg',
+            builder: (context, state) =>
+                const ProgressionScreen(tab: ProgressionTab.character),
+            routes: [
+              for (final tab in ProgressionTab.values)
+                if (tab != ProgressionTab.character)
+                  GoRoute(
+                    path: tab.segment,
+                    name: 'rpg-${tab.segment}',
+                    builder: (context, state) => ProgressionScreen(tab: tab),
+                  ),
+            ],
+          ),
+          GoRoute(
+            path: routinePath,
+            name: 'routine',
+            builder: (context, state) => const RoutineScreen(),
+          ),
+          GoRoute(
+            path: goalsPath,
+            name: 'goals',
+            builder: (context, state) => const GoalsScreen(),
+          ),
+          GoRoute(
+            path: wellnessPath,
+            name: 'wellness',
+            builder: (context, state) => const WellnessHubScreen(),
+            routes: [
+              GoRoute(
+                path: moodSegment,
+                name: 'mood',
+                builder: (context, state) => const MoodScreen(),
+              ),
+              GoRoute(
+                path: sleepSegment,
+                name: 'sleep',
+                builder: (context, state) => const SleepScreen(),
+              ),
+              GoRoute(
+                path: gratitudeSegment,
+                name: 'gratitude',
+                builder: (context, state) => const GratitudeScreen(),
+              ),
+              GoRoute(
+                path: waterSegment,
+                name: 'water-steps',
+                builder: (context, state) => const WaterStepsScreen(),
+              ),
+              GoRoute(
+                path: reportSegment,
+                name: 'wellbeing-report',
+                builder: (context, state) => const WellbeingReportScreen(),
+              ),
+            ],
+          ),
+        ],
+      TfDestination.projects => [
+          // go_router has no optional segment: `/areas` and `/areas/:id` are
+          // two routes for one screen.
+          GoRoute(
+            path: areasPath,
+            name: 'areas',
+            builder: (context, state) => const AreasScreen(),
+            routes: [
+              GoRoute(
+                path: ':$idParam',
+                name: 'area',
+                builder: (context, state) =>
+                    AreasScreen(areaId: AreasRoute.fromState(state).id),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: tagsPath,
+            name: 'tags',
+            builder: (context, state) => const TagsScreen(),
+          ),
+          GoRoute(
+            path: roadmapPath,
+            name: 'roadmap',
+            builder: (context, state) => const RoadmapScreen(),
+          ),
+          GoRoute(
+            path: dependenciesPath,
+            name: 'dependencies',
+            builder: (context, state) => DependencyGraphScreen(
+              projectId: DependenciesRoute.fromState(state).projectId,
+            ),
+          ),
+          GoRoute(
+            path: milestonesPath,
+            name: 'milestones',
+            builder: (context, state) => const MilestonesOverviewScreen(),
+          ),
+          GoRoute(
+            path: sprintsPath,
+            name: 'sprints',
+            builder: (context, state) => const SprintsScreen(),
+          ),
+          GoRoute(
+            path: studentPath,
+            name: 'student',
+            builder: (context, state) => const StudentScreen(),
+          ),
+        ],
+      _ => const [],
+    };
 
 /// One route tree for both platforms: a single [StatefulShellRoute] whose twelve
 /// branches follow [TfDestination.values] (app scaffold spec section 3). The
@@ -551,15 +567,12 @@ GoRouter buildAppRouter({
                   path: destinationPath(destination),
                   name: destination.name,
                   builder: (context, state) => switch (destination) {
-                    TfDestination.calendar => CalendarScreen(
-                      link: CalendarRoute.fromState(state),
-                    ),
-                    TfDestination.focus => FocusScreen(
-                      link: FocusRoute.fromState(state),
-                    ),
-                    TfDestination.notes => NotesScreen(
-                      link: NotesRoute.fromState(state),
-                    ),
+                    TfDestination.calendar =>
+                      CalendarScreen(link: CalendarRoute.fromState(state)),
+                    TfDestination.focus =>
+                      FocusScreen(link: FocusRoute.fromState(state)),
+                    TfDestination.notes =>
+                      NotesScreen(link: NotesRoute.fromState(state)),
                     _ => _screenFor(destination),
                   },
                   routes: _childrenOf(destination),

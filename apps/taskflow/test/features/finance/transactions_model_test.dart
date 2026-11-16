@@ -91,6 +91,21 @@ void main() {
       expect(ids(const TxFilter(accountId: 'bank')), ['c']);
       expect(ids(const TxFilter(categoryId: 'food')), ['a', 'd']);
       expect(ids(const TxFilter(type: EntryType.income)), ['b']);
+      // P17-N4: "no category" is a choice of its own.
+      final loose = [
+        ...rows,
+        _row('e', minor: 300, description: 'Loose'),
+        _row('f', minor: 900, type: 'income', description: 'Loose pay'),
+      ];
+      List<String> looseIds(TxFilter f) =>
+          [for (final i in _build(loose, filter: f).items) i.id]..sort();
+      expect(looseIds(const TxFilter(uncategorised: true)), ['e', 'f']);
+      expect(
+        looseIds(
+          const TxFilter(uncategorised: true, type: EntryType.expense),
+        ),
+        ['e'],
+      );
       expect(ids(TxFilter(from: LocalDate(2026, 10, 31))), ['a', 'b', 'c']);
       expect(ids(TxFilter(to: LocalDate(2026, 10, 30))), ['d']);
       expect(

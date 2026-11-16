@@ -20,19 +20,30 @@ enum TxGroup { none, day, week, month, category }
 enum TxSortColumn { date, description, account, category, amount }
 
 /// Which transactions are shown. Immutable; the `with*` methods return a copy.
+///
+/// [categoryId] picks one category; [uncategorised] picks the transactions
+/// with no category at all (P17-N4). They exclude each other: choosing one
+/// clears the other.
 final class TxFilter {
   const TxFilter({
     this.accountId,
     this.categoryId,
+    this.uncategorised = false,
     this.type,
     this.from,
     this.to,
     this.text = '',
     this.currency,
-  });
+  }) : assert(
+          !uncategorised || categoryId == null,
+          'a category and "no category" exclude each other',
+        );
 
   final String? accountId;
   final String? categoryId;
+
+  /// Only transactions with no category.
+  final bool uncategorised;
   final EntryType? type;
   final LocalDate? from;
   final LocalDate? to;
@@ -47,6 +58,7 @@ final class TxFilter {
   bool get isActive =>
       accountId != null ||
       categoryId != null ||
+      uncategorised ||
       type != null ||
       from != null ||
       to != null ||
@@ -55,6 +67,7 @@ final class TxFilter {
   TxFilter withAccount(String? v) => TxFilter(
         accountId: v,
         categoryId: categoryId,
+        uncategorised: uncategorised,
         type: type,
         from: from,
         to: to,
@@ -62,6 +75,7 @@ final class TxFilter {
         currency: currency,
       );
 
+  /// Picks [v] (null: every category) and drops "no category".
   TxFilter withCategory(String? v) => TxFilter(
         accountId: accountId,
         categoryId: v,
@@ -72,9 +86,21 @@ final class TxFilter {
         currency: currency,
       );
 
+  /// Picks the transactions with no category and drops a chosen category.
+  TxFilter withUncategorised() => TxFilter(
+        accountId: accountId,
+        uncategorised: true,
+        type: type,
+        from: from,
+        to: to,
+        text: text,
+        currency: currency,
+      );
+
   TxFilter withType(EntryType? v) => TxFilter(
         accountId: accountId,
         categoryId: categoryId,
+        uncategorised: uncategorised,
         type: v,
         from: from,
         to: to,
@@ -85,6 +111,7 @@ final class TxFilter {
   TxFilter withFrom(LocalDate? v) => TxFilter(
         accountId: accountId,
         categoryId: categoryId,
+        uncategorised: uncategorised,
         type: type,
         from: v,
         to: to,
@@ -95,6 +122,7 @@ final class TxFilter {
   TxFilter withTo(LocalDate? v) => TxFilter(
         accountId: accountId,
         categoryId: categoryId,
+        uncategorised: uncategorised,
         type: type,
         from: from,
         to: v,
@@ -105,6 +133,7 @@ final class TxFilter {
   TxFilter withText(String v) => TxFilter(
         accountId: accountId,
         categoryId: categoryId,
+        uncategorised: uncategorised,
         type: type,
         from: from,
         to: to,
@@ -115,6 +144,7 @@ final class TxFilter {
   TxFilter withCurrency(Currency? v) => TxFilter(
         accountId: accountId,
         categoryId: categoryId,
+        uncategorised: uncategorised,
         type: type,
         from: from,
         to: to,
@@ -236,6 +266,7 @@ TxView buildTxView({
     if (filter.categoryId != null && r.categoryId != filter.categoryId) {
       return false;
     }
+    if (filter.uncategorised && r.categoryId != null) return false;
     if (filter.type != null && r.entryType != filter.type!.dbValue) {
       return false;
     }

@@ -7,11 +7,8 @@ import 'package:tf_ui/tf_ui.dart';
 
 /// Sends a platform back-gesture message, as the Android embedding does, and
 /// returns what the framework answered (true when a route took the gesture).
-Future<bool?> _send(
-  String method, [
-  double progress = 0,
-  bool button = false,
-]) async {
+Future<bool?> _send(String method,
+    [double progress = 0, bool button = false]) async {
   const codec = StandardMethodCodec();
   final message = codec.encodeMethodCall(
     MethodCall(method, <String, dynamic>{
@@ -47,16 +44,14 @@ Future<NavigatorState> _pump(
       home: const Scaffold(body: Text('home')),
     ),
   );
-  unawaited(
-    nav.currentState!.push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => PopScope(
-          canPop: !blocks,
-          child: const Scaffold(body: Text('second')),
-        ),
+  unawaited(nav.currentState!.push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => PopScope(
+        canPop: !blocks,
+        child: const Scaffold(body: Text('second')),
       ),
     ),
-  );
+  ));
   await tester.pumpAndSettle();
   expect(find.text('second'), findsOneWidget);
   return nav.currentState!;
@@ -67,23 +62,17 @@ void unawaited(Future<void> f) {}
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test(
-    'the Android theme uses the gesture-driven builder, the rest do not',
-    () {
-      final b = TfTheme.light().pageTransitionsTheme.builders;
-      expect(b[TargetPlatform.android], isA<TfAndroidPageTransitionsBuilder>());
-      for (final p in TargetPlatform.values.where(
-        (p) => p != TargetPlatform.android,
-      )) {
-        expect(
-          b[p],
-          isNot(isA<TfAndroidPageTransitionsBuilder>()),
-          reason: '$p',
-        );
-        expect(b[p], isA<TfPageTransitionsBuilder>(), reason: '$p');
-      }
-    },
-  );
+  test('the Android theme uses the gesture-driven builder, the rest do not',
+      () {
+    final b = TfTheme.light().pageTransitionsTheme.builders;
+    expect(b[TargetPlatform.android], isA<TfAndroidPageTransitionsBuilder>());
+    for (final p in TargetPlatform.values.where(
+      (p) => p != TargetPlatform.android,
+    )) {
+      expect(b[p], isNot(isA<TfAndroidPageTransitionsBuilder>()), reason: '$p');
+      expect(b[p], isA<TfPageTransitionsBuilder>(), reason: '$p');
+    }
+  });
 
   testWidgets('the gesture drives the page, a commit pops it', (tester) async {
     await _pump(tester);
@@ -93,11 +82,8 @@ void main() {
     expect(secondRoute.animation!.value, closeTo(1, 0.01));
     await _send('updateBackGestureProgress', 0.5);
     await tester.pump();
-    expect(
-      secondRoute.animation!.value,
-      closeTo(0.5, 0.01),
-      reason: 'the page follows the finger',
-    );
+    expect(secondRoute.animation!.value, closeTo(0.5, 0.01),
+        reason: 'the page follows the finger');
     // It shrinks while dragged: the scale is below 1.
     final scale = tester.widget<Transform>(
       find

@@ -174,6 +174,59 @@ void main() {
     await h.dispose();
   });
 
+  testWidgets('uncategorised spending on Trends opens its transactions (P17)',
+      (tester) async {
+    final (h, router) = await _open(
+      tester,
+      '/finance/analytics',
+      size: const Size(1280, 2400),
+      seed: (s) async {
+        final bank = await s.account('Bank', opening: 100000);
+        final food = await s.category('Food');
+        await s.expense(bank, 300,
+            category: food, description: 'Lunch', daysAgo: 3);
+        await s.expense(bank, 900, description: 'Mystery shop', daysAgo: 4);
+        await s.income(bank, 5000, description: 'Loose pay', daysAgo: 5);
+        // Outside the six-month window.
+        await s.expense(bank, 700, description: 'Old mystery', daysAgo: 400);
+      },
+    );
+    await _arrive(h, tester);
+    final button = find.byKey(const ValueKey('drill-uncategorised'));
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await _arrive(h, tester);
+    final uri = router.routerDelegate.currentConfiguration.uri;
+    expect(uri.path, '/finance/transactions');
+    expect(uri.queryParameters['uncategorised'], '1');
+    expect(uri.queryParameters.containsKey('category'), isFalse);
+    expect(uri.queryParameters['from'], '2026-06-01');
+    expect(uri.queryParameters['currency'], 'PKR');
+    expect(find.byType(TransactionsScreen), findsOneWidget);
+    expect(find.text('Mystery shop'), findsWidgets);
+    expect(find.text('Lunch'), findsNothing, reason: 'it has a category');
+    expect(find.text('Loose pay'), findsNothing, reason: 'income is not spend');
+    expect(find.text('Old mystery'), findsNothing);
+    await h.dispose();
+  });
+
+  testWidgets('the uncategorised link reads its location back', (tester) async {
+    final link = FinanceTransactionsRoute(
+      uncategorised: true,
+      from: LocalDate(2026, 6, 1),
+      currency: Currency.usd,
+    );
+    expect(link.location,
+        '/finance/transactions?uncategorised=1&from=2026-06-01&currency=USD');
+    expect(link.isDrillDown, isTrue);
+    // A category wins over the flag, so the two never travel together.
+    expect(
+      const FinanceTransactionsRoute(categoryId: 'c1', uncategorised: true)
+          .location,
+      '/finance/transactions?category=c1',
+    );
+  });
+
   testWidgets('a drill-down link reads its location back', (tester) async {
     final link = FinanceTransactionsRoute(
       categoryId: 'c1',

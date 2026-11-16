@@ -9,8 +9,8 @@
 /// * **Top categories**: a ranked list with a bar and the amount and share as
 ///   text, and a "See ... transactions" button per category that opens the
 ///   transaction list filtered to that category, period and currency (the
-///   drill-down). Uncategorised spending has no button: the list's filter
-///   cannot select "no category".
+///   drill-down). Uncategorised spending has one too (`drill-uncategorised`):
+///   the list opens on the expenses with no category (P17-N4).
 /// * **Category spending by month**: the top three categories as lines, the
 ///   first in the lead accent and the others in neutral steps, each named in a
 ///   legend.
@@ -270,19 +270,21 @@ class TopCategoriesChart extends ConsumerWidget {
             runSpacing: TfSpacing.s2,
             children: [
               for (final cat in top)
-                if (cat.categoryId.isNotEmpty)
-                  TfButton.tertiary(
-                    key: ValueKey('drill-${cat.categoryId}'),
-                    label: l10n.fanlDrillButton(
-                      trendCategoryName(l10n, names, cat.categoryId),
-                    ),
-                    onPressed: () => FinanceTransactionsRoute(
-                      categoryId: cat.categoryId,
-                      from: t.months.first.start,
-                      to: t.months.last.end,
-                      currency: t.currency,
-                    ).go(context),
+                TfButton.tertiary(
+                  key: ValueKey(
+                    'drill-${cat.categoryId.isEmpty ? 'uncategorised' : cat.categoryId}',
                   ),
+                  label: l10n.fanlDrillButton(
+                    trendCategoryName(l10n, names, cat.categoryId),
+                  ),
+                  onPressed: () => FinanceTransactionsRoute(
+                    categoryId: cat.categoryId.isEmpty ? null : cat.categoryId,
+                    uncategorised: cat.categoryId.isEmpty,
+                    from: t.months.first.start,
+                    to: t.months.last.end,
+                    currency: t.currency,
+                  ).go(context),
+                ),
             ],
           ),
           rows: [

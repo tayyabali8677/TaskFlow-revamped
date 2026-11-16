@@ -44,7 +44,8 @@ final class TfPageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) => TfPageTransition.push(context, animation, secondaryAnimation, child);
+  ) =>
+      TfPageTransition.push(context, animation, secondaryAnimation, child);
 }
 
 /// [TfPageTransitionsBuilder] plus Android's predictive back (API 34+, with
@@ -66,11 +67,12 @@ final class TfAndroidPageTransitionsBuilder extends TfPageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) => TfPageTransition.withBackGesture(
-    route,
-    animation,
-    TfPageTransition.push(context, animation, secondaryAnimation, child),
-  );
+  ) =>
+      TfPageTransition.withBackGesture(
+        route,
+        animation,
+        TfPageTransition.push(context, animation, secondaryAnimation, child),
+      );
 }
 
 /// Forwards the platform's predictive back events to [route] while it is the
@@ -122,9 +124,8 @@ class _TfBackGestureBridgeState extends State<TfBackGestureBridge>
   @override
   void handleUpdateBackGestureProgress(PredictiveBackEvent backEvent) {
     if (!_active) return;
-    widget.route.handleUpdateBackGestureProgress(
-      progress: 1 - backEvent.progress,
-    );
+    widget.route
+        .handleUpdateBackGestureProgress(progress: 1 - backEvent.progress);
   }
 
   @override
@@ -203,21 +204,22 @@ abstract final class TfPageTransition {
     PageRoute<dynamic> route,
     Animation<double> animation,
     Widget pushed,
-  ) => TfBackGestureBridge(
-    route: route,
-    child: AnimatedBuilder(
-      animation: animation,
-      child: pushed,
-      builder: (context, pushed) {
-        if (!route.popGestureInProgress) return pushed!;
-        final v = animation.value.clamp(0.0, 1.0);
-        if (!TfMotion.of(context).allowsMovement) {
-          return Opacity(opacity: 0.5 + 0.5 * v, child: pushed);
-        }
-        return Transform.scale(scale: 0.92 + 0.08 * v, child: pushed);
-      },
-    ),
-  );
+  ) =>
+      TfBackGestureBridge(
+        route: route,
+        child: AnimatedBuilder(
+          animation: animation,
+          child: pushed,
+          builder: (context, pushed) {
+            if (!route.popGestureInProgress) return pushed!;
+            final v = animation.value.clamp(0.0, 1.0);
+            if (!TfMotion.of(context).allowsMovement) {
+              return Opacity(opacity: 0.5 + 0.5 * v, child: pushed);
+            }
+            return Transform.scale(scale: 0.92 + 0.08 * v, child: pushed);
+          },
+        ),
+      );
 
   /// [drawer] that follows a system back gesture too (the task detail
   /// drawer, a `CustomTransitionPage`). A route that blocks back is not
