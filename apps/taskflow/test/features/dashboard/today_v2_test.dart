@@ -444,8 +444,15 @@ void main() {
       final handle = t.ensureSemantics();
       await open(t, seed: seedDay, layout: TodayLayout.full);
       expect(find.text('November 2026'), findsOneWidget);
+      // The day itself, and the grid's own label, which names the chosen
+      // day (today until the keyboard or a screen reader moves it; P16-K1).
       expect(
-        find.bySemanticsLabel(RegExp(r'November 1, today, 3 tasks')),
+        find.bySemanticsLabel(RegExp(r'^Sunday, November 1, today, 3 tasks$')),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel(RegExp(
+            r'^Days of this month\. Chosen day: Sunday, November 1, today, 3 tasks')),
         findsOneWidget,
       );
       expect(

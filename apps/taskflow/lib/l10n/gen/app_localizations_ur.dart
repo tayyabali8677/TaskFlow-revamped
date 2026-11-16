@@ -22238,6 +22238,34 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get tdashScheduleFocusStart => 'فوکس';
+
+  @override
+  String tdashScheduleFocusStartLabel(String title) {
+    return '⁨$title⁩ پر فوکس شروع کریں';
+  }
+
+  @override
+  String tdashScheduleFocusUntil(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString تک فوکس';
+  }
+
+  @override
+  String get tdashScheduleFocusPaused => 'فوکس رکا ہوا ہے';
+
+  @override
+  String tdashCalendarGridLabel(String day) {
+    return 'اس مہینے کے دن۔ منتخب دن: ⁨$day⁩';
+  }
+
+  @override
+  String get tdashCalendarOpenDay =>
+      'منتخب دن کیلنڈر میں کھولتا ہے۔ تیر والی کلیدیں دوسرا دن چنتی ہیں۔';
+
+  @override
   String get studentTitle => 'طالب علم موڈ';
 
   @override

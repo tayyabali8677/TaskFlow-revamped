@@ -9042,6 +9042,12 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get tdashMoneyEmpty => _p(super.tdashMoneyEmpty);
   @override
+  String get tdashScheduleFocusStart => _p(super.tdashScheduleFocusStart);
+  @override
+  String get tdashScheduleFocusPaused => _p(super.tdashScheduleFocusPaused);
+  @override
+  String get tdashCalendarOpenDay => _p(super.tdashCalendarOpenDay);
+  @override
   String get studentTitle => _p(super.studentTitle);
   @override
   String get studentLink => _p(super.studentLink);
@@ -13172,6 +13178,15 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String tdashLevelSemantics(String level, String xp) =>
       _p(super.tdashLevelSemantics(level, xp));
+  @override
+  String tdashScheduleFocusStartLabel(String title) =>
+      _p(super.tdashScheduleFocusStartLabel(title));
+  @override
+  String tdashScheduleFocusUntil(DateTime time) =>
+      _p(super.tdashScheduleFocusUntil(time));
+  @override
+  String tdashCalendarGridLabel(String day) =>
+      _p(super.tdashCalendarGridLabel(day));
   @override
   String studentGpaSemantics(String gpa, String max) =>
       _p(super.studentGpaSemantics(gpa, max));

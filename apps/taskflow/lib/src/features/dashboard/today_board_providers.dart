@@ -7,6 +7,8 @@
 /// screens' own ledger snapshot and budget rows, folded by `MoneyGlance`.
 library;
 
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -79,6 +81,22 @@ final todayBoardProvider = Provider.autoDispose<TodayBoard>((ref) {
     custom: custom,
   );
 });
+
+// ─── The minute ticker ────────────────────────────────────────────────────
+
+/// Starts the one-shot timer that wakes the schedule's now line at the next
+/// wall-clock minute (P16-K1). Tests replace it to count or fire wake-ups.
+typedef MinuteTimer = Timer Function(Duration wait, void Function() fire);
+
+final minuteTimerProvider = Provider<MinuteTimer>((ref) => Timer.new);
+
+/// How long from [now] until the next whole minute: never zero, so a wake-up
+/// that lands exactly on the boundary waits for the following one instead of
+/// spinning.
+Duration untilNextMinute(DateTime now) {
+  final into = now.second * 1000 + now.millisecond;
+  return Duration(milliseconds: 60000 - into);
+}
 
 // ─── Panel data ───────────────────────────────────────────────────────────
 

@@ -21411,6 +21411,33 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get tdashScheduleFocusStart => '专注';
+
+  @override
+  String tdashScheduleFocusStartLabel(String title) {
+    return '开始专注：$title';
+  }
+
+  @override
+  String tdashScheduleFocusUntil(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '专注至 $timeString';
+  }
+
+  @override
+  String get tdashScheduleFocusPaused => '专注已暂停';
+
+  @override
+  String tdashCalendarGridLabel(String day) {
+    return '本月的日期。已选日期：$day';
+  }
+
+  @override
+  String get tdashCalendarOpenDay => '在日历中打开所选日期。用方向键选择其他日期。';
+
+  @override
   String get studentTitle => '学生模式';
 
   @override

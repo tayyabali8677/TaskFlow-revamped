@@ -22386,6 +22386,34 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tdashScheduleFocusStart => 'Enfocar';
+
+  @override
+  String tdashScheduleFocusStartLabel(String title) {
+    return 'Empezar a enfocarte en $title';
+  }
+
+  @override
+  String tdashScheduleFocusUntil(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Enfoque hasta las $timeString';
+  }
+
+  @override
+  String get tdashScheduleFocusPaused => 'Enfoque en pausa';
+
+  @override
+  String tdashCalendarGridLabel(String day) {
+    return 'Días de este mes. Día elegido: $day';
+  }
+
+  @override
+  String get tdashCalendarOpenDay =>
+      'Abre el día elegido en Calendario. Las flechas eligen otro día.';
+
+  @override
   String get studentTitle => 'Modo estudiante';
 
   @override

@@ -34361,6 +34361,42 @@ abstract class AppLocalizations {
   /// **'{level}. {xp}'**
   String tdashLevelSemantics(String level, String xp);
 
+  /// Button on a planned block of the Today schedule: starts a focus session on its task.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get tdashScheduleFocusStart;
+
+  /// Spoken name of the Focus button on a planned block. title is the task title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus on {title}'**
+  String tdashScheduleFocusStartLabel(String title);
+
+  /// The running focus session on the Today schedule, with its planned end.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus until {time}'**
+  String tdashScheduleFocusUntil(DateTime time);
+
+  /// The paused focus session on the Today schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus paused'**
+  String get tdashScheduleFocusPaused;
+
+  /// Spoken name of the mini calendar on Today. day is the chosen day with what is planned on it.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of this month. Chosen day: {day}'**
+  String tdashCalendarGridLabel(String day);
+
+  /// Hint of the mini calendar on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the chosen day in Calendar. Arrow keys choose another day.'**
+  String get tdashCalendarOpenDay;
+
   /// No description provided for @studentTitle.
   ///
   /// In en, this message translates to:
